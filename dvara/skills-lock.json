@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "skills": {
+    "github-actions-release-pipeline": {
+      "source": "aptivadave23/skills",
+      "sourceType": "github",
+      "skillPath": ".agents/skills/github-actions-release-pipeline/SKILL.md",
+      "computedHash": "cead129f1c53ff21894d4a1b7b7bfb4d821d220e216a38db91a527d5c1044879"
+    },
+    "kysely-postgres": {
+      "source": "gallop-systems/agent-skills",
+      "sourceType": "github",
+      "skillPath": "plugins/kysely-postgres/skills/kysely-postgres/SKILL.md",
+      "computedHash": "c61b88b85b0cb053bce175e8b77ca7f35ef43e5504a1c49ca4fc7017e97b4641"
+    },
+    "observability": {
+      "source": "openium/claude-skills-react-nextjs",
+      "sourceType": "github",
+      "skillPath": ".claude/skills/observability/SKILL.md",
+      "computedHash": "0136ef7956d6204b3ac9276def3ee00be6ef6fdf1d9b09586806213e4e187b14"
+    },
+    "playwright-e2e-testing": {
+      "source": "jpeetz/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/qa-testing/playwright-e2e-testing/SKILL.md",
+      "computedHash": "0e30f846ead9e86ba4e646d04e325c4da17c60f686ef2c43dca2158ad385f69f"
+    },
+    "quality-gates": {
+      "source": "oviney/economist-agents",
+      "sourceType": "github",
+      "skillPath": "skills/quality-gates/SKILL.md",
+      "computedHash": "4569e80f18ee831299116cbca4b083db6ca78f65f248538ac33475e7843e1510"
+    },
+    "security-headers": {
+      "source": "soilmass/gelato",
+      "sourceType": "github",
+      "skillPath": "skills/security-headers/SKILL.md",
+      "computedHash": "08ea97a331035458432eeb79e4ab969d925cf9b045046a4c88f7d22706b72f9b"
+    },
+    "sentry-and-otel-setup": {
+      "source": "ultroncore/claude-skill-vault",
+      "sourceType": "github",
+      "skillPath": "skills/integrations/sentry-and-otel-setup/SKILL.md",
+      "computedHash": "6c245d0a5284053ae6a60f019e9d81c615741f00d66bbcdcf76ea30169102573"
+    },
+    "vercel-react-best-practices": {
+      "source": "vercel-labs/agent-skills",
+      "sourceType": "github",
+      "skillPath": "skills/react-best-practices/SKILL.md",
+      "computedHash": "ca7b0c0c6e5f2750043f7f0cd72d16ac4e2abc48f9b5500d047a4b77a2506212"
+    }
+  }
+}

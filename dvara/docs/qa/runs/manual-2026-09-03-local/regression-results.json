@@ -1,0 +1,63 @@
+{
+  "commitSha": "local",
+  "baseUrl": "http://localhost:3000",
+  "date": "2026-09-03",
+  "browser": "chromium",
+  "viewports": [
+    "1440x900",
+    "390x844"
+  ],
+  "cases": [],
+  "missingRequired": [
+    {
+      "caseId": "PUB-NAV-001",
+      "viewport": "1440x900",
+      "missing": true
+    },
+    {
+      "caseId": "PUB-NAV-001",
+      "viewport": "390x844",
+      "missing": true
+    },
+    {
+      "caseId": "PUB-NAV-005",
+      "viewport": "1440x900",
+      "missing": true
+    },
+    {
+      "caseId": "PUB-NAV-005",
+      "viewport": "390x844",
+      "missing": true
+    },
+    {
+      "caseId": "PUB-NAV-006",
+      "viewport": "1440x900",
+      "missing": true
+    },
+    {
+      "caseId": "PUB-NAV-006",
+      "viewport": "390x844",
+      "missing": true
+    },
+    {
+      "caseId": "PUB-ATL-001",
+      "viewport": "1440x900",
+      "missing": true
+    },
+    {
+      "caseId": "PUB-ATL-001",
+      "viewport": "390x844",
+      "missing": true
+    },
+    {
+      "caseId": "PUB-ATL-014",
+      "viewport": "1440x900",
+      "missing": true
+    },
+    {
+      "caseId": "PUB-ATL-014",
+      "viewport": "390x844",
+      "missing": true
+    }
+  ]
+}

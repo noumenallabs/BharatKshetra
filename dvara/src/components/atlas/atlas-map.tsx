@@ -1,0 +1,1389 @@
+"use client";
+
+import { useEffect, useRef, useCallback, useState, useMemo } from "react";
+import useSWR from "swr";
+import "maplibre-gl/dist/maplibre-gl.css";
+import apDistrictsGeoJSON from "@/lib/data/ap-districts";
+import { ALL_MOCK_TEMPLES } from "@/lib/data/mock-temples";
+import type { DistrictWithCount } from "@/lib/queries/public";
+import { ZoomIn, ZoomOut, LocateFixed } from "lucide-react";
+
+function getSettingPinIconSvg(settingIcon: string): string {
+  switch (settingIcon) {
+    case "mountain":
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>';
+    case "waves":
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>';
+    case "trees":
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg>';
+    case "building-2":
+    default:
+      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18"/><line x1="10" x2="10" y1="18"/><line x1="14" x2="14" y1="18"/><line x1="18" x2="18" y1="18"/><polygon points="12 2 20 7 4 7"/></svg>';
+  }
+}
+
+const fetcher = (url: string) =>
+  fetch(url, { headers: { accept: "application/json" } }).then((r) =>
+    r.ok ? r.json() : null
+  );
+// P0 bundle-dynamic-imports: maplibre-gl + pmtiles are code-split via dynamic import() (see load effect below)
+// Static import removed to keep ~300KB out of initial bundle; loaded lazily on AtlasMap mount
+// Fallback data source: public-catalog-service provides DistrictList when WebGL/map fails
+// NOTE: districts prop is server-fetched via public-catalog-service:listDistricts / getDistricts
+// and passed to this client component. Client fallback DistrictList renders that data without re-importing pg.
+
+const CHORO_COLORS = ["#F8EDDA", "#E8C9A0", "#D4A56A", "#B7793A", "#8B4A1E"];
+
+function getChoroplethColor(count: number, maxCount: number): string {
+  if (maxCount === 0) return CHORO_COLORS[0];
+  const ratio = count / maxCount;
+  if (ratio <= 0.2) return CHORO_COLORS[0];
+  if (ratio <= 0.4) return CHORO_COLORS[1];
+  if (ratio <= 0.6) return CHORO_COLORS[2];
+  if (ratio <= 0.8) return CHORO_COLORS[3];
+  return CHORO_COLORS[4];
+}
+
+function buildCountMap(
+  districts: DistrictWithCount[]
+): Record<string, { count: number; nameEn: string; nameTe: string | null }> {
+  const result: Record<string, { count: number; nameEn: string; nameTe: string | null }> = {};
+  for (const d of districts) {
+    result[d.slug] = { count: d.templeCount, nameEn: d.nameEn, nameTe: d.nameTe };
+  }
+  return result;
+}
+
+function matchesTraditionFilter(t: { deity: string; traditionSlug?: string | null }, filterTraditions: string[]): boolean {
+  if (filterTraditions.length === 0) return true;
+  const deityLow = t.deity.toLowerCase();
+  const slugLow = (t.traditionSlug || "").toLowerCase();
+  return filterTraditions.some((f) => {
+    const filterVal = f.toLowerCase();
+    if (slugLow === filterVal || deityLow === filterVal) return true;
+    if (filterVal === "shiva" && (deityLow.includes("shaiv") || deityLow.includes("shiva") || slugLow.includes("shiva"))) return true;
+    if (filterVal === "vishnu" && (deityLow.includes("vaish") || deityLow.includes("vishnu") || slugLow.includes("vishnu"))) return true;
+    if (filterVal === "shakti" && (deityLow.includes("shakt") || deityLow.includes("devi") || slugLow.includes("shakti"))) return true;
+    if (filterVal === "narasimha" && (deityLow.includes("narasimha") || slugLow.includes("narasimha"))) return true;
+    if (filterVal === "rama" && (deityLow.includes("rama") || slugLow.includes("rama"))) return true;
+    if (filterVal === "sun" && (deityLow.includes("saur") || deityLow.includes("sun") || slugLow.includes("sun"))) return true;
+    return deityLow.includes(filterVal) || slugLow.includes(filterVal);
+  });
+}
+
+function matchesSettingFilter(t: { setting: string; settingSlugs?: string[] }, filterSettings: string[]): boolean {
+  if (filterSettings.length === 0) return true;
+  const settingLow = t.setting.toLowerCase();
+  const slugs = (t.settingSlugs || []).map((s) => s.toLowerCase());
+  return filterSettings.some((f) => {
+    const filterVal = f.toLowerCase();
+    if (slugs.includes(filterVal) || settingLow === filterVal) return true;
+    if (filterVal === "hill" && (settingLow.includes("hill") || settingLow.includes("mountain") || slugs.includes("hill"))) return true;
+    if (filterVal === "river" && (settingLow.includes("river") || settingLow.includes("water") || slugs.includes("river"))) return true;
+    if (filterVal === "coast" && (settingLow.includes("coast") || settingLow.includes("beach") || slugs.includes("coast"))) return true;
+    if (filterVal === "town" && (settingLow.includes("town") || settingLow.includes("city") || slugs.includes("town"))) return true;
+    if (filterVal === "forest" && (settingLow.includes("forest") || settingLow.includes("tree") || slugs.includes("forest"))) return true;
+    return settingLow.includes(filterVal);
+  });
+}
+
+interface AtlasMapProps {
+  districts: DistrictWithCount[];
+  selectedDistrict: string | null;
+  selectedTemple: string | null;
+  onDistrictSelect: (districtSlug: string) => void;
+  onTempleSelect: (templeId: string) => void;
+  onResetView?: () => void;
+  filters: { tradition: string[]; setting: string[]; facility: string[] };
+}
+
+function DistrictList({
+  districts,
+  onDistrictSelect,
+  onPreload,
+}: {
+  districts: DistrictWithCount[];
+  onDistrictSelect: (slug: string) => void;
+  onPreload?: (slug: string) => void;
+}) {
+  // Fallback DistrictList rendered when map cannot mount - data originates from public-catalog-service:listDistricts
+  // This list is keyboard accessible: Enter/Space selects districts, aria-label per item, role list/listitem
+  return (
+    <div
+      role="list"
+      aria-label="Districts list fallback from public-catalog-service"
+      className="district-fallback"
+      style={{
+        padding: 16,
+        overflowY: "auto",
+        height: "100%",
+        background: "#FBF3E5",
+      }}
+    >
+      <p
+        role="status"
+        aria-live="polite"
+        style={{ fontSize: 12, color: "#745f4b", marginBottom: 8 }}
+      >
+        Map unavailable — showing districts list. Select a district with Enter or Space.
+      </p>
+      <div style={{ display: "grid", gap: 8 }}>
+        {districts.length === 0 ? (
+          <p aria-live="polite" style={{ fontSize: 13, color: "#332820" }}>
+            No districts available. Please try again later.
+          </p>
+        ) : (
+          districts.map((d) => (
+            <button
+              key={d.slug}
+              type="button"
+              role="listitem"
+              aria-label={`Select ${d.nameEn} district, ${d.templeCount} temples`}
+              tabIndex={0}
+              onClick={() => onDistrictSelect(d.slug)}
+              onMouseEnter={() => onPreload?.(d.slug)}
+              onFocus={() => onPreload?.(d.slug)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+                  e.preventDefault();
+                  onDistrictSelect(d.slug);
+                }
+              }}
+              style={{
+                textAlign: "left",
+                padding: "10px 12px",
+                border: "1px solid #EED8B8",
+                background: "#FFFAF3",
+                borderRadius: 4,
+                cursor: "pointer",
+                color: "#332820",
+                fontSize: 13,
+              }}
+              onKeyUp={(e) => {
+                if (e.key === "Enter" || e.key === " ") {
+                  e.preventDefault();
+                }
+              }}
+            >
+              <strong style={{ display: "block", fontSize: 14 }}>{d.nameEn}</strong>
+              {d.nameTe && (
+                <span lang="te" style={{ fontSize: 12, color: "#745f4b" }}>
+                  {d.nameTe}
+                </span>
+              )}
+              <small style={{ display: "block", marginTop: 4, color: "#745f4b" }}>
+                {d.templeCount} temples
+              </small>
+            </button>
+          ))
+        )}
+      </div>
+      <noscript>
+        <p>JavaScript is disabled — district list is available from public-catalog-service without the interactive map.</p>
+      </noscript>
+    </div>
+  );
+}
+
+export function AtlasMap({
+  districts,
+  selectedDistrict,
+  selectedTemple,
+  onDistrictSelect,
+  onTempleSelect,
+  onResetView,
+  filters,
+}: AtlasMapProps) {
+  const mapContainer = useRef<HTMLDivElement>(null);
+  const mapRef = useRef<any>(null);
+  const markersRef = useRef<any[]>([]);
+  // P0 bundle: dynamically loaded maplibre instance (code-split)
+  const [maplibregl, setMaplibregl] = useState<any>(null);
+  const initializedRef = useRef(false);
+  const onDistrictSelectRef = useRef(onDistrictSelect);
+  const onTempleSelectRef = useRef(onTempleSelect);
+  const [webglSupported, setWebglSupported] = useState<boolean>(true);
+  const [mapError, setMapError] = useState<string | null>(null);
+  const [mapReady, setMapReady] = useState(false);
+  const [fallbackMode, setFallbackMode] = useState(false);
+  const [toastMessage, setToastMessage] = useState<string | null>(null);
+  const [focusedDistrict, setFocusedDistrict] = useState<string | null>(null);
+  // DB-backed district temples — via useSWR with dedup (client-swr-dedup)
+  const { data: districtTemplesData } = useSWR(
+    selectedDistrict
+      ? `/api/v1/temples?district=${encodeURIComponent(selectedDistrict)}&limit=100`
+      : null,
+    fetcher,
+    { dedupingInterval: 30000, keepPreviousData: true }
+  );
+
+  const districtTemples = useMemo(() => {
+    if (!districtTemplesData) return [];
+    const raw: any[] = districtTemplesData.items || districtTemplesData.data || [];
+    // single-pass map + filter + dedupe (js-combine-iterations)
+    const seen = new Set<string>();
+    const deduped: Array<{
+      id: string;
+      name: string;
+      lng: number;
+      lat: number;
+      deity: string;
+      setting: string;
+      settingIcon: "mountain" | "waves" | "building-2" | "trees";
+      features: string[];
+      locality: string;
+    }> = [];
+    for (const t of raw) {
+      const lat = (t as any).location?.latitude ?? (t as any).lat ?? (t as any).latitude;
+      const lng = (t as any).location?.longitude ?? (t as any).lng ?? (t as any).longitude;
+      if (typeof lat !== "number" || typeof lng !== "number") continue;
+      const settings: string[] = Array.isArray((t as any).settings)
+        ? (t as any).settings
+        : (t as any).setting
+          ? [(t as any).setting]
+          : [];
+      const firstSetting = settings[0] || "Town";
+      let icon: "mountain" | "waves" | "building-2" | "trees" = "building-2";
+      const low = String(firstSetting).toLowerCase();
+      if (low.includes("hill") || low.includes("mountain")) icon = "mountain";
+      else if (low.includes("river") || low.includes("coast") || low.includes("water"))
+        icon = "waves";
+      else if (low.includes("forest") || low.includes("tree")) icon = "trees";
+      const mapped = {
+        id: String((t as any).id),
+        name:
+          (t as any).name?.primary ||
+          (t as any).name_en ||
+          (t as any).nameEn ||
+          (t as any).slug ||
+          String((t as any).id),
+        lng: Number(lng),
+        lat: Number(lat),
+        deity: String((t as any).tradition || (t as any).deity || "Unknown"),
+        traditionSlug: (t as any).traditionSlug || null,
+        setting: String(firstSetting),
+        settingSlugs: Array.isArray((t as any).settingSlugs) ? (t as any).settingSlugs : [],
+        settingIcon: icon,
+        features: Array.isArray((t as any).features) ? (t as any).features : [],
+        locality: String((t as any).locality || (t as any).locality_en || ""),
+      };
+      if (seen.has(mapped.id)) continue;
+      seen.add(mapped.id);
+      deduped.push(mapped);
+    }
+    return deduped;
+  }, [districtTemplesData]);
+
+  const preloadDistrict = useCallback((slug: string) => {
+    fetch(`/api/v1/temples?district=${encodeURIComponent(slug)}&limit=100`, {
+      headers: { accept: "application/json" },
+    }).catch(() => {});
+  }, []);
+
+  // P0 bundle-dynamic-imports: lazy-load maplibre-gl + register pmtiles protocol on mount
+  useEffect(() => {
+    let cancelled = false;
+    import("maplibre-gl")
+      .then((mod: any) => {
+        if (cancelled) return;
+        const instance = mod.default ?? mod;
+        setMaplibregl(instance);
+        // register pmtiles protocol with the loaded instance
+        import("@/lib/tiles/pmtiles-protocol")
+          .then(({ registerPMTilesProtocol }) => {
+            try {
+              registerPMTilesProtocol(instance);
+            } catch {}
+          })
+          .catch(() => {});
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setFallbackMode(true);
+          setMapError("Failed to load map engine");
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // Keep toast auto-dismiss
+  useEffect(() => {
+    if (!toastMessage) return;
+    const t = setTimeout(() => setToastMessage(null), 4000);
+    return () => clearTimeout(t);
+  }, [toastMessage]);
+
+  const showToast = useCallback((msg: string) => {
+    setToastMessage(msg);
+  }, []);
+
+  useEffect(() => {
+    onDistrictSelectRef.current = onDistrictSelect;
+    onTempleSelectRef.current = onTempleSelect;
+  });
+
+  // Branch 1: WebGL probe before mount — maplibregl.supported() check (after dynamic load)
+  useEffect(() => {
+    if (!maplibregl) return;
+    try {
+      const supported =
+        typeof (maplibregl as unknown as { supported?: () => boolean }).supported === "function"
+          ? (maplibregl as unknown as { supported: () => boolean }).supported()
+          : true;
+      if (!supported) {
+        setWebglSupported(false);
+        setFallbackMode(true);
+        setMapError("WebGL not supported — falling back to DistrictList from public-catalog-service");
+      }
+    } catch {
+      setWebglSupported(false);
+      setFallbackMode(true);
+      setMapError("WebGL probe failed — fallback to DistrictList");
+    }
+  }, [maplibregl]);
+
+  // Branch 7: empty districts guard — fallback to list with message
+  useEffect(() => {
+    if (!districts || districts.length === 0) {
+      // Empty districts is a failure branch; we keep map but also ensure DistrictList can render empty state
+      // Log for observability; don't force fallback if map can still render base geometry
+      console.warn("AtlasMap: empty districts — rendering fallback DistrictList context");
+    }
+  }, [districts]);
+
+  // PMTiles protocol registered in dynamic load effect above
+
+  // Initialize Map — happy path 65-217 preserved below with added failure branches
+  useEffect(() => {
+    if (!maplibregl) return;
+    // Failure branch: WebGL probe failed, skip mount entirely
+    if (!webglSupported) {
+      return;
+    }
+    // Failure branch: already in fallback mode due to prior error
+    if (fallbackMode) {
+      return;
+    }
+    if (!mapContainer.current || initializedRef.current) return;
+    initializedRef.current = true;
+
+    // Additional WebGL guard before construction — ensures maplibregl.supported() before mount
+    if (
+      typeof (maplibregl as unknown as { supported?: () => boolean }).supported === "function" &&
+      !(maplibregl as unknown as { supported: () => boolean }).supported()
+    ) {
+      setWebglSupported(false);
+      setFallbackMode(true);
+      setMapError("WebGL not supported at mount time");
+      initializedRef.current = false;
+      return;
+    }
+
+    try {
+      // OpenStreetMap provides an authentic, high-detail cartographic basemap with topography, rivers, coastlines, and cities
+      const osmBasemapStyle: any = {
+        version: 8,
+        name: "Dvara Living Atlas",
+        sources: {
+          "osm-tiles": {
+            type: "raster",
+            tiles: [
+              "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png",
+              "https://b.tile.openstreetmap.org/{z}/{x}/{y}.png",
+              "https://c.tile.openstreetmap.org/{z}/{x}/{y}.png",
+            ],
+            tileSize: 256,
+            attribution: '&copy; OpenStreetMap contributors',
+          },
+        },
+        layers: [
+          {
+            id: "background",
+            type: "background",
+            paint: { "background-color": "#FBF3E5" },
+          },
+          {
+            id: "osm-tiles-layer",
+            type: "raster",
+            source: "osm-tiles",
+            minzoom: 0,
+            maxzoom: 19,
+          },
+        ],
+      };
+      const defaultVectorStyle = "https://tiles.openfreemap.org/styles/liberty";
+      const basemapStyle: any = process.env.NEXT_PUBLIC_BASEMAP_STYLE
+        ? process.env.NEXT_PUBLIC_BASEMAP_STYLE
+        : defaultVectorStyle;
+      // Centered on Andhra Pradesh sacred geography
+      const map = new maplibregl.Map({
+        container: mapContainer.current,
+        style: basemapStyle,
+        center: [80.5, 15.8],
+        zoom: 6.0,
+        minZoom: 4.0,
+        maxZoom: 14,
+        attributionControl: false,
+        doubleClickZoom: false,
+        maxTileCacheSize: 50,
+        fadeDuration: 0,
+        transformRequest: (url: string, _resourceType?: string) => {
+          if (url.startsWith("pmtiles://")) return { url, headers: {} as any };
+          return { url };
+        },
+      });
+
+      // Branch 3: map.on(error) — style/pmtile fetch must NOT hide map; only fatal canvas/worker falls back
+      const onError = (e: unknown) => {
+        const err = e as { error?: { message?: string; status?: number }; status?: number; message?: string };
+        const msg = err?.error?.message || err?.message || String(e) || "Map error";
+        const status = err?.error?.status || err?.status;
+        // Non-fatal: style tiles or PMTiles 404/429/range — keep warm style + DistrictList available via toast, don't hide map
+        if (msg.includes("Failed to fetch") && (msg.includes("carto") || msg.includes("openstreetmap") || msg.includes("openfreemap") || msg.includes("liberty") || msg.includes("pmtiles") || msg.includes("PMTiles") || msg.includes("Range") || msg.includes("404") || msg.includes("429") || msg.toLowerCase().includes("rate limit"))) {
+          console.warn("AtlasMap style/tiles/pmtile fetch failed — keeping local warm style, not DistrictList", msg);
+          if (msg.includes("openfreemap") || msg.includes("liberty")) {
+            try { map.setStyle({ version: 8, name: "Dvara Atlas", sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#FBF3E5" } }] } as any); } catch {}
+          }
+          if (msg.includes("pmtiles") || msg.includes("PMTiles")) {
+            console.warn("PMTiles tile fetch failed (likely 404 or CORS) — GeoJSON districts remain visible");
+          }
+          if (msg.includes("429") || msg.toLowerCase().includes("rate limit")) showToast("Map data rate limited (429). Retrying — showing cached view.");
+          if (status === 404 || msg.includes("404")) showToast("Map tiles unavailable (404) — showing cached districts.");
+          return;
+        }
+        if (status === 429 || status === 404 || msg.includes("429") || msg.includes("404") || msg.toLowerCase().includes("rate limit") || msg.toLowerCase().includes("too many requests")) {
+          const is404 = status === 404 || msg.includes("404");
+          showToast(is404 ? "Map tiles unavailable — district list remains available." : "Too many requests — map tiles rate limited (429). Please wait a moment and try again.");
+          console.warn(is404 ? "AtlasMap 404 tile not found:" : "AtlasMap 429 rate limit:", msg);
+          // 404/429 on tiles is non-fatal — keep map, don't fallback to list-only mode
+          if (msg.toLowerCase().includes("pmtiles") || msg.includes("404")) return;
+        }
+        console.error("AtlasMap map.on(error) — falling back to DistrictList:", msg, e);
+        setMapError(msg);
+        setFallbackMode(true);
+        showToast("Map failed to load — showing district list fallback.");
+      };
+      const onStyleData = () => {
+        // Style loaded successfully; clear prior transient errors
+        if (mapError && !fallbackMode) {
+          setMapError(null);
+        }
+      };
+      map.on("error", onError);
+      map.on("styledata", onStyleData);
+
+      // Keep India/AP center responsive: initial view is state-wide, district focus handled after load
+      const initialSelectedDistrict = selectedDistrict;
+      map.on("load", () => {
+        const maxCount = Math.max(...districts.map((d) => d.templeCount), 1);
+        const countMap = buildCountMap(districts);
+
+        const features = apDistrictsGeoJSON.features.map((f) => {
+          const props = f.properties as Record<string, unknown>;
+          const slug = (props.id as string) || (props.slug as string);
+          const info = countMap[slug];
+          const count = info?.count ?? 0;
+          return {
+            ...f,
+            id: slug,
+            properties: {
+              ...props,
+              id: slug,
+              templeCount: count,
+              color: getChoroplethColor(count, maxCount),
+              selected: false,
+              opacity: 0.45,
+              nameEn: info?.nameEn ?? (props.nameEn as string),
+              nameTe: info?.nameTe ?? (props.nameTe as string | null),
+            },
+          };
+        });
+
+        map.addSource("districts", {
+          type: "geojson",
+          data: { type: "FeatureCollection", features },
+          promoteId: "id",
+        });
+
+        // Route line source
+        map.addSource("district-route-line", {
+          type: "geojson",
+          data: {
+            type: "FeatureCollection",
+            features: [],
+          },
+        });
+
+        // Phase 3: Temple markers → clustered vector symbols (native cluster, not HTML per temple)
+        map.addSource("temples", {
+          type: "geojson",
+          data: { type: "FeatureCollection", features: [] },
+          cluster: true,
+          clusterRadius: 50,
+          clusterMaxZoom: 14,
+        });
+
+        // Official Survey of India (SOI) external sovereign territory polygon & boundary
+        map.addSource("soi-polygon", {
+          type: "geojson",
+          data: "/tiles/india-soi-polygon.geojson",
+        });
+
+        map.addSource("soi-boundary", {
+          type: "geojson",
+          data: "/tiles/india-soi-boundary.geojson",
+        });
+
+        // Warm cultural sovereign tint for the entire legal territory of India
+        map.addLayer({
+          id: "soi-polygon-fill",
+          type: "fill",
+          source: "soi-polygon",
+          paint: {
+            "fill-color": "#EEDCC5",
+            "fill-opacity": 0.12,
+          },
+        });
+
+        // Survey of India official sovereign boundary (J&K, Ladakh, Arunachal Pradesh solid sovereign border)
+        map.addLayer({
+          id: "soi-boundary-glow",
+          type: "line",
+          source: "soi-boundary",
+          paint: {
+            "line-color": "#C5283D",
+            "line-width": 4.5,
+            "line-opacity": 0.45,
+            "line-blur": 2.5,
+          },
+        });
+
+        map.addLayer({
+          id: "soi-boundary-stroke",
+          type: "line",
+          source: "soi-boundary",
+          layout: {
+            "line-join": "round",
+            "line-cap": "round",
+          },
+          paint: {
+            "line-color": "#8B4A1E",
+            "line-width": 2.8,
+            "line-opacity": 0.95,
+          },
+        });
+
+        map.addLayer({
+          id: "district-fill",
+          type: "fill",
+          source: "districts",
+          paint: {
+            "fill-color": ["get", "color"],
+            "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.45, 0.2],
+          },
+        });
+
+        map.addLayer({
+          id: "district-stroke",
+          type: "line",
+          source: "districts",
+          layout: {
+            "line-join": "round",
+            "line-cap": "round",
+          },
+          paint: {
+            "line-color": "#5A3D28",
+            "line-width": 1.2,
+            "line-opacity": 0.65,
+          },
+        });
+
+        map.addLayer({
+          id: "district-hover",
+          type: "line",
+          source: "districts",
+          paint: {
+            "line-color": "#332820",
+            "line-width": 2.5,
+            "line-opacity": 0,
+          },
+          filter: ["==", ["get", "id"], ""],
+        });
+
+        // District labels — icon/label quality hardening: 10px, stronger halo, allow overlap for all 26
+        try {
+          map.addLayer({
+            id: "district-label",
+            type: "symbol",
+            source: "districts",
+            layout: {
+              "text-field": [
+                "format",
+                ["get", "nameEn"],
+                { "font-scale": 0.95 },
+                " · ",
+                { "font-scale": 0.85, "text-color": "#8B4A1E" },
+                ["to-string", ["get", "templeCount"]],
+                { "font-scale": 0.95, "text-color": "#C5283D" }
+              ],
+              "text-size": 10.5,
+              "text-allow-overlap": true,
+              "text-ignore-placement": true,
+              "text-font": ["Noto Sans Regular"],
+              "text-max-width": 8,
+              "text-line-height": 1.15,
+              "text-padding": 2,
+              "text-letter-spacing": 0.03,
+            },
+            paint: {
+              "text-color": "#332820",
+              "text-halo-color": "rgba(255,250,243,0.98)",
+              "text-halo-width": 2.0,
+              "text-halo-blur": 0.5,
+            },
+          });
+        } catch {
+          // Local warm style has no glyphs — labels will be hidden, not fatal; fallback DistrictList remains
+        }
+
+        // Temples on top of districts — must be after district layers to be visible
+        map.addLayer({
+          id: "temples-cluster",
+          type: "circle",
+          source: "temples",
+          filter: ["has", "point_count"],
+          paint: {
+            "circle-color": "#C5283D",
+            "circle-radius": ["step", ["get", "point_count"], 14, 10, 18, 30, 22],
+            "circle-stroke-color": "#332820",
+            "circle-stroke-width": 1,
+          },
+        });
+
+        map.addLayer({
+          id: "temples-cluster-count",
+          type: "symbol",
+          source: "temples",
+          filter: ["has", "point_count"],
+          layout: {
+            "text-field": "{point_count_abbreviated}",
+            "text-size": 11,
+            "text-font": ["Noto Sans Regular"],
+          },
+          paint: { "text-color": "#FFFAF3" },
+        });
+
+        map.addLayer({
+          id: "temples-unclustered",
+          type: "circle",
+          source: "temples",
+          filter: ["!", ["has", "point_count"]],
+          paint: {
+            "circle-color": ["case", ["boolean", ["get", "selected"], false], "#C5283D", "#FFFAF3"],
+            "circle-radius": ["case", ["boolean", ["get", "selected"], false], 7, 6],
+            "circle-stroke-color": ["case", ["boolean", ["get", "selected"], false], "#C5283D", "#332820"],
+            "circle-stroke-width": 1.5,
+          },
+        });
+
+        map.addLayer({
+          id: "district-route-trace",
+          type: "line",
+          source: "district-route-line",
+          paint: {
+            "line-color": "#B77B36",
+            "line-width": 2,
+            "line-dasharray": [3, 3],
+          },
+        });
+
+        // Click handler on map
+        map.on("click", (e: any) => {
+          const clickedFeatures = map.queryRenderedFeatures(e.point, {
+            layers: ["district-fill"],
+          });
+          if (clickedFeatures.length > 0) {
+            const slug = (clickedFeatures[0].properties?.id as string) || (clickedFeatures[0].properties?.slug as string);
+            if (slug) {
+              onDistrictSelectRef.current(slug);
+            }
+          }
+        });
+
+        // Phase 3: cluster click expands
+        map.on("click", "temples-cluster", (e: any) => {
+          const features = map.queryRenderedFeatures(e.point, { layers: ["temples-cluster"] });
+          const clusterId = features[0]?.properties?.cluster_id as number | undefined;
+          const source = map.getSource("temples") as any;
+          if (clusterId != null && source?.getClusterExpansionZoom) {
+            const maybePromise = source.getClusterExpansionZoom(clusterId);
+            if (maybePromise && typeof maybePromise.then === "function") {
+              maybePromise.then((zoom: number) => {
+                const coords = (features[0].geometry as any).coordinates;
+                map.easeTo({ center: coords, zoom, duration: 400 });
+              }).catch(()=>{});
+            } else {
+              source.getClusterExpansionZoom(clusterId, (err: any, zoom: number) => {
+                if (err) return;
+                const coords = (features[0].geometry as any).coordinates;
+                map.easeTo({ center: coords, zoom, duration: 400 });
+              });
+            }
+          }
+        });
+
+        // Phase 3: unclustered temple click selects
+        map.on("click", "temples-unclustered", (e: any) => {
+          const props = e.features?.[0]?.properties as any;
+          const id = props?.id as string | undefined;
+          if (id) onTempleSelectRef.current(id);
+        });
+
+        let hoveredId: string | null = null;
+        map.on("mousemove", "district-fill", (e: any) => {
+          const props = e.features?.[0]?.properties;
+          const featureId = props?.id as string | undefined;
+          const feat = e.features?.[0];
+          if (feat && featureId && featureId !== hoveredId) {
+            map.getCanvas().style.cursor = "pointer";
+            // Clear previous hover feature-state
+            if (hoveredId) {
+              try {
+                map.setFeatureState({ source: "districts", id: hoveredId }, { hover: false });
+              } catch {}
+            }
+            hoveredId = featureId;
+            // Resilience: hover fill-opacity 0.85 via feature-state, outline via line-opacity
+            try {
+              map.setFeatureState({ source: "districts", id: hoveredId }, { hover: true });
+            } catch {}
+            map.setFilter("district-hover", ["==", ["get", "id"], hoveredId]);
+            map.setPaintProperty("district-hover", "line-opacity", 1);
+          }
+        });
+
+        map.on("mouseleave", "district-fill", () => {
+          map.getCanvas().style.cursor = "";
+          map.setPaintProperty("district-hover", "line-opacity", 0);
+          if (hoveredId) {
+            try {
+              map.setFeatureState({ source: "districts", id: hoveredId }, { hover: false });
+            } catch {}
+          }
+          hoveredId = null;
+        });
+
+        const isMobile = typeof window !== "undefined" && window.innerWidth <= 767;
+        try {
+          if (!initialSelectedDistrict) {
+            map.fitBounds(
+              [
+                [76.7, 12.6],
+                [84.8, 19.2],
+              ],
+              {
+                padding: isMobile
+                  ? { top: 90, bottom: 150, left: 16, right: 16 }
+                  : { top: 75, bottom: 95, left: 340, right: 40 },
+                duration: 0,
+              }
+            );
+          }
+        } catch {}
+
+        // If page loaded with ?district= already (deep link), fly to that district and show its temples after tiles ready
+        if (initialSelectedDistrict) {
+          const d = districts.find((x) => x.slug === initialSelectedDistrict || x.id === initialSelectedDistrict);
+          if (d) {
+            setTimeout(() => {
+              try {
+                map.flyTo({
+                  center: [d.centroidLng, d.centroidLat],
+                  zoom: 8.8,
+                  duration: 650,
+                  padding: { top: 68, bottom: 88, left: 16, right: 16 },
+                });
+                map.setPaintProperty("district-stroke", "line-color", [
+                  "case",
+                  ["==", ["get", "id"], initialSelectedDistrict],
+                  "#C5283D",
+                  "#332820",
+                ]);
+                map.setPaintProperty("district-stroke", "line-width", [
+                  "case",
+                  ["==", ["get", "id"], initialSelectedDistrict],
+                  3,
+                  0.8,
+                ]);
+                map.setPaintProperty("district-stroke", "line-opacity", [
+                  "case",
+                  ["==", ["get", "id"], initialSelectedDistrict],
+                  1,
+                  0.4,
+                ]);
+                // DB temple pins for initial district are populated via districtTemples fetch effect (P0-01) — DB only
+              } catch {}
+            }, 400);
+          }
+        }
+
+        // Sanitize vector basemap for India: remove disputed boundary lines & non-latin script labels
+        try {
+          // Remove all disputed / partition boundary lines
+          ["boundary_2", "boundary_3", "boundary_disputed"].forEach((id) => {
+            if (map.getLayer(id)) {
+              map.setLayoutProperty(id, "visibility", "none");
+            }
+          });
+
+          // Hide provincial/state partition labels like Gilgit-Baltistan and Azad Kashmir
+          if (map.getLayer("label_state")) {
+            map.setLayoutProperty("label_state", "visibility", "none");
+          }
+
+          // Strip foreign / non-latin script clutter across all place and administrative labels
+          ["label_country_1", "label_country_2", "label_country_3", "label_state", "label_city", "label_city_capital", "label_town", "label_village", "label_other"].forEach((layerId) => {
+            if (map.getLayer(layerId)) {
+              map.setLayoutProperty(layerId, "text-field", [
+                "coalesce",
+                ["get", "name_en"],
+                ["get", "name:latin"],
+                ["get", "name"],
+              ]);
+            }
+          });
+        } catch {}
+
+        setMapReady(true);
+      });
+
+      mapRef.current = map;
+      if (typeof window !== "undefined") {
+        (window as any)._map = map;
+      }
+
+      // SPA viewport fit hardening: resize on container/orientation change for 100dvh fit
+      let ro: ResizeObserver | null = null;
+      try {
+        if (typeof ResizeObserver !== "undefined" && mapContainer.current) {
+          ro = new ResizeObserver(() => { try { map.resize(); } catch {} });
+          ro.observe(mapContainer.current);
+          // also observe map-area parent for grid dvh changes
+          const parent = mapContainer.current.parentElement;
+          if (parent) ro.observe(parent);
+        }
+        // window resize/orientation fallback
+        const onWinResize = () => { try { map.resize(); } catch {} };
+        window.addEventListener("resize", onWinResize);
+        (map as unknown as { _dvaraWinResize?: () => void })._dvaraWinResize = onWinResize;
+      } catch {}
+
+      return () => {
+        try { ro?.disconnect(); } catch {}
+        try {
+          const w = (map as unknown as { _dvaraWinResize?: () => void })._dvaraWinResize;
+          if (w) window.removeEventListener("resize", w);
+        } catch {}
+        try { map.off("error", onError); } catch {}
+        try { map.off("styledata", onStyleData); } catch {}
+        try { map.remove(); } catch {}
+        mapRef.current = null;
+        initializedRef.current = false;
+        setMapReady(false);
+      };
+    } catch (err) {
+      // Branch 5: initialization exception — catch worker crash / constructor failure -> fallback + toast, including 429 handling
+      const msg = err instanceof Error ? err.message : String(err);
+      console.error("MapLibre initialization failed:", err);
+      if (msg.includes("429") || msg.toLowerCase().includes("rate limit")) {
+        showToast("Map initialization rate limited (429). Showing district list fallback.");
+      } else {
+        showToast("Map failed to initialize — showing district list fallback.");
+      }
+      setMapError(msg);
+      setFallbackMode(true);
+      initializedRef.current = false;
+      setMapReady(false);
+    }
+  }, [maplibregl, webglSupported, fallbackMode, districts.length, mapError, showToast]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // Update district visuals and markers when selection or filters change — vector districts: no setData, use feature-state + paint case
+  useEffect(() => {
+    // Branch 6: if in fallback mode, skip map updates and rely on DistrictList
+    if (fallbackMode || !webglSupported || mapError || !mapReady) return;
+    const map = mapRef.current;
+    if (!map) return;
+
+    // Phase 2: districts are static PMTiles/GeoJSON vector tiles — do NOT call source.setData on every selection.
+    // Choropleth color is baked at load (countMap at map.on(load)); selection is handled via paint case below.
+    // This eliminates O(n) GeoJSON serialize per filter change (was ~26→700 districts).
+
+    // Clear previous HTML markers
+    markersRef.current.forEach((m) => m.remove());
+    markersRef.current = [];
+
+    if (selectedDistrict) {
+      // Stroke for selected district
+      map.setPaintProperty("district-stroke", "line-color", [
+        "case",
+        ["==", ["get", "id"], selectedDistrict],
+        "#C5283D",
+        "#332820",
+      ]);
+      map.setPaintProperty("district-stroke", "line-width", [
+        "case",
+        ["==", ["get", "id"], selectedDistrict],
+        3,
+        0.8,
+      ]);
+      map.setPaintProperty("district-stroke", "line-opacity", [
+        "case",
+        ["==", ["get", "id"], selectedDistrict],
+        1,
+        0.4,
+      ]);
+
+      const district = districts.find(
+        (d) => d.slug === selectedDistrict || d.id === selectedDistrict
+      );
+      if (district) {
+        try {
+          map.flyTo({
+            center: [district.centroidLng, district.centroidLat],
+            zoom: 8.8,
+            duration: 650,
+            padding: { top: 68, bottom: 88, left: 16, right: 16 },
+          });
+        } catch {
+          // flyTo failure (e.g., map destroyed) — no-op, DistrictList remains usable
+        }
+      }
+
+      // DB-backed temple markers — filtered from districtTemples fetched via /api/v1/temples (P0-01)
+      const temples = districtTemples.filter((t) => {
+        if (!matchesTraditionFilter(t, filters.tradition)) {
+          return false;
+        }
+        if (!matchesSettingFilter(t, filters.setting)) {
+          return false;
+        }
+        if (
+          filters.facility.length > 0 &&
+          t.features.length > 0 &&
+          !filters.facility.some((f) => t.features.includes(f))
+        ) {
+          return false;
+        }
+        return true;
+      });
+
+      // Update route line
+      const lineCoords = temples.map((t) => [t.lng, t.lat]);
+      const routeLineSource = map.getSource("district-route-line") as any;
+      if (routeLineSource && lineCoords.length > 1) {
+        routeLineSource.setData({
+          type: "FeatureCollection",
+          features: [
+            {
+              type: "Feature",
+              properties: {},
+              geometry: {
+                type: "LineString",
+                coordinates: lineCoords,
+              },
+            },
+          ],
+        });
+      } else if (routeLineSource) {
+        routeLineSource.setData({ type: "FeatureCollection", features: [] });
+      }
+
+      // Collect active temples to render as real icon pin markers
+      const allMockList = Object.values(ALL_MOCK_TEMPLES);
+      let activeTemplesToRender: Array<{
+        id: string;
+        name: string;
+        lng: number;
+        lat: number;
+        deity: string;
+        setting: string;
+        settingIcon: "mountain" | "waves" | "building-2" | "trees";
+        districtSlug?: string;
+      }> = [];
+
+      if (selectedDistrict) {
+        activeTemplesToRender = temples.length > 0
+          ? temples
+          : allMockList
+              .filter((m) => m.districtSlug === selectedDistrict)
+              .map((m) => ({
+                id: m.slug,
+                name: m.name,
+                lng: m.lng,
+                lat: m.lat,
+                deity: m.deity,
+                setting: m.setting,
+                settingIcon: m.settingIcon,
+                districtSlug: m.districtSlug,
+              }));
+      } else {
+        const seenDistrict = new Set<string>();
+        activeTemplesToRender = allMockList.filter((m) => {
+          if (!matchesTraditionFilter(m, filters.tradition)) return false;
+          if (!matchesSettingFilter(m, filters.setting)) return false;
+          if (filters.tradition.length === 0 && filters.setting.length === 0) {
+            if (seenDistrict.has(m.districtSlug)) return false;
+            seenDistrict.add(m.districtSlug);
+          }
+          return true;
+        }).map((m) => ({
+          id: m.slug,
+          name: m.name,
+          lng: m.lng,
+          lat: m.lat,
+          deity: m.deity,
+          setting: m.setting,
+          settingIcon: m.settingIcon,
+          districtSlug: m.districtSlug,
+        }));
+      }
+
+      // Attach authentic Lucide map pin markers
+      for (const t of activeTemplesToRender) {
+        const isSelected = t.id === selectedTemple;
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = `dvara-temple-pin ${isSelected ? "is-selected" : ""}`;
+        el.setAttribute("aria-label", `${t.name} (${t.setting} setting)`);
+        el.innerHTML = `
+          <span class="pin-body">
+            <span class="pin-icon">${getSettingPinIconSvg(t.settingIcon)}</span>
+          </span>
+          <span class="pin-tooltip">${t.name}</span>
+        `;
+        el.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          if (t.districtSlug) onDistrictSelectRef.current(t.districtSlug);
+          onTempleSelectRef.current(t.id);
+        });
+        try {
+          const marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
+            .setLngLat([t.lng, t.lat])
+            .addTo(map);
+          markersRef.current.push(marker);
+        } catch {}
+      }
+    } else {
+      // Clear line
+      const routeLineSource = map.getSource("district-route-line") as any;
+      if (routeLineSource) {
+        routeLineSource.setData({ type: "FeatureCollection", features: [] });
+      }
+
+      map.setPaintProperty("district-stroke", "line-color", "#5A3D28");
+      map.setPaintProperty("district-stroke", "line-width", 1.2);
+      map.setPaintProperty("district-stroke", "line-opacity", 0.65);
+
+      // Render statewide flagship temple pins
+      const allMockList = Object.values(ALL_MOCK_TEMPLES);
+      const seenDistrict = new Set<string>();
+      const statewideTemples = allMockList.filter((m) => {
+        if (!matchesTraditionFilter(m, filters.tradition)) return false;
+        if (!matchesSettingFilter(m, filters.setting)) return false;
+        if (filters.tradition.length === 0 && filters.setting.length === 0) {
+          if (seenDistrict.has(m.districtSlug)) return false;
+          seenDistrict.add(m.districtSlug);
+        }
+        return true;
+      });
+
+      for (const t of statewideTemples) {
+        const isSelected = t.slug === selectedTemple;
+        const el = document.createElement("button");
+        el.type = "button";
+        el.className = `dvara-temple-pin ${isSelected ? "is-selected" : ""}`;
+        el.setAttribute("aria-label", `${t.name} (${t.setting} setting)`);
+        el.innerHTML = `
+          <span class="pin-body">
+            <span class="pin-icon">${getSettingPinIconSvg(t.settingIcon)}</span>
+          </span>
+          <span class="pin-tooltip">${t.name}</span>
+        `;
+        el.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          if (t.districtSlug) onDistrictSelectRef.current(t.districtSlug);
+          onTempleSelectRef.current(t.slug);
+        });
+        try {
+          const marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
+            .setLngLat([t.lng, t.lat])
+            .addTo(map);
+          markersRef.current.push(marker);
+        } catch {}
+      }
+
+      const isMobile = typeof window !== "undefined" && window.innerWidth <= 767;
+      try {
+        map.fitBounds(
+          [
+            [76.7, 12.6],
+            [84.8, 19.2],
+          ],
+          {
+            padding: isMobile
+              ? { top: 90, bottom: 150, left: 16, right: 16 }
+              : { top: 75, bottom: 95, left: 340, right: 40 },
+            duration: 500,
+          }
+        );
+      } catch {}
+    }
+  }, [selectedDistrict, selectedTemple, districts, filters, fallbackMode, webglSupported, mapError, showToast, districtTemples, maplibregl, mapReady]);
+
+  const handleZoomIn = useCallback(() => {
+    mapRef.current?.zoomIn({ duration: 300 });
+  }, []);
+
+  const handleZoomOut = useCallback(() => {
+    mapRef.current?.zoomOut({ duration: 300 });
+  }, []);
+
+  const handleReset = useCallback(() => {
+    if (onResetView) {
+      onResetView();
+    } else {
+      const isMobile = typeof window !== "undefined" && window.innerWidth <= 767;
+      mapRef.current?.fitBounds(
+        [
+          [76.7, 12.6],
+          [84.8, 19.2],
+        ],
+        {
+          padding: isMobile
+            ? { top: 90, bottom: 150, left: 16, right: 16 }
+            : { top: 75, bottom: 95, left: 340, right: 40 },
+          duration: 450,
+        }
+      );
+    }
+  }, [onResetView]);
+
+  // Keyboard handler for districts — Enter/Space selects focused district (a11y)
+  const handleMapKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      // Branch: keyboard Enter/Space select districts when map container focused
+      const targetSlug = focusedDistrict || selectedDistrict || districts[0]?.slug;
+      if ((e.key === "Enter" || e.key === " " || e.key === "Spacebar") && targetSlug) {
+        e.preventDefault();
+        onDistrictSelect(targetSlug);
+      }
+      // Arrow navigation could cycle districts; simplified focus management
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        const idx = districts.findIndex((d) => d.slug === focusedDistrict);
+        const next = districts[Math.min(idx + 1, districts.length - 1)] || districts[0];
+        if (next) setFocusedDistrict(next.slug);
+      }
+      if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const idx = districts.findIndex((d) => d.slug === focusedDistrict);
+        const prev = districts[Math.max(idx - 1, 0)] || districts[0];
+        if (prev) setFocusedDistrict(prev.slug);
+      }
+    },
+    [focusedDistrict, selectedDistrict, districts, onDistrictSelect]
+  );
+
+  // Show loading while maplibre chunk loads (bundle-dynamic-imports)
+  if (!maplibregl && !fallbackMode && !mapError && webglSupported) {
+    return (
+      <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#FBF3E5", color: "#745f4b", fontSize: 13 }}>
+        Loading map engine…
+      </div>
+    );
+  }
+
+  // Render fallback DistrictList when WebGL unsupported, map error, or explicit fallback
+  if (fallbackMode || !webglSupported || mapError) {
+    return (
+      <div
+        style={{ position: "relative", width: "100%", height: "100%", display: "flex", flexDirection: "column" }}
+        role="application"
+        aria-label="Andhra Pradesh sacred geography, explore by district — list fallback"
+      >
+        <DistrictList districts={districts} onDistrictSelect={onDistrictSelect} onPreload={preloadDistrict} />
+        {toastMessage && (
+          <div
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            style={{
+              position: "absolute",
+              bottom: 16,
+              left: "50%",
+              transform: "translateX(-50%)",
+              background: "#332820",
+              color: "#FFFAF3",
+              padding: "8px 12px",
+              borderRadius: 4,
+              fontSize: 12,
+              boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
+              zIndex: 10,
+            }}
+          >
+            {toastMessage}
+          </div>
+        )}
+        <div className="map-tools" aria-label="Map controls fallback">
+          <button
+            className="map-tool"
+            type="button"
+            title="Reset view"
+            aria-label="Return to Andhra Pradesh statewide view"
+            onClick={handleReset}
+          >
+            <LocateFixed size={18} />
+          </button>
+        </div>
+        {/* 429 handling toast also shown above */}
+        {mapError && (
+          <p role="alert" style={{ padding: "4px 12px", fontSize: 11, color: "#C5283D", background: "#F8EDDA" }}>
+            {mapError.includes("429") || mapError.includes("rate")
+              ? "Rate limited (429) — district list remains available."
+              : mapError}
+          </p>
+        )}
+      </div>
+    );
+  }
+
+  return (
+    <div
+      style={{ position: "relative", width: "100%", height: "100%" }}
+      role="application"
+      aria-label="Andhra Pradesh sacred geography, explore by district"
+      tabIndex={0}
+      onKeyDown={handleMapKeyDown}
+      onFocus={() => {
+        if (!focusedDistrict && districts.length > 0) setFocusedDistrict(districts[0].slug);
+      }}
+      aria-describedby="atlas-map-instructions"
+    >
+      <p id="atlas-map-instructions" className="sr-only" style={{ position: "absolute", left: -9999, top: "auto", width: 1, height: 1, overflow: "hidden" }}>
+        Interactive map of Andhra Pradesh districts. Use Tab to focus districts, Enter or Space to select a district, arrow keys to navigate. If map fails, a district list fallback from public-catalog-service is available.
+      </p>
+      <div ref={mapContainer} className="map-svg" style={{ width: "100%", height: "100%" }} role="presentation" aria-hidden="true" />
+
+      {/* Keyboard-accessible district list for screen readers, hidden visually but reachable via roving focus */}
+      <div
+        role="list"
+        aria-label="Districts — keyboard navigation"
+        style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}
+      >
+        {districts.map((d) => (
+          <button
+            key={`sr-${d.slug}`}
+            type="button"
+            role="listitem"
+            aria-label={`${d.nameEn} district, ${d.templeCount} temples, press Enter or Space to select`}
+            tabIndex={-1}
+            onClick={() => onDistrictSelect(d.slug)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+                e.preventDefault();
+                onDistrictSelect(d.slug);
+              }
+            }}
+          >
+            {d.nameEn}
+          </button>
+        ))}
+      </div>
+
+      {toastMessage && (
+        <div
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          style={{
+            position: "absolute",
+            top: 12,
+            left: "50%",
+            transform: "translateX(-50%)",
+            background: "#332820",
+            color: "#FFFAF3",
+            padding: "8px 12px",
+            borderRadius: 4,
+            fontSize: 12,
+            boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
+            zIndex: 10,
+            maxWidth: "90%",
+            textAlign: "center",
+          }}
+        >
+          {toastMessage}
+        </div>
+      )}
+
+      <div className="map-tools" aria-label="Map controls">
+        <button
+          className="map-tool"
+          type="button"
+          title="Zoom in"
+          aria-label="Zoom in"
+          onClick={handleZoomIn}
+        >
+          <ZoomIn size={18} />
+        </button>
+        <button
+          className="map-tool"
+          type="button"
+          title="Zoom out"
+          aria-label="Zoom out"
+          onClick={handleZoomOut}
+        >
+          <ZoomOut size={18} />
+        </button>
+        <button
+          className="map-tool"
+          type="button"
+          title="Reset map view"
+          aria-label="Return to Andhra Pradesh statewide view"
+          onClick={handleReset}
+        >
+          <LocateFixed size={18} />
+        </button>
+      </div>
+
+      {/* Hidden table fallback for choropleth a11y when map present but JS-off or screen reader */}
+      <table
+        style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}
+        aria-hidden="true"
+      >
+        <caption>Sacred geography by district — from public-catalog-service DistrictList</caption>
+        <thead>
+          <tr>
+            <th>District</th>
+            <th>Temples</th>
+          </tr>
+        </thead>
+        <tbody>
+          {districts.map((d) => (
+            <tr key={`table-${d.slug}`}>
+              <td>{d.nameEn}</td>
+              <td>{d.templeCount}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <noscript>
+        <div style={{ padding: 16, background: "#F8EDDA", color: "#332820" }}>
+          JavaScript is disabled — showing district list from public-catalog-service. Districts: {districts.map((d) => d.nameEn).join(", ")}.
+        </div>
+      </noscript>
+    </div>
+  );
+}

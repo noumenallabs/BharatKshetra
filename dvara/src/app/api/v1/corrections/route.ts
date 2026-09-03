@@ -1,0 +1,1 @@
+export { POST_corrections as POST } from "@/lib/api/public-handlers";

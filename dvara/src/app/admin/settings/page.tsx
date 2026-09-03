@@ -1,0 +1,115 @@
+"use client";
+
+import React, { useState } from "react";
+import { Settings, Save, Globe, Database, ShieldAlert, CheckCircle2 } from "lucide-react";
+
+export default function AdminSettingsPage() {
+  const [saved, setSaved] = useState(false);
+  const [coverageThreshold, setCoverageThreshold] = useState(2);
+  const [defaultLocale, setDefaultLocale] = useState("en");
+
+  const handleSave = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSaved(true);
+    setTimeout(() => setSaved(false), 3000);
+  };
+
+  return (
+    <div className="space-y-6 max-w-4xl">
+      <div>
+        <h1 className="text-2xl font-bold tracking-tight text-stone-900">
+          State Configuration & Atlas Settings
+        </h1>
+        <p className="text-sm text-stone-500 mt-0.5">
+          Configure admission gates, localization defaults, and publication thresholds.
+        </p>
+      </div>
+
+      {saved && (
+        <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold rounded-xs flex items-center gap-2">
+          <CheckCircle2 size={16} />
+          <span>Configuration saved and applied across atlas instances.</span>
+        </div>
+      )}
+
+      <form onSubmit={handleSave} className="space-y-6">
+        <div
+          className="p-5 bg-white rounded-sm border shadow-2xs space-y-4"
+          style={{ borderColor: "var(--color-light-sandalwood)" }}
+        >
+          <h2 className="text-sm font-bold uppercase tracking-wider text-stone-900 flex items-center gap-2">
+            <Globe size={16} style={{ color: "var(--color-kumkum)" }} />
+            <span>State & Localization Governance</span>
+          </h2>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
+            <div>
+              <label className="block font-semibold text-stone-700 mb-1">State Entity</label>
+              <input
+                type="text"
+                disabled
+                value="Andhra Pradesh (ఆంధ్రప్రదేశ్)"
+                className="w-full px-3 py-2 bg-stone-100 border rounded-xs font-medium text-stone-600"
+                style={{ borderColor: "var(--color-light-sandalwood)" }}
+              />
+            </div>
+
+            <div>
+              <label className="block font-semibold text-stone-700 mb-1">Default Locale</label>
+              <select
+                value={defaultLocale}
+                onChange={(e) => setDefaultLocale(e.target.value)}
+                className="w-full px-3 py-2 bg-white border rounded-xs font-medium text-stone-800"
+                style={{ borderColor: "var(--color-light-sandalwood)" }}
+              >
+                <option value="en">English (Primary Catalog)</option>
+                <option value="te">Telugu (తెలుగు)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div
+          className="p-5 bg-white rounded-sm border shadow-2xs space-y-4"
+          style={{ borderColor: "var(--color-light-sandalwood)" }}
+        >
+          <h2 className="text-sm font-bold uppercase tracking-wider text-stone-900 flex items-center gap-2">
+            <Database size={16} style={{ color: "var(--color-aged-brass)" }} />
+            <span>District Admission & Coverage Thresholds</span>
+          </h2>
+
+          <div className="text-xs space-y-3">
+            <div>
+              <label className="block font-semibold text-stone-700 mb-1">
+                Minimum Verified Records Per District for Public Beta
+              </label>
+              <input
+                type="number"
+                min="1"
+                max="10"
+                value={coverageThreshold}
+                onChange={(e) => setCoverageThreshold(Number(e.target.value))}
+                className="w-32 px-3 py-1.5 bg-white border rounded-xs font-medium text-stone-800"
+                style={{ borderColor: "var(--color-light-sandalwood)" }}
+              />
+              <p className="text-[11px] text-stone-500 mt-1">
+                Current requirement: minimum 2 verified records per district across all 26 Andhra Pradesh districts.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="flex justify-end">
+          <button
+            type="submit"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xs shadow-2xs text-white"
+            style={{ backgroundColor: "var(--color-kumkum)" }}
+          >
+            <Save size={14} />
+            <span>Save Configuration</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  );
+}

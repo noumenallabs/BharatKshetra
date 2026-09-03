@@ -1,0 +1,1 @@
+export { GET_temples as GET } from "@/lib/api/public-handlers";

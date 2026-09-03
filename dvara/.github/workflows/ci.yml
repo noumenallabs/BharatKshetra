@@ -1,0 +1,164 @@
+name: CI
+
+# Layer 3 – GitHub Actions CI (blocks merge)
+# Quality-gates: lint + typecheck + test + build must pass before merge.
+# Branch protection on `main` should require this workflow's `ci` job.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_USER: dvara_user
+          POSTGRES_PASSWORD: dvara_password
+          POSTGRES_DB: dvara_db
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U dvara_user"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.15.3 }
+
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      # --- quality gates: lint + typecheck (blocks merge) ---
+      - name: Lint
+        run: pnpm lint
+
+      - name: Format check
+        run: pnpm exec prettier --check .
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      # --- build (blocks merge) ---
+      - name: Build
+        run: pnpm build
+        env:
+          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
+          NEXTAUTH_SECRET: ci-secret-32-chars-minimum-length!!
+          ALLOW_DEV_BYPASS: "false"
+
+      - name: DB migrate
+        run: pnpm db:migrate
+        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
+
+      - name: DB seed
+        run: pnpm db:seed
+        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
+
+      # --- tests (blocks merge) ---
+      - name: Contract tests
+        run: pnpm test:contract
+
+      - name: Unit tests
+        run: pnpm test:unit
+
+      - name: Coverage (blocking – lines 80, functions 80, branches 70, statements 80; branches 70 intentional – TS branch coverage noisy)
+        run: pnpm test:coverage
+
+      - name: OpenAPI contract check
+        run: pnpm openapi:check
+
+      - name: Ingest registry check
+        run: pnpm ingest:check
+
+      # --- security & infra checks ---
+      - name: Security audit
+        run: pnpm security:scan
+
+      - name: Gitleaks secret scan
+        uses: gitleaks/gitleaks-action@v2
+
+      - name: Terraform validate
+        run: pnpm terraform:validate
+
+  e2e:
+    name: e2e
+    needs: ci
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3, 4]
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_USER: dvara_user
+          POSTGRES_PASSWORD: dvara_password
+          POSTGRES_DB: dvara_db
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U dvara_user"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.15.3 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright browsers
+        run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: DB migrate
+        run: pnpm db:migrate
+        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
+      - name: DB seed
+        run: pnpm db:seed
+        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
+      - name: Build
+        run: pnpm build
+        env:
+          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
+          NEXTAUTH_SECRET: ci-secret-32-chars-minimum-length!!
+          ALLOW_DEV_BYPASS: "false"
+      - name: Run Playwright tests (shard ${{ matrix.shard }}/4)
+        run: pnpm exec playwright test --shard=${{ matrix.shard }}/4
+        env:
+          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
+          PLAYWRIGHT_BASE_URL: http://localhost:3000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: playwright-report-${{ matrix.shard }}
+          path: playwright-report/
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: test-results-${{ matrix.shard }}
+          path: test-results/

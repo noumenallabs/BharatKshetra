@@ -1,0 +1,198 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* 2026 Sandalwood & Granite Core Palette */
+  --sand-50: #FFFCF7;
+  --sand-100: #FBF6EE;
+  --sand-200: #F5EBD9;
+  --sand-300: #EAD8BD;
+  --sand-400: #D8BD98;
+  --sand-500: #B8976C;
+  --sand-600: #8C6A43;
+  --sand-700: #5C4328;
+  --sand-800: #3D2B1A;
+  --sand-900: #1E1610;
+
+  /* Sacred Temple Gold Spectrum */
+  --gold-highlight: #FFF3D1;
+  --gold-champagne: #E6C875;
+  --gold-imperial: #D4AF37;
+  --gold-antique: #A88428;
+  --gold-patina: #665018;
+
+  /* Sacred Consecration Accents */
+  --kumkum-wash: rgba(197, 40, 61, 0.08);
+  --kumkum-subtle: rgba(197, 40, 61, 0.16);
+  --kumkum-vivid: #C5283D;
+  --kumkum-deep: #9A1D2D;
+
+  /* Dvara legacy mappings */
+  --color-jasmine-canvas: #fbf3e5;
+  --color-jasmine-raised: #fffaf3;
+  --color-pale-sandalwood: #f8edda;
+  --color-light-sandalwood: #eed8b8;
+  --color-sandalwood: #dfc092;
+  --color-deep-sandalwood: #c99d68;
+  --color-dark-sandalwood: #a97643;
+  --color-black-stone: #332820;
+  --color-soft-stone: #745f4b;
+  --color-kumkum: #c5283d;
+  --color-aged-brass: #b77b36;
+
+  /* Semantic tokens */
+  --color-canvas: var(--color-jasmine-canvas);
+  --color-surface: var(--color-jasmine-raised);
+  --color-surface-alt: var(--color-pale-sandalwood);
+  --color-text-primary: var(--sand-900);
+  --color-text-secondary: var(--sand-700);
+  --color-text-muted: var(--sand-500);
+  --color-accent: var(--kumkum-vivid);
+  --color-border: rgba(139, 74, 30, 0.14);
+  --color-border-strong: rgba(139, 74, 30, 0.28);
+  --color-focus: var(--kumkum-vivid);
+
+  /* Decoupled Typography */
+  --font-brand: "MFont", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sacred: var(--font-telugu, "Tiro Telugu", serif);
+  --font-tabular: var(--font-tabular, "Manrope", ui-sans-serif, sans-serif);
+  --font-sans: "MFont", var(--font-tabular, "Manrope"), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Code", monospace;
+
+  /* Sacred Kinematic Tokens */
+  --ease-sanctum-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sanctum-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-consecration: cubic-bezier(0.04, 0.9, 0.16, 1);
+  --ease-blossom: cubic-bezier(0.34, 1.3, 0.64, 1);
+  --ease-atlas: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Continuous Geometric Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 30px;
+  --radius-pill: 9999px;
+  --radius-none: 0;
+
+  /* Compositor Stacking Tokens */
+  --z-map-canvas: 0;
+  --z-map-hud: 20;
+  --z-floating-island: 100;
+  --z-explorer-capsule: 150;
+  --z-temple-dossier: 200;
+  --z-popover-dropdown: 300;
+  --z-modal-announcer: 400;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+body {
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Focus visible */
+:focus-visible {
+  outline: 2px solid var(--color-kumkum);
+  outline-offset: 3px;
+}
+
+/* Skip link */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  z-index: 100;
+  padding: 8px 12px;
+  background: var(--color-jasmine-raised);
+  color: var(--color-black-stone);
+  border: 1px solid var(--color-light-sandalwood);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  left: 16px;
+  top: 16px;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  outline: 2px solid var(--color-kumkum);
+  outline-offset: 3px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Minimal base reset */
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Indic Typography & Diacritic Protection */
+[lang="te"],
+.font-telugu,
+.font-sacred {
+  font-family: var(--font-sacred);
+  line-height: 1.55;
+  letter-spacing: normal !important;
+  text-transform: none !important;
+}
+
+/* Cartographic Tabular Numerals */
+.font-tabular,
+[data-tabular="true"] {
+  font-family: var(--font-tabular);
+  font-feature-settings: "tnum" 1, "cv04" 1, "zero" 1;
+  font-variant-numeric: tabular-nums lining-nums;
+}
+
+/* Luxury brand titling */
+.font-brand {
+  font-family: var(--font-brand);
+  letter-spacing: -0.015em;
+}

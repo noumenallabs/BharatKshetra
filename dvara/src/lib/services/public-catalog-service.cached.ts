@@ -1,0 +1,85 @@
+import { cache } from "react";
+import { unstable_cache } from "next/cache";
+import { publicCatalogService } from "./public-catalog-service";
+import type { DistrictWithCount } from "@/lib/queries/public";
+
+// React.cache dedupes per-request (generateMetadata + Page double-call)
+// unstable_cache cross-request LRU with revalidate 300 + tags
+export const getTempleCached = cache(
+  unstable_cache(
+    (state: string, slug: string, locale: "en" | "te") =>
+      publicCatalogService.getTemple(state, slug, locale as any),
+    ["getTemple"],
+    { revalidate: 300, tags: ["temples"] }
+  )
+);
+
+export const getDistrictCached = cache(
+  unstable_cache(
+    (state: string, slug: string) =>
+      publicCatalogService.getDistrict(state, slug),
+    ["getDistrict"],
+    { revalidate: 300, tags: ["districts"] }
+  )
+);
+
+export const getStateCached = cache(
+  unstable_cache(
+    (slug: string = "andhra-pradesh") =>
+      publicCatalogService.getState(slug),
+    ["getState"],
+    { revalidate: 300, tags: ["states"] }
+  )
+);
+
+export const listDistrictsCached = cache(
+  unstable_cache(
+    // UI contract is DistrictWithCount (flat, repository shape) — map the
+    // nested API wire shape ({name:{en,te}, centroid:{...}}) to it so pages
+    // can pass rows straight to AtlasShell without `as any` bridges.
+    async (state: string = "andhra-pradesh"): Promise<DistrictWithCount[]> => {
+      const rows = await publicCatalogService.listDistricts(state);
+      return rows.map((r) => ({
+        id: r.id,
+        code: r.code,
+        slug: r.slug,
+        nameEn: r.name.en,
+        nameTe: r.name.te ?? null,
+        centroidLat: r.centroid.latitude,
+        centroidLng: r.centroid.longitude,
+        displayOrder: 0,
+        templeCount: r.templeCount,
+        hasMatch: r.hasMatch,
+      }));
+    },
+    ["listDistricts"],
+    { revalidate: 300, tags: ["districts"] }
+  )
+);
+
+export const listTemplesCached = cache(
+  unstable_cache(
+    (state: string = "andhra-pradesh", params: Record<string, unknown> = {}) =>
+      publicCatalogService.listTemples(state, params as any),
+    ["listTemples"],
+    { revalidate: 300, tags: ["temples"] }
+  )
+);
+
+export const getRouteCached = cache(
+  unstable_cache(
+    (state: string, slug: string) =>
+      publicCatalogService.getRoute(state, slug),
+    ["getRoute"],
+    { revalidate: 300, tags: ["routes"] }
+  )
+);
+
+export const listRoutesCached = cache(
+  unstable_cache(
+    (state: string = "andhra-pradesh") =>
+      publicCatalogService.listRoutes(state),
+    ["listRoutes"],
+    { revalidate: 300, tags: ["routes"] }
+  )
+);

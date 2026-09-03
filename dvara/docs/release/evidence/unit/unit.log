@@ -1,0 +1,64 @@
+▶ Adversarial Database & Repository Stress Tests
+  ▶ Database Connection Singleton & Error Handling
+    ✔ DatabaseError hierarchy supports arbitrary nested causes (0.454583ms)
+    ✔ checkDatabaseHealth fails safely and returns error object without throwing unhandled rejection when DATABASE_URL is missing (0.608625ms)
+    ✔ throws DatabaseConfigurationError when accessing repositories without DATABASE_URL (0.239916ms)
+  ✔ Database Connection Singleton & Error Handling (2.23625ms)
+  ▶ Keyset Cursor Decoding & Logic Tests
+    ✔ safely handles valid and invalid base64 cursor strings in JSON parsing logic (0.147375ms)
+  ✔ Keyset Cursor Decoding & Logic Tests (0.210667ms)
+✔ Adversarial Database & Repository Stress Tests (2.737208ms)
+▶ Database Fail-Closed & Connection Configuration
+  ✔ defines standard database error hierarchies (0.477041ms)
+  ✔ throws DatabaseConfigurationError when DATABASE_URL is unset (0.264291ms)
+  ✔ registers required migrations in chronological order with checksums (0.083083ms)
+  ▶ closeDb() Lifecycle and Pool Teardown
+    ✔ safely handles closeDb() when no database connection was created (0.192667ms)
+    ✔ safely and idempotently closes database and pool without double end errors (0.755958ms)
+    ✔ safely closes pool when only pool was initialized without Kysely db instance (0.105208ms)
+  ✔ closeDb() Lifecycle and Pool Teardown (1.195333ms)
+✔ Database Fail-Closed & Connection Configuration (2.637125ms)
+▶ Adversarial Spatial & Coordinate Stress Tests
+  ▶ validateCoordinates() stress testing
+    ✔ handles exact 4-quadrant boundary coordinates (0.497084ms)
+    ✔ rejects floating-point epsilon out-of-bound values (0.093959ms)
+    ✔ rejects non-finite values (Infinity, -Infinity, NaN) (0.072625ms)
+    ✔ rejects type coercion attempts and invalid types (0.083041ms)
+  ✔ validateCoordinates() stress testing (1.273584ms)
+  ▶ parseBBox() adversarial stress testing
+    ✔ parses valid high-precision decimal bounding boxes (0.321958ms)
+    ✔ parses valid negative coordinate bounding boxes (Global WGS84) (0.081ms)
+    ✔ parses zero-area bounding box (single point envelope) (0.075541ms)
+    ✔ handles whitespace padding gracefully (0.067209ms)
+    ✔ handles scientific/exponential notation if valid (0.071875ms)
+    ✔ rejects inverted bounding box coordinates (0.099542ms)
+    ✔ rejects out-of-range coordinates inside BBox (0.073667ms)
+    ✔ rejects wrong component counts (0.10675ms)
+    ✔ rejects non-string and falsy types (0.060458ms)
+    ✔ rejects NaN, Infinity, and unparseable strings (0.072333ms)
+    ✔ rejects SQL injection attempts in bbox string (0.046584ms)
+  ✔ parseBBox() adversarial stress testing (1.363834ms)
+  ▶ PostGIS RawBuilder Query Generators
+    ✔ stPoint generates parameterized ST_SetSRID(ST_MakePoint) (0.862125ms)
+    ✔ stMakeEnvelope generates parameterized ST_MakeEnvelope in WGS84 (0.09525ms)
+    ✔ stBBoxIntersects generates spatial index operator (&&) (0.301833ms)
+    ✔ stDWithinMeters generates geodesic ST_DWithin with geography casting (0.096792ms)
+    ✔ stDistanceMeters generates geodesic ST_Distance in meters (0.105375ms)
+    ✔ stContainsPoint generates ST_Contains with polygon column ref (0.140292ms)
+    ✔ stAsGeoJSON generates ST_AsGeoJSON with column reference (0.079167ms)
+    ✔ stExtent generates ST_Extent with column reference (0.059875ms)
+  ✔ PostGIS RawBuilder Query Generators (1.871833ms)
+✔ Adversarial Spatial & Coordinate Stress Tests (4.9215ms)
+▶ PostGIS Spatial Helpers
+  ✔ validates coordinates correctly within WGS84 bounds (0.413541ms)
+  ✔ parses valid bounding box strings (0.159583ms)
+  ✔ rejects malformed or invalid bounding box strings (0.076792ms)
+✔ PostGIS Spatial Helpers (1.22725ms)
+ℹ tests 36
+ℹ suites 10
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 532.599708

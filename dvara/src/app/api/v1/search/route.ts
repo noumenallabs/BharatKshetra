@@ -1,0 +1,1 @@
+export { GET_search as GET } from "@/lib/api/public-handlers";

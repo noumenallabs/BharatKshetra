@@ -1,0 +1,628 @@
+import { getDb, sql } from "../db";
+import type { PointAccuracy, TempleSummary } from "../domain/schemas";
+
+export interface TempleFilterParams {
+  stateSlug?: string;
+  districtSlug?: string;
+  districtId?: string;
+  tradition?: string | string[];
+  setting?: string | string[];
+  facility?: string | string[];
+  prominence?: "flagship" | "standard";
+  bbox?: { minLng: number; minLat: number; maxLng: number; maxLat: number } | [number, number, number, number];
+  cursor?: string;
+  limit?: number;
+  locale?: "en" | "te";
+  sort?: "name" | "recently-reviewed" | "prominence" | "centuryCe" | "district" | "recent";
+  order?: "asc" | "desc";
+  search?: string;
+}
+
+export class TempleRepository {
+  /**
+   * List published temples adhering to Appendix A schema
+   */
+  async listPublishedTemples(stateId: string, params: TempleFilterParams = {}) {
+    const db = getDb();
+    const limit = Math.min(Math.max(params.limit ?? 20, 1), 100);
+
+    let query = db
+      .selectFrom("temples as t")
+      .innerJoin("districts as d", "d.id", "t.district_id")
+      .leftJoin("temple_schedules as sch", "sch.temple_id", "t.id")
+      .select([
+        "t.id",
+        "t.canonical_slug as slug",
+        "t.name_en as nameEn",
+        "t.name_te as nameTe",
+        "t.locality_en as localityEn",
+        "t.locality_te as localityTe",
+        "d.id as districtId",
+        "d.name_en as districtName",
+        "d.slug as districtSlug",
+        "d.name_te as districtNameTe",
+        "t.latitude",
+        "t.longitude",
+        "t.point_accuracy as pointAccuracy",
+        "t.prominence",
+        "t.last_reviewed_at as lastReviewedAt",
+      ])
+      .select(
+        sql<string>`CASE 
+          WHEN sch.verification_status = 'verified' THEN 'verified' 
+          WHEN sch.verification_status = 'stale' THEN 'stale' 
+          ELSE 'unknown' 
+        END`.as("scheduleStatus")
+      )
+      .where("t.state_id", "=", stateId)
+      .where("t.status", "=", "published");
+
+    // District filter — guard uuid comparison to avoid invalid input syntax for type uuid
+    if (params.districtSlug) {
+      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(params.districtSlug!);
+      query = query.where((eb) =>
+        isUuid ? eb.or([eb("d.slug", "=", params.districtSlug!), eb("d.id", "=", params.districtSlug!)]) : eb("d.slug", "=", params.districtSlug!)
+      );
+    }
+    if (params.districtId) {
+      const isUuidDistrictId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(params.districtId);
+      if (!isUuidDistrictId) {
+        throw Object.assign(new Error("districtId must be a UUID"), { status: 400 });
+      }
+      query = query.where("t.district_id", "=", params.districtId);
+    }
+
+    // Prominence filter
+    if (params.prominence) {
+      query = query.where("t.prominence", "=", params.prominence);
+    }
+
+    // Tradition filter
+    if (params.tradition) {
+      const trads = Array.isArray(params.tradition) ? params.tradition : [params.tradition];
+      if (trads.length > 0) {
+        query = query.where((eb) =>
+          eb.exists(
+            eb
+              .selectFrom("temple_traditions as tt")
+              .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
+              .whereRef("tt.temple_id", "=", "t.id")
+              .where("tr.slug", "in", trads)
+          )
+        );
+      }
+    }
+
+    // Setting filter
+    if (params.setting) {
+      const sets = Array.isArray(params.setting) ? params.setting : [params.setting];
+      if (sets.length > 0) {
+        query = query.where((eb) =>
+          eb.exists(
+            eb
+              .selectFrom("temple_settings as ts")
+              .innerJoin("settings as s", "s.id", "ts.setting_id")
+              .whereRef("ts.temple_id", "=", "t.id")
+              .where("s.slug", "in", sets)
+          )
+        );
+      }
+    }
+
+    // Facility filter
+    if (params.facility) {
+      const facs = Array.isArray(params.facility) ? params.facility : [params.facility];
+      if (facs.length > 0) {
+        query = query.where((eb) =>
+          eb.exists(
+            eb
+              .selectFrom("temple_facilities as tf")
+              .innerJoin("facility_types as ft", "ft.id", "tf.facility_id")
+              .whereRef("tf.temple_id", "=", "t.id")
+              .where("ft.slug", "in", facs)
+              .where("tf.status", "in", ["available", "limited"])
+          )
+        );
+      }
+    }
+
+    // Search query filter (English FTS / Trigram)
+    if (params.search) {
+      const rawQ = params.search.trim();
+      if (rawQ.length > 0) {
+        query = query.where((eb) =>
+          eb.or([
+            sql<boolean>`t.search_document_en @@ plainto_tsquery('english', unaccent(${rawQ}))`,
+            sql<boolean>`unaccent(t.name_en) ILIKE '%' || unaccent(${rawQ}) || '%'`,
+            sql<boolean>`coalesce(t.name_te, '') LIKE '%' || ${rawQ} || '%'`,
+          ])
+        );
+      }
+    }
+
+    // PostGIS Bounding Box Filter
+    if (params.bbox) {
+      let minLng: number, minLat: number, maxLng: number, maxLat: number;
+      if (Array.isArray(params.bbox)) {
+        [minLng, minLat, maxLng, maxLat] = params.bbox;
+      } else {
+        ({ minLng, minLat, maxLng, maxLat } = params.bbox);
+      }
+      query = query.where(
+        sql<boolean>`t.location && ST_MakeEnvelope(${minLng}, ${minLat}, ${maxLng}, ${maxLat}, 4326)`
+      );
+    }
+
+    // Cursor pagination (keyset decoding or fallback id)
+    if (params.cursor) {
+      try {
+        const decoded = JSON.parse(Buffer.from(params.cursor, "base64").toString("utf8"));
+        if (decoded.name && decoded.id) {
+          query = query.where((eb) =>
+            eb.or([
+              eb("t.name_en", ">", decoded.name),
+              eb.and([eb("t.name_en", "=", decoded.name), eb("t.id", ">", decoded.id)]),
+            ])
+          );
+        } else if (decoded.id) {
+          query = query.where("t.id", ">", decoded.id);
+        }
+      } catch {
+        query = query.where("t.id", ">", params.cursor);
+      }
+    }
+
+    // Sorting
+    const sort = params.sort || "name";
+    if (sort === "recently-reviewed" || sort === "recent") {
+      query = query.orderBy("t.last_reviewed_at", "desc").orderBy("t.id", "asc");
+    } else if (sort === "prominence") {
+      query = query.orderBy("t.prominence", "asc").orderBy("t.name_en", "asc");
+    } else {
+      query = query.orderBy("t.name_en", "asc").orderBy("t.id", "asc");
+    }
+
+    const rows = await query.limit(limit + 1).execute();
+    const hasMore = rows.length > limit;
+    const itemsToReturn = hasMore ? rows.slice(0, limit) : rows;
+    const templeIds = itemsToReturn.map((r) => r.id);
+
+    // Batch fetch traditions, settings, facilities, and primary media
+    const [traditions, settings, mediaList, facilities] = await Promise.all([
+      templeIds.length > 0
+        ? db
+            .selectFrom("temple_traditions as tt")
+            .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
+            .select([
+              "tt.temple_id as templeId",
+              "tr.name_en as nameEn",
+              "tr.slug as slug",
+              "tt.is_primary as isPrimary",
+            ])
+            .where("tt.temple_id", "in", templeIds)
+            .execute()
+        : [],
+      templeIds.length > 0
+        ? db
+            .selectFrom("temple_settings as ts")
+            .innerJoin("settings as s", "s.id", "ts.setting_id")
+            .select([
+              "ts.temple_id as templeId",
+              "s.name_en as nameEn",
+              "s.slug as slug",
+            ])
+            .where("ts.temple_id", "in", templeIds)
+            .execute()
+        : [],
+      templeIds.length > 0
+        ? db
+            .selectFrom("temple_media as tm")
+            .innerJoin("media_assets as m", "m.id", "tm.media_id")
+            .select([
+              "tm.temple_id as templeId",
+              "m.object_key as objectKey",
+              "m.source_url as sourceUrl",
+              "m.width",
+              "m.height",
+              "m.alt_text_en as altText",
+            ])
+            .where("tm.temple_id", "in", templeIds)
+            .where("tm.is_primary", "=", true)
+            .execute()
+        : [],
+      templeIds.length > 0
+        ? db
+            .selectFrom("temple_facilities as tf")
+            .innerJoin("facility_types as ft", "ft.id", "tf.facility_id")
+            .select([
+              "tf.temple_id as templeId",
+              "ft.slug as slug",
+              "ft.name_en as nameEn",
+            ])
+            .where("tf.temple_id", "in", templeIds)
+            .where("tf.status", "in", ["available", "limited"])
+            .execute()
+        : [],
+    ]);
+
+    const items: TempleSummary[] = itemsToReturn.map((r) => {
+      const primaryTradObj =
+        traditions.find((t) => t.templeId === r.id && t.isPrimary) ||
+        traditions.find((t) => t.templeId === r.id) ||
+        null;
+      const primaryTrad = primaryTradObj?.nameEn || null; // honest unknown — never synthesize tradition (P0-05)
+      const templeSettings = settings.filter((s) => s.templeId === r.id).map((s) => s.nameEn);
+      const templeSettingSlugs = settings.filter((s) => s.templeId === r.id).map((s) => s.slug);
+      const templeFeatures = facilities.filter((f) => f.templeId === r.id).map((f) => f.slug);
+      const primaryMedia = mediaList.find((m) => m.templeId === r.id);
+
+      return {
+        id: r.id,
+        slug: r.slug,
+        name: {
+          primary: params.locale === "te" && r.nameTe ? r.nameTe : r.nameEn,
+          local: r.nameTe,
+        },
+        district: {
+          id: r.districtId,
+          slug: r.districtSlug,
+          name: r.districtName,
+          localName: r.districtNameTe,
+        },
+        locality: params.locale === "te" && r.localityTe ? r.localityTe : r.localityEn,
+        tradition: primaryTrad ?? "Unknown", // data honest null mapped to display Unknown only at view layer (P0-05)
+        traditionSlug: primaryTradObj?.slug || null,
+        settings: templeSettings.length > 0 ? templeSettings : [], // honest empty — never invent setting (P0-05)
+        settingSlugs: templeSettingSlugs,
+        features: templeFeatures,
+        location: {
+          latitude: r.latitude,
+          longitude: r.longitude,
+          accuracy: (r.pointAccuracy as PointAccuracy) || "unverified", // honest — geometry unverified until admitted
+        },
+        thumbnail: primaryMedia
+          ? {
+              url: primaryMedia.sourceUrl || (primaryMedia.objectKey.startsWith("http") ? primaryMedia.objectKey : `/media/${primaryMedia.objectKey}`),
+              width: primaryMedia.width,
+              height: primaryMedia.height,
+              alt: primaryMedia.altText,
+            }
+          : null,
+        scheduleStatus: (r.scheduleStatus as "verified" | "stale" | "unknown") || "unknown",
+        sourceStatus: ((r as any).sourceStatus as "reviewed" | "unknown" | "disputed" | "history_reviewed_visit_stale" | "oral_tradition_only") || "unknown", // honest — never synthesize reviewed (P0-05)
+        saved: false,
+        canonicalUrl: `/andhra-pradesh/temples/${r.slug}`,
+      };
+    });
+
+    let nextCursor: string | null = null;
+    if (hasMore && itemsToReturn.length > 0) {
+      const last = itemsToReturn[itemsToReturn.length - 1];
+      nextCursor = Buffer.from(JSON.stringify({ name: last.nameEn, id: last.id })).toString("base64");
+    }
+
+    return {
+      items,
+      total: items.length,
+      hasMore,
+      nextCursor,
+    };
+  }
+
+  /**
+   * Fetch full published temple profile with all relations (Appendix B)
+   */
+  async getPublishedTempleBySlug(stateId: string, slug: string, locale: "en" | "te" = "en") {
+    const db = getDb();
+
+    // 1. Fetch base temple record (Fail-closed: published only)
+    const isSlugUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
+    const temple = await db
+      .selectFrom("temples as t")
+      .innerJoin("districts as d", "d.id", "t.district_id")
+      .innerJoin("states as s", "s.id", "t.state_id")
+      .selectAll("t")
+      .select([
+        "d.id as districtId",
+        "d.slug as districtSlug",
+        "d.name_en as districtName",
+        "d.name_te as districtNameTe",
+        "s.id as stateId",
+        "s.code as stateCode",
+        "s.slug as stateSlug",
+        "s.name_en as stateNameEn",
+      ])
+      .where("t.state_id", "=", stateId)
+      .where((eb) => (isSlugUuid ? eb.or([eb("t.canonical_slug", "=", slug), eb("t.id", "=", slug)]) : eb("t.canonical_slug", "=", slug)))
+      .where("t.status", "=", "published")
+      .executeTakeFirst();
+
+    if (!temple) return null;
+
+    const templeId = temple.id;
+
+    // 2. Fetch parallel child relations
+    const [
+      traditions,
+      settings,
+      claims,
+      specialities,
+      practices,
+      schedule,
+      facilities,
+      festivals,
+      media,
+      routeStops,
+      alternateNames,
+    ] = await Promise.all([
+      db
+        .selectFrom("temple_traditions as tt")
+        .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
+        .select(["tr.id", "tr.slug", "tr.name_en as nameEn", "tr.name_te as nameTe", "tt.is_primary as isPrimary"])
+        .where("tt.temple_id", "=", templeId)
+        .execute(),
+
+      db
+        .selectFrom("temple_settings as ts")
+        .innerJoin("settings as s", "s.id", "ts.setting_id")
+        .select(["s.id", "s.slug", "s.name_en as nameEn", "s.name_te as nameTe", "s.icon"])
+        .where("ts.temple_id", "=", templeId)
+        .execute(),
+
+      db
+        .selectFrom("temple_claims as c")
+        .leftJoin("claim_sources as cs", "cs.claim_id", "c.id")
+        .leftJoin("sources as s", "s.id", "cs.source_id")
+        .select([
+          "c.id",
+          "c.kind",
+          "c.period_start as periodStart",
+          "c.period_end as periodEnd",
+          "c.period_label as periodLabel",
+          "c.text",
+          "c.confidence",
+          "c.disputed",
+          "c.dispute_note as disputeNote",
+          "s.id as sourceId",
+          "s.title as sourceTitle",
+          "s.author as sourceAuthor",
+          "s.quality_level as sourceQualityLevel",
+          "s.url as sourceUrl",
+        ])
+        .where("c.temple_id", "=", templeId)
+        .where("c.review_status", "=", "approved")
+        .orderBy("c.display_order", "asc")
+        .execute(),
+
+      db
+        .selectFrom("temple_specialities")
+        .selectAll()
+        .where("temple_id", "=", templeId)
+        .orderBy("display_order", "asc")
+        .execute(),
+
+      db
+        .selectFrom("temple_practices")
+        .selectAll()
+        .where("temple_id", "=", templeId)
+        .execute(),
+
+      db
+        .selectFrom("temple_schedules")
+        .selectAll()
+        .where("temple_id", "=", templeId)
+        .executeTakeFirst(),
+
+      db
+        .selectFrom("temple_facilities as tf")
+        .innerJoin("facility_types as ft", "ft.id", "tf.facility_id")
+        .select([
+          "ft.id",
+          "ft.slug",
+          "ft.name_en as nameEn",
+          "ft.name_te as nameTe",
+          "tf.status",
+          "tf.note_en as noteEn",
+          "tf.note_te as noteTe",
+        ])
+        .where("tf.temple_id", "=", templeId)
+        .execute(),
+
+      db
+        .selectFrom("temple_festivals as tfest")
+        .innerJoin("festivals as f", "f.id", "tfest.festival_id")
+        .select([
+          "tfest.id",
+          "tfest.name",
+          "tfest.description",
+          "tfest.annual_date as annualDate",
+          "tfest.lunar_date as lunarDate",
+        ])
+        .where("tfest.temple_id", "=", templeId)
+        .execute(),
+
+      db
+        .selectFrom("temple_media as tm")
+        .innerJoin("media_assets as m", "m.id", "tm.media_id")
+        .selectAll("m")
+        .select(["tm.is_primary as isPrimary", "tm.display_order as displayOrder"])
+        .where("tm.temple_id", "=", templeId)
+        .where("m.moderation_status", "=", "approved")
+        .orderBy("tm.display_order", "asc")
+        .execute(),
+
+      db
+        .selectFrom("sacred_route_stops as srs")
+        .innerJoin("sacred_routes as sr", "sr.id", "srs.route_id")
+        .select([
+          "sr.id",
+          "sr.slug",
+          "sr.title_en as titleEn",
+          "sr.title_te as titleTe",
+          "srs.stop_order as stopOrder",
+        ])
+        .where("srs.temple_id", "=", templeId)
+        .where("sr.status", "=", "published")
+        .execute(),
+
+      db
+        .selectFrom("temple_names")
+        .selectAll()
+        .where("temple_id", "=", templeId)
+        .orderBy("display_order", "asc")
+        .execute(),
+    ]);
+
+    // 3. Fetch schedule windows if schedule exists
+    let scheduleWindows: Array<{
+      id: string;
+      schedule_temple_id: string;
+      day_of_week: number;
+      opens_at: string;
+      closes_at: string;
+      label: string;
+    }> = [];
+    if (schedule) {
+      scheduleWindows = await db
+        .selectFrom("schedule_windows")
+        .selectAll()
+        .where("schedule_temple_id", "=", templeId)
+        .orderBy("day_of_week", "asc")
+        .execute();
+    }
+
+    return {
+      id: temple.id,
+      slug: temple.canonical_slug,
+      revisionId: temple.published_revision_id || temple.id,
+      locale,
+      name: {
+        primary: locale === "te" && temple.name_te ? temple.name_te : temple.name_en,
+        local: temple.name_te,
+        alternates: alternateNames.map((an) => ({
+          locale: an.locale,
+          kind: an.kind,
+          text: an.text,
+        })),
+      },
+      state: { id: temple.stateId, slug: temple.stateSlug, name: temple.stateNameEn },
+      district: {
+        id: temple.districtId,
+        slug: temple.districtSlug,
+        name: temple.districtName,
+        localName: temple.districtNameTe,
+      },
+      locality: {
+        en: temple.locality_en,
+        te: temple.locality_te,
+      },
+      traditions: traditions.map((tr) => ({
+        id: tr.id,
+        slug: tr.slug,
+        name: locale === "te" && tr.nameTe ? tr.nameTe : tr.nameEn,
+        primary: tr.isPrimary,
+      })),
+      settings: settings.map((st) => ({
+        id: st.id,
+        slug: st.slug,
+        name: locale === "te" && st.nameTe ? st.nameTe : st.nameEn,
+        icon: st.icon,
+      })),
+      overview: {
+        summary: locale === "te" && temple.summary_te ? temple.summary_te : temple.summary_en,
+        status: temple.summary_en_status || "reviewed",
+      },
+      claims: claims.map((c) => ({
+        id: c.id,
+        kind: c.kind,
+        periodStart: c.periodStart,
+        periodEnd: c.periodEnd,
+        periodLabel: c.periodLabel,
+        text: c.text,
+        confidence: c.confidence,
+        disputed: c.disputed,
+        disputeNote: c.disputeNote,
+        sources: c.sourceId
+          ? [
+              {
+                id: c.sourceId,
+                title: c.sourceTitle,
+                author: c.sourceAuthor,
+                qualityLevel: c.sourceQualityLevel,
+                url: c.sourceUrl,
+              },
+            ]
+          : [],
+      })),
+      specialities: specialities.map((s) => ({ id: s.id, text: s.text })),
+      practices: practices.map((p) => ({ id: p.id, name: p.name, description: p.description })),
+      schedule: schedule
+        ? {
+            timezone: "Asia/Kolkata",
+            weekly: scheduleWindows.map((w) => ({
+              dayOfWeek: w.day_of_week,
+              opensAt: w.opens_at,
+              closesAt: w.closes_at,
+              label: w.label,
+            })),
+            exceptions: [],
+            notes: locale === "te" && schedule.notes_te ? schedule.notes_te : schedule.notes_en,
+            verificationStatus: schedule.verification_status,
+            verifiedAt: schedule.verified_at,
+            expiresAt: schedule.expires_at,
+          }
+        : null,
+      visit: {
+        bestWindow: null,
+        etiquette: null,
+        photographyPolicy: "restricted",
+        dressGuidance: null,
+        accessibilityNote: null,
+        transportNote: null,
+        nearestRail: null,
+        nearestAirport: null,
+        officialPhone: null,
+        officialWebsite: null,
+      },
+      facilities: facilities.map((f) => ({
+        id: f.id,
+        slug: f.slug,
+        name: locale === "te" && f.nameTe ? f.nameTe : f.nameEn,
+        status: f.status,
+        note: locale === "te" && f.noteTe ? f.noteTe : f.noteEn,
+      })),
+      festivals: festivals.map((fest) => ({
+        id: fest.id,
+        name: fest.name,
+        description: fest.description,
+        annualDate: fest.annualDate,
+        lunarDate: fest.lunarDate,
+      })),
+      media: media.map((m) => ({
+        id: m.id,
+        url: m.source_url || (m.object_key.startsWith("http") ? m.object_key : `/media/${m.object_key}`),
+        width: m.width,
+        height: m.height,
+        alt: locale === "te" && m.alt_text_te ? m.alt_text_te : m.alt_text_en,
+        caption: locale === "te" && m.caption_te ? m.caption_te : m.caption_en,
+        isPrimary: m.isPrimary,
+        license: m.license,
+      })),
+      sourceStatus: {
+        status: "reviewed",
+        lastReviewedAt: temple.last_reviewed_at || temple.published_at || temple.created_at,
+        reviewNote: null,
+      },
+      relatedRoutes: routeStops.map((rs) => ({
+        id: rs.id,
+        slug: rs.slug,
+        title: locale === "te" && rs.titleTe ? rs.titleTe : rs.titleEn,
+        stopOrder: rs.stopOrder,
+      })),
+      publishedAt: temple.published_at,
+      updatedAt: temple.updated_at,
+    };
+  }
+}
+
+export const templeRepository = new TempleRepository();

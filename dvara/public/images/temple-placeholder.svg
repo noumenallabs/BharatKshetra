@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600" role="img" aria-label="Temple image pending">
+  <rect width="800" height="600" fill="#F3E9D2"/>
+  <rect x="0" y="480" width="800" height="120" fill="#E7D3AC"/>
+  <g fill="none" stroke="#8A6D3B" stroke-width="10" stroke-linejoin="round">
+    <path d="M400 120 L470 220 L470 420 L330 420 L330 220 Z"/>
+    <path d="M400 120 L400 70"/>
+    <circle cx="400" cy="58" r="12" fill="#8A6D3B" stroke="none"/>
+    <path d="M270 420 L270 340 L330 340 M530 420 L530 340 L470 340"/>
+    <path d="M230 420 L570 420 L570 460 L230 460 Z"/>
+    <path d="M330 280 L470 280 M330 340 L470 340"/>
+  </g>
+  <text x="400" y="520" text-anchor="middle" font-family="Georgia, serif" font-size="28" fill="#6B5B3E">Dvara · image pending</text>
+</svg>

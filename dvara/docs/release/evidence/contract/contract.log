@@ -1,0 +1,62 @@
+▶ Adversarial Contract Testing Suite - Milestone M1
+  ▶ 1. Section 13.1 Error Envelope Adherence Across Failure Modes
+    ✔ returns Section 13.1 404 error envelope when state is not found (4.689417ms)
+    ✔ returns Section 13.1 404 error envelope when district is not found (0.527083ms)
+    ✔ returns Section 13.1 404 error envelope when temple is not found or unpublished (0.822708ms)
+    ✔ returns Section 13.1 404 error envelope when sacred route is not found (0.410375ms)
+    ✔ returns Section 13.1 400 VALIDATION_ERROR on invalid search query (>100 characters) (0.6935ms)
+    ✔ returns Section 13.1 400 VALIDATION_ERROR on invalid GET_temples query parameters (3.18825ms)
+    ✔ returns Section 13.1 400 VALIDATION_ERROR on invalid POST_corrections payload (2.00175ms)
+    ✔ returns Section 13.1 500 INTERNAL_ERROR on malformed JSON body in POST_corrections (0.680833ms)
+  ✔ 1. Section 13.1 Error Envelope Adherence Across Failure Modes (13.987875ms)
+  ▶ 2. x-request-id Header Presence and Propagation
+    ✔ preserves client-provided x-request-id across successful and error responses (1.086875ms)
+    ✔ auto-generates valid UUIDv7/UUID x-request-id header when client does not provide one (2.582917ms)
+  ✔ 2. x-request-id Header Presence and Propagation (3.831208ms)
+  ▶ 3. ETag Generation & If-None-Match Conditional 304 Handling
+    ✔ generates weak ETag header and responds with 304 Not Modified on exact match (GET_routes) (0.383958ms)
+    ✔ returns HTTP 200 with full body when If-None-Match does not match (0.507583ms)
+  ✔ 3. ETag Generation & If-None-Match Conditional 304 Handling (0.983459ms)
+  ▶ 4. Decommissioned /api/v1/sources and /api/v1/media Containment
+    ✔ strictly returns 404 NOT_FOUND for GET /api/v1/sources (0.17225ms)
+    ✔ strictly returns 404 NOT_FOUND for GET /api/v1/media (0.264875ms)
+  ✔ 4. Decommissioned /api/v1/sources and /api/v1/media Containment (0.555792ms)
+  ▶ 5. Keyset Cursor Pagination Boundaries
+    ✔ handles Base64 encoded keyset cursor properly in catalog service mock (0.672375ms)
+    ✔ enforces limit boundary ceiling (clamping/validating limit <= 100) (0.276ms)
+    ✔ rejects negative or zero limit (0.18775ms)
+  ✔ 5. Keyset Cursor Pagination Boundaries (1.219792ms)
+  ▶ 6. Empirical Bug Remediation Verification (Fixed Findings)
+    ✔ VERIFIES REMEDIATION 1: GET_search respects if-none-match and returns 304 (0.352042ms)
+    ✔ VERIFIES REMEDIATION 2: GET_temples?tradition=shiva succeeds with 200 (0.279916ms)
+    ✔ VERIFIES REMEDIATION 3: GET_temples?setting=hill succeeds with 200 (0.175584ms)
+    ✔ VERIFIES REMEDIATION 4: GET_temples?sort=recently-reviewed succeeds with 200 (0.160959ms)
+  ✔ 6. Empirical Bug Remediation Verification (Fixed Findings) (1.050875ms)
+✔ Adversarial Contract Testing Suite - Milestone M1 (22.147666ms)
+▶ Adversarial Public API Edge-Case Tests
+  ✔ rejects unsupported sort options with Section 13.1 VALIDATION_ERROR (6.315834ms)
+  ✔ handles negative and out-of-range limit bounds with Section 13.1 VALIDATION_ERROR (1.137417ms)
+  ✔ accepts repeated array parameters for multi-value filters like tradition and setting (0.572834ms)
+  ✔ accepts all valid sort enum options in GET_temples (1.904875ms)
+  ✔ handles valid bounding box query parameter in GET_temples (0.3355ms)
+  ✔ handles empty search query returning 200 without DB connection (0.672291ms)
+  ✔ returns Section 13.1 500 INTERNAL_ERROR on unhandled service exception in GET_state (0.462042ms)
+  ✔ returns Section 13.1 500 INTERNAL_ERROR on unhandled service exception in GET_temples (0.298417ms)
+  ✔ returns Section 13.1 500 INTERNAL_ERROR on unhandled service exception in GET_search (0.260625ms)
+  ✔ successfully handles POST_corrections with valid payload and mocked service (1.658875ms)
+✔ Adversarial Public API Edge-Case Tests (14.850167ms)
+▶ Public API Contract & Section 13.1 Compliance
+  ✔ decommissions public /api/v1/sources returning Section 13.1 404 error envelope (5.088417ms)
+  ✔ decommissions public /api/v1/media returning Section 13.1 404 error envelope (0.94975ms)
+  ✔ returns empty result on empty search query without database connection (2.234041ms)
+  ✔ returns Section 13.1 validation error envelope when search query exceeds 100 characters (0.83325ms)
+  ✔ validates query parameters in GET_temples and returns fieldErrors on invalid params (4.098417ms)
+✔ Public API Contract & Section 13.1 Compliance (14.183625ms)
+ℹ tests 36
+ℹ suites 9
+ℹ pass 36
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1094.539875

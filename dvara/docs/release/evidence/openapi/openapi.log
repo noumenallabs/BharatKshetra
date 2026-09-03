@@ -1,0 +1,6 @@
+
+> dvara@0.1.0 openapi:check /Users/M338688/Desktop/vibe-apps/bharatakshetras/dvara
+> tsx src/lib/contracts/check-openapi.ts
+
+{"timestamp":"2026-09-02T06:25:33.109Z","service":"dvara-web","level":"INFO","message":"Validating OpenAPI 3.1 contract for Dvara REST v1"}
+{"timestamp":"2026-09-02T06:25:33.111Z","service":"dvara-web","level":"INFO","message":"OpenAPI 3.1 validation passed (9258 bytes)"}

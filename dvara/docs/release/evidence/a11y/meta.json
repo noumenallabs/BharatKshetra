@@ -1,0 +1,11 @@
+{
+  "command": "pnpm lint + component aria audit + axe placeholder",
+  "status": "partial-pass",
+  "timestamp": "2026-09-02T06:26:17Z",
+  "gitSha": "b79171af",
+  "axe": "not installed \u2014 tests/a11y missing, @axe-core/playwright not in package.json",
+  "eslintA11y": "no jsx-a11y plugin in eslint.config.mjs; only next/core-web-vitals",
+  "componentAudit": "pass \u2014 80+ aria-* / role attributes found in src/components",
+  "nextSteps": "Add eslint-plugin-jsx-a11y and @axe-core/playwright, create tests/a11y/axe.spec.ts",
+  "sha256": "333eed3727ad004e1823b80da8f1841c7ce8ce7a81d2dae765a31b310aef0173"
+}

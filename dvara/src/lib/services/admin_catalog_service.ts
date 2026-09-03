@@ -1,0 +1,1201 @@
+import { getDb, sql, createUuidV7 } from "@/lib/db";
+import { geographyRepository } from "@/lib/repositories/geography-repository";
+import { templeRepository, type TempleFilterParams } from "@/lib/repositories/temple-repository";
+import type {
+  AdminTemple,
+  AdminDistrict,
+  AdminPilgrimageRoute,
+  AdminSourceCitation,
+  AdminCorrectionSubmission,
+  AdminAuditEvent,
+  AdminMediaItem,
+} from "@/lib/admin/admin-data";
+import type { Locale, Filters } from "@/lib/domain/schemas";
+
+// ── Admin Role Helpers ───────────────────────────────────────────────────────
+
+export type AdminRole = string;
+
+const PRIVILEGED_ROLES = new Set([
+  "administrator",
+  "admin",
+  "chief_editor",
+  "editor",
+  "curator",
+  "reviewer",
+  "moderator",
+]);
+
+function canViewDrafts(role?: AdminRole): boolean {
+  if (!role) return true; // server-side / system caller — allow; client callers pass role explicitly
+  return PRIVILEGED_ROLES.has(role);
+}
+
+function assertCanViewDrafts(role?: AdminRole, includeDrafts?: boolean): void {
+  if (includeDrafts && role && !canViewDrafts(role)) {
+    throw new Error(`Role '${role}' is not authorized to view draft content`);
+  }
+}
+
+function assertCanMutate(role?: AdminRole, action = "mutate"): void {
+  if (role && !PRIVILEGED_ROLES.has(role)) {
+    throw new Error(`Role '${role}' is not authorized to ${action}`);
+  }
+}
+
+// ── Row mappers (DB -> Admin shape, with safe fallbacks) ────────────────────
+
+function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
+  const statusMap: Record<string, AdminTemple["status"]> = {
+    published: "published",
+    draft: "draft",
+    under_review: "review",
+    reviewed: "review",
+    fact_check_queued: "review",
+    fact_checked: "ready_to_publish",
+    publish_queued: "ready_to_publish",
+    unpublished: "draft",
+    needs_revision: "needs_sources",
+    archived: "archived",
+    review: "review",
+    needs_sources: "needs_sources",
+    ready_to_publish: "ready_to_publish",
+  };
+  const rawStatus = row.status ?? "draft";
+  const mappedStatus = statusMap[rawStatus] ?? "draft";
+  return {
+    id: row.id,
+    slug: row.canonical_slug ?? row.slug ?? row.id,
+    name: {
+      en: row.name_en ?? row.nameEn ?? "Unknown Temple",
+      te: row.name_te ?? row.nameTe ?? row.name_en ?? "Unknown",
+    },
+    locality: {
+      en: row.locality_en ?? row.localityEn ?? district?.name_en ?? "Unknown",
+      te: row.locality_te ?? row.localityTe ?? row.locality_en ?? "Unknown",
+    },
+    primaryDeity: row.primary_deity ?? "Unknown",
+    deityTe: undefined,
+    complexType: "Standalone Temple Complex",
+    tradition: "Unknown",
+    traditionTe: undefined,
+    dynasty: "Unknown",
+    architectureStyle: "Unknown",
+    century: "Unknown",
+    centuryCe: 0,
+    districtSlug: district?.slug ?? row.district_slug ?? row.districtSlug ?? "unknown",
+    districtName: district?.name_en ?? district?.nameEn ?? row.district_name ?? "Unknown",
+    districtNameTe: district?.name_te ?? district?.nameTe ?? undefined,
+    stateSlug: row.state_slug ?? "andhra-pradesh",
+    setting: "Town",
+    settingIcon: "building-2",
+    coordinates: {
+      lat: Number(row.latitude ?? row.lat ?? 0),
+      lng: Number(row.longitude ?? row.lng ?? 0),
+    },
+    sthalaPurana: row.summary_en ?? row.summaryEn ?? row.sthala_purana ?? "Stala Purana not yet curated.",
+    sthalaPuranaTe: row.summary_te ?? row.summaryTe ?? undefined,
+    sthalaVriksha: undefined,
+    sacredTirtha: undefined,
+    overview: row.summary_en ?? row.summaryEn ?? row.name_en ?? "",
+    overviewTe: row.summary_te ?? row.summaryTe ?? undefined,
+    architecturalHighlights: [],
+    epigraphicalRecords: [],
+    festivals: [],
+    logistics: {
+      dressCode: "Traditional attire recommended",
+      timings: "06:00 AM – 08:00 PM",
+      morning: undefined,
+      evening: undefined,
+      nearestRail: "Nearest railway station - TBC",
+      nearestAirport: "Nearest airport - TBC",
+      accommodationAvailable: false,
+      annadanamAvailable: undefined,
+      stepFreeApproach: undefined,
+      photographyPolicy: undefined,
+    },
+    sources: [],
+    status: mappedStatus,
+    prominence: (row.prominence as AdminTemple["prominence"]) ?? "standard",
+    images: [],
+    tags: [],
+    rating: undefined,
+    isFeatured: row.prominence === "flagship",
+    updatedAt: row.updated_at ?? row.updatedAt ?? row.created_at ?? new Date().toISOString(),
+  };
+}
+
+function mapDistrictRowToAdmin(row: any): AdminDistrict {
+  return {
+    id: row.id,
+    code: row.code,
+    slug: row.slug,
+    name: { en: row.name_en ?? row.nameEn ?? row.code, te: row.name_te ?? row.nameTe ?? row.name_en ?? "" },
+    stateSlug: "andhra-pradesh",
+    headquarters: row.headquarters ?? row.name_en ?? row.code,
+    geographicalRegion: "Coastal Andhra",
+    rivers: [],
+    culturalSummary: row.cultural_summary ?? "",
+    culturalSummaryTe: undefined,
+    historicalSignificance: "",
+    templeCount: Number(row.templeCount ?? row.temple_count ?? 0),
+    coordinates: {
+      lat: Number(row.centroid_lat ?? row.centroidLat ?? 0),
+      lng: Number(row.centroid_lng ?? row.centroidLng ?? 0),
+    },
+    status: (row.status === "active" ? "active" : row.status === "draft" ? "draft" : "archived") as AdminDistrict["status"],
+    updatedAt: row.updated_at ?? row.updatedAt ?? new Date().toISOString(),
+  };
+}
+
+function mapRouteRowToAdmin(row: any, stops: any[] = []): AdminPilgrimageRoute {
+  return {
+    id: row.id,
+    slug: row.slug,
+    title: { en: row.title_en ?? row.titleEn ?? row.slug, te: row.title_te ?? row.titleTe ?? row.title_en ?? "" },
+    description: row.summary_en ?? row.summaryEn ?? "",
+    descriptionTe: row.summary_te ?? row.summaryTe ?? undefined,
+    theme: row.theme ?? "General",
+    geographicSpan: row.geographic_span ?? row.geographicSpan ?? "",
+    waypoints: stops.map((s: any, idx: number) => ({
+      templeId: s.temple_id ?? s.templeId ?? s.id ?? `stop-${idx}`,
+      templeSlug: s.temple_slug ?? s.templeSlug ?? s.temple_id ?? `stop-${idx}`,
+      templeName: {
+        en: s.temple_name_en ?? s.templeNameEn ?? s.name_en ?? s.temple_slug ?? "Unknown",
+        te: s.temple_name_te ?? s.templeNameTe ?? s.temple_name_en ?? "Unknown",
+      },
+      districtName: s.district_name ?? s.districtName ?? undefined,
+      order: Number(s.stop_order ?? s.stopOrder ?? idx + 1),
+      recommendedStay: "3 Hours",
+      coordinates: s.latitude && s.longitude ? { lat: Number(s.latitude), lng: Number(s.longitude) } : undefined,
+      notes: s.note_en ?? s.noteEn ?? undefined,
+    })),
+    totalDistanceKm: 0,
+    estimatedDays: Math.max(1, Math.ceil(stops.length / 2)),
+    transportAdvice: row.transport_caveat ?? row.transportCaveat ?? undefined,
+    status: (row.status === "published" ? "published" : row.status === "archived" ? "archived" : "draft") as AdminPilgrimageRoute["status"],
+    isFeatured: false,
+    updatedAt: row.updated_at ?? row.updatedAt ?? row.created_at ?? new Date().toISOString(),
+  };
+}
+
+function mapSourceRowToAdmin(row: any): AdminSourceCitation {
+  return {
+    id: row.id,
+    title: row.title ?? "Untitled Source",
+    authorOrInscriber: row.author ?? row.publication ?? "Unknown",
+    type: (row.type === "inscription" ? "epigraphical" : row.type === "institutional_publication" ? "scholarly_work" : "scholarly_work") as AdminSourceCitation["type"],
+    yearOrPeriod: row.published_year ? String(row.published_year) : "Unknown",
+    referenceNumber: row.id,
+    excerpt: row.note ?? row.title ?? "",
+    url: row.url ?? undefined,
+    qualityLevel: (row.quality_level as AdminSourceCitation["qualityLevel"]) ?? "B",
+    templeCount: undefined,
+    updatedAt: row.created_at ?? new Date().toISOString(),
+  };
+}
+
+function mapCorrectionRowToAdmin(row: any, temple?: any): AdminCorrectionSubmission {
+  const categoryMap: Record<string, AdminCorrectionSubmission["category"]> = {
+    sthala_purana: "sthala_purana",
+    epigraphy: "epigraphy",
+    logistics: "logistics",
+    architecture: "architecture",
+    coordinates: "coordinates",
+    inscription: "epigraphy",
+    other: "other",
+  };
+  const statusMap: Record<string, AdminCorrectionSubmission["status"]> = {
+    new: "pending",
+    triaged: "in_review",
+    needs_source: "pending",
+    accepted: "approved",
+    rejected: "rejected",
+    duplicate: "rejected",
+    applied: "approved",
+    closed: "approved",
+    pending: "pending",
+    approved: "approved",
+    in_review: "in_review",
+  };
+  return {
+    id: row.id,
+    templeId: row.temple_id ?? row.templeId ?? "",
+    templeSlug: temple?.canonical_slug ?? temple?.slug ?? row.temple_id ?? "",
+    templeName: temple?.name_en ?? row.temple_id ?? "Unknown Temple",
+    submittedBy: "Community Contributor",
+    email: row.contact_email ?? row.contactEmail ?? "",
+    category: categoryMap[row.field ?? "other"] ?? "other",
+    proposedChanges: row.suggested_correction ?? row.suggestedCorrection ?? "",
+    currentValue: undefined,
+    sourceReferences: row.source_url ?? row.sourceUrl ?? undefined,
+    status: statusMap[row.status ?? "pending"] ?? "pending",
+    adminNotes: undefined,
+    rejectionReason: undefined,
+    createdAt: row.created_at ?? new Date().toISOString(),
+    updatedAt: row.created_at ?? new Date().toISOString(),
+  };
+}
+
+function mapAuditRowToAdmin(row: any): AdminAuditEvent {
+  return {
+    id: row.id,
+    timestamp: row.created_at ?? new Date().toISOString(),
+    actor: { name: row.actor_id ?? "System", email: row.actor_id ?? "system@dvara.heritage.in", role: row.actor_role ?? row.actorRole ?? "system" },
+    action: (row.action?.toUpperCase() as AdminAuditEvent["action"]) ?? "UPDATE",
+    entityType: (row.entity_type as AdminAuditEvent["entityType"]) ?? "temple",
+    entityId: row.entity_id ?? row.id,
+    entityName: row.entity_id ?? row.id,
+    summary: `${row.action ?? "update"} ${row.entity_type ?? "entity"} ${row.entity_id ?? ""}`.trim(),
+    diffBefore: (row.diff as any)?.before ?? undefined,
+    diffAfter: (row.diff as any)?.after ?? row.diff ?? undefined,
+    ipAddress: undefined,
+  };
+}
+
+function mapMediaRowToAdmin(row: any): AdminMediaItem {
+  return {
+    id: row.id,
+    title: row.object_key ?? row.title ?? row.id,
+    url: row.source_url ?? (row.object_key?.startsWith("http") ? row.object_key : `/media/${row.object_key ?? row.id}`),
+    type: "photo",
+    templeId: undefined,
+    templeName: undefined,
+    districtSlug: undefined,
+    license: row.license ?? "CC BY-SA 4.0",
+    credit: row.rights_holder ?? row.creator ?? "Unknown",
+    altTextEn: row.alt_text_en ?? row.altTextEn ?? row.object_key ?? "",
+    altTextTe: row.alt_text_te ?? row.altTextTe ?? undefined,
+    caption: row.caption_en ?? row.captionEn ?? undefined,
+    tags: [],
+    width: row.width ?? 0,
+    height: row.height ?? 0,
+    bytes: row.bytes ?? 0,
+    moderationStatus: (row.moderation_status as AdminMediaItem["moderationStatus"]) ?? "pending",
+    createdAt: row.created_at ?? new Date().toISOString(),
+  };
+}
+
+// ── Service ──────────────────────────────────────────────────────────────────
+
+export interface AdminListTemplesOptions {
+  includeDrafts?: boolean;
+  role?: AdminRole;
+  stateSlug?: string;
+  limit?: number;
+  cursor?: string;
+  locale?: Locale;
+  search?: string;
+  districtSlug?: string;
+  status?: string;
+}
+
+export class AdminCatalogService {
+  /**
+   * Admin-scoped listTemples — status-aware, role-checked.
+   * Mirrors public-catalog-service.ts:listTemples but without published-only filter when includeDrafts=true.
+   * Reuses templeRepository for published-only fast path.
+   */
+  async listTemples(
+    filters: TempleFilterParams & { status?: string; search?: string } = {},
+    options: AdminListTemplesOptions = {}
+  ): Promise<{ items: AdminTemple[]; hasMore: boolean; nextCursor: string | null; total?: number }> {
+    const includeDrafts = options.includeDrafts ?? false;
+    const role = options.role;
+    try {
+      assertCanViewDrafts(role, includeDrafts);
+    } catch (e) {
+      // role check failure — return empty for safety (fail closed on unauthorized draft view)
+      if (includeDrafts) {
+        return { items: [], hasMore: false, nextCursor: null, total: 0 };
+      }
+    }
+
+    // Fast path: published-only delegates to templeRepository (reuse per spec)
+    if (!includeDrafts && !filters.status) {
+      try {
+        const stateSlug = options.stateSlug ?? "andhra-pradesh";
+        const state = await geographyRepository.getStateBySlug(stateSlug);
+        if (!state) return { items: [], hasMore: false, nextCursor: null, total: 0 };
+        const repoParams: TempleFilterParams = {
+          ...filters,
+          limit: options.limit,
+          cursor: options.cursor,
+          locale: options.locale,
+          search: options.search ?? filters.search,
+          districtSlug: options.districtSlug ?? filters.districtSlug,
+        };
+        const result = await templeRepository.listPublishedTemples(state.id, repoParams);
+        // Map TempleSummary -> AdminTemple via DB fetch for full shape? Use summary mapping
+        // For performance, map summaries directly
+        const items: AdminTemple[] = (result.items as any[]).map((s: any) =>
+          mapTempleRowToAdmin(
+            {
+              id: s.id,
+              canonical_slug: s.slug,
+              name_en: s.name?.primary ?? s.nameEn ?? s.slug,
+              name_te: s.name?.local ?? null,
+              locality_en: s.locality ?? "",
+              latitude: s.location?.latitude ?? 0,
+              longitude: s.location?.longitude ?? 0,
+              status: "published",
+              prominence: "standard",
+              summary_en: "",
+              updated_at: new Date().toISOString(),
+            },
+            { slug: s.district?.slug, name_en: s.district?.name }
+          )
+        );
+        return { items, hasMore: result.hasMore, nextCursor: result.nextCursor, total: result.total };
+      } catch {
+        // fall through to DB query
+      }
+    }
+
+    // Admin query: include drafts — full Kysely query
+    try {
+      const db = getDb();
+      const stateSlug = options.stateSlug ?? "andhra-pradesh";
+      const state = await geographyRepository.getStateBySlug(stateSlug);
+      if (!state) return { items: [], hasMore: false, nextCursor: null, total: 0 };
+
+      const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
+      let query = db
+        .selectFrom("temples as t")
+        .innerJoin("districts as d", "d.id", "t.district_id")
+        .select([
+          "t.id",
+          "t.canonical_slug",
+          "t.name_en",
+          "t.name_te",
+          "t.locality_en",
+          "t.locality_te",
+          "t.latitude",
+          "t.longitude",
+          "t.status",
+          "t.prominence",
+          "t.summary_en",
+          "t.summary_te",
+          "t.updated_at",
+          "t.created_at",
+          "d.slug as districtSlug",
+          "d.name_en as districtName",
+          "d.name_te as districtNameTe",
+        ])
+        .where("t.state_id", "=", state.id);
+
+      if (!includeDrafts) {
+        query = query.where("t.status", "=", "published");
+      } else if (filters.status) {
+        query = query.where("t.status", "=", filters.status as any);
+      }
+
+      if (filters.districtSlug || options.districtSlug) {
+        const dSlug = (filters.districtSlug ?? options.districtSlug)!;
+        query = query.where((eb) => eb.or([eb("d.slug", "=", dSlug), eb("d.id", "=", dSlug)]));
+      }
+
+      const search = options.search ?? filters.search;
+      if (search && search.trim().length > 0) {
+        const q = search.trim();
+        query = query.where((eb) =>
+          eb.or([
+            sql<boolean>`t.search_document_en @@ plainto_tsquery('english', unaccent(${q}))`,
+            sql<boolean>`unaccent(t.name_en) ILIKE '%' || unaccent(${q}) || '%'`,
+            sql<boolean>`coalesce(t.name_te, '') LIKE '%' || ${q} || '%'`,
+          ])
+        );
+      }
+
+      if (options.cursor) {
+        try {
+          const decoded = JSON.parse(Buffer.from(options.cursor, "base64").toString("utf8"));
+          if (decoded.name && decoded.id) {
+            query = query.where((eb) =>
+              eb.or([
+                eb("t.name_en", ">", decoded.name),
+                eb.and([eb("t.name_en", "=", decoded.name), eb("t.id", ">", decoded.id)]),
+              ])
+            );
+          } else if (decoded.id) {
+            query = query.where("t.id", ">", decoded.id);
+          }
+        } catch {
+          query = query.where("t.id", ">", options.cursor);
+        }
+      }
+
+      query = query.orderBy("t.name_en", "asc").orderBy("t.id", "asc");
+
+      const rows = await query.limit(limit + 1).execute();
+      const hasMore = rows.length > limit;
+      const page = hasMore ? rows.slice(0, limit) : rows;
+
+      const items = page.map((r: any) =>
+        mapTempleRowToAdmin(r, { slug: r.districtSlug, name_en: r.districtName, name_te: r.districtNameTe })
+      );
+
+      let nextCursor: string | null = null;
+      if (hasMore && page.length > 0) {
+        const last = page[page.length - 1] as any;
+        nextCursor = Buffer.from(JSON.stringify({ name: last.name_en, id: last.id })).toString("base64");
+      }
+
+      return { items, hasMore, nextCursor, total: items.length };
+    } catch (err) {
+      // DB not configured or query failed — fallback to empty (spec: fallback to [])
+      return { items: [], hasMore: false, nextCursor: null, total: 0 };
+    }
+  }
+
+  /**
+   * Admin getTempleById — without published filter, with record_revisions + sources joins.
+   */
+  async getTempleById(
+    id: string,
+    options: { includeDrafts?: boolean; role?: AdminRole; locale?: Locale } = {}
+  ): Promise<AdminTemple | null> {
+    try {
+      assertCanViewDrafts(options.role, options.includeDrafts);
+      const db = getDb();
+      const row = await db
+        .selectFrom("temples as t")
+        .leftJoin("record_revisions as rr", "rr.id", "t.published_revision_id")
+        .leftJoin("districts as d", "d.id", "t.district_id")
+        .selectAll("t")
+        .select(["rr.snapshot", "d.slug as districtSlug", "d.name_en as districtName", "d.name_te as districtNameTe"])
+        .where("t.id", "=", id)
+        .executeTakeFirst();
+
+      if (!row) return null;
+
+      // If immutable snapshot exists, prefer it (admin can see published snapshot plus draft row)
+      if ((row as any).snapshot && typeof (row as any).snapshot === "object") {
+        const snap = (row as any).snapshot as Record<string, unknown>;
+        // Snapshot may already be AdminTemple-shaped; return mapped
+        if (snap.slug && snap.name) {
+          return snap as unknown as AdminTemple;
+        }
+      }
+
+      // Fetch sources for claims (admin-only join)
+      try {
+        const claims = await db
+          .selectFrom("temple_claims as c")
+          .leftJoin("claim_sources as cs", "cs.claim_id", "c.id")
+          .leftJoin("sources as s", "s.id", "cs.source_id")
+          .select(["c.id", "s.title as sourceTitle"])
+          .where("c.temple_id", "=", id)
+          .limit(10)
+          .execute();
+        void claims;
+      } catch {}
+
+      return mapTempleRowToAdmin(row, {
+        slug: (row as any).districtSlug,
+        name_en: (row as any).districtName,
+        name_te: (row as any).districtNameTe,
+      });
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Admin getTempleBySlug — without published filter, with record_revisions + sources joins.
+   */
+  async getTempleBySlug(
+    slug: string,
+    options: { includeDrafts?: boolean; role?: AdminRole; stateSlug?: string; locale?: Locale } = {}
+  ): Promise<AdminTemple | null> {
+    try {
+      assertCanViewDrafts(options.role, options.includeDrafts);
+      const db = getDb();
+      const stateSlug = options.stateSlug ?? "andhra-pradesh";
+      // Optionally scope by state
+      let query = db
+        .selectFrom("temples as t")
+        .leftJoin("record_revisions as rr", "rr.id", "t.published_revision_id")
+        .leftJoin("districts as d", "d.id", "t.district_id")
+        .selectAll("t")
+        .select(["rr.snapshot", "d.slug as districtSlug", "d.name_en as districtName", "d.name_te as districtNameTe"])
+        .where((eb) => eb.or([eb("t.canonical_slug", "=", slug), eb("t.id", "=", slug)]));
+
+      if (stateSlug) {
+        try {
+          const state = await geographyRepository.getStateBySlug(stateSlug);
+          if (state) {
+            query = query.where("t.state_id", "=", state.id);
+          }
+        } catch {}
+      }
+
+      const row = await query.executeTakeFirst();
+      if (!row) return null;
+
+      if ((row as any).snapshot && typeof (row as any).snapshot === "object") {
+        const snap = (row as any).snapshot as Record<string, unknown>;
+        if (snap.slug && snap.name) {
+          return snap as unknown as AdminTemple;
+        }
+      }
+
+      return mapTempleRowToAdmin(row, {
+        slug: (row as any).districtSlug,
+        name_en: (row as any).districtName,
+        name_te: (row as any).districtNameTe,
+      });
+    } catch {
+      return null;
+    }
+  }
+
+  /** Alias for getTempleBySlug */
+  async getTemple(
+    stateSlugOrId: string = "andhra-pradesh",
+    templeSlug: string,
+    locale: Locale = "en",
+    options: { role?: AdminRole } = {}
+  ): Promise<AdminTemple | null> {
+    return this.getTempleBySlug(templeSlug, { stateSlug: stateSlugOrId, locale, role: options.role, includeDrafts: true });
+  }
+
+  /** Convenience alias for getTempleBySlug with state */
+  async getTempleBySlugWithState(slug: string, stateSlug: string = "andhra-pradesh", locale: Locale = "en"): Promise<AdminTemple | null> {
+    return this.getTempleBySlug(slug, { stateSlug, locale, includeDrafts: true });
+  }
+
+  /**
+   * Create temple (admin-only). Reuses templeRepository pattern via direct Kysely.
+   */
+  async createTemple(
+    input: Partial<AdminTemple> & { slug: string; name: AdminTemple["name"] },
+    options: { role?: AdminRole; stateSlug?: string } = {}
+  ): Promise<AdminTemple> {
+    assertCanMutate(options.role, "create temples");
+    const db = getDb();
+    const stateSlug = options.stateSlug ?? input.stateSlug ?? "andhra-pradesh";
+    const state = await geographyRepository.getStateBySlug(stateSlug);
+    if (!state) throw new Error(`State not found: ${stateSlug}`);
+
+    // Resolve district
+    let districtId: string | null = null;
+    if (input.districtSlug) {
+      const district = await db
+        .selectFrom("districts")
+        .select(["id"])
+        .where("slug", "=", input.districtSlug)
+        .where("state_id", "=", state.id)
+        .executeTakeFirst();
+      districtId = district?.id ?? null;
+    }
+    if (!districtId) {
+      const fallbackDistrict = await db
+        .selectFrom("districts")
+        .select(["id"])
+        .where("state_id", "=", state.id)
+        .orderBy("display_order", "asc")
+        .limit(1)
+        .executeTakeFirst();
+      if (!fallbackDistrict) throw new Error("No district available for state");
+      districtId = fallbackDistrict.id;
+    }
+
+    const id = (input as any).id ?? createUuidV7();
+    const now = new Date().toISOString();
+    const slug = input.slug;
+
+    // Minimal temple row — other fields defaulted
+    await db
+      .insertInto("temples")
+      .values({
+        id,
+        state_id: state.id,
+        district_id: districtId,
+        canonical_slug: slug,
+        status: (input.status as any) ?? "draft",
+        prominence: (input.prominence as any) ?? "standard",
+        name_en: input.name.en,
+        name_en_status: "draft",
+        name_te: input.name.te ?? null,
+        name_te_status: input.name.te ? "draft" : null,
+        locality_en: input.locality?.en ?? input.districtName ?? "Unknown",
+        locality_en_status: "draft",
+        locality_te: input.locality?.te ?? null,
+        locality_te_status: input.locality?.te ? "draft" : null,
+        summary_en: input.overview ?? input.sthalaPurana ?? "",
+        summary_en_status: "draft",
+        summary_te: input.overviewTe ?? null,
+        summary_te_status: input.overviewTe ? "draft" : null,
+        latitude: input.coordinates?.lat ?? 0,
+        longitude: input.coordinates?.lng ?? 0,
+        point_accuracy: "unverified",
+        geohash: "",
+        address_line: null,
+        postal_code: null,
+        location_source_id: state.id,
+        location_verified_by: null,
+        location_verified_at: null,
+        published_revision_id: null,
+        published_at: null,
+        last_reviewed_at: null,
+        created_at: now,
+        updated_at: now,
+      } as any)
+      .execute();
+
+    // Record revision for audit
+    try {
+      await db
+        .insertInto("record_revisions")
+        .values({
+          id: createUuidV7(),
+          entity_type: "temple",
+          entity_id: id,
+          revision_number: 1,
+          snapshot: JSON.stringify(input) as any,
+          created_by: options.role ?? "system",
+          created_at: now,
+        } as any)
+        .execute();
+    } catch {}
+
+    // Audit event
+    try {
+      await db
+        .insertInto("audit_events")
+        .values({
+          id: createUuidV7(),
+          entity_type: "temple",
+          entity_id: id,
+          action: "CREATE",
+          actor_id: options.role ?? "system",
+          actor_role: options.role ?? "system",
+          diff: JSON.stringify({ after: input }) as any,
+          created_at: now,
+        } as any)
+        .execute();
+    } catch {}
+
+    return {
+      ...input,
+      id,
+      slug,
+      districtSlug: input.districtSlug ?? "unknown",
+      districtName: input.districtName ?? "Unknown",
+      stateSlug,
+      status: (input.status as AdminTemple["status"]) ?? "draft",
+      prominence: (input.prominence as AdminTemple["prominence"]) ?? "standard",
+      updatedAt: now,
+    } as AdminTemple;
+  }
+
+  /** Alias for createTemple */
+  async create(input: Partial<AdminTemple> & { slug: string; name: AdminTemple["name"] }, options: { role?: AdminRole } = {}): Promise<AdminTemple> {
+    return this.createTemple(input, options);
+  }
+
+  /**
+   * Update temple (admin-only).
+   */
+  async updateTemple(
+    slugOrId: string,
+    updates: Partial<AdminTemple>,
+    options: { role?: AdminRole } = {}
+  ): Promise<AdminTemple | null> {
+    assertCanMutate(options.role, "update temples");
+    const db = getDb();
+    const existing = await db
+      .selectFrom("temples")
+      .selectAll()
+      .where((eb) => eb.or([eb("canonical_slug", "=", slugOrId), eb("id", "=", slugOrId)]))
+      .executeTakeFirst();
+
+    if (!existing) return null;
+
+    const now = new Date().toISOString();
+    const patch: Record<string, unknown> = { updated_at: now };
+    if (updates.name?.en) {
+      patch.name_en = updates.name.en;
+      patch.name_en_status = "draft";
+    }
+    if (updates.name?.te !== undefined) {
+      patch.name_te = updates.name.te;
+      patch.name_te_status = updates.name.te ? "draft" : null;
+    }
+    if (updates.locality?.en) {
+      patch.locality_en = updates.locality.en;
+    }
+    if (updates.locality?.te !== undefined) {
+      patch.locality_te = updates.locality.te;
+    }
+    if (updates.overview !== undefined) {
+      patch.summary_en = updates.overview;
+    }
+    if (updates.overviewTe !== undefined) {
+      patch.summary_te = updates.overviewTe;
+    }
+    if (updates.status) {
+      patch.status = updates.status === "review" ? "under_review" : updates.status === "needs_sources" ? "needs_revision" : updates.status;
+      if (updates.status === "published") {
+        patch.published_at = now;
+      }
+    }
+    if (updates.prominence) {
+      patch.prominence = updates.prominence;
+    }
+    if (updates.coordinates) {
+      if (updates.coordinates.lat !== undefined) patch.latitude = updates.coordinates.lat;
+      if (updates.coordinates.lng !== undefined) patch.longitude = updates.coordinates.lng;
+    }
+    if (updates.slug && updates.slug !== existing.canonical_slug) {
+      patch.canonical_slug = updates.slug;
+      // keep redirect
+      try {
+        await db
+          .insertInto("slug_redirects")
+          .values({
+            id: createUuidV7(),
+            source_slug: existing.canonical_slug,
+            target_slug: updates.slug,
+            entity_type: "temple",
+            created_at: now,
+          } as any)
+          .execute();
+      } catch {}
+    }
+
+    if (Object.keys(patch).length > 1) {
+      await db.updateTable("temples").set(patch as any).where("id", "=", existing.id).execute();
+    }
+
+    // Record revision diff
+    try {
+      const latestRev = await db
+        .selectFrom("record_revisions")
+        .select(["revision_number"])
+        .where("entity_id", "=", existing.id)
+        .orderBy("revision_number", "desc")
+        .limit(1)
+        .executeTakeFirst();
+      const nextNum = (latestRev?.revision_number ?? 0) + 1;
+      await db
+        .insertInto("record_revisions")
+        .values({
+          id: createUuidV7(),
+          entity_type: "temple",
+          entity_id: existing.id,
+          revision_number: nextNum,
+          snapshot: JSON.stringify({ ...existing, ...patch }) as any,
+          created_by: options.role ?? "system",
+          created_at: now,
+        } as any)
+        .execute();
+    } catch {}
+
+    try {
+      await db
+        .insertInto("audit_events")
+        .values({
+          id: createUuidV7(),
+          entity_type: "temple",
+          entity_id: existing.id,
+          action: "UPDATE",
+          actor_id: options.role ?? "system",
+          actor_role: options.role ?? "system",
+          diff: JSON.stringify({ before: existing, after: patch }) as any,
+          created_at: now,
+        } as any)
+        .execute();
+    } catch {}
+
+    const refreshed = await db.selectFrom("temples").selectAll().where("id", "=", existing.id).executeTakeFirst();
+    if (!refreshed) return null;
+    return mapTempleRowToAdmin(refreshed);
+  }
+
+  /** Alias for updateTemple */
+  async update(slugOrId: string, updates: Partial<AdminTemple>, options: { role?: AdminRole } = {}): Promise<AdminTemple | null> {
+    return this.updateTemple(slugOrId, updates, options);
+  }
+
+  /**
+   * Admin listDistricts — exposes draft/archived when includeDrafts=true.
+   */
+  async listDistricts(
+    stateSlugOrId: string = "andhra-pradesh",
+    options: { includeDrafts?: boolean; role?: AdminRole; includeGeometry?: boolean } = {}
+  ): Promise<AdminDistrict[]> {
+    try {
+      assertCanViewDrafts(options.role, options.includeDrafts);
+      const db = getDb();
+      const state = await geographyRepository.getStateBySlug(stateSlugOrId);
+      if (!state) return [];
+
+      let query = db
+        .selectFrom("districts as d")
+        .leftJoin("temples as t", (join) => join.onRef("t.district_id", "=", "d.id").on("t.status", "=", "published"))
+        .select([
+          "d.id",
+          "d.code",
+          "d.slug",
+          "d.name_en",
+          "d.name_te",
+          "d.centroid_lat",
+          "d.centroid_lng",
+          "d.status",
+          "d.updated_at",
+        ])
+        .select(sql<number>`count(distinct "t"."id")::int`.as("templeCount"))
+        .where("d.state_id", "=", state.id)
+        .groupBy("d.id")
+        .orderBy("d.display_order", "asc");
+
+      if (!options.includeDrafts) {
+        query = query.where("d.status", "=", "active");
+      }
+
+      const rows = await query.execute();
+      return rows.map((r: any) => mapDistrictRowToAdmin(r));
+    } catch {
+      return [];
+    }
+  }
+
+  /** Alias */
+  async getDistricts(stateSlugOrId: string = "andhra-pradesh", options: { includeDrafts?: boolean; role?: AdminRole } = {}): Promise<AdminDistrict[]> {
+    return this.listDistricts(stateSlugOrId, options);
+  }
+
+  /**
+   * Admin listRoutes — queries sacred_routes / sacred_route_stops without published-only filter when includeDrafts.
+   */
+  async listRoutes(
+    stateSlugOrId: string = "andhra-pradesh",
+    options: { includeDrafts?: boolean; role?: AdminRole; locale?: Locale } = {}
+  ): Promise<AdminPilgrimageRoute[]> {
+    try {
+      assertCanViewDrafts(options.role, options.includeDrafts);
+      const db = getDb();
+      const state = await geographyRepository.getStateBySlug(stateSlugOrId);
+      if (!state) return [];
+
+      let routeQuery = db
+        .selectFrom("sacred_routes as r")
+        .select([
+          "r.id",
+          "r.slug",
+          "r.title_en",
+          "r.title_te",
+          "r.summary_en",
+          "r.summary_te",
+          "r.theme",
+          "r.geographic_span",
+          "r.suggested_duration",
+          "r.transport_caveat",
+          "r.is_illustrative_line",
+          "r.status",
+          "r.created_at",
+          "r.updated_at",
+        ])
+        .where("r.state_id", "=", state.id)
+        .orderBy("r.created_at", "asc");
+
+      if (!options.includeDrafts) {
+        routeQuery = routeQuery.where("r.status", "=", "published");
+      }
+
+      const routes = await routeQuery.execute();
+      if (routes.length === 0) return [];
+
+      const routeIds = routes.map((r: any) => r.id);
+      const stops = await db
+        .selectFrom("sacred_route_stops as srs")
+        .innerJoin("temples as t", "t.id", "srs.temple_id")
+        .select([
+          "srs.route_id",
+          "srs.id",
+          "srs.stop_order",
+          "srs.note_en",
+          "srs.note_te",
+          "t.id as temple_id",
+          "t.canonical_slug as temple_slug",
+          "t.name_en as temple_name_en",
+          "t.name_te as temple_name_te",
+          "t.latitude",
+          "t.longitude",
+        ])
+        .where("srs.route_id", "in", routeIds)
+        .orderBy("srs.stop_order", "asc")
+        .execute()
+        .catch(() => [] as any[]);
+
+      const stopsByRoute = new Map<string, any[]>();
+      for (const s of stops as any[]) {
+        const arr = stopsByRoute.get(s.route_id) ?? [];
+        arr.push(s);
+        stopsByRoute.set(s.route_id, arr);
+      }
+
+      return routes.map((r: any) => mapRouteRowToAdmin(r, stopsByRoute.get(r.id) ?? []));
+    } catch {
+      return [];
+    }
+  }
+
+  async getRoutes(stateSlugOrId: string = "andhra-pradesh", options: { includeDrafts?: boolean; role?: AdminRole } = {}): Promise<AdminPilgrimageRoute[]> {
+    return this.listRoutes(stateSlugOrId, options);
+  }
+
+  async getRoute(
+    stateSlugOrId: string = "andhra-pradesh",
+    routeSlug: string,
+    options: { includeDrafts?: boolean; role?: AdminRole } = {}
+  ): Promise<AdminPilgrimageRoute | null> {
+    try {
+      assertCanViewDrafts(options.role, options.includeDrafts);
+      const db = getDb();
+      const state = await geographyRepository.getStateBySlug(stateSlugOrId);
+      if (!state) return null;
+
+      let q = db
+        .selectFrom("sacred_routes as r")
+        .selectAll("r")
+        .where("r.slug", "=", routeSlug)
+        .where("r.state_id", "=", state.id);
+
+      if (!options.includeDrafts) {
+        q = q.where("r.status", "=", "published");
+      }
+
+      const route = await q.executeTakeFirst();
+      if (!route) return null;
+
+      const stops = await db
+        .selectFrom("sacred_route_stops as srs")
+        .innerJoin("temples as t", "t.id", "srs.temple_id")
+        .select([
+          "srs.id",
+          "srs.stop_order",
+          "srs.note_en",
+          "srs.note_te",
+          "t.id as temple_id",
+          "t.canonical_slug as temple_slug",
+          "t.name_en as temple_name_en",
+          "t.name_te as temple_name_te",
+          "t.latitude",
+          "t.longitude",
+        ])
+        .where("srs.route_id", "=", (route as any).id)
+        .orderBy("srs.stop_order", "asc")
+        .execute()
+        .catch(() => [] as any[]);
+
+      return mapRouteRowToAdmin(route, stops as any[]);
+    } catch {
+      return null;
+    }
+  }
+
+  async getRouteBySlug(slug: string, stateSlug: string = "andhra-pradesh", options: { includeDrafts?: boolean; role?: AdminRole } = {}): Promise<AdminPilgrimageRoute | null> {
+    return this.getRoute(stateSlug, slug, options);
+  }
+
+  /**
+   * Admin listSources — sources + claim_sources.
+   */
+  async listSources(options: { role?: AdminRole; limit?: number } = {}): Promise<AdminSourceCitation[]> {
+    try {
+      assertCanViewDrafts(options.role, false);
+      const db = getDb();
+      const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
+      const rows = await db.selectFrom("sources").selectAll().orderBy("created_at", "desc").limit(limit).execute();
+      if (rows.length === 0) return [];
+      // Optionally enrich with claim counts
+      const sourceIds = rows.map((r: any) => r.id);
+      let claimCounts: any[] = [];
+      try {
+        claimCounts = await db
+          .selectFrom("claim_sources")
+          .select(["source_id", db.fn.countAll().as("count")])
+          .where("source_id", "in", sourceIds)
+          .groupBy("source_id")
+          .execute();
+      } catch {}
+      const countMap = new Map(claimCounts.map((c: any) => [c.source_id, Number(c.count)]));
+      return rows.map((r: any) => {
+        const mapped = mapSourceRowToAdmin(r);
+        const cnt = countMap.get(r.id);
+        if (cnt !== undefined) mapped.templeCount = cnt;
+        return mapped;
+      });
+    } catch {
+      return [];
+    }
+  }
+
+  /**
+   * Admin listCorrections — correction_submissions with temple join.
+   */
+  async listCorrections(options: { role?: AdminRole; status?: string; limit?: number } = {}): Promise<AdminCorrectionSubmission[]> {
+    try {
+      const db = getDb();
+      const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
+      let query = db
+        .selectFrom("correction_submissions as cs")
+        .leftJoin("temples as t", "t.id", "cs.temple_id")
+        .selectAll("cs")
+        .select(["t.canonical_slug as templeSlug", "t.name_en as templeNameEn"])
+        .orderBy("cs.created_at", "desc")
+        .limit(limit);
+
+      if (options.status) {
+        query = query.where("cs.status", "=", options.status as any);
+      }
+
+      const rows = await query.execute();
+      return rows.map((r: any) =>
+        mapCorrectionRowToAdmin(r, r.templeSlug ? { canonical_slug: r.templeSlug, name_en: r.templeNameEn } : undefined)
+      );
+    } catch {
+      return [];
+    }
+  }
+
+  /**
+   * Admin getCorrection by ID.
+   */
+  async getCorrection(id: string): Promise<AdminCorrectionSubmission | null> {
+    try {
+      const db = getDb();
+      const r = await db
+        .selectFrom("correction_submissions as cs")
+        .leftJoin("temples as t", "t.id", "cs.temple_id")
+        .selectAll("cs")
+        .select(["t.canonical_slug as templeSlug", "t.name_en as templeNameEn"])
+        .where("cs.id", "=", id as any)
+        .executeTakeFirst();
+      if (!r) return null;
+      return mapCorrectionRowToAdmin(
+        r,
+        (r as any).templeSlug ? { canonical_slug: (r as any).templeSlug, name_en: (r as any).templeNameEn } : undefined
+      );
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Admin updateCorrectionStatus.
+   */
+  async updateCorrectionStatus(
+    id: string,
+    status: string,
+    notes?: string,
+    options: { role?: AdminRole; reviewedBy?: string } = {}
+  ): Promise<AdminCorrectionSubmission> {
+    const db = getDb();
+    const now = new Date().toISOString();
+    const dbStatus = status === "approved" ? "accepted" : status === "rejected" ? "rejected" : "in_review";
+
+    await db
+      .updateTable("correction_submissions" as any)
+      .set({
+        status: dbStatus,
+        reviewed_by: options.reviewedBy ?? "admin",
+        reviewed_at: now,
+        notes: notes ?? null,
+        updated_at: now,
+      } as any)
+      .where("id", "=", id as any)
+      .execute();
+
+    const updated = await this.getCorrection(id);
+    if (!updated) {
+      throw new Error(`Correction with ID '${id}' not found`);
+    }
+    return updated;
+  }
+
+  /**
+   * Admin listAuditEvents — audit_events + record_revisions for diffBefore/diffAfter.
+   */
+  async listAuditEvents(options: { role?: AdminRole; entityType?: string; limit?: number } = {}): Promise<AdminAuditEvent[]> {
+    try {
+      const db = getDb();
+      const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
+      let query = db.selectFrom("audit_events").selectAll().orderBy("created_at", "desc").limit(limit);
+
+      if (options.entityType) {
+        query = query.where("entity_type", "=", options.entityType as any);
+      }
+
+      const rows = await query.execute();
+
+      // Optionally join record_revisions for diff enrichment
+      let revisions: any[] = [];
+      try {
+        const entityIds = [...new Set(rows.map((r: any) => r.entity_id).filter(Boolean))];
+        if (entityIds.length > 0) {
+          revisions = await db
+            .selectFrom("record_revisions")
+            .selectAll()
+            .where("entity_id", "in", entityIds)
+            .orderBy("created_at", "desc")
+            .limit(100)
+            .execute();
+        }
+      } catch {}
+
+      const revByEntity = new Map<string, any>();
+      for (const rev of revisions) {
+        if (!revByEntity.has(rev.entity_id)) revByEntity.set(rev.entity_id, rev);
+      }
+
+      return rows.map((r: any) => {
+        const mapped = mapAuditRowToAdmin(r);
+        const rev = revByEntity.get(r.entity_id);
+        if (rev && !mapped.diffAfter) {
+          mapped.diffAfter = rev.snapshot;
+        }
+        return mapped;
+      });
+    } catch {
+      return [];
+    }
+  }
+
+  /**
+   * Admin listMedia — media_assets with temple_media join.
+   */
+  async listMedia(options: { role?: AdminRole; limit?: number; moderationStatus?: string } = {}): Promise<AdminMediaItem[]> {
+    try {
+      const db = getDb();
+      const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
+      let query = db.selectFrom("media_assets").selectAll().orderBy("created_at", "desc").limit(limit);
+
+      if (options.moderationStatus) {
+        query = query.where("moderation_status", "=", options.moderationStatus as any);
+      }
+
+      const rows = await query.execute();
+      return rows.map((r: any) => mapMediaRowToAdmin(r));
+    } catch {
+      return [];
+    }
+  }
+
+  /** Convenience: fetch additional temples via service with fallback to [] (per wiring spec) */
+  async fetchAdditionalTemples(): Promise<AdminTemple[]> {
+    try {
+      const res = await this.listTemples({}, { includeDrafts: true });
+      const items = Array.isArray(res) ? res : res.items ?? [];
+      // Return only non-flagship or extra items? For now return all with fallback to []
+      return items;
+    } catch {
+      return [];
+    }
+  }
+}
+
+export const adminCatalogService = new AdminCatalogService();

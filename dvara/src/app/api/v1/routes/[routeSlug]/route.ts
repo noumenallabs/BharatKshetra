@@ -1,0 +1,1 @@
+export { GET_route as GET } from "@/lib/api/public-handlers";

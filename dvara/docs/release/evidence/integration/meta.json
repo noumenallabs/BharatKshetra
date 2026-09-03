@@ -1,0 +1,12 @@
+{
+  "command": "node --import tsx --test tests/integration/**/*.test.ts (SKIPPED)",
+  "exitCode": 0,
+  "timestamp": "2026-09-02T06:26:17Z",
+  "gitSha": "b79171af7f9c49c36ba90fcdf0ec5ee17021afc4",
+  "gitShort": "b79171af",
+  "nodeVersion": "v26.7.0",
+  "pnpmVersion": "9.15.3",
+  "typescriptVersion": "Version 5.9.3",
+  "logFile": "integration.log",
+  "sha256": "4fb1cae65d9aaa88498275070fcf969244c03aaafb07c9f7d58818d16b5a8507"
+}

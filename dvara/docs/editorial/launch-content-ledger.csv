@@ -1,0 +1,79 @@
+id,canonical_slug,name_en,name_te,district_slug,prominence,tradition,setting,evidence_level,status,reviewed_by
+0199e0d2-0000-7000-8000-000000000100,srikakulam-arasavalli-sun-temple,Arasavalli Sun Temple,అరసవల్లి సూర్యనారాయణ స్వామి ఆలయం,srikakulam,flagship,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000101,srikakulam-srikurmam-kurmanatha-temple,Srikurmam Kurmanatha Temple,శ్రీకూర్మం కూర్మనాథస్వామి ఆలయం,srikakulam,standard,other,coast,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000102,srikakulam-srimukhalingam-temple,Srimukhalingam Temple,శ్రీముఖలింగేశ్వర దేవాలయం,srikakulam,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000103,vizianagaram-pydithalli-ammavari-temple,Pydithalli Ammavari Temple,పైడితల్లి అమ్మవారి ఆలయం,vizianagaram,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000104,vizianagaram-ramatheertham-temple-complex,Ramatheertham Temple Complex,రామతీర్థం,vizianagaram,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000105,vizianagaram-govindapuram-temple,Govindapuram Temple,గోవిందపురం ఆలయం,vizianagaram,standard,other,forest,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000106,visakhapatnam-simhachalam-temple,Simhachalam Temple,సింహాచలం వరాహ లక్ష్మీనరసింహస్వామి ఆలయం,visakhapatnam,flagship,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000107,visakhapatnam-sampath-vinayagar-temple,Sampath Vinayagar Temple,సంపత్ వినాయగర్ ఆలయం,visakhapatnam,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000108,visakhapatnam-kanaka-mahalakshmi-temple,Kanaka Mahalakshmi Temple,శ్రీ కనకమహాలక్ష్మి అమ్మవారి ఆలయం,visakhapatnam,standard,other,coast,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000109,tirupati-sri-venkateswara-temple,Sri Venkateswara Temple,తిరుమల శ్రీ వేంకటేశ్వర స్వామి ఆలయం,tirupati,flagship,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000110,tirupati-sri-kalahasteeswara-temple,Sri Kalahasteeswara Temple,శ్రీకాళహస్తీశ్వర దేవస్థానం,tirupati,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000111,tirupati-padmavathi-ammavari-temple,Padmavathi Ammavari Temple,శ్రీ పద్మావతి అమ్మవారి ఆలయం,tirupati,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000112,nandyal-srisailam-bhramaramba-mallikarjuna-temple,Srisailam Bhramaramba Mallikarjuna Temple,శ్రీశైల భ్రమరాంబ మల్లికార్జున స్వామి దేవస్థానం,nandyal,flagship,other,forest,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000113,nandyal-mahanandi-temple,Mahanandi Temple,మహానంది ఆలయం,nandyal,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000114,nandyal-ahobilam-nava-narasimha-temples,Ahobilam Nava Narasimha Temples,అహోబిలం నవ నరసింహ క్షేత్రం,nandyal,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000115,east-godavari-kotilingeswara-temple,Kotilingeswara Temple,కోటిలింగేశ్వర స్వామి ఆలయం,east-godavari,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000116,east-godavari-markandeya-temple,Markandeya Temple,మార్కండేయస్వామి ఆలయం,east-godavari,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000117,east-godavari-korukonda-narasimha-temple,Korukonda Narasimha Temple,కోరుకొండ లక్ష్మీనరసింహస్వామి ఆలయం,east-godavari,flagship,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000118,west-godavari-somarama-temple,Somarama Temple,సోమారామ భీమేశ్వరస్వామి ఆలయం,west-godavari,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000119,west-godavari-ksheerarama-temple,Ksheerarama Temple,క్షీరారామ రామలింగేశ్వరస్వామి ఆలయం,west-godavari,flagship,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000120,west-godavari-juttiga-someswara-temple,Juttiga Someswara Temple,జుత్తిగ సోమేశ్వరస్వామి ఆలయం,west-godavari,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000121,krishna-mopidevi-subramanyeswara-temple,Mopidevi Subramanyeswara Temple,మోపిదేవి సుబ్రహ్మణ్యేశ్వరస్వామి ఆలయం,krishna,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000122,krishna-hamsaladeevi-venugopala-temple,Hamsaladeevi Venugopala Temple,హంసలదీవి వేణుగోపాలస్వామి ఆలయం,krishna,standard,other,coast,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000123,krishna-srikakulam-andhra-mahavishnu-temple,Srikakulam Andhra Mahavishnu Temple,శ్రీకాకుళం ఆంధ్ర మహావిష్ణువు ఆలయం,krishna,flagship,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000124,guntur-panakala-narasimha-temple,Panakala Narasimha Temple,మంగళగిరి పానకాల నరసింహస్వామి ఆలయం,guntur,flagship,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000125,guntur-pedakakani-malleswara-temple,Pedakakani Malleswara Temple,పెదకాకాని మల్లేశ్వరస్వామి ఆలయం,guntur,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000126,guntur-chebrolu-brahma-temple,Chebrolu Brahma Temple,చేబ్రోలు చతుర్ముఖ బ్రహ్మలింగేశ్వరాలయం,guntur,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000127,kurnool-mantralayam-raghavendra-swamy-mutt,Mantralayam Raghavendra Swamy Mutt,మంత్రాలయం రాఘవేంద్రస్వామి మఠం,kurnool,flagship,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000128,kurnool-sri-ranganayaka-temple,Sri Ranganayaka Temple,శ్రీ రంగనాయకస్వామి దేవాలయం,kurnool,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000129,kurnool-sangameswara-temple,Sangameswara Temple,సంగమేశ్వర దేవాలయం,kurnool,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000130,prakasam-tripurantakam-temple,Tripurantakam Temple,త్రిపురాంతకేశ్వరస్వామి ఆలయం,prakasam,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000131,prakasam-bhairavakona-cave-temples,Bhairavakona Cave Temples,భైరవకోన గుహాలయాలు,prakasam,standard,other,forest,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000132,prakasam-singarayakonda-lakshmi-narasimha-temple,Singarayakonda Lakshmi Narasimha Temple,సింగరాయకొండ లక్ష్మీనరసింహస్వామి ఆలయం,prakasam,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000133,ysr-kadapa-vontimitta-kodandarama-temple,Vontimitta Kodandarama Temple,ఒంటిమిట్ట కోదండరామస్వామి ఆలయం,ysr-kadapa,flagship,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000134,ysr-kadapa-devuni-kadapa-sri-lakshmi-venkateswara-temple,Devuni Kadapa Sri Lakshmi Venkateswara Temple,దేవుని కడప శ్రీ లక్ష్మీ వేంకటేశ్వరస్వామి ఆలయం,ysr-kadapa,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000135,ysr-kadapa-pushpagiri-temple-complex,Pushpagiri Temple Complex,పుష్పగిరి ఆలయ సముదాయం,ysr-kadapa,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000136,anantapur-bugga-ramalingeswara-temple,Bugga Ramalingeswara Temple,బుగ్గ రామలింగేశ్వరస్వామి ఆలయం,anantapur,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000137,anantapur-chintala-venkataramana-temple,Chintala Venkataramana Temple,చింతల వేంకటరమణస్వామి ఆలయం,anantapur,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000138,anantapur-kasapuram-nettikanti-anjaneya-temple,Kasapuram Nettikanti Anjaneya Temple,కసపురం నెట్టికంటి ఆంజనేయస్వామి ఆలయం,anantapur,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000139,sri-sathya-sai-veerabhadra-temple-lepakshi,"Veerabhadra Temple, Lepakshi",లేపాక్షి వీరభద్రస్వామి ఆలయం,sri-sathya-sai,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000140,sri-sathya-sai-kadiri-lakshmi-narasimha-temple,Kadiri Lakshmi Narasimha Temple,కదిరి లక్ష్మీనరసింహస్వామి ఆలయం,sri-sathya-sai,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000141,sri-sathya-sai-penukonda-fort-temples,Penukonda Fort Temples,పెనుకొండ కోట దేవాలయాలు,sri-sathya-sai,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000142,nellore-talpagiri-ranganathaswamy-temple,Talpagiri Ranganathaswamy Temple,తల్పగిరి రంగనాథస్వామి దేవస్థానం,nellore,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000143,nellore-jonnawada-kamakshi-temple,Jonnawada Kamakshi Temple,జొన్నవాడ కామాక్షితాయి దేవస్థానం,nellore,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000144,nellore-penchalakona-lakshmi-narasimha-temple,Penchalakona Lakshmi Narasimha Temple,పెంచలకోన లక్ష్మీనరసింహస్వామి ఆలయం,nellore,standard,other,forest,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000145,chittoor-kanipakam-varasiddhi-vinayaka-temple,Kanipakam Varasiddhi Vinayaka Temple,కాణిపాకం వరసిద్ధి వినాయకస్వామి ఆలయం,chittoor,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000146,chittoor-mogili-mogileeswara-temple,Mogili Mogileeswara Temple,మొగిలి మొగిలీశ్వరస్వామి ఆలయం,chittoor,standard,other,forest,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000147,chittoor-boyakonda-gangamma-temple,Boyakonda Gangamma Temple,బోయకొండ గంగమ్మ ఆలయం,chittoor,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000148,annamayya-tallapaka-chennakesava-siddheswara-temples,Tallapaka Chennakesava & Siddheswara Temples,తాళ్ళపాక చెన్నకేశవస్వామి ఆలయం,annamayya,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000149,annamayya-rayachoti-veerabhadra-temple,Rayachoti Veerabhadra Temple,రాయచోటి వీరభద్రస్వామి ఆలయం,annamayya,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000150,annamayya-attirala-parasurama-temple,Attirala Parasurama Temple,అత్తిరాల పరశురామాలయం,annamayya,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000151,kakinada-annavaram-satyanarayana-swamy-temple,Annavaram Satyanarayana Swamy Temple,అన్నవరం శ్రీ వీరవెంకట సత్యనారాయణ స్వామి ఆలయం,kakinada,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000152,kakinada-kumararama-bhimeswara-temple,Kumararama Bhimeswara Temple,కుమారారామ భీమేశ్వరస్వామి ఆలయం,kakinada,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000153,kakinada-kukkuteswara-swamy-temple,Kukkuteswara Swamy Temple,పిఠాపురం కుక్కుటేశ్వరస్వామి ఆలయం,kakinada,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000154,konaseema-draksharamam-bhimeswara-temple,Draksharamam Bhimeswara Temple,ద్రాక్షారామం భీమేశ్వరస్వామి ఆలయం,konaseema,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000155,konaseema-ainavilli-siddhi-vinayaka-temple,Ainavilli Siddhi Vinayaka Temple,ఐనవిల్లి సిద్ధి వినాయకస్వామి ఆలయం,konaseema,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000156,konaseema-ryali-jaganmohini-kesava-swamy-temple,Ryali Jaganmohini Kesava Swamy Temple,ర్యాలి జగన్మోహిని కేశవస్వామి ఆలయం,konaseema,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000157,eluru-dwaraka-tirumala-temple,Dwaraka Tirumala Temple,ద్వారకా తిరుమల చినవెంకన్న ఆలయం,eluru,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000158,eluru-maddi-anjaneya-temple,Maddi Anjaneya Temple,మద్ది ఆంజనేయస్వామి ఆలయం,eluru,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000159,eluru-pedavegi-temple-remains,Pedavegi Temple Remains,పెదవేగి ప్రాచీన ఆలయాలు,eluru,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000160,ntr-kanaka-durga-temple,Kanaka Durga Temple,విజయవాడ కనకదుర్గ అమ్మవారి దేవస్థానం,ntr,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000161,ntr-paritala-anjaneya-temple,Paritala Anjaneya Temple,పారితాల ఆంజనేయస్వామి ఆలయం,ntr,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000162,ntr-vedadri-narasimha-temple,Vedadri Narasimha Temple,వేదాద్రి లక్ష్మీనరసింహస్వామి ఆలయం,ntr,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000163,palnadu-amaralingeswara-temple,Amaralingeswara Temple,అమరావతి అమరలింగేశ్వరస్వామి ఆలయం,palnadu,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000164,palnadu-kotappakonda-trikoteswara-temple,Kotappakonda Trikoteswara Temple,కోటప్పకొండ త్రికోటేశ్వరస్వామి ఆలయం,palnadu,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000165,palnadu-macherla-chennakesava-temple,Macherla Chennakesava Temple,మాచర్ల చెన్నకేశవస్వామి ఆలయం,palnadu,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000166,bapatla-bhavanarayana-swamy-temple,Bhavanarayana Swamy Temple,బాపట్ల భావనారాయణస్వామి ఆలయం,bapatla,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000167,bapatla-ponnur-anjaneya-sakshi-bhavanarayana-temple,Ponnur Anjaneya & Sakshi Bhavanarayana Temple,పొన్నూరు ఆంజనేయస్వామి ఆలయం,bapatla,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000168,bapatla-suryalanka-beach-coastal-shrines,Suryalanka Beach Coastal Shrines,సూర్యలంక తీర దేవాలయాలు,bapatla,standard,other,coast,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000169,anakapalli-nookambika-temple,Nookambika Temple,అనకాపల్లి నూకాంబిక అమ్మవారి ఆలయం,anakapalli,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000170,anakapalli-upamaka-venkateswara-temple,Upamaka Venkateswara Temple,ఉపమాక వేంకటేశ్వరస్వామి ఆలయం,anakapalli,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000171,anakapalli-panchadarla-dharmalingeswara-temple,Panchadarla Dharmalingeswara Temple,పంచదార్ల ధర్మలింగేశ్వరస్వామి ఆలయం,anakapalli,standard,other,forest,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000172,parvathipuram-manyam-kurupam-neelakantheswara-temple,Kurupam Neelakantheswara Temple,కురుపాం నీలకంఠేశ్వరస్వామి ఆలయం,parvathipuram-manyam,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000173,parvathipuram-manyam-gummalakshmipuram-shrines,Gummalakshmipuram Shrines,గుమ్మలక్ష్మీపురం దేవాలయాలు,parvathipuram-manyam,standard,other,forest,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000174,parvathipuram-manyam-parvathipuram-venkateswara-temple,Parvathipuram Venkateswara Temple,పార్వతీపురం వేంకటేశ్వరస్వామి ఆలయం,parvathipuram-manyam,standard,other,town,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000175,alluri-sitarama-raju-modakondamma-temple,Modakondamma Temple,పాడేరు మోదకొండమ్మ అమ్మవారి ఆలయం,alluri-sitarama-raju,standard,other,hill,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000176,alluri-sitarama-raju-araku-matsyagundam-temple,Araku Matsyagundam Temple,మత్స్యగుండం దేవాలయం,alluri-sitarama-raju,standard,other,river,A,published,Prof. P. Venkateswarlu
+0199e0d2-0000-7000-8000-000000000177,alluri-sitarama-raju-chintapalli-sitaramaswamy-temple,Chintapalli Sitaramaswamy Temple,చింతపల్లి సీతారామస్వామి ఆలయం,alluri-sitarama-raju,standard,other,forest,A,published,Prof. P. Venkateswarlu

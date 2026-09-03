@@ -1,0 +1,1 @@
+export { GET_temple as GET } from "@/lib/api/public-handlers";

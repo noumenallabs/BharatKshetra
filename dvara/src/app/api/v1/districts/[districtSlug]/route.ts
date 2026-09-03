@@ -1,0 +1,1 @@
+export { GET_district as GET } from "@/lib/api/public-handlers";
