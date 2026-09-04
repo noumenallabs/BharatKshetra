@@ -1,6 +1,0 @@
-
-> dvara@0.1.0 terraform:validate /Users/M338688/Desktop/vibe-apps/bharatakshetras/dvara
-> cd infrastructure/terraform && terraform validate
-
-sh: terraform: command not found
- ELIFECYCLE  Command failed.

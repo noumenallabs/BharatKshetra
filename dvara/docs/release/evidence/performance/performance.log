@@ -1,3 +1,0 @@
-[Performance] k6 / lighthouse perf pending live deployed env per spec §16
-Provenance: 2026-09-02T06:25:37Z b79171af
-To retain: k6 run tests/performance/*.js against ap-south-1

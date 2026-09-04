@@ -1,8 +1,0 @@
-{
-  "command": "lighthouse/perf placeholder",
-  "status": "placeholder - manual run required",
-  "timestamp": "2026-09-02T06:26:17Z",
-  "gitSha": "b79171af7f9c49c36ba90fcdf0ec5ee17021afc4",
-  "notes": "Performance evidence placeholder: lighthouse not run in CI. Run: npx lighthouse http://localhost:3000 --output=json --output=html --output-path=docs/release/evidence/performance/lighthouse.json --chrome-flags='--headless --no-sandbox' . Alternative: pnpm build && pnpm start then lighthouse. Web Vitals: LCP <2.5s, CLS <0.1, INP <200ms targets.",
-  "sha256": "759c0baee0c50cc0ab0acb2f8b31e9e8b8ccd978cf6ae80d406f58ac94747322"
-}

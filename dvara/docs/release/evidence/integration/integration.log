@@ -1,5 +1,0 @@
-[Integration] PostgreSQL/PostGIS tests require live DATABASE_URL
-Attempted: node --import tsx --test tests/integration/**/*.test.ts
-Result: SKIPPED — no test files under tests/integration/ (integration tests are DB-dependent and run in CI with postgis/postgis:17-3.5 service)
-Provenance: 2026-09-01T17:23:02Z b79171af
-To retain real evidence: run CI with postgres service or local docker: docker run -d --name dvara-pg -e POSTGRES_USER=dvara_user -e POSTGRES_PASSWORD=dvara_password -e POSTGRES_DB=dvara_db -p 5432:5432 postgis/postgis:17-3.5 && pnpm db:migrate --test && pnpm db:seed && node --import tsx --test tests/integration/**/*.test.ts

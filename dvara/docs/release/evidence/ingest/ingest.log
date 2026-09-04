@@ -1,6 +1,0 @@
-
-> dvara@0.1.0 ingest:check /Users/M338688/Desktop/vibe-apps/bharatakshetras/dvara
-> tsx src/lib/ingest/registry.ts
-
-[ingest:check] WARN ap-endowments: rejected (empty licenseAllowlist) — Trigger disabled in /admin/ingest
-[ingest:check] OK — 4 connector(s) validated (1 warning(s))

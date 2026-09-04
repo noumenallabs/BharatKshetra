@@ -1,3 +1,0 @@
-[A11Y] No tests/a11y suite — axe/lighthouse scaffolding pending DB+server per docs/qa/2026-09-01-dvara-manual-visual-test-plan.md
-Provenance: 2026-09-02T06:25:37Z b79171af
-To retain real evidence: run with live PG + pnpm dev on :3000 then pnpm exec axe or lighthouse

@@ -1,6 +1,0 @@
-{
-  "command": "npx lighthouse http://localhost:3000",
-  "status": "placeholder",
-  "timestamp": "2026-09-02T11:50:00Z",
-  "notes": "Symlink placeholder — see docs/release/evidence/performance/lighthouse-placeholder.md"
-}

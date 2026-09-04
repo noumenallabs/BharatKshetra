@@ -1,8 +1,0 @@
-{
-  "placeholder": true,
-  "reason": "lighthouse not installed; manual run required on localhost:3000",
-  "targets": { "performance": 90, "accessibility": 90, "bestPractices": 90, "seo": 90, "lcpMs": 2500, "cls": 0.1, "inpMs": 200 },
-  "routes": ["/", "/atlas", "/about", "/admin"],
-  "command": "npx lighthouse http://localhost:3000 --output=json --output=html --output-path=docs/release/evidence/performance/lighthouse.json --chrome-flags='--headless --no-sandbox'",
-  "timestamp": "2026-09-02T11:50:00Z"
-}
