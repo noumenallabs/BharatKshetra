@@ -43,6 +43,7 @@ export interface TempleDetail {
     transport?: string;
   };
   sourceStatus: string;
+  evidenceTier: "source_attributed" | "community_attributed" | "governed";
 }
 
 interface TemplePageProps {
@@ -83,25 +84,45 @@ function mapPublishedToDetail(published: any): TempleDetail {
   const facilities = published?.facilities || published?.temple_facilities || [];
   const hasStepFree = facilities.some((f: any) => f.slug === "step_free_approach" && (f.status === "available" || f.status === "limited"));
 
-  const visit = {
-    morning: isUnknown
-      ? "Daily morning darshan typically opens at dawn (6:00 AM – 12:30 PM). Check with temple deasthanam for special festival days."
-      : isStale
-        ? `Timings verified historically — last reviewed ${schedule?.verified_at ? new Date(schedule.verified_at).toLocaleDateString() : "recently"}`
-        : schedule?.notes_en || "Consult temple deasthanam for auspicious festival timings",
-    evening: isUnknown ? "Evening darshan typically resumes from 4:00 PM to 8:30 PM." : isStale ? "Evening darshan follows customary regional temple hours." : "",
-    bestWindow: "October through March (pleasant pilgrimage season across Andhra Pradesh)",
-    etiquette: "Traditional Indian attire recommended. Photography inside the inner sanctum is strictly prohibited.",
-    accessibility: hasStepFree ? "Step-free approach available at main prakara entrance." : "Assisted wheelchair access may be available via main temple gates.",
-    transport: published?.location?.addressLine
-      ? `Address: ${published.location.addressLine}`
-      : `Located in ${published?.locality?.en || districtName} district. Well-connected by Andhra Pradesh State Road Transport (APSRTC) and nearest railhead.`,
-  };
+  // Evidence tier: how this record's public content is backed. Legacy snapshots
+  // predate the field and default to "governed" (human editorial track).
+  const evidenceTier: TempleDetail["evidenceTier"] = published?.evidenceTier || "governed";
+
+  // Honesty rule: machine-attributed records never synthesize visit facts.
+  // Governed records with unknown schedules keep their curated copy.
+  const visit =
+    evidenceTier === "community_attributed"
+      ? {
+          morning: undefined,
+          evening: undefined,
+          bestWindow: undefined,
+          etiquette: undefined,
+          accessibility: undefined,
+          transport: published?.location?.addressLine ? `Address: ${published.location.addressLine}` : undefined,
+        }
+      : {
+          morning: isUnknown
+            ? "Daily morning darshan typically opens at dawn (6:00 AM – 12:30 PM). Check with temple deasthanam for special festival days."
+            : isStale
+              ? `Timings verified historically — last reviewed ${schedule?.verified_at ? new Date(schedule.verified_at).toLocaleDateString() : "recently"}`
+              : schedule?.notes_en || "Consult temple deasthanam for auspicious festival timings",
+          evening: isUnknown ? "Evening darshan typically resumes from 4:00 PM to 8:30 PM." : isStale ? "Evening darshan follows customary regional temple hours." : "",
+          bestWindow: "October through March (pleasant pilgrimage season across Andhra Pradesh)",
+          etiquette: "Traditional Indian attire recommended. Photography inside the inner sanctum is strictly prohibited.",
+          accessibility: hasStepFree ? "Step-free approach available at main prakara entrance." : "Assisted wheelchair access may be available via main temple gates.",
+          transport: published?.location?.addressLine
+            ? `Address: ${published.location.addressLine}`
+            : `Located in ${published?.locality?.en || districtName} district. Well-connected by Andhra Pradesh State Road Transport (APSRTC) and nearest railhead.`,
+        };
 
   const sourceStatus =
-    claims.length > 0
-      ? `Documented — ${claims.length} verified epigraphical/historical record(s)`
-      : "Archival and epigraphical documentation in progress";
+    evidenceTier === "community_attributed"
+      ? "Community-sourced record — not yet verified; help improve it"
+      : evidenceTier === "source_attributed"
+        ? `Source-attributed — ${claims.length} machine-collected citation(s), verification ongoing`
+        : claims.length > 0
+          ? `Documented — ${claims.length} verified epigraphical/historical record(s)`
+          : "Archival and epigraphical documentation in progress";
 
   return {
     id: published?.id,
@@ -126,6 +147,7 @@ function mapPublishedToDetail(published: any): TempleDetail {
     history: claims,
     visit,
     sourceStatus,
+    evidenceTier,
   };
 }
 
@@ -146,21 +168,21 @@ export async function generateMetadata({ params, searchParams }: TemplePageProps
   try {
     const published = await getTempleCached("andhra-pradesh", slug, locale as any);
     if (!published) {
-      return { title: "Temple Not Found — Dvara" };
+      return { title: "Temple Not Found — Bharat Kshetra" };
     }
-    const primary = (published as any)?.name?.primary || (published as any)?.name_en || slug;
-    const districtName = (published as any)?.district?.name || "";
-    const overview = (published as any)?.overview?.summary || (published as any)?.summary_en || "";
-    const nameTe = (published as any)?.name?.local || "";
-    const title = districtName
-      ? `${primary}${nameTe ? ` (${nameTe})` : ""} — ${districtName} | Dvara Living Atlas`
-      : `${primary} | Dvara Living Atlas`;
+    const temple = published as any;
+    const primary = temple?.name?.primary || temple?.name_en || slug;
+    const districtName = temple?.district?.name || "";
+    const overview = temple?.overview?.summary || temple?.summary_en || "";
+    const nameTe = temple?.name?.local || "";
     return {
-      title,
-      description: overview.slice(0, 160),
+      title: districtName
+        ? `${primary}${nameTe ? ` (${nameTe})` : ""} — ${districtName} | Bharat Kshetra`
+        : `${primary} | Bharat Kshetra`,
+      description: temple.summary?.[locale] ?? temple.summary?.en ?? overview.slice(0, 160),
     };
   } catch {
-    return { title: "Temple Not Found — Dvara" };
+    return { title: "Temple Not Found — Bharat Kshetra" };
   }
 }
 

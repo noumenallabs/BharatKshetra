@@ -37,15 +37,15 @@ export default async function HomePage() {
       }
     })();
 
-    const [state, liveDistricts, allStatesRes, dbStatesNote] = await Promise.all([
-      publicCatalogService.getState("andhra-pradesh").catch(() => null),
-      listDistrictsCached("andhra-pradesh").catch(() => []),
+    const [allIndiaState, liveDistricts, allStatesRes, dbStatesNote] = await Promise.all([
+      publicCatalogService.getState("all").catch(() => null),
+      listDistrictsCached("all").catch(() => []),
       statesFetchPromise,
       dbStatesPromise,
     ]);
-    if (state) {
-      districtCount = state.districtCount ?? 0;
-      templeCount = state.publishedTempleCount ?? 0;
+    if (allIndiaState) {
+      districtCount = allIndiaState.districtCount ?? 0;
+      templeCount = allIndiaState.publishedTempleCount ?? 0;
     }
     if (liveDistricts.length > 0) {
       districts = liveDistricts;
@@ -66,7 +66,7 @@ export default async function HomePage() {
     <>
       {indiaNote && (
         <div style={{ background: "var(--color-pale-sandalwood)", borderBottom: "1px solid var(--color-light-sandalwood)", padding: "6px 16px", textAlign: "center", fontSize: 12, color: "var(--color-soft-stone)", maxWidth: "100%", overflowX: "clip", overflowWrap: "break-word", lineHeight: 1.4 }}>
-          <span>Dvara Living Atlas · Comprehensive sacred geography of <strong>Andhra Pradesh</strong> ({templeCount} documented kshetras across {districtCount} districts)</span>
+          <span>Bharat Kshetra · Living Atlas of Sacred India · <strong>Pan-India Sacred Shrines</strong> ({templeCount} documented kshetras across {districtCount} districts)</span>
         </div>
       )}
       {!dbAvailable || isEmpty ? (
@@ -77,8 +77,9 @@ export default async function HomePage() {
       ) : null}
       <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading atlas…</div>}>
         <AtlasShell
-          stateName="Andhra Pradesh"
-          stateNameTe="ఆంధ్ర ప్రదేశ్"
+          stateName="All India"
+          stateNameTe="అఖిల భారత"
+          stateSlug="all"
           districtCount={districtCount}
           templeCount={templeCount}
           districts={districts}

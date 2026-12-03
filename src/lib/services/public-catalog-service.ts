@@ -3,6 +3,10 @@ import { geographyRepository } from "@/lib/repositories/geography-repository";
 import { templeRepository, type TempleFilterParams } from "@/lib/repositories/temple-repository";
 import type { Filters, Locale, TempleSummary } from "@/lib/domain/schemas";
 
+// Correction categories that dispute factual content (vs. logistics/other).
+// On auto-admitted records these delist the temple until an admin verifies.
+const FACTUAL_CORRECTION_CATEGORIES = ["sthala_purana", "epigraphy", "architecture", "coordinates"];
+
 export interface PublicState {
   id: string;
   code: string;
@@ -62,6 +66,7 @@ export interface PublicSearchResult {
     subtitle: string;
     districtSlug: string;
     districtName?: string;
+    evidenceTier?: string;
     rankScore?: number;
   }>;
   nextCursor: string | null;
@@ -107,8 +112,7 @@ export interface PublicCorrectionInput {
   templeSlug?: string;
   templeName: string;
   submittedBy: string;
-  email: string;
-  category: string;
+  email: string;  category: string;
   proposedChanges: string;
   sourceReferences?: string;
   consentGiven?: boolean;
@@ -127,6 +131,33 @@ export class PublicCatalogService {
    */
   async getState(slug: string = "andhra-pradesh"): Promise<PublicState | null> {
     const db = getDb();
+
+    if (slug === "all" || slug === "pan-india") {
+      const districtCountRes = await db
+        .selectFrom("districts")
+        .select(db.fn.countAll().as("count"))
+        .where("status", "=", "active")
+        .executeTakeFirst();
+
+      const templeCountRes = await db
+        .selectFrom("temples")
+        .select(db.fn.countAll().as("count"))
+        .where("status", "=", "published")
+        .executeTakeFirst();
+
+      return {
+        id: "pan-india",
+        code: "IN",
+        slug: "all",
+        name: { en: "All India", te: "అఖిల భారత" },
+        countryCode: "IN",
+        districtCount: Number(districtCountRes?.count ?? 0),
+        publishedTempleCount: Number(templeCountRes?.count ?? 0),
+        boundaryVersionId: "soi-india-v1",
+        status: "active",
+      };
+    }
+
     const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
     const state = await db
       .selectFrom("states")
@@ -176,13 +207,27 @@ export class PublicCatalogService {
   }
 
   /**
-   * List districts for a state with dynamic aggregate published temple counts
+   * List districts for a state with dynamic aggregate published temple counts.
+   * If stateSlugOrId is "all", "pan-india", or omitted, retrieves all districts nationwide.
    */
   async listDistricts(
-    stateSlugOrId: string = "andhra-pradesh",
+    stateSlugOrId: string = "all",
     filters?: Filters,
     _options?: { includeGeometry?: boolean; locale?: Locale }
   ): Promise<PublicDistrictSummary[]> {
+    if (!stateSlugOrId || stateSlugOrId === "all" || stateSlugOrId === "pan-india") {
+      const rows = await geographyRepository.listDistricts(null, filters);
+      return rows.map((r) => ({
+        id: r.id,
+        code: r.code,
+        slug: r.slug,
+        name: { en: r.nameEn, te: r.nameTe },
+        centroid: { latitude: r.centroidLat, longitude: r.centroidLng },
+        templeCount: r.templeCount,
+        hasMatch: r.hasMatch,
+      }));
+    }
+
     const state = await this.getStateBySlug(stateSlugOrId);
     if (!state) return [];
 
@@ -203,7 +248,7 @@ export class PublicCatalogService {
    * Convenience alias for getDistricts
    */
   async getDistricts(
-    stateSlugOrId: string = "andhra-pradesh",
+    stateSlugOrId: string = "all",
     filters?: Filters,
     options?: { includeGeometry?: boolean; locale?: Locale }
   ) {
@@ -280,18 +325,22 @@ export class PublicCatalogService {
    * List published temples with multi-facet filtering and cursor pagination
    */
   async listTemples(
-    stateSlugOrId: string = "andhra-pradesh",
+    stateSlugOrId: string = "all",
     params: PublicTempleQueryParams = {}
   ): Promise<PublicTempleListResult> {
-    const state = await this.getStateBySlug(stateSlugOrId);
-    if (!state) {
-      return { items: [], hasMore: false, nextCursor: null, total: 0 };
-    }
-
     const filterParams: TempleFilterParams = {
       ...params,
       districtSlug: params.district || params.districtSlug,
     };
+
+    if (!stateSlugOrId || stateSlugOrId === "all" || stateSlugOrId === "pan-india") {
+      return await templeRepository.listPublishedTemples(null, filterParams);
+    }
+
+    const state = await this.getStateBySlug(stateSlugOrId);
+    if (!state) {
+      return { items: [], hasMore: false, nextCursor: null, total: 0 };
+    }
 
     return await templeRepository.listPublishedTemples(state.id, filterParams);
   }
@@ -300,7 +349,7 @@ export class PublicCatalogService {
    * Alias for getTemples
    */
   async getTemples(params: PublicTempleQueryParams) {
-    const stateSlug = params.stateSlug || "andhra-pradesh";
+    const stateSlug = params.stateSlug || "all";
     return await this.listTemples(stateSlug, params);
   }
 
@@ -311,24 +360,26 @@ export class PublicCatalogService {
    * Strictly fails closed (returns null) for unpublished or non-existent temples.
    */
   async getTemple(
-    stateSlugOrId: string = "andhra-pradesh",
+    stateSlugOrId: string = "all",
     templeSlug: string,
     locale: Locale = "en"
   ) {
     const db = getDb();
-    const state = await this.getStateBySlug(stateSlugOrId);
-    if (!state) return null;
+    const isAll = !stateSlugOrId || stateSlugOrId === "all" || stateSlugOrId === "pan-india";
+    const state = isAll ? null : await this.getStateBySlug(stateSlugOrId);
+    if (!isAll && !state) return null;
 
     // Guard uuid comparison: binding a slug (e.g. "synth-temple-10-ntr") as
     // t.id raises `invalid input syntax for type uuid` in Postgres. Same guard
     // as geography-repository getDistrictBySlug.
     const isUuidTemple = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(templeSlug);
     // Check if published temple exists and has a recorded immutable revision snapshot
-    const temple = await db
+    let templeQuery = db
       .selectFrom("temples as t")
       .leftJoin("record_revisions as rr", "rr.id", "t.published_revision_id")
       .select([
         "t.id",
+        "t.state_id as stateId",
         "t.canonical_slug as slug",
         "t.status",
         "t.published_revision_id as revisionId",
@@ -339,10 +390,13 @@ export class PublicCatalogService {
           ? eb.or([eb("t.canonical_slug", "=", templeSlug), eb("t.id", "=", templeSlug)])
           : eb("t.canonical_slug", "=", templeSlug)
       )
-      .where("t.state_id", "=", state.id)
-      .where("t.status", "=", "published") // Fail closed!
-      .executeTakeFirst();
+      .where("t.status", "=", "published"); // Fail closed!
 
+    if (state) {
+      templeQuery = templeQuery.where("t.state_id", "=", state.id);
+    }
+
+    const temple = await templeQuery.executeTakeFirst();
     if (!temple) return null;
 
     if (temple.snapshot && typeof temple.snapshot === "object") {
@@ -354,13 +408,13 @@ export class PublicCatalogService {
       };
     }
 
-    return await templeRepository.getPublishedTempleBySlug(state.id, temple.slug, locale);
+    return await templeRepository.getPublishedTempleBySlug(temple.stateId, temple.slug, locale);
   }
 
   /**
    * Alias for getTempleBySlug
    */
-  async getTempleBySlug(slug: string, stateSlug: string = "andhra-pradesh", locale: Locale = "en") {
+  async getTempleBySlug(slug: string, stateSlug: string = "all", locale: Locale = "en") {
     return await this.getTemple(stateSlug, slug, locale);
   }
 
@@ -369,7 +423,7 @@ export class PublicCatalogService {
    * 1. tsvector English ranking (search_document_en)
    * 2. pg_trgm trigram similarity on English & Telugu names
    * 3. unaccent normalization
-   * 4. Multi-entity search across published Temples and active Districts
+   * 4. Multi-entity search across published Temples and active Districts nationwide
    */
   async search(
     query: string,
@@ -381,15 +435,19 @@ export class PublicCatalogService {
     if (!q) return { query: "", results: [], nextCursor: null };
 
     const limit = Math.min(Math.max(options.limit ?? 10, 1), 20);
-    const state = await this.getStateBySlug(options.stateSlug || "andhra-pradesh");
-    if (!state) return { query: q, results: [], nextCursor: null };
-
-    const stateId = state.id;
+    const isStateFiltered = Boolean(options.stateSlug && options.stateSlug !== "all" && options.stateSlug !== "pan-india");
+    let stateId: string | null = null;
+    if (isStateFiltered) {
+      const state = await this.getStateBySlug(options.stateSlug!);
+      if (!state) return { query: q, results: [], nextCursor: null };
+      stateId = state.id;
+    }
 
     // 1. Search Published Temples
-    const templeResults = await db
+    let templeQuery = db
       .selectFrom("temples as t")
       .innerJoin("districts as d", "d.id", "t.district_id")
+      .innerJoin("states as s", "s.id", "t.state_id")
       .select([
         "t.id",
         "t.canonical_slug as slug",
@@ -399,7 +457,9 @@ export class PublicCatalogService {
         "t.locality_te as localityTe",
         "d.name_en as districtName",
         "d.slug as districtSlug",
+        "s.name_en as stateName",
         "t.prominence",
+        "t.evidence_tier as evidenceTier",
       ])
       .select(
         sql<number>`(
@@ -415,9 +475,10 @@ export class PublicCatalogService {
           + (CASE WHEN lower(unaccent(t.name_en)) LIKE lower(unaccent(${q})) || '%' OR t.name_te LIKE ${q} || '%' THEN 4.0 ELSE 0.0 END)
           -- Editorial prominence boost (weight: 1.0)
           + (CASE WHEN t.prominence = 'flagship' THEN 1.0 ELSE 0.0 END)
+          -- Evidence tier ordering: governed above source-attributed above community
+          + (CASE t.evidence_tier WHEN 'governed' THEN 1.0 WHEN 'source_attributed' THEN 0.5 ELSE 0.0 END)
         )`.as("rankScore")
       )
-      .where("t.state_id", "=", stateId)
       .where("t.status", "=", "published")
       .where((eb) =>
         eb.or([
@@ -439,21 +500,29 @@ export class PublicCatalogService {
               )
           ),
         ])
-      )
+      );
+
+    if (stateId) {
+      templeQuery = templeQuery.where("t.state_id", "=", stateId);
+    }
+
+    const templeResults = await templeQuery
       .orderBy(sql`"rankScore"`, "desc")
       .orderBy("t.name_en", "asc")
       .limit(limit)
       .execute();
 
     // 2. Search Active Districts
-    const districtResults = await db
+    let districtQuery = db
       .selectFrom("districts as d")
+      .innerJoin("states as s", "s.id", "d.state_id")
       .select([
         "d.id",
         "d.slug",
         "d.name_en as nameEn",
         "d.name_te as nameTe",
         "d.code",
+        "s.name_en as stateName",
       ])
       .select(
         sql<number>`(
@@ -463,7 +532,6 @@ export class PublicCatalogService {
           + (CASE WHEN lower(unaccent(d.name_en)) LIKE lower(unaccent(${q})) || '%' THEN 4.0 ELSE 0.0 END)
         )`.as("rankScore")
       )
-      .where("d.state_id", "=", stateId)
       .where("d.status", "=", "active")
       .where((eb) =>
         eb.or([
@@ -473,7 +541,13 @@ export class PublicCatalogService {
           sql<boolean>`d.name_te ILIKE '%' || ${q} || '%'`,
           sql<boolean>`d.code ILIKE ${q}`,
         ])
-      )
+      );
+
+    if (stateId) {
+      districtQuery = districtQuery.where("d.state_id", "=", stateId);
+    }
+
+    const districtResults = await districtQuery
       .orderBy(sql`"rankScore"`, "desc")
       .limit(5)
       .execute();
@@ -487,7 +561,7 @@ export class PublicCatalogService {
         slug: d.slug,
         title: locale === "te" && d.nameTe ? d.nameTe : d.nameEn,
         titleTe: d.nameTe || undefined,
-        subtitle: `${d.code} District • Andhra Pradesh`,
+        subtitle: `${d.code} District • ${d.stateName}`,
         districtSlug: d.slug,
         districtName: d.nameEn,
         rankScore: Number(d.rankScore),
@@ -495,15 +569,18 @@ export class PublicCatalogService {
     }
 
     for (const t of templeResults) {
+      const loc = locale === "te" && t.localityTe ? t.localityTe : t.localityEn;
+      const subtitle = [loc, t.districtName, t.stateName].filter(Boolean).join(" • ");
       results.push({
         id: t.id,
         kind: "temple",
         slug: t.slug,
         title: locale === "te" && t.nameTe ? t.nameTe : t.nameEn,
         titleTe: t.nameTe || undefined,
-        subtitle: `${locale === "te" && t.localityTe ? t.localityTe : t.localityEn}, ${t.districtName}`,
+        subtitle,
         districtSlug: t.districtSlug,
         districtName: t.districtName,
+        evidenceTier: t.evidenceTier,
         rankScore: Number(t.rankScore),
       });
     }
@@ -743,6 +820,41 @@ export class PublicCatalogService {
         status: "new",
       })
       .execute();
+
+    // Post-publish QA for auto-admitted records: a factual correction delists
+    // the record immediately (published → correction_required; public reads
+    // filter status='published') until an admin verifies and republishes.
+    // Non-factual categories and governed records just queue for triage.
+    if (resolvedTempleId && FACTUAL_CORRECTION_CATEGORIES.includes(input.category as any)) {
+      const t = await db
+        .selectFrom("temples")
+        .select(["id", "status", "evidence_tier"])
+        .where("id", "=", resolvedTempleId)
+        .executeTakeFirst();
+      if (t && t.status === "published" && t.evidence_tier !== "governed") {
+        const now = new Date().toISOString();
+        await db
+          .updateTable("temples")
+          .set({ status: "correction_required", updated_at: now } as any)
+          .where("id", "=", t.id)
+          .where("status", "=", "published")
+          .execute();
+        await db
+          .insertInto("audit_events")
+          .values({
+            id: createUuidV7(),
+            actor_id: "00000000-0000-0000-0000-000000000001",
+            action: "correction_delist",
+            entity_type: "temple",
+            entity_id: t.id,
+            actor_role: "system",
+            diff: { from: "published", to: "correction_required", correctionId: id, category: input.category } as any,
+            request_id: id,
+            success: true,
+          } as any)
+          .execute();
+      }
+    }
 
     return { id, status: "accepted" };
   }

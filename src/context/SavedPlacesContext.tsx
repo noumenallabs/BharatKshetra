@@ -26,10 +26,11 @@ interface SavedPlacesContextType {
 
 const SavedPlacesContext = createContext<SavedPlacesContextType | undefined>(undefined);
 
-const STORAGE_KEY = "dvara.saved-temple-ids.v1";
+const STORAGE_KEY = "bharatkshetra.saved-temple-ids.v1";
+const LEGACY_STORAGE_KEY = "dvara.saved-temple-ids.v1";
 const LEGACY_IDS_KEY = "dvara_saved_temples";
 const LEGACY_NOTES_KEY = "dvara_saved_notes";
-const CHANNEL_NAME = "dvara.saved";
+const CHANNEL_NAME = "bharatkshetra.saved";
 
 type SavedState = {
   v: 1;
@@ -48,7 +49,7 @@ function loadInitial(): SavedState {
   const fallback = (): SavedState => ({ v: 1, ids: [], notes: {}, updatedAt: new Date().toISOString() });
   if (typeof window === "undefined") return fallback();
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (isValidSavedState(parsed)) {
@@ -420,7 +421,7 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
 
   const exportItineraryJson = useCallback(() => {
     const data = {
-      title: "Dvara Sacred Pilgrimage Itinerary",
+      title: "Bharat Kshetra Sacred Pilgrimage Itinerary",
       generatedAt: new Date().toISOString(),
       totalTemples: savedTemples.length,
       estimatedDistanceKm: totalDistanceKm,
@@ -442,13 +443,13 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
-    a.download = `dvara-pilgrimage-itinerary-${new Date().toISOString().slice(0, 10)}.json`;
+    a.download = `bharatkshetra-pilgrimage-itinerary-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
   }, [savedTemples, totalDistanceKm, customNotes]);
 
   const exportItineraryMarkdown = useCallback((): string => {
-    let md = `# Dvara Sacred Pilgrimage Itinerary\n\n`;
+    let md = `# Bharat Kshetra Sacred Pilgrimage Itinerary\n\n`;
     md += `*Generated on ${new Date().toLocaleDateString('en-IN', { dateStyle: 'full' })}*\n\n`;
     md += `**Total Sacred Stops**: ${savedTemples.length} | **Estimated Travel Distance**: ~${totalDistanceKm} km\n\n---\n\n`;
 
@@ -465,7 +466,7 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
       md += `\n`;
     });
 
-    md += `---\n*Documented with care by Dvara: The Living Temple Atlas.*`;
+    md += `---\n*Documented with care by Bharat Kshetra: The Living Temple Atlas.*`;
     return md;
   }, [savedTemples, totalDistanceKm, customNotes]);
 

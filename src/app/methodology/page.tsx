@@ -106,8 +106,8 @@ function MethodologyPage() {
 
           <p className="text-base sm:text-lg leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
             {language === "te"
-              ? "ద్వార రికార్డులలోని ప్రతి చారిత్రక, శిల్పకళా మరియు సందర్శన సమాచారం ఏ విధంగా సేకరించబడుతుందో మరియు ధృవీకరించబడుతుందో వివరించే సమగ్ర ప్రమాణ పత్రం."
-              : "How Dvara sources, classifies, and verifies temple records. Evidence levels, timing freshness, coverage policy, and peer-review processes."}
+              ? "భారత క్షేత్ర రికార్డులలోని ప్రతి చారిత్రక, శిల్పకళా మరియు సందర్శన సమాచారం ఏ విధంగా సేకరించబడుతుందో మరియు ధృవీకరించబడుతుందో వివరించే సమగ్ర ప్రమాణ పత్రం."
+              : "How Bharat Kshetra sources, classifies, and verifies temple records. Evidence levels, timing freshness, coverage policy, and peer-review processes."}
           </p>
         </div>
       </section>
@@ -121,7 +121,7 @@ function MethodologyPage() {
             <span>1. Inclusion Criteria & Cataloging Gates</span>
           </h2>
           <p>
-            A temple enters Dvara&apos;s published catalog only when it fulfills at least one primary gate:
+            A temple enters Bharat Kshetra&apos;s published catalog only when it fulfills at least one primary gate:
           </p>
           <ul className="list-disc pl-5 space-y-1.5">
             <li>An official inscription or epigraph catalogued in state archaeological series.</li>
@@ -130,7 +130,7 @@ function MethodologyPage() {
             <li>Inclusion in recognized regional pilgrimage circuits (e.g. Pancharamas, Nava Narasimhas).</li>
           </ul>
           <p className="text-xs italic bg-stone-100/60 p-3 rounded-sm border">
-            *Temples do not enter Dvara solely because an aggregator app lists them or an AI tool generated a description.
+            *Temples do not enter Bharat Kshetra solely because an aggregator app lists them or an AI tool generated a description.
           </p>
         </div>
 

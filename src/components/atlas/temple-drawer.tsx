@@ -72,6 +72,10 @@ interface DrawerTemple {
     transport?: string;
   };
   sourceStatus: string;
+  /** How the record's public content is backed; absent on legacy fixtures = governed. */
+  evidenceTier?: "source_attributed" | "community_attributed" | "governed";
+  /** Coordinate trust: precise = surveyed, otherwise the pin is indicative. */
+  locationAccuracy: "precise" | "approximate" | "unverified";
 }
 
 export function TempleDrawer({
@@ -258,6 +262,12 @@ export function TempleDrawer({
       features,
       visit: { morning, evening, bestWindow, etiquette, accessibility, transport },
       sourceStatus: sourceStatusText,
+      evidenceTier:
+        data.evidenceTier || data.evidence_tier || undefined,
+      locationAccuracy:
+        data.location?.accuracy === "precise" ? "precise"
+        : data.location?.accuracy === "approximate" ? "approximate"
+        : "unverified",
     };
     return mapped;
   }, [rawData, open, templeId]);
@@ -473,6 +483,16 @@ export function TempleDrawer({
           <b>{temple.locality}</b>
         </span>
       </div>
+      {temple.locationAccuracy !== "precise" && (
+        <p
+          className="drawer-accuracy-note"
+          style={{ fontSize: 12, fontStyle: "italic", opacity: 0.85, margin: "4px 0 0" }}
+        >
+          {locale === "en"
+            ? "Map pin is indicative — exact location pending field verification."
+            : "మ్యాప్ గుర్తు సూచనాత్మకమైనది — ఖచ్చితమైన స్థానం ధృవీకరణలో ఉంది."}
+        </p>
+      )}
 
       <div
         className="tabs"
@@ -669,24 +689,32 @@ export function TempleDrawer({
 
             <div className="facts">
               <div className="fact">
-                <Clock3 size={15} />
-                <small>{locale === "en" ? "Morning" : "ఉదయం"}</small>
-                <strong>{temple.visit.morning ?? "—"}</strong>
+                <Clock3 size={16} />
+                <div className="fact-content">
+                  <small>{locale === "en" ? "Morning" : "ఉదయం"}</small>
+                  <strong>{temple.visit.morning ?? "—"}</strong>
+                </div>
               </div>
               <div className="fact">
-                <Clock3 size={15} />
-                <small>{locale === "en" ? "Evening" : "సాయంత్రం"}</small>
-                <strong>{temple.visit.evening ?? "—"}</strong>
+                <Clock3 size={16} />
+                <div className="fact-content">
+                  <small>{locale === "en" ? "Evening" : "సాయంత్రం"}</small>
+                  <strong>{temple.visit.evening ?? "—"}</strong>
+                </div>
               </div>
               <div className="fact">
-                <MapPin size={15} />
-                <small>{locale === "en" ? "Best visit window" : "అనుకూల సమయం"}</small>
-                <strong>{temple.visit.bestWindow ?? (locale === "en" ? "Check with temple office" : "ఆలయ కార్యాలయాన్ని సంప్రదించండి")}</strong>
+                <MapPin size={16} />
+                <div className="fact-content">
+                  <small>{locale === "en" ? "Best visit window" : "అనుకూల సమయం"}</small>
+                  <strong>{temple.visit.bestWindow ?? (locale === "en" ? "Check with temple office" : "ఆలయ కార్యాలయాన్ని సంప్రదించండి")}</strong>
+                </div>
               </div>
               <div className="fact">
-                <Accessibility size={15} />
-                <small>{locale === "en" ? "Accessibility" : "సౌలభ్యం"}</small>
-                <strong>{temple.visit.accessibility ?? (locale === "en" ? "Contact temple for accessibility info" : "సౌలభ్య సమాచారం కోసం సంప్రదించండి")}</strong>
+                <Accessibility size={16} />
+                <div className="fact-content">
+                  <small>{locale === "en" ? "Accessibility" : "సౌలభ్యం"}</small>
+                  <strong>{temple.visit.accessibility ?? (locale === "en" ? "Contact temple for accessibility info" : "సౌలభ్య సమాచారం కోసం సంప్రదించండి")}</strong>
+                </div>
               </div>
             </div>
 
@@ -743,8 +771,25 @@ export function TempleDrawer({
       </article>
 
       <footer className="source" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "10px 16px", background: "var(--color-pale-sandalwood)", borderTop: "1px solid var(--color-light-sandalwood)", fontSize: 12, color: "var(--color-soft-stone)" }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-          <ShieldCheck size={15} color="#16a34a" />
+        <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
+          {temple.evidenceTier && temple.evidenceTier !== "governed" ? (
+            <span
+              style={{
+                fontSize: 11,
+                fontWeight: 600,
+                padding: "1px 8px",
+                borderRadius: 999,
+                background: temple.evidenceTier === "community_attributed" ? "#fef3c7" : "#dbeafe",
+                color: temple.evidenceTier === "community_attributed" ? "#92400e" : "#1e40af",
+              }}
+            >
+              {locale === "en"
+                ? temple.evidenceTier === "community_attributed" ? "Community-sourced" : "Source-attributed"
+                : temple.evidenceTier === "community_attributed" ? "సంఘ-ఆధారిత" : "మూల-ఆధారిత"}
+            </span>
+          ) : (
+            <ShieldCheck size={15} color="#16a34a" />
+          )}
           <span>{locale === "en" ? `Status: ${temple.sourceStatus}` : `స్థితి: ${temple.sourceStatus}`}</span>
         </div>
         <a

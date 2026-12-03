@@ -43,9 +43,9 @@ export class GeographyRepository {
   }
 
   /**
-   * List districts for a state with dynamic aggregate published temple counts
+   * List districts for a state or nationwide with dynamic aggregate published temple counts
    */
-  async listDistricts(stateId: string, filters?: Filters): Promise<DistrictSummaryRow[]> {
+  async listDistricts(stateId?: string | null, filters?: Filters): Promise<DistrictSummaryRow[]> {
     const db = getDb();
 
     let query = db
@@ -66,10 +66,13 @@ export class GeographyRepository {
         "d.display_order as displayOrder",
       ])
       .select(sql<number>`count(distinct "t"."id")::int`.as("templeCount"))
-      .where("d.state_id", "=", stateId)
       .where("d.status", "=", "active")
       .groupBy("d.id")
       .orderBy("d.display_order", "asc");
+
+    if (stateId) {
+      query = query.where("d.state_id", "=", stateId);
+    }
 
     if (filters) {
       if (filters.tradition && filters.tradition.length > 0) {

@@ -25,7 +25,7 @@ export const getDistrictCached = cache(
 
 export const getStateCached = cache(
   unstable_cache(
-    (slug: string = "andhra-pradesh") =>
+    (slug: string = "all") =>
       publicCatalogService.getState(slug),
     ["getState"],
     { revalidate: 300, tags: ["states"] }
@@ -37,7 +37,7 @@ export const listDistrictsCached = cache(
     // UI contract is DistrictWithCount (flat, repository shape) — map the
     // nested API wire shape ({name:{en,te}, centroid:{...}}) to it so pages
     // can pass rows straight to AtlasShell without `as any` bridges.
-    async (state: string = "andhra-pradesh"): Promise<DistrictWithCount[]> => {
+    async (state: string = "all"): Promise<DistrictWithCount[]> => {
       const rows = await publicCatalogService.listDistricts(state);
       return rows.map((r) => ({
         id: r.id,
@@ -59,7 +59,7 @@ export const listDistrictsCached = cache(
 
 export const listTemplesCached = cache(
   unstable_cache(
-    (state: string = "andhra-pradesh", params: Record<string, unknown> = {}) =>
+    (state: string = "all", params: Record<string, unknown> = {}) =>
       publicCatalogService.listTemples(state, params as any),
     ["listTemples"],
     { revalidate: 300, tags: ["temples"] }
@@ -77,7 +77,7 @@ export const getRouteCached = cache(
 
 export const listRoutesCached = cache(
   unstable_cache(
-    (state: string = "andhra-pradesh") =>
+    (state: string = "all") =>
       publicCatalogService.listRoutes(state),
     ["listRoutes"],
     { revalidate: 300, tags: ["routes"] }

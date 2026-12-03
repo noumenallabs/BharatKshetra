@@ -24,7 +24,7 @@ export function HeroSection() {
         backgroundColor: "var(--color-jasmine-canvas)",
         borderColor: "var(--color-light-sandalwood)",
       }}
-      aria-label="Dvara Hero Introduction"
+      aria-label="Bharat Kshetra Hero Introduction"
     >
       {/* Subtle cartographic background texture */}
       <div

@@ -23,15 +23,24 @@ export async function GET(request: Request) {
 
   const requestId = getRequestIdForGuard(request);
   const traceHeaders = getTraceHeaders(request);
+  const url = new URL(request.url);
   const log = createModuleLogger("api:admin:temples:list", { requestId });
   tagSentry(requestId);
   const _start = Date.now();
   try {
+    const stateSlug = url.searchParams.get("stateSlug") || undefined;
+    const status = url.searchParams.get("status") || undefined;
+    const search = url.searchParams.get("search") || undefined;
+    const cursor = url.searchParams.get("cursor") || undefined;
+    const limit = Math.min(Math.max(Number(url.searchParams.get("limit") || 100), 1), 500);
     const temples = await adminCatalogService.listTemples(
-      {},
+      { ...(status ? { status } : {}), ...(search ? { search } : {}) },
       {
         role: auth.session.user.role,
         includeDrafts: true,
+        ...(stateSlug && stateSlug !== "all" ? { stateSlug } : {}),
+        ...(cursor ? { cursor } : {}),
+        limit,
       }
     );
     log.info({ route: "GET /api/v1/admin/temples", statusCode: 200, durationMs: Date.now()-_start, count: temples.items.length }, "request ok");
@@ -39,7 +48,7 @@ export async function GET(request: Request) {
       {
         success: true,
         data: temples.items,
-        meta: { total: temples.total ?? temples.items.length },
+        meta: { total: temples.total ?? temples.items.length, hasMore: temples.hasMore, nextCursor: temples.nextCursor },
       },
       { headers: { "x-request-id": requestId, ...traceHeaders } }
     );

@@ -485,6 +485,9 @@ export const templeSummarySchema = z.object({
     "disputed",
     "unknown",
   ]),
+  // How the record's public content is backed. Absent on legacy snapshots
+  // (treated as "governed" — the human editorial track).
+  evidenceTier: z.enum(["source_attributed", "community_attributed", "governed"]).optional(),
   saved: z.boolean(),
   canonicalUrl: z.string(),
 });

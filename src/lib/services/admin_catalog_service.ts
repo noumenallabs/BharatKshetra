@@ -60,6 +60,11 @@ function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
     review: "review",
     needs_sources: "needs_sources",
     ready_to_publish: "ready_to_publish",
+    ready_for_editorial_review: "review",
+    in_editorial_review: "review",
+    ready_for_fact_check: "review",
+    in_fact_check: "review",
+    correction_required: "needs_sources",
   };
   const rawStatus = row.status ?? "draft";
   const mappedStatus = statusMap[rawStatus] ?? "draft";
@@ -74,7 +79,9 @@ function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
       en: row.locality_en ?? row.localityEn ?? district?.name_en ?? "Unknown",
       te: row.locality_te ?? row.localityTe ?? row.locality_en ?? "Unknown",
     },
-    primaryDeity: row.primary_deity ?? "Unknown",
+    primaryDeity: row.primary_deity
+      ? String(row.primary_deity).charAt(0).toUpperCase() + String(row.primary_deity).slice(1)
+      : "Unknown",
     deityTe: undefined,
     complexType: "Standalone Temple Complex",
     tradition: "Unknown",
@@ -86,7 +93,7 @@ function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
     districtSlug: district?.slug ?? row.district_slug ?? row.districtSlug ?? "unknown",
     districtName: district?.name_en ?? district?.nameEn ?? row.district_name ?? "Unknown",
     districtNameTe: district?.name_te ?? district?.nameTe ?? undefined,
-    stateSlug: row.state_slug ?? "andhra-pradesh",
+    stateSlug: row.state_slug ?? row.stateSlug ?? "unknown",
     setting: "Town",
     settingIcon: "building-2",
     coordinates: {
@@ -117,6 +124,8 @@ function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
     sources: [],
     status: mappedStatus,
     prominence: (row.prominence as AdminTemple["prominence"]) ?? "standard",
+    evidenceTier: (row.evidence_tier as AdminTemple["evidenceTier"]) ?? "governed",
+    autoAdmittedAt: row.auto_admitted_at ?? undefined,
     images: [],
     tags: [],
     rating: undefined,
@@ -311,10 +320,12 @@ export class AdminCatalogService {
       }
     }
 
-    // Fast path: published-only delegates to templeRepository (reuse per spec)
-    if (!includeDrafts && !filters.status) {
+    // Fast path: published-only delegates to templeRepository (reuse per spec).
+    // Only when a single state is requested; otherwise fall through to the
+    // cross-state DB query below.
+    if (!includeDrafts && !filters.status && options.stateSlug) {
       try {
-        const stateSlug = options.stateSlug ?? "andhra-pradesh";
+        const stateSlug = options.stateSlug;
         const state = await geographyRepository.getStateBySlug(stateSlug);
         if (!state) return { items: [], hasMore: false, nextCursor: null, total: 0 };
         const repoParams: TempleFilterParams = {
@@ -355,14 +366,23 @@ export class AdminCatalogService {
     // Admin query: include drafts — full Kysely query
     try {
       const db = getDb();
-      const stateSlug = options.stateSlug ?? "andhra-pradesh";
-      const state = await geographyRepository.getStateBySlug(stateSlug);
-      if (!state) return { items: [], hasMore: false, nextCursor: null, total: 0 };
+      // No stateSlug means all states (never default to one state's scope —
+      // that hid every other state's drafts from the review queue).
+      let state: { id: string } | null = null;
+      if (options.stateSlug) {
+        state = await geographyRepository.getStateBySlug(options.stateSlug);
+        if (!state) return { items: [], hasMore: false, nextCursor: null, total: 0 };
+      }
 
-      const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
+      const limit = Math.min(Math.max(options.limit ?? 100, 1), 500);
       let query = db
         .selectFrom("temples as t")
         .innerJoin("districts as d", "d.id", "t.district_id")
+        .innerJoin("states as s", "s.id", "t.state_id")
+        .leftJoin("temple_traditions as tt", (join) =>
+          join.onRef("tt.temple_id", "=", "t.id").on("tt.is_primary", "=", true as any)
+        )
+        .leftJoin("traditions as tr", "tr.id", "tt.tradition_id")
         .select([
           "t.id",
           "t.canonical_slug",
@@ -381,8 +401,12 @@ export class AdminCatalogService {
           "d.slug as districtSlug",
           "d.name_en as districtName",
           "d.name_te as districtNameTe",
-        ])
-        .where("t.state_id", "=", state.id);
+          "s.slug as state_slug",
+          "tr.slug as primary_deity",
+        ]);
+      if (state) {
+        query = query.where("t.state_id", "=", (state as { id: string }).id);
+      }
 
       if (!includeDrafts) {
         query = query.where("t.status", "=", "published");
@@ -392,7 +416,13 @@ export class AdminCatalogService {
 
       if (filters.districtSlug || options.districtSlug) {
         const dSlug = (filters.districtSlug ?? options.districtSlug)!;
-        query = query.where((eb) => eb.or([eb("d.slug", "=", dSlug), eb("d.id", "=", dSlug)]));
+        // Guard the uuid comparison: a slug value would throw
+        // "invalid input syntax for type uuid" and empty the whole list.
+        query = query.where((eb) =>
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(dSlug)
+            ? eb.or([eb("d.slug", "=", dSlug), eb("d.id", "=", dSlug)])
+            : eb("d.slug", "=", dSlug)
+        );
       }
 
       const search = options.search ?? filters.search;
@@ -425,6 +455,17 @@ export class AdminCatalogService {
         }
       }
 
+      // Real catalog total for the active filters (distinct: the primary-tradition
+      // left join can fan out). Powers "of N total" and the sidebar badges.
+      let total = 0;
+      try {
+        const countRow = await query
+          .clearSelect()
+          .select((eb) => eb.fn.count<number>("t.id").distinct().as("total"))
+          .executeTakeFirst();
+        total = Number(countRow?.total ?? 0);
+      } catch {}
+
       query = query.orderBy("t.name_en", "asc").orderBy("t.id", "asc");
 
       const rows = await query.limit(limit + 1).execute();
@@ -441,7 +482,7 @@ export class AdminCatalogService {
         nextCursor = Buffer.from(JSON.stringify({ name: last.name_en, id: last.id })).toString("base64");
       }
 
-      return { items, hasMore, nextCursor, total: items.length };
+      return { items, hasMore, nextCursor, total };
     } catch (err) {
       // DB not configured or query failed — fallback to empty (spec: fallback to [])
       return { items: [], hasMore: false, nextCursor: null, total: 0 };
@@ -462,8 +503,13 @@ export class AdminCatalogService {
         .selectFrom("temples as t")
         .leftJoin("record_revisions as rr", "rr.id", "t.published_revision_id")
         .leftJoin("districts as d", "d.id", "t.district_id")
+        .leftJoin("states as s", "s.id", "t.state_id")
+        .leftJoin("temple_traditions as tt", (join) =>
+          join.onRef("tt.temple_id", "=", "t.id").on("tt.is_primary", "=", true as any)
+        )
+        .leftJoin("traditions as tr", "tr.id", "tt.tradition_id")
         .selectAll("t")
-        .select(["rr.snapshot", "d.slug as districtSlug", "d.name_en as districtName", "d.name_te as districtNameTe"])
+        .select(["rr.snapshot", "d.slug as districtSlug", "d.name_en as districtName", "d.name_te as districtNameTe", "s.slug as state_slug", "tr.slug as primary_deity"])
         .where("t.id", "=", id)
         .executeTakeFirst();
 
@@ -517,9 +563,18 @@ export class AdminCatalogService {
         .selectFrom("temples as t")
         .leftJoin("record_revisions as rr", "rr.id", "t.published_revision_id")
         .leftJoin("districts as d", "d.id", "t.district_id")
+        .leftJoin("states as s", "s.id", "t.state_id")
+        .leftJoin("temple_traditions as tt", (join) =>
+          join.onRef("tt.temple_id", "=", "t.id").on("tt.is_primary", "=", true as any)
+        )
+        .leftJoin("traditions as tr", "tr.id", "tt.tradition_id")
         .selectAll("t")
-        .select(["rr.snapshot", "d.slug as districtSlug", "d.name_en as districtName", "d.name_te as districtNameTe"])
-        .where((eb) => eb.or([eb("t.canonical_slug", "=", slug), eb("t.id", "=", slug)]));
+        .select(["rr.snapshot", "d.slug as districtSlug", "d.name_en as districtName", "d.name_te as districtNameTe", "s.slug as state_slug", "tr.slug as primary_deity"])
+        .where((eb) =>
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug)
+            ? eb.or([eb("t.canonical_slug", "=", slug), eb("t.id", "=", slug)])
+            : eb("t.canonical_slug", "=", slug)
+        );
 
       if (stateSlug) {
         try {
@@ -601,7 +656,15 @@ export class AdminCatalogService {
       districtId = fallbackDistrict.id;
     }
 
-    const id = (input as any).id ?? createUuidV7();
+    // Never trust a client-supplied id: only reuse it when it is a real UUID,
+    // otherwise generate one (the editor sends the slug as a placeholder id
+    // for new records, which is not a valid uuid PK).
+    const rawId = (input as any).id;
+    const id =
+      typeof rawId === "string" &&
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(rawId)
+        ? rawId
+        : createUuidV7();
     const now = new Date().toISOString();
     const slug = input.slug;
 
@@ -660,7 +723,8 @@ export class AdminCatalogService {
         .execute();
     } catch {}
 
-    // Audit event
+    // Audit event (real schema: actor_id/request_id are NOT NULL uuids;
+    // roles are names, never uuids, so the actor uuid is fixed system).
     try {
       await db
         .insertInto("audit_events")
@@ -669,8 +733,11 @@ export class AdminCatalogService {
           entity_type: "temple",
           entity_id: id,
           action: "CREATE",
-          actor_id: options.role ?? "system",
+          actor_id: "00000000-0000-0000-0000-000000000001",
           actor_role: options.role ?? "system",
+          request_id: createUuidV7(),
+          success: true,
+          reason: `Admin create temple ${slug}`,
           diff: JSON.stringify({ after: input }) as any,
           created_at: now,
         } as any)
@@ -708,7 +775,11 @@ export class AdminCatalogService {
     const existing = await db
       .selectFrom("temples")
       .selectAll()
-      .where((eb) => eb.or([eb("canonical_slug", "=", slugOrId), eb("id", "=", slugOrId)]))
+      .where((eb) =>
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slugOrId)
+          ? eb.or([eb("canonical_slug", "=", slugOrId), eb("id", "=", slugOrId)])
+          : eb("canonical_slug", "=", slugOrId)
+      )
       .executeTakeFirst();
 
     if (!existing) return null;
@@ -750,18 +821,39 @@ export class AdminCatalogService {
     }
     if (updates.slug && updates.slug !== existing.canonical_slug) {
       patch.canonical_slug = updates.slug;
-      // keep redirect
+      // keep redirect (real schema: entity_type/entity_id/old_slug/state_id)
       try {
         await db
           .insertInto("slug_redirects")
           .values({
             id: createUuidV7(),
-            source_slug: existing.canonical_slug,
-            target_slug: updates.slug,
             entity_type: "temple",
+            entity_id: existing.id,
+            old_slug: existing.canonical_slug,
+            state_id: (existing as any).state_id,
             created_at: now,
           } as any)
           .execute();
+      } catch {}
+    }
+
+    // Primary deity <-> temple_traditions (traditions.slug holds deity slugs
+    // like "shiva"). Replaces the primary link so drawer edits round-trip.
+    if (updates.primaryDeity) {
+      try {
+        const trad = await db
+          .selectFrom("traditions")
+          .select(["id"])
+          .where("slug", "=", updates.primaryDeity.toLowerCase())
+          .executeTakeFirst();
+        if (trad) {
+          await db.deleteFrom("temple_traditions").where("temple_id", "=", existing.id).where("is_primary", "=", true as any).execute();
+          await db
+            .insertInto("temple_traditions")
+            .values({ temple_id: existing.id, tradition_id: (trad as any).id, is_primary: true } as any)
+            .onConflict((oc) => oc.columns(["temple_id", "tradition_id"]).doUpdateSet({ is_primary: true } as any))
+            .execute();
+        }
       } catch {}
     }
 
@@ -801,17 +893,20 @@ export class AdminCatalogService {
           entity_type: "temple",
           entity_id: existing.id,
           action: "UPDATE",
-          actor_id: options.role ?? "system",
+          actor_id: "00000000-0000-0000-0000-000000000001",
           actor_role: options.role ?? "system",
+          request_id: createUuidV7(),
+          success: true,
+          reason: `Admin update temple ${existing.canonical_slug}`,
           diff: JSON.stringify({ before: existing, after: patch }) as any,
           created_at: now,
         } as any)
         .execute();
     } catch {}
 
-    const refreshed = await db.selectFrom("temples").selectAll().where("id", "=", existing.id).executeTakeFirst();
+    const refreshed = await this.getTempleById(existing.id, { ...options, includeDrafts: true });
     if (!refreshed) return null;
-    return mapTempleRowToAdmin(refreshed);
+    return refreshed;
   }
 
   /** Alias for updateTemple */
@@ -1087,6 +1182,13 @@ export class AdminCatalogService {
 
   /**
    * Admin updateCorrectionStatus.
+   *
+   * On "approved", the admin's acceptance IS the manual verification event for
+   * the correction's post-publish QA loop: a safe field mapping is applied
+   * (sthala_purana → summary_en with status "verified"), a fact-check approval
+   * row records the human decision, and the temple is republished through the
+   * gated path. Records whose gates refuse stay in correction_required with the
+   * fix applied — the admin can finish via the normal publish workbench.
    */
   async updateCorrectionStatus(
     id: string,
@@ -1110,11 +1212,133 @@ export class AdminCatalogService {
       .where("id", "=", id as any)
       .execute();
 
+    if (status === "approved") {
+      await this.applyApprovedCorrection(id, notes, options);
+    }
+
     const updated = await this.getCorrection(id);
     if (!updated) {
       throw new Error(`Correction with ID '${id}' not found`);
     }
     return updated;
+  }
+
+  /**
+   * Applies an approved correction: field update + human fact-check approval +
+   * republish attempt. Best-effort republish — gate failures leave the temple
+   * in correction_required with the fix already applied, surfaced in the audit
+   * event.
+   */
+  private async applyApprovedCorrection(
+    correctionId: string,
+    notes?: string,
+    options: { role?: AdminRole; reviewedBy?: string } = {}
+  ): Promise<void> {
+    const db = getDb();
+    const correction = await db
+      .selectFrom("correction_submissions")
+      .selectAll()
+      .where("id", "=", correctionId as any)
+      .executeTakeFirst();
+    if (!correction || !(correction as any).temple_id) return;
+
+    const templeId = (correction as any).temple_id as string;
+    const temple = await db
+      .selectFrom("temples")
+      .selectAll()
+      .where("id", "=", templeId)
+      .executeTakeFirst();
+    if (!temple) return;
+
+    const field = String((correction as any).field ?? "");
+    const suggested = String((correction as any).suggested_correction ?? "").trim();
+    const actorId = "00000000-0000-0000-0000-000000000001";
+
+    // Safe field mapping: an admin-verified correction may assert "verified"
+    // provenance on the field it fixes. Unmapped categories (logistics, other)
+    // are left to the admin temple editor — the delist/republish cycle still
+    // runs so the admin can fix them there.
+    const appliedFields: Record<string, unknown> = {};
+    if (field === "sthala_purana" && suggested.length >= 10) {
+      appliedFields.summary_en = suggested;
+      appliedFields.summary_en_status = "verified";
+    }
+    if (Object.keys(appliedFields).length > 0) {
+      appliedFields.updated_at = new Date().toISOString();
+      await db.updateTable("temples").set(appliedFields as any).where("id", "=", templeId).execute();
+    }
+
+    // Human verification event (the admin accepted this correction).
+    const { publishTemple } = await import("@/lib/editorial/publishing");
+    const { createUuidV7: uuid } = await import("@/lib/db");
+    const latestRev: any = await db
+      .selectFrom("record_revisions")
+      .select(["id"])
+      .where("entity_type", "=", "temple")
+      .where("entity_id", "=", templeId)
+      .orderBy("revision_number", "desc")
+      .executeTakeFirst();
+    const revisionId: string | undefined = latestRev?.id;
+    await db.insertInto("editorial_reviews").values({
+      id: uuid(),
+      record_id: templeId,
+      revision_id: revisionId ?? uuid(),
+      stage: "fact_check",
+      decision: "approved",
+      // reviewed_by is a UUID column (system actor); the human reviewer is
+      // recorded in the reason text.
+      reason: `Correction verified and applied by ${options.reviewedBy ?? "admin"}: ${notes ?? field}`.slice(0, 2000),
+      blocking_issues: [] as any,
+      reviewed_by: "00000000-0000-0000-0000-000000000001",
+      reviewed_at: new Date().toISOString(),
+    } as any).execute();
+
+    await db
+      .updateTable("temples")
+      .set({ status: "ready_to_publish", updated_at: new Date().toISOString() } as any)
+      .where("id", "=", templeId)
+      .where("status", "=", "correction_required")
+      .execute();
+
+    // The admin's acceptance IS the resolution — close the correction before
+    // republishing, because the publishing gate treats "accepted" corrections
+    // as unresolved blockers. If the republish then fails, the audit event
+    // records it and the admin can retry via the publish workbench.
+    await db
+      .updateTable("correction_submissions")
+      .set({ status: "closed", updated_at: new Date().toISOString() } as any)
+      .where("id", "=", correctionId as any)
+      .execute();
+
+    const evidenceTier = (temple as any).evidence_tier as string | undefined;
+    try {
+      await publishTemple({
+        templeId,
+        actorId: uuid(),
+        actorRole: "administrator" as any,
+        reason: `Republished after verified correction ${correctionId}`,
+        requestId: uuid(),
+        autoAdmission:
+          evidenceTier === "source_attributed" || evidenceTier === "community_attributed"
+            ? {
+                tier: evidenceTier as "source_attributed" | "community_attributed",
+                reason: "republished after manual correction verification",
+              }
+            : undefined,
+      });
+    } catch (e: any) {
+      await db.insertInto("audit_events").values({
+        id: uuid(),
+        actor_id: actorId,
+        action: "correction_republish_failed",
+        entity_type: "temple",
+        entity_id: templeId,
+        actor_role: options.role ?? "administrator",
+        diff: { correctionId, error: String(e?.message || e).slice(0, 500), blockingIssues: e?.blockingIssues ?? [] } as any,
+        request_id: uuid(),
+        success: false,
+      } as any).execute();
+    }
   }
 
   /**

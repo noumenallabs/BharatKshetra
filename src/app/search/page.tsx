@@ -27,6 +27,7 @@ interface SearchResult {
   districtName?: string;
   deity?: string;
   setting?: string;
+  evidenceTier?: string;
   url: string;
 }
 
@@ -59,7 +60,8 @@ function SearchContent() {
           id: it.id, slug: it.slug, titleEn: it.title ?? it.titleEn ?? it.slug,
           titleTe: it.titleTe ?? null, subtitle: it.subtitle ?? it.districtName ?? "",
           districtName: it.districtName, deity: it.deity, setting: it.setting,
-          url: it.kind === "district" ? `/andhra-pradesh/districts/${it.slug}` : `/andhra-pradesh/temples/${it.slug}`,
+          evidenceTier: it.evidenceTier,
+          url: it.kind === "district" ? `/?district=${it.slug}` : `/?temple=${it.slug}`,
         }));
         setLiveResults(mapped); setLiveError(null);
       })
@@ -186,8 +188,8 @@ function SearchContent() {
           </h1>
           <p style={{ margin: "4px 0 0", fontSize: 13, color: "var(--color-soft-stone)" }}>
             {locale === "en"
-              ? "Search across 78 documented kshetras, 26 districts, and sacred pilgrimage traditions."
-              : "26 జిల్లాల పరిధిలోని 78 పవిత్ర క్షేత్రాలు మరియు సంప్రదాయాలను శోధించండి."}
+              ? "Search the living temple atlas — documented kshetras, districts, and sacred pilgrimage traditions."
+              : "పవిత్ర క్షేత్రాలు, జిల్లాలు మరియు సంప్రదాయాలను శోధించండి."}
           </p>
         </div>
 
@@ -510,6 +512,23 @@ function SearchContent() {
                         >
                           {item.type}
                         </span>
+
+                        {item.type === "temple" && item.evidenceTier === "community_attributed" && (
+                          <span
+                            style={{
+                              fontSize: 9,
+                              fontWeight: 700,
+                              textTransform: "uppercase",
+                              letterSpacing: "0.05em",
+                              padding: "2px 6px",
+                              borderRadius: 4,
+                              background: "#fef3c7",
+                              color: "#92400e",
+                            }}
+                          >
+                            {locale === "en" ? "Community" : "సంఘ-ఆధారిత"}
+                          </span>
+                        )}
 
                         <strong style={{ fontSize: 16, color: "var(--color-black-stone)" }}>
                           {item.titleEn}

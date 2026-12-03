@@ -153,7 +153,7 @@ export function AtlasMap({ onTempleSelect, onDistrictSelect, className }: AtlasM
         container: mapContainer.current,
         style: {
           version: 8,
-          name: "Dvara Living Sacred Atlas",
+          name: "Bharat Kshetra Living Sacred Atlas",
           sources: {},
           layers: [
             {

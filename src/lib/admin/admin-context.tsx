@@ -34,6 +34,7 @@ interface AdminContextValue {
   auditLogs: AdminAuditEvent[];
   mediaAssets: AdminMediaItem[];
   toasts: ToastNotification[];
+  isHydrated: boolean;
   stats: {
     totalTemples: number;
     publishedTemples: number;
@@ -76,6 +77,13 @@ interface AdminContextValue {
   showToast: (message: string, type?: "success" | "error" | "info") => void;
   removeToast: (id: string) => void;
   resetToSeedData: () => void;
+  refreshTemples: (stateSlug?: string, search?: string) => void;
+  loadMoreTemples: () => void;
+  templesHasMore: boolean;
+  templesLoading: boolean;
+  templesScope: string;
+  templesTotal: number;
+  allStates: { slug: string; name: string }[];
 }
 
 const AdminContext = createContext<AdminContextValue | null>(null);
@@ -91,102 +99,169 @@ const STORAGE_KEYS = {
 };
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
-  const [temples, setTemples] = useState<AdminTemple[]>(() => {
-    if (typeof window === "undefined") return INITIAL_TEMPLES;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.TEMPLES);
-      return saved ? JSON.parse(saved) : INITIAL_TEMPLES;
-    } catch {
-      return INITIAL_TEMPLES;
-    }
-  });
-  const [districts, setDistricts] = useState<AdminDistrict[]>(() => {
-    if (typeof window === "undefined") return INITIAL_DISTRICTS;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.DISTRICTS);
-      return saved ? JSON.parse(saved) : INITIAL_DISTRICTS;
-    } catch {
-      return INITIAL_DISTRICTS;
-    }
-  });
-  const [routes, setRoutes] = useState<AdminPilgrimageRoute[]>(() => {
-    if (typeof window === "undefined") return INITIAL_ROUTES;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.ROUTES);
-      return saved ? JSON.parse(saved) : INITIAL_ROUTES;
-    } catch {
-      return INITIAL_ROUTES;
-    }
-  });
-  const [sources, setSources] = useState<AdminSourceCitation[]>(() => {
-    if (typeof window === "undefined") return INITIAL_SOURCES;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.SOURCES);
-      return saved ? JSON.parse(saved) : INITIAL_SOURCES;
-    } catch {
-      return INITIAL_SOURCES;
-    }
-  });
-  const [corrections, setCorrections] = useState<AdminCorrectionSubmission[]>(() => {
-    if (typeof window === "undefined") return INITIAL_CORRECTIONS;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.CORRECTIONS);
-      return saved ? JSON.parse(saved) : INITIAL_CORRECTIONS;
-    } catch {
-      return INITIAL_CORRECTIONS;
-    }
-  });
-  const [auditLogs, setAuditLogs] = useState<AdminAuditEvent[]>(() => {
-    if (typeof window === "undefined") return INITIAL_AUDIT_EVENTS;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.AUDIT);
-      return saved ? JSON.parse(saved) : INITIAL_AUDIT_EVENTS;
-    } catch {
-      return INITIAL_AUDIT_EVENTS;
-    }
-  });
-  const [mediaAssets, setMediaAssets] = useState<AdminMediaItem[]>(() => {
-    if (typeof window === "undefined") return INITIAL_MEDIA;
-    try {
-      const saved = localStorage.getItem(STORAGE_KEYS.MEDIA);
-      return saved ? JSON.parse(saved) : INITIAL_MEDIA;
-    } catch {
-      return INITIAL_MEDIA;
-    }
-  });
+  const [temples, setTemples] = useState<AdminTemple[]>(INITIAL_TEMPLES);
+  const [districts, setDistricts] = useState<AdminDistrict[]>(INITIAL_DISTRICTS);
+  const [routes, setRoutes] = useState<AdminPilgrimageRoute[]>(INITIAL_ROUTES);
+  const [sources, setSources] = useState<AdminSourceCitation[]>(INITIAL_SOURCES);
+  const [corrections, setCorrections] = useState<AdminCorrectionSubmission[]>(INITIAL_CORRECTIONS);
+  const [auditLogs, setAuditLogs] = useState<AdminAuditEvent[]>(INITIAL_AUDIT_EVENTS);
+  const [mediaAssets, setMediaAssets] = useState<AdminMediaItem[]>(INITIAL_MEDIA);
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
+  const [isHydrated, setIsHydrated] = useState(false);
+
+  // Hydrate from localStorage once on client mount (avoids SSR hydration mismatch)
+  useEffect(() => {
+    try {
+      const savedTemples = localStorage.getItem(STORAGE_KEYS.TEMPLES);
+      if (savedTemples) {
+        const parsed = JSON.parse(savedTemples);
+        if (Array.isArray(parsed)) setTemples(parsed);
+      }
+
+      const savedDistricts = localStorage.getItem(STORAGE_KEYS.DISTRICTS);
+      if (savedDistricts) {
+        const parsed = JSON.parse(savedDistricts);
+        if (Array.isArray(parsed)) setDistricts(parsed);
+      }
+
+      const savedRoutes = localStorage.getItem(STORAGE_KEYS.ROUTES);
+      if (savedRoutes) {
+        const parsed = JSON.parse(savedRoutes);
+        if (Array.isArray(parsed)) setRoutes(parsed);
+      }
+
+      const savedSources = localStorage.getItem(STORAGE_KEYS.SOURCES);
+      if (savedSources) {
+        const parsed = JSON.parse(savedSources);
+        if (Array.isArray(parsed)) setSources(parsed);
+      }
+
+      const savedCorrections = localStorage.getItem(STORAGE_KEYS.CORRECTIONS);
+      if (savedCorrections) {
+        const parsed = JSON.parse(savedCorrections);
+        if (Array.isArray(parsed)) setCorrections(parsed);
+      }
+
+      const savedAudit = localStorage.getItem(STORAGE_KEYS.AUDIT);
+      if (savedAudit) {
+        const parsed = JSON.parse(savedAudit);
+        if (Array.isArray(parsed)) setAuditLogs(parsed);
+      }
+
+      const savedMedia = localStorage.getItem(STORAGE_KEYS.MEDIA);
+      if (savedMedia) {
+        const parsed = JSON.parse(savedMedia);
+        if (Array.isArray(parsed)) setMediaAssets(parsed);
+      }
+    } catch (err) {
+      console.warn("Could not load from localStorage:", err);
+    } finally {
+      setIsHydrated(true);
+    }
+  }, []);
+
+  // Server-driven temple review paging (the catalog holds ~20k drafts; the
+  // client only ever holds the loaded pages for the active state scope).
+  const [templesTotal, setTemplesTotal] = useState<number>(0);
+  const [publishedTotal, setPublishedTotal] = useState<number>(-1);
+  const [allStates, setAllStates] = useState<{ slug: string; name: string }[]>([]);
+  const [templesScope, setTemplesScope] = useState<string>("all");
+  const [templesCursor, setTemplesCursor] = useState<string | null>(null);
+  const [templesHasMore, setTemplesHasMore] = useState(false);
+  const [templesLoading, setTemplesLoading] = useState(false);
+  const templesScopeRef = React.useRef("all");
+  const templesCursorRef = React.useRef<string | null>(null);
+
+  const templesSearchRef = React.useRef("");
+  const fetchTemplePage = useCallback(async (scope: string, cursor: string | null, append: boolean) => {
+    setTemplesLoading(true);
+    try {
+      const params = new URLSearchParams({ limit: "500" });
+      if (scope !== "all") params.set("stateSlug", scope);
+      if (templesSearchRef.current.trim()) params.set("search", templesSearchRef.current.trim());
+      if (cursor) params.set("cursor", cursor);
+      const r = await fetch(`/api/v1/admin/temples?${params.toString()}`, { credentials: "include" });
+      const j = await (r.ok ? r.json() : null);
+      if (!j?.data || !Array.isArray(j.data)) return;
+      const items = j.data as AdminTemple[];
+      if (typeof j.meta?.total === "number") setTemplesTotal(j.meta.total);
+      setTemples((prev) => {
+        if (!append) return items;
+        const existing = new Set(prev.map((t) => t.slug));
+        return [...prev, ...items.filter((t) => !existing.has(t.slug))];
+      });
+      const next = (j.meta?.nextCursor as string | null) ?? null;
+      templesCursorRef.current = next;
+      setTemplesCursor(next);
+      setTemplesHasMore(Boolean(j.meta?.hasMore));
+    } catch {
+      // best-effort; seeds remain visible
+    } finally {
+      setTemplesLoading(false);
+    }
+  }, []);
+
+  const refreshTemples = useCallback((stateSlug: string = "all", search: string = "") => {
+    templesScopeRef.current = stateSlug;
+    setTemplesScope(stateSlug);
+    templesSearchRef.current = search;
+    templesCursorRef.current = null;
+    setTemplesCursor(null);
+    void fetchTemplePage(stateSlug, null, false);
+  }, [fetchTemplePage]);
+
+  const loadMoreTemples = useCallback(() => {
+    const cursor = templesCursorRef.current;
+    if (!cursor) return;
+    void fetchTemplePage(templesScopeRef.current, cursor, true);
+  }, [fetchTemplePage]);
 
   // Rehydrate via admin API routes (client→API→service) safely without importing pg/node drivers in the browser
   useEffect(() => {
     let cancelled = false;
+    void cancelled;
 
-    // 1. Temples from /api/v1/admin/temples
-    fetch("/api/v1/admin/temples", { credentials: "include" })
-      .then((r) => (r.ok ? r.json() : null))
-      .then((j) => {
-        if (cancelled || !j?.data || !Array.isArray(j.data)) return;
-        setTemples((prev) => {
-          const existing = new Set(prev.map((t) => t.slug));
-          const toAdd = (j.data as AdminTemple[]).filter((t) => !existing.has(t.slug));
-          return toAdd.length ? [...prev, ...toAdd] : prev;
-        });
-      })
-      .catch(() => {});
+    // 1. Temples from /api/v1/admin/temples (all states, first page for review)
+    void fetchTemplePage("all", null, false);
 
-    // 2. Districts from /api/v1/districts
+    // 2. Districts from /api/v1/districts (shape: {items:[...]}, all states)
     fetch("/api/v1/districts")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
-        if (cancelled || !j?.data || !Array.isArray(j.data)) return;
+        const list = j?.data?.items ?? j?.items ?? j?.data ?? [];
+        if (cancelled || !Array.isArray(list)) return;
         setDistricts((prev) => {
           const bySlug = new Map(prev.map((d) => [d.slug, d]));
-          for (const d of j.data) {
-            const existing = bySlug.get(d.slug);
+          for (const d of list) {
+            const slug = d.slug;
+            if (!slug) continue;
+            const existing = bySlug.get(slug);
             if (existing) {
-              bySlug.set(d.slug, {
+              bySlug.set(slug, {
                 ...existing,
                 templeCount: d.templeCount ?? existing.templeCount,
-                name: { en: d.nameEn || d.name_en || existing.name.en, te: d.nameTe || d.name_te || existing.name.te },
+                name: {
+                  en: d.name?.en || d.nameEn || d.name_en || existing.name.en,
+                  te: d.name?.te || d.nameTe || d.name_te || existing.name.te,
+                },
+              });
+            } else {
+              bySlug.set(slug, {
+                id: d.id || slug,
+                code: d.code || slug.slice(0, 3).toUpperCase(),
+                slug,
+                name: { en: d.name?.en || d.nameEn || d.name_en || slug, te: d.name?.te || d.nameTe || d.name_te || "" },
+                stateSlug: d.stateSlug || d.state_slug || "unknown",
+                headquarters: d.name?.en || slug,
+                geographicalRegion: "",
+                rivers: [],
+                culturalSummary: "",
+                culturalSummaryTe: undefined,
+                historicalSignificance: "",
+                templeCount: d.templeCount ?? 0,
+                coordinates: d.centroid ? { lat: d.centroid.latitude ?? 0, lng: d.centroid.longitude ?? 0 } : { lat: 0, lng: 0 },
+                status: "active",
+                updatedAt: new Date().toISOString(),
               });
             }
           }
@@ -195,14 +270,43 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       })
       .catch(() => {});
 
-    // 3. Routes from /api/v1/routes
+    // 2a. Global published count (the loaded review page is mostly drafts;
+    // without this the topbar reads "0 / N Published" forever).
+    fetch("/api/v1/admin/temples?status=published&limit=1", { credentials: "include" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (cancelled || typeof j?.meta?.total !== "number") return;
+        setPublishedTotal(j.meta.total);
+      })
+      .catch(() => {});
+
+    // 2b. All states from /api/v1/states (drives the state filter for every state)
+    fetch("/api/v1/states")
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        const list = j?.data ?? [];
+        if (cancelled || !Array.isArray(list)) return;
+        setAllStates(
+          list
+            .filter((s) => s?.slug)
+            .map((s) => ({ slug: s.slug, name: s.name?.en || s.slug }))
+        );
+      })
+      .catch(() => {});
+
+    // 3. Routes from /api/v1/routes (shape: {items:[...]})
     fetch("/api/v1/routes")
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
-        if (cancelled || !j?.data || !Array.isArray(j.data)) return;
+        const list = j?.data?.items ?? j?.items ?? j?.data ?? [];
+        if (cancelled || !Array.isArray(list)) return;
         setRoutes((prev) => {
           const bySlug = new Map(prev.map((r) => [r.slug, r]));
-          for (const r of j.data) bySlug.set(r.slug, r);
+          for (const r of list) {
+            if (!r?.slug) continue;
+            const existing = bySlug.get(r.slug);
+            bySlug.set(r.slug, existing ? { ...existing, ...r } : (r as AdminPilgrimageRoute));
+          }
           return Array.from(bySlug.values());
         });
       })
@@ -239,8 +343,9 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Save to localStorage when state changes
+  // Save to localStorage when state changes after initial hydration
   useEffect(() => {
+    if (!isHydrated) return;
     try {
       localStorage.setItem(STORAGE_KEYS.TEMPLES, JSON.stringify(temples));
       localStorage.setItem(STORAGE_KEYS.DISTRICTS, JSON.stringify(districts));
@@ -252,7 +357,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     } catch (err) {
       console.warn("Could not write to localStorage:", err);
     }
-  }, [temples, districts, routes, sources, corrections, auditLogs, mediaAssets]);
+  }, [isHydrated, temples, districts, routes, sources, corrections, auditLogs, mediaAssets]);
 
   const showToast = useCallback((message: string, type: "success" | "error" | "info" = "success") => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -294,65 +399,138 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     []
   );
 
-  // Temple Actions
+  // Temple Actions — all mutations persist via the admin API first (fail
+  // closed: on API failure local state is untouched and an error toasts).
+  async function apiTemple(method: string, url: string, body?: unknown): Promise<any | null> {
+    try {
+      const r = await fetch(url, {
+        method,
+        credentials: "include",
+        headers: { "content-type": "application/json" },
+        body: body === undefined ? undefined : JSON.stringify(body),
+      });
+      const j = await r.json().catch(() => null);
+      if (!r.ok || !j?.success) {
+        return null;
+      }
+      return j.data ?? null;
+    } catch {
+      return null;
+    }
+  }
+
   const addTemple = useCallback(
     (templeData: Omit<AdminTemple, "id" | "updatedAt">): AdminTemple => {
-      const newTemple: AdminTemple = {
+      const fallback: AdminTemple = {
         ...templeData,
         id: templeData.slug || `temple-${Date.now()}`,
         updatedAt: new Date().toISOString(),
       };
-      setTemples((prev) => [newTemple, ...prev]);
-      addAuditLog("CREATE", "temple", newTemple.slug, newTemple.name.en, `Added new temple record: ${newTemple.name.en}`);
-      showToast(`Created temple record: "${newTemple.name.en}"`, "success");
-      return newTemple;
+      void (async () => {
+        const created = await apiTemple("POST", "/api/v1/admin/temples", templeData);
+        if (!created) {
+          showToast(`Failed to save "${templeData.name.en}" — server rejected the record`, "error");
+          return;
+        }
+        setTemples((prev) => [created as AdminTemple, ...prev]);
+        addAuditLog("CREATE", "temple", (created as AdminTemple).slug, (created as AdminTemple).name.en, `Added new temple record: ${(created as AdminTemple).name.en}`);
+        showToast(`Created temple record: "${(created as AdminTemple).name.en}"`, "success");
+      })();
+      return fallback;
     },
     [addAuditLog, showToast]
   );
 
   const updateTemple = useCallback(
     (slug: string, updates: Partial<AdminTemple>) => {
-      setTemples((prev) =>
-        prev.map((t) => {
-          if (t.slug === slug) {
-            const updated = { ...t, ...updates, updatedAt: new Date().toISOString() };
-            addAuditLog("UPDATE", "temple", slug, updated.name.en, `Updated temple details for ${updated.name.en}`, t, updates);
-            return updated;
-          }
-          return t;
-        })
-      );
-      showToast(`Updated temple record successfully`, "success");
+      const target = temples.find((t) => t.slug === slug);
+      void (async () => {
+        const saved = target?.id
+          ? await apiTemple("PUT", `/api/v1/admin/temples/${encodeURIComponent(target.id)}`, updates)
+          : null;
+        if (!saved) {
+          showToast(`Failed to save changes — server rejected the update`, "error");
+          return;
+        }
+        setTemples((prev) =>
+          prev.map((t) => (t.slug === slug ? { ...(saved as AdminTemple), slug: t.slug } : t))
+        );
+        addAuditLog("UPDATE", "temple", slug, (saved as AdminTemple).name?.en ?? slug, `Updated temple details`, target, updates);
+        showToast(`Updated temple record successfully`, "success");
+      })();
     },
-    [addAuditLog, showToast]
+    [temples, addAuditLog, showToast]
   );
 
   const deleteTemple = useCallback(
     (slug: string) => {
+      // No hard-delete endpoint: archive instead (reversible, keeps evidence).
       const target = temples.find((t) => t.slug === slug);
-      if (!target) return;
-      setTemples((prev) => prev.filter((t) => t.slug !== slug));
-      addAuditLog("DELETE", "temple", slug, target.name.en, `Deleted temple record: ${target.name.en}`);
-      showToast(`Deleted temple: "${target.name.en}"`, "info");
+      if (!target?.id) return;
+      void (async () => {
+        const saved = await apiTemple("PUT", `/api/v1/admin/temples/${encodeURIComponent(target.id)}`, { status: "archived" });
+        if (!saved) {
+          showToast(`Failed to archive "${target.name.en}"`, "error");
+          return;
+        }
+        setTemples((prev) =>
+          prev.map((t) => (t.slug === slug ? { ...t, status: "archived" as AdminTemple["status"], updatedAt: new Date().toISOString() } : t))
+        );
+        addAuditLog("DELETE", "temple", slug, target.name.en, `Archived temple record: ${target.name.en}`);
+        showToast(`Archived temple: "${target.name.en}" (reversible via status)`, "info");
+      })();
     },
     [temples, addAuditLog, showToast]
   );
 
   const toggleTempleStatus = useCallback(
     (slug: string, newStatus: AdminTemple["status"]) => {
-      setTemples((prev) =>
-        prev.map((t) => {
-          if (t.slug === slug) {
-            const actionType = newStatus === "published" ? "PUBLISH" : newStatus === "draft" ? "UNPUBLISH" : "STATUS_CHANGE";
-            addAuditLog(actionType, "temple", slug, t.name.en, `Changed status of "${t.name.en}" to ${newStatus}`);
-            return { ...t, status: newStatus, updatedAt: new Date().toISOString() };
+      // No optimistic update: local state changes only after the server
+      // confirms, so a failed gate can never look published.
+      const target = temples.find((t) => t.slug === slug);
+      if (!target?.id) return;
+      const was = target.status;
+      void (async () => {
+        let ok = false;
+        if (newStatus === "published") {
+          const res = await apiTemple("POST", `/api/v1/admin/temples/${encodeURIComponent(target.id)}/publish`, {
+            reason: "Approved in admin review queue",
+          });
+          ok = !!res;
+          if (!res) {
+            showToast(`Publish blocked — see server response`, "error");
           }
-          return t;
-        })
-      );
-      showToast(`Status updated to ${newStatus.replace(/_/g, " ")}`, "success");
+        } else if (was === "published" && newStatus === "draft") {
+          ok = !!(await apiTemple("POST", `/api/v1/admin/temples/${encodeURIComponent(target.id)}/unpublish`, {
+            reason: "Returned to drafts from admin review queue",
+          }));
+        } else {
+          ok = !!(await apiTemple("PUT", `/api/v1/admin/temples/${encodeURIComponent(target.id)}`, { status: newStatus }));
+        }
+        if (!ok) {
+          showToast(`Status change to ${newStatus.replace(/_/g, " ")} failed on server`, "error");
+          return;
+        }
+        // Keep the global published counter in step with review actions.
+        if (newStatus === "published" && was !== "published") {
+          setPublishedTotal((p) => (p >= 0 ? p + 1 : p));
+        } else if (was === "published" && newStatus !== "published") {
+          setPublishedTotal((p) => (p > 0 ? p - 1 : p));
+        }
+        setTemples((prev) =>
+          prev.map((t) => {
+            if (t.slug === slug) {
+              const actionType = newStatus === "published" ? "PUBLISH" : newStatus === "draft" ? "UNPUBLISH" : "STATUS_CHANGE";
+              addAuditLog(actionType, "temple", slug, t.name.en, `Changed status of "${t.name.en}" to ${newStatus}`);
+              return { ...t, status: newStatus, updatedAt: new Date().toISOString() };
+            }
+            return t;
+          })
+        );
+        showToast(`Status updated to ${newStatus.replace(/_/g, " ")}`, "success");
+      })();
     },
-    [addAuditLog, showToast]
+    [temples, addAuditLog, showToast]
   );
 
   // District Actions
@@ -602,8 +780,8 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   // Derived Stats
   const stats = useMemo(() => {
     return {
-      totalTemples: temples.length,
-      publishedTemples: temples.filter((t) => t.status === "published").length,
+      totalTemples: templesTotal > 0 ? templesTotal : temples.length,
+      publishedTemples: publishedTotal >= 0 ? publishedTotal : temples.filter((t) => t.status === "published").length,
       draftTemples: temples.filter((t) => t.status === "draft").length,
       reviewTemples: temples.filter((t) => t.status === "review").length,
       needsSourcesTemples: temples.filter((t) => t.status === "needs_sources").length,
@@ -614,7 +792,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       totalSources: sources.length,
       totalMedia: mediaAssets.length,
     };
-  }, [temples, districts, routes, corrections, sources, mediaAssets]);
+  }, [temples, districts, routes, corrections, sources, mediaAssets, templesTotal, publishedTotal]);
 
   const value = useMemo(
     () => ({
@@ -626,6 +804,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       auditLogs,
       mediaAssets,
       toasts,
+      isHydrated,
       stats,
       addTemple,
       updateTemple,
@@ -648,6 +827,13 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       showToast,
       removeToast,
       resetToSeedData,
+      refreshTemples,
+      loadMoreTemples,
+      templesHasMore,
+      templesLoading,
+      templesScope,
+      templesTotal,
+      allStates,
     }),
     [
       temples,
@@ -658,7 +844,15 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       auditLogs,
       mediaAssets,
       toasts,
+      isHydrated,
       stats,
+      refreshTemples,
+      loadMoreTemples,
+      templesHasMore,
+      templesLoading,
+      templesScope,
+      templesTotal,
+      allStates,
       addTemple,
       updateTemple,
       deleteTemple,

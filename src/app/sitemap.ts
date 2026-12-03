@@ -109,6 +109,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // Build DB-driven sitemap entries with state-aware URLs and DB timestamps
 
     // For pilot phase, only states with implemented App Router pages are emitted (eliminates 404 dead links)
+    // NOTE: district/temple detail pages exist only under /andhra-pradesh/ —
+    // the auto-activation pipeline can activate other states' landing pages
+    // (src/app/[stateSlug]/page.tsx), but this gate must stay until generic
+    // /[stateSlug]/districts|temples detail routes exist.
     const implementedStates = new Set(["andhra-pradesh"]);
     const nowDate = new Date();
 

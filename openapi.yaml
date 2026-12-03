@@ -12,10 +12,23 @@ paths:
     get:
       summary: Get state
       parameters:
-        - { name: stateSlug, in: path, required: true, schema: { type: string } }
+        - {
+            name: stateSlug,
+            in: path,
+            required: true,
+            schema: { type: string },
+          }
         - { name: locale, in: query, schema: { type: string, enum: [en, te] } }
       responses:
-        "200": { description: OK, headers: { ETag: { schema: { type: string } }, x-request-id: { schema: { type: string } } } }
+        "200":
+          {
+            description: OK,
+            headers:
+              {
+                ETag: { schema: { type: string } },
+                x-request-id: { schema: { type: string } },
+              },
+          }
         "404": { $ref: "#/components/responses/NotFound" }
         "500": { $ref: "#/components/responses/InternalError" }
   /api/v1/states/{stateSlug}/districts:
@@ -31,7 +44,12 @@ paths:
     get:
       summary: Get district
       parameters:
-        - { name: districtSlug, in: path, required: true, schema: { type: string } }
+        - {
+            name: districtSlug,
+            in: path,
+            required: true,
+            schema: { type: string },
+          }
       responses:
         "200": { description: OK }
         "404": { $ref: "#/components/responses/NotFound" }
@@ -40,22 +58,62 @@ paths:
       summary: Simplified district geometry (same-origin)
       parameters:
         - { name: slug, in: path, required: true, schema: { type: string } }
-        - { name: level, in: query, schema: { type: string, enum: [simplified] } }
+        - {
+            name: level,
+            in: query,
+            schema: { type: string, enum: [simplified] },
+          }
       responses: { "200": { description: GeoJSON } }
   /api/v1/temples:
     get:
       summary: List published temples
       parameters:
         - { name: district, in: query, schema: { type: string } }
-        - { name: tradition, in: query, schema: { type: array, items: { type: string } } }
-        - { name: setting, in: query, schema: { type: array, items: { type: string } } }
-        - { name: facility, in: query, schema: { type: array, items: { type: string } } }
+        - {
+            name: tradition,
+            in: query,
+            schema: { type: array, items: { type: string } },
+          }
+        - {
+            name: setting,
+            in: query,
+            schema: { type: array, items: { type: string } },
+          }
+        - {
+            name: facility,
+            in: query,
+            schema: { type: array, items: { type: string } },
+          }
         - { name: bbox, in: query, schema: { type: string } }
         - { name: locale, in: query, schema: { type: string, enum: [en, te] } }
         - { name: cursor, in: query, schema: { type: string } }
-        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 100, default: 20 } }
-        - { name: sort, in: query, schema: { type: string, enum: [name, recently-reviewed, prominence, centuryCe, district, recent] } }
-        - { name: order, in: query, schema: { type: string, enum: [asc, desc] } }
+        - {
+            name: limit,
+            in: query,
+            schema: { type: integer, minimum: 1, maximum: 100, default: 20 },
+          }
+        - {
+            name: sort,
+            in: query,
+            schema:
+              {
+                type: string,
+                enum:
+                  [
+                    name,
+                    recently-reviewed,
+                    prominence,
+                    centuryCe,
+                    district,
+                    recent,
+                  ],
+              },
+          }
+        - {
+            name: order,
+            in: query,
+            schema: { type: string, enum: [asc, desc] },
+          }
       responses:
         "200": { description: Paginated TempleSummary }
         "400": { $ref: "#/components/responses/ValidationError" }
@@ -63,19 +121,41 @@ paths:
     get:
       summary: Get published temple profile
       parameters:
-        - { name: templeSlug, in: path, required: true, schema: { type: string } }
+        - {
+            name: templeSlug,
+            in: path,
+            required: true,
+            schema: { type: string },
+          }
         - { name: locale, in: query, schema: { type: string, enum: [en, te] } }
       responses:
-        "200": { description: TempleDetail, headers: { ETag: { schema: { type: string } }, x-request-id: { schema: { type: string } } } }
+        "200":
+          {
+            description: TempleDetail,
+            headers:
+              {
+                ETag: { schema: { type: string } },
+                x-request-id: { schema: { type: string } },
+              },
+          }
         "304": { description: Not Modified }
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v1/search:
     get:
       summary: Search published temples and districts
       parameters:
-        - { name: q, in: query, required: true, schema: { type: string, minLength: 1, maxLength: 100 } }
+        - {
+            name: q,
+            in: query,
+            required: true,
+            schema: { type: string, minLength: 1, maxLength: 100 },
+          }
         - { name: locale, in: query, schema: { type: string, enum: [en, te] } }
-        - { name: limit, in: query, schema: { type: integer, minimum: 1, maximum: 20 } }
+        - {
+            name: limit,
+            in: query,
+            schema: { type: integer, minimum: 1, maximum: 20 },
+          }
       responses:
         "200": { description: Search results }
         "400": { $ref: "#/components/responses/ValidationError" }
@@ -87,7 +167,12 @@ paths:
     get:
       summary: Get published sacred route
       parameters:
-        - { name: routeSlug, in: path, required: true, schema: { type: string } }
+        - {
+            name: routeSlug,
+            in: path,
+            required: true,
+            schema: { type: string },
+          }
       responses:
         "200": { description: RouteDetail }
         "404": { $ref: "#/components/responses/NotFound" }
@@ -96,15 +181,27 @@ paths:
       summary: Submit correction (public, 202)
       requestBody:
         required: true
-        content: { application/json: { schema: { $ref: "#/components/schemas/CorrectionSubmission" } } }
+        content:
+          {
+            application/json:
+              { schema: { $ref: "#/components/schemas/CorrectionSubmission" } },
+          }
       responses:
-        "202": { description: Accepted, headers: { x-request-id: { schema: { type: string } } } }
+        "202":
+          {
+            description: Accepted,
+            headers: { x-request-id: { schema: { type: string } } },
+          }
         "400": { $ref: "#/components/responses/ValidationError" }
         "429": { $ref: "#/components/responses/RateLimited" }
   /api/v1/admin/temples:
     get:
       summary: List drafts (admin, audit:view)
-      responses: { "401": { $ref: "#/components/responses/Unauthorized" }, "403": { $ref: "#/components/responses/Forbidden" } }
+      responses:
+        {
+          "401": { $ref: "#/components/responses/Unauthorized" },
+          "403": { $ref: "#/components/responses/Forbidden" },
+        }
     post:
       summary: Create draft (admin, temple:create_draft, If-Match)
       responses: { "201": { description: Created } }
@@ -112,29 +209,68 @@ paths:
     post:
       summary: Publish temple (publisher, reason, If-Match, 412 on stale)
       parameters: [{ name: If-Match, in: header, schema: { type: string } }]
-      requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/PublishBody" } } } }
+      requestBody:
+        {
+          required: true,
+          content:
+            {
+              application/json:
+                { schema: { $ref: "#/components/schemas/PublishBody" } },
+            },
+        }
       responses:
-        "200": { description: Published, headers: { ETag: { schema: { type: string } } } }
+        "200":
+          {
+            description: Published,
+            headers: { ETag: { schema: { type: string } } },
+          }
         "400": { $ref: "#/components/responses/ValidationError" }
         "401": { $ref: "#/components/responses/Unauthorized" }
         "403": { $ref: "#/components/responses/Forbidden" }
         "412": { $ref: "#/components/responses/PreconditionFailed" }
-        "422": { description: Publishing gates failed, content: { application/json: { schema: { $ref: "#/components/schemas/GateFailure" } } } }
+        "422":
+          {
+            description: Publishing gates failed,
+            content:
+              {
+                application/json:
+                  { schema: { $ref: "#/components/schemas/GateFailure" } },
+              },
+          }
   /api/v1/admin/temples/{id}/unpublish:
-    post: { summary: Unpublish, responses: { "400": { $ref: "#/components/responses/ValidationError" } } }
+    post:
+      {
+        summary: Unpublish,
+        responses:
+          { "400": { $ref: "#/components/responses/ValidationError" } },
+      }
   /api/v1/admin/temples/{id}/revisions:
-    get: { summary: List revisions, responses: { "200": { description: Revisions } } }
+    get:
+      {
+        summary: List revisions,
+        responses: { "200": { description: Revisions } },
+      }
   /api/v1/admin/corrections:
-    get: { summary: List corrections (triage), responses: { "401": { $ref: "#/components/responses/Unauthorized" } } }
+    get:
+      {
+        summary: List corrections (triage),
+        responses: { "401": { $ref: "#/components/responses/Unauthorized" } },
+      }
   /api/v1/admin/corrections/{id}:
     get: { summary: Get correction }
     patch: { summary: Update correction status }
   /api/v1/admin/audit:
     get: { summary: Audit history (audit:view) }
   /api/health:
-    get: { summary: Process liveness, responses: { "200": { description: ok } } }
+    get:
+      { summary: Process liveness, responses: { "200": { description: ok } } }
   /api/ready:
-    get: { summary: DB + worker readiness, responses: { "200": { description: ready }, "503": { description: not_ready } } }
+    get:
+      {
+        summary: DB + worker readiness,
+        responses:
+          { "200": { description: ready }, "503": { description: not_ready } },
+      }
 components:
   schemas:
     TempleSummary:
@@ -150,6 +286,12 @@ components:
         location: { type: object }
         scheduleStatus: { type: string, enum: [verified, stale, unknown] }
         sourceStatus: { type: string }
+        evidenceTier:
+          {
+            type: string,
+            enum: [source_attributed, community_attributed, governed],
+            description: "How the record's public content is backed. Absent on legacy snapshots = governed.",
+          }
         canonicalUrl: { type: string }
     CorrectionSubmission:
       type: object
@@ -160,7 +302,19 @@ components:
         templeName: { type: string }
         submittedBy: { type: string }
         email: { type: string, format: email }
-        category: { type: string, enum: [sthala_purana, epigraphy, logistics, architecture, coordinates, other] }
+        category:
+          {
+            type: string,
+            enum:
+              [
+                sthala_purana,
+                epigraphy,
+                logistics,
+                architecture,
+                coordinates,
+                other,
+              ],
+          }
         proposedChanges: { type: string, minLength: 10 }
         sourceReferences: { type: string }
     PublishBody:
@@ -177,17 +331,33 @@ components:
   responses:
     NotFound:
       description: Not Found
-      content: { application/json: { schema: { $ref: "#/components/schemas/ErrorEnvelope" } } }
+      content:
+        {
+          application/json:
+            { schema: { $ref: "#/components/schemas/ErrorEnvelope" } },
+        }
       headers: { x-request-id: { schema: { type: string, format: uuid } } }
     ValidationError:
       description: Validation Error
-      content: { application/json: { schema: { $ref: "#/components/schemas/ErrorEnvelope" } } }
+      content:
+        {
+          application/json:
+            { schema: { $ref: "#/components/schemas/ErrorEnvelope" } },
+        }
     InternalError:
       description: Internal Error
-      content: { application/json: { schema: { $ref: "#/components/schemas/ErrorEnvelope" } } }
+      content:
+        {
+          application/json:
+            { schema: { $ref: "#/components/schemas/ErrorEnvelope" } },
+        }
     Unauthorized:
       description: Unauthorized
-      headers: { WWW-Authenticate: { schema: { type: string } }, x-request-id: { schema: { type: string } } }
+      headers:
+        {
+          WWW-Authenticate: { schema: { type: string } },
+          x-request-id: { schema: { type: string } },
+        }
     Forbidden:
       description: Forbidden
     PreconditionFailed:
@@ -195,7 +365,11 @@ components:
       headers: { x-request-id: { schema: { type: string } } }
     RateLimited:
       description: Too Many Requests
-      headers: { Retry-After: { schema: { type: integer } }, x-request-id: { schema: { type: string } } }
+      headers:
+        {
+          Retry-After: { schema: { type: integer } },
+          x-request-id: { schema: { type: string } },
+        }
   schemas2: {}
   headers: {}
   securitySchemes: {}

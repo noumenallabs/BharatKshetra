@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useRef, useEffect } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminTemple } from "@/lib/admin/admin-data";
 import {
@@ -20,7 +20,7 @@ import {
 } from "lucide-react";
 
 export default function AdminTemplesPage() {
-  const { temples, districts, addTemple, updateTemple, deleteTemple, toggleTempleStatus } = useAdmin();
+  const { temples, districts, addTemple, updateTemple, deleteTemple, toggleTempleStatus, refreshTemples, loadMoreTemples, templesHasMore, templesLoading, templesTotal, allStates } = useAdmin();
 
   // Filter States
   const [searchQuery, setSearchQuery] = useState("");
@@ -28,8 +28,21 @@ export default function AdminTemplesPage() {
   const [selectedDeity, setSelectedDeity] = useState<string>("all");
   const [selectedTradition, setSelectedTradition] = useState<string>("all");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
-  const [sortBy, setSortBy] = useState<"name" | "district" | "century" | "updated">("updated");
-  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("desc");
+  const [selectedState, setSelectedState] = useState<string>("all");
+  // Server-side search (debounced): the catalog holds ~20k drafts, far more
+  // than the loaded page, so searching only loaded rows would hide matches.
+  const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const onSearchChange = (q: string) => {
+    setSearchQuery(q);
+    if (searchTimer.current) clearTimeout(searchTimer.current);
+    searchTimer.current = setTimeout(() => refreshTemples(selectedStateRef.current, q), 600);
+  };
+  const selectedStateRef = useRef(selectedState);
+  useEffect(() => {
+    selectedStateRef.current = selectedState;
+  }, [selectedState]);
+  const [sortBy, setSortBy] = useState<"name" | "district" | "century" | "updated">("name");
+  const [sortOrder, setSortOrder] = useState<"asc" | "desc">("asc");
 
   // Modal / Drawer Editor States
   const [isEditorOpen, setIsEditorOpen] = useState(false);
@@ -87,9 +100,12 @@ export default function AdminTemplesPage() {
     tags: [],
   });
 
-  // Open Create Modal
+  // Open Create Modal (defaults follow the active state scope, not AP)
   const openCreateModal = () => {
     setEditingTemple(null);
+    const scopeState = selectedState !== "all" ? selectedState : "andhra-pradesh";
+    const scopeDistrict =
+      districts.find((d) => d.stateSlug === scopeState) || districts[0];
     setFormData({
       name: { en: "", te: "" },
       locality: { en: "", te: "" },
@@ -103,9 +119,9 @@ export default function AdminTemplesPage() {
       architectureStyle: "Dravidian Temple Style",
       century: "10th Century CE",
       centuryCe: 950,
-      districtSlug: districts[0]?.slug || "srikakulam",
-      districtName: districts[0]?.name.en || "Srikakulam",
-      stateSlug: "andhra-pradesh",
+      districtSlug: scopeDistrict?.slug || "srikakulam",
+      districtName: scopeDistrict?.name.en || "Srikakulam",
+      stateSlug: scopeState,
       setting: "Town",
       settingIcon: "building-2",
       coordinates: { lat: 16.5, lng: 80.5 },
@@ -181,7 +197,7 @@ export default function AdminTemplesPage() {
     const selectedDistrictObj = districts.find((d) => d.slug === formData.districtSlug);
 
     const payload: AdminTemple = {
-      id: editingTemple ? editingTemple.id : generatedSlug,
+      id: editingTemple ? editingTemple.id : "",
       slug: generatedSlug,
       name: { en: formData.name.en, te: formData.name.te || formData.name.en },
       locality: { en: formData.locality?.en || "", te: formData.locality?.te || "" },
@@ -197,7 +213,7 @@ export default function AdminTemplesPage() {
       districtSlug: formData.districtSlug || "srikakulam",
       districtName: selectedDistrictObj ? selectedDistrictObj.name.en : formData.districtName || "Srikakulam",
       districtNameTe: selectedDistrictObj ? selectedDistrictObj.name.te : formData.districtNameTe,
-      stateSlug: "andhra-pradesh",
+      stateSlug: formData.stateSlug || selectedDistrictObj?.stateSlug || "andhra-pradesh",
       setting: formData.setting || "Town",
       settingIcon: formData.settingIcon || "building-2",
       coordinates: formData.coordinates || { lat: 16.5, lng: 80.5 },
@@ -252,8 +268,9 @@ export default function AdminTemplesPage() {
         const matchesDeity = selectedDeity === "all" || t.primaryDeity.toLowerCase() === selectedDeity.toLowerCase();
         const matchesTradition = selectedTradition === "all" || t.tradition.toLowerCase().includes(selectedTradition.toLowerCase());
         const matchesStatus = selectedStatus === "all" || t.status === selectedStatus;
+        const matchesState = selectedState === "all" || t.stateSlug === selectedState;
 
-        return matchesSearch && matchesDistrict && matchesDeity && matchesTradition && matchesStatus;
+        return matchesSearch && matchesDistrict && matchesDeity && matchesTradition && matchesStatus && matchesState;
       })
       .sort((a, b) => {
         let comparison = 0;
@@ -268,7 +285,18 @@ export default function AdminTemplesPage() {
         }
         return sortOrder === "asc" ? comparison : -comparison;
       });
-  }, [temples, searchQuery, selectedDistrict, selectedDeity, selectedTradition, selectedStatus, sortBy, sortOrder]);
+  }, [temples, searchQuery, selectedDistrict, selectedDeity, selectedTradition, selectedStatus, selectedState, sortBy, sortOrder]);
+
+  // Prefer the full catalog state list; fall back to states seen in loaded rows.
+  const statesList = useMemo(
+    () =>
+      allStates.length > 0
+        ? allStates
+        : Array.from(new Set(temples.map((t) => t.stateSlug).filter(Boolean)))
+            .sort()
+            .map((s) => ({ slug: s, name: s })),
+    [allStates, temples]
+  );
 
   const deitiesList = ["Vishnu", "Shiva", "Shakti", "Narasimha", "Sun", "Rama", "Ganapati", "Hanuman"];
   const statusesList = [
@@ -314,7 +342,7 @@ export default function AdminTemplesPage() {
             Temple Records Manager
           </h1>
           <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
-            Inspect, edit, publish, and curate epigraphical data for Andhra Pradesh sacred shrines.
+            Inspect, edit, publish, and curate epigraphical data for sacred shrines across all of India.
           </p>
         </div>
 
@@ -372,7 +400,7 @@ export default function AdminTemplesPage() {
               type="text"
               placeholder="Search temple name, Telugu title, deity, dynasty, locality..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => onSearchChange(e.target.value)}
               style={{
                 width: "100%",
                 padding: "8px 0",
@@ -385,7 +413,7 @@ export default function AdminTemplesPage() {
             />
             {searchQuery && (
               <button
-                onClick={() => setSearchQuery("")}
+                onClick={() => onSearchChange("")}
                 style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}
               >
                 <X size={14} color="var(--color-soft-stone)" />
@@ -407,7 +435,7 @@ export default function AdminTemplesPage() {
               cursor: "pointer",
             }}
           >
-            <option value="all">All Districts (26)</option>
+            <option value="all">All Districts ({districts.length})</option>
             {districts.map((d) => (
               <option key={d.slug} value={d.slug}>
                 {d.name.en} ({d.name.te})
@@ -437,6 +465,28 @@ export default function AdminTemplesPage() {
             ))}
           </select>
 
+          {/* State Dropdown (server-driven: loads that state's review queue) */}
+          <select
+            value={selectedState}
+            onChange={(e) => { setSelectedState(e.target.value); refreshTemples(e.target.value, searchQuery); }}
+            style={{
+              padding: "8px 12px",
+              background: "var(--color-pale-sandalwood)",
+              border: "1px solid var(--color-light-sandalwood)",
+              borderRadius: 6,
+              fontSize: 13,
+              color: "var(--color-black-stone)",
+              cursor: "pointer",
+            }}
+          >
+            <option value="all">All States ({statesList.length})</option>
+            {statesList.map((s) => (
+              <option key={s.slug} value={s.slug}>
+                {s.name}
+              </option>
+            ))}
+          </select>
+
           {/* Status Dropdown */}
           <select
             value={selectedStatus}
@@ -459,13 +509,15 @@ export default function AdminTemplesPage() {
           </select>
 
           {/* Reset Filters Button */}
-          {(searchQuery || selectedDistrict !== "all" || selectedDeity !== "all" || selectedStatus !== "all") && (
+          {(searchQuery || selectedDistrict !== "all" || selectedDeity !== "all" || selectedStatus !== "all" || selectedState !== "all") && (
             <button
               onClick={() => {
-                setSearchQuery("");
+                onSearchChange("");
                 setSelectedDistrict("all");
                 setSelectedDeity("all");
                 setSelectedStatus("all");
+                setSelectedState("all");
+                refreshTemples("all", "");
               }}
               style={{
                 padding: "8px 12px",
@@ -485,7 +537,17 @@ export default function AdminTemplesPage() {
 
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, color: "var(--color-soft-stone)" }}>
           <span>
-            Showing <strong>{filteredTemples.length}</strong> of {temples.length} temple records
+            Showing <strong>{filteredTemples.length}</strong> of {temples.length} loaded
+            {templesTotal > temples.length ? ` (${templesTotal.toLocaleString("en-IN")} total in catalog)` : " temple records"}
+            {templesHasMore && (
+              <button
+                onClick={loadMoreTemples}
+                disabled={templesLoading}
+                style={{ marginLeft: 10, padding: "4px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", background: "var(--color-pale-sandalwood)", fontWeight: 700, cursor: templesLoading ? "wait" : "pointer", fontSize: 12 }}
+              >
+                {templesLoading ? "Loading…" : "Load more"}
+              </button>
+            )}
           </span>
 
           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
@@ -591,8 +653,8 @@ export default function AdminTemplesPage() {
             boxShadow: "0 1px 4px rgba(51, 40, 32, 0.05)",
           }}
         >
-          <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: 13 }}>
+          <div className="admin-records-scroll">
+            <table className="admin-records-table">
               <thead>
                 <tr
                   style={{
@@ -605,8 +667,8 @@ export default function AdminTemplesPage() {
                     color: "var(--color-aged-brass)",
                   }}
                 >
-                  <th style={{ padding: "12px 16px", width: 50 }}>Media</th>
-                  <th style={{ padding: "12px 16px" }}>Temple Name & Locality</th>
+                  <th className="col-media" style={{ padding: "12px 16px", width: 50 }}>Media</th>
+                  <th className="col-identity" style={{ padding: "12px 16px" }}>Temple Name & Locality</th>
                   <th style={{ padding: "12px 16px" }}>Deity & Setting</th>
                   <th style={{ padding: "12px 16px" }}>District</th>
                   <th style={{ padding: "12px 16px" }}>Dynasty & Period</th>
@@ -631,7 +693,7 @@ export default function AdminTemplesPage() {
                       onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                     >
                       {/* Media Thumbnail */}
-                      <td style={{ padding: "12px 16px" }}>
+                      <td className="col-media" style={{ padding: "12px 16px" }}>
                         <img
                           src={thumb}
                           alt={temple.name.en}
@@ -646,7 +708,7 @@ export default function AdminTemplesPage() {
                       </td>
 
                       {/* Name & Locality */}
-                      <td style={{ padding: "12px 16px" }}>
+                      <td className="col-identity" style={{ padding: "12px 16px", minWidth: 220 }}>
                         <div style={{ fontWeight: 600, color: "var(--color-black-stone)", fontSize: 14 }}>
                           {temple.name.en}
                         </div>
@@ -693,6 +755,7 @@ export default function AdminTemplesPage() {
                             display: "inline-flex",
                             alignItems: "center",
                             gap: 4,
+                            whiteSpace: "nowrap",
                             padding: "3px 8px",
                             borderRadius: 12,
                             background: temple.epigraphicalRecords.length > 0 ? "rgba(5, 150, 105, 0.1)" : "var(--color-pale-sandalwood)",

@@ -35,20 +35,56 @@ export async function GET(request: Request) {
   const url = new URL(request.url);
   const connectorFilter = url.searchParams.get("connector");
   const connectors = listConnectors().filter(c=> !connectorFilter || c.id===connectorFilter);
-  // fetch watermark status from import_jobs best-effort
-  let importJobs: any[] = [];
+  // Live per-state progress lives in background_jobs watermark rows
+  // (`ingest:watermark:{connector}:{state}`); import_jobs is unwritten.
+  let wmRows: any[] = [];
   try {
     const db = getDb();
-    importJobs = await db.selectFrom("import_jobs" as any).selectAll().orderBy("created_at" as any, "desc").limit(20).execute() as any[];
+    wmRows = await db.selectFrom("background_jobs" as any).selectAll()
+      .where("job_type" as any, "like", "ingest:watermark:%")
+      .orderBy("created_at" as any, "desc").limit(500).execute() as any[];
   } catch {}
-  const data = connectors.map(c=> ({
-    id: c.id,
-    schedule: c.schedule,
-    sourceQuality: c.sourceQuality,
-    licenseAllowlist: c.licenseAllowlist,
-    status: c.licenseAllowlist.length===0 ? "rejected" : "active",
-    lastWatermark: (importJobs.find(j=>j.connector===c.id)?.watermark) ?? null,
-  }));
+  const latestByKey = new Map<string, any>();
+  for (const r of wmRows) {
+    if (!latestByKey.has(r.job_type)) latestByKey.set(r.job_type, r);
+  }
+  const summarize = (connectorId: string, payload: any): string | null => {
+    try {
+      const wm = payload?.watermark;
+      if (typeof wm !== "string" || wm === "fresh") return wm ?? null;
+      const c = JSON.parse(wm);
+      if (typeof c.idx === "number" && Array.isArray(c.cells)) return `cell ${c.idx}/${c.cells.length}${c.truncated ? " (truncated)" : ""}`;
+      if (typeof c.offset === "number") return `offset ${c.offset}`;
+      if (typeof c.cmcontinue === "string") return "paged";
+      return String(wm).slice(0, 60);
+    } catch { return null; }
+  };
+  const data = connectors.map(c=> {
+    const states = [...latestByKey.entries()]
+      .filter(([k]) => k === `ingest:watermark:${c.id}` || k.startsWith(`ingest:watermark:${c.id}:`))
+      .map(([k, r]) => {
+        const p = (r as any).payload || {};
+        const lp = p.lastPayload || {};
+        return {
+          stateSlug: p.stateSlug ?? k.slice(`ingest:watermark:${c.id}:`.length) ?? null,
+          updatedAt: p.at ?? (r as any).created_at ?? null,
+          processed: typeof lp.count === "number" ? lp.count : null,
+          failed: typeof lp.failed === "number" ? lp.failed : null,
+          cursor: summarize(c.id, p),
+        };
+      })
+      .sort((a, b) => String(a.stateSlug || "").localeCompare(String(b.stateSlug || "")));
+    const latest = states.map(s => s.updatedAt).filter(Boolean).sort().pop() ?? null;
+    return {
+      id: c.id,
+      schedule: c.schedule,
+      sourceQuality: c.sourceQuality,
+      licenseAllowlist: c.licenseAllowlist,
+      status: c.licenseAllowlist.length===0 ? "rejected" : "active",
+      lastWatermark: latest,
+      states,
+    };
+  });
   log.info({ route: "src/app/api/v1/admin/ingest/route.ts", statusCode: 200, durationMs: Date.now()-_start }, "request ok");
   return NextResponse.json({ success:true, data, meta:{count:data.length} }, { headers: { "x-request-id": requestId, ...traceHeaders }});
 }

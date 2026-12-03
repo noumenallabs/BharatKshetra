@@ -1,5 +1,13 @@
 import type { Connector } from "./connector";
 import { RawRecordSchema, NormalizedPatchSchema } from "./connector";
+import { osmConnector } from "./connectors/osm";
+import { wikidataConnector } from "./connectors/wikidata";
+import { commonsConnector } from "./connectors/commons";
+import { wikipediaConnector } from "./connectors/wikipedia";
+import { apEndowmentsConnector } from "./connectors/ap-endowments";
+import { asiConnector } from "./connectors/asi";
+import { contemporaryTrustsConnector } from "./connectors/contemporary-trusts";
+import { verifiedHeritageConnector } from "./connectors/verified-heritage";
 
 const registry = new Map<string, Connector>();
 
@@ -7,17 +15,37 @@ export function register(connector: Connector): void {
   registry.set(connector.id, connector);
 }
 
+function ensureDefaultConnectors(): void {
+  if (registry.size === 0) {
+    register(osmConnector);
+    register(wikidataConnector);
+    register(commonsConnector);
+    register(wikipediaConnector);
+    register(apEndowmentsConnector);
+    register(asiConnector);
+    register(contemporaryTrustsConnector);
+    register(verifiedHeritageConnector);
+  }
+}
+
 export function listConnectors(): Connector[] {
+  ensureDefaultConnectors();
   return Array.from(registry.values());
 }
 
 export function getConnector(id: string): Connector | undefined {
+  ensureDefaultConnectors();
   return registry.get(id);
 }
 
 export function isLicenseAllowed(connector: Connector, license: string): boolean {
   return connector.licenseAllowlist.includes(license);
 }
+
+const REJECTED_REASONS: Record<string, string> = {
+  "ap-endowments":
+    "no dedicated AP Endowments temple dataset with an explicit open license found (data.gov.in discovery 2026-09-01); needs dataset URL + license text + ADR 0005 allowlisting",
+};
 
 export function connectorHealth() {
   return listConnectors().map(c => ({
@@ -27,6 +55,7 @@ export function connectorHealth() {
     licenses: c.licenseAllowlist,
     shard: c.shard ?? null,
     status: c.licenseAllowlist.length === 0 ? "rejected" : "active",
+    rejectedReason: c.licenseAllowlist.length === 0 ? (REJECTED_REASONS[c.id] ?? "rejected: no allowlisted license") : null,
   }));
 }
 
@@ -92,10 +121,14 @@ async function runCheck(): Promise<void> {
     const { wikidataConnector } = await import("./connectors/wikidata");
     const { commonsConnector } = await import("./connectors/commons");
     const { apEndowmentsConnector } = await import("./connectors/ap-endowments");
+    const { asiConnector } = await import("./connectors/asi");
+    const { contemporaryTrustsConnector } = await import("./connectors/contemporary-trusts");
     try { register(osmConnector); } catch {}
     try { register(wikidataConnector); } catch {}
     try { register(commonsConnector); } catch {}
     try { register(apEndowmentsConnector); } catch {}
+    try { register(asiConnector); } catch {}
+    try { register(contemporaryTrustsConnector); } catch {}
   } catch {}
   const { ok, errors, warnings } = checkAll();
   for (const w of warnings) console.warn(`[ingest:check] WARN ${w}`);

@@ -55,6 +55,24 @@ export interface DB {
   import_jobs: ImportJobTable;
   background_jobs: BackgroundJobTable;
   state_configs: StateConfigTable;
+  district_spatial_grid: DistrictSpatialGridTable;
+  raw_records: RawRecordTable;
+  raw_record_evaluations: RawRecordEvaluationTable;
+  entity_clusters: EntityClusterTable;
+  entity_cluster_members: EntityClusterMemberTable;
+  ingest_watermarks: IngestWatermarkTable;
+  circuit_breakers: CircuitBreakerTable;
+  ingest_dead_letters: IngestDeadLetterTable;
+  sacred_sampradayas: SacredSampradayaTable;
+  sacred_deities: SacredDeityTable;
+  temple_circuit_memberships: TempleCircuitMembershipTable;
+  temple_governance_profiles: TempleGovernanceProfileTable;
+  sacred_antiquities_and_idols: SacredAntiquityAndIdolTable;
+  edge_cache_purge_outbox: EdgeCachePurgeOutboxTable;
+  sync_changelog: SyncChangelogTable;
+  search_chunks: SearchChunkTable;
+  verification_metrics: VerificationMetricTable;
+  verification_events: VerificationEventTable;
 }
 
 // ── Table Definitions ────────────────────────────────────────────────────────
@@ -119,7 +137,7 @@ export interface TempleTable {
   state_id: string;
   district_id: string;
   canonical_slug: string;
-  status: "draft" | "under_review" | "reviewed" | "fact_check_queued" | "fact_checked" | "publish_queued" | "published" | "unpublished" | "needs_revision" | "archived";
+  status: "draft" | "needs_sources" | "ready_for_editorial_review" | "in_editorial_review" | "ready_for_fact_check" | "in_fact_check" | "ready_to_publish" | "correction_required" | "published" | "archived";
   prominence: "flagship" | "standard";
   name_en: string;
   name_en_status: string;
@@ -145,6 +163,22 @@ export interface TempleTable {
   published_revision_id: string | null;
   published_at: string | null;
   last_reviewed_at: string | null;
+  parent_temple_id: string | null;
+  shrine_type: "standalone" | "complex_root" | "sub_shrine" | "sacred_compound_feature";
+  era_category: "ancient" | "medieval" | "pre_modern" | "contemporary_landmark";
+  admission_track: "heritage_track_a" | "contemporary_track_b" | "undecided";
+  quarantine_reason: string | null;
+  quarantine_at: string | null;
+  evidence_tier: "source_attributed" | "community_attributed" | "governed";
+  auto_admitted_at: string | null;
+  admission_confidence: number | string | null;
+  auto_admission_reason: string | null;
+  altitude_meters: number | null;
+  spatial_environment: "plains" | "coastal_island" | "river_island" | "cave_subterranean" | "rock_cut" | "mountain_summit" | "dense_forest";
+  cultural_regions: string[];
+  linguistic_contexts: string[];
+  location: unknown;
+  location_3d: unknown;
   created_at: ColumnType<string, never, never>;
   updated_at: ColumnType<string, string | undefined, string>;
 }
@@ -156,6 +190,34 @@ export interface TempleNameTable {
   kind: string;
   text: string;
   display_order: number;
+}
+
+export interface VerificationMetricTable {
+  temple_id: string;
+  verification_score: number;
+  verification_status: "needs_verification" | "in_progress" | "well_sourced" | "verified" | "disputed";
+  content_score: number;
+  authoritative_count: number;
+  citation_count: number;
+  contradiction_count: number;
+  note_count: number;
+  rounds: number;
+  last_checked_at: string | null;
+  last_checked_by: string | null;
+  updated_at: ColumnType<string, string | undefined, string>;
+}
+
+export interface VerificationEventTable {
+  id: string;
+  temple_id: string;
+  agent_id: string;
+  kind: "citation" | "contradiction" | "note";
+  text: string;
+  source_url: string | null;
+  claim_id: string | null;
+  score_delta: number;
+  score_after: number;
+  created_at: ColumnType<string, string | undefined, never>;
 }
 
 export interface TraditionTable {
@@ -514,6 +576,189 @@ export interface AdminSessionTable {
   user_id: string;
   expires_at: string;
   created_at: ColumnType<string, never, never>;
+}
+
+export interface DistrictSpatialGridTable {
+  id: ColumnType<string, string | undefined, never>;
+  district_id: string;
+  state_id: string;
+  geometry_cell: unknown;
+}
+
+export interface RawRecordTable {
+  id: string;
+  connector_id: string;
+  external_id: string;
+  source_url: string | null;
+  license: string;
+  state_slug: string | null;
+  h3_res6_index: string | null;
+  claim_check_url: string | null;
+  raw_payload: unknown;
+  payload_checksum: string;
+  admission_status: "pending" | "admitted" | "rejected" | "quarantined" | string;
+  admission_track: "heritage_track_a" | "contemporary_track_b" | null | string;
+  admission_reasons: unknown | null;
+  fetched_at: ColumnType<string, string | undefined, string>;
+  created_at: ColumnType<string, never, never>;
+}
+
+export interface RawRecordEvaluationTable {
+  raw_record_id: string;
+  admission_status: "pending" | "admitted" | "rejected" | "quarantined" | string;
+  admission_track: string | null;
+  admission_reasons: unknown | null;
+  evaluated_at: ColumnType<string, string | undefined, string>;
+}
+
+export interface EntityClusterTable {
+  id: string;
+  canonical_temple_id: string | null;
+  cluster_status: "provisional" | "verified" | "rejected" | string;
+  confidence_score: number;
+  centroid_latitude: number;
+  centroid_longitude: number;
+  location: unknown | null;
+  resolved_name_en: string;
+  resolved_by: string | null;
+  resolved_at: string | null;
+  created_at: ColumnType<string, never, never>;
+  updated_at: ColumnType<string, string | undefined, string>;
+}
+
+export interface EntityClusterMemberTable {
+  id: string;
+  cluster_id: string;
+  raw_record_id: string;
+  connector_id: string;
+  external_id: string;
+  match_method: string;
+  match_confidence: number;
+  is_anchor: boolean;
+  created_at: ColumnType<string, never, never>;
+}
+
+export interface IngestWatermarkTable {
+  connector_id: string;
+  state_slug: string;
+  watermark_cursor: string;
+  records_processed: number;
+  last_success_at: ColumnType<string, string | undefined, string>;
+  metadata: unknown | null;
+}
+
+export interface CircuitBreakerTable {
+  circuit_key: string;
+  failure_count: number;
+  state: "closed" | "open" | "half_open" | string;
+  last_failure_at: string | null;
+  opened_at: string | null;
+  cooldown_until: string | null;
+}
+
+export interface IngestDeadLetterTable {
+  id: ColumnType<string, string | undefined, never>;
+  connector_id: string;
+  external_id: string | null;
+  batch_id: string | null;
+  raw_payload: unknown;
+  error_code: string;
+  error_message: string;
+  stack_trace: string | null;
+  trace_parent: string | null;
+  resolved: boolean;
+  resolved_at: string | null;
+  created_at: ColumnType<string, never, never>;
+}
+
+export interface SacredSampradayaTable {
+  id: string;
+  name_en: string;
+  name_sa: string | null;
+  tradition_family: string;
+  description: string | null;
+  primary_agamas: string[];
+}
+
+export interface SacredDeityTable {
+  id: string;
+  canonical_name_en: string;
+  canonical_name_sa: string | null;
+  tradition_family: string;
+  iconography_attributes: unknown | null;
+  consort_deity_id: string | null;
+}
+
+export interface TempleCircuitMembershipTable {
+  id: ColumnType<string, string | undefined, never>;
+  temple_id: string;
+  circuit_key: string;
+  canonical_sequence_number: number | null;
+  station_name: string;
+  scriptural_citation: string | null;
+  created_at: ColumnType<string, never, never>;
+}
+
+export interface TempleGovernanceProfileTable {
+  id: ColumnType<string, string | undefined, never>;
+  temple_id: string;
+  custody_model: string;
+  controlling_authority_name: string;
+  statutory_act_reference: string | null;
+  statutory_classification: string | null;
+  custodian_title: string;
+  is_living_temple: boolean;
+  amasr_buffer_zone: string | null;
+  deity_juristic_name: string | null;
+  rti_applicable: boolean;
+  darshan_booking_official_url: string | null;
+  created_at: ColumnType<string, never, never>;
+}
+
+export interface SacredAntiquityAndIdolTable {
+  id: ColumnType<string, string | undefined, never>;
+  temple_id: string;
+  deity_identifier: string;
+  sculpture_category: string;
+  material: string;
+  nmma_accession_id: string | null;
+  aat_form_vii_reg_no: string | null;
+  theft_status: string;
+  police_crime_number: string | null;
+  spatial_privacy_tier: "public_exact" | "blurred_5km" | "withheld" | string;
+  created_at: ColumnType<string, never, never>;
+}
+
+export interface EdgeCachePurgeOutboxTable {
+  id: ColumnType<number, number | undefined, never>;
+  surrogate_key: string;
+  purge_scope: string;
+  created_at: ColumnType<string, never, never>;
+  processed_at: string | null;
+}
+
+export interface SyncChangelogTable {
+  sequence_id: ColumnType<number, number | undefined, never>;
+  pack_key: string;
+  entity_type: string;
+  entity_id: string;
+  operation: "insert" | "update" | "delete" | string;
+  protobuf_payload: Buffer | Uint8Array | null;
+  created_at: ColumnType<string, never, never>;
+}
+
+export interface SearchChunkTable {
+  id: ColumnType<string, string | undefined, never>;
+  temple_id: string;
+  chunk_type: string;
+  entity_reference_id: string | null;
+  language_code: string;
+  title_text: string;
+  chunk_content: string;
+  search_tsv: unknown;
+  embedding: number[] | unknown;
+  created_at: ColumnType<string, never, never>;
+  updated_at: ColumnType<string, string | undefined, string>;
 }
 
 // ── Custom Database Errors ───────────────────────────────────────────────────

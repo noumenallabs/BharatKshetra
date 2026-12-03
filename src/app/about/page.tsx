@@ -27,7 +27,7 @@ function AboutPage() {
     {
       title: "4. Coverage honesty",
       titleTe: "4. గణాంకాలలో నిజాయితీ",
-      desc: "We state records currently catalogued and verified in Dvara, never claiming an exhaustive census until academic gates pass.",
+      desc: "We state records currently catalogued and verified in Bharat Kshetra, never claiming an exhaustive census until academic gates pass.",
     },
     {
       title: "5. Cultural seriousness without devotional hype",
@@ -56,7 +56,7 @@ function AboutPage() {
             }}
           >
             <Landmark size={14} />
-            <span>{language === "te" ? "పరిచయం & సిద్ధాంతం" : "About Dvara"}</span>
+            <span>{language === "te" ? "పరిచయం & సిద్ధాంతం" : "About Bharat Kshetra"}</span>
           </div>
 
           <h1
@@ -66,7 +66,7 @@ function AboutPage() {
               fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
             }}
           >
-            {language === "te" ? "ద్వార: జీవించే ఆలయ పటం" : "Dvara: The Living Temple Atlas"}
+            {language === "te" ? "భారత క్షేత్ర: జీవించే ఆలయ పటం" : "Bharat Kshetra: The Living Temple Atlas"}
           </h1>
 
           <p className="text-base sm:text-lg leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
@@ -85,10 +85,10 @@ function AboutPage() {
             {language === "te" ? "మా లక్ష్యం (Our Mission)" : "Our Cultural Mission"}
           </h2>
           <p>
-            Dvara makes India&apos;s temple landscape understandable as living sacred geography. Temples are not isolated monuments or static tourist spots; they are integrated hubs of river engineering, agricultural endowments, dynastic epigraphy, Sanskrit and Telugu literature, and continuous ritual traditions.
+            Bharat Kshetra makes India&apos;s temple landscape understandable as living sacred geography. Temples are not isolated monuments or static tourist spots; they are integrated hubs of river engineering, agricultural endowments, dynastic epigraphy, Sanskrit and regional literature, and continuous ritual traditions.
           </p>
           <p>
-            By documenting the 26 reorganized districts of Andhra Pradesh, we bring deserved visibility to lesser-known rural and forest kshetras alongside globally celebrated pilgrimage shrines like Tirumala, Srisailam, and Draksharamam.
+            By documenting sacred geography beginning with the 26 reorganized districts of Andhra Pradesh, we bring deserved visibility to lesser-known rural and forest kshetras alongside globally celebrated pilgrimage shrines like Tirumala, Srisailam, and Draksharamam.
           </p>
         </div>
 
@@ -151,7 +151,7 @@ function AboutPage() {
             {language === "te" ? "పరిశోధనలో పాల్గొనండి" : "Participate in Sacred Documentation"}
           </h2>
           <p>
-            Dvara is built in collaboration with local scholars, historians, priests, and pilgrims. If you have verified field observations, inscription decipherments, or timing updates for any Andhra Pradesh temple, we invite you to submit a contribution through our public corrections portal.
+            Bharat Kshetra is built in collaboration with local scholars, historians, priests, and pilgrims. If you have verified field observations, inscription decipherments, or timing updates for any Andhra Pradesh temple, we invite you to submit a contribution through our public corrections portal.
           </p>
 
           <div className="pt-2">

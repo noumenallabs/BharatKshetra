@@ -115,7 +115,7 @@ export function AppHeader({
           <Landmark size={18} style={{ color: "var(--color-kumkum)" }} />
         </span>
         <span>
-          <strong>Dvara</strong>
+          <strong>{locale === "en" ? "Bharat Kshetra" : "భారత క్షేత్ర"}</strong>
           <small>{locale === "en" ? "The living temple atlas" : "జీవించే ఆలయ పటం"}</small>
         </span>
       </div>

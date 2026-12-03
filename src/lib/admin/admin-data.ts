@@ -97,6 +97,8 @@ export interface AdminTemple {
   sources: string[];
   status: "published" | "draft" | "review" | "needs_sources" | "ready_to_publish" | "archived";
   prominence: "flagship" | "standard";
+  evidenceTier?: "source_attributed" | "community_attributed" | "governed";
+  autoAdmittedAt?: string;
   images: Array<{
     url: string;
     caption: string;
@@ -116,7 +118,7 @@ export interface AdminDistrict {
   name: { en: string; te: string };
   stateSlug: string;
   headquarters: string;
-  geographicalRegion: "Coastal Andhra" | "Rayalaseema" | "Uttarandhra";
+  geographicalRegion: string;
   rivers: string[];
   culturalSummary: string;
   culturalSummaryTe?: string;

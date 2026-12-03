@@ -19,7 +19,24 @@ export async function GET(request: Request) {
   const _start = Date.now();
   try {
     const db = getDb();
-    const rows = await db.selectFrom("import_jobs" as any).selectAll().orderBy("created_at" as any, "desc").limit(50).execute() as any[];
+    // import_jobs is unwritten at runtime; recent ingest activity is the
+    // background_jobs watermark stream (one row per connector tick).
+    const wmRows = await db.selectFrom("background_jobs" as any).selectAll()
+      .where("job_type" as any, "like", "ingest:watermark:%")
+      .orderBy("created_at" as any, "desc").limit(50).execute() as any[];
+    const rows = wmRows.map((r: any) => {
+      const parts = String(r.job_type || "").split(":");
+      const p = r.payload || {};
+      const lp = p.lastPayload || {};
+      return {
+        id: r.id,
+        connector: parts[2] ?? null,
+        external_id: p.stateSlug ?? null,
+        status: typeof lp.failed === "number" && lp.failed > 0 ? "failed" : (r.status ?? "succeeded"),
+        watermark: typeof lp.count === "number" ? `+${lp.count}/+${lp.failed ?? 0}` : null,
+        created_at: r.created_at,
+      };
+    });
     log.info({ route: "GET /api/v1/admin/imports", statusCode: 200, durationMs: Date.now()-_start, count: rows.length }, "request ok");
   return NextResponse.json({ success:true, data: rows }, { headers:{ "x-request-id": requestId, ...traceHeaders }});
   } catch (e:any) {

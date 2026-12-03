@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "Privacy Policy — Dvara",
-  description: "Privacy policy and data governance practices for Dvara living temple atlas.",
+  title: "Privacy Policy — Bharat Kshetra",
+  description: "Privacy policy and data governance practices for Bharat Kshetra living temple atlas.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -27,17 +27,17 @@ export default function PrivacyPolicyPage() {
         Privacy Policy
       </h1>
       <p style={{ color: "var(--color-soft-stone)", fontSize: 16, marginBottom: 32 }}>
-        How Dvara handles visitor information, telemetry, and local storage.
+        How Bharat Kshetra handles visitor information, telemetry, and local storage.
       </p>
 
       <h2 style={{ fontSize: 20, marginTop: 36 }}>1. No User Tracking or Accounts</h2>
       <p style={{ color: "var(--color-soft-stone)", lineHeight: 1.65 }}>
-        Dvara is a public cultural atlas. Public exploration does not require creating an account, logging in, or sharing personal identity. We do not sell user data, utilize behavioral ad trackers, or deploy commercial tracking pixels.
+        Bharat Kshetra is a public cultural atlas. Public exploration does not require creating an account, logging in, or sharing personal identity. We do not sell user data, utilize behavioral ad trackers, or deploy commercial tracking pixels.
       </p>
 
       <h2 style={{ fontSize: 20, marginTop: 36 }}>2. Local Device Storage</h2>
       <p style={{ color: "var(--color-soft-stone)", lineHeight: 1.65 }}>
-        When you bookmark or save temples for visit planning, these preferences are stored locally on your device using browser <code style={{ background: "var(--color-pale-sandalwood)", padding: "2px 6px", borderRadius: 4 }}>localStorage</code> (<code style={{ background: "var(--color-pale-sandalwood)", padding: "2px 6px", borderRadius: 4 }}>dvara_saved_temples</code>). This information never leaves your browser and can be cleared at any time directly through the Saved Places interface or your browser settings.
+        When you bookmark or save temples for visit planning, these preferences are stored locally on your device using browser <code style={{ background: "var(--color-pale-sandalwood)", padding: "2px 6px", borderRadius: 4 }}>localStorage</code> (<code style={{ background: "var(--color-pale-sandalwood)", padding: "2px 6px", borderRadius: 4 }}>bharatkshetra.saved-temple-ids.v1</code>). This information never leaves your browser and can be cleared at any time directly through the Saved Places interface or your browser settings.
       </p>
 
       <h2 style={{ fontSize: 20, marginTop: 36 }}>3. Correction Submissions</h2>

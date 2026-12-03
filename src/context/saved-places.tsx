@@ -2,9 +2,10 @@
 
 import React, { createContext, useContext, useCallback, useEffect, useMemo, useState, useRef } from "react";
 
-const STORAGE_KEY = "dvara.saved-temple-ids.v1";
+const STORAGE_KEY = "bharatkshetra.saved-temple-ids.v1";
+const LEGACY_STORAGE_KEY = "dvara.saved-temple-ids.v1";
 const LEGACY_KEYS = ["dvara_saved_temples", "dvara_saved_notes"] as const;
-const CHANNEL_NAME = "dvara.saved";
+const CHANNEL_NAME = "bharatkshetra.saved";
 
 type SavedState = {
   v: 1;
@@ -22,7 +23,7 @@ function isValidSavedState(v: unknown): v is SavedState {
 function loadInitial(): SavedState {
   if (typeof window === "undefined") return { v: 1, ids: [], notes: {}, updatedAt: new Date().toISOString() };
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
       if (isValidSavedState(parsed)) {

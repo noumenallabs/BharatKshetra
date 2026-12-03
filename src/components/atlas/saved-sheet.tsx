@@ -157,6 +157,7 @@ export function SavedSheet({
                 className="saved-row"
                 style={{
                   flex: 1,
+                  minWidth: 0,
                   background: "transparent",
                   border: "0",
                   textAlign: "left",
@@ -165,22 +166,40 @@ export function SavedSheet({
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
+                  gap: "8px",
                 }}
                 onClick={() => {
                   onSelectTemple(t.districtSlug, t.id);
                   onClose();
                 }}
               >
-                <span>
-                  <strong style={{ fontSize: "13px", color: "var(--color-black-stone)" }}>
+                <span style={{ minWidth: 0, flex: 1 }}>
+                  <strong
+                    style={{
+                      fontSize: "13px",
+                      color: "var(--color-black-stone)",
+                      display: "block",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
                     {locale === "en" ? t.name : t.nameTe ?? t.name}
                   </strong>
-                  <br />
-                  <small style={{ color: "var(--color-soft-stone)", fontSize: "11px" }}>
+                  <small
+                    style={{
+                      color: "var(--color-soft-stone)",
+                      fontSize: "11px",
+                      display: "block",
+                      overflow: "hidden",
+                      textOverflow: "ellipsis",
+                      whiteSpace: "nowrap",
+                    }}
+                  >
                     {t.locality} · {locale === "en" ? t.districtName : t.districtNameTe ?? t.districtName}
                   </small>
                 </span>
-                <ArrowUpRight size={16} style={{ color: "var(--color-black-stone)", marginRight: "8px" }} />
+                <ArrowUpRight size={16} style={{ color: "var(--color-black-stone)", flexShrink: 0, marginRight: "4px" }} />
               </button>
               <button
                 type="button"

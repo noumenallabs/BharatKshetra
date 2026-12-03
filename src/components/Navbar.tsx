@@ -52,7 +52,7 @@ export function Navbar() {
             <Link
               href="/"
               className="flex items-center gap-2.5 group focus-visible:ring-2 focus-visible:ring-red-600 rounded-sm"
-              aria-label="Dvara Home"
+              aria-label="Bharat Kshetra Home"
             >
               <div
                 className="w-9 h-9 rounded-sm flex items-center justify-center border shadow-xs transition-transform group-hover:scale-105"
@@ -72,13 +72,13 @@ export function Navbar() {
                     fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
                   }}
                 >
-                  {language === "te" ? "ద్వార" : "Dvara"}
+                  {language === "te" ? "భారత క్షేత్ర" : "Bharat Kshetra"}
                 </span>
                 <span
                   className="text-[11px] font-medium tracking-wide uppercase mt-0.5"
                   style={{ color: "var(--color-soft-stone)" }}
                 >
-                  {language === "te" ? "పవిత్ర భౌగోళిక పటం" : "Living Temple Atlas"}
+                  {language === "te" ? "పవిత్ర భౌగోళిక జీవన పటం" : "Living Temple Atlas"}
                 </span>
               </div>
             </Link>

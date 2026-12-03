@@ -162,13 +162,13 @@ export async function GET_districts(
   tagSentry(requestId);
   const start = Date.now();
   try {
-    let stateSlug = "andhra-pradesh";
+    const { searchParams } = new URL(request.url);
+    let stateSlug = searchParams.get("state") || searchParams.get("stateSlug") || "all";
     if (context?.params) {
       const p = await context.params;
       if (p.stateSlug) stateSlug = p.stateSlug;
     }
 
-    const { searchParams } = new URL(request.url);
     const includeGeometry = searchParams.get("includeGeometry") === "true";
     const localeResult = localeSchema.safeParse(searchParams.get("locale") ?? "en");
     const locale = localeResult.success ? localeResult.data : "en";
@@ -212,7 +212,7 @@ export async function GET_district(
   tagSentry(requestId);
   const start = Date.now();
   try {
-    const { districtSlug, stateSlug = "andhra-pradesh" } = await context.params;
+    const { districtSlug, stateSlug = "all" } = await context.params;
 
     const district = await publicCatalogService.getDistrict(stateSlug, districtSlug);
     if (!district) {
@@ -246,6 +246,7 @@ export async function GET_temples(request: Request) {
     const { searchParams } = new URL(request.url);
 
     const rawParams = {
+      state: searchParams.get("state") || searchParams.get("stateSlug") || undefined,
       search: searchParams.get("search") || searchParams.get("q") || undefined,
       district: searchParams.get("district") || undefined,
       tradition: searchParams.getAll("tradition").length > 0 ? searchParams.getAll("tradition") : (searchParams.get("tradition") || undefined),
@@ -270,8 +271,9 @@ export async function GET_temples(request: Request) {
     }
 
     const bbox = rawParams.bbox ? (parseBBox(rawParams.bbox) ?? undefined) : undefined;
+    const stateParam = rawParams.state || "all";
 
-    const result = await publicCatalogService.listTemples("andhra-pradesh", {
+    const result = await publicCatalogService.listTemples(stateParam, {
       ...rawParams,
       limit: Math.min(rawParams.limit, 100),
       bbox,
@@ -306,7 +308,7 @@ export async function GET_temple(
   tagSentry(requestId);
   const start = Date.now();
   try {
-    const { templeSlug, stateSlug = "andhra-pradesh" } = await context.params;
+    const { templeSlug, stateSlug = "all" } = await context.params;
     const { searchParams } = new URL(request.url);
     const localeResult = localeSchema.safeParse(searchParams.get("locale") ?? "en");
     const locale = localeResult.success ? localeResult.data : "en";
@@ -364,8 +366,9 @@ export async function GET_search(request: Request) {
 
     const locale = searchParams.get("locale") === "te" ? "te" : "en";
     const limit = Math.min(Number(searchParams.get("limit") ?? "10"), 20);
+    const stateParam = searchParams.get("state") || searchParams.get("stateSlug") || undefined;
 
-    const searchResult = await publicCatalogService.search(q, locale, { limit });
+    const searchResult = await publicCatalogService.search(q, locale, { limit, stateSlug: stateParam });
 
     log.info({ route: "GET /api/v1/search", statusCode: 200, durationMs: Date.now() - start, qLength: q.length }, "request ok");
     return jsonOk(searchResult, requestId, {

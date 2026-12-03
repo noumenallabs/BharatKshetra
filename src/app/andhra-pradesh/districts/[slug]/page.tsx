@@ -34,7 +34,7 @@ export async function generateMetadata({ params, searchParams }: DistrictPagePro
     const name = locale === "te" && district.name.te ? district.name.te : district.name.en;
     const local = district.name.te ? ` (${district.name.te})` : "";
     return {
-      title: `${name}${local} — Dvara Living Atlas`,
+      title: `${name}${local} — Bharat Kshetra`,
       description: `Explore ${name} district — ${district.publishedTempleCount} published temples mapped in Dvara.`,
     };
   } catch {

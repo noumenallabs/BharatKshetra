@@ -23,19 +23,19 @@ const tiroTelugu = Tiro_Telugu({
 
 export const metadata: Metadata = {
   title: {
-    default: "Dvara — The living temple atlas",
-    template: "%s | Dvara",
+    default: "Bharat Kshetra — The Living Temple Atlas",
+    template: "%s | Bharat Kshetra",
   },
   description:
     "Explore sacred places through geography, history, living ritual, and practical visit information. Andhra Pradesh temple atlas.",
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://dvara.org"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://bharatkshetra.org"
   ),
   openGraph: {
-    title: "Dvara — The living temple atlas",
+    title: "Bharat Kshetra — The Living Temple Atlas",
     description:
       "Explore sacred places through geography, history, living ritual, and practical visit information.",
-    siteName: "Dvara",
+    siteName: "Bharat Kshetra",
     locale: "en_IN",
     type: "website",
   },
@@ -50,7 +50,7 @@ export default async function RootLayout({
   try {
     const { cookies } = await import("next/headers");
     const store = await (cookies as any)();
-    const v = store.get("dvara.locale")?.value;
+    const v = store.get("bharatkshetra.locale")?.value || store.get("dvara.locale")?.value;
     if (v === "te" || v === "en") locale = v;
   } catch {
     // outside request scope (build) — keep en

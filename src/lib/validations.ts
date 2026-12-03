@@ -247,6 +247,8 @@ export const mediaItemSchema = z.object({
 });
 
 export const templeFilterQuerySchema = z.object({
+  state: z.string().optional(),
+  stateSlug: z.string().optional(),
   search: z.string().optional(),
   district: z.string().optional(),
   deity: z.string().optional(),
@@ -283,6 +285,8 @@ export const templeFilterQuerySchema = z.object({
 });
 
 export const searchQuerySchema = z.object({
+  state: z.string().optional(),
+  stateSlug: z.string().optional(),
   q: z.string().min(1, "Search query 'q' cannot be empty"),
   locale: z.enum(["en", "te"]).optional().default("en"),
   limit: z.coerce.number().int().min(1).max(50).optional().default(10),

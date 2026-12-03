@@ -10,6 +10,14 @@ export interface PublishInput {
   reason: string;
   publisherId?: string; // for SoD check
   requestId: string; // audit_events.request_id is NOT NULL
+  /** Automated admission path — relaxes fact-check/SoD gates, stamps evidence tier. */
+  autoAdmission?: {
+    tier: "source_attributed" | "community_attributed";
+    confidence?: number;
+    reason?: string;
+    /** Skip the per-record background_jobs fan-out (batch publisher enqueues its own). */
+    deferJobs?: boolean;
+  };
 }
 
 export interface PublishResult {
@@ -54,7 +62,9 @@ export async function publishTemple(input: PublishInput): Promise<PublishResult>
     const [tradRows, settingRows, sourceRows, claims, primaryMedia, openCorrections, factCheckReview] = await Promise.all([
       trx.selectFrom("temple_traditions").selectAll().where("temple_id", "=", temple.id).execute(),
       trx.selectFrom("temple_settings").selectAll().where("temple_id", "=", temple.id).execute(),
-      trx.selectFrom("claim_sources").innerJoin("temple_claims", "temple_claims.id", "claim_sources.claim_id").where("temple_claims.temple_id", "=", temple.id).execute(),
+      // Explicit columns: selectAll() over a join yields empty rows in this
+      // kysely version when both tables share column names (id).
+      trx.selectFrom("claim_sources").innerJoin("temple_claims", "temple_claims.id", "claim_sources.claim_id").select(["claim_sources.claim_id as claim_id", "claim_sources.source_id as source_id"]).where("temple_claims.temple_id", "=", temple.id).execute(),
       trx.selectFrom("temple_claims").selectAll().where("temple_id", "=", temple.id).execute(),
       trx
         .selectFrom("temple_media")
@@ -103,6 +113,7 @@ export async function publishTemple(input: PublishInput): Promise<PublishResult>
       longitude: (temple as any).longitude,
       point_accuracy: (temple as any).point_accuracy,
       prominence: (temple as any).prominence,
+      quarantineReason: (temple as any).quarantine_reason ?? null,
       traditionsCount: tradRows.length,
       settingsCount: settingRows.length,
       sourceCount: sourceRows.length,
@@ -130,6 +141,9 @@ export async function publishTemple(input: PublishInput): Promise<PublishResult>
       authorId: (temple as any).location_verified_by || (temple as any).created_by || undefined,
       publisherId: input.publisherId || input.actorId,
       factCheckApproved: !!factCheckReview,
+      autoAdmission: input.autoAdmission
+        ? { tier: input.autoAdmission.tier }
+        : undefined,
     });
 
     if (!gate.passed) {
@@ -166,17 +180,28 @@ export async function publishTemple(input: PublishInput): Promise<PublishResult>
       } as any)
       .execute();
 
-    // 4. Point published pointer + status
+    // 4. Point published pointer + status (auto-admission also stamps the tier)
     const nowIso = new Date().toISOString();
+    const publishUpdate: Record<string, unknown> = {
+      status: "published",
+      published_revision_id: revisionId,
+      published_at: nowIso,
+      last_reviewed_at: nowIso,
+      updated_at: nowIso,
+    };
+    if (input.autoAdmission) {
+      publishUpdate.evidence_tier = input.autoAdmission.tier;
+      publishUpdate.auto_admitted_at = nowIso;
+      publishUpdate.auto_admission_reason =
+        input.autoAdmission.reason ||
+        `automated admission (${input.autoAdmission.tier})`;
+      if (input.autoAdmission.confidence != null) {
+        publishUpdate.admission_confidence = input.autoAdmission.confidence;
+      }
+    }
     await trx
       .updateTable("temples")
-      .set({
-        status: "published",
-        published_revision_id: revisionId,
-        published_at: nowIso,
-        last_reviewed_at: nowIso,
-        updated_at: nowIso,
-      } as any)
+      .set(publishUpdate as any)
       .where("id", "=", temple.id)
       .execute();
 
@@ -212,21 +237,24 @@ export async function publishTemple(input: PublishInput): Promise<PublishResult>
       } as any)
       .execute();
 
-    // 6. Enqueue background jobs (CDN invalidation, sitemap, search rebuild)
-    const jobTypes = ["cdn:invalidate", "sitemap:generate", "search:rebuild"];
-    for (const jt of jobTypes) {
-      await trx
-        .insertInto("background_jobs")
-        .values({
-          id: createUuidV7(),
-          job_type: jt,
-          payload: { templeId: temple.id, revisionId, slug: (temple as any).canonical_slug } as any,
-          status: "queued",
-          attempts: 0,
-          max_attempts: 5,
-          error_details: null,
-        } as any)
-        .execute();
+    // 6. Enqueue background jobs (CDN invalidation, sitemap, search rebuild).
+    // Batch publishers can defer this to one fan-out per batch.
+    if (!input.autoAdmission?.deferJobs) {
+      const jobTypes = ["cdn:invalidate", "sitemap:generate", "search:rebuild"];
+      for (const jt of jobTypes) {
+        await trx
+          .insertInto("background_jobs")
+          .values({
+            id: createUuidV7(),
+            job_type: jt,
+            payload: { templeId: temple.id, revisionId, slug: (temple as any).canonical_slug } as any,
+            status: "queued",
+            attempts: 0,
+            max_attempts: 5,
+            error_details: null,
+          } as any)
+          .execute();
+      }
     }
 
     return { revisionId, revisionNumber: nextRevNum, publishedAt: nowIso };

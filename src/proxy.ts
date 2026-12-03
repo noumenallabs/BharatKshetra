@@ -32,10 +32,12 @@ export function proxy(request: NextRequest) {
     request: { headers: requestHeaders },
   });
 
-  // 1. Locale Cookie Handling (dvara.locale, default 'en', 180 days)
-  const localeCookie = request.cookies.get("dvara.locale");
+  // 1. Locale Cookie Handling (bharatkshetra.locale, default 'en', 180 days)
+  const localeCookie =
+    request.cookies.get("bharatkshetra.locale") ||
+    request.cookies.get("dvara.locale");
   if (!localeCookie) {
-    response.cookies.set("dvara.locale", "en", {
+    response.cookies.set("bharatkshetra.locale", "en", {
       maxAge: 180 * 24 * 60 * 60,
       path: "/",
       sameSite: "lax",
@@ -103,6 +105,8 @@ export function proxy(request: NextRequest) {
       const sessionToken =
         request.cookies.get("__Secure-next-auth.session-token") ||
         request.cookies.get("next-auth.session-token") ||
+        request.cookies.get("bharatkshetra.session-token") ||
+        request.cookies.get("bharatkshetra.session_token") ||
         request.cookies.get("dvara.session-token") ||
         request.cookies.get("dvara.session_token");
       if (!sessionToken) {
@@ -119,7 +123,7 @@ export function proxy(request: NextRequest) {
               status: 401,
               headers: {
                 "x-request-id": existingRequestId,
-                "WWW-Authenticate": 'Bearer realm="dvara-admin"',
+                "WWW-Authenticate": 'Bearer realm="bharatkshetra-admin"',
                 // Preserve security headers on error responses as well
                 "Content-Security-Policy": csp,
                 "Strict-Transport-Security": "max-age=63072000; includeSubDomains; preload",

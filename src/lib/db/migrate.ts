@@ -4,6 +4,10 @@ import * as v001 from "./migrations/v001_initial";
 import * as v002 from "./migrations/v002_governance_and_jobs";
 import * as v003 from "./migrations/v003_audit_events_drift";
 import * as v004 from "./migrations/v004_record_revisions_drift";
+import * as v005 from "./migrations/v005_pan_india_ingestion_and_spatial";
+import * as v006 from "./migrations/v006_ingest_quarantine";
+import * as v007 from "./migrations/v007_evidence_tiers";
+import * as v008 from "./migrations/v008_verification_metrics";
 
 // ── Migration Definition Interface ───────────────────────────────────────────
 
@@ -44,6 +48,30 @@ export const MIGRATIONS: MigrationDefinition[] = [
     up: v004.up,
     down: v004.down,
     checksum: "sha256:v004_record_revisions_entity_revision",
+  },
+  {
+    name: "v005_pan_india_ingestion_and_spatial",
+    up: v005.up,
+    down: v005.down,
+    checksum: "sha256:v005_pan_india_ingestion_and_spatial",
+  },
+  {
+    name: "v006_ingest_quarantine",
+    up: v006.up,
+    down: v006.down,
+    checksum: "sha256:v006_ingest_quarantine",
+  },
+  {
+    name: "v007_evidence_tiers",
+    up: v007.up,
+    down: v007.down,
+    checksum: "sha256:v007_evidence_tiers",
+  },
+  {
+    name: "v008_verification_metrics",
+    up: v008.up,
+    down: v008.down,
+    checksum: "sha256:v008_verification_metrics",
   },
 ];
 

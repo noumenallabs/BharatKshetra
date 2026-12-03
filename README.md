@@ -1,4 +1,4 @@
-# Dvara — The Living Temple Atlas
+# Bharat Kshetra — The Living Temple Atlas
 
 An evidence-governed sacred geography atlas platform preserving the distinction between epigraphical history, scholarly interpretation, living ritual, oral traditions, and practical visit planning across India's temple landscape.
 

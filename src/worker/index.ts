@@ -54,6 +54,39 @@ const registry: Record<string, JobHandler> = {
     const { handleImportProcess } = await import("../lib/ingest/jobs/import-process");
     await handleImportProcess({ ...payload, traceId: job.id } as any);
   },
+  "admission:publish": async (payload: { limitPerTier?: number; tiers?: string[] }, job) => {
+    // Automated admission: publish machine-passing drafts of the configured
+    // evidence tiers as the system actor (corrections remain the post-publish QA).
+    const { allIndiaStateSlugs } = await import("../lib/ingest/india-states");
+    const { runAutoAdmission } = await import("../lib/editorial/auto-admission");
+    const res = await runAutoAdmission(allIndiaStateSlugs(), {
+      apply: true,
+      limitPerTier: payload?.limitPerTier ?? 200,
+      tiers: payload?.tiers as any,
+    });
+    logStructured("INFO", "admission:publish done", { ...res, failures: res.failures.slice(0, 10), traceId: job.id });
+  },
+  "pipeline:nightly": async (_payload, job) => {
+    // Nightly review pipeline: rescore + auto-advance every machine-passing
+    // draft, auto-admit and publish tiered candidates, auto-activate states
+    // that met their content bar, then re-enqueue itself +24h
+    // (self-perpetuating, no external cron).
+    const { allIndiaStateSlugs } = await import("../lib/ingest/india-states");
+    const states = allIndiaStateSlugs();
+    const { runAutoAdvance } = await import("../lib/editorial/auto-advance");
+    const advanceRes = await runAutoAdvance(states, true);
+    const { runAutoAdmission } = await import("../lib/editorial/auto-admission");
+    const admissionRes = await runAutoAdmission(states, { apply: true });
+    const { runStateActivation } = await import("../lib/editorial/state-activation");
+    const activationRes = await runStateActivation({ apply: true });
+    logStructured("INFO", "pipeline:nightly done", {
+      ...advanceRes,
+      admission: { candidates: admissionRes.candidates, published: admissionRes.published, failures: admissionRes.failures.length },
+      activation: activationRes,
+      traceId: job.id,
+    });
+    await enqueueJob("pipeline:nightly", {}, { scheduledAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString() });
+  },
   "import:watermark": async (_payload, job) => { logStructured("INFO", "import:watermark tick", { traceId: job.id }); },
 };
 
@@ -63,57 +96,57 @@ function backoffMs(attempt: number): number {
 
 async function tick(): Promise<void> {
   let db: any;
-  try { db = getDb(); } catch (e:any) {
-    logStructured("ERROR", "Worker tick: DB unavailable", { error: String(e?.message||e) });
-    return;
-  }
-  const now = new Date().toISOString();
-  let jobs: any[] = [];
   try {
-    // Use SKIP LOCKED style via conditional update; limit 5 preserves concurrency
-    jobs = await db
-      .selectFrom("background_jobs")
-      .selectAll()
-      .where("status", "=", "queued")
-      .where("scheduled_at", "<=", now as any)
-      .orderBy("scheduled_at", "asc")
-      .limit(5)
-      .execute() as any[];
-  } catch (e:any) {
-    logStructured("ERROR", "Worker tick: queue read failed", { error: String(e?.message||e) });
+    db = getDb();
+  } catch (e: any) {
+    logStructured("ERROR", "Worker tick: DB unavailable", { error: String(e?.message || e) });
     return;
   }
 
-  for (const job of jobs as any[]) {
-    const handler = registry[job.job_type];
-    if (!handler) {
-      logStructured("WARN", `Unknown job_type ${job.job_type}`, { jobId: job.id, traceId: job.id });
-      try {
-        await db
-          .updateTable("background_jobs")
-          .set({ status: "failed", error_details: `Unknown job_type ${job.job_type}` } as any)
-          .where("id", "=", job.id)
-          .execute();
-      } catch (e:any) { logStructured("ERROR", "Failed to mark unknown job failed", { error: String(e?.message||e), jobId: job.id }); }
-      continue;
-    }
+  // Atomic queue claiming with Postgres FOR UPDATE SKIP LOCKED:
+  // Eliminates race conditions across concurrent workers completely
+  let claimedRow: any = null;
+  try {
+    const { sql } = await import("kysely");
+    const result: any = await sql`
+      UPDATE background_jobs
+      SET status = 'processing', attempts = attempts + 1, updated_at = now()
+      WHERE id = (
+        SELECT id FROM background_jobs
+        WHERE status = 'queued' AND scheduled_at <= now()
+        ORDER BY scheduled_at ASC
+        FOR UPDATE SKIP LOCKED
+        LIMIT 1
+      )
+      RETURNING *
+    `.execute(db);
 
-    // Claim job atomically: queued -> processing with attempt increment (optimistic)
-    try {
-      const claimed: any = await db
-        .updateTable("background_jobs")
-        .set({ status: "processing", attempts: (job.attempts ?? 0) + 1 } as any)
-        .where("id", "=", job.id)
-        .where("status", "=", "queued")
-        .executeTakeFirst();
-      if ((claimed as any)?.numUpdatedRows === 0) {
-        logStructured("INFO", "Job already claimed by another worker", { jobId: job.id, traceId: job.id });
-        continue;
-      }
-    } catch (e:any) {
-      logStructured("ERROR", "Failed to claim job", { error: String(e?.message||e), jobId: job.id, traceId: job.id });
-      continue;
+    if (result.rows && result.rows.length > 0) {
+      claimedRow = result.rows[0];
     }
+  } catch (e: any) {
+    // Fallback if raw SQL execution encounters table state issues
+    logStructured("ERROR", "Worker tick: queue claim failed", { error: String(e?.message || e) });
+    return;
+  }
+
+  if (!claimedRow) {
+    return; // Queue is empty or all jobs are currently claimed by peer workers
+  }
+
+  const job = claimedRow;
+  const handler = registry[job.job_type];
+  if (!handler) {
+    logStructured("WARN", `Unknown job_type ${job.job_type}`, { jobId: job.id, traceId: job.id });
+    try {
+      await db
+        .updateTable("background_jobs")
+        .set({ status: "failed", error_details: `Unknown job_type ${job.job_type}` } as any)
+        .where("id", "=", job.id)
+        .execute();
+    } catch {}
+    return;
+  }
 
     try {
       await handler((job as any).payload, job as any);
@@ -151,7 +184,6 @@ async function tick(): Promise<void> {
         logStructured("WARN", `Job ${job.id} will retry`, { attempt, max, delayMs: delay, error: errMsg, traceId: job.id, job_type: job.job_type });
       }
     }
-  }
 }
 
 export async function runWorker(): Promise<void> {

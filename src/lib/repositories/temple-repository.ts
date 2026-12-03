@@ -22,7 +22,7 @@ export class TempleRepository {
   /**
    * List published temples adhering to Appendix A schema
    */
-  async listPublishedTemples(stateId: string, params: TempleFilterParams = {}) {
+  async listPublishedTemples(stateId?: string | null, params: TempleFilterParams = {}) {
     const db = getDb();
     const limit = Math.min(Math.max(params.limit ?? 20, 1), 100);
 
@@ -45,6 +45,7 @@ export class TempleRepository {
         "t.longitude",
         "t.point_accuracy as pointAccuracy",
         "t.prominence",
+        "t.evidence_tier as evidenceTier",
         "t.last_reviewed_at as lastReviewedAt",
       ])
       .select(
@@ -54,8 +55,11 @@ export class TempleRepository {
           ELSE 'unknown' 
         END`.as("scheduleStatus")
       )
-      .where("t.state_id", "=", stateId)
       .where("t.status", "=", "published");
+
+    if (stateId) {
+      query = query.where("t.state_id", "=", stateId);
+    }
 
     // District filter — guard uuid comparison to avoid invalid input syntax for type uuid
     if (params.districtSlug) {

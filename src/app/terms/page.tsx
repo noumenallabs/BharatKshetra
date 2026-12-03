@@ -1,6 +1,6 @@
 export const metadata = {
-  title: "Terms of Use — Dvara",
-  description: "Terms and conditions for utilizing the Dvara living temple atlas and datasets.",
+  title: "Terms of Use — Bharat Kshetra",
+  description: "Terms and conditions for utilizing the Bharat Kshetra living temple atlas and datasets.",
 };
 
 export default function TermsOfUsePage() {
@@ -27,12 +27,12 @@ export default function TermsOfUsePage() {
         Terms of Use
       </h1>
       <p style={{ color: "var(--color-soft-stone)", fontSize: 16, marginBottom: 32 }}>
-        Guidelines for accessing, citing, and exploring the Dvara cultural atlas.
+        Guidelines for accessing, citing, and exploring the Bharat Kshetra cultural atlas.
       </p>
 
       <h2 style={{ fontSize: 20, marginTop: 36 }}>1. Purpose & Scope</h2>
       <p style={{ color: "var(--color-soft-stone)", lineHeight: 1.65 }}>
-        Dvara is a cultural and historical research atlas intended for educational, scholarly, and respectful pilgrimage planning. The catalog reflects governed research records and does not constitute a legal, theological, or statutory determination of temple ownership or ritual authority.
+        Bharat Kshetra is a cultural and historical research atlas intended for educational, scholarly, and respectful pilgrimage planning. The catalog reflects governed research records and does not constitute a legal, theological, or statutory determination of temple ownership or ritual authority.
       </p>
 
       <h2 style={{ fontSize: 20, marginTop: 36 }}>2. Evidence & Accuracy</h2>
@@ -42,17 +42,17 @@ export default function TermsOfUsePage() {
 
       <h2 style={{ fontSize: 20, marginTop: 36 }}>3. Intellectual Property & Citations</h2>
       <p style={{ color: "var(--color-soft-stone)", lineHeight: 1.65 }}>
-        Historical texts, summaries, and structural categorizations authored by Dvara editors are protected by copyright. Factual historical inscriptions and public records cited herein remain under their respective source credits and academic citations. You are welcome to cite Dvara for research purposes with appropriate attribution.
+        Historical texts, summaries, and structural categorizations authored by Bharat Kshetra editors are protected by copyright. Factual historical inscriptions and public records cited herein remain under their respective source credits and academic citations. You are welcome to cite Bharat Kshetra for research purposes with appropriate attribution.
       </p>
 
       <h2 style={{ fontSize: 20, marginTop: 36 }}>4. Responsible Use</h2>
       <p style={{ color: "var(--color-soft-stone)", lineHeight: 1.65 }}>
-        Automated harvesting or scraping of Dvara datasets for commercial resale, deceptive devotional apps, or uncredited republication is strictly prohibited. For bulk research access or scholarly partnerships, please contact our research team.
+        Automated harvesting or scraping of Bharat Kshetra datasets for commercial resale, deceptive devotional apps, or uncredited republication is strictly prohibited. For bulk research access or scholarly partnerships, please contact our research team.
       </p>
 
-      <h2 style={{ fontSize: 20, marginTop: 36 }}>5. Provisional Name Notice</h2>
+      <h2 style={{ fontSize: 20, marginTop: 36 }}>5. Platform Trademark Notice</h2>
       <p style={{ color: "var(--color-soft-stone)", lineHeight: 1.65 }}>
-        &quot;Dvara&quot; is a working name used during active beta development. Formal trademark clearance and institutional licensing are governed under the project roadmap.
+        &quot;Bharat Kshetra&quot; is published under open cultural research principles.
       </p>
 
       <div

@@ -13,11 +13,11 @@ interface LanguageContextType {
 
 const DICTIONARY: Record<string, Record<Language, string>> = {
   // Brand & Slogans
-  app_name: { en: "Dvara", te: "ద్వార" },
+  app_name: { en: "Bharat Kshetra", te: "భారత క్షేత్ర" },
   app_tagline: { en: "The Living Temple Atlas", te: "జీవించే ఆలయ పటం" },
   app_descriptor: {
-    en: "Explore sacred places through geography, history, living ritual, and practical visit information across Andhra Pradesh.",
-    te: "ఆంధ్రప్రదేశ్ వ్యాప్తంగా భౌగోళికం, రికార్డు చేయబడిన చరిత్ర, జీవించే ఆచారాలు మరియు సందర్శన సమాచారం ద్వారా పవిత్ర క్షేత్రాల అన్వేషణ.",
+    en: "Explore sacred places through geography, history, living ritual, and practical visit information across Andhra Pradesh and Bharat.",
+    te: "ఆంధ్రప్రదేశ్ మరియు భారతదేశ వ్యాప్తంగా భౌగోళికం, రికార్డు చేయబడిన చరిత్ర, జీవించే ఆచారాలు మరియు సందర్శన సమాచారం ద్వారా పవిత్ర క్షేత్రాల అన్వేషణ.",
   },
 
   // Navigation Links
@@ -118,11 +118,16 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window === "undefined") return "en";
     try {
-      const match = document.cookie.match(/(^|;\s*)dvara\.locale=([^;]+)/);
+      const match =
+        document.cookie.match(/(^|;\s*)bharatkshetra\.locale=([^;]+)/) ||
+        document.cookie.match(/(^|;\s*)dvara\.locale=([^;]+)/);
       if (match && (match[2] === "en" || match[2] === "te")) {
         return match[2] as Language;
       }
-      const stored = localStorage.getItem("dvara.locale") || localStorage.getItem("dvara_locale");
+      const stored =
+        localStorage.getItem("bharatkshetra.locale") ||
+        localStorage.getItem("dvara.locale") ||
+        localStorage.getItem("dvara_locale");
       if (stored === "en" || stored === "te") return stored as Language;
     } catch {
       // Storage unavailable
@@ -133,8 +138,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
     try {
-      document.cookie = `dvara.locale=${lang}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
-      localStorage.setItem("dvara.locale", lang);
+      document.cookie = `bharatkshetra.locale=${lang}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
+      localStorage.setItem("bharatkshetra.locale", lang);
     } catch {
       // Ignore
     }
@@ -144,8 +149,8 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     setLanguageState((prev) => {
       const next: Language = prev === "en" ? "te" : "en";
       try {
-        document.cookie = `dvara.locale=${next}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
-        localStorage.setItem("dvara.locale", next);
+        document.cookie = `bharatkshetra.locale=${next}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
+        localStorage.setItem("bharatkshetra.locale", next);
       } catch {
         // Ignore
       }

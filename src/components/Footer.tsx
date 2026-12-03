@@ -39,13 +39,13 @@ export function Footer() {
                   fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
                 }}
               >
-                {language === "te" ? "ద్వార · జీవించే ఆలయ పటం" : "Dvara · Living Temple Atlas"}
+                {language === "te" ? "భారత క్షేత్ర · జీవించే ఆలయ పటం" : "Bharat Kshetra · Living Temple Atlas"}
               </span>
             </div>
 
             <p className="text-xs sm:text-sm leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
               {language === "te"
-                ? "ఆంధ్రప్రదేశ్ రాష్ట్రంలోని 26 జిల్లాల పవిత్ర భౌగోళికం, శాసనాలు, శిల్పకళ మరియు జీవించే ఆచారాల పరిశోధనా భాండాగారం. పర్యాటక ప్రచారం కాకుండా ప్రాచీన రికార్డులు మరియు సాక్ష్యాల ఆధారంగా నిర్మించబడిన విశ్వసనీయ సమాచార వేదిక."
+                ? "ఆంధ్రప్రదేశ్ మరియు భారతదేశంలోని పవిత్ర భౌగోళికం, శాసనాలు, శిల్పకళ మరియు జీవించే ఆచారాల పరిశోధనా భాండాగారం. పర్యాటక ప్రచారం కాకుండా ప్రాచీన రికార్డులు మరియు సాక్ష్యాల ఆధారంగా నిర్మించబడిన విశ్వసనీయ సమాచార వేదిక."
                 : "A map-first cultural atlas for discovering Hindu temples through geography, recorded epigraphy, living traditions, and practical visit information. Built on scholarly evidence and honest coverage."}
             </p>
 
@@ -192,12 +192,12 @@ export function Footer() {
           }}
         >
           <p>
-            © {new Date().getFullYear()} Dvara Living Temple Atlas. Published under open cultural research principles.
+            © {new Date().getFullYear()} Bharat Kshetra Living Temple Atlas. Published under open cultural research principles.
           </p>
           <p className="text-[11px] text-center md:text-right max-w-xl">
             {language === "te"
-              ? "ద్వార ఒక పరిశోధనాత్మక డిజిటల్ పటం. ఇక్కడ నమోదైన గణాంకాలు ద్వార పరిశోధనలో ధృవీకరించిన రికార్డులను మాత్రమే సూచిస్తాయి."
-              : "Dvara is an academic living atlas. Published counts represent catalogued and evidence-reviewed records in Dvara, not the absolute total number of temples."}
+              ? "భారత క్షేత్ర ఒక పరిశోధనాత్మక డిజిటల్ పటం. ఇక్కడ నమోదైన గణాంకాలు భారత క్షేత్ర పరిశోధనలో ధృవీకరించిన రికార్డులను మాత్రమే సూచిస్తాయి."
+              : "Bharat Kshetra is an academic living atlas. Published counts represent catalogued and evidence-reviewed records in Bharat Kshetra, not the absolute total number of temples."}
           </p>
         </div>
       </div>

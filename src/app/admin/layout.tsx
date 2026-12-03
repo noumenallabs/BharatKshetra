@@ -64,7 +64,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[var(--color-jasmine-canvas)] text-[var(--color-black-stone)] flex flex-col [font-family:var(--font-sans)]">
       {/* Header */}
-      <header className="h-16 bg-[var(--color-jasmine-raised)] border-b border-[var(--color-light-sandalwood)] flex items-center justify-between px-6 sticky top-0 z-40">
+      <header className="min-h-16 py-2 bg-[var(--color-jasmine-raised)] border-b border-[var(--color-light-sandalwood)] flex items-center justify-between gap-4 px-6 sticky top-0 z-40">
         <div className="flex items-center gap-4">
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -74,7 +74,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 
-          <Link href="/admin" className="flex items-center gap-2.5 no-underline">
+          <Link href="/admin" className="flex items-center gap-2.5 no-underline shrink-0">
             <div className="w-[34px] h-[34px] bg-[var(--color-kumkum)] rounded-md flex items-center justify-center text-white font-bold text-[18px] shadow-[0_2px_8px_rgba(197,40,61,0.25)]">
               ద్వా
             </div>
@@ -87,7 +87,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                   Workbench
                 </span>
               </div>
-              <small className="text-[var(--color-soft-stone)] text-[11px]">Andhra Pradesh Temple &amp; Epigraphy Registry</small>
+              <small className="block leading-tight text-[var(--color-soft-stone)] text-[11px] whitespace-nowrap">Andhra Pradesh Temple &amp; Epigraphy Registry</small>
             </div>
           </Link>
         </div>
@@ -99,11 +99,11 @@ function AdminShell({ children }: { children: React.ReactNode }) {
               <span className="font-semibold">System Live</span>
             </div>
             <span className="text-[var(--color-sandalwood)]">|</span>
-            <span>
+            <span suppressHydrationWarning>
               <strong>{stats.publishedTemples}</strong> / {stats.totalTemples} Published
             </span>
             <span className="text-[var(--color-sandalwood)]">|</span>
-            <span>
+            <span suppressHydrationWarning>
               <strong>{stats.totalDistricts}</strong> Districts
             </span>
           </div>

@@ -580,7 +580,9 @@ export default function AdminDashboardPage() {
                   <div style={{ display: "flex", alignItems: "center", gap: 12, color: "var(--color-soft-stone)", fontSize: 11 }}>
                     <span>{log.actor.name}</span>
                     <span>•</span>
-                    <span>{new Date(log.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span>
+                    <span suppressHydrationWarning>
+                      {new Date(log.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
+                    </span>
                   </div>
                 </div>
               );

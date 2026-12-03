@@ -196,3 +196,49 @@ img {
   font-family: var(--font-brand);
   letter-spacing: -0.015em;
 }
+
+/* Admin records table: scrollable body, sticky header, stable alignment */
+.admin-records-scroll {
+  overflow: auto;
+  max-height: calc(100dvh - 420px);
+  min-height: 320px;
+}
+.admin-records-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  text-align: left;
+  font-size: 13px;
+}
+.admin-records-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--color-pale-sandalwood);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.admin-records-table tbody td {
+  vertical-align: top;
+}
+.admin-records-table .nowrap {
+  white-space: nowrap;
+}
+/* Narrow screens: hide the thumbnail column and pin the identity (name)
+   column while the rest scrolls horizontally. */
+@media (max-width: 768px) {
+  .admin-records-table .col-media {
+    display: none;
+  }
+  .admin-records-table .col-identity {
+    position: sticky;
+    left: 0;
+    z-index: 3;
+    background: var(--color-jasmine-raised);
+    box-shadow: 1px 0 0 var(--color-light-sandalwood);
+    min-width: 180px;
+  }
+  .admin-records-table thead .col-identity {
+    z-index: 4;
+  }
+}

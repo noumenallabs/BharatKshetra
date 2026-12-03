@@ -46,6 +46,7 @@ export interface TempleDetail {
   history: Array<{ kind: string; label: string; text: string; periodLabel?: string | null; confidence: string }>;
   visit: { morning?: string; evening?: string; bestWindow?: string; etiquette?: string; accessibility?: string; transport?: string };
   sourceStatus: string;
+  evidenceTier: "source_attributed" | "community_attributed" | "governed";
 }
 
 const ICON_MAP = {
@@ -660,7 +661,24 @@ export function CanonicalTempleView({ temple }: { temple: TempleDetail }) {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-            <ShieldCheck size={16} color="#16a34a" />
+            {temple.evidenceTier !== "governed" ? (
+              <span
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  fontSize: 11,
+                  fontWeight: 600,
+                  padding: "2px 8px",
+                  borderRadius: 999,
+                  background: temple.evidenceTier === "community_attributed" ? "#fef3c7" : "#dbeafe",
+                  color: temple.evidenceTier === "community_attributed" ? "#92400e" : "#1e40af",
+                }}
+              >
+                {temple.evidenceTier === "community_attributed" ? "Community-sourced" : "Source-attributed"}
+              </span>
+            ) : (
+              <ShieldCheck size={16} color="#16a34a" />
+            )}
             <span>{temple.sourceStatus}</span>
             {typeof temple.lat === "number" && typeof temple.lng === "number" && (
               <span style={{ fontSize: 11, opacity: 0.8 }}>
@@ -673,7 +691,7 @@ export function CanonicalTempleView({ temple }: { temple: TempleDetail }) {
           </div>
 
           <Link
-            href={`/corrections?temple=${temple.slug}`}
+            href={`/corrections?templeId=${temple.id}&temple=${temple.slug}`}
             style={{
               display: "inline-flex",
               alignItems: "center",

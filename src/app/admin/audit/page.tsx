@@ -253,7 +253,7 @@ export default function AdminAuditPage() {
                     onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                   >
                     {/* Timestamp */}
-                    <td style={{ padding: "12px 16px", color: "var(--color-soft-stone)", fontSize: 12 }}>
+                    <td suppressHydrationWarning style={{ padding: "12px 16px", color: "var(--color-soft-stone)", fontSize: 12 }}>
                       <div style={{ fontWeight: 600, color: "var(--color-black-stone)" }}>
                         {new Date(log.timestamp).toLocaleDateString()}
                       </div>

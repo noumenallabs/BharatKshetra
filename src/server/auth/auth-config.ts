@@ -141,6 +141,8 @@ export async function getAdminSession(request?: Request): Promise<AdminSession |
     const m =
       cookieHeader.match(/__Secure-next-auth\.session-token=([^;]+)/) ||
       cookieHeader.match(/next-auth\.session-token=([^;]+)/) ||
+      cookieHeader.match(/bharatkshetra\.session-token=([^;]+)/) ||
+      cookieHeader.match(/bharatkshetra\.session_token=([^;]+)/) ||
       cookieHeader.match(/dvara\.session-token=([^;]+)/) ||
       cookieHeader.match(/dvara\.session_token=([^;]+)/);
     if (m) token = decodeURIComponent(m[1]);
@@ -152,6 +154,8 @@ export async function getAdminSession(request?: Request): Promise<AdminSession |
       token =
         cookieStore.get("__Secure-next-auth.session-token")?.value ||
         cookieStore.get("next-auth.session-token")?.value ||
+        cookieStore.get("bharatkshetra.session-token")?.value ||
+        cookieStore.get("bharatkshetra.session_token")?.value ||
         cookieStore.get("dvara.session-token")?.value ||
         cookieStore.get("dvara.session_token")?.value ||
         null;

@@ -304,7 +304,7 @@ export default function AdminCorrectionsPage() {
                         </div>
                       </td>
 
-                      <td style={{ padding: "12px 16px", fontSize: 12, color: "var(--color-soft-stone)" }}>
+                      <td suppressHydrationWarning style={{ padding: "12px 16px", fontSize: 12, color: "var(--color-soft-stone)" }}>
                         {new Date(item.createdAt).toLocaleDateString()}
                       </td>
 
@@ -401,7 +401,7 @@ export default function AdminCorrectionsPage() {
                   <FileDiff size={20} color="var(--color-kumkum)" />
                   <span>Correction Triage: {triagingItem.templeName}</span>
                 </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
+                <small suppressHydrationWarning style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
                   Category: {triagingItem.category.replace(/_/g, " ")} • Submitted {new Date(triagingItem.createdAt).toLocaleString()}
                 </small>
               </div>

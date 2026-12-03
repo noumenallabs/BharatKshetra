@@ -83,6 +83,29 @@ export function MapDock({
           <span>{locale === "en" ? "Fewer" : "తక్కువ"}</span>
           <span>{locale === "en" ? "More" : "ఎక్కువ"}</span>
         </div>
+        <small
+          className="legend-accuracy"
+          title={
+            locale === "en"
+              ? "Hollow pins are indicative placements pending field verification."
+              : "బోలు గుర్తులు క్షేత్ర ధృవీకరణలో ఉన్న సూచనాత్మక స్థానాలు."
+          }
+        >
+          <i
+            aria-hidden="true"
+            style={{
+              display: "inline-block",
+              width: 10,
+              height: 10,
+              borderRadius: "50%",
+              border: "1.5px solid #B77B36",
+              background: "rgba(255,250,243,0.25)",
+              marginRight: 4,
+              verticalAlign: -1,
+            }}
+          />
+          {locale === "en" ? "Hollow pin = location to verify" : "బోలు గుర్తు = ధృవీకరించాల్సిన స్థానం"}
+        </small>
       </div>
     </div>
   );
