@@ -1,0 +1,15 @@
+{
+  "exclude": [
+    "src/lib/db/migrations/**",
+    "src/lib/db/migrate.ts",
+    "src/lib/repositories/**",
+    "src/lib/services/**",
+    "src/lib/ingest/jobs/**",
+    "src/lib/ingest/watermark.ts",
+    "src/lib/editorial/score-rows.ts",
+    "src/lib/observability/**",
+    "src/lib/domain/schemas.ts",
+    "src/lib/validations.ts",
+    "tests/**"
+  ]
+}
