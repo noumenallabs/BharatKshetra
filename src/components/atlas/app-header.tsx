@@ -1,7 +1,8 @@
 "use client";
 
 import { useState, useRef, useEffect, useCallback } from "react";
-import { Search, SlidersHorizontal, Bookmark, Landmark } from "lucide-react";
+import Link from "next/link";
+import { Search, SlidersHorizontal, Bookmark, Landmark, Compass, BookOpen } from "lucide-react";
 
 interface AppHeaderProps {
   locale: "en" | "te";
@@ -121,8 +122,11 @@ export function AppHeader({
       </div>
 
       <div className="search-wrap" ref={searchWrapRef}>
-        <label className="search">
-          <Search size={18} />
+        <div className="search">
+          <span className="mobile-search-brand" aria-hidden="true">
+            <Landmark size={17} style={{ color: "var(--color-kumkum)" }} />
+          </span>
+          <Search size={18} className="desktop-search-icon" />
           <input
             type="search"
             value={query}
@@ -148,11 +152,19 @@ export function AppHeader({
             aria-label="Search districts, temples, deities, and localities"
             placeholder={
               locale === "en"
-                ? "Search temple, deity, town, or district"
-                : "ఆలయం, దేవత, పట్టణం లేదా జిల్లా శోధించండి"
+                ? "Search temples, deities, towns…"
+                : "ఆలయం, దేవత లేదా పట్టణం శోధించండి…"
             }
           />
-        </label>
+          <button
+            type="button"
+            className="mobile-search-locale"
+            onClick={onToggleLocale}
+            aria-label={locale === "en" ? "తెలుగు — Switch language to Telugu" : "EN — Switch language to English"}
+          >
+            {locale === "en" ? "తెలుగు" : "EN"}
+          </button>
+        </div>
 
         {isOpen && query.trim().length > 0 && (
           <div className="results is-open" role="listbox" style={{ display: "block" }}>
@@ -163,7 +175,7 @@ export function AppHeader({
             ) : searchResults.length === 0 ? (
               <div className="result" style={{ color: "var(--color-soft-stone)", padding: "12px" }}>
                 {locale === "en"
-                  ? "No place found — try another search or check coverage in Andhra Pradesh pilot."
+                  ? "No place found — try another temple, deity, or district name."
                   : "స్థలం కనుగొనబడలేదు — మరొక శోధన ప్రయత్నించండి."}
               </div>
             ) : (
@@ -197,6 +209,14 @@ export function AppHeader({
       </div>
 
       <nav className="actions" aria-label="Atlas actions">
+        <Link href="/circuits" className="action" title="Curated Sacred Circuits">
+          <Compass size={17} />
+          <span>{locale === "en" ? "Circuits" : "పథాలు"}</span>
+        </Link>
+        <Link href="/about" className="action" title="About & Methodology">
+          <BookOpen size={17} />
+          <span>{locale === "en" ? "About" : "గురించి"}</span>
+        </Link>
         <button
           type="button"
           className={`action ${showFilters ? "is-active" : ""}`}

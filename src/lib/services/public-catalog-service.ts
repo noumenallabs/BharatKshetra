@@ -3,10 +3,6 @@ import { geographyRepository } from "@/lib/repositories/geography-repository";
 import { templeRepository, type TempleFilterParams } from "@/lib/repositories/temple-repository";
 import type { Filters, Locale, TempleSummary } from "@/lib/domain/schemas";
 
-// Correction categories that dispute factual content (vs. logistics/other).
-// On auto-admitted records these delist the temple until an admin verifies.
-const FACTUAL_CORRECTION_CATEGORIES = ["sthala_purana", "epigraphy", "architecture", "coordinates"];
-
 export interface PublicState {
   id: string;
   code: string;
@@ -727,23 +723,23 @@ export class PublicCatalogService {
   }
 
   /**
-   * Retrieve saved temple summaries by ID array
+   * Retrieve saved temple summaries by ID array across all states
    */
   async getSavedTemples(templeIds: string[]) {
     if (!templeIds || templeIds.length === 0) return [];
     const db = getDb();
-    const state = await this.getStateBySlug("andhra-pradesh");
-    if (!state) return [];
 
     const rows = await db
       .selectFrom("temples as t")
       .innerJoin("districts as d", "d.id", "t.district_id")
+      .innerJoin("states as s", "s.id", "t.state_id")
       .selectAll("t")
       .select([
         "d.id as districtId",
         "d.name_en as districtName",
         "d.slug as districtSlug",
         "d.name_te as districtNameTe",
+        "s.slug as stateSlug",
       ])
       .where("t.id", "in", templeIds)
       .where("t.status", "=", "published")
@@ -752,6 +748,7 @@ export class PublicCatalogService {
     return rows.map((r) => ({
       id: r.id,
       slug: r.canonical_slug,
+      stateSlug: r.stateSlug,
       name: {
         primary: r.name_en,
         local: r.name_te,
@@ -773,7 +770,7 @@ export class PublicCatalogService {
       scheduleStatus: "verified",
       sourceStatus: "reviewed",
       saved: true,
-      canonicalUrl: `/andhra-pradesh/temples/${r.canonical_slug}`,
+      canonicalUrl: `/${r.stateSlug}/temples/${r.canonical_slug}`,
     }));
   }
 
@@ -821,41 +818,8 @@ export class PublicCatalogService {
       })
       .execute();
 
-    // Post-publish QA for auto-admitted records: a factual correction delists
-    // the record immediately (published → correction_required; public reads
-    // filter status='published') until an admin verifies and republishes.
-    // Non-factual categories and governed records just queue for triage.
-    if (resolvedTempleId && FACTUAL_CORRECTION_CATEGORIES.includes(input.category as any)) {
-      const t = await db
-        .selectFrom("temples")
-        .select(["id", "status", "evidence_tier"])
-        .where("id", "=", resolvedTempleId)
-        .executeTakeFirst();
-      if (t && t.status === "published" && t.evidence_tier !== "governed") {
-        const now = new Date().toISOString();
-        await db
-          .updateTable("temples")
-          .set({ status: "correction_required", updated_at: now } as any)
-          .where("id", "=", t.id)
-          .where("status", "=", "published")
-          .execute();
-        await db
-          .insertInto("audit_events")
-          .values({
-            id: createUuidV7(),
-            actor_id: "00000000-0000-0000-0000-000000000001",
-            action: "correction_delist",
-            entity_type: "temple",
-            entity_id: t.id,
-            actor_role: "system",
-            diff: { from: "published", to: "correction_required", correctionId: id, category: input.category } as any,
-            request_id: id,
-            success: true,
-          } as any)
-          .execute();
-      }
-    }
-
+    // Queue all public corrections for moderator review without altering temples.status.
+    // Unauthenticated input must never auto-delist published records.
     return { id, status: "accepted" };
   }
 }

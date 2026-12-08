@@ -23,14 +23,14 @@ export function MapDock({
         <div className="summary-item">
           <Map size={17} />
           <span>
-            <strong>{districtCount}</strong>{" "}
+            <strong>{districtCount.toLocaleString()}</strong>{" "}
             {locale === "en" ? "districts" : "జిల్లాలు"}
           </span>
         </div>
         <div className="summary-item">
           <Landmark size={17} />
           <span>
-            <strong>{templeCount}</strong>{" "}
+            <strong>{templeCount.toLocaleString()}</strong>{" "}
             {locale === "en" ? "mapped temples" : "మ్యాప్ చేయబడిన ఆలయాలు"}
           </span>
         </div>
@@ -39,7 +39,7 @@ export function MapDock({
       <div className="map-alt">
         <span className="map-alt-text">
           <strong>
-            {locale === "en" ? "Mapped in Dvara" : "ద్వార లో మ్యాప్ చేయబడినవి"}
+            {locale === "en" ? "Mapped in Bharat Kshetra" : "భారత క్షేత్ర లో మ్యాప్ చేయబడినవి"}
           </strong>{" "}
           —{" "}
           {locale === "en"

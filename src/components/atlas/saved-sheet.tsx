@@ -101,6 +101,7 @@ export function SavedSheet({
       className={`sheet saved-sheet ${open ? "open" : ""}`}
       aria-label="Saved places"
     >
+      <div className="sheet-handle" aria-hidden="true" />
       <div
         style={{
           display: "flex",

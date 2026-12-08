@@ -27,7 +27,7 @@ import {
 
 function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const { stats, toasts, removeToast, resetToSeedData } = useAdmin();
+  const { stats, toasts, removeToast } = useAdmin();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
@@ -108,14 +108,6 @@ function AdminShell({ children }: { children: React.ReactNode }) {
             </span>
           </div>
 
-          <button
-            onClick={resetToSeedData}
-            title="Reload initial seed records"
-            className="bg-transparent border border-[var(--color-light-sandalwood)] rounded-md px-2.5 py-1.5 text-xs flex items-center gap-1.5 text-[var(--color-soft-stone)] hover:bg-[var(--color-pale-sandalwood)] transition-colors"
-          >
-            <Database size={14} />
-            <span className="hidden sm:inline">Reset Seed</span>
-          </button>
 
           <Link
             href="/"

@@ -61,16 +61,24 @@ export function proxy(request: NextRequest) {
   response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
   // Strict-Transport-Security - OWASP baseline max-age=63072000 with subdomains + preload
   response.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
+  // Cross-Origin-Opener-Policy - isolate top-level browsing context while allowing popups
+  response.headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
   // X-DNS-Prefetch-Control (defense-in-depth, not part of OWASP 6 but harmless)
   response.headers.set("X-DNS-Prefetch-Control", "off");
 
-  // Content-Security-Policy with per-request nonce
-  // Mirrors next.config.ts fallback but injects 'nonce-<value>' for script-src/style-src
-  // No 'unsafe-inline' (over-permissive violation). React dev needs 'unsafe-eval'
-  // for callstack reconstruction — allow it in development only, never production.
-  const scriptSrc = process.env.NODE_ENV === "production"
-    ? `script-src 'self' 'nonce-${nonce}' https://cdn.jsdelivr.net https://unpkg.com`
-    : `script-src 'self' 'nonce-${nonce}' 'unsafe-eval' https://cdn.jsdelivr.net https://unpkg.com`;
+  // Content-Security-Policy:
+  // Dynamic admin/API routes enforce strict per-request nonces (no 'unsafe-inline').
+  // Public static/ISR routes are pre-rendered at build time without per-request nonces
+  // on Next.js RSC hydration <script> tags, so they require 'unsafe-inline' while
+  // keeping script sources strictly restricted to 'self' (plus 'unsafe-eval' in dev).
+  const isDynamicStrictRoute = pathname.startsWith("/admin") || pathname.startsWith("/api");
+  const scriptSrc = isDynamicStrictRoute
+    ? process.env.NODE_ENV === "production"
+      ? `script-src 'self' 'nonce-${nonce}'`
+      : `script-src 'self' 'nonce-${nonce}' 'unsafe-eval'`
+    : process.env.NODE_ENV === "production"
+      ? `script-src 'self' 'unsafe-inline'`
+      : `script-src 'self' 'unsafe-inline' 'unsafe-eval'`;
   // style-src: 'unsafe-inline' WITHOUT a nonce. React applies ALL component
   // styling via inline style={} attributes, which cannot carry nonces — and per
   // CSP spec, a valid nonce makes browsers IGNORE 'unsafe-inline'. Since this
@@ -84,8 +92,8 @@ export function proxy(request: NextRequest) {
     scriptSrc,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com https://*.openfreemap.org",
-    "img-src 'self' data: blob: https://*.dvara.org https://*.cloudfront.net https://*.amazonaws.com https://*.basemaps.cartocdn.com https://*.openstreetmap.org https://*.openfreemap.org",
-    "connect-src 'self' https://*.dvara.org https://*.cloudfront.net https://*.basemaps.cartocdn.com https://*.openstreetmap.org https://*.openfreemap.org",
+    "img-src 'self' data: blob: https://*.bharatkshetra.org https://*.dvara.org https://*.cloudfront.net https://*.amazonaws.com https://*.basemaps.cartocdn.com https://*.openstreetmap.org https://*.openfreemap.org",
+    "connect-src 'self' https://*.bharatkshetra.org https://*.dvara.org https://*.cloudfront.net https://*.basemaps.cartocdn.com https://*.openstreetmap.org https://*.openfreemap.org",
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'self'",
@@ -101,7 +109,7 @@ export function proxy(request: NextRequest) {
   // requireAdminSession()/requirePermission() (fail-closed DB validation).
   // Middleware only provides early 401 for completely anonymous callers in production.
   if (pathname.startsWith("/admin") || pathname.startsWith("/api/v1/admin")) {
-    if (process.env.NODE_ENV === "production" && process.env.ALLOW_DEV_BYPASS !== "true") {
+    if (process.env.NODE_ENV === "production") {
       const sessionToken =
         request.cookies.get("__Secure-next-auth.session-token") ||
         request.cookies.get("next-auth.session-token") ||

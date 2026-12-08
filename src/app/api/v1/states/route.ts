@@ -18,13 +18,14 @@ export async function GET(request: Request) {
     const db: any = getDb();
     const rows = await db.selectFrom("states").select(["id","slug","code","name_en","status"]).orderBy("name_en").execute().catch(()=>[]);
     const data = rows.map((r:any)=> ({ id:r.id, slug:r.slug, code:r.code, name:{en:r.name_en}, status:r.status }));
-    const etag = `W/"${createUuidV7().slice(0,16)}"`;
+    // Deterministic weak ETag so browser/CDN conditional requests return 304 Not Modified
+    const etag = `W/"states-${data.length}-${data.map((s: any) => s.slug).join(",").length}"`;
     if (request.headers.get("if-none-match") === etag) {
       log.info({ route:"GET /api/v1/states", statusCode:304, durationMs: Date.now()-start }, "not modified");
-      return new Response(null, { status:304, headers:{ ETag:etag, "x-request-id": requestId, ...traceHeaders }});
+      return new Response(null, { status:304, headers:{ ETag:etag, "Cache-Control":"public, max-age=300, s-maxage=3600, stale-while-revalidate=86400", "x-request-id": requestId, ...traceHeaders }});
     }
     log.info({ route:"GET /api/v1/states", statusCode:200, durationMs: Date.now()-start, count: data.length }, "request ok");
-    return NextResponse.json({ success:true, data, meta:{ total:data.length }}, { headers:{ ETag:etag, "x-request-id": requestId, "Cache-Control":"public, max-age=60, s-maxage=300", ...traceHeaders }});
+    return NextResponse.json({ success:true, data, meta:{ total:data.length }}, { headers:{ ETag:etag, "x-request-id": requestId, "Cache-Control":"public, max-age=300, s-maxage=3600, stale-while-revalidate=86400", ...traceHeaders }});
   } catch (e:any) {
     log.error({ err: e, route:"GET /api/v1/states", statusCode:500, durationMs: Date.now()-start }, "handler failed");
     captureSentry(e);

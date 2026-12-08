@@ -1,32 +1,40 @@
 "use client";
 
-import React, { useState, useEffect, use } from "react";
-import Link from "next/link";
+import React, { useState, useEffect, use, useRef } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   MessageSquarePlus,
   Send,
   CheckCircle2,
   AlertCircle,
-  HelpCircle,
   ShieldCheck,
-  ScrollText,
   BookOpen,
-  ArrowRight,
+  Search,
 } from "lucide-react";
 
 interface CorrectionsPageProps {
-  searchParams?: Promise<{ templeId?: string }>;
+  searchParams?: Promise<{ templeId?: string; temple?: string }>;
+}
+
+interface TempleSuggestion {
+  id: string;
+  slug: string;
+  name: string;
+  district: string;
 }
 
 function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   const resolvedParams = searchParams ? use(searchParams) : undefined;
-  const initialTempleId = resolvedParams?.templeId || "";
+  const initialTempleId = resolvedParams?.templeId || resolvedParams?.temple || "";
 
-  const { language, t } = useLanguage();
+  const { language } = useLanguage();
   const [templeId, setTempleId] = useState(initialTempleId);
   const [templeName, setTempleName] = useState("");
-  const [templeList, setTempleList] = useState<Array<{ id: string; slug: string; name: string; district: string }>>([]);
+  const [suggestions, setSuggestions] = useState<TempleSuggestion[]>([]);
+  const [showSuggestions, setShowSuggestions] = useState(false);
+  const [searchingTemples, setSearchingTemples] = useState(false);
+  const comboRef = useRef<HTMLDivElement>(null);
+
   const [submittedBy, setSubmittedBy] = useState("");
   const [email, setEmail] = useState("");
   const [category, setCategory] = useState<
@@ -42,49 +50,67 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
     text: string;
   } | null>(null);
 
-  // Load published temples for the dropdown from API
+  // Resolve pre-linked templeId on mount
   useEffect(() => {
-    let cancelled = false;
-    fetch("/api/v1/temples?limit=100")
+    if (!initialTempleId) return;
+    fetch(`/api/v1/temples/${encodeURIComponent(initialTempleId)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
-        if (cancelled || !j) return;
-        const items = (j.items || j.data || []) as any[];
-        const mapped = items.map((t) => ({
-          id: t.id || t.slug,
-          slug: t.slug || t.id,
-          name: t.name?.primary || t.name_en || t.slug,
-          district: t.district?.name || t.districtName || "",
-        }));
-        setTempleList(mapped);
+        const raw = j?.data || j;
+        if (raw) {
+          const name = raw.name?.primary || raw.name_en || raw.name?.en || initialTempleId;
+          setTempleName(name);
+          setTempleId(raw.id || raw.slug || initialTempleId);
+        }
       })
       .catch(() => {});
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  }, [initialTempleId]);
 
-  // Sync temple name if templeId selected from list or deep-linked
+  // Debounced live search across all 33,000+ temples
   useEffect(() => {
-    if (templeId) {
-      const found = templeList.find((t) => t.id === templeId || t.slug === templeId);
-      if (found) {
-        setTempleName(found.name);
-      } else {
-        // Try fetching temple directly
-        fetch(`/api/v1/temples/${encodeURIComponent(templeId)}`)
-          .then((r) => (r.ok ? r.json() : null))
-          .then((j) => {
-            const raw = j?.data || j;
-            if (raw) {
-              const name = raw.name?.primary || raw.name_en || raw.name?.en || templeId;
-              setTempleName(name);
-            }
-          })
-          .catch(() => {});
+    const q = templeName.trim();
+    if (q.length < 2 || !showSuggestions) {
+      setSuggestions([]);
+      return;
+    }
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => {
+      setSearchingTemples(true);
+      fetch(`/api/v1/search?q=${encodeURIComponent(q)}&limit=8&locale=${language}`, {
+        signal: ctrl.signal,
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((j) => {
+          const items = (j?.data || j?.results || []) as any[];
+          const mapped: TempleSuggestion[] = items
+            .filter((it) => String(it.kind || it.type || "").toLowerCase() !== "district")
+            .slice(0, 8)
+            .map((t) => ({
+              id: String(t.id || t.slug),
+              slug: String(t.slug || t.id),
+              name: String(t.title || t.name || t.slug),
+              district: String(t.districtName || t.subtitle || ""),
+            }));
+          setSuggestions(mapped);
+        })
+        .catch(() => {})
+        .finally(() => setSearchingTemples(false));
+    }, 250);
+    return () => {
+      clearTimeout(timer);
+      ctrl.abort();
+    };
+  }, [templeName, showSuggestions, language]);
+
+  useEffect(() => {
+    function handleOutside(e: MouseEvent) {
+      if (comboRef.current && !comboRef.current.contains(e.target as Node)) {
+        setShowSuggestions(false);
       }
     }
-  }, [templeId, templeList]);
+    document.addEventListener("mousedown", handleOutside);
+    return () => document.removeEventListener("mousedown", handleOutside);
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -132,13 +158,11 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
 
       const data = await res.json();
 
-      // jsonOk returns the payload raw: { status: "accepted", id } (no `success` flag)
       if (res.ok && (data.success || data.status === "accepted" || data.id)) {
         setStatusMessage({
           type: "success",
           text: "Thank you! Your correction has been submitted to the editorial review queue. Our heritage editors will inspect the cited sources.",
         });
-        // Reset form
         setProposedChanges("");
         setSourceReferences("");
       } else {
@@ -147,7 +171,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
           text: data.error?.message || "Failed to submit correction. Please try again.",
         });
       }
-    } catch (err) {
+    } catch {
       setStatusMessage({
         type: "error",
         text: "Network error submitting correction. Please verify your connection.",
@@ -201,7 +225,6 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       {/* Main Submission Form Section */}
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          {/* Form Column (8 cols) */}
           <div className="lg:col-span-8">
             <form
               onSubmit={handleSubmit}
@@ -211,10 +234,9 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                 borderColor: "var(--color-light-sandalwood)",
               }}
             >
-              {/* Status Alert Message */}
               {statusMessage && (
                 <div
-                  className={`p-4 rounded-sm border flex items-start gap-3 text-xs leading-relaxed animate-in fade-in duration-150 ${
+                  className={`p-4 rounded-sm border flex items-start gap-3 text-sm leading-relaxed ${
                     statusMessage.type === "success"
                       ? "bg-emerald-50 border-emerald-300 text-emerald-900"
                       : "bg-red-50 border-red-300 text-red-900"
@@ -229,40 +251,76 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                 </div>
               )}
 
-              {/* Temple Select or Input */}
-              <div className="space-y-1.5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                  Select or Enter Temple Name <span className="text-red-600">*</span>
+              {/* Searchable Temple Combobox across all 33,000+ temples */}
+              <div className="space-y-1.5 relative" ref={comboRef}>
+                <label
+                  htmlFor="temple-search-input"
+                  className="block text-xs font-bold uppercase tracking-wider text-stone-700"
+                >
+                  Search or Enter Temple Name <span className="text-red-600">*</span>
                 </label>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                  <select
-                    value={templeId}
-                    onChange={(e) => {
-                      setTempleId(e.target.value);
-                      const t = templeList.find((item) => item.id === e.target.value || item.slug === e.target.value);
-                      if (t) setTempleName(t.name);
-                    }}
-                    className="p-2 text-xs rounded-sm border focus:outline-none bg-transparent"
-                    style={{ borderColor: "var(--color-light-sandalwood)" }}
-                  >
-                    <option value="">-- Choose from Mapped Temples --</option>
-                    {templeList.map((t) => (
-                      <option key={t.id} value={t.id}>
-                        {t.name} {t.district ? `(${t.district})` : ""}
-                      </option>
-                    ))}
-                  </select>
-
+                <div className="relative">
+                  <Search
+                    size={16}
+                    className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                    style={{ color: "var(--color-aged-brass)" }}
+                  />
                   <input
+                    id="temple-search-input"
                     type="text"
                     value={templeName}
-                    onChange={(e) => setTempleName(e.target.value)}
-                    placeholder="Or type custom temple name..."
+                    onFocus={() => setShowSuggestions(true)}
+                    onChange={(e) => {
+                      setTempleName(e.target.value);
+                      setTempleId("");
+                      setShowSuggestions(true);
+                    }}
+                    placeholder="Type at least 2 characters to search 33,000+ temples..."
                     required
-                    className="p-2 text-xs rounded-sm border focus:outline-none bg-transparent"
+                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                     style={{ borderColor: "var(--color-light-sandalwood)" }}
                   />
                 </div>
+                {showSuggestions && (searchingTemples || suggestions.length > 0) && (
+                  <div
+                    role="listbox"
+                    className="absolute left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-sm border shadow-md z-30"
+                    style={{
+                      backgroundColor: "var(--color-jasmine-raised)",
+                      borderColor: "var(--color-sandalwood)",
+                    }}
+                  >
+                    {searchingTemples ? (
+                      <div className="px-3 py-2.5 text-sm" style={{ color: "var(--color-soft-stone)" }}>
+                        Searching catalog…
+                      </div>
+                    ) : (
+                      suggestions.map((s) => (
+                        <button
+                          key={s.id}
+                          type="button"
+                          role="option"
+                          onClick={() => {
+                            setTempleId(s.id);
+                            setTempleName(s.name);
+                            setShowSuggestions(false);
+                          }}
+                          className="w-full text-left px-3 py-2.5 border-b last:border-b-0 hover:bg-[var(--color-pale-sandalwood)] transition-colors"
+                          style={{ borderColor: "var(--color-light-sandalwood)" }}
+                        >
+                          <div className="text-sm font-semibold" style={{ color: "var(--color-black-stone)" }}>
+                            {s.name}
+                          </div>
+                          {s.district && (
+                            <div className="text-xs" style={{ color: "var(--color-soft-stone)" }}>
+                              {s.district}
+                            </div>
+                          )}
+                        </button>
+                      ))
+                    )}
+                  </div>
+                )}
               </div>
 
               {/* Submitter Name & Email */}
@@ -277,7 +335,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                     onChange={(e) => setSubmittedBy(e.target.value)}
                     placeholder="e.g. Dr. K. Ramanathan"
                     required
-                    className="w-full p-2 text-xs rounded-sm border focus:outline-none bg-transparent"
+                    className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                     style={{ borderColor: "var(--color-light-sandalwood)" }}
                   />
                 </div>
@@ -292,7 +350,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@institution.edu"
                     required
-                    className="w-full p-2 text-xs rounded-sm border focus:outline-none bg-transparent"
+                    className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                     style={{ borderColor: "var(--color-light-sandalwood)" }}
                   />
                 </div>
@@ -306,14 +364,14 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                 <select
                   value={category}
                   onChange={(e) => setCategory(e.target.value as any)}
-                  className="w-full p-2 text-xs rounded-sm border focus:outline-none bg-transparent"
+                  className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                   style={{ borderColor: "var(--color-light-sandalwood)" }}
                 >
-                  <option value="sthala_purana">Sthala Purana & Origin Lore</option>
-                  <option value="epigraphy">Epigraphy & Inscriptions (Rulers, Dates, Dynasties)</option>
-                  <option value="logistics">Darshan Timings, Sevas & Transport Logistics</option>
-                  <option value="architecture">Architectural Highlights & Style</option>
-                  <option value="coordinates">Coordinates & Locality Boundary</option>
+                  <option value="sthala_purana">Sthala Purana &amp; Origin Lore</option>
+                  <option value="epigraphy">Epigraphy &amp; Inscriptions (Rulers, Dates, Dynasties)</option>
+                  <option value="logistics">Darshan Timings, Sevas &amp; Transport Logistics</option>
+                  <option value="architecture">Architectural Highlights &amp; Style</option>
+                  <option value="coordinates">Coordinates &amp; Locality Boundary</option>
                   <option value="other">Other Historical or Administrative Details</option>
                 </select>
               </div>
@@ -329,7 +387,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   onChange={(e) => setProposedChanges(e.target.value)}
                   placeholder="Clearly describe the correction, pointing out specific dates, inscriptions, or updated ritual hours..."
                   required
-                  className="w-full p-2.5 text-xs rounded-sm border focus:outline-none bg-transparent"
+                  className="w-full px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                   style={{ borderColor: "var(--color-light-sandalwood)" }}
                 />
               </div>
@@ -344,19 +402,19 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   value={sourceReferences}
                   onChange={(e) => setSourceReferences(e.target.value)}
                   placeholder="e.g. South Indian Inscriptions Vol. IV, No. 120 or official devasthanam notice"
-                  className="w-full p-2 text-xs rounded-sm border focus:outline-none bg-transparent"
+                  className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                   style={{ borderColor: "var(--color-light-sandalwood)" }}
                 />
               </div>
 
               {/* Consent check */}
-              <div className="flex items-center gap-2 pt-1 text-xs text-stone-600">
+              <div className="flex items-start gap-2.5 pt-1 text-sm text-stone-600">
                 <input
                   type="checkbox"
                   id="consent-check"
                   checked={consentGiven}
                   onChange={(e) => setConsentGiven(e.target.checked)}
-                  className="rounded-xs"
+                  className="mt-1 h-4 w-4 rounded-xs"
                 />
                 <label htmlFor="consent-check" className="cursor-pointer">
                   I confirm this observation is submitted in good faith under open cultural research ethics.
@@ -368,20 +426,20 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                 <button
                   type="submit"
                   disabled={isSubmitting || !consentGiven}
-                  className="w-full flex items-center justify-center gap-2 px-5 py-3 text-xs sm:text-sm font-bold rounded-sm text-white shadow-xs transition-all hover:scale-101 active:scale-98 disabled:opacity-50"
+                  className="w-full min-h-[46px] flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold rounded-sm text-white shadow-xs transition-all hover:scale-101 active:scale-98 disabled:opacity-50"
                   style={{ backgroundColor: "var(--color-kumkum)" }}
                 >
-                  <Send size={15} />
+                  <Send size={16} />
                   <span>{isSubmitting ? "Submitting to Editorial Queue..." : "Submit Correction for Review"}</span>
                 </button>
               </div>
             </form>
           </div>
 
-          {/* Right Sidebar: Policy & Ethics (4 cols) */}
+          {/* Right Sidebar: Policy & Ethics */}
           <div className="lg:col-span-4 space-y-6">
             <div
-              className="p-5 rounded-sm border space-y-3 text-xs leading-relaxed"
+              className="p-5 rounded-sm border space-y-3 text-sm leading-relaxed"
               style={{
                 backgroundColor: "var(--color-pale-sandalwood)",
                 borderColor: "var(--color-sandalwood)",
@@ -393,19 +451,13 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   Editorial Triage Protocol
                 </h3>
               </div>
-              <p>
-                1. Every submission is assigned to an editorial curator within 3 business days.
-              </p>
-              <p>
-                2. Citations are cross-checked against the ASI epigraphical library and gazetteers.
-              </p>
-              <p>
-                3. Accepted corrections update the live catalog with an audit record in the transparency log.
-              </p>
+              <p>1. Every submission is assigned to an editorial curator within 3 business days.</p>
+              <p>2. Citations are cross-checked against the ASI epigraphical library and gazetteers.</p>
+              <p>3. Accepted corrections update the live catalog with a versioned audit record.</p>
             </div>
 
             <div
-              className="p-5 rounded-sm border space-y-3 text-xs leading-relaxed"
+              className="p-5 rounded-sm border space-y-3 text-sm leading-relaxed"
               style={{
                 backgroundColor: "var(--color-jasmine-raised)",
                 borderColor: "var(--color-light-sandalwood)",
@@ -417,12 +469,8 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   Evidence Requirements
                 </h3>
               </div>
-              <p>
-                - Inscription edits must quote inscription volume numbers or photographic evidence.
-              </p>
-              <p>
-                - Timing changes must cite active devasthanam notices or priest confirmations.
-              </p>
+              <p>- Inscription edits must quote inscription volume numbers or photographic evidence.</p>
+              <p>- Timing changes must cite active devasthanam notices or priest confirmations.</p>
             </div>
           </div>
         </div>

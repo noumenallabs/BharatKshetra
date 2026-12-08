@@ -103,6 +103,19 @@ async function tick(): Promise<void> {
     return;
   }
 
+  // Reap stale processing locks (>15 min) so crashed workers never strand jobs permanently
+  try {
+    const { sql } = await import("kysely");
+    await sql`
+      UPDATE background_jobs
+      SET status = 'queued', updated_at = now()
+      WHERE status = 'processing'
+        AND updated_at < now() - interval '15 minutes'
+    `.execute(db);
+  } catch (e: any) {
+    logStructured("WARN", "Worker tick: stale-lock reaper failed", { error: String(e?.message || e) });
+  }
+
   // Atomic queue claiming with Postgres FOR UPDATE SKIP LOCKED:
   // Eliminates race conditions across concurrent workers completely
   let claimedRow: any = null;
@@ -159,7 +172,8 @@ async function tick(): Promise<void> {
       } catch (e:any) { logStructured("ERROR", "Failed to mark job succeeded (will retry visibility)", { error: String(e?.message||e), jobId: job.id, traceId: job.id }); }
       logStructured("INFO", `Job ${job.job_type} succeeded`, { jobId: job.id, traceId: job.id });
     } catch (err: any) {
-      const attempt = (job.attempts ?? 0) + 1;
+      // attempts was already incremented atomically in the RETURNING UPDATE above
+      const attempt = job.attempts ?? 1;
       const max = (job as any).max_attempts ?? 5;
       const errMsg = String(err?.message || err);
       if (attempt >= max) {
@@ -187,14 +201,23 @@ async function tick(): Promise<void> {
 }
 
 export async function runWorker(): Promise<void> {
-  logStructured("INFO", "Dvara Background Worker started (queue poll, trace-aware, capped backoff 5 attempts)");
+  logStructured("INFO", "Bharat Kshetra Background Worker started (queue poll, stale-lock reaper, graceful shutdown)");
   const pollInterval = Number(process.env.GRAPHILE_WORKER_POLL_INTERVAL || 5000);
-  // Production note: single-process poll loop is the dev mode. Production uses Graphile Worker's
-  // own runner against the same background_jobs table with FOR UPDATE SKIP LOCKED — behavior is
-  // identical (idempotent jobs, watermark, dead-letter). See docs/operations/runbooks.md#ingest-*.
-  setInterval(() => {
+  const timer = setInterval(() => {
     tick().catch((err) => logStructured("ERROR", "Worker tick failed", { error: String(err) }));
   }, pollInterval);
+
+  const shutdown = async (signal: string) => {
+    logStructured("INFO", `Worker received ${signal}, shutting down gracefully`);
+    clearInterval(timer);
+    try {
+      const { closeDb } = await import("../lib/db");
+      await closeDb();
+    } catch {}
+    process.exit(0);
+  };
+  process.once("SIGTERM", () => void shutdown("SIGTERM"));
+  process.once("SIGINT", () => void shutdown("SIGINT"));
 }
 
 export async function enqueueJob(jobType: string, payload: any, opts?: { scheduledAt?: string; maxAttempts?: number }): Promise<string> {

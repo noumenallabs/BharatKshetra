@@ -129,8 +129,8 @@ function MethodologyPage() {
             <li>Verified historic architectural fabric dating prior to the 19th century CE.</li>
             <li>Inclusion in recognized regional pilgrimage circuits (e.g. Pancharamas, Nava Narasimhas).</li>
           </ul>
-          <p className="text-xs italic bg-stone-100/60 p-3 rounded-sm border">
-            *Temples do not enter Bharat Kshetra solely because an aggregator app lists them or an AI tool generated a description.
+          <p className="text-xs leading-relaxed bg-stone-100/60 p-3 rounded-sm border">
+            <strong>Coverage Tiers:</strong> Records in Bharat Kshetra are explicitly badged by verification stage: <em>Governed</em> (epigraphically reviewed), <em>Source-attributed</em> (ingested from ASI/gazetteer registries pending full review), and <em>Community-sourced</em> (geographic baselines from OpenStreetMap awaiting field verification). We never fabricate darshan timings or historical claims for unverified records.
           </p>
         </div>
 
@@ -141,7 +141,7 @@ function MethodologyPage() {
             <span>2. Four-Tier Source Quality Hierarchy</span>
           </h2>
           <p>
-            Every historical assertion on Dvara is tagged with its evidence grade. Oral lore is never conflated with royal lithic inscriptions:
+            Every historical assertion on Bharat Kshetra is tagged with its evidence grade. Oral lore is never conflated with royal lithic inscriptions:
           </p>
 
           <div className="space-y-3 pt-2">
@@ -178,7 +178,7 @@ function MethodologyPage() {
             <span>3. Darshan Timings & Freshness Controls</span>
           </h2>
           <p>
-            Ritual schedules, puja fees, and darshan timings are volatile. Dvara enforces strict freshness expiration windows:
+            Ritual schedules, puja fees, and darshan timings are volatile. Bharat Kshetra enforces strict freshness expiration windows:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">

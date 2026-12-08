@@ -1,21 +1,22 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { PILGRIMAGE_ROUTES } from "@/data/routes";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
-import { useFilters } from "@/context/FilterContext";
 import {
   Route as RouteIcon,
   PlusCircle,
   ArrowRight,
+  CheckCircle2,
 } from "lucide-react";
 
 export function CuratedCircuits() {
   const { language } = useLanguage();
-  const { addSave, isSaved, openDrawer } = useSavedPlaces();
-  const { setSelectedTempleId, setViewMode } = useFilters();
+  const { addSave, isSaved } = useSavedPlaces();
   const [selectedRouteId, setSelectedRouteId] = useState(PILGRIMAGE_ROUTES[0].id);
+  const [addedRouteId, setAddedRouteId] = useState<string | null>(null);
 
   const activeRoute = PILGRIMAGE_ROUTES.find((r) => r.id === selectedRouteId) || PILGRIMAGE_ROUTES[0];
 
@@ -23,7 +24,7 @@ export function CuratedCircuits() {
     waypoints.forEach((wp) => {
       addSave(wp.templeSlug);
     });
-    openDrawer();
+    setAddedRouteId(activeRoute.id);
   };
 
   return (
@@ -160,14 +161,13 @@ export function CuratedCircuits() {
                         </div>
 
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                          <button
-                            type="button"
-                            onClick={() => setSelectedTempleId(wp.templeSlug)}
+                          <Link
+                            href={`/andhra-pradesh/temples/${wp.templeSlug}`}
                             className="text-left font-bold text-sm hover:text-[var(--color-kumkum)] hover:underline transition-colors"
                             style={{ color: "var(--color-black-stone)" }}
                           >
                             {language === "te" ? wp.templeName.te : wp.templeName.en}
-                          </button>
+                          </Link>
 
                           <div className="flex items-center gap-1.5 self-start">
                             {saved && (
@@ -243,28 +243,38 @@ export function CuratedCircuits() {
 
               {/* Action Buttons */}
               <div className="space-y-3 pt-4">
-                <button
-                  type="button"
-                  onClick={() => handleAddAllWaypoints(activeRoute.waypoints)}
-                  className="w-full flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold rounded-sm text-white shadow-xs transition-all hover:scale-102 active:scale-98"
-                  style={{ backgroundColor: "var(--color-kumkum)" }}
-                >
-                  <PlusCircle size={17} />
-                  <span>{language === "te" ? "అన్ని క్షేత్రాలను ప్రణాళికలో చేర్చు" : "Add All to My Itinerary"}</span>
-                </button>
+                {addedRouteId === activeRoute.id ? (
+                  <Link
+                    href="/saved"
+                    className="w-full flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold rounded-sm text-white shadow-xs transition-all"
+                    style={{ backgroundColor: "#16a34a" }}
+                  >
+                    <CheckCircle2 size={17} />
+                    <span>{language === "te" ? "ప్రణాళికలో చేర్చబడింది — వీక్షించండి" : "Added! View Saved Itinerary →"}</span>
+                  </Link>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => handleAddAllWaypoints(activeRoute.waypoints)}
+                    className="w-full flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold rounded-sm text-white shadow-xs transition-all hover:scale-102 active:scale-98"
+                    style={{ backgroundColor: "var(--color-kumkum)" }}
+                  >
+                    <PlusCircle size={17} />
+                    <span>{language === "te" ? "అన్ని క్షేత్రాలను ప్రణాళికలో చేర్చు" : "Add All to My Itinerary"}</span>
+                  </button>
+                )}
 
-                <a
-                  href="#atlas-map-section"
-                  onClick={() => setViewMode("map")}
+                <Link
+                  href={`/andhra-pradesh/routes/${activeRoute.slug}`}
                   className="w-full flex items-center justify-center gap-1.5 px-4 py-2.5 text-xs font-semibold rounded-sm border text-center hover:bg-[var(--color-pale-sandalwood)] transition-colors"
                   style={{
                     borderColor: "var(--color-sandalwood)",
                     color: "var(--color-black-stone)",
                   }}
                 >
-                  <span>{language === "te" ? "పటంలో మార్గాన్ని వీక్షించండి" : "View Route on Interactive Map"}</span>
+                  <span>{language === "te" ? "పూర్తి యాత్రా వివరాలు చూడండి" : "Open Full Route Itinerary"}</span>
                   <ArrowRight size={14} />
-                </a>
+                </Link>
               </div>
             </div>
           </div>

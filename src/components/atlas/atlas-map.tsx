@@ -3,8 +3,6 @@
 import { useEffect, useRef, useCallback, useState, useMemo } from "react";
 import useSWR from "swr";
 import "maplibre-gl/dist/maplibre-gl.css";
-import apDistrictsGeoJSON from "@/lib/data/ap-districts";
-import { ALL_MOCK_TEMPLES } from "@/lib/data/mock-temples";
 import type { DistrictWithCount } from "@/lib/queries/public";
 import { ZoomIn, ZoomOut, LocateFixed } from "lucide-react";
 
@@ -135,58 +133,59 @@ function DistrictList({
           </p>
         ) : (
           districts.map((d) => (
-            <button
-              key={d.slug}
-              type="button"
-              role="listitem"
-              tabIndex={0}
-              className="district-fallback-item"
-              onMouseEnter={() => onPreload?.(d.slug)}
-              onFocus={() => onPreload?.(d.slug)}
-              onClick={() => onDistrictSelect(d.slug)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " ") {
-                  e.preventDefault();
-                  onDistrictSelect(d.slug);
-                }
-              }}
-              aria-label={`${d.nameEn}${d.nameTe ? ` (${d.nameTe})` : ""} district with ${d.templeCount} published temples`}
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                padding: "10px 14px",
-                borderRadius: 6,
-                border: "1px solid #E8C9A0",
-                background: "#FFF8ED",
-                color: "#332820",
-                fontSize: 13,
-                cursor: "pointer",
-                textAlign: "left",
-                minHeight: 44,
-              }}
-            >
-              <span>
-                <strong>{d.nameEn}</strong>
-                {d.nameTe && (
-                  <span style={{ marginLeft: 6, color: "#8B4A1E", fontSize: 12 }}>
-                    {d.nameTe}
-                  </span>
-                )}
-              </span>
-              <span
+            <div key={d.id} role="listitem">
+              <button
+                type="button"
+                tabIndex={0}
+                className="district-fallback-item"
+                onMouseEnter={() => onPreload?.(d.slug)}
+                onFocus={() => onPreload?.(d.slug)}
+                onClick={() => onDistrictSelect(d.slug)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    onDistrictSelect(d.slug);
+                  }
+                }}
+                aria-label={`${d.nameEn}${d.nameTe ? ` (${d.nameTe})` : ""} district with ${d.templeCount} published temples`}
                 style={{
-                  background: "#C5283D",
-                  color: "#fff",
-                  borderRadius: 12,
-                  padding: "2px 8px",
-                  fontSize: 11,
-                  fontWeight: 600,
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "center",
+                  width: "100%",
+                  padding: "10px 14px",
+                  borderRadius: 6,
+                  border: "1px solid #E8C9A0",
+                  background: "#FFF8ED",
+                  color: "#332820",
+                  fontSize: 13,
+                  cursor: "pointer",
+                  textAlign: "left",
+                  minHeight: 44,
                 }}
               >
-                {d.templeCount}
-              </span>
-            </button>
+                <span>
+                  <strong>{d.nameEn}</strong>
+                  {d.nameTe && (
+                    <span style={{ marginLeft: 6, color: "#8B4A1E", fontSize: 12 }}>
+                      {d.nameTe}
+                    </span>
+                  )}
+                </span>
+                <span
+                  style={{
+                    background: "#C5283D",
+                    color: "#fff",
+                    borderRadius: 12,
+                    padding: "2px 8px",
+                    fontSize: 11,
+                    fontWeight: 600,
+                  }}
+                >
+                  {d.templeCount}
+                </span>
+              </button>
+            </div>
           ))
         )}
       </div>
@@ -221,15 +220,18 @@ export function AtlasMap({
   const [fallbackMode, setFallbackMode] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [focusedDistrict, setFocusedDistrict] = useState<string | null>(null);
-  // DB-backed district temples or national published temples — via useSWR with dedup
+  const lastMvtStateRef = useRef<string>(stateSlug);
+  const prevSelectedDistrictRef = useRef<string | null>(selectedDistrict);
+  const prevStateSlugRef = useRef<string>(stateSlug);
+  // Overview mode renders live PostGIS MVT vector dots; only fetch district JSON when a district is selected.
   const templeApiUrl = selectedDistrict
     ? `/api/v1/temples?district=${encodeURIComponent(selectedDistrict)}&limit=100`
-    : `/api/v1/temples?state=${encodeURIComponent(stateSlug || "all")}&limit=100`;
+    : null;
 
   const { data: districtTemplesData } = useSWR(
     templeApiUrl,
     fetcher,
-    { dedupingInterval: 30000, keepPreviousData: true }
+    { dedupingInterval: 30000, keepPreviousData: true, revalidateOnFocus: false }
   );
 
   const districtTemples = useMemo(() => {
@@ -243,10 +245,13 @@ export function AtlasMap({
       lng: number;
       lat: number;
       deity: string;
+      traditionSlug?: string | null;
       setting: string;
+      settingSlugs?: string[];
       settingIcon: "mountain" | "waves" | "building-2" | "trees";
       features: string[];
       locality: string;
+      districtSlug?: string;
     }> = [];
     for (const t of raw) {
       const lat = (t as any).location?.latitude ?? (t as any).lat ?? (t as any).latitude;
@@ -296,31 +301,39 @@ export function AtlasMap({
     }).catch(() => {});
   }, []);
 
-  // P0 bundle-dynamic-imports: lazy-load maplibre-gl + register pmtiles protocol on mount
+  // P0 bundle-dynamic-imports: defer maplibre-gl import until after first paint so SSR shell hydrates cleanly
   useEffect(() => {
     let cancelled = false;
-    import("maplibre-gl")
-      .then((mod: any) => {
+    let timerId: ReturnType<typeof setTimeout> | null = null;
+    const rafId = requestAnimationFrame(() => {
+      timerId = setTimeout(() => {
         if (cancelled) return;
-        const instance = mod.default ?? mod;
-        setMaplibregl(instance);
-        // register pmtiles protocol with the loaded instance
-        import("@/lib/tiles/pmtiles-protocol")
-          .then(({ registerPMTilesProtocol }) => {
-            try {
-              registerPMTilesProtocol(instance);
-            } catch {}
+        import("maplibre-gl")
+          .then((mod: any) => {
+            if (cancelled) return;
+            const instance = mod.default ?? mod;
+            setMaplibregl(instance);
+            // register pmtiles protocol with the loaded instance
+            import("@/lib/tiles/pmtiles-protocol")
+              .then(({ registerPMTilesProtocol }) => {
+                try {
+                  registerPMTilesProtocol(instance);
+                } catch {}
+              })
+              .catch(() => {});
           })
-          .catch(() => {});
-      })
-      .catch(() => {
-        if (!cancelled) {
-          setFallbackMode(true);
-          setMapError("Failed to load map engine");
-        }
-      });
+          .catch(() => {
+            if (!cancelled) {
+              setFallbackMode(true);
+              setMapError("Failed to load map engine");
+            }
+          });
+      }, 0);
+    });
     return () => {
       cancelled = true;
+      cancelAnimationFrame(rafId);
+      if (timerId !== null) clearTimeout(timerId);
     };
   }, []);
 
@@ -429,19 +442,49 @@ export function AtlasMap({
           },
         ],
       };
-      const defaultVectorStyle = "https://tiles.openfreemap.org/styles/liberty";
+      // Positron is OpenFreeMap's raster-free vector basemap (eliminates ~1.2 MB of ne2sr PNGs + 119 KB sprite sheet)
+      const defaultVectorStyle = "https://tiles.openfreemap.org/styles/positron";
       const basemapStyle: any = process.env.NEXT_PUBLIC_BASEMAP_STYLE
         ? process.env.NEXT_PUBLIC_BASEMAP_STYLE
         : defaultVectorStyle;
       const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
+      const isMobileInit = typeof window !== "undefined" && window.innerWidth <= 767;
       const defaultCenter: [number, number] = isAllIndia ? [78.96, 22.5] : [80.5, 15.8];
-      const defaultZoom = isAllIndia ? 4.6 : 6.0;
+      const defaultZoom = isAllIndia ? 4.6 : 5.5;
+      const initialPadding = isMobileInit
+        ? { top: 56, bottom: 118, left: 12, right: 12 }
+        : { top: 64, bottom: 150, left: 340, right: 40 };
+
+      let initialBounds: [[number, number], [number, number]] | undefined;
+      if (!selectedDistrict) {
+        if (isAllIndia) {
+          initialBounds = [[68.0, 7.5], [97.5, 36.5]];
+        } else if (stateSlug === "andhra-pradesh") {
+          initialBounds = [[76.7, 12.6], [84.8, 19.2]];
+        } else if (districts && districts.length > 0) {
+          const lngs = districts.map((d) => d.centroidLng).filter(Boolean);
+          const lats = districts.map((d) => d.centroidLat).filter(Boolean);
+          if (lngs.length > 0 && lats.length > 0) {
+            const minLng = Math.min(...lngs);
+            const maxLng = Math.max(...lngs);
+            const minLat = Math.min(...lats);
+            const maxLat = Math.max(...lats);
+            const padLng = Math.max(0.6, (maxLng - minLng) * 0.2);
+            const padLat = Math.max(0.6, (maxLat - minLat) * 0.2);
+            initialBounds = [
+              [minLng - padLng, minLat - padLat],
+              [maxLng + padLng, maxLat + padLat],
+            ];
+          }
+        }
+      }
 
       const map = new maplibregl.Map({
         container: mapContainer.current,
         style: basemapStyle,
-        center: defaultCenter,
-        zoom: defaultZoom,
+        ...(initialBounds
+          ? { bounds: initialBounds, fitBoundsOptions: { padding: initialPadding } }
+          : { center: defaultCenter, zoom: defaultZoom }),
         minZoom: 3.5,
         maxZoom: 16,
         attributionControl: false,
@@ -463,7 +506,7 @@ export function AtlasMap({
         if (msg.includes("Failed to fetch") && (msg.includes("carto") || msg.includes("openstreetmap") || msg.includes("openfreemap") || msg.includes("liberty") || msg.includes("pmtiles") || msg.includes("PMTiles") || msg.includes("Range") || msg.includes("404") || msg.includes("429") || msg.toLowerCase().includes("rate limit"))) {
           console.warn("AtlasMap style/tiles/pmtile fetch failed — keeping local warm style, not DistrictList", msg);
           if (msg.includes("openfreemap") || msg.includes("liberty")) {
-            try { map.setStyle({ version: 8, name: "Dvara Atlas", sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#FBF3E5" } }] } as any); } catch {}
+            try { map.setStyle({ version: 8, name: "Bharat Kshetra", sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#FBF3E5" } }] } as any); } catch {}
           }
           if (msg.includes("pmtiles") || msg.includes("PMTiles")) {
             console.warn("PMTiles tile fetch failed (likely 404 or CORS) — GeoJSON districts remain visible");
@@ -496,35 +539,48 @@ export function AtlasMap({
       // Keep India/AP center responsive: initial view is state-wide, district focus handled after load
       const initialSelectedDistrict = selectedDistrict;
       map.on("load", () => {
+        lastMvtStateRef.current = stateSlug;
         const maxCount = Math.max(...districts.map((d) => d.templeCount), 1);
         const countMap = buildCountMap(districts);
 
-        const features = apDistrictsGeoJSON.features.map((f) => {
-          const props = f.properties as Record<string, unknown>;
-          const slug = (props.id as string) || (props.slug as string);
-          const info = countMap[slug];
-          const count = info?.count ?? 0;
-          return {
-            ...f,
-            id: slug,
-            properties: {
-              ...props,
-              id: slug,
-              templeCount: count,
-              color: getChoroplethColor(count, maxCount),
-              selected: false,
-              opacity: 0.45,
-              nameEn: info?.nameEn ?? (props.nameEn as string),
-              nameTe: info?.nameTe ?? (props.nameTe as string | null),
-            },
-          };
-        });
-
         map.addSource("districts", {
           type: "geojson",
-          data: { type: "FeatureCollection", features },
+          data: { type: "FeatureCollection", features: [] },
           promoteId: "id",
         });
+
+        // Lazy-load AP district polygon GeoJSON only on Andhra Pradesh route
+        if (stateSlug === "andhra-pradesh") {
+          import("@/lib/data/ap-districts")
+            .then(({ default: apDistrictsGeoJSON }) => {
+              if (!mapRef.current || mapRef.current !== map) return;
+              const features = apDistrictsGeoJSON.features.map((f: any) => {
+                const props = f.properties as Record<string, unknown>;
+                const slug = (props.id as string) || (props.slug as string);
+                const info = countMap[slug];
+                const count = info?.count ?? 0;
+                return {
+                  ...f,
+                  id: slug,
+                  properties: {
+                    ...props,
+                    id: slug,
+                    templeCount: count,
+                    color: getChoroplethColor(count, maxCount),
+                    selected: false,
+                    opacity: 0.45,
+                    nameEn: info?.nameEn ?? (props.nameEn as string),
+                    nameTe: info?.nameTe ?? (props.nameTe as string | null),
+                  },
+                };
+              });
+              const distSource = map.getSource("districts") as any;
+              if (distSource?.setData) {
+                distSource.setData({ type: "FeatureCollection", features });
+              }
+            })
+            .catch(() => {});
+        }
 
         // Route line source
         map.addSource("district-route-line", {
@@ -542,6 +598,19 @@ export function AtlasMap({
           cluster: true,
           clusterRadius: 50,
           clusterMaxZoom: 14,
+        });
+
+        // Live PostGIS Mapbox Vector Tile (MVT) source serving all 33,000+ published temples pan-India
+        const tileOrigin = typeof window !== "undefined" ? window.location.origin : "";
+        const mvtStateParam =
+          stateSlug && stateSlug !== "all" && stateSlug !== "pan-india"
+            ? `?state=${encodeURIComponent(stateSlug)}`
+            : "";
+        map.addSource("temples-mvt", {
+          type: "vector",
+          tiles: [`${tileOrigin}/api/v1/tiles/{z}/{x}/{y}${mvtStateParam}`],
+          minzoom: 3,
+          maxzoom: 16,
         });
 
         // Official Survey of India (SOI) external sovereign territory polygon & boundary
@@ -594,10 +663,13 @@ export function AtlasMap({
           },
         });
 
+        const apOverlayVisibility = stateSlug === "andhra-pradesh" ? "visible" : "none";
+
         map.addLayer({
           id: "district-fill",
           type: "fill",
           source: "districts",
+          layout: { visibility: apOverlayVisibility },
           paint: {
             "fill-color": ["get", "color"],
             "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.45, 0.2],
@@ -609,6 +681,7 @@ export function AtlasMap({
           type: "line",
           source: "districts",
           layout: {
+            visibility: apOverlayVisibility,
             "line-join": "round",
             "line-cap": "round",
           },
@@ -623,6 +696,7 @@ export function AtlasMap({
           id: "district-hover",
           type: "line",
           source: "districts",
+          layout: { visibility: apOverlayVisibility },
           paint: {
             "line-color": "#332820",
             "line-width": 2.5,
@@ -631,13 +705,14 @@ export function AtlasMap({
           filter: ["==", ["get", "id"], ""],
         });
 
-        // District labels — icon/label quality hardening: 10px, stronger halo, allow overlap for all 26
+        // District labels — only shown on Andhra Pradesh where AP GeoJSON polygons exist
         try {
           map.addLayer({
             id: "district-label",
             type: "symbol",
             source: "districts",
             layout: {
+              visibility: apOverlayVisibility,
               "text-field": [
                 "format",
                 ["get", "nameEn"],
@@ -648,12 +723,12 @@ export function AtlasMap({
                 { "font-scale": 0.95, "text-color": "#C5283D" }
               ],
               "text-size": 10.5,
-              "text-allow-overlap": true,
-              "text-ignore-placement": true,
+              "text-allow-overlap": false,
+              "text-ignore-placement": false,
               "text-font": ["Noto Sans Regular"],
               "text-max-width": 8,
               "text-line-height": 1.15,
-              "text-padding": 2,
+              "text-padding": 3,
               "text-letter-spacing": 0.03,
             },
             paint: {
@@ -665,6 +740,80 @@ export function AtlasMap({
           });
         } catch {
           // Local warm style has no glyphs — labels will be hidden, not fatal; fallback DistrictList remains
+        }
+
+        // Live Pan-India PostGIS MVT temple pins (all published shrines rendered on GPU)
+        map.addLayer({
+          id: "temples-mvt-dots",
+          type: "circle",
+          source: "temples-mvt",
+          "source-layer": "temples",
+          paint: {
+            "circle-color": [
+              "match",
+              ["get", "prominence"],
+              "flagship",
+              "#C5283D",
+              "standard",
+              "#B77B36",
+              "#8B4A1E",
+            ],
+            "circle-radius": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              4,
+              ["match", ["get", "prominence"], "flagship", 3.5, "standard", 2.2, 1.6],
+              8,
+              ["match", ["get", "prominence"], "flagship", 5.5, "standard", 3.8, 2.6],
+              12,
+              ["match", ["get", "prominence"], "flagship", 7.5, "standard", 5.5, 4.2],
+            ],
+            "circle-opacity": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              4,
+              0.78,
+              9,
+              0.92,
+            ],
+            "circle-stroke-color": "#FFFAF3",
+            "circle-stroke-width": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              4,
+              0.5,
+              10,
+              1.2,
+            ],
+          },
+        });
+
+        try {
+          map.addLayer({
+            id: "temples-mvt-labels",
+            type: "symbol",
+            source: "temples-mvt",
+            "source-layer": "temples",
+            minzoom: 10,
+            layout: {
+              "text-field": ["get", "name_en"],
+              "text-size": 10.5,
+              "text-font": ["Noto Sans Regular"],
+              "text-offset": [0, 1.15],
+              "text-anchor": "top",
+              "text-max-width": 10,
+            },
+            paint: {
+              "text-color": "#332820",
+              "text-halo-color": "rgba(255,250,243,0.95)",
+              "text-halo-width": 1.6,
+            },
+          });
+        } catch {
+          // Non-fatal if basemap style lacks glyphs
         }
 
         // Temples on top of districts — must be after district layers to be visible
@@ -735,8 +884,43 @@ export function AtlasMap({
           },
         });
 
+        // Click handler on live MVT temple pins
+        map.on("click", "temples-mvt-dots", (e: any) => {
+          const props = e.features?.[0]?.properties as any;
+          const slug = props?.canonical_slug || props?.id;
+          const distSlug = props?.district_slug;
+          if (distSlug) onDistrictSelectRef.current(String(distSlug));
+          if (slug) onTempleSelectRef.current(String(slug));
+        });
+
+        const mvtPopup = new maplibregl.Popup({
+          closeButton: false,
+          closeOnClick: false,
+          offset: 10,
+        });
+        map.on("mouseenter", "temples-mvt-dots", (e: any) => {
+          map.getCanvas().style.cursor = "pointer";
+          const feat = e.features?.[0];
+          const nameEn = feat?.properties?.name_en;
+          const coords = feat?.geometry?.coordinates;
+          if (nameEn && Array.isArray(coords)) {
+            mvtPopup
+              .setLngLat(coords as [number, number])
+              .setHTML(`<div style="font-size:12px;font-weight:600;color:#332820;padding:2px 4px;">${String(nameEn)}</div>`)
+              .addTo(map);
+          }
+        });
+        map.on("mouseleave", "temples-mvt-dots", () => {
+          map.getCanvas().style.cursor = "";
+          mvtPopup.remove();
+        });
+
         // Click handler on map
         map.on("click", (e: any) => {
+          const templeHits = map.queryRenderedFeatures(e.point, {
+            layers: ["temples-mvt-dots"],
+          });
+          if (templeHits.length > 0) return;
           const clickedFeatures = map.queryRenderedFeatures(e.point, {
             layers: ["district-fill"],
           });
@@ -811,62 +995,8 @@ export function AtlasMap({
           hoveredId = null;
         });
 
-        const isMobile = typeof window !== "undefined" && window.innerWidth <= 767;
-        try {
-          if (!initialSelectedDistrict) {
-            if (isAllIndia) {
-              map.fitBounds(
-                [
-                  [68.0, 7.5],
-                  [97.5, 36.5],
-                ],
-                {
-                  padding: isMobile
-                    ? { top: 90, bottom: 150, left: 16, right: 16 }
-                    : { top: 75, bottom: 95, left: 340, right: 40 },
-                  duration: 0,
-                }
-              );
-            } else if (districts && districts.length > 0) {
-              // Fit to districts bounding box for the current state
-              const lngs = districts.map((d) => d.centroidLng).filter(Boolean);
-              const lats = districts.map((d) => d.centroidLat).filter(Boolean);
-              if (lngs.length > 0 && lats.length > 0) {
-                const minLng = Math.min(...lngs);
-                const maxLng = Math.max(...lngs);
-                const minLat = Math.min(...lats);
-                const maxLat = Math.max(...lats);
-                const padLng = Math.max(0.6, (maxLng - minLng) * 0.2);
-                const padLat = Math.max(0.6, (maxLat - minLat) * 0.2);
-                map.fitBounds(
-                  [
-                    [minLng - padLng, minLat - padLat],
-                    [maxLng + padLng, maxLat + padLat],
-                  ],
-                  {
-                    padding: isMobile
-                      ? { top: 90, bottom: 150, left: 16, right: 16 }
-                      : { top: 75, bottom: 95, left: 340, right: 40 },
-                    duration: 0,
-                  }
-                );
-              }
-            } else {
-              map.fitBounds(
-                [
-                  [76.7, 12.6],
-                  [84.8, 19.2],
-                ],
-                {
-                  padding: isMobile
-                    ? { top: 90, bottom: 150, left: 16, right: 16 }
-                    : { top: 75, bottom: 95, left: 340, right: 40 },
-                  duration: 0,
-                }
-              );
-            }
-          }
-        } catch {}
+        // Initial overview bounds are now passed directly to new maplibregl.Map({ bounds }) above,
+        // avoiding a duplicate zoom/tile fetch wave during page load.
 
         // If page loaded with ?district= already (deep link), fly to that district and show its temples after tiles ready
         if (initialSelectedDistrict) {
@@ -904,31 +1034,32 @@ export function AtlasMap({
           }
         }
 
-        // Sanitize vector basemap for India: remove disputed boundary lines & non-latin script labels
+        // Sanitize vector basemap for India (works on both Positron and Liberty styles)
         try {
-          // Remove all disputed / partition boundary lines
-          ["boundary_2", "boundary_3", "boundary_disputed"].forEach((id) => {
-            if (map.getLayer(id)) {
-              map.setLayoutProperty(id, "visibility", "none");
+          const styleLayers = map.getStyle()?.layers || [];
+          for (const layer of styleLayers) {
+            const id = layer.id;
+            if (id.startsWith("soi-") || id.startsWith("district-") || id.startsWith("temples-")) continue;
+            if (layer.type === "background") {
+              try { map.setPaintProperty(id, "background-color", "#F7F1E5"); } catch {}
             }
-          });
-
-          // Hide provincial/state partition labels like Gilgit-Baltistan and Azad Kashmir
-          if (map.getLayer("label_state")) {
-            map.setLayoutProperty("label_state", "visibility", "none");
-          }
-
-          // Strip foreign / non-latin script clutter across all place and administrative labels
-          ["label_country_1", "label_country_2", "label_country_3", "label_state", "label_city", "label_city_capital", "label_town", "label_village", "label_other"].forEach((layerId) => {
-            if (map.getLayer(layerId)) {
-              map.setLayoutProperty(layerId, "text-field", [
+            if (id.includes("boundary") || id.includes("disputed") || id.includes("admin")) {
+              map.setLayoutProperty(id, "visibility", "none");
+              continue;
+            }
+            if (id.includes("state") && layer.type === "symbol") {
+              map.setLayoutProperty(id, "visibility", "none");
+              continue;
+            }
+            if (layer.type === "symbol" && (id.includes("label") || id.includes("place"))) {
+              map.setLayoutProperty(id, "text-field", [
                 "coalesce",
                 ["get", "name_en"],
                 ["get", "name:latin"],
                 ["get", "name"],
               ]);
             }
-          });
+          }
         } catch {}
 
         setMapReady(true);
@@ -1075,55 +1206,8 @@ export function AtlasMap({
         routeLineSource.setData({ type: "FeatureCollection", features: [] });
       }
 
-      // Collect active temples to render as real icon pin markers
-      const allMockList = Object.values(ALL_MOCK_TEMPLES);
-      let activeTemplesToRender: Array<{
-        id: string;
-        name: string;
-        lng: number;
-        lat: number;
-        deity: string;
-        setting: string;
-        settingIcon: "mountain" | "waves" | "building-2" | "trees";
-        districtSlug?: string;
-      }> = [];
-
-      if (selectedDistrict) {
-        activeTemplesToRender = temples.length > 0
-          ? temples
-          : allMockList
-              .filter((m) => m.districtSlug === selectedDistrict)
-              .map((m) => ({
-                id: m.slug,
-                name: m.name,
-                lng: m.lng,
-                lat: m.lat,
-                deity: m.deity,
-                setting: m.setting,
-                settingIcon: m.settingIcon,
-                districtSlug: m.districtSlug,
-              }));
-      } else {
-        const seenDistrict = new Set<string>();
-        activeTemplesToRender = allMockList.filter((m) => {
-          if (!matchesTraditionFilter(m, filters.tradition)) return false;
-          if (!matchesSettingFilter(m, filters.setting)) return false;
-          if (filters.tradition.length === 0 && filters.setting.length === 0) {
-            if (seenDistrict.has(m.districtSlug)) return false;
-            seenDistrict.add(m.districtSlug);
-          }
-          return true;
-        }).map((m) => ({
-          id: m.slug,
-          name: m.name,
-          lng: m.lng,
-          lat: m.lat,
-          deity: m.deity,
-          setting: m.setting,
-          settingIcon: m.settingIcon,
-          districtSlug: m.districtSlug,
-        }));
-      }
+      // Collect active DB-backed temples to render as icon pin markers (no client mock fallback)
+      const activeTemplesToRender = temples;
 
       // Attach authentic Lucide map pin markers
       for (const t of activeTemplesToRender) {
@@ -1161,108 +1245,97 @@ export function AtlasMap({
       map.setPaintProperty("district-stroke", "line-width", 1.2);
       map.setPaintProperty("district-stroke", "line-opacity", 0.65);
 
-      // Render national / statewide published temple pins
-      const allMockList = Object.values(ALL_MOCK_TEMPLES);
-      const activeTemples = districtTemples.filter((t) => {
-        if (!matchesTraditionFilter(t, filters.tradition)) return false;
-        if (!matchesSettingFilter(t, filters.setting)) return false;
-        return true;
-      });
-
-      const templesToRender = activeTemples.length > 0 ? activeTemples : allMockList.filter((m) => {
-        if (!matchesTraditionFilter(m, filters.tradition)) return false;
-        if (!matchesSettingFilter(m, filters.setting)) return false;
-        return true;
-      }).map((m) => ({
-        id: m.slug,
-        name: m.name,
-        lng: m.lng,
-        lat: m.lat,
-        deity: m.deity,
-        setting: m.setting,
-        settingIcon: m.settingIcon,
-        districtSlug: m.districtSlug,
-      }));
-
-      for (const t of templesToRender) {
-        const isSelected = t.id === selectedTemple;
-        const el = document.createElement("button");
-        el.type = "button";
-        el.className = `dvara-temple-pin ${isSelected ? "is-selected" : ""}`;
-        el.setAttribute("aria-label", `${t.name} (${t.setting} setting)`);
-        el.innerHTML = `
-          <span class="pin-body">
-            <span class="pin-icon">${getSettingPinIconSvg(t.settingIcon)}</span>
-          </span>
-          <span class="pin-tooltip">${t.name}</span>
-        `;
-        el.addEventListener("click", (ev) => {
-          ev.stopPropagation();
-          if ((t as any).districtSlug) onDistrictSelectRef.current((t as any).districtSlug);
-          onTempleSelectRef.current(t.id);
-        });
+      // Only re-fit overview bounds when returning from a district or switching states.
+      // Initial mount bounds are already set synchronously in map.on("load") with duration: 0,
+      // avoiding a double zoom/tile fetch wave (z=4 -> z=5) during initial page load.
+      const shouldRefit =
+        prevSelectedDistrictRef.current !== null || prevStateSlugRef.current !== stateSlug;
+      if (shouldRefit) {
+        const isMobile = typeof window !== "undefined" && window.innerWidth <= 767;
+        const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
         try {
-          const marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
-            .setLngLat([t.lng, t.lat])
-            .addTo(map);
-          markersRef.current.push(marker);
-        } catch {}
-      }
-
-      const isMobile = typeof window !== "undefined" && window.innerWidth <= 767;
-      const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
-      try {
-        if (isAllIndia) {
-          map.fitBounds(
-            [
-              [68.0, 7.5],
-              [97.5, 36.5],
-            ],
-            {
-              padding: isMobile
-                ? { top: 90, bottom: 150, left: 16, right: 16 }
-                : { top: 75, bottom: 95, left: 340, right: 40 },
-              duration: 500,
-            }
-          );
-        } else if (stateSlug === "andhra-pradesh") {
-          map.fitBounds(
-            [
-              [76.7, 12.6],
-              [84.8, 19.2],
-            ],
-            {
-              padding: isMobile
-                ? { top: 90, bottom: 150, left: 16, right: 16 }
-                : { top: 75, bottom: 95, left: 340, right: 40 },
-              duration: 500,
-            }
-          );
-        } else if (districts.length > 0) {
-          const lngs = districts.map((d) => d.centroidLng).filter((n) => typeof n === "number");
-          const lats = districts.map((d) => d.centroidLat).filter((n) => typeof n === "number");
-          if (lngs.length > 0 && lats.length > 0) {
-            const minLng = Math.min(...lngs) - 0.5;
-            const maxLng = Math.max(...lngs) + 0.5;
-            const minLat = Math.min(...lats) - 0.5;
-            const maxLat = Math.max(...lats) + 0.5;
+          if (isAllIndia) {
             map.fitBounds(
               [
-                [minLng, minLat],
-                [maxLng, maxLat],
+                [68.0, 7.5],
+                [97.5, 36.5],
               ],
               {
                 padding: isMobile
-                  ? { top: 90, bottom: 150, left: 16, right: 16 }
-                  : { top: 75, bottom: 95, left: 340, right: 40 },
-                duration: 500,
+                  ? { top: 56, bottom: 118, left: 12, right: 12 }
+                  : { top: 64, bottom: 150, left: 340, right: 40 },
+                duration: 400,
               }
             );
+          } else if (stateSlug === "andhra-pradesh") {
+            map.fitBounds(
+              [
+                [76.7, 12.6],
+                [84.8, 19.2],
+              ],
+              {
+                padding: isMobile
+                  ? { top: 56, bottom: 118, left: 12, right: 12 }
+                  : { top: 64, bottom: 150, left: 340, right: 40 },
+                duration: 400,
+              }
+            );
+          } else if (districts.length > 0) {
+            const lngs = districts.map((d) => d.centroidLng).filter((n) => typeof n === "number");
+            const lats = districts.map((d) => d.centroidLat).filter((n) => typeof n === "number");
+            if (lngs.length > 0 && lats.length > 0) {
+              const minLng = Math.min(...lngs) - 0.5;
+              const maxLng = Math.max(...lngs) + 0.5;
+              const minLat = Math.min(...lats) - 0.5;
+              const maxLat = Math.max(...lats) + 0.5;
+              map.fitBounds(
+                [
+                  [minLng, minLat],
+                  [maxLng, maxLat],
+                ],
+                {
+                  padding: isMobile
+                    ? { top: 90, bottom: 150, left: 16, right: 16 }
+                    : { top: 75, bottom: 95, left: 340, right: 40 },
+                  duration: 400,
+                }
+              );
+            }
           }
-        }
+        } catch {}
+      }
+    }
+    prevSelectedDistrictRef.current = selectedDistrict;
+    prevStateSlugRef.current = stateSlug;
+  }, [selectedDistrict, selectedTemple, districts, filters, fallbackMode, webglSupported, mapError, showToast, districtTemples, maplibregl, mapReady, stateSlug]);
+
+  // Keep live PostGIS MVT vector tiles & AP district polygon visibility synchronized only when stateSlug changes
+  useEffect(() => {
+    if (!mapReady || fallbackMode || !webglSupported || mapError) return;
+    if (lastMvtStateRef.current === stateSlug) return;
+    lastMvtStateRef.current = stateSlug;
+    const map = mapRef.current;
+    if (!map) return;
+    const mvtSource = map.getSource("temples-mvt") as any;
+    if (mvtSource && typeof mvtSource.setTiles === "function") {
+      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      const param =
+        stateSlug && stateSlug !== "all" && stateSlug !== "pan-india"
+          ? `?state=${encodeURIComponent(stateSlug)}`
+          : "";
+      try {
+        mvtSource.setTiles([`${origin}/api/v1/tiles/{z}/{x}/{y}${param}`]);
       } catch {}
     }
-  }, [selectedDistrict, selectedTemple, districts, filters, fallbackMode, webglSupported, mapError, showToast, districtTemples, maplibregl, mapReady, stateSlug]);
+    const apVis = stateSlug === "andhra-pradesh" ? "visible" : "none";
+    ["district-fill", "district-stroke", "district-hover", "district-label"].forEach((layerId) => {
+      try {
+        if (map.getLayer(layerId)) {
+          map.setLayoutProperty(layerId, "visibility", apVis);
+        }
+      } catch {}
+    });
+  }, [stateSlug, mapReady, fallbackMode, webglSupported, mapError]);
 
   const handleZoomIn = useCallback(() => {
     mapRef.current?.zoomIn({ duration: 300 });
@@ -1322,13 +1395,21 @@ export function AtlasMap({
     );
   }
 
+  const stateLabel =
+    !stateSlug || stateSlug === "all" || stateSlug === "pan-india"
+      ? "India"
+      : stateSlug
+          .split("-")
+          .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ""))
+          .join(" ");
+
   // Render fallback DistrictList when WebGL unsupported, map error, or explicit fallback
   if (fallbackMode || !webglSupported || mapError) {
     return (
       <div
         style={{ position: "relative", width: "100%", height: "100%", display: "flex", flexDirection: "column" }}
         role="application"
-        aria-label="Andhra Pradesh sacred geography, explore by district — list fallback"
+        aria-label={`${stateLabel} sacred geography, explore by district — list fallback`}
       >
         <DistrictList districts={districts} onDistrictSelect={onDistrictSelect} onPreload={preloadDistrict} />
         {toastMessage && (
@@ -1358,7 +1439,7 @@ export function AtlasMap({
             className="map-tool"
             type="button"
             title="Reset view"
-            aria-label="Return to Andhra Pradesh statewide view"
+            aria-label={`Return to ${stateLabel} overview`}
             onClick={handleReset}
           >
             <LocateFixed size={18} />
@@ -1380,7 +1461,7 @@ export function AtlasMap({
     <div
       style={{ position: "relative", width: "100%", height: "100%" }}
       role="application"
-      aria-label="Andhra Pradesh sacred geography, explore by district"
+      aria-label={`${stateLabel} sacred geography, explore by district`}
       tabIndex={0}
       onKeyDown={handleMapKeyDown}
       onFocus={() => {
@@ -1389,7 +1470,7 @@ export function AtlasMap({
       aria-describedby="atlas-map-instructions"
     >
       <p id="atlas-map-instructions" className="sr-only" style={{ position: "absolute", left: -9999, top: "auto", width: 1, height: 1, overflow: "hidden" }}>
-        Interactive map of Andhra Pradesh districts. Use Tab to focus districts, Enter or Space to select a district, arrow keys to navigate. If map fails, a district list fallback from public-catalog-service is available.
+        {`Interactive map of ${stateLabel} districts. Use Tab to focus districts, Enter or Space to select a district, arrow keys to navigate. If map fails, a district list fallback from public-catalog-service is available.`}
       </p>
       <div ref={mapContainer} className="map-svg" style={{ width: "100%", height: "100%" }} role="presentation" aria-hidden="true" />
 
@@ -1400,22 +1481,22 @@ export function AtlasMap({
         style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}
       >
         {districts.map((d) => (
-          <button
-            key={`sr-${d.slug}`}
-            type="button"
-            role="listitem"
-            aria-label={`${d.nameEn} district, ${d.templeCount} temples, press Enter or Space to select`}
-            tabIndex={-1}
-            onClick={() => onDistrictSelect(d.slug)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
-                e.preventDefault();
-                onDistrictSelect(d.slug);
-              }
-            }}
-          >
-            {d.nameEn}
-          </button>
+          <div key={`sr-${d.id}`} role="listitem">
+            <button
+              type="button"
+              aria-label={`${d.nameEn} district, ${d.templeCount} temples, press Enter or Space to select`}
+              tabIndex={-1}
+              onClick={() => onDistrictSelect(d.slug)}
+              onKeyDown={(e) => {
+                if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+                  e.preventDefault();
+                  onDistrictSelect(d.slug);
+                }
+              }}
+            >
+              {d.nameEn}
+            </button>
+          </div>
         ))}
       </div>
 
@@ -1467,7 +1548,7 @@ export function AtlasMap({
           className="map-tool"
           type="button"
           title="Reset map view"
-          aria-label="Return to Andhra Pradesh statewide view"
+          aria-label={`Return to ${stateLabel} overview`}
           onClick={handleReset}
         >
           <LocateFixed size={18} />
@@ -1488,7 +1569,7 @@ export function AtlasMap({
         </thead>
         <tbody>
           {districts.map((d) => (
-            <tr key={`table-${d.slug}`}>
+            <tr key={`table-${d.id}`}>
               <td>{d.nameEn}</td>
               <td>{d.templeCount}</td>
             </tr>

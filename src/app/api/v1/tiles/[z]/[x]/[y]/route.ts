@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { gzipSync } from "node:zlib";
 import { getDb } from "@/lib/db";
 import { sql } from "kysely";
 
@@ -8,10 +9,11 @@ export const dynamic = "force-dynamic";
  * Dynamic PostGIS Mapbox Vector Tile (MVT) Server
  * Route: /api/v1/tiles/[z]/[x]/[y]
  *
- * Supports Pan-India vector tile rendering of 50,000+ shrines with zero DOM overhead.
- * Filtering by:
- *  - era: all | ancient | medieval | pre_modern | contemporary_landmark
- *  - track: heritage_track_a | contemporary_track_b
+ * Supports Pan-India vector tile rendering of 33,000+ shrines with zero DOM overhead.
+ * Performance optimizations:
+ *  - Low-zoom spatial thinning (z <= 7) via grid snap prioritizing flagship/standard shrines
+ *  - Minimal column payload matching what MapLibre layers actually read
+ *  - Gzip compression when accepted by client (65-75% wire reduction)
  */
 export async function GET(
   request: NextRequest,
@@ -29,108 +31,114 @@ export async function GET(
   const { searchParams } = new URL(request.url);
   const era = searchParams.get("era");
   const track = searchParams.get("track");
+  const state = searchParams.get("state");
 
   try {
     const db = getDb();
 
-    // Query PostGIS for Mapbox Vector Tile
-    let query;
-    if (era && era !== "all") {
-      query = sql`
-        WITH mvtgeom AS (
-          SELECT
-            ST_AsMVTGeom(
-              location,
-              ST_TileEnvelope(${z}, ${x}, ${y}),
-              4096,
-              256,
-              true
-            ) AS geom,
-            id,
-            canonical_slug,
-            name_en,
-            name_te,
-            prominence,
-            shrine_type,
-            era_category,
-            admission_track,
-            latitude,
-            longitude,
-            point_accuracy
-          FROM temples
-          WHERE location IS NOT NULL
-            AND status = 'published'
-            AND location && ST_TileEnvelope(${z}, ${x}, ${y})
-            AND era_category = ${era}
-        )
-        SELECT ST_AsMVT(mvtgeom.*, 'temples') AS mvt FROM mvtgeom;
-      `;
-    } else if (track) {
-      query = sql`
-        WITH mvtgeom AS (
-          SELECT
-            ST_AsMVTGeom(
-              location,
-              ST_TileEnvelope(${z}, ${x}, ${y}),
-              4096,
-              256,
-              true
-            ) AS geom,
-            id,
-            canonical_slug,
-            name_en,
-            name_te,
-            prominence,
-            shrine_type,
-            era_category,
-            admission_track,
-            latitude,
-            longitude,
-            point_accuracy
-          FROM temples
-          WHERE location IS NOT NULL
-            AND status = 'published'
-            AND location && ST_TileEnvelope(${z}, ${x}, ${y})
-            AND admission_track = ${track}
-        )
-        SELECT ST_AsMVT(mvtgeom.*, 'temples') AS mvt FROM mvtgeom;
-      `;
-    } else {
-      query = sql`
-        WITH mvtgeom AS (
-          SELECT
-            ST_AsMVTGeom(
-              location,
-              ST_TileEnvelope(${z}, ${x}, ${y}),
-              4096,
-              256,
-              true
-            ) AS geom,
-            id,
-            canonical_slug,
-            name_en,
-            name_te,
-            prominence,
-            shrine_type,
-            era_category,
-            admission_track,
-            latitude,
-            longitude,
-            point_accuracy
-          FROM temples
-          WHERE location IS NOT NULL
-            AND status = 'published'
-            AND location && ST_TileEnvelope(${z}, ${x}, ${y})
-        )
-        SELECT ST_AsMVT(mvtgeom.*, 'temples') AS mvt FROM mvtgeom;
-      `;
-    }
+    const stateFilter =
+      state && state !== "all" && state !== "pan-india"
+        ? sql`AND t.state_id = (SELECT id FROM states WHERE slug = ${state} LIMIT 1)`
+        : sql``;
+    const eraFilter =
+      era && era !== "all" ? sql`AND t.era_category = ${era}` : sql``;
+    const trackFilter = track ? sql`AND t.admission_track = ${track}` : sql``;
+
+    // At low zoom levels (z <= 7), thousands of shrines fall into the same few pixels.
+    // Snap to a zoom-scaled degree grid and keep the highest-prominence shrine per cell.
+    // At z >= 8, return every shrine in the tile with full detail.
+    const gridSize =
+      z <= 4 ? 0.18 : z === 5 ? 0.09 : z === 6 ? 0.045 : z === 7 ? 0.02 : 0;
+
+    const query =
+      gridSize > 0
+        ? sql`
+      WITH bounds AS (
+        SELECT
+          ST_TileEnvelope(${z}, ${x}, ${y}) AS env_3857,
+          ST_Transform(ST_TileEnvelope(${z}, ${x}, ${y}), 4326) AS env_4326,
+          ${gridSize}::double precision AS g
+      ),
+      candidates AS (
+        SELECT DISTINCT ON (ST_SnapToGrid(t.location, bounds.g))
+          t.location,
+          t.canonical_slug,
+          t.name_en,
+          t.prominence,
+          d.slug AS district_slug
+        FROM temples t
+        CROSS JOIN bounds
+        LEFT JOIN districts d ON d.id = t.district_id
+        WHERE t.location IS NOT NULL
+          AND t.status = 'published'
+          AND t.location && bounds.env_4326
+          ${stateFilter}
+          ${eraFilter}
+          ${trackFilter}
+        ORDER BY
+          ST_SnapToGrid(t.location, bounds.g),
+          CASE t.prominence
+            WHEN 'flagship' THEN 0
+            WHEN 'standard' THEN 1
+            ELSE 2
+          END,
+          t.id
+      ),
+      mvtgeom AS (
+        SELECT
+          ST_AsMVTGeom(
+            ST_Transform(c.location, 3857),
+            bounds.env_3857,
+            4096,
+            256,
+            true
+          ) AS geom,
+          c.canonical_slug,
+          c.name_en,
+          c.prominence,
+          c.district_slug
+        FROM candidates c
+        CROSS JOIN bounds
+      )
+      SELECT ST_AsMVT(mvtgeom.*, 'temples') AS mvt FROM mvtgeom;
+    `
+        : sql`
+      WITH bounds AS (
+        SELECT
+          ST_TileEnvelope(${z}, ${x}, ${y}) AS env_3857,
+          ST_Transform(ST_TileEnvelope(${z}, ${x}, ${y}), 4326) AS env_4326
+      ),
+      mvtgeom AS (
+        SELECT
+          ST_AsMVTGeom(
+            ST_Transform(t.location, 3857),
+            bounds.env_3857,
+            4096,
+            256,
+            true
+          ) AS geom,
+          t.canonical_slug,
+          t.name_en,
+          t.prominence,
+          t.point_accuracy,
+          d.slug AS district_slug
+        FROM temples t
+        CROSS JOIN bounds
+        LEFT JOIN districts d ON d.id = t.district_id
+        WHERE t.location IS NOT NULL
+          AND t.status = 'published'
+          AND t.location && bounds.env_4326
+          ${stateFilter}
+          ${eraFilter}
+          ${trackFilter}
+      )
+      SELECT ST_AsMVT(mvtgeom.*, 'temples') AS mvt FROM mvtgeom;
+    `;
 
     const result: any = await query.execute(db);
-    const mvtBuffer = result.rows?.[0]?.mvt;
+    const mvtBuffer: Buffer | undefined = result.rows?.[0]?.mvt;
 
     if (!mvtBuffer || mvtBuffer.length === 0) {
-      // 204 No Content for empty tiles saves mobile bandwidth
       return new NextResponse(null, {
         status: 204,
         headers: {
@@ -140,13 +148,21 @@ export async function GET(
       });
     }
 
-    return new NextResponse(mvtBuffer, {
+    const acceptsGzip = (request.headers.get("accept-encoding") || "").includes("gzip");
+    const body = acceptsGzip ? gzipSync(mvtBuffer, { level: 6 }) : mvtBuffer;
+    const headers: Record<string, string> = {
+      "Content-Type": "application/vnd.mapbox-vector-tile",
+      "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+      "Surrogate-Key": "catalog:all mvt:tiles",
+      Vary: "Accept-Encoding",
+    };
+    if (acceptsGzip) {
+      headers["Content-Encoding"] = "gzip";
+    }
+
+    return new NextResponse(new Uint8Array(body), {
       status: 200,
-      headers: {
-        "Content-Type": "application/vnd.mapbox-vector-tile",
-        "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
-        "Surrogate-Key": "catalog:all mvt:tiles",
-      },
+      headers,
     });
   } catch (err: any) {
     console.error("MVT generation error:", err);

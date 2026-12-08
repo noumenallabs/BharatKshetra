@@ -53,12 +53,12 @@ export async function generateMetadata({ params }: RoutePageProps): Promise<Meta
   const { slug } = await params;
   try {
     const route = await getRouteCached("andhra-pradesh", slug);
-    if (!route) return { title: "Route Not Found — Dvara" };
-    const title = route.title?.en ? `${route.title.en}${route.title.te ? ` (${route.title.te})` : ""} — Dvara Curated Sacred Routes` : "Sacred Route — Dvara";
+    if (!route) return { title: "Route Not Found — Bharat Kshetra" };
+    const title = route.title?.en ? `${route.title.en}${route.title.te ? ` (${route.title.te})` : ""} — Bharat Kshetra Curated Sacred Routes` : "Sacred Route — Bharat Kshetra";
     const desc = route.summary?.en || route.summary?.te || "";
     return { title, description: desc.slice(0, 160) };
   } catch {
-    return { title: "Route Not Found — Dvara" };
+    return { title: "Route Not Found — Bharat Kshetra" };
   }
 }
 

@@ -31,27 +31,16 @@ export default async function StateAtlasPage() {
     dbAvailable = false;
   }
 
-  const isEmpty = districts.length === 0 && templeCount === 0;
-
   return (
-    <>
-      {(!dbAvailable || isEmpty) && (
-        <div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)", maxWidth: 640, margin: "0 auto" }}>
-          <h2 style={{ color: "var(--color-black-stone)", fontSize: 18, marginBottom: 8 }}>Coverage not yet published</h2>
-          <p style={{ fontSize: 14, lineHeight: 1.6 }}>
-            No published districts or temples are available for this state yet. Publish via Admin → Temples (workflow: draft → review → fact-check → ready_to_publish → published) after district geometries and source attribution are admitted. This empty state is authoritative — no mock counts are shown.
-          </p>
-        </div>
-      )}
-      <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading atlas…</div>}>
-        <AtlasShell
-          stateName="Andhra Pradesh"
-          stateNameTe="ఆంధ్రప్రదేశ్"
-          districtCount={districtCount}
-          templeCount={templeCount}
-          districts={districts}
-        />
-      </Suspense>
-    </>
+    <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading atlas…</div>}>
+      <AtlasShell
+        stateName="Andhra Pradesh"
+        stateNameTe="ఆంధ్రప్రదేశ్"
+        stateSlug="andhra-pradesh"
+        districtCount={districtCount}
+        templeCount={templeCount}
+        districts={districts}
+      />
+    </Suspense>
   );
 }

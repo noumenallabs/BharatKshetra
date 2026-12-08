@@ -1,17 +1,16 @@
 "use client";
 
-// Authority: saved IDs resolve via published catalog /api/v1/temples (P0-01) — DB is sole truth, no mock fallback. Preserves saved order and surfaces missing-record handling with honest empty.
+// Authority: saved IDs resolve via published catalog /api/v1/temples (P0-01) — DB is sole truth, no mock fallback.
 
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, Suspense } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import {
   Bookmark,
   Trash2,
   Printer,
   Compass,
-  ArrowLeft,
   MapPin,
-  Clock,
   ExternalLink,
   ChevronRight,
   Share2,
@@ -19,11 +18,12 @@ import {
   Navigation,
 } from "lucide-react";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
+import { useLanguage } from "@/context/LanguageContext";
 
-// Local view-model — DB/API is authority (P0-01), no mock import
 export interface TempleDetail {
   id: string;
   slug: string;
+  stateSlug: string;
   name: string;
   nameTe: string | null;
   locality: string;
@@ -44,19 +44,45 @@ export interface TempleDetail {
   sourceStatus?: string;
 }
 
+function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+  const R = 6371;
+  const toRad = (d: number) => (d * Math.PI) / 180;
+  const dLat = toRad(lat2 - lat1);
+  const dLng = toRad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
 function normalizeTemple(raw: any): TempleDetail {
-  // Normalize API/DB shape (snapshot or repository) to flat view-model
   const name = raw?.name?.primary ?? raw?.name_en ?? raw?.name ?? raw?.title ?? raw?.slug ?? "Unknown Temple";
   const nameTe = raw?.name?.local ?? raw?.name_te ?? raw?.nameTe ?? null;
-  const districtName = raw?.district?.name ?? raw?.districtName ?? raw?.district_name ?? "Andhra Pradesh";
+  const districtName = raw?.district?.name ?? raw?.districtName ?? raw?.district_name ?? "India";
   const districtSlug = raw?.district?.slug ?? raw?.districtSlug ?? raw?.district_slug ?? "unknown";
+  const stateSlug = raw?.state?.slug ?? raw?.stateSlug ?? raw?.state_slug ?? "andhra-pradesh";
   const locality = raw?.locality?.en ?? raw?.locality_en ?? raw?.locality ?? districtName;
-  const lat = typeof raw?.location?.latitude === "number" ? raw.location.latitude : typeof raw?.latitude === "number" ? raw.latitude : typeof raw?.lat === "number" ? raw.lat : null;
-  const lng = typeof raw?.location?.longitude === "number" ? raw.location.longitude : typeof raw?.longitude === "number" ? raw.longitude : typeof raw?.lng === "number" ? raw.lng : null;
+  const lat =
+    typeof raw?.location?.latitude === "number"
+      ? raw.location.latitude
+      : typeof raw?.latitude === "number"
+      ? raw.latitude
+      : typeof raw?.lat === "number"
+      ? raw.lat
+      : null;
+  const lng =
+    typeof raw?.location?.longitude === "number"
+      ? raw.location.longitude
+      : typeof raw?.longitude === "number"
+      ? raw.longitude
+      : typeof raw?.lng === "number"
+      ? raw.lng
+      : null;
   const overview = raw?.overview?.summary ?? raw?.summary_en ?? raw?.overview ?? raw?.description ?? "";
   return {
     id: raw?.id ?? raw?.slug,
     slug: raw?.slug ?? raw?.canonical_slug ?? raw?.id,
+    stateSlug,
     name,
     nameTe,
     locality,
@@ -64,13 +90,15 @@ function normalizeTemple(raw: any): TempleDetail {
     districtName,
     districtSlug,
     districtNameTe: raw?.district?.localName ?? raw?.districtNameTe ?? null,
-    deity: raw?.traditions?.[0]?.name ?? raw?.deity ?? raw?.primaryDeity ?? "Unknown",
+    deity: raw?.traditions?.[0]?.name ?? raw?.deity ?? raw?.primaryDeity ?? "Sacred Kshetram",
     setting: raw?.settings?.[0]?.name ?? raw?.setting ?? "Town",
     lat,
     lng,
-    overview: overview || "Overview not yet verified — publication requires admitted claims & sources",
+    overview: overview || "Architectural and historical overview is currently being compiled.",
     overviewTe: raw?.overview?.summaryTe ?? raw?.summary_te ?? raw?.overviewTe ?? null,
-    specialities: (raw?.specialities ?? raw?.temple_specialities ?? []).map((s: any) => typeof s === "string" ? s : s.text).filter(Boolean),
+    specialities: (raw?.specialities ?? raw?.temple_specialities ?? [])
+      .map((s: any) => (typeof s === "string" ? s : s.text))
+      .filter(Boolean),
     features: (raw?.facilities ?? []).map((f: any) => f.slug).filter(Boolean),
     history: raw?.claims ?? raw?.history ?? [],
     visit: raw?.visit,
@@ -78,40 +106,78 @@ function normalizeTemple(raw: any): TempleDetail {
   };
 }
 
-export default function SavedPlacesPage() {
+function SavedPlacesContent() {
+  const searchParams = useSearchParams();
+  const sharedIdsParam = searchParams.get("ids");
+  const sharedIds = useMemo(
+    () =>
+      sharedIdsParam
+        ? sharedIdsParam
+            .split(",")
+            .map((s) => s.trim())
+            .filter(Boolean)
+        : [],
+    [sharedIdsParam]
+  );
+
   const [liveTemples, setLiveTemples] = useState<Record<string, TempleDetail> | null>(null);
   const [missingIds, setMissingIds] = useState<string[]>([]);
-  const { savedTempleIds, removeSave, clearAllSaved } = useSavedPlaces();
-  const [locale, setLocale] = useState<"en" | "te">("en");
+  const { savedTempleIds, removeSave, clearAllSaved, addSave } = useSavedPlaces();
+  const { language: locale } = useLanguage();
   const [copied, setCopied] = useState(false);
 
-  // Live resolution via published catalog /api/v1/temples — DB is sole authority, no mock fallback
+  const isSharedView = sharedIds.length > 0;
+  const activeIds = isSharedView ? sharedIds : savedTempleIds;
+
   useEffect(() => {
-    if (savedTempleIds.length === 0) { setLiveTemples(null); setMissingIds([]); return; }
+    if (activeIds.length === 0) {
+      setLiveTemples(null);
+      setMissingIds([]);
+      return;
+    }
     const ctrl = new AbortController();
-    Promise.allSettled(savedTempleIds.map(id => fetch(`/api/v1/temples/${encodeURIComponent(id)}`, { signal: ctrl.signal }).then(r => r.ok ? r.json() : Promise.reject(r.status))))
-      .then(results => {
+    Promise.allSettled(
+      activeIds.map((id) =>
+        fetch(`/api/v1/temples/${encodeURIComponent(id)}`, { signal: ctrl.signal }).then((r) =>
+          r.ok ? r.json() : Promise.reject(r.status)
+        )
+      )
+    )
+      .then((results) => {
         const map: Record<string, TempleDetail> = {};
         const miss: string[] = [];
         results.forEach((res, idx) => {
-          const id = savedTempleIds[idx];
+          const id = activeIds[idx];
           if (res.status === "fulfilled") {
             const raw = (res.value as any)?.data ?? res.value;
             if (raw?.slug || raw?.id || raw?.canonical_slug) {
-              try { map[id] = normalizeTemple(raw); } catch { map[id] = raw as TempleDetail; }
-            } else miss.push(id);
-          } else miss.push(id);
+              try {
+                map[id] = normalizeTemple(raw);
+              } catch {
+                map[id] = raw as TempleDetail;
+              }
+            } else {
+              miss.push(id);
+            }
+          } else {
+            miss.push(id);
+          }
         });
-        setLiveTemples(map); setMissingIds(miss);
-      }).catch(()=> { setLiveTemples({}); setMissingIds(savedTempleIds.slice()); });
+        setLiveTemples(map);
+        setMissingIds(miss);
+      })
+      .catch(() => {
+        setLiveTemples({});
+        setMissingIds(activeIds.slice());
+      });
     return () => ctrl.abort();
-  }, [savedTempleIds]);
+  }, [activeIds]);
 
   const savedTemples: TempleDetail[] = useMemo(() => {
     const result: TempleDetail[] = [];
     const seen = new Set<string>();
     if (!liveTemples) return result;
-    savedTempleIds.forEach((id) => {
+    activeIds.forEach((id) => {
       const temple = liveTemples[id];
       if (temple && !seen.has(temple.slug)) {
         seen.add(temple.slug);
@@ -119,10 +185,9 @@ export default function SavedPlacesPage() {
       }
     });
     return result;
-  }, [savedTempleIds, liveTemples]);
+  }, [activeIds, liveTemples]);
 
   const handleRemove = (templeId: string) => {
-    // Exact match only — DB authority, no mock slug/id synonym expansion
     removeSave(templeId);
   };
 
@@ -132,6 +197,10 @@ export default function SavedPlacesPage() {
     }
   };
 
+  const handleSaveSharedToDevice = () => {
+    sharedIds.forEach((id) => addSave(id));
+  };
+
   const handlePrint = () => {
     if (typeof window !== "undefined") {
       window.print();
@@ -139,16 +208,30 @@ export default function SavedPlacesPage() {
   };
 
   const handleShareItinerary = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard?.writeText(window.location.href);
+    if (typeof window !== "undefined" && savedTemples.length > 0) {
+      const slugs = savedTemples.map((t) => t.slug || t.id);
+      const shareUrl = `${window.location.origin}/saved?ids=${encodeURIComponent(slugs.join(","))}`;
+      navigator.clipboard?.writeText(shareUrl);
       setCopied(true);
       setTimeout(() => setCopied(false), 3000);
     }
   };
 
-  // Calculate approximate itinerary stats
   const estimatedDays = Math.max(1, Math.ceil(savedTemples.length / 2));
-  const estimatedKm = savedTemples.length > 1 ? (savedTemples.length - 1) * 65 : 0;
+
+  // Real Haversine straight-line distance across stops with verified coordinates
+  const estimatedKm = useMemo(() => {
+    const withCoords = savedTemples.filter(
+      (t): t is TempleDetail & { lat: number; lng: number } =>
+        typeof t.lat === "number" && typeof t.lng === "number"
+    );
+    if (withCoords.length < 2) return null;
+    let total = 0;
+    for (let i = 1; i < withCoords.length; i++) {
+      total += haversineKm(withCoords[i - 1].lat, withCoords[i - 1].lng, withCoords[i].lat, withCoords[i].lng);
+    }
+    return Math.round(total);
+  }, [savedTemples]);
 
   return (
     <div
@@ -160,32 +243,85 @@ export default function SavedPlacesPage() {
       }}
     >
       {missingIds.length > 0 && (
-        <div style={{ maxWidth: 880, margin: "16px auto 0", padding: "8px 16px", background: "#fffbeb", border: "1px solid #fde68a", borderRadius: 6, fontSize: 12, color: "#92400e", textAlign: "center" }}>
-          {missingIds.length} saved place(s) no longer published or unavailable — shown from cache where possible.
+        <div
+          style={{
+            maxWidth: 880,
+            margin: "16px auto 0",
+            padding: "8px 16px",
+            background: "#fffbeb",
+            border: "1px solid #fde68a",
+            borderRadius: 6,
+            fontSize: 12,
+            color: "#92400e",
+            textAlign: "center",
+          }}
+        >
+          {missingIds.length} saved place(s) could not be resolved from the live catalog.
         </div>
       )}
-      {/* Main Container */}
-      <main style={{ maxWidth: 880, margin: "0 auto", padding: "28px 20px 80px" }}>
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", marginBottom: 24, flexWrap: "wrap", gap: 16 }}>
+
+      <div style={{ maxWidth: 880, margin: "0 auto", padding: "28px 20px 80px" }}>
+        <div
+          style={{
+            display: "flex",
+            justifyContent: "space-between",
+            alignItems: "flex-start",
+            marginBottom: 24,
+            flexWrap: "wrap",
+            gap: 16,
+          }}
+        >
           <div>
             <h1
               style={{
                 fontFamily: "var(--font-telugu), serif",
-                fontSize: 32,
+                fontSize: "clamp(24px, 4vw, 32px)",
                 fontWeight: 600,
                 margin: "0 0 6px",
               }}
             >
-              {locale === "en" ? "Saved Sacred Places" : "భద్రపరచిన పుణ్యక్షేత్రాలు"}
+              {isSharedView
+                ? locale === "en"
+                  ? "Shared Pilgrimage Itinerary"
+                  : "భాగస్వామ్య యాత్రా ప్రణాళిక"
+                : locale === "en"
+                ? "Saved Sacred Places"
+                : "భద్రపరచిన పుణ్యక్షేత్రాలు"}
             </h1>
             <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-              Your custom pilgrimage wishlist and visit sequence stored privately on this device.
+              {isSharedView
+                ? "Viewing a shared pilgrimage list. Save it to this device to customize your own sequence."
+                : "Your custom pilgrimage wishlist and visit sequence stored privately on this device."}
             </p>
           </div>
 
           {savedTemples.length > 0 && (
-            <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+              {isSharedView && (
+                <button
+                  type="button"
+                  onClick={handleSaveSharedToDevice}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    padding: "8px 14px",
+                    borderRadius: 6,
+                    border: "1px solid var(--color-kumkum)",
+                    background: "var(--color-kumkum)",
+                    color: "#fff",
+                    fontSize: 13,
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  <Bookmark size={14} />
+                  <span>Save to My Device</span>
+                </button>
+              )}
+
               <button
+                type="button"
                 onClick={handleShareItinerary}
                 style={{
                   display: "inline-flex",
@@ -201,11 +337,12 @@ export default function SavedPlacesPage() {
                 }}
               >
                 {copied ? <CheckCircle2 size={14} color="#16a34a" /> : <Share2 size={14} />}
-                <span>{copied ? "Link Copied" : "Share Itinerary"}</span>
+                <span>{copied ? "Share Link Copied" : "Share Itinerary"}</span>
               </button>
 
               <button
-                onClick={handleClearAll}
+                type="button"
+                onClick={handlePrint}
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
@@ -214,15 +351,37 @@ export default function SavedPlacesPage() {
                   borderRadius: 6,
                   border: "1px solid var(--color-light-sandalwood)",
                   background: "var(--color-jasmine-raised)",
-                  color: "var(--color-kumkum)",
                   fontSize: 13,
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
               >
-                <Trash2 size={14} />
-                <span>Clear All</span>
+                <Printer size={14} />
+                <span>Print</span>
               </button>
+
+              {!isSharedView && (
+                <button
+                  type="button"
+                  onClick={handleClearAll}
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 6,
+                    padding: "8px 14px",
+                    borderRadius: 6,
+                    border: "1px solid var(--color-light-sandalwood)",
+                    background: "var(--color-jasmine-raised)",
+                    color: "var(--color-kumkum)",
+                    fontSize: 13,
+                    fontWeight: 600,
+                    cursor: "pointer",
+                  }}
+                >
+                  <Trash2 size={14} />
+                  <span>Clear All</span>
+                </button>
+              )}
             </div>
           )}
         </div>
@@ -239,11 +398,18 @@ export default function SavedPlacesPage() {
             }}
           >
             <Bookmark size={40} color="var(--color-aged-brass)" style={{ margin: "0 auto 16px" }} />
-            <h2 style={{ fontSize: 20, fontWeight: 600, margin: "0 0 8px" }}>
-              No saved temples yet
-            </h2>
-            <p style={{ fontSize: 14, color: "var(--color-soft-stone)", maxWidth: 460, margin: "0 auto 24px", lineHeight: 1.6 }}>
-              Explore the districts of Andhra Pradesh on the interactive atlas map and click &quot;Save Place&quot; on any temple profile to build your personalized pilgrimage plan.
+            <h2 style={{ fontSize: 20, fontWeight: 600, margin: "0 0 8px" }}>No saved temples yet</h2>
+            <p
+              style={{
+                fontSize: 14,
+                color: "var(--color-soft-stone)",
+                maxWidth: 460,
+                margin: "0 auto 24px",
+                lineHeight: 1.6,
+              }}
+            >
+              Explore temples across India on the interactive living atlas and tap &quot;Save Place&quot; on any shrine
+              profile to build your personalized pilgrimage plan.
             </p>
             <Link
               href="/"
@@ -284,23 +450,49 @@ export default function SavedPlacesPage() {
             >
               <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
                 <div>
-                  <small style={{ display: "block", fontSize: 11, color: "var(--color-soft-stone)", textTransform: "uppercase", fontWeight: 700 }}>
+                  <small
+                    style={{
+                      display: "block",
+                      fontSize: 11,
+                      color: "var(--color-soft-stone)",
+                      textTransform: "uppercase",
+                      fontWeight: 700,
+                    }}
+                  >
                     Selected Shrines
                   </small>
                   <strong style={{ fontSize: 15 }}>{savedTemples.length} Temples</strong>
                 </div>
                 <div>
-                  <small style={{ display: "block", fontSize: 11, color: "var(--color-soft-stone)", textTransform: "uppercase", fontWeight: 700 }}>
-                    Estimated Circuit Duration
+                  <small
+                    style={{
+                      display: "block",
+                      fontSize: 11,
+                      color: "var(--color-soft-stone)",
+                      textTransform: "uppercase",
+                      fontWeight: 700,
+                    }}
+                  >
+                    Suggested Pace
                   </small>
-                  <strong style={{ fontSize: 15 }}>~{estimatedDays} {estimatedDays === 1 ? "Day" : "Days"}</strong>
+                  <strong style={{ fontSize: 15 }}>
+                    ~{estimatedDays} {estimatedDays === 1 ? "Day" : "Days"}
+                  </strong>
                 </div>
-                {estimatedKm > 0 && (
+                {estimatedKm !== null && (
                   <div>
-                    <small style={{ display: "block", fontSize: 11, color: "var(--color-soft-stone)", textTransform: "uppercase", fontWeight: 700 }}>
-                      Corridor Distance
+                    <small
+                      style={{
+                        display: "block",
+                        fontSize: 11,
+                        color: "var(--color-soft-stone)",
+                        textTransform: "uppercase",
+                        fontWeight: 700,
+                      }}
+                    >
+                      Straight-Line Span
                     </small>
-                    <strong style={{ fontSize: 15 }}>~{estimatedKm} km</strong>
+                    <strong style={{ fontSize: 15 }}>~{estimatedKm.toLocaleString()} km</strong>
                   </div>
                 )}
               </div>
@@ -308,152 +500,211 @@ export default function SavedPlacesPage() {
 
             {/* List of Saved Temples */}
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-              {savedTemples.map((temple, index) => (
-                <div
-                  key={temple.id || temple.slug}
-                  style={{
-                    background: "var(--color-jasmine-raised)",
-                    border: "1px solid var(--color-light-sandalwood)",
-                    borderRadius: 8,
-                    padding: "20px 24px",
-                    display: "flex",
-                    gap: 16,
-                    alignItems: "flex-start",
-                    boxShadow: "0 2px 6px rgba(51, 40, 32, 0.02)",
-                  }}
-                >
+              {savedTemples.map((temple, index) => {
+                const directionsHref =
+                  typeof temple.lat === "number" && typeof temple.lng === "number"
+                    ? `https://www.google.com/maps/search/?api=1&query=${temple.lat},${temple.lng}`
+                    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                        `${temple.name} ${temple.districtName}`
+                      )}`;
+
+                return (
                   <div
+                    key={temple.id || temple.slug}
                     style={{
-                      width: 32,
-                      height: 32,
-                      borderRadius: "50%",
-                      background: "var(--color-kumkum)",
-                      color: "#fff",
+                      background: "var(--color-jasmine-raised)",
+                      border: "1px solid var(--color-light-sandalwood)",
+                      borderRadius: 8,
+                      padding: "20px 24px",
                       display: "flex",
-                      alignItems: "center",
-                      justifyContent: "center",
-                      fontWeight: 700,
-                      fontSize: 14,
-                      flexShrink: 0,
-                      marginTop: 2,
+                      gap: 16,
+                      alignItems: "flex-start",
+                      boxShadow: "0 2px 6px rgba(51, 40, 32, 0.02)",
                     }}
                   >
-                    {index + 1}
-                  </div>
+                    <div
+                      style={{
+                        width: 32,
+                        height: 32,
+                        borderRadius: "50%",
+                        background: "var(--color-kumkum)",
+                        color: "#fff",
+                        display: "flex",
+                        alignItems: "center",
+                        justifyContent: "center",
+                        fontWeight: 700,
+                        fontSize: 14,
+                        flexShrink: 0,
+                        marginTop: 2,
+                      }}
+                    >
+                      {index + 1}
+                    </div>
 
-                  <div style={{ flex: 1 }}>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
-                      <div>
-                        <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                          <span
+                    <div style={{ flex: 1 }}>
+                      <div
+                        style={{
+                          display: "flex",
+                          justifyContent: "space-between",
+                          alignItems: "flex-start",
+                          gap: 12,
+                          flexWrap: "wrap",
+                        }}
+                      >
+                        <div>
+                          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                            <span
+                              style={{
+                                fontSize: 10.5,
+                                fontWeight: 700,
+                                textTransform: "uppercase",
+                                padding: "2px 6px",
+                                borderRadius: 4,
+                                background: "var(--color-pale-sandalwood)",
+                                color: "var(--color-kumkum)",
+                              }}
+                            >
+                              {temple.deity}
+                            </span>
+                            <span
+                              style={{
+                                fontSize: 10.5,
+                                fontWeight: 600,
+                                padding: "2px 6px",
+                                borderRadius: 4,
+                                background: "var(--color-pale-sandalwood)",
+                                color: "var(--color-aged-brass)",
+                              }}
+                            >
+                              {temple.setting}
+                            </span>
+                          </div>
+
+                          <h3 style={{ fontSize: 18, fontWeight: 700, margin: "0 0 2px" }}>
+                            {locale === "en" ? temple.name : temple.nameTe || temple.name}
+                          </h3>
+
+                          {temple.nameTe && (
+                            <p
+                              style={{
+                                fontFamily: "var(--font-telugu), serif",
+                                fontSize: 13.5,
+                                color: "var(--color-kumkum)",
+                                margin: "0 0 6px",
+                              }}
+                            >
+                              {temple.nameTe}
+                            </p>
+                          )}
+
+                          <div
                             style={{
-                              fontSize: 10.5,
-                              fontWeight: 700,
-                              textTransform: "uppercase",
-                              padding: "2px 6px",
-                              borderRadius: 4,
-                              background: "var(--color-pale-sandalwood)",
-                              color: "var(--color-kumkum)",
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 6,
+                              fontSize: 12.5,
+                              color: "var(--color-soft-stone)",
                             }}
                           >
-                            {temple.deity}
-                          </span>
-                          <span
-                            style={{
-                              fontSize: 10.5,
-                              fontWeight: 600,
-                              padding: "2px 6px",
-                              borderRadius: 4,
-                              background: "var(--color-pale-sandalwood)",
-                              color: "var(--color-aged-brass)",
-                            }}
-                          >
-                            {temple.setting}
-                          </span>
+                            <MapPin size={13} color="var(--color-aged-brass)" />
+                            <span>
+                              {temple.locality}, {temple.districtName} District
+                            </span>
+                          </div>
                         </div>
 
-                        <h3 style={{ fontSize: 18, fontWeight: 700, margin: "0 0 2px" }}>
-                          {locale === "en" ? temple.name : temple.nameTe || temple.name}
-                        </h3>
-
-                        {temple.nameTe && (
-                          <p style={{ fontFamily: "var(--font-telugu), serif", fontSize: 13.5, color: "var(--color-kumkum)", margin: "0 0 6px" }}>
-                            {temple.nameTe}
-                          </p>
+                        {!isSharedView && (
+                          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                            <button
+                              type="button"
+                              onClick={() => handleRemove(temple.id)}
+                              title="Remove from saved places"
+                              style={{
+                                background: "none",
+                                border: "1px solid var(--color-light-sandalwood)",
+                                borderRadius: 4,
+                                padding: "6px 8px",
+                                color: "var(--color-soft-stone)",
+                                cursor: "pointer",
+                              }}
+                            >
+                              <Trash2 size={14} />
+                            </button>
+                          </div>
                         )}
-
-                        <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 12.5, color: "var(--color-soft-stone)" }}>
-                          <MapPin size={13} color="var(--color-aged-brass)" />
-                          <span>
-                            {temple.locality}, {temple.districtName} District
-                          </span>
-                        </div>
                       </div>
 
-                      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-                        <button
-                          onClick={() => handleRemove(temple.id)}
-                          title="Remove from saved places"
+                      <p
+                        style={{
+                          fontSize: 13.5,
+                          lineHeight: 1.5,
+                          color: "var(--color-black-stone)",
+                          margin: "10px 0 14px",
+                        }}
+                      >
+                        {locale === "en" ? temple.overview : temple.overviewTe || temple.overview}
+                      </p>
+
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 16,
+                          paddingTop: 10,
+                          borderTop: "1px solid var(--color-pale-sandalwood)",
+                          flexWrap: "wrap",
+                        }}
+                      >
+                        <Link
+                          href={`/${temple.stateSlug}/temples/${temple.slug}`}
                           style={{
-                            background: "none",
-                            border: "1px solid var(--color-light-sandalwood)",
-                            borderRadius: 4,
-                            padding: "6px 8px",
-                            color: "var(--color-soft-stone)",
-                            cursor: "pointer",
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 4,
+                            fontSize: 13,
+                            fontWeight: 600,
+                            color: "var(--color-kumkum)",
+                            textDecoration: "none",
                           }}
                         >
-                          <Trash2 size={14} />
-                        </button>
+                          <span>View Full Story &amp; History</span>
+                          <ChevronRight size={14} />
+                        </Link>
+
+                        <a
+                          href={directionsHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 4,
+                            fontSize: 12,
+                            color: "var(--color-soft-stone)",
+                            textDecoration: "none",
+                          }}
+                        >
+                          <Navigation size={12} />
+                          <span>Directions</span>
+                          <ExternalLink size={10} />
+                        </a>
                       </div>
                     </div>
-
-                    <p style={{ fontSize: 13.5, lineHeight: 1.5, color: "var(--color-black-stone)", margin: "10px 0 14px" }}>
-                      {locale === "en" ? temple.overview : temple.overviewTe || temple.overview}
-                    </p>
-
-                    <div style={{ display: "flex", alignItems: "center", gap: 16, paddingTop: 10, borderTop: "1px solid var(--color-pale-sandalwood)" }}>
-                      <Link
-                        href={`/andhra-pradesh/temples/${temple.slug}`}
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 4,
-                          fontSize: 13,
-                          fontWeight: 600,
-                          color: "var(--color-kumkum)",
-                          textDecoration: "none",
-                        }}
-                      >
-                        <span>View Full Story & History</span>
-                        <ChevronRight size={14} />
-                      </Link>
-
-                      <a
-                        href={`https://www.google.com/maps/search/?api=1&query=${temple.lat},${temple.lng}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 4,
-                          fontSize: 12,
-                          color: "var(--color-soft-stone)",
-                          textDecoration: "none",
-                        }}
-                      >
-                        <Navigation size={12} />
-                        <span>Directions</span>
-                        <ExternalLink size={10} />
-                      </a>
-                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           </div>
         )}
-      </main>
+      </div>
     </div>
+  );
+}
+
+export default function SavedPlacesPage() {
+  return (
+    <Suspense fallback={<div style={{ padding: 40, textAlign: "center" }}>Loading saved places…</div>}>
+      <SavedPlacesContent />
+    </Suspense>
   );
 }

@@ -1,0 +1,40 @@
+[
+  {
+    "slug": "sri-vetrimalai-murugan-temple-port-blair",
+    "name_en": "Sri Vetrimalai Murugan Temple",
+    "name_local": "சிறீ வெற்றிமலை முருகன் கோயில்",
+    "state_slug": "andaman-and-nicobar-islands",
+    "district_slug": "south-andaman",
+    "locality_en": "Port Blair (Sri Vijaya Puram)",
+    "presiding_deity": "Murugan",
+    "tradition": "kaumara",
+    "setting": "island",
+    "prominence": "flagship",
+    "latitude": 11.6631,
+    "longitude": 92.7464,
+    "summary_en": "Prominent Dravidian-style temple in Port Blair modeled on Chennai's Kandakottam and serving as the islands' chief Murugan shrine.",
+    "historical_claim": "Constructed between 1926 and 1932 on Ross Island by Tamil administrative staff and relocated to Port Blair after 1947.",
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Sri_Vetrimalai_Murugan_Temple",
+    "official_url": null
+  },
+  {
+    "slug": "shree-munisuvrat-swami-jain-temple-port-blair-srivijayapuram",
+    "name_en": "Shree Munisuvrat Swami Jain Temple, Port Blair",
+    "name_local": "श्री मुनिसुव्रत स्वामी जैन मंदिर, पोर्ट ब्लेयर",
+    "state_slug": "andaman-and-nicobar-islands",
+    "district_slug": "srivijayapuram",
+    "locality_en": "Srivijayapuram",
+    "presiding_deity": "Hindu Deities",
+    "tradition": "smarta",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 11.663911,
+    "longitude": 92.747612,
+    "summary_en": "Shree Munisuvrat Swami Jain Temple, Port Blair is a jain Temple in Port Blair.",
+    "historical_claim": "Documented Hindu temple in Srivijayapuram, Andaman and Nicobar Islands catalogued in Wikidata (Q60222611).",
+    "evidence_level": "C",
+    "source_url": "https://www.wikidata.org/wiki/Q60222611",
+    "official_url": null
+  }
+]

@@ -5,11 +5,11 @@ export const metadata = {
 
 export default function TermsOfUsePage() {
   return (
-    <main
+    <div
       style={{
         maxWidth: 720,
         margin: "0 auto",
-        padding: "80px 24px",
+        padding: "clamp(24px, 5vw, 56px) 20px",
         fontFamily: "var(--font-sans)",
         color: "var(--color-black-stone)",
         background: "var(--color-jasmine-canvas)",
@@ -64,8 +64,8 @@ export default function TermsOfUsePage() {
           color: "var(--color-soft-stone)",
         }}
       >
-        Last Updated: August 31, 2026. Dvara Living Temple Atlas.
+        Last Updated: August 31, 2026. Bharat Kshetra Living Temple Atlas.
       </div>
-    </main>
+    </div>
   );
 }

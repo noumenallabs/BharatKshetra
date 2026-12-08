@@ -18,26 +18,28 @@ import {
   Printer,
 } from "lucide-react";
 import { PilgrimageRoute } from "@/types";
+import { useSavedPlaces } from "@/context/SavedPlacesContext";
+import { useLanguage } from "@/context/LanguageContext";
 
-export function CanonicalRouteView({ route }: { route: PilgrimageRoute }) {
-  const [locale, setLocale] = useState<"en" | "te">("en");
+export function CanonicalRouteView({
+  route,
+  stateSlug = "andhra-pradesh",
+}: {
+  route: PilgrimageRoute;
+  stateSlug?: string;
+}) {
+  const { language: locale } = useLanguage();
+  const { addSave } = useSavedPlaces();
   const [savedAll, setSavedAll] = useState(false);
   const [copied, setCopied] = useState(false);
 
   const handleSaveAllWaypoints = () => {
-    try {
-      const stored = localStorage.getItem("dvara_saved_temples");
-      const current = stored ? new Set(JSON.parse(stored)) : new Set<string>();
-      route.waypoints.forEach((w) => {
-        if (w.templeSlug) current.add(w.templeSlug);
-        if (w.templeId) current.add(w.templeId);
-      });
-      localStorage.setItem("dvara_saved_temples", JSON.stringify(Array.from(current)));
-      setSavedAll(true);
-      setTimeout(() => setSavedAll(false), 3500);
-    } catch {
-      // ignore
-    }
+    route.waypoints.forEach((w) => {
+      const key = w.templeSlug || w.templeId;
+      if (key) addSave(key);
+    });
+    setSavedAll(true);
+    setTimeout(() => setSavedAll(false), 3500);
   };
 
   const handleShare = () => {
@@ -63,23 +65,22 @@ export function CanonicalRouteView({ route }: { route: PilgrimageRoute }) {
         color: "var(--color-black-stone)",
       }}
     >
-      {/* Top Header Bar */}
-      <header
+      {/* Sub-navigation bar (non-header so it never clashes with global Navbar/atlas.css) */}
+      <div
         style={{
           borderBottom: "1px solid var(--color-light-sandalwood)",
           background: "var(--color-jasmine-raised)",
-          padding: "12px 24px",
+          padding: "10px 20px",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
-          position: "sticky",
-          top: 0,
-          zIndex: 40,
+          flexWrap: "wrap",
+          gap: 10,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
           <Link
-            href="/andhra-pradesh"
+            href={`/${stateSlug}`}
             style={{
               display: "inline-flex",
               alignItems: "center",
@@ -98,49 +99,34 @@ export function CanonicalRouteView({ route }: { route: PilgrimageRoute }) {
             <span>State Atlas</span>
           </Link>
           <span style={{ color: "var(--color-sandalwood)" }}>/</span>
-          <span style={{ fontSize: 13, color: "var(--color-soft-stone)", fontWeight: 500 }}>
+          <Link href="/circuits" style={{ fontSize: 13, color: "var(--color-soft-stone)", fontWeight: 500, textDecoration: "none" }}>
             Sacred Circuits
-          </span>
+          </Link>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <button
-            onClick={() => setLocale((l) => (l === "en" ? "te" : "en"))}
-            style={{
-              padding: "5px 10px",
-              border: "1px solid var(--color-light-sandalwood)",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 4,
-              fontSize: 12,
-              fontWeight: 600,
-              cursor: "pointer",
-            }}
-          >
-            {locale === "en" ? "తెలుగు" : "English"}
-          </button>
-          <button
-            onClick={handlePrint}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "6px 12px",
-              border: "1px solid var(--color-light-sandalwood)",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 4,
-              fontSize: 12,
-              fontWeight: 600,
-              cursor: "pointer",
-            }}
-          >
-            <Printer size={13} />
-            <span className="hidden sm:inline">Print Itinerary</span>
-          </button>
-        </div>
-      </header>
+        <button
+          type="button"
+          onClick={handlePrint}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 6,
+            padding: "6px 12px",
+            border: "1px solid var(--color-light-sandalwood)",
+            background: "var(--color-jasmine-canvas)",
+            borderRadius: 4,
+            fontSize: 12,
+            fontWeight: 600,
+            cursor: "pointer",
+          }}
+        >
+          <Printer size={13} />
+          <span>Print Itinerary</span>
+        </button>
+      </div>
 
       {/* Main Content Area */}
-      <main style={{ maxWidth: 960, margin: "0 auto", padding: "32px 24px 64px" }}>
+      <div style={{ maxWidth: 960, margin: "0 auto", padding: "clamp(20px, 4vw, 32px) clamp(16px, 3vw, 24px) 64px" }}>
         {/* Route Hero Card */}
         <div
           style={{
@@ -193,7 +179,8 @@ export function CanonicalRouteView({ route }: { route: PilgrimageRoute }) {
                 <h1
                   style={{
                     fontFamily: "var(--font-telugu), serif",
-                    fontSize: 32,
+                    fontSize: "clamp(22px, 4vw, 32px)",
+                    lineHeight: 1.2,
                     fontWeight: 600,
                     margin: "0 0 6px",
                     color: "var(--color-black-stone)",
@@ -433,7 +420,7 @@ export function CanonicalRouteView({ route }: { route: PilgrimageRoute }) {
                   {/* Waypoint Actions */}
                   <div style={{ display: "flex", alignItems: "center", gap: 14, paddingTop: 12, borderTop: "1px solid var(--color-pale-sandalwood)" }}>
                     <Link
-                      href={`/andhra-pradesh/temples/${wp.templeSlug}`}
+                      href={`/${stateSlug}/temples/${wp.templeSlug}`}
                       style={{
                         display: "inline-flex",
                         alignItems: "center",
@@ -473,7 +460,7 @@ export function CanonicalRouteView({ route }: { route: PilgrimageRoute }) {
             ))}
           </div>
         </section>
-      </main>
+      </div>
     </div>
   );
 }
