@@ -2210,3 +2210,366 @@ flex: 1;
     padding: 16px 16px 24px;
   }
 }
+
+/* ── Explore sheet ───────────────────────────────────────────────────────
+   Mobile: bottom sheet over the full-bleed map (peek 132px / half 52vh / full 100dvh - 72px).
+   Desktop (>= 900px): fixed 380px left panel under the header. Tokens only.
+   Heights and transforms are set inline by explore-sheet.tsx on mobile. */
+
+.explore-sheet {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 72dvh;
+  overflow: hidden;
+  background: var(--color-bk-sheet);
+  border-top: 1px solid var(--color-bk-rule);
+  box-shadow: 0 -1px 0 var(--color-bk-rule), 0 -8px 24px rgba(29, 22, 17, 0.08);
+  will-change: transform;
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: var(--color-bk-ink);
+}
+
+.explore-sheet.is-above-tabbar {
+  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+}
+
+.explore-sheet.is-dragging {
+  transition: none;
+}
+
+.explore-sheet :focus-visible {
+  outline: 2px solid var(--color-bk-ink);
+  outline-offset: 2px;
+}
+
+.explore-head {
+  flex-shrink: 0;
+  padding: 0 16px 10px;
+  border-bottom: 1px solid var(--color-bk-rule);
+  touch-action: none;
+}
+
+.explore-handle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.explore-handle span {
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-bk-rule-strong);
+}
+
+.explore-context {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  font-size: 13px;
+  color: var(--color-bk-ink-3);
+}
+
+.explore-context-back,
+.explore-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+  color: var(--color-bk-ink-2);
+  cursor: pointer;
+}
+
+.explore-context-district {
+  color: var(--color-bk-ink-2);
+  font-weight: 600;
+}
+
+.explore-title-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.explore-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-bk-ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.explore-updating {
+  font-size: 13px;
+  color: var(--color-bk-ink-3);
+}
+
+.explore-sub {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-bk-ink-3);
+}
+
+.explore-list {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 0 24px;
+  overscroll-behavior: contain;
+}
+
+.explore-list.is-scrollable {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.explore-empty {
+  margin: 0;
+  padding: 20px 16px;
+  font-size: 14px;
+  color: var(--color-bk-ink-2);
+}
+
+.explore-empty p {
+  margin: 0;
+}
+
+.explore-empty-sub {
+  margin-top: 4px !important;
+  font-size: 13px;
+  color: var(--color-bk-ink-3);
+}
+
+.explore-list-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.explore-list-items li + li {
+  border-top: 1px solid var(--color-bk-rule);
+}
+
+.explore-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: 10px 16px 10px 13px;
+  background: transparent;
+  border: 0;
+  border-left: 3px solid transparent;
+  color: var(--color-bk-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.explore-row:hover,
+.explore-row:focus-visible {
+  background: var(--color-bk-neighbour);
+}
+
+.explore-row.is-selected {
+  border-left-color: var(--color-bk-verm);
+}
+
+.explore-row.is-selected .explore-row-name {
+  font-weight: 600;
+}
+
+.explore-row-glyph {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-bk-ink-3);
+}
+
+.explore-row-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.explore-row-name {
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--color-bk-ink);
+}
+
+.explore-row-native {
+  margin-top: 2px;
+  font-family: var(--font-native);
+  font-size: 12px;
+  color: var(--color-bk-ink-2);
+}
+
+.explore-row-meta {
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--color-bk-ink-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.explore-row-dist {
+  flex-shrink: 0;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--color-bk-ink-3);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.explore-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 16px 0;
+}
+
+.explore-card-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-bk-ink-3);
+}
+
+.explore-card-name {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-bk-ink);
+}
+
+.explore-card-native {
+  margin: 0;
+  font-family: var(--font-native);
+  font-size: 16px;
+  color: var(--color-bk-ink-2);
+}
+
+.explore-card-distance {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-bk-ink-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.explore-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.explore-primary,
+.explore-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 3px;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.explore-primary {
+  background: var(--color-bk-verm);
+  border: 1px solid var(--color-bk-verm);
+  color: var(--color-bk-sheet);
+}
+
+.explore-primary.is-disabled {
+  background: transparent;
+  border-color: var(--color-bk-rule-strong);
+  color: var(--color-bk-ink-3);
+  cursor: default;
+}
+
+.explore-secondary {
+  background: transparent;
+  border: 1px solid var(--color-bk-rule-strong);
+  color: var(--color-bk-ink);
+}
+
+.explore-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--color-bk-rule-strong);
+  border-radius: 3px;
+  color: var(--color-bk-ink);
+  cursor: pointer;
+}
+
+.explore-icon.is-saved {
+  color: var(--color-bk-verm);
+}
+
+/* Desktop: fixed left panel, no drag or snap */
+@media (min-width: 900px) {
+  .explore-sheet.is-desktop {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    width: 380px;
+    height: auto !important;
+    transform: none !important;
+    transition: none;
+    border-top: 0;
+    border-right: 1px solid var(--color-bk-rule);
+    box-shadow: none;
+  }
+
+  .explore-sheet.is-desktop .explore-list {
+    overflow-y: auto;
+  }
+
+  /* No drag handle on desktop, so give the header its own top breathing room */
+  .explore-sheet.is-desktop .explore-head {
+    padding-top: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .explore-sheet {
+    transition: none;
+  }
+}
