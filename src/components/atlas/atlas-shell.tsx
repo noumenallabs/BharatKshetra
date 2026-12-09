@@ -12,6 +12,7 @@ import { RouteBand } from "./route-band";
 import type { DistrictWithCount } from "@/lib/queries/public";
 import { ArrowLeft, Compass, MapPin, SlidersHorizontal, Bookmark, ChevronDown, X, Check } from "lucide-react";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
+import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 
 const TempleRail = dynamic(() => import("./temple-rail").then((m) => m.TempleRail), { ssr: false });
 const FiltersSheet = dynamic(() => import("./filters-sheet").then((m) => m.FiltersSheet), { ssr: false });
@@ -21,8 +22,33 @@ const TempleDrawer = dynamic(() => import("./temple-drawer").then((m) => m.Templ
 // P0 bundle-dynamic-imports: maplibre-gl (~300KB + pmtiles) split to separate chunk, ssr:false keeps it off initial JS
 const AtlasMap = dynamic(() => import("./atlas-map").then((m) => m.AtlasMap), {
   ssr: false,
-  loading: () => <div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading map…</div>,
+  loading: () => <div className="atlas-map-loading">Loading map…</div>,
 });
+
+// Districts carry no state slug, so only state-scoped shells can link to them.
+function districtHref(stateSlug: string, districtSlug: string): string | undefined {
+  return stateSlug && stateSlug !== "all" && stateSlug !== "pan-india"
+    ? `/${stateSlug}/districts/${districtSlug}`
+    : undefined;
+}
+
+// Survey-map pins for districts that have published temples and a usable centroid.
+// Mirrors the mapping in atlas-map.tsx DistrictList.
+function districtSurveyPins(districts: DistrictWithCount[], stateSlug: string): SurveyPin[] {
+  return districts.flatMap((d) => {
+    if (d.templeCount <= 0 || !d.centroidLat || !d.centroidLng) return [];
+    return [
+      {
+        id: d.slug,
+        lat: d.centroidLat,
+        lng: d.centroidLng,
+        label: `${d.nameEn} — ${d.templeCount} temples`,
+        token: String(d.templeCount),
+        href: districtHref(d.stateSlug ?? stateSlug, d.slug),
+      },
+    ];
+  });
+}
 
 // Fallback 36 states & UTs — wired to /api/v1/states when available; AP is live pilot
 const FALLBACK_INDIA_STATES: { slug: string; en: string; te?: string }[] = [
@@ -467,6 +493,55 @@ export function AtlasShell({
             onRemoveSave={handleToggleSave}
             locale={locale}
           />
+        )}
+
+        {/* No-JS fallback: the survey map and district links are server-rendered. */}
+        {!selectedDistrict && (
+          <noscript>
+            <div className="atlas-noscript">
+              <div className="atlas-noscript-map">
+                <IndiaSurveyMap
+                  variant="full"
+                  title="Districts with published temples"
+                  cluster={30}
+                  labels
+                  pins={districtSurveyPins(districts, stateSlug)}
+                />
+              </div>
+              <section className="atlas-noscript-list" aria-labelledby="atlas-noscript-title">
+                <span className="eyebrow">
+                  {stateSlug === "all" ? "Bharat Kshetra · Living Sacred Atlas of India" : `Bharat Kshetra · ${stateName} Sacred Geography`}
+                </span>
+                <h1 id="atlas-noscript-title">
+                  {stateSlug === "all" ? "Explore National Sacred Geography" : `Explore ${stateName}`}
+                </h1>
+                <p>
+                  {`${templeCount.toLocaleString()} documented sacred shrines across ${districtCount.toLocaleString()} districts. Pins mark districts with published temples. The list below links to each district.`}
+                </p>
+                <ul className="atlas-noscript-districts">
+                  {districts.map((d) => {
+                    const href = districtHref(d.stateSlug ?? stateSlug, d.slug);
+                    const inner = (
+                      <>
+                        <span className="atlas-noscript-name">
+                          {d.nameEn}
+                          {d.nameTe ? <span className="atlas-noscript-native">{d.nameTe}</span> : null}
+                        </span>
+                        <span className="atlas-noscript-count">
+                          {`${d.templeCount.toLocaleString()} ${d.templeCount === 1 ? "temple" : "temples"}`}
+                        </span>
+                      </>
+                    );
+                    return (
+                      <li key={d.id}>
+                        {href ? <a href={href}>{inner}</a> : <span className="atlas-noscript-row">{inner}</span>}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            </div>
+          </noscript>
         )}
 
         <AtlasMap

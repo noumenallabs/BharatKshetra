@@ -9,6 +9,7 @@ export interface DistrictWithCount {
   displayOrder: number;
   templeCount: number;
   hasMatch: boolean;
+  stateSlug?: string | null;
 }
 
 export const MOCK_DISTRICTS: DistrictWithCount[] = [

@@ -50,6 +50,7 @@ export const listDistrictsCached = cache(
         displayOrder: 0,
         templeCount: r.templeCount,
         hasMatch: r.hasMatch,
+        stateSlug: r.stateSlug ?? null,
       }));
     },
     ["listDistricts"],

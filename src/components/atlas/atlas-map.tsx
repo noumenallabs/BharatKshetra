@@ -5,6 +5,7 @@ import useSWR from "swr";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { DistrictWithCount } from "@/lib/queries/public";
 import { ZoomIn, ZoomOut, LocateFixed } from "lucide-react";
+import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 
 function getSettingPinIconSvg(settingIcon: string): string {
   switch (settingIcon) {
@@ -100,42 +101,81 @@ interface AtlasMapProps {
 
 function DistrictList({
   districts,
+  selectedDistrict,
+  stateSlug,
   onDistrictSelect,
   onPreload,
 }: {
   districts: DistrictWithCount[];
+  selectedDistrict?: string | null;
+  stateSlug: string;
   onDistrictSelect: (slug: string) => void;
   onPreload?: (slug: string) => void;
 }) {
   // Fallback DistrictList rendered when map cannot mount - data originates from public-catalog-service:listDistricts
   // This list is keyboard accessible: Enter/Space selects districts, aria-label per item, role list/listitem
+  // Survey-map pins mirror districtSurveyPins in atlas-shell.tsx (keep in step).
+  const pins: SurveyPin[] = districts.flatMap((d) => {
+    if (d.templeCount <= 0 || !d.centroidLat || !d.centroidLng) return [];
+    return [
+      {
+        id: d.slug,
+        lat: d.centroidLat,
+        lng: d.centroidLng,
+        label: `${d.nameEn} — ${d.templeCount} temples`,
+        token: String(d.templeCount),
+        href: (() => { const st = d.stateSlug ?? stateSlug; return st && st !== "all" && st !== "pan-india" ? `/${st}/districts/${d.slug}` : undefined; })(),
+        selected: selectedDistrict ? d.slug === selectedDistrict : undefined,
+      },
+    ];
+  });
+
   return (
     <div
-      role="list"
-      aria-label="Districts list fallback from public-catalog-service"
       className="district-fallback"
       style={{
         padding: 16,
         overflowY: "auto",
         height: "100%",
-        background: "#FBF3E5",
+        background: "var(--color-bk-paper)",
+        color: "var(--color-bk-ink)",
+        fontFamily: "var(--font-sans)",
       }}
     >
       <p
         role="status"
         aria-live="polite"
-        style={{ fontSize: 12, color: "#745f4b", marginBottom: 8 }}
+        style={{ fontSize: 13, color: "var(--color-bk-ink-3)", margin: "0 0 12px" }}
       >
-        Map unavailable — showing districts list. Select a district with Enter or Space.
+        Interactive map unavailable — showing the survey map and district list.
       </p>
-      <div style={{ display: "grid", gap: 8 }}>
+      <div
+        style={{
+          background: "var(--color-bk-sheet)",
+          border: "1px solid var(--color-bk-rule)",
+          borderRadius: 3,
+          padding: 12,
+          marginBottom: 16,
+        }}
+      >
+        <IndiaSurveyMap variant="full" title="Districts with published temples" cluster={30} labels pins={pins} />
+      </div>
+      <div
+        role="list"
+        aria-label="Districts list fallback from public-catalog-service"
+        style={{
+          background: "var(--color-bk-sheet)",
+          border: "1px solid var(--color-bk-rule)",
+          borderRadius: 3,
+        }}
+      >
         {districts.length === 0 ? (
-          <p aria-live="polite" style={{ fontSize: 13, color: "#332820" }}>
+          <p aria-live="polite" style={{ fontSize: 13, color: "var(--color-bk-ink-2)", margin: 0, padding: 14 }}>
             No districts available. Please try again later.
           </p>
         ) : (
           districts.map((d) => (
-            <div key={d.id} role="listitem">
+            <div key={d.id} role="listitem" style={{ borderTop: "1px solid var(--color-bk-rule)" }}>
               <button
                 type="button"
                 tabIndex={0}
@@ -154,37 +194,50 @@ function DistrictList({
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
+                  gap: 12,
                   width: "100%",
-                  padding: "10px 14px",
-                  borderRadius: 6,
-                  border: "1px solid #E8C9A0",
-                  background: "#FFF8ED",
-                  color: "#332820",
-                  fontSize: 13,
+                  padding: "12px 14px",
+                  border: 0,
+                  borderLeft: selectedDistrict === d.slug ? "3px solid var(--color-bk-verm)" : "3px solid transparent",
+                  background: "transparent",
+                  color: "var(--color-bk-ink)",
                   cursor: "pointer",
                   textAlign: "left",
                   minHeight: 44,
                 }}
               >
-                <span>
-                  <strong>{d.nameEn}</strong>
+                <span style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+                  <span
+                    style={{
+                      fontSize: 16,
+                      fontWeight: selectedDistrict === d.slug ? 600 : 500,
+                      color: "var(--color-bk-ink)",
+                    }}
+                  >
+                    {d.nameEn}
+                  </span>
                   {d.nameTe && (
-                    <span style={{ marginLeft: 6, color: "#8B4A1E", fontSize: 12 }}>
+                    <span
+                      style={{
+                        fontFamily: "var(--font-native)",
+                        fontSize: 12,
+                        color: "var(--color-bk-ink-2)",
+                        marginTop: 2,
+                      }}
+                    >
                       {d.nameTe}
                     </span>
                   )}
                 </span>
                 <span
                   style={{
-                    background: "#C5283D",
-                    color: "#fff",
-                    borderRadius: 12,
-                    padding: "2px 8px",
-                    fontSize: 11,
-                    fontWeight: 600,
+                    fontSize: 13,
+                    color: "var(--color-bk-ink-3)",
+                    fontVariantNumeric: "tabular-nums",
+                    whiteSpace: "nowrap",
                   }}
                 >
-                  {d.templeCount}
+                  {`${d.templeCount.toLocaleString()} ${d.templeCount === 1 ? "temple" : "temples"}`}
                 </span>
               </button>
             </div>
@@ -773,7 +826,7 @@ export function AtlasMap({
               0.92,
             ],
             "circle-stroke-color": "#1D1611",
-            "circle-stroke-width": 1.4,
+            "circle-stroke-width": ["match", ["get", "prominence"], "flagship", 2.2, 1.2],
           },
         });
 
@@ -892,7 +945,7 @@ export function AtlasMap({
           if (nameEn && Array.isArray(coords)) {
             mvtPopup
               .setLngLat(coords as [number, number])
-              .setHTML(`<div style="font-size:12px;font-weight:600;color:#1D1611;padding:2px 4px;">${String(nameEn)}</div>`)
+              .setHTML(`<div style="font-size:12px;font-weight:600;color:var(--color-bk-ink);padding:2px 4px;">${String(nameEn)}</div>`)
               .addTo(map);
           }
         });
@@ -1375,7 +1428,7 @@ export function AtlasMap({
   // Show loading while maplibre chunk loads (bundle-dynamic-imports)
   if (!maplibregl && !fallbackMode && !mapError && webglSupported) {
     return (
-      <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "#FBF3E5", color: "#745f4b", fontSize: 13 }}>
+      <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--color-bk-paper)", color: "var(--color-bk-ink-3)", fontSize: 13 }}>
         Loading map engine…
       </div>
     );
@@ -1397,7 +1450,13 @@ export function AtlasMap({
         role="application"
         aria-label={`${stateLabel} sacred geography, explore by district — list fallback`}
       >
-        <DistrictList districts={districts} onDistrictSelect={onDistrictSelect} onPreload={preloadDistrict} />
+        <DistrictList
+          districts={districts}
+          selectedDistrict={selectedDistrict}
+          stateSlug={stateSlug}
+          onDistrictSelect={onDistrictSelect}
+          onPreload={preloadDistrict}
+        />
         {toastMessage && (
           <div
             role="status"
@@ -1408,12 +1467,11 @@ export function AtlasMap({
               bottom: 16,
               left: "50%",
               transform: "translateX(-50%)",
-              background: "#332820",
-              color: "#FFFAF3",
+              background: "var(--color-bk-ink-2)",
+              color: "var(--color-bk-sheet)",
               padding: "8px 12px",
-              borderRadius: 4,
+              borderRadius: 3,
               fontSize: 12,
-              boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
               zIndex: 10,
             }}
           >
@@ -1433,7 +1491,7 @@ export function AtlasMap({
         </div>
         {/* 429 handling toast also shown above */}
         {mapError && (
-          <p role="alert" style={{ padding: "4px 12px", fontSize: 11, color: "#C5283D", background: "#F8EDDA" }}>
+          <p role="alert" style={{ padding: "4px 12px", fontSize: 12, color: "var(--color-bk-verm)", background: "var(--color-bk-sheet)", margin: 0 }}>
             {mapError.includes("429") || mapError.includes("rate")
               ? "Rate limited (429) — district list remains available."
               : mapError}
@@ -1496,12 +1554,11 @@ export function AtlasMap({
             top: 12,
             left: "50%",
             transform: "translateX(-50%)",
-            background: "#332820",
-            color: "#FFFAF3",
+            background: "var(--color-bk-ink-2)",
+            color: "var(--color-bk-sheet)",
             padding: "8px 12px",
-            borderRadius: 4,
+            borderRadius: 3,
             fontSize: 12,
-            boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
             zIndex: 10,
             maxWidth: "90%",
             textAlign: "center",
@@ -1564,7 +1621,7 @@ export function AtlasMap({
       </table>
 
       <noscript>
-        <div style={{ padding: 16, background: "#F8EDDA", color: "#332820" }}>
+        <div style={{ padding: 16, background: "var(--color-bk-sheet)", color: "var(--color-bk-ink)" }}>
           JavaScript is disabled — showing district list from public-catalog-service. Districts: {districts.map((d) => d.nameEn).join(", ")}.
         </div>
       </noscript>
