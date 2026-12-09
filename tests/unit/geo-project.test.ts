@@ -1,6 +1,9 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { MAP_H, MAP_W, projectLatLng, toPercent } from "../../src/lib/geo/project";
+import { IndiaSurveyMap, type SurveyPin } from "../../src/components/atlas/india-survey-map";
 
 describe("India survey map projection (Lambert Conformal Conic)", () => {
   it("exposes the SVG frame size from the generated geometry", () => {
@@ -54,5 +57,48 @@ describe("India survey map projection (Lambert Conformal Conic)", () => {
     const pct = toPercent({ x: MAP_W / 2, y: MAP_H / 4 });
     assert.equal(pct.left, 50);
     assert.equal(pct.top, 25);
+  });
+
+  it("keeps every pin distinct when clustering is off", () => {
+    const pins: SurveyPin[] = [
+      { id: "somnath", lat: 20.888, lng: 70.4013, label: "Somnath", token: "I" },
+      { id: "nageshwar", lat: 22.3358, lng: 69.087, label: "Nageshwar", token: "II" },
+    ];
+    const html = renderToStaticMarkup(createElement(IndiaSurveyMap, { pins }));
+    assert.ok(html.includes("<title>Somnath</title>"));
+    assert.ok(html.includes("<title>Nageshwar</title>"));
+  });
+});
+
+describe("IndiaSurveyMap clustering of western Jyotirlingas", () => {
+  const western: SurveyPin[] = [
+    { id: "somnath", lat: 20.888, lng: 70.4013, label: "Somnath", token: "I" },
+    { id: "nageshwar", lat: 22.3358, lng: 69.087, label: "Nageshwar", token: "II" },
+    { id: "trimbakeshwar", lat: 19.9322, lng: 73.5306, label: "Trimbakeshwar", token: "III" },
+    { id: "bhimashankar", lat: 19.0719, lng: 73.5356, label: "Bhimashankar", token: "IV" },
+    { id: "grishneshwar", lat: 20.0247, lng: 75.17, label: "Grishneshwar", token: "V" },
+    { id: "mahakaleshwar", lat: 23.1828, lng: 75.7682, label: "Mahakaleshwar", token: "VI" },
+  ];
+
+  it("merges dense western pins into fewer token groups, listing member labels", () => {
+    const html = renderToStaticMarkup(
+      createElement(IndiaSurveyMap, { pins: western, cluster: 40 }),
+    );
+    // Each unclustered pin contributes one <title> = its label; a cluster
+    // contributes one <title> joining its member labels with ", ".
+    const titles = [...html.matchAll(/<title>([^<]*)<\/title>/g)].map((m) => m[1]);
+    const clusterTitles = titles.filter((t) => t.includes(", "));
+    assert.ok(clusterTitles.length >= 1, "expected at least one cluster");
+    assert.ok(
+      clusterTitles.some((t) => t.includes("Trimbakeshwar")),
+      `cluster titles were ${JSON.stringify(clusterTitles)}`,
+    );
+    const groups = titles.length;
+    assert.ok(groups < western.length, `rendered ${groups} groups for 6 pins`);
+  });
+
+  it("renders every pin as its own mark when cluster is 0", () => {
+    const html = renderToStaticMarkup(createElement(IndiaSurveyMap, { pins: western }));
+    assert.equal([...html.matchAll(/<title>/g)].length, western.length);
   });
 });
