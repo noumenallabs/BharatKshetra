@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
+import { useLanguage } from "@/context/LanguageContext";
 import {
   ArrowLeft,
   Bookmark,
@@ -26,6 +27,8 @@ import {
 export interface TempleDetail {
   id: string;
   slug: string;
+  stateSlug?: string;
+  stateName?: string;
   name: string;
   nameTe: string | null;
   locality: string;
@@ -56,9 +59,25 @@ const ICON_MAP = {
   "building-2": Building2,
 };
 
-export function CanonicalTempleView({ temple }: { temple: TempleDetail }) {
+export function CanonicalTempleView({
+  temple,
+  stateSlug: propStateSlug,
+  stateName: propStateName,
+}: {
+  temple: TempleDetail;
+  stateSlug?: string;
+  stateName?: string;
+}) {
   const [activeTab, setActiveTab] = useState<"overview" | "history" | "speciality" | "visit">("overview");
-  const [locale, setLocale] = useState<"en" | "te">("en");
+  const { language: locale } = useLanguage();
+  const resolvedStateSlug = propStateSlug || temple.stateSlug || "andhra-pradesh";
+  const resolvedStateName =
+    propStateName ||
+    temple.stateName ||
+    resolvedStateSlug
+      .split("-")
+      .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+      .join(" ");
   const { isSaved: isSavedCheck, toggleSave } = useSavedPlaces();
   const isSaved = isSavedCheck(temple.id) || isSavedCheck(temple.slug);
   const [copied, setCopied] = useState(false);
@@ -88,7 +107,7 @@ export function CanonicalTempleView({ temple }: { temple: TempleDetail }) {
       }}
     >
       {/* Main Container */}
-      <main style={{ maxWidth: 960, margin: "0 auto", padding: "24px 20px 64px" }}>
+      <div style={{ maxWidth: 960, margin: "0 auto", padding: "24px 20px 64px" }}>
         {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
@@ -106,7 +125,11 @@ export function CanonicalTempleView({ temple }: { temple: TempleDetail }) {
             {locale === "en" ? "Living Atlas" : "పటం"}
           </Link>
           <span>/</span>
-          <Link href={`/andhra-pradesh/districts/${temple.districtSlug}`} style={{ color: "inherit", textDecoration: "none", fontWeight: 500 }}>
+          <Link href={`/${resolvedStateSlug}`} style={{ color: "inherit", textDecoration: "none" }}>
+            {resolvedStateName}
+          </Link>
+          <span>/</span>
+          <Link href={`/${resolvedStateSlug}/districts/${temple.districtSlug}`} style={{ color: "inherit", textDecoration: "none", fontWeight: 500 }}>
             {temple.districtName} District
           </Link>
           <span>/</span>
@@ -198,7 +221,7 @@ export function CanonicalTempleView({ temple }: { temple: TempleDetail }) {
                 <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "var(--color-soft-stone)" }}>
                   <MapPin size={14} color="var(--color-aged-brass)" />
                   <span>
-                    {temple.locality}, {temple.districtName} District, Andhra Pradesh
+                    {temple.locality}, {temple.districtName} District, {resolvedStateName}
                   </span>
                 </div>
               </div>
@@ -251,7 +274,7 @@ export function CanonicalTempleView({ temple }: { temple: TempleDetail }) {
                   href={
                     typeof temple.lat === "number" && typeof temple.lng === "number"
                       ? `https://www.google.com/maps/search/?api=1&query=${temple.lat},${temple.lng}`
-                      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${temple.name} ${temple.districtName} Andhra Pradesh`)}`
+                      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${temple.name} ${temple.districtName} ${resolvedStateName}`)}`
                   }
                   target="_blank"
                   rel="noopener noreferrer"
@@ -538,7 +561,14 @@ export function CanonicalTempleView({ temple }: { temple: TempleDetail }) {
                 </h3>
 
                 <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  {temple.specialities.map((item, idx) => (
+                  {temple.specialities.length === 0 ? (
+                    <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
+                      {locale === "en"
+                        ? "Ritual distinctions and architectural highlights for this kshetra are currently being compiled from primary sources."
+                        : "ఈ క్షేత్ర విశేషాలు ప్రస్తుతం పరిశీలనలో ఉన్నాయి."}
+                    </p>
+                  ) : (
+                    temple.specialities.map((item, idx) => (
                     <div
                       key={`spec-${idx}-${item.slice(0, 24)}`}
                       style={{
@@ -573,7 +603,8 @@ export function CanonicalTempleView({ temple }: { temple: TempleDetail }) {
                         {item}
                       </p>
                     </div>
-                  ))}
+                    ))
+                  )}
                 </div>
               </div>
             )}
@@ -585,6 +616,13 @@ export function CanonicalTempleView({ temple }: { temple: TempleDetail }) {
                   Practical Pilgrim & Visitor Information
                 </h3>
 
+                {!temple.visit?.morning && !temple.visit?.etiquette && !temple.visit?.accessibility && !temple.visit?.transport ? (
+                  <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
+                    {locale === "en"
+                      ? "Darshan hours, dress etiquette, and visitor logistics have not yet been independently verified for this shrine. Confirm locally before travelling or submit a field update."
+                      : "సందర్శన సమయాలు మరియు వివరాలు ఇంకా ధృవీకరించబడలేదు."}
+                  </p>
+                ) : (
                 <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
                   {temple.visit?.morning && (
                     <div style={{ padding: 16, background: "var(--color-jasmine-canvas)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6 }}>
@@ -639,6 +677,7 @@ export function CanonicalTempleView({ temple }: { temple: TempleDetail }) {
                     </div>
                   )}
                 </div>
+                )}
               </div>
             )}
           </div>
@@ -705,7 +744,7 @@ export function CanonicalTempleView({ temple }: { temple: TempleDetail }) {
             <span>Suggest a correction</span>
           </Link>
         </footer>
-      </main>
+      </div>
     </div>
   );
 }

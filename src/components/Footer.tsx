@@ -70,45 +70,40 @@ export function Footer() {
                 }}
               >
                 <Compass size={13} style={{ color: "var(--color-kumkum)" }} />
-                <span>26 Districts Mapped</span>
+                <span>36 States &amp; UTs Mapped</span>
               </span>
             </div>
           </div>
 
-          {/* Sacred Geography & Districts */}
+          {/* Sacred Geography & Exploration */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--color-aged-brass)" }}>
               {language === "te" ? "పవిత్ర భౌగోళికం" : "Sacred Geography"}
             </h4>
             <ul className="space-y-1.5 text-xs">
               <li>
+                <Link href="/" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
+                  {language === "te" ? "అఖిల భారత ఆలయ పటం" : "Pan-India Living Atlas"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/circuits" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
+                  {language === "te" ? "ప్రసిద్ధ యాత్రా పథాలు" : "Curated Pilgrimage Circuits"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/search" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
+                  {language === "te" ? "ఆలయాల శోధన" : "Search Temples & Districts"}
+                </Link>
+              </li>
+              <li>
+                <Link href="/saved" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
+                  {language === "te" ? "భద్రపరిచిన యాత్రా ప్రణాళిక" : "Saved Pilgrimage Itinerary"}
+                </Link>
+              </li>
+              <li>
                 <Link href="/andhra-pradesh" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
-                  {language === "te" ? "26 జిల్లాల సమగ్ర పటం" : "All 26 Andhra Districts"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/#circuits" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
-                  {language === "te" ? "పంచారామ క్షేత్రాల యాత్ర" : "Pancharama Kshetrams"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/#circuits" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
-                  {language === "te" ? "అహోబిలం నవ నారసింహ యాత్ర" : "Ahobilam Nava Narasimha"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/#circuits" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
-                  {language === "te" ? "శ్రీశైలం జ్యోతిర్లింగ - శక్తి పీఠం" : "Srisailam Jyotirlinga Axis"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/#circuits" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
-                  {language === "te" ? "రాయలసీమ పుణ్య పథం" : "Rayalaseema Sacred Trail"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/#circuits" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
-                  {language === "te" ? "ఉత్తరాంధ్ర కళింగ క్షేత్రాలు" : "Uttarandhra Kalinga Shrines"}
+                  {language === "te" ? "ఆంధ్రప్రదేశ్ క్షేత్ర పటం" : "Andhra Pradesh Atlas"}
                 </Link>
               </li>
             </ul>
@@ -137,7 +132,7 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/about" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
-                  {language === "te" ? "సంస్థ లక్ష్యం & సిద్ధాంతం" : "Institutional Philosophy"}
+                  {language === "te" ? "సంస్థ లక్ష్యం & సిద్ధాంతం" : "About Bharat Kshetra"}
                 </Link>
               </li>
               <li>
@@ -148,10 +143,10 @@ export function Footer() {
             </ul>
           </div>
 
-          {/* Contribute & Admin */}
+          {/* Contribute & Legal */}
           <div className="space-y-3">
             <h4 className="text-xs font-bold uppercase tracking-wider" style={{ color: "var(--color-aged-brass)" }}>
-              {language === "te" ? "సహకారం & నిర్వాహణ" : "Contribute & Admin"}
+              {language === "te" ? "సహకారం & నిబంధనలు" : "Contribute & Legal"}
             </h4>
             <ul className="space-y-1.5 text-xs">
               <li>
@@ -165,18 +160,13 @@ export function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/admin" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
-                  {language === "te" ? "సంపాదకీయ వర్క్‌బెంచ్" : "Editorial Workbench"}
+                <Link href="/privacy" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
+                  {language === "te" ? "గోప్యతా విధానం" : "Privacy Policy"}
                 </Link>
               </li>
               <li>
-                <Link href="/admin/sources" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
-                  {language === "te" ? "గ్రంథాల రిజిస్ట్రీ" : "Source Citations Registry"}
-                </Link>
-              </li>
-              <li>
-                <Link href="/admin/audit" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
-                  {language === "te" ? "ఆడిట్ లాగ్స్ & మార్పులు" : "Transparency Audit Log"}
+                <Link href="/terms" className="hover:underline hover:text-[var(--color-kumkum)] transition-colors">
+                  {language === "te" ? "వినియోగ నిబంధనలు" : "Terms of Use"}
                 </Link>
               </li>
             </ul>

@@ -1,8 +1,7 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Manrope, Tiro_Telugu } from "next/font/google";
 import * as ReactDOM from "react-dom";
 import "./globals.css";
-import "./atlas.css";
 import { Providers } from "@/components/Providers";
 import { PublicLayoutWrapper } from "@/components/PublicLayoutWrapper";
 
@@ -21,13 +20,20 @@ const tiroTelugu = Tiro_Telugu({
   display: "swap",
 });
 
+export const viewport: Viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
+  themeColor: "#FFFAF3",
+};
+
 export const metadata: Metadata = {
   title: {
     default: "Bharat Kshetra — The Living Temple Atlas",
     template: "%s | Bharat Kshetra",
   },
   description:
-    "Explore sacred places through geography, history, living ritual, and practical visit information. Andhra Pradesh temple atlas.",
+    "Explore sacred places through geography, history, living ritual, and practical visit information. Pan-India living temple atlas.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_SITE_URL ?? "https://bharatkshetra.org"
   ),
@@ -41,23 +47,14 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function RootLayout({
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  let locale: "en" | "te" = "en";
-  try {
-    const { cookies } = await import("next/headers");
-    const store = await (cookies as any)();
-    const v = store.get("bharatkshetra.locale")?.value || store.get("dvara.locale")?.value;
-    if (v === "te" || v === "en") locale = v;
-  } catch {
-    // outside request scope (build) — keep en
-  }
-  // rendering-resource-hints: preconnect fonts & preload basemap style
-  ReactDOM.preconnect("https://fonts.googleapis.com");
-  ReactDOM.preconnect("https://fonts.gstatic.com", { crossOrigin: "" } as any);
+  // Static-compatible root layout (no cookies() call so ISR revalidate works across public routes).
+  // Fonts are self-hosted via next/font/google; preconnect to vector basemap tiles instead.
+  ReactDOM.preconnect("https://tiles.openfreemap.org", { crossOrigin: "" } as any);
   if (process.env.NEXT_PUBLIC_BASEMAP_STYLE) {
     ReactDOM.preload(process.env.NEXT_PUBLIC_BASEMAP_STYLE, {
       as: "fetch",
@@ -66,16 +63,17 @@ export default async function RootLayout({
   }
   return (
     <html
-      lang={locale}
+      lang="en"
       className={`h-full antialiased ${manrope.variable} ${tiroTelugu.variable}`}
     >
       <body className="min-h-full flex flex-col">
         <a href="#main" className="skip-link">
           Skip to atlas
         </a>
-        <div id="main" tabIndex={-1} className="outline-none" />
         <Providers>
-          <PublicLayoutWrapper>{children}</PublicLayoutWrapper>
+          <PublicLayoutWrapper>
+            {children}
+          </PublicLayoutWrapper>
         </Providers>
       </body>
     </html>

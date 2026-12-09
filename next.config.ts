@@ -2,6 +2,7 @@ import type { NextConfig } from "next";
 
 const SECURITY_HEADERS = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
+  { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "X-Frame-Options", value: "DENY" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
@@ -13,7 +14,9 @@ const SECURITY_HEADERS = [
     key: "Content-Security-Policy",
     value: [
       "default-src 'self'",
-      "script-src 'self'",
+      // Static/ISR pages cannot carry per-request nonces on Next.js RSC inline scripts;
+      // /admin/* and /api/* enforce strict per-request nonces in src/proxy.ts.
+      "script-src 'self' 'unsafe-inline'",
       "object-src 'none'",
       "base-uri 'self'",
       "frame-ancestors 'none'",
@@ -40,14 +43,13 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react"],
   } as unknown as { optimizePackageImports: string[] },
+  // Silence Next.js 16 Turbopack + webpack config coexistence error in production builds
+  turbopack: {},
   // Ensure server-only deps (pg) are not bundled into client chunks
   serverExternalPackages: ["pg", "pgpass"],
-  // .next/types route validators have pre-existing failures; keep build green.
-  // (Next 16 removed the eslint key entirely — do not re-add it.)
-  // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-  // @ts-ignore — typescript ignored during builds by design
+  // Enforce TypeScript checks during builds (P1.5).
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   webpack: (config, { isServer }) => {
     if (!isServer) {

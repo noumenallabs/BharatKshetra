@@ -17,12 +17,8 @@ function getTraceHeaders(request?: Request): Record<string, string> {
   return h;
 }
 
-function tagSentry(requestId: string): void {
-  try {
-    const Sentry = eval("require")("@sentry/nextjs") as Record<string, (...a: unknown[]) => unknown>;
-    (Sentry.setTag as unknown as (k: string, v: string) => void)?.("requestId", requestId);
-    (Sentry.setContext as unknown as (k: string, v: Record<string, unknown>) => void)?.("request", { id: requestId });
-  } catch {}
+function tagTelemetry(_requestId: string): void {
+  // Telemetry correlation is handled via structured Pino logs and x-request-id headers.
 }
 
 export interface GuardSuccess {
@@ -41,7 +37,7 @@ export async function requireAdminSession(request?: Request): Promise<GuardSucce
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("auth:guards", { requestId });
-  tagSentry(requestId);
+  tagTelemetry(requestId);
 
   if (!session) {
     log.warn({ route: "requireAdminSession", statusCode: 401 }, "unauthorized — no session");
@@ -58,7 +54,7 @@ export async function requireAdminSession(request?: Request): Promise<GuardSucce
           status: 401,
           headers: {
             "x-request-id": requestId,
-            "WWW-Authenticate": 'Bearer [REDACTED]"dvara-admin"',
+            "WWW-Authenticate": 'Bearer realm="bharatkshetra-admin"',
             ...traceHeaders,
           },
         }
@@ -106,7 +102,7 @@ export function requirePermission(
     const requestId = getRequestId(request);
     const traceHeaders = getTraceHeaders(request);
     const log = createModuleLogger("auth:guards", { requestId });
-    tagSentry(requestId);
+    tagTelemetry(requestId);
     log.warn({ route: "requirePermission", statusCode: 403, permission, role, userId: session.user.id }, "forbidden");
     return {
       response: NextResponse.json(
@@ -139,7 +135,7 @@ export function requireRecentAuth(
     const requestId = getRequestId(request);
     const traceHeaders = getTraceHeaders(request);
     const log = createModuleLogger("auth:guards", { requestId });
-    tagSentry(requestId);
+    tagTelemetry(requestId);
     log.warn({ route: "requireRecentAuth", statusCode: 403, userId: session.user.id, ageMs: age }, "reauth required");
     return {
       response: NextResponse.json(

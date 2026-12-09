@@ -202,7 +202,7 @@ describe("Automated admission integration (hermetic, self-cleaning)", () => {
     assert.equal(revision.snapshot?.temple?.evidence_tier ?? (revision.snapshot as any)?.temple?.evidence_tier, "source_attributed");
   });
 
-  it("delists the published record when a user flags it, and republishes after manual verification", async () => {
+  it("queues a user correction without auto-delisting the published record, and applies it after manual verification", async () => {
     const db: any = getDb();
     assert.ok(templeId, "previous test must have published a temple");
     assert.ok(correctionId === null);
@@ -220,8 +220,8 @@ describe("Automated admission integration (hermetic, self-cleaning)", () => {
     correctionId = submitted.id;
     assert.ok(correctionId);
 
-    const delisted: any = await db.selectFrom("temples").selectAll().where("id", "=", templeId!).executeTakeFirst();
-    assert.equal(delisted.status, "correction_required", "factual correction must delist an auto-admitted record");
+    const stillPublished: any = await db.selectFrom("temples").selectAll().where("id", "=", templeId!).executeTakeFirst();
+    assert.equal(stillPublished.status, "published", "anonymous correction must NOT auto-delist a published record");
 
     const approved = await adminCatalogService.updateCorrectionStatus(correctionId, "approved", "verified in integration test", {
       role: "administrator",
@@ -230,7 +230,7 @@ describe("Automated admission integration (hermetic, self-cleaning)", () => {
     assert.ok(approved);
 
     const republished: any = await db.selectFrom("temples").selectAll().where("id", "=", templeId!).executeTakeFirst();
-    assert.equal(republished.status, "published", "admin verification must republish the record");
+    assert.equal(republished.status, "published", "admin verification must keep the record published");
     assert.equal(republished.evidence_tier, "source_attributed", "tier must persist across the correction cycle");
     assert.match(republished.summary_en, /integration test/, "approved sthala_purana correction must update the summary");
 

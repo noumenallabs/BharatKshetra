@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AtlasShell } from "@/components/atlas/atlas-shell";
@@ -12,7 +13,6 @@ export const revalidate = 300;
 
 interface DistrictPageProps {
   params: Promise<{ slug: string }>;
-  searchParams?: Promise<{ locale?: string }>;
 }
 
 export async function generateStaticParams() {
@@ -24,28 +24,24 @@ export async function generateStaticParams() {
   }
 }
 
-export async function generateMetadata({ params, searchParams }: DistrictPageProps): Promise<Metadata> {
+export async function generateMetadata({ params }: DistrictPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const sp = searchParams ? await searchParams : {};
-  const locale = sp.locale === "te" ? "te" : "en";
   try {
     const district = await getDistrictCached("andhra-pradesh", slug);
-    if (!district) return { title: "District Not Found — Dvara" };
-    const name = locale === "te" && district.name.te ? district.name.te : district.name.en;
+    if (!district) return { title: "District Not Found — Bharat Kshetra" };
+    const name = district.name.en;
     const local = district.name.te ? ` (${district.name.te})` : "";
     return {
       title: `${name}${local} — Bharat Kshetra`,
-      description: `Explore ${name} district — ${district.publishedTempleCount} published temples mapped in Dvara.`,
+      description: `Explore ${name} district — ${district.publishedTempleCount} published temples mapped in Bharat Kshetra.`,
     };
   } catch {
-    return { title: "District Not Found — Dvara" };
+    return { title: "District Not Found — Bharat Kshetra" };
   }
 }
 
-export default async function DistrictDetailPage({ params, searchParams }: DistrictPageProps) {
+export default async function DistrictDetailPage({ params }: DistrictPageProps) {
   const { slug } = await params;
-  const sp = searchParams ? await searchParams : {};
-  const locale = sp.locale === "te" ? "te" : "en";
 
   let district: Awaited<ReturnType<typeof getDistrictCached>>;
   let state: Awaited<ReturnType<typeof getStateCached>>;
@@ -65,13 +61,15 @@ export default async function DistrictDetailPage({ params, searchParams }: Distr
   // DB is sole authority; honest empty when no districts (no mock fallback).
   // listDistrictsCached already returns the flat DistrictWithCount UI shape.
   return (
-    <AtlasShell
-      stateName={state?.name.en || "Andhra Pradesh"}
-      stateNameTe={state?.name.te || "ఆంధ్ర ప్రదేశ్"}
-      districtCount={state?.districtCount ?? 0}
-      templeCount={state?.publishedTempleCount ?? 0}
-      districts={districts}
-      initialDistrictSlug={slug}
-    />
+    <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading atlas…</div>}>
+      <AtlasShell
+        stateName={state?.name.en || "Andhra Pradesh"}
+        stateNameTe={state?.name.te || "ఆంధ్ర ప్రదేశ్"}
+        districtCount={state?.districtCount ?? 0}
+        templeCount={state?.publishedTempleCount ?? 0}
+        districts={districts}
+        initialDistrictSlug={slug}
+      />
+    </Suspense>
   );
 }

@@ -65,28 +65,16 @@ export default async function DynamicStateAtlasPage({ params }: StatePageProps) 
 
   const districtCount = state?.districtCount ?? districts.length;
   const templeCount = state?.publishedTempleCount ?? 0;
-  const isEmpty = districts.length === 0 && templeCount === 0;
-
   return (
-    <>
-      {(!dbAvailable || isEmpty) && (
-        <div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)", maxWidth: 640, margin: "0 auto" }}>
-          <h2 style={{ color: "var(--color-black-stone)", fontSize: 18, marginBottom: 8 }}>Coverage under preparation</h2>
-          <p style={{ fontSize: 14, lineHeight: 1.6 }}>
-            Authoritative kshetras and regional geometries for {state?.name?.en ?? stateSlug} are undergoing verification. Verified sanctuaries will appear dynamically once admitted.
-          </p>
-        </div>
-      )}
-      <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading atlas…</div>}>
-        <AtlasShell
-          stateName={state?.name?.en ?? stateSlug}
-          stateNameTe={state?.name?.te ?? null}
-          stateSlug={state?.slug ?? stateSlug}
-          districtCount={districtCount}
-          templeCount={templeCount}
-          districts={districts}
-        />
-      </Suspense>
-    </>
+    <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading atlas…</div>}>
+      <AtlasShell
+        stateName={state?.name?.en ?? stateSlug}
+        stateNameTe={state?.name?.te ?? null}
+        stateSlug={state?.slug ?? stateSlug}
+        districtCount={districtCount}
+        templeCount={templeCount}
+        districts={districts}
+      />
+    </Suspense>
   );
 }

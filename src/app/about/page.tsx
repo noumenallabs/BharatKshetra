@@ -20,9 +20,9 @@ function AboutPage() {
       desc: "Primary inscriptions, scholarly interpretations, and oral traditions are never conflated into one generic narrative.",
     },
     {
-      title: "3. Local language is first-class",
-      titleTe: "3. స్థానిక తెలుగు భాషకు అగ్రతాంబూలం",
-      desc: "Authentic Telugu names, sthala lore, and regional terminology are preserved alongside clear English translations.",
+      title: "3. Regional languages are first-class",
+      titleTe: "3. ప్రాంతీయ భాషలకు అగ్రతాంబూలం",
+      desc: "Authentic Indic names, sthala lore, and regional terminology are preserved alongside clear English transliterations.",
     },
     {
       title: "4. Coverage honesty",
@@ -88,7 +88,7 @@ function AboutPage() {
             Bharat Kshetra makes India&apos;s temple landscape understandable as living sacred geography. Temples are not isolated monuments or static tourist spots; they are integrated hubs of river engineering, agricultural endowments, dynastic epigraphy, Sanskrit and regional literature, and continuous ritual traditions.
           </p>
           <p>
-            By documenting sacred geography beginning with the 26 reorganized districts of Andhra Pradesh, we bring deserved visibility to lesser-known rural and forest kshetras alongside globally celebrated pilgrimage shrines like Tirumala, Srisailam, and Draksharamam.
+            Spanning all 36 states and union territories across India—with over 33,000 catalogued shrines—we bring visibility to lesser-known rural, coastal, and forest kshetras alongside celebrated pilgrimage centers like Tirumala, Varanasi, Madurai, Srisailam, and Puri.
           </p>
         </div>
 
@@ -151,7 +151,7 @@ function AboutPage() {
             {language === "te" ? "పరిశోధనలో పాల్గొనండి" : "Participate in Sacred Documentation"}
           </h2>
           <p>
-            Bharat Kshetra is built in collaboration with local scholars, historians, priests, and pilgrims. If you have verified field observations, inscription decipherments, or timing updates for any Andhra Pradesh temple, we invite you to submit a contribution through our public corrections portal.
+            Bharat Kshetra is built in collaboration with local scholars, historians, priests, and pilgrims. If you have verified field observations, inscription decipherments, or timing updates for any temple across India, we invite you to submit a contribution through our public corrections portal.
           </p>
 
           <div className="pt-2">

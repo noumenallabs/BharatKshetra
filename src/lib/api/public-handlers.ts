@@ -22,26 +22,12 @@ function getTraceHeaders(request?: Request): Record<string, string> {
   return h;
 }
 
-function tagSentry(requestId: string): void {
-  try {
-    const Sentry = eval("require")("@sentry/nextjs") as Record<string, (...a: unknown[]) => unknown>;
-    const setTag = Sentry.setTag as unknown as (k: string, v: string) => void;
-    const setContext = Sentry.setContext as unknown as (k: string, v: Record<string, unknown>) => void;
-    setTag?.("requestId", requestId);
-    setContext?.("request", { id: requestId });
-  } catch {
-    // Sentry not installed — ignore
-  }
+function tagSentry(_requestId: string): void {
+  // Telemetry correlation is handled via structured Pino logs and x-request-id headers.
 }
 
-function captureSentry(err: unknown): void {
-  try {
-    const Sentry = eval("require")("@sentry/nextjs") as Record<string, (...a: unknown[]) => unknown>;
-    const cap = Sentry.captureException as unknown as (e: unknown) => void;
-    cap?.(err);
-  } catch {
-    // ignore
-  }
+function captureSentry(_err: unknown): void {
+  // Errors are captured via structured Pino logging.
 }
 
 function computeETag(data: unknown): string {
@@ -451,6 +437,33 @@ export async function POST_corrections(request: Request) {
   tagSentry(requestId);
   const start = Date.now();
   try {
+    const { checkRateLimitPersistent, clientIpFromRequest, LIMITS, rateLimitHeaders } = await import(
+      "@/lib/security/rate-limit"
+    );
+    const ip = clientIpFromRequest(request);
+    const rl = await checkRateLimitPersistent(`corrections:${ip}`, LIMITS.corrections);
+    if (!rl.allowed) {
+      log.warn({ route: "POST /api/v1/corrections", statusCode: 429, ip }, "rate limited");
+      return NextResponse.json(
+        {
+          error: {
+            code: "RATE_LIMITED",
+            message: "Too many correction submissions. Please try again later.",
+            requestId,
+          },
+        },
+        {
+          status: 429,
+          headers: {
+            "x-request-id": requestId,
+            "Retry-After": String(rl.retryAfterSec ?? 60),
+            ...rateLimitHeaders(rl.remaining, LIMITS.corrections.limit, rl.resetAt),
+            ...traceHeaders,
+          },
+        }
+      );
+    }
+
     const body = await request.json();
     const parseResult = correctionSubmissionSchema.safeParse(body);
 

@@ -803,15 +803,35 @@ export function getPool(): pg.Pool {
       throw new DatabaseConfigurationError();
     }
 
-    const poolMax = process.env.DB_POOL_MAX ? parseInt(process.env.DB_POOL_MAX, 10) : 20;
-    const sslEnabled = process.env.DATABASE_SSL === "true" || process.env.NODE_ENV === "production";
+    const isBuildPhase = process.env.NEXT_PHASE === "phase-production-build";
+    const poolMax = process.env.DB_POOL_MAX
+      ? parseInt(process.env.DB_POOL_MAX, 10)
+      : isBuildPhase
+      ? 3
+      : 20;
+    const isLocalDb =
+      connectionString.includes("localhost") ||
+      connectionString.includes("127.0.0.1") ||
+      connectionString.includes("::1");
+    const sslEnabled =
+      process.env.DATABASE_SSL === "true" ||
+      (process.env.DATABASE_SSL !== "false" &&
+        process.env.NODE_ENV === "production" &&
+        !isLocalDb);
+    const allowInsecureSsl =
+      process.env.NODE_ENV !== "production" && process.env.DATABASE_SSL_INSECURE === "true";
 
     globalForDb.__dvara_pg_pool__ = new pg.Pool({
       connectionString,
       max: poolMax,
       idleTimeoutMillis: 30000,
       connectionTimeoutMillis: 5000,
-      ssl: sslEnabled ? { rejectUnauthorized: false } : false,
+      ssl: sslEnabled
+        ? {
+            rejectUnauthorized: !allowInsecureSsl,
+            ...(process.env.DATABASE_SSL_CA ? { ca: process.env.DATABASE_SSL_CA } : {}),
+          }
+        : false,
     });
 
     globalForDb.__dvara_pg_pool__.on("error", (err) => {

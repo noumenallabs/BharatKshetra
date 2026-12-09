@@ -126,9 +126,11 @@ async function loadSessionFromStore(token: string): Promise<AdminSession | null>
 // ---------------------------------------------------------------------------
 
 export async function getAdminSession(request?: Request): Promise<AdminSession | null> {
-  // Explicit dev bypass — local development only, never in production image
-  // unless operator deliberately sets ALLOW_DEV_BYPASS=true.
+  // Explicit dev bypass — strictly forbidden when NODE_ENV === "production".
   if (process.env[DEV_BYPASS_FLAG] === "true") {
+    if (process.env.NODE_ENV === "production") {
+      throw new Error("ALLOW_DEV_BYPASS must never be enabled in production.");
+    }
     return devAdminSession();
   }
 
@@ -174,8 +176,10 @@ export async function getAdminSession(request?: Request): Promise<AdminSession |
   const session = await loadSessionFromStore(token);
   if (!session) return null;
 
-  // Validate max age after load (already checked), and idle would be here
-  // if we stored last_active_at. For now, rely on DB expiry.
+  // Enforce 30-minute idle timeout (spec 6.x)
+  if (isSessionExpired(session) || isIdleTimedOut(session)) {
+    return null;
+  }
 
   return session;
 }

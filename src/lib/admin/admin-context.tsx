@@ -88,16 +88,6 @@ interface AdminContextValue {
 
 const AdminContext = createContext<AdminContextValue | null>(null);
 
-const STORAGE_KEYS = {
-  TEMPLES: "dvara_admin_temples_v2",
-  DISTRICTS: "dvara_admin_districts_v2",
-  ROUTES: "dvara_admin_routes_v2",
-  SOURCES: "dvara_admin_sources_v2",
-  CORRECTIONS: "dvara_admin_corrections_v2",
-  AUDIT: "dvara_admin_audit_v2",
-  MEDIA: "dvara_admin_media_v2",
-};
-
 export function AdminProvider({ children }: { children: React.ReactNode }) {
   const [temples, setTemples] = useState<AdminTemple[]>(INITIAL_TEMPLES);
   const [districts, setDistricts] = useState<AdminDistrict[]>(INITIAL_DISTRICTS);
@@ -109,55 +99,9 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
   const [isHydrated, setIsHydrated] = useState(false);
 
-  // Hydrate from localStorage once on client mount (avoids SSR hydration mismatch)
+  // Server-backed admin workbench: mark hydrated on client mount without localStorage.
   useEffect(() => {
-    try {
-      const savedTemples = localStorage.getItem(STORAGE_KEYS.TEMPLES);
-      if (savedTemples) {
-        const parsed = JSON.parse(savedTemples);
-        if (Array.isArray(parsed)) setTemples(parsed);
-      }
-
-      const savedDistricts = localStorage.getItem(STORAGE_KEYS.DISTRICTS);
-      if (savedDistricts) {
-        const parsed = JSON.parse(savedDistricts);
-        if (Array.isArray(parsed)) setDistricts(parsed);
-      }
-
-      const savedRoutes = localStorage.getItem(STORAGE_KEYS.ROUTES);
-      if (savedRoutes) {
-        const parsed = JSON.parse(savedRoutes);
-        if (Array.isArray(parsed)) setRoutes(parsed);
-      }
-
-      const savedSources = localStorage.getItem(STORAGE_KEYS.SOURCES);
-      if (savedSources) {
-        const parsed = JSON.parse(savedSources);
-        if (Array.isArray(parsed)) setSources(parsed);
-      }
-
-      const savedCorrections = localStorage.getItem(STORAGE_KEYS.CORRECTIONS);
-      if (savedCorrections) {
-        const parsed = JSON.parse(savedCorrections);
-        if (Array.isArray(parsed)) setCorrections(parsed);
-      }
-
-      const savedAudit = localStorage.getItem(STORAGE_KEYS.AUDIT);
-      if (savedAudit) {
-        const parsed = JSON.parse(savedAudit);
-        if (Array.isArray(parsed)) setAuditLogs(parsed);
-      }
-
-      const savedMedia = localStorage.getItem(STORAGE_KEYS.MEDIA);
-      if (savedMedia) {
-        const parsed = JSON.parse(savedMedia);
-        if (Array.isArray(parsed)) setMediaAssets(parsed);
-      }
-    } catch (err) {
-      console.warn("Could not load from localStorage:", err);
-    } finally {
-      setIsHydrated(true);
-    }
+    setIsHydrated(true);
   }, []);
 
   // Server-driven temple review paging (the catalog holds ~20k drafts; the
@@ -343,21 +287,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     };
   }, []);
 
-  // Save to localStorage when state changes after initial hydration
-  useEffect(() => {
-    if (!isHydrated) return;
-    try {
-      localStorage.setItem(STORAGE_KEYS.TEMPLES, JSON.stringify(temples));
-      localStorage.setItem(STORAGE_KEYS.DISTRICTS, JSON.stringify(districts));
-      localStorage.setItem(STORAGE_KEYS.ROUTES, JSON.stringify(routes));
-      localStorage.setItem(STORAGE_KEYS.SOURCES, JSON.stringify(sources));
-      localStorage.setItem(STORAGE_KEYS.CORRECTIONS, JSON.stringify(corrections));
-      localStorage.setItem(STORAGE_KEYS.AUDIT, JSON.stringify(auditLogs));
-      localStorage.setItem(STORAGE_KEYS.MEDIA, JSON.stringify(mediaAssets));
-    } catch (err) {
-      console.warn("Could not write to localStorage:", err);
-    }
-  }, [isHydrated, temples, districts, routes, sources, corrections, auditLogs, mediaAssets]);
+  // Persistence is handled server-side via /api/v1/admin/* endpoints (no localStorage).
 
   const showToast = useCallback((message: string, type: "success" | "error" | "info" = "success") => {
     const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -639,41 +569,31 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     [sources, addAuditLog, showToast]
   );
 
-  // Correction Actions
+  // Correction Actions — persisted to PostgreSQL via PATCH /api/v1/admin/corrections/:id (fail-closed)
   const approveCorrection = useCallback(
     (id: string, adminNotes?: string) => {
       const target = corrections.find((c) => c.id === id);
       if (!target) return;
 
-      setCorrections((prev) =>
-        prev.map((c) =>
-          c.id === id
-            ? { ...c, status: "approved", adminNotes: adminNotes ?? c.adminNotes, updatedAt: new Date().toISOString() }
-            : c
-        )
-      );
-
-      // Optionally apply changes to temple if category matches
-      if (target.templeSlug) {
-        setTemples((prev) =>
-          prev.map((t) => {
-            if (t.slug === target.templeSlug) {
-              const updated = { ...t };
-              if (target.category === "sthala_purana") {
-                updated.sthalaPurana = target.proposedChanges;
-              } else if (target.category === "logistics") {
-                updated.logistics.timings = target.proposedChanges;
-              }
-              updated.updatedAt = new Date().toISOString();
-              return updated;
-            }
-            return t;
-          })
+      void (async () => {
+        const updated = await apiTemple("PATCH", `/api/v1/admin/corrections/${encodeURIComponent(id)}`, {
+          status: "approved",
+          notes: adminNotes ?? target.adminNotes,
+        });
+        if (!updated) {
+          showToast(`Failed to approve correction for ${target.templeName} — server rejected request`, "error");
+          return;
+        }
+        setCorrections((prev) =>
+          prev.map((c) =>
+            c.id === id
+              ? { ...c, status: "approved", adminNotes: adminNotes ?? c.adminNotes, updatedAt: new Date().toISOString() }
+              : c
+          )
         );
-      }
-
-      addAuditLog("APPROVE_CORRECTION", "correction", id, target.templeName, `Approved community correction for ${target.templeName} submitted by ${target.submittedBy}`);
-      showToast(`Approved and applied correction for ${target.templeName}`, "success");
+        addAuditLog("APPROVE_CORRECTION", "correction", id, target.templeName, `Approved community correction for ${target.templeName} submitted by ${target.submittedBy}`);
+        showToast(`Approved and applied correction for ${target.templeName}`, "success");
+      })();
     },
     [corrections, addAuditLog, showToast]
   );
@@ -683,22 +603,32 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       const target = corrections.find((c) => c.id === id);
       if (!target) return;
 
-      setCorrections((prev) =>
-        prev.map((c) =>
-          c.id === id
-            ? {
-                ...c,
-                status: "rejected",
-                rejectionReason: reason,
-                adminNotes: adminNotes ?? c.adminNotes,
-                updatedAt: new Date().toISOString(),
-              }
-            : c
-        )
-      );
-
-      addAuditLog("REJECT_CORRECTION", "correction", id, target.templeName, `Rejected correction for ${target.templeName}. Reason: ${reason}`);
-      showToast(`Rejected correction submission`, "info");
+      void (async () => {
+        const combinedNotes = [reason, adminNotes ?? target.adminNotes].filter(Boolean).join(" — ");
+        const updated = await apiTemple("PATCH", `/api/v1/admin/corrections/${encodeURIComponent(id)}`, {
+          status: "rejected",
+          notes: combinedNotes || undefined,
+        });
+        if (!updated) {
+          showToast(`Failed to reject correction for ${target.templeName} — server rejected request`, "error");
+          return;
+        }
+        setCorrections((prev) =>
+          prev.map((c) =>
+            c.id === id
+              ? {
+                  ...c,
+                  status: "rejected",
+                  rejectionReason: reason,
+                  adminNotes: adminNotes ?? c.adminNotes,
+                  updatedAt: new Date().toISOString(),
+                }
+              : c
+          )
+        );
+        addAuditLog("REJECT_CORRECTION", "correction", id, target.templeName, `Rejected correction for ${target.templeName}. Reason: ${reason}`);
+        showToast(`Rejected correction submission`, "info");
+      })();
     },
     [corrections, addAuditLog, showToast]
   );
@@ -708,16 +638,25 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       const target = corrections.find((c) => c.id === id);
       if (!target) return;
 
-      setCorrections((prev) =>
-        prev.map((c) =>
-          c.id === id
-            ? { ...c, status: "in_review", adminNotes: adminNotes ?? c.adminNotes, updatedAt: new Date().toISOString() }
-            : c
-        )
-      );
-
-      addAuditLog("STATUS_CHANGE", "correction", id, target.templeName, `Assigned correction for ${target.templeName} to active review`);
-      showToast(`Marked correction as In Review`, "info");
+      void (async () => {
+        const updated = await apiTemple("PATCH", `/api/v1/admin/corrections/${encodeURIComponent(id)}`, {
+          status: "in_review",
+          notes: adminNotes ?? target.adminNotes,
+        });
+        if (!updated) {
+          showToast(`Failed to mark correction as In Review — server rejected request`, "error");
+          return;
+        }
+        setCorrections((prev) =>
+          prev.map((c) =>
+            c.id === id
+              ? { ...c, status: "in_review", adminNotes: adminNotes ?? c.adminNotes, updatedAt: new Date().toISOString() }
+              : c
+          )
+        );
+        addAuditLog("STATUS_CHANGE", "correction", id, target.templeName, `Assigned correction for ${target.templeName} to active review`);
+        showToast(`Marked correction as In Review`, "info");
+      })();
     },
     [corrections, addAuditLog, showToast]
   );

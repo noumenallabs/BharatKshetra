@@ -28,12 +28,10 @@ export function Navbar() {
 
   const navLinks = [
     { href: "/", labelKey: "nav_atlas", icon: MapIcon },
-    { href: "/andhra-pradesh", labelKey: "nav_districts", icon: Compass },
     { href: "/circuits", labelKey: "nav_circuits", icon: Landmark },
     { href: "/about", labelKey: "nav_about", icon: BookOpen },
     { href: "/methodology", labelKey: "nav_methodology", icon: FileCheck },
     { href: "/corrections", labelKey: "nav_corrections", icon: HelpCircle },
-    { href: "/admin", labelKey: "nav_admin", icon: ShieldCheck },
   ];
 
   return (
@@ -117,7 +115,7 @@ export function Navbar() {
 
           {/* Desktop Navigation Links */}
           <div className="hidden lg:flex items-center gap-1 xl:gap-2">
-            {navLinks.slice(0, 6).map((link) => {
+            {navLinks.map((link) => {
               const isActive = pathname === link.href;
               const Icon = link.icon;
               return (
@@ -208,18 +206,7 @@ export function Navbar() {
               )}
             </Link>
 
-            {/* Admin link badge */}
-            <Link
-              href="/admin"
-              className="hidden xl:inline-flex items-center gap-1 px-2 py-1 text-[11px] font-medium rounded-sm border border-dashed transition-colors hover:border-[var(--color-aged-brass)]"
-              style={{
-                borderColor: "var(--color-sandalwood)",
-                color: "var(--color-soft-stone)",
-              }}
-            >
-              <ShieldCheck size={13} style={{ color: "var(--color-aged-brass)" }} />
-              <span>Admin</span>
-            </Link>
+
 
             {/* Mobile Hamburger Menu Button */}
             <button

@@ -53,6 +53,7 @@ export function FiltersSheet({
 
   return (
     <aside className={`sheet ${open ? "open" : ""}`} aria-label="Filters">
+      <div className="sheet-handle" aria-hidden="true" />
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
         <h2>Filters</h2>
         <button
