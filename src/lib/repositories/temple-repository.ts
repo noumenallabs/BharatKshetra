@@ -1,5 +1,29 @@
 import { getDb, sql } from "../db";
+import { stDistanceMeters } from "../db/spatial";
 import type { PointAccuracy, TempleSummary } from "../domain/schemas";
+
+export interface NearPoint {
+  lat: number;
+  lng: number;
+}
+
+/**
+ * Parses the `near` query parameter: "lat,lng" in decimal degrees.
+ * Returns null when the value is malformed or out of WGS84 range.
+ * Pure: no database access.
+ */
+export function parseNear(raw: string | null | undefined): NearPoint | null {
+  if (typeof raw !== "string") return null;
+  const parts = raw.split(",").map((p) => p.trim());
+  if (parts.length !== 2 || parts.some((p) => p === "" || !/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(p))) {
+    return null;
+  }
+  const lat = Number(parts[0]);
+  const lng = Number(parts[1]);
+  if (!Number.isFinite(lat) || !Number.isFinite(lng)) return null;
+  if (lat < -90 || lat > 90 || lng < -180 || lng > 180) return null;
+  return { lat, lng };
+}
 
 export interface TempleFilterParams {
   stateSlug?: string;
@@ -13,9 +37,11 @@ export interface TempleFilterParams {
   cursor?: string;
   limit?: number;
   locale?: "en" | "te";
-  sort?: "name" | "recently-reviewed" | "prominence" | "centuryCe" | "district" | "recent";
+  sort?: "name" | "recently-reviewed" | "prominence" | "centuryCe" | "district" | "recent" | "distance";
   order?: "asc" | "desc";
   search?: string;
+  /** Reference point for distance ordering. Required when sort === "distance". */
+  near?: NearPoint;
 }
 
 export class TempleRepository {
@@ -25,6 +51,15 @@ export class TempleRepository {
   async listPublishedTemples(stateId?: string | null, params: TempleFilterParams = {}) {
     const db = getDb();
     const limit = Math.min(Math.max(params.limit ?? 20, 1), 100);
+    const isDistanceSort = params.sort === "distance";
+    if (isDistanceSort && !params.near) {
+      throw Object.assign(new Error("sort=distance requires near=<lat>,<lng>"), { status: 400 });
+    }
+    // Great-circle distance in metres from the `near` point (geography, WGS84 spheroid).
+    // Only computed when `near` is given; otherwise selected as NULL.
+    const distanceExpr = params.near
+      ? stDistanceMeters("t.location", params.near.lng, params.near.lat)
+      : sql<null>`NULL`;
 
     let query = db
       .selectFrom("temples as t")
@@ -55,7 +90,13 @@ export class TempleRepository {
           ELSE 'unknown' 
         END`.as("scheduleStatus")
       )
+      .select(sql<number | null>`${distanceExpr}`.as("distanceM"))
       .where("t.status", "=", "published");
+
+    // Distance ordering can only rank temples that have a point geometry.
+    if (params.near) {
+      query = query.where(sql<boolean>`t.location IS NOT NULL`);
+    }
 
     if (stateId) {
       query = query.where("t.state_id", "=", stateId);
@@ -157,8 +198,27 @@ export class TempleRepository {
       );
     }
 
-    // Cursor pagination (keyset decoding or fallback id)
-    if (params.cursor) {
+    // Cursor pagination.
+    // Distance ordering uses a keyset cursor on (distance, id) rather than the name keyset,
+    // so next pages stay stable and nextCursor is never null while hasMore is true.
+    // The cursor carries { d: distanceMetres, id } of the last returned row (raw metres, not km,
+    // so the comparison matches the ORDER BY exactly).
+    if (isDistanceSort && params.cursor) {
+      let decoded: { d?: unknown; id?: unknown };
+      try {
+        decoded = JSON.parse(Buffer.from(params.cursor, "base64").toString("utf8"));
+      } catch {
+        throw Object.assign(new Error("cursor is not valid for sort=distance"), { status: 400 });
+      }
+      if (typeof decoded.d !== "number" || !Number.isFinite(decoded.d) || typeof decoded.id !== "string") {
+        throw Object.assign(new Error("cursor is not valid for sort=distance"), { status: 400 });
+      }
+      const d = decoded.d;
+      const id = decoded.id;
+      query = query.where(
+        sql<boolean>`(${distanceExpr} > ${d} OR (${distanceExpr} = ${d} AND t.id > ${id}))`
+      );
+    } else if (params.cursor) {
       try {
         const decoded = JSON.parse(Buffer.from(params.cursor, "base64").toString("utf8"));
         if (decoded.name && decoded.id) {
@@ -177,8 +237,11 @@ export class TempleRepository {
     }
 
     // Sorting
+    // `order` is ignored for sort=distance: it is always nearest-first (ascending).
     const sort = params.sort || "name";
-    if (sort === "recently-reviewed" || sort === "recent") {
+    if (isDistanceSort) {
+      query = query.orderBy(distanceExpr, "asc").orderBy("t.id", "asc");
+    } else if (sort === "recently-reviewed" || sort === "recent") {
       query = query.orderBy("t.last_reviewed_at", "desc").orderBy("t.id", "asc");
     } else if (sort === "prominence") {
       query = query.orderBy("t.prominence", "asc").orderBy("t.name_en", "asc");
@@ -249,7 +312,7 @@ export class TempleRepository {
         : [],
     ]);
 
-    const items: TempleSummary[] = itemsToReturn.map((r) => {
+    const items: Array<TempleSummary & { distanceKm?: number }> = itemsToReturn.map((r) => {
       const primaryTradObj =
         traditions.find((t) => t.templeId === r.id && t.isPrimary) ||
         traditions.find((t) => t.templeId === r.id) ||
@@ -260,9 +323,14 @@ export class TempleRepository {
       const templeFeatures = facilities.filter((f) => f.templeId === r.id).map((f) => f.slug);
       const primaryMedia = mediaList.find((m) => m.templeId === r.id);
 
+      // distanceKm only when `near` was supplied (rounded to 2 decimals, great-circle).
+      const distanceKm =
+        params.near && typeof r.distanceM === "number" ? Math.round(r.distanceM / 10) / 100 : undefined;
+
       return {
         id: r.id,
         slug: r.slug,
+        ...(distanceKm !== undefined ? { distanceKm } : {}),
         name: {
           primary: params.locale === "te" && r.nameTe ? r.nameTe : r.nameEn,
           local: r.nameTe,
@@ -302,7 +370,10 @@ export class TempleRepository {
     let nextCursor: string | null = null;
     if (hasMore && itemsToReturn.length > 0) {
       const last = itemsToReturn[itemsToReturn.length - 1];
-      nextCursor = Buffer.from(JSON.stringify({ name: last.nameEn, id: last.id })).toString("base64");
+      const cursorPayload = isDistanceSort
+        ? { d: last.distanceM, id: last.id }
+        : { name: last.nameEn, id: last.id };
+      nextCursor = Buffer.from(JSON.stringify(cursorPayload)).toString("base64");
     }
 
     return {

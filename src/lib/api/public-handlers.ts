@@ -4,6 +4,7 @@ import { filtersSchema, localeSchema } from "@/lib/domain/schemas";
 import { templeFilterQuerySchema, correctionSubmissionSchema } from "@/lib/validations";
 import { createUuidV7 } from "@/lib/db";
 import { parseBBox } from "@/lib/db/spatial";
+import { parseNear } from "@/lib/repositories/temple-repository";
 import crypto from "crypto";
 import { createModuleLogger } from "@/lib/logger";
 
@@ -231,6 +232,13 @@ export async function GET_temples(request: Request) {
   try {
     const { searchParams } = new URL(request.url);
 
+    // `near` is parsed here; the cross-field rule (sort=distance needs near) is enforced below.
+    const nearRaw = searchParams.get("near") || undefined;
+    const sortRaw = searchParams.get("sort") || undefined;
+    const near = nearRaw !== undefined ? parseNear(nearRaw) : null;
+    // Default ordering becomes distance when `near` is given and no sort is requested.
+    const effectiveSort = sortRaw ?? (near ? "distance" : "name");
+
     const rawParams = {
       state: searchParams.get("state") || searchParams.get("stateSlug") || undefined,
       search: searchParams.get("search") || searchParams.get("q") || undefined,
@@ -240,18 +248,29 @@ export async function GET_temples(request: Request) {
       facility: searchParams.getAll("facility").length > 0 ? searchParams.getAll("facility") : (searchParams.get("facility") || undefined),
       bbox: searchParams.get("bbox") || undefined,
       locale: searchParams.get("locale") || "en",
-      sort: searchParams.get("sort") || "name",
+      sort: effectiveSort,
       order: searchParams.get("order") || "asc",
       cursor: searchParams.get("cursor") || undefined,
       limit: searchParams.get("limit") ? Number(searchParams.get("limit")) : 20,
     };
 
-    const parsedQuery = templeFilterQuerySchema.safeParse(rawParams);
+    const parsedQuery = templeFilterQuerySchema.safeParse({
+      ...rawParams,
+      sort: effectiveSort,
+    });
+    const fieldErrors: Record<string, string> = {};
     if (!parsedQuery.success) {
-      const fieldErrors: Record<string, string> = {};
       for (const issue of parsedQuery.error.issues) {
         fieldErrors[issue.path.join(".")] = issue.message;
       }
+    }
+    if (nearRaw !== undefined && !near) {
+      fieldErrors.near = "near must be 'lat,lng' in decimal degrees (lat -90..90, lng -180..180).";
+    }
+    if (effectiveSort === "distance" && !near) {
+      fieldErrors.sort = "sort=distance requires near=<lat>,<lng>.";
+    }
+    if (Object.keys(fieldErrors).length > 0 || !parsedQuery.success) {
       log.warn({ route: "GET /api/v1/temples", statusCode: 400, durationMs: Date.now() - start, fieldErrors }, "validation failed");
       return errorResponse("VALIDATION_ERROR", "The request query parameters could not be validated.", 400, requestId, fieldErrors, traceHeaders);
     }
@@ -263,8 +282,9 @@ export async function GET_temples(request: Request) {
       ...rawParams,
       limit: Math.min(rawParams.limit, 100),
       bbox,
+      near: near ?? undefined,
       locale: rawParams.locale as "en" | "te",
-      sort: rawParams.sort as "name" | "recently-reviewed" | "prominence" | "centuryCe" | "district" | "recent",
+      sort: effectiveSort as "name" | "recently-reviewed" | "prominence" | "centuryCe" | "district" | "recent" | "distance",
       order: rawParams.order as "asc" | "desc",
     });
 
@@ -276,6 +296,13 @@ export async function GET_temples(request: Request) {
       traceHeaders,
     });
   } catch (err) {
+    // Repository-raised request errors (e.g. a malformed distance cursor) carry status 400.
+    const status = (err as { status?: unknown })?.status;
+    if (status === 400) {
+      const message = err instanceof Error ? err.message : "Invalid request.";
+      log.warn({ route: "GET /api/v1/temples", statusCode: 400, durationMs: Date.now() - start }, "validation failed");
+      return errorResponse("VALIDATION_ERROR", "The request query parameters could not be validated.", 400, requestId, { request: message }, traceHeaders);
+    }
     log.error({ err, route: "GET /api/v1/temples", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
     captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
