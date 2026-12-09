@@ -58,7 +58,7 @@ export function proxy(request: NextRequest) {
   // Referrer-Policy
   response.headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   // Permissions-Policy - disable by default, opt-in per feature
-  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=()");
+  response.headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(self)");
   // Strict-Transport-Security - OWASP baseline max-age=63072000 with subdomains + preload
   response.headers.set("Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload");
   // Cross-Origin-Opener-Policy - isolate top-level browsing context while allowing popups
@@ -138,7 +138,7 @@ export function proxy(request: NextRequest) {
                 "X-Content-Type-Options": "nosniff",
                 "X-Frame-Options": "DENY",
                 "Referrer-Policy": "strict-origin-when-cross-origin",
-                "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
+                "Permissions-Policy": "camera=(), microphone=(), geolocation=(self)",
                 "x-nonce": nonce,
               },
             }
