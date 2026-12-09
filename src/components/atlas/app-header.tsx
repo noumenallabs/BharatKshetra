@@ -2,7 +2,8 @@
 
 import { useState, useRef, useEffect, useCallback } from "react";
 import Link from "next/link";
-import { Search, SlidersHorizontal, Bookmark, Landmark, Compass, BookOpen } from "lucide-react";
+import { SlidersHorizontal, Bookmark, Landmark, Compass, BookOpen } from "lucide-react";
+import { Glyph } from "@/components/glyphs/glyph";
 
 interface AppHeaderProps {
   locale: "en" | "te";
@@ -112,13 +113,8 @@ export function AppHeader({
   return (
     <header>
       <div className="brand">
-        <span className="brand-mark">
-          <Landmark size={18} style={{ color: "var(--color-kumkum)" }} />
-        </span>
-        <span>
-          <strong>{locale === "en" ? "Bharat Kshetra" : "భారత క్షేత్ర"}</strong>
-          <small>{locale === "en" ? "The living temple atlas" : "జీవించే ఆలయ పటం"}</small>
-        </span>
+        <strong>{locale === "en" ? "Bharat Kshetra" : "భారత క్షేత్ర"}</strong>
+        {locale === "en" && <small lang="hi">भारत क्षेत्र</small>}
       </div>
 
       <div className="search-wrap" ref={searchWrapRef}>
@@ -126,7 +122,7 @@ export function AppHeader({
           <span className="mobile-search-brand" aria-hidden="true">
             <Landmark size={17} style={{ color: "var(--color-kumkum)" }} />
           </span>
-          <Search size={18} className="desktop-search-icon" />
+          <Glyph name="search" size={18} className="desktop-search-icon" />
           <input
             type="search"
             value={query}

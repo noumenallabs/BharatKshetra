@@ -26,7 +26,7 @@ const AtlasMap = dynamic(() => import("./atlas-map").then((m) => m.AtlasMap), {
 
 // Fallback 36 states & UTs — wired to /api/v1/states when available; AP is live pilot
 const FALLBACK_INDIA_STATES: { slug: string; en: string; te?: string }[] = [
-  { slug: "all", en: "🇮🇳 All India", te: "🇮🇳 అఖిల భారత" },
+  { slug: "all", en: "All India", te: "అఖిల భారత" },
   { slug: "andhra-pradesh", en: "Andhra Pradesh", te: "ఆంధ్ర ప్రదేశ్" },
   { slug: "arunachal-pradesh", en: "Arunachal Pradesh" },
   { slug: "assam", en: "Assam" },
@@ -83,7 +83,7 @@ function loadIndiaStatesOnce(): Promise<StateOption[] | null> {
       );
       const seen = new Set(["all", ...apiStates.map((x) => x.slug)]);
       return [
-        { slug: "all", en: "🇮🇳 All India", te: "🇮🇳 అఖిల భారత" },
+        { slug: "all", en: "All India", te: "అఖిల భారత" },
         ...apiStates.filter((s) => s.slug !== "all"),
         ...FALLBACK_INDIA_STATES.filter((f) => !seen.has(f.slug)),
       ];
@@ -361,7 +361,7 @@ export function AtlasShell({
                   flexShrink: 0,
                 }}
               >
-                {st.slug === "all" ? (locale === "te" ? "🇮🇳 అఖిల భారత (All India)" : "🇮🇳 All India") : (locale === "te" && st.te ? st.te : st.en)}
+                {st.slug === "all" ? (locale === "te" ? "అఖిల భారత (All India)" : "All India") : (locale === "te" && st.te ? st.te : st.en)}
               </button>
             );
           })}
@@ -407,8 +407,8 @@ export function AtlasShell({
             { id: "shiva", labelEn: "Shaiva (శివ)", labelTe: "శైవ", type: "tradition" as const },
             { id: "vishnu", labelEn: "Vaishnava (విష్ణు)", labelTe: "వైష్ణవ", type: "tradition" as const },
             { id: "shakti", labelEn: "Shakta (శక్తి)", labelTe: "శాక్త", type: "tradition" as const },
-            { id: "hill", labelEn: "⛰️ Hill / Mountain", labelTe: "కొండ ఆలయాలు", type: "setting" as const },
-            { id: "river", labelEn: "🌊 River / Coast", labelTe: "తీర / నదీ క్షేత్రాలు", type: "setting" as const },
+            { id: "hill", labelEn: "Hill / Mountain", labelTe: "కొండ ఆలయాలు", type: "setting" as const },
+            { id: "river", labelEn: "River / Coast", labelTe: "తీర / నదీ క్షేత్రాలు", type: "setting" as const },
           ].map((chip) => {
             const isSelected = chip.id === "all"
               ? (chip.type === "tradition" ? filters.tradition.length === 0 : filters.setting.length === 0)
