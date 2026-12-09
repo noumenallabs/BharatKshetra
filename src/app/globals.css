@@ -26,36 +26,58 @@
   --kumkum-vivid: #C5283D;
   --kumkum-deep: #9A1D2D;
 
-  /* Dvara legacy mappings */
-  --color-jasmine-canvas: #fbf3e5;
-  --color-jasmine-raised: #fffaf3;
-  --color-pale-sandalwood: #f8edda;
-  --color-light-sandalwood: #eed8b8;
-  --color-sandalwood: #dfc092;
-  --color-deep-sandalwood: #c99d68;
-  --color-dark-sandalwood: #a97643;
-  --color-black-stone: #332820;
-  --color-soft-stone: #745f4b;
-  --color-kumkum: #c5283d;
-  --color-aged-brass: #b77b36;
+  /* ── Survey-atlas palette (design canvas, 2026-12-09) ──────────────────
+     Paper and ink, one vermilion accent for action and selection only, and
+     one colour per kind of evidence. All text pairs meet WCAG AA on paper. */
+  --color-bk-paper: #F4EDE1;
+  --color-bk-sheet: #FBF7F0;
+  --color-bk-sea: #DDE5E2;
+  --color-bk-neighbour: #ECE5D7;
+  --color-bk-rule: #DCCFBB;
+  --color-bk-rule-strong: #C8B79C;
+  --color-bk-ink: #1D1611;
+  --color-bk-ink-2: #4B3F34;
+  --color-bk-ink-3: #66574A;
+  --color-bk-verm: #AE2F1C;
+  --color-bk-verm-soft: #F3DED6;
+  --color-bk-water: #58798D;
+  --color-bk-state-line: #B4A386;
+  --color-ev-inscription: #475262;
+  --color-ev-scholarship: #2C5D58;
+  --color-ev-tradition: #86560F;
+
+  /* Dvara legacy mappings, re-pointed at the survey-atlas palette */
+  --color-jasmine-canvas: var(--color-bk-paper);
+  --color-jasmine-raised: var(--color-bk-sheet);
+  --color-pale-sandalwood: #EFE6D6;
+  --color-light-sandalwood: var(--color-bk-rule);
+  --color-sandalwood: var(--color-bk-rule-strong);
+  --color-deep-sandalwood: #A8957A;
+  --color-dark-sandalwood: var(--color-bk-ink-3);
+  --color-black-stone: var(--color-bk-ink);
+  --color-soft-stone: var(--color-bk-ink-3);
+  --color-kumkum: var(--color-bk-verm);
+  --color-aged-brass: var(--color-ev-tradition);
 
   /* Semantic tokens */
   --color-canvas: var(--color-jasmine-canvas);
   --color-surface: var(--color-jasmine-raised);
   --color-surface-alt: var(--color-pale-sandalwood);
-  --color-text-primary: var(--sand-900);
-  --color-text-secondary: var(--sand-700);
-  --color-text-muted: var(--sand-500);
-  --color-accent: var(--kumkum-vivid);
-  --color-border: rgba(139, 74, 30, 0.14);
-  --color-border-strong: rgba(139, 74, 30, 0.28);
-  --color-focus: var(--kumkum-vivid);
+  --color-text-primary: var(--color-bk-ink);
+  --color-text-secondary: var(--color-bk-ink-2);
+  --color-text-muted: var(--color-bk-ink-3);
+  --color-accent: var(--color-bk-verm);
+  --color-border: var(--color-bk-rule);
+  --color-border-strong: var(--color-bk-rule-strong);
+  --color-focus: var(--color-bk-ink);
 
   /* Decoupled Typography */
   --font-brand: "MFont", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sacred: var(--font-telugu, "Tiro Telugu", serif);
-  --font-tabular: var(--font-tabular, "Manrope", ui-sans-serif, sans-serif);
-  --font-sans: "MFont", var(--font-tabular, "Manrope"), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-display, "Tiro Devanagari Hindi", Georgia, serif);
+  --font-native: var(--font-telugu, "Tiro Telugu"), var(--font-display, "Tiro Devanagari Hindi"), var(--font-tamil, "Tiro Tamil"), serif;
+  --font-tabular: var(--font-tabular, "Anek Latin", ui-sans-serif, sans-serif);
+  --font-sans: var(--font-tabular, "Anek Latin"), ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", monospace;
 
   /* Sacred Kinematic Tokens */

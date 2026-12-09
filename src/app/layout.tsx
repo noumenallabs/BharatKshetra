@@ -1,14 +1,29 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Tiro_Telugu } from "next/font/google";
+import { Anek_Latin, Tiro_Devanagari_Hindi, Tiro_Tamil, Tiro_Telugu } from "next/font/google";
 import * as ReactDOM from "react-dom";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { PublicLayoutWrapper } from "@/components/PublicLayoutWrapper";
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Survey-atlas type system (docs/design): Anek Latin for UI text, the Tiro Indic
+// family for display and native-script names (Latin and Indic drawn together).
+const anekLatin = Anek_Latin({
+  subsets: ["latin", "latin-ext"],
   variable: "--font-tabular",
+  display: "swap",
+});
+
+const tiroDevanagari = Tiro_Devanagari_Hindi({
+  subsets: ["latin", "devanagari"],
+  weight: ["400"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const tiroTamil = Tiro_Tamil({
+  subsets: ["tamil"],
+  weight: ["400"],
+  variable: "--font-tamil",
   display: "swap",
 });
 
@@ -24,7 +39,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FFFAF3",
+  themeColor: "#FBF7F0",
 };
 
 export const metadata: Metadata = {
@@ -64,7 +79,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${manrope.variable} ${tiroTelugu.variable}`}
+      className={`h-full antialiased ${anekLatin.variable} ${tiroDevanagari.variable} ${tiroTamil.variable} ${tiroTelugu.variable}`}
     >
       <body className="min-h-full flex flex-col">
         <a href="#main" className="skip-link">
