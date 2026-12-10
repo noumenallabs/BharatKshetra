@@ -1,0 +1,134 @@
+import { test, expect, type Page, type APIRequestContext } from "@playwright/test";
+
+/**
+ * Explore / map regressions. Each test names the bug it guards against.
+ * Data-agnostic: temples are picked from the public API, never hard-coded.
+ */
+
+const STATE = "/andhra-pradesh";
+
+interface ApiTemple {
+  slug: string;
+  name: { primary: string };
+  location?: { latitude: number; longitude: number } | null;
+}
+
+async function firstLocatedTemple(request: APIRequestContext): Promise<ApiTemple> {
+  const res = await request.get("/api/v1/temples?limit=50");
+  expect(res.ok(), "public temples API responds").toBeTruthy();
+  const { items } = (await res.json()) as { items: ApiTemple[] };
+  const t = items.find((i) => i.location && Number.isFinite(i.location.latitude));
+  expect(t, "at least one published temple has a location").toBeTruthy();
+  return t!;
+}
+
+function collectPageErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  return errors;
+}
+
+async function openExplore(page: Page) {
+  await page.goto(STATE, { waitUntil: "domcontentloaded" });
+  await expect(page.locator(".explore-sheet")).toBeVisible();
+}
+
+test.describe("security headers", () => {
+  test("Permissions-Policy lets the site itself use geolocation (locate-me was silently blocked by geolocation=())", async ({ request }) => {
+    const res = await request.get(STATE);
+    const policy = res.headers()["permissions-policy"] ?? "";
+    expect(policy).toContain("geolocation=(self)");
+    expect(policy).toContain("camera=()");
+  });
+});
+
+test.describe("explore without JavaScript", () => {
+  test.use({ javaScriptEnabled: false });
+
+  for (const path of ["/", STATE]) {
+    test(`${path} serves the survey map and district links (Suspense once left it on "Loading atlas…")`, async ({ page }) => {
+      await page.goto(path);
+      await expect(page.getByText("Loading atlas", { exact: false })).toHaveCount(0);
+      const html = await page.content();
+      expect(html).toMatch(/<svg[^>]*aria-label="Districts with published temples"/);
+      expect((html.match(/href="\/[a-z-]+\/districts\/[a-z0-9-]+"/g) ?? []).length).toBeGreaterThan(0);
+    });
+  }
+});
+
+test.describe("interactive map", () => {
+  test("map renders without falling back to the district list (a bad layer filter once crashed it)", async ({ page }) => {
+    const errors = collectPageErrors(page);
+    await openExplore(page);
+    await expect(page.locator(".maplibregl-canvas").first()).toBeVisible();
+    await page.waitForTimeout(3000);
+    await expect(page.getByText("Map failed to load", { exact: false })).toHaveCount(0);
+    await expect(page.locator(".district-fallback")).toHaveCount(0);
+    expect(errors, "no uncaught page errors").toEqual([]);
+  });
+
+  test("sheet lists temples in view, ordered by significance until the user locates themselves", async ({ page }) => {
+    await openExplore(page);
+    const head = page.locator(".explore-head");
+    await expect(head).toContainText(/\d+\+? temples? in view/);
+    await expect(head).toContainText("Most significant first");
+    await expect(head).not.toContainText(/distance from map centre/i);
+  });
+
+  test("sacred routes stay on the Explore screen (they were once removed to make room for the sheet)", async ({ page, isMobile }) => {
+    await openExplore(page);
+    if (isMobile) {
+      await expect(page.locator(".explore-routes")).toBeAttached();
+      await expect(page.locator(".explore-routes")).toContainText(/Sacred routes/i);
+    } else {
+      await expect(page.getByRole("region", { name: "Sacred routes" })).toBeVisible();
+    }
+  });
+
+  test("a shared ?temple= link opens a card that leads with the temple and still offers Directions (detail API once lacked a location)", async ({ page, request }) => {
+    const temple = await firstLocatedTemple(request);
+    await page.goto(`${STATE}?temple=${encodeURIComponent(temple.slug)}`, { waitUntil: "domcontentloaded" });
+    const primary = page.locator(".explore-sheet .explore-primary");
+    await expect(primary).toHaveText("View temple");
+    await expect(primary).toHaveAttribute("href", new RegExp(`/temples/${temple.slug}$`));
+    const directions = page.locator('.explore-sheet a[href*="google.com/maps/dir"]');
+    await expect(directions).toBeVisible();
+    await expect(directions).not.toHaveClass(/explore-primary/);
+  });
+});
+
+test.describe("locate me", () => {
+  test("locating switches the list to nearest-first and shows straight-line distance", async ({ page, context, request }) => {
+    const temple = await firstLocatedTemple(request);
+    await context.grantPermissions(["geolocation"]);
+    await context.setGeolocation({ latitude: temple.location!.latitude, longitude: temple.location!.longitude, accuracy: 50 });
+    await openExplore(page);
+    const locate = page.getByRole("button", { name: "Show my location" });
+    await locate.click();
+    await expect(page.getByRole("button", { name: /Stop following my location|Recentre on my location/ })).toBeVisible();
+    await expect(page.locator(".explore-head")).toContainText("Nearest to you");
+    await expect(page.locator(".explore-sheet")).toContainText(/\d+(\.\d+)?\s?(m|km)\b/);
+  });
+});
+
+test.describe("mobile sheet", () => {
+  test.skip(({ isMobile }) => !isMobile, "mobile only");
+
+  test("the sheet paints at peek, the handle expands it and Escape collapses it", async ({ page }) => {
+    await page.goto(STATE, { waitUntil: "commit" });
+    await page.locator(".explore-sheet").waitFor();
+    const sheet = page.locator(".explore-sheet");
+    const top = async () => (await sheet.boundingBox())!.y;
+    const vh = page.viewportSize()!.height;
+    // First paint must already be at peek (it once painted at 72dvh over the map, then jumped).
+    const firstPaint = await top();
+    expect(firstPaint).toBeGreaterThan(vh * 0.6);
+    await page.waitForLoadState("load");
+    const peek = await top();
+    expect(Math.abs(peek - firstPaint)).toBeLessThan(4);
+    await page.getByRole("button", { name: "Expand list" }).click();
+    await expect.poll(top).toBeLessThan(peek - 100);
+    await page.keyboard.press("Escape");
+    await expect.poll(top).toBeGreaterThan(peek - 20);
+  });
+});

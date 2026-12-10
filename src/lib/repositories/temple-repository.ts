@@ -591,6 +591,15 @@ export class TempleRepository {
         en: temple.locality_en,
         te: temple.locality_te,
       },
+      // Deep-linked map cards need the point for Directions and distance (same shape as TempleSummary).
+      location:
+        temple.latitude !== null && temple.longitude !== null
+          ? {
+              latitude: temple.latitude,
+              longitude: temple.longitude,
+              accuracy: (temple.point_accuracy as PointAccuracy) || "unverified",
+            }
+          : null,
       traditions: traditions.map((tr) => ({
         id: tr.id,
         slug: tr.slug,

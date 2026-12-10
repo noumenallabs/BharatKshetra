@@ -2272,6 +2272,15 @@ flex: 1;
   transition: none;
 }
 
+/* Before hydration, sit at the peek snap the script will choose (full height = 100dvh - 72px,
+   translated down so 132px shows). Without this the sheet painted at 72dvh, covering the map, then jumped. */
+@media (max-width: 899px) {
+  .explore-sheet:not([style]) {
+    height: calc(100dvh - 72px);
+    transform: translateY(calc(100% - 132px));
+  }
+}
+
 .explore-sheet :focus-visible {
   outline: 2px solid var(--color-bk-ink);
   outline-offset: 2px;
