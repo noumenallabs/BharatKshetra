@@ -3,6 +3,7 @@ import path from "node:path";
 import { v5 as uuidv5 } from "uuid";
 import { getDb, closeDb, SEED } from "../src/lib/db";
 import type { UrbanTempleRecord } from "./validate-seed-pass";
+import { deriveEvidenceTier } from "../src/lib/ingest/evidence-tier";
 
 const SEED_NS = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
 
@@ -40,6 +41,59 @@ const SETTING_TO_ID: Record<string, string> = {
   island: SEED.settingIsland,
   rural: SEED.settingRural,
 };
+
+// ── Honest labelling ─────────────────────────────────────────────────────────
+// Pass 1 records were compiled by an agent swarm from open sources. They enter
+// exactly like connector intake: drafts with "raw" text and draft claims, tiered
+// by evidence-tier.ts, then published (or not) by scripts/auto-admission.ts
+// through the machine gates. Nothing here is human-verified, so nothing says so.
+
+type Quality = "A" | "B" | "C" | "D";
+const QUALITY_ORDER: Quality[] = ["A", "B", "C", "D"];
+const worse = (a: Quality, b: Quality): Quality =>
+  QUALITY_ORDER[Math.max(QUALITY_ORDER.indexOf(a), QUALITY_ORDER.indexOf(b))];
+
+/**
+ * The swarm's evidence letter, capped by the quality the ingest registry gives
+ * the same source (osm/wikidata/wikipedia connectors are "C"; government
+ * endowment portals "B"; ASI "A"). A Wikipedia link is never level A.
+ */
+export function effectiveSourceQuality(sourceUrl: string, swarmLevel: string): Quality {
+  const claimed = (QUALITY_ORDER.includes(swarmLevel as Quality) ? swarmLevel : "D") as Quality;
+  let host = "";
+  try {
+    host = new URL(sourceUrl).hostname.toLowerCase();
+  } catch {
+    return worse(claimed, "D");
+  }
+  if (host === "asi.nic.in" || host.endsWith(".asi.nic.in")) return claimed;
+  if (host.endsWith(".gov.in") || host.endsWith(".nic.in")) return worse(claimed, "B");
+  if (/(^|\.)(openstreetmap\.org|wikidata\.org|wikipedia\.org|wikimedia\.org|google\.com)$/.test(host)) {
+    return worse(claimed, "C");
+  }
+  return worse(claimed, "C");
+}
+
+const isOfficialHost = (url: string): boolean => {
+  try {
+    const h = new URL(url).hostname.toLowerCase();
+    return h.endsWith(".gov.in") || h.endsWith(".nic.in");
+  } catch {
+    return false;
+  }
+};
+
+function sourceLabel(url: string): string {
+  try {
+    const h = new URL(url).hostname.replace(/^www\./, "");
+    if (h.endsWith("openstreetmap.org")) return "OpenStreetMap";
+    if (h.endsWith("wikidata.org")) return "Wikidata";
+    if (h.endsWith("wikipedia.org")) return "Wikipedia";
+    return h;
+  } catch {
+    return "an open source";
+  }
+}
 
 function titleCaseSlug(slug: string): string {
   return slug
@@ -170,15 +224,36 @@ export async function seedPass1Urban() {
 
     if (!districtId) continue;
 
+    const quality = effectiveSourceQuality(t.source_url, t.evidence_level);
+    const official = isOfficialHost(t.source_url);
+    const tier = deriveEvidenceTier({
+      evaluation: {
+        admitted: true,
+        track: null,
+        confidence: quality === "A" ? 0.9 : quality === "B" ? 0.7 : 0.5,
+        matchedCriteria: {
+          inscriptionsVerified: false,
+          statutoryProtection: false,
+          dynasticPatronage: false,
+          classicalCircuit: false,
+          architecturalFeat: false,
+          highFootfall: false,
+          globalPhilosophySeat: false,
+        },
+      } as any,
+      sourceQuality: quality,
+      quarantined: false,
+    });
+
     const sourceId = deterministicUuid(`source:${t.source_url}`);
     await db
       .insertInto("sources")
       .values({
         id: sourceId,
-        title: `${t.name_en} — Primary Reference`,
+        title: `${t.name_en} — ${sourceLabel(t.source_url)}`,
         url: t.source_url,
-        type: t.official_url ? "official" : "gazetteer",
-        quality_level: t.evidence_level,
+        type: official ? "official" : "gazetteer",
+        quality_level: quality,
         note: t.official_url ? `Official portal: ${t.official_url}` : null,
       } as any)
       .onConflict((oc: any) => oc.column("id").doNothing())
@@ -188,6 +263,11 @@ export async function seedPass1Urban() {
     const isTeluguState =
       t.state_slug === "andhra-pradesh" || t.state_slug === "telangana";
     const nameTe = isTeluguState && t.name_local ? t.name_local : null;
+    // Community pins publish name + location only; their summary states provenance, not facts.
+    const summary =
+      tier.tier === "community_attributed"
+        ? `Listed in ${sourceLabel(t.source_url)}: name and location only. History, traditions and visit details are not yet verified — help improve this record via Suggest a correction.`
+        : t.summary_en.slice(0, 2000);
     const geohash = `u${t.latitude.toFixed(4)}${t.longitude.toFixed(4)}`.slice(0, 12);
 
     await db
@@ -197,24 +277,24 @@ export async function seedPass1Urban() {
         state_id: state.id,
         district_id: districtId,
         canonical_slug: t.slug,
-        status: "published",
+        // Draft: scripts/auto-admission.ts publishes what passes the machine gates.
+        status: "draft",
         prominence: t.prominence || "standard",
         name_en: t.name_en,
-        name_en_status: "verified",
+        name_en_status: "raw",
         name_te: nameTe,
-        name_te_status: nameTe ? "verified" : "draft",
+        name_te_status: nameTe ? "raw" : "draft",
         locality_en: t.locality_en,
-        locality_en_status: "verified",
+        locality_en_status: "raw",
         locality_te: null,
-        summary_en: t.summary_en.slice(0, 2000),
-        summary_en_status: "verified",
+        summary_en: summary,
+        summary_en_status: "raw",
         latitude: t.latitude,
         longitude: t.longitude,
-        point_accuracy: "verified",
+        point_accuracy: "approximate",
         geohash,
         location_source_id: sourceId,
-        published_at: new Date().toISOString(),
-        last_reviewed_at: new Date().toISOString(),
+        evidence_tier: tier.tier,
       } as any)
       .onConflict((oc: any) =>
         oc.columns(["state_id", "canonical_slug"]).doUpdateSet({
@@ -223,10 +303,10 @@ export async function seedPass1Urban() {
           name_en: t.name_en,
           name_te: nameTe,
           locality_en: t.locality_en,
-          summary_en: t.summary_en.slice(0, 2000),
+          summary_en: summary,
           latitude: t.latitude,
           longitude: t.longitude,
-          status: "published",
+          evidence_tier: tier.tier,
         })
       )
       .execute();
@@ -263,20 +343,10 @@ export async function seedPass1Urban() {
 
     if (t.historical_claim) {
       const claimId = deterministicUuid(`claim:pass1:${t.state_slug}:${t.slug}:0`);
-      const confidence =
-        t.evidence_level === "A" || t.evidence_level === "B"
-          ? "high"
-          : t.evidence_level === "C"
-            ? "medium"
-            : "low";
-      const kind =
-        t.evidence_level === "A"
-          ? "inscription"
-          : t.evidence_level === "B"
-            ? "historical_record"
-            : t.evidence_level === "C"
-              ? "official_record"
-              : "tradition";
+      // An encyclopedia or map entry is secondary interpretation, never an
+      // inscription; only official portals count as official records.
+      const confidence = quality === "A" ? "high" : quality === "B" ? "medium" : "low";
+      const kind = official ? "official_record" : "scholarly_interpretation";
 
       await db
         .insertInto("temple_claims")
@@ -289,7 +359,7 @@ export async function seedPass1Urban() {
           confidence,
           disputed: false,
           display_order: 0,
-          review_status: "verified",
+          review_status: "draft", // public reads show only approved claims
         } as any)
         .onConflict((oc: any) => oc.column("id").doNothing())
         .execute();
