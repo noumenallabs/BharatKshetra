@@ -2,12 +2,14 @@
 // Grid shell: .app{display:grid; grid-template-rows:68px 1fr; min-height:100dvh}
 // .map-area{position:relative; overflow:hidden} — mobile 112px 1fr via atlas.css
 
-import { useState, useCallback, useMemo, useEffect, startTransition } from "react";
+import { useState, useCallback, useMemo, useEffect, useRef, startTransition } from "react";
 import { useRouter } from "next/navigation";
 import "@/app/atlas.css";
 import dynamic from "next/dynamic";
 import { AppHeader } from "./app-header";
 import { ExploreSheet, type ExploreTemple, type SheetSnap } from "./explore-sheet";
+import { MapDock } from "./map-dock";
+import { RouteBand, type SacredRoute } from "./route-band";
 import type { DistrictWithCount } from "@/lib/queries/public";
 import { Compass, MapPin, SlidersHorizontal, Bookmark, ChevronDown, X, Check } from "lucide-react";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
@@ -115,6 +117,21 @@ function loadIndiaStatesOnce(): Promise<StateOption[] | null> {
     })
     .catch(() => null);
   return cachedStatesPromise;
+}
+
+// Desktop (>=900px) layout: the explore panel is a 380px left column, and the dock and routes band sit
+// in the map area to its right. Mobile renders neither; the explore sheet owns the bottom there.
+const DESKTOP_QUERY = "(min-width: 900px)";
+function useIsDesktop(): boolean {
+  const [desktop, setDesktop] = useState(false);
+  useEffect(() => {
+    const mql = window.matchMedia(DESKTOP_QUERY);
+    const update = () => setDesktop(mql.matches);
+    update();
+    mql.addEventListener("change", update);
+    return () => mql.removeEventListener("change", update);
+  }, []);
+  return desktop;
 }
 
 interface AtlasShellProps {
@@ -295,9 +312,36 @@ export function AtlasShell({
   const hasOpenMobileSheet = showFilters || showSaved || showStates || detailsOpen;
   // The mobile tab bar gives way to the explore sheet at full height and while a temple is selected.
   const tabBarHidden = selectedTemple !== null || sheetSnap === "full";
+  // Desktop state overview: the dock and routes band stack at the bottom of the map area. Measure the
+  // stack so the camera centres above it; mobile has no such stack (the sheet's height covers it).
+  const isDesktop = useIsDesktop();
+  const showDesktopBottom = isDesktop && !selectedDistrict;
+  const bottomStackRef = useRef<HTMLDivElement | null>(null);
+  const [bottomStackPx, setBottomStackPx] = useState(0);
+  useEffect(() => {
+    const el = bottomStackRef.current;
+    if (!el) {
+      setBottomStackPx(0);
+      return;
+    }
+    const update = () => setBottomStackPx(el.offsetHeight);
+    update();
+    const ro = new ResizeObserver(update);
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [showDesktopBottom]);
   const mapPadding = useMemo<MapPadding>(
-    () => ({ top: 0, right: 0, bottom: sheetHeight, left: sheetWidth }),
-    [sheetHeight, sheetWidth]
+    // On phones the search bar and filter chips float over the map's top edge.
+    () => ({ top: sheetWidth > 0 ? 0 : 112, right: 0, bottom: sheetHeight + bottomStackPx, left: sheetWidth }),
+    [sheetHeight, sheetWidth, bottomStackPx]
+  );
+
+  const handleRouteSelect = useCallback(
+    (route: SacredRoute) => {
+      handleDistrictSelect(route.districtSlug);
+      handleTempleSelect(route.firstTempleId);
+    },
+    [handleDistrictSelect, handleTempleSelect]
   );
 
   const handleToggleLocale = useCallback(() => {
@@ -612,7 +656,30 @@ export function AtlasShell({
           onWidthChange={setSheetWidth}
           onSnapChange={setSheetSnap}
           tabBarVisible={!tabBarHidden}
+          showRoutes={stateSlug === "all" || stateSlug === "andhra-pradesh"}
+          onRouteSelect={handleRouteSelect}
         />
+
+        {showDesktopBottom && (
+          <div className="map-bottom-desktop" ref={bottomStackRef}>
+            <MapDock
+              districtCount={districtCount}
+              templeCount={templeCount}
+              locale={locale}
+              stateName={stateName}
+              stateNameTe={stateNameTe}
+            />
+            <RouteBand
+              stateSlug={stateSlug}
+              stateName={locale === "te" && stateNameTe ? stateNameTe : stateName}
+              templeCount={templeCount}
+              districtCount={districtCount}
+              locale={locale}
+              onDistrictSelect={handleDistrictSelect}
+              onTempleSelect={handleTempleSelect}
+            />
+          </div>
+        )}
 
         {/* Mobile dimmed backdrop behind active bottom sheet */}
         {hasOpenMobileSheet && (

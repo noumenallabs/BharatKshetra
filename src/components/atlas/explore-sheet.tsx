@@ -10,6 +10,7 @@ import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import type { MapViewport, UserLocation } from "./atlas-map";
 import { directionsUrl, formatDistance, haversineKm } from "@/lib/geo/distance";
+import { SACRED_ROUTES, type SacredRoute } from "./route-band";
 
 export type SheetSnap = "peek" | "half" | "full";
 
@@ -29,7 +30,13 @@ export interface ExploreTemple {
   districtNameTe: string | null;
   lat: number | null;
   lng: number | null;
+  /** Owning state, when known (list items do not carry it; the detail payload does). */
+  stateSlug: string | null;
+  /** Evidence tier from the detail payload; null until it has loaded. */
+  evidenceTier: EvidenceTier | null;
 }
+
+export type EvidenceTier = "source_attributed" | "community_attributed" | "governed";
 
 export interface ExploreFilters {
   tradition: string[];
@@ -59,6 +66,10 @@ export interface ExploreSheetProps {
   onSnapChange?: (snap: SheetSnap) => void;
   /** Whether the mobile tab bar is on screen; the sheet then sits above it. */
   tabBarVisible?: boolean;
+  /** Mobile browse state: show the sacred routes row above the list. Set false outside AP-curated states. */
+  showRoutes?: boolean;
+  /** Mobile routes row tap: the shell selects the route's district and first temple. */
+  onRouteSelect?: (route: SacredRoute) => void;
 }
 
 // ── Constants ───────────────────────────────────────────────────────────────
@@ -68,11 +79,18 @@ const HEADER_OFFSET_PX = 72; // floating mobile header above the sheet's full he
 const TAB_BAR_PX = 56;
 const DESKTOP_WIDTH_PX = 380;
 const DESKTOP_QUERY = "(min-width: 900px)";
-const ZOOM_LIST_MIN = 5;
+const ZOOM_LIST_MIN = 4.3;
 const LIST_LIMIT = 60;
 const DRAG_THRESHOLD_PX = 6;
 const FLICK_VELOCITY = 0.5; // px per ms
 const SNAP_ORDER: SheetSnap[] = ["peek", "half", "full"];
+
+// One-line evidence statement for the selected card. Colours are the evidence tokens.
+const EVIDENCE_LINES: Record<EvidenceTier, { glyph: GlyphName; color: string; text: string }> = {
+  governed: { glyph: "scholarship", color: "var(--color-ev-scholarship)", text: "Editorially reviewed" },
+  source_attributed: { glyph: "inscription", color: "var(--color-ev-inscription)", text: "Source attributed" },
+  community_attributed: { glyph: "tradition", color: "var(--color-ev-tradition)", text: "Community pin — not yet reviewed" },
+};
 
 function snapHeight(snap: SheetSnap, vh: number): number {
   if (snap === "peek") return PEEK_PX;
@@ -184,7 +202,13 @@ function normalizeTemple(raw: RawTemple | null | undefined): ExploreTemple | nul
     districtNameTe: raw.district?.localName ?? raw.district?.name_te ?? null,
     lat: toCoord(loc.latitude ?? raw.latitude ?? raw.lat),
     lng: toCoord(loc.longitude ?? raw.longitude ?? raw.lng),
+    stateSlug: typeof (raw.state?.slug ?? raw.stateSlug) === "string" ? String(raw.state?.slug ?? raw.stateSlug) : null,
+    evidenceTier: normalizeTier(raw.evidenceTier ?? raw.evidence_tier),
   };
+}
+
+function normalizeTier(v: unknown): EvidenceTier | null {
+  return v === "source_attributed" || v === "community_attributed" || v === "governed" ? v : null;
 }
 
 const fetcher = (url: string) =>
@@ -193,7 +217,6 @@ const fetcher = (url: string) =>
     return r.json();
   });
 
-const r2 = (n: number) => n.toFixed(2);
 const r3 = (n: number) => n.toFixed(3);
 
 // ── Hooks ───────────────────────────────────────────────────────────────────
@@ -252,6 +275,8 @@ export function ExploreSheet({
   onWidthChange,
   onSnapChange,
   tabBarVisible = true,
+  showRoutes = false,
+  onRouteSelect,
 }: ExploreSheetProps) {
   const desktop = useMediaMatch(DESKTOP_QUERY);
   const vh = useWindowHeight();
@@ -262,18 +287,16 @@ export function ExploreSheet({
   const suppressClickUntil = useRef(0);
   const { savedTempleIds, toggleSave } = useSavedPlaces();
 
-  // Query key: bbox (3 decimals), zoom gate, near (user location, else map centre), locale.
-  // Filters are applied client-side so the sheet matches the pins exactly.
+  // Query key: bbox (3 decimals), zoom gate, locale. Near is sent only once the user has located
+  // themselves; otherwise the list is ordered by editorial prominence. Filters are applied client-side.
   const bboxParam = viewport ? viewport.bbox.map(r3).join(",") : null;
-  const nearParam = userLocation
-    ? `${r3(userLocation.lat)},${r3(userLocation.lng)}`
-    : viewport
-      ? `${r2(viewport.center[1])},${r2(viewport.center[0])}`
-      : null;
+  const nearParam = userLocation ? `${r3(userLocation.lat)},${r3(userLocation.lng)}` : null;
   const listEnabled = Boolean(viewport && viewport.zoom >= ZOOM_LIST_MIN);
   const listKey =
-    listEnabled && bboxParam && nearParam
-      ? `/api/v1/temples?bbox=${bboxParam}&limit=${LIST_LIMIT}&near=${nearParam}&locale=${locale}`
+    listEnabled && bboxParam
+      ? nearParam
+        ? `/api/v1/temples?bbox=${bboxParam}&limit=${LIST_LIMIT}&near=${nearParam}&sort=distance&locale=${locale}`
+        : `/api/v1/temples?bbox=${bboxParam}&limit=${LIST_LIMIT}&sort=prominence&locale=${locale}`
       : null;
 
   const {
@@ -290,12 +313,11 @@ export function ExploreSheet({
       .filter((t): t is ExploreTemple => t !== null && t.lat !== null && t.lng !== null);
   }, [listRaw]);
 
-  // Origin for distance and sort: the user when known, otherwise the map centre.
-  const origin = useMemo<{ lat: number; lng: number } | null>(() => {
-    if (userLocation) return { lat: userLocation.lat, lng: userLocation.lng };
-    if (viewport) return { lat: viewport.center[1], lng: viewport.center[0] };
-    return null;
-  }, [userLocation, viewport]);
+  // Distance is only meaningful once the user has located themselves; the map centre is not an origin.
+  const origin = useMemo<{ lat: number; lng: number } | null>(
+    () => (userLocation ? { lat: userLocation.lat, lng: userLocation.lng } : null),
+    [userLocation]
+  );
 
   const distanceOf = useCallback(
     (t: ExploreTemple): number | null => {
@@ -305,6 +327,7 @@ export function ExploreSheet({
     [origin]
   );
 
+  // Located: nearest first. Not located: keep the server's prominence order (flagship first, then name).
   const list = useMemo(() => {
     const filtered = listAll.filter(
       (t) =>
@@ -312,34 +335,49 @@ export function ExploreSheet({
         matchesSetting(t, filters.setting) &&
         matchesFacility(t, filters.facility)
     );
+    if (!origin) return filtered;
     return filtered
       .map((t) => ({ t, d: distanceOf(t) ?? Number.POSITIVE_INFINITY }))
       .sort((a, b) => a.d - b.d)
       .map((x) => x.t);
-  }, [listAll, filters, distanceOf]);
+  }, [listAll, filters, distanceOf, origin]);
 
   const hasFilters = filters.tradition.length + filters.setting.length + filters.facility.length > 0;
 
   // Selected temple: from the list if present, otherwise fetched by id (e.g. deep link or after panning away).
+  // The detail is always fetched for the selected temple: it supplies the state (for the canonical link)
+  // and the evidence tier, which list items do not carry.
   const selectedFromList = useMemo(
     () => (selectedTempleId ? listAll.find((t) => t.id === selectedTempleId) ?? null : null),
     [listAll, selectedTempleId]
   );
-  const detailKey =
-    selectedTempleId && !selectedFromList
-      ? `/api/v1/temples/${encodeURIComponent(selectedTempleId)}?locale=${locale}`
-      : null;
+  const detailKey = selectedTempleId
+    ? `/api/v1/temples/${encodeURIComponent(selectedTempleId)}?locale=${locale}`
+    : null;
   const { data: detailRaw, error: detailError, isLoading: detailLoading } = useSWR(detailKey, fetcher, {
     dedupingInterval: 30000,
     keepPreviousData: true,
   });
-  const selected: ExploreTemple | null = useMemo(() => {
-    if (selectedFromList) return selectedFromList;
+  // keepPreviousData can hand back the previous temple's detail; only use it when it is this temple.
+  // The URL may carry a slug, so match on either id or slug.
+  const selectedDetail = useMemo<ExploreTemple | null>(() => {
     if (!selectedTempleId || !detailRaw) return null;
     const payload: RawTemple = detailRaw.data ?? detailRaw;
-    // The URL may carry a slug; the detail payload carries the canonical id, which the shell adopts on Details.
-    return normalizeTemple(payload.temple ?? payload);
-  }, [selectedFromList, selectedTempleId, detailRaw]);
+    const temple: RawTemple = payload.temple ?? payload;
+    if (String(temple.id) !== selectedTempleId && String(temple.slug) !== selectedTempleId) return null;
+    return normalizeTemple(temple);
+  }, [selectedTempleId, detailRaw]);
+
+  const selected: ExploreTemple | null = useMemo(() => {
+    const base = selectedFromList ?? selectedDetail;
+    if (!base) return null;
+    if (!selectedDetail || base === selectedDetail) return base;
+    return {
+      ...base,
+      stateSlug: selectedDetail.stateSlug ?? base.stateSlug,
+      evidenceTier: selectedDetail.evidenceTier ?? base.evidenceTier,
+    };
+  }, [selectedFromList, selectedDetail]);
 
   const selectedDistance =
     selected && userLocation && selected.lat !== null && selected.lng !== null
@@ -474,7 +512,10 @@ export function ExploreSheet({
   // ── Render helpers ────────────────────────────────────────────────────────
 
   const countLabel = listEnabled && listKey ? `${list.length}${listRaw?.hasMore ? "+" : ""}` : null;
-  const sortLabel = userLocation ? "Sorted by distance from you" : "Sorted by distance from map centre";
+  const sortLabel = userLocation
+    ? "Nearest to you"
+    : "Most significant first";
+  const evidenceLine = selected?.evidenceTier ? EVIDENCE_LINES[selected.evidenceTier] : null;
   const displayName = (t: ExploreTemple) => (locale === "te" && t.nameTe ? t.nameTe : t.name);
   const displayDistrict = (t: ExploreTemple) =>
     locale === "te" && t.districtNameTe ? t.districtNameTe : t.districtName;
@@ -519,10 +560,6 @@ export function ExploreSheet({
 
   const selectedCard = selected && (
     <div className="explore-card">
-      <button type="button" className="explore-back" onClick={() => onSelect(null)}>
-        <Glyph name="back" size={16} />
-        <span>All temples in view</span>
-      </button>
       <div className="explore-card-kicker">
         <Glyph name={networkGlyphFor(selected.slug)} size={18} />
         <span>
@@ -535,15 +572,35 @@ export function ExploreSheet({
           {selected.nameTe}
         </p>
       )}
+      {evidenceLine && (
+        <p className="explore-card-evidence">
+          <Glyph name={evidenceLine.glyph} size={16} style={{ color: evidenceLine.color }} />
+          <span>{evidenceLine.text}</span>
+        </p>
+      )}
       {selectedDistance !== null && (
         <p className="explore-card-distance">
           {formatDistance(selectedDistance)} away · straight line
         </p>
       )}
       <div className="explore-actions">
-        {selected.lat !== null && selected.lng !== null ? (
+        {selected.stateSlug ? (
+          <a className="explore-primary" href={`/${selected.stateSlug}/temples/${selected.slug}`}>
+            <span>View temple</span>
+          </a>
+        ) : (
+          <button type="button" className="explore-primary" onClick={() => onOpenDetails(selected.id)}>
+            Details
+          </button>
+        )}
+        {selected.stateSlug && (
+          <button type="button" className="explore-secondary" onClick={() => onOpenDetails(selected.id)}>
+            Details
+          </button>
+        )}
+        {selected.lat !== null && selected.lng !== null && (
           <a
-            className="explore-primary"
+            className="explore-secondary"
             href={directionsUrl({ lat: selected.lat, lng: selected.lng, label: selected.name })}
             target="_blank"
             rel="noopener noreferrer"
@@ -551,15 +608,7 @@ export function ExploreSheet({
             <Glyph name="route" size={18} />
             <span>Directions</span>
           </a>
-        ) : (
-          <span className="explore-primary is-disabled" aria-disabled="true">
-            <Glyph name="route" size={18} />
-            <span>No location</span>
-          </span>
         )}
-        <button type="button" className="explore-secondary" onClick={() => onOpenDetails(selected.id)}>
-          Details
-        </button>
         <button
           type="button"
           className={`explore-icon${isSaved ? " is-saved" : ""}`}
@@ -578,6 +627,10 @@ export function ExploreSheet({
           <Glyph name="share" size={18} />
         </button>
       </div>
+      <button type="button" className="explore-back explore-card-back" onClick={() => onSelect(null)}>
+        <Glyph name="back" size={16} />
+        <span>All temples in view</span>
+      </button>
     </div>
   );
 
@@ -686,6 +739,33 @@ export function ExploreSheet({
 
   const listClass = `explore-list${!desktop && snap === "full" ? " is-scrollable" : ""}`;
 
+  // Mobile browse state: sacred routes sit above the temple list. Desktop shows them in the map's bottom band.
+  const routesRow =
+    !desktop && showRoutes && onRouteSelect && !selectedTempleId && !district ? (
+      <section className="explore-routes" aria-labelledby="explore-routes-title">
+        <h3 id="explore-routes-title" className="explore-routes-title">
+          Sacred routes
+        </h3>
+        <div className="explore-routes-row">
+          {SACRED_ROUTES.map((route) => (
+            <button
+              key={route.id}
+              type="button"
+              className="explore-route-card"
+              onClick={() => onRouteSelect(route)}
+            >
+              <span className="explore-route-top">
+                <span>{route.number}</span>
+                <Glyph name={route.glyph} size={18} />
+              </span>
+              <span className="explore-route-title">{route.title}</span>
+              <span className="explore-route-start">{route.start}</span>
+            </button>
+          ))}
+        </div>
+      </section>
+    ) : null;
+
   // Mobile: the handle is the keyboard/tap target for snapping. Desktop has no handle.
   const handleOnly = !desktop && (
     <div className="explore-head" data-grabber>
@@ -716,6 +796,7 @@ export function ExploreSheet({
       onKeyDown={onKeyDown}
     >
       {selected ? handleOnly : header}
+      {routesRow}
       <div
         ref={listRef}
         className={listClass}

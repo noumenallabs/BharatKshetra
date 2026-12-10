@@ -575,6 +575,35 @@ font-size: 13px;
   transform: translate(2px, -2px);
 }
 
+/* Desktop state overview: dock and routes band stacked in the map area, right of the 380px explore panel.
+   Rendered by atlas-shell.tsx only at >=900px. Overrides the absolute positioning above. */
+.map-bottom-desktop {
+  position: absolute;
+  left: 380px;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.map-bottom-desktop .map-dock {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  margin: 0 18px 12px;
+}
+
+.map-bottom-desktop .route-band {
+  position: relative;
+  left: auto;
+  right: auto;
+  bottom: auto;
+  width: 100%;
+}
+
 /* ── District Focus ───────────────────────────────────────────────────── */
 
 .focus-head {
@@ -2476,6 +2505,85 @@ flex: 1;
   color: var(--color-bk-ink-2);
 }
 
+.explore-card-evidence {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-bk-ink-2);
+}
+
+.explore-card-back {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding-left: 0;
+}
+
+.explore-routes {
+  flex-shrink: 0;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--color-bk-rule);
+}
+
+.explore-routes-title {
+  margin: 0 16px 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-bk-ink-3);
+}
+
+.explore-routes-row {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.explore-route-card {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 64px;
+  padding: 8px 10px;
+  scroll-snap-align: start;
+  background: var(--color-bk-sheet);
+  border: 1px solid var(--color-bk-rule);
+  border-radius: 3px;
+  color: var(--color-bk-ink);
+  text-align: left;
+  cursor: pointer;
+}
+
+.explore-route-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-bk-ink-3);
+}
+
+.explore-route-title {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.explore-route-start {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--color-bk-ink-3);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .explore-card-distance {
   margin: 0;
   font-size: 13px;
@@ -2572,4 +2680,10 @@ flex: 1;
   .explore-sheet {
     transition: none;
   }
+}
+
+/* Card actions: the primary action spans the row; secondary actions share the next one */
+.explore-actions > .explore-primary {
+  flex: 1 0 100%;
+  justify-content: center;
 }

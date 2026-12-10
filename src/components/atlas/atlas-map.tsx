@@ -438,7 +438,18 @@ export function AtlasMap({
 
   // Locate-me state. Refs mirror state for use inside map and geolocation listeners.
   const [locateMode, setLocateMode] = useState<LocateMode>("idle");
+  // Overview framing: the state/country bounds the map opened on, and whether the
+  // user has moved the camera by hand since. While untouched, padding changes
+  // (sheet snaps, panel, bottom strips) refit those bounds into the visible area.
+  const overviewBoundsRef = useRef<[[number, number], [number, number]] | null>(null);
+  const userMovedRef = useRef(false);
   const locateModeRef = useRef<LocateMode>("idle");
+  const selectedDistrictRef = useRef(selectedDistrict);
+  const selectedTempleRef = useRef(selectedTemple);
+  useEffect(() => {
+    selectedDistrictRef.current = selectedDistrict;
+    selectedTempleRef.current = selectedTemple;
+  }, [selectedDistrict, selectedTemple]);
   const [locateMessage, setLocateMessage] = useState<string | null>(null);
   const watchIdRef = useRef<number | null>(null);
   const lastFixRef = useRef<UserLocation | null>(null);
@@ -641,7 +652,15 @@ export function AtlasMap({
     const map = mapRef.current;
     if (!map || !mapReady) return;
     try {
-      map.easeTo({ padding: paddingRef.current, duration: motionMs(250) });
+      const bounds = overviewBoundsRef.current;
+      const untouchedOverview =
+        bounds && !userMovedRef.current && !selectedDistrictRef.current && !selectedTempleRef.current &&
+        locateModeRef.current === "idle";
+      if (untouchedOverview) {
+        map.fitBounds(bounds, { padding: paddingRef.current, duration: motionMs(250) });
+      } else {
+        map.easeTo({ padding: paddingRef.current, duration: motionMs(250) });
+      }
     } catch {}
   }, [padTop, padRight, padBottom, padLeft, mapReady]);
 
@@ -880,6 +899,9 @@ export function AtlasMap({
           }
         }
       }
+
+      overviewBoundsRef.current = initialBounds ?? null;
+      userMovedRef.current = false;
 
       const map = new maplibregl.Map({
         container: mapContainer.current,
@@ -1405,6 +1427,7 @@ export function AtlasMap({
         // User gestures detach location following; programmatic moves carry no originalEvent
         const onUserGesture = (e: any) => {
           if (!e?.originalEvent) return;
+          userMovedRef.current = true;
           if (locateModeRef.current === "following") setLocate("detached");
         };
         map.on("movestart", onUserGesture);
