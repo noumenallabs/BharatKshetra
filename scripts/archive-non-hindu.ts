@@ -1,7 +1,7 @@
 /**
- * Archives temples that are clearly not Hindu shrines (Jain, Buddhist, Sikh,
- * Christian, Islamic, Zoroastrian, Jewish), as judged by
- * src/lib/ingest/faith-scope.ts. Dry by default.
+ * Archives records that are clearly not Hindu shrines: other faiths' sites
+ * (src/lib/ingest/faith-scope.ts) and non-shrines such as puja committees,
+ * clubs, parks and hotels (src/lib/ingest/shrine-scope.ts). Dry by default.
  *
  *   pnpm tsx scripts/archive-non-hindu.ts            # list what would change
  *   pnpm tsx scripts/archive-non-hindu.ts --apply    # archive them
@@ -13,6 +13,13 @@
 import { getDb, closeDb, createUuidV7 } from "../src/lib/db";
 import { SYSTEM_ACTOR } from "../src/lib/editorial/auto-admission";
 import { nonHinduFaith } from "../src/lib/ingest/faith-scope";
+import { nonShrineKind } from "../src/lib/ingest/shrine-scope";
+
+function scopeReason(scope: string): string {
+  if (scope === "facility") return "not a place of worship";
+  if (scope === "puja_committee") return "seasonal puja committee or club, not a shrine";
+  return `${scope} site, not a Hindu shrine`;
+}
 
 async function main(): Promise<void> {
   const apply = process.argv.includes("--apply");
@@ -24,7 +31,7 @@ async function main(): Promise<void> {
     .execute();
 
   const hits = rows
-    .map((r) => ({ ...r, faith: nonHinduFaith(r.name_en, r.name_te) }))
+    .map((r) => ({ ...r, faith: nonHinduFaith(r.name_en, r.name_te) ?? nonShrineKind(r.name_en) }))
     .filter((r): r is typeof r & { faith: NonNullable<typeof r.faith> } => r.faith !== null);
 
   const tally: Record<string, number> = {};
@@ -53,8 +60,8 @@ async function main(): Promise<void> {
           action: h.status === "published" ? "unpublish" : "archive",
           actor_id: SYSTEM_ACTOR,
           actor_role: "administrator",
-          reason: `Out of scope: ${h.faith} site, not a Hindu shrine (faith-scope)`,
-          diff: { status: { from: h.status, to: "archived" }, faith: h.faith },
+          reason: `Out of scope: ${scopeReason(h.faith)}`,
+          diff: { status: { from: h.status, to: "archived" }, scope: h.faith },
           request_id: requestId,
           success: true,
         } as any)
