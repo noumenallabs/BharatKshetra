@@ -1,5 +1,5 @@
 /**
- * OpenTelemetry + Sentry instrumentation hook — merged with startup auto-seed.
+ * OpenTelemetry + Sentry instrumentation hook.
  * Runs once on server startup when `experimental.instrumentationHook` is enabled.
  * Project-local only; no secrets are imported. OTel and Sentry are activated
  * only when their DSN / endpoint env vars are present, and all imports are
@@ -16,7 +16,7 @@ export async function register(): Promise<void> {
 
     // 2) Lightweight OTel Node SDK bootstrap — only when OTLP endpoint configured
     const otlpEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT;
-    const serviceName = process.env.OTEL_SERVICE_NAME ?? "dvara-web";
+    const serviceName = process.env.OTEL_SERVICE_NAME ?? "bharat-kshetra-web";
     if (otlpEndpoint) {
       try {
         // webpackIgnore: these are optional peer deps — resolving them at build
@@ -68,52 +68,6 @@ export async function register(): Promise<void> {
       }
     }
 
-    // 3) Startup auto-seed: if districts count is 0, seed the database with verified launch content.
-    // Runs only in nodejs runtime and when DATABASE_URL is set; never during edge or build.
-    if (!process.env.DATABASE_URL) {
-      try {
-        const { createModuleLogger } = await import("@/lib/logger");
-        createModuleLogger("startup").info("DATABASE_URL not set — skipping auto-seed check");
-      } catch {
-        console.log("[startup] DATABASE_URL not set — skipping auto-seed check");
-      }
-    } else {
-      try {
-        const { getDb } = await import("@/lib/db");
-        const { seed } = await import("@/lib/db/seed");
-        let log: any = null;
-        try {
-          const { createModuleLogger } = await import("@/lib/logger");
-          log = createModuleLogger("startup");
-        } catch {
-          log = null;
-        }
-        const db = getDb();
-        const row = await db
-          .selectFrom("districts")
-          .select((eb) => eb.fn.countAll().as("count"))
-          .executeTakeFirst();
-        const count = Number((row as any)?.count ?? 0);
-        if (count === 0) {
-          if (log) log.info("districts count 0 — seeding database...");
-          else console.log("[startup] districts count 0 — seeding database...");
-          await seed();
-          if (log) log.info("auto-seed complete");
-          else console.log("[startup] auto-seed complete");
-        } else {
-          if (log) log.info({ count }, `districts count ${count} — seed not needed`);
-          else console.log(`[startup] districts count ${count} — seed not needed`);
-        }
-      } catch (err) {
-        const msg = err instanceof Error ? err.message : String(err);
-        try {
-          const { createModuleLogger } = await import("@/lib/logger");
-          createModuleLogger("startup").warn({ err: msg }, "auto-seed check failed");
-        } catch {
-          console.warn("[startup] auto-seed check failed:", msg);
-        }
-      }
-    }
   }
 
   if (process.env.NEXT_RUNTIME === "edge") {

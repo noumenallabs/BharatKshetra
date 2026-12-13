@@ -1,6 +1,4 @@
-// Sliding-window rate limiter with bounded in-memory fallback and PostgreSQL persistence.
-// Spec 15.5 — never trusts leftmost spoofable X-Forwarded-For entry.
-
+import { isIP } from "node:net";
 type Bucket = { tokens: number; resetAt: number };
 
 const MAX_IN_MEMORY_BUCKETS = 10_000;
@@ -43,7 +41,10 @@ function pruneExpiredBuckets(now: number): void {
   }
 }
 
-export function checkRateLimit(clientKey: string, limit: RateLimit): RateLimitResult {
+export function checkRateLimit(
+  clientKey: string,
+  limit: RateLimit,
+): RateLimitResult {
   const now = Date.now();
   pruneExpiredBuckets(now);
 
@@ -70,21 +71,13 @@ export function checkRateLimit(clientKey: string, limit: RateLimit): RateLimitRe
  */
 export async function checkRateLimitPersistent(
   clientKey: string,
-  limit: RateLimit
+  limit: RateLimit,
 ): Promise<RateLimitResult> {
   try {
     const { getDb, sql } = await import("@/lib/db");
     const db = getDb();
     const nowMs = Date.now();
     const windowEnd = new Date(nowMs + limit.windowMs).toISOString();
-
-    await sql`
-      CREATE TABLE IF NOT EXISTS rate_limit_buckets (
-        bucket_key TEXT PRIMARY KEY,
-        hits INTEGER NOT NULL DEFAULT 1,
-        reset_at TIMESTAMPTZ NOT NULL
-      )
-    `.execute(db);
 
     const res = await sql<{ hits: number; reset_at: string }>`
       INSERT INTO rate_limit_buckets (bucket_key, hits, reset_at)
@@ -102,7 +95,7 @@ export async function checkRateLimitPersistent(
     `.execute(db);
 
     const row = res.rows[0];
-    if (!row) return checkRateLimit(clientKey, limit);
+    if (!row) throw new Error("No rate limit result");
 
     const resetAtMs = new Date(row.reset_at).getTime();
     const hits = Number(row.hits);
@@ -120,12 +113,18 @@ export async function checkRateLimitPersistent(
       resetAt: resetAtMs,
       retryAfterSec: Math.max(1, Math.ceil((resetAtMs - nowMs) / 1000)),
     };
-  } catch {
+  } catch (error) {
+    if (process.env.DATABASE_URL || process.env.NODE_ENV === "production")
+      throw error;
     return checkRateLimit(clientKey, limit);
   }
 }
 
-export function rateLimitHeaders(remaining: number, limit: number, resetAt: number): Record<string, string> {
+export function rateLimitHeaders(
+  remaining: number,
+  limit: number,
+  resetAt: number,
+): Record<string, string> {
   return {
     "X-RateLimit-Limit": String(limit),
     "X-RateLimit-Remaining": String(remaining),
@@ -133,37 +132,9 @@ export function rateLimitHeaders(remaining: number, limit: number, resetAt: numb
   };
 }
 
-/**
- * Extract client IP without trusting client-spoofable leftmost X-Forwarded-For values.
- * Prefers trusted edge headers (CloudFront/Cloudflare), then the rightmost proxy-appended
- * X-Forwarded-For hop (ALB appends real peer IP at the end), then x-real-ip.
- */
+// Configure only a header overwritten by a trusted ingress on every request.
 export function clientIpFromRequest(request: Request): string {
-  const cfIp = request.headers.get("cf-connecting-ip")?.trim();
-  if (cfIp) return cfIp;
-
-  const cloudfrontIp = request.headers.get("cloudfront-viewer-address")?.trim();
-  if (cloudfrontIp) {
-    // CloudFront format: "ip:port" or "[ipv6]:port"
-    const hostOnly = cloudfrontIp.startsWith("[")
-      ? cloudfrontIp.slice(1, cloudfrontIp.indexOf("]"))
-      : cloudfrontIp.split(":")[0];
-    if (hostOnly) return hostOnly;
-  }
-
-  const xf = request.headers.get("x-forwarded-for");
-  if (xf) {
-    const parts = xf
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean);
-    if (parts.length > 0) {
-      return parts[parts.length - 1];
-    }
-  }
-
-  const xr = request.headers.get("x-real-ip")?.trim();
-  if (xr) return xr;
-
-  return "unknown";
+  const header = process.env.TRUSTED_CLIENT_IP_HEADER;
+  const address = header ? request.headers.get(header)?.trim() : undefined;
+  return address && isIP(address) ? address : "unknown";
 }

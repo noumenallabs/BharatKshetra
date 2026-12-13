@@ -215,6 +215,7 @@ export const correctionCategoryEnum = z.enum([
 export const correctionStatusEnum = z.enum(["pending", "approved", "rejected", "in_review"]);
 
 export const correctionSubmissionSchema = z.object({
+  consentGiven: z.boolean().optional(),
   templeId: z.string().optional(),
   templeSlug: z.string().optional(),
   templeName: z.string().min(1, "Temple name is required"),

@@ -1,5 +1,6 @@
 "use client";
 
+import { Challenge } from "./challenge";
 import React, { useState, useEffect, use, useRef } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
@@ -42,7 +43,8 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   >("sthala_purana");
   const [proposedChanges, setProposedChanges] = useState("");
   const [sourceReferences, setSourceReferences] = useState("");
-  const [consentGiven, setConsentGiven] = useState(true);
+  const [consentGiven, setConsentGiven] = useState(false);
+  const [attempt, setAttempt] = useState(0);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [statusMessage, setStatusMessage] = useState<{
@@ -53,12 +55,12 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   // Resolve pre-linked templeId on mount
   useEffect(() => {
     if (!initialTempleId) return;
-    fetch(`/api/v1/temples/${encodeURIComponent(initialTempleId)}`)
+    fetch(`/api/v1/places/${encodeURIComponent(initialTempleId)}`)
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         const raw = j?.data || j;
         if (raw) {
-          const name = raw.name?.primary || raw.name_en || raw.name?.en || initialTempleId;
+          const name = raw.name || initialTempleId;
           setTempleName(name);
           setTempleId(raw.id || raw.slug || initialTempleId);
         }
@@ -81,7 +83,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       })
         .then((r) => (r.ok ? r.json() : null))
         .then((j) => {
-          const items = (j?.data || j?.results || []) as any[];
+          const items = (j?.data?.results || j?.results || j?.data || []) as any[];
           const mapped: TempleSuggestion[] = items
             .filter((it) => String(it.kind || it.type || "").toLowerCase() !== "district")
             .slice(0, 8)
@@ -112,7 +114,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
     return () => document.removeEventListener("mousedown", handleOutside);
   }, []);
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setStatusMessage(null);
 
@@ -141,7 +143,8 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
     try {
       const payload = {
         templeId: templeId || undefined,
-        templeSlug: templeId || undefined,
+        consentGiven,
+        captchaToken: new FormData(e.currentTarget).get("cf-turnstile-response"),
         templeName: templeName.trim(),
         submittedBy: submittedBy.trim(),
         email: email.trim(),
@@ -178,6 +181,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       });
     } finally {
       setIsSubmitting(false);
+      setAttempt((value) => value + 1);
     }
   };
 
@@ -421,7 +425,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                 </label>
               </div>
 
-              {/* Submit Button */}
+              <Challenge key={attempt} />
               <div className="pt-2">
                 <button
                   type="submit"
@@ -453,7 +457,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
               </div>
               <p>1. Every submission is assigned to an editorial curator within 3 business days.</p>
               <p>2. Citations are cross-checked against the ASI epigraphical library and gazetteers.</p>
-              <p>3. Accepted corrections update the live catalog with a versioned audit record.</p>
+              <p>3. Editors review proposed changes before publication.</p>
             </div>
 
             <div
