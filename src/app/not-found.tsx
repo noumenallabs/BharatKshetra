@@ -27,8 +27,8 @@ export default function NotFound() {
         ఈ పేజీ అట్లాస్‌లో లేదు
       </p>
       <p className="text-[15px] leading-normal">
-        The link may be old, or the temple may not be published yet. Search
-        for it, or go back to the atlas.
+        The link may be old, or the temple may not be published yet. Search for
+        it, or go back to the atlas.
       </p>
       <form action="/search" method="get" role="search" className="flex gap-2">
         <label htmlFor="not-found-search" className="sr-only">
