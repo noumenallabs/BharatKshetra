@@ -1,19 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Manrope, Tiro_Telugu } from "next/font/google";
+import { Hind_Guntur, Tiro_Telugu } from "next/font/google";
 import * as ReactDOM from "react-dom";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { PublicLayoutWrapper } from "@/components/PublicLayoutWrapper";
 
-const manrope = Manrope({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-tabular",
+// Interface face for Latin and Telugu. See docs/design/gazetteer-for-pilgrims.md.
+const hindGuntur = Hind_Guntur({
+  subsets: ["latin", "telugu"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ui",
   display: "swap",
 });
 
 const tiroTelugu = Tiro_Telugu({
-  subsets: ["telugu"],
+  subsets: ["latin", "telugu"],
   weight: ["400"],
   style: ["normal", "italic"],
   variable: "--font-telugu",
@@ -24,7 +25,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FFFAF3",
+  themeColor: "#F6F0E4",
 };
 
 export const metadata: Metadata = {
@@ -64,11 +65,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${manrope.variable} ${tiroTelugu.variable}`}
+      className={`h-full antialiased ${hindGuntur.variable} ${tiroTelugu.variable}`}
     >
       <body className="min-h-full flex flex-col">
         <a href="#main" className="skip-link">
-          Skip to atlas
+          Skip to main content
         </a>
         <Providers>
           <PublicLayoutWrapper>

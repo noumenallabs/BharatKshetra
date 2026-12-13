@@ -103,7 +103,7 @@ body {
 
 .search:focus-within {
   border-color: var(--color-kumkum);
-  box-shadow: 0 0 0 3px rgba(197, 40, 61, 0.16);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--bk-kumkum) 16%, transparent);
 }
 
 .search input {
@@ -171,7 +171,7 @@ body {
 .map-area > .map-svg {
   border: 1px solid var(--color-light-sandalwood);
   border-radius: 12px;
-  box-shadow: 0 6px 20px rgba(51, 40, 32, 0.08), 0 1px 3px rgba(51, 40, 32, 0.06);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--bk-ink) 8%, transparent), 0 1px 3px color-mix(in srgb, var(--bk-ink) 6%, transparent);
   overflow: hidden;
   position: absolute;
   inset: 8px;
@@ -221,9 +221,9 @@ body {
   height: 30px;
   border-radius: 50% 50% 50% 0;
   transform: rotate(-45deg);
-  background: #FFFAF3;
-  border: 1.5px solid #332820;
-  box-shadow: 0 4px 10px rgba(51, 40, 32, 0.28);
+  background: var(--bk-paper-raised);
+  border: 1.5px solid var(--bk-ink);
+  box-shadow: 0 4px 10px color-mix(in srgb, var(--bk-ink) 28%, transparent);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -235,20 +235,20 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #745F4B;
+  color: var(--bk-ink-muted);
   transition: color 180ms ease;
 }
 
 .dvara-temple-pin:hover .pin-body,
 .dvara-temple-pin.is-selected .pin-body {
-  background: #C5283D;
-  border-color: #C5283D;
-  box-shadow: 0 6px 16px rgba(197, 40, 61, 0.45);
+  background: var(--bk-kumkum);
+  border-color: var(--bk-kumkum);
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--bk-kumkum) 45%, transparent);
 }
 
 .dvara-temple-pin:hover .pin-icon,
 .dvara-temple-pin.is-selected .pin-icon {
-  color: #FFFFFF;
+  color: var(--bk-paper-raised);
 }
 
 .dvara-temple-pin .pin-tooltip {
@@ -256,8 +256,8 @@ body {
   bottom: 38px;
   left: 50%;
   transform: translateX(-50%) translateY(4px);
-  background: #332820;
-  color: #FFFAF3;
+  background: var(--bk-ink);
+  color: var(--bk-paper-raised);
   font-size: 11px;
   font-weight: 600;
   white-space: nowrap;
@@ -266,7 +266,7 @@ body {
   pointer-events: none;
   opacity: 0;
   transition: all 160ms ease;
-  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 3px 10px color-mix(in srgb, var(--bk-ink) 35%, transparent);
   letter-spacing: 0.01em;
 }
 
@@ -289,11 +289,11 @@ body {
   align-items: center;
   gap: 16px;
   padding: 8px 14px;
-  background: rgba(255, 250, 243, 0.96);
+  background: color-mix(in srgb, var(--bk-paper-raised) 96%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   border-top: 2px solid var(--color-black-stone);
-  box-shadow: 0 4px 16px rgba(51, 40, 32, 0.08);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--bk-ink) 8%, transparent);
   min-width: 0;
   border-radius: var(--radius-sm);
 }
@@ -584,13 +584,13 @@ body {
   top: 20px;
   left: 24px;
   z-index: 20;
-  background: rgba(255, 250, 243, 0.92);
+  background: color-mix(in srgb, var(--bk-paper-raised) 92%, transparent);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   padding: 12px 16px;
   border-radius: 10px;
   border: 1px solid var(--color-light-sandalwood);
-  box-shadow: 0 4px 16px rgba(51, 40, 32, 0.1);
+  box-shadow: 0 4px 16px color-mix(in srgb, var(--bk-ink) 10%, transparent);
 }
 
 .back {
@@ -633,15 +633,15 @@ body {
   bottom: 16px;
   width: 440px;
   max-width: calc(100vw - 32px);
-  background: rgba(255, 250, 243, 0.88);
+  background: color-mix(in srgb, var(--bk-paper-raised) 88%, transparent);
   backdrop-filter: blur(14px) saturate(160%);
   -webkit-backdrop-filter: blur(14px) saturate(160%);
   border-radius: 20px;
-  border: 1px solid rgba(140, 106, 67, 0.18);
+  border: 1px solid color-mix(in srgb, var(--bk-rule-strong) 18%, transparent);
   box-shadow: 
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.85),
-    inset 0 -1px 0 0 rgba(61, 43, 26, 0.12),
-    0 12px 36px -6px rgba(30, 22, 16, 0.22);
+    inset 0 1px 0 0 color-mix(in srgb, var(--bk-paper-raised) 85%, transparent),
+    inset 0 -1px 0 0 color-mix(in srgb, var(--bk-ink) 12%, transparent),
+    0 12px 36px -6px color-mix(in srgb, var(--bk-ink) 22%, transparent);
   transform: translate3d(calc(100% + 32px), 0, 0);
   transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), visibility 320ms cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
@@ -680,13 +680,13 @@ body {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(51, 40, 32, 0.15) 0%, rgba(51, 40, 32, 0.65) 100%);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--bk-ink) 15%, transparent) 0%, color-mix(in srgb, var(--bk-ink) 65%, transparent) 100%);
 }
 
 .drawer-head {
   padding: 16px 20px 12px;
-  background: rgba(255, 250, 243, 0.98);
-  border-bottom: 1px solid rgba(140, 106, 67, 0.12);
+  background: color-mix(in srgb, var(--bk-paper-raised) 98%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--bk-rule-strong) 12%, transparent);
   color: var(--color-black-stone);
 }
 
@@ -698,7 +698,7 @@ body {
 }
 
 .drawer-head h2 {
-  font: 600 22px/1.3 var(--font-brand, "MFont", serif);
+  font: 600 22px/1.3 var(--font-brand);
   margin: 4px 0 6px;
   color: var(--sand-900);
 }
@@ -714,7 +714,7 @@ body {
   right: 12px;
   top: 12px;
   z-index: 3;
-  background: rgba(255, 250, 243, 0.9);
+  background: color-mix(in srgb, var(--bk-paper-raised) 90%, transparent);
   border: 1px solid var(--color-light-sandalwood);
   width: 38px;
   height: 38px;
@@ -734,7 +734,7 @@ body {
 .save {
   width: 38px;
   height: 38px;
-  background: rgba(255, 250, 243, 0.9);
+  background: color-mix(in srgb, var(--bk-paper-raised) 90%, transparent);
   border: 1px solid var(--color-light-sandalwood);
   color: var(--color-black-stone);
   display: grid;
@@ -981,11 +981,11 @@ body {
   max-width: calc(100vw - 32px);
   background: var(--color-jasmine-raised);
   border-radius: 20px;
-  border: 1px solid rgba(140, 106, 67, 0.22);
+  border: 1px solid color-mix(in srgb, var(--bk-rule-strong) 22%, transparent);
   box-shadow: 
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
-    inset 0 -1px 0 0 rgba(61, 43, 26, 0.12),
-    0 16px 40px -8px rgba(30, 22, 16, 0.28);
+    inset 0 1px 0 0 color-mix(in srgb, var(--bk-paper-raised) 95%, transparent),
+    inset 0 -1px 0 0 color-mix(in srgb, var(--bk-ink) 12%, transparent),
+    0 16px 40px -8px color-mix(in srgb, var(--bk-ink) 28%, transparent);
   padding: 24px;
   transform: translate3d(calc(-100% - 32px), 0, 0);
   transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), visibility 320ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -1213,13 +1213,13 @@ body {
     border-radius: 999px;
     padding: 0 8px 0 10px;
     gap: 9px;
-    background: rgba(255, 250, 243, 0.96);
+    background: color-mix(in srgb, var(--bk-paper-raised) 96%, transparent);
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
-    border: 1px solid rgba(140, 106, 67, 0.22);
+    border: 1px solid color-mix(in srgb, var(--bk-rule-strong) 22%, transparent);
     box-shadow:
-      0 4px 20px rgba(30, 22, 16, 0.16),
-      0 1px 3px rgba(30, 22, 16, 0.08);
+      0 4px 20px color-mix(in srgb, var(--bk-ink) 16%, transparent),
+      0 1px 3px color-mix(in srgb, var(--bk-ink) 8%, transparent);
   }
 
   .search input {
@@ -1234,7 +1234,7 @@ body {
     width: 32px;
     height: 32px;
     border-radius: 999px;
-    background: rgba(197, 40, 61, 0.1);
+    background: color-mix(in srgb, var(--bk-kumkum) 10%, transparent);
     flex-shrink: 0;
   }
 
@@ -1246,7 +1246,7 @@ body {
     height: 32px;
     padding: 0 11px;
     border-radius: 999px;
-    border: 1px solid rgba(140, 106, 67, 0.2);
+    border: 1px solid color-mix(in srgb, var(--bk-rule-strong) 20%, transparent);
     background: var(--color-pale-sandalwood);
     color: var(--color-black-stone);
     font-size: 11.5px;
@@ -1281,7 +1281,7 @@ body {
   }
 
   .subnav-strip-chips button {
-    box-shadow: 0 2px 10px rgba(30, 22, 16, 0.14);
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--bk-ink) 14%, transparent);
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
     padding: 6px 12px !important;
@@ -1296,10 +1296,10 @@ body {
     border-radius: 999px;
     font-size: 12px;
     font-weight: 600;
-    border: 1px solid rgba(197, 40, 61, 0.35);
-    background: rgba(255, 250, 243, 0.97);
+    border: 1px solid color-mix(in srgb, var(--bk-kumkum) 35%, transparent);
+    background: color-mix(in srgb, var(--bk-paper-raised) 97%, transparent);
     color: var(--color-kumkum);
-    box-shadow: 0 2px 10px rgba(30, 22, 16, 0.14);
+    box-shadow: 0 2px 10px color-mix(in srgb, var(--bk-ink) 14%, transparent);
     flex-shrink: 0;
     cursor: pointer;
     white-space: nowrap;
@@ -1322,11 +1322,11 @@ body {
     right: 12px !important;
     z-index: 30;
     border-radius: 999px !important;
-    background: rgba(255, 250, 243, 0.95);
+    background: color-mix(in srgb, var(--bk-paper-raised) 95%, transparent);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border: 1px solid rgba(140, 106, 67, 0.22);
-    box-shadow: 0 4px 16px rgba(30, 22, 16, 0.16);
+    border: 1px solid color-mix(in srgb, var(--bk-rule-strong) 22%, transparent);
+    box-shadow: 0 4px 16px color-mix(in srgb, var(--bk-ink) 16%, transparent);
   }
 
   .map-tool {
@@ -1344,12 +1344,12 @@ body {
     height: auto;
     min-height: 0;
     padding: 6px 12px 10px;
-    background: rgba(255, 250, 243, 0.96);
+    background: color-mix(in srgb, var(--bk-paper-raised) 96%, transparent);
     backdrop-filter: blur(18px) saturate(160%);
     -webkit-backdrop-filter: blur(18px) saturate(160%);
-    border-top: 1px solid rgba(140, 106, 67, 0.18);
+    border-top: 1px solid color-mix(in srgb, var(--bk-rule-strong) 18%, transparent);
     border-radius: 20px 20px 0 0;
-    box-shadow: 0 -6px 24px rgba(30, 22, 16, 0.12);
+    box-shadow: 0 -6px 24px color-mix(in srgb, var(--bk-ink) 12%, transparent);
     display: flex;
     flex-direction: column;
     align-items: stretch;
@@ -1388,7 +1388,7 @@ body {
     width: 36px;
     height: 4px;
     border-radius: 999px;
-    background: rgba(116, 95, 75, 0.34);
+    background: color-mix(in srgb, var(--bk-ink-muted) 34%, transparent);
   }
 
   .mobile-explore-row {
@@ -1428,7 +1428,7 @@ body {
   .mobile-explore-cta {
     flex-shrink: 0;
     background: var(--color-kumkum);
-    color: #fff;
+    color: var(--bk-paper-raised);
     border: 0;
     border-radius: 999px;
     padding: 7px 14px;
@@ -1436,7 +1436,7 @@ body {
     font-weight: 600;
     cursor: pointer;
     white-space: nowrap;
-    box-shadow: 0 2px 8px rgba(197, 40, 61, 0.28);
+    box-shadow: 0 2px 8px color-mix(in srgb, var(--bk-kumkum) 28%, transparent);
   }
 
   .route-band .routes {
@@ -1464,9 +1464,9 @@ body {
     min-height: 52px;
     padding: 8px 10px;
     border-radius: 12px;
-    border: 1px solid rgba(140, 106, 67, 0.2);
-    background: #fff;
-    box-shadow: 0 1px 4px rgba(30, 22, 16, 0.06);
+    border: 1px solid color-mix(in srgb, var(--bk-rule-strong) 20%, transparent);
+    background: var(--bk-paper-raised);
+    box-shadow: 0 1px 4px color-mix(in srgb, var(--bk-ink) 6%, transparent);
   }
 
   .route-band .route:first-child {
@@ -1479,7 +1479,7 @@ body {
     bottom: calc(56px + env(safe-area-inset-bottom, 0px)) !important;
     padding: 10px 12px 12px !important;
     border-radius: 20px 20px 0 0;
-    box-shadow: 0 -6px 24px rgba(30, 22, 16, 0.14);
+    box-shadow: 0 -6px 24px color-mix(in srgb, var(--bk-ink) 14%, transparent);
     z-index: 35;
   }
 
@@ -1510,10 +1510,10 @@ body {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     align-items: center;
-    background: rgba(255, 250, 243, 0.97);
+    background: color-mix(in srgb, var(--bk-paper-raised) 97%, transparent);
     backdrop-filter: blur(20px) saturate(170%);
     -webkit-backdrop-filter: blur(20px) saturate(170%);
-    border-top: 1px solid rgba(140, 106, 67, 0.16);
+    border-top: 1px solid color-mix(in srgb, var(--bk-rule-strong) 16%, transparent);
   }
 
   .mobile-tab-bar.is-hidden {
@@ -1555,7 +1555,7 @@ body {
     padding: 0 4px;
     border-radius: 999px;
     background: var(--color-kumkum);
-    color: #fff;
+    color: var(--bk-paper-raised);
     font-style: normal;
     font-size: 9.5px;
     font-weight: 700;
@@ -1569,7 +1569,7 @@ body {
     position: fixed;
     inset: 0;
     z-index: 105;
-    background: rgba(30, 22, 16, 0.36);
+    background: color-mix(in srgb, var(--bk-ink) 36%, transparent);
     backdrop-filter: blur(2px);
     -webkit-backdrop-filter: blur(2px);
   }
@@ -1588,11 +1588,11 @@ body {
     max-width: none !important;
     max-height: 78dvh;
     border-radius: 24px 24px 0 0 !important;
-    border: 1px solid rgba(140, 106, 67, 0.2);
+    border: 1px solid color-mix(in srgb, var(--bk-rule-strong) 20%, transparent);
     border-bottom: 0;
     padding: 10px 20px calc(20px + env(safe-area-inset-bottom, 0px)) !important;
-    background: rgba(255, 250, 243, 0.99);
-    box-shadow: 0 -12px 40px rgba(30, 22, 16, 0.28);
+    background: color-mix(in srgb, var(--bk-paper-raised) 99%, transparent);
+    box-shadow: 0 -12px 40px color-mix(in srgb, var(--bk-ink) 28%, transparent);
     transform: translate3d(0, 100%, 0) !important;
     display: flex;
     flex-direction: column;
@@ -1609,7 +1609,7 @@ body {
     width: 38px;
     height: 4px;
     border-radius: 999px;
-    background: rgba(116, 95, 75, 0.34);
+    background: color-mix(in srgb, var(--bk-ink-muted) 34%, transparent);
     margin: 0 auto 12px;
     flex-shrink: 0;
   }
@@ -1647,7 +1647,7 @@ body {
     min-height: 46px;
     padding: 10px 4px;
     border: 0;
-    border-bottom: 1px solid rgba(140, 106, 67, 0.14);
+    border-bottom: 1px solid color-mix(in srgb, var(--bk-rule-strong) 14%, transparent);
     background: transparent;
     color: var(--color-black-stone);
     font-size: 14.5px;
@@ -1674,10 +1674,10 @@ body {
     height: 80dvh !important;
     max-height: 84dvh !important;
     border-radius: 24px 24px 0 0 !important;
-    border: 1px solid rgba(140, 106, 67, 0.2) !important;
+    border: 1px solid color-mix(in srgb, var(--bk-rule-strong) 20%, transparent) !important;
     border-bottom: 0 !important;
-    background: rgba(255, 250, 243, 0.99) !important;
-    box-shadow: 0 -12px 40px rgba(30, 22, 16, 0.3) !important;
+    background: color-mix(in srgb, var(--bk-paper-raised) 99%, transparent) !important;
+    box-shadow: 0 -12px 40px color-mix(in srgb, var(--bk-ink) 30%, transparent) !important;
     transform: translate3d(0, 100%, 0);
   }
 
@@ -1690,7 +1690,7 @@ body {
     width: 38px;
     height: 4px;
     border-radius: 999px;
-    background: rgba(116, 95, 75, 0.35);
+    background: color-mix(in srgb, var(--bk-ink-muted) 35%, transparent);
     margin: 8px auto 6px;
     flex-shrink: 0;
   }
@@ -1709,7 +1709,7 @@ body {
     width: 40px;
     height: 40px;
     border-radius: 999px !important;
-    background: rgba(255, 250, 243, 0.92);
+    background: color-mix(in srgb, var(--bk-paper-raised) 92%, transparent);
     backdrop-filter: blur(8px);
     -webkit-backdrop-filter: blur(8px);
   }
@@ -1803,14 +1803,14 @@ body {
   max-height: min(440px, 68vh);
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
-  background: rgba(255, 250, 243, 0.98);
+  background: color-mix(in srgb, var(--bk-paper-raised) 98%, transparent);
   backdrop-filter: blur(16px) saturate(170%);
   -webkit-backdrop-filter: blur(16px) saturate(170%);
-  border: 1px solid rgba(140, 106, 67, 0.2);
+  border: 1px solid color-mix(in srgb, var(--bk-rule-strong) 20%, transparent);
   border-radius: 14px;
   box-shadow: 
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
-    0 16px 40px -8px rgba(30, 22, 16, 0.22);
+    inset 0 1px 0 0 color-mix(in srgb, var(--bk-paper-raised) 90%, transparent),
+    0 16px 40px -8px color-mix(in srgb, var(--bk-ink) 22%, transparent);
   display: none;
   z-index: 100;
 }
@@ -1833,7 +1833,7 @@ body {
   text-align: left;
   padding: 12px 16px;
   border: 0;
-  border-bottom: 1px solid rgba(140, 106, 67, 0.08);
+  border-bottom: 1px solid color-mix(in srgb, var(--bk-rule-strong) 8%, transparent);
   background: transparent;
   color: var(--color-black-stone);
   cursor: pointer;
@@ -1846,7 +1846,7 @@ body {
 
 .result:hover,
 .result:focus-visible {
-  background: rgba(248, 237, 218, 0.7);
+  background: color-mix(in srgb, var(--bk-paper-sunk) 70%, transparent);
 }
 
 .result span strong {
@@ -1912,13 +1912,13 @@ body {
   z-index: 20;
   pointer-events: auto;
   max-width: 336px;
-  background: rgba(255, 250, 243, 0.94);
+  background: color-mix(in srgb, var(--bk-paper-raised) 94%, transparent);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   padding: 16px 18px;
   border-radius: 10px;
   border: 1px solid var(--color-light-sandalwood);
-  box-shadow: 0 6px 20px rgba(51, 40, 32, 0.12), 0 1px 3px rgba(51, 40, 32, 0.06);
+  box-shadow: 0 6px 20px color-mix(in srgb, var(--bk-ink) 12%, transparent), 0 1px 3px color-mix(in srgb, var(--bk-ink) 6%, transparent);
 }
 
 .map-title h1 {
