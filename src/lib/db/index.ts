@@ -814,6 +814,7 @@ export function getPool(): pg.Pool {
       ...connectionOptions(connectionString),
       max: poolMax,
       idleTimeoutMillis: 30000,
+      allowExitOnIdle: true,
       connectionTimeoutMillis: 5000,
     });
 

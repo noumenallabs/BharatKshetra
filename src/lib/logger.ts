@@ -1,7 +1,5 @@
 /**
- * Dvara structured logger — pino with PII redaction + module correlation.
- * - Uses `pino` when installed; falls back to JSON console output so the app
- *   builds without the dependency (project-local, no secrets to client).
+ * Structured JSON logging with request correlation.
  * - Redacts passwords, tokens, authorization, cookies, emails, etc.
  * - `createModuleLogger(module)` returns a child logger that always includes
  *   the module name and propagates `x-request-id` when supplied via context.
@@ -110,67 +108,20 @@ function safeContext(ctx: LogContext = {}): Record<string, unknown> {
 }
 
 // ---------------------------------------------------------------------------
-// pino instance (optional) — dynamic require so build succeeds without it
+// Structured logger interface
 // ---------------------------------------------------------------------------
 
-type PinoLike = {
+type StructuredLogger = {
   debug: (obj: unknown, msg?: string) => void;
   info: (obj: unknown, msg?: string) => void;
   warn: (obj: unknown, msg?: string) => void;
   error: (obj: unknown, msg?: string) => void;
   fatal: (obj: unknown, msg?: string) => void;
-  child: (bindings: Record<string, unknown>) => PinoLike;
+  child: (bindings: Record<string, unknown>) => StructuredLogger;
   level: string;
 };
 
-let pinoInstance: PinoLike | null = null;
-
-function getPino(): PinoLike | null {
-  if (pinoInstance) return pinoInstance;
-  try {
-    // eval("require") hides the optional peer dep from webpack static analysis —
-    // otherwise the build emits "Module not found: Can't resolve 'pino'".
-    const pino = (eval("require") as (id: string) => (opts: unknown) => PinoLike)("pino");
-    pinoInstance = pino({
-      level: process.env.LOG_LEVEL ?? (process.env.NODE_ENV === "production" ? "info" : "debug"),
-      base: { service: "dvara-web", env: process.env.NODE_ENV ?? "development" },
-      // pino's built-in redaction (defense in depth — we also redact manually)
-      redact: {
-        paths: [
-          "password",
-          "passwd",
-          "secret",
-          "*.password",
-          "*.secret",
-          "*.token",
-          "*.authorization",
-          "*.cookie",
-          "*.cookies",
-          "*.email",
-          "email",
-          "authorization",
-          "cookie",
-          "token",
-          "access_token",
-          "refresh_token",
-          "id_token",
-        ],
-        censor: REDACTED,
-      },
-      formatters: {
-        level(label: string) {
-          return { level: label };
-        },
-      },
-      timestamp: () => `,"timestamp":"${new Date().toISOString()}"`,
-    });
-    return pinoInstance;
-  } catch {
-    return null;
-  }
-}
-
-function fallbackLog(level: LogLevel, message: string, ctx: LogContext): void {
+function writeLog(level: LogLevel, message: string, ctx: LogContext): void {
   const payload = {
     timestamp: new Date().toISOString(),
     service: "dvara-web",
@@ -186,82 +137,68 @@ function fallbackLog(level: LogLevel, message: string, ctx: LogContext): void {
   else console.log(line);
 }
 
-function pinoLog(level: LogLevel, message: string, ctx: LogContext): void {
-  const pino = getPino();
-  const safe = safeContext(ctx);
-  if (pino) {
-    // pino expects (obj, msg)
-    (pino[level] as (obj: unknown, msg: string) => void)(safe, message);
-  } else {
-    fallbackLog(level, message, ctx);
-  }
-}
-
-// Public logger — structured, redacted, pino-backed when available
 export const logger: {
   debug: (ctx: LogContext | string, msg?: string) => void;
   info: (ctx: LogContext | string, msg?: string) => void;
   warn: (ctx: LogContext | string, msg?: string) => void;
   error: (ctx: LogContext | string, msg?: string) => void;
   fatal: (ctx: LogContext | string, msg?: string) => void;
-  child: (bindings: Record<string, unknown>) => PinoLike;
+  child: (bindings: Record<string, unknown>) => StructuredLogger;
   level: string;
 } = {
   get level() {
-    return getPino()?.level ?? (process.env.LOG_LEVEL ?? "info");
+    return process.env.LOG_LEVEL ?? "info";
   },
   set level(_v: string) {
     // no-op for fallback
   },
   debug(ctx: LogContext | string, msg?: string) {
-    if (typeof ctx === "string") return pinoLog("debug", ctx, {});
-    pinoLog("debug", msg ?? "", ctx as LogContext);
+    if (typeof ctx === "string") return writeLog("debug", ctx, {});
+    writeLog("debug", msg ?? "", ctx as LogContext);
   },
   info(ctx: LogContext | string, msg?: string) {
-    if (typeof ctx === "string") return pinoLog("info", ctx, {});
-    pinoLog("info", msg ?? "", ctx as LogContext);
+    if (typeof ctx === "string") return writeLog("info", ctx, {});
+    writeLog("info", msg ?? "", ctx as LogContext);
   },
   warn(ctx: LogContext | string, msg?: string) {
-    if (typeof ctx === "string") return pinoLog("warn", ctx, {});
-    pinoLog("warn", msg ?? "", ctx as LogContext);
+    if (typeof ctx === "string") return writeLog("warn", ctx, {});
+    writeLog("warn", msg ?? "", ctx as LogContext);
   },
   error(ctx: LogContext | string, msg?: string) {
-    if (typeof ctx === "string") return pinoLog("error", ctx, {});
-    pinoLog("error", msg ?? "", ctx as LogContext);
+    if (typeof ctx === "string") return writeLog("error", ctx, {});
+    writeLog("error", msg ?? "", ctx as LogContext);
   },
   fatal(ctx: LogContext | string, msg?: string) {
-    if (typeof ctx === "string") return pinoLog("fatal", ctx, {});
-    pinoLog("fatal", msg ?? "", ctx as LogContext);
+    if (typeof ctx === "string") return writeLog("fatal", ctx, {});
+    writeLog("fatal", msg ?? "", ctx as LogContext);
   },
-  child(bindings: Record<string, unknown>): PinoLike {
-    const pino = getPino();
+  child(bindings: Record<string, unknown>): StructuredLogger {
     const safeBindings = safeContext(bindings as LogContext);
-    if (pino) return pino.child(safeBindings);
     // Fallback child: closes over bindings
     const childBindings = safeBindings;
     return {
       debug: (obj: unknown, msg?: string) =>
-        fallbackLog("debug", (msg as string) ?? String(obj), {
+        writeLog("debug", (msg as string) ?? String(obj), {
           ...(childBindings as LogContext),
           ...((obj as LogContext) ?? {}),
         }),
       info: (obj: unknown, msg?: string) =>
-        fallbackLog("info", (msg as string) ?? String(obj), {
+        writeLog("info", (msg as string) ?? String(obj), {
           ...(childBindings as LogContext),
           ...((obj as LogContext) ?? {}),
         }),
       warn: (obj: unknown, msg?: string) =>
-        fallbackLog("warn", (msg as string) ?? String(obj), {
+        writeLog("warn", (msg as string) ?? String(obj), {
           ...(childBindings as LogContext),
           ...((obj as LogContext) ?? {}),
         }),
       error: (obj: unknown, msg?: string) =>
-        fallbackLog("error", (msg as string) ?? String(obj), {
+        writeLog("error", (msg as string) ?? String(obj), {
           ...(childBindings as LogContext),
           ...((obj as LogContext) ?? {}),
         }),
       fatal: (obj: unknown, msg?: string) =>
-        fallbackLog("fatal", (msg as string) ?? String(obj), {
+        writeLog("fatal", (msg as string) ?? String(obj), {
           ...(childBindings as LogContext),
           ...((obj as LogContext) ?? {}),
         }),
@@ -279,13 +216,13 @@ export const logger: {
 export function createModuleLogger(
   moduleName: string,
   baseContext: LogContext = {}
-): PinoLike {
+): StructuredLogger {
   const bindings: LogContext = { module: moduleName, ...safeContext(baseContext) };
   return logger.child(bindings);
 }
 
 // Convenience re-export for callers that already have a requestId
-export function withRequestId(requestId: string, moduleName?: string): PinoLike {
+export function withRequestId(requestId: string, moduleName?: string): StructuredLogger {
   if (moduleName) return createModuleLogger(moduleName, { requestId });
   return logger.child({ requestId });
 }

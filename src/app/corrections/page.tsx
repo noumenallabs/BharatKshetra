@@ -68,7 +68,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       .catch(() => {});
   }, [initialTempleId]);
 
-  // Debounced live search across all 33,000+ temples
+  // Debounced live search
   useEffect(() => {
     const q = templeName.trim();
     if (q.length < 2 || !showSuggestions) {
@@ -240,7 +240,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
             >
               {statusMessage && (
                 <div
-                  className={`p-4 rounded-sm border flex items-start gap-3 text-sm leading-relaxed ${
+                  role="status" className={`p-4 rounded-sm border flex items-start gap-3 text-sm leading-relaxed ${
                     statusMessage.type === "success"
                       ? "bg-emerald-50 border-emerald-300 text-emerald-900"
                       : "bg-red-50 border-red-300 text-red-900"
@@ -255,7 +255,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                 </div>
               )}
 
-              {/* Searchable Temple Combobox across all 33,000+ temples */}
+              {/* Searchable Temple Combobox */}
               <div className="space-y-1.5 relative" ref={comboRef}>
                 <label
                   htmlFor="temple-search-input"
@@ -279,7 +279,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                       setTempleId("");
                       setShowSuggestions(true);
                     }}
-                    placeholder="Type at least 2 characters to search 33,000+ temples..."
+                    placeholder="Type at least 2 characters to search temples"
                     required
                     className="w-full min-h-[44px] pl-9 pr-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                     style={{ borderColor: "var(--color-light-sandalwood)" }}
@@ -330,10 +330,10 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
               {/* Submitter Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-700">
+                  <label htmlFor="reporter-name" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
                     Your Name <span className="text-red-600">*</span>
                   </label>
-                  <input
+                  <input id="reporter-name"
                     type="text"
                     value={submittedBy}
                     onChange={(e) => setSubmittedBy(e.target.value)}
@@ -345,10 +345,10 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label className="block text-xs font-bold uppercase tracking-wider text-stone-700">
+                  <label htmlFor="reporter-email" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
                     Email Address <span className="text-red-600">*</span>
                   </label>
-                  <input
+                  <input id="reporter-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
@@ -362,10 +362,10 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
 
               {/* Category of Correction */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700">
+                <label htmlFor="report-category" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
                   Correction Category <span className="text-red-600">*</span>
                 </label>
-                <select
+                <select id="report-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as any)}
                   className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
@@ -382,10 +382,10 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
 
               {/* Proposed Changes */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700">
+                <label htmlFor="proposed-changes" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
                   Proposed Changes / Field Evidence <span className="text-red-600">*</span>
                 </label>
-                <textarea
+                <textarea id="proposed-changes"
                   rows={4}
                   value={proposedChanges}
                   onChange={(e) => setProposedChanges(e.target.value)}
@@ -398,10 +398,10 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
 
               {/* Source References & Citations */}
               <div className="space-y-1.5">
-                <label className="block text-xs font-bold uppercase tracking-wider text-stone-700">
+                <label htmlFor="report-references" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
                   Source Citation / Book / Reference URL
                 </label>
-                <input
+                <input id="report-references"
                   type="text"
                   value={sourceReferences}
                   onChange={(e) => setSourceReferences(e.target.value)}

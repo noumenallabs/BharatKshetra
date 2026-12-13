@@ -2,14 +2,14 @@
 
 Baseline is main at c49f1d9 after PR 2. The earlier audit used 71f766f. Recheck each finding against the merged baseline. For example, submission was already queue-only and production build type checking was already enabled.
 
-| Phase | Implementation order and acceptance gate |
-| --- | --- |
-| 0 | Remove startup content writes. Explicitly seed reference data. Check correction isolation, trusted ingress, challenge handling, production guards and fixture imports. |
-| 1 | Install additive migrations and roles. Test immutable revisions, stale writes, rollback, role isolation, migration replay, contracts and public visibility. |
-| 2 | Serve attributed pins and cited history through the map, drawer and canonical HTML. Test a region with more than 100 places, keyboard interaction and a JavaScript-disabled browser. |
-| 3 | Configure issuer-neutral OIDC with provisioned identities. Exercise authorized editorial actions and session expiry. |
-| 4 | Stage source observations and suggestions, then test repeated fixture imports and worker permissions. |
-| 5 | Verify localized presentation, accessibility, documentation and all repository gates. Track remaining legacy consumers before deleting compatibility fields. |
+| Phase | Implementation order and acceptance gate                                                                                                                                             |
+| ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 0     | Remove startup content writes. Explicitly seed reference data. Check correction isolation, trusted ingress, challenge handling, production guards and fixture imports.               |
+| 1     | Install additive migrations and roles. Test immutable revisions, stale writes, rollback, role isolation, migration replay, contracts and public visibility.                          |
+| 2     | Serve attributed pins and cited history through the map, drawer and canonical HTML. Test a region with more than 100 places, keyboard interaction and a JavaScript-disabled browser. |
+| 3     | Configure issuer-neutral OIDC with provisioned identities. Exercise authorized editorial actions and session expiry.                                                                 |
+| 4     | Stage source observations and suggestions, then test repeated fixture imports and worker permissions.                                                                                |
+| 5     | Verify localized presentation, accessibility, documentation and all repository gates. Track remaining legacy consumers before deleting compatibility fields.                         |
 
 ## Decisions
 

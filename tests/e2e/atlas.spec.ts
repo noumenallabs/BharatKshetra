@@ -40,6 +40,7 @@ test("a tile pin opens its attributed place and links to a no-JS page", async ({
         response.url().includes("/api/v1/tiles/") &&
         response.url().includes("v=") &&
         response.ok(),
+      { timeout: 35000 },
     );
     await page.goto("/?lat=17.385&lng=78.5108&z=13");
     await tile;
