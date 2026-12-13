@@ -8,6 +8,7 @@ import { WATERMARK_FRESH } from "../connector";
 import { allIndiaStateSlugs } from "../india-states";
 import { evaluateAdmission, type AdmissionCandidate } from "../admission-evaluator";
 import { deriveEvidenceTier } from "../evidence-tier";
+import { nonHinduFaith } from "../faith-scope";
 import { matchEntity, findCoarseDuplicate, type MatchCandidate, type ExistingEntity } from "../entity-matcher";
 import { logStructured } from "@/lib/observability/telemetry";
 
@@ -238,6 +239,20 @@ async function processSingleRawRecord(
   // Quarantined drafts are status "draft" (public-invisible) with the
   // evaluator's reasons attached, and publishing gates refuse them until a
   // curator clears the quarantine.
+  // Scope gate: the atlas maps Hindu shrines only. Open sources tag gurdwaras,
+  // churches, Jain and Buddhist sites as places of worship; they stay in the
+  // raw vault (staged above, auditable) and never become temple drafts.
+  const outOfScopeFaith = nonHinduFaith(admissionCandidate.name, patch.nameTe);
+  if (outOfScopeFaith) {
+    logStructured("INFO", "ingest scope: non-Hindu site kept in raw vault", {
+      connector: connector.id,
+      externalId: raw.externalId,
+      faith: outOfScopeFaith,
+      traceId,
+    });
+    return;
+  }
+
   const quarantined = !evalResult.admitted;
   if (quarantined && !isPlaceableForQuarantine(patch)) {
     return;

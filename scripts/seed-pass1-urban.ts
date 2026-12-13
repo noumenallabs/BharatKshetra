@@ -4,6 +4,7 @@ import { v5 as uuidv5 } from "uuid";
 import { getDb, closeDb, SEED } from "../src/lib/db";
 import type { UrbanTempleRecord } from "./validate-seed-pass";
 import { deriveEvidenceTier } from "../src/lib/ingest/evidence-tier";
+import { nonHinduFaith } from "../src/lib/ingest/faith-scope";
 
 const SEED_NS = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
 
@@ -144,7 +145,14 @@ export async function seedPass1Urban() {
   let activatedStates = 0;
   const touchedStateIds = new Set<string>();
 
+  let outOfScope = 0;
   for (const t of records) {
+    // Hindu shrines only: the swarm data includes gurdwaras, churches and Jain
+    // temples labelled with a Hindu tradition.
+    if (nonHinduFaith(t.name_en, t.name_local)) {
+      outOfScope++;
+      continue;
+    }
     const state = stateBySlug.get(t.state_slug);
     if (!state) {
       console.warn(`Skipping ${t.slug}: unknown state_slug '${t.state_slug}'`);
@@ -378,7 +386,7 @@ export async function seedPass1Urban() {
   }
 
   console.log(
-    `Pass 1 urban seed complete (${files.length} shards): ${upsertedTemples} temples upserted, ${createdDistricts} districts created, ${activatedStates} states checked/activated.`
+    `Pass 1 urban seed complete (${files.length} shards): ${upsertedTemples} temples upserted, ${createdDistricts} districts created, ${activatedStates} states checked/activated, ${outOfScope} non-Hindu records skipped.`
   );
   await closeDb();
 }
