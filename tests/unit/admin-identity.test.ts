@@ -43,3 +43,23 @@ test("routine activity does not refresh the sensitive-action sign-in window", ()
   });
   assert.equal(result?.response.status, 403);
 });
+
+test("the staff sign-in page offers the configured OIDC account", async (t) => {
+  const before = { ...process.env };
+  t.after(() => {
+    process.env = before;
+  });
+  Object.assign(process.env, {
+    AUTH_URL: "http://localhost:3000",
+    AUTH_SECRET: crypto.randomUUID(),
+    OIDC_ISSUER: "https://issuer.example.org",
+    OIDC_CLIENT_ID: "local-fixture",
+    OIDC_CLIENT_SECRET: crypto.randomUUID(),
+  });
+  const { GET } = await import("../../src/app/api/auth/[...auth]/route");
+  const response = await GET(
+    new Request("http://localhost:3000/api/auth/signin?callbackUrl=/admin"),
+  );
+  assert.equal(response.status, 200);
+  assert.match(await response.text(), /\/api\/auth\/signin\/oidc/);
+});

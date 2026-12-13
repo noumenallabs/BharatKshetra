@@ -17,7 +17,7 @@ export default async function Page({
   const record = await readDossier(id);
   if (!record) notFound();
   return (
-    <main className="mx-auto max-w-4xl space-y-5 p-6">
+    <div className="mx-auto max-w-4xl space-y-5 p-6">
       <Link className="underline" href="/admin">
         Back to editorial desk
       </Link>
@@ -35,6 +35,6 @@ export default async function Page({
         permissions={session.user.permissions ?? []}
         initial={JSON.stringify(record.draft ?? { claims: [] }, null, 2)}
       />
-    </main>
+    </div>
   );
 }

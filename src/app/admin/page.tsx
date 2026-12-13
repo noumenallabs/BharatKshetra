@@ -74,7 +74,7 @@ export default async function Workbench({
   const href = (n: number) =>
     "/admin?q=" + encodeURIComponent(query) + "&page=" + n;
   return (
-    <main className="mx-auto max-w-6xl space-y-7 p-6">
+    <div className="mx-auto max-w-6xl space-y-7 p-6">
       <header className="flex flex-wrap items-center justify-between gap-3">
         <h1 className="text-3xl font-semibold">
           Bharat Kshetra editorial desk
@@ -171,6 +171,6 @@ export default async function Workbench({
             </section>
           ),
       )}
-    </main>
+    </div>
   );
 }
