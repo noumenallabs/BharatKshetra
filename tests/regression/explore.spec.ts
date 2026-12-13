@@ -9,6 +9,7 @@ const STATE = "/andhra-pradesh";
 
 interface ApiTemple {
   slug: string;
+  canonicalUrl: string;
   name: { primary: string };
   location?: { latitude: number; longitude: number } | null;
 }
@@ -87,7 +88,8 @@ test.describe("interactive map", () => {
 
   test("a shared ?temple= link opens a card that leads with the temple and still offers Directions (detail API once lacked a location)", async ({ page, request }) => {
     const temple = await firstLocatedTemple(request);
-    await page.goto(`${STATE}?temple=${encodeURIComponent(temple.slug)}`, { waitUntil: "domcontentloaded" });
+    const state = temple.canonicalUrl.split("/")[1];
+    await page.goto(`/${state}?temple=${encodeURIComponent(temple.slug)}`, { waitUntil: "domcontentloaded" });
     const primary = page.locator(".explore-sheet .explore-primary");
     await expect(primary).toHaveText("View temple");
     await expect(primary).toHaveAttribute("href", new RegExp(`/temples/${temple.slug}$`));
@@ -117,6 +119,11 @@ test.describe("mobile sheet", () => {
   test("the sheet paints at peek, the handle expands it and Escape collapses it", async ({ page }) => {
     await page.goto(STATE, { waitUntil: "commit" });
     await page.locator(".explore-sheet").waitFor();
+    // Head stylesheets block rendering, so nothing paints before they load. Measure from there:
+    // earlier, script can read a layout the visitor never sees (production splits the CSS).
+    await page.waitForFunction(() =>
+      Array.from(document.querySelectorAll<HTMLLinkElement>('head link[rel="stylesheet"]')).every((l) => l.sheet)
+    );
     const sheet = page.locator(".explore-sheet");
     const top = async () => (await sheet.boundingBox())!.y;
     const vh = page.viewportSize()!.height;
