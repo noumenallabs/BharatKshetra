@@ -1,4 +1,4 @@
-import { describe, it } from "node:test";
+import { after, before, describe, it } from "node:test";
 import assert from "node:assert";
 import {
   GET_state,
@@ -14,6 +14,16 @@ import { GET as GET_sources } from "@/app/api/v1/sources/route";
 import { GET as GET_media } from "@/app/api/v1/media/route";
 import { publicCatalogService } from "@/lib/services/public-catalog-service";
 
+// These mocked transport tests use process-local rate limiting. Real writes
+// and the PostgreSQL bucket are exercised by integration/correction-queue.
+const databaseUrl = process.env.DATABASE_URL;
+before(() => {
+  delete process.env.DATABASE_URL;
+});
+after(() => {
+  if (databaseUrl !== undefined) process.env.DATABASE_URL = databaseUrl;
+});
+
 describe("Adversarial Contract Testing Suite - Milestone M1", () => {
   // ── 1. Section 13.1 Error Envelope Adherence ────────────────────────────────
 
@@ -23,9 +33,12 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
       publicCatalogService.getState = async () => null;
 
       try {
-        const req = new Request("http://localhost:3000/api/v1/states/non-existent-state", {
-          headers: { "x-request-id": "req-state-404" },
-        });
+        const req = new Request(
+          "http://localhost:3000/api/v1/states/non-existent-state",
+          {
+            headers: { "x-request-id": "req-state-404" },
+          },
+        );
         const res = await GET_state(req, {
           params: Promise.resolve({ stateSlug: "non-existent-state" }),
         });
@@ -48,9 +61,12 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
       publicCatalogService.getDistrict = async () => null;
 
       try {
-        const req = new Request("http://localhost:3000/api/v1/districts/non-existent-district", {
-          headers: { "x-request-id": "req-district-404" },
-        });
+        const req = new Request(
+          "http://localhost:3000/api/v1/districts/non-existent-district",
+          {
+            headers: { "x-request-id": "req-district-404" },
+          },
+        );
         const res = await GET_district(req, {
           params: Promise.resolve({ districtSlug: "non-existent-district" }),
         });
@@ -73,9 +89,12 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
       publicCatalogService.getTemple = async () => null;
 
       try {
-        const req = new Request("http://localhost:3000/api/v1/temples/unknown-temple", {
-          headers: { "x-request-id": "req-temple-404" },
-        });
+        const req = new Request(
+          "http://localhost:3000/api/v1/temples/unknown-temple",
+          {
+            headers: { "x-request-id": "req-temple-404" },
+          },
+        );
         const res = await GET_temple(req, {
           params: Promise.resolve({ templeSlug: "unknown-temple" }),
         });
@@ -98,9 +117,12 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
       publicCatalogService.getRoute = async () => null;
 
       try {
-        const req = new Request("http://localhost:3000/api/v1/routes/unknown-route", {
-          headers: { "x-request-id": "req-route-404" },
-        });
+        const req = new Request(
+          "http://localhost:3000/api/v1/routes/unknown-route",
+          {
+            headers: { "x-request-id": "req-route-404" },
+          },
+        );
         const res = await GET_route(req, {
           params: Promise.resolve({ routeSlug: "unknown-route" }),
         });
@@ -120,9 +142,12 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
 
     it("returns Section 13.1 400 VALIDATION_ERROR on invalid search query (>100 characters)", async () => {
       const longQuery = "k".repeat(101);
-      const req = new Request(`http://localhost:3000/api/v1/search?q=${longQuery}`, {
-        headers: { "x-request-id": "req-search-400" },
-      });
+      const req = new Request(
+        `http://localhost:3000/api/v1/search?q=${longQuery}`,
+        {
+          headers: { "x-request-id": "req-search-400" },
+        },
+      );
 
       const res = await GET_search(req);
       assert.strictEqual(res.status, 400);
@@ -137,13 +162,19 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
     });
 
     it("returns Section 13.1 400 VALIDATION_ERROR on invalid GET_temples query parameters", async () => {
-      const req = new Request("http://localhost:3000/api/v1/temples?limit=invalid_limit&order=sideways", {
-        headers: { "x-request-id": "req-temple-validation-1" },
-      });
+      const req = new Request(
+        "http://localhost:3000/api/v1/temples?limit=invalid_limit&order=sideways",
+        {
+          headers: { "x-request-id": "req-temple-validation-1" },
+        },
+      );
 
       const res = await GET_temples(req);
       assert.strictEqual(res.status, 400);
-      assert.strictEqual(res.headers.get("x-request-id"), "req-temple-validation-1");
+      assert.strictEqual(
+        res.headers.get("x-request-id"),
+        "req-temple-validation-1",
+      );
 
       const json = await res.json();
       assert.ok(json.error);
@@ -171,7 +202,10 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
 
       const res = await POST_corrections(req);
       assert.strictEqual(res.status, 400);
-      assert.strictEqual(res.headers.get("x-request-id"), "req-corr-validation-1");
+      assert.strictEqual(
+        res.headers.get("x-request-id"),
+        "req-corr-validation-1",
+      );
 
       const json = await res.json();
       assert.ok(json.error);
@@ -192,7 +226,10 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
 
       const res = await POST_corrections(req);
       assert.strictEqual(res.status, 500);
-      assert.strictEqual(res.headers.get("x-request-id"), "req-corr-malformed-json");
+      assert.strictEqual(
+        res.headers.get("x-request-id"),
+        "req-corr-malformed-json",
+      );
 
       const json = await res.json();
       assert.ok(json.error);
@@ -212,14 +249,20 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
         headers: { "x-request-id": customRequestId },
       });
       const resSearch = await GET_search(reqSearch);
-      assert.strictEqual(resSearch.headers.get("x-request-id"), customRequestId);
+      assert.strictEqual(
+        resSearch.headers.get("x-request-id"),
+        customRequestId,
+      );
 
       // 2. GET_sources decommissioned route
       const reqSources = new Request("http://localhost:3000/api/v1/sources", {
         headers: { "x-request-id": customRequestId },
       });
       const resSources = await GET_sources(reqSources);
-      assert.strictEqual(resSources.headers.get("x-request-id"), customRequestId);
+      assert.strictEqual(
+        resSources.headers.get("x-request-id"),
+        customRequestId,
+      );
       const jsonSources = await resSources.json();
       assert.strictEqual(jsonSources.error.requestId, customRequestId);
 
@@ -242,11 +285,15 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
       assert.match(
         resRequestId,
         /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i,
-        "Generated requestId must be a standard UUID format"
+        "Generated requestId must be a standard UUID format",
       );
 
       const json = await res.json();
-      assert.strictEqual(json.error.requestId, resRequestId, "Envelope requestId must match header");
+      assert.strictEqual(
+        json.error.requestId,
+        resRequestId,
+        "Envelope requestId must match header",
+      );
     });
   });
 
@@ -267,7 +314,11 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
 
         const etag = res1.headers.get("etag");
         assert.ok(etag, "ETag header must be returned");
-        assert.match(etag, /^W\/"[0-9a-f]{16}"$/, "ETag must follow W/\"[16 hex chars]\" format");
+        assert.match(
+          etag,
+          /^W\/"[0-9a-f]{16}"$/,
+          'ETag must follow W/"[16 hex chars]" format',
+        );
 
         // Step 2: Conditional GET with matching If-None-Match
         const req2 = new Request("http://localhost:3000/api/v1/routes", {
@@ -277,14 +328,33 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
           },
         });
         const res2 = await GET_routes(req2);
-        assert.strictEqual(res2.status, 304, "Must return HTTP 304 Not Modified");
-        assert.strictEqual(res2.headers.get("etag"), etag, "Must preserve ETag in 304 response");
-        assert.strictEqual(res2.headers.get("x-request-id"), "req-etag-2", "Must preserve x-request-id in 304 response");
-        assert.ok(res2.headers.get("cache-control"), "Must preserve Cache-Control header in 304 response");
+        assert.strictEqual(
+          res2.status,
+          304,
+          "Must return HTTP 304 Not Modified",
+        );
+        assert.strictEqual(
+          res2.headers.get("etag"),
+          etag,
+          "Must preserve ETag in 304 response",
+        );
+        assert.strictEqual(
+          res2.headers.get("x-request-id"),
+          "req-etag-2",
+          "Must preserve x-request-id in 304 response",
+        );
+        assert.ok(
+          res2.headers.get("cache-control"),
+          "Must preserve Cache-Control header in 304 response",
+        );
 
         // Step 3: Body of 304 response must be empty
         const bodyText = await res2.text();
-        assert.strictEqual(bodyText, "", "HTTP 304 response body must be empty");
+        assert.strictEqual(
+          bodyText,
+          "",
+          "HTTP 304 response body must be empty",
+        );
       } finally {
         publicCatalogService.listRoutes = origListRoutes;
       }
@@ -352,12 +422,24 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
           {
             id: "01912345-6789-7000-8000-000000000001",
             slug: "tirumala-venkateswara",
-            name: { primary: "Tirumala Venkateswara Temple", local: "తిరుమల వేంకటేశ్వర ఆలయం" },
-            district: { id: "dist-tirupati", slug: "tirupati", name: "Tirupati", localName: "తిరుపతి" },
+            name: {
+              primary: "Tirumala Venkateswara Temple",
+              local: "తిరుమల వేంకటేశ్వర ఆలయం",
+            },
+            district: {
+              id: "dist-tirupati",
+              slug: "tirupati",
+              name: "Tirupati",
+              localName: "తిరుపతి",
+            },
             locality: "Tirumala",
             tradition: "Vaishnavism",
             settings: ["Hill"],
-            location: { latitude: 13.6833, longitude: 79.35, accuracy: "site_centroid_verified" as const },
+            location: {
+              latitude: 13.6833,
+              longitude: 79.35,
+              accuracy: "site_centroid_verified" as const,
+            },
             thumbnail: null,
             scheduleStatus: "verified" as const,
             sourceStatus: "reviewed" as const,
@@ -367,7 +449,10 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
         ],
         hasMore: true,
         nextCursor: Buffer.from(
-          JSON.stringify({ name: "Tirumala Venkateswara Temple", id: "01912345-6789-7000-8000-000000000001" })
+          JSON.stringify({
+            name: "Tirumala Venkateswara Temple",
+            id: "01912345-6789-7000-8000-000000000001",
+          }),
         ).toString("base64"),
         total: 1,
       };
@@ -377,12 +462,18 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
 
       try {
         const cursor = Buffer.from(
-          JSON.stringify({ name: "Ahobilam Narasimha Temple", id: "01912345-0000-7000-8000-000000000000" })
+          JSON.stringify({
+            name: "Ahobilam Narasimha Temple",
+            id: "01912345-0000-7000-8000-000000000000",
+          }),
         ).toString("base64");
 
-        const req = new Request(`http://localhost:3000/api/v1/temples?cursor=${encodeURIComponent(cursor)}&limit=1`, {
-          headers: { "x-request-id": "req-cursor-test" },
-        });
+        const req = new Request(
+          `http://localhost:3000/api/v1/temples?cursor=${encodeURIComponent(cursor)}&limit=1`,
+          {
+            headers: { "x-request-id": "req-cursor-test" },
+          },
+        );
 
         const res = await GET_temples(req);
         assert.strictEqual(res.status, 200);
@@ -393,7 +484,9 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
         assert.ok(json.nextCursor);
 
         // Decode next cursor to verify shape
-        const decoded = JSON.parse(Buffer.from(json.nextCursor, "base64").toString("utf8"));
+        const decoded = JSON.parse(
+          Buffer.from(json.nextCursor, "base64").toString("utf8"),
+        );
         assert.strictEqual(decoded.name, "Tirumala Venkateswara Temple");
         assert.strictEqual(decoded.id, "01912345-6789-7000-8000-000000000001");
       } finally {
@@ -402,9 +495,12 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
     });
 
     it("enforces limit boundary ceiling (clamping/validating limit <= 100)", async () => {
-      const req = new Request("http://localhost:3000/api/v1/temples?limit=101", {
-        headers: { "x-request-id": "req-limit-101" },
-      });
+      const req = new Request(
+        "http://localhost:3000/api/v1/temples?limit=101",
+        {
+          headers: { "x-request-id": "req-limit-101" },
+        },
+      );
       const res = await GET_temples(req);
       assert.strictEqual(res.status, 400);
 
@@ -414,9 +510,12 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
     });
 
     it("rejects negative or zero limit", async () => {
-      const reqZero = new Request("http://localhost:3000/api/v1/temples?limit=0", {
-        headers: { "x-request-id": "req-limit-0" },
-      });
+      const reqZero = new Request(
+        "http://localhost:3000/api/v1/temples?limit=0",
+        {
+          headers: { "x-request-id": "req-limit-0" },
+        },
+      );
       const resZero = await GET_temples(reqZero);
       assert.strictEqual(resZero.status, 400);
 
@@ -447,7 +546,7 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
       assert.strictEqual(
         res2.status,
         304,
-        "Verified Remediation 1: GET_search returns 304 on matching If-None-Match"
+        "Verified Remediation 1: GET_search returns 304 on matching If-None-Match",
       );
       assert.strictEqual(res2.headers.get("etag"), etag);
       assert.strictEqual(res2.headers.get("x-request-id"), "bug1-etag-2");
@@ -455,14 +554,25 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
 
     it("VERIFIES REMEDIATION 2: GET_temples?tradition=shiva succeeds with 200", async () => {
       const origListTemples = publicCatalogService.listTemples;
-      publicCatalogService.listTemples = async () => ({ items: [], hasMore: false, nextCursor: null });
+      publicCatalogService.listTemples = async () => ({
+        items: [],
+        hasMore: false,
+        nextCursor: null,
+      });
 
       try {
-        const req = new Request("http://localhost:3000/api/v1/temples?tradition=shiva", {
-          headers: { "x-request-id": "bug2-tradition" },
-        });
+        const req = new Request(
+          "http://localhost:3000/api/v1/temples?tradition=shiva",
+          {
+            headers: { "x-request-id": "bug2-tradition" },
+          },
+        );
         const res = await GET_temples(req);
-        assert.strictEqual(res.status, 200, "Verified Remediation 2: GET_temples?tradition=shiva returns 200");
+        assert.strictEqual(
+          res.status,
+          200,
+          "Verified Remediation 2: GET_temples?tradition=shiva returns 200",
+        );
       } finally {
         publicCatalogService.listTemples = origListTemples;
       }
@@ -470,14 +580,25 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
 
     it("VERIFIES REMEDIATION 3: GET_temples?setting=hill succeeds with 200", async () => {
       const origListTemples = publicCatalogService.listTemples;
-      publicCatalogService.listTemples = async () => ({ items: [], hasMore: false, nextCursor: null });
+      publicCatalogService.listTemples = async () => ({
+        items: [],
+        hasMore: false,
+        nextCursor: null,
+      });
 
       try {
-        const req = new Request("http://localhost:3000/api/v1/temples?setting=hill", {
-          headers: { "x-request-id": "bug3-setting" },
-        });
+        const req = new Request(
+          "http://localhost:3000/api/v1/temples?setting=hill",
+          {
+            headers: { "x-request-id": "bug3-setting" },
+          },
+        );
         const res = await GET_temples(req);
-        assert.strictEqual(res.status, 200, "Verified Remediation 3: GET_temples?setting=hill returns 200");
+        assert.strictEqual(
+          res.status,
+          200,
+          "Verified Remediation 3: GET_temples?setting=hill returns 200",
+        );
       } finally {
         publicCatalogService.listTemples = origListTemples;
       }
@@ -485,14 +606,25 @@ describe("Adversarial Contract Testing Suite - Milestone M1", () => {
 
     it("VERIFIES REMEDIATION 4: GET_temples?sort=recently-reviewed succeeds with 200", async () => {
       const origListTemples = publicCatalogService.listTemples;
-      publicCatalogService.listTemples = async () => ({ items: [], hasMore: false, nextCursor: null });
+      publicCatalogService.listTemples = async () => ({
+        items: [],
+        hasMore: false,
+        nextCursor: null,
+      });
 
       try {
-        const req = new Request("http://localhost:3000/api/v1/temples?sort=recently-reviewed", {
-          headers: { "x-request-id": "bug4-sort" },
-        });
+        const req = new Request(
+          "http://localhost:3000/api/v1/temples?sort=recently-reviewed",
+          {
+            headers: { "x-request-id": "bug4-sort" },
+          },
+        );
         const res = await GET_temples(req);
-        assert.strictEqual(res.status, 200, "Verified Remediation 4: GET_temples?sort=recently-reviewed returns 200");
+        assert.strictEqual(
+          res.status,
+          200,
+          "Verified Remediation 4: GET_temples?sort=recently-reviewed returns 200",
+        );
       } finally {
         publicCatalogService.listTemples = origListTemples;
       }

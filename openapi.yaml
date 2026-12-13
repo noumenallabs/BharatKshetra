@@ -222,7 +222,7 @@ paths:
           $ref: "#/components/responses/NotFound"
   /api/v1/corrections:
     post:
-      summary: Submit correction (public, 202)
+      summary: Queue a place correction for editorial review
       requestBody:
         required: true
         content:
@@ -236,10 +236,18 @@ paths:
             x-request-id:
               schema:
                 type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CorrectionAccepted"
         "400":
           $ref: "#/components/responses/ValidationError"
         "429":
           $ref: "#/components/responses/RateLimited"
+        "500":
+          $ref: "#/components/responses/InternalError"
+        "503":
+          $ref: "#/components/responses/InternalError"
   /api/v1/admin/temples:
     get:
       summary: List drafts (admin, audit:view)
@@ -560,6 +568,31 @@ paths:
           $ref: "#/components/responses/ValidationError"
         "503":
           $ref: "#/components/responses/InternalError"
+  /api/v1/states:
+    get:
+      parameters: []
+      responses:
+        "200":
+          description: StateList
+          headers:
+            ETag:
+              schema:
+                type: string
+            x-request-id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StateList"
+        "304":
+          description: Not modified
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/InternalError"
 components:
   schemas:
     TempleSummary:
@@ -602,25 +635,25 @@ components:
         canonicalUrl:
           type: string
     CorrectionSubmission:
+      $schema: https://json-schema.org/draft/2020-12/schema
       type: object
-      required:
-        - templeName
-        - submittedBy
-        - email
-        - category
-        - proposedChanges
       properties:
+        consentGiven:
+          type: boolean
         templeId:
           type: string
         templeSlug:
           type: string
         templeName:
           type: string
+          minLength: 1
         submittedBy:
           type: string
+          minLength: 1
         email:
           type: string
           format: email
+          pattern: ^(?!\.)(?!.*\.\.)([A-Za-z0-9_'+\-\.]*)[A-Za-z0-9_+-]@([A-Za-z0-9][A-Za-z0-9\-]*\.)+[A-Za-z]{2,}$
         category:
           type: string
           enum:
@@ -635,6 +668,18 @@ components:
           minLength: 10
         sourceReferences:
           type: string
+        captchaToken:
+          description: Required when Turnstile verification is configured.
+          anyOf:
+            - type: string
+              maxLength: 2048
+            - type: "null"
+      required:
+        - templeName
+        - submittedBy
+        - email
+        - category
+        - proposedChanges
     PublishBody:
       type: object
       required:
@@ -946,6 +991,95 @@ components:
           additionalProperties: false
       required:
         - error
+      additionalProperties: false
+    CorrectionAccepted:
+      $schema: https://json-schema.org/draft/2020-12/schema
+      type: object
+      properties:
+        id:
+          type: string
+          format: uuid
+          pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+        status:
+          type: string
+          const: accepted
+        requestId:
+          type: string
+      required:
+        - id
+        - status
+        - requestId
+      additionalProperties: false
+    StateList:
+      type: object
+      properties:
+        success:
+          type: boolean
+          const: true
+        data:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+                pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+              code:
+                type: string
+              slug:
+                type: string
+              name:
+                type: object
+                properties:
+                  en:
+                    type: string
+                  te:
+                    type:
+                      - string
+                      - "null"
+                required:
+                  - en
+                  - te
+                additionalProperties: false
+              countryCode:
+                type: string
+                const: IN
+              districtCount:
+                type: integer
+                minimum: 0
+                maximum: 9007199254740991
+              publishedTempleCount:
+                type: integer
+                minimum: 0
+                maximum: 9007199254740991
+              status:
+                type: string
+                const: active
+            required:
+              - id
+              - code
+              - slug
+              - name
+              - countryCode
+              - districtCount
+              - publishedTempleCount
+              - status
+            additionalProperties: false
+        meta:
+          type: object
+          properties:
+            total:
+              type: integer
+              minimum: 0
+              maximum: 9007199254740991
+          required:
+            - total
+          additionalProperties: false
+      required:
+        - success
+        - data
+        - meta
       additionalProperties: false
   responses:
     NotFound:
