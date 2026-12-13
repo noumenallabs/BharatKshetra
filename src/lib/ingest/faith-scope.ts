@@ -35,12 +35,12 @@ const RULES: FaithRule[] = [
     faith: "jain",
     mixedWithHindu: true,
     pattern:
-      /\b(jain|jaina|jains|jinalaya\w*|jinalay|basadi|derasar|digambar|digamber|svetambar|swetambar|shwetambar|tirthankar\w*|parshvanath\w*|parshwanath\w*|parasnath\w*|parswanath\w*|adishwar\w*|adeshwar\w*|neminath\w*|chandraprabh\w*|bahubali|gommateshwar\w*|mahavira|mahavirji)\b/,
+      /\b(jain|jaina|jains|jinalaya\w*|jinalay|basadi|derasar|digambar|digamber|svetambar|swetambar|shwetambar|tirthankar\w*|parshvanath\w*|parshwanath\w*|parasnath\w*|parswanath\w*|adishwar\w*|adeshwar\w*|neminath\w*|chandraprabh\w*|bahubali|gommateshwar\w*|mahavira|mahavirji|jin mandir|jirawala)\b/,
   },
   {
     faith: "buddhist",
     mixedWithHindu: true,
-    pattern: /\b(buddhist|buddh vihar|buddha vihar|stupa|gompa|gonpa|mahabodhi|chaitya|nyingma\w*|kuti vihar|dhamma)\b/,
+    pattern: /\b(buddhist|buddh vihar|buddha vihar|stupa|gompa|gonpa|mahabodhi|chaitya|nyingma\w*|kuti vihar|dhamma|prak bodhi|pragbodhi)\b/,
   },
   {
     faith: "buddhist",
@@ -50,7 +50,9 @@ const RULES: FaithRule[] = [
     pattern: /\bmonastery\b/,
     unless: /\b(temple|vaishnava|shaiva|shiva|math|mutt|mandir|sisters|st\.?)\b/,
   },
-  { faith: "sikh", pattern: /\b(gurdwara|gurudwara|gurduara|gurdwar|sikh)\b/ },
+  // "gurdwara" is matched without a leading boundary to catch typos such as
+  // "PGurdwara"; "Singh Sabha" and "Guru Nanak" name gurdwaras.
+  { faith: "sikh", pattern: /(gurdwara|gurudwara|gurduara|gurdwar)|\b(sikh|guru nanak|singh sabha|gur singh sabha)\b/ },
   {
     faith: "christian",
     pattern:
@@ -61,6 +63,19 @@ const RULES: FaithRule[] = [
     pattern:
       /\b(st\.?|saint) (george|mary|mary's|joseph|john|jude|jude's|teresa|teresa's|andrew|andrew's|thomas|francis|paul|peter|anthony|antony|sebastian|michael|james|james'|crispin|crispin's|xavier|luke|mark|stephen|alphonsa|clare)\b/,
   },
+  // Kerala mosques: juma pally/masjid; Thazhathangady Pally is the Juma Masjid
+  // at Kottayam.
+  { faith: "islamic", pattern: /\b(juma|jumma|thazhathangady pally)\b/ },
+  {
+    // Kerala Christian names: kurishu/kurisu palli (cross chapel), Mar Thoma
+    // and Syro-Malabar churches, "valiya/cheriya pally" (great/small church),
+    // Arappally (Thiruvithamcode). "Pally" alone is not a signal: in Bengal it
+    // means a neighbourhood and many Hindu temples carry it in a place name.
+    faith: "christian",
+    pattern: /\b(kuris(h)?u\w*|marthoma\w*|mar thoma|diocese|holy cross|syro|forane|jacobite|arappally|(valiya|cheriya) ?pall[iy])\b/,
+  },
+  // Sufi shrines. Baba Ramdev Pir (Ramdevra) is a Hindu folk deity: in scope.
+  { faith: "islamic", pattern: /\b(peer|pir) baba\b/, unless: /\bramdev/ },
   { faith: "islamic", pattern: /\b(masjid|mosque|dargah|idgah|eidgah|mazar|imambara|madrasa)\b/ },
   { faith: "zoroastrian", pattern: /\b(agiary|fire temple|atash behram|atash)\b/ },
   { faith: "jewish", pattern: /\b(synagogue)\b/ },
