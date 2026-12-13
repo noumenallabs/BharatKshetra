@@ -173,3 +173,22 @@ export function Pill({
     </span>
   );
 }
+
+// ---------------------------------------------------------------------------
+// NotSavedNotice — says plainly that a section only edits this browser tab.
+// Usage: <NotSavedNotice>District edits aren't saved to the server yet.</NotSavedNotice>
+// ---------------------------------------------------------------------------
+
+export function NotSavedNotice({ children, className }: { children: React.ReactNode; className?: string }) {
+  return (
+    <p
+      role="note"
+      className={cn(
+        "mt-2.5 mb-0 max-w-xl rounded-xs border border-l-4 border-[var(--color-light-sandalwood)] border-l-[var(--color-aged-brass)] bg-[var(--color-pale-sandalwood)] px-3 py-2 text-xs leading-relaxed text-[var(--color-black-stone)]",
+        className,
+      )}
+    >
+      {children}
+    </p>
+  );
+}

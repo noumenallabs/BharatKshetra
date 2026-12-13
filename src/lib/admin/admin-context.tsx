@@ -14,7 +14,6 @@ import {
   INITIAL_ROUTES,
   INITIAL_SOURCES,
   INITIAL_CORRECTIONS,
-  INITIAL_AUDIT_EVENTS,
   INITIAL_MEDIA,
 } from "./admin-data";
 
@@ -94,7 +93,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   const [routes, setRoutes] = useState<AdminPilgrimageRoute[]>(INITIAL_ROUTES);
   const [sources, setSources] = useState<AdminSourceCitation[]>(INITIAL_SOURCES);
   const [corrections, setCorrections] = useState<AdminCorrectionSubmission[]>(INITIAL_CORRECTIONS);
-  const [auditLogs, setAuditLogs] = useState<AdminAuditEvent[]>(INITIAL_AUDIT_EVENTS);
+  const [auditLogs, setAuditLogs] = useState<AdminAuditEvent[]>([]);
   const [mediaAssets, setMediaAssets] = useState<AdminMediaItem[]>(INITIAL_MEDIA);
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
   const [isHydrated, setIsHydrated] = useState(false);
@@ -301,32 +300,27 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
 
+  // The audit trail is written by the server when a change is persisted. Rather than
+  // inventing a local entry (with a made-up actor and IP), re-read the real trail.
+  const refreshAuditLogs = useCallback(() => {
+    fetch("/api/v1/admin/audit", { credentials: "include" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => {
+        if (!j?.data || !Array.isArray(j.data)) return;
+        setAuditLogs(
+          (j.data as AdminAuditEvent[])
+            .slice()
+            .sort((a, b) => (b.timestamp ?? "").localeCompare(a.timestamp ?? "")),
+        );
+      })
+      .catch(() => {});
+  }, []);
+
   const addAuditLog = useCallback(
-    (
-      action: AdminAuditEvent["action"],
-      entityType: AdminAuditEvent["entityType"],
-      entityId: string,
-      entityName: string,
-      summary: string,
-      diffBefore?: unknown,
-      diffAfter?: unknown
-    ) => {
-      const newEvent: AdminAuditEvent = {
-        id: `aud-${Date.now()}`,
-        timestamp: new Date().toISOString(),
-        actor: { name: "Editorial Admin", email: "editor@dvara.heritage.in", role: "Administrator" },
-        action,
-        entityType,
-        entityId,
-        entityName,
-        summary,
-        diffBefore,
-        diffAfter,
-        ipAddress: "127.0.0.1",
-      };
-      setAuditLogs((prev) => [newEvent, ...prev]);
+    (..._event: [AdminAuditEvent["action"], AdminAuditEvent["entityType"], string, string, string, unknown?, unknown?]) => {
+      refreshAuditLogs();
     },
-    []
+    [refreshAuditLogs]
   );
 
   // Temple Actions — all mutations persist via the admin API first (fail
@@ -470,15 +464,14 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         prev.map((d) => {
           if (d.slug === slug) {
             const updated = { ...d, ...updates, updatedAt: new Date().toISOString() };
-            addAuditLog("UPDATE", "district", slug, updated.name.en, `Updated cultural summary/details for district ${updated.name.en}`);
             return updated;
           }
           return d;
         })
       );
-      showToast(`Updated district: "${slug}"`, "success");
+      showToast(`District changes kept in this tab only. Saving districts isn't built yet.`, "info");
     },
-    [addAuditLog, showToast]
+    [showToast]
   );
 
   // Route Actions
@@ -490,11 +483,10 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         updatedAt: new Date().toISOString(),
       };
       setRoutes((prev) => [newRoute, ...prev]);
-      addAuditLog("CREATE", "route", newRoute.slug, newRoute.title.en, `Created new pilgrimage circuit: ${newRoute.title.en}`);
-      showToast(`Created circuit: "${newRoute.title.en}"`, "success");
+      showToast(`Circuit "${newRoute.title.en}" added in this tab only. Saving circuits isn't built yet.`, "info");
       return newRoute;
     },
-    [addAuditLog, showToast]
+    [showToast]
   );
 
   const updateRoute = useCallback(
@@ -503,15 +495,14 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         prev.map((r) => {
           if (r.slug === slug) {
             const updated = { ...r, ...updates, updatedAt: new Date().toISOString() };
-            addAuditLog("UPDATE", "route", slug, updated.title.en, `Updated circuit waypoints/details for ${updated.title.en}`);
             return updated;
           }
           return r;
         })
       );
-      showToast(`Updated circuit successfully`, "success");
+      showToast(`Circuit changes kept in this tab only. Saving circuits isn't built yet.`, "info");
     },
-    [addAuditLog, showToast]
+    [showToast]
   );
 
   const deleteRoute = useCallback(
@@ -519,10 +510,9 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       const target = routes.find((r) => r.slug === slug);
       if (!target) return;
       setRoutes((prev) => prev.filter((r) => r.slug !== slug));
-      addAuditLog("DELETE", "route", slug, target.title.en, `Deleted pilgrimage circuit: ${target.title.en}`);
-      showToast(`Deleted circuit: "${target.title.en}"`, "info");
+      showToast(`Circuit "${target.title.en}" hidden in this tab only. Nothing was deleted on the server.`, "info");
     },
-    [routes, addAuditLog, showToast]
+    [routes, showToast]
   );
 
   // Source Actions
@@ -534,11 +524,10 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         updatedAt: new Date().toISOString(),
       };
       setSources((prev) => [newSource, ...prev]);
-      addAuditLog("CREATE", "source", newSource.id, newSource.title, `Registered source citation: ${newSource.title}`);
-      showToast(`Added source: "${newSource.title}"`, "success");
+      showToast(`Source "${newSource.title}" added in this tab only. Saving sources isn't built yet.`, "info");
       return newSource;
     },
-    [addAuditLog, showToast]
+    [showToast]
   );
 
   const updateSource = useCallback(
@@ -547,15 +536,14 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         prev.map((s) => {
           if (s.id === id) {
             const updated = { ...s, ...updates, updatedAt: new Date().toISOString() };
-            addAuditLog("UPDATE", "source", id, updated.title, `Updated source citation ${updated.title}`);
             return updated;
           }
           return s;
         })
       );
-      showToast(`Updated source citation`, "success");
+      showToast(`Source changes kept in this tab only. Saving sources isn't built yet.`, "info");
     },
-    [addAuditLog, showToast]
+    [showToast]
   );
 
   const deleteSource = useCallback(
@@ -563,10 +551,9 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       const target = sources.find((s) => s.id === id);
       if (!target) return;
       setSources((prev) => prev.filter((s) => s.id !== id));
-      addAuditLog("DELETE", "source", id, target.title, `Deleted source citation: ${target.title}`);
-      showToast(`Deleted source: "${target.title}"`, "info");
+      showToast(`Source "${target.title}" hidden in this tab only. Nothing was deleted on the server.`, "info");
     },
-    [sources, addAuditLog, showToast]
+    [sources, showToast]
   );
 
   // Correction Actions — persisted to PostgreSQL via PATCH /api/v1/admin/corrections/:id (fail-closed)
@@ -670,11 +657,10 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         createdAt: new Date().toISOString(),
       };
       setMediaAssets((prev) => [newMedia, ...prev]);
-      addAuditLog("CREATE", "media", newMedia.id, newMedia.title, `Uploaded and registered media asset: ${newMedia.title}`);
-      showToast(`Uploaded media: "${newMedia.title}"`, "success");
+      showToast(`Media "${newMedia.title}" added in this tab only. Nothing was uploaded.`, "info");
       return newMedia;
     },
-    [addAuditLog, showToast]
+    [showToast]
   );
 
   const updateMedia = useCallback(
@@ -683,15 +669,14 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         prev.map((m) => {
           if (m.id === id) {
             const updated = { ...m, ...updates };
-            addAuditLog("UPDATE", "media", id, updated.title, `Updated metadata for media asset ${updated.title}`);
             return updated;
           }
           return m;
         })
       );
-      showToast(`Updated media metadata`, "success");
+      showToast(`Media changes kept in this tab only. Saving media isn't built yet.`, "info");
     },
-    [addAuditLog, showToast]
+    [showToast]
   );
 
   const deleteMedia = useCallback(
@@ -699,10 +684,9 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       const target = mediaAssets.find((m) => m.id === id);
       if (!target) return;
       setMediaAssets((prev) => prev.filter((m) => m.id !== id));
-      addAuditLog("DELETE", "media", id, target.title, `Deleted media asset: ${target.title}`);
-      showToast(`Deleted media asset: "${target.title}"`, "info");
+      showToast(`Media "${target.title}" hidden in this tab only. Nothing was deleted on the server.`, "info");
     },
-    [mediaAssets, addAuditLog, showToast]
+    [mediaAssets, showToast]
   );
 
   const resetToSeedData = useCallback(() => {
@@ -711,7 +695,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
     setRoutes(INITIAL_ROUTES);
     setSources(INITIAL_SOURCES);
     setCorrections(INITIAL_CORRECTIONS);
-    setAuditLogs(INITIAL_AUDIT_EVENTS);
+    setAuditLogs([]);
     setMediaAssets(INITIAL_MEDIA);
     showToast("Reset admin workbench to initial seed data", "info");
   }, [showToast]);

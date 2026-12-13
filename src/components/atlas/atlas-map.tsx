@@ -53,6 +53,80 @@ function buildCountMap(
   return result;
 }
 
+type MapPadding = { top: number; bottom: number; left: number; right: number };
+
+const OVERLAY_GAP = 24;
+
+/**
+ * Padding that keeps a fitted view clear of the panels drawn over the map
+ * (title card, stats dock, route band, district rail, temple drawer, zoom
+ * tools). Measured from the DOM so it follows the real layout at every width
+ * instead of guessing numbers per breakpoint.
+ */
+function measureOverlayPadding(container: HTMLElement | null, fallback: MapPadding): MapPadding {
+  const area = container?.closest(".map-area") as HTMLElement | null;
+  if (!area) return fallback;
+  const box = area.getBoundingClientRect();
+  if (box.width === 0 || box.height === 0) return fallback;
+  const pad: MapPadding = { top: OVERLAY_GAP, bottom: OVERLAY_GAP, left: OVERLAY_GAP, right: OVERLAY_GAP };
+  const shown = (el: Element) => {
+    const r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 ? r : null;
+  };
+
+  area.querySelectorAll(".map-dock, .route-band, .rail").forEach((el) => {
+    const r = shown(el);
+    if (r) pad.bottom = Math.max(pad.bottom, box.bottom - r.top + OVERLAY_GAP);
+  });
+
+  // A card in a corner can be cleared from the side or from the top: reserve whichever costs less map.
+  area.querySelectorAll(".map-title, .focus-head").forEach((el) => {
+    const r = shown(el);
+    if (!r) return;
+    const fromLeft = r.right - box.left + OVERLAY_GAP;
+    const fromTop = r.bottom - box.top + OVERLAY_GAP;
+    if (fromLeft / box.width <= fromTop / box.height) pad.left = Math.max(pad.left, fromLeft);
+    else pad.top = Math.max(pad.top, fromTop);
+  });
+
+  area.querySelectorAll(".map-tools").forEach((el) => {
+    const r = shown(el);
+    if (r && r.top - box.top < box.height / 2) pad.right = Math.max(pad.right, box.right - r.left + 8);
+  });
+
+  // The drawer slides in with a transform, so read its laid-out size rather than its current rect.
+  const drawer = area.querySelector(".drawer.open") as HTMLElement | null;
+  if (drawer && drawer.offsetWidth > 0) {
+    if (drawer.offsetWidth < box.width * 0.6) {
+      const right = parseFloat(getComputedStyle(drawer).right) || 0;
+      pad.right = Math.max(pad.right, drawer.offsetWidth + right + OVERLAY_GAP);
+    } else {
+      // Phone layout: the drawer is a bottom sheet.
+      pad.bottom = Math.max(pad.bottom, drawer.offsetHeight + OVERLAY_GAP);
+    }
+  }
+
+  // Always leave at least 30% of each axis for the map itself.
+  const fit = (a: number, b: number, size: number): [number, number] => {
+    const max = size * 0.7;
+    if (a + b <= max) return [a, b];
+    const k = max / (a + b);
+    return [Math.round(a * k), Math.round(b * k)];
+  };
+  [pad.left, pad.right] = fit(pad.left, pad.right, box.width);
+  [pad.top, pad.bottom] = fit(pad.top, pad.bottom, box.height);
+  return pad;
+}
+
+const ALL_INDIA_BOUNDS: [[number, number], [number, number]] = [
+  [68.0, 6.5],
+  [97.5, 37.2],
+];
+const AP_BOUNDS: [[number, number], [number, number]] = [
+  [76.7, 12.6],
+  [84.8, 19.2],
+];
+
 function matchesTraditionFilter(t: { deity: string; traditionSlug?: string | null }, filterTraditions: string[]): boolean {
   if (filterTraditions.length === 0) return true;
   const deityLow = t.deity.toLowerCase();
@@ -224,6 +298,11 @@ export function AtlasMap({
   const lastMvtStateRef = useRef<string>(stateSlug);
   const prevSelectedDistrictRef = useRef<string | null>(selectedDistrict);
   const prevStateSlugRef = useRef<string>(stateSlug);
+  const prevSelectedTempleRef = useRef<string | null>(null);
+  // Coordinates of the pin the visitor just clicked, so the camera can stay on it.
+  const clickedTempleRef = useRef<{ id: string; lng: number; lat: number } | null>(null);
+  // A temple selected before its coordinates were known (deep link); focus it once they arrive.
+  const pendingTempleFocusRef = useRef<string | null>(null);
   // Overview mode renders live PostGIS MVT vector dots; only fetch district JSON when a district is selected.
   const templeApiUrl = selectedDistrict
     ? `/api/v1/temples?district=${encodeURIComponent(selectedDistrict)}&limit=100`
@@ -412,37 +491,6 @@ export function AtlasMap({
     }
 
     try {
-      // OpenStreetMap provides an authentic, high-detail cartographic basemap with topography, rivers, coastlines, and cities
-      const osmBasemapStyle: any = {
-        version: 8,
-        name: "Bharat Kshetra",
-        sources: {
-          "osm-tiles": {
-            type: "raster",
-            tiles: [
-              "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png",
-              "https://b.tile.openstreetmap.org/{z}/{x}/{y}.png",
-              "https://c.tile.openstreetmap.org/{z}/{x}/{y}.png",
-            ],
-            tileSize: 256,
-            attribution: '&copy; OpenStreetMap contributors',
-          },
-        },
-        layers: [
-          {
-            id: "background",
-            type: "background",
-            paint: { "background-color": mapPalette.land },
-          },
-          {
-            id: "osm-tiles-layer",
-            type: "raster",
-            source: "osm-tiles",
-            minzoom: 0,
-            maxzoom: 19,
-          },
-        ],
-      };
       // Positron is OpenFreeMap's raster-free vector basemap (eliminates ~1.2 MB of ne2sr PNGs + 119 KB sprite sheet)
       const defaultVectorStyle = "https://tiles.openfreemap.org/styles/positron";
       const basemapStyle: any = process.env.NEXT_PUBLIC_BASEMAP_STYLE
@@ -452,16 +500,19 @@ export function AtlasMap({
       const isMobileInit = typeof window !== "undefined" && window.innerWidth <= 767;
       const defaultCenter: [number, number] = isAllIndia ? [78.96, 22.5] : [80.5, 15.8];
       const defaultZoom = isAllIndia ? 4.6 : 5.5;
-      const initialPadding = isMobileInit
-        ? { top: 56, bottom: 118, left: 12, right: 12 }
-        : { top: 64, bottom: 150, left: 340, right: 40 };
+      const initialPadding = measureOverlayPadding(
+        mapContainer.current,
+        isMobileInit
+          ? { top: 56, bottom: 150, left: 12, right: 12 }
+          : { top: 64, bottom: 190, left: 340, right: 88 },
+      );
 
       let initialBounds: [[number, number], [number, number]] | undefined;
       if (!selectedDistrict) {
         if (isAllIndia) {
-          initialBounds = [[68.0, 7.5], [97.5, 36.5]];
+          initialBounds = ALL_INDIA_BOUNDS;
         } else if (stateSlug === "andhra-pradesh") {
-          initialBounds = [[76.7, 12.6], [84.8, 19.2]];
+          initialBounds = AP_BOUNDS;
         } else if (districts && districts.length > 0) {
           const lngs = districts.map((d) => d.centroidLng).filter(Boolean);
           const lats = districts.map((d) => d.centroidLat).filter(Boolean);
@@ -583,15 +634,6 @@ export function AtlasMap({
             .catch(() => {});
         }
 
-        // Route line source
-        map.addSource("district-route-line", {
-          type: "geojson",
-          data: {
-            type: "FeatureCollection",
-            features: [],
-          },
-        });
-
         // Phase 3: Temple markers → clustered vector symbols (native cluster, not HTML per temple)
         map.addSource("temples", {
           type: "geojson",
@@ -673,7 +715,7 @@ export function AtlasMap({
           layout: { visibility: apOverlayVisibility },
           paint: {
             "fill-color": ["get", "color"],
-            "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.45, 0.2],
+            "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.72, 0.55],
           },
         });
 
@@ -874,31 +916,27 @@ export function AtlasMap({
           },
         });
 
-        map.addLayer({
-          id: "district-route-trace",
-          type: "line",
-          source: "district-route-line",
-          paint: {
-            "line-color": mapPalette.route,
-            "line-width": 2,
-            "line-dasharray": [3, 3],
-          },
-        });
-
-        // Click handler on live MVT temple pins
-        map.on("click", "temples-mvt-dots", (e: any) => {
-          const props = e.features?.[0]?.properties as any;
-          const slug = props?.canonical_slug || props?.id;
-          const distSlug = props?.district_slug;
-          if (distSlug) onDistrictSelectRef.current(String(distSlug));
-          if (slug) onTempleSelectRef.current(String(slug));
-        });
-
         const mvtPopup = new maplibregl.Popup({
           closeButton: false,
           closeOnClick: false,
           offset: 10,
         });
+
+        // Click handler on live MVT temple pins
+        map.on("click", "temples-mvt-dots", (e: any) => {
+          const feat = e.features?.[0];
+          const props = feat?.properties as any;
+          const slug = props?.canonical_slug || props?.id;
+          const distSlug = props?.district_slug;
+          const coords = feat?.geometry?.coordinates;
+          mvtPopup.remove();
+          if (slug && Array.isArray(coords)) {
+            clickedTempleRef.current = { id: String(slug), lng: Number(coords[0]), lat: Number(coords[1]) };
+          }
+          if (distSlug) onDistrictSelectRef.current(String(distSlug));
+          if (slug) onTempleSelectRef.current(String(slug));
+        });
+        map.on("movestart", () => mvtPopup.remove());
         map.on("mouseenter", "temples-mvt-dots", (e: any) => {
           map.getCanvas().style.cursor = "pointer";
           const feat = e.features?.[0];
@@ -1009,7 +1047,7 @@ export function AtlasMap({
                   center: [d.centroidLng, d.centroidLat],
                   zoom: 8.8,
                   duration: 650,
-                  padding: { top: 68, bottom: 88, left: 16, right: 16 },
+                  padding: measureOverlayPadding(mapContainer.current, { top: 68, bottom: 88, left: 16, right: 16 }),
                 });
                 map.setPaintProperty("district-stroke", "line-color", [
                   "case",
@@ -1152,22 +1190,6 @@ export function AtlasMap({
         0.4,
       ]);
 
-      const district = districts.find(
-        (d) => d.slug === selectedDistrict || d.id === selectedDistrict
-      );
-      if (district) {
-        try {
-          map.flyTo({
-            center: [district.centroidLng, district.centroidLat],
-            zoom: 8.8,
-            duration: 650,
-            padding: { top: 68, bottom: 88, left: 16, right: 16 },
-          });
-        } catch {
-          // flyTo failure (e.g., map destroyed) — no-op, DistrictList remains usable
-        }
-      }
-
       // DB-backed temple markers — filtered from districtTemples fetched via /api/v1/temples (P0-01)
       const temples = districtTemples.filter((t) => {
         if (!matchesTraditionFilter(t, filters.tradition)) {
@@ -1185,27 +1207,6 @@ export function AtlasMap({
         }
         return true;
       });
-
-      // Update route line
-      const lineCoords = temples.map((t) => [t.lng, t.lat]);
-      const routeLineSource = map.getSource("district-route-line") as any;
-      if (routeLineSource && lineCoords.length > 1) {
-        routeLineSource.setData({
-          type: "FeatureCollection",
-          features: [
-            {
-              type: "Feature",
-              properties: {},
-              geometry: {
-                type: "LineString",
-                coordinates: lineCoords,
-              },
-            },
-          ],
-        });
-      } else if (routeLineSource) {
-        routeLineSource.setData({ type: "FeatureCollection", features: [] });
-      }
 
       // Collect active DB-backed temples to render as icon pin markers (no client mock fallback)
       const activeTemplesToRender = temples;
@@ -1225,6 +1226,7 @@ export function AtlasMap({
         `;
         el.addEventListener("click", (ev) => {
           ev.stopPropagation();
+          clickedTempleRef.current = { id: t.id, lng: t.lng, lat: t.lat };
           if (t.districtSlug) onDistrictSelectRef.current(t.districtSlug);
           onTempleSelectRef.current(t.id);
         });
@@ -1235,12 +1237,60 @@ export function AtlasMap({
           markersRef.current.push(marker);
         } catch {}
       }
-    } else {
-      // Clear line
-      const routeLineSource = map.getSource("district-route-line") as any;
-      if (routeLineSource) {
-        routeLineSource.setData({ type: "FeatureCollection", features: [] });
+
+      // The district's temples are drawn as HTML pins above, so hide their vector dots to avoid double pins.
+      const pinnedIds = activeTemplesToRender.map((t) => t.id);
+      const notPinned = [
+        "!",
+        ["in", ["coalesce", ["get", "canonical_slug"], ["to-string", ["get", "id"]]], ["literal", pinnedIds]],
+      ];
+      ["temples-mvt-dots", "temples-mvt-labels"].forEach((layerId) => {
+        try {
+          if (map.getLayer(layerId)) map.setFilter(layerId, notPinned);
+        } catch {}
+      });
+
+      // Camera: a newly chosen temple stays in view beside the drawer; otherwise frame the newly chosen district.
+      const templeChanged = prevSelectedTempleRef.current !== selectedTemple;
+      const districtChanged = prevSelectedDistrictRef.current !== selectedDistrict;
+      if (templeChanged) pendingTempleFocusRef.current = selectedTemple;
+      let templeTarget: { lng: number; lat: number } | null = null;
+      if (selectedTemple && pendingTempleFocusRef.current === selectedTemple) {
+        const clicked = clickedTempleRef.current;
+        const listed = districtTemples.find((t) => t.id === selectedTemple);
+        templeTarget = clicked && clicked.id === selectedTemple ? clicked : listed ?? null;
       }
+      const padding = measureOverlayPadding(mapContainer.current, { top: 68, bottom: 88, left: 16, right: 16 });
+      try {
+        if (templeTarget) {
+          pendingTempleFocusRef.current = null;
+          map.easeTo({
+            center: [templeTarget.lng, templeTarget.lat],
+            zoom: Math.max(map.getZoom(), 10),
+            duration: 650,
+            padding,
+          });
+        } else if (districtChanged) {
+          const district = districts.find((d) => d.slug === selectedDistrict || d.id === selectedDistrict);
+          if (district) {
+            map.flyTo({
+              center: [district.centroidLng, district.centroidLat],
+              zoom: 8.8,
+              duration: 650,
+              padding,
+            });
+          }
+        }
+      } catch {
+        // Camera failure (e.g., map destroyed) — no-op, DistrictList remains usable
+      }
+    } else {
+      pendingTempleFocusRef.current = null;
+      ["temples-mvt-dots", "temples-mvt-labels"].forEach((layerId) => {
+        try {
+          if (map.getLayer(layerId)) map.setFilter(layerId, null);
+        } catch {}
+      });
 
       map.setPaintProperty("district-stroke", "line-color", mapPalette.districtStroke);
       map.setPaintProperty("district-stroke", "line-width", 1.2);
@@ -1254,33 +1304,15 @@ export function AtlasMap({
       if (shouldRefit) {
         const isMobile = typeof window !== "undefined" && window.innerWidth <= 767;
         const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
+        const padding = measureOverlayPadding(
+          mapContainer.current,
+          isMobile ? { top: 56, bottom: 150, left: 12, right: 12 } : { top: 64, bottom: 190, left: 340, right: 88 },
+        );
         try {
           if (isAllIndia) {
-            map.fitBounds(
-              [
-                [68.0, 7.5],
-                [97.5, 36.5],
-              ],
-              {
-                padding: isMobile
-                  ? { top: 56, bottom: 118, left: 12, right: 12 }
-                  : { top: 64, bottom: 150, left: 340, right: 40 },
-                duration: 400,
-              }
-            );
+            map.fitBounds(ALL_INDIA_BOUNDS, { padding, duration: 400 });
           } else if (stateSlug === "andhra-pradesh") {
-            map.fitBounds(
-              [
-                [76.7, 12.6],
-                [84.8, 19.2],
-              ],
-              {
-                padding: isMobile
-                  ? { top: 56, bottom: 118, left: 12, right: 12 }
-                  : { top: 64, bottom: 150, left: 340, right: 40 },
-                duration: 400,
-              }
-            );
+            map.fitBounds(AP_BOUNDS, { padding, duration: 400 });
           } else if (districts.length > 0) {
             const lngs = districts.map((d) => d.centroidLng).filter((n) => typeof n === "number");
             const lats = districts.map((d) => d.centroidLat).filter((n) => typeof n === "number");
@@ -1294,12 +1326,7 @@ export function AtlasMap({
                   [minLng, minLat],
                   [maxLng, maxLat],
                 ],
-                {
-                  padding: isMobile
-                    ? { top: 90, bottom: 150, left: 16, right: 16 }
-                    : { top: 75, bottom: 95, left: 340, right: 40 },
-                  duration: 400,
-                }
+                { padding, duration: 400 },
               );
             }
           }
@@ -1307,6 +1334,7 @@ export function AtlasMap({
       }
     }
     prevSelectedDistrictRef.current = selectedDistrict;
+    prevSelectedTempleRef.current = selectedTemple;
     prevStateSlugRef.current = stateSlug;
   }, [selectedDistrict, selectedTemple, districts, filters, fallbackMode, webglSupported, mapError, showToast, districtTemples, maplibregl, mapReady, stateSlug]);
 
@@ -1352,10 +1380,11 @@ export function AtlasMap({
     } else {
       const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
       try {
+        const padding = measureOverlayPadding(mapContainer.current, { top: 64, bottom: 190, left: 340, right: 88 });
         if (isAllIndia) {
-          mapRef.current?.easeTo({ center: [78.96, 22.5], zoom: 4.6, duration: 400 });
+          mapRef.current?.fitBounds(ALL_INDIA_BOUNDS, { padding, duration: 400 });
         } else {
-          mapRef.current?.easeTo({ center: [80.5, 15.8], zoom: 6.0, duration: 400 });
+          mapRef.current?.fitBounds(AP_BOUNDS, { padding, duration: 400 });
         }
       } catch {}
     }
@@ -1555,6 +1584,19 @@ export function AtlasMap({
           <LocateFixed size={18} />
         </button>
       </div>
+
+      <p className="map-credit">
+        <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">
+          OpenFreeMap
+        </a>{" "}
+        <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">
+          © OpenMapTiles
+        </a>{" "}
+        Data from{" "}
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
+          OpenStreetMap
+        </a>
+      </p>
 
       {/* Hidden table fallback for choropleth a11y when map present but JS-off or screen reader */}
       <table

@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
+import { NotSavedNotice } from "@/app/admin/ui";
 import { AdminSourceCitation } from "@/lib/admin/admin-data";
 import {
   BookOpen,
@@ -142,6 +143,7 @@ export default function AdminSourcesPage() {
           <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
             Master bibliography of epigraphical volumes (Epigraphia Indica, South Indian Inscriptions), Mackenzie Kaifiyats, gazetteers, and puranic manuscripts.
           </p>
+          <NotSavedNotice>Source edits aren't saved to the server yet. They stay in this tab and are lost when you reload.</NotSavedNotice>
         </div>
 
         <button
