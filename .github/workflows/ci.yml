@@ -18,6 +18,11 @@ concurrency:
 permissions:
   contents: read
 
+env:
+  DATABASE_URL: postgresql://dvara_user:dvara_password@127.0.0.1:5432/bk_test
+  PUBLIC_DATABASE_URL: postgresql://dvara_user:dvara_password@127.0.0.1:5432/bk_test
+  ALLOW_DEV_BYPASS: "false"
+
 jobs:
   ci:
     name: ci
@@ -29,10 +34,10 @@ jobs:
         env:
           POSTGRES_USER: dvara_user
           POSTGRES_PASSWORD: dvara_password
-          POSTGRES_DB: dvara_db
+          POSTGRES_DB: bk_test
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U dvara_user"
+          --health-cmd "pg_isready -U dvara_user -d bk_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -56,28 +61,30 @@ jobs:
         run: pnpm lint
 
       - name: Format check
-        run: pnpm exec prettier --check .
+        run: pnpm format:check
+        env:
+          FORMAT_BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD^' }}
+
+      - name: Runtime fixture isolation
+        run: pnpm fixtures:check
 
       - name: Typecheck
         run: pnpm typecheck
 
-      # --- build (blocks merge) ---
-      - name: Build
-        run: pnpm build
-        env:
-          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
-          NEXTAUTH_SECRET: ci-secret-32-chars-minimum-length!!
-          ALLOW_DEV_BYPASS: "false"
-
       - name: DB migrate
-        run: pnpm db:migrate
-        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
+        run: pnpm db:migrate:test
 
       - name: DB seed
         run: pnpm db:seed
-        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
+
+      # --- build (blocks merge) ---
+      - name: Build
+        run: pnpm build
 
       # --- tests (blocks merge) ---
+      - name: PostGIS integration tests
+        run: pnpm test:integration
+
       - name: Contract tests
         run: pnpm test:contract
 
@@ -100,28 +107,32 @@ jobs:
       - name: Gitleaks secret scan
         uses: gitleaks/gitleaks-action@v2
 
+      - uses: hashicorp/setup-terraform@v3
+      - name: Initialize Terraform validation
+        run: terraform -chdir=infrastructure/terraform init -backend=false
       - name: Terraform validate
         run: pnpm terraform:validate
 
   e2e:
-    name: e2e
-    needs: ci
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
+    name: e2e (${{ matrix.suite }})
     strategy:
       fail-fast: false
       matrix:
-        shard: [1, 2, 3, 4]
+        suite: [visitor, 1, 2, 3, 4]
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
     services:
       postgres:
         image: postgis/postgis:17-3.5
         env:
           POSTGRES_USER: dvara_user
           POSTGRES_PASSWORD: dvara_password
-          POSTGRES_DB: dvara_db
+          POSTGRES_DB: bk_test
         ports: ["5432:5432"]
         options: >-
-          --health-cmd "pg_isready -U dvara_user"
+          --health-cmd "pg_isready -U dvara_user -d bk_test"
           --health-interval 10s
           --health-timeout 5s
           --health-retries 5
@@ -134,31 +145,31 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
       - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
+        run: pnpm exec playwright install --with-deps chromium ${{ matrix.suite != 'visitor' && 'firefox webkit' || '' }}
       - name: DB migrate
         run: pnpm db:migrate
-        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
       - name: DB seed
         run: pnpm db:seed
-        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
-      - name: Build
-        run: pnpm build
-        env:
-          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
-          NEXTAUTH_SECRET: ci-secret-32-chars-minimum-length!!
-          ALLOW_DEV_BYPASS: "false"
-      - name: Run Playwright tests (shard ${{ matrix.shard }}/4)
-        run: pnpm exec playwright test --shard=${{ matrix.shard }}/4
-        env:
-          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
-          PLAYWRIGHT_BASE_URL: http://localhost:3000
+      - name: Start isolated local app
+        run: |
+          pnpm dev --webpack --hostname 127.0.0.1 > "$RUNNER_TEMP/atlas.log" 2>&1 &
+          curl --fail --silent --show-error --retry 30 --retry-delay 2 --retry-connrefused "$PLAYWRIGHT_BASE_URL/api/v1/catalog-version"
+      - name: Check visitor flows and accessibility on desktop and mobile
+        if: matrix.suite == 'visitor'
+        run: pnpm exec playwright test tests/e2e tests/a11y --project=B1-chromium-V1-1440x900 --project=B1-chromium-V6-360x800 --workers=1
+      - name: Run visual regression suite
+        if: matrix.suite != 'visitor'
+        run: pnpm test:visual --shard=${{ matrix.suite }}/4
+      - name: Show server diagnostics
+        if: failure()
+        run: tail -100 "$RUNNER_TEMP/atlas.log"
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: playwright-report-${{ matrix.shard }}
+          name: playwright-report-${{ matrix.suite }}
           path: playwright-report/
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: test-results-${{ matrix.shard }}
+          name: test-results-${{ matrix.suite }}
           path: test-results/
