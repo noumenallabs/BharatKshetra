@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Users, Shield, UserPlus, CheckCircle2, Search, Filter } from "lucide-react";
+import { NotSavedNotice } from "@/app/admin/ui";
 import type { AdminRole } from "@/server/auth/roles";
 
 interface AdminUser {
@@ -77,10 +78,16 @@ export default function AdminUsersPage() {
           <p className="text-sm text-stone-500 mt-0.5">
             Role-based access control with separation of duties enforcement.
           </p>
+          <NotSavedNotice>
+            This is a sample list. Staff accounts aren&rsquo;t connected to the server yet, so changes and invites do
+            nothing.
+          </NotSavedNotice>
         </div>
         <button
           type="button"
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xs shadow-2xs text-white"
+          disabled
+          title="Inviting staff isn't built yet"
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xs shadow-2xs text-white opacity-50 cursor-not-allowed"
           style={{ backgroundColor: "var(--color-kumkum)" }}
         >
           <UserPlus size={14} />

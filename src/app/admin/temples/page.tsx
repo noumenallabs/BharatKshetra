@@ -821,7 +821,7 @@ export default function AdminTemplesPage() {
 
                           <button
                             onClick={() => setDeletingTemple(temple)}
-                            title="Delete temple record"
+                            title="Archive temple record"
                             style={{
                               padding: "6px 8px",
                               background: "rgba(197, 40, 61, 0.08)",
@@ -1833,11 +1833,11 @@ export default function AdminTemplesPage() {
               >
                 <AlertTriangle size={22} color="var(--color-kumkum)" />
               </div>
-              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Confirm Deletion</h3>
+              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Archive this temple?</h3>
             </div>
 
             <p style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-black-stone)", marginBottom: 20 }}>
-              Are you sure you want to delete the temple record <strong>&ldquo;{deletingTemple.name.en}&rdquo;</strong>? This will remove all associated epigraphical records, timings, and sthala purana metadata.
+              <strong>&ldquo;{deletingTemple.name.en}&rdquo;</strong> will be archived and taken off the public atlas. Its inscriptions, timings and sthala purana stay on file, and you can restore it by changing its status.
             </p>
 
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
@@ -1871,7 +1871,7 @@ export default function AdminTemplesPage() {
                   cursor: "pointer",
                 }}
               >
-                Delete Record
+                Archive record
               </button>
             </div>
           </div>

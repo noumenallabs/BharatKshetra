@@ -378,6 +378,7 @@ body {
 }
 
 .map-dock .legend {
+  grid-column: -2;
   white-space: nowrap;
   min-width: 0;
   flex-wrap: wrap;
@@ -1903,6 +1904,47 @@ body {
 .map-tool:focus-visible {
   background: var(--color-pale-sandalwood);
   color: var(--color-kumkum);
+}
+
+/* Basemap credit: required by the OpenFreeMap and OpenStreetMap licences, kept clear of the panels. */
+.map-credit {
+  position: absolute;
+  right: 24px;
+  top: 152px;
+  z-index: 20;
+  max-width: 128px;
+  margin: 0;
+  text-align: right;
+  font-size: 10px;
+  line-height: 1.4;
+  color: var(--color-soft-stone);
+  text-shadow: 0 0 3px var(--bk-paper-raised);
+}
+
+.map-credit a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.map-credit a:hover,
+.map-credit a:focus-visible {
+  color: var(--color-kumkum);
+  text-decoration: underline;
+}
+
+.map-area:has(.drawer.open) .map-credit {
+  right: 480px;
+}
+
+@media (max-width: 767px) {
+  .map-credit {
+    top: 8px;
+    right: 12px;
+  }
+
+  .map-area:has(.drawer.open) .map-credit {
+    right: 12px;
+  }
 }
 
 .map-title {
