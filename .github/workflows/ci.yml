@@ -123,6 +123,8 @@ jobs:
     timeout-minutes: 20
     env:
       PLAYWRIGHT_BASE_URL: http://127.0.0.1:3000
+      # This job only runs a development server bound to loopback with disposable test data.
+      ALLOW_DEV_BYPASS: "true"
     services:
       postgres:
         image: postgis/postgis:17-3.5
