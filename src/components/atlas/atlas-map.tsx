@@ -46,9 +46,11 @@ type GeoFeature = {
 };
 type GeoCollection = { type: "FeatureCollection"; features: GeoFeature[] };
 
+// Pan limit. It clamps the whole viewport, panels included, so it leaves room for
+// the camera to lift India clear of the sheet and dock without being pushed back.
 const INDIA_MAX_BOUNDS: [[number, number], [number, number]] = [
-  [60, 2],
-  [100, 40],
+  [40, -10],
+  [120, 48],
 ];
 const USER_LOCATION_EMPTY: GeoCollection = { type: "FeatureCollection", features: [] };
 const LOCATE_DENIED_MESSAGE =
