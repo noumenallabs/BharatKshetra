@@ -1,98 +1,74 @@
 # Bharat Kshetra — The Living Temple Atlas
 
-An evidence-governed sacred geography atlas platform preserving the distinction between epigraphical history, scholarly interpretation, living ritual, oral traditions, and practical visit planning across India's temple landscape.
+Bharat Kshetra maps attributed temple locations across India. A **place** supplies a pin, a name, location accuracy and a source. An optional **dossier** adds reviewed history with a citation for each claim. Andhra Pradesh is the first focus for dossiers.
 
-## Technical Architecture
+Visitors can browse `/`, `/{state}` and `/{state}/{district}`, search at `/search` and open `/temples/{slug}` without JavaScript. MapLibre adds interactive pins from versioned PostGIS vector tiles. The drawer reads `/api/v1/places/{slug}`. Reports submitted at `/corrections` enter an editorial queue.
 
-- **Web Application**: Next.js 16 (App Router), React 19, TypeScript strict mode, Tailwind CSS.
-- **Data & Spatial Store**: PostgreSQL 17 + PostGIS 3.5 managed through Kysely typed query builder.
-- **Background Processing**: Graphile Worker executing media derivatives, retention cleanups, search indexing, and freshness monitors.
-- **Authentication & RBAC**: Auth.js with OIDC for administrative workbench access.
-- **Observability**: OpenTelemetry structured traces and CloudWatch metrics.
-- **Infrastructure**: Terraform provisioning ECS Fargate, Multi-AZ RDS, S3, and CloudFront in AWS Mumbai (`ap-south-1`).
+## Local setup
 
----
+Use Node 22, pnpm 9.15.3 and PostgreSQL 17 with PostGIS 3.5. Create a disposable loopback database ending in `_test`. Use a local migration account that can install the extensions, create group roles and assume `bk_public`. Keep the URL in the shell for the TypeScript CLIs. Next.js also reads `.env.local`.
 
-## Local Development Setup
-
-### Prerequisites
-
-- **Node.js**: `22.x` (see `.nvmrc`)
-- **pnpm**: `9.15.3` (`corepack enable pnpm`)
-- **PostgreSQL**: `17` with `postgis` 3.5 extension
-
-### 1. Environment Configuration
-
-Copy the sample environment variables:
-```bash
+```sh
+pnpm install --frozen-lockfile
 cp .env.example .env.local
-```
-
-Configure your local database connection string in `.env.local`:
-```bash
-DATABASE_URL="postgresql://postgres:postgres@localhost:5432/dvara_dev"
-```
-
-### 2. Install Dependencies
-```bash
-pnpm install
-```
-
-### 3. Database Migrations & Seeds
-Run database schema migrations and seed launch content:
-```bash
-pnpm db:migrate
+# Edit .env.local for your local database before loading it.
+set -a
+. ./.env.local
+set +a
+pnpm db:migrate:test
+pnpm db:migrate --status
 pnpm db:seed
-```
-
-### 4. Running Web and Worker Processes
-Run the Next.js local development server:
-```bash
 pnpm dev
 ```
 
-Run the background job worker (in a separate terminal):
-```bash
-pnpm dev:worker
+Open [the atlas](http://localhost:3000). A new database contains reference data, including state records and Andhra Pradesh district geometry. The place list starts empty. Web startup never runs the seed. The Playwright atlas test inserts temporary places and removes them afterward.
+
+`pnpm db:migrate:test` applies migrations twice to **the current DATABASE_URL** and checks that the second pass adds nothing. For legacy rows, use the [rollback-only rehearsal and decision log](docs/operations/place-dossier.md) on an isolated copy. The schema migration alone leaves legacy content outside the new public catalog.
+
+## Connections and staff access
+
+Migrations create group roles. Assign them to separate login accounts before running the services outside local development.
+
+| Variable              | Purpose                                                                                                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `PUBLIC_DATABASE_URL` | Public reader with permission to assume `bk_public`. Required in production. Development and tests can fall back to `DATABASE_URL` and still set the restricted role. |
+| `DATABASE_URL`        | Application writes and staff operations using the `bk_admin` role. Supply a separate migration owner to schema and seed commands.                                     |
+| `WORKER_DATABASE_URL` | Worker login with `bk_worker` and access to its Graphile Worker schema. The worker rejects logins with write access to public dossiers.                               |
+
+Remote production connections verify TLS. Set `DATABASE_SSL_CA` to the trusted PEM bundle when a private CA is needed. Keep migration ownership separate from runtime access.
+
+For staff sign-in, set `AUTH_URL` to the exact web origin, configure a private `AUTH_SECRET` and supply `OIDC_ISSUER`, `OIDC_CLIENT_ID` and `OIDC_CLIENT_SECRET`. Register the callback `{AUTH_URL}/api/auth/callback/oidc` with the chosen issuer. The issuer must use HTTPS. Production also requires an HTTPS web origin.
+
+Before signing in at `/admin`, an operator must map the issuer and subject to an active `admin_users` row through `admin_identities` and grant a recognized role through `admin_user_roles`. The role names are `researcher`, `translator`, `editor`, `fact_checker`, `publisher` and `administrator`. See the [permission matrix](src/server/auth/roles.ts). Auth.js carries a session ID in an encrypted cookie. PostgreSQL enforces role grants, a 30-minute idle timeout and an eight-hour lifetime. Missing configuration makes sign-in unavailable. Production rejects `ALLOW_DEV_BYPASS=true`.
+
+Production corrections require a Turnstile site key at build time and its secret at runtime. Use the action `correction`. Configure `TRUSTED_CLIENT_IP_HEADER` only for an ingress that overwrites the header with a single IP address on every request. Otherwise visitors share the unknown-client rate limit. Local development can exercise the queue with both challenge keys unset.
+
+## Verification
+
+Run the following against a disposable local test database. Integration tests and browser fixtures write data.
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm test:unit
+pnpm test:integration
+pnpm test:contract
+pnpm openapi:check
+pnpm ingest:check
+pnpm build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the application.
+For browser checks, start the local web server in a separate terminal using the same test database. Install Playwright Chromium and its dependencies or set `PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` to a local Chromium executable.
 
----
+```sh
+CI=1 PLAYWRIGHT_BASE_URL=http://localhost:3000 pnpm exec playwright test tests/e2e tests/a11y \
+  --project=B1-chromium-V1-1440x900 --project=B1-chromium-V6-360x800 --workers=1
+```
 
-## Production Invariants & Governance
+The atlas test stubs the external basemap and exercises local tile delivery, selection, focus restoration and canonical HTML. The drawer accessibility check has a narrower scope than a site-wide audit.
 
-1. **PostgreSQL as Single Source of Truth**: No client-side `localStorage` or in-memory mock fallback is permitted in production runtime paths.
-2. **Immutable Revisions**: Public reads and searches fail closed to approved, published revisions.
-3. **Claim-Level Evidence Attribution**: Every published historical assertion is classified under *Inscription / Official Record*, *Scholarly Interpretation*, or *Oral Tradition* with traceable source citations.
-4. **Resilient Public Availability**: Server-rendered canonical HTML guarantees full information access even when client JavaScript or MapLibre fails.
+## Ingest and current limits
 
----
+Run `pnpm dev:worker` with the worker connection configured. Graphile Worker handles `import_process` and `pii_purge`. The OSM path can create attributed places. Other observations can link to existing places or produce draft suggestions. AP Endowments remains disabled while its licence allowlist is empty. The verification CLI also produces draft suggestions.
 
-## Command Reference
-
-| Command | Description |
-|---|---|
-| `pnpm dev` | Starts Next.js development server |
-| `pnpm dev:worker` | Starts background worker process |
-| `pnpm build` | Compiles optimized Next.js production build |
-| `pnpm typecheck` | Validates TypeScript types across the project |
-| `pnpm lint` | Runs ESLint rules |
-| `pnpm db:migrate` | Applies pending PostgreSQL / PostGIS migrations |
-| `pnpm db:seed` | Seeds verified launch content and taxonomy |
-| `pnpm test:unit` | Executes unit tests |
-| `pnpm test:integration` | Executes database and service integration tests |
-| `pnpm test:contract` | Verifies OpenAPI 3.1 contract compliance |
-| `pnpm test:e2e` | Runs Playwright browser end-to-end flows |
-| `pnpm test:a11y` | Runs accessibility test suite (WCAG 2.2 AA) |
-| `pnpm security:scan` | Audits dependencies and scans for vulnerabilities |
-| `pnpm terraform:validate` | Validates AWS infrastructure declarations |
-
----
-
-## Documentation Index
-
-- [Architecture Decision Records (ADRs)](docs/adr/)
-- [Content Governance & Admission Ledger](docs/editorial/)
-- [Operational Runbooks & Incident Response](docs/operations/)
-- [Public Beta Release Gates & Evidence](docs/release/)
+The repository includes no nationwide boundary release or complete temple dataset. Legacy admin pages coexist with the dossier workbench. External identity, challenge and CDN integrations need operator configuration and independent validation. Read [ADR 0006](docs/adr/0006-place-vs-dossier.md) and [ADR 0007](docs/adr/0007-published-read-model.md) for the data model and publication transaction.
