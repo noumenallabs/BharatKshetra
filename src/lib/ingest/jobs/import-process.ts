@@ -28,6 +28,7 @@ export async function handleImportProcess(payload: {
   for (const stateSlug of states) {
     if (isCircuitOpen(connector.id, stateSlug)) {
       logStructured("WARN", "ingest skip: circuit open", { connector: connector.id, stateSlug, traceId });
+      failedTotal++;
       continue;
     }
 

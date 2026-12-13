@@ -24,7 +24,7 @@ export async function GET(request: Request) {
   let wmRows: any[] = [];
   try {
     const db = getDb();
-    wmRows = await db.selectFrom("background_jobs" as any).selectAll()
+    wmRows = await db.selectFrom("background_jobs" as any).select(["job_type", "payload", "created_at"])
       .where("job_type" as any, "like", "ingest:watermark:%")
       .orderBy("created_at" as any, "desc").limit(500).execute() as any[];
   } catch {}
@@ -102,10 +102,8 @@ export async function POST(request: Request) {
       for (const c of selected) {
         const states = stateSlug ? [stateSlug] : c.shard?.perState ? allIndiaStateSlugs() : [null];
         for (const state of states) {
-          const payload = JSON.stringify({connector: c.id, stateSlug: state});
-          const key = `ingest:${c.id}:${state ?? "all"}`;
-          const result = await sql<{id:string}>`SELECT id::text FROM graphile_worker.add_job(
-            'import_process', ${payload}::json, queue_name := ${key}, job_key := ${key}, max_attempts := 3)`.execute(tx);
+          const result = await sql<{ id: string }>`SELECT graphile_worker.enqueue_import(
+            ${c.id}, ${state}) AS id`.execute(tx);
           ids.push(result.rows[0].id);
         }
       }

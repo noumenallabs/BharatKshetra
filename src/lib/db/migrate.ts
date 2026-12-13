@@ -12,6 +12,7 @@ import * as v009 from "./migrations/v009_place_dossier";
 import * as v010 from "./migrations/v010_admin_identity";
 import * as v011 from "./migrations/v011_place_candidates";
 import * as v012 from "./migrations/v012_corrections";
+import * as v013 from "./migrations/v013_worker_queue";
 
 // ── Migration Definition Interface ───────────────────────────────────────────
 
@@ -81,6 +82,7 @@ export const MIGRATIONS: MigrationDefinition[] = [
   { name: "v010_admin_identity", up: v010.up, checksum: "sha256:v010_admin_identity" },
   { name: "v011_place_candidates", up: v011.up, checksum: "sha256:v011_place_candidates" },
   { name: "v012_corrections", up: v012.up, checksum: "sha256:v012_corrections" },
+  { name: "v013_worker_queue", up: v013.up, checksum: "sha256:v013_worker_queue" },
 ];
 
 // ── Migration Table Initialization ───────────────────────────────────────────
