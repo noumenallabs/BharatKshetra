@@ -1,14 +1,17 @@
 "use client";
 
 import { useEffect, useState, useMemo } from "react";
-import { Mountain, Waves, Trees, Building2, Bookmark } from "lucide-react";
+import { Bookmark } from "lucide-react";
+import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 
-const ICON_MAP: Record<string, typeof Mountain> = {
-  mountain: Mountain,
-  waves: Waves,
-  trees: Trees,
-  "building-2": Building2,
-};
+/** Network mark from the record slug; untagged records use the generic temple glyph. */
+function networkGlyphFor(slug: string): GlyphName {
+  const s = slug.toLowerCase();
+  if (s.includes("jyotirlinga")) return "jyotirlinga";
+  if (s.includes("divya")) return "divyadesam";
+  if (s.includes("shakti") || s.includes("peetha")) return "shakti";
+  return "temple";
+}
 
 interface TempleRailProps {
   districtSlug: string;
@@ -241,7 +244,6 @@ export function TempleRail({
           {filteredTemples.map((t) => {
             const isSaved = savedTempleIds.has(t.id);
             const isSelected = selectedTemple === t.id;
-            const Icon = ICON_MAP[t.settingIcon] || Building2;
 
             return (
               <button
@@ -252,50 +254,27 @@ export function TempleRail({
                 className={`temple-item ${isSelected ? "selected" : ""}`}
                 onClick={() => onTempleSelect(t.id)}
               >
-                <div style={{ display: "flex", alignItems: "flex-start", gap: "8px", width: "100%" }}>
-                  <Icon
-                    size={16}
-                    style={{
-                      color: isSelected ? "var(--color-kumkum)" : "var(--color-aged-brass)",
-                      flexShrink: 0,
-                      marginTop: "2px",
-                    }}
+                <div style={{ display: "flex", alignItems: "flex-start", gap: "10px", width: "100%" }}>
+                  <Glyph
+                    name={networkGlyphFor(t.slug)}
+                    size={20}
+                    style={{ color: "var(--color-bk-ink-3)", flexShrink: 0, marginTop: "1px" }}
                   />
                   <div style={{ minWidth: 0, flex: 1 }}>
-                    <strong
-                      style={{
-                        display: "block",
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        fontSize: "13px",
-                        fontWeight: 600,
-                        color: "var(--color-black-stone)",
-                      }}
-                    >
-                      {locale === "en" ? t.name : t.nameTe ?? t.name}
-                    </strong>
-                    <small
-                      style={{
-                        display: "block",
-                        whiteSpace: "nowrap",
-                        overflow: "hidden",
-                        textOverflow: "ellipsis",
-                        color: "var(--color-soft-stone)",
-                        fontSize: "11px",
-                        marginTop: "2px",
-                      }}
-                    >
+                    <span className="temple-name">{locale === "en" ? t.name : t.nameTe ?? t.name}</span>
+                    {locale === "en" && t.nameTe && <span className="temple-native" lang="te">{t.nameTe}</span>}
+                    <span className="temple-meta">
                       {locale === "en" ? t.deity : t.deityTe ?? t.deity} · {t.locality}
-                    </small>
+                    </span>
                   </div>
                   {isSaved && (
                     <Bookmark
                       size={14}
                       style={{
-                        color: "var(--color-kumkum)",
-                        fill: "var(--color-kumkum)",
+                        color: "var(--color-bk-verm)",
+                        fill: "var(--color-bk-verm)",
                         flexShrink: 0,
+                        marginTop: "3px",
                       }}
                     />
                   )}

@@ -85,6 +85,17 @@ paths:
             schema: { type: array, items: { type: string } },
           }
         - { name: bbox, in: query, schema: { type: string } }
+        - {
+            name: near,
+            in: query,
+            description: "Reference point as decimal degrees 'lat,lng' (lat -90..90, lng -180..180), e.g. 16.074,78.8683. When present, each item gains distanceKm and the default ordering is distance ascending. Invalid values return a 400 VALIDATION_ERROR. Temples without a point location are excluded.",
+            schema:
+              {
+                type: string,
+                pattern: '^[+-]?(\d+(\.\d*)?|\.\d+),[+-]?(\d+(\.\d*)?|\.\d+)$',
+                examples: ["16.074,78.8683"],
+              },
+          }
         - { name: locale, in: query, schema: { type: string, enum: [en, te] } }
         - { name: cursor, in: query, schema: { type: string } }
         - {
@@ -95,6 +106,7 @@ paths:
         - {
             name: sort,
             in: query,
+            description: "distance orders nearest-first and requires near; it is the default when near is given. Without near, sort=distance returns 400. Cursor pagination for distance is keyset-based on (distanceKm raw, id); order is ignored for distance.",
             schema:
               {
                 type: string,
@@ -106,6 +118,7 @@ paths:
                     centuryCe,
                     district,
                     recent,
+                    distance,
                   ],
               },
           }
@@ -284,6 +297,11 @@ components:
         tradition: { type: string }
         settings: { type: array, items: { type: string } }
         location: { type: object }
+        distanceKm:
+          {
+            type: number,
+            description: "Great-circle (straight-line) distance in km from the near point, 2 decimals. Present only when the request includes near.",
+          }
         scheduleStatus: { type: string, enum: [verified, stale, unknown] }
         sourceStatus: { type: string }
         evidenceTier:

@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { AtlasShell } from "@/components/atlas/atlas-shell";
 import {
   getStateCached,
@@ -32,15 +31,13 @@ export default async function StateAtlasPage() {
   }
 
   return (
-    <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading atlas…</div>}>
-      <AtlasShell
-        stateName="Andhra Pradesh"
-        stateNameTe="ఆంధ్రప్రదేశ్"
-        stateSlug="andhra-pradesh"
-        districtCount={districtCount}
-        templeCount={templeCount}
-        districts={districts}
-      />
-    </Suspense>
+    <AtlasShell
+      stateName="Andhra Pradesh"
+      stateNameTe="ఆంధ్రప్రదేశ్"
+      stateSlug="andhra-pradesh"
+      districtCount={districtCount}
+      templeCount={templeCount}
+      districts={districts}
+    />
   );
 }

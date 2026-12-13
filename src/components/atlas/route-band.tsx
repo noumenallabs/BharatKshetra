@@ -1,16 +1,27 @@
 "use client";
 
 import Link from "next/link";
-import { Compass, Mountain, Trees, Waves, ArrowUpRight, ChevronDown, ChevronUp } from "lucide-react";
+import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 
-const ROUTES = [
+export interface SacredRoute {
+  id: string;
+  districtSlug: string;
+  firstTempleId: string;
+  title: string;
+  start: string;
+  glyph: GlyphName;
+  number: string;
+}
+
+// Curated starting points. Shared by the desktop route band and the mobile sheet's routes row.
+export const SACRED_ROUTES: SacredRoute[] = [
   {
     id: "tirumala-chittoor",
     districtSlug: "tirupati",
     firstTempleId: "tirumala",
     title: "Tirumala & Seshachalam Hills",
     start: "Tirupati · Andhra Pradesh",
-    icon: Mountain,
+    glyph: "temple",
     number: "01",
   },
   {
@@ -19,7 +30,7 @@ const ROUTES = [
     firstTempleId: "srisailam-bhramaramba-mallikarjuna-temple",
     title: "Srisailam & Nallamala Jyotirlinga",
     start: "Srisailam · Nallamala",
-    icon: Trees,
+    glyph: "jyotirlinga",
     number: "02",
   },
   {
@@ -28,7 +39,7 @@ const ROUTES = [
     firstTempleId: "simhachalam-varaha-lakshmi-narasimha-temple",
     title: "Simhachalam & Eastern Coast",
     start: "Visakhapatnam · Coast",
-    icon: Waves,
+    glyph: "spring",
     number: "03",
   },
 ];
@@ -89,7 +100,7 @@ export function RouteBand({
               {stateSlug === "all"
                 ? `${districtCount !== undefined ? districtCount.toLocaleString() : "1,283"} ${locale === "en" ? "districts" : "జిల్లాలు"}`
                 : stateName}
-              {collapsed ? <ChevronUp size={13} /> : <ChevronDown size={13} />}
+              <Glyph name="arrow" size={13} style={{ transform: collapsed ? "rotate(-90deg)" : "rotate(90deg)" }} />
             </span>
           </button>
           {onFeaturedClick && (
@@ -105,35 +116,32 @@ export function RouteBand({
       </div>
 
       <h2>
-        <Compass size={16} style={{ color: "var(--color-kumkum)" }} />
+        <Glyph name="route" size={16} />
         <Link href="/circuits" style={{ color: "inherit", textDecoration: "none" }}>
           {locale === "en" ? "Sacred routes" : "యాత్రా పథాలు"}
         </Link>
       </h2>
       {showApRoutes ? (
         <div className="routes">
-          {ROUTES.map((route) => {
-            const Icon = route.icon;
-            return (
-              <button
-                key={route.id}
-                type="button"
-                className="route"
-                onClick={() => {
-                  onDistrictSelect(route.districtSlug);
-                  onTempleSelect(route.firstTempleId);
-                }}
-              >
-                <Icon size={17} />
-                <span className="route-number">{route.number}</span>
-                <span className="route-copy">
-                  {route.title}
-                  <small>{route.start}</small>
-                </span>
-                <ArrowUpRight size={16} className="route-arrow" />
-              </button>
-            );
-          })}
+          {SACRED_ROUTES.map((route) => (
+            <button
+              key={route.id}
+              type="button"
+              className="route"
+              onClick={() => {
+                onDistrictSelect(route.districtSlug);
+                onTempleSelect(route.firstTempleId);
+              }}
+            >
+              <Glyph name={route.glyph} size={18} />
+              <span className="route-number">{route.number}</span>
+              <span className="route-copy">
+                {route.title}
+                <small>{route.start}</small>
+              </span>
+              <Glyph name="arrow" size={17} className="route-arrow" />
+            </button>
+          ))}
         </div>
       ) : (
         <div className="routes" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px", gap: 12 }}>
@@ -156,7 +164,7 @@ export function RouteBand({
             }}
           >
             <span>{locale === "en" ? "View all circuits" : "అన్ని పథాలు"}</span>
-            <ArrowUpRight size={15} />
+            <Glyph name="arrow" size={15} />
           </Link>
         </div>
       )}

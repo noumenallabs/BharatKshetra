@@ -64,10 +64,34 @@
   --kumkum-deep: var(--bk-kumkum-deep);
 
   /*
+   * Survey-atlas names used by the atlas, explore sheet and temple page,
+   * pointed at the Gazetteer primitives so both read one palette.
+   */
+  --color-bk-paper: var(--bk-paper);
+  --color-bk-sheet: var(--bk-paper-raised);
+  --color-bk-sea: var(--bk-sea);
+  --color-bk-neighbour: var(--bk-paper-sunk);
+  --color-bk-rule: var(--bk-hairline);
+  --color-bk-rule-strong: var(--bk-rule-strong);
+  --color-bk-ink: var(--bk-ink);
+  --color-bk-ink-2: var(--bk-ink-muted);
+  --color-bk-ink-3: var(--bk-ink-muted);
+  --color-bk-verm: var(--bk-kumkum);
+  --color-bk-verm-soft: color-mix(in srgb, var(--bk-kumkum) 12%, var(--bk-paper-raised));
+  --color-bk-water: var(--bk-water-label);
+  --color-bk-state-line: var(--bk-rule-strong);
+  /* One colour per kind of evidence (inscription, scholarship, tradition). */
+  --color-ev-inscription: #475262;
+  --color-ev-scholarship: #2c5d58;
+  --color-ev-tradition: var(--bk-brass);
+
+  /*
    * Type. Tiro Telugu for names and titles, Hind Guntur for everything else.
-   * Both are loaded with next/font in src/app/layout.tsx.
+   * Both are loaded with next/font in src/app/layout.tsx. Native-script names
+   * fall through Telugu, Devanagari and Tamil Tiro faces.
    */
   --font-display: var(--bk-font-display);
+  --font-native: var(--font-telugu), var(--font-devanagari), var(--font-tamil), "Tiro Telugu", serif;
   --font-sans: var(--font-ui), "Hind Guntur", ui-sans-serif, system-ui, sans-serif;
   --font-brand: var(--bk-font-display);
   --font-sacred: var(--bk-font-display);

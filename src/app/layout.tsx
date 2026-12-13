@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Guntur, Tiro_Telugu } from "next/font/google";
+import { Hind_Guntur, Tiro_Devanagari_Hindi, Tiro_Tamil, Tiro_Telugu } from "next/font/google";
 import * as ReactDOM from "react-dom";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
@@ -10,6 +10,21 @@ const hindGuntur = Hind_Guntur({
   subsets: ["latin", "telugu"],
   weight: ["400", "500", "600"],
   variable: "--font-ui",
+  display: "swap",
+});
+
+// Native-script names outside Telugu: Devanagari and Tamil, drawn in the same Tiro family.
+const tiroDevanagari = Tiro_Devanagari_Hindi({
+  subsets: ["devanagari"],
+  weight: ["400"],
+  variable: "--font-devanagari",
+  display: "swap",
+});
+
+const tiroTamil = Tiro_Tamil({
+  subsets: ["tamil"],
+  weight: ["400"],
+  variable: "--font-tamil",
   display: "swap",
 });
 
@@ -65,7 +80,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${hindGuntur.variable} ${tiroTelugu.variable}`}
+      className={`h-full antialiased ${hindGuntur.variable} ${tiroDevanagari.variable} ${tiroTamil.variable} ${tiroTelugu.variable}`}
     >
       <body className="min-h-full flex flex-col">
         <a href="#main" className="skip-link">

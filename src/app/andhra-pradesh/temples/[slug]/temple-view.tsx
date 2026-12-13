@@ -1,29 +1,9 @@
-"use client";
-
-import React, { useState } from "react";
 import Link from "next/link";
-import { useSavedPlaces } from "@/context/SavedPlacesContext";
-import { useLanguage } from "@/context/LanguageContext";
-import {
-  ArrowLeft,
-  Bookmark,
-  Share2,
-  Navigation,
-  Clock3,
-  Accessibility,
-  TrainFront,
-  Shirt,
-  MapPin,
-  Landmark,
-  Mountain,
-  Waves,
-  Trees,
-  Building2,
-  CheckCircle2,
-  FileEdit,
-  ExternalLink,
-  ShieldCheck,
-} from "lucide-react";
+import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import { IndiaSurveyMap } from "@/components/atlas/india-survey-map";
+import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
+import { TempleActions } from "./temple-actions";
+
 export interface TempleDetail {
   id: string;
   slug: string;
@@ -52,12 +32,119 @@ export interface TempleDetail {
   evidenceTier: "source_attributed" | "community_attributed" | "governed";
 }
 
-const ICON_MAP = {
-  mountain: Mountain,
-  waves: Waves,
-  trees: Trees,
-  "building-2": Building2,
+/** Evidence lanes, kept distinct. Claim kinds map to exactly one lane; nothing is blended. */
+const EVIDENCE_LANES = [
+  {
+    key: "inscription",
+    label: "Inscription & official record",
+    glyph: "inscription" as GlyphName,
+    color: "var(--color-ev-inscription)",
+    kinds: ["official_record", "inscription"],
+  },
+  {
+    key: "scholarship",
+    label: "Scholarly interpretation",
+    glyph: "scholarship" as GlyphName,
+    color: "var(--color-ev-scholarship)",
+    kinds: ["scholarly_interpretation"],
+  },
+  {
+    key: "tradition",
+    label: "Oral tradition",
+    glyph: "tradition" as GlyphName,
+    color: "var(--color-ev-tradition)",
+    kinds: ["oral_tradition"],
+  },
+] as const;
+
+const TIER_TEXT: Record<TempleDetail["evidenceTier"], string> = {
+  governed: "Editorially reviewed",
+  source_attributed: "Source attributed",
+  community_attributed: "Community pin, not yet reviewed",
 };
+
+const NOT_VERIFIED = <span className="tp-missing">Not yet verified</span>;
+
+function clean(value: string | null | undefined): string | null {
+  return value && value.trim() ? value.trim() : null;
+}
+
+function capitalise(value: string): string {
+  return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+function formatCoordinates(lat: number, lng: number): string {
+  const ns = lat >= 0 ? "N" : "S";
+  const ew = lng >= 0 ? "E" : "W";
+  return `${Math.abs(lat).toFixed(4)}° ${ns}, ${Math.abs(lng).toFixed(4)}° ${ew}`;
+}
+
+const CSS = `
+.tp { background: var(--color-bk-paper); color: var(--color-bk-ink); font-family: var(--font-sans); min-height: 100vh; }
+.tp-wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 72px; }
+.tp a { color: inherit; }
+.tp a:focus-visible, .tp button:focus-visible { outline: 2px solid var(--color-bk-ink); outline-offset: 2px; }
+.tp-crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-size: 13px; color: var(--color-bk-ink-3); margin: 0 0 32px; }
+.tp-crumbs a { text-decoration: underline; text-decoration-color: var(--color-bk-rule-strong); text-underline-offset: 3px; }
+.tp-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: start; padding-bottom: 40px; }
+.tp-kicker { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-bk-ink-3); margin: 0 0 14px; }
+.tp-h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; margin: 0; color: var(--color-bk-ink); }
+.tp-native { font-family: var(--font-native); font-size: clamp(20px, 3vw, 31px); line-height: 1.3; color: var(--color-bk-ink-2); margin: 12px 0 0; }
+.tp-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--color-bk-ink-3); margin: 18px 0 0; }
+.tp-meta .tp-num { font-variant-numeric: tabular-nums; }
+.tp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
+.tp-directions { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 3px; background: var(--color-bk-verm); color: var(--color-bk-sheet); font-size: 15px; font-weight: 600; text-decoration: none; }
+.tp-directions:hover { filter: brightness(0.94); }
+.tp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; border-top: 1px solid var(--color-bk-rule); padding-top: 48px; }
+.tp-main { min-width: 0; }
+.tp-aside { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 14px; }
+.tp-sec + .tp-sec { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--color-bk-rule); }
+.tp-h2 { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.15; margin: 0 0 10px; color: var(--color-bk-ink); }
+.tp-lede { font-size: 15px; line-height: 1.55; color: var(--color-bk-ink-3); margin: 0 0 22px; max-width: 66ch; }
+.tp-h3 { font-size: 13px; font-weight: 600; color: var(--color-bk-ink-3); margin: 0; display: flex; align-items: center; gap: 8px; }
+.tp-dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 32px; margin: 0; }
+.tp-dl > div { border-top: 1px solid var(--color-bk-rule); padding: 14px 0 16px; }
+.tp-dl dt { font-size: 13px; color: var(--color-bk-ink-3); margin: 0 0 4px; }
+.tp-dl dd { font-size: 16px; line-height: 1.5; color: var(--color-bk-ink); margin: 0; }
+.tp-missing { color: var(--color-bk-ink-3); font-style: italic; }
+.tp-overview { font-size: 18px; line-height: 1.6; color: var(--color-bk-ink-2); max-width: 66ch; margin: 0 0 16px; }
+.tp-note { font-size: 16px; line-height: 1.6; color: var(--color-bk-ink-2); max-width: 66ch; margin: 0; border-left: 3px solid var(--color-bk-rule-strong); padding-left: 16px; }
+.tp-lane { margin-top: 28px; }
+.tp-lane-head { margin-bottom: 4px; }
+.tp-claims { list-style: none; margin: 0; padding: 0; }
+.tp-claims li { border-top: 1px solid var(--color-bk-rule); padding: 16px 0; }
+.tp-claim-label { font-size: 16px; font-weight: 600; color: var(--color-bk-ink); margin: 0 0 2px; }
+.tp-claim-period { font-size: 13px; color: var(--color-bk-ink-3); margin: 0 0 6px; }
+.tp-claim-text { font-size: 16px; line-height: 1.6; color: var(--color-bk-ink-2); margin: 0 0 6px; max-width: 66ch; }
+.tp-claim-conf { font-size: 13px; color: var(--color-bk-ink-3); margin: 0; }
+.tp-list { list-style: none; margin: 0; padding: 0; }
+.tp-list li { border-top: 1px solid var(--color-bk-rule); padding: 12px 0; font-size: 16px; line-height: 1.5; color: var(--color-bk-ink); }
+.tp-list li:last-child { border-bottom: 1px solid var(--color-bk-rule); }
+.tp-subgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.tp-card { background: var(--color-bk-sheet); border: 1px solid var(--color-bk-rule); border-radius: 3px; padding: 12px; }
+.tp-card svg { display: block; width: 100%; height: auto; }
+.tp-caption { font-size: 13px; line-height: 1.5; color: var(--color-bk-ink-3); margin: 0; font-variant-numeric: tabular-nums; }
+.tp-link { color: var(--color-bk-verm); font-weight: 600; font-size: 15px; }
+.tp-link-row { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; margin: 18px 0 0; }
+/* keep axis labels legible on phones: scroll rather than shrink */
+.tp-ribbon { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tp-ribbon > * { min-width: 520px; }
+@media (min-width: 600px) {
+  .tp-dl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tp-subgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+}
+@media (max-width: 899px) {
+  .tp-hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .tp-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .tp-aside { position: static; }
+  .tp-aside-map { max-width: 520px; }
+}
+@media (max-width: 599px) {
+  .tp-wrap { padding: 20px 20px 56px; }
+  .tp-h2 { font-size: 24px; }
+  .tp-sec + .tp-sec { margin-top: 40px; padding-top: 40px; }
+}
+`;
 
 export function CanonicalTempleView({
   temple,
@@ -68,682 +155,272 @@ export function CanonicalTempleView({
   stateSlug?: string;
   stateName?: string;
 }) {
-  const [activeTab, setActiveTab] = useState<"overview" | "history" | "speciality" | "visit">("overview");
-  const { language: locale } = useLanguage();
-  const resolvedStateSlug = propStateSlug || temple.stateSlug || "andhra-pradesh";
-  const resolvedStateName =
+  const stateSlug = propStateSlug || temple.stateSlug || "andhra-pradesh";
+  const stateName =
     propStateName ||
     temple.stateName ||
-    resolvedStateSlug
+    stateSlug
       .split("-")
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
       .join(" ");
-  const { isSaved: isSavedCheck, toggleSave } = useSavedPlaces();
-  const isSaved = isSavedCheck(temple.id) || isSavedCheck(temple.slug);
-  const [copied, setCopied] = useState(false);
 
-  const handleToggleSave = () => {
-    const key = temple.id || temple.slug;
-    toggleSave(key);
-  };
+  const hasCoords = typeof temple.lat === "number" && typeof temple.lng === "number";
+  const lat = temple.lat as number;
+  const lng = temple.lng as number;
+  const locality = clean(temple.locality);
+  const visit = temple.visit ?? {};
+  const isCommunity = temple.evidenceTier === "community_attributed";
+  const history = temple.history ?? [];
+  const specialities = temple.specialities ?? [];
+  const features = temple.features ?? [];
 
-  const handleShare = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard?.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
-    }
-  };
+  const lanes = EVIDENCE_LANES.map((lane) => ({
+    ...lane,
+    claims: history.filter((h) => (lane.kinds as readonly string[]).includes(h.kind)),
+  })).filter((lane) => lane.claims.length > 0);
+  const laneStarts = lanes.map((_, i) => lanes.slice(0, i).reduce((sum, l) => sum + l.claims.length, 0));
 
-  const SettingIcon = ICON_MAP[temple.settingIcon as keyof typeof ICON_MAP] || Landmark;
+  const visitRows: Array<{ label: string; value: string | undefined }> = [
+    { label: "Morning hours", value: visit.morning },
+    { label: "Evening hours", value: visit.evening },
+    { label: "Best window", value: visit.bestWindow },
+    { label: "Etiquette", value: visit.etiquette },
+    { label: "Accessibility", value: visit.accessibility },
+    { label: "Getting there", value: visit.transport },
+  ];
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "var(--color-jasmine-canvas)",
-        fontFamily: "var(--font-sans)",
-        color: "var(--color-black-stone)",
-      }}
-    >
-      {/* Main Container */}
-      <div style={{ maxWidth: 960, margin: "0 auto", padding: "24px 20px 64px" }}>
-        {/* Breadcrumb Navigation */}
-        <nav
-          aria-label="Breadcrumb"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: 8,
-            fontSize: 13,
-            marginBottom: 20,
-            color: "var(--color-soft-stone)",
-          }}
-        >
-          <Link href="/" style={{ color: "inherit", textDecoration: "none" }}>
-            {locale === "en" ? "Living Atlas" : "పటం"}
-          </Link>
-          <span>/</span>
-          <Link href={`/${resolvedStateSlug}`} style={{ color: "inherit", textDecoration: "none" }}>
-            {resolvedStateName}
-          </Link>
-          <span>/</span>
-          <Link href={`/${resolvedStateSlug}/districts/${temple.districtSlug}`} style={{ color: "inherit", textDecoration: "none", fontWeight: 500 }}>
-            {temple.districtName} District
-          </Link>
-          <span>/</span>
-          <span style={{ color: "var(--color-black-stone)", fontWeight: 600 }}>
-            {locale === "en" ? temple.name : temple.nameTe || temple.name}
-          </span>
+    <div className="tp">
+      <style dangerouslySetInnerHTML={{ __html: CSS }} />
+      <div className="tp-wrap">
+        <nav aria-label="Breadcrumb" className="tp-crumbs">
+          <Link href="/">Atlas</Link>
+          <span aria-hidden="true">/</span>
+          <Link href={`/${stateSlug}`}>{stateName}</Link>
+          <span aria-hidden="true">/</span>
+          <Link href={`/${stateSlug}/districts/${temple.districtSlug}`}>{temple.districtName} District</Link>
         </nav>
 
-        {/* Temple Hero Card */}
-        <div
-          style={{
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
-            borderRadius: 8,
-            overflow: "hidden",
-            marginBottom: 24,
-            boxShadow: "0 4px 16px rgba(51, 40, 32, 0.05)",
-          }}
-        >
-          {/* Header Banner */}
-          <div
-            style={{
-              padding: "32px 32px 24px",
-              background: "linear-gradient(135deg, #F8EDDA 0%, #EED8B8 50%, #DFC092 100%)",
-              borderBottom: "1px solid var(--color-light-sandalwood)",
-            }}
-          >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
-              <div>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                  <span
-                    style={{
-                      background: "rgba(197, 40, 61, 0.12)",
-                      color: "var(--color-kumkum)",
-                      fontSize: 11,
-                      fontWeight: 700,
-                      padding: "3px 8px",
-                      borderRadius: 4,
-                      textTransform: "uppercase",
-                      letterSpacing: "0.06em",
-                    }}
-                  >
-                    {temple.deity} Kshetram
-                  </span>
-                  <span
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 4,
-                      background: "rgba(51, 40, 32, 0.08)",
-                      color: "var(--color-black-stone)",
-                      fontSize: 11,
-                      fontWeight: 600,
-                      padding: "3px 8px",
-                      borderRadius: 4,
-                    }}
-                  >
-                    <SettingIcon size={12} />
-                    <span>{temple.setting} Setting</span>
-                  </span>
-                </div>
-
-                <h1
-                  style={{
-                    fontFamily: "var(--font-telugu), serif",
-                    fontSize: "clamp(22px, 3.5vw, 32px)",
-                    lineHeight: 1.25,
-                    fontWeight: 600,
-                    margin: "0 0 6px",
-                    color: "var(--color-black-stone)",
-                  }}
-                >
-                  {locale === "en" ? temple.name : temple.nameTe || temple.name}
-                </h1>
-
-                {temple.nameTe && (
-                  <p
-                    style={{
-                      fontFamily: "var(--font-telugu), serif",
-                      fontSize: 18,
-                      color: "var(--color-kumkum)",
-                      margin: "0 0 10px",
-                    }}
-                  >
-                    {temple.nameTe}
-                  </p>
-                )}
-
-                <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: 13, color: "var(--color-soft-stone)" }}>
-                  <MapPin size={14} color="var(--color-aged-brass)" />
-                  <span>
-                    {temple.locality}, {temple.districtName} District, {resolvedStateName}
-                  </span>
-                </div>
-              </div>
-
-              {/* Action Buttons */}
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <button
-                  onClick={handleToggleSave}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "8px 14px",
-                    borderRadius: 6,
-                    border: isSaved ? "1px solid var(--color-kumkum)" : "1px solid var(--color-light-sandalwood)",
-                    background: isSaved ? "var(--color-kumkum)" : "var(--color-jasmine-raised)",
-                    color: isSaved ? "#fff" : "var(--color-black-stone)",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    transition: "all 0.15s ease",
-                  }}
-                >
-                  <Bookmark size={14} fill={isSaved ? "#fff" : "none"} />
-                  <span>{isSaved ? "Saved" : "Save Place"}</span>
-                </button>
-
-                <button
-                  onClick={handleShare}
-                  title="Copy permanent share link"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "8px 14px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
-                    color: "var(--color-black-stone)",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    cursor: "pointer",
-                  }}
-                >
-                  {copied ? <CheckCircle2 size={14} color="#16a34a" /> : <Share2 size={14} />}
-                  <span>{copied ? "Link Copied!" : "Share"}</span>
-                </button>
-
-                <a
-                  href={
-                    typeof temple.lat === "number" && typeof temple.lng === "number"
-                      ? `https://www.google.com/maps/search/?api=1&query=${temple.lat},${temple.lng}`
-                      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${temple.name} ${temple.districtName} ${resolvedStateName}`)}`
-                  }
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "8px 14px",
-                    borderRadius: 6,
-                    background: "var(--color-black-stone)",
-                    color: "var(--color-jasmine-canvas)",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    textDecoration: "none",
-                  }}
-                >
-                  <Navigation size={14} />
-                  <span>{locale === "en" ? "Directions" : "దిశలు"}</span>
-                  <ExternalLink size={12} />
-                </a>
-              </div>
-            </div>
+        <header className="tp-hero">
+          <div style={{ minWidth: 0 }}>
+            <p className="tp-kicker">
+              <Glyph name="temple" size={16} />
+              <span>
+                {temple.deity} · {temple.districtName}, {stateName}
+              </span>
+            </p>
+            <h1 className="tp-h1">{temple.name}</h1>
+            {clean(temple.nameTe) && (
+              <p className="tp-native" lang="te">
+                {temple.nameTe}
+              </p>
+            )}
+            <p className="tp-meta">
+              {hasCoords && (
+                <span className="tp-num">{formatCoordinates(lat, lng)}</span>
+              )}
+              {locality && <span>{locality}</span>}
+              <span>{temple.sourceStatus}</span>
+            </p>
           </div>
 
-          {/* Navigation Tabs */}
-          <div
-            role="tablist"
-            aria-label="Temple details"
-            onKeyDown={(e) => {
-              const order = ["overview", "history", "speciality", "visit"] as const;
-              const idx = order.indexOf(activeTab);
-              if (e.key === "ArrowRight") {
-                e.preventDefault();
-                const next = order[(idx + 1) % order.length];
-                setActiveTab(next);
-                document.getElementById(`temple-tab-${next}`)?.focus();
-              } else if (e.key === "ArrowLeft") {
-                e.preventDefault();
-                const prev = order[(idx - 1 + order.length) % order.length];
-                setActiveTab(prev);
-                document.getElementById(`temple-tab-${prev}`)?.focus();
-              } else if (e.key === "Home") {
-                e.preventDefault();
-                setActiveTab(order[0]);
-                document.getElementById(`temple-tab-${order[0]}`)?.focus();
-              } else if (e.key === "End") {
-                e.preventDefault();
-                setActiveTab(order[order.length - 1]);
-                document.getElementById(`temple-tab-${order[order.length - 1]}`)?.focus();
-              }
-            }}
-            style={{
-              display: "flex",
-              overflowX: "auto",
-              scrollbarWidth: "none",
-              WebkitOverflowScrolling: "touch",
-              scrollSnapType: "x mandatory",
-              gap: 8,
-              borderBottom: "1px solid var(--color-light-sandalwood)",
-              background: "var(--color-jasmine-canvas)",
-              padding: "0 16px",
-            }}
-          >
-            {(["overview", "history", "speciality", "visit"] as const).map((tab) => (
-              <button
-                key={tab}
-                id={`temple-tab-${tab}`}
-                role="tab"
-                aria-selected={activeTab === tab}
-                aria-controls={`temple-panel-${tab}`}
-                tabIndex={activeTab === tab ? 0 : -1}
-                onClick={() => setActiveTab(tab)}
-                style={{
-                  padding: "14px 20px",
-                  fontSize: 14,
-                  fontWeight: activeTab === tab ? 700 : 500,
-                  color: activeTab === tab ? "var(--color-kumkum)" : "var(--color-soft-stone)",
-                  borderBottom: activeTab === tab ? "3px solid var(--color-kumkum)" : "3px solid transparent",
-                  background: "none",
-                  borderTop: "none",
-                  borderLeft: "none",
-                  borderRight: "none",
-                  cursor: "pointer",
-                  textTransform: "capitalize",
-                  whiteSpace: "nowrap",
-                  scrollSnapAlign: "start",
-                  flexShrink: 0,
-                }}
+          <div className="tp-actions" style={{ justifyContent: "flex-end" }}>
+            {hasCoords && (
+              <a
+                className="tp-directions"
+                href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`}
+                target="_blank"
+                rel="noopener noreferrer"
               >
-                {tab === "overview" && (locale === "en" ? "Overview" : "సమీక్ష")}
-                {tab === "history" && (locale === "en" ? "History & Inscriptions" : "చరిత్ర & శాసనాలు")}
-                {tab === "speciality" && (locale === "en" ? "Sacred Specialities" : "విశేషాలు")}
-                {tab === "visit" && (locale === "en" ? "Visit Information" : "సందర్శన వివరాలు")}
-              </button>
-            ))}
+                <Glyph name="route" size={18} />
+                <span>Directions</span>
+              </a>
+            )}
+            <TempleActions templeId={temple.id} templeSlug={temple.slug} />
           </div>
+        </header>
 
-          {/* Tab Contents */}
-          <div style={{ padding: "28px 32px" }}>
-            {/* 1. OVERVIEW */}
-            {activeTab === "overview" && (
-              <div id="temple-panel-overview" role="tabpanel" aria-labelledby="temple-tab-overview">
-                <div style={{ marginBottom: 24 }}>
-                  <h3 style={{ fontSize: 16, fontWeight: 700, margin: "0 0 12px", color: "var(--color-aged-brass)" }}>
-                    Sthala Purana & Cultural Overview
-                  </h3>
-                  <p style={{ fontSize: 15, lineHeight: 1.7, color: "var(--color-black-stone)", margin: 0 }}>
-                    {locale === "en" ? temple.overview : temple.overviewTe || temple.overview}
-                  </p>
+        <div className="tp-grid">
+          <main className="tp-main">
+            <section className="tp-sec" aria-labelledby="tp-glance">
+              <h2 id="tp-glance" className="tp-h2">
+                At a glance
+              </h2>
+              <dl className="tp-dl">
+                <div>
+                  <dt>Deity</dt>
+                  <dd>{clean(temple.deity) ?? NOT_VERIFIED}</dd>
                 </div>
+                <div>
+                  <dt>District</dt>
+                  <dd>{temple.districtName}</dd>
+                </div>
+                <div>
+                  <dt>Setting</dt>
+                  <dd>{clean(temple.setting) ?? NOT_VERIFIED}</dd>
+                </div>
+                <div>
+                  <dt>Locality</dt>
+                  <dd>{locality ?? NOT_VERIFIED}</dd>
+                </div>
+                <div>
+                  <dt>Evidence tier</dt>
+                  <dd>{TIER_TEXT[temple.evidenceTier] ?? NOT_VERIFIED}</dd>
+                </div>
+              </dl>
+            </section>
 
-                {temple.specialities && temple.specialities.length > 0 && (
-                  <div style={{ marginTop: 24, padding: "16px 20px", background: "var(--color-pale-sandalwood)", borderRadius: 6 }}>
-                    <h4 style={{ fontSize: 14, fontWeight: 700, margin: "0 0 10px", color: "var(--color-black-stone)" }}>
-                      Architectural Highlights & Distinctions
-                    </h4>
-                    <p style={{ margin: "0 0 8px", fontSize: 14, lineHeight: 1.6, color: "var(--color-soft-stone)", display: "-webkit-box", WebkitLineClamp: 2, WebkitBoxOrient: "vertical", overflow: "hidden" }}>
-                      {temple.specialities.slice(0, 2).join(" · ")}
-                    </p>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab("speciality")}
-                      style={{ background: "none", border: "none", padding: 0, color: "var(--color-kumkum)", fontSize: 13, fontWeight: 600, cursor: "pointer", textDecoration: "underline" }}
-                    >
-                      View all {temple.specialities.length} specialities →
-                    </button>
-                  </div>
-                )}
+            <section className="tp-sec" aria-labelledby="tp-overview">
+              <h2 id="tp-overview" className="tp-h2">
+                Overview
+              </h2>
+              {isCommunity ? (
+                <p className="tp-note">
+                  The history of this temple has not been reviewed yet. This page currently shows the map location and
+                  name only, from a community-sourced record.
+                </p>
+              ) : clean(temple.overview) ? (
+                <p className="tp-overview">{temple.overview}</p>
+              ) : (
+                <p className="tp-note">Overview not yet written.</p>
+              )}
+            </section>
 
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                    gap: 16,
-                    marginTop: 24,
-                  }}
-                >
-                  <div style={{ padding: 14, background: "var(--color-jasmine-canvas)", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)" }}>
-                    <span style={{ display: "block", fontSize: 11, color: "var(--color-soft-stone)", textTransform: "uppercase", fontWeight: 700 }}>
-                      Primary Deity
-                    </span>
-                    <strong style={{ fontSize: 14 }}>{temple.deity}</strong>
+            <section className="tp-sec" aria-labelledby="tp-evidence">
+              <h2 id="tp-evidence" className="tp-h2">
+                Evidence
+              </h2>
+              <p className="tp-lede">
+                Dated bars come from named periods in the claims; tradition is undated.
+              </p>
+              {history.length > 0 ? (
+                <>
+                  <div className="tp-ribbon">
+                    <EvidenceRibbon history={history} caption />
                   </div>
-                  <div style={{ padding: 14, background: "var(--color-jasmine-canvas)", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)" }}>
-                    <span style={{ display: "block", fontSize: 11, color: "var(--color-soft-stone)", textTransform: "uppercase", fontWeight: 700 }}>
-                      Geographic Setting
-                    </span>
-                    <strong style={{ fontSize: 14 }}>{temple.setting} Landscape</strong>
+                  {lanes.map((lane, laneIndex) => {
+                    const start = laneStarts[laneIndex];
+                    return (
+                      <div key={lane.key} className="tp-lane">
+                        <h3 className="tp-h3 tp-lane-head">
+                          <span style={{ color: lane.color, display: "inline-flex" }}>
+                            <Glyph name={lane.glyph} size={18} />
+                          </span>
+                          <span>{lane.label}</span>
+                        </h3>
+                        <ol className="tp-claims" start={start + 1}>
+                          {lane.claims.map((claim, i) => (
+                            <li key={`${claim.kind}-${claim.label}-${i}`}>
+                              <p className="tp-claim-label">{claim.label}</p>
+                              {clean(claim.periodLabel) && <p className="tp-claim-period">{claim.periodLabel}</p>}
+                              <p className="tp-claim-text">{claim.text}</p>
+                              <p className="tp-claim-conf">{capitalise(claim.confidence)} confidence</p>
+                            </li>
+                          ))}
+                        </ol>
+                      </div>
+                    );
+                  })}
+                </>
+              ) : (
+                <p className="tp-note">No dated evidence yet.</p>
+              )}
+            </section>
+
+            {(specialities.length > 0 || features.length > 0) && (
+              <section className="tp-sec" aria-labelledby="tp-distinctions">
+                <h2 id="tp-distinctions" className="tp-h2">
+                  Specialities and features
+                </h2>
+                <div className="tp-subgrid">
+                  <div>
+                    <h3 className="tp-h3" style={{ marginBottom: 6 }}>
+                      Specialities
+                    </h3>
+                    {specialities.length > 0 ? (
+                      <ul className="tp-list">
+                        {specialities.map((item, i) => (
+                          <li key={`spec-${i}`}>{item}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="tp-missing" style={{ margin: 0 }}>
+                        Not yet verified
+                      </p>
+                    )}
                   </div>
-                  <div style={{ padding: 14, background: "var(--color-jasmine-canvas)", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)" }}>
-                    <span style={{ display: "block", fontSize: 11, color: "var(--color-soft-stone)", textTransform: "uppercase", fontWeight: 700 }}>
-                      Location
-                    </span>
-                    <strong style={{ fontSize: 14 }}>
-                      {temple.locality} · {temple.districtName} District
-                    </strong>
-                    {typeof temple.lat === "number" && typeof temple.lng === "number" && (
-                      <a
-                        href={`https://www.google.com/maps/search/?api=1&query=${temple.lat},${temple.lng}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{ display: "inline-flex", alignItems: "center", gap: 4, marginTop: 8, fontSize: 12, fontWeight: 600, color: "var(--color-kumkum)", textDecoration: "none" }}
-                      >
-                        <Navigation size={12} />
-                        <span>Directions</span>
-                        <ExternalLink size={10} />
-                      </a>
+                  <div>
+                    <h3 className="tp-h3" style={{ marginBottom: 6 }}>
+                      Features
+                    </h3>
+                    {features.length > 0 ? (
+                      <ul className="tp-list">
+                        {features.map((item, i) => (
+                          <li key={`feat-${i}`}>{item}</li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p className="tp-missing" style={{ margin: 0 }}>
+                        Not yet verified
+                      </p>
                     )}
                   </div>
                 </div>
-              </div>
+              </section>
             )}
 
-            {/* 2. HISTORY */}
-            {activeTab === "history" && (
-              <div id="temple-panel-history" role="tabpanel" aria-labelledby="temple-tab-history">
-                <div style={{ marginBottom: 16 }}>
-                  <h3 style={{ fontSize: 16, fontWeight: 700, margin: "0 0 6px", color: "var(--color-aged-brass)" }}>
-                    Evidence-Based Historical Chronology
-                  </h3>
-                  <p style={{ fontSize: 13, color: "var(--color-soft-stone)", margin: 0 }}>
-                    Claims are classified by source type and certainty. Inscriptions and official records are distinct from living oral lore.
-                  </p>
-                </div>
+            <section className="tp-sec" aria-labelledby="tp-visit">
+              <h2 id="tp-visit" className="tp-h2">
+                Visit
+              </h2>
+              <dl className="tp-dl">
+                {visitRows.map((row) => (
+                  <div key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd>{clean(row.value) ?? NOT_VERIFIED}</dd>
+                  </div>
+                ))}
+              </dl>
+            </section>
 
-                <div style={{ display: "flex", flexDirection: "column", gap: 16, marginTop: 20 }}>
-                  {temple.history.length > 0 ? (
-                    temple.history.map((h, i) => {
-                      const badgeColor =
-                        h.kind === "official_record"
-                          ? "#16a34a"
-                          : h.kind === "inscription"
-                          ? "var(--color-kumkum)"
-                          : h.kind === "scholarly_interpretation"
-                          ? "var(--color-aged-brass)"
-                          : "#64748b";
-
-                      return (
-                        <div
-                          key={`${h.kind}-${h.label}-${i}`}
-                          style={{
-                            padding: 16,
-                            borderRadius: 6,
-                            border: "1px solid var(--color-light-sandalwood)",
-                            background: "var(--color-jasmine-canvas)",
-                            borderLeft: `4px solid ${badgeColor}`,
-                          }}
-                        >
-                          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8, flexWrap: "wrap", gap: 8 }}>
-                            <span
-                              style={{
-                                fontSize: 11,
-                                fontWeight: 700,
-                                textTransform: "uppercase",
-                                padding: "2px 8px",
-                                borderRadius: 4,
-                                background: "var(--color-pale-sandalwood)",
-                                color: badgeColor,
-                              }}
-                            >
-                              {h.label}
-                            </span>
-
-                            <span style={{ fontSize: 11, color: "var(--color-soft-stone)", fontWeight: 600 }}>
-                              Confidence: {h.confidence.toUpperCase()}
-                            </span>
-                          </div>
-
-                          <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--color-black-stone)", margin: 0 }}>
-                            {h.text}
-                          </p>
-                        </div>
-                      );
-                    })
-                  ) : (
-                    <div
-                      style={{
-                        padding: "20px 24px",
-                        borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-canvas)",
-                        borderLeft: "4px solid var(--color-aged-brass)",
-                      }}
-                    >
-                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
-                        <span
-                          style={{
-                            fontSize: 11,
-                            fontWeight: 700,
-                            textTransform: "uppercase",
-                            padding: "2px 8px",
-                            borderRadius: 4,
-                            background: "var(--color-pale-sandalwood)",
-                            color: "var(--color-aged-brass)",
-                          }}
-                        >
-                          {locale === "en" ? "Epigraphical Notice" : "శాసన గమనిక"}
-                        </span>
-                        <span style={{ fontSize: 11, color: "var(--color-soft-stone)", fontWeight: 600 }}>
-                          {locale === "en" ? "Archival Documentation Active" : "పరిశీలనలో ఉంది"}
-                        </span>
-                      </div>
-                      <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--color-black-stone)", margin: "0 0 10px" }}>
-                        {locale === "en"
-                          ? "Inscriptions, copper-plate grants, and dynastic patronage records for this kshetra are currently being indexed and verified from Archaeological Survey of India (ASI) epigraphia volumes."
-                          : "ఈ ఆలయానికి సంబంధించిన పురాతన శాసనాలు, తామ్ర శాసనాలు మరియు చారిత్రక ఆధారాల నమోదు ప్రక్రియ పురోగతిలో ఉంది."}
-                      </p>
-                      {temple.overview && (
-                        <p style={{ fontSize: 13, color: "var(--color-soft-stone)", lineHeight: 1.5, margin: 0, fontStyle: "italic" }}>
-                          &ldquo;{temple.overview}&rdquo;
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
+            <section className="tp-sec" aria-labelledby="tp-sources">
+              <h2 id="tp-sources" className="tp-h2">
+                Sources
+              </h2>
+              <p className="tp-overview" style={{ fontSize: 16 }}>
+                Source status: {temple.sourceStatus}.
+              </p>
+              <div className="tp-link-row">
+                <Link
+                  className="tp-link"
+                  href={`/corrections?templeId=${temple.id}&temple=${temple.slug}`}
+                >
+                  Suggest a correction
+                </Link>
               </div>
+            </section>
+          </main>
+
+          <aside className="tp-aside" aria-label="Location">
+            <div className="tp-card tp-aside-map">
+              {hasCoords ? (
+                <IndiaSurveyMap
+                  variant="locator"
+                  pins={[{ id: temple.id, lat, lng, label: temple.name, selected: true }]}
+                  title={`Location of ${temple.name}`}
+                />
+              ) : (
+                <p className="tp-caption">Exact coordinates not yet surveyed. Location is at district level.</p>
+              )}
+            </div>
+            {hasCoords && (
+              <p className="tp-caption">{formatCoordinates(lat, lng)}</p>
             )}
-
-            {/* 3. SPECIALITY */}
-            {activeTab === "speciality" && (
-              <div id="temple-panel-speciality" role="tabpanel" aria-labelledby="temple-tab-speciality">
-                <h3 style={{ fontSize: 16, fontWeight: 700, margin: "0 0 16px", color: "var(--color-aged-brass)" }}>
-                  Unique Rituals, Sacred Geometry & Traditions
-                </h3>
-
-                <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
-                  {temple.specialities.length === 0 ? (
-                    <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-                      {locale === "en"
-                        ? "Ritual distinctions and architectural highlights for this kshetra are currently being compiled from primary sources."
-                        : "ఈ క్షేత్ర విశేషాలు ప్రస్తుతం పరిశీలనలో ఉన్నాయి."}
-                    </p>
-                  ) : (
-                    temple.specialities.map((item, idx) => (
-                    <div
-                      key={`spec-${idx}-${item.slice(0, 24)}`}
-                      style={{
-                        padding: "14px 18px",
-                        background: "var(--color-jasmine-canvas)",
-                        border: "1px solid var(--color-light-sandalwood)",
-                        borderRadius: 6,
-                        display: "flex",
-                        alignItems: "flex-start",
-                        gap: 12,
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: 24,
-                          height: 24,
-                          borderRadius: "50%",
-                          background: "var(--color-kumkum)",
-                          color: "#fff",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          fontSize: 12,
-                          fontWeight: 700,
-                          flexShrink: 0,
-                          marginTop: 2,
-                        }}
-                      >
-                        {idx + 1}
-                      </span>
-                      <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--color-black-stone)", margin: 0 }}>
-                        {item}
-                      </p>
-                    </div>
-                    ))
-                  )}
-                </div>
-              </div>
-            )}
-
-            {/* 4. VISIT */}
-            {activeTab === "visit" && (
-              <div id="temple-panel-visit" role="tabpanel" aria-labelledby="temple-tab-visit">
-                <h3 style={{ fontSize: 16, fontWeight: 700, margin: "0 0 16px", color: "var(--color-aged-brass)" }}>
-                  Practical Pilgrim & Visitor Information
-                </h3>
-
-                {!temple.visit?.morning && !temple.visit?.etiquette && !temple.visit?.accessibility && !temple.visit?.transport ? (
-                  <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-                    {locale === "en"
-                      ? "Darshan hours, dress etiquette, and visitor logistics have not yet been independently verified for this shrine. Confirm locally before travelling or submit a field update."
-                      : "సందర్శన సమయాలు మరియు వివరాలు ఇంకా ధృవీకరించబడలేదు."}
-                  </p>
-                ) : (
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: 16 }}>
-                  {temple.visit?.morning && (
-                    <div style={{ padding: 16, background: "var(--color-jasmine-canvas)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                        <Clock3 size={16} color="var(--color-kumkum)" />
-                        <strong style={{ fontSize: 13 }}>Darshan Hours</strong>
-                      </div>
-                      <p style={{ fontSize: 13, color: "var(--color-soft-stone)", margin: "0 0 4px" }}>
-                        Morning: <strong>{temple.visit.morning}</strong>
-                      </p>
-                      {temple.visit?.evening && (
-                        <p style={{ fontSize: 13, color: "var(--color-soft-stone)", margin: 0 }}>
-                          Evening: <strong>{temple.visit.evening}</strong>
-                        </p>
-                      )}
-                    </div>
-                  )}
-
-                  {temple.visit?.etiquette && (
-                    <div style={{ padding: 16, background: "var(--color-jasmine-canvas)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                        <Shirt size={16} color="var(--color-aged-brass)" />
-                        <strong style={{ fontSize: 13 }}>Dress Code & Etiquette</strong>
-                      </div>
-                      <p style={{ fontSize: 13, color: "var(--color-soft-stone)", margin: 0 }}>
-                        {temple.visit.etiquette}
-                      </p>
-                    </div>
-                  )}
-
-                  {temple.visit?.accessibility && (
-                    <div style={{ padding: 16, background: "var(--color-jasmine-canvas)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                        <Accessibility size={16} color="#0284c7" />
-                        <strong style={{ fontSize: 13 }}>Accessibility</strong>
-                      </div>
-                      <p style={{ fontSize: 13, color: "var(--color-soft-stone)", margin: 0 }}>
-                        {temple.visit.accessibility}
-                      </p>
-                    </div>
-                  )}
-
-                  {temple.visit?.transport && (
-                    <div style={{ padding: 16, background: "var(--color-jasmine-canvas)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6 }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-                        <TrainFront size={16} color="#059669" />
-                        <strong style={{ fontSize: 13 }}>Transport & Connectivity</strong>
-                      </div>
-                      <p style={{ fontSize: 13, color: "var(--color-soft-stone)", margin: 0 }}>
-                        {temple.visit.transport}
-                      </p>
-                    </div>
-                  )}
-                </div>
-                )}
-              </div>
-            )}
-          </div>
+            <Link className="tp-link" href={`/${stateSlug}/districts/${temple.districtSlug}`}>
+              More temples in {temple.districtName}
+            </Link>
+          </aside>
         </div>
-        <footer
-          style={{
-            maxWidth: 960,
-            margin: "16px auto 0",
-            padding: "8px 16px",
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "center",
-            flexWrap: "wrap",
-            gap: 8,
-            fontSize: 12,
-            color: "var(--color-soft-stone)",
-            borderTop: "1px solid var(--color-light-sandalwood)",
-            background: "var(--color-pale-sandalwood)",
-            borderRadius: 6,
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 6, flexWrap: "wrap" }}>
-            {temple.evidenceTier !== "governed" ? (
-              <span
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  fontSize: 11,
-                  fontWeight: 600,
-                  padding: "2px 8px",
-                  borderRadius: 999,
-                  background: temple.evidenceTier === "community_attributed" ? "#fef3c7" : "#dbeafe",
-                  color: temple.evidenceTier === "community_attributed" ? "#92400e" : "#1e40af",
-                }}
-              >
-                {temple.evidenceTier === "community_attributed" ? "Community-sourced" : "Source-attributed"}
-              </span>
-            ) : (
-              <ShieldCheck size={16} color="#16a34a" />
-            )}
-            <span>{temple.sourceStatus}</span>
-            {typeof temple.lat === "number" && typeof temple.lng === "number" && (
-              <span style={{ fontSize: 11, opacity: 0.8 }}>
-                · {temple.lat.toFixed(4)}° N, {temple.lng.toFixed(4)}° E
-              </span>
-            )}
-            {(typeof temple.lat !== "number" || typeof temple.lng !== "number") && (
-              <span style={{ fontSize: 11, opacity: 0.8 }}> · District location verified</span>
-            )}
-          </div>
-
-          <Link
-            href={`/corrections?templeId=${temple.id}&temple=${temple.slug}`}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 4,
-              color: "var(--color-kumkum)",
-              fontWeight: 600,
-              textDecoration: "none",
-            }}
-          >
-            <FileEdit size={14} />
-            <span>Suggest a correction</span>
-          </Link>
-        </footer>
       </div>
     </div>
   );

@@ -276,7 +276,7 @@ export const templeFilterQuerySchema = z.object({
     .transform((val) => val === "true")
     .optional(),
   sort: z
-    .enum(["name", "recently-reviewed", "prominence", "centuryCe", "district", "recent"])
+    .enum(["name", "recently-reviewed", "prominence", "centuryCe", "district", "recent", "distance"])
     .optional()
     .default("name"),
   order: z.enum(["asc", "desc"]).optional().default("asc"),

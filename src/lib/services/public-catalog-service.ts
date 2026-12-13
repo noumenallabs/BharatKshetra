@@ -23,6 +23,8 @@ export interface PublicDistrictSummary {
   centroid: { latitude: number; longitude: number };
   templeCount: number;
   hasMatch: boolean;
+  /** Slug of the owning state, so nationwide listings can link to district pages. */
+  stateSlug?: string | null;
   geometry?: unknown;
 }
 
@@ -221,6 +223,7 @@ export class PublicCatalogService {
         centroid: { latitude: r.centroidLat, longitude: r.centroidLng },
         templeCount: r.templeCount,
         hasMatch: r.hasMatch,
+        stateSlug: r.stateSlug ?? null,
       }));
     }
 
@@ -237,6 +240,7 @@ export class PublicCatalogService {
       centroid: { latitude: r.centroidLat, longitude: r.centroidLng },
       templeCount: r.templeCount,
       hasMatch: r.hasMatch,
+      stateSlug: r.stateSlug ?? state.slug ?? null,
     }));
   }
 

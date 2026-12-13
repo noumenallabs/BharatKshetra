@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { notFound, redirect } from "next/navigation";
 import { AtlasShell } from "@/components/atlas/atlas-shell";
 import {
@@ -66,15 +65,13 @@ export default async function DynamicStateAtlasPage({ params }: StatePageProps) 
   const districtCount = state?.districtCount ?? districts.length;
   const templeCount = state?.publishedTempleCount ?? 0;
   return (
-    <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading atlas…</div>}>
-      <AtlasShell
-        stateName={state?.name?.en ?? stateSlug}
-        stateNameTe={state?.name?.te ?? null}
-        stateSlug={state?.slug ?? stateSlug}
-        districtCount={districtCount}
-        templeCount={templeCount}
-        districts={districts}
-      />
-    </Suspense>
+    <AtlasShell
+      stateName={state?.name?.en ?? stateSlug}
+      stateNameTe={state?.name?.te ?? null}
+      stateSlug={state?.slug ?? stateSlug}
+      districtCount={districtCount}
+      templeCount={templeCount}
+      districts={districts}
+    />
   );
 }

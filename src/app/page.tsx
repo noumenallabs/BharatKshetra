@@ -1,4 +1,3 @@
-import { Suspense } from "react";
 import { AtlasShell } from "@/components/atlas/atlas-shell";
 import { getStateCached, listDistrictsCached } from "@/lib/services/public-catalog-service.cached";
 import type { DistrictWithCount } from "@/lib/queries/public";
@@ -29,15 +28,13 @@ export default async function HomePage() {
   }
 
   return (
-    <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading atlas…</div>}>
-      <AtlasShell
-        stateName="All India"
-        stateNameTe="అఖిల భారత"
-        stateSlug="all"
-        districtCount={districtCount}
-        templeCount={templeCount}
-        districts={districts}
-      />
-    </Suspense>
+    <AtlasShell
+      stateName="All India"
+      stateNameTe="అఖిల భారత"
+      stateSlug="all"
+      districtCount={districtCount}
+      templeCount={templeCount}
+      districts={districts}
+    />
   );
 }

@@ -5,7 +5,152 @@ import useSWR from "swr";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { DistrictWithCount } from "@/lib/queries/public";
 import { ZoomIn, ZoomOut, LocateFixed } from "lucide-react";
+import { Glyph } from "@/components/glyphs/glyph";
+import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
+import styles from "./map-controls.module.css";
 import { mapPalette, palette } from "@/lib/design/tokens";
+
+/** Camera area covered by UI (sheet/panel), CSS px. The map centres content in the rest. */
+export interface MapPadding {
+  top: number;
+  right: number;
+  bottom: number;
+  left: number;
+}
+
+/** Current camera, reported after load and on moveend (debounced 200ms). */
+export interface MapViewport {
+  /** minLng, minLat, maxLng, maxLat (clamped to valid ranges) */
+  bbox: [number, number, number, number];
+  /** lng, lat */
+  center: [number, number];
+  zoom: number;
+}
+
+/** A device location fix while the user has asked to be tracked. */
+export interface UserLocation {
+  lat: number;
+  lng: number;
+  /** metres */
+  accuracy: number;
+  heading?: number | null;
+  timestamp: number;
+}
+
+type LocateMode = "idle" | "requesting" | "following" | "detached";
+
+type GeoFeature = {
+  type: "Feature";
+  properties: Record<string, unknown>;
+  geometry: { type: "Polygon" | "Point"; coordinates: unknown };
+};
+type GeoCollection = { type: "FeatureCollection"; features: GeoFeature[] };
+
+// Pan limit. It clamps the whole viewport, panels included, so it leaves room for
+// the camera to lift India clear of the sheet and dock without being pushed back.
+const INDIA_MAX_BOUNDS: [[number, number], [number, number]] = [
+  [40, -10],
+  [120, 48],
+];
+const USER_LOCATION_EMPTY: GeoCollection = { type: "FeatureCollection", features: [] };
+const LOCATE_DENIED_MESSAGE =
+  "Location permission denied — enable it in your browser settings to see temples near you.";
+const LOCATE_UNAVAILABLE_MESSAGE = "Your location is unavailable right now. Try again in a moment.";
+const LOCATE_INSECURE_MESSAGE = "Location needs a secure (https) connection on this device.";
+const PIN_LAYERS = ["temples-mvt-dots", "temples-unclustered", "temples-cluster"];
+const PIN_PICK_RADIUS = 14;
+
+function defaultMapPadding(): MapPadding {
+  const mobile = typeof window !== "undefined" && window.innerWidth <= 767;
+  return mobile
+    ? { top: 56, right: 12, bottom: 118, left: 12 }
+    : { top: 64, right: 40, bottom: 150, left: 340 };
+}
+
+/** Animation duration, forced to 0 when the user prefers reduced motion. */
+function motionMs(ms: number): number {
+  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+    return 0;
+  }
+  return ms;
+}
+
+/** Polygon ring approximating a radius in metres around a lng/lat point. */
+function circleRing(lng: number, lat: number, radiusM: number, steps = 64): [number, number][] {
+  const dLat = radiusM / 111320;
+  const dLng = radiusM / (111320 * Math.cos((lat * Math.PI) / 180));
+  const ring: [number, number][] = [];
+  for (let i = 0; i <= steps; i++) {
+    const t = (i / steps) * Math.PI * 2;
+    ring.push([lng + dLng * Math.cos(t), lat + dLat * Math.sin(t)]);
+  }
+  return ring;
+}
+
+/** 60-degree sector pointing along `headingDeg` (0 = north, clockwise). */
+function headingWedge(lng: number, lat: number, headingDeg: number, radiusM: number): [number, number][] {
+  const dLat = radiusM / 111320;
+  const dLng = radiusM / (111320 * Math.cos((lat * Math.PI) / 180));
+  const ring: [number, number][] = [[lng, lat]];
+  for (let i = -30; i <= 30; i += 5) {
+    const t = ((headingDeg + i) * Math.PI) / 180;
+    ring.push([lng + dLng * Math.sin(t), lat + dLat * Math.cos(t)]);
+  }
+  ring.push([lng, lat]);
+  return ring;
+}
+
+function userLocationFeatures(loc: UserLocation): GeoCollection {
+  const radius = Math.max(loc.accuracy, 0);
+  const features: GeoFeature[] = [
+    {
+      type: "Feature",
+      properties: { kind: "accuracy" },
+      geometry: { type: "Polygon", coordinates: [circleRing(loc.lng, loc.lat, radius)] },
+    },
+    {
+      type: "Feature",
+      properties: { kind: "dot" },
+      geometry: { type: "Point", coordinates: [loc.lng, loc.lat] },
+    },
+  ];
+  if (typeof loc.heading === "number" && Number.isFinite(loc.heading)) {
+    features.push({
+      type: "Feature",
+      properties: { kind: "heading" },
+      geometry: {
+        type: "Polygon",
+        coordinates: [headingWedge(loc.lng, loc.lat, loc.heading, Math.max(loc.accuracy * 1.2, 30))],
+      },
+    });
+  }
+  return { type: "FeatureCollection", features };
+}
+
+/** Nearest temple pin under a box around the pointer (touch-friendly). */
+function pickNearestPin(map: any, point: { x: number; y: number }): any | null {
+  const { x, y } = point;
+  const hits: any[] = map.queryRenderedFeatures(
+    [
+      [x - PIN_PICK_RADIUS, y - PIN_PICK_RADIUS],
+      [x + PIN_PICK_RADIUS, y + PIN_PICK_RADIUS],
+    ],
+    { layers: PIN_LAYERS }
+  );
+  let best: any = null;
+  let bestD = Infinity;
+  for (const f of hits) {
+    const c = f.geometry?.coordinates;
+    if (!Array.isArray(c)) continue;
+    const p = map.project(c as [number, number]);
+    const d = (p.x - x) ** 2 + (p.y - y) ** 2;
+    if (d < bestD) {
+      bestD = d;
+      best = f;
+    }
+  }
+  return best;
+}
 
 function getSettingPinIconSvg(settingIcon: string): string {
   switch (settingIcon) {
@@ -21,6 +166,10 @@ function getSettingPinIconSvg(settingIcon: string): string {
   }
 }
 
+// First locate fix frames the user with the temples around them (~150 km across),
+// keeping the current zoom if the user is already closer in.
+const LOCATE_MIN_ZOOM = 9;
+
 const fetcher = (url: string) =>
   fetch(url, { headers: { accept: "application/json" } }).then((r) =>
     r.ok ? r.json() : null
@@ -31,6 +180,13 @@ const fetcher = (url: string) =>
 // NOTE: districts prop is server-fetched via public-catalog-service:listDistricts / getDistricts
 // and passed to this client component. Client fallback DistrictList renders that data without re-importing pg.
 
+// All India, widened so the far south and Ladakh sit inside the frame.
+const ALL_INDIA_BOUNDS: [[number, number], [number, number]] = [
+  [68.0, 6.5],
+  [97.5, 37.2],
+];
+
+// MapLibre paint cannot read CSS variables: colours come from src/lib/design/tokens.ts.
 const CHORO_COLORS = mapPalette.choropleth;
 
 function getChoroplethColor(count: number, maxCount: number): string {
@@ -52,80 +208,6 @@ function buildCountMap(
   }
   return result;
 }
-
-type MapPadding = { top: number; bottom: number; left: number; right: number };
-
-const OVERLAY_GAP = 24;
-
-/**
- * Padding that keeps a fitted view clear of the panels drawn over the map
- * (title card, stats dock, route band, district rail, temple drawer, zoom
- * tools). Measured from the DOM so it follows the real layout at every width
- * instead of guessing numbers per breakpoint.
- */
-function measureOverlayPadding(container: HTMLElement | null, fallback: MapPadding): MapPadding {
-  const area = container?.closest(".map-area") as HTMLElement | null;
-  if (!area) return fallback;
-  const box = area.getBoundingClientRect();
-  if (box.width === 0 || box.height === 0) return fallback;
-  const pad: MapPadding = { top: OVERLAY_GAP, bottom: OVERLAY_GAP, left: OVERLAY_GAP, right: OVERLAY_GAP };
-  const shown = (el: Element) => {
-    const r = el.getBoundingClientRect();
-    return r.width > 0 && r.height > 0 ? r : null;
-  };
-
-  area.querySelectorAll(".map-dock, .route-band, .rail").forEach((el) => {
-    const r = shown(el);
-    if (r) pad.bottom = Math.max(pad.bottom, box.bottom - r.top + OVERLAY_GAP);
-  });
-
-  // A card in a corner can be cleared from the side or from the top: reserve whichever costs less map.
-  area.querySelectorAll(".map-title, .focus-head").forEach((el) => {
-    const r = shown(el);
-    if (!r) return;
-    const fromLeft = r.right - box.left + OVERLAY_GAP;
-    const fromTop = r.bottom - box.top + OVERLAY_GAP;
-    if (fromLeft / box.width <= fromTop / box.height) pad.left = Math.max(pad.left, fromLeft);
-    else pad.top = Math.max(pad.top, fromTop);
-  });
-
-  area.querySelectorAll(".map-tools").forEach((el) => {
-    const r = shown(el);
-    if (r && r.top - box.top < box.height / 2) pad.right = Math.max(pad.right, box.right - r.left + 8);
-  });
-
-  // The drawer slides in with a transform, so read its laid-out size rather than its current rect.
-  const drawer = area.querySelector(".drawer.open") as HTMLElement | null;
-  if (drawer && drawer.offsetWidth > 0) {
-    if (drawer.offsetWidth < box.width * 0.6) {
-      const right = parseFloat(getComputedStyle(drawer).right) || 0;
-      pad.right = Math.max(pad.right, drawer.offsetWidth + right + OVERLAY_GAP);
-    } else {
-      // Phone layout: the drawer is a bottom sheet.
-      pad.bottom = Math.max(pad.bottom, drawer.offsetHeight + OVERLAY_GAP);
-    }
-  }
-
-  // Always leave at least 30% of each axis for the map itself.
-  const fit = (a: number, b: number, size: number): [number, number] => {
-    const max = size * 0.7;
-    if (a + b <= max) return [a, b];
-    const k = max / (a + b);
-    return [Math.round(a * k), Math.round(b * k)];
-  };
-  [pad.left, pad.right] = fit(pad.left, pad.right, box.width);
-  [pad.top, pad.bottom] = fit(pad.top, pad.bottom, box.height);
-  return pad;
-}
-
-const ALL_INDIA_BOUNDS: [[number, number], [number, number]] = [
-  [68.0, 6.5],
-  [97.5, 37.2],
-];
-const AP_BOUNDS: [[number, number], [number, number]] = [
-  [76.7, 12.6],
-  [84.8, 19.2],
-];
 
 function matchesTraditionFilter(t: { deity: string; traditionSlug?: string | null }, filterTraditions: string[]): boolean {
   if (filterTraditions.length === 0) return true;
@@ -169,46 +251,91 @@ interface AtlasMapProps {
   onResetView?: () => void;
   filters: { tradition: string[]; setting: string[]; facility: string[] };
   stateSlug?: string;
+  /** Fired after load and on moveend (debounced 200ms). */
+  onViewportChange?: (v: MapViewport) => void;
+  /** Fired on each location fix; null when tracking stops or fails. */
+  onUserLocation?: (loc: UserLocation | null) => void;
+  /** Area covered by UI (sheet/panel). The map centres content in the remaining area. */
+  padding?: MapPadding;
 }
 
 function DistrictList({
   districts,
+  selectedDistrict,
+  stateSlug,
   onDistrictSelect,
   onPreload,
 }: {
   districts: DistrictWithCount[];
+  selectedDistrict?: string | null;
+  stateSlug: string;
   onDistrictSelect: (slug: string) => void;
   onPreload?: (slug: string) => void;
 }) {
   // Fallback DistrictList rendered when map cannot mount - data originates from public-catalog-service:listDistricts
   // This list is keyboard accessible: Enter/Space selects districts, aria-label per item, role list/listitem
+  // Survey-map pins mirror districtSurveyPins in atlas-shell.tsx (keep in step).
+  const pins: SurveyPin[] = districts.flatMap((d) => {
+    if (d.templeCount <= 0 || !d.centroidLat || !d.centroidLng) return [];
+    return [
+      {
+        id: d.slug,
+        lat: d.centroidLat,
+        lng: d.centroidLng,
+        label: `${d.nameEn} — ${d.templeCount} temples`,
+        token: String(d.templeCount),
+        href: (() => { const st = d.stateSlug ?? stateSlug; return st && st !== "all" && st !== "pan-india" ? `/${st}/districts/${d.slug}` : undefined; })(),
+        selected: selectedDistrict ? d.slug === selectedDistrict : undefined,
+      },
+    ];
+  });
+
   return (
     <div
-      role="list"
-      aria-label="Districts list fallback from public-catalog-service"
       className="district-fallback"
       style={{
         padding: 16,
         overflowY: "auto",
         height: "100%",
-        background: "var(--color-canvas)",
+        background: "var(--color-bk-paper)",
+        color: "var(--color-bk-ink)",
+        fontFamily: "var(--font-sans)",
       }}
     >
       <p
         role="status"
         aria-live="polite"
-        style={{ fontSize: 12, color: "var(--color-text-muted)", marginBottom: 8 }}
+        style={{ fontSize: 13, color: "var(--color-bk-ink-3)", margin: "0 0 12px" }}
       >
-        Map unavailable — showing districts list. Select a district with Enter or Space.
+        Interactive map unavailable — showing the survey map and district list.
       </p>
-      <div style={{ display: "grid", gap: 8 }}>
+      <div
+        style={{
+          background: "var(--color-bk-sheet)",
+          border: "1px solid var(--color-bk-rule)",
+          borderRadius: 3,
+          padding: 12,
+          marginBottom: 16,
+        }}
+      >
+        <IndiaSurveyMap variant="full" title="Districts with published temples" cluster={30} labels pins={pins} />
+      </div>
+      <div
+        role="list"
+        aria-label="Districts list fallback from public-catalog-service"
+        style={{
+          background: "var(--color-bk-sheet)",
+          border: "1px solid var(--color-bk-rule)",
+          borderRadius: 3,
+        }}
+      >
         {districts.length === 0 ? (
-          <p aria-live="polite" style={{ fontSize: 13, color: "var(--color-text-primary)" }}>
+          <p aria-live="polite" style={{ fontSize: 13, color: "var(--color-bk-ink-2)", margin: 0, padding: 14 }}>
             No districts available. Please try again later.
           </p>
         ) : (
           districts.map((d) => (
-            <div key={d.id} role="listitem">
+            <div key={d.id} role="listitem" style={{ borderTop: "1px solid var(--color-bk-rule)" }}>
               <button
                 type="button"
                 tabIndex={0}
@@ -227,37 +354,50 @@ function DistrictList({
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
+                  gap: 12,
                   width: "100%",
-                  padding: "10px 14px",
-                  borderRadius: 6,
-                  border: "1px solid var(--color-border)",
-                  background: "var(--color-surface)",
-                  color: "var(--color-text-primary)",
-                  fontSize: 13,
+                  padding: "12px 14px",
+                  border: 0,
+                  borderLeft: selectedDistrict === d.slug ? "3px solid var(--color-bk-verm)" : "3px solid transparent",
+                  background: "transparent",
+                  color: "var(--color-bk-ink)",
                   cursor: "pointer",
                   textAlign: "left",
                   minHeight: 44,
                 }}
               >
-                <span>
-                  <strong>{d.nameEn}</strong>
+                <span style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
+                  <span
+                    style={{
+                      fontSize: 16,
+                      fontWeight: selectedDistrict === d.slug ? 600 : 500,
+                      color: "var(--color-bk-ink)",
+                    }}
+                  >
+                    {d.nameEn}
+                  </span>
                   {d.nameTe && (
-                    <span style={{ marginLeft: 6, color: "var(--color-text-muted)", fontSize: 12 }}>
+                    <span
+                      style={{
+                        fontFamily: "var(--font-native)",
+                        fontSize: 12,
+                        color: "var(--color-bk-ink-2)",
+                        marginTop: 2,
+                      }}
+                    >
                       {d.nameTe}
                     </span>
                   )}
                 </span>
                 <span
                   style={{
-                    background: "var(--color-text-primary)",
-                    color: "var(--color-surface)",
-                    borderRadius: 12,
-                    padding: "2px 8px",
-                    fontSize: 11,
-                    fontWeight: 600,
+                    fontSize: 13,
+                    color: "var(--color-bk-ink-3)",
+                    fontVariantNumeric: "tabular-nums",
+                    whiteSpace: "nowrap",
                   }}
                 >
-                  {d.templeCount}
+                  {`${d.templeCount.toLocaleString()} ${d.templeCount === 1 ? "temple" : "temples"}`}
                 </span>
               </button>
             </div>
@@ -280,6 +420,9 @@ export function AtlasMap({
   onResetView,
   filters,
   stateSlug = "all",
+  onViewportChange,
+  onUserLocation,
+  padding,
 }: AtlasMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
@@ -289,6 +432,43 @@ export function AtlasMap({
   const initializedRef = useRef(false);
   const onDistrictSelectRef = useRef(onDistrictSelect);
   const onTempleSelectRef = useRef(onTempleSelect);
+  const onViewportChangeRef = useRef(onViewportChange);
+  const onUserLocationRef = useRef(onUserLocation);
+
+  // Padding (sheet/panel coverage). Read through a ref by every camera move.
+  const resolvedPadding = padding ?? defaultMapPadding();
+  const padTop = resolvedPadding.top;
+  const padRight = resolvedPadding.right;
+  const padBottom = resolvedPadding.bottom;
+  const padLeft = resolvedPadding.left;
+  const paddingRef = useRef<MapPadding>({ top: padTop, right: padRight, bottom: padBottom, left: padLeft });
+  const viewportTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Locate-me state. Refs mirror state for use inside map and geolocation listeners.
+  const [locateMode, setLocateMode] = useState<LocateMode>("idle");
+  // Overview framing: the state/country bounds the map opened on, and whether the
+  // user has moved the camera by hand since. While untouched, padding changes
+  // (sheet snaps, panel, bottom strips) refit those bounds into the visible area.
+  const overviewBoundsRef = useRef<[[number, number], [number, number]] | null>(null);
+  const userMovedRef = useRef(false);
+  const locateModeRef = useRef<LocateMode>("idle");
+  const selectedDistrictRef = useRef(selectedDistrict);
+  const selectedTempleRef = useRef(selectedTemple);
+  useEffect(() => {
+    selectedDistrictRef.current = selectedDistrict;
+    selectedTempleRef.current = selectedTemple;
+  }, [selectedDistrict, selectedTemple]);
+  const [locateMessage, setLocateMessage] = useState<string | null>(null);
+  const watchIdRef = useRef<number | null>(null);
+  const lastFixRef = useRef<UserLocation | null>(null);
+  const compassIconRef = useRef<HTMLSpanElement>(null);
+  const [compassVisible, setCompassVisible] = useState(false);
+
+  // Selection camera + fat-finger pin coordinates
+  const templeCoordsRef = useRef<Map<string, [number, number]>>(new Map());
+  const prevSelectedTempleRef = useRef<string | null>(null);
+  // A pin click already sets its district; skip the district fly so the temple stays in frame.
+  const skipDistrictFlyRef = useRef<string | null>(null);
   const [webglSupported, setWebglSupported] = useState<boolean>(true);
   const [mapError, setMapError] = useState<string | null>(null);
   const [mapReady, setMapReady] = useState(false);
@@ -298,11 +478,6 @@ export function AtlasMap({
   const lastMvtStateRef = useRef<string>(stateSlug);
   const prevSelectedDistrictRef = useRef<string | null>(selectedDistrict);
   const prevStateSlugRef = useRef<string>(stateSlug);
-  const prevSelectedTempleRef = useRef<string | null>(null);
-  // Coordinates of the pin the visitor just clicked, so the camera can stay on it.
-  const clickedTempleRef = useRef<{ id: string; lng: number; lat: number } | null>(null);
-  // A temple selected before its coordinates were known (deep link); focus it once they arrive.
-  const pendingTempleFocusRef = useRef<string | null>(null);
   // Overview mode renders live PostGIS MVT vector dots; only fetch district JSON when a district is selected.
   const templeApiUrl = selectedDistrict
     ? `/api/v1/temples?district=${encodeURIComponent(selectedDistrict)}&limit=100`
@@ -431,7 +606,184 @@ export function AtlasMap({
   useEffect(() => {
     onDistrictSelectRef.current = onDistrictSelect;
     onTempleSelectRef.current = onTempleSelect;
+    onViewportChangeRef.current = onViewportChange;
+    onUserLocationRef.current = onUserLocation;
   });
+
+  const setLocate = useCallback((mode: LocateMode) => {
+    locateModeRef.current = mode;
+    setLocateMode(mode);
+  }, []);
+
+  // Viewport reporting: debounced 200ms, bbox clamped to valid ranges
+  const emitViewport = useCallback(() => {
+    const map = mapRef.current;
+    const cb = onViewportChangeRef.current;
+    if (!map || !cb) return;
+    try {
+      const b = map.getBounds();
+      const c = map.getCenter();
+      const clampLng = (n: number) => Math.min(180, Math.max(-180, n));
+      const clampLat = (n: number) => Math.min(90, Math.max(-90, n));
+      cb({
+        bbox: [
+          clampLng(b.getWest()),
+          clampLat(b.getSouth()),
+          clampLng(b.getEast()),
+          clampLat(b.getNorth()),
+        ],
+        center: [clampLng(c.lng), clampLat(c.lat)],
+        zoom: map.getZoom(),
+      });
+    } catch {
+      // map destroyed mid-callback — nothing to report
+    }
+  }, []);
+
+  const scheduleViewportEmit = useCallback(() => {
+    if (viewportTimerRef.current) clearTimeout(viewportTimerRef.current);
+    viewportTimerRef.current = setTimeout(() => {
+      viewportTimerRef.current = null;
+      emitViewport();
+    }, 200);
+  }, [emitViewport]);
+
+  useEffect(() => {
+    return () => {
+      if (viewportTimerRef.current) clearTimeout(viewportTimerRef.current);
+    };
+  }, []);
+
+  // Padding changes ease the camera so content re-centres in the visible area
+  useEffect(() => {
+    paddingRef.current = { top: padTop, right: padRight, bottom: padBottom, left: padLeft };
+    const map = mapRef.current;
+    if (!map || !mapReady) return;
+    try {
+      const bounds = overviewBoundsRef.current;
+      const untouchedOverview =
+        bounds && !userMovedRef.current && !selectedDistrictRef.current && !selectedTempleRef.current &&
+        locateModeRef.current === "idle";
+      if (untouchedOverview) {
+        map.fitBounds(bounds, { padding: paddingRef.current, duration: motionMs(250) });
+      } else {
+        map.easeTo({ padding: paddingRef.current, duration: motionMs(250) });
+      }
+    } catch {}
+  }, [padTop, padRight, padBottom, padLeft, mapReady]);
+
+  // Locate me: watch position, follow while active, detach on user gesture
+  const showLocateMessage = useCallback((msg: string) => {
+    setLocateMessage(msg);
+  }, []);
+
+  useEffect(() => {
+    if (!locateMessage) return;
+    const t = setTimeout(() => setLocateMessage(null), 4000);
+    return () => clearTimeout(t);
+  }, [locateMessage]);
+
+  const stopLocate = useCallback(() => {
+    if (watchIdRef.current != null && typeof navigator !== "undefined" && navigator.geolocation) {
+      navigator.geolocation.clearWatch(watchIdRef.current);
+    }
+    watchIdRef.current = null;
+    lastFixRef.current = null;
+    setLocate("idle");
+    const map = mapRef.current;
+    const src = map?.getSource?.("user-location") as any;
+    src?.setData?.(USER_LOCATION_EMPTY);
+    onUserLocationRef.current?.(null);
+  }, [setLocate]);
+
+  const flyToFix = useCallback((map: any, loc: UserLocation, minZoom: number) => {
+    const p = paddingRef.current;
+    map.flyTo({
+      center: [loc.lng, loc.lat],
+      zoom: Math.max(map.getZoom(), minZoom),
+      duration: motionMs(600),
+      padding: p,
+    });
+  }, []);
+
+  const startLocate = useCallback(() => {
+    if (typeof window === "undefined" || typeof navigator === "undefined" || !navigator.geolocation) {
+      showLocateMessage(LOCATE_UNAVAILABLE_MESSAGE);
+      return;
+    }
+    if (!window.isSecureContext) {
+      showLocateMessage(LOCATE_INSECURE_MESSAGE);
+      return;
+    }
+    if (watchIdRef.current != null) return;
+    setLocate("requesting");
+
+    const onFix = (pos: GeolocationPosition) => {
+      const { latitude, longitude, accuracy, heading } = pos.coords;
+      const loc: UserLocation = {
+        lat: latitude,
+        lng: longitude,
+        accuracy: Number.isFinite(accuracy) ? accuracy : 0,
+        heading: typeof heading === "number" && Number.isFinite(heading) ? heading : null,
+        timestamp: pos.timestamp,
+      };
+      lastFixRef.current = loc;
+      const map = mapRef.current;
+      const src = map?.getSource?.("user-location") as any;
+      src?.setData?.(userLocationFeatures(loc));
+      onUserLocationRef.current?.(loc);
+      if (!map) return;
+      const mode = locateModeRef.current;
+      if (mode === "requesting") {
+        flyToFix(map, loc, LOCATE_MIN_ZOOM);
+        setLocate("following");
+      } else if (mode === "following") {
+        map.easeTo({
+          center: [loc.lng, loc.lat],
+          duration: motionMs(300),
+          padding: paddingRef.current,
+        });
+      }
+    };
+
+    const onError = (err: GeolocationPositionError) => {
+      if (err.code === 1) showLocateMessage(LOCATE_DENIED_MESSAGE);
+      else showLocateMessage(LOCATE_UNAVAILABLE_MESSAGE);
+      stopLocate();
+    };
+
+    watchIdRef.current = navigator.geolocation.watchPosition(onFix, onError, {
+      enableHighAccuracy: true,
+      maximumAge: 10000,
+      timeout: 15000,
+    });
+  }, [flyToFix, setLocate, showLocateMessage, stopLocate]);
+
+  // Locate button: idle -> requesting -> following; following -> stop; detached -> recentre
+  const handleLocateTap = useCallback(() => {
+    const mode = locateModeRef.current;
+    if (mode === "idle") {
+      startLocate();
+    } else if (mode === "detached") {
+      const map = mapRef.current;
+      const fix = lastFixRef.current;
+      setLocate("following");
+      if (map && fix) flyToFix(map, fix, LOCATE_MIN_ZOOM);
+    } else {
+      // following or requesting: stop tracking
+      stopLocate();
+    }
+  }, [flyToFix, setLocate, startLocate, stopLocate]);
+
+  // Stop watching on unmount
+  useEffect(() => {
+    return () => {
+      if (watchIdRef.current != null && typeof navigator !== "undefined" && navigator.geolocation) {
+        navigator.geolocation.clearWatch(watchIdRef.current);
+      }
+      watchIdRef.current = null;
+    };
+  }, []);
 
   // Branch 1: WebGL probe before mount — maplibregl.supported() check (after dynamic load)
   useEffect(() => {
@@ -497,22 +849,16 @@ export function AtlasMap({
         ? process.env.NEXT_PUBLIC_BASEMAP_STYLE
         : defaultVectorStyle;
       const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
-      const isMobileInit = typeof window !== "undefined" && window.innerWidth <= 767;
       const defaultCenter: [number, number] = isAllIndia ? [78.96, 22.5] : [80.5, 15.8];
       const defaultZoom = isAllIndia ? 4.6 : 5.5;
-      const initialPadding = measureOverlayPadding(
-        mapContainer.current,
-        isMobileInit
-          ? { top: 56, bottom: 150, left: 12, right: 12 }
-          : { top: 64, bottom: 190, left: 340, right: 88 },
-      );
+      const initialPadding = { ...paddingRef.current };
 
       let initialBounds: [[number, number], [number, number]] | undefined;
       if (!selectedDistrict) {
         if (isAllIndia) {
           initialBounds = ALL_INDIA_BOUNDS;
         } else if (stateSlug === "andhra-pradesh") {
-          initialBounds = AP_BOUNDS;
+          initialBounds = [[76.7, 12.6], [84.8, 19.2]];
         } else if (districts && districts.length > 0) {
           const lngs = districts.map((d) => d.centroidLng).filter(Boolean);
           const lats = districts.map((d) => d.centroidLat).filter(Boolean);
@@ -531,6 +877,9 @@ export function AtlasMap({
         }
       }
 
+      overviewBoundsRef.current = initialBounds ?? null;
+      userMovedRef.current = false;
+
       const map = new maplibregl.Map({
         container: mapContainer.current,
         style: basemapStyle,
@@ -539,7 +888,11 @@ export function AtlasMap({
           : { center: defaultCenter, zoom: defaultZoom }),
         minZoom: 3.5,
         maxZoom: 16,
-        attributionControl: false,
+        maxPitch: 0,
+        touchPitch: false,
+        maxBounds: INDIA_MAX_BOUNDS,
+        renderWorldCopies: false,
+        attributionControl: { compact: true },
         doubleClickZoom: false,
         maxTileCacheSize: 50,
         fadeDuration: 0,
@@ -684,9 +1037,9 @@ export function AtlasMap({
           type: "line",
           source: "soi-boundary",
           paint: {
-            "line-color": mapPalette.boundaryGlow,
+            "line-color": palette.inkMuted,
             "line-width": 4.5,
-            "line-opacity": 0.45,
+            "line-opacity": 0,
             "line-blur": 2.5,
           },
         });
@@ -700,7 +1053,7 @@ export function AtlasMap({
             "line-cap": "round",
           },
           paint: {
-            "line-color": mapPalette.boundary,
+            "line-color": palette.inkMuted,
             "line-width": 2.8,
             "line-opacity": 0.95,
           },
@@ -729,7 +1082,7 @@ export function AtlasMap({
             "line-cap": "round",
           },
           paint: {
-            "line-color": mapPalette.districtStroke,
+            "line-color": palette.inkMuted,
             "line-width": 1.2,
             "line-opacity": 0.65,
           },
@@ -741,7 +1094,7 @@ export function AtlasMap({
           source: "districts",
           layout: { visibility: apOverlayVisibility },
           paint: {
-            "line-color": mapPalette.label,
+            "line-color": mapPalette.selected,
             "line-width": 2.5,
             "line-opacity": 0,
           },
@@ -761,9 +1114,9 @@ export function AtlasMap({
                 ["get", "nameEn"],
                 { "font-scale": 0.95 },
                 " · ",
-                { "font-scale": 0.85, "text-color": mapPalette.labelMuted },
+                { "font-scale": 0.85, "text-color": palette.inkMuted },
                 ["to-string", ["get", "templeCount"]],
-                { "font-scale": 0.95, "text-color": mapPalette.label }
+                { "font-scale": 0.95, "text-color": mapPalette.selected }
               ],
               "text-size": 10.5,
               "text-allow-overlap": false,
@@ -775,8 +1128,8 @@ export function AtlasMap({
               "text-letter-spacing": 0.03,
             },
             paint: {
-              "text-color": mapPalette.label,
-              "text-halo-color": mapPalette.labelHalo,
+              "text-color": palette.ink,
+              "text-halo-color": palette.paperRaised,
               "text-halo-width": 2.0,
               "text-halo-blur": 0.5,
             },
@@ -792,15 +1145,7 @@ export function AtlasMap({
           source: "temples-mvt",
           "source-layer": "temples",
           paint: {
-            "circle-color": [
-              "match",
-              ["get", "prominence"],
-              "flagship",
-              mapPalette.prominence.flagship,
-              "standard",
-              mapPalette.prominence.standard,
-              mapPalette.prominence.other,
-            ],
+            "circle-color": palette.paperRaised,
             "circle-radius": [
               "interpolate",
               ["linear"],
@@ -821,16 +1166,24 @@ export function AtlasMap({
               9,
               0.92,
             ],
-            "circle-stroke-color": mapPalette.pin,
-            "circle-stroke-width": [
-              "interpolate",
-              ["linear"],
-              ["zoom"],
-              4,
-              0.5,
-              10,
-              1.2,
-            ],
+            "circle-stroke-color": palette.ink,
+            "circle-stroke-width": ["match", ["get", "prominence"], "flagship", 2.2, 1.2],
+          },
+        });
+
+        // Hover halo: a larger ring for the pin under the pointer (desktop). Filter-driven, so it
+        // does not depend on MVT feature ids being present.
+        map.addLayer({
+          id: "temples-mvt-hover",
+          type: "circle",
+          source: "temples-mvt",
+          "source-layer": "temples",
+          filter: ["boolean", false],
+          paint: {
+            "circle-color": palette.paperRaised,
+            "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 5.5, 8, 7.5, 12, 10],
+            "circle-stroke-color": palette.ink,
+            "circle-stroke-width": 2,
           },
         });
 
@@ -850,8 +1203,8 @@ export function AtlasMap({
               "text-max-width": 10,
             },
             paint: {
-              "text-color": mapPalette.label,
-              "text-halo-color": mapPalette.labelHalo,
+              "text-color": palette.ink,
+              "text-halo-color": palette.paperRaised,
               "text-halo-width": 1.6,
             },
           });
@@ -866,9 +1219,9 @@ export function AtlasMap({
           source: "temples",
           filter: ["has", "point_count"],
           paint: {
-            "circle-color": mapPalette.cluster,
+            "circle-color": palette.ink,
             "circle-radius": ["step", ["get", "point_count"], 14, 10, 18, 30, 22],
-            "circle-stroke-color": mapPalette.pin,
+            "circle-stroke-color": palette.ink,
             "circle-stroke-width": 1,
           },
         });
@@ -883,7 +1236,7 @@ export function AtlasMap({
             "text-size": 11,
             "text-font": ["Noto Sans Regular"],
           },
-          paint: { "text-color": mapPalette.clusterText },
+          paint: { "text-color": palette.paperRaised },
         });
 
         // Approximate pins render hollow: the tile carries point_accuracy
@@ -900,7 +1253,7 @@ export function AtlasMap({
               ["boolean", ["get", "selected"], false],
               mapPalette.selected,
               ["==", ["get", "point_accuracy"], "precise"],
-              mapPalette.pin,
+              palette.paperRaised,
               mapPalette.pinApproximate,
             ],
             "circle-radius": ["case", ["boolean", ["get", "selected"], false], 7, 6],
@@ -909,57 +1262,114 @@ export function AtlasMap({
               ["boolean", ["get", "selected"], false],
               mapPalette.selected,
               ["==", ["get", "point_accuracy"], "precise"],
-              mapPalette.pinStroke,
-              mapPalette.pinApproximateStroke,
+              palette.ink,
+              palette.inkMuted,
             ],
             "circle-stroke-width": 1.5,
           },
         });
 
-        const mvtPopup = new maplibregl.Popup({
+        // Pins: one handler picks the nearest pin inside a ±14px box, so fat-finger taps land.
+        const selectTempleFromFeature = (feat: any) => {
+          const props = feat?.properties as any;
+          const isMvt = feat?.layer?.id === "temples-mvt-dots";
+          const slug = isMvt ? props?.canonical_slug || props?.id : props?.id;
+          const distSlug = isMvt ? props?.district_slug : undefined;
+          const coords = feat?.geometry?.coordinates;
+          if (slug && Array.isArray(coords)) {
+            templeCoordsRef.current.set(String(slug), [Number(coords[0]), Number(coords[1])]);
+          }
+          if (distSlug) {
+            // The district fly would pull the temple out of frame; the temple camera handles framing.
+            skipDistrictFlyRef.current = String(distSlug);
+            setTimeout(() => {
+              if (skipDistrictFlyRef.current === String(distSlug)) skipDistrictFlyRef.current = null;
+            }, 500);
+            onDistrictSelectRef.current(String(distSlug));
+          }
+          if (slug) onTempleSelectRef.current(String(slug));
+        };
+
+        const canHover = typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+        const pinPopup = new maplibregl.Popup({
           closeButton: false,
           closeOnClick: false,
           offset: 10,
         });
-
-        // Click handler on live MVT temple pins
-        map.on("click", "temples-mvt-dots", (e: any) => {
-          const feat = e.features?.[0];
-          const props = feat?.properties as any;
-          const slug = props?.canonical_slug || props?.id;
-          const distSlug = props?.district_slug;
-          const coords = feat?.geometry?.coordinates;
-          mvtPopup.remove();
-          if (slug && Array.isArray(coords)) {
-            clickedTempleRef.current = { id: String(slug), lng: Number(coords[0]), lat: Number(coords[1]) };
+        let hoveredPinKey: string | null = null;
+        let cursorOnPin = false;
+        const clearPinHover = () => {
+          hoveredPinKey = null;
+          try {
+            map.setFilter("temples-mvt-hover", ["boolean", false]);
+          } catch {}
+          pinPopup.remove();
+          if (cursorOnPin) {
+            map.getCanvas().style.cursor = "";
+            cursorOnPin = false;
           }
-          if (distSlug) onDistrictSelectRef.current(String(distSlug));
-          if (slug) onTempleSelectRef.current(String(slug));
-        });
-        map.on("movestart", () => mvtPopup.remove());
-        map.on("mouseenter", "temples-mvt-dots", (e: any) => {
-          map.getCanvas().style.cursor = "pointer";
-          const feat = e.features?.[0];
-          const nameEn = feat?.properties?.name_en;
-          const coords = feat?.geometry?.coordinates;
+        };
+        map.on("mousemove", (e: any) => {
+          if (!canHover) return;
+          const hit = pickNearestPin(map, e.point);
+          if (!hit) {
+            clearPinHover();
+            return;
+          }
+          if (!cursorOnPin) {
+            map.getCanvas().style.cursor = "pointer";
+            cursorOnPin = true;
+          }
+          if (hit.layer?.id !== "temples-mvt-dots") return;
+          const props = hit.properties as any;
+          const key = String(props?.canonical_slug || props?.id || "");
+          if (!key || key === hoveredPinKey) return;
+          hoveredPinKey = key;
+          map.setFilter("temples-mvt-hover", [
+            "==",
+            ["to-string", ["coalesce", ["get", "canonical_slug"], ["get", "id"]]],
+            key,
+          ]);
+          const nameEn = props?.name_en;
+          const coords = hit.geometry?.coordinates;
           if (nameEn && Array.isArray(coords)) {
-            mvtPopup
-              .setLngLat(coords as [number, number])
-              .setHTML(`<div style="font-size:12px;font-weight:600;color:${palette.ink};padding:2px 4px;">${String(nameEn)}</div>`)
-              .addTo(map);
+            const el = document.createElement("div");
+            el.style.cssText = "font-size:12px;font-weight:600;color:var(--color-bk-ink);padding:2px 4px;";
+            el.textContent = String(nameEn);
+            pinPopup.setLngLat(coords as [number, number]).setDOMContent(el).addTo(map);
           }
         });
-        map.on("mouseleave", "temples-mvt-dots", () => {
-          map.getCanvas().style.cursor = "";
-          mvtPopup.remove();
-        });
+        map.getCanvasContainer().addEventListener("mouseleave", clearPinHover);
 
-        // Click handler on map
+        // Single click handler: pins first (nearest wins), then district fill.
         map.on("click", (e: any) => {
-          const templeHits = map.queryRenderedFeatures(e.point, {
-            layers: ["temples-mvt-dots"],
-          });
-          if (templeHits.length > 0) return;
+          const hit = pickNearestPin(map, e.point);
+          if (hit) {
+            if (hit.layer?.id === "temples-cluster") {
+              // Cluster tap: expand, keeping the padded framing
+              const clusterId = hit.properties?.cluster_id as number | undefined;
+              const coords = (hit.geometry as any).coordinates;
+              const source = map.getSource("temples") as any;
+              if (clusterId != null && source?.getClusterExpansionZoom) {
+                const maybePromise = source.getClusterExpansionZoom(clusterId);
+                if (maybePromise && typeof maybePromise.then === "function") {
+                  maybePromise
+                    .then((zoom: number) => {
+                      map.easeTo({ center: coords, zoom, duration: motionMs(400), padding: paddingRef.current });
+                    })
+                    .catch(() => {});
+                } else {
+                  source.getClusterExpansionZoom(clusterId, (err: any, zoom: number) => {
+                    if (err) return;
+                    map.easeTo({ center: coords, zoom, duration: motionMs(400), padding: paddingRef.current });
+                  });
+                }
+              }
+              return;
+            }
+            selectTempleFromFeature(hit);
+            return;
+          }
           const clickedFeatures = map.queryRenderedFeatures(e.point, {
             layers: ["district-fill"],
           });
@@ -971,34 +1381,29 @@ export function AtlasMap({
           }
         });
 
-        // Phase 3: cluster click expands
-        map.on("click", "temples-cluster", (e: any) => {
-          const features = map.queryRenderedFeatures(e.point, { layers: ["temples-cluster"] });
-          const clusterId = features[0]?.properties?.cluster_id as number | undefined;
-          const source = map.getSource("temples") as any;
-          if (clusterId != null && source?.getClusterExpansionZoom) {
-            const maybePromise = source.getClusterExpansionZoom(clusterId);
-            if (maybePromise && typeof maybePromise.then === "function") {
-              maybePromise.then((zoom: number) => {
-                const coords = (features[0].geometry as any).coordinates;
-                map.easeTo({ center: coords, zoom, duration: 400 });
-              }).catch(()=>{});
-            } else {
-              source.getClusterExpansionZoom(clusterId, (err: any, zoom: number) => {
-                if (err) return;
-                const coords = (features[0].geometry as any).coordinates;
-                map.easeTo({ center: coords, zoom, duration: 400 });
-              });
-            }
-          }
-        });
+        // User gestures detach location following; programmatic moves carry no originalEvent
+        const onUserGesture = (e: any) => {
+          if (!e?.originalEvent) return;
+          userMovedRef.current = true;
+          if (locateModeRef.current === "following") setLocate("detached");
+        };
+        map.on("movestart", onUserGesture);
+        map.on("zoomstart", onUserGesture);
+        map.on("rotatestart", onUserGesture);
+        map.on("pitchstart", onUserGesture);
 
-        // Phase 3: unclustered temple click selects
-        map.on("click", "temples-unclustered", (e: any) => {
-          const props = e.features?.[0]?.properties as any;
-          const id = props?.id as string | undefined;
-          if (id) onTempleSelectRef.current(id);
-        });
+        // Compass visibility + rotation, written straight to the DOM to avoid re-rendering per frame
+        const syncCompass = () => {
+          const bearing = map.getBearing();
+          const pitch = map.getPitch();
+          if (compassIconRef.current) {
+            compassIconRef.current.style.transform = `rotate(${-bearing}deg)`;
+          }
+          setCompassVisible(Math.abs(bearing) > 0.5 || pitch > 0.5);
+        };
+        map.on("rotate", syncCompass);
+        map.on("pitch", syncCompass);
+        map.on("moveend", scheduleViewportEmit);
 
         let hoveredId: string | null = null;
         map.on("mousemove", "district-fill", (e: any) => {
@@ -1046,14 +1451,14 @@ export function AtlasMap({
                 map.flyTo({
                   center: [d.centroidLng, d.centroidLat],
                   zoom: 8.8,
-                  duration: 650,
-                  padding: measureOverlayPadding(mapContainer.current, { top: 68, bottom: 88, left: 16, right: 16 }),
+                  duration: motionMs(650),
+                  padding: paddingRef.current,
                 });
                 map.setPaintProperty("district-stroke", "line-color", [
                   "case",
                   ["==", ["get", "id"], initialSelectedDistrict],
                   mapPalette.selected,
-                  mapPalette.label,
+                  palette.inkMuted,
                 ]);
                 map.setPaintProperty("district-stroke", "line-width", [
                   "case",
@@ -1073,12 +1478,52 @@ export function AtlasMap({
           }
         }
 
+        // User location (locate me): accuracy disc, heading wedge, dot. Added last so it sits on top.
+        map.addSource("user-location", { type: "geojson", data: USER_LOCATION_EMPTY });
+        map.addLayer({
+          id: "user-accuracy-fill",
+          type: "fill",
+          source: "user-location",
+          filter: ["==", ["get", "kind"], "accuracy"],
+          paint: { "fill-color": palette.waterLabel, "fill-opacity": 0.12 },
+        });
+        map.addLayer({
+          id: "user-accuracy-line",
+          type: "line",
+          source: "user-location",
+          filter: ["==", ["get", "kind"], "accuracy"],
+          paint: { "line-color": palette.waterLabel, "line-opacity": 0.35, "line-width": 1 },
+        });
+        map.addLayer({
+          id: "user-heading",
+          type: "fill",
+          source: "user-location",
+          filter: ["==", ["get", "kind"], "heading"],
+          paint: { "fill-color": palette.waterLabel, "fill-opacity": 0.3 },
+        });
+        map.addLayer({
+          id: "user-dot",
+          type: "circle",
+          source: "user-location",
+          filter: ["==", ["get", "kind"], "dot"],
+          paint: {
+            "circle-color": palette.waterLabel,
+            "circle-radius": 7,
+            "circle-stroke-color": palette.paperRaised,
+            "circle-stroke-width": 3,
+          },
+        });
+        const lastFix = lastFixRef.current;
+        if (lastFix) {
+          map.getSource("user-location")?.setData?.(userLocationFeatures(lastFix));
+        }
+
         // Sanitize vector basemap for India (works on both Positron and Liberty styles)
         try {
           const styleLayers = map.getStyle()?.layers || [];
           for (const layer of styleLayers) {
             const id = layer.id;
-            if (id.startsWith("soi-") || id.startsWith("district-") || id.startsWith("temples-")) continue;
+            if (id.startsWith("soi-") || id.startsWith("district-") || id.startsWith("temples-") || id.startsWith("user-")) continue;
             if (layer.type === "background") {
               try { map.setPaintProperty(id, "background-color", mapPalette.land); } catch {}
             }
@@ -1101,6 +1546,8 @@ export function AtlasMap({
           }
         } catch {}
 
+        syncCompass();
+        scheduleViewportEmit();
         setMapReady(true);
       });
 
@@ -1175,7 +1622,7 @@ export function AtlasMap({
         "case",
         ["==", ["get", "id"], selectedDistrict],
         mapPalette.selected,
-        mapPalette.label,
+        palette.inkMuted,
       ]);
       map.setPaintProperty("district-stroke", "line-width", [
         "case",
@@ -1189,6 +1636,26 @@ export function AtlasMap({
         1,
         0.4,
       ]);
+
+      const district = districts.find(
+        (d) => d.slug === selectedDistrict || d.id === selectedDistrict
+      );
+      // Fly only when the district itself changes (not on every temple, filter or data update)
+      const districtChanged = prevSelectedDistrictRef.current !== selectedDistrict;
+      const skipDistrictFly = skipDistrictFlyRef.current === selectedDistrict;
+      if (districtChanged && skipDistrictFly) skipDistrictFlyRef.current = null;
+      if (district && districtChanged && !skipDistrictFly) {
+        try {
+          map.flyTo({
+            center: [district.centroidLng, district.centroidLat],
+            zoom: 8.8,
+            duration: motionMs(650),
+            padding: paddingRef.current,
+          });
+        } catch {
+          // flyTo failure (e.g., map destroyed) — no-op, DistrictList remains usable
+        }
+      }
 
       // DB-backed temple markers — filtered from districtTemples fetched via /api/v1/temples (P0-01)
       const temples = districtTemples.filter((t) => {
@@ -1226,7 +1693,6 @@ export function AtlasMap({
         `;
         el.addEventListener("click", (ev) => {
           ev.stopPropagation();
-          clickedTempleRef.current = { id: t.id, lng: t.lng, lat: t.lat };
           if (t.districtSlug) onDistrictSelectRef.current(t.districtSlug);
           onTempleSelectRef.current(t.id);
         });
@@ -1249,50 +1715,14 @@ export function AtlasMap({
           if (map.getLayer(layerId)) map.setFilter(layerId, notPinned);
         } catch {}
       });
-
-      // Camera: a newly chosen temple stays in view beside the drawer; otherwise frame the newly chosen district.
-      const templeChanged = prevSelectedTempleRef.current !== selectedTemple;
-      const districtChanged = prevSelectedDistrictRef.current !== selectedDistrict;
-      if (templeChanged) pendingTempleFocusRef.current = selectedTemple;
-      let templeTarget: { lng: number; lat: number } | null = null;
-      if (selectedTemple && pendingTempleFocusRef.current === selectedTemple) {
-        const clicked = clickedTempleRef.current;
-        const listed = districtTemples.find((t) => t.id === selectedTemple);
-        templeTarget = clicked && clicked.id === selectedTemple ? clicked : listed ?? null;
-      }
-      const padding = measureOverlayPadding(mapContainer.current, { top: 68, bottom: 88, left: 16, right: 16 });
-      try {
-        if (templeTarget) {
-          pendingTempleFocusRef.current = null;
-          map.easeTo({
-            center: [templeTarget.lng, templeTarget.lat],
-            zoom: Math.max(map.getZoom(), 10),
-            duration: 650,
-            padding,
-          });
-        } else if (districtChanged) {
-          const district = districts.find((d) => d.slug === selectedDistrict || d.id === selectedDistrict);
-          if (district) {
-            map.flyTo({
-              center: [district.centroidLng, district.centroidLat],
-              zoom: 8.8,
-              duration: 650,
-              padding,
-            });
-          }
-        }
-      } catch {
-        // Camera failure (e.g., map destroyed) — no-op, DistrictList remains usable
-      }
     } else {
-      pendingTempleFocusRef.current = null;
       ["temples-mvt-dots", "temples-mvt-labels"].forEach((layerId) => {
         try {
           if (map.getLayer(layerId)) map.setFilter(layerId, null);
         } catch {}
       });
 
-      map.setPaintProperty("district-stroke", "line-color", mapPalette.districtStroke);
+      map.setPaintProperty("district-stroke", "line-color", palette.inkMuted);
       map.setPaintProperty("district-stroke", "line-width", 1.2);
       map.setPaintProperty("district-stroke", "line-opacity", 0.65);
 
@@ -1302,17 +1732,27 @@ export function AtlasMap({
       const shouldRefit =
         prevSelectedDistrictRef.current !== null || prevStateSlugRef.current !== stateSlug;
       if (shouldRefit) {
-        const isMobile = typeof window !== "undefined" && window.innerWidth <= 767;
         const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
-        const padding = measureOverlayPadding(
-          mapContainer.current,
-          isMobile ? { top: 56, bottom: 150, left: 12, right: 12 } : { top: 64, bottom: 190, left: 340, right: 88 },
-        );
         try {
           if (isAllIndia) {
-            map.fitBounds(ALL_INDIA_BOUNDS, { padding, duration: 400 });
+            map.fitBounds(
+              ALL_INDIA_BOUNDS,
+              {
+                padding: paddingRef.current,
+                duration: motionMs(400),
+              }
+            );
           } else if (stateSlug === "andhra-pradesh") {
-            map.fitBounds(AP_BOUNDS, { padding, duration: 400 });
+            map.fitBounds(
+              [
+                [76.7, 12.6],
+                [84.8, 19.2],
+              ],
+              {
+                padding: paddingRef.current,
+                duration: motionMs(400),
+              }
+            );
           } else if (districts.length > 0) {
             const lngs = districts.map((d) => d.centroidLng).filter((n) => typeof n === "number");
             const lats = districts.map((d) => d.centroidLat).filter((n) => typeof n === "number");
@@ -1326,7 +1766,10 @@ export function AtlasMap({
                   [minLng, minLat],
                   [maxLng, maxLat],
                 ],
-                { padding, duration: 400 },
+                {
+                  padding: paddingRef.current,
+                  duration: motionMs(400),
+                }
               );
             }
           }
@@ -1334,9 +1777,53 @@ export function AtlasMap({
       }
     }
     prevSelectedDistrictRef.current = selectedDistrict;
-    prevSelectedTempleRef.current = selectedTemple;
     prevStateSlugRef.current = stateSlug;
   }, [selectedDistrict, selectedTemple, districts, filters, fallbackMode, webglSupported, mapError, showToast, districtTemples, maplibregl, mapReady, stateSlug]);
+
+  // Selection camera: fly to a newly selected temple at >= z12.5, padded. Skip the fly when the
+  // temple is already in the middle 60% of the visible area; the selected ring is paint-driven either way.
+  useEffect(() => {
+    if (!mapReady || fallbackMode || !webglSupported || mapError) return;
+    const map = mapRef.current;
+    if (!map) return;
+    if (!selectedTemple) {
+      prevSelectedTempleRef.current = null;
+      return;
+    }
+    if (prevSelectedTempleRef.current === selectedTemple) return;
+    const fromList = districtTemples.find((t) => t.id === selectedTemple);
+    const coords: [number, number] | undefined = fromList
+      ? [fromList.lng, fromList.lat]
+      : templeCoordsRef.current.get(selectedTemple);
+    // Coordinates not known yet (district data still loading): retried when districtTemples arrives
+    if (!coords) return;
+    prevSelectedTempleRef.current = selectedTemple;
+
+    const p = paddingRef.current;
+    const container = map.getContainer() as HTMLElement;
+    const w = container.clientWidth;
+    const h = container.clientHeight;
+    const innerW = w - p.left - p.right;
+    const innerH = h - p.top - p.bottom;
+    const pt = map.project(coords);
+    const inView =
+      pt.x >= p.left + innerW * 0.2 &&
+      pt.x <= p.left + innerW * 0.8 &&
+      pt.y >= p.top + innerH * 0.2 &&
+      pt.y <= p.top + innerH * 0.8;
+    if (inView) return;
+
+    try {
+      map.flyTo({
+        center: coords,
+        zoom: Math.max(map.getZoom(), 12.5),
+        duration: motionMs(600),
+        padding: p,
+      });
+    } catch {
+      // map destroyed mid-flight — nothing to frame
+    }
+  }, [selectedTemple, districtTemples, mapReady, fallbackMode, webglSupported, mapError]);
 
   // Keep live PostGIS MVT vector tiles & AP district polygon visibility synchronized only when stateSlug changes
   useEffect(() => {
@@ -1366,13 +1853,18 @@ export function AtlasMap({
     });
   }, [stateSlug, mapReady, fallbackMode, webglSupported, mapError]);
 
-  const handleZoomIn = useCallback(() => {
-    mapRef.current?.zoomIn({ duration: 300 });
+  const stepZoom = useCallback((delta: number) => {
+    const map = mapRef.current;
+    if (!map) return;
+    map.easeTo({
+      zoom: map.getZoom() + delta,
+      duration: motionMs(300),
+      padding: paddingRef.current,
+    });
   }, []);
 
-  const handleZoomOut = useCallback(() => {
-    mapRef.current?.zoomOut({ duration: 300 });
-  }, []);
+  const handleZoomIn = useCallback(() => stepZoom(1), [stepZoom]);
+  const handleZoomOut = useCallback(() => stepZoom(-1), [stepZoom]);
 
   const handleReset = useCallback(() => {
     if (onResetView) {
@@ -1380,15 +1872,19 @@ export function AtlasMap({
     } else {
       const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
       try {
-        const padding = measureOverlayPadding(mapContainer.current, { top: 64, bottom: 190, left: 340, right: 88 });
         if (isAllIndia) {
-          mapRef.current?.fitBounds(ALL_INDIA_BOUNDS, { padding, duration: 400 });
+          mapRef.current?.fitBounds(ALL_INDIA_BOUNDS, { duration: motionMs(400), padding: paddingRef.current });
         } else {
-          mapRef.current?.fitBounds(AP_BOUNDS, { padding, duration: 400 });
+          mapRef.current?.easeTo({ center: [80.5, 15.8], zoom: 6.0, duration: motionMs(400), padding: paddingRef.current });
         }
       } catch {}
     }
   }, [onResetView, stateSlug]);
+
+  // Compass: reset bearing and pitch to north-up
+  const handleCompass = useCallback(() => {
+    mapRef.current?.easeTo({ bearing: 0, pitch: 0, duration: motionMs(300), padding: paddingRef.current });
+  }, []);
 
   // Keyboard handler for districts — Enter/Space selects focused district (a11y)
   const handleMapKeyDown = useCallback(
@@ -1416,10 +1912,27 @@ export function AtlasMap({
     [focusedDistrict, selectedDistrict, districts, onDistrictSelect]
   );
 
+  const locateLabel =
+    locateMode === "following"
+      ? "Stop following my location"
+      : locateMode === "detached"
+        ? "Recentre on my location"
+        : locateMode === "requesting"
+          ? "Finding your location (tap to cancel)"
+          : "Show my location";
+
+  // The compass mounts only when rotated: apply the current bearing on mount
+  useEffect(() => {
+    if (!compassVisible) return;
+    const map = mapRef.current;
+    const el = compassIconRef.current;
+    if (map && el) el.style.transform = `rotate(${-map.getBearing()}deg)`;
+  }, [compassVisible]);
+
   // Show loading while maplibre chunk loads (bundle-dynamic-imports)
   if (!maplibregl && !fallbackMode && !mapError && webglSupported) {
     return (
-      <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--color-canvas)", color: "var(--color-text-muted)", fontSize: 13 }}>
+      <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--color-bk-paper)", color: "var(--color-bk-ink-3)", fontSize: 13 }}>
         Loading map engine…
       </div>
     );
@@ -1441,7 +1954,13 @@ export function AtlasMap({
         role="application"
         aria-label={`${stateLabel} sacred geography, explore by district — list fallback`}
       >
-        <DistrictList districts={districts} onDistrictSelect={onDistrictSelect} onPreload={preloadDistrict} />
+        <DistrictList
+          districts={districts}
+          selectedDistrict={selectedDistrict}
+          stateSlug={stateSlug}
+          onDistrictSelect={onDistrictSelect}
+          onPreload={preloadDistrict}
+        />
         {toastMessage && (
           <div
             role="status"
@@ -1452,12 +1971,11 @@ export function AtlasMap({
               bottom: 16,
               left: "50%",
               transform: "translateX(-50%)",
-              background: "var(--color-text-primary)",
-              color: "var(--color-surface)",
+              background: "var(--color-bk-ink-2)",
+              color: "var(--color-bk-sheet)",
               padding: "8px 12px",
-              borderRadius: 4,
+              borderRadius: 3,
               fontSize: 12,
-              boxShadow: "0 2px 8px color-mix(in srgb, var(--bk-ink) 20%, transparent)",
               zIndex: 10,
             }}
           >
@@ -1477,7 +1995,7 @@ export function AtlasMap({
         </div>
         {/* 429 handling toast also shown above */}
         {mapError && (
-          <p role="alert" style={{ padding: "4px 12px", fontSize: 11, color: "var(--color-accent)", background: "var(--color-surface-alt)" }}>
+          <p role="alert" style={{ padding: "4px 12px", fontSize: 12, color: "var(--color-bk-verm)", background: "var(--color-bk-sheet)", margin: 0 }}>
             {mapError.includes("429") || mapError.includes("rate")
               ? "Rate limited (429) — district list remains available."
               : mapError}
@@ -1540,12 +2058,11 @@ export function AtlasMap({
             top: 12,
             left: "50%",
             transform: "translateX(-50%)",
-            background: "var(--color-text-primary)",
-            color: "var(--color-surface)",
+            background: "var(--color-bk-ink-2)",
+            color: "var(--color-bk-sheet)",
             padding: "8px 12px",
-            borderRadius: 4,
+            borderRadius: 3,
             fontSize: 12,
-            boxShadow: "0 2px 8px color-mix(in srgb, var(--bk-ink) 20%, transparent)",
             zIndex: 10,
             maxWidth: "90%",
             textAlign: "center",
@@ -1555,10 +2072,26 @@ export function AtlasMap({
         </div>
       )}
 
-      <div className="map-tools" aria-label="Map controls">
+      <div className={`map-tools ${styles.root}`} role="group" aria-label="Map controls">
+        {compassVisible && (
+          <button
+            type="button"
+            className={styles.control}
+            title="Reset north"
+            aria-label="Reset map to north"
+            onClick={handleCompass}
+          >
+            <span ref={compassIconRef} className={styles.compassIcon} aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+                <path d="M12 3 17 14H7z" fill="currentColor" />
+                <path d="M12 21 7 10h10z" />
+              </svg>
+            </span>
+          </button>
+        )}
         <button
-          className="map-tool"
           type="button"
+          className={styles.control}
           title="Zoom in"
           aria-label="Zoom in"
           onClick={handleZoomIn}
@@ -1566,8 +2099,8 @@ export function AtlasMap({
           <ZoomIn size={18} />
         </button>
         <button
-          className="map-tool"
           type="button"
+          className={styles.control}
           title="Zoom out"
           aria-label="Zoom out"
           onClick={handleZoomOut}
@@ -1575,28 +2108,30 @@ export function AtlasMap({
           <ZoomOut size={18} />
         </button>
         <button
-          className="map-tool"
           type="button"
-          title="Reset map view"
-          aria-label={`Return to ${stateLabel} overview`}
-          onClick={handleReset}
+          className={`${styles.control} ${
+            locateMode === "requesting"
+              ? styles.requesting
+              : locateMode === "following"
+                ? styles.following
+                : locateMode === "detached"
+                  ? styles.detached
+                  : ""
+          }`}
+          title={locateLabel}
+          aria-label={locateLabel}
+          aria-pressed={locateMode === "following"}
+          aria-busy={locateMode === "requesting"}
+          onClick={handleLocateTap}
         >
-          <LocateFixed size={18} />
+          <Glyph name="locate" size={20} strokeWidth={1.6} />
         </button>
+        {locateMessage && (
+          <p role="status" aria-live="polite" className={styles.status}>
+            {locateMessage}
+          </p>
+        )}
       </div>
-
-      <p className="map-credit">
-        <a href="https://openfreemap.org" target="_blank" rel="noopener noreferrer">
-          OpenFreeMap
-        </a>{" "}
-        <a href="https://www.openmaptiles.org/" target="_blank" rel="noopener noreferrer">
-          © OpenMapTiles
-        </a>{" "}
-        Data from{" "}
-        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">
-          OpenStreetMap
-        </a>
-      </p>
 
       {/* Hidden table fallback for choropleth a11y when map present but JS-off or screen reader */}
       <table
@@ -1621,7 +2156,7 @@ export function AtlasMap({
       </table>
 
       <noscript>
-        <div style={{ padding: 16, background: "var(--color-surface-alt)", color: "var(--color-text-primary)" }}>
+        <div style={{ padding: 16, background: "var(--color-bk-sheet)", color: "var(--color-bk-ink)" }}>
           JavaScript is disabled — showing district list from public-catalog-service. Districts: {districts.map((d) => d.nameEn).join(", ")}.
         </div>
       </noscript>
