@@ -1,6 +1,7 @@
 "use client";
 
 import { Map, Landmark, Layers } from "lucide-react";
+import { mapPalette } from "@/lib/design/tokens";
 
 interface MapDockProps {
   districtCount: number;
@@ -8,14 +9,17 @@ interface MapDockProps {
   locale: "en" | "te";
   stateName: string;
   stateNameTe: string | null;
+  /** District shading is only drawn where district polygons exist (Andhra Pradesh today). */
+  showChoropleth?: boolean;
 }
 
-const CHORO_COLORS = ["#F8EDDA", "#EED8B8", "#DFC092", "#C99D68", "#A97643"];
+const CHORO_COLORS = mapPalette.choropleth;
 
 export function MapDock({
   districtCount,
   templeCount,
   locale,
+  showChoropleth = false,
 }: MapDockProps) {
   return (
     <div className="map-dock">
@@ -36,53 +40,59 @@ export function MapDock({
         </div>
       </div>
 
-      <div className="map-alt">
-        <span className="map-alt-text">
-          <strong>
-            {locale === "en" ? "Mapped in Bharat Kshetra" : "భారత క్షేత్ర లో మ్యాప్ చేయబడినవి"}
-          </strong>{" "}
-          —{" "}
-          {locale === "en"
-            ? "darker districts show more published temple records. Not a census of all temples."
-            : "ముదురు రంగు జిల్లాల్లో మరిన్ని ప్రచురిత ఆలయాలు ఉన్నాయి. ఇది అన్ని ఆలయాల సమగ్ర జాబితా కాదు."}
-        </span>
-        <span className="map-alt-compact" aria-hidden="true">
-          <strong>{locale === "en" ? "More mapped" : "మరిన్ని మ్యాప్"}</strong>
-        </span>
-        <button
-          type="button"
-          className="map-alt-info"
-          aria-label={
-            locale === "en"
-              ? "What does shading mean? Darker districts show more published temple records. Not a census of all temples."
-              : "షేడింగ్ అర్థం ఏమిటి? ముదురు జిల్లాల్లో మరిన్ని ప్రచురిత ఆలయాలు ఉన్నాయి."
-          }
-          title={
-            locale === "en"
-              ? "Darker districts show more published temple records. Not a census of all temples."
-              : "ముదురు రంగు జిల్లాల్లో మరిన్ని ప్రచురిత ఆలయాలు ఉన్నాయి. ఇది అన్ని ఆలయాల సమగ్ర జాబితా కాదు."
-          }
-        >
-          ⓘ
-        </button>
-      </div>
+      {showChoropleth && (
+        <div className="map-alt">
+          <span className="map-alt-text">
+            <strong>
+              {locale === "en" ? "Mapped in Bharat Kshetra" : "భారత క్షేత్ర లో మ్యాప్ చేయబడినవి"}
+            </strong>{" "}
+            —{" "}
+            {locale === "en"
+              ? "darker districts show more published temple records. Not a census of all temples."
+              : "ముదురు రంగు జిల్లాల్లో మరిన్ని ప్రచురిత ఆలయాలు ఉన్నాయి. ఇది అన్ని ఆలయాల సమగ్ర జాబితా కాదు."}
+          </span>
+          <span className="map-alt-compact" aria-hidden="true">
+            <strong>{locale === "en" ? "More mapped" : "మరిన్ని మ్యాప్"}</strong>
+          </span>
+          <button
+            type="button"
+            className="map-alt-info"
+            aria-label={
+              locale === "en"
+                ? "What does shading mean? Darker districts show more published temple records. Not a census of all temples."
+                : "షేడింగ్ అర్థం ఏమిటి? ముదురు జిల్లాల్లో మరిన్ని ప్రచురిత ఆలయాలు ఉన్నాయి."
+            }
+            title={
+              locale === "en"
+                ? "Darker districts show more published temple records. Not a census of all temples."
+                : "ముదురు రంగు జిల్లాల్లో మరిన్ని ప్రచురిత ఆలయాలు ఉన్నాయి. ఇది అన్ని ఆలయాల సమగ్ర జాబితా కాదు."
+            }
+          >
+            ⓘ
+          </button>
+        </div>
+      )}
 
       <div className="legend">
-        <small>
-          <Layers size={15} />{" "}
-          {locale === "en"
-            ? "Mapped records per district"
-            : "జిల్లాకు మ్యాప్ చేయబడిన రికార్డులు"}
-        </small>
-        <div className="legend-scale">
-          {CHORO_COLORS.map((color) => (
-            <i key={color} style={{ background: color }} />
-          ))}
-        </div>
-        <div className="legend-labels">
-          <span>{locale === "en" ? "Fewer" : "తక్కువ"}</span>
-          <span>{locale === "en" ? "More" : "ఎక్కువ"}</span>
-        </div>
+        {showChoropleth && (
+          <>
+            <small>
+              <Layers size={15} />{" "}
+              {locale === "en"
+                ? "Mapped records per district"
+                : "జిల్లాకు మ్యాప్ చేయబడిన రికార్డులు"}
+            </small>
+            <div className="legend-scale">
+              {CHORO_COLORS.map((color) => (
+                <i key={color} style={{ background: color }} />
+              ))}
+            </div>
+            <div className="legend-labels">
+              <span>{locale === "en" ? "Fewer" : "తక్కువ"}</span>
+              <span>{locale === "en" ? "More" : "ఎక్కువ"}</span>
+            </div>
+          </>
+        )}
         <small
           className="legend-accuracy"
           title={
@@ -98,8 +108,8 @@ export function MapDock({
               width: 10,
               height: 10,
               borderRadius: "50%",
-              border: "1.5px solid #B77B36",
-              background: "rgba(255,250,243,0.25)",
+              border: `1.5px solid ${mapPalette.pinApproximateStroke}`,
+              background: mapPalette.pinApproximate,
               marginRight: 4,
               verticalAlign: -1,
             }}

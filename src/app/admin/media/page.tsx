@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
+import { NotSavedNotice } from "@/app/admin/ui";
 import { AdminMediaItem } from "@/lib/admin/admin-data";
 import {
   Image as ImageIcon,
@@ -170,6 +171,7 @@ export default function AdminMediaPage() {
           <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
             Curate temple photography, lithic inscription rubbings, and architectural floor plan diagrams.
           </p>
+          <NotSavedNotice>Media changes aren't saved to the server yet, and nothing is uploaded. They stay in this tab and are lost when you reload.</NotSavedNotice>
         </div>
 
         <button

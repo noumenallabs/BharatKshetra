@@ -1,83 +1,101 @@
 @import "tailwindcss";
 
+:root {
+  /*
+   * Gazetteer for pilgrims: primitive palette.
+   * Spec: docs/design/gazetteer-for-pilgrims.md. No other colour belongs in
+   * public UI. Map paint reads the same values from src/lib/design/tokens.ts.
+   */
+  --bk-paper: #f6f0e4;
+  --bk-paper-raised: #fbf8f1;
+  --bk-paper-sunk: #efe7d6;
+  --bk-ink: #24201b;
+  --bk-ink-muted: #5e5548;
+  --bk-hairline: #d8cdb8;
+  --bk-rule-strong: #b3a68e;
+  --bk-kumkum: #a4233a;
+  --bk-kumkum-deep: #7e1a2c;
+  --bk-brass: #7a5726;
+  --bk-turmeric: #e7a82a;
+  --bk-turmeric-wash: #fbefd3;
+  --bk-river: #7e9c9f;
+  --bk-sea: #dce3dc;
+  --bk-water-label: #4e6668;
+
+  /* Display face: Tiro Telugu, loaded with next/font in src/app/layout.tsx. */
+  --bk-font-display: var(--font-telugu), "Tiro Telugu", Georgia, serif;
+}
+
 @theme inline {
-  /* 2026 Sandalwood & Granite Core Palette */
-  --sand-50: #FFFCF7;
-  --sand-100: #FBF6EE;
-  --sand-200: #F5EBD9;
-  --sand-300: #EAD8BD;
-  --sand-400: #D8BD98;
-  --sand-500: #B8976C;
-  --sand-600: #8C6A43;
-  --sand-700: #5C4328;
-  --sand-800: #3D2B1A;
-  --sand-900: #1E1610;
+  /* Semantic tokens. Components read these. */
+  --color-canvas: var(--bk-paper);
+  --color-surface: var(--bk-paper-raised);
+  --color-surface-alt: var(--bk-paper-sunk);
+  --color-text-primary: var(--bk-ink);
+  --color-text-secondary: var(--bk-ink-muted);
+  --color-text-muted: var(--bk-ink-muted);
+  --color-accent: var(--bk-kumkum);
+  --color-border: var(--bk-hairline);
+  --color-border-strong: var(--bk-ink);
+  --color-focus: var(--bk-kumkum);
+  --color-status-unverified: var(--bk-turmeric);
+  --color-status-unverified-wash: var(--bk-turmeric-wash);
 
-  /* Sacred Temple Gold Spectrum */
-  --gold-highlight: #FFF3D1;
-  --gold-champagne: #E6C875;
-  --gold-imperial: #D4AF37;
-  --gold-antique: #A88428;
-  --gold-patina: #665018;
+  /*
+   * Legacy names, kept as aliases so every existing component moves to the
+   * new palette at once. Migrate components to the semantic tokens above,
+   * then delete these (rollout phase 5).
+   */
+  --color-jasmine-canvas: var(--bk-paper);
+  --color-jasmine-raised: var(--bk-paper-raised);
+  --color-pale-sandalwood: var(--bk-paper-sunk);
+  --color-light-sandalwood: var(--bk-hairline);
+  --color-sandalwood: var(--bk-rule-strong);
+  --color-deep-sandalwood: var(--bk-rule-strong);
+  --color-dark-sandalwood: var(--bk-brass);
+  --color-black-stone: var(--bk-ink);
+  --color-soft-stone: var(--bk-ink-muted);
+  --color-kumkum: var(--bk-kumkum);
+  --color-aged-brass: var(--bk-brass);
+  --sand-500: var(--bk-ink-muted);
+  --sand-700: var(--bk-ink-muted);
+  --sand-900: var(--bk-ink);
+  --kumkum-vivid: var(--bk-kumkum);
+  --kumkum-deep: var(--bk-kumkum-deep);
 
-  /* Sacred Consecration Accents */
-  --kumkum-wash: rgba(197, 40, 61, 0.08);
-  --kumkum-subtle: rgba(197, 40, 61, 0.16);
-  --kumkum-vivid: #C5283D;
-  --kumkum-deep: #9A1D2D;
-
-  /* ── Survey-atlas palette (design canvas, 2026-12-09) ──────────────────
-     Paper and ink, one vermilion accent for action and selection only, and
-     one colour per kind of evidence. All text pairs meet WCAG AA on paper. */
-  --color-bk-paper: #F4EDE1;
-  --color-bk-sheet: #FBF7F0;
-  --color-bk-sea: #DDE5E2;
-  --color-bk-neighbour: #ECE5D7;
-  --color-bk-rule: #DCCFBB;
-  --color-bk-rule-strong: #C8B79C;
-  --color-bk-ink: #1D1611;
-  --color-bk-ink-2: #4B3F34;
-  --color-bk-ink-3: #66574A;
-  --color-bk-verm: #AE2F1C;
-  --color-bk-verm-soft: #F3DED6;
-  --color-bk-water: #58798D;
-  --color-bk-state-line: #B4A386;
+  /*
+   * Survey-atlas names used by the atlas, explore sheet and temple page,
+   * pointed at the Gazetteer primitives so both read one palette.
+   */
+  --color-bk-paper: var(--bk-paper);
+  --color-bk-sheet: var(--bk-paper-raised);
+  --color-bk-sea: var(--bk-sea);
+  --color-bk-neighbour: var(--bk-paper-sunk);
+  --color-bk-rule: var(--bk-hairline);
+  --color-bk-rule-strong: var(--bk-rule-strong);
+  --color-bk-ink: var(--bk-ink);
+  --color-bk-ink-2: var(--bk-ink-muted);
+  --color-bk-ink-3: var(--bk-ink-muted);
+  --color-bk-verm: var(--bk-kumkum);
+  --color-bk-verm-soft: color-mix(in srgb, var(--bk-kumkum) 12%, var(--bk-paper-raised));
+  --color-bk-water: var(--bk-water-label);
+  --color-bk-state-line: var(--bk-rule-strong);
+  /* One colour per kind of evidence (inscription, scholarship, tradition). */
   --color-ev-inscription: #475262;
-  --color-ev-scholarship: #2C5D58;
-  --color-ev-tradition: #86560F;
+  --color-ev-scholarship: #2c5d58;
+  --color-ev-tradition: var(--bk-brass);
 
-  /* Dvara legacy mappings, re-pointed at the survey-atlas palette */
-  --color-jasmine-canvas: var(--color-bk-paper);
-  --color-jasmine-raised: var(--color-bk-sheet);
-  --color-pale-sandalwood: #EFE6D6;
-  --color-light-sandalwood: var(--color-bk-rule);
-  --color-sandalwood: var(--color-bk-rule-strong);
-  --color-deep-sandalwood: #A8957A;
-  --color-dark-sandalwood: var(--color-bk-ink-3);
-  --color-black-stone: var(--color-bk-ink);
-  --color-soft-stone: var(--color-bk-ink-3);
-  --color-kumkum: var(--color-bk-verm);
-  --color-aged-brass: var(--color-ev-tradition);
-
-  /* Semantic tokens */
-  --color-canvas: var(--color-jasmine-canvas);
-  --color-surface: var(--color-jasmine-raised);
-  --color-surface-alt: var(--color-pale-sandalwood);
-  --color-text-primary: var(--color-bk-ink);
-  --color-text-secondary: var(--color-bk-ink-2);
-  --color-text-muted: var(--color-bk-ink-3);
-  --color-accent: var(--color-bk-verm);
-  --color-border: var(--color-bk-rule);
-  --color-border-strong: var(--color-bk-rule-strong);
-  --color-focus: var(--color-bk-ink);
-
-  /* Decoupled Typography */
-  --font-brand: "MFont", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-sacred: var(--font-telugu, "Tiro Telugu", serif);
-  --font-display: var(--font-display, "Tiro Devanagari Hindi", Georgia, serif);
-  --font-native: var(--font-telugu, "Tiro Telugu"), var(--font-display, "Tiro Devanagari Hindi"), var(--font-tamil, "Tiro Tamil"), serif;
-  --font-tabular: var(--font-tabular, "Anek Latin", ui-sans-serif, sans-serif);
-  --font-sans: var(--font-tabular, "Anek Latin"), ui-sans-serif, system-ui, sans-serif;
+  /*
+   * Type. Tiro Telugu for names and titles, Hind Guntur for everything else.
+   * Both are loaded with next/font in src/app/layout.tsx. Native-script names
+   * fall through Telugu, Devanagari and Tamil Tiro faces.
+   */
+  --font-display: var(--bk-font-display);
+  --font-native: var(--font-telugu), var(--font-devanagari), var(--font-tamil), "Tiro Telugu", serif;
+  --font-sans: var(--font-ui), "Hind Guntur", ui-sans-serif, system-ui, sans-serif;
+  --font-brand: var(--bk-font-display);
+  --font-sacred: var(--bk-font-display);
+  --font-tabular: var(--font-sans);
   --font-mono: ui-monospace, "Cascadia Code", monospace;
 
   /* Sacred Kinematic Tokens */
@@ -87,12 +105,12 @@
   --ease-blossom: cubic-bezier(0.34, 1.3, 0.64, 1);
   --ease-atlas: cubic-bezier(0.16, 1, 0.3, 1);
 
-  /* Continuous Geometric Radii */
-  --radius-xs: 6px;
-  --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 22px;
-  --radius-xl: 30px;
+  /* Radii: frames are square, controls take 4px, badges are pills. */
+  --radius-xs: 2px;
+  --radius-sm: 4px;
+  --radius-md: 4px;
+  --radius-lg: 4px;
+  --radius-xl: 4px;
   --radius-pill: 9999px;
   --radius-none: 0;
 
@@ -121,8 +139,8 @@ body {
   background: var(--color-canvas);
   color: var(--color-text-primary);
   font-family: var(--font-sans);
-  font-size: 14px;
-  line-height: 1.45;
+  font-size: 15px;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }

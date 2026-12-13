@@ -1,17 +1,16 @@
 "use client";
 
 import React, { useState } from "react";
-import { Settings, Save, Globe, Database, ShieldAlert, CheckCircle2 } from "lucide-react";
+import { Settings, Save, Globe, Database, ShieldAlert } from "lucide-react";
+import { NotSavedNotice } from "@/app/admin/ui";
 
 export default function AdminSettingsPage() {
-  const [saved, setSaved] = useState(false);
   const [coverageThreshold, setCoverageThreshold] = useState(2);
   const [defaultLocale, setDefaultLocale] = useState("en");
 
+  // There is no settings endpoint yet, so the form must not pretend to save.
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    setSaved(true);
-    setTimeout(() => setSaved(false), 3000);
   };
 
   return (
@@ -25,12 +24,9 @@ export default function AdminSettingsPage() {
         </p>
       </div>
 
-      {saved && (
-        <div className="p-3 bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold rounded-xs flex items-center gap-2">
-          <CheckCircle2 size={16} />
-          <span>Configuration saved and applied across atlas instances.</span>
-        </div>
-      )}
+      <NotSavedNotice>
+        These settings aren&rsquo;t connected to the server yet. Changing them here does nothing to the live atlas.
+      </NotSavedNotice>
 
       <form onSubmit={handleSave} className="space-y-6">
         <div
@@ -102,7 +98,9 @@ export default function AdminSettingsPage() {
         <div className="flex justify-end">
           <button
             type="submit"
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xs shadow-2xs text-white"
+            disabled
+            title="Saving settings isn't built yet"
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xs shadow-2xs text-white opacity-50 cursor-not-allowed"
             style={{ backgroundColor: "var(--color-kumkum)" }}
           >
             <Save size={14} />

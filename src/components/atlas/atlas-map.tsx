@@ -8,6 +8,7 @@ import { ZoomIn, ZoomOut, LocateFixed } from "lucide-react";
 import { Glyph } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import styles from "./map-controls.module.css";
+import { mapPalette, palette } from "@/lib/design/tokens";
 
 /** Camera area covered by UI (sheet/panel), CSS px. The map centres content in the rest. */
 export interface MapPadding {
@@ -177,9 +178,14 @@ const fetcher = (url: string) =>
 // NOTE: districts prop is server-fetched via public-catalog-service:listDistricts / getDistricts
 // and passed to this client component. Client fallback DistrictList renders that data without re-importing pg.
 
-// Survey-atlas paint tokens (MapLibre paint cannot read CSS vars; mirror globals.css):
-// paper #F4EDE1, sheet #FBF7F0, ink #1D1611, ink-2 #4B3F34, ink-3 #66574A, verm #AE2F1C.
-const CHORO_COLORS = ["#F8EDDA", "#E8C9A0", "#D4A56A", "#B7793A", "#8B4A1E"];
+// All India, widened so the far south and Ladakh sit inside the frame.
+const ALL_INDIA_BOUNDS: [[number, number], [number, number]] = [
+  [68.0, 6.5],
+  [97.5, 37.2],
+];
+
+// MapLibre paint cannot read CSS variables: colours come from src/lib/design/tokens.ts.
+const CHORO_COLORS = mapPalette.choropleth;
 
 function getChoroplethColor(count: number, maxCount: number): string {
   if (maxCount === 0) return CHORO_COLORS[0];
@@ -835,37 +841,6 @@ export function AtlasMap({
     }
 
     try {
-      // OpenStreetMap provides an authentic, high-detail cartographic basemap with topography, rivers, coastlines, and cities
-      const osmBasemapStyle: any = {
-        version: 8,
-        name: "Bharat Kshetra",
-        sources: {
-          "osm-tiles": {
-            type: "raster",
-            tiles: [
-              "https://a.tile.openstreetmap.org/{z}/{x}/{y}.png",
-              "https://b.tile.openstreetmap.org/{z}/{x}/{y}.png",
-              "https://c.tile.openstreetmap.org/{z}/{x}/{y}.png",
-            ],
-            tileSize: 256,
-            attribution: '&copy; OpenStreetMap contributors',
-          },
-        },
-        layers: [
-          {
-            id: "background",
-            type: "background",
-            paint: { "background-color": "#F4EDE1" },
-          },
-          {
-            id: "osm-tiles-layer",
-            type: "raster",
-            source: "osm-tiles",
-            minzoom: 0,
-            maxzoom: 19,
-          },
-        ],
-      };
       // Positron is OpenFreeMap's raster-free vector basemap (eliminates ~1.2 MB of ne2sr PNGs + 119 KB sprite sheet)
       const defaultVectorStyle = "https://tiles.openfreemap.org/styles/positron";
       const basemapStyle: any = process.env.NEXT_PUBLIC_BASEMAP_STYLE
@@ -879,7 +854,7 @@ export function AtlasMap({
       let initialBounds: [[number, number], [number, number]] | undefined;
       if (!selectedDistrict) {
         if (isAllIndia) {
-          initialBounds = [[68.0, 7.5], [97.5, 36.5]];
+          initialBounds = ALL_INDIA_BOUNDS;
         } else if (stateSlug === "andhra-pradesh") {
           initialBounds = [[76.7, 12.6], [84.8, 19.2]];
         } else if (districts && districts.length > 0) {
@@ -934,7 +909,7 @@ export function AtlasMap({
         if (msg.includes("Failed to fetch") && (msg.includes("carto") || msg.includes("openstreetmap") || msg.includes("openfreemap") || msg.includes("liberty") || msg.includes("pmtiles") || msg.includes("PMTiles") || msg.includes("Range") || msg.includes("404") || msg.includes("429") || msg.toLowerCase().includes("rate limit"))) {
           console.warn("AtlasMap style/tiles/pmtile fetch failed — keeping local warm style, not DistrictList", msg);
           if (msg.includes("openfreemap") || msg.includes("liberty")) {
-            try { map.setStyle({ version: 8, name: "Bharat Kshetra", sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": "#F4EDE1" } }] } as any); } catch {}
+            try { map.setStyle({ version: 8, name: "Bharat Kshetra", sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": mapPalette.land } }] } as any); } catch {}
           }
           if (msg.includes("pmtiles") || msg.includes("PMTiles")) {
             console.warn("PMTiles tile fetch failed (likely 404 or CORS) — GeoJSON districts remain visible");
@@ -1010,15 +985,6 @@ export function AtlasMap({
             .catch(() => {});
         }
 
-        // Route line source
-        map.addSource("district-route-line", {
-          type: "geojson",
-          data: {
-            type: "FeatureCollection",
-            features: [],
-          },
-        });
-
         // Phase 3: Temple markers → clustered vector symbols (native cluster, not HTML per temple)
         map.addSource("temples", {
           type: "geojson",
@@ -1058,7 +1024,7 @@ export function AtlasMap({
           type: "fill",
           source: "soi-polygon",
           paint: {
-            "fill-color": "#ECE5D7",
+            "fill-color": mapPalette.sovereignTint,
             "fill-opacity": 0.12,
           },
         });
@@ -1069,7 +1035,7 @@ export function AtlasMap({
           type: "line",
           source: "soi-boundary",
           paint: {
-            "line-color": "#4B3F34",
+            "line-color": palette.inkMuted,
             "line-width": 4.5,
             "line-opacity": 0,
             "line-blur": 2.5,
@@ -1085,7 +1051,7 @@ export function AtlasMap({
             "line-cap": "round",
           },
           paint: {
-            "line-color": "#4B3F34",
+            "line-color": palette.inkMuted,
             "line-width": 2.8,
             "line-opacity": 0.95,
           },
@@ -1100,7 +1066,7 @@ export function AtlasMap({
           layout: { visibility: apOverlayVisibility },
           paint: {
             "fill-color": ["get", "color"],
-            "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.45, 0.2],
+            "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.72, 0.55],
           },
         });
 
@@ -1114,7 +1080,7 @@ export function AtlasMap({
             "line-cap": "round",
           },
           paint: {
-            "line-color": "#4B3F34",
+            "line-color": palette.inkMuted,
             "line-width": 1.2,
             "line-opacity": 0.65,
           },
@@ -1126,7 +1092,7 @@ export function AtlasMap({
           source: "districts",
           layout: { visibility: apOverlayVisibility },
           paint: {
-            "line-color": "#AE2F1C",
+            "line-color": mapPalette.selected,
             "line-width": 2.5,
             "line-opacity": 0,
           },
@@ -1146,9 +1112,9 @@ export function AtlasMap({
                 ["get", "nameEn"],
                 { "font-scale": 0.95 },
                 " · ",
-                { "font-scale": 0.85, "text-color": "#4B3F34" },
+                { "font-scale": 0.85, "text-color": palette.inkMuted },
                 ["to-string", ["get", "templeCount"]],
-                { "font-scale": 0.95, "text-color": "#AE2F1C" }
+                { "font-scale": 0.95, "text-color": mapPalette.selected }
               ],
               "text-size": 10.5,
               "text-allow-overlap": false,
@@ -1160,8 +1126,8 @@ export function AtlasMap({
               "text-letter-spacing": 0.03,
             },
             paint: {
-              "text-color": "#1D1611",
-              "text-halo-color": "#FBF7F0",
+              "text-color": palette.ink,
+              "text-halo-color": palette.paperRaised,
               "text-halo-width": 2.0,
               "text-halo-blur": 0.5,
             },
@@ -1177,7 +1143,7 @@ export function AtlasMap({
           source: "temples-mvt",
           "source-layer": "temples",
           paint: {
-            "circle-color": "#FBF7F0",
+            "circle-color": palette.paperRaised,
             "circle-radius": [
               "interpolate",
               ["linear"],
@@ -1198,7 +1164,7 @@ export function AtlasMap({
               9,
               0.92,
             ],
-            "circle-stroke-color": "#1D1611",
+            "circle-stroke-color": palette.ink,
             "circle-stroke-width": ["match", ["get", "prominence"], "flagship", 2.2, 1.2],
           },
         });
@@ -1212,9 +1178,9 @@ export function AtlasMap({
           "source-layer": "temples",
           filter: ["boolean", false],
           paint: {
-            "circle-color": "#FBF7F0",
+            "circle-color": palette.paperRaised,
             "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 5.5, 8, 7.5, 12, 10],
-            "circle-stroke-color": "#1D1611",
+            "circle-stroke-color": palette.ink,
             "circle-stroke-width": 2,
           },
         });
@@ -1235,8 +1201,8 @@ export function AtlasMap({
               "text-max-width": 10,
             },
             paint: {
-              "text-color": "#1D1611",
-              "text-halo-color": "#FBF7F0",
+              "text-color": palette.ink,
+              "text-halo-color": palette.paperRaised,
               "text-halo-width": 1.6,
             },
           });
@@ -1251,9 +1217,9 @@ export function AtlasMap({
           source: "temples",
           filter: ["has", "point_count"],
           paint: {
-            "circle-color": "#1D1611",
+            "circle-color": palette.ink,
             "circle-radius": ["step", ["get", "point_count"], 14, 10, 18, 30, 22],
-            "circle-stroke-color": "#1D1611",
+            "circle-stroke-color": palette.ink,
             "circle-stroke-width": 1,
           },
         });
@@ -1268,7 +1234,7 @@ export function AtlasMap({
             "text-size": 11,
             "text-font": ["Noto Sans Regular"],
           },
-          paint: { "text-color": "#FBF7F0" },
+          paint: { "text-color": palette.paperRaised },
         });
 
         // Approximate pins render hollow: the tile carries point_accuracy
@@ -1283,32 +1249,21 @@ export function AtlasMap({
             "circle-color": [
               "case",
               ["boolean", ["get", "selected"], false],
-              "#AE2F1C",
+              mapPalette.selected,
               ["==", ["get", "point_accuracy"], "precise"],
-              "#FBF7F0",
-              "rgba(251,247,240,0.25)",
+              palette.paperRaised,
+              mapPalette.pinApproximate,
             ],
             "circle-radius": ["case", ["boolean", ["get", "selected"], false], 7, 6],
             "circle-stroke-color": [
               "case",
               ["boolean", ["get", "selected"], false],
-              "#AE2F1C",
+              mapPalette.selected,
               ["==", ["get", "point_accuracy"], "precise"],
-              "#1D1611",
-              "#4B3F34",
+              palette.ink,
+              palette.inkMuted,
             ],
             "circle-stroke-width": 1.5,
-          },
-        });
-
-        map.addLayer({
-          id: "district-route-trace",
-          type: "line",
-          source: "district-route-line",
-          paint: {
-            "line-color": "#4B3F34",
-            "line-width": 2,
-            "line-dasharray": [3, 3],
           },
         });
 
@@ -1500,8 +1455,8 @@ export function AtlasMap({
                 map.setPaintProperty("district-stroke", "line-color", [
                   "case",
                   ["==", ["get", "id"], initialSelectedDistrict],
-                  "#AE2F1C",
-                  "#4B3F34",
+                  mapPalette.selected,
+                  palette.inkMuted,
                 ]);
                 map.setPaintProperty("district-stroke", "line-width", [
                   "case",
@@ -1528,21 +1483,21 @@ export function AtlasMap({
           type: "fill",
           source: "user-location",
           filter: ["==", ["get", "kind"], "accuracy"],
-          paint: { "fill-color": "#58798D", "fill-opacity": 0.12 },
+          paint: { "fill-color": palette.waterLabel, "fill-opacity": 0.12 },
         });
         map.addLayer({
           id: "user-accuracy-line",
           type: "line",
           source: "user-location",
           filter: ["==", ["get", "kind"], "accuracy"],
-          paint: { "line-color": "#58798D", "line-opacity": 0.35, "line-width": 1 },
+          paint: { "line-color": palette.waterLabel, "line-opacity": 0.35, "line-width": 1 },
         });
         map.addLayer({
           id: "user-heading",
           type: "fill",
           source: "user-location",
           filter: ["==", ["get", "kind"], "heading"],
-          paint: { "fill-color": "#58798D", "fill-opacity": 0.3 },
+          paint: { "fill-color": palette.waterLabel, "fill-opacity": 0.3 },
         });
         map.addLayer({
           id: "user-dot",
@@ -1550,9 +1505,9 @@ export function AtlasMap({
           source: "user-location",
           filter: ["==", ["get", "kind"], "dot"],
           paint: {
-            "circle-color": "#58798D",
+            "circle-color": palette.waterLabel,
             "circle-radius": 7,
-            "circle-stroke-color": "#FBF7F0",
+            "circle-stroke-color": palette.paperRaised,
             "circle-stroke-width": 3,
           },
         });
@@ -1568,7 +1523,7 @@ export function AtlasMap({
             const id = layer.id;
             if (id.startsWith("soi-") || id.startsWith("district-") || id.startsWith("temples-") || id.startsWith("user-")) continue;
             if (layer.type === "background") {
-              try { map.setPaintProperty(id, "background-color", "#F4EDE1"); } catch {}
+              try { map.setPaintProperty(id, "background-color", mapPalette.land); } catch {}
             }
             if (id.includes("boundary") || id.includes("disputed") || id.includes("admin")) {
               map.setLayoutProperty(id, "visibility", "none");
@@ -1664,8 +1619,8 @@ export function AtlasMap({
       map.setPaintProperty("district-stroke", "line-color", [
         "case",
         ["==", ["get", "id"], selectedDistrict],
-        "#AE2F1C",
-        "#4B3F34",
+        mapPalette.selected,
+        palette.inkMuted,
       ]);
       map.setPaintProperty("district-stroke", "line-width", [
         "case",
@@ -1718,27 +1673,6 @@ export function AtlasMap({
         return true;
       });
 
-      // Update route line
-      const lineCoords = temples.map((t) => [t.lng, t.lat]);
-      const routeLineSource = map.getSource("district-route-line") as any;
-      if (routeLineSource && lineCoords.length > 1) {
-        routeLineSource.setData({
-          type: "FeatureCollection",
-          features: [
-            {
-              type: "Feature",
-              properties: {},
-              geometry: {
-                type: "LineString",
-                coordinates: lineCoords,
-              },
-            },
-          ],
-        });
-      } else if (routeLineSource) {
-        routeLineSource.setData({ type: "FeatureCollection", features: [] });
-      }
-
       // Collect active DB-backed temples to render as icon pin markers (no client mock fallback)
       const activeTemplesToRender = temples;
 
@@ -1767,14 +1701,26 @@ export function AtlasMap({
           markersRef.current.push(marker);
         } catch {}
       }
-    } else {
-      // Clear line
-      const routeLineSource = map.getSource("district-route-line") as any;
-      if (routeLineSource) {
-        routeLineSource.setData({ type: "FeatureCollection", features: [] });
-      }
 
-      map.setPaintProperty("district-stroke", "line-color", "#4B3F34");
+      // The district's temples are drawn as HTML pins above, so hide their vector dots to avoid double pins.
+      const pinnedIds = activeTemplesToRender.map((t) => t.id);
+      const notPinned = [
+        "!",
+        ["in", ["coalesce", ["get", "canonical_slug"], ["to-string", ["get", "id"]]], ["literal", pinnedIds]],
+      ];
+      ["temples-mvt-dots", "temples-mvt-labels"].forEach((layerId) => {
+        try {
+          if (map.getLayer(layerId)) map.setFilter(layerId, notPinned);
+        } catch {}
+      });
+    } else {
+      ["temples-mvt-dots", "temples-mvt-labels"].forEach((layerId) => {
+        try {
+          if (map.getLayer(layerId)) map.setFilter(layerId, null);
+        } catch {}
+      });
+
+      map.setPaintProperty("district-stroke", "line-color", palette.inkMuted);
       map.setPaintProperty("district-stroke", "line-width", 1.2);
       map.setPaintProperty("district-stroke", "line-opacity", 0.65);
 
@@ -1788,10 +1734,7 @@ export function AtlasMap({
         try {
           if (isAllIndia) {
             map.fitBounds(
-              [
-                [68.0, 7.5],
-                [97.5, 36.5],
-              ],
+              ALL_INDIA_BOUNDS,
               {
                 padding: paddingRef.current,
                 duration: motionMs(400),
@@ -1928,7 +1871,7 @@ export function AtlasMap({
       const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
       try {
         if (isAllIndia) {
-          mapRef.current?.easeTo({ center: [78.96, 22.5], zoom: 4.6, duration: motionMs(400), padding: paddingRef.current });
+          mapRef.current?.fitBounds(ALL_INDIA_BOUNDS, { duration: motionMs(400), padding: paddingRef.current });
         } else {
           mapRef.current?.easeTo({ center: [80.5, 15.8], zoom: 6.0, duration: motionMs(400), padding: paddingRef.current });
         }

@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
+import { NotSavedNotice } from "@/app/admin/ui";
 import { AdminDistrict } from "@/lib/admin/admin-data";
 import {
   MapPin,
@@ -113,6 +114,7 @@ export default function AdminDistrictsPage() {
           <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
             Manage regional boundaries, river networks, cultural summaries, and heritage temple density.
           </p>
+          <NotSavedNotice>District edits aren't saved to the server yet. They stay in this tab and are lost when you reload.</NotSavedNotice>
         </div>
       </div>
 

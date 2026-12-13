@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
+import { NotSavedNotice } from "@/app/admin/ui";
 import { AdminPilgrimageRoute, RouteWaypoint } from "@/lib/admin/admin-data";
 import {
   Route,
@@ -181,6 +182,7 @@ export default function AdminRoutesPage() {
           <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
             Construct and sequence sacred pilgrimage circuits, waypoint stopovers, and travel itineraries.
           </p>
+          <NotSavedNotice>Circuit edits aren't saved to the server yet. They stay in this tab and are lost when you reload.</NotSavedNotice>
         </div>
 
         <button

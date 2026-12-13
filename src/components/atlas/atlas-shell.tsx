@@ -668,6 +668,7 @@ export function AtlasShell({
               locale={locale}
               stateName={stateName}
               stateNameTe={stateNameTe}
+              showChoropleth={stateSlug === "andhra-pradesh"}
             />
             <RouteBand
               stateSlug={stateSlug}

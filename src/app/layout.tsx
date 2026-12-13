@@ -1,22 +1,23 @@
 import type { Metadata, Viewport } from "next";
-import { Anek_Latin, Tiro_Devanagari_Hindi, Tiro_Tamil, Tiro_Telugu } from "next/font/google";
+import { Hind_Guntur, Tiro_Devanagari_Hindi, Tiro_Tamil, Tiro_Telugu } from "next/font/google";
 import * as ReactDOM from "react-dom";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { PublicLayoutWrapper } from "@/components/PublicLayoutWrapper";
 
-// Survey-atlas type system (docs/design): Anek Latin for UI text, the Tiro Indic
-// family for display and native-script names (Latin and Indic drawn together).
-const anekLatin = Anek_Latin({
-  subsets: ["latin", "latin-ext"],
-  variable: "--font-tabular",
+// Interface face for Latin and Telugu. See docs/design/gazetteer-for-pilgrims.md.
+const hindGuntur = Hind_Guntur({
+  subsets: ["latin", "telugu"],
+  weight: ["400", "500", "600"],
+  variable: "--font-ui",
   display: "swap",
 });
 
+// Native-script names outside Telugu: Devanagari and Tamil, drawn in the same Tiro family.
 const tiroDevanagari = Tiro_Devanagari_Hindi({
-  subsets: ["latin", "devanagari"],
+  subsets: ["devanagari"],
   weight: ["400"],
-  variable: "--font-display",
+  variable: "--font-devanagari",
   display: "swap",
 });
 
@@ -28,7 +29,7 @@ const tiroTamil = Tiro_Tamil({
 });
 
 const tiroTelugu = Tiro_Telugu({
-  subsets: ["telugu"],
+  subsets: ["latin", "telugu"],
   weight: ["400"],
   style: ["normal", "italic"],
   variable: "--font-telugu",
@@ -39,7 +40,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#FBF7F0",
+  themeColor: "#F6F0E4",
 };
 
 export const metadata: Metadata = {
@@ -79,11 +80,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${anekLatin.variable} ${tiroDevanagari.variable} ${tiroTamil.variable} ${tiroTelugu.variable}`}
+      className={`h-full antialiased ${hindGuntur.variable} ${tiroDevanagari.variable} ${tiroTamil.variable} ${tiroTelugu.variable}`}
     >
       <body className="min-h-full flex flex-col">
         <a href="#main" className="skip-link">
-          Skip to atlas
+          Skip to main content
         </a>
         <Providers>
           <PublicLayoutWrapper>
