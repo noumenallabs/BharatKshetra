@@ -354,9 +354,10 @@ export class PublicCatalogService {
   }
 
   /**
-   * Fetch single published temple detail.
-   * If an immutable revision snapshot exists in `record_revisions`, returns that snapshot.
-   * Otherwise projects from joined relational tables.
+   * Fetch single published temple detail, projected from the relational tables.
+   * Never returns the `record_revisions` snapshot: that is the internal audit copy
+   * (full temple row, every claim including drafts, publisher and reason), not the
+   * public shape, and public reads show approved claims only (ADR 0002).
    * Strictly fails closed (returns null) for unpublished or non-existent temples.
    */
   async getTemple(
@@ -373,18 +374,9 @@ export class PublicCatalogService {
     // t.id raises `invalid input syntax for type uuid` in Postgres. Same guard
     // as geography-repository getDistrictBySlug.
     const isUuidTemple = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(templeSlug);
-    // Check if published temple exists and has a recorded immutable revision snapshot
     let templeQuery = db
       .selectFrom("temples as t")
-      .leftJoin("record_revisions as rr", "rr.id", "t.published_revision_id")
-      .select([
-        "t.id",
-        "t.state_id as stateId",
-        "t.canonical_slug as slug",
-        "t.status",
-        "t.published_revision_id as revisionId",
-        "rr.snapshot",
-      ])
+      .select(["t.id", "t.state_id as stateId", "t.canonical_slug as slug"])
       .where((eb) =>
         isUuidTemple
           ? eb.or([eb("t.canonical_slug", "=", templeSlug), eb("t.id", "=", templeSlug)])
@@ -398,15 +390,6 @@ export class PublicCatalogService {
 
     const temple = await templeQuery.executeTakeFirst();
     if (!temple) return null;
-
-    if (temple.snapshot && typeof temple.snapshot === "object") {
-      const snap = temple.snapshot as Record<string, unknown>;
-      return {
-        ...snap,
-        locale,
-        revisionId: temple.revisionId ?? temple.id,
-      };
-    }
 
     return await templeRepository.getPublishedTempleBySlug(temple.stateId, temple.slug, locale);
   }

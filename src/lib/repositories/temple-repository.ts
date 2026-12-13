@@ -64,10 +64,12 @@ export class TempleRepository {
     let query = db
       .selectFrom("temples as t")
       .innerJoin("districts as d", "d.id", "t.district_id")
+      .innerJoin("states as st", "st.id", "t.state_id")
       .leftJoin("temple_schedules as sch", "sch.temple_id", "t.id")
       .select([
         "t.id",
         "t.canonical_slug as slug",
+        "st.slug as stateSlug",
         "t.name_en as nameEn",
         "t.name_te as nameTe",
         "t.locality_en as localityEn",
@@ -363,7 +365,7 @@ export class TempleRepository {
         scheduleStatus: (r.scheduleStatus as "verified" | "stale" | "unknown") || "unknown",
         sourceStatus: ((r as any).sourceStatus as "reviewed" | "unknown" | "disputed" | "history_reviewed_visit_stale" | "oral_tradition_only") || "unknown", // honest — never synthesize reviewed (P0-05)
         saved: false,
-        canonicalUrl: `/andhra-pradesh/temples/${r.slug}`,
+        canonicalUrl: `/${r.stateSlug}/temples/${r.slug}`,
       };
     });
 
