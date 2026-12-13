@@ -114,49 +114,14 @@ const DICTIONARY: Record<string, Record<Language, string>> = {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export function LanguageProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<Language>(() => {
-    if (typeof window === "undefined") return "en";
-    try {
-      const match =
-        document.cookie.match(/(^|;\s*)bharatkshetra\.locale=([^;]+)/) ||
-        document.cookie.match(/(^|;\s*)dvara\.locale=([^;]+)/);
-      if (match && (match[2] === "en" || match[2] === "te")) {
-        return match[2] as Language;
-      }
-      const stored =
-        localStorage.getItem("bharatkshetra.locale") ||
-        localStorage.getItem("dvara.locale") ||
-        localStorage.getItem("dvara_locale");
-      if (stored === "en" || stored === "te") return stored as Language;
-    } catch {
-      // Storage unavailable
-    }
-    return "en";
-  });
-
+export function LanguageProvider({ children, initialLanguage }: { children: React.ReactNode; initialLanguage: Language }) {
+  const [language, setLanguageState] = useState<Language>(initialLanguage);
   const setLanguage = useCallback((lang: Language) => {
+    document.cookie = `bharatkshetra.locale=${lang}; max-age=15552000; path=/; SameSite=Lax`;
+    document.documentElement.lang = lang;
     setLanguageState(lang);
-    try {
-      document.cookie = `bharatkshetra.locale=${lang}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
-      localStorage.setItem("bharatkshetra.locale", lang);
-    } catch {
-      // Ignore
-    }
   }, []);
-
-  const toggleLanguage = useCallback(() => {
-    setLanguageState((prev) => {
-      const next: Language = prev === "en" ? "te" : "en";
-      try {
-        document.cookie = `bharatkshetra.locale=${next}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
-        localStorage.setItem("bharatkshetra.locale", next);
-      } catch {
-        // Ignore
-      }
-      return next;
-    });
-  }, []);
+  const toggleLanguage = useCallback(() => setLanguage(language === "en" ? "te" : "en"), [language, setLanguage]);
 
   const t = useCallback(
     (key: string, fallback?: string): string => {

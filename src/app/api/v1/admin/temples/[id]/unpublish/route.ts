@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 import { createModuleLogger } from "@/lib/logger";
-function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); S.setContext?.("request",{id:requestId}); }catch{} }
-function captureSentry(err: unknown){ try{ const S=eval("require")("@sentry/nextjs") as any; S.captureException?.(err);}catch{} }
 function getTraceHeaders(req: Request): Record<string,string>{ const h: Record<string,string>={}; const tp=req.headers.get("traceparent"); if(tp) h["traceparent"]=tp; const bg=req.headers.get("baggage"); if(bg) h["baggage"]=bg; return h; }
 import { requireAdminSession, requirePermission, getRequestIdForGuard } from "@/lib/auth/guards";
 import { unpublishTemple } from "@/lib/editorial/publishing";
@@ -17,7 +15,6 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   const requestId = getRequestIdForGuard(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:admin:unpublish", { requestId });
-  tagSentry(requestId);
   const _start = Date.now();
   const { id } = await context.params;
   try {
@@ -34,7 +31,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
     log.info({ route: "POST /api/v1/admin/temples/:id/unpublish", statusCode: 200, durationMs: Date.now()-_start }, "unpublish ok");
     return NextResponse.json({ success: true }, { headers: { "x-request-id": requestId, ...traceHeaders } });
   } catch (err: any) {
-    try{ log.error({ err: err, route: "POST /api/v1/admin/temples/:id/unpublish", statusCode: 500, durationMs: Date.now()-_start }, "handler failed"); captureSentry(err); }catch{}
+    try{ log.error({ err: err, route: "POST /api/v1/admin/temples/:id/unpublish", statusCode: 500, durationMs: Date.now()-_start }, "handler failed"); }catch{}
     const status = err?.status ?? 500;
     return NextResponse.json(
       { error: { code: status === 404 ? "NOT_FOUND" : "INTERNAL_ERROR", message: err?.message || "Failed", requestId } },

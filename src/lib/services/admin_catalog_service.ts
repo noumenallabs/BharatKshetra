@@ -1180,16 +1180,7 @@ export class AdminCatalogService {
     }
   }
 
-  /**
-   * Admin updateCorrectionStatus.
-   *
-   * On "approved", the admin's acceptance IS the manual verification event for
-   * the correction's post-publish QA loop: a safe field mapping is applied
-   * (sthala_purana → summary_en with status "verified"), a fact-check approval
-   * row records the human decision, and the temple is republished through the
-   * gated path. Records whose gates refuse stay in correction_required with the
-   * fix applied — the admin can finish via the normal publish workbench.
-   */
+  // A moderation decision never edits or republishes the subject.
   async updateCorrectionStatus(
     id: string,
     status: string,
@@ -1212,133 +1203,11 @@ export class AdminCatalogService {
       .where("id", "=", id as any)
       .execute();
 
-    if (status === "approved") {
-      await this.applyApprovedCorrection(id, notes, options);
-    }
-
     const updated = await this.getCorrection(id);
     if (!updated) {
       throw new Error(`Correction with ID '${id}' not found`);
     }
     return updated;
-  }
-
-  /**
-   * Applies an approved correction: field update + human fact-check approval +
-   * republish attempt. Best-effort republish — gate failures leave the temple
-   * in correction_required with the fix already applied, surfaced in the audit
-   * event.
-   */
-  private async applyApprovedCorrection(
-    correctionId: string,
-    notes?: string,
-    options: { role?: AdminRole; reviewedBy?: string } = {}
-  ): Promise<void> {
-    const db = getDb();
-    const correction = await db
-      .selectFrom("correction_submissions")
-      .selectAll()
-      .where("id", "=", correctionId as any)
-      .executeTakeFirst();
-    if (!correction || !(correction as any).temple_id) return;
-
-    const templeId = (correction as any).temple_id as string;
-    const temple = await db
-      .selectFrom("temples")
-      .selectAll()
-      .where("id", "=", templeId)
-      .executeTakeFirst();
-    if (!temple) return;
-
-    const field = String((correction as any).field ?? "");
-    const suggested = String((correction as any).suggested_correction ?? "").trim();
-    const actorId = "00000000-0000-0000-0000-000000000001";
-
-    // Safe field mapping: an admin-verified correction may assert "verified"
-    // provenance on the field it fixes. Unmapped categories (logistics, other)
-    // are left to the admin temple editor — the delist/republish cycle still
-    // runs so the admin can fix them there.
-    const appliedFields: Record<string, unknown> = {};
-    if (field === "sthala_purana" && suggested.length >= 10) {
-      appliedFields.summary_en = suggested;
-      appliedFields.summary_en_status = "verified";
-    }
-    if (Object.keys(appliedFields).length > 0) {
-      appliedFields.updated_at = new Date().toISOString();
-      await db.updateTable("temples").set(appliedFields as any).where("id", "=", templeId).execute();
-    }
-
-    // Human verification event (the admin accepted this correction).
-    const { publishTemple } = await import("@/lib/editorial/publishing");
-    const { createUuidV7: uuid } = await import("@/lib/db");
-    const latestRev: any = await db
-      .selectFrom("record_revisions")
-      .select(["id"])
-      .where("entity_type", "=", "temple")
-      .where("entity_id", "=", templeId)
-      .orderBy("revision_number", "desc")
-      .executeTakeFirst();
-    const revisionId: string | undefined = latestRev?.id;
-    await db.insertInto("editorial_reviews").values({
-      id: uuid(),
-      record_id: templeId,
-      revision_id: revisionId ?? uuid(),
-      stage: "fact_check",
-      decision: "approved",
-      // reviewed_by is a UUID column (system actor); the human reviewer is
-      // recorded in the reason text.
-      reason: `Correction verified and applied by ${options.reviewedBy ?? "admin"}: ${notes ?? field}`.slice(0, 2000),
-      blocking_issues: [] as any,
-      reviewed_by: "00000000-0000-0000-0000-000000000001",
-      reviewed_at: new Date().toISOString(),
-    } as any).execute();
-
-    await db
-      .updateTable("temples")
-      .set({ status: "ready_to_publish", updated_at: new Date().toISOString() } as any)
-      .where("id", "=", templeId)
-      .where("status", "=", "correction_required")
-      .execute();
-
-    // The admin's acceptance IS the resolution — close the correction before
-    // republishing, because the publishing gate treats "accepted" corrections
-    // as unresolved blockers. If the republish then fails, the audit event
-    // records it and the admin can retry via the publish workbench.
-    await db
-      .updateTable("correction_submissions")
-      .set({ status: "closed", updated_at: new Date().toISOString() } as any)
-      .where("id", "=", correctionId as any)
-      .execute();
-
-    const evidenceTier = (temple as any).evidence_tier as string | undefined;
-    try {
-      await publishTemple({
-        templeId,
-        actorId: uuid(),
-        actorRole: "administrator" as any,
-        reason: `Republished after verified correction ${correctionId}`,
-        requestId: uuid(),
-        autoAdmission:
-          evidenceTier === "source_attributed" || evidenceTier === "community_attributed"
-            ? {
-                tier: evidenceTier as "source_attributed" | "community_attributed",
-                reason: "republished after manual correction verification",
-              }
-            : undefined,
-      });
-    } catch (e: any) {
-      await db.insertInto("audit_events").values({
-        id: uuid(),
-        actor_id: actorId,
-        action: "correction_republish_failed",
-        entity_type: "temple",
-        entity_id: templeId,
-        actor_role: options.role ?? "administrator",
-        diff: { correctionId, error: String(e?.message || e).slice(0, 500), blockingIssues: e?.blockingIssues ?? [] } as any,
-        request_id: uuid(),
-        success: false,
-      } as any).execute();
-    }
   }
 
   /**

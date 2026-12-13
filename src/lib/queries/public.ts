@@ -1,5 +1,5 @@
 import { publicCatalogService, type PublicCorrectionInput, type PublicTempleQueryParams } from "@/lib/services/public-catalog-service";
-import { geographyRepository, type DistrictSummaryRow } from "@/lib/repositories/geography-repository";
+import type { DistrictSummaryRow } from "@/lib/repositories/geography-repository";
 import type { Filters, Locale } from "@/lib/domain/schemas";
 
 export type DistrictWithCount = DistrictSummaryRow;
@@ -20,21 +20,15 @@ export async function getDistrictsForState(
   stateIdOrSlug: string = "andhra-pradesh",
   filters?: Filters
 ): Promise<DistrictWithCount[]> {
-  const state = await publicCatalogService.getStateBySlug(stateIdOrSlug);
-  if (!state) return [];
-  return await geographyRepository.listDistricts(state.id, filters);
+  return (await publicCatalogService.listDistricts(stateIdOrSlug,filters)).map(row=>({
+    id:row.id,code:row.code,slug:row.slug,nameEn:row.name.en,nameTe:row.name.te,
+    centroidLat:row.centroid.latitude,centroidLng:row.centroid.longitude,displayOrder:0,
+    templeCount:row.templeCount,hasMatch:row.hasMatch,
+  }));
 }
 
-export async function getDistrictBySlug(stateIdOrSlug: string, districtSlug: string) {
-  const state = await publicCatalogService.getStateBySlug(stateIdOrSlug);
-  if (!state) return null;
-  return await geographyRepository.getDistrictBySlug(state.id, districtSlug);
-}
-
-export async function getDistrictBoundaryGeoJson(stateIdOrSlug: string, slug?: string) {
-  const state = await publicCatalogService.getStateBySlug(stateIdOrSlug);
-  if (!state) return [];
-  return await geographyRepository.getDistrictBoundaryGeoJson(state.id, slug);
+export async function getDistrictBySlug(stateIdOrSlug:string,districtSlug:string) {
+  return publicCatalogService.getDistrict(stateIdOrSlug,districtSlug);
 }
 
 // ── Temples ──────────────────────────────────────────────────────────────────

@@ -204,18 +204,10 @@ export function validatePublishingGates(
     publisherId?: string;
     factCheckApproved?: boolean;
     isMaterialHistoricalChange?: boolean;
-    /**
-     * Automated admission path (system actor). Substitutes the machine gates
-     * (scoreTemple machinePass) for the human fact-check approval and skips
-     * separation of duties. Only records whose claims are all machine-attributed
-     * (cited but not human-approved) may pass; flagship prominence is refused.
-     */
-    autoAdmission?: { tier: "source_attributed" | "community_attributed" };
   } = {}
 ): PublishingGateResult {
   const issues: string[] = [];
-  const autoAdmission = options.autoAdmission;
-  const communityPin = autoAdmission?.tier === "community_attributed";
+
 
   // ingest quarantine uncleared — curation must resolve the evidence gap first
   if (input.quarantineReason && input.quarantineReason.trim()) {
@@ -256,15 +248,15 @@ export function validatePublishingGates(
   // community-attributed pin records, whose public surface is name + location
   // only (no traditions, claims, or visit facts are rendered)
   const tradCount = input.traditionsCount ?? input.traditions?.length ?? 0;
-  if (tradCount < 1 && !communityPin) issues.push("At least one religious tradition must be assigned");
+  if (tradCount < 1) issues.push("At least one religious tradition must be assigned");
 
   // at least one setting is assigned
   const settingCount = input.settingsCount ?? input.settings?.length ?? 0;
-  if (settingCount < 1 && !communityPin) issues.push("At least one geographical setting must be assigned");
+  if (settingCount < 1) issues.push("At least one geographical setting must be assigned");
 
   // at least one admissible source exists (Level D alone cannot support publication)
   const admissible = input.admissibleSourceCount ?? input.sourceCount ?? 0;
-  if (admissible < 1 && !communityPin) issues.push("At least one admissible source (Level A/B/C) is required — Level D alone cannot support publication");
+  if (admissible < 1) issues.push("At least one admissible source (Level A/B/C) is required — Level D alone cannot support publication");
 
   // every historical claim has an evidence class
   const claims = input.claims ?? [];
@@ -308,35 +300,15 @@ export function validatePublishingGates(
 
   // source-status footer can be generated => at least one source and claims classified
 
-  // fact-checker approval exists — waived on the automated admission path,
-  // where every machine gate must pass instead and the tier constrains what
-  // the public may see
   const factApproved = options.factCheckApproved ?? input.factCheckApproved ?? false;
-  if (!factApproved && !autoAdmission) issues.push("Fact-checker approval is required before publishing");
-
-  // Automated admission constraints
-  if (autoAdmission) {
-    if (input.prominence === "flagship") {
-      issues.push("Automated admission only supports standard-prominence records");
-    }
-    if (autoAdmission.tier === "community_attributed") {
-      const approvedClaims = claims.filter((c: any) => c.review_status === "approved");
-      if (approvedClaims.length > 0) {
-        issues.push(
-          `Community-attributed records must not publish human-approved claims (${approvedClaims.length} approved) — demote or route to the governed track`
-        );
-      }
-    }
-  }
+  if (!factApproved) issues.push("Fact-checker approval is required before publishing");
 
   // no unresolved blocking correction exists
   if (input.hasUnresolvedBlockingCorrection) {
     issues.push("Unresolved blocking correction exists — resolve or reject before publishing");
   }
 
-  // Separation of duties for flagship (10.4) — waived on automated admission
-  // (system actor; flagship is refused there entirely, see above)
-  if (input.prominence === "flagship" && !autoAdmission) {
+  if (input.prominence === "flagship") {
     const author = options.authorId || input.authorId;
     const publisher = options.publisherId || input.publisherId;
     if (author && publisher && author === publisher) {

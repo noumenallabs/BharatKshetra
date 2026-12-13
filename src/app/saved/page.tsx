@@ -1,6 +1,6 @@
 "use client";
 
-// Authority: saved IDs resolve via published catalog /api/v1/temples (P0-01) — DB is sole truth, no mock fallback.
+// Authority: saved IDs resolve via published catalog /api/v1/places (P0-01) — DB is sole truth, no mock fallback.
 
 import React, { useState, useMemo, useEffect, Suspense } from "react";
 import Link from "next/link";
@@ -20,29 +20,8 @@ import {
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
 
-export interface TempleDetail {
-  id: string;
-  slug: string;
-  stateSlug: string;
-  name: string;
-  nameTe: string | null;
-  locality: string;
-  localityTe?: string | null;
-  districtName: string;
-  districtSlug?: string;
-  districtNameTe?: string | null;
-  deity: string;
-  setting: string;
-  lat: number | null;
-  lng: number | null;
-  overview: string;
-  overviewTe?: string | null;
-  specialities?: string[];
-  features?: string[];
-  history?: any[];
-  visit?: { morning?: string; evening?: string; accessibility?: string; transport?: string };
-  sourceStatus?: string;
-}
+import { placeResponseSchema, type PlaceDetail } from "@/lib/domain/place";
+type SavedPlace = PlaceDetail & { savedKey: string };
 
 function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
   const R = 6371;
@@ -53,57 +32,6 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
     Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
-function normalizeTemple(raw: any): TempleDetail {
-  const name = raw?.name?.primary ?? raw?.name_en ?? raw?.name ?? raw?.title ?? raw?.slug ?? "Unknown Temple";
-  const nameTe = raw?.name?.local ?? raw?.name_te ?? raw?.nameTe ?? null;
-  const districtName = raw?.district?.name ?? raw?.districtName ?? raw?.district_name ?? "India";
-  const districtSlug = raw?.district?.slug ?? raw?.districtSlug ?? raw?.district_slug ?? "unknown";
-  const stateSlug = raw?.state?.slug ?? raw?.stateSlug ?? raw?.state_slug ?? "andhra-pradesh";
-  const locality = raw?.locality?.en ?? raw?.locality_en ?? raw?.locality ?? districtName;
-  const lat =
-    typeof raw?.location?.latitude === "number"
-      ? raw.location.latitude
-      : typeof raw?.latitude === "number"
-      ? raw.latitude
-      : typeof raw?.lat === "number"
-      ? raw.lat
-      : null;
-  const lng =
-    typeof raw?.location?.longitude === "number"
-      ? raw.location.longitude
-      : typeof raw?.longitude === "number"
-      ? raw.longitude
-      : typeof raw?.lng === "number"
-      ? raw.lng
-      : null;
-  const overview = raw?.overview?.summary ?? raw?.summary_en ?? raw?.overview ?? raw?.description ?? "";
-  return {
-    id: raw?.id ?? raw?.slug,
-    slug: raw?.slug ?? raw?.canonical_slug ?? raw?.id,
-    stateSlug,
-    name,
-    nameTe,
-    locality,
-    localityTe: raw?.locality?.te ?? raw?.locality_te ?? null,
-    districtName,
-    districtSlug,
-    districtNameTe: raw?.district?.localName ?? raw?.districtNameTe ?? null,
-    deity: raw?.traditions?.[0]?.name ?? raw?.deity ?? raw?.primaryDeity ?? "Sacred Kshetram",
-    setting: raw?.settings?.[0]?.name ?? raw?.setting ?? "Town",
-    lat,
-    lng,
-    overview: overview || "Architectural and historical overview is currently being compiled.",
-    overviewTe: raw?.overview?.summaryTe ?? raw?.summary_te ?? raw?.overviewTe ?? null,
-    specialities: (raw?.specialities ?? raw?.temple_specialities ?? [])
-      .map((s: any) => (typeof s === "string" ? s : s.text))
-      .filter(Boolean),
-    features: (raw?.facilities ?? []).map((f: any) => f.slug).filter(Boolean),
-    history: raw?.claims ?? raw?.history ?? [],
-    visit: raw?.visit,
-    sourceStatus: raw?.sourceStatus ?? "",
-  };
 }
 
 function SavedPlacesContent() {
@@ -120,7 +48,7 @@ function SavedPlacesContent() {
     [sharedIdsParam]
   );
 
-  const [liveTemples, setLiveTemples] = useState<Record<string, TempleDetail> | null>(null);
+  const [liveTemples, setLiveTemples] = useState<Record<string, SavedPlace> | null>(null);
   const [missingIds, setMissingIds] = useState<string[]>([]);
   const { savedTempleIds, removeSave, clearAllSaved, addSave } = useSavedPlaces();
   const { language: locale } = useLanguage();
@@ -138,30 +66,20 @@ function SavedPlacesContent() {
     const ctrl = new AbortController();
     Promise.allSettled(
       activeIds.map((id) =>
-        fetch(`/api/v1/temples/${encodeURIComponent(id)}`, { signal: ctrl.signal }).then((r) =>
+        fetch(`/api/v1/places/${encodeURIComponent(id)}`, { signal: ctrl.signal }).then((r) =>
           r.ok ? r.json() : Promise.reject(r.status)
         )
       )
     )
       .then((results) => {
-        const map: Record<string, TempleDetail> = {};
+        if (ctrl.signal.aborted) return;
+        const map: Record<string, SavedPlace> = Object.create(null);
         const miss: string[] = [];
         results.forEach((res, idx) => {
           const id = activeIds[idx];
-          if (res.status === "fulfilled") {
-            const raw = (res.value as any)?.data ?? res.value;
-            if (raw?.slug || raw?.id || raw?.canonical_slug) {
-              try {
-                map[id] = normalizeTemple(raw);
-              } catch {
-                map[id] = raw as TempleDetail;
-              }
-            } else {
-              miss.push(id);
-            }
-          } else {
-            miss.push(id);
-          }
+          const parsed = res.status === "fulfilled" && placeResponseSchema.safeParse(res.value);
+          if (parsed && parsed.success) map[id] = { ...parsed.data.data, savedKey: id };
+          else miss.push(id);
         });
         setLiveTemples(map);
         setMissingIds(miss);
@@ -173,8 +91,8 @@ function SavedPlacesContent() {
     return () => ctrl.abort();
   }, [activeIds]);
 
-  const savedTemples: TempleDetail[] = useMemo(() => {
-    const result: TempleDetail[] = [];
+  const savedTemples: SavedPlace[] = useMemo(() => {
+    const result: SavedPlace[] = [];
     const seen = new Set<string>();
     if (!liveTemples) return result;
     activeIds.forEach((id) => {
@@ -221,14 +139,10 @@ function SavedPlacesContent() {
 
   // Real Haversine straight-line distance across stops with verified coordinates
   const estimatedKm = useMemo(() => {
-    const withCoords = savedTemples.filter(
-      (t): t is TempleDetail & { lat: number; lng: number } =>
-        typeof t.lat === "number" && typeof t.lng === "number"
-    );
-    if (withCoords.length < 2) return null;
+    const withCoords = savedTemples;
     let total = 0;
     for (let i = 1; i < withCoords.length; i++) {
-      total += haversineKm(withCoords[i - 1].lat, withCoords[i - 1].lng, withCoords[i].lat, withCoords[i].lng);
+      total += haversineKm(withCoords[i - 1].latitude, withCoords[i - 1].longitude, withCoords[i].latitude, withCoords[i].longitude);
     }
     return Math.round(total);
   }, [savedTemples]);
@@ -502,12 +416,7 @@ function SavedPlacesContent() {
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {savedTemples.map((temple, index) => {
                 const directionsHref =
-                  typeof temple.lat === "number" && typeof temple.lng === "number"
-                    ? `https://www.google.com/maps/search/?api=1&query=${temple.lat},${temple.lng}`
-                    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                        `${temple.name} ${temple.districtName}`
-                      )}`;
-
+                  `https://www.google.com/maps/search/?api=1&query=${temple.latitude},${temple.longitude}`;
                 return (
                   <div
                     key={temple.id || temple.slug}
@@ -552,51 +461,7 @@ function SavedPlacesContent() {
                         }}
                       >
                         <div>
-                          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                            <span
-                              style={{
-                                fontSize: 10.5,
-                                fontWeight: 700,
-                                textTransform: "uppercase",
-                                padding: "2px 6px",
-                                borderRadius: 4,
-                                background: "var(--color-pale-sandalwood)",
-                                color: "var(--color-kumkum)",
-                              }}
-                            >
-                              {temple.deity}
-                            </span>
-                            <span
-                              style={{
-                                fontSize: 10.5,
-                                fontWeight: 600,
-                                padding: "2px 6px",
-                                borderRadius: 4,
-                                background: "var(--color-pale-sandalwood)",
-                                color: "var(--color-aged-brass)",
-                              }}
-                            >
-                              {temple.setting}
-                            </span>
-                          </div>
-
-                          <h3 style={{ fontSize: 18, fontWeight: 700, margin: "0 0 2px" }}>
-                            {locale === "en" ? temple.name : temple.nameTe || temple.name}
-                          </h3>
-
-                          {temple.nameTe && (
-                            <p
-                              style={{
-                                fontFamily: "var(--font-telugu), serif",
-                                fontSize: 13.5,
-                                color: "var(--color-kumkum)",
-                                margin: "0 0 6px",
-                              }}
-                            >
-                              {temple.nameTe}
-                            </p>
-                          )}
-
+                          <h3 style={{ fontSize: 18, fontWeight: 700 }}>{temple.name}</h3>
                           <div
                             style={{
                               display: "flex",
@@ -608,7 +473,7 @@ function SavedPlacesContent() {
                           >
                             <MapPin size={13} color="var(--color-aged-brass)" />
                             <span>
-                              {temple.locality}, {temple.districtName} District
+                              {[temple.districtSlug, temple.stateSlug].filter(Boolean).join(", ").replaceAll("-", " ")}
                             </span>
                           </div>
                         </div>
@@ -617,7 +482,7 @@ function SavedPlacesContent() {
                           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                             <button
                               type="button"
-                              onClick={() => handleRemove(temple.id)}
+                              onClick={() => handleRemove(temple.savedKey)}
                               title="Remove from saved places"
                               style={{
                                 background: "none",
@@ -642,7 +507,7 @@ function SavedPlacesContent() {
                           margin: "10px 0 14px",
                         }}
                       >
-                        {locale === "en" ? temple.overview : temple.overviewTe || temple.overview}
+                        {temple.dossier?.translations?.[locale]?.summary ?? temple.dossier?.summary}
                       </p>
 
                       <div
@@ -656,7 +521,7 @@ function SavedPlacesContent() {
                         }}
                       >
                         <Link
-                          href={`/${temple.stateSlug}/temples/${temple.slug}`}
+                          href={`/temples/${encodeURIComponent(temple.slug)}`}
                           style={{
                             display: "inline-flex",
                             alignItems: "center",

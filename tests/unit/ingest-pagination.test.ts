@@ -1,4 +1,4 @@
-import { describe, it, afterEach } from "node:test";
+import { describe, it, afterEach, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import {
   allIndiaStateSlugs,
@@ -32,6 +32,16 @@ const DB_SLUGS = [
 ];
 
 const realFetch = globalThis.fetch;
+
+// Resolve network retry backoffs on the next microtask. Leave abort deadlines intact.
+beforeEach((t) => {
+  if (!("mock" in t)) throw new Error("Test context required");
+  const schedule = globalThis.setTimeout;
+  t.mock.method(globalThis, "setTimeout", (callback: () => void, ms: number) => {
+    if (ms > 0 && ms % 8000 === 0 && ms <= 32000) return queueMicrotask(callback);
+    return schedule(callback, ms);
+  });
+});
 
 afterEach(() => {
   globalThis.fetch = realFetch;

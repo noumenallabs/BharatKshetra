@@ -1,26 +1,11 @@
 import { NextResponse } from "next/server";
 import { createModuleLogger } from "@/lib/logger";
-function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); S.setContext?.("request",{id:requestId}); }catch{} }
-function captureSentry(err: unknown){ try{ const S=eval("require")("@sentry/nextjs") as any; S.captureException?.(err);}catch{} }
 function getTraceHeaders(req: Request): Record<string,string>{ const h: Record<string,string>={}; const tp=req.headers.get("traceparent"); if(tp) h["traceparent"]=tp; const bg=req.headers.get("baggage"); if(bg) h["baggage"]=bg; return h; }
 import { requireAdminSession, requirePermission, getRequestIdForGuard } from "@/lib/auth/guards";
 import { listConnectors } from "@/lib/ingest/registry";
 import { getDb } from "@/lib/db";
-import "@/lib/ingest/connectors/osm";
-import "@/lib/ingest/connectors/wikidata";
-import "@/lib/ingest/connectors/commons";
-import "@/lib/ingest/connectors/ap-endowments";
-import { osmConnector } from "@/lib/ingest/connectors/osm";
-import { wikidataConnector } from "@/lib/ingest/connectors/wikidata";
-import { commonsConnector } from "@/lib/ingest/connectors/commons";
-import { apEndowmentsConnector } from "@/lib/ingest/connectors/ap-endowments";
-import { register } from "@/lib/ingest/registry";
-
-// ensure registry populated
-try { register(osmConnector); } catch {}
-try { register(wikidataConnector); } catch {}
-try { register(commonsConnector); } catch {}
-try { register(apEndowmentsConnector); } catch {}
+import { sql } from "kysely";
+import { allIndiaStateSlugs } from "@/lib/ingest/india-states";
 
 export async function GET(request: Request) {
   const auth = await requireAdminSession(request);
@@ -30,7 +15,6 @@ export async function GET(request: Request) {
   const requestId = getRequestIdForGuard(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:admin:ingest", { requestId });
-  tagSentry(requestId);
   const _start = Date.now();
   const url = new URL(request.url);
   const connectorFilter = url.searchParams.get("connector");
@@ -97,7 +81,6 @@ export async function POST(request: Request) {
   const requestId = getRequestIdForGuard(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:admin:ingest", { requestId });
-  tagSentry(requestId);
   const _start = Date.now();
   const { checkRateLimit, clientIpFromRequest, rateLimitHeaders } = await import("@/lib/security/rate-limit");
   const ip = clientIpFromRequest(request);
@@ -109,31 +92,29 @@ export async function POST(request: Request) {
   const body = await request.json().catch(()=> ({}));
   const connector = body.connector as string | undefined;
   const stateSlug = body.stateSlug as string | undefined; // India: per-state trigger
-  // Bulletproof India: if perState connector and no stateSlug, fan-out per state (AP pilot default)
-  const jobs: string[] = [];
+  const selected = listConnectors().filter(c => c.licenseAllowlist.length && (!connector || c.id === connector));
+  if (!selected.length || (stateSlug && !allIndiaStateSlugs().includes(stateSlug))) {
+    return NextResponse.json({error: {code:"VALIDATION_ERROR", message:"Invalid connector or state", requestId}}, {status:400});
+  }
   try {
-    const db = getDb();
-    const targetStates: (string|null)[] = stateSlug ? [stateSlug] : await (async ()=>{
-      if (!connector) return [null];
-      const { getConnector } = await import("@/lib/ingest/registry");
-      const c = getConnector(connector);
-      if (c?.shard?.perState) {
-        const rows = await (db as any).selectFrom("states").select(["slug"]).execute().catch(()=>[]);
-        return rows.length ? rows.map((r:any)=>r.slug) : ["andhra-pradesh"];
+    const jobs = await getDb().transaction().execute(async tx => {
+      const ids: string[] = [];
+      for (const c of selected) {
+        const states = stateSlug ? [stateSlug] : c.shard?.perState ? allIndiaStateSlugs() : [null];
+        for (const state of states) {
+          const payload = JSON.stringify({connector: c.id, stateSlug: state});
+          const key = `ingest:${c.id}:${state ?? "all"}`;
+          const result = await sql<{id:string}>`SELECT id::text FROM graphile_worker.add_job(
+            'import_process', ${payload}::json, queue_name := ${key}, job_key := ${key}, max_attempts := 3)`.execute(tx);
+          ids.push(result.rows[0].id);
+        }
       }
-      return [null];
-    })();
-    for (const s of targetStates) {
-      const id = crypto.randomUUID();
-      await db.insertInto("background_jobs").values({
-        id, job_type: "import:process", payload: { connector: connector || "all", stateSlug: s } as any, status:"queued", attempts:0, max_attempts:3, scheduled_at: new Date().toISOString() as any,
-      } as any).execute();
-      jobs.push(id);
-    }
+      return ids;
+    });
     log.info({ route: "POST /api/v1/admin/ingest", statusCode: 200, durationMs: Date.now()-_start, count: jobs.length }, "ingest triggered");
     return NextResponse.json({ success:true, data:{ jobIds: jobs, count: jobs.length }}, { headers: { "x-request-id": requestId, ...rateLimitHeaders(rl.remaining,10,rl.resetAt), ...traceHeaders }});
   } catch (e:any) {
-    try{ log.error({ err: e, route: "POST /api/v1/admin/ingest", statusCode: 500, durationMs: Date.now()-_start }, "handler failed"); captureSentry(e); }catch{}
+    try{ log.error({ err: e, route: "POST /api/v1/admin/ingest", statusCode: 500, durationMs: Date.now()-_start }, "handler failed");  }catch{}
     return NextResponse.json({ error:{ code:"INTERNAL_ERROR", message: e?.message||"failed", requestId }}, { status:500, headers:{ "x-request-id": requestId, ...traceHeaders }});
   }
 }

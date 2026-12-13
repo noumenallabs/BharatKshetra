@@ -1,50 +1,83 @@
-import { logStructured } from "../observability/telemetry";
-import { readFileSync, existsSync } from "fs";
-import { join } from "path";
+import { readFileSync,writeFileSync } from "node:fs";
+import { isDeepStrictEqual } from "node:util";
+import { parse,stringify } from "yaml";
+import { z } from "zod";
+import { catalogVersionSchema,placeResponseSchema,placeListSchema } from "../domain/place";
 
-export async function checkOpenApi(): Promise<boolean> {
-  logStructured("INFO", "Validating OpenAPI 3.1 contract for Dvara REST v1");
+const operations = [
+  ["/api/v1/places","PlaceList",placeListSchema],
+  ["/api/v1/places/{slug}","PlaceResponse",placeResponseSchema],
+  ["/api/v1/catalog-version","CatalogVersion",catalogVersionSchema],
+] as const;
 
-  const specPath = join(process.cwd(), "openapi.yaml");
-  if (!existsSync(specPath)) {
-    logStructured("ERROR", `OpenAPI spec not found at ${specPath}. Run pnpm openapi:generate`);
-    return false;
+function parameter(name:string,location:"path"|"query"="query") {
+  return {name,in:location,required:location==="path",schema:{type:"string"}};
+}
+
+function generateCatalog() {
+  const schemas:Record<string,unknown>={
+    ErrorEnvelope:z.toJSONSchema(z.object({error:z.object({
+      code:z.string(),message:z.string(),requestId:z.string(),fieldErrors:z.record(z.string(),z.string()).optional(),
+    })})),
+  };
+  const paths:Record<string,unknown>={};
+  for(const [path,name,schema] of operations) {
+    const json=z.toJSONSchema(schema,{target:"draft-2020-12"});
+    delete json.$schema;
+    schemas[name]=json;
+    const parameters=path.endsWith("{slug}")?[parameter("slug","path")]:
+      name==="PlaceList"?["state","district","q","cursor","limit","tradition","setting","has_dossier"].map(key=>parameter(key)):[];
+    paths[path]={get:{parameters,responses:{
+      200:{description:name,headers:{ETag:{schema:{type:"string"}},"x-request-id":{schema:{type:"string"}}},
+        content:{"application/json":{schema:{$ref:"#/components/schemas/"+name}}}},
+      304:{description:"Not modified"},
+      400:{$ref:"#/components/responses/ValidationError"},
+      404:{$ref:"#/components/responses/NotFound"},
+      503:{$ref:"#/components/responses/InternalError"},
+    }}};
   }
+  paths["/api/v1/tiles/{z}/{x}/{y}"]={get:{
+    parameters:[...["z","x","y"].map(key=>parameter(key,"path")),...["v","state","district","tradition","setting","has_dossier"].map(key=>parameter(key))],
+    responses:{200:{description:"PostGIS vector tile, layer places",content:{"application/vnd.mapbox-vector-tile":{schema:{type:"string",format:"binary"}}}},
+      304:{description:"Not modified"},400:{$ref:"#/components/responses/ValidationError"},503:{$ref:"#/components/responses/InternalError"}},
+  }};
+  return {schemas,paths};
+}
 
-  const raw = readFileSync(specPath, "utf8");
-  // Minimal structural checks
-  const required = [
-    "openapi: 3.1",
-    "/api/v1/temples",
-    "/api/v1/temples/{templeSlug}",
-    "/api/v1/routes",
-    "/api/v1/search",
-    "/api/v1/corrections",
-    "/api/v1/admin",
-    "x-request-id",
-    "ETag",
-  ];
-  const missing = required.filter((s) => !raw.includes(s));
-  if (missing.length > 0) {
-    logStructured("ERROR", `OpenAPI spec missing sections: ${missing.join(", ")}`);
-    return false;
+export async function checkOpenApi(write=false) {
+  const file="openapi.yaml";
+  const spec=parse(readFileSync(file,"utf8"));
+  const generated=generateCatalog();
+  if (write) {
+    Object.assign(spec.paths,generated.paths);
+    Object.assign(spec.components.schemas,generated.schemas);
+    writeFileSync(file,stringify(spec,{lineWidth:100}));
   }
-
-  // Check Zod schemas are referenced (heuristic)
-  const hasSchemas = raw.includes("TempleSummary") || raw.includes("TempleFilter");
-  if (!hasSchemas) {
-    logStructured("WARN", "OpenAPI spec does not appear to reference Zod-generated schemas");
+  if (spec.openapi!=="3.1.0") throw new Error("Expected OpenAPI 3.1.0");
+  for(const [section,target] of [[generated.paths,spec.paths],[generated.schemas,spec.components.schemas]] as const) {
+    for (const [name,expected] of Object.entries(section)) {
+      if (!isDeepStrictEqual(target[name],expected)) throw new Error("Stale OpenAPI contract for "+name+". Run pnpm openapi:check --write");
+    }
   }
-
-  logStructured("INFO", `OpenAPI 3.1 validation passed (${raw.length} bytes)`);
+  for (const [path,operations] of Object.entries(spec.paths)) {
+    for (const [method,operation] of Object.entries(operations as Record<string,{responses?:unknown}>)) {
+      if (["get","post","put","patch","delete"].includes(method) && !operation.responses)
+        throw new Error("Missing responses for "+path);
+    }
+  }
+  function validateRefs(value:unknown) {
+    if (!value || typeof value!=="object") return;
+    for (const [key,item] of Object.entries(value)) {
+      if (key==="$ref" && typeof item==="string" && item.startsWith("#/")) {
+        const resolved=item.slice(2).split("/").reduce((current,part)=>current?.[part],spec);
+        if (!resolved) throw new Error("Unknown OpenAPI reference "+item);
+      } else validateRefs(item);
+    }
+  }
+  validateRefs(spec);
   return true;
 }
 
-if (require.main === module || process.argv[1]?.includes("check-openapi")) {
-  checkOpenApi()
-    .then((ok) => process.exit(ok ? 0 : 1))
-    .catch((err) => {
-      console.error(err);
-      process.exit(1);
-    });
+if (process.argv[1]?.endsWith("check-openapi.ts")) {
+  checkOpenApi(process.argv.includes("--write")).catch(error=>{console.error(error);process.exitCode=1;});
 }

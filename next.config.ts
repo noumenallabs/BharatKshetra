@@ -1,5 +1,9 @@
 import type { NextConfig } from "next";
 
+if (process.env.NODE_ENV === "production" && process.env.ALLOW_DEV_BYPASS === "true") {
+  throw new Error("ALLOW_DEV_BYPASS must never be enabled in production.");
+}
+
 const SECURITY_HEADERS = [
   { key: "Strict-Transport-Security", value: "max-age=63072000; includeSubDomains; preload" },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
@@ -16,7 +20,8 @@ const SECURITY_HEADERS = [
       "default-src 'self'",
       // Static/ISR pages cannot carry per-request nonces on Next.js RSC inline scripts;
       // /admin/* and /api/* enforce strict per-request nonces in src/proxy.ts.
-      "script-src 'self' 'unsafe-inline'",
+      "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+      "frame-src https://challenges.cloudflare.com",
       "object-src 'none'",
       "base-uri 'self'",
       "frame-ancestors 'none'",

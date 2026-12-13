@@ -275,7 +275,6 @@ export const osmConnector: Connector = {
             bbox: cell.b,
           });
         } catch {}
-        cursor.idx++;
         commit({ ...cursor });
       }
 
@@ -303,7 +302,7 @@ export const osmConnector: Connector = {
       }
 
       // Cell fully consumed within budget: advance past it.
-      if (yielded < budget) {
+      if (yielded < budget && !(pageFilled && cell.d < MAX_DEPTH)) {
         // Only correct when the whole cell was consumed: the for-loop above
         // exits early on budget, and a partially consumed cell must replay.
         // We reach here with budget remaining only if fresh[] is exhausted.

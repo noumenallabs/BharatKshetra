@@ -1,375 +1,1001 @@
 openapi: 3.1.0
 info:
-  title: Dvara Living Atlas API
+  title: Bharat Kshetra Atlas API
   version: 1.0.0
-  description: Public and admin API for the Dvara atlas — PostgreSQL/PostGIS sole source, published-only public reads, Auth.js OIDC admin.
-  license: { name: Proprietary }
+  description: Public place registry, published dossiers and editorial services.
+  license:
+    name: Proprietary
 servers:
-  - url: https://dvara.org
-    description: Production (Mumbai ap-south-1)
+  - url: /
 paths:
   /api/v1/states/{stateSlug}:
     get:
       summary: Get state
       parameters:
-        - {
-            name: stateSlug,
-            in: path,
-            required: true,
-            schema: { type: string },
-          }
-        - { name: locale, in: query, schema: { type: string, enum: [en, te] } }
+        - name: stateSlug
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: locale
+          in: query
+          schema:
+            type: string
+            enum:
+              - en
+              - te
       responses:
         "200":
-          {
-            description: OK,
-            headers:
-              {
-                ETag: { schema: { type: string } },
-                x-request-id: { schema: { type: string } },
-              },
-          }
-        "404": { $ref: "#/components/responses/NotFound" }
-        "500": { $ref: "#/components/responses/InternalError" }
+          description: OK
+          headers:
+            ETag:
+              schema:
+                type: string
+            x-request-id:
+              schema:
+                type: string
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "500":
+          $ref: "#/components/responses/InternalError"
   /api/v1/states/{stateSlug}/districts:
     get:
       summary: List districts for state
       responses:
-        "200": { description: OK }
+        "200":
+          description: OK
+      parameters:
+        - name: stateSlug
+          in: path
+          required: true
+          schema:
+            type: string
   /api/v1/districts:
     get:
       summary: List districts
-      responses: { "200": { description: OK } }
+      responses:
+        "200":
+          description: OK
   /api/v1/districts/{districtSlug}:
     get:
       summary: Get district
       parameters:
-        - {
-            name: districtSlug,
-            in: path,
-            required: true,
-            schema: { type: string },
-          }
+        - name: districtSlug
+          in: path
+          required: true
+          schema:
+            type: string
       responses:
-        "200": { description: OK }
-        "404": { $ref: "#/components/responses/NotFound" }
-  /api/v1/districts/{slug}/geometry:
-    get:
-      summary: Simplified district geometry (same-origin)
-      parameters:
-        - { name: slug, in: path, required: true, schema: { type: string } }
-        - {
-            name: level,
-            in: query,
-            schema: { type: string, enum: [simplified] },
-          }
-      responses: { "200": { description: GeoJSON } }
+        "200":
+          description: OK
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/temples:
     get:
       summary: List published temples
       parameters:
-        - { name: district, in: query, schema: { type: string } }
-        - {
-            name: tradition,
-            in: query,
-            schema: { type: array, items: { type: string } },
-          }
-        - {
-            name: setting,
-            in: query,
-            schema: { type: array, items: { type: string } },
-          }
-        - {
-            name: facility,
-            in: query,
-            schema: { type: array, items: { type: string } },
-          }
-        - { name: bbox, in: query, schema: { type: string } }
-        - { name: locale, in: query, schema: { type: string, enum: [en, te] } }
-        - { name: cursor, in: query, schema: { type: string } }
-        - {
-            name: limit,
-            in: query,
-            schema: { type: integer, minimum: 1, maximum: 100, default: 20 },
-          }
-        - {
-            name: sort,
-            in: query,
-            schema:
-              {
-                type: string,
-                enum:
-                  [
-                    name,
-                    recently-reviewed,
-                    prominence,
-                    centuryCe,
-                    district,
-                    recent,
-                  ],
-              },
-          }
-        - {
-            name: order,
-            in: query,
-            schema: { type: string, enum: [asc, desc] },
-          }
+        - name: district
+          in: query
+          schema:
+            type: string
+        - name: tradition
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+        - name: setting
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+        - name: facility
+          in: query
+          schema:
+            type: array
+            items:
+              type: string
+        - name: bbox
+          in: query
+          schema:
+            type: string
+        - name: locale
+          in: query
+          schema:
+            type: string
+            enum:
+              - en
+              - te
+        - name: cursor
+          in: query
+          schema:
+            type: string
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: sort
+          in: query
+          schema:
+            type: string
+            enum:
+              - name
+              - recently-reviewed
+              - prominence
+              - centuryCe
+              - district
+              - recent
+        - name: order
+          in: query
+          schema:
+            type: string
+            enum:
+              - asc
+              - desc
       responses:
-        "200": { description: Paginated TempleSummary }
-        "400": { $ref: "#/components/responses/ValidationError" }
+        "200":
+          description: Paginated TempleSummary
+        "400":
+          $ref: "#/components/responses/ValidationError"
   /api/v1/temples/{templeSlug}:
     get:
       summary: Get published temple profile
       parameters:
-        - {
-            name: templeSlug,
-            in: path,
-            required: true,
-            schema: { type: string },
-          }
-        - { name: locale, in: query, schema: { type: string, enum: [en, te] } }
+        - name: templeSlug
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: locale
+          in: query
+          schema:
+            type: string
+            enum:
+              - en
+              - te
       responses:
         "200":
-          {
-            description: TempleDetail,
-            headers:
-              {
-                ETag: { schema: { type: string } },
-                x-request-id: { schema: { type: string } },
-              },
-          }
-        "304": { description: Not Modified }
-        "404": { $ref: "#/components/responses/NotFound" }
+          description: TempleDetail
+          headers:
+            ETag:
+              schema:
+                type: string
+            x-request-id:
+              schema:
+                type: string
+        "304":
+          description: Not Modified
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/search:
     get:
       summary: Search published temples and districts
       parameters:
-        - {
-            name: q,
-            in: query,
-            required: true,
-            schema: { type: string, minLength: 1, maxLength: 100 },
-          }
-        - { name: locale, in: query, schema: { type: string, enum: [en, te] } }
-        - {
-            name: limit,
-            in: query,
-            schema: { type: integer, minimum: 1, maximum: 20 },
-          }
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+        - name: locale
+          in: query
+          schema:
+            type: string
+            enum:
+              - en
+              - te
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 20
       responses:
-        "200": { description: Search results }
-        "400": { $ref: "#/components/responses/ValidationError" }
+        "200":
+          description: Search results
+        "400":
+          $ref: "#/components/responses/ValidationError"
   /api/v1/routes:
     get:
       summary: List published sacred routes
-      responses: { "200": { description: Route summaries } }
+      responses:
+        "200":
+          description: Route summaries
   /api/v1/routes/{routeSlug}:
     get:
       summary: Get published sacred route
       parameters:
-        - {
-            name: routeSlug,
-            in: path,
-            required: true,
-            schema: { type: string },
-          }
+        - name: routeSlug
+          in: path
+          required: true
+          schema:
+            type: string
       responses:
-        "200": { description: RouteDetail }
-        "404": { $ref: "#/components/responses/NotFound" }
+        "200":
+          description: RouteDetail
+        "404":
+          $ref: "#/components/responses/NotFound"
   /api/v1/corrections:
     post:
       summary: Submit correction (public, 202)
       requestBody:
         required: true
         content:
-          {
-            application/json:
-              { schema: { $ref: "#/components/schemas/CorrectionSubmission" } },
-          }
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CorrectionSubmission"
       responses:
         "202":
-          {
-            description: Accepted,
-            headers: { x-request-id: { schema: { type: string } } },
-          }
-        "400": { $ref: "#/components/responses/ValidationError" }
-        "429": { $ref: "#/components/responses/RateLimited" }
+          description: Accepted
+          headers:
+            x-request-id:
+              schema:
+                type: string
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "429":
+          $ref: "#/components/responses/RateLimited"
   /api/v1/admin/temples:
     get:
       summary: List drafts (admin, audit:view)
       responses:
-        {
-          "401": { $ref: "#/components/responses/Unauthorized" },
-          "403": { $ref: "#/components/responses/Forbidden" },
-        }
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
     post:
       summary: Create draft (admin, temple:create_draft, If-Match)
-      responses: { "201": { description: Created } }
+      responses:
+        "201":
+          description: Created
   /api/v1/admin/temples/{id}/publish:
     post:
       summary: Publish temple (publisher, reason, If-Match, 412 on stale)
-      parameters: [{ name: If-Match, in: header, schema: { type: string } }]
+      parameters:
+        - name: If-Match
+          in: header
+          schema:
+            type: string
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
       requestBody:
-        {
-          required: true,
-          content:
-            {
-              application/json:
-                { schema: { $ref: "#/components/schemas/PublishBody" } },
-            },
-        }
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PublishBody"
       responses:
         "200":
-          {
-            description: Published,
-            headers: { ETag: { schema: { type: string } } },
-          }
-        "400": { $ref: "#/components/responses/ValidationError" }
-        "401": { $ref: "#/components/responses/Unauthorized" }
-        "403": { $ref: "#/components/responses/Forbidden" }
-        "412": { $ref: "#/components/responses/PreconditionFailed" }
+          description: Published
+          headers:
+            ETag:
+              schema:
+                type: string
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+        "412":
+          $ref: "#/components/responses/PreconditionFailed"
         "422":
-          {
-            description: Publishing gates failed,
-            content:
-              {
-                application/json:
-                  { schema: { $ref: "#/components/schemas/GateFailure" } },
-              },
-          }
+          description: Publishing gates failed
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/GateFailure"
   /api/v1/admin/temples/{id}/unpublish:
     post:
-      {
-        summary: Unpublish,
-        responses:
-          { "400": { $ref: "#/components/responses/ValidationError" } },
-      }
+      summary: Unpublish
+      responses:
+        "400":
+          $ref: "#/components/responses/ValidationError"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
   /api/v1/admin/temples/{id}/revisions:
     get:
-      {
-        summary: List revisions,
-        responses: { "200": { description: Revisions } },
-      }
+      summary: List revisions
+      responses:
+        "200":
+          description: Revisions
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
   /api/v1/admin/corrections:
     get:
-      {
-        summary: List corrections (triage),
-        responses: { "401": { $ref: "#/components/responses/Unauthorized" } },
-      }
+      summary: List corrections (triage)
+      responses:
+        "401":
+          $ref: "#/components/responses/Unauthorized"
   /api/v1/admin/corrections/{id}:
-    get: { summary: Get correction }
-    patch: { summary: Update correction status }
+    get:
+      summary: Get correction
+      responses:
+        "200":
+          description: OK
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+    patch:
+      summary: Update correction status
+      responses:
+        "200":
+          description: OK
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
   /api/v1/admin/audit:
-    get: { summary: Audit history (audit:view) }
+    get:
+      summary: Audit history (audit:view)
+      responses:
+        "200":
+          description: OK
+        "401":
+          $ref: "#/components/responses/Unauthorized"
+        "403":
+          $ref: "#/components/responses/Forbidden"
   /api/health:
     get:
-      { summary: Process liveness, responses: { "200": { description: ok } } }
+      summary: Process liveness
+      responses:
+        "200":
+          description: ok
   /api/ready:
     get:
-      {
-        summary: DB + worker readiness,
-        responses:
-          { "200": { description: ready }, "503": { description: not_ready } },
-      }
+      summary: DB + worker readiness
+      responses:
+        "200":
+          description: ready
+        "503":
+          description: not_ready
+  /api/v1/places:
+    get:
+      parameters:
+        - name: state
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: district
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: q
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: cursor
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: tradition
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: setting
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: has_dossier
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: PlaceList
+          headers:
+            ETag:
+              schema:
+                type: string
+            x-request-id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlaceList"
+        "304":
+          description: Not modified
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/InternalError"
+  /api/v1/places/{slug}:
+    get:
+      parameters:
+        - name: slug
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: PlaceResponse
+          headers:
+            ETag:
+              schema:
+                type: string
+            x-request-id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PlaceResponse"
+        "304":
+          description: Not modified
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/InternalError"
+  /api/v1/catalog-version:
+    get:
+      parameters: []
+      responses:
+        "200":
+          description: CatalogVersion
+          headers:
+            ETag:
+              schema:
+                type: string
+            x-request-id:
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CatalogVersion"
+        "304":
+          description: Not modified
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "404":
+          $ref: "#/components/responses/NotFound"
+        "503":
+          $ref: "#/components/responses/InternalError"
+  /api/v1/tiles/{z}/{x}/{y}:
+    get:
+      parameters:
+        - name: z
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: x
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: y
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: v
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: state
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: district
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: tradition
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: setting
+          in: query
+          required: false
+          schema:
+            type: string
+        - name: has_dossier
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: PostGIS vector tile, layer places
+          content:
+            application/vnd.mapbox-vector-tile:
+              schema:
+                type: string
+                format: binary
+        "304":
+          description: Not modified
+        "400":
+          $ref: "#/components/responses/ValidationError"
+        "503":
+          $ref: "#/components/responses/InternalError"
 components:
   schemas:
     TempleSummary:
       type: object
       properties:
-        id: { type: string, format: uuid }
-        slug: { type: string }
-        name: { type: object }
-        district: { type: object }
-        locality: { type: string }
-        tradition: { type: string }
-        settings: { type: array, items: { type: string } }
-        location: { type: object }
-        scheduleStatus: { type: string, enum: [verified, stale, unknown] }
-        sourceStatus: { type: string }
+        id:
+          type: string
+          format: uuid
+        slug:
+          type: string
+        name:
+          type: object
+        district:
+          type: object
+        locality:
+          type: string
+        tradition:
+          type: string
+        settings:
+          type: array
+          items:
+            type: string
+        location:
+          type: object
+        scheduleStatus:
+          type: string
+          enum:
+            - verified
+            - stale
+            - unknown
+        sourceStatus:
+          type: string
         evidenceTier:
-          {
-            type: string,
-            enum: [source_attributed, community_attributed, governed],
-            description: "How the record's public content is backed. Absent on legacy snapshots = governed.",
-          }
-        canonicalUrl: { type: string }
+          type: string
+          enum:
+            - source_attributed
+            - community_attributed
+            - governed
+          description: How the record's public content is backed. Absent on legacy snapshots = governed.
+        canonicalUrl:
+          type: string
     CorrectionSubmission:
       type: object
-      required: [templeName, submittedBy, email, category, proposedChanges]
+      required:
+        - templeName
+        - submittedBy
+        - email
+        - category
+        - proposedChanges
       properties:
-        templeId: { type: string }
-        templeSlug: { type: string }
-        templeName: { type: string }
-        submittedBy: { type: string }
-        email: { type: string, format: email }
+        templeId:
+          type: string
+        templeSlug:
+          type: string
+        templeName:
+          type: string
+        submittedBy:
+          type: string
+        email:
+          type: string
+          format: email
         category:
-          {
-            type: string,
-            enum:
-              [
-                sthala_purana,
-                epigraphy,
-                logistics,
-                architecture,
-                coordinates,
-                other,
-              ],
-          }
-        proposedChanges: { type: string, minLength: 10 }
-        sourceReferences: { type: string }
+          type: string
+          enum:
+            - sthala_purana
+            - epigraphy
+            - logistics
+            - architecture
+            - coordinates
+            - other
+        proposedChanges:
+          type: string
+          minLength: 10
+        sourceReferences:
+          type: string
     PublishBody:
       type: object
-      required: [reason]
+      required:
+        - reason
       properties:
-        reason: { type: string, minLength: 10 }
-        expectedRevisionNumber: { type: integer }
+        reason:
+          type: string
+          minLength: 10
+        expectedRevisionNumber:
+          type: integer
     GateFailure:
       type: object
       properties:
-        code: { type: string }
-        blockingIssues: { type: array, items: { type: string } }
+        code:
+          type: string
+        blockingIssues:
+          type: array
+          items:
+            type: string
+    PlaceList:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            type: object
+            properties:
+              id:
+                type: string
+                format: uuid
+                pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+              slug:
+                type: string
+                minLength: 1
+              name:
+                type: string
+                minLength: 1
+              latitude:
+                type: number
+                minimum: -90
+                maximum: 90
+              longitude:
+                type: number
+                minimum: -180
+                maximum: 180
+              accuracy:
+                type: string
+                enum:
+                  - verified
+                  - approximate
+                  - unverified
+              stateSlug:
+                type: string
+              districtSlug:
+                type:
+                  - string
+                  - "null"
+              tradition:
+                type:
+                  - string
+                  - "null"
+              setting:
+                type:
+                  - string
+                  - "null"
+              attribution:
+                type: object
+                properties:
+                  name:
+                    type: string
+                    minLength: 1
+                  url:
+                    type: string
+                    format: uri
+                  license:
+                    type: string
+                    minLength: 1
+                required:
+                  - name
+                  - url
+                  - license
+                additionalProperties: false
+              hasDossier:
+                type: boolean
+            required:
+              - id
+              - slug
+              - name
+              - latitude
+              - longitude
+              - accuracy
+              - stateSlug
+              - districtSlug
+              - tradition
+              - setting
+              - attribution
+              - hasDossier
+            additionalProperties: false
+        hasMore:
+          type: boolean
+        nextCursor:
+          type:
+            - string
+            - "null"
+      required:
+        - items
+        - hasMore
+        - nextCursor
+      additionalProperties: false
+    PlaceResponse:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            id:
+              type: string
+              format: uuid
+              pattern: ^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$
+            slug:
+              type: string
+              minLength: 1
+            name:
+              type: string
+              minLength: 1
+            latitude:
+              type: number
+              minimum: -90
+              maximum: 90
+            longitude:
+              type: number
+              minimum: -180
+              maximum: 180
+            accuracy:
+              type: string
+              enum:
+                - verified
+                - approximate
+                - unverified
+            stateSlug:
+              type: string
+            districtSlug:
+              type:
+                - string
+                - "null"
+            tradition:
+              type:
+                - string
+                - "null"
+            setting:
+              type:
+                - string
+                - "null"
+            attribution:
+              type: object
+              properties:
+                name:
+                  type: string
+                  minLength: 1
+                url:
+                  type: string
+                  format: uri
+                license:
+                  type: string
+                  minLength: 1
+              required:
+                - name
+                - url
+                - license
+              additionalProperties: false
+            hasDossier:
+              type: boolean
+            dossier:
+              anyOf:
+                - type: object
+                  properties:
+                    summary:
+                      type: string
+                      minLength: 1
+                    translations:
+                      type: object
+                      propertyNames:
+                        type: string
+                      additionalProperties:
+                        type: object
+                        properties:
+                          summary:
+                            type: string
+                            minLength: 1
+                        required:
+                          - summary
+                        additionalProperties: false
+                    claims:
+                      minItems: 1
+                      type: array
+                      items:
+                        type: object
+                        properties:
+                          kind:
+                            type: string
+                            enum:
+                              - inscription
+                              - official_record
+                              - scholarly
+                              - oral_tradition
+                          text:
+                            type: string
+                            minLength: 1
+                          citations:
+                            minItems: 1
+                            type: array
+                            items:
+                              type: object
+                              properties:
+                                title:
+                                  type: string
+                                  minLength: 1
+                                url:
+                                  type: string
+                                  format: uri
+                              required:
+                                - title
+                                - url
+                              additionalProperties: false
+                        required:
+                          - kind
+                          - text
+                          - citations
+                        additionalProperties: false
+                    visit:
+                      type: object
+                      properties:
+                        text:
+                          type: string
+                          minLength: 1
+                        verified_at:
+                          type: string
+                          format: date-time
+                          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                        expires_at:
+                          type: string
+                          format: date-time
+                          pattern: ^(?:(?:\d\d[2468][048]|\d\d[13579][26]|\d\d0[48]|[02468][048]00|[13579][26]00)-02-29|\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\d|30)|(?:02)-(?:0[1-9]|1\d|2[0-8])))T(?:(?:[01]\d|2[0-3]):[0-5]\d:[0-5]\d(?:\.\d+)?(?:Z|([+-](?:[01]\d|2[0-3]):[0-5]\d)))$
+                      required:
+                        - text
+                        - verified_at
+                        - expires_at
+                      additionalProperties: false
+                  required:
+                    - claims
+                  additionalProperties: false
+                - type: "null"
+          required:
+            - id
+            - slug
+            - name
+            - latitude
+            - longitude
+            - accuracy
+            - stateSlug
+            - districtSlug
+            - tradition
+            - setting
+            - attribution
+            - hasDossier
+            - dossier
+          additionalProperties: false
+      required:
+        - data
+      additionalProperties: false
+    CatalogVersion:
+      type: object
+      properties:
+        data:
+          type: object
+          properties:
+            version:
+              type: string
+              pattern: ^\d+$
+          required:
+            - version
+          additionalProperties: false
+      required:
+        - data
+      additionalProperties: false
+    ErrorEnvelope:
+      $schema: https://json-schema.org/draft/2020-12/schema
+      type: object
+      properties:
+        error:
+          type: object
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            requestId:
+              type: string
+            fieldErrors:
+              type: object
+              propertyNames:
+                type: string
+              additionalProperties:
+                type: string
+          required:
+            - code
+            - message
+            - requestId
+          additionalProperties: false
+      required:
+        - error
+      additionalProperties: false
   responses:
     NotFound:
       description: Not Found
       content:
-        {
-          application/json:
-            { schema: { $ref: "#/components/schemas/ErrorEnvelope" } },
-        }
-      headers: { x-request-id: { schema: { type: string, format: uuid } } }
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
+      headers:
+        x-request-id:
+          schema:
+            type: string
+            format: uuid
     ValidationError:
       description: Validation Error
       content:
-        {
-          application/json:
-            { schema: { $ref: "#/components/schemas/ErrorEnvelope" } },
-        }
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
     InternalError:
       description: Internal Error
       content:
-        {
-          application/json:
-            { schema: { $ref: "#/components/schemas/ErrorEnvelope" } },
-        }
+        application/json:
+          schema:
+            $ref: "#/components/schemas/ErrorEnvelope"
     Unauthorized:
       description: Unauthorized
       headers:
-        {
-          WWW-Authenticate: { schema: { type: string } },
-          x-request-id: { schema: { type: string } },
-        }
+        WWW-Authenticate:
+          schema:
+            type: string
+        x-request-id:
+          schema:
+            type: string
     Forbidden:
       description: Forbidden
     PreconditionFailed:
       description: Precondition Failed (stale If-Match)
-      headers: { x-request-id: { schema: { type: string } } }
+      headers:
+        x-request-id:
+          schema:
+            type: string
     RateLimited:
       description: Too Many Requests
       headers:
-        {
-          Retry-After: { schema: { type: integer } },
-          x-request-id: { schema: { type: string } },
-        }
-  schemas2: {}
+        Retry-After:
+          schema:
+            type: integer
+        x-request-id:
+          schema:
+            type: string
   headers: {}
   securitySchemes: {}

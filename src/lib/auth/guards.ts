@@ -129,9 +129,9 @@ export function requireRecentAuth(
   request?: Request,
   windowMs = 10 * 60 * 1000
 ): GuardFailure | null {
-  const lastActive = session.lastActiveAt ? new Date(session.lastActiveAt).getTime() : 0;
+  const lastActive = session.authenticatedAt ? new Date(session.authenticatedAt).getTime() : 0;
   const age = Date.now() - lastActive;
-  if (age > windowMs) {
+  if (!Number.isFinite(age) || age < 0 || age > windowMs) {
     const requestId = getRequestId(request);
     const traceHeaders = getTraceHeaders(request);
     const log = createModuleLogger("auth:guards", { requestId });

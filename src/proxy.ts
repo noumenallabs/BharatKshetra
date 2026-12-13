@@ -28,6 +28,42 @@ export function proxy(request: NextRequest) {
     requestHeaders.set("baggage", requestIdBaggage);
   }
 
+  // Content-Security-Policy:
+  // Dynamic admin/API routes enforce strict per-request nonces (no 'unsafe-inline').
+  // Public static/ISR routes are pre-rendered at build time without per-request nonces
+  // on Next.js RSC hydration <script> tags, so they require 'unsafe-inline' while
+  // keeping script sources strictly restricted to 'self' (plus 'unsafe-eval' in dev).
+  const isDynamicStrictRoute = pathname.startsWith("/admin") || pathname.startsWith("/api");
+  const scriptSrc = isDynamicStrictRoute
+    ? process.env.NODE_ENV === "production"
+      ? `script-src 'self' 'nonce-${nonce}'`
+      : `script-src 'self' 'nonce-${nonce}' 'unsafe-eval'`
+    : process.env.NODE_ENV === "production"
+      ? `script-src 'self' 'unsafe-inline'`
+      : `script-src 'self' 'unsafe-inline' 'unsafe-eval'`;
+  // style-src: 'unsafe-inline' WITHOUT a nonce. React applies ALL component
+  // styling via inline style={} attributes, which cannot carry nonces — and per
+  // CSP spec, a valid nonce makes browsers IGNORE 'unsafe-inline'. Since this
+  // app ships zero <style nonce> blocks (all dynamic styling is inline style={}
+  // or stylesheets from 'self'), nonce-less 'unsafe-inline' is the correct call
+  // (Next.js officially recommends it for style-src). script-src stays
+  // nonce-strict (no unsafe-inline/unsafe-eval in prod) — that is where XSS
+  // risk lives; inline styles cannot execute script.
+  const csp = [
+    "default-src 'self'",
+    isDynamicStrictRoute ? scriptSrc : scriptSrc + " https://challenges.cloudflare.com",
+    "frame-src https://challenges.cloudflare.com",
+    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+    "font-src 'self' https://fonts.gstatic.com https://*.openfreemap.org",
+    "img-src 'self' data: blob: https://*.bharatkshetra.org https://*.dvara.org https://*.cloudfront.net https://*.amazonaws.com https://*.basemaps.cartocdn.com https://*.openstreetmap.org https://*.openfreemap.org",
+    "connect-src 'self' https://*.bharatkshetra.org https://*.dvara.org https://*.cloudfront.net https://*.basemaps.cartocdn.com https://*.openstreetmap.org https://*.openfreemap.org",
+    "worker-src 'self' blob:",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "frame-ancestors 'none'",
+    "form-action 'self'",
+  ].join("; ");
+  requestHeaders.set("Content-Security-Policy", csp);
   const response = NextResponse.next({
     request: { headers: requestHeaders },
   });
@@ -66,40 +102,6 @@ export function proxy(request: NextRequest) {
   // X-DNS-Prefetch-Control (defense-in-depth, not part of OWASP 6 but harmless)
   response.headers.set("X-DNS-Prefetch-Control", "off");
 
-  // Content-Security-Policy:
-  // Dynamic admin/API routes enforce strict per-request nonces (no 'unsafe-inline').
-  // Public static/ISR routes are pre-rendered at build time without per-request nonces
-  // on Next.js RSC hydration <script> tags, so they require 'unsafe-inline' while
-  // keeping script sources strictly restricted to 'self' (plus 'unsafe-eval' in dev).
-  const isDynamicStrictRoute = pathname.startsWith("/admin") || pathname.startsWith("/api");
-  const scriptSrc = isDynamicStrictRoute
-    ? process.env.NODE_ENV === "production"
-      ? `script-src 'self' 'nonce-${nonce}'`
-      : `script-src 'self' 'nonce-${nonce}' 'unsafe-eval'`
-    : process.env.NODE_ENV === "production"
-      ? `script-src 'self' 'unsafe-inline'`
-      : `script-src 'self' 'unsafe-inline' 'unsafe-eval'`;
-  // style-src: 'unsafe-inline' WITHOUT a nonce. React applies ALL component
-  // styling via inline style={} attributes, which cannot carry nonces — and per
-  // CSP spec, a valid nonce makes browsers IGNORE 'unsafe-inline'. Since this
-  // app ships zero <style nonce> blocks (all dynamic styling is inline style={}
-  // or stylesheets from 'self'), nonce-less 'unsafe-inline' is the correct call
-  // (Next.js officially recommends it for style-src). script-src stays
-  // nonce-strict (no unsafe-inline/unsafe-eval in prod) — that is where XSS
-  // risk lives; inline styles cannot execute script.
-  const csp = [
-    "default-src 'self'",
-    scriptSrc,
-    "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-    "font-src 'self' https://fonts.gstatic.com https://*.openfreemap.org",
-    "img-src 'self' data: blob: https://*.bharatkshetra.org https://*.dvara.org https://*.cloudfront.net https://*.amazonaws.com https://*.basemaps.cartocdn.com https://*.openstreetmap.org https://*.openfreemap.org",
-    "connect-src 'self' https://*.bharatkshetra.org https://*.dvara.org https://*.cloudfront.net https://*.basemaps.cartocdn.com https://*.openstreetmap.org https://*.openfreemap.org",
-    "worker-src 'self' blob:",
-    "object-src 'none'",
-    "base-uri 'self'",
-    "frame-ancestors 'none'",
-    "form-action 'self'",
-  ].join("; ");
   response.headers.set("Content-Security-Policy", csp);
   // Expose nonce to app for <script nonce={}> and <style nonce={}> (read via headers().get('x-nonce'))
   response.headers.set("x-nonce", nonce);
@@ -110,13 +112,7 @@ export function proxy(request: NextRequest) {
   // Middleware only provides early 401 for completely anonymous callers in production.
   if (pathname.startsWith("/admin") || pathname.startsWith("/api/v1/admin")) {
     if (process.env.NODE_ENV === "production") {
-      const sessionToken =
-        request.cookies.get("__Secure-next-auth.session-token") ||
-        request.cookies.get("next-auth.session-token") ||
-        request.cookies.get("bharatkshetra.session-token") ||
-        request.cookies.get("bharatkshetra.session_token") ||
-        request.cookies.get("dvara.session-token") ||
-        request.cookies.get("dvara.session_token");
+      const sessionToken = request.cookies.get("__Host-bk.session");
       if (!sessionToken) {
         if (pathname.startsWith("/api/")) {
           return NextResponse.json(

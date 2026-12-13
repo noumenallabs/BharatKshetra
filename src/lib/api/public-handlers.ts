@@ -1,3 +1,5 @@
+import { catalogVersion, placeTile } from "@/lib/repositories/public-place";
+import { placeResponseSchema,placeListSchema,catalogVersionSchema } from "@/lib/domain/place";
 import { NextResponse } from "next/server";
 import { publicCatalogService } from "@/lib/services/public-catalog-service";
 import { filtersSchema, localeSchema } from "@/lib/domain/schemas";
@@ -354,7 +356,8 @@ export async function GET_search(request: Request) {
     const limit = Math.min(Number(searchParams.get("limit") ?? "10"), 20);
     const stateParam = searchParams.get("state") || searchParams.get("stateSlug") || undefined;
 
-    const searchResult = await publicCatalogService.search(q, locale, { limit, stateSlug: stateParam });
+    if (!Number.isInteger(limit) || limit<1) return errorResponse("VALIDATION_ERROR","Invalid search limit.",400,requestId);
+    const searchResult = await publicCatalogService.search(q, locale, { limit, stateSlug: stateParam,cursor:searchParams.get("cursor") ?? undefined });
 
     log.info({ route: "GET /api/v1/search", statusCode: 200, durationMs: Date.now() - start, qLength: q.length }, "request ok");
     return jsonOk(searchResult, requestId, {
@@ -443,7 +446,7 @@ export async function POST_corrections(request: Request) {
     const ip = clientIpFromRequest(request);
     const rl = await checkRateLimitPersistent(`corrections:${ip}`, LIMITS.corrections);
     if (!rl.allowed) {
-      log.warn({ route: "POST /api/v1/corrections", statusCode: 429, ip }, "rate limited");
+      log.warn({ route: "POST /api/v1/corrections", statusCode: 429 }, "rate limited");
       return NextResponse.json(
         {
           error: {
@@ -476,12 +479,92 @@ export async function POST_corrections(request: Request) {
       return errorResponse("VALIDATION_ERROR", "Invalid correction submission payload.", 400, requestId, fieldErrors, traceHeaders);
     }
 
+    const { checkChallenge } = await import("@/lib/security/turnstile");
+    const challenge = await checkChallenge(body.captchaToken, ip);
+    if (challenge === "unavailable") {
+      return errorResponse("INTERNAL_ERROR", "Verification is temporarily unavailable.", 503, requestId, undefined, traceHeaders);
+    }
+    if (challenge !== "passed") {
+      return errorResponse("VALIDATION_ERROR", "Please complete verification again.", 400, requestId, undefined, traceHeaders);
+    }
     const created = await publicCatalogService.submitCorrection(parseResult.data);
     log.info({ route: "POST /api/v1/corrections", statusCode: 202, durationMs: Date.now() - start, id: created.id }, "correction accepted");
-    return jsonOk({ status: "accepted", id: created.id, requestId }, requestId, { status: 202, traceHeaders });
+    return jsonOk({ status: "accepted", id: created.id, requestId }, requestId, { status: 202, cacheControl: "no-store", traceHeaders });
   } catch (err) {
     log.error({ err, route: "POST /api/v1/corrections", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
     captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
+  }
+}
+
+async function catalogRead(request:Request,read:()=>Promise<unknown>) {
+  const requestId=getRequestId(request);
+  const traceHeaders=getTraceHeaders(request);
+  try {
+    const body=await read();
+    if (body===null) return errorResponse("NOT_FOUND","Place unavailable.",404,requestId,undefined,traceHeaders);
+    return jsonOk(body,requestId,{traceHeaders,ifNoneMatch:request.headers.get("if-none-match"),cacheControl:"public, no-cache"});
+  } catch (err) {
+    createModuleLogger("api:catalog",{requestId}).error({err},"Catalog read failed");
+    return errorResponse("INTERNAL_ERROR","Catalog temporarily unavailable.",503,requestId,undefined,traceHeaders);
+  }
+}
+
+export function GET_place(request:Request,context:{params:Promise<{slug:string}>}) {
+  return catalogRead(request,async()=>{
+    const place=await publicCatalogService.getPlace((await context.params).slug);
+    return place?placeResponseSchema.parse({data:place}):null;
+  });
+}
+
+export function GET_catalogVersion(request:Request) {
+  return catalogRead(request,async()=>catalogVersionSchema.parse({data:{version:await catalogVersion()}}));
+}
+
+export function GET_states(request:Request) {
+  return catalogRead(request,async()=>{
+    const data=await publicCatalogService.listStates();
+    return {success:true,data,meta:{total:data.length}};
+  });
+}
+
+function placeFilters(params:URLSearchParams) {
+  return {
+    stateSlug:params.get("state") || undefined,
+    district:params.get("district") || undefined,
+    tradition:params.getAll("tradition"),
+    setting:params.getAll("setting"),
+    hasDossier:params.has("has_dossier")?params.get("has_dossier")==="true":undefined,
+  };
+}
+
+export function GET_places(request:Request) {
+  const params=new URL(request.url).searchParams;
+  const limit=Number(params.get("limit") ?? 25);
+  const cursor=params.get("cursor") ?? "0";
+  if (!Number.isInteger(limit) || limit<1 || limit>100 || !/^\d{1,9}$/.test(cursor))
+    return errorResponse("VALIDATION_ERROR","Invalid limit or cursor.",400,getRequestId(request));
+  return catalogRead(request,async()=>placeListSchema.parse(await publicCatalogService.listPlaces({
+    ...placeFilters(params),limit,offset:Number(cursor),search:params.get("q")?.trim() || undefined,
+  })));
+}
+
+export async function GET_tile(request:Request,context:{params:Promise<{z:string;x:string;y:string}>}) {
+  const coords=await context.params;
+  const [z,x,y]=[coords.z,coords.x,coords.y].map(value=>/^\d+$/.test(value)?Number(value):NaN);
+  const requestId=getRequestId(request);
+  if (![z,x,y].every(Number.isSafeInteger)||z>18||x>=2**z||y>=2**z)
+    return errorResponse("VALIDATION_ERROR","Invalid tile coordinates.",400,requestId);
+  try {
+    const tile=await placeTile(z,x,y,placeFilters(new URL(request.url).searchParams));
+    // v is a cache key for the current catalog. Historical bytes are not retained.
+    const etag='"'+crypto.createHash("sha256").update(tile).digest("hex")+'"';
+    const headers={"Content-Type":"application/vnd.mapbox-vector-tile","Cache-Control":"public, max-age=30, s-maxage=60",
+      "x-request-id":requestId,ETag:etag};
+    if (request.headers.get("if-none-match")===etag) return new Response(null,{status:304,headers});
+    return new Response(new Uint8Array(tile),{headers});
+  } catch (err) {
+    createModuleLogger("api:tiles",{requestId}).error({err},"Tile unavailable");
+    return errorResponse("INTERNAL_ERROR","Tile temporarily unavailable.",503,requestId);
   }
 }

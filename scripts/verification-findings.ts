@@ -1,8 +1,6 @@
 /**
  * Verification findings applier — PUSH side of the agent loop. Reads a
- * findings JSON file produced by the model harness, applies each finding
- * (citations become DRAFT claims + sources; contradictions flag the record),
- * and recomputes the deterministic verification score.
+ * findings JSON file produced by the model harness, stages cited findings for human review.
  *
  * Findings JSON shape:
  * {
@@ -13,8 +11,7 @@
  *       "sourceUrl": "https://asi.nic.in/..." },
  *     { "templeId": "<uuid>", "kind": "contradiction",
  *       "text": "Official district page dates the temple to 1962, not 1010 CE",
- *       "sourceUrl": "https://..." },
- *     { "templeId": "<uuid>", "kind": "note", "text": "..." }
+ *       "sourceUrl": "https://..." }
  *   ]
  * }
  *
@@ -56,9 +53,6 @@ async function main(): Promise<void> {
 
   const res = await verificationService.applyFindings(agent, findings);
   console.log(`[vfindings] agent=${agent} applied=${res.applied} rejected=${res.rejected.length}`);
-  for (const s of res.scores.slice(0, 20)) {
-    console.log(`[vfindings]   ${s.templeId.slice(0, 8)}… ${s.scoreBefore} → ${s.scoreAfter}`);
-  }
   for (const r of res.rejected.slice(0, 20)) {
     console.log(`[vfindings]   REJECT ${r.templeId.slice(0, 8)}…: ${r.error}`);
   }

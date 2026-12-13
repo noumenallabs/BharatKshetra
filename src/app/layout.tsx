@@ -1,25 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Guntur, Tiro_Telugu } from "next/font/google";
+import { cookies } from "next/headers";
+import "@fontsource/hind-guntur/400.css";
+import "@fontsource/hind-guntur/500.css";
+import "@fontsource/hind-guntur/600.css";
+import "@fontsource/tiro-telugu/400.css";
+import "@fontsource/tiro-telugu/400-italic.css";
 import * as ReactDOM from "react-dom";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { PublicLayoutWrapper } from "@/components/PublicLayoutWrapper";
-
-// Interface face for Latin and Telugu. See docs/design/gazetteer-for-pilgrims.md.
-const hindGuntur = Hind_Guntur({
-  subsets: ["latin", "telugu"],
-  weight: ["400", "500", "600"],
-  variable: "--font-ui",
-  display: "swap",
-});
-
-const tiroTelugu = Tiro_Telugu({
-  subsets: ["latin", "telugu"],
-  weight: ["400"],
-  style: ["normal", "italic"],
-  variable: "--font-telugu",
-  display: "swap",
-});
 
 export const viewport: Viewport = {
   width: "device-width",
@@ -36,7 +25,7 @@ export const metadata: Metadata = {
   description:
     "Explore sacred places through geography, history, living ritual, and practical visit information. Pan-India living temple atlas.",
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://bharatkshetra.org"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://bharatkshetra.org",
   ),
   openGraph: {
     title: "Bharat Kshetra — The Living Temple Atlas",
@@ -48,33 +37,40 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  // Static-compatible root layout (no cookies() call so ISR revalidate works across public routes).
-  // Fonts are self-hosted via next/font/google; preconnect to vector basemap tiles instead.
-  ReactDOM.preconnect("https://tiles.openfreemap.org", { crossOrigin: "" } as any);
+  const jar = await cookies();
+  const locale =
+    (jar.get("bharatkshetra.locale") ?? jar.get("dvara.locale"))?.value === "te"
+      ? "te"
+      : "en";
+  ReactDOM.preconnect("https://tiles.openfreemap.org", { crossOrigin: "" });
   if (process.env.NEXT_PUBLIC_BASEMAP_STYLE) {
     ReactDOM.preload(process.env.NEXT_PUBLIC_BASEMAP_STYLE, {
       as: "fetch",
       crossOrigin: "anonymous",
-    } as any);
+    });
   }
   return (
     <html
-      lang="en"
-      className={`h-full antialiased ${hindGuntur.variable} ${tiroTelugu.variable}`}
+      lang={locale}
+      className="h-full antialiased"
+      style={
+        {
+          "--font-ui": '"Hind Guntur"',
+          "--font-telugu": '"Tiro Telugu"',
+        } as React.CSSProperties
+      }
     >
       <body className="min-h-full flex flex-col">
         <a href="#main" className="skip-link">
           Skip to main content
         </a>
-        <Providers>
-          <PublicLayoutWrapper>
-            {children}
-          </PublicLayoutWrapper>
+        <Providers locale={locale}>
+          <PublicLayoutWrapper>{children}</PublicLayoutWrapper>
         </Providers>
       </body>
     </html>

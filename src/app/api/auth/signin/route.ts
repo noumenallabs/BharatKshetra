@@ -2,7 +2,10 @@ import { NextResponse } from "next/server";
 import crypto from "crypto";
 import { getDb, createUuidV7 } from "@/lib/db";
 import { SESSION_MAX_AGE } from "@/server/auth/auth-config";
-import { checkRateLimitPersistent, clientIpFromRequest } from "@/lib/security/rate-limit";
+import {
+  checkRateLimitPersistent,
+  clientIpFromRequest,
+} from "@/lib/security/rate-limit";
 
 function verifyPassword(password: string, storedHash: string): boolean {
   if (!storedHash) return false;
@@ -34,7 +37,10 @@ export async function GET(request: Request) {
       message: "Sign in via POST /api/auth/signin with { email, password }.",
       callbackUrl,
     },
-    { status: 401, headers: { "WWW-Authenticate": 'Bearer realm="bharatkshetra-admin"' } }
+    {
+      status: 401,
+      headers: { "WWW-Authenticate": 'Bearer realm="bharatkshetra-admin"' },
+    },
   );
 }
 
@@ -46,8 +52,16 @@ export async function POST(request: Request) {
   });
   if (!rl.allowed) {
     return NextResponse.json(
-      { error: { code: "RATE_LIMITED", message: "Too many sign-in attempts. Try again later." } },
-      { status: 429, headers: { "Retry-After": String(rl.retryAfterSec ?? 60) } }
+      {
+        error: {
+          code: "RATE_LIMITED",
+          message: "Too many sign-in attempts. Try again later.",
+        },
+      },
+      {
+        status: 429,
+        headers: { "Retry-After": String(rl.retryAfterSec ?? 60) },
+      },
     );
   }
 
@@ -57,16 +71,22 @@ export async function POST(request: Request) {
   } catch {
     return NextResponse.json(
       { error: { code: "VALIDATION_ERROR", message: "Invalid JSON body." } },
-      { status: 400 }
+      { status: 400 },
     );
   }
 
-  const email = typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+  const email =
+    typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
   const password = typeof body.password === "string" ? body.password : "";
   if (!email || !password) {
     return NextResponse.json(
-      { error: { code: "VALIDATION_ERROR", message: "Email and password are required." } },
-      { status: 400 }
+      {
+        error: {
+          code: "VALIDATION_ERROR",
+          message: "Email and password are required.",
+        },
+      },
+      { status: 400 },
     );
   }
 
@@ -81,8 +101,13 @@ export async function POST(request: Request) {
 
     if (!user || !verifyPassword(password, user.password_hash)) {
       return NextResponse.json(
-        { error: { code: "UNAUTHORIZED", message: "Invalid email or password." } },
-        { status: 401 }
+        {
+          error: {
+            code: "UNAUTHORIZED",
+            message: "Invalid email or password.",
+          },
+        },
+        { status: 401 },
       );
     }
 
@@ -115,8 +140,13 @@ export async function POST(request: Request) {
     return response;
   } catch {
     return NextResponse.json(
-      { error: { code: "INTERNAL_ERROR", message: "Authentication service unavailable." } },
-      { status: 500 }
+      {
+        error: {
+          code: "INTERNAL_ERROR",
+          message: "Authentication service unavailable.",
+        },
+      },
+      { status: 500 },
     );
   }
 }
