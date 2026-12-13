@@ -88,7 +88,11 @@ test(
       ).json(),
     );
     assert.equal(second.items.length, 1);
-    const slug = second.items[0].slug;
+    const { slug, id: savedId } = second.items[0];
+    const saved = await detail(request("places/" + savedId), {
+      params: Promise.resolve({ slug: savedId }),
+    });
+    assert.equal(placeResponseSchema.parse(await saved.json()).data.slug, slug);
     assert.equal(dynamic, "force-dynamic");
     assert.ok(
       (await (await sitemap()).text()).includes("/temples/" + slug + "<"),

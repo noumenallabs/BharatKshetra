@@ -953,8 +953,11 @@ export function GET_place(
   context: { params: Promise<{ slug: string }> },
 ) {
   return catalogRead(request, async () => {
+    // Older saved lists and correction links can contain the stable place UUID.
     const place = await publicCatalogService.getPlace(
       (await context.params).slug,
+      undefined,
+      true,
     );
     return place ? placeResponseSchema.parse({ data: place }) : null;
   });
