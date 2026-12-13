@@ -8,6 +8,10 @@ import * as v005 from "./migrations/v005_pan_india_ingestion_and_spatial";
 import * as v006 from "./migrations/v006_ingest_quarantine";
 import * as v007 from "./migrations/v007_evidence_tiers";
 import * as v008 from "./migrations/v008_verification_metrics";
+import * as v009 from "./migrations/v009_place_dossier";
+import * as v010 from "./migrations/v010_admin_identity";
+import * as v011 from "./migrations/v011_place_candidates";
+import * as v012 from "./migrations/v012_corrections";
 
 // ── Migration Definition Interface ───────────────────────────────────────────
 
@@ -73,6 +77,10 @@ export const MIGRATIONS: MigrationDefinition[] = [
     down: v008.down,
     checksum: "sha256:v008_verification_metrics",
   },
+  { name: "v009_place_dossier", up: v009.up, checksum: "sha256:v009_place_dossier" },
+  { name: "v010_admin_identity", up: v010.up, checksum: "sha256:v010_admin_identity" },
+  { name: "v011_place_candidates", up: v011.up, checksum: "sha256:v011_place_candidates" },
+  { name: "v012_corrections", up: v012.up, checksum: "sha256:v012_corrections" },
 ];
 
 // ── Migration Table Initialization ───────────────────────────────────────────
@@ -171,7 +179,11 @@ export interface MigrateResult {
  * Runs all pending migrations in order with strict idempotency and lock safety.
  */
 export async function migrateUp(options: { dryRun?: boolean } = {}): Promise<MigrateResult> {
-  const db = getDb();
+  return getDb().connection().execute((db) => migrateOnConnection(db, options));
+}
+
+// Session-level locks must be released on the same connection that took them.
+async function migrateOnConnection(db: Kysely<DB>, options: { dryRun?: boolean }) {
   const startTime = performance.now();
   const appliedNames: string[] = [];
   const alreadyAppliedNames: string[] = [];
@@ -194,18 +206,20 @@ export async function migrateUp(options: { dryRun?: boolean } = {}): Promise<Mig
       const stepStart = performance.now();
 
       if (!options.dryRun) {
-        await migration.up(db);
+        const executionTimeMs = await db.transaction().execute(async (trx) => {
+          await migration.up(trx);
 
-        const executionTimeMs = Math.round(performance.now() - stepStart);
-        await db
-          .insertInto("_migrations")
-          .values({
-            name: migration.name,
-            checksum: migration.checksum,
-            execution_time_ms: executionTimeMs,
-          })
-          .execute();
-
+          const executionTimeMs = Math.round(performance.now() - stepStart);
+          await trx
+            .insertInto("_migrations")
+            .values({
+              name: migration.name,
+              checksum: migration.checksum,
+              execution_time_ms: executionTimeMs,
+            })
+            .execute();
+          return executionTimeMs;
+        });
         console.log(`[Dvara DB Migrate] Successfully applied ${migration.name} in ${executionTimeMs}ms.`);
       } else {
         console.log(`[Dvara DB Migrate] [DRY-RUN] Would apply ${migration.name}.`);
@@ -234,7 +248,10 @@ export async function migrateUp(options: { dryRun?: boolean } = {}): Promise<Mig
  * Rolls back the latest applied migration.
  */
 export async function migrateDown(): Promise<{ rolledBackName: string | null }> {
-  const db = getDb();
+  return getDb().connection().execute(rollbackOnConnection);
+}
+
+async function rollbackOnConnection(db: Kysely<DB>) {
   await acquireAdvisoryLock(db);
 
   try {
