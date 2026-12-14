@@ -8,6 +8,9 @@ import * as v005 from "./migrations/v005_pan_india_ingestion_and_spatial";
 import * as v006 from "./migrations/v006_ingest_quarantine";
 import * as v007 from "./migrations/v007_evidence_tiers";
 import * as v008 from "./migrations/v008_verification_metrics";
+import * as v009 from "./migrations/v009_place_dossier";
+import * as v011 from "./migrations/v011_place_candidates";
+import * as v012 from "./migrations/v012_corrections";
 
 // ── Migration Definition Interface ───────────────────────────────────────────
 
@@ -73,6 +76,11 @@ export const MIGRATIONS: MigrationDefinition[] = [
     down: v008.down,
     checksum: "sha256:v008_verification_metrics",
   },
+  // Place/dossier model (additive; the public site does not read it yet).
+  // v010 (admin identity) and v013 (worker queue) land with the steps that use them.
+  { name: "v009_place_dossier", up: v009.up, down: v009.down, checksum: "sha256:v009_place_dossier" },
+  { name: "v011_place_candidates", up: v011.up, down: v011.down, checksum: "sha256:v011_place_candidates" },
+  { name: "v012_corrections", up: v012.up, down: v012.down, checksum: "sha256:v012_corrections" },
 ];
 
 // ── Migration Table Initialization ───────────────────────────────────────────
