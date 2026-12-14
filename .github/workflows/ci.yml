@@ -120,6 +120,11 @@ jobs:
           fi
           "$RUNNER_TEMP/gitleaks" git . --no-banner --redact --log-opts="$range"
 
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.4
+          terraform_wrapper: false
+
       - name: Terraform validate
         run: pnpm terraform:validate
 

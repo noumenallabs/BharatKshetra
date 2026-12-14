@@ -31,7 +31,7 @@
     "openapi:check": "tsx src/lib/contracts/check-openapi.ts",
     "ingest:check": "tsx src/lib/ingest/registry.ts",
     "security:scan": "pnpm audit",
-    "terraform:validate": "cd infrastructure/terraform && terraform validate",
+    "terraform:validate": "cd infrastructure/terraform && terraform init -backend=false -input=false >/dev/null && terraform validate",
     "quality:check": "pnpm lint && pnpm typecheck && pnpm test:unit && pnpm test:contract && pnpm openapi:check && pnpm ingest:check",
     "quality:gate": "pnpm lint && pnpm typecheck && pnpm build && pnpm test:unit && pnpm test:contract && pnpm openapi:check && pnpm ingest:check && pnpm security:scan",
     "test:coverage": "c8 --check-coverage --lines 80 --functions 80 --branches 70 --statements 80 node --import tsx --test 'tests/unit/**/*.test.ts' 'tests/contract/**/*.test.ts'",
