@@ -12,7 +12,7 @@ published through an editorial workflow, never silently edited.
 - Next.js 16 App Router + React 19, TypeScript strict, Tailwind CSS 4
 - PostgreSQL 17 + PostGIS 3.5 via Kysely (typed query builder — no raw SQL strings in services)
 - Graphile Worker for background jobs (`src/worker`)
-- Auth.js with OIDC for admin (plus `better-auth` dep), MapLibre + PMTiles for maps
+- Auth.js with OIDC for admin, MapLibre + PMTiles for maps
 - Package manager: **pnpm@9.15.3**, Node 22 (`.nvmrc`)
 
 ## Commands

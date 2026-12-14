@@ -9,6 +9,7 @@
     "build": "next build --webpack",
     "start": "next start",
     "lint": "eslint",
+    "format:check": "node scripts/check-format.mjs",
     "typecheck": "tsc --noEmit",
     "db:migrate": "tsx src/lib/db/migrate.ts",
     "db:migrate:test": "tsx src/lib/db/migrate.ts --test",

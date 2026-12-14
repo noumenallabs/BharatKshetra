@@ -55,8 +55,11 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      # Files a change adds or edits must be formatted; the existing backlog may not grow.
       - name: Format check
-        run: pnpm exec prettier --check .
+        run: pnpm format:check
+        env:
+          FORMAT_BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD^' }}
 
       - name: Typecheck
         run: pnpm typecheck
@@ -71,11 +74,13 @@ jobs:
 
       - name: DB migrate
         run: pnpm db:migrate
-        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
+        env:
+          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
 
       - name: DB seed
         run: pnpm db:seed
-        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
+        env:
+          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
 
       # --- tests (blocks merge) ---
       - name: Contract tests
@@ -137,10 +142,12 @@ jobs:
         run: pnpm exec playwright install --with-deps chromium firefox webkit
       - name: DB migrate
         run: pnpm db:migrate
-        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
+        env:
+          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
       - name: DB seed
         run: pnpm db:seed
-        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
+        env:
+          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
       - name: Build
         run: pnpm build
         env:
