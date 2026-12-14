@@ -1,5 +1,6 @@
 import { getDb, SEED, sql } from "./index";
 import { INITIAL_SOURCES } from "../admin/admin-data";
+import { LAUNCH_GAZETTEER_SOURCE_ID } from "./migrations/v014_place_sync";
 import { v5 as uuidv5 } from "uuid";
 import type { Kysely } from "kysely";
 import type { DB } from "./index";
@@ -159,10 +160,22 @@ export async function seed(dbOverride?: Kysely<DB>) {
         .onConflict((oc) => oc.column("id").doNothing())
         .execute();
     }
-    // Fallback: if prior seed inserted slug IDs, clean them (they break UUID type); delete non-UUID rows
-    try {
-      await sql`DELETE FROM sources WHERE id::text !~ '^[0-9a-f]{8}-[0-9a-f]{4}-7[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$'`.execute(db);
-    } catch {}
+    // Launch temples' coordinates come from the editorially curated launch set,
+    // not from any one bibliographic source. (This used to point every temple at
+    // the first source above, and a cleanup that only kept UUIDv7 ids then
+    // deleted these UUIDv5 sources, leaving the references dangling.)
+    await db
+      .insertInto("sources")
+      .values({
+        id: LAUNCH_GAZETTEER_SOURCE_ID,
+        title: "Bharat Kshetra launch gazetteer",
+        url: "https://bharat-kshetra.vercel.app/methodology",
+        type: "official",
+        quality_level: "B",
+        note: "Editorially curated launch set; coordinates checked by the editorial team.",
+      })
+      .onConflict((oc) => oc.column("id").doNothing())
+      .execute();
 
     // 6. Seed Districts — 26 AP districts from INITIAL_DISTRICTS + ap-districts.geojson geometry
     // Natural key: (state_id, slug) composite — matches existing unique constraint uq_district_slug
@@ -284,7 +297,7 @@ export async function seed(dbOverride?: Kysely<DB>) {
       const localityEn = typeof localityRaw === "string" ? localityRaw : (localityRaw?.en || localityRaw?.en === "" ? localityRaw.en : (t as any).locality_en || t.districtSlug || "Temple locality");
       const summaryEn = String(t.overview || t.sthalaPurana || `Sacred temple ${nameEn} in ${t.districtSlug || "Andhra Pradesh"} district, Andhra Pradesh. Verified location and tradition.`).slice(0, 2000);
       const geohash = `u${lat.toFixed(4)}${lng.toFixed(4)}`.slice(0, 12);
-      const locationSourceId = Array.from(sourceIdMap.values())[0] || SEED.stateAp;
+      const locationSourceId = LAUNCH_GAZETTEER_SOURCE_ID;
 
       await db.insertInto("temples").values({
         id: tid,

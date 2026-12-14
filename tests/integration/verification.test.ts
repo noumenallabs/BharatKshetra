@@ -58,6 +58,11 @@ describe("Verification service integration (hermetic, self-cleaning)", () => {
       await db.deleteFrom("claim_sources").where("claim_id", "in", claimIds).execute();
       await db.deleteFrom("temple_claims").where("id", "in", claimIds).execute();
     }
+    // Sources of claims created by the service itself are not in claimIds.
+    await db
+      .deleteFrom("claim_sources")
+      .where("claim_id", "in", db.selectFrom("temple_claims").select("id").where("temple_id", "=", templeId))
+      .execute();
     await db.deleteFrom("temple_claims").where("temple_id", "=", templeId).execute();
     if (sourceIds.length > 0) {
       await db.deleteFrom("claim_sources").where("source_id", "in", sourceIds).execute().catch(() => {});
@@ -66,6 +71,11 @@ describe("Verification service integration (hermetic, self-cleaning)", () => {
     await db.deleteFrom("audit_events").where("entity_id", "=", templeId).execute().catch(() => {});
     await db.deleteFrom("background_jobs").where("job_type", "in", ["cdn:invalidate", "sitemap:generate", "search:rebuild"]).execute();
     await db.deleteFrom("temples").where("id", "=", templeId).execute();
+    // The place/dossier sync (v014) mirrors every temple into places.
+    await db.deleteFrom("public_places").where("id", "=", templeId).execute().catch(() => {});
+    await db.deleteFrom("place_names").where("place_id", "=", templeId).execute().catch(() => {});
+    await db.deleteFrom("place_external_ids").where("place_id", "=", templeId).execute().catch(() => {});
+    await db.deleteFrom("places").where("id", "=", templeId).execute().catch(() => {});
     await closeDb().catch(() => {});
   });
 
