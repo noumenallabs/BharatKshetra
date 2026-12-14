@@ -42,3 +42,7 @@ scratch/
 # QA test run evidence & screenshots
 docs/qa/runs/
 docs/release/evidence/
+
+# Terraform working files (terraform:validate runs init -backend=false)
+.terraform/
+.terraform.lock.hcl

@@ -12,7 +12,6 @@ import {
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { PILGRIMAGE_ROUTES } from "@/data/routes";
 
 interface SearchResult {
   type: "temple" | "district" | "route";
@@ -28,15 +27,44 @@ interface SearchResult {
   url: string;
 }
 
-const ROUTE_SEARCH_ITEMS: SearchResult[] = PILGRIMAGE_ROUTES.map((r) => ({
-  type: "route",
-  id: r.id,
-  slug: r.slug,
-  titleEn: r.title.en,
-  titleTe: r.title.te,
-  subtitle: `${r.theme} · ${r.geographicSpan} (${r.waypoints.length} shrines)`,
-  url: `/andhra-pradesh/routes/${r.slug}`,
-}));
+interface ApiRouteSummary {
+  id: string;
+  slug: string;
+  title: { en: string; te: string | null };
+  theme: string;
+  geographicSpan: string;
+  stopCount: number;
+}
+
+// Published circuits from the public routes API (its default scope is Andhra Pradesh,
+// where every circuit is published today), so links use that state's route pages.
+function useRouteSearchItems(): SearchResult[] {
+  const [items, setItems] = useState<SearchResult[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/v1/routes", { headers: { accept: "application/json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j: { items?: ApiRouteSummary[] } | null) => {
+        if (cancelled || !j?.items) return;
+        setItems(
+          j.items.map((r) => ({
+            type: "route",
+            id: r.id,
+            slug: r.slug,
+            titleEn: r.title.en,
+            titleTe: r.title.te,
+            subtitle: `${r.theme} · ${r.geographicSpan} (${r.stopCount} shrines)`,
+            url: `/andhra-pradesh/routes/${r.slug}`,
+          }))
+        );
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return items;
+}
 
 function SearchContent() {
   const router = useRouter();
@@ -51,6 +79,7 @@ function SearchContent() {
   const [selectedSetting, setSelectedSetting] = useState<string>(initialSetting);
   const [liveResults, setLiveResults] = useState<SearchResult[] | null>(null);
   const [liveError, setLiveError] = useState<string | null>(null);
+  const routeSearchItems = useRouteSearchItems();
 
   useEffect(() => {
     const q = query.trim();
@@ -175,7 +204,7 @@ function SearchContent() {
     // Include curated pilgrimage routes when searching or when Routes filter is active
     if (selectedType === "route" || q.length > 0) {
       const existingRouteSlugs = new Set(combined.filter((i) => i.type === "route").map((i) => i.slug));
-      for (const r of ROUTE_SEARCH_ITEMS) {
+      for (const r of routeSearchItems) {
         if (!existingRouteSlugs.has(r.slug)) {
           combined.push(r);
         }
@@ -205,7 +234,7 @@ function SearchContent() {
 
       return matchEn || matchTe || matchSub || matchDistrict || matchDeity;
     });
-  }, [liveResults, query, selectedType, selectedSetting]);
+  }, [liveResults, routeSearchItems, query, selectedType, selectedSetting]);
 
   return (
     <div

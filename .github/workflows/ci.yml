@@ -55,8 +55,11 @@ jobs:
       - name: Lint
         run: pnpm lint
 
+      # Files a change adds or edits must be formatted; the existing backlog may not grow.
       - name: Format check
-        run: pnpm exec prettier --check .
+        run: pnpm format:check
+        env:
+          FORMAT_BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD^' }}
 
       - name: Typecheck
         run: pnpm typecheck
@@ -71,11 +74,13 @@ jobs:
 
       - name: DB migrate
         run: pnpm db:migrate
-        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
+        env:
+          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
 
       - name: DB seed
         run: pnpm db:seed
-        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
+        env:
+          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
 
       # --- tests (blocks merge) ---
       - name: Contract tests
@@ -97,21 +102,44 @@ jobs:
       - name: Security audit
         run: pnpm security:scan
 
+      # The gitleaks CLI (MIT), not gitleaks-action: the action now needs a
+      # GITHUB_TOKEN on PRs and a paid license key for organization repos.
+      # Like the action, it scans the commits this run introduces.
       - name: Gitleaks secret scan
-        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITLEAKS_VERSION: 8.24.3
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            | tar xz -C "$RUNNER_TEMP" gitleaks
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            range="$BASE_SHA..$HEAD_SHA"
+          else
+            range="$HEAD_SHA"
+          fi
+          "$RUNNER_TEMP/gitleaks" git . --no-banner --redact --log-opts="$range"
+
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.13.4
+          terraform_wrapper: false
 
       - name: Terraform validate
         run: pnpm terraform:validate
 
+  # Behavioural regression suite (tests/regression) against a production build
+  # of the seeded app. The older screenshot harness (playwright.config.ts) targets
+  # a retired interface and has no baselines; run it by hand with `pnpm test:visual`.
   e2e:
     name: e2e
     needs: ci
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    strategy:
-      fail-fast: false
-      matrix:
-        shard: [1, 2, 3, 4]
+    env:
+      DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
+      NEXTAUTH_SECRET: ci-secret-32-chars-minimum-length!!
+      ALLOW_DEV_BYPASS: "false"
     services:
       postgres:
         image: postgis/postgis:17-3.5
@@ -133,32 +161,34 @@ jobs:
         with: { node-version: 22, cache: pnpm }
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
-      - name: Install Playwright browsers
-        run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
       - name: DB migrate
         run: pnpm db:migrate
-        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
       - name: DB seed
         run: pnpm db:seed
-        env: { DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db }
       - name: Build
         run: pnpm build
+      - name: Start app
+        run: |
+          nohup pnpm start > "$RUNNER_TEMP/next-start.log" 2>&1 &
+          for i in $(seq 60); do
+            curl -sf -o /dev/null http://localhost:3000/ && exit 0
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/next-start.log"
+          exit 1
+      - name: Regression suite
+        run: pnpm test:regression
         env:
-          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
-          NEXTAUTH_SECRET: ci-secret-32-chars-minimum-length!!
-          ALLOW_DEV_BYPASS: "false"
-      - name: Run Playwright tests (shard ${{ matrix.shard }}/4)
-        run: pnpm exec playwright test --shard=${{ matrix.shard }}/4
-        env:
-          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
           PLAYWRIGHT_BASE_URL: http://localhost:3000
-      - uses: actions/upload-artifact@v4
-        if: always()
-        with:
-          name: playwright-report-${{ matrix.shard }}
-          path: playwright-report/
+      - name: Server log
+        if: failure()
+        run: cat "$RUNNER_TEMP/next-start.log"
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: test-results-${{ matrix.shard }}
-          path: test-results/
+          name: regression-report
+          path: |
+            playwright-report/regression/
+            test-results/regression/

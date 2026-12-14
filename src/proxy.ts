@@ -89,7 +89,9 @@ export function proxy(request: NextRequest) {
   // risk lives; inline styles cannot execute script.
   const csp = [
     "default-src 'self'",
-    scriptSrc,
+    // Public pages may load Cloudflare Turnstile (corrections spam check); admin/API stay nonce-only.
+    isDynamicStrictRoute ? scriptSrc : scriptSrc + " https://challenges.cloudflare.com",
+    "frame-src https://challenges.cloudflare.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' https://fonts.gstatic.com https://*.openfreemap.org",
     "img-src 'self' data: blob: https://*.bharatkshetra.org https://*.dvara.org https://*.cloudfront.net https://*.amazonaws.com https://*.basemaps.cartocdn.com https://*.openstreetmap.org https://*.openfreemap.org",

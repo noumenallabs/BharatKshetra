@@ -354,9 +354,10 @@ export class PublicCatalogService {
   }
 
   /**
-   * Fetch single published temple detail.
-   * If an immutable revision snapshot exists in `record_revisions`, returns that snapshot.
-   * Otherwise projects from joined relational tables.
+   * Fetch single published temple detail, projected from the relational tables.
+   * Never returns the `record_revisions` snapshot: that is the internal audit copy
+   * (full temple row, every claim including drafts, publisher and reason), not the
+   * public shape, and public reads show approved claims only (ADR 0002).
    * Strictly fails closed (returns null) for unpublished or non-existent temples.
    */
   async getTemple(
@@ -373,18 +374,9 @@ export class PublicCatalogService {
     // t.id raises `invalid input syntax for type uuid` in Postgres. Same guard
     // as geography-repository getDistrictBySlug.
     const isUuidTemple = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(templeSlug);
-    // Check if published temple exists and has a recorded immutable revision snapshot
     let templeQuery = db
       .selectFrom("temples as t")
-      .leftJoin("record_revisions as rr", "rr.id", "t.published_revision_id")
-      .select([
-        "t.id",
-        "t.state_id as stateId",
-        "t.canonical_slug as slug",
-        "t.status",
-        "t.published_revision_id as revisionId",
-        "rr.snapshot",
-      ])
+      .select(["t.id", "t.state_id as stateId", "t.canonical_slug as slug"])
       .where((eb) =>
         isUuidTemple
           ? eb.or([eb("t.canonical_slug", "=", templeSlug), eb("t.id", "=", templeSlug)])
@@ -398,15 +390,6 @@ export class PublicCatalogService {
 
     const temple = await templeQuery.executeTakeFirst();
     if (!temple) return null;
-
-    if (temple.snapshot && typeof temple.snapshot === "object") {
-      const snap = temple.snapshot as Record<string, unknown>;
-      return {
-        ...snap,
-        locale,
-        revisionId: temple.revisionId ?? temple.id,
-      };
-    }
 
     return await templeRepository.getPublishedTempleBySlug(temple.stateId, temple.slug, locale);
   }
@@ -598,13 +581,25 @@ export class PublicCatalogService {
    * List published sacred routes
    */
   async listRoutes(stateSlugOrId: string = "andhra-pradesh"): Promise<PublicRouteSummary[]> {
-    const db = getDb();
     const state = await this.getStateBySlug(stateSlugOrId);
     if (!state) return [];
+    const routes = await this.publishedRoutes(state.id);
+    return routes.map(({ stateSlug: _s, stateName: _n, ...route }) => route);
+  }
 
-    const routes = await db
+  /** Every published sacred route in every state, each with its state for linking. */
+  async listRoutesNationwide(): Promise<Array<PublicRouteSummary & { stateSlug: string; stateName: string }>> {
+    return await this.publishedRoutes(null);
+  }
+
+  private async publishedRoutes(stateId: string | null) {
+    const db = getDb();
+    let query = db
       .selectFrom("sacred_routes as r")
+      .innerJoin("states as st", "st.id", "r.state_id")
       .select([
+        "st.slug as stateSlug",
+        "st.name_en as stateName",
         "r.id",
         "r.slug",
         "r.title_en as titleEn",
@@ -618,10 +613,10 @@ export class PublicCatalogService {
         "r.is_illustrative_line as isIllustrativeLine",
         "r.source_status_label as sourceStatusLabel",
       ])
-      .where("r.state_id", "=", state.id)
       .where("r.status", "=", "published")
-      .orderBy("r.created_at", "asc")
-      .execute();
+      .orderBy("r.created_at", "asc");
+    if (stateId) query = query.where("r.state_id", "=", stateId);
+    const routes = await query.execute();
 
     const routeIds = routes.map((r) => r.id);
     const stopCounts =
@@ -637,6 +632,8 @@ export class PublicCatalogService {
     return routes.map((r) => {
       const stopCount = Number(stopCounts.find((sc) => sc.routeId === r.id)?.count ?? 0);
       return {
+        stateSlug: r.stateSlug,
+        stateName: r.stateName,
         id: r.id,
         slug: r.slug,
         title: { en: r.titleEn, te: r.titleTe },

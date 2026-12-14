@@ -315,6 +315,11 @@ components:
       type: object
       required: [templeName, submittedBy, email, category, proposedChanges]
       properties:
+        consentGiven: { type: boolean }
+        captchaToken:
+          type: string
+          maxLength: 2048
+          description: Cloudflare Turnstile token. Required once the server has Turnstile keys.
         templeId: { type: string }
         templeSlug: { type: string }
         templeName: { type: string }

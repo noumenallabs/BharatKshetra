@@ -2,20 +2,20 @@ import { test, expect, type APIRequestContext } from "@playwright/test";
 
 /** Temple page, site chrome and public API regressions. */
 
-async function firstTempleSlug(request: APIRequestContext): Promise<string> {
+/** Path of the first published temple's page, under its own state (not always Andhra Pradesh). */
+async function firstTemplePath(request: APIRequestContext): Promise<string> {
   const res = await request.get("/api/v1/temples?limit=1");
   expect(res.ok()).toBeTruthy();
   const { items } = await res.json();
   expect(items.length, "at least one published temple").toBeGreaterThan(0);
-  return items[0].slug as string;
+  return items[0].canonicalUrl as string;
 }
 
 test.describe("temple page without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
   test("every section is server-rendered, with no tabs hiding content (the old tabbed view needed JS)", async ({ page, request }) => {
-    const slug = await firstTempleSlug(request);
-    await page.goto(`/andhra-pradesh/temples/${slug}`);
+    await page.goto(await firstTemplePath(request));
     await expect(page.locator("h1")).toHaveCount(1);
     for (const heading of ["At a glance", "Evidence", "Visit", "Sources"]) {
       await expect(page.getByRole("heading", { level: 2, name: heading })).toBeVisible();
@@ -24,8 +24,7 @@ test.describe("temple page without JavaScript", () => {
   });
 
   test("missing visit facts say so instead of disappearing", async ({ page, request }) => {
-    const slug = await firstTempleSlug(request);
-    await page.goto(`/andhra-pradesh/temples/${slug}`);
+    await page.goto(await firstTemplePath(request));
     const visit = page.locator("section", { has: page.getByRole("heading", { level: 2, name: "Visit" }) });
     for (const label of ["Morning hours", "Evening hours", "Getting there"]) {
       await expect(visit).toContainText(label);
@@ -35,14 +34,40 @@ test.describe("temple page without JavaScript", () => {
 
 test.describe("site chrome", () => {
   test("navbar uses the atlas wordmark, not the old uppercase tagline", async ({ page, request }) => {
-    const slug = await firstTempleSlug(request);
-    await page.goto(`/andhra-pradesh/temples/${slug}`, { waitUntil: "domcontentloaded" });
+    await page.goto(await firstTemplePath(request), { waitUntil: "domcontentloaded" });
     await expect(page.getByText("Bharat Kshetra").first()).toBeVisible();
     await expect(page.getByText("LIVING TEMPLE ATLAS", { exact: true })).toHaveCount(0);
   });
 });
 
 test.describe("public API", () => {
+  test("temple links point at the temple's own state, and the page exists (every link once said /andhra-pradesh)", async ({ request }) => {
+    const list = await request.get("/api/v1/temples?limit=50");
+    const { items } = await list.json();
+    expect(items.length).toBeGreaterThan(0);
+    for (const t of items) expect(t.canonicalUrl).toMatch(new RegExp(`^/[a-z0-9-]+/temples/${t.slug}$`));
+    const outside = items.find((t: { canonicalUrl: string }) => !t.canonicalUrl.startsWith("/andhra-pradesh/")) ?? items[0];
+    const page = await request.get(outside.canonicalUrl);
+    expect(page.status(), outside.canonicalUrl).toBe(200);
+  });
+
+  test("temple detail is the public projection, never the internal revision snapshot (drafts once leaked)", async ({ request }) => {
+    const list = await request.get("/api/v1/temples?limit=20");
+    const { items } = await list.json();
+    for (const t of items.slice(0, 5)) {
+      const res = await request.get(`/api/v1/temples/${t.slug}`);
+      expect(res.ok()).toBeTruthy();
+      const body = await res.json();
+      const temple = body.data ?? body;
+      expect(temple.slug, t.slug).toBe(t.slug);
+      expect(temple.state?.slug, `${t.slug} has its state`).toMatch(/^[a-z0-9-]+$/);
+      for (const internal of ["temple", "reason", "publishedBy"]) {
+        expect(temple, `${t.slug} exposes ${internal}`).not.toHaveProperty(internal);
+      }
+      expect(JSON.stringify(body), `${t.slug} exposes a draft claim`).not.toContain('"review_status":"draft"');
+    }
+  });
+
   test("temple detail includes its location (map deep links need it for Directions)", async ({ request }) => {
     const list = await request.get("/api/v1/temples?limit=50");
     const { items } = await list.json();

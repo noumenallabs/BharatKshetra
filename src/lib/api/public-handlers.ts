@@ -503,6 +503,23 @@ export async function POST_corrections(request: Request) {
       return errorResponse("VALIDATION_ERROR", "Invalid correction submission payload.", 400, requestId, fieldErrors, traceHeaders);
     }
 
+    const { checkChallenge } = await import("@/lib/security/turnstile");
+    const challenge = await checkChallenge((body as { captchaToken?: unknown })?.captchaToken, ip);
+    if (challenge === "unavailable") {
+      log.warn({ route: "POST /api/v1/corrections", statusCode: 503 }, "verification unavailable");
+      return errorResponse("SERVICE_UNAVAILABLE", "Verification is temporarily unavailable.", 503, requestId, undefined, traceHeaders);
+    }
+    if (challenge !== "passed") {
+      return errorResponse(
+        "VALIDATION_ERROR",
+        "Please complete verification again.",
+        400,
+        requestId,
+        { captchaToken: "Verification failed or expired." },
+        traceHeaders
+      );
+    }
+
     const created = await publicCatalogService.submitCorrection(parseResult.data);
     log.info({ route: "POST /api/v1/corrections", statusCode: 202, durationMs: Date.now() - start, id: created.id }, "correction accepted");
     return jsonOk({ status: "accepted", id: created.id, requestId }, requestId, { status: 202, traceHeaders });
