@@ -2,7 +2,6 @@
 
 import React, { createContext, useContext, useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { Temple } from "@/types";
-import { TEMPLES_DATA } from "@/data/temples";
 
 interface SavedPlacesContextType {
   savedTempleIds: string[];
@@ -303,16 +302,7 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
     if (unresolved.length === 0) return;
 
     unresolved.forEach(async (id) => {
-      // First check TEMPLES_DATA
-      const mock = TEMPLES_DATA.find((t) => t.id === id || t.slug === id);
-      if (mock) {
-        if (!cancelled) {
-          setResolvedTemples((prev) => ({ ...prev, [id]: mock }));
-        }
-        return;
-      }
-
-      // Otherwise fetch from database catalog API
+      // Resolve from the database catalog API (published records only)
       try {
         const res = await fetch(`/api/v1/temples/${encodeURIComponent(id)}`);
         if (!res.ok) return;
@@ -396,10 +386,10 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
     };
   }, [savedTempleIds, resolvedTemples]);
 
-  // Map savedTempleIds to actual Temple objects from cache or TEMPLES_DATA
+  // Map savedTempleIds to resolved published temples
   const savedTemples = useMemo(() => {
     return savedTempleIds
-      .map((id) => resolvedTemples[id] || TEMPLES_DATA.find((t) => t.id === id || t.slug === id))
+      .map((id) => resolvedTemples[id])
       .filter((t): t is Temple => Boolean(t));
   }, [savedTempleIds, resolvedTemples]);
 

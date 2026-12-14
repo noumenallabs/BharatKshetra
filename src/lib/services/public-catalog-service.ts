@@ -581,13 +581,25 @@ export class PublicCatalogService {
    * List published sacred routes
    */
   async listRoutes(stateSlugOrId: string = "andhra-pradesh"): Promise<PublicRouteSummary[]> {
-    const db = getDb();
     const state = await this.getStateBySlug(stateSlugOrId);
     if (!state) return [];
+    const routes = await this.publishedRoutes(state.id);
+    return routes.map(({ stateSlug: _s, stateName: _n, ...route }) => route);
+  }
 
-    const routes = await db
+  /** Every published sacred route in every state, each with its state for linking. */
+  async listRoutesNationwide(): Promise<Array<PublicRouteSummary & { stateSlug: string; stateName: string }>> {
+    return await this.publishedRoutes(null);
+  }
+
+  private async publishedRoutes(stateId: string | null) {
+    const db = getDb();
+    let query = db
       .selectFrom("sacred_routes as r")
+      .innerJoin("states as st", "st.id", "r.state_id")
       .select([
+        "st.slug as stateSlug",
+        "st.name_en as stateName",
         "r.id",
         "r.slug",
         "r.title_en as titleEn",
@@ -601,10 +613,10 @@ export class PublicCatalogService {
         "r.is_illustrative_line as isIllustrativeLine",
         "r.source_status_label as sourceStatusLabel",
       ])
-      .where("r.state_id", "=", state.id)
       .where("r.status", "=", "published")
-      .orderBy("r.created_at", "asc")
-      .execute();
+      .orderBy("r.created_at", "asc");
+    if (stateId) query = query.where("r.state_id", "=", stateId);
+    const routes = await query.execute();
 
     const routeIds = routes.map((r) => r.id);
     const stopCounts =
@@ -620,6 +632,8 @@ export class PublicCatalogService {
     return routes.map((r) => {
       const stopCount = Number(stopCounts.find((sc) => sc.routeId === r.id)?.count ?? 0);
       return {
+        stateSlug: r.stateSlug,
+        stateName: r.stateName,
         id: r.id,
         slug: r.slug,
         title: { en: r.titleEn, te: r.titleTe },
