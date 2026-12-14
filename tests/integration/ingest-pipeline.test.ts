@@ -82,6 +82,17 @@ test(
         stageCandidate(osmConnector, raw, state),
       ]);
       assert.equal(results.filter(Boolean).length, 1);
+      const excluded = {
+        ...raw,
+        payload: { ...node, tags: { name: "Jama Masjid" } },
+      };
+      assert.equal(await stageCandidate(osmConnector, excluded, state), false);
+      const rejected =
+        await sql`SELECT id FROM place_candidates WHERE connector_id='osm' AND external_id=${ids[0]} AND status='rejected'`.execute(
+          db,
+        );
+      assert.equal(rejected.rows.length, 1);
+      assert.deepEqual((await places()).rows, original);
       const drafts =
         await sql`SELECT 1 FROM dossiers WHERE place_id=ANY(${original.map((p) => p.id)}::uuid[])`.execute(
           db,

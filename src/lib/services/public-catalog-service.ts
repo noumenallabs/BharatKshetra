@@ -6,6 +6,7 @@ import type { PlaceSummary } from "@/lib/domain/place";
 
 function legacySummary(place:PlaceSummary) {
   return {
+    ...(place.distanceKm !== undefined ? {distanceKm:place.distanceKm} : {}),
     id:place.id,slug:place.slug,name:{primary:place.name,local:null},stateSlug:place.stateSlug,
     district:{id:null,slug:place.districtSlug ?? "",name:place.districtSlug ?? "",localName:null},
     locality:"",tradition:place.tradition ?? "",settings:place.setting?[place.setting]:[],
@@ -16,6 +17,7 @@ function legacySummary(place:PlaceSummary) {
 }
 
 export interface PublicTempleQueryParams extends TempleFilterParams {
+  hasDossier?: boolean;
   stateSlug?: string;
   district?: string;
 }
@@ -114,7 +116,7 @@ export class PublicCatalogService {
 
   async listDistricts(state:string,filters?:Filters,_options?:{includeGeometry?:boolean;locale?:Locale}) {
     return (await districtRows(state,filters)).map(row=>({
-      id:row.id,stateId:row.state_id,code:row.code,slug:row.slug,name:{en:row.name_en,te:row.name_te},
+      id:row.id,stateId:row.state_id,stateSlug:row.state_slug,code:row.code,slug:row.slug,name:{en:row.name_en,te:row.name_te},
       centroid:{latitude:row.centroid_lat,longitude:row.centroid_lng},
       templeCount:row.places,hasMatch:row.places>0,
     }));

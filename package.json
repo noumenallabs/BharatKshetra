@@ -24,6 +24,7 @@
     "test:e2e": "playwright test tests/e2e --project=B1-chromium-V1-1440x900 --project=B1-chromium-V6-360x800 --workers=1",
     "test:a11y": "playwright test tests/a11y --project=B1-chromium-V1-1440x900 --project=B1-chromium-V6-360x800 --workers=1",
     "test:visual": "playwright test tests/visual --config=playwright.config.ts",
+    "test:regression": "playwright test --config=playwright.regression.config.ts",
     "test:visual:update": "UPDATE_SNAPSHOTS=1 playwright test tests/visual --config=playwright.config.ts --update-snapshots",
     "test:visual:list": "playwright test tests/visual --config=playwright.config.ts --list",
     "visual:capture": "tsx scripts/visual-capture.ts",

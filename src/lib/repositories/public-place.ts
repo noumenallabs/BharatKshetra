@@ -79,24 +79,75 @@ export async function browsePlaces(params: PlaceFilters = {}) {
   const limit = Math.min(Math.max(params.limit ?? 25, 1), 100);
   const offset = params.offset ?? 0;
   const order = params.order === "desc" ? sql`DESC` : sql`ASC`;
-  const sort =
-    params.sort === "district"
-      ? sql`p.district_slug`
-      : params.sort === "recent"
-        ? sql`p.updated_at`
-        : sql`p.primary_name`;
-  const result =
-    await sql`SELECT ${columns} FROM public_places p LEFT JOIN public_dossiers d ON d.place_id=p.id
-    WHERE ${filters(params)}
-    ORDER BY ${sort} ${order},p.slug LIMIT ${limit + 1} OFFSET ${offset}`.execute(
-      getPublicDb(),
+  const near = params.near;
+  const distance = near
+    ? sql`ST_Distance(p.geom::geography, ST_SetSRID(ST_Point(${near.lng},${near.lat}),4326)::geography)`
+    : sql`NULL::float8`;
+  const byDistance = params.sort === "distance";
+  const sort = byDistance
+    ? distance
+    : params.sort === "prominence"
+      ? sql`(d.place_id IS NULL),p.primary_name`
+      : params.sort === "district"
+        ? sql`p.district_slug`
+        : params.sort === "recent"
+          ? sql`p.updated_at`
+          : sql`p.primary_name`;
+  let after = sql`true`;
+  if (byDistance && params.cursor) {
+    try {
+      const { metres, slug } = JSON.parse(
+        Buffer.from(params.cursor, "base64url").toString(),
+      );
+      if (
+        !Number.isFinite(metres) ||
+        metres < 0 ||
+        typeof slug !== "string" ||
+        !slug
+      )
+        throw new Error();
+      after =
+        params.order === "desc"
+          ? sql`(${distance},p.slug) < (${metres}::float8,${slug})`
+          : sql`(${distance},p.slug) > (${metres}::float8,${slug})`;
+    } catch {
+      throw Object.assign(new Error("Invalid distance cursor"), {
+        status: 400,
+      });
+    }
+  }
+  const result = await sql<{
+    metres: number;
+    slug: string;
+  }>`SELECT ${columns}, ${distance} AS metres
+    FROM public_places p LEFT JOIN public_dossiers d ON d.place_id=p.id
+    WHERE ${filters(params)} AND ${after}
+    ORDER BY ${sort} ${order},p.slug ${order} LIMIT ${limit + 1} OFFSET ${byDistance ? 0 : offset}`.execute(
+    getPublicDb(),
+  );
+  const last = result.rows[limit - 1];
+  const items = placeSummarySchema
+    .array()
+    .parse(
+      result.rows
+        .slice(0, limit)
+        .map((row) =>
+          near
+            ? { ...row, distanceKm: Math.round(row.metres / 10) / 100 }
+            : row,
+        ),
     );
-  const items = placeSummarySchema.array().parse(result.rows.slice(0, limit));
   const hasMore = result.rows.length > limit;
   return {
     items,
     hasMore,
-    nextCursor: hasMore ? String(offset + limit) : null,
+    nextCursor: !hasMore
+      ? null
+      : byDistance
+        ? Buffer.from(
+            JSON.stringify({ metres: last.metres, slug: last.slug }),
+          ).toString("base64url")
+        : String(offset + limit),
   };
 }
 
@@ -132,6 +183,7 @@ export async function districtRows(state: string, params: PlaceFilters = {}) {
     await sql<{
       id: string;
       state_id: string;
+      state_slug: string;
       code: string;
       slug: string;
       name_en: string;
@@ -140,7 +192,7 @@ export async function districtRows(state: string, params: PlaceFilters = {}) {
       centroid_lng: number;
       places: number;
     }>`
-    SELECT g.*, coalesce(t.places,0) AS places FROM public_districts g JOIN public_states s ON g.state_id=s.id
+    SELECT g.*, s.slug AS state_slug, coalesce(t.places,0) AS places FROM public_districts g JOIN public_states s ON g.state_id=s.id
     LEFT JOIN (SELECT p.state_slug,p.district_slug,count(*)::int AS places FROM public_places p
       LEFT JOIN public_dossiers d ON p.id=d.place_id WHERE ${filters(params)} GROUP BY p.state_slug,p.district_slug) t
       ON t.state_slug=s.slug AND t.district_slug=g.slug

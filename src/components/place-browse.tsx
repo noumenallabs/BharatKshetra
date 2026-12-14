@@ -1,3 +1,4 @@
+import { IndiaSurveyMap } from "@/components/atlas/india-survey-map";
 import { AtlasShell } from "@/components/atlas/atlas-shell";
 import { publicCatalogService } from "@/lib/services/public-catalog-service";
 import { notFound } from "next/navigation";
@@ -22,7 +23,7 @@ export async function PlaceBrowse({
   const current = page && /^[1-9]\d{0,6}$/.test(page) ? Number(page) : 1;
   const query = typeof q === "string" ? q.trim().slice(0, 100) : "";
   const size = 25;
-  const [result, region] = await Promise.all([
+  const [result, region, districts] = await Promise.all([
     publicCatalogService
       .listPlaces({
         stateSlug: state,
@@ -38,7 +39,22 @@ export async function PlaceBrowse({
           : publicCatalogService.getState(state)
         ).catch(() => undefined)
       : null,
+    search || district
+      ? []
+      : publicCatalogService.listDistricts(state ?? "all").catch(() => []),
   ]);
+  const pins = districts
+    .filter(
+      (d) => d.templeCount > 0 && d.centroid.latitude && d.centroid.longitude,
+    )
+    .map((d) => ({
+      id: d.id,
+      lat: Number(d.centroid.latitude),
+      lng: Number(d.centroid.longitude),
+      label: d.name.en,
+      token: String(d.templeCount),
+      href: "/" + d.stateSlug + "/" + d.slug,
+    }));
   if (
     state &&
     region === null &&
@@ -59,6 +75,22 @@ export async function PlaceBrowse({
   return (
     <>
       {!search && <AtlasShell stateSlug={state} districtSlug={district} />}
+      {pins.length > 0 && (
+        <noscript>
+          <IndiaSurveyMap
+            pins={pins}
+            title="Districts with published temples"
+            cluster={18}
+          />
+          <nav aria-label="Districts">
+            {pins.map((pin) => (
+              <a className="m-2 underline" key={pin.id} href={pin.href}>
+                {pin.label}
+              </a>
+            ))}
+          </nav>
+        </noscript>
+      )}
       <section
         id="place-list"
         aria-labelledby="places-heading"

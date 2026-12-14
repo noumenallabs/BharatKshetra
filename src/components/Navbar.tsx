@@ -5,20 +5,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
-import {
-  Search,
-  Bookmark,
-  Landmark,
-  Compass,
-  Map as MapIcon,
-  BookOpen,
-  HelpCircle,
-  FileCheck,
-  ShieldCheck,
-  Menu,
-  X,
-  Languages,
-} from "lucide-react";
+import { Glyph } from "@/components/glyphs/glyph";
+
+const navLinks = [
+  { href: "/", labelKey: "nav_atlas" },
+  { href: "/circuits", labelKey: "nav_circuits" },
+  { href: "/about", labelKey: "nav_about" },
+  { href: "/methodology", labelKey: "nav_methodology" },
+  { href: "/corrections", labelKey: "nav_corrections" },
+] as const;
+
+const controlClass =
+  "items-center justify-center gap-2 min-h-[44px] px-3 text-sm whitespace-nowrap rounded-[3px] border border-bk-rule bg-bk-paper text-bk-ink-2 hover:text-bk-ink hover:border-bk-rule-strong transition-colors";
 
 export function Navbar() {
   const pathname = usePathname();
@@ -26,201 +24,128 @@ export function Navbar() {
   const { savedTempleIds } = useSavedPlaces();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
-  const navLinks = [
-    { href: "/", labelKey: "nav_atlas", icon: MapIcon },
-    { href: "/circuits", labelKey: "nav_circuits", icon: Landmark },
-    { href: "/about", labelKey: "nav_about", icon: BookOpen },
-    { href: "/methodology", labelKey: "nav_methodology", icon: FileCheck },
-    { href: "/corrections", labelKey: "nav_corrections", icon: HelpCircle },
-  ];
+  const savedCount = savedTempleIds.length;
 
   return (
     <nav
-      className="sticky top-0 z-40 w-full border-b backdrop-blur-md transition-colors"
-      style={{
-        backgroundColor: "rgba(255, 250, 243, 0.94)",
-        borderColor: "var(--color-light-sandalwood)",
-      }}
+      className="sticky top-0 z-40 w-full h-16 md:h-[68px] bg-bk-sheet border-b border-bk-rule"
       aria-label="Main Navigation"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-18">
-          {/* Logo Brand */}
-          <div className="flex items-center gap-3">
-            <Link
-              href="/"
-              className="flex items-center gap-2.5 group focus-visible:ring-2 focus-visible:ring-red-600 rounded-sm"
-              aria-label="Bharat Kshetra Home"
+      <div className="max-w-7xl h-full mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex h-full items-center justify-between gap-4">
+          {/* Wordmark (same treatment as the atlas header) */}
+          <Link
+            href="/"
+            className="flex shrink-0 items-baseline gap-2.5 text-bk-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-bk-ink rounded-[3px]"
+            aria-label="Bharat Kshetra Home"
+          >
+            <strong
+              className="font-normal text-[22px] leading-none whitespace-nowrap"
+              style={{
+                fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-display)",
+              }}
             >
-              <div
-                className="w-9 h-9 rounded-sm flex items-center justify-center border shadow-xs transition-transform group-hover:scale-105"
-                style={{
-                  backgroundColor: "var(--color-pale-sandalwood)",
-                  borderColor: "var(--color-sandalwood)",
-                  borderLeft: "3px solid var(--color-kumkum)",
-                }}
+              {language === "te" ? "భారత క్షేత్ర" : "Bharat Kshetra"}
+            </strong>
+            {language === "en" && (
+              <small
+                lang="hi"
+                className="hidden sm:inline text-[13px] whitespace-nowrap text-bk-ink-2"
+                style={{ fontFamily: "var(--font-native)" }}
               >
-                <Landmark size={20} style={{ color: "var(--color-kumkum)" }} />
-              </div>
-              <div className="flex flex-col">
-                <span
-                  className="text-xl font-bold tracking-tight leading-none"
-                  style={{
-                    color: "var(--color-black-stone)",
-                    fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
-                  }}
-                >
-                  {language === "te" ? "భారత క్షేత్ర" : "Bharat Kshetra"}
-                </span>
-                <span
-                  className="text-[11px] font-medium tracking-wide uppercase mt-0.5"
-                  style={{ color: "var(--color-soft-stone)" }}
-                >
-                  {language === "te" ? "పవిత్ర భౌగోళిక జీవన పటం" : "Living Temple Atlas"}
-                </span>
-              </div>
-            </Link>
-          </div>
+                भारत क्षेत्र
+              </small>
+            )}
+          </Link>
 
-          {/* Desktop Search Trigger */}
-          <div className="hidden md:flex flex-1 max-w-md mx-6">
+          {/* Desktop Search Trigger (opens /search; Cmd/Ctrl+K opens the search modal) */}
+          <div className="hidden md:flex flex-1 min-w-0 max-w-[340px] xl:max-w-[400px] mx-3">
             <Link
               href="/search"
-              className="w-full flex items-center justify-between px-3.5 py-2 text-sm rounded-md border transition-all shadow-2xs hover:border-[var(--color-sandalwood)]"
-              style={{
-                backgroundColor: "var(--color-jasmine-canvas)",
-                borderColor: "var(--color-light-sandalwood)",
-                color: "var(--color-soft-stone)",
-              }}
+              className="w-full h-10 flex items-center justify-between gap-2.5 px-3 text-sm rounded-[3px] border border-bk-rule bg-bk-paper text-bk-ink-3 hover:border-bk-rule-strong transition-colors"
               aria-label="Open search page"
             >
-              <span className="flex items-center gap-2.5 truncate">
-                <Search size={16} style={{ color: "var(--color-aged-brass)" }} />
-                <span className="text-xs sm:text-sm truncate">
+              <span className="flex items-center gap-2.5 min-w-0">
+                <Glyph name="search" size={18} className="shrink-0" />
+                <span className="truncate">
                   {t("nav_search_placeholder", "Search temples, deities, districts...")}
                 </span>
               </span>
-              <kbd
-                className="hidden sm:inline-flex items-center gap-0.5 px-1.5 py-0.5 text-[10px] font-mono rounded border uppercase"
-                style={{
-                  backgroundColor: "var(--color-jasmine-raised)",
-                  borderColor: "var(--color-light-sandalwood)",
-                  color: "var(--color-black-stone)",
-                }}
-              >
+              <kbd className="hidden sm:inline-flex items-center px-1.5 py-0.5 text-xs rounded-[3px] border border-bk-rule text-bk-ink-3">
                 /
               </kbd>
             </Link>
           </div>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden lg:flex items-center gap-1 xl:gap-2">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-5">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
-              const Icon = link.icon;
               return (
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`flex items-center gap-1.5 px-2.5 py-1.5 text-xs xl:text-sm font-medium rounded-sm transition-colors ${
+                  aria-current={isActive ? "page" : undefined}
+                  className={`inline-flex items-center min-h-[44px] whitespace-nowrap text-[15px] border-b-2 transition-colors hover:text-bk-ink ${
                     isActive
-                      ? "font-semibold shadow-2xs"
-                      : "hover:bg-[var(--color-pale-sandalwood)]"
+                      ? "font-semibold text-bk-ink border-bk-verm"
+                      : "font-normal text-bk-ink-2 border-transparent"
                   }`}
-                  style={{
-                    color: isActive ? "var(--color-kumkum)" : "var(--color-black-stone)",
-                    backgroundColor: isActive ? "var(--color-pale-sandalwood)" : "transparent",
-                  }}
                 >
-                  <Icon size={15} style={{ color: isActive ? "var(--color-kumkum)" : "var(--color-aged-brass)" }} />
                   <span>{t(link.labelKey)}</span>
                 </Link>
               );
             })}
           </div>
 
-          {/* Action Buttons: Language Toggle, Saved Drawer, Admin, Mobile Toggle */}
-          <div className="flex items-center gap-2 sm:gap-3">
+          {/* Actions: mobile search, language toggle, saved, mobile menu */}
+          <div className="flex shrink-0 items-center gap-2">
             {/* Mobile Search Button */}
             <Link
               href="/search"
-              className="md:hidden p-2 rounded-sm border hover:bg-[var(--color-pale-sandalwood)] transition-colors"
-              style={{
-                borderColor: "var(--color-light-sandalwood)",
-                color: "var(--color-black-stone)",
-              }}
+              className={`inline-flex md:hidden ${controlClass} min-w-[44px] px-0`}
               aria-label="Search"
             >
-              <Search size={18} />
+              <Glyph name="search" size={18} />
             </Link>
 
-            {/* Language Toggle (EN / తె) */}
+            {/* Language Toggle (EN / తెలుగు) */}
             <button
               type="button"
               onClick={toggleLanguage}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold rounded-sm border transition-all hover:scale-102 active:scale-98"
-              style={{
-                backgroundColor: "var(--color-jasmine-canvas)",
-                borderColor: "var(--color-sandalwood)",
-                color: "var(--color-black-stone)",
-              }}
+              className={`hidden sm:inline-flex ${controlClass}`}
               title="Toggle Language / భాష మార్చుకోండి"
               aria-label="Toggle language between English and Telugu"
             >
-              <Languages size={14} style={{ color: "var(--color-kumkum)" }} />
-              <span className={language === "en" ? "font-bold text-[var(--color-kumkum)]" : "text-[var(--color-soft-stone)]"}>
-                EN
-              </span>
-              <span style={{ color: "var(--color-light-sandalwood)" }}>/</span>
-              <span className={language === "te" ? "font-bold text-[var(--color-kumkum)]" : "text-[var(--color-soft-stone)]"}>
-                తెలుగు
-              </span>
+              <span className={language === "en" ? "font-semibold text-bk-ink" : ""}>EN</span>
+              <span aria-hidden="true" className="text-bk-rule-strong">/</span>
+              <span className={language === "te" ? "font-semibold text-bk-ink" : ""}>తెలుగు</span>
             </button>
 
             {/* Saved Places Link */}
             <Link
               href="/saved"
-              className="relative flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold rounded-sm border transition-all hover:shadow-xs active:scale-98"
-              style={{
-                backgroundColor: savedTempleIds.length > 0 ? "var(--color-pale-sandalwood)" : "var(--color-jasmine-canvas)",
-                borderColor: savedTempleIds.length > 0 ? "var(--color-aged-brass)" : "var(--color-light-sandalwood)",
-                color: "var(--color-black-stone)",
-              }}
-              aria-label={`Saved temples (${savedTempleIds.length})`}
+              className={`inline-flex ${controlClass}`}
+              aria-label={`Saved temples (${savedCount})`}
             >
-              <Bookmark
-                size={15}
-                style={{
-                  color: savedTempleIds.length > 0 ? "var(--color-kumkum)" : "var(--color-soft-stone)",
-                  fill: savedTempleIds.length > 0 ? "var(--color-kumkum)" : "none",
-                }}
-              />
+              <Glyph name="save" size={18} />
               <span className="hidden sm:inline">{t("nav_saved", "Saved")}</span>
-              {savedTempleIds.length > 0 && (
-                <span
-                  className="w-4.5 h-4.5 text-[10px] font-bold rounded-full flex items-center justify-center text-white"
-                  style={{ backgroundColor: "var(--color-kumkum)" }}
-                >
-                  {savedTempleIds.length}
+              {savedCount > 0 && (
+                <span className="text-bk-ink-3 tabular-nums" aria-hidden="true">
+                  ({savedCount})
                 </span>
               )}
             </Link>
 
-
-
-            {/* Mobile Hamburger Menu Button */}
+            {/* Mobile Menu Button */}
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-sm border transition-colors hover:bg-[var(--color-pale-sandalwood)]"
-              style={{
-                borderColor: "var(--color-light-sandalwood)",
-                color: "var(--color-black-stone)",
-              }}
+              className={`inline-flex lg:hidden ${controlClass}`}
               aria-expanded={mobileMenuOpen}
               aria-label="Toggle navigation menu"
             >
-              {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
+              {mobileMenuOpen ? <Glyph name="close" size={18} /> : <span>Menu</span>}
             </button>
           </div>
         </div>
@@ -228,36 +153,38 @@ export function Navbar() {
 
       {/* Mobile Drawer Menu */}
       {mobileMenuOpen && (
-        <div
-          className="lg:hidden border-t px-4 pt-3 pb-6 space-y-2 shadow-lg animate-in slide-in-from-top-2 duration-200"
-          style={{
-            backgroundColor: "var(--color-jasmine-raised)",
-            borderColor: "var(--color-light-sandalwood)",
-          }}
-        >
+        <div className="lg:hidden absolute left-0 right-0 top-full bg-bk-sheet border-b border-bk-rule px-4 pt-2 pb-4 flex flex-col">
           {navLinks.map((link) => {
             const isActive = pathname === link.href;
-            const Icon = link.icon;
             return (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`flex items-center gap-3 px-3 py-2.5 rounded-sm text-sm font-medium transition-colors ${
+                aria-current={isActive ? "page" : undefined}
+                className={`inline-flex items-center min-h-[44px] text-[15px] border-l-2 pl-3 transition-colors hover:text-bk-ink ${
                   isActive
-                    ? "font-semibold"
-                    : "hover:bg-[var(--color-pale-sandalwood)]"
+                    ? "font-semibold text-bk-ink border-bk-verm"
+                    : "font-normal text-bk-ink-2 border-transparent"
                 }`}
-                style={{
-                  color: isActive ? "var(--color-kumkum)" : "var(--color-black-stone)",
-                  backgroundColor: isActive ? "var(--color-pale-sandalwood)" : "transparent",
-                }}
               >
-                <Icon size={18} style={{ color: isActive ? "var(--color-kumkum)" : "var(--color-aged-brass)" }} />
                 <span>{t(link.labelKey)}</span>
               </Link>
             );
           })}
+          <button
+            type="button"
+            onClick={() => {
+              toggleLanguage();
+              setMobileMenuOpen(false);
+            }}
+            className="self-start mt-2 inline-flex items-center gap-2 whitespace-nowrap min-h-[44px] px-3 text-sm rounded-[3px] border border-bk-rule bg-bk-paper text-bk-ink-2"
+            aria-label="Toggle language between English and Telugu"
+          >
+            <span className={language === "en" ? "font-semibold text-bk-ink" : ""}>EN</span>
+            <span aria-hidden="true" className="text-bk-rule-strong">/</span>
+            <span className={language === "te" ? "font-semibold text-bk-ink" : ""}>తెలుగు</span>
+          </button>
         </div>
       )}
     </nav>

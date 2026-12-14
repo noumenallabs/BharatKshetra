@@ -1,3 +1,5 @@
+import { nonHinduFaith } from "./faith-scope";
+import { nonShrineKind } from "./shrine-scope";
 import { sql } from "kysely";
 import { getDb } from "@/lib/db";
 import {
@@ -22,6 +24,7 @@ export async function stageCandidate(
   const stateSlug = patch.stateSlug ?? state;
   if (stateSlug) requireIndiaState(connector.id, stateSlug);
   const name = patch.nameEn.trim();
+  const excluded = nonHinduFaith(name, patch.nameTe) ?? nonShrineKind(name);
   const osm = connector.id === "osm";
   if (osm && !/^osm:(node|way|relation)\/[1-9]\d*$/.test(raw.externalId)) {
     throw new Error("Missing OSM object type or id");
@@ -44,6 +47,10 @@ export async function stageCandidate(
       ON CONFLICT DO NOTHING RETURNING id`.execute(tx);
       const candidateId = staged.rows[0]?.id;
       if (!candidateId) return false;
+      if (excluded) {
+        await sql`UPDATE place_candidates SET status='rejected' WHERE id=${candidateId}`.execute(tx);
+        return false;
+      }
       const linked = await sql<{
         place_id: string;
       }>`SELECT place_id FROM place_external_ids

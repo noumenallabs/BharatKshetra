@@ -1,3 +1,4 @@
+import { TempleActions } from "@/components/atlas/temple-actions";
 import { notFound } from "next/navigation";
 import { publicCatalogService } from "@/lib/services/public-catalog-service";
 import { cache } from "react";
@@ -42,6 +43,8 @@ export default async function TemplePage({ params }: Props) {
         View on map
       </a>
       <h1 className="text-4xl">{place.name}</h1>
+      <TempleActions templeId={place.id} templeSlug={place.slug} />
+      <h2 className="text-2xl">At a glance</h2>
       <p>
         {[place.districtSlug, place.stateSlug]
           .filter(Boolean)
@@ -51,6 +54,7 @@ export default async function TemplePage({ params }: Props) {
       <p>
         {place.latitude}, {place.longitude} · {place.accuracy}
       </p>
+      <h2 className="text-2xl">Sources</h2>
       <p>
         Location source{" "}
         <a className="underline" href={attribution.url}>
@@ -58,7 +62,7 @@ export default async function TemplePage({ params }: Props) {
         </a>{" "}
         · {attribution.license}
       </p>
-      <h2 className="text-2xl">History and evidence</h2>
+      <h2 className="text-2xl">Evidence</h2>
       {summary && <p>{summary}</p>}
       {dossier ? (
         dossier.claims.map((claim, index) => (
@@ -81,16 +85,23 @@ export default async function TemplePage({ params }: Props) {
       ) : (
         <p>No verified history yet.</p>
       )}
-      {dossier?.visit && (
-        <section>
-          <h2 className="text-2xl">Visit information</h2>
-          <p>{dossier.visit.text}</p>
+      <section>
+        <h2 className="text-2xl">Visit</h2>
+        {dossier?.visit ? (
+          <>
+            <p>{dossier.visit.text}</p>
+            <p>
+              Verified {dossier.visit.verified_at.slice(0, 10)} · Expires{" "}
+              {dossier.visit.expires_at.slice(0, 10)}
+            </p>
+          </>
+        ) : (
           <p>
-            Verified {dossier.visit.verified_at.slice(0, 10)} · Expires{" "}
-            {dossier.visit.expires_at.slice(0, 10)}
+            Morning hours, Evening hours and Getting there have not yet been
+            verified.
           </p>
-        </section>
-      )}
+        )}
+      </section>
       <a
         className="underline"
         href={"/corrections?temple=" + encodeURIComponent(place.slug)}

@@ -19,6 +19,7 @@ export const placeSummarySchema = z.object({
     license: z.string().min(1),
   }),
   hasDossier: z.boolean(),
+  distanceKm: z.number().nonnegative().optional(),
 });
 export const placeSchema = placeSummarySchema.extend({
   dossier: dossierSchema.nullable(),

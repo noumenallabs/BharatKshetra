@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { AtlasMap } from "./atlas-map";
+import { ExploreSheet } from "./explore-sheet";
+import { AtlasMap, type MapViewport, type UserLocation } from "./atlas-map";
 import { TempleDrawer } from "./temple-drawer";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -12,12 +13,17 @@ interface Props {
 
 export function AtlasShell({ stateSlug, districtSlug }: Props) {
   const { isTelugu } = useLanguage();
+  const [viewport, setViewport] = useState<MapViewport | null>(null);
+  const [userLocation, locate] = useState<UserLocation | null>(null);
+  const [error, setError] = useState("");
+  const [card, setCard] = useState<string | null>(null);
   const [slug, setSlug] = useState<string | null>(null);
   const [filters, setFilters] = useState<string>();
   useEffect(() => {
     const restore = () => {
       const query = new URLSearchParams(location.search);
-      setSlug(query.get("place") || query.get("temple"));
+      setSlug(query.get("place"));
+      setCard(query.get("temple"));
       const selected = new URLSearchParams();
       for (const key of ["tradition", "setting", "has_dossier"]) {
         const value = query.get(key);
@@ -35,6 +41,7 @@ export function AtlasShell({ stateSlug, districtSlug }: Props) {
     if (next) url.searchParams.set("place", next);
     else url.searchParams.delete("place");
     history.pushState(null, "", url);
+    setCard(null);
     setSlug(next);
   }, []);
   if (filters === undefined) return null;
@@ -84,7 +91,68 @@ export function AtlasShell({ stateSlug, districtSlug }: Props) {
           </select>
         ))}
       </div>
-      <AtlasMap filters={selected.toString()} onSelect={select} />
+      <button
+        type="button"
+        className="rounded border px-3 py-1"
+        onClick={() => {
+          setError("");
+          if (!navigator.geolocation) {
+            setError("Location unavailable.");
+            return;
+          }
+          navigator.geolocation.getCurrentPosition(
+            ({ coords }) =>
+              locate({ lat: coords.latitude, lng: coords.longitude }),
+            () =>
+              setError(
+                "Location unavailable. Check your location permissions.",
+              ),
+            { timeout: 10000 },
+          );
+        }}
+      >
+        {userLocation ? "Recentre on my location" : "Show my location"}
+      </button>
+      {error && <span role="status">{error}</span>}
+      <div className="relative overflow-hidden min-[900px]:pl-[380px]">
+        <AtlasMap
+          filters={selected.toString()}
+          onSelect={select}
+          onViewport={setViewport}
+          userLocation={userLocation}
+        />
+        <ExploreSheet
+          query={selected.toString()}
+          viewport={viewport}
+          userLocation={userLocation}
+          filters={{ tradition: [], setting: [], facility: [] }}
+          locale={isTelugu ? "te" : "en"}
+          stateName={(stateSlug ?? "India").replaceAll("-", " ")}
+          district={
+            districtSlug
+              ? {
+                  slug: districtSlug,
+                  nameEn: districtSlug.replaceAll("-", " "),
+                  nameTe: null,
+                }
+              : null
+          }
+          onBackToState={() => location.assign("/" + (stateSlug ?? ""))}
+          selectedTempleId={card}
+          onSelect={(temple) => {
+            const url = new URL(location.href);
+            if (temple) url.searchParams.set("temple", temple.slug);
+            else url.searchParams.delete("temple");
+            history.pushState(null, "", url);
+            setCard(temple?.slug ?? null);
+          }}
+          onOpenDetails={select}
+          showRoutes={stateSlug === "andhra-pradesh"}
+          onRouteSelect={(route) =>
+            location.assign("/andhra-pradesh/" + route.districtSlug)
+          }
+        />
+      </div>
       {slug && (
         <TempleDrawer key={slug} slug={slug} onClose={() => select(null)} />
       )}

@@ -7,6 +7,7 @@ import "@fontsource/tiro-telugu/400.css";
 import "@fontsource/tiro-telugu/400-italic.css";
 import * as ReactDOM from "react-dom";
 import "./globals.css";
+import "./explore.css";
 import { Providers } from "@/components/Providers";
 import { PublicLayoutWrapper } from "@/components/PublicLayoutWrapper";
 

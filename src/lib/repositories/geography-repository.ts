@@ -12,6 +12,8 @@ export interface DistrictSummaryRow {
   displayOrder: number;
   templeCount: number;
   hasMatch: boolean;
+  /** Owning state's slug; lets all-India views link to /{state}/districts/{slug}. */
+  stateSlug?: string | null;
 }
 
 export class GeographyRepository {
@@ -55,7 +57,9 @@ export class GeographyRepository {
           .onRef("t.district_id", "=", "d.id")
           .on("t.status", "=", "published")
       )
+      .leftJoin("states as st", "st.id", "d.state_id")
       .select([
+        "st.slug as stateSlug",
         "d.id",
         "d.code",
         "d.slug",
@@ -67,7 +71,7 @@ export class GeographyRepository {
       ])
       .select(sql<number>`count(distinct "t"."id")::int`.as("templeCount"))
       .where("d.status", "=", "active")
-      .groupBy("d.id")
+      .groupBy(["d.id", "st.slug"])
       .orderBy("d.display_order", "asc");
 
     if (stateId) {
@@ -124,6 +128,7 @@ export class GeographyRepository {
       displayOrder: r.displayOrder,
       templeCount: Number(r.templeCount || 0),
       hasMatch: Number(r.templeCount || 0) > 0,
+      stateSlug: r.stateSlug ?? null,
     }));
   }
 

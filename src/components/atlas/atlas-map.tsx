@@ -90,7 +90,17 @@ const AP_BOUNDS: [[number, number], [number, number]] = [
   [84.8, 19.2],
 ];
 
+export interface MapViewport {
+  bbox: number[];
+  zoom: number;
+}
+export interface UserLocation {
+  lat: number;
+  lng: number;
+}
 interface Props {
+  onViewport: (view: MapViewport) => void;
+  userLocation: UserLocation | null;
   filters: string;
   onSelect: (slug: string) => void;
 }
@@ -116,9 +126,22 @@ async function loadStyle(signal: AbortSignal): Promise<StyleSpecification> {
   return response.json();
 }
 
-export function AtlasMap({ filters, onSelect }: Props) {
+export function AtlasMap({
+  filters,
+  onSelect,
+  onViewport,
+  userLocation,
+}: Props) {
   const container = useRef<HTMLDivElement>(null);
+  const live = useRef<LibreMap | null>(null);
   const [message, setMessage] = useState("");
+  useEffect(() => {
+    if (userLocation)
+      live.current?.easeTo({
+        center: [userLocation.lng, userLocation.lat],
+        zoom: 12,
+      });
+  }, [userLocation]);
   useEffect(() => {
     const element = container.current;
     if (!element) return;
@@ -147,7 +170,8 @@ export function AtlasMap({ filters, onSelect }: Props) {
         })),
       ]);
       if (!versionResponse.ok) throw new Error("Catalog unavailable");
-      const version = catalogVersionSchema.parse(await versionResponse.json()).data.version;
+      const version = catalogVersionSchema.parse(await versionResponse.json())
+        .data.version;
       if (signal.aborted) return;
       const params = new URLSearchParams(filters);
       params.set("v", version);
@@ -167,6 +191,21 @@ export function AtlasMap({ filters, onSelect }: Props) {
         ...(cameraFromUrl() ?? { bounds, fitBoundsOptions: { padding } }),
       });
       map = atlas;
+      live.current = atlas;
+      const report = () => {
+        const b = atlas.getBounds();
+        onViewport({
+          zoom: atlas.getZoom(),
+          bbox: [
+            Math.max(-180, b.getWest()),
+            b.getSouth(),
+            Math.min(180, b.getEast()),
+            b.getNorth(),
+          ],
+        });
+      };
+      report();
+      atlas.on("moveend", report);
       atlas.addControl(
         new libre.NavigationControl({ showCompass: false }),
         "top-right",
@@ -278,9 +317,10 @@ export function AtlasMap({ filters, onSelect }: Props) {
     return () => {
       controller.abort();
       window.removeEventListener("popstate", restore);
+      live.current = null;
       map?.remove();
     };
-  }, [filters, onSelect]);
+  }, [filters, onSelect, onViewport]);
 
   return (
     <div className="relative">
@@ -289,7 +329,7 @@ export function AtlasMap({ filters, onSelect }: Props) {
         id="place-map"
         aria-label="Temple map"
         role="region"
-        className="h-[65svh] min-h-80 w-full"
+        className="h-[80svh] min-h-80 w-full"
       />
       {message && (
         <p
