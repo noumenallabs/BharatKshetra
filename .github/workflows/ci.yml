@@ -86,6 +86,11 @@ jobs:
       - name: Contract tests
         run: pnpm test:contract
 
+      - name: Integration tests
+        run: pnpm test:integration
+        env:
+          DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
+
       - name: Unit tests
         run: pnpm test:unit
 

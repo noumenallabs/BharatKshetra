@@ -18,7 +18,7 @@
     "db:validate:pass1": "tsx scripts/validate-seed-pass.ts",
     "db:seed:pass1": "tsx scripts/seed-pass1-urban.ts",
     "test:unit": "tsx --test 'tests/unit/**/*.test.ts'",
-    "test:integration": "tsx --test 'tests/integration/**/*.test.ts'",
+    "test:integration": "tsx --test --test-concurrency=1 'tests/integration/**/*.test.ts'",
     "test:contract": "tsx --test 'tests/contract/**/*.test.ts'",
     "test:e2e": "tsx --test 'tests/e2e/**/*.test.ts'",
     "test:a11y": "tsx --test 'tests/a11y/**/*.test.ts'",
