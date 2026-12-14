@@ -1,5 +1,4 @@
 import { NextRequest, NextResponse } from "next/server";
-import { gzipSync } from "node:zlib";
 import { getDb } from "@/lib/db";
 import { sql } from "kysely";
 
@@ -13,7 +12,7 @@ export const dynamic = "force-dynamic";
  * Performance optimizations:
  *  - Low-zoom spatial thinning (z <= 7) via grid snap prioritizing flagship/standard shrines
  *  - Minimal column payload matching what MapLibre layers actually read
- *  - Gzip compression when accepted by client (65-75% wire reduction)
+ *  - Compression by the platform (Next.js / Vercel), not by this handler
  */
 export async function GET(
   request: NextRequest,
@@ -148,17 +147,15 @@ export async function GET(
       });
     }
 
-    const acceptsGzip = (request.headers.get("accept-encoding") || "").includes("gzip");
-    const body = acceptsGzip ? gzipSync(mvtBuffer, { level: 6 }) : mvtBuffer;
+    // Compression is left to the platform (Next.js / Vercel). Gzipping here relied on a
+    // hand-set Content-Encoding header, which Next 16.4 strips, so clients got gzip bytes
+    // they could not parse as a tile.
+    const body = mvtBuffer;
     const headers: Record<string, string> = {
       "Content-Type": "application/vnd.mapbox-vector-tile",
       "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
       "Surrogate-Key": "catalog:all mvt:tiles",
-      Vary: "Accept-Encoding",
     };
-    if (acceptsGzip) {
-      headers["Content-Encoding"] = "gzip";
-    }
 
     return new NextResponse(new Uint8Array(body), {
       status: 200,
