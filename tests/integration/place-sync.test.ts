@@ -19,11 +19,14 @@ async function inTx(fn: (c: PoolClient) => Promise<void>) {
   }
 }
 
+// A seeded launch temple: other test files create and delete their own temples
+// concurrently, so never pick one of those.
 async function anyTemple(c: PoolClient) {
   const { rows } = await c.query(
     `SELECT t.id, t.canonical_slug, t.state_id, t.district_id FROM temples t
        JOIN places p ON p.id = t.id
-      WHERE t.status = 'published' AND p.status = 'active' LIMIT 1`,
+      WHERE t.status = 'published' AND p.status = 'active' AND t.evidence_tier = 'governed'
+      ORDER BY t.canonical_slug LIMIT 1`,
   );
   assert.ok(
     rows[0],
