@@ -16,7 +16,9 @@ const SECURITY_HEADERS = [
       "default-src 'self'",
       // Static/ISR pages cannot carry per-request nonces on Next.js RSC inline scripts;
       // /admin/* and /api/* enforce strict per-request nonces in src/proxy.ts.
-      "script-src 'self' 'unsafe-inline'",
+      // Cloudflare Turnstile (corrections spam check): its script and challenge frame.
+      "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com",
+      "frame-src https://challenges.cloudflare.com",
       "object-src 'none'",
       "base-uri 'self'",
       "frame-ancestors 'none'",
