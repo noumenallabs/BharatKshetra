@@ -102,8 +102,23 @@ jobs:
       - name: Security audit
         run: pnpm security:scan
 
+      # The gitleaks CLI (MIT), not gitleaks-action: the action now needs a
+      # GITHUB_TOKEN on PRs and a paid license key for organization repos.
+      # Like the action, it scans the commits this run introduces.
       - name: Gitleaks secret scan
-        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITLEAKS_VERSION: 8.24.3
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: |
+          curl -sSfL "https://github.com/gitleaks/gitleaks/releases/download/v${GITLEAKS_VERSION}/gitleaks_${GITLEAKS_VERSION}_linux_x64.tar.gz" \
+            | tar xz -C "$RUNNER_TEMP" gitleaks
+          if [ -n "$BASE_SHA" ] && [ "$BASE_SHA" != "0000000000000000000000000000000000000000" ]; then
+            range="$BASE_SHA..$HEAD_SHA"
+          else
+            range="$HEAD_SHA"
+          fi
+          "$RUNNER_TEMP/gitleaks" git . --no-banner --redact --log-opts="$range"
 
       - name: Terraform validate
         run: pnpm terraform:validate
