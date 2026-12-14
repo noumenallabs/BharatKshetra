@@ -11,9 +11,8 @@ aws s3 sync public/tiles s3://dvara-pmtiles/ --endpoint-url https://<r2> --cache
 
 # 3. Verify
 curl -I https://dvara-pmtiles.r2.dev/india-districts.pmtiles  # 206, Accept-Ranges: bytes, CORS *
-curl -I https://dvara-pmtiles.r2.dev/india-temples.pmtiles
 ```
 
 Env: `NEXT_PUBLIC_PMTILES_BASE=https://dvara-pmtiles.r2.dev` (default), `NEXT_PUBLIC_BASEMAP_STYLE=https://tiles.openfreemap.org/styles/liberty` (v1 public, no key).
 
-No live PostGIS per-request; `boundary_versions` is authority, PMTiles is derived cache.
+Boundaries only: temple pins are live PostGIS vector tiles from `/api/v1/tiles/{z}/{x}/{y}`, not a PMTiles snapshot. `boundary_versions` is the authority for boundaries; PMTiles is a derived cache.
