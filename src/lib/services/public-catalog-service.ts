@@ -2,6 +2,7 @@ import { getDb, createUuidV7, sql } from "@/lib/db";
 import { geographyRepository } from "@/lib/repositories/geography-repository";
 import { templeRepository, type TempleFilterParams } from "@/lib/repositories/temple-repository";
 import type { Filters, Locale, TempleSummary } from "@/lib/domain/schemas";
+import { inPublicProjection } from "@/lib/repositories/public-gate";
 
 export interface PublicState {
   id: string;
@@ -141,6 +142,7 @@ export class PublicCatalogService {
         .selectFrom("temples")
         .select(db.fn.countAll().as("count"))
         .where("status", "=", "published")
+        .where(inPublicProjection("temples.id"))
         .executeTakeFirst();
 
       return {
@@ -175,6 +177,7 @@ export class PublicCatalogService {
       .select(db.fn.countAll().as("count"))
       .where("state_id", "=", state.id)
       .where("status", "=", "published")
+      .where(inPublicProjection("temples.id"))
       .executeTakeFirst();
 
     const districtCountRes = await db
@@ -287,6 +290,7 @@ export class PublicCatalogService {
       .select(db.fn.countAll().as("count"))
       .where("district_id", "=", district.id)
       .where("status", "=", "published")
+      .where(inPublicProjection("temples.id"))
       .executeTakeFirst();
 
     const featuredTemples = await db
@@ -294,6 +298,7 @@ export class PublicCatalogService {
       .select(["id", "canonical_slug as slug", "name_en as nameEn", "name_te as nameTe"])
       .where("district_id", "=", district.id)
       .where("status", "=", "published")
+      .where(inPublicProjection("temples.id"))
       .orderBy("prominence", "asc")
       .limit(6)
       .execute();
@@ -382,7 +387,8 @@ export class PublicCatalogService {
           ? eb.or([eb("t.canonical_slug", "=", templeSlug), eb("t.id", "=", templeSlug)])
           : eb("t.canonical_slug", "=", templeSlug)
       )
-      .where("t.status", "=", "published"); // Fail closed!
+      .where("t.status", "=", "published") // Fail closed!
+      .where(inPublicProjection("t.id"));
 
     if (state) {
       templeQuery = templeQuery.where("t.state_id", "=", state.id);
@@ -463,6 +469,7 @@ export class PublicCatalogService {
         )`.as("rankScore")
       )
       .where("t.status", "=", "published")
+      .where(inPublicProjection("t.id"))
       .where((eb) =>
         eb.or([
           sql<boolean>`t.search_document_en @@ plainto_tsquery('english', unaccent(${q}))`,
@@ -691,6 +698,7 @@ export class PublicCatalogService {
       ])
       .where("srs.route_id", "=", route.id)
       .where("t.status", "=", "published")
+      .where(inPublicProjection("t.id"))
       .orderBy("srs.stop_order", "asc")
       .execute();
 
@@ -744,6 +752,7 @@ export class PublicCatalogService {
       ])
       .where("t.id", "in", templeIds)
       .where("t.status", "=", "published")
+      .where(inPublicProjection("t.id"))
       .execute();
 
     return rows.map((r) => ({

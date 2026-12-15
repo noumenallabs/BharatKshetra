@@ -1,5 +1,6 @@
 import { getDb, sql } from "../db";
 import type { Filters } from "../domain/schemas";
+import { inPublicProjection } from "./public-gate";
 
 export interface DistrictSummaryRow {
   id: string;
@@ -56,6 +57,7 @@ export class GeographyRepository {
         join
           .onRef("t.district_id", "=", "d.id")
           .on("t.status", "=", "published")
+          .on(inPublicProjection("t.id"))
       )
       .leftJoin("states as st", "st.id", "d.state_id")
       .select([
@@ -154,6 +156,7 @@ export class GeographyRepository {
       .select(db.fn.countAll<number>().as("count"))
       .where("district_id", "=", district.id)
       .where("status", "=", "published")
+      .where(inPublicProjection("temples.id"))
       .executeTakeFirst();
 
     return {

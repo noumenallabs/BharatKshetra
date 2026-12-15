@@ -1,6 +1,7 @@
 import { MetadataRoute } from "next";
 import { getDb } from "@/lib/db";
 import { publicCatalogService } from "@/lib/services/public-catalog-service";
+import { inPublicProjection } from "@/lib/repositories/public-gate";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://dvara.org";
@@ -62,6 +63,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
         "created_at",
       ])
       .where("status", "=", "published")
+      .where(inPublicProjection("temples.id"))
       .orderBy("published_at", "desc")
       .execute()
       .catch(() => [] as any[]);

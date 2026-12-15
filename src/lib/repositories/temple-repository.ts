@@ -1,6 +1,7 @@
 import { getDb, sql } from "../db";
 import { stDistanceMeters } from "../db/spatial";
 import type { PointAccuracy, TempleSummary } from "../domain/schemas";
+import { inPublicProjection } from "./public-gate";
 
 export interface NearPoint {
   lat: number;
@@ -93,7 +94,8 @@ export class TempleRepository {
         END`.as("scheduleStatus")
       )
       .select(sql<number | null>`${distanceExpr}`.as("distanceM"))
-      .where("t.status", "=", "published");
+      .where("t.status", "=", "published")
+      .where(inPublicProjection("t.id"));
 
     // Distance ordering can only rank temples that have a point geometry.
     if (params.near) {
@@ -412,6 +414,7 @@ export class TempleRepository {
       .where("t.state_id", "=", stateId)
       .where((eb) => (isSlugUuid ? eb.or([eb("t.canonical_slug", "=", slug), eb("t.id", "=", slug)]) : eb("t.canonical_slug", "=", slug)))
       .where("t.status", "=", "published")
+      .where(inPublicProjection("t.id"))
       .executeTakeFirst();
 
     if (!temple) return null;

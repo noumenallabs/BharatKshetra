@@ -70,6 +70,7 @@ export async function GET(
         LEFT JOIN districts d ON d.id = t.district_id
         WHERE t.location IS NOT NULL
           AND t.status = 'published'
+          AND EXISTS (SELECT 1 FROM public_places pp WHERE pp.id = t.id)
           AND t.location && bounds.env_4326
           ${stateFilter}
           ${eraFilter}
@@ -126,6 +127,7 @@ export async function GET(
         LEFT JOIN districts d ON d.id = t.district_id
         WHERE t.location IS NOT NULL
           AND t.status = 'published'
+          AND EXISTS (SELECT 1 FROM public_places pp WHERE pp.id = t.id)
           AND t.location && bounds.env_4326
           ${stateFilter}
           ${eraFilter}
