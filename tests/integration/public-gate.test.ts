@@ -24,9 +24,12 @@ describe("public reads are gated on the public projection", () => {
     const temple = rows[0] as { id: string; slug: string; source_id: string };
     assert.ok(temple, "expected a public launch temple");
 
-    const before = await GET_temple(new Request(`http://localhost/api/v1/temples/${temple.slug}`), {
-      params: Promise.resolve({ templeSlug: temple.slug }),
-    });
+    const before = await GET_temple(
+      new Request(`http://localhost/api/v1/temples/${temple.slug}`),
+      {
+        params: Promise.resolve({ templeSlug: temple.slug }),
+      },
+    );
     assert.strictEqual(before.status, 200, "served while in the projection");
 
     const noUrl = await pool.query(
@@ -35,26 +38,47 @@ describe("public reads are gated on the public projection", () => {
     );
     const noUrlId = noUrl.rows[0].id as string;
     try {
-      await pool.query("UPDATE temples SET location_source_id = $2 WHERE id = $1", [temple.id, noUrlId]);
-      const projected = await pool.query("SELECT 1 FROM public_places WHERE id = $1", [temple.id]);
-      assert.strictEqual(projected.rowCount, 0, "v014 withdraws it from the projection");
+      await pool.query(
+        "UPDATE temples SET location_source_id = $2 WHERE id = $1",
+        [temple.id, noUrlId],
+      );
+      const projected = await pool.query(
+        "SELECT 1 FROM public_places WHERE id = $1",
+        [temple.id],
+      );
+      assert.strictEqual(
+        projected.rowCount,
+        0,
+        "v014 withdraws it from the projection",
+      );
 
-      const detail = await GET_temple(new Request(`http://localhost/api/v1/temples/${temple.slug}`), {
-        params: Promise.resolve({ templeSlug: temple.slug }),
-      });
+      const detail = await GET_temple(
+        new Request(`http://localhost/api/v1/temples/${temple.slug}`),
+        {
+          params: Promise.resolve({ templeSlug: temple.slug }),
+        },
+      );
       assert.strictEqual(detail.status, 404);
 
       const list = await GET_temples(
-        new Request(`http://localhost/api/v1/temples?search=${encodeURIComponent(temple.slug)}&limit=100`),
+        new Request(
+          `http://localhost/api/v1/temples?search=${encodeURIComponent(temple.slug)}&limit=100`,
+        ),
       );
       const json = await list.json();
       const ids = (json.items ?? []).map((i: { id: string }) => i.id);
       assert.ok(!ids.includes(temple.id), "not listed");
     } finally {
-      await pool.query("UPDATE temples SET location_source_id = $2 WHERE id = $1", [temple.id, temple.source_id]);
+      await pool.query(
+        "UPDATE temples SET location_source_id = $2 WHERE id = $1",
+        [temple.id, temple.source_id],
+      );
       await pool.query("DELETE FROM sources WHERE id = $1", [noUrlId]);
     }
-    const restored = await pool.query("SELECT 1 FROM public_places WHERE id = $1", [temple.id]);
+    const restored = await pool.query(
+      "SELECT 1 FROM public_places WHERE id = $1",
+      [temple.id],
+    );
     assert.strictEqual(restored.rowCount, 1, "restored to the projection");
   });
 });
