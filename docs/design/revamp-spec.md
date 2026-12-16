@@ -10,7 +10,7 @@ Bharat Kshetra is a map first and a website second. The revamp makes the map the
 Three things change.
 
 1. **The map becomes ours.** A self-hosted basemap drawn in the Gazetteer palette, with terrain, rivers that matter to pilgrims, India's official boundary, and labels in the reader's language. Temples are drawn with their own icons, not dots.
-2. **Time becomes a dimension.** A reader can move through centuries and watch the dated record of temples appear, region by region. Every claim about age stays tied to its evidence.
+2. **The atlas gets three more views.** Beside the map: a river line, a star chart of sacred sets and yatra lines drawn like a metro map (5.16). Each fills from data, so they work for thousands of temples without hand work per temple.
 3. **Every place gets a card.** One place card on the map, one row in every list, one share card that people want to send. They are the same object at three sizes.
 
 What this spec does not change: the product rule in `AGENTS.md`. Epigraphy, scholarship, ritual, oral tradition and visit facts stay separate, and the design keeps that separation visible.
@@ -65,16 +65,17 @@ The five gazetteer principles stand. These add to them.
 
 One query format on `/`, `/[state]` and `/[state]/districts/[district]`.
 
-| Param | Example                                       | Meaning                                                              |
-| ----- | --------------------------------------------- | -------------------------------------------------------------------- |
-| `@`   | `@15.82,78.87,9.4z`                           | Centre and zoom. Bearing and pitch append when non-zero: `,30b,45p`. |
-| `t`   | `t=shaiva,shakta`                             | Traditions.                                                          |
-| `s`   | `s=summit,cave`                               | Settings.                                                            |
-| `a`   | `a=dravida,kalinga`                           | Architecture.                                                        |
-| `y`   | `y=1100` or `y=900-1300`                      | Era: one year or a span, by earliest dated evidence.                 |
-| `l`   | `l=terrain,rivers`                            | Layers that differ from the default.                                 |
-| `p`   | `p=srisailam-bhramaramba-mallikarjuna-temple` | Selected place.                                                      |
-| `c`   | `c=pancharama`                                | Circuit drawn on the map.                                            |
+| Param | Example                                             | Meaning                                                              |
+| ----- | --------------------------------------------------- | -------------------------------------------------------------------- |
+| `@`   | `@15.82,78.87,9.4z`                                 | Centre and zoom. Bearing and pitch append when non-zero: `,30b,45p`. |
+| `t`   | `t=shaiva,shakta`                                   | Traditions.                                                          |
+| `s`   | `s=summit,cave`                                     | Settings.                                                            |
+| `a`   | `a=dravida,kalinga`                                 | Architecture.                                                        |
+| `y`   | `y=1100` or `y=900-1300`                            | Era: one year or a span, by earliest dated evidence.                 |
+| `l`   | `l=terrain,rivers`                                  | Layers that differ from the default.                                 |
+| `p`   | `p=srisailam-bhramaramba-mallikarjuna-temple`       | Selected place.                                                      |
+| `c`   | `c=pancharama`                                      | Circuit drawn on the map.                                            |
+| `v`   | `v=river:krishna`, `v=stars:jyotirlinga`, `v=lines` | View other than the map (5.16), with its river or set.               |
 
 Rules:
 
@@ -86,8 +87,8 @@ Rules:
 
 The same header on every public page, built once. `Navbar.tsx` and the atlas header merge.
 
-- **Desktop, 64 px.** Wordmark left. Omnibox centre, 560 px wide. Right: Atlas, Circuits, Saved with count, then the language switch `EN | తె`. The current section carries the kumkum underline.
-- **Phone.** A 56 px bar with wordmark and language switch on text pages. On atlas pages the bar is the omnibox itself, floating 12 px from the top over the map. Bottom tabs: **Map**, **Near me**, **Circuits**, **Saved**. States and Filters leave the tab bar (see 8.3).
+- **Desktop, 64 px.** Wordmark left. Omnibox, 380 px wide, then the view switch on atlas pages (5.16). Right: Atlas (left out on atlas pages, where the view switch stands in for it), Circuits, Saved with count, then the language switch `EN | తె`. The current section carries the kumkum underline.
+- **Phone.** A 56 px bar with wordmark and language switch on text pages. On atlas pages the bar is the omnibox itself, floating 12 px from the top over the map. Bottom tabs: **Map**, **Near me**, **Circuits**, **Saved**. States and Filters leave the tab bar (see 8.3). On the Map tab, the view switch sits under the omnibox with short labels: Map, River, Stars, Lines.
 - Labels are the same everywhere: "Atlas", "Circuits", "Saved". Never "Sacred Circuits" or "Saved Places".
 
 ## 5. The map
@@ -286,6 +287,18 @@ A circuit page offers "Keep for offline": a service worker stores the basemap an
 - The selected place and changes to the count are announced through one polite live region: "Srisailam selected. 412 temples in view."
 - Pins meet 3:1 against map land; text 4.5:1. Hit areas are at least 44 px on touch, even for 8 px dots.
 
+### 5.16 Three more views
+
+Decided December 16, 2026: the Gazetteer look, with three views beside the map. A segmented switch in the header (desktop) or under the omnibox (phone) moves between Map, River line, Star chart and Yatra lines. Each view keeps the list and the place card; selecting a temple in any view selects it on the map.
+
+Every view fills from data. Nothing is drawn by hand for one temple.
+
+- **River line.** A sacred river drawn as one straight line from source to sea, its temples as stations in order along it, tributaries as short branches. A temple is a station when it lies within a set distance of the river's centre line (start at 2 km; editors can add or drop one). Order is the distance along the river. Station labels alternate above and below. The panel shows the selected station ("Station 3 of 6") and its neighbours up and down stream. Picker: Krishna, Godavari, Kaveri, Tungabhadra, Ganga and every river in the sacred rivers list (14).
+- **Star chart.** A sacred set drawn as a constellation: each member a star at its real longitude and latitude on a plain grid, with no country outline. Lines join members in the set's stated order. The selected star is kumkum with a ring. Sets come from a `sacred_sets` table (14): Twelve Jyotirlingas first, then Char Dham, Pancha Bhuta Sthalas, Shakti Peethas, 108 Divya Desams. A set with no stated order draws stars without lines. Labels show at desktop for all stars; on a phone only for the selected star and the set's ends, the rest on tap.
+- **Yatra lines.** Sacred sets and published circuits drawn as a metro map: one line per set or circuit, 45° and 90° angles only, stations as rings, a temple on two or more lines as a larger interchange ring. Layout is computed (an octilinear schematic from real coordinates), not drawn by hand, and the view says "A diagram, not to scale". Each line keeps its circuit's colour from a fixed list of four earth tones; past four lines, the rest draw in ink and show their names on the line.
+
+All three are SVG from the server, so they need no WebGL and work in the fallback (5.12). Keyboard: arrows move along a river or line, `Tab` moves through stars in set order.
+
 ## 6. Icons
 
 A custom set drawn for this atlas, called **Shikhara**. Temples in India are recognised by their towers; the icons should be too. They replace Lucide in public UI so the whole interface reads as one hand.
@@ -463,10 +476,11 @@ Order on a phone, top to bottom:
 6. **Record.** The claims, grouped by class as the product rule requires: Inscriptions, Scholarship, Ritual tradition, Oral tradition. Each class is a hairline-ruled section. Dated claims plot on a small horizontal timeline at the top of the section (ink ticks, kumkum for the one in view).
 7. **Sources.** Grade A to D as text badges, with links.
 8. **Circuits** that include this temple, as gazetteer rows with stop number.
-9. **Nearby.** Six temples nearest by distance, as rows.
-10. **Correct this.** A plain block with what can be corrected and the link.
+9. **In the atlas.** Up to three rows, each only when the data has it: its river line and station number, the sacred sets it belongs to (star chart), and the yatra lines through it, marked as an interchange when there are two or more. Each row opens that view with the temple selected.
+10. **Nearby.** Six temples nearest by distance, as rows.
+11. **Correct this.** A plain block with what can be corrected and the link.
 
-Desktop: masthead full width; then two columns, the left 640 px with sections 4 to 10, the right 360 px with the locator and the action bar sticky together.
+Desktop: masthead full width; then two columns, the left 640 px with sections 4 to 11, the right 360 px with the locator and the action bar sticky together.
 
 Footer copy only states what is true for this page's data. "Drawn from a Level A epigraphy corpus" appears only on temples whose claims come from one.
 
@@ -578,6 +592,8 @@ The design is only as honest as the data under it. These come before or alongsid
 | Eras by region        | None                           | An `eras` table: name in English and local script, region, start, end, sources                                                                                        | All-India broad bands only                                      |
 | Circuit geometry      | Straight lines                 | Store road geometry per leg on publish                                                                                                                                | Dashed legs, "Straight line, not the road"                      |
 | Sacred rivers         | None                           | A list of river names and OSM relation ids, editorial                                                                                                                 | Rivers draw at normal weight                                    |
+| Sacred sets           | None                           | A `sacred_sets` table: name in English and local script, members (temple ids), stated order if any, source                                                            | Star chart and yatra lines hidden for that set                  |
+| River stations        | None                           | Per sacred river, the temples within the station distance and their distance along the river, refreshed on publish                                                    | River line hidden                                               |
 | Historical journeys   | None                           | A `journeys` table: name, source text, ordered stops with temple ids, disputed flags                                                                                  | Layer hidden                                                    |
 | Compound footprints   | None                           | Match each complex root to an OSM polygon on publish, editor confirms                                                                                                 | Point only                                                      |
 | Stable card numbers   | None                           | Per-state serial assigned on first publish, never reused                                                                                                              | Card shows no number                                            |
@@ -623,14 +639,14 @@ Studied December 15, 2026. Each line says what we take and where it lands in thi
 
 Each phase is one or a few pull requests, each shippable alone. Phase 1 (tokens) is done.
 
-| Phase              | Scope                                                                                                                                                                                                                               | Done when                                                                                                   |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
-| 2. Shell           | `SiteHeader`, one nav, `Omnibox` with grouped results linking to temple pages, `FiltersControl` and sheet, map state in the URL, redirects from old routes                                                                          | One header on every page; every atlas view reloads to itself from its URL; search results open temple pages |
-| 3. Data honesty    | Real districts, temple dedupe, `presiding_deity`, `architecture_style` column, `temple_earliest_evidence` view                                                                                                                      | District count matches the official list; "srisailam" returns one temple; the deity row shows a deity       |
-| 4. Map engine      | Own style from tokens on self-hosted tiles, terrain, sacred rivers, zoom bands, new pins (interim `kalasha` glyph), server clustering, list sync, server SVG first paint and fallback, compound footprints, performance budgets met | The budgets in 5.13 pass in CI on throttled runs; fallback renders India correctly at all three framings    |
-| 5. Places          | `PlaceCard`, `GazetteerRow` with glyph, temple page restructure, locator map, `KshetraCard` and OG images, Near me                                                                                                                  | Every temple has a card image; the temple page passes the order in 8.5                                      |
-| 6. Journeys        | Circuit geometry, elevation profiles and circuit pages on the map, historical journeys (first: the Tevaram saints)                                                                                                                  | A reader can follow a circuit and the Tevaram saints' route on the map, stop by stop                        |
-| 7. Craft and reach | Full Shikhara icon set replacing Lucide, Your yatra with Visited, district and circuit cards, site plaque, offline circuits, text pages, admin on tokens, removal of legacy aliases and hex literals                                | No Lucide imports in public UI; no hex literals outside tokens; admin on the same system                    |
+| Phase              | Scope                                                                                                                                                                                                                               | Done when                                                                                                                                         |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2. Shell           | `SiteHeader`, one nav, `Omnibox` with grouped results linking to temple pages, `FiltersControl` and sheet, map state in the URL, redirects from old routes                                                                          | One header on every page; every atlas view reloads to itself from its URL; search results open temple pages                                       |
+| 3. Data honesty    | Real districts, temple dedupe, `presiding_deity`, `architecture_style` column, `temple_earliest_evidence` view                                                                                                                      | District count matches the official list; "srisailam" returns one temple; the deity row shows a deity                                             |
+| 4. Map engine      | Own style from tokens on self-hosted tiles, terrain, sacred rivers, zoom bands, new pins (interim `kalasha` glyph), server clustering, list sync, server SVG first paint and fallback, compound footprints, performance budgets met | The budgets in 5.13 pass in CI on throttled runs; fallback renders India correctly at all three framings                                          |
+| 5. Places          | `PlaceCard`, `GazetteerRow` with glyph, temple page restructure, locator map, `KshetraCard` and OG images, Near me                                                                                                                  | Every temple has a card image; the temple page passes the order in 8.5                                                                            |
+| 6. Journeys        | Circuit geometry, elevation profiles and circuit pages on the map, historical journeys (first: the Tevaram saints), the three views (5.16): river line, star chart, yatra lines                                                     | A reader can follow a circuit and the Tevaram saints' route on the map, stop by stop; the Twelve Jyotirlingas and the Krishna open in their views |
+| 7. Craft and reach | Full Shikhara icon set replacing Lucide, Your yatra with Visited, district and circuit cards, site plaque, offline circuits, text pages, admin on tokens, removal of legacy aliases and hex literals                                | No Lucide imports in public UI; no hex literals outside tokens; admin on the same system                                                          |
 
 The era scrubber (5.7) and Eras pages (8.8) are parked and sit in no phase. Phases 3 and 4 can run in parallel. Phase 5 needs 3. Until phase 7, every pin uses the generic `kalasha` icon. Claude then draws the Shikhara set, and each glyph replaces `kalasha` where data is set.
 
