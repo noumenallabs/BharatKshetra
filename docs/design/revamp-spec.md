@@ -127,7 +127,8 @@ No other colour appears on the map. Satellite imagery is out of scope (section 1
 
 Pilgrimage in India is about hills, rivers and coasts. Tirumala, Srisailam, Kedarnath, Amarnath and Sabarimala make no sense on a flat map.
 
-- Hillshade on by default from zoom 5. Elevation from an open terrain-RGB source (candidates in section 17).
+- Hillshade on by default from zoom 5. Elevation from Mapterhorn: terrain-RGB tiles in terrarium encoding, shipped as PMTiles, which MapLibre reads as a `raster-dem` source. Over India its baseline is Copernicus GLO-30 (30 m). Our copy goes to Vercel Blob beside the basemap, split under 512 MB the same way.
+- Attribution in the map's credit line: "© Mapterhorn" linked to its attribution page, plus the Copernicus GLO-30 credit Mapterhorn lists for that source. Phase 4 checks how far Mapterhorn's tiles go past zoom 12 over India and caps terrain zoom there.
 - **Tilt.** A map tool tilts to 50° and turns on 3D terrain at 1.3× exaggeration. Off by default. On a temple with `spatial_environment = mountain_summit` or `altitude_meters > 1000`, the temple page's locator offers "See the climb", which opens the atlas tilted at that temple.
 - `prefers-reduced-motion` disables the animated tilt; the tilted view still opens.
 
@@ -604,7 +605,7 @@ Studied December 15, 2026. Each line says what we take and where it lands in thi
 ## 17. Open questions
 
 1. **Basemap hosting.** Decided December 16, 2026: Vercel Blob, with archives split under 512 MB (5.1). Still open: the spend alert amount.
-2. **Terrain source.** Candidates: Mapterhorn (open terrain-RGB tiles shipped as PMTiles in terrarium encoding, which MapLibre reads directly; its coverage started with Europe, so India's quality needs checking), AWS Terrain Tiles (Terrarium), or our own from SRTM or Copernicus DEM. Each needs its licence and attribution checked before use.
+2. **Terrain source.** Decided December 16, 2026: Mapterhorn (5.2). Still to check in phase 4: the maximum useful zoom over India.
 3. **Icon drawing.** The Shikhara set needs one illustrator with knowledge of temple architecture. In house or commissioned? Budget and timeline.
 4. **Tradition marks review.** Who reviews the marks for each tradition before release?
 5. **Architecture data entry.** Who sets `architecture_style` for flagships, and from which sources?
