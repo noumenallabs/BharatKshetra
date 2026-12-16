@@ -1,7 +1,7 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTempleCached } from "@/lib/services/public-catalog-service.cached";
-import { CanonicalTempleView } from "@/app/andhra-pradesh/temples/[slug]/temple-view";
+import { CanonicalTempleView } from "@/components/temple/temple-view";
 import { mapPublishedToDetail } from "@/lib/domain/temple-detail";
 
 export const revalidate = 300;

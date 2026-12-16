@@ -170,7 +170,7 @@ export function SavedSheet({
                   gap: "8px",
                 }}
                 onClick={() => {
-                  onSelectTemple(t.districtSlug, t.id);
+                  onSelectTemple(t.districtSlug, t.slug || t.id);
                   onClose();
                 }}
               >

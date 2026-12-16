@@ -26,8 +26,21 @@ export interface TempleDetail {
   overviewTe?: string | null;
   specialities: string[];
   features: string[];
-  history: Array<{ kind: string; label: string; text: string; periodLabel?: string | null; confidence: string }>;
-  visit: { morning?: string; evening?: string; bestWindow?: string; etiquette?: string; accessibility?: string; transport?: string };
+  history: Array<{
+    kind: string;
+    label: string;
+    text: string;
+    periodLabel?: string | null;
+    confidence: string;
+  }>;
+  visit: {
+    morning?: string;
+    evening?: string;
+    bestWindow?: string;
+    etiquette?: string;
+    accessibility?: string;
+    transport?: string;
+  };
   sourceStatus: string;
   evidenceTier: "source_attributed" | "community_attributed" | "governed";
 }
@@ -164,7 +177,8 @@ export function CanonicalTempleView({
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
       .join(" ");
 
-  const hasCoords = typeof temple.lat === "number" && typeof temple.lng === "number";
+  const hasCoords =
+    typeof temple.lat === "number" && typeof temple.lng === "number";
   const lat = temple.lat as number;
   const lng = temple.lng as number;
   const locality = clean(temple.locality);
@@ -176,9 +190,13 @@ export function CanonicalTempleView({
 
   const lanes = EVIDENCE_LANES.map((lane) => ({
     ...lane,
-    claims: history.filter((h) => (lane.kinds as readonly string[]).includes(h.kind)),
+    claims: history.filter((h) =>
+      (lane.kinds as readonly string[]).includes(h.kind),
+    ),
   })).filter((lane) => lane.claims.length > 0);
-  const laneStarts = lanes.map((_, i) => lanes.slice(0, i).reduce((sum, l) => sum + l.claims.length, 0));
+  const laneStarts = lanes.map((_, i) =>
+    lanes.slice(0, i).reduce((sum, l) => sum + l.claims.length, 0),
+  );
 
   const visitRows: Array<{ label: string; value: string | undefined }> = [
     { label: "Morning hours", value: visit.morning },
@@ -198,7 +216,9 @@ export function CanonicalTempleView({
           <span aria-hidden="true">/</span>
           <Link href={`/${stateSlug}`}>{stateName}</Link>
           <span aria-hidden="true">/</span>
-          <Link href={`/${stateSlug}/districts/${temple.districtSlug}`}>{temple.districtName} District</Link>
+          <Link href={`/${stateSlug}/districts/${temple.districtSlug}`}>
+            {temple.districtName} District
+          </Link>
         </nav>
 
         <header className="tp-hero">
@@ -276,8 +296,9 @@ export function CanonicalTempleView({
               </h2>
               {isCommunity ? (
                 <p className="tp-note">
-                  The history of this temple has not been reviewed yet. This page currently shows the map location and
-                  name only, from a community-sourced record.
+                  The history of this temple has not been reviewed yet. This
+                  page currently shows the map location and name only, from a
+                  community-sourced record.
                 </p>
               ) : clean(temple.overview) ? (
                 <p className="tp-overview">{temple.overview}</p>
@@ -291,7 +312,8 @@ export function CanonicalTempleView({
                 Evidence
               </h2>
               <p className="tp-lede">
-                Dated bars come from named periods in the claims; tradition is undated.
+                Dated bars come from named periods in the claims; tradition is
+                undated.
               </p>
               {history.length > 0 ? (
                 <>
@@ -303,7 +325,12 @@ export function CanonicalTempleView({
                     return (
                       <div key={lane.key} className="tp-lane">
                         <h3 className="tp-h3 tp-lane-head">
-                          <span style={{ color: lane.color, display: "inline-flex" }}>
+                          <span
+                            style={{
+                              color: lane.color,
+                              display: "inline-flex",
+                            }}
+                          >
                             <Glyph name={lane.glyph} size={18} />
                           </span>
                           <span>{lane.label}</span>
@@ -312,9 +339,15 @@ export function CanonicalTempleView({
                           {lane.claims.map((claim, i) => (
                             <li key={`${claim.kind}-${claim.label}-${i}`}>
                               <p className="tp-claim-label">{claim.label}</p>
-                              {clean(claim.periodLabel) && <p className="tp-claim-period">{claim.periodLabel}</p>}
+                              {clean(claim.periodLabel) && (
+                                <p className="tp-claim-period">
+                                  {claim.periodLabel}
+                                </p>
+                              )}
                               <p className="tp-claim-text">{claim.text}</p>
-                              <p className="tp-claim-conf">{capitalise(claim.confidence)} confidence</p>
+                              <p className="tp-claim-conf">
+                                {capitalise(claim.confidence)} confidence
+                              </p>
                             </li>
                           ))}
                         </ol>
@@ -406,17 +439,31 @@ export function CanonicalTempleView({
               {hasCoords ? (
                 <IndiaSurveyMap
                   variant="locator"
-                  pins={[{ id: temple.id, lat, lng, label: temple.name, selected: true }]}
+                  pins={[
+                    {
+                      id: temple.id,
+                      lat,
+                      lng,
+                      label: temple.name,
+                      selected: true,
+                    },
+                  ]}
                   title={`Location of ${temple.name}`}
                 />
               ) : (
-                <p className="tp-caption">Exact coordinates not yet surveyed. Location is at district level.</p>
+                <p className="tp-caption">
+                  Exact coordinates not yet surveyed. Location is at district
+                  level.
+                </p>
               )}
             </div>
             {hasCoords && (
               <p className="tp-caption">{formatCoordinates(lat, lng)}</p>
             )}
-            <Link className="tp-link" href={`/${stateSlug}/districts/${temple.districtSlug}`}>
+            <Link
+              className="tp-link"
+              href={`/${stateSlug}/districts/${temple.districtSlug}`}
+            >
               More temples in {temple.districtName}
             </Link>
           </aside>

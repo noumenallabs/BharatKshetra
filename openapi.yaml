@@ -155,7 +155,7 @@ paths:
         "404": { $ref: "#/components/responses/NotFound" }
   /api/v1/search:
     get:
-      summary: Search published temples and districts
+      summary: Search published temples, districts, circuits and states
       parameters:
         - {
             name: q,

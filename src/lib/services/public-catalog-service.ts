@@ -58,12 +58,15 @@ export interface PublicSearchResult {
   query: string;
   results: Array<{
     id: string;
-    kind: "temple" | "district";
+    kind: "temple" | "district" | "circuit" | "state";
     slug: string;
     title: string;
     titleTe?: string;
     subtitle: string;
+    /** Empty for states and circuits. */
     districtSlug: string;
+    /** The owning state; for a state result, its own slug. */
+    stateSlug?: string;
     districtName?: string;
     evidenceTier?: string;
     rankScore?: number;
@@ -447,6 +450,7 @@ export class PublicCatalogService {
         "d.name_en as districtName",
         "d.slug as districtSlug",
         "s.name_en as stateName",
+        "s.slug as stateSlug",
         "t.prominence",
         "t.evidence_tier as evidenceTier",
       ])
@@ -513,6 +517,7 @@ export class PublicCatalogService {
         "d.name_te as nameTe",
         "d.code",
         "s.name_en as stateName",
+        "s.slug as stateSlug",
       ])
       .select(
         sql<number>`(
@@ -542,7 +547,92 @@ export class PublicCatalogService {
       .limit(5)
       .execute();
 
+    // 3. Search published circuits (sacred routes) by title.
+    let circuitQuery = db
+      .selectFrom("sacred_routes as r")
+      .innerJoin("states as s", "s.id", "r.state_id")
+      .select([
+        "r.id",
+        "r.slug",
+        "r.title_en as titleEn",
+        "r.title_te as titleTe",
+        "r.geographic_span as geographicSpan",
+        "s.slug as stateSlug",
+        "s.name_en as stateName",
+      ])
+      .select(
+        sql<number>`(
+          (similarity(unaccent(r.title_en), unaccent(${q})) * 4.0)
+          + (similarity(coalesce(r.title_te, ''), ${q}) * 4.0)
+          + (CASE WHEN lower(unaccent(r.title_en)) LIKE lower(unaccent(${q})) || '%' THEN 4.0 ELSE 0.0 END)
+        )`.as("rankScore")
+      )
+      .where("r.status", "=", "published")
+      .where((eb) =>
+        eb.or([
+          sql<boolean>`similarity(unaccent(r.title_en), unaccent(${q})) > 0.2`,
+          sql<boolean>`unaccent(r.title_en) ILIKE '%' || unaccent(${q}) || '%'`,
+          sql<boolean>`r.title_te ILIKE '%' || ${q} || '%'`,
+        ])
+      );
+    if (stateId) {
+      circuitQuery = circuitQuery.where("r.state_id", "=", stateId);
+    }
+    const circuitResults = await circuitQuery.orderBy(sql`"rankScore"`, "desc").limit(5).execute();
+
+    // 4. States and union territories by name (only when not already scoped to one state).
+    const stateResults = stateId
+      ? []
+      : await db
+          .selectFrom("states as s")
+          .select(["s.id", "s.slug", "s.name_en as nameEn", "s.name_te as nameTe"])
+          .select(
+            sql<number>`(
+              (similarity(unaccent(s.name_en), unaccent(${q})) * 5.0)
+              + (CASE WHEN lower(unaccent(s.name_en)) LIKE lower(unaccent(${q})) || '%' THEN 4.0 ELSE 0.0 END)
+            )`.as("rankScore")
+          )
+          .where("s.status", "!=", "archived")
+          .where((eb) =>
+            eb.or([
+              sql<boolean>`similarity(unaccent(s.name_en), unaccent(${q})) > 0.3`,
+              sql<boolean>`unaccent(s.name_en) ILIKE unaccent(${q}) || '%'`,
+              sql<boolean>`s.name_te ILIKE ${q} || '%'`,
+            ])
+          )
+          .orderBy(sql`"rankScore"`, "desc")
+          .limit(3)
+          .execute();
+
     const results: PublicSearchResult["results"] = [];
+
+    for (const st of stateResults) {
+      results.push({
+        id: st.id,
+        kind: "state",
+        slug: st.slug,
+        title: locale === "te" && st.nameTe ? st.nameTe : st.nameEn,
+        titleTe: st.nameTe || undefined,
+        subtitle: "State",
+        districtSlug: "",
+        stateSlug: st.slug,
+        rankScore: Number(st.rankScore),
+      });
+    }
+
+    for (const r of circuitResults) {
+      results.push({
+        id: r.id,
+        kind: "circuit",
+        slug: r.slug,
+        title: locale === "te" && r.titleTe ? r.titleTe : r.titleEn,
+        titleTe: r.titleTe || undefined,
+        subtitle: [r.geographicSpan, r.stateName].filter(Boolean).join(" • "),
+        districtSlug: "",
+        stateSlug: r.stateSlug,
+        rankScore: Number(r.rankScore),
+      });
+    }
 
     for (const d of districtResults) {
       results.push({
@@ -554,6 +644,7 @@ export class PublicCatalogService {
         subtitle: `${d.code} District • ${d.stateName}`,
         districtSlug: d.slug,
         districtName: d.nameEn,
+        stateSlug: d.stateSlug,
         rankScore: Number(d.rankScore),
       });
     }
@@ -570,6 +661,7 @@ export class PublicCatalogService {
         subtitle,
         districtSlug: t.districtSlug,
         districtName: t.districtName,
+        stateSlug: t.stateSlug,
         evidenceTier: t.evidenceTier,
         rankScore: Number(t.rankScore),
       });
@@ -722,6 +814,23 @@ export class PublicCatalogService {
         note: { en: s.noteEn, te: s.noteTe },
       })),
     };
+  }
+
+  /**
+   * States that publish a circuit with this slug. Slugs are unique per state, so a slug can in
+   * principle name circuits in two states; `/circuits/[slug]` uses this to tell them apart.
+   */
+  async listRouteStatesBySlug(routeSlug: string): Promise<Array<{ stateSlug: string; stateName: string; title: string }>> {
+    const db = getDb();
+    const rows = await db
+      .selectFrom("sacred_routes as r")
+      .innerJoin("states as s", "s.id", "r.state_id")
+      .select(["s.slug as stateSlug", "s.name_en as stateName", "r.title_en as title"])
+      .where("r.slug", "=", routeSlug)
+      .where("r.status", "=", "published")
+      .orderBy("s.slug", "asc")
+      .execute();
+    return rows;
   }
 
   /**

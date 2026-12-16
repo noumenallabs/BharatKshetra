@@ -98,7 +98,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           priority: 0.7,
         }));
         const routeRoutes: MetadataRoute.Sitemap = apRoutes.map((r: any) => ({
-          url: `${baseUrl}/andhra-pradesh/routes/${r.slug}`,
+          url: `${baseUrl}/circuits/${r.slug}`,
           lastModified: new Date(),
           changeFrequency: "monthly" as const,
           priority: 0.7,
@@ -146,13 +146,19 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       })
       .filter(Boolean) as MetadataRoute.Sitemap;
 
+    // Circuits live at /circuits/[slug]; a slug two states share keeps its state address (spec 4.1).
+    const routeSlugCount = new Map<string, number>();
+    for (const r of routes as any[]) routeSlugCount.set(r.slug, (routeSlugCount.get(r.slug) ?? 0) + 1);
     const routeRoutes: MetadataRoute.Sitemap = (routes as any[])
       .map((r: any) => {
         const stateSlug = stateMap.get(r.state_id)?.slug || "andhra-pradesh";
         if (!implementedStates.has(stateSlug)) return null;
         const lm = r.updated_at || r.created_at;
         return {
-          url: `${baseUrl}/${stateSlug}/routes/${r.slug}`,
+          url:
+            (routeSlugCount.get(r.slug) ?? 0) > 1
+              ? `${baseUrl}/${stateSlug}/routes/${r.slug}`
+              : `${baseUrl}/circuits/${r.slug}`,
           lastModified: lm ? new Date(lm) : nowDate,
           changeFrequency: "monthly" as const,
           priority: 0.7,

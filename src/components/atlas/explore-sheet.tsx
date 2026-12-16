@@ -349,7 +349,7 @@ export function ExploreSheet({
   // The detail is always fetched for the selected temple: it supplies the state (for the canonical link)
   // and the evidence tier, which list items do not carry.
   const selectedFromList = useMemo(
-    () => (selectedTempleId ? listAll.find((t) => t.id === selectedTempleId) ?? null : null),
+    () => (selectedTempleId ? listAll.find((t) => t.id === selectedTempleId || t.slug === selectedTempleId) ?? null : null),
     [listAll, selectedTempleId]
   );
   const detailKey = selectedTempleId
@@ -590,12 +590,12 @@ export function ExploreSheet({
             <span>View temple</span>
           </a>
         ) : (
-          <button type="button" className="explore-primary" onClick={() => onOpenDetails(selected.id)}>
+          <button type="button" className="explore-primary" onClick={() => onOpenDetails(selected.slug || selected.id)}>
             Details
           </button>
         )}
         {selected.stateSlug && (
-          <button type="button" className="explore-secondary" onClick={() => onOpenDetails(selected.id)}>
+          <button type="button" className="explore-secondary" onClick={() => onOpenDetails(selected.slug || selected.id)}>
             Details
           </button>
         )}
@@ -693,7 +693,7 @@ export function ExploreSheet({
       <ul className="explore-list-items" aria-label="Temples in view">
         {list.map((t) => {
           const d = distanceOf(t);
-          const selectedRow = t.id === selectedTempleId;
+          const selectedRow = t.id === selectedTempleId || t.slug === selectedTempleId;
           return (
             <li key={t.id}>
               <button
