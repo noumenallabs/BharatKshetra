@@ -4,6 +4,7 @@ import { useEffect, useRef, useCallback, useState, useMemo } from "react";
 import useSWR from "swr";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { DistrictWithCount } from "@/lib/queries/public";
+import type { MapCamera } from "@/lib/atlas/url-state";
 import { ZoomIn, ZoomOut, LocateFixed } from "lucide-react";
 import { Glyph } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
@@ -25,6 +26,10 @@ export interface MapViewport {
   /** lng, lat */
   center: [number, number];
   zoom: number;
+  /** Degrees; 0 is north up. */
+  bearing: number;
+  /** True once the reader has moved the camera by hand (or the page opened on a camera from the URL). */
+  userMoved: boolean;
 }
 
 /** A device location fix while the user has asked to be tracked. */
@@ -257,6 +262,10 @@ interface AtlasMapProps {
   onUserLocation?: (loc: UserLocation | null) => void;
   /** Area covered by UI (sheet/panel). The map centres content in the remaining area. */
   padding?: MapPadding;
+  /** Camera from the page address (`@lat,lng,zoomz`). When set, the map opens there instead of fitting the area. */
+  initialCamera?: MapCamera | null;
+  /** Bumped by the Near me tab to start (or recentre) location tracking. */
+  locateRequest?: number;
 }
 
 function DistrictList({
@@ -423,6 +432,8 @@ export function AtlasMap({
   onViewportChange,
   onUserLocation,
   padding,
+  initialCamera = null,
+  locateRequest = 0,
 }: AtlasMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
@@ -634,6 +645,8 @@ export function AtlasMap({
         ],
         center: [clampLng(c.lng), clampLat(c.lat)],
         zoom: map.getZoom(),
+        bearing: typeof map.getBearing === "function" ? map.getBearing() : 0,
+        userMoved: userMovedRef.current,
       });
     } catch {
       // map destroyed mid-callback — nothing to report
@@ -775,6 +788,22 @@ export function AtlasMap({
     }
   }, [flyToFix, setLocate, startLocate, stopLocate]);
 
+  // Near me tab: each bump starts tracking, or recentres on the last fix.
+  const lastLocateRequestRef = useRef(locateRequest);
+  useEffect(() => {
+    if (locateRequest === lastLocateRequestRef.current) return;
+    lastLocateRequestRef.current = locateRequest;
+    const mode = locateModeRef.current;
+    if (mode === "idle") {
+      startLocate();
+    } else {
+      const map = mapRef.current;
+      const fix = lastFixRef.current;
+      setLocate("following");
+      if (map && fix) flyToFix(map, fix, LOCATE_MIN_ZOOM);
+    }
+  }, [locateRequest, flyToFix, setLocate, startLocate]);
+
   // Stop watching on unmount
   useEffect(() => {
     return () => {
@@ -878,14 +907,22 @@ export function AtlasMap({
       }
 
       overviewBoundsRef.current = initialBounds ?? null;
-      userMovedRef.current = false;
+      // A camera from the address is the reader's own framing: keep it, and don't fly to a selected place.
+      userMovedRef.current = Boolean(initialCamera);
+      if (initialCamera) prevSelectedTempleRef.current = selectedTemple;
 
       const map = new maplibregl.Map({
         container: mapContainer.current,
         style: basemapStyle,
-        ...(initialBounds
-          ? { bounds: initialBounds, fitBoundsOptions: { padding: initialPadding } }
-          : { center: defaultCenter, zoom: defaultZoom }),
+        ...(initialCamera
+          ? {
+              center: [initialCamera.lng, initialCamera.lat] as [number, number],
+              zoom: initialCamera.zoom,
+              bearing: initialCamera.bearing ?? 0,
+            }
+          : initialBounds
+            ? { bounds: initialBounds, fitBoundsOptions: { padding: initialPadding } }
+            : { center: defaultCenter, zoom: defaultZoom }),
         minZoom: 3.5,
         maxZoom: 16,
         maxPitch: 0,

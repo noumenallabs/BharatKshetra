@@ -19,7 +19,13 @@ const BUTTON_STYLE = {
 } as const;
 
 /** Save and Share for the temple page. The only client code on the canonical page. */
-export function TempleActions({ templeId, templeSlug }: { templeId: string; templeSlug: string }) {
+export function TempleActions({
+  templeId,
+  templeSlug,
+}: {
+  templeId: string;
+  templeSlug: string;
+}) {
   const { isSaved, toggleSave } = useSavedPlaces();
   const key = templeId || templeSlug;
   const saved = isSaved(templeId) || isSaved(templeSlug);
@@ -41,15 +47,30 @@ export function TempleActions({ templeId, templeSlug }: { templeId: string; temp
         aria-pressed={saved}
         style={{
           ...BUTTON_STYLE,
-          ...(saved ? { background: "var(--color-bk-verm-soft)", borderColor: "var(--color-bk-verm)", color: "var(--color-bk-verm)" } : {}),
+          ...(saved
+            ? {
+                background: "var(--color-bk-verm-soft)",
+                borderColor: "var(--color-bk-verm)",
+                color: "var(--color-bk-verm)",
+              }
+            : {}),
         }}
       >
         <Glyph name="save" size={20} />
       </button>
-      <button type="button" onClick={handleShare} aria-label="Copy link to this temple" style={BUTTON_STYLE}>
+      <button
+        type="button"
+        onClick={handleShare}
+        aria-label="Copy link to this temple"
+        style={BUTTON_STYLE}
+      >
         <Glyph name="share" size={20} />
       </button>
-      <span role="status" aria-live="polite" style={{ fontSize: 13, color: "var(--color-bk-ink-3)" }}>
+      <span
+        role="status"
+        aria-live="polite"
+        style={{ fontSize: 13, color: "var(--color-bk-ink-3)" }}
+      >
         {copied ? "Link copied" : ""}
       </span>
     </div>

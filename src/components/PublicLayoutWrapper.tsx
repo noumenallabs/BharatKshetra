@@ -2,37 +2,16 @@
 
 import React from "react";
 import { usePathname } from "next/navigation";
-import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
+import { SiteHeader, SiteTabs, SiteTabsSpacer } from "./site/site-header";
+import { isAtlasPath } from "./site/atlas-paths";
 
-
-const ALL_STATE_SLUGS = new Set([
-  "andaman-and-nicobar-islands", "andhra-pradesh", "arunachal-pradesh", "assam",
-  "bihar", "chandigarh", "chhattisgarh", "dadra-and-nagar-haveli-and-daman-and-diu",
-  "delhi", "goa", "gujarat", "haryana", "himachal-pradesh", "jammu-and-kashmir",
-  "jharkhand", "karnataka", "kerala", "ladakh", "lakshadweep", "madhya-pradesh",
-  "maharashtra", "manipur", "meghalaya", "mizoram", "nagaland", "odisha",
-  "puducherry", "punjab", "rajasthan", "sikkim", "tamil-nadu", "telangana",
-  "tripura", "uttar-pradesh", "uttarakhand", "west-bengal"
-]);
-
+// One header on every page (spec 4.3). Atlas pages draw their own, with the map controls wired in.
 export function PublicLayoutWrapper({ children }: { children: React.ReactNode }) {
-  const pathname = usePathname();
+  const pathname = usePathname() || "/";
+  const isAdmin = pathname.startsWith("/admin");
 
-  const segments = (pathname || "/").split("/").filter(Boolean);
-  const rootSlug = segments[0] || "";
-  const isStateRoot = segments.length === 1 && ALL_STATE_SLUGS.has(rootSlug);
-  const isStateDistrictAtlas =
-    segments.length === 3 &&
-    ALL_STATE_SLUGS.has(rootSlug) &&
-    segments[1] === "districts";
-  const isAtlasRoute =
-    pathname === "/" ||
-    isStateRoot ||
-    isStateDistrictAtlas;
-  const isAdmin = pathname?.startsWith("/admin");
-
-  if (isAtlasRoute || isAdmin) {
+  if (isAtlasPath(pathname) || isAdmin) {
     return (
       <main id="main" tabIndex={-1} className="outline-none flex-1 flex flex-col">
         {children}
@@ -41,12 +20,14 @@ export function PublicLayoutWrapper({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--color-jasmine-canvas)" }}>
-      <Navbar />
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--color-bk-paper)" }}>
+      <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none flex-1 flex flex-col">
         {children}
       </main>
       <Footer />
+      <SiteTabsSpacer />
+      <SiteTabs />
     </div>
   );
 }

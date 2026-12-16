@@ -41,7 +41,7 @@ export default async function CircuitsPage() {
             >
               <h2 className="font-[family-name:var(--font-display)] text-2xl leading-snug">
                 <Link
-                  href={`/${route.stateSlug}/routes/${route.slug}`}
+                  href={`/circuits/${route.slug}`}
                   className="hover:text-[var(--color-accent)] hover:underline"
                 >
                   {route.title.en}

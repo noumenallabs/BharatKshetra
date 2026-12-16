@@ -99,7 +99,15 @@ export function CanonicalRouteView({
             <span>State Atlas</span>
           </Link>
           <span style={{ color: "var(--color-sandalwood)" }}>/</span>
-          <Link href="/circuits" style={{ fontSize: 13, color: "var(--color-soft-stone)", fontWeight: 500, textDecoration: "none" }}>
+          <Link
+            href="/circuits"
+            style={{
+              fontSize: 13,
+              color: "var(--color-soft-stone)",
+              fontWeight: 500,
+              textDecoration: "none",
+            }}
+          >
             Sacred Circuits
           </Link>
         </div>
@@ -126,7 +134,13 @@ export function CanonicalRouteView({
       </div>
 
       {/* Main Content Area */}
-      <div style={{ maxWidth: 960, margin: "0 auto", padding: "clamp(20px, 4vw, 32px) clamp(16px, 3vw, 24px) 64px" }}>
+      <div
+        style={{
+          maxWidth: 960,
+          margin: "0 auto",
+          padding: "clamp(20px, 4vw, 32px) clamp(16px, 3vw, 24px) 64px",
+        }}
+      >
         {/* Route Hero Card */}
         <div
           style={{
@@ -141,13 +155,29 @@ export function CanonicalRouteView({
           <div
             style={{
               padding: "32px 32px 24px",
-              background: "linear-gradient(135deg, #F8EDDA 0%, #EED8B8 50%, #DFC092 100%)",
+              background:
+                "linear-gradient(135deg, #F8EDDA 0%, #EED8B8 50%, #DFC092 100%)",
               borderBottom: "1px solid var(--color-light-sandalwood)",
             }}
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 16, flexWrap: "wrap" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "flex-start",
+                gap: 16,
+                flexWrap: "wrap",
+              }}
+            >
               <div>
-                <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 8 }}>
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
+                    marginBottom: 8,
+                  }}
+                >
                   <span
                     style={{
                       background: "var(--color-kumkum)",
@@ -202,8 +232,18 @@ export function CanonicalRouteView({
                   </p>
                 )}
 
-                <p style={{ fontSize: 15, lineHeight: 1.6, color: "var(--color-black-stone)", maxWidth: 720, margin: 0 }}>
-                  {locale === "en" ? route.description : route.descriptionTe || route.description}
+                <p
+                  style={{
+                    fontSize: 15,
+                    lineHeight: 1.6,
+                    color: "var(--color-black-stone)",
+                    maxWidth: 720,
+                    margin: 0,
+                  }}
+                >
+                  {locale === "en"
+                    ? route.description
+                    : route.descriptionTe || route.description}
                 </p>
               </div>
 
@@ -226,8 +266,14 @@ export function CanonicalRouteView({
                     transition: "all 0.15s ease",
                   }}
                 >
-                  {savedAll ? <CheckCircle2 size={14} /> : <Bookmark size={14} />}
-                  <span>{savedAll ? "Saved all stops!" : "Save Full Circuit"}</span>
+                  {savedAll ? (
+                    <CheckCircle2 size={14} />
+                  ) : (
+                    <Bookmark size={14} />
+                  )}
+                  <span>
+                    {savedAll ? "Saved all stops!" : "Save Full Circuit"}
+                  </span>
                 </button>
 
                 <button
@@ -246,7 +292,11 @@ export function CanonicalRouteView({
                     cursor: "pointer",
                   }}
                 >
-                  {copied ? <CheckCircle2 size={14} color="#16a34a" /> : <Share2 size={14} />}
+                  {copied ? (
+                    <CheckCircle2 size={14} color="#16a34a" />
+                  ) : (
+                    <Share2 size={14} />
+                  )}
                   <span>{copied ? "Copied" : "Share"}</span>
                 </button>
               </div>
@@ -266,40 +316,84 @@ export function CanonicalRouteView({
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <Compass size={20} color="var(--color-kumkum)" />
                 <div>
-                  <small style={{ display: "block", fontSize: 11, color: "var(--color-soft-stone)", textTransform: "uppercase", fontWeight: 700 }}>
+                  <small
+                    style={{
+                      display: "block",
+                      fontSize: 11,
+                      color: "var(--color-soft-stone)",
+                      textTransform: "uppercase",
+                      fontWeight: 700,
+                    }}
+                  >
                     Geographic Span
                   </small>
-                  <strong style={{ fontSize: 13.5 }}>{route.geographicSpan}</strong>
+                  <strong style={{ fontSize: 13.5 }}>
+                    {route.geographicSpan}
+                  </strong>
                 </div>
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <RouteIcon size={20} color="var(--color-aged-brass)" />
                 <div>
-                  <small style={{ display: "block", fontSize: 11, color: "var(--color-soft-stone)", textTransform: "uppercase", fontWeight: 700 }}>
+                  <small
+                    style={{
+                      display: "block",
+                      fontSize: 11,
+                      color: "var(--color-soft-stone)",
+                      textTransform: "uppercase",
+                      fontWeight: 700,
+                    }}
+                  >
                     Total Distance
                   </small>
-                  <strong style={{ fontSize: 13.5 }}>{route.totalDistanceKm && route.totalDistanceKm > 0 ? `~${route.totalDistanceKm} km` : "Distance not yet verified"}</strong>
+                  <strong style={{ fontSize: 13.5 }}>
+                    {route.totalDistanceKm && route.totalDistanceKm > 0
+                      ? `~${route.totalDistanceKm} km`
+                      : "Distance not yet verified"}
+                  </strong>
                 </div>
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <Calendar size={20} color="#0284c7" />
                 <div>
-                  <small style={{ display: "block", fontSize: 11, color: "var(--color-soft-stone)", textTransform: "uppercase", fontWeight: 700 }}>
+                  <small
+                    style={{
+                      display: "block",
+                      fontSize: 11,
+                      color: "var(--color-soft-stone)",
+                      textTransform: "uppercase",
+                      fontWeight: 700,
+                    }}
+                  >
                     Recommended Duration
                   </small>
-                  <strong style={{ fontSize: 13.5 }}>{route.estimatedDays && route.estimatedDays > 0 ? `${route.estimatedDays} Days` : "Duration not yet verified"}</strong>
+                  <strong style={{ fontSize: 13.5 }}>
+                    {route.estimatedDays && route.estimatedDays > 0
+                      ? `${route.estimatedDays} Days`
+                      : "Duration not yet verified"}
+                  </strong>
                 </div>
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <MapPin size={20} color="#059669" />
                 <div>
-                  <small style={{ display: "block", fontSize: 11, color: "var(--color-soft-stone)", textTransform: "uppercase", fontWeight: 700 }}>
+                  <small
+                    style={{
+                      display: "block",
+                      fontSize: 11,
+                      color: "var(--color-soft-stone)",
+                      textTransform: "uppercase",
+                      fontWeight: 700,
+                    }}
+                  >
                     Sacred Waypoints
                   </small>
-                  <strong style={{ fontSize: 13.5 }}>{route.waypoints.length} Shrines</strong>
+                  <strong style={{ fontSize: 13.5 }}>
+                    {route.waypoints.length} Shrines
+                  </strong>
                 </div>
               </div>
             </div>
@@ -317,12 +411,30 @@ export function CanonicalRouteView({
                 gap: 12,
               }}
             >
-              <Car size={18} color="var(--color-aged-brass)" style={{ marginTop: 2, flexShrink: 0 }} />
+              <Car
+                size={18}
+                color="var(--color-aged-brass)"
+                style={{ marginTop: 2, flexShrink: 0 }}
+              />
               <div>
-                <strong style={{ display: "block", fontSize: 13, color: "var(--color-black-stone)", marginBottom: 2 }}>
+                <strong
+                  style={{
+                    display: "block",
+                    fontSize: 13,
+                    color: "var(--color-black-stone)",
+                    marginBottom: 2,
+                  }}
+                >
                   Road & Transit Logistics:
                 </strong>
-                <p style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-soft-stone)", margin: 0 }}>
+                <p
+                  style={{
+                    fontSize: 13,
+                    lineHeight: 1.5,
+                    color: "var(--color-soft-stone)",
+                    margin: 0,
+                  }}
+                >
                   {route.transportAdvice}
                 </p>
               </div>
@@ -332,8 +444,21 @@ export function CanonicalRouteView({
 
         {/* Sequential Waypoint Timeline */}
         <section>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 20 }}>
-            <h2 style={{ fontFamily: "var(--font-telugu), serif", fontSize: 24, margin: 0 }}>
+          <div
+            style={{
+              display: "flex",
+              alignItems: "center",
+              justifyContent: "space-between",
+              marginBottom: 20,
+            }}
+          >
+            <h2
+              style={{
+                fontFamily: "var(--font-telugu), serif",
+                fontSize: 24,
+                margin: 0,
+              }}
+            >
               Sequential Pilgrimage Itinerary
             </h2>
             <span style={{ fontSize: 13, color: "var(--color-soft-stone)" }}>
@@ -378,19 +503,45 @@ export function CanonicalRouteView({
 
                 {/* Waypoint Details */}
                 <div style={{ flex: 1 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: 12, flexWrap: "wrap" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      justifyContent: "space-between",
+                      alignItems: "flex-start",
+                      gap: 12,
+                      flexWrap: "wrap",
+                    }}
+                  >
                     <div>
-                      <h3 style={{ fontSize: 18, fontWeight: 700, margin: "0 0 4px", color: "var(--color-black-stone)" }}>
-                        {locale === "en" ? wp.templeName.en : wp.templeName.te || wp.templeName.en}
+                      <h3
+                        style={{
+                          fontSize: 18,
+                          fontWeight: 700,
+                          margin: "0 0 4px",
+                          color: "var(--color-black-stone)",
+                        }}
+                      >
+                        {locale === "en"
+                          ? wp.templeName.en
+                          : wp.templeName.te || wp.templeName.en}
                       </h3>
                       {wp.templeName.te && (
-                        <p style={{ fontFamily: "var(--font-telugu), serif", fontSize: 14, color: "var(--color-kumkum)", margin: "0 0 8px" }}>
+                        <p
+                          style={{
+                            fontFamily: "var(--font-telugu), serif",
+                            fontSize: 14,
+                            color: "var(--color-kumkum)",
+                            margin: "0 0 8px",
+                          }}
+                        >
                           {wp.templeName.te}
                         </p>
                       )}
                     </div>
 
-                    <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                    <div
+                      style={{ display: "flex", alignItems: "center", gap: 8 }}
+                    >
                       <span
                         style={{
                           display: "inline-flex",
@@ -412,13 +563,28 @@ export function CanonicalRouteView({
                   </div>
 
                   {wp.notes && (
-                    <p style={{ fontSize: 14, lineHeight: 1.6, color: "var(--color-soft-stone)", margin: "10px 0 16px" }}>
+                    <p
+                      style={{
+                        fontSize: 14,
+                        lineHeight: 1.6,
+                        color: "var(--color-soft-stone)",
+                        margin: "10px 0 16px",
+                      }}
+                    >
                       {wp.notes}
                     </p>
                   )}
 
                   {/* Waypoint Actions */}
-                  <div style={{ display: "flex", alignItems: "center", gap: 14, paddingTop: 12, borderTop: "1px solid var(--color-pale-sandalwood)" }}>
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 14,
+                      paddingTop: 12,
+                      borderTop: "1px solid var(--color-pale-sandalwood)",
+                    }}
+                  >
                     <Link
                       href={`/${stateSlug}/temples/${wp.templeSlug}`}
                       style={{

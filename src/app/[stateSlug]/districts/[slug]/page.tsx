@@ -7,24 +7,29 @@ import {
   getStateCached,
   listDistrictsCached,
 } from "@/lib/services/public-catalog-service.cached";
+import { describeView, parseAtlasState } from "@/lib/atlas/url-state";
 
 export const revalidate = 300;
 
 interface StateDistrictPageProps {
   params: Promise<{ stateSlug: string; slug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: StateDistrictPageProps): Promise<Metadata> {
   const { stateSlug, slug } = await params;
+  const urlState = parseAtlasState(await searchParams);
   try {
     const district = await getDistrictCached(stateSlug, slug);
     if (!district) return { title: "District Not Found — Bharat Kshetra" };
     const name = district.name.en;
     const local = district.name.te ? ` (${district.name.te})` : "";
+    const view = describeView(urlState, `${name} district`);
     return {
-      title: `${name}${local} — Bharat Kshetra`,
+      title: view ? `${view} — Bharat Kshetra` : `${name}${local} — Bharat Kshetra`,
       description: `Explore ${name} district — ${district.publishedTempleCount} published temples mapped in Bharat Kshetra.`,
     };
   } catch {
@@ -34,8 +39,10 @@ export async function generateMetadata({
 
 export default async function StateDistrictDetailPage({
   params,
+  searchParams,
 }: StateDistrictPageProps) {
   const { stateSlug, slug } = await params;
+  const urlState = parseAtlasState(await searchParams);
 
   let district: Awaited<ReturnType<typeof getDistrictCached>>;
   let state: Awaited<ReturnType<typeof getStateCached>>;
@@ -62,6 +69,7 @@ export default async function StateDistrictDetailPage({
         templeCount={state?.publishedTempleCount ?? 0}
         districts={districts}
         initialDistrictSlug={slug}
+        initialUrlState={urlState}
       />
     </Suspense>
   );

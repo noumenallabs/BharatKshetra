@@ -1,7 +1,8 @@
 import { Metadata } from "next";
-import { notFound } from "next/navigation";
-import { getRouteCached } from "@/lib/services/public-catalog-service.cached";
-import { CanonicalRouteView } from "@/app/andhra-pradesh/routes/[slug]/route-view";
+import { notFound, permanentRedirect } from "next/navigation";
+import { getRouteCached, listRouteStatesBySlugCached } from "@/lib/services/public-catalog-service.cached";
+import { CanonicalRouteView } from "@/components/circuits/route-view";
+import { mapPublishedRouteToView } from "@/components/circuits/route-view-model";
 
 export const revalidate = 300;
 
@@ -9,43 +10,11 @@ interface StateRoutePageProps {
   params: Promise<{ stateSlug: string; slug: string }>;
 }
 
-function mapPublishedRouteToView(
-  detail: NonNullable<Awaited<ReturnType<typeof getRouteCached>>>,
-  stateSlug: string
-) {
-  return {
-    id: detail.id,
-    slug: detail.slug,
-    stateSlug,
-    title: {
-      en: detail.title?.en || detail.slug,
-      te: detail.title?.te || "",
-    },
-    description: detail.summary?.en || detail.summary?.te || "",
-    descriptionTe: detail.summary?.te || undefined,
-    theme: detail.theme,
-    geographicSpan: detail.geographicSpan,
-    waypoints: detail.stops.map((s: any) => ({
-      templeId: s.templeId,
-      templeSlug: s.templeSlug,
-      templeName: s.name,
-      order: s.stopOrder,
-      recommendedStay: s.note?.en || s.note?.te || "Visit — timing not yet verified",
-      coordinates:
-        typeof s.location?.latitude === "number" && typeof s.location?.longitude === "number"
-          ? { lat: s.location.latitude, lng: s.location.longitude }
-          : undefined,
-      notes: s.note?.en || s.note?.te || undefined,
-    })),
-    totalDistanceKm: 0,
-    estimatedDays: detail.suggestedDuration
-      ? Number(String(detail.suggestedDuration).match(/\d+/)?.[0] || 1)
-      : detail.stops.length > 0
-      ? Math.max(1, Math.ceil(detail.stops.length / 2))
-      : 0,
-    transportAdvice: detail.transportCaveat || undefined,
-    status: "published" as const,
-  };
+// Circuits live at /circuits/[slug] (spec 4.1). This address stays only for a slug that two states
+// share, where /circuits/[slug] has to ask which one.
+async function sharesSlug(slug: string): Promise<boolean> {
+  const matches = await listRouteStatesBySlugCached(slug).catch(() => []);
+  return matches.length > 1;
 }
 
 export async function generateMetadata({ params }: StateRoutePageProps): Promise<Metadata> {
@@ -72,6 +41,7 @@ export default async function StateRouteDetailPage({ params }: StateRoutePagePro
     notFound();
   }
   if (!routeDetail) notFound();
+  if (!(await sharesSlug(slug))) permanentRedirect(`/circuits/${slug}`);
   const viewModel = mapPublishedRouteToView(routeDetail, stateSlug);
   return <CanonicalRouteView route={viewModel} stateSlug={stateSlug} />;
 }

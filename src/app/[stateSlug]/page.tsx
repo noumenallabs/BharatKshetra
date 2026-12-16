@@ -5,15 +5,28 @@ import {
   listDistrictsCached,
 } from "@/lib/services/public-catalog-service.cached";
 import type { DistrictWithCount } from "@/lib/queries/public";
+import type { Metadata } from "next";
+import { describeView, parseAtlasState } from "@/lib/atlas/url-state";
 
 export const revalidate = 300;
 
 interface StatePageProps {
   params: Promise<{ stateSlug: string }>;
+  searchParams: Promise<Record<string, string | string[] | undefined>>;
 }
 
-export default async function DynamicStateAtlasPage({ params }: StatePageProps) {
+export async function generateMetadata({ params, searchParams }: StatePageProps): Promise<Metadata> {
   const { stateSlug } = await params;
+  const state = await getStateCached(stateSlug).catch(() => null);
+  const name = state?.name?.en ?? null;
+  const title = describeView(parseAtlasState(await searchParams), name);
+  if (title) return { title: `${title} — Bharat Kshetra` };
+  return name ? { title: `${name} — Bharat Kshetra` } : {};
+}
+
+export default async function DynamicStateAtlasPage({ params, searchParams }: StatePageProps) {
+  const { stateSlug } = await params;
+  const urlState = parseAtlasState(await searchParams);
 
   if (stateSlug === "all" || stateSlug === "pan-india") {
     redirect("/");
@@ -72,6 +85,7 @@ export default async function DynamicStateAtlasPage({ params }: StatePageProps) 
       districtCount={districtCount}
       templeCount={templeCount}
       districts={districts}
+      initialUrlState={urlState}
     />
   );
 }

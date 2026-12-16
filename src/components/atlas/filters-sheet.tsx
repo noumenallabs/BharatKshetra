@@ -1,128 +1,148 @@
 "use client";
 
-import { X } from "lucide-react";
+import { useId, useMemo, useState } from "react";
+import { Glyph } from "@/components/glyphs/glyph";
+import { FILTER_GROUPS, type FilterCategory } from "@/lib/atlas/filter-options";
 
-const TRADITIONS = [
-  { value: "vishnu", label: "Vishnu" },
-  { value: "shiva", label: "Shiva" },
-  { value: "shakti", label: "Shakti" },
-  { value: "narasimha", label: "Narasimha" },
-  { value: "rama", label: "Rama" },
-  { value: "sun", label: "Sun" },
-];
+export interface AtlasFilters {
+  tradition: string[];
+  setting: string[];
+  facility: string[];
+}
 
-const SETTINGS = [
-  { value: "hill", label: "Hill" },
-  { value: "river", label: "River" },
-  { value: "coast", label: "Coast" },
-  { value: "town", label: "Town" },
-  { value: "forest", label: "Forest" },
-];
-
-const FACILITIES = [
-  { value: "annadanam", label: "Annadanam" },
-  { value: "accommodation", label: "Accommodation" },
-  { value: "step_free_approach", label: "Step-free approach" },
-  { value: "major_festival", label: "Major festival" },
-];
+export interface StateChoice {
+  slug: string;
+  en: string;
+  te?: string;
+}
 
 interface FiltersSheetProps {
   open: boolean;
-  filters: {
-    tradition: string[];
-    setting: string[];
-    facility: string[];
-  };
-  onFilterChange: (category: "tradition" | "setting" | "facility", value: string) => void;
+  filters: AtlasFilters;
+  onFilterChange: (category: FilterCategory, value: string) => void;
   onClear: () => void;
   onClose: () => void;
+  locale: "en" | "te";
+  /** Current state, or "all". */
+  stateSlug: string;
+  states: StateChoice[];
+  onSelectState: (slug: string) => void;
 }
 
+/**
+ * Filters (spec 8.3): State as a searchable list, then Tradition, Deity, Setting and visit
+ * features. Changes apply at once; on phones "Show temples" closes the sheet.
+ */
 export function FiltersSheet({
   open,
   filters,
   onFilterChange,
   onClear,
   onClose,
+  locale,
+  stateSlug,
+  states,
+  onSelectState,
 }: FiltersSheetProps) {
-  const hasFilters = [
-    ...filters.tradition,
-    ...filters.setting,
-    ...filters.facility,
-  ].length;
+  const te = locale === "te";
+  const titleId = useId();
+  const [stateQuery, setStateQuery] = useState("");
+  const active = filters.tradition.length + filters.setting.length + filters.facility.length;
+
+  const visibleStates = useMemo(() => {
+    const q = stateQuery.trim().toLowerCase();
+    if (!q) return states;
+    return states.filter((s) => s.en.toLowerCase().includes(q) || (s.te ?? "").includes(stateQuery.trim()));
+  }, [stateQuery, states]);
 
   return (
-    <aside className={`sheet ${open ? "open" : ""}`} aria-label="Filters">
+    <aside className={`sheet filters-sheet ${open ? "open" : ""}`} aria-labelledby={titleId}>
       <div className="sheet-handle" aria-hidden="true" />
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-        <h2>Filters</h2>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close filters"
-          style={{
-            background: "transparent",
-            border: "0",
-            color: "var(--color-black-stone)",
-            padding: 4,
-          }}
-        >
-          <X size={20} />
+      <div className="filters-sheet-head">
+        <h2 id={titleId}>{te ? "వడపోతలు" : "Filters"}</h2>
+        <button type="button" className="filters-sheet-close" onClick={onClose} aria-label={te ? "మూసివేయండి" : "Close filters"}>
+          <Glyph name="close" size={20} />
         </button>
       </div>
-      {hasFilters > 0 && (
-        <p style={{ margin: "4px 0 0" }}>
-          {hasFilters} {hasFilters === 1 ? "filter" : "filters"} active
-        </p>
-      )}
 
-      <div className="filter-group">
-        <strong>Deity / Tradition</strong>
-        {TRADITIONS.map((t) => (
-          <label key={t.value} className="check">
-            <input
-              type="checkbox"
-              checked={filters.tradition.includes(t.value)}
-              onChange={() => onFilterChange("tradition", t.value)}
-            />
-            {t.label}
-          </label>
+      <div className="filters-sheet-body">
+        <fieldset className="filter-group">
+          <legend>
+            State
+            <span lang="te" className="filters-native">
+              రాష్ట్రం
+            </span>
+          </legend>
+          <input
+            type="search"
+            className="filters-state-search"
+            value={stateQuery}
+            onChange={(e) => setStateQuery(e.target.value)}
+            placeholder={te ? "రాష్ట్రాన్ని వెతకండి" : "Find a state or union territory"}
+            aria-label={te ? "రాష్ట్రాన్ని వెతకండి" : "Find a state or union territory"}
+          />
+          <ul className="filters-state-list">
+            {visibleStates.map((st) => {
+              const current = st.slug === stateSlug;
+              return (
+                <li key={st.slug}>
+                  <button
+                    type="button"
+                    className="filters-state-row"
+                    aria-current={current ? "true" : undefined}
+                    onClick={() => onSelectState(st.slug)}
+                  >
+                    <span>{st.en}</span>
+                    {st.te ? (
+                      <span lang="te" className="filters-native">
+                        {st.te}
+                      </span>
+                    ) : null}
+                    {current ? <Glyph name="check" size={16} /> : null}
+                  </button>
+                </li>
+              );
+            })}
+          </ul>
+        </fieldset>
+
+        {FILTER_GROUPS.map((group) => (
+          <fieldset key={group.id} className="filter-group">
+            <legend>
+              {group.en}
+              <span lang="te" className="filters-native">
+                {group.te}
+              </span>
+            </legend>
+            {group.options.map((opt) => (
+              <label key={opt.value} className="check">
+                <input
+                  type="checkbox"
+                  checked={filters[group.category].includes(opt.value)}
+                  onChange={() => onFilterChange(group.category, opt.value)}
+                />
+                <span>{opt.en}</span>
+                <span lang="te" className="filters-native">
+                  {opt.te}
+                </span>
+              </label>
+            ))}
+          </fieldset>
         ))}
       </div>
 
-      <div className="filter-group">
-        <strong>Setting</strong>
-        {SETTINGS.map((s) => (
-          <label key={s.value} className="check">
-            <input
-              type="checkbox"
-              checked={filters.setting.includes(s.value)}
-              onChange={() => onFilterChange("setting", s.value)}
-            />
-            {s.label}
-          </label>
-        ))}
-      </div>
-
-      <div className="filter-group">
-        <strong>Visit feature</strong>
-        {FACILITIES.map((f) => (
-          <label key={f.value} className="check">
-            <input
-              type="checkbox"
-              checked={filters.facility.includes(f.value)}
-              onChange={() => onFilterChange("facility", f.value)}
-            />
-            {f.label}
-          </label>
-        ))}
-      </div>
-
-      {hasFilters > 0 && (
-        <button type="button" className="clear" onClick={onClear}>
-          Clear all filters
+      <div className="filters-sheet-foot">
+        {active > 0 ? (
+          <button type="button" className="clear" onClick={onClear}>
+            {te ? "అన్నీ తొలగించు" : "Clear all"}
+          </button>
+        ) : (
+          <span />
+        )}
+        <button type="button" className="filters-done" onClick={onClose}>
+          {te ? "ఆలయాలు చూపు" : "Show temples"}
         </button>
-      )}
+      </div>
     </aside>
   );
 }

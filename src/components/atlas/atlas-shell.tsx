@@ -1,17 +1,30 @@
 "use client";
-// Grid shell: .app{display:grid; grid-template-rows:68px 1fr; min-height:100dvh}
-// .map-area{position:relative; overflow:hidden} — mobile 112px 1fr via atlas.css
+// Grid shell: .app{display:grid; grid-template-rows:64px 1fr; min-height:100dvh}. On phones the
+// header floats over the map (spec 4.3) and the shared bottom tabs replace the old tab bar.
 
 import { useState, useCallback, useMemo, useEffect, useRef, startTransition } from "react";
 import { useRouter } from "next/navigation";
 import "@/app/atlas.css";
 import dynamic from "next/dynamic";
-import { AppHeader } from "./app-header";
+import { SiteHeader, SiteTabs } from "@/components/site/site-header";
+import { districtFromPath } from "@/components/site/atlas-paths";
+import type { OmniboxHit } from "@/components/site/omnibox";
+import { FiltersControl, FilterTokens } from "./filters-control";
+import type { AtlasFilters } from "./filters-sheet";
+import type { FilterCategory } from "@/lib/atlas/filter-options";
+import {
+  EMPTY_ATLAS_STATE,
+  isHistoryStep,
+  parseAtlasState,
+  serializeAtlasState,
+  type AtlasUrlState,
+  type MapCamera,
+} from "@/lib/atlas/url-state";
+import { useLanguage } from "@/context/LanguageContext";
 import { ExploreSheet, type ExploreTemple, type SheetSnap } from "./explore-sheet";
 import { MapDock } from "./map-dock";
 import { RouteBand, type SacredRoute } from "./route-band";
 import type { DistrictWithCount } from "@/lib/queries/public";
-import { Compass, MapPin, SlidersHorizontal, Bookmark, ChevronDown, X, Check } from "lucide-react";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import type { MapPadding, MapViewport, UserLocation } from "./atlas-map";
@@ -142,7 +155,23 @@ interface AtlasShellProps {
   templeCount: number;
   districts: DistrictWithCount[];
   initialDistrictSlug?: string | null;
-  initialTempleSlug?: string | null;
+  /** The view read from the page address on the server (spec 4.2). */
+  initialUrlState?: AtlasUrlState;
+}
+
+const CAMERA_WRITE_DELAY_MS = 400;
+
+function filtersFromUrl(state: AtlasUrlState): AtlasFilters {
+  return { tradition: state.traditions, setting: state.settings, facility: state.facilities };
+}
+
+function isRealState(slug: string): boolean {
+  return Boolean(slug) && slug !== "all" && slug !== "pan-india";
+}
+
+function cameraFromViewport(v: MapViewport | null): MapCamera | null {
+  if (!v || !v.userMoved) return null;
+  return { lng: v.center[0], lat: v.center[1], zoom: v.zoom, bearing: v.bearing };
 }
 
 export function AtlasShell({
@@ -153,75 +182,106 @@ export function AtlasShell({
   templeCount,
   districts,
   initialDistrictSlug = null,
-  initialTempleSlug = null,
+  initialUrlState = EMPTY_ATLAS_STATE,
 }: AtlasShellProps) {
   const router = useRouter();
+  const { language: locale } = useLanguage();
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(initialDistrictSlug);
-  const [selectedTemple, setSelectedTemple] = useState<string | null>(initialTempleSlug);
+  // Selection is by temple slug, which is also the map's feature id and the `p` param.
+  const [selectedTemple, setSelectedTemple] = useState<string | null>(initialUrlState.place);
   const [urlHydrated, setUrlHydrated] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [showSaved, setShowSaved] = useState(false);
-  const [showStates, setShowStates] = useState(false);
-  const [stateQuery, setStateQuery] = useState("");
   // Details drawer is separate from selection: selecting shows the sheet card, Details opens the drawer.
-  const [detailsOpen, setDetailsOpen] = useState(Boolean(initialTempleSlug));
+  const [detailsOpen, setDetailsOpen] = useState(false);
   const [viewport, setViewport] = useState<MapViewport | null>(null);
   const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
+  const [locateRequest, setLocateRequest] = useState(0);
   const [sheetHeight, setSheetHeight] = useState(0);
   const [sheetWidth, setSheetWidth] = useState(0);
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>("peek");
   const { savedTempleIds: savedIds, toggleSave } = useSavedPlaces();
   const savedTempleIds = useMemo(() => new Set(savedIds), [savedIds]);
-  const [locale, setLocale] = useState<"en" | "te">("en");
-  const [filters, setFilters] = useState<{
-    tradition: string[];
-    setting: string[];
-    facility: string[];
-  }>({ tradition: [], setting: [], facility: [] });
+  const [filters, setFilters] = useState<AtlasFilters>(() => filtersFromUrl(initialUrlState));
+  // Params this phase reads and writes back unchanged (architecture, era, layers, circuit, view).
+  const passThroughRef = useRef(initialUrlState);
+  const [initialCamera] = useState<MapCamera | null>(initialUrlState.camera);
+  // What the shell last wrote to the address; null means "whatever the address says now".
+  const lastWrittenRef = useRef<{ path: string; state: AtlasUrlState } | null>(null);
+  // The first write tidies the address the page opened on (e.g. ?district=), so it replaces.
+  const firstWriteRef = useRef(true);
 
   const handleToggleSave = useCallback((templeId: string) => {
     toggleSave(templeId);
   }, [toggleSave]);
 
-  // Read ?district=&temple= on client mount + popstate without useSearchParams() SSR bailout
+  // Read the address on mount and on back/forward. The server already parsed the same params, so
+  // this only matters for history steps and for links from before the revamp (?district=).
   useEffect(() => {
     const syncFromLocation = () => {
       const params = new URLSearchParams(window.location.search);
-      const urlDistrict = params.get("district") || initialDistrictSlug;
-      const urlTemple = params.get("temple") || initialTempleSlug;
-      setSelectedDistrict(urlDistrict);
-      setSelectedTemple(urlTemple);
-      // A ?temple= deep link keeps opening the details drawer, as it did before the sheet.
-      setDetailsOpen(Boolean(urlTemple));
+      const state = parseAtlasState(params);
+      passThroughRef.current = state;
+      lastWrittenRef.current = null;
+      setSelectedDistrict(districtFromPath(window.location.pathname) || params.get("district") || null);
+      setSelectedTemple(state.place);
+      setFilters(filtersFromUrl(state));
+      setDetailsOpen(false);
     };
     syncFromLocation();
+    if (window.location.hash === "#near-me") {
+      setLocateRequest((n) => n + 1);
+      window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
+    }
     setUrlHydrated(true);
     window.addEventListener("popstate", syncFromLocation);
     return () => window.removeEventListener("popstate", syncFromLocation);
-  }, [initialDistrictSlug, initialTempleSlug]);
+  }, []);
 
-  // Phase 5: deep-link ?district=&temple= — update URL via history.replaceState without router re-render loop
+  // Keep the address in step with the view (spec 4.2). A new place, filter or district is a history
+  // step; panning only replaces the entry, 400 ms after the camera settles.
+  const camera = cameraFromViewport(viewport);
+  const cameraKey = camera ? serializeAtlasState({ ...EMPTY_ATLAS_STATE, camera }) : "";
   useEffect(() => {
     if (!urlHydrated) return;
-    const current = window.location.search.replace(/^\?/, "");
-    const params = new URLSearchParams(current);
-    if (selectedDistrict) params.set("district", selectedDistrict);
-    else params.delete("district");
-    if (selectedTemple) params.set("temple", selectedTemple);
-    else params.delete("temple");
-    params.sort();
-    const next = params.toString();
-    if (next !== current) {
-      const nextUrl = `${window.location.pathname}${next ? `?${next}` : ""}${window.location.hash}`;
-      window.history.replaceState(window.history.state, "", nextUrl);
+    const districtState = selectedDistrict
+      ? districts.find((d) => d.slug === selectedDistrict)?.stateSlug ?? stateSlug
+      : stateSlug;
+    const path = selectedDistrict && isRealState(districtState)
+      ? `/${districtState}/districts/${selectedDistrict}`
+      : isRealState(stateSlug)
+        ? `/${stateSlug}`
+        : "/";
+    const next: AtlasUrlState = {
+      ...passThroughRef.current,
+      camera: camera,
+      traditions: filters.tradition,
+      settings: filters.setting,
+      facilities: filters.facility,
+      place: selectedTemple,
+    };
+    const query = serializeAtlasState(next);
+    const url = `${path}${query ? `?${query}` : ""}`;
+    const here = `${window.location.pathname}${window.location.search}`;
+    const last = lastWrittenRef.current ?? { path: window.location.pathname, state: parseAtlasState(new URLSearchParams(window.location.search)) };
+    const step = last.path !== path || isHistoryStep(last.state, next);
+    const write = () => {
+      lastWrittenRef.current = { path, state: next };
+      const first = firstWriteRef.current;
+      firstWriteRef.current = false;
+      if (url === here) return;
+      if (step && !first) window.history.pushState(window.history.state, "", url);
+      else window.history.replaceState(window.history.state, "", url);
+    };
+    if (step) {
+      write();
+      return;
     }
-  }, [selectedDistrict, selectedTemple, urlHydrated]);
-
-  const preloadDistrict = useCallback((slug: string) => {
-    fetch(`/api/v1/temples?district=${encodeURIComponent(slug)}&limit=100`, {
-      headers: { accept: "application/json" },
-    }).catch(() => {});
-  }, []);
+    const timer = window.setTimeout(write, CAMERA_WRITE_DELAY_MS);
+    return () => window.clearTimeout(timer);
+    // camera is read through cameraKey so a new viewport object with the same camera writes nothing
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [urlHydrated, selectedDistrict, selectedTemple, filters, cameraKey, stateSlug, districts]);
 
   const handleDistrictSelect = useCallback(
     (districtSlug: string) => {
@@ -245,7 +305,7 @@ export function AtlasShell({
   // Sheet rows and back: selection only.
   const handleSheetSelect = useCallback((temple: ExploreTemple | null) => {
     startTransition(() => {
-      setSelectedTemple(temple ? temple.id : null);
+      setSelectedTemple(temple ? temple.slug || temple.id : null);
       setDetailsOpen(false);
     });
   }, []);
@@ -257,11 +317,11 @@ export function AtlasShell({
     });
   }, []);
 
-  // Saved sheet and header search: the user asked for this temple, so open its details.
+  // Saved sheet: the user asked for this temple, so open its details.
   const handleSelectDistrictAndTemple = useCallback(
     (districtSlug: string, templeId: string) => {
       startTransition(() => {
-        setSelectedDistrict(districtSlug);
+        setSelectedDistrict(districtSlug || null);
         setSelectedTemple(templeId);
         setDetailsOpen(true);
       });
@@ -286,32 +346,59 @@ export function AtlasShell({
   const handleToggleFilters = useCallback(() => {
     setShowFilters((v) => !v);
     setShowSaved(false);
-    setShowStates(false);
   }, []);
 
   const handleToggleSaved = useCallback(() => {
     setShowSaved((v) => !v);
     setShowFilters(false);
-    setShowStates(false);
-  }, []);
-
-  const handleToggleStates = useCallback(() => {
-    setShowStates((v) => !v);
-    setShowFilters(false);
-    setShowSaved(false);
   }, []);
 
   const closeAllSheets = useCallback(() => {
     setShowFilters(false);
     setShowSaved(false);
-    setShowStates(false);
     setDetailsOpen(false);
   }, []);
 
+  const handleNearMe = useCallback(() => {
+    closeAllSheets();
+    setLocateRequest((n) => n + 1);
+  }, [closeAllSheets]);
+
+  // A temple or district in this atlas stays here; anything in another state opens that atlas.
+  const inThisAtlas = useCallback(
+    (hitState: string | null) => !isRealState(stateSlug) || hitState === stateSlug,
+    [stateSlug]
+  );
+
+  const handleShowOnMap = useCallback(
+    (hit: OmniboxHit) => {
+      if (!inThisAtlas(hit.stateSlug)) {
+        if (hit.stateSlug) router.push(`/${hit.stateSlug}?p=${encodeURIComponent(hit.slug)}`);
+        return;
+      }
+      startTransition(() => {
+        if (hit.districtSlug) setSelectedDistrict(hit.districtSlug);
+        setSelectedTemple(hit.slug);
+        setDetailsOpen(false);
+      });
+    },
+    [inThisAtlas, router]
+  );
+
+  const handleFrameDistrict = useCallback(
+    (hit: OmniboxHit) => {
+      if (!inThisAtlas(hit.stateSlug) || !districts.some((d) => d.slug === hit.slug)) return false;
+      handleDistrictSelect(hit.slug);
+      return true;
+    },
+    [inThisAtlas, districts, handleDistrictSelect]
+  );
+
   const activeFilterCount = filters.tradition.length + filters.setting.length + filters.facility.length;
-  const hasOpenMobileSheet = showFilters || showSaved || showStates || detailsOpen;
-  // The mobile tab bar gives way to the explore sheet at full height and while a temple is selected.
+  const hasOpenMobileSheet = showFilters || showSaved || detailsOpen;
+  // The tabs give way to the explore sheet at full height and while a temple is selected.
   const tabBarHidden = selectedTemple !== null || sheetSnap === "full";
+  const showTokens = activeFilterCount > 0 && !showFilters;
   // Desktop state overview: the dock and routes band stack at the bottom of the map area. Measure the
   // stack so the camera centres above it; mobile has no such stack (the sheet's height covers it).
   const isDesktop = useIsDesktop();
@@ -331,9 +418,14 @@ export function AtlasShell({
     return () => ro.disconnect();
   }, [showDesktopBottom]);
   const mapPadding = useMemo<MapPadding>(
-    // On phones the search bar and filter chips float over the map's top edge.
-    () => ({ top: sheetWidth > 0 ? 0 : 112, right: 0, bottom: sheetHeight + bottomStackPx, left: sheetWidth }),
-    [sheetHeight, sheetWidth, bottomStackPx]
+    // On phones the search bar (and the filter tokens under it) float over the map's top edge.
+    () => ({
+      top: sheetWidth > 0 ? (showTokens ? 52 : 0) : showTokens ? 112 : 72,
+      right: 0,
+      bottom: sheetHeight + bottomStackPx,
+      left: sheetWidth,
+    }),
+    [sheetHeight, sheetWidth, bottomStackPx, showTokens]
   );
 
   const handleRouteSelect = useCallback(
@@ -344,26 +436,33 @@ export function AtlasShell({
     [handleDistrictSelect, handleTempleSelect]
   );
 
-  const handleToggleLocale = useCallback(() => {
-    setLocale((l) => (l === "en" ? "te" : "en"));
+  const handleFilterChange = useCallback((category: FilterCategory, value: string) => {
+    setFilters((prev) => {
+      const current = prev[category];
+      const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
+      return { ...prev, [category]: next };
+    });
   }, []);
-
-  const handleFilterChange = useCallback(
-    (category: "tradition" | "setting" | "facility", value: string) => {
-      setFilters((prev) => {
-        const current = prev[category];
-        const next = current.includes(value)
-          ? current.filter((v) => v !== value)
-          : [...current, value];
-        return { ...prev, [category]: next };
-      });
-    },
-    []
-  );
 
   const handleClearFilters = useCallback(() => {
     setFilters({ tradition: [], setting: [], facility: [] });
   }, []);
+
+  // A state switch keeps the filters (spec 8.3) and drops the place and camera.
+  const handleSelectState = useCallback(
+    (slug: string) => {
+      setShowFilters(false);
+      const query = serializeAtlasState({
+        ...EMPTY_ATLAS_STATE,
+        traditions: filters.tradition,
+        settings: filters.setting,
+        facilities: filters.facility,
+      });
+      const path = slug === "all" ? "/" : `/${slug}`;
+      router.push(`${path}${query ? `?${query}` : ""}`);
+    },
+    [filters, router]
+  );
 
   // Correctly match by slug or ID
   const selectedDistrictData = selectedDistrict
@@ -381,177 +480,38 @@ export function AtlasShell({
     });
     return () => { cancelled = true; };
   }, []);
-  const INDIA_STATES = indiaStates;
 
   return (
     <div className={`atlas-root app ${selectedDistrict ? "is-district" : ""}`}>
-      <AppHeader
-        locale={locale}
-        savedCount={savedTempleIds.size}
-        showFilters={showFilters}
-        showSaved={showSaved}
-        onToggleFilters={handleToggleFilters}
-        onToggleSaved={handleToggleSaved}
-        onToggleLocale={handleToggleLocale}
-        onSelectDistrict={handleDistrictSelect}
-        onSelectTemple={handleSelectDistrictAndTemple}
-      />
-      {/* Subnav Bars: State Switcher + Tradition Filter Chips */}
-      <div
-        className="atlas-subnav-bars"
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          flexShrink: 0,
-          zIndex: 10,
-          width: "100%",
-          maxWidth: "100%",
-          minWidth: 0,
-          overflow: "hidden",
+      <SiteHeader
+        variant="atlas"
+        omnibox={{
+          onShowOnMap: handleShowOnMap,
+          onFrameDistrict: handleFrameDistrict,
+          trailing: (
+            <FiltersControl
+              count={activeFilterCount}
+              open={showFilters}
+              onToggle={handleToggleFilters}
+              locale={locale}
+            />
+          ),
         }}
-      >
-        {/* Pan-India Sovereign State Switcher Strip (Desktop) */}
-        <div
-          className="subnav-strip subnav-strip-states"
-          role="navigation"
-          aria-label="India States & Union Territories"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            flexWrap: "nowrap",
-            gap: 6,
-            padding: "6px 16px",
-            background: "var(--color-jasmine-raised)",
-            borderBottom: "1px solid var(--color-light-sandalwood)",
-            overflowX: "auto",
-            overflowY: "hidden",
-            width: "100%",
-            maxWidth: "100%",
-            minWidth: 0,
-            scrollbarWidth: "none",
-            whiteSpace: "nowrap",
-            fontSize: 12,
-          }}
-        >
-          <span className="subnav-label" style={{ fontWeight: 600, color: "var(--color-black-stone)", flexShrink: 0, fontSize: 11, letterSpacing: "0.04em", textTransform: "uppercase" }}>
-            {locale === "en" ? "State / UT:" : "రాష్ట్రం / యు.టి:"}
-          </span>
-          {INDIA_STATES.map((st) => {
-            const isCurrent = (stateSlug === "all" && st.slug === "all") || (stateSlug === st.slug);
-            return (
-              <button
-                key={st.slug}
-                type="button"
-                onClick={() => {
-                  if (st.slug === "all") {
-                    router.push("/");
-                  } else {
-                    router.push(`/${st.slug}`);
-                  }
-                }}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 4,
-                  padding: "3px 9px",
-                  borderRadius: 999,
-                  fontSize: 11,
-                  fontWeight: isCurrent ? 600 : 500,
-                  border: isCurrent ? "1px solid var(--color-kumkum)" : "1px solid var(--color-light-sandalwood)",
-                  background: isCurrent ? "var(--color-kumkum)" : "#fff",
-                  color: isCurrent ? "#fff" : "var(--color-black-stone)",
-                  cursor: "pointer",
-                  transition: "all 0.15s ease",
-                  flexShrink: 0,
-                }}
-              >
-                {st.slug === "all" ? (locale === "te" ? "అఖిల భారత (All India)" : "All India") : (locale === "te" && st.te ? st.te : st.en)}
-              </button>
-            );
-          })}
-        </div>
-        {/* Quick Tradition & Landscape Filter Chips (+ Mobile State Picker Pill) */}
-        <div
-          className="subnav-strip subnav-strip-chips"
-          role="navigation"
-          aria-label="Traditions and settings"
-          style={{
-            display: "flex",
-            alignItems: "center",
-            flexWrap: "nowrap",
-            gap: 6,
-            padding: "6px 16px",
-            background: "var(--color-jasmine-raised)",
-            borderBottom: "1px solid var(--color-light-sandalwood)",
-            overflowX: "auto",
-            overflowY: "hidden",
-            width: "100%",
-            maxWidth: "100%",
-            minWidth: 0,
-            scrollbarWidth: "none",
-            whiteSpace: "nowrap",
-            fontSize: 12,
-          }}
-        >
-          <button
-            type="button"
-            className="mobile-state-chip"
-            onClick={handleToggleStates}
-            aria-label={`${stateSlug === "all" ? (locale === "en" ? "All India" : "అఖిల భారత") : (locale === "te" && stateNameTe ? stateNameTe : stateName)} — Select State or Union Territory`}
-          >
-            <MapPin size={12} />
-            <span>{stateSlug === "all" ? (locale === "en" ? "All India" : "అఖిల భారత") : (locale === "te" && stateNameTe ? stateNameTe : stateName)}</span>
-            <ChevronDown size={12} />
-          </button>
-          <span className="subnav-label" style={{ fontWeight: 600, color: "var(--color-black-stone)", flexShrink: 0, fontSize: 11, letterSpacing: "0.04em", textTransform: "uppercase" }}>
-            {locale === "en" ? "Tradition:" : "సంప్రదాయం:"}
-          </span>
-          {[
-            { id: "all", labelEn: "All Traditions", labelTe: "అన్ని సంప్రదాయాలు", type: "tradition" as const },
-            { id: "shiva", labelEn: "Shaiva (శివ)", labelTe: "శైవ", type: "tradition" as const },
-            { id: "vishnu", labelEn: "Vaishnava (విష్ణు)", labelTe: "వైష్ణవ", type: "tradition" as const },
-            { id: "shakti", labelEn: "Shakta (శక్తి)", labelTe: "శాక్త", type: "tradition" as const },
-            { id: "hill", labelEn: "Hill / Mountain", labelTe: "కొండ ఆలయాలు", type: "setting" as const },
-            { id: "river", labelEn: "River / Coast", labelTe: "తీర / నదీ క్షేత్రాలు", type: "setting" as const },
-          ].map((chip) => {
-            const isSelected = chip.id === "all"
-              ? (chip.type === "tradition" ? filters.tradition.length === 0 : filters.setting.length === 0)
-              : (chip.type === "tradition" ? filters.tradition.includes(chip.id) : filters.setting.includes(chip.id));
-            return (
-              <button
-                key={chip.id}
-                type="button"
-                onClick={() => {
-                  if (chip.id === "all") {
-                    setFilters((prev) => ({ ...prev, [chip.type]: [] }));
-                  } else {
-                    handleFilterChange(chip.type, chip.id);
-                  }
-                }}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 4,
-                  padding: "4px 10px",
-                  borderRadius: 999,
-                  fontSize: 11,
-                  fontWeight: isSelected ? 600 : 500,
-                  border: isSelected ? "1px solid var(--color-kumkum)" : "1px solid var(--color-light-sandalwood)",
-                  background: isSelected ? "var(--color-kumkum)" : "var(--color-pale-sandalwood)",
-                  color: isSelected ? "#fff" : "var(--color-black-stone)",
-                  cursor: "pointer",
-                  transition: "all 0.15s ease",
-                  flexShrink: 0,
-                }}
-              >
-                {locale === "te" ? chip.labelTe : chip.labelEn}
-              </button>
-            );
-          })}
-        </div>
-      </div>
+        onSavedClick={handleToggleSaved}
+        savedOpen={showSaved}
+      />
 
       <div className="map-area">
+        {showTokens && (
+          <FilterTokens
+            className="atlas-tokens"
+            filters={filters}
+            onRemove={handleFilterChange}
+            onClear={handleClearFilters}
+            locale={locale}
+          />
+        )}
+
         {showFilters && (
           <FiltersSheet
             open={showFilters}
@@ -559,6 +519,10 @@ export function AtlasShell({
             onFilterChange={handleFilterChange}
             onClear={handleClearFilters}
             onClose={() => setShowFilters(false)}
+            locale={locale}
+            stateSlug={stateSlug}
+            states={indiaStates}
+            onSelectState={handleSelectState}
           />
         )}
 
@@ -634,6 +598,8 @@ export function AtlasShell({
           onViewportChange={setViewport}
           onUserLocation={setUserLocation}
           padding={mapPadding}
+          initialCamera={initialCamera}
+          locateRequest={locateRequest}
         />
 
         <ExploreSheet
@@ -691,57 +657,6 @@ export function AtlasShell({
           />
         )}
 
-        {/* Mobile-first States & Union Territories Bottom Sheet */}
-        <aside
-          className={`sheet states-sheet ${showStates ? "open" : ""}`}
-          aria-label="Select State or Union Territory"
-        >
-          <div className="sheet-handle" aria-hidden="true" />
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-            <h2>{locale === "en" ? "States & UTs" : "రాష్ట్రాలు & యు.టి"}</h2>
-            <button
-              type="button"
-              onClick={() => setShowStates(false)}
-              aria-label="Close states picker"
-              style={{ background: "transparent", border: 0, color: "var(--color-black-stone)", padding: 6 }}
-            >
-              <X size={20} />
-            </button>
-          </div>
-          <input
-            type="search"
-            className="states-search-input"
-            value={stateQuery}
-            onChange={(e) => setStateQuery(e.target.value)}
-            placeholder={locale === "en" ? "Filter 36 states & UTs…" : "రాష్ట్రాన్ని వెతకండి…"}
-          />
-          <div className="states-sheet-list">
-            {INDIA_STATES.filter((st) => {
-              const q = stateQuery.trim().toLowerCase();
-              if (!q) return true;
-              return st.en.toLowerCase().includes(q) || (st.te && st.te.toLowerCase().includes(q));
-            }).map((st) => {
-              const isCurrent = (stateSlug === "all" && st.slug === "all") || stateSlug === st.slug;
-              return (
-                <button
-                  key={st.slug}
-                  type="button"
-                  className={`states-sheet-row ${isCurrent ? "is-current" : ""}`}
-                  onClick={() => {
-                    setShowStates(false);
-                    setStateQuery("");
-                    if (st.slug === "all") router.push("/");
-                    else router.push(`/${st.slug}`);
-                  }}
-                >
-                  <span>{locale === "te" && st.te ? st.te : st.en}</span>
-                  {isCurrent && <Check size={16} />}
-                </button>
-              );
-            })}
-          </div>
-        </aside>
-
         {detailsOpen && selectedTemple !== null && (
           <TempleDrawer
             templeId={selectedTemple}
@@ -754,51 +669,12 @@ export function AtlasShell({
         )}
       </div>
 
-      {/* Native Mobile-First Bottom Tab Bar (hidden on desktop and when TempleDrawer is open) */}
-      <nav className={`mobile-tab-bar ${tabBarHidden ? "is-hidden" : ""}`} aria-label="Mobile navigation">
-        <button
-          type="button"
-          className={`mobile-tab ${!showStates && !showFilters && !showSaved ? "is-active" : ""}`}
-          onClick={() => {
-            setShowStates(false);
-            setShowFilters(false);
-            setShowSaved(false);
-          }}
-        >
-          <Compass size={20} />
-          <span>{locale === "en" ? "Explore" : "అన్వేషించు"}</span>
-        </button>
-        <button
-          type="button"
-          className={`mobile-tab ${showStates ? "is-active" : ""}`}
-          onClick={handleToggleStates}
-        >
-          <MapPin size={20} />
-          <span>{locale === "en" ? "States" : "రాష్ట్రాలు"}</span>
-        </button>
-        <button
-          type="button"
-          className={`mobile-tab ${showFilters ? "is-active" : ""}`}
-          onClick={handleToggleFilters}
-        >
-          <span className="mobile-tab-icon-wrap">
-            <SlidersHorizontal size={20} />
-            {activeFilterCount > 0 && <i className="mobile-tab-badge">{activeFilterCount}</i>}
-          </span>
-          <span>{locale === "en" ? "Filters" : "ఫిల్టర్లు"}</span>
-        </button>
-        <button
-          type="button"
-          className={`mobile-tab ${showSaved ? "is-active" : ""}`}
-          onClick={handleToggleSaved}
-        >
-          <span className="mobile-tab-icon-wrap">
-            <Bookmark size={20} />
-            {savedTempleIds.size > 0 && <i className="mobile-tab-badge">{savedTempleIds.size}</i>}
-          </span>
-          <span>{locale === "en" ? "Saved" : "దాచినవి"}</span>
-        </button>
-      </nav>
+      <SiteTabs
+        onNearMe={handleNearMe}
+        onSavedClick={handleToggleSaved}
+        savedOpen={showSaved}
+        hidden={tabBarHidden}
+      />
     </div>
   );
 }

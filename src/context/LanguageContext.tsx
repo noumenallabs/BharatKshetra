@@ -23,13 +23,13 @@ const DICTIONARY: Record<string, Record<Language, string>> = {
   // Navigation Links
   nav_atlas: { en: "Atlas", te: "పటం" },
   nav_districts: { en: "26 Districts", te: "26 జిల్లాలు" },
-  nav_circuits: { en: "Sacred Circuits", te: "పుణ్యక్షేత్ర యాత్రలు" },
+  nav_circuits: { en: "Circuits", te: "యాత్రలు" },
   nav_about: { en: "About", te: "పరిచయం" },
   nav_methodology: { en: "Methodology", te: "పరిశోధనా విధానం" },
   nav_corrections: { en: "Corrections", te: "సవరణలు & చేర్పులు" },
   nav_admin: { en: "Admin", te: "నిర్వాహణ" },
   nav_search_placeholder: { en: "Search temples, deities, districts, routes... (Cmd+K)", te: "ఆలయాలు, దేవతలు, జిల్లాలు, మార్గాలు శోధించండి... (Cmd+K)" },
-  nav_saved: { en: "Saved Places", te: "దాచిన క్షేత్రాలు" },
+  nav_saved: { en: "Saved", te: "దాచినవి" },
 
   // Hero & Metrics
   hero_title_prefix: { en: "Living Atlas of", te: "ఆంధ్రప్రదేశ్" },
@@ -118,6 +118,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const [language, setLanguageState] = useState<Language>(() => {
     if (typeof window === "undefined") return "en";
     try {
+      // Share links carry the reader's language: ?lang=te (spec 12).
+      const fromUrl = new URLSearchParams(window.location.search).get("lang");
+      if (fromUrl === "en" || fromUrl === "te") return fromUrl as Language;
       const match =
         document.cookie.match(/(^|;\s*)bharatkshetra\.locale=([^;]+)/) ||
         document.cookie.match(/(^|;\s*)dvara\.locale=([^;]+)/);

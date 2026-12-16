@@ -67,6 +67,14 @@ export const listTemplesCached = cache(
   )
 );
 
+export const listRouteStatesBySlugCached = cache(
+  unstable_cache(
+    (slug: string) => publicCatalogService.listRouteStatesBySlug(slug),
+    ["listRouteStatesBySlug"],
+    { revalidate: 300, tags: ["routes"] }
+  )
+);
+
 export const getRouteCached = cache(
   unstable_cache(
     (state: string, slug: string) =>

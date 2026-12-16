@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { normaliseKind, searchResultHref } from "@/lib/search/result-href";
 
 interface SearchResult {
   type: "temple" | "district" | "route";
@@ -37,7 +38,7 @@ interface ApiRouteSummary {
 }
 
 // Published circuits from the public routes API (its default scope is Andhra Pradesh,
-// where every circuit is published today), so links use that state's route pages.
+// where every circuit is published today). Circuits open at /circuits/[slug].
 function useRouteSearchItems(): SearchResult[] {
   const [items, setItems] = useState<SearchResult[]>([]);
   useEffect(() => {
@@ -54,7 +55,7 @@ function useRouteSearchItems(): SearchResult[] {
             titleEn: r.title.en,
             titleTe: r.title.te,
             subtitle: `${r.theme} · ${r.geographicSpan} (${r.stopCount} shrines)`,
-            url: `/andhra-pradesh/routes/${r.slug}`,
+            url: `/circuits/${r.slug}`,
           }))
         );
       })
@@ -97,8 +98,13 @@ function SearchContent() {
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`search ${r.status}`))))
         .then((j) => {
           const items = (j?.data ?? j?.results ?? []) as any[];
-          const mapped: SearchResult[] = items.map((it: any) => ({
-            type: (it.kind === "district" ? "district" : it.kind === "route" ? "route" : "temple") as SearchResult["type"],
+          // Every result opens its own page (spec 8.7); a hit with no page is left out.
+          const mapped: SearchResult[] = items.flatMap((it: any) => {
+            const kind = normaliseKind(it.kind);
+            const url = searchResultHref({ kind, slug: it.slug, stateSlug: it.stateSlug });
+            if (!url) return [];
+            return [{
+            type: (kind === "circuit" ? "route" : kind === "temple" ? "temple" : "district") as SearchResult["type"],
             id: it.id,
             slug: it.slug,
             titleEn: it.title ?? it.titleEn ?? it.slug,
@@ -108,13 +114,9 @@ function SearchContent() {
             deity: it.deity,
             setting: it.setting,
             evidenceTier: it.evidenceTier,
-            url:
-              it.kind === "district"
-                ? `/?district=${it.slug}`
-                : it.kind === "route"
-                ? `/andhra-pradesh/routes/${it.slug}`
-                : `/?temple=${it.slug}`,
-          }));
+            url,
+            }];
+          });
           setLiveResults(mapped);
           setLiveError(null);
         })
