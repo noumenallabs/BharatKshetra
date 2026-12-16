@@ -387,7 +387,7 @@ A designed card for every published temple, made on the server, shared as an ima
   - Name in Tiro 64 over two lines, Telugu (or the state's script) under it at 44.
   - A locator: the district outline in hairline with the temple as a kumkum point, and the state outline at small scale beside it.
   - A four-cell fact grid, ruled in hairline: Tradition, Setting, Earliest dated record, Altitude. A cell with no data says "Not recorded", never left blank.
-  - Foot: status line if visit facts are unverified ("Visit facts not yet verified"), and the temple's short link on the production domain (section 17).
+  - Foot: status line if visit facts are unverified ("Visit facts not yet verified"), and the temple's short link. For now the address is `bharat-kshetra.vercel.app` (decided December 16, 2026). The card reads it from `NEXT_PUBLIC_SITE_URL`, so a later domain change regenerates every card with the new address; images already shared keep the old one.
 - **Flagship seal.** Flagship temples carry a small round kumkum seal with the state's name in Tiro around it. It is the card's only mark colour.
 - **Share.** The Share action offers "Share card" (the image with the link) and "Copy link". On phones it uses the Web Share API with the image file.
 
@@ -612,7 +612,7 @@ Studied December 15, 2026. Each line says what we take and where it lands in thi
 4. **Tradition marks review.** Deferred with the icon set to phase 7: who reviews the marks for each tradition before release?
 5. **Architecture data entry.** Deferred with the icon set to phase 7: who sets `architecture_style` for flagships, and from which sources? The column can still be added in phase 3.
 6. **Era bands.** Which historians or sources define the regional bands, and how are contested spans shown?
-7. **Domain.** Cards print a short link. Is there a production domain, or is `bharat-kshetra.vercel.app` the address for now?
+7. **Domain.** Decided December 16, 2026: `bharat-kshetra.vercel.app` for now. The code's default (`bharatkshetra.org` in `layout.tsx`) and the import's `bharatakshetras.org` should be made to agree when a domain is chosen.
 8. **Accounts.** "Visited" lives on the device until accounts exist. Are accounts planned?
 
 ## 18. Rollout
