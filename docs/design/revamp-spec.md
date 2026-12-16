@@ -54,7 +54,7 @@ The five gazetteer principles stand. These add to them.
 | `/[state]/temples/[slug]`                                                  | Temple page. The only canonical address for a temple.                                                        |
 | `/circuits`                                                                | Index of circuits.                                                                                           |
 | `/circuits/[slug]`                                                         | A circuit: ordered stops, route on the map, days and distance. Replaces `/[state]/routes/[slug]` (redirect). |
-| `/eras` and `/eras/[slug]`                                                 | Chronicle: short illustrated essays per era, each opening a map state. Phase 6.                              |
+| `/eras` and `/eras/[slug]`                                                 | Chronicle: short illustrated essays per era. Parked (8.8).                                                   |
 | `/search`                                                                  | Full results page. The omnibox in the header covers most searches.                                           |
 | `/saved`                                                                   | Your yatra: saved and visited places, your cards.                                                            |
 | `/about`, `/methodology`, `/sources`, `/corrections`, `/privacy`, `/terms` | Text pages. `/sources` is new and lists source collections with quality grades.                              |
@@ -86,7 +86,7 @@ Rules:
 
 The same header on every public page, built once. `Navbar.tsx` and the atlas header merge.
 
-- **Desktop, 64 px.** Wordmark left. Omnibox centre, 560 px wide. Right: Atlas, Circuits, Eras (phase 6), Saved with count, then the language switch `EN | తె`. The current section carries the kumkum underline.
+- **Desktop, 64 px.** Wordmark left. Omnibox centre, 560 px wide. Right: Atlas, Circuits, Saved with count, then the language switch `EN | తె`. The current section carries the kumkum underline.
 - **Phone.** A 56 px bar with wordmark and language switch on text pages. On atlas pages the bar is the omnibox itself, floating 12 px from the top over the map. Bottom tabs: **Map**, **Near me**, **Circuits**, **Saved**. States and Filters leave the tab bar (see 8.3).
 - Labels are the same everywhere: "Atlas", "Circuits", "Saved". Never "Sacred Circuits" or "Saved Places".
 
@@ -183,7 +183,9 @@ The list beside the map is the map in words.
 - `Esc`, a click on empty map or the card's close clears the selection. The URL keeps `p` until then.
 - Selecting from search or a shared link flies to zoom 14 (or the place's own band) over at most 1.2 s. Long jumps zoom out first, then in. With reduced motion, the map jumps.
 
-### 5.7 Time: the era scrubber
+### 5.7 Time: the era scrubber (parked)
+
+**Parked, December 16, 2026.** Not in any phase. Kept here in case the atlas needs it later. Until then, the place card and temple page still show each temple's earliest dated record, and the `temple_earliest_evidence` view still ships in phase 3. Every other mention of the era layer, the `y` parameter and the `eras` table in this spec waits on this section.
 
 The record of India's temples stretches over two thousand years. Readers should be able to see it build up.
 
@@ -232,14 +234,14 @@ Map tools sit in one vertical stack, top right on desktop, right edge above the 
 
 Layers panel, opened from the layers tool:
 
-| Layer          | Default   |                                                  |
-| -------------- | --------- | ------------------------------------------------ |
-| Terrain        | On        | Hillshade; contours at 12+.                      |
-| Sacred rivers  | On        | Emphasised courses and labels.                   |
-| District lines | On from 7 |                                                  |
-| Circuits       | Off       | All published circuits at 40 %.                  |
-| Density        | Off       | Section 5.3.                                     |
-| Era            | Off       | Shows the scrubber. Also reachable from Filters. |
+| Layer          | Default   |                                 |
+| -------------- | --------- | ------------------------------- |
+| Terrain        | On        | Hillshade; contours at 12+.     |
+| Sacred rivers  | On        | Emphasised courses and labels.  |
+| District lines | On from 7 |                                 |
+| Circuits       | Off       | All published circuits at 40 %. |
+| Density        | Off       | Section 5.3.                    |
+| Era            | Off       | Parked with 5.7.                |
 
 A **Key** link at the bottom of the panel opens a small legend: pin types, approximate locations, community pins, clusters, the era fade.
 
@@ -483,7 +485,9 @@ Footer copy only states what is true for this page's data. "Drawn from a Level A
 - **Era filter and search.** Search always looks across every era. When the era layer hides a result, the result still shows, marked "Outside the selected era", and opening it widens the span to include it.
 - Copy: the page title is "Search", not "Universal Sacred Search". Temples use the architecture glyph, never a building or bank icon.
 
-### 8.8 Eras (phase 6)
+### 8.8 Eras (parked)
+
+Parked with the era scrubber (5.7), December 16, 2026.
 
 A Chronicle in the Bharatrajya sense, written as a gazetteer would.
 
@@ -611,7 +615,7 @@ Studied December 15, 2026. Each line says what we take and where it lands in thi
 3. **Icon drawing.** Decided December 16, 2026: one generic temple icon (`kalasha`) for now; Claude draws the Shikhara set in phase 7.
 4. **Tradition marks review.** Deferred with the icon set to phase 7: who reviews the marks for each tradition before release?
 5. **Architecture data entry.** Deferred with the icon set to phase 7: who sets `architecture_style` for flagships, and from which sources? The column can still be added in phase 3.
-6. **Era bands.** Which historians or sources define the regional bands, and how are contested spans shown?
+6. **Era bands.** Parked with the era scrubber and Eras pages (5.7, 8.8), December 16, 2026. If they come back: which sources define the regional bands, and how are contested spans shown?
 7. **Domain.** Decided December 16, 2026: `bharat-kshetra.vercel.app` for now. The code's default (`bharatkshetra.org` in `layout.tsx`) and the import's `bharatakshetras.org` should be made to agree when a domain is chosen.
 8. **Accounts.** "Visited" lives on the device until accounts exist. Are accounts planned?
 
@@ -625,10 +629,10 @@ Each phase is one or a few pull requests, each shippable alone. Phase 1 (tokens)
 | 3. Data honesty    | Real districts, temple dedupe, `presiding_deity`, `architecture_style` column, `temple_earliest_evidence` view                                                                                                                      | District count matches the official list; "srisailam" returns one temple; the deity row shows a deity       |
 | 4. Map engine      | Own style from tokens on self-hosted tiles, terrain, sacred rivers, zoom bands, new pins (interim `kalasha` glyph), server clustering, list sync, server SVG first paint and fallback, compound footprints, performance budgets met | The budgets in 5.13 pass in CI on throttled runs; fallback renders India correctly at all three framings    |
 | 5. Places          | `PlaceCard`, `GazetteerRow` with glyph, temple page restructure, locator map, `KshetraCard` and OG images, Near me                                                                                                                  | Every temple has a card image; the temple page passes the order in 8.5                                      |
-| 6. Time and story  | `EraScrubber`, `eras` table, circuit geometry, elevation profiles and circuit pages on the map, historical journeys (first: the Tevaram saints), Chronicle essays (first two eras)                                                  | A reader can play Andhra Pradesh from 200 BCE to today and see the count line change honestly               |
+| 6. Journeys        | Circuit geometry, elevation profiles and circuit pages on the map, historical journeys (first: the Tevaram saints)                                                                                                                  | A reader can follow a circuit and the Tevaram saints' route on the map, stop by stop                        |
 | 7. Craft and reach | Full Shikhara icon set replacing Lucide, Your yatra with Visited, district and circuit cards, site plaque, offline circuits, text pages, admin on tokens, removal of legacy aliases and hex literals                                | No Lucide imports in public UI; no hex literals outside tokens; admin on the same system                    |
 
-Phases 3 and 4 can run in parallel. Phase 5 needs 3. Until phase 7, every pin uses the generic `kalasha` icon. Claude then draws the Shikhara set, and each glyph replaces `kalasha` where data is set.
+The era scrubber (5.7) and Eras pages (8.8) are parked and sit in no phase. Phases 3 and 4 can run in parallel. Phase 5 needs 3. Until phase 7, every pin uses the generic `kalasha` icon. Claude then draws the Shikhara set, and each glyph replaces `kalasha` where data is set.
 
 ## 19. How we will know it worked
 
