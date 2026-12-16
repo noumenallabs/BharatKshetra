@@ -53,16 +53,19 @@ const TRADITION_TO_URL: Record<string, string> = {
   vishnu: "vaishnava",
   shakti: "shakta",
 };
-const TRADITION_FROM_URL: Record<string, string> = Object.fromEntries(
-  Object.entries(TRADITION_TO_URL).map(([k, v]) => [v, k]),
-);
+const TRADITION_FROM_URL: Record<string, string> = {
+  shaiva: "shiva",
+  vaishnava: "vishnu",
+  shakta: "shakti",
+};
 
 const SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,119}$/;
 const LIST_MAX = 12;
+const ERA_RE = /^-?\d{1,4}(--?\d{1,4})?$/;
+const VIEW_RE = /^[a-z]+(:[a-z0-9-]{1,80})?$/;
 
-type ParamSource =
-  | URLSearchParams
-  | Record<string, string | string[] | undefined>;
+type ParamRecord = Record<string, string | string[] | undefined>;
+type ParamSource = URLSearchParams | ParamRecord;
 
 function entries(source: ParamSource): Array<[string, string]> {
   if (source instanceof URLSearchParams) return Array.from(source.entries());
@@ -178,17 +181,11 @@ export function parseAtlasState(source: ParamSource): AtlasUrlState {
       place = legacy.trim().toLowerCase();
   }
 
-  const eraRaw = firstValue(all, "y");
-  const era =
-    eraRaw && /^-?\d{1,4}(--?\d{1,4})?$/.test(eraRaw.trim())
-      ? eraRaw.trim()
-      : null;
+  const eraRaw = (firstValue(all, "y") ?? "").trim();
+  const era = ERA_RE.test(eraRaw) ? eraRaw : null;
 
-  const viewRaw = firstValue(all, "v");
-  const view =
-    viewRaw && /^[a-z]+(:[a-z0-9-]{1,80})?$/.test(viewRaw.trim())
-      ? viewRaw.trim()
-      : null;
+  const viewRaw = (firstValue(all, "v") ?? "").trim();
+  const view = VIEW_RE.test(viewRaw) ? viewRaw : null;
 
   return {
     camera,
