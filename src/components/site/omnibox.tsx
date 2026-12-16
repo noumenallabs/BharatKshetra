@@ -248,7 +248,14 @@ export function Omnibox({
   const showPanel = open && query.trim().length > 0;
   const activeId =
     showPanel && flat[active] ? `${listboxId}-${active}` : undefined;
-  let index = -1;
+  // Each group's first position in the flat option list, for ids and the active row.
+  const groupStart = groups.reduce<number[]>(
+    (starts, g, n) => [
+      ...starts,
+      n === 0 ? 0 : starts[n - 1] + groups[n - 1].items.length,
+    ],
+    [],
+  );
 
   return (
     <div className={styles.omnibox} ref={wrapRef}>
@@ -304,7 +311,7 @@ export function Omnibox({
             role="listbox"
             aria-label={te ? "శోధన ఫలితాలు" : "Search results"}
           >
-            {groups.map((group) => {
+            {groups.map((group, groupIndex) => {
               const label = SEARCH_GROUPS.find((g) => g.kind === group.kind);
               const labelId = `${listboxId}-${group.kind}`;
               return (
@@ -317,9 +324,8 @@ export function Omnibox({
                   <p id={labelId} className={styles.groupLabel}>
                     {te ? label?.te : label?.en}
                   </p>
-                  {group.items.map((hit) => {
-                    index += 1;
-                    const i = index;
+                  {group.items.map((hit, itemIndex) => {
+                    const i = groupStart[groupIndex] + itemIndex;
                     return (
                       <div
                         key={hit.id}
