@@ -288,6 +288,8 @@ A circuit page offers "Keep for offline": a service worker stores the basemap an
 
 A custom set drawn for this atlas, called **Shikhara**. Temples in India are recognised by their towers; the icons should be too. They replace Lucide in public UI so the whole interface reads as one hand.
 
+**For now (decided December 16, 2026):** every temple pin uses one generic temple icon, the `kalasha`, and the interface keeps Lucide. Claude draws the Shikhara set later, as SVG to the rules below, in phase 7. Nothing in phases 2 to 6 waits on it.
+
 ### 6.1 Construction
 
 - 24 px grid, 2 px padding, drawn as strokes at 1.5 px, butt caps, mitre joins, no fills except a single solid finial or bindu where the form needs a point of weight.
@@ -606,9 +608,9 @@ Studied December 15, 2026. Each line says what we take and where it lands in thi
 
 1. **Basemap hosting.** Decided December 16, 2026: Vercel Blob, with archives split under 512 MB (5.1). Still open: the spend alert amount.
 2. **Terrain source.** Decided December 16, 2026: Mapterhorn (5.2). Still to check in phase 4: the maximum useful zoom over India.
-3. **Icon drawing.** The Shikhara set needs one illustrator with knowledge of temple architecture. In house or commissioned? Budget and timeline.
-4. **Tradition marks review.** Who reviews the marks for each tradition before release?
-5. **Architecture data entry.** Who sets `architecture_style` for flagships, and from which sources?
+3. **Icon drawing.** Decided December 16, 2026: one generic temple icon (`kalasha`) for now; Claude draws the Shikhara set in phase 7.
+4. **Tradition marks review.** Deferred with the icon set to phase 7: who reviews the marks for each tradition before release?
+5. **Architecture data entry.** Deferred with the icon set to phase 7: who sets `architecture_style` for flagships, and from which sources? The column can still be added in phase 3.
 6. **Era bands.** Which historians or sources define the regional bands, and how are contested spans shown?
 7. **Domain.** Cards print a short link. Is there a production domain, or is `bharat-kshetra.vercel.app` the address for now?
 8. **Accounts.** "Visited" lives on the device until accounts exist. Are accounts planned?
@@ -626,7 +628,7 @@ Each phase is one or a few pull requests, each shippable alone. Phase 1 (tokens)
 | 6. Time and story  | `EraScrubber`, `eras` table, circuit geometry, elevation profiles and circuit pages on the map, historical journeys (first: the Tevaram saints), Chronicle essays (first two eras)                                                  | A reader can play Andhra Pradesh from 200 BCE to today and see the count line change honestly               |
 | 7. Craft and reach | Full Shikhara icon set replacing Lucide, Your yatra with Visited, district and circuit cards, site plaque, offline circuits, text pages, admin on tokens, removal of legacy aliases and hex literals                                | No Lucide imports in public UI; no hex literals outside tokens; admin on the same system                    |
 
-Phases 3 and 4 can run in parallel. Phase 5 needs 3. Icons (phase 7) can be drawn from now and land glyph by glyph; each glyph replaces `kalasha` where data is set.
+Phases 3 and 4 can run in parallel. Phase 5 needs 3. Until phase 7, every pin uses the generic `kalasha` icon. Claude then draws the Shikhara set, and each glyph replaces `kalasha` where data is set.
 
 ## 19. How we will know it worked
 
