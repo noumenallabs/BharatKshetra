@@ -96,7 +96,9 @@ The same header on every public page, built once. `Navbar.tsx` and the atlas hea
 
 Replace OpenFreeMap Positron with our own style on a self-hosted PMTiles extract.
 
-- **Tiles.** A Protomaps basemap extract covering India and its neighbours to zoom 15, served as one PMTiles file from object storage behind a CDN, read with HTTP range requests through the existing `pmtiles` protocol. Rebuilt monthly by a script in `scripts/tiles/`. Hosting cost is an open question (section 17).
+- **Tiles.** A Protomaps basemap extract covering India and its neighbours to zoom 15, stored in Vercel Blob as a public store and read with HTTP range requests through the existing `pmtiles` protocol. Rebuilt monthly by a script in `scripts/tiles/`.
+- **Under 512 MB per file.** Vercel's CDN does not cache a blob over 512 MB, so one multi-GB archive would miss the cache on every request and be charged each time. The build therefore splits the extract: one archive for all of India at zoom 0 to 10, and archives for zoom 11 to 15 cut by region, each kept under 500 MB. A small manifest (`tiles/manifest.json`) maps each region's bounds to its archive, and the client loads the archive for the view. The build fails if any archive passes 500 MB.
+- **Cost watch.** Blob data transfer and CDN requests are billed per use on Pro. Phase 4 sets a spend alert in Vercel Spend Management before the new basemap goes live, and the tile build reports total size per release.
 - **Style.** A hand-written style JSON in `src/lib/map/style/`, generated from `src/lib/design/tokens.ts` so map and UI share one source. No runtime "sanitising" of a third-party style.
 - **Boundary.** The Survey of India boundary layers stay authoritative and draw above the basemap's own boundaries, which are hidden. This is a legal requirement for maps of India, not a style choice.
 - **Glyphs.** Self-hosted font PBFs for Hind Guntur and Tiro Telugu, plus Noto Sans for Devanagari, Tamil, Kannada, Malayalam, Bengali, Gujarati, Gurmukhi and Odia so place labels render in their own scripts.
@@ -601,7 +603,7 @@ Studied December 15, 2026. Each line says what we take and where it lands in thi
 
 ## 17. Open questions
 
-1. **Basemap hosting.** An India PMTiles extract to zoom 15 is a few GB. Object storage with a CDN (Cloudflare R2, Vercel Blob or similar) costs money every month. Who approves the spend, and which provider?
+1. **Basemap hosting.** Decided December 16, 2026: Vercel Blob, with archives split under 512 MB (5.1). Still open: the spend alert amount.
 2. **Terrain source.** Candidates: Mapterhorn (open terrain-RGB tiles shipped as PMTiles in terrarium encoding, which MapLibre reads directly; its coverage started with Europe, so India's quality needs checking), AWS Terrain Tiles (Terrarium), or our own from SRTM or Copernicus DEM. Each needs its licence and attribution checked before use.
 3. **Icon drawing.** The Shikhara set needs one illustrator with knowledge of temple architecture. In house or commissioned? Budget and timeline.
 4. **Tradition marks review.** Who reviews the marks for each tradition before release?
