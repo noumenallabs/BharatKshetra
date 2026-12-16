@@ -113,8 +113,9 @@ export function parseCamera(raw: string | null | undefined): MapCamera | null {
   if (!/^-?\d+(\.\d+)?z$/.test(zoomPart)) return null;
   const zoom = Number(zoomPart.slice(0, -1));
   if (![lat, lng, zoom].every(Number.isFinite)) return null;
-  if (lat < -90 || lat > 90 || lng < -180 || lng > 180 || zoom < 0 || zoom > 22)
-    return null;
+  const inRange =
+    Math.abs(lat) <= 90 && Math.abs(lng) <= 180 && zoom >= 0 && zoom <= 22;
+  if (!inRange) return null;
   const camera: MapCamera = { lat, lng, zoom };
   for (const extra of parts.slice(3)) {
     const m = /^(-?\d+(?:\.\d+)?)([bp])$/.exec(extra);
@@ -144,7 +145,9 @@ function trimNumber(n: number, decimals: number): string {
 
 export function formatCamera(camera: MapCamera): string {
   const d = coordDecimals(camera.zoom);
-  let out = `${trimNumber(camera.lat, d)},${trimNumber(camera.lng, d)},${trimNumber(camera.zoom, 1)}z`;
+  const lat = trimNumber(camera.lat, d);
+  const lng = trimNumber(camera.lng, d);
+  let out = `${lat},${lng},${trimNumber(camera.zoom, 1)}z`;
   const bearing = Math.round(camera.bearing ?? 0);
   const pitch = Math.round(camera.pitch ?? 0);
   if (bearing !== 0 && bearing !== 360 && bearing !== -360)
@@ -212,10 +215,8 @@ export function serializeAtlasState(state: AtlasUrlState): string {
     if (values.length > 0)
       parts.push(`${key}=${values.map(encodeURIComponent).join(",")}`);
   };
-  push(
-    "t",
-    state.traditions.map((v) => TRADITION_TO_URL[v] ?? v),
-  );
+  const traditionWords = state.traditions.map((v) => TRADITION_TO_URL[v] ?? v);
+  push("t", traditionWords);
   push("s", state.settings);
   push("a", state.architecture);
   push("f", state.facilities);
@@ -239,11 +240,10 @@ export function filterQuery(state: AtlasUrlState): string {
   });
 }
 
+type FilterKey = "traditions" | "settings" | "architecture" | "facilities";
+
 export function activeFilterCount(
-  state: Pick<
-    AtlasUrlState,
-    "traditions" | "settings" | "architecture" | "facilities"
-  >,
+  state: Pick<AtlasUrlState, FilterKey>,
 ): number {
   return (
     state.traditions.length +
