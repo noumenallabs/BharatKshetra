@@ -5,10 +5,9 @@ name: Release
 # - Gate on workflow_run.conclusion == 'success' && workflow_run.event == 'push'
 # - Checkout workflow_run.head_sha / head_branch
 # - Skip chore(release): commits (release-commit feedback loop guard)
-# - Run semantic-release only here, never in CI
-# - Sign release commits via GPG, push release/<version>, open/update PR, approve+auto-merge with GITHUB_TOKEN
-# - Use separate PAT only for gh pr create when GITHUB_TOKEN is blocked
-# - Tag-seeded asset publication kept separate (publish job below)
+# - Run locked semantic-release only here, never in CI
+# - .releaserc.json owns release commits, tags, and GitHub Release creation
+# - Tag-seeded asset publication kept separate (publish-tagged-assets job below)
 
 on:
   workflow_run:
@@ -29,17 +28,16 @@ concurrency:
 
 jobs:
   release:
-    # Gate: only run after successful CI on push to main
+    # Gate: only run after successful CI on push to main (never on tag pushes)
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
-      (github.event.workflow_run.conclusion == 'success' &&
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 20
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - name: Resolve workflow_run context
         id: ctx
@@ -124,73 +122,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npx semantic-release
-
-      - name: Create signed release PR (release/<version>)
-        if: steps.skip.outputs.skip == 'false'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Fallback PAT only for `gh pr create` when GITHUB_TOKEN is blocked
-          AUTO_APPROVE_TOKEN: ${{ secrets.AUTO_APPROVE_TOKEN }}
-          BASE_BRANCH: ${{ steps.ctx.outputs.branch }}
-        run: |
-          # semantic-release writes next version to .next-release-version when configured;
-          # fall back to package.json version if file absent.
-          VERSION=""
-          if [ -f .next-release-version ]; then
-            VERSION="$(cat .next-release-version | tr -d ' \n')"
-          else
-            VERSION="$(node -p "require('./package.json').version")"
-          fi
-          echo "Detected version: $VERSION"
-          # Guard: do not create release branch from unreleased placeholder
-          if [ -z "$VERSION" ] || [ "$VERSION" = "0.0.0" ]; then
-            echo "No release version detected – skipping PR creation."
-            exit 0
-          fi
-          BRANCH="release/$VERSION"
-          # Check if release branch already has this version committed
-          if git rev-parse --verify "$BRANCH" >/dev/null 2>&1; then
-            echo "Branch $BRANCH already exists – updating."
-            git checkout "$BRANCH"
-          else
-            git checkout -b "$BRANCH"
-          fi
-          # If no diff, nothing to commit (semantic-release already committed changelog/version bump)
-          if git diff --quiet && git diff --cached --quiet; then
-            echo "No changes to commit on $BRANCH"
-          else
-            git add -A
-            git commit -m "chore(release): $VERSION [skip ci]" || echo "Nothing to commit"
-          fi
-          git push origin "$BRANCH" --force-with-lease || git push origin "$BRANCH"
-
-          # Choose token for PR creation: GITHUB_TOKEN first, PAT fallback
-          if [ -n "$AUTO_APPROVE_TOKEN" ]; then
-            # Use PAT only for creation if GITHUB_TOKEN creation is blocked; GitHub blocks self-approval anyway
-            echo "AUTO_APPROVE_TOKEN present – will use for gh pr create fallback if needed."
-          fi
-
-          # Open or update PR from release/<version> to base branch
-          if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
-            echo "PR for $BRANCH already exists."
-          else
-            echo "$GITHUB_TOKEN" | gh auth login --with-token || true
-            if ! gh pr create --title "chore(release): $VERSION" --body "Automated release $VERSION (semantic-release). Merge to publish." --base "$BASE_BRANCH" --head "$BRANCH"; then
-              echo "GITHUB_TOKEN pr create failed – retrying with AUTO_APPROVE_TOKEN"
-              if [ -n "$AUTO_APPROVE_TOKEN" ]; then
-                echo "$AUTO_APPROVE_TOKEN" | gh auth login --with-token
-                gh pr create --title "chore(release): $VERSION" --body "Automated release $VERSION (semantic-release). Merge to publish." --base "$BASE_BRANCH" --head "$BRANCH"
-              else
-                exit 1
-              fi
-            fi
-          fi
-
-          # Approve and auto-merge with GITHUB_TOKEN (never same identity as PAT creation)
-          echo "$GITHUB_TOKEN" | gh auth login --with-token
-          gh pr review "$BRANCH" --approve --body "Auto-approving release $VERSION" || echo "Approve skipped (may need separate approver)."
-          gh pr merge "$BRANCH" --auto --squash || gh pr merge "$BRANCH" --auto --merge || echo "Auto-merge enable failed – check branch protection."
+        run: pnpm exec semantic-release
 
   # Tag-seeded asset publication – separate from semantic-release version bump
   publish-tagged-assets:
