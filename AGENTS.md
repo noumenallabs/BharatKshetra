@@ -32,6 +32,7 @@ pnpm openapi:check      # validates API surface against openapi.yaml
 pnpm ingest:check       # validates ingest registry
 pnpm quality:check      # lint + typecheck + unit + contract + openapi + ingest (fast gate)
 pnpm quality:gate       # quality:check + build + security:scan (pre-merge gate)
+pnpm prepare:release    # semantic-release --dry-run (preview next version and release notes)
 ```
 
 Tests use Node's built-in test runner (`tsx --test`), not Jest/Vitest. Playwright is only
