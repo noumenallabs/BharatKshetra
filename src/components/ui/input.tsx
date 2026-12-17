@@ -35,10 +35,19 @@ export interface TextareaProps extends React.TextareaHTMLAttributes<HTMLTextArea
   subtle?: boolean;
 }
 
-export function Textarea({ subtle = false, className, ...props }: TextareaProps) {
+export function Textarea({
+  subtle = false,
+  className,
+  ...props
+}: TextareaProps) {
   return (
     <textarea
-      className={[styles.input, styles.textarea, subtle ? styles.inputSubtle : "", className]
+      className={[
+        styles.input,
+        styles.textarea,
+        subtle ? styles.inputSubtle : "",
+        className,
+      ]
         .filter(Boolean)
         .join(" ")}
       {...props}

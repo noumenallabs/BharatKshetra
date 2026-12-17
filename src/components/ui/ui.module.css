@@ -58,8 +58,16 @@
 }
 
 .buttonPrimary:hover:not(:disabled) {
-  background: color-mix(in oklch, var(--color-text-primary) 88%, var(--color-canvas));
-  border-color: color-mix(in oklch, var(--color-text-primary) 88%, var(--color-canvas));
+  background: color-mix(
+    in oklch,
+    var(--color-text-primary) 88%,
+    var(--color-canvas)
+  );
+  border-color: color-mix(
+    in oklch,
+    var(--color-text-primary) 88%,
+    var(--color-canvas)
+  );
 }
 
 .buttonSecondary {

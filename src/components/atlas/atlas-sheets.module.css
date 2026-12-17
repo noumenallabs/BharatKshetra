@@ -17,7 +17,9 @@
   box-shadow: none;
   padding: 24px;
   transform: translate3d(calc(-100% - 32px), 0, 0);
-  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), visibility 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  transition:
+    transform 320ms cubic-bezier(0.16, 1, 0.3, 1),
+    visibility 320ms cubic-bezier(0.16, 1, 0.3, 1);
   overflow-y: auto;
   visibility: hidden;
   pointer-events: none;
@@ -233,7 +235,6 @@
   .scope :global(.filters-done) {
     display: none;
   }
-
 }
 .scope :global(.atlas-tokens) {
   position: absolute;
@@ -249,7 +250,6 @@
     right: auto;
     max-width: calc(100% - 420px);
   }
-
 }
 @media (max-width: 767px) {
   .scope :global(.atlas-tokens) {
@@ -260,7 +260,6 @@
     overflow-x: auto;
     scrollbar-width: none;
   }
-
 }
 .scope :global(.saved-list) {
   border-top: 1px solid var(--color-border);
@@ -299,7 +298,9 @@
   overflow: hidden;
   background: var(--color-surface);
   border-top: 1px solid var(--color-border);
-  box-shadow: 0 -1px 0 var(--color-border), 0 -8px 24px color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+  box-shadow:
+    0 -1px 0 var(--color-border),
+    0 -8px 24px color-mix(in srgb, var(--color-text-primary) 8%, transparent);
   will-change: transform;
   transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
   color: var(--color-text-primary);
@@ -318,7 +319,6 @@
     height: calc(100dvh - 72px);
     transform: translateY(calc(100% - 132px));
   }
-
 }
 .scope :global(.explore-sheet :focus-visible) {
   outline: 2px solid var(--color-text-primary);
@@ -720,16 +720,13 @@
   .scope :global(.explore-sheet.is-desktop .explore-head) {
     padding-top: 20px;
   }
-
 }
 @media (prefers-reduced-motion: reduce) {
   .scope :global(.explore-sheet) {
     transition: none;
   }
-
 }
 .scope :global(.explore-actions > .explore-primary) {
   flex: 1 0 100%;
   justify-content: center;
 }
-

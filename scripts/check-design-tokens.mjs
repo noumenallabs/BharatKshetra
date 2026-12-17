@@ -109,4 +109,6 @@ if (violations.length > 0) {
   process.exit(1);
 }
 
-console.log("Design token check passed: 0 legacy tokens, 0 primitive bypasses, 0 raw hex literals, 0 Tailwind palette classes.");
+console.log(
+  "Design token check passed: 0 legacy tokens, 0 primitive bypasses, 0 raw hex literals, 0 Tailwind palette classes.",
+);

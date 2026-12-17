@@ -1,7 +1,8 @@
 import * as React from "react";
 import styles from "./ui.module.css";
 
-export type StatusBadgeVariant = "neutral" | "ink" | "unverified" | "correction" | "verified";
+export type StatusBadgeVariant =
+  "neutral" | "ink" | "unverified" | "correction" | "verified";
 export type StatusBadgeShape = "pill" | "square";
 
 const variantClass: Record<StatusBadgeVariant, string> = {

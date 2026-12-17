@@ -253,7 +253,9 @@
   width: 18px;
   height: 18px;
   color: var(--color-text-muted);
-  transition: transform 0.2s, color 0.2s;
+  transition:
+    transform 0.2s,
+    color 0.2s;
 }
 
 .scope :global(.route:hover > svg:first-child),
@@ -289,7 +291,9 @@
   width: 17px;
   height: 17px;
   color: var(--color-text-primary);
-  transition: transform 0.2s, color 0.2s;
+  transition:
+    transform 0.2s,
+    color 0.2s;
 }
 
 .scope :global(.route:hover .route-arrow),
@@ -297,4 +301,3 @@
   color: var(--color-accent);
   transform: translate(2px, -2px);
 }
-

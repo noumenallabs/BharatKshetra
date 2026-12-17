@@ -14,7 +14,10 @@ export interface BreadcrumbsProps {
 
 export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
   return (
-    <nav aria-label="Breadcrumb" className={[styles.breadcrumbs, className].filter(Boolean).join(" ")}>
+    <nav
+      aria-label="Breadcrumb"
+      className={[styles.breadcrumbs, className].filter(Boolean).join(" ")}
+    >
       {items.map((item, idx) => {
         const isLast = idx === items.length - 1;
         return (
@@ -29,7 +32,10 @@ export function Breadcrumbs({ items, className }: BreadcrumbsProps) {
                 {item.label}
               </Link>
             ) : (
-              <span className={styles.breadcrumbCurrent} aria-current={isLast ? "page" : undefined}>
+              <span
+                className={styles.breadcrumbCurrent}
+                aria-current={isLast ? "page" : undefined}
+              >
                 {item.label}
               </span>
             )}

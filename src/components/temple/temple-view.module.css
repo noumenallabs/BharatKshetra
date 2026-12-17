@@ -108,7 +108,11 @@
 }
 
 .directions:hover {
-  background: color-mix(in oklch, var(--color-text-primary) 88%, var(--color-canvas));
+  background: color-mix(
+    in oklch,
+    var(--color-text-primary) 88%,
+    var(--color-canvas)
+  );
 }
 
 .grid {
