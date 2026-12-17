@@ -88,10 +88,7 @@ export function CircuitsList({
                     {t("circuits_english_only_note")}
                   </p>
                 )}
-                <p
-                  className="mt-3"
-                  lang={te && summaryTe ? "te" : undefined}
-                >
+                <p className="mt-3" lang={te && summaryTe ? "te" : undefined}>
                   {te && summaryTe ? summaryTe : summaryEn}
                 </p>
                 <dl className="mt-4 grid grid-cols-[max-content_1fr] gap-x-4 gap-y-1 text-sm">
