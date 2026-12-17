@@ -19,7 +19,8 @@ describe("GET /api/v1/tiles/[z]/[x]/[y] server-side filtering (database)", () =>
     assert.ok(res.status === 200 || res.status === 204);
     const cacheControl = res.headers.get("cache-control") ?? "";
     assert.ok(
-      cacheControl.includes("s-maxage=86400") || cacheControl.includes("s-maxage=604800"),
+      cacheControl.includes("s-maxage=86400") ||
+        cacheControl.includes("s-maxage=604800"),
       `expected long CDN TTL on unfiltered tile, got ${cacheControl}`,
     );
   });

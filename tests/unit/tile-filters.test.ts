@@ -17,7 +17,14 @@ describe("tile-filters canonicalization & validation", () => {
     assert.deepStrictEqual(normalizeFilterValues(undefined), []);
     assert.deepStrictEqual(normalizeFilterValues([]), []);
     assert.deepStrictEqual(
-      normalizeFilterValues(["  Vishnu ", "shiva", "SHIVA", "", "   ", "narasimha"]),
+      normalizeFilterValues([
+        "  Vishnu ",
+        "shiva",
+        "SHIVA",
+        "",
+        "   ",
+        "narasimha",
+      ]),
       ["narasimha", "shiva", "vishnu"],
     );
   });
@@ -39,7 +46,9 @@ describe("tile-filters canonicalization & validation", () => {
   });
 
   it("reports hasFacetFilters=false when no filter params are present", () => {
-    const parsed = parseTileFilterParams(new URLSearchParams("state=andhra-pradesh"));
+    const parsed = parseTileFilterParams(
+      new URLSearchParams("state=andhra-pradesh"),
+    );
     assert.strictEqual(parsed.ok, true);
     if (parsed.ok) {
       assert.strictEqual(parsed.hasFacetFilters, false);
@@ -67,15 +76,30 @@ describe("tile-filters canonicalization & validation", () => {
   });
 
   it("preserves exact unfiltered MVT tile URLs for pan-India and single-state loads", () => {
-    assert.strictEqual(buildMvtTileQueryString("all", { tradition: [], setting: [], facility: [] }), "");
+    assert.strictEqual(
+      buildMvtTileQueryString("all", {
+        tradition: [],
+        setting: [],
+        facility: [],
+      }),
+      "",
+    );
     assert.strictEqual(buildMvtTileQueryString("pan-india"), "");
     assert.strictEqual(buildMvtTileQueryString(undefined), "");
     assert.strictEqual(
-      buildMvtTileUrl("https://bharatkshetra.in", "all", { tradition: [], setting: [], facility: [] }),
+      buildMvtTileUrl("https://bharatkshetra.in", "all", {
+        tradition: [],
+        setting: [],
+        facility: [],
+      }),
       "https://bharatkshetra.in/api/v1/tiles/{z}/{x}/{y}",
     );
     assert.strictEqual(
-      buildMvtTileUrl("https://bharatkshetra.in", "andhra-pradesh", { tradition: [], setting: [], facility: [] }),
+      buildMvtTileUrl("https://bharatkshetra.in", "andhra-pradesh", {
+        tradition: [],
+        setting: [],
+        facility: [],
+      }),
       "https://bharatkshetra.in/api/v1/tiles/{z}/{x}/{y}?state=andhra-pradesh",
     );
   });
@@ -100,7 +124,11 @@ describe("tile-filters canonicalization & validation", () => {
 
   it("appends canonical filter params to district and explore /api/v1/temples URLs", () => {
     assert.strictEqual(
-      buildDistrictTemplesUrl("tirupati", { tradition: [], setting: [], facility: [] }),
+      buildDistrictTemplesUrl("tirupati", {
+        tradition: [],
+        setting: [],
+        facility: [],
+      }),
       "/api/v1/temples?district=tirupati&limit=100",
     );
     assert.strictEqual(
@@ -140,7 +168,10 @@ describe("tile-filters canonicalization & validation", () => {
 
   it("handles undefined filters cleanly in appendCanonicalFilterParams", () => {
     const params = new URLSearchParams("limit=60");
-    assert.strictEqual(appendCanonicalFilterParams(params, undefined).toString(), "limit=60");
+    assert.strictEqual(
+      appendCanonicalFilterParams(params, undefined).toString(),
+      "limit=60",
+    );
   });
 
   it("selects long CDN TTLs for unfiltered tiles and bounded TTLs for filtered tiles", () => {
@@ -165,10 +196,19 @@ describe("tile-filters canonicalization & validation", () => {
   it("strictly excludes temples with empty features when any facility filter is active", () => {
     assert.strictEqual(matchesFacilityFilter([], []), true);
     assert.strictEqual(matchesFacilityFilter(["annadanam"], []), true);
-    assert.strictEqual(matchesFacilityFilter([], ["step_free_approach"]), false);
-    assert.strictEqual(matchesFacilityFilter(["annadanam"], ["step_free_approach"]), false);
     assert.strictEqual(
-      matchesFacilityFilter(["annadanam", "step_free_approach"], ["step_free_approach"]),
+      matchesFacilityFilter([], ["step_free_approach"]),
+      false,
+    );
+    assert.strictEqual(
+      matchesFacilityFilter(["annadanam"], ["step_free_approach"]),
+      false,
+    );
+    assert.strictEqual(
+      matchesFacilityFilter(
+        ["annadanam", "step_free_approach"],
+        ["step_free_approach"],
+      ),
       true,
     );
   });
