@@ -34,7 +34,29 @@ export function Footer() {
             </p>
 
             <p className="text-[13px] text-bk-ink-3">
-              Drawn from a Level A epigraphy corpus, with 36 states and union territories mapped.
+              {language === "te" ? (
+                <>
+                  36 రాష్ట్రాలు మరియు కేంద్రపాలిత ప్రాంతాల విస్తీర్ణంతో, ప్రతి రికార్డు దాని మూల స్థాయితో గుర్తించబడింది. మా{" "}
+                  <Link
+                    href="/methodology"
+                    className="!text-bk-verm !underline underline-offset-4 hover:!text-bk-ink transition-colors"
+                  >
+                    పరిశోధనా పద్ధతిని
+                  </Link>{" "}
+                  చదవండి.
+                </>
+              ) : (
+                <>
+                  Coverage spans 36 states and union territories, with each record labeled by source tier. Read our{" "}
+                  <Link
+                    href="/methodology"
+                    className="!text-bk-verm !underline underline-offset-4 hover:!text-bk-ink transition-colors"
+                  >
+                    Methodology
+                  </Link>
+                  .
+                </>
+              )}
             </p>
           </div>
 

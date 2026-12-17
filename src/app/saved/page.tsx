@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { mapFacilitiesToLabels } from "@/lib/domain/public-display";
 
 export interface TempleDetail {
   id: string;
@@ -55,7 +56,7 @@ function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): nu
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
-function normalizeTemple(raw: any): TempleDetail {
+function normalizeTemple(raw: any, locale: "en" | "te" = "en"): TempleDetail {
   const name = raw?.name?.primary ?? raw?.name_en ?? raw?.name ?? raw?.title ?? raw?.slug ?? "Unknown Temple";
   const nameTe = raw?.name?.local ?? raw?.name_te ?? raw?.nameTe ?? null;
   const districtName = raw?.district?.name ?? raw?.districtName ?? raw?.district_name ?? "India";
@@ -99,7 +100,7 @@ function normalizeTemple(raw: any): TempleDetail {
     specialities: (raw?.specialities ?? raw?.temple_specialities ?? [])
       .map((s: any) => (typeof s === "string" ? s : s.text))
       .filter(Boolean),
-    features: (raw?.facilities ?? []).map((f: any) => f.slug).filter(Boolean),
+    features: mapFacilitiesToLabels(raw?.facilities, locale),
     history: raw?.claims ?? raw?.history ?? [],
     visit: raw?.visit,
     sourceStatus: raw?.sourceStatus ?? "",
@@ -138,7 +139,7 @@ function SavedPlacesContent() {
     const ctrl = new AbortController();
     Promise.allSettled(
       activeIds.map((id) =>
-        fetch(`/api/v1/temples/${encodeURIComponent(id)}`, { signal: ctrl.signal }).then((r) =>
+        fetch(`/api/v1/temples/${encodeURIComponent(id)}?locale=${locale}`, { signal: ctrl.signal }).then((r) =>
           r.ok ? r.json() : Promise.reject(r.status)
         )
       )
@@ -152,7 +153,7 @@ function SavedPlacesContent() {
             const raw = (res.value as any)?.data ?? res.value;
             if (raw?.slug || raw?.id || raw?.canonical_slug) {
               try {
-                map[id] = normalizeTemple(raw);
+                map[id] = normalizeTemple(raw, locale);
               } catch {
                 map[id] = raw as TempleDetail;
               }
@@ -171,7 +172,7 @@ function SavedPlacesContent() {
         setMissingIds(activeIds.slice());
       });
     return () => ctrl.abort();
-  }, [activeIds]);
+  }, [activeIds, locale]);
 
   const savedTemples: TempleDetail[] = useMemo(() => {
     const result: TempleDetail[] = [];

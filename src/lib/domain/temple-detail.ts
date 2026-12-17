@@ -1,4 +1,6 @@
 // Local TempleDetail view-model (decoupled from mock fixtures — DB is authority)
+import { mapFacilitiesToLabels } from "./public-display";
+
 export interface TempleDetail {
   id: string;
   slug: string;
@@ -141,7 +143,7 @@ export function mapPublishedToDetail(published: any): TempleDetail {
       "Sthala purana and architectural overview are actively being compiled from regional epigraphical gazetteers.",
     overviewTe,
     specialities,
-    features: facilities.map((f: any) => f.slug).filter(Boolean),
+    features: mapFacilitiesToLabels(facilities),
     history: claims,
     visit,
     sourceStatus,

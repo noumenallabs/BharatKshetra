@@ -1,7 +1,8 @@
 import Link from "next/link";
-import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import { Glyph } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap } from "@/components/atlas/india-survey-map";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
+import { EVIDENCE_LANES } from "@/lib/domain/public-display";
 import { TempleActions } from "./temple-actions";
 
 export interface TempleDetail {
@@ -44,31 +45,6 @@ export interface TempleDetail {
   sourceStatus: string;
   evidenceTier: "source_attributed" | "community_attributed" | "governed";
 }
-
-/** Evidence lanes, kept distinct. Claim kinds map to exactly one lane; nothing is blended. */
-const EVIDENCE_LANES = [
-  {
-    key: "inscription",
-    label: "Inscription & official record",
-    glyph: "inscription" as GlyphName,
-    color: "var(--color-ev-inscription)",
-    kinds: ["official_record", "inscription"],
-  },
-  {
-    key: "scholarship",
-    label: "Scholarly interpretation",
-    glyph: "scholarship" as GlyphName,
-    color: "var(--color-ev-scholarship)",
-    kinds: ["scholarly_interpretation"],
-  },
-  {
-    key: "tradition",
-    label: "Oral tradition",
-    glyph: "tradition" as GlyphName,
-    color: "var(--color-ev-tradition)",
-    kinds: ["oral_tradition"],
-  },
-] as const;
 
 const TIER_TEXT: Record<TempleDetail["evidenceTier"], string> = {
   governed: "Editorially reviewed",

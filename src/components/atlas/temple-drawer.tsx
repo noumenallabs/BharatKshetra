@@ -17,15 +17,16 @@ import {
   Navigation,
 } from "lucide-react";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import {
+  fetchTempleRecord,
+  getEvidenceLane,
+  getEvidenceLaneLabel,
+  getHistoryProvenanceCopy,
+  getTempleDrawerErrorCopy,
+  mapFacilitiesToLabels,
+} from "@/lib/domain/public-display";
 
-const fetcher = (url: string) =>
-  fetch(url, { headers: { accept: "application/json" } }).then(async (r) => {
-    if (!r.ok) {
-      const txt = await r.text().catch(() => "");
-      throw new Error(txt || `HTTP ${r.status}`);
-    }
-    return r.json();
-  });
+const fetcher = (url: string) => fetchTempleRecord(url);
 
 const ICON_MAP: Record<string, typeof Mountain> = {
   mountain: Mountain,
@@ -51,9 +52,8 @@ const NETWORK_LABEL: Partial<Record<GlyphName, string>> = {
 
 /** Evidence kind -> glyph and colour token (record / interpretation / tradition lanes). */
 function claimEvidence(kind: string): { glyph: GlyphName; color: string } {
-  if (kind === "scholarly_interpretation") return { glyph: "scholarship", color: "var(--color-ev-scholarship)" };
-  if (kind === "oral_tradition") return { glyph: "tradition", color: "var(--color-ev-tradition)" };
-  return { glyph: "inscription", color: "var(--color-ev-inscription)" };
+  const lane = getEvidenceLane(kind);
+  return { glyph: lane.glyph, color: lane.color };
 }
 
 interface TempleDrawerProps {
@@ -120,6 +120,8 @@ export function TempleDrawer({
     data: rawData,
     error,
     isLoading,
+    isValidating,
+    mutate,
   } = useSWR(
     open && templeId
       ? `/api/v1/temples/${encodeURIComponent(templeId)}?locale=${locale}`
@@ -128,18 +130,14 @@ export function TempleDrawer({
     { dedupingInterval: 30000, keepPreviousData: true }
   );
 
-  const fetchError = error
-    ? error instanceof Error
-      ? error.message
-      : String(error)
-    : null;
   const loading = isLoading;
 
   const temple = useMemo<DrawerTemple | null>(() => {
     if (!open || !templeId) return null;
     let data: any = null;
     if (rawData) {
-      const t: any = rawData.data || rawData;
+      const payload = rawData as Record<string, any>;
+      const t: any = payload.data || payload;
       data = t.temple || t;
     }
     if (!data || !data.id) return null;
@@ -193,13 +191,16 @@ export function TempleDrawer({
     const claims: any[] = Array.isArray(data.claims) ? data.claims : [];
     const history =
       claims.length > 0
-        ? claims.map((c: any) => ({
-            kind: String(c.kind || "oral_tradition"),
-            label: String(c.kind || "record").replace(/_/g, " "),
-            text: String(c.text || ""),
-            periodLabel: c.periodLabel ?? c.period_label ?? null,
-            confidence: String(c.confidence || "low"),
-          }))
+        ? claims.map((c: any) => {
+            const kind = String(c.kind || "oral_tradition");
+            return {
+              kind,
+              label: getEvidenceLaneLabel(kind, locale),
+              text: String(c.text || ""),
+              periodLabel: c.periodLabel ?? c.period_label ?? null,
+              confidence: String(c.confidence || "low"),
+            };
+          })
         : [];
 
     const specsRaw: any[] = Array.isArray(data.specialities)
@@ -217,9 +218,7 @@ export function TempleDrawer({
           : [];
 
     const facilities: any[] = Array.isArray(data.facilities) ? data.facilities : [];
-    const features: string[] = facilities
-      .map((f: any) => String(f.slug || f.name_en || f.name || ""))
-      .filter(Boolean);
+    const features: string[] = mapFacilitiesToLabels(facilities, locale);
 
     let morning: string | undefined;
     let evening: string | undefined;
@@ -280,7 +279,7 @@ export function TempleDrawer({
         : "unverified",
     };
     return mapped;
-  }, [rawData, open, templeId]);
+  }, [rawData, open, templeId, locale]);
 
   useEffect(() => {
     if (open) {
@@ -353,36 +352,70 @@ export function TempleDrawer({
     );
   }
 
-  if (fetchError || !temple) {
+  if (error || !temple) {
+    const errorCopy = getTempleDrawerErrorCopy(error, locale);
     return (
-      <aside className="drawer open" role="dialog" aria-label="Temple not found" onKeyDown={handleKeyDown}>
+      <aside
+        ref={drawerRef}
+        tabIndex={-1}
+        className="drawer open"
+        role="dialog"
+        aria-modal="true"
+        aria-label={errorCopy.ariaLabel}
+        onKeyDown={handleKeyDown}
+        onPointerDown={(e) => e.stopPropagation()}
+      >
         <div className="drawer-photo">
           <span className="drawer-kicker">
             <Glyph name="temple" size={18} />
           </span>
           <div className="drawer-actions">
-            <button type="button" className="drawer-close" onClick={handleClose} aria-label={locale === "en" ? "Close" : "మూసివేయి"}>
+            <button type="button" className="drawer-close" onClick={handleClose} aria-label={errorCopy.closeLabel}>
               <Glyph name="close" size={18} />
             </button>
           </div>
         </div>
         <div style={{ padding: 24 }}>
           <h2 style={{ fontSize: 16, color: "var(--color-black-stone)", marginBottom: 8 }}>
-            {locale === "en" ? "Temple record not available" : "ఆలయ రికార్డు అందుబాటులో లేదు"}
+            {errorCopy.title}
           </h2>
           <p style={{ fontSize: 13, color: "var(--color-soft-stone)", lineHeight: 1.6 }}>
-            {fetchError && fetchError.includes("404")
-              ? locale === "en"
-                ? "This temple is not yet published or was not found. Publish via Admin → Temples workflow."
-                : "ఈ ఆలయం ఇంకా ప్రచురించబడలేదు."
-              : locale === "en"
-              ? "Could not load this temple record. Please try again."
-              : "ఆలయ రికార్డు లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి."}
+            {errorCopy.body}
           </p>
-          {fetchError && <small style={{ display: "block", marginTop: 8, color: "var(--color-soft-stone)", fontSize: 11 }}>{fetchError}</small>}
-          <button type="button" onClick={handleClose} style={{ marginTop: 16, color: "var(--color-bk-verm)", background: "transparent", border: 0, textDecoration: "underline", cursor: "pointer" }}>
-            {locale === "en" ? "Close" : "మూసివేయి"}
-          </button>
+          <div style={{ display: "flex", alignItems: "center", gap: 16, marginTop: 16 }}>
+            <button
+              type="button"
+              onClick={() => void mutate()}
+              disabled={isValidating}
+              style={{
+                padding: "8px 14px",
+                borderRadius: 3,
+                border: "1px solid var(--color-bk-verm)",
+                background: "var(--color-bk-verm)",
+                color: "var(--color-bk-sheet)",
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: isValidating ? "wait" : "pointer",
+                opacity: isValidating ? 0.7 : 1,
+              }}
+            >
+              {errorCopy.retryLabel}
+            </button>
+            <button
+              type="button"
+              onClick={handleClose}
+              style={{
+                color: "var(--color-bk-verm)",
+                background: "transparent",
+                border: 0,
+                textDecoration: "underline",
+                cursor: "pointer",
+                fontSize: 13,
+              }}
+            >
+              {errorCopy.closeLabel}
+            </button>
+          </div>
         </div>
       </aside>
     );
@@ -666,11 +699,7 @@ export function TempleDrawer({
             <h3>
               {locale === "en" ? "Evidence kept in layers" : "ఆధారాల వారీగా వర్గీకరణ"}
             </h3>
-            <p>
-              {locale === "en"
-                ? "These statements are illustrative and intentionally separate record, interpretation, and oral tradition."
-                : "ఈ వివరాలు శాసనాలు, విద్వాంసుల వివరణలు మరియు స్థానిక కథనాల మధ్య స్పష్టమైన భేదాన్ని చూపుతాయి."}
-            </p>
+            <p>{getHistoryProvenanceCopy(locale)}</p>
 
             <div className="ruled">
               {temple.history.length === 0 ? (
