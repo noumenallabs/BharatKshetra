@@ -2,18 +2,31 @@
 
 import React, { createContext, useContext, useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { Temple } from "@/types";
+import {
+  type SavedState,
+  isUuid,
+  dedupePreserveOrder,
+  migrateSavedStateToSlugs,
+  extractCanonicalSlug,
+  mapApiTempleToSavedTemple,
+  computeTotalDistanceKm,
+  buildItineraryJson,
+  buildItineraryMarkdown,
+} from "@/lib/saved-places";
 
 interface SavedPlacesContextType {
   savedTempleIds: string[];
   savedTemples: Temple[];
-  isSaved: (templeId: string) => boolean;
-  toggleSave: (templeId: string) => void;
-  addSave: (templeId: string) => void;
-  removeSave: (templeId: string) => void;
+  isHydrated: boolean;
+  isLoading: boolean;
+  isSaved: (templeSlug: string) => boolean;
+  toggleSave: (templeSlug: string) => void;
+  addSave: (templeSlug: string) => void;
+  removeSave: (templeSlug: string) => void;
   reorderSaved: (fromIndex: number, toIndex: number) => void;
   clearAllSaved: () => void;
   customNotes: Record<string, string>;
-  setCustomNote: (templeId: string, note: string) => void;
+  setCustomNote: (templeSlug: string, note: string) => void;
   totalDistanceKm: number;
   isDrawerOpen: boolean;
   openDrawer: () => void;
@@ -31,17 +44,16 @@ const LEGACY_IDS_KEY = "dvara_saved_temples";
 const LEGACY_NOTES_KEY = "dvara_saved_notes";
 const CHANNEL_NAME = "bharatkshetra.saved";
 
-type SavedState = {
-  v: 1;
-  ids: string[];
-  notes: Record<string, string>;
-  updatedAt: string;
-};
-
 function isValidSavedState(v: unknown): v is SavedState {
   if (!v || typeof v !== "object") return false;
   const o = v as Record<string, unknown>;
-  return o.v === 1 && Array.isArray(o.ids) && typeof o.notes === "object" && o.notes !== null && typeof o.updatedAt === "string";
+  return (
+    o.v === 1 &&
+    Array.isArray(o.ids) &&
+    typeof o.notes === "object" &&
+    o.notes !== null &&
+    typeof o.updatedAt === "string"
+  );
 }
 
 function loadInitial(): SavedState {
@@ -52,8 +64,7 @@ function loadInitial(): SavedState {
     if (raw) {
       const parsed = JSON.parse(raw);
       if (isValidSavedState(parsed)) {
-        // ensure ids are strings
-        const ids = parsed.ids.filter((x): x is string => typeof x === "string");
+        const ids = dedupePreserveOrder(parsed.ids.filter((x): x is string => typeof x === "string"));
         const notes: Record<string, string> = {};
         if (parsed.notes && typeof parsed.notes === "object") {
           for (const [k, val] of Object.entries(parsed.notes as Record<string, unknown>)) {
@@ -64,15 +75,23 @@ function loadInitial(): SavedState {
       }
       // legacy shape variations: { version:1, templeIds } or { ids } with v missing
       if (parsed && Array.isArray((parsed as Record<string, unknown>).templeIds)) {
-        const ids = ((parsed as Record<string, unknown>).templeIds as unknown[]).filter((x): x is string => typeof x === "string");
+        const ids = dedupePreserveOrder(
+          ((parsed as Record<string, unknown>).templeIds as unknown[]).filter((x): x is string => typeof x === "string")
+        );
         return { v: 1, ids, notes: {}, updatedAt: new Date().toISOString() };
       }
-      if (parsed && Array.isArray((parsed as Record<string, unknown>).ids) && (parsed as Record<string, unknown>).v !== 1) {
-        const ids = ((parsed as Record<string, unknown>).ids as unknown[]).filter((x): x is string => typeof x === "string");
+      if (
+        parsed &&
+        Array.isArray((parsed as Record<string, unknown>).ids) &&
+        (parsed as Record<string, unknown>).v !== 1
+      ) {
+        const ids = dedupePreserveOrder(
+          ((parsed as Record<string, unknown>).ids as unknown[]).filter((x): x is string => typeof x === "string")
+        );
         return { v: 1, ids, notes: {}, updatedAt: new Date().toISOString() };
       }
       if (Array.isArray(parsed)) {
-        const ids = parsed.filter((x): x is string => typeof x === "string");
+        const ids = dedupePreserveOrder(parsed.filter((x): x is string => typeof x === "string"));
         return { v: 1, ids, notes: {}, updatedAt: new Date().toISOString() };
       }
     }
@@ -86,7 +105,7 @@ function loadInitial(): SavedState {
       try {
         const arr = JSON.parse(legacyIdsRaw);
         if (Array.isArray(arr)) {
-          legacyIds = arr.filter((x): x is string => typeof x === "string");
+          legacyIds = dedupePreserveOrder(arr.filter((x): x is string => typeof x === "string"));
           hasLegacy = true;
         }
       } catch {}
@@ -102,9 +121,13 @@ function loadInitial(): SavedState {
         }
       } catch {}
     }
-    // also check if canonical raw contained notes separated?
     if (hasLegacy) {
-      const migrated: SavedState = { v: 1, ids: legacyIds, notes: legacyNotes, updatedAt: new Date().toISOString() };
+      const migrated: SavedState = {
+        v: 1,
+        ids: legacyIds,
+        notes: legacyNotes,
+        updatedAt: new Date().toISOString(),
+      };
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(migrated));
       } catch {}
@@ -114,35 +137,24 @@ function loadInitial(): SavedState {
   return fallback();
 }
 
-// Haversine formula to compute great-circle distance between coordinates
-function calculateDistanceBetweenPoints(
-  lat1: number,
-  lon1: number,
-  lat2: number,
-  lon2: number
-): number {
-  const R = 6371; // Earth radius in km
-  const dLat = ((lat2 - lat1) * Math.PI) / 180;
-  const dLon = ((lon2 - lon1) * Math.PI) / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((lat1 * Math.PI) / 180) *
-      Math.cos((lat2 * Math.PI) / 180) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return Math.round(R * c);
-}
-
 export function SavedPlacesProvider({ children }: { children: React.ReactNode }) {
   // Init empty to match SSR, then hydrate post-mount. Reading localStorage during
   // render mismatches server HTML for users with saves → hydration failure on
   // every full page load (QA: save → reload → pageerror).
   const [state, setState] = useState<SavedState>({ v: 1, ids: [], notes: {}, updatedAt: "" });
+  const [isHydrated, setIsHydrated] = useState(false);
+  const [isMigrating, setIsMigrating] = useState(false);
+  const [inFlightFetches, setInFlightFetches] = useState(0);
+  const [resolvedTemples, setResolvedTemples] = useState<Record<string, Temple>>({});
+
+  const channelRef = useRef<BroadcastChannel | null>(null);
+  const attemptedMigrationUuidsRef = useRef<Set<string>>(new Set());
+  const attemptedResolveIdsRef = useRef<Set<string>>(new Set());
+
   useEffect(() => {
     setState(loadInitial());
+    setIsHydrated(true);
   }, []);
-  const channelRef = useRef<BroadcastChannel | null>(null);
 
   const persist = useCallback((next: SavedState) => {
     try {
@@ -203,20 +215,105 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
   const savedTempleIds = state.ids;
   const customNotes = state.notes;
 
+  // One-time background migration for legacy UUID entries in savedTempleIds and customNotes
+  useEffect(() => {
+    if (!isHydrated) return;
+
+    const candidateUuids = new Set<string>();
+    for (const id of savedTempleIds) {
+      if (isUuid(id) && !attemptedMigrationUuidsRef.current.has(id)) {
+        candidateUuids.add(id);
+      }
+    }
+    for (const noteKey of Object.keys(customNotes)) {
+      if (isUuid(noteKey) && !attemptedMigrationUuidsRef.current.has(noteKey)) {
+        candidateUuids.add(noteKey);
+      }
+    }
+
+    if (candidateUuids.size === 0) return;
+
+    const uuidsToMigrate = Array.from(candidateUuids);
+    uuidsToMigrate.forEach((uuid) => attemptedMigrationUuidsRef.current.add(uuid));
+
+    let cancelled = false;
+    setIsMigrating(true);
+
+    Promise.allSettled(
+      uuidsToMigrate.map(async (uuid) => {
+        const res = await fetch(`/api/v1/temples/${encodeURIComponent(uuid)}`);
+        if (!res.ok) return null;
+        const j = await res.json();
+        const raw = (j?.data || j) as Record<string, unknown> | null;
+        if (!raw || typeof raw !== "object") return null;
+        const slug = extractCanonicalSlug(raw);
+        if (!slug) return null;
+        const mapped = mapApiTempleToSavedTemple(raw);
+        return { uuid, slug, mapped };
+      })
+    )
+      .then((results) => {
+        if (cancelled) return;
+        const uuidToSlug: Record<string, string> = {};
+        const newlyResolved: Record<string, Temple> = {};
+
+        for (const r of results) {
+          if (r.status === "fulfilled" && r.value) {
+            const { uuid, slug, mapped } = r.value;
+            uuidToSlug[uuid] = slug;
+            if (mapped) {
+              newlyResolved[slug] = mapped;
+              attemptedResolveIdsRef.current.add(slug);
+            }
+          }
+        }
+
+        if (Object.keys(newlyResolved).length > 0) {
+          setResolvedTemples((prev) => ({ ...prev, ...newlyResolved }));
+        }
+
+        if (Object.keys(uuidToSlug).length > 0) {
+          setState((prev) => {
+            const { next, changed } = migrateSavedStateToSlugs(prev, uuidToSlug);
+            if (!changed) return prev;
+            persist(next);
+            return next;
+          });
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setIsMigrating(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [isHydrated, savedTempleIds, customNotes, persist]);
+
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
   const isSaved = useCallback(
-    (templeId: string): boolean => {
-      return savedTempleIds.includes(templeId);
+    (templeSlug: string): boolean => {
+      if (!templeSlug) return false;
+      return savedTempleIds.includes(templeSlug);
     },
     [savedTempleIds]
   );
 
   const addSave = useCallback(
-    (templeId: string) => {
+    (templeSlug: string) => {
+      const normalized = templeSlug.trim();
+      if (!normalized) return;
       setState((prev) => {
-        if (prev.ids.includes(templeId)) return prev;
-        const next: SavedState = { v: 1, ids: [...prev.ids, templeId], notes: prev.notes, updatedAt: new Date().toISOString() };
+        if (prev.ids.includes(normalized)) return prev;
+        const next: SavedState = {
+          v: 1,
+          ids: [...prev.ids, normalized],
+          notes: prev.notes,
+          updatedAt: new Date().toISOString(),
+        };
         persist(next);
         return next;
       });
@@ -225,11 +322,18 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
   );
 
   const removeSave = useCallback(
-    (templeId: string) => {
+    (templeSlug: string) => {
+      const normalized = templeSlug.trim();
+      if (!normalized) return;
       setState((prev) => {
-        const nextIds = prev.ids.filter((id) => id !== templeId);
+        const nextIds = prev.ids.filter((id) => id !== normalized);
         if (nextIds.length === prev.ids.length) return prev;
-        const next: SavedState = { v: 1, ids: nextIds, notes: prev.notes, updatedAt: new Date().toISOString() };
+        const next: SavedState = {
+          v: 1,
+          ids: nextIds,
+          notes: prev.notes,
+          updatedAt: new Date().toISOString(),
+        };
         persist(next);
         return next;
       });
@@ -238,11 +342,20 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
   );
 
   const toggleSave = useCallback(
-    (templeId: string) => {
+    (templeSlug: string) => {
+      const normalized = templeSlug.trim();
+      if (!normalized) return;
       setState((prev) => {
-        const exists = prev.ids.includes(templeId);
-        const nextIds = exists ? prev.ids.filter((id) => id !== templeId) : [...prev.ids, templeId];
-        const next: SavedState = { v: 1, ids: nextIds, notes: prev.notes, updatedAt: new Date().toISOString() };
+        const exists = prev.ids.includes(normalized);
+        const nextIds = exists
+          ? prev.ids.filter((id) => id !== normalized)
+          : [...prev.ids, normalized];
+        const next: SavedState = {
+          v: 1,
+          ids: nextIds,
+          notes: prev.notes,
+          updatedAt: new Date().toISOString(),
+        };
         persist(next);
         return next;
       });
@@ -265,7 +378,12 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
         const updated = [...prev.ids];
         const [moved] = updated.splice(fromIndex, 1);
         updated.splice(toIndex, 0, moved);
-        const next: SavedState = { v: 1, ids: updated, notes: prev.notes, updatedAt: new Date().toISOString() };
+        const next: SavedState = {
+          v: 1,
+          ids: updated,
+          notes: prev.notes,
+          updatedAt: new Date().toISOString(),
+        };
         persist(next);
         return next;
       });
@@ -280,9 +398,16 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
   }, [persist]);
 
   const setCustomNote = useCallback(
-    (templeId: string, note: string) => {
+    (templeSlug: string, note: string) => {
+      const normalized = templeSlug.trim();
+      if (!normalized) return;
       setState((prev) => {
-        const next: SavedState = { v: 1, ids: prev.ids, notes: { ...prev.notes, [templeId]: note }, updatedAt: new Date().toISOString() };
+        const next: SavedState = {
+          v: 1,
+          ids: prev.ids,
+          notes: { ...prev.notes, [normalized]: note },
+          updatedAt: new Date().toISOString(),
+        };
         persist(next);
         return next;
       });
@@ -293,98 +418,58 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
   const openDrawer = useCallback(() => setIsDrawerOpen(true), []);
   const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
   const toggleDrawer = useCallback(() => setIsDrawerOpen((prev) => !prev), []);
-  const [resolvedTemples, setResolvedTemples] = useState<Record<string, Temple>>({});
 
   // Asynchronously resolve saved temple details via /api/v1/temples for all published records
   useEffect(() => {
-    let cancelled = false;
-    const unresolved = savedTempleIds.filter((id) => !resolvedTemples[id]);
+    if (!isHydrated) return;
+
+    const unresolved = savedTempleIds.filter(
+      (id) => !isUuid(id) && !resolvedTemples[id] && !attemptedResolveIdsRef.current.has(id)
+    );
     if (unresolved.length === 0) return;
 
-    unresolved.forEach(async (id) => {
-      // Resolve from the database catalog API (published records only)
-      try {
+    unresolved.forEach((id) => attemptedResolveIdsRef.current.add(id));
+
+    let cancelled = false;
+    setInFlightFetches((c) => c + 1);
+
+    Promise.allSettled(
+      unresolved.map(async (id) => {
         const res = await fetch(`/api/v1/temples/${encodeURIComponent(id)}`);
-        if (!res.ok) return;
+        if (!res.ok) return null;
         const j = await res.json();
-        const raw = j?.data || j;
-        if (!raw || (!raw.id && !raw.slug)) return;
-
-        const districtName = raw.district?.name || raw.districtName || "Andhra Pradesh";
-        const districtSlug = raw.district?.slug || raw.districtSlug || "unknown";
-        const districtNameTe = raw.district?.localName || raw.districtNameTe || null;
-        const lat = typeof raw.location?.latitude === "number" ? raw.location.latitude : raw.coordinates?.lat ?? 16.0;
-        const lng = typeof raw.location?.longitude === "number" ? raw.location.longitude : raw.coordinates?.lng ?? 80.0;
-        const nameEn = raw.name?.primary || raw.name?.en || raw.name_en || raw.slug;
-        const nameTe = raw.name?.local || raw.name?.te || raw.name_te || nameEn;
-        const traditionEn = raw.tradition || raw.primaryDeity || raw.traditions?.[0]?.name || "Hindu";
-        const traditionTe = raw.traditionTe || raw.deityTe || null;
-        const settingName = raw.settings?.[0] || raw.setting || "Town";
-        let icon: "mountain" | "waves" | "building-2" | "trees" = "building-2";
-        const sLow = String(settingName).toLowerCase();
-        if (sLow.includes("hill") || sLow.includes("mountain")) icon = "mountain";
-        else if (sLow.includes("river") || sLow.includes("coast") || sLow.includes("water")) icon = "waves";
-        else if (sLow.includes("forest") || sLow.includes("tree")) icon = "trees";
-
-        const mapped: Temple = {
-          id: raw.id,
-          slug: raw.slug,
-          name: { en: nameEn, te: nameTe },
-          locality: {
-            en: raw.locality?.en || (typeof raw.locality === "string" ? raw.locality : districtName),
-            te: raw.locality?.te || raw.localityTe || (typeof raw.locality === "string" ? raw.locality : districtName),
-          },
-          primaryDeity: traditionEn,
-          deityTe: traditionTe || undefined,
-          complexType: raw.complexType || "Temple",
-          tradition: traditionEn,
-          traditionTe: traditionTe || undefined,
-          dynasty: raw.dynasty || "Historical Andhra",
-          architectureStyle: raw.architectureStyle || "Dravidian",
-          century: raw.century || "Historical",
-          centuryCe: raw.centuryCe || 1000,
-          districtSlug,
-          districtName,
-          districtNameTe: districtNameTe || undefined,
-          stateSlug: raw.stateSlug || "andhra-pradesh",
-          setting: (settingName as any) || "Town",
-          settingIcon: icon,
-          coordinates: { lat, lng },
-          sthalaPurana: raw.sthalaPurana || raw.overview?.summary || "",
-          sthalaPuranaTe: raw.sthalaPuranaTe || raw.overview?.summaryTe || undefined,
-          overview: raw.overview?.summary || raw.overview || "",
-          overviewTe: raw.overview?.summaryTe || raw.overviewTe || undefined,
-          architecturalHighlights: Array.isArray(raw.architecturalHighlights) ? raw.architecturalHighlights : [],
-          epigraphicalRecords: Array.isArray(raw.epigraphicalRecords) ? raw.epigraphicalRecords : [],
-          festivals: Array.isArray(raw.festivals) ? raw.festivals : [],
-          logistics: {
-            dressCode: raw.logistics?.dressCode || "Traditional attire recommended",
-            timings: raw.logistics?.timings || "6:00 AM - 8:30 PM",
-            nearestRail: raw.logistics?.nearestRail || `${districtName} Railway Station`,
-            nearestAirport: raw.logistics?.nearestAirport || "Vijayawada Airport",
-            accommodationAvailable: Boolean(raw.logistics?.accommodationAvailable),
-          },
-          sources: Array.isArray(raw.sources) ? raw.sources : [],
-          status: "published",
-          prominence: (raw.prominence as any) || "standard",
-          images: raw.thumbnail
-            ? [{ url: raw.thumbnail.url, caption: raw.thumbnail.alt || "", credit: "", isPrimary: true }]
-            : [],
-          tags: Array.isArray(raw.tags) ? raw.tags : [],
-        };
-
-        if (!cancelled) {
-          setResolvedTemples((prev) => ({ ...prev, [id]: mapped }));
+        const raw = (j?.data || j) as Record<string, unknown> | null;
+        if (!raw || typeof raw !== "object") return null;
+        const mapped = mapApiTempleToSavedTemple(raw);
+        if (!mapped) return null;
+        return { id, mapped };
+      })
+    )
+      .then((results) => {
+        if (cancelled) return;
+        const batch: Record<string, Temple> = {};
+        for (const r of results) {
+          if (r.status === "fulfilled" && r.value) {
+            batch[r.value.id] = r.value.mapped;
+            if (r.value.mapped.slug && r.value.mapped.slug !== r.value.id) {
+              batch[r.value.mapped.slug] = r.value.mapped;
+            }
+          }
         }
-      } catch {
-        // Fallback swallow
-      }
-    });
+        if (Object.keys(batch).length > 0) {
+          setResolvedTemples((prev) => ({ ...prev, ...batch }));
+        }
+      })
+      .finally(() => {
+        setInFlightFetches((c) => Math.max(0, c - 1));
+      });
 
     return () => {
       cancelled = true;
     };
-  }, [savedTempleIds, resolvedTemples]);
+  }, [isHydrated, savedTempleIds, resolvedTemples]);
+
+  const isLoading = !isHydrated || isMigrating || inFlightFetches > 0;
 
   // Map savedTempleIds to resolved published temples
   const savedTemples = useMemo(() => {
@@ -393,42 +478,11 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
       .filter((t): t is Temple => Boolean(t));
   }, [savedTempleIds, resolvedTemples]);
 
-  // Compute total road distance between consecutive waypoints
-  const totalDistanceKm = useMemo(() => {
-    if (savedTemples.length < 2) return 0;
-    let distance = 0;
-    for (let i = 0; i < savedTemples.length - 1; i++) {
-      const p1 = savedTemples[i].coordinates;
-      const p2 = savedTemples[i + 1].coordinates;
-      if (p1 && p2) {
-        // Approximate driving distance factor (1.25x geodesic)
-        const geodesic = calculateDistanceBetweenPoints(p1.lat, p1.lng, p2.lat, p2.lng);
-        distance += Math.round(geodesic * 1.25);
-      }
-    }
-    return distance;
-  }, [savedTemples]);
+  // Compute total road distance between consecutive waypoints with verified coordinates
+  const totalDistanceKm = useMemo(() => computeTotalDistanceKm(savedTemples), [savedTemples]);
 
   const exportItineraryJson = useCallback(() => {
-    const data = {
-      title: "Bharat Kshetra Sacred Pilgrimage Itinerary",
-      generatedAt: new Date().toISOString(),
-      totalTemples: savedTemples.length,
-      estimatedDistanceKm: totalDistanceKm,
-      waypoints: savedTemples.map((t, idx) => ({
-        stop: idx + 1,
-        name: t.name.en,
-        nameTe: t.name.te,
-        deity: t.primaryDeity,
-        district: t.districtName,
-        locality: t.locality.en,
-        coordinates: t.coordinates,
-        timings: t.logistics.timings,
-        dressCode: t.logistics.dressCode,
-        notes: customNotes[t.id] || "",
-      })),
-    };
-
+    const data = buildItineraryJson(savedTemples, totalDistanceKm, customNotes);
     const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -439,31 +493,15 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
   }, [savedTemples, totalDistanceKm, customNotes]);
 
   const exportItineraryMarkdown = useCallback((): string => {
-    let md = `# Bharat Kshetra Sacred Pilgrimage Itinerary\n\n`;
-    md += `*Generated on ${new Date().toLocaleDateString('en-IN', { dateStyle: 'full' })}*\n\n`;
-    md += `**Total Sacred Stops**: ${savedTemples.length} | **Estimated Travel Distance**: ~${totalDistanceKm} km\n\n---\n\n`;
-
-    savedTemples.forEach((t, index) => {
-      md += `### ${index + 1}. ${t.name.en} (${t.name.te})\n`;
-      md += `- **Primary Deity**: ${t.primaryDeity}\n`;
-      md += `- **Location**: ${t.locality.en}, ${t.districtName} District\n`;
-      md += `- **Tradition & Era**: ${t.tradition} · ${t.century}\n`;
-      md += `- **Visiting Hours**: ${t.logistics.timings}\n`;
-      md += `- **Dress Code**: ${t.logistics.dressCode}\n`;
-      if (customNotes[t.id]) {
-        md += `- **Pilgrim Notes**: ${customNotes[t.id]}\n`;
-      }
-      md += `\n`;
-    });
-
-    md += `---\n*Documented with care by Bharat Kshetra: The Living Temple Atlas.*`;
-    return md;
+    return buildItineraryMarkdown(savedTemples, totalDistanceKm, customNotes);
   }, [savedTemples, totalDistanceKm, customNotes]);
 
   const value = useMemo(
     () => ({
       savedTempleIds,
       savedTemples,
+      isHydrated,
+      isLoading,
       isSaved,
       toggleSave,
       addSave,
@@ -483,6 +521,8 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
     [
       savedTempleIds,
       savedTemples,
+      isHydrated,
+      isLoading,
       isSaved,
       toggleSave,
       addSave,

@@ -114,8 +114,6 @@ export function TempleDrawer({
   const drawerRef = useRef<HTMLElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
 
-  const isSaved = templeId ? savedTempleIds.has(templeId) : false;
-
   const {
     data: rawData,
     error,
@@ -303,6 +301,9 @@ export function TempleDrawer({
     onClose();
   }, [onClose]);
 
+  const saveKey = temple?.slug || templeId || "";
+  const isSaved = saveKey ? savedTempleIds.has(saveKey) : false;
+
   const handleKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       if (e.key === "Escape") {
@@ -447,7 +448,7 @@ export function TempleDrawer({
           <button
             type="button"
             className={`save ${isSaved ? "saved" : ""}`}
-            onClick={() => onToggleSave(temple.id)}
+            onClick={() => onToggleSave(temple.slug || temple.id)}
             aria-label={
               isSaved
                 ? locale === "en"

@@ -106,6 +106,236 @@ function normalizeTemple(raw: any): TempleDetail {
   };
 }
 
+const SKELETON_CARD_VARIANTS = [
+  { badgeA: 80, badgeB: 96, title: "60%", subtitle: "40%", line2: "80%" },
+  { badgeA: 96, badgeB: 80, title: "66%", subtitle: "34%", line2: "84%" },
+  { badgeA: 80, badgeB: 112, title: "52%", subtitle: "42%", line2: "76%" },
+] as const;
+
+function SavedHeaderActionSkeletons() {
+  return (
+    <div
+      aria-hidden="true"
+      data-testid="saved-actions-skeleton"
+      style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}
+    >
+      <div
+        className="saved-skeleton-shimmer"
+        style={{
+          height: 36,
+          width: 128,
+          borderRadius: 6,
+          border: "1px solid var(--color-light-sandalwood)",
+        }}
+      />
+      <div
+        className="saved-skeleton-shimmer"
+        style={{
+          height: 36,
+          width: 80,
+          borderRadius: 6,
+          border: "1px solid var(--color-light-sandalwood)",
+        }}
+      />
+      <div
+        className="saved-skeleton-shimmer"
+        style={{
+          height: 36,
+          width: 96,
+          borderRadius: 6,
+          border: "1px solid var(--color-light-sandalwood)",
+        }}
+      />
+    </div>
+  );
+}
+
+function SavedPlacesSkeleton({ cardCount = 3 }: { cardCount?: number }) {
+  const count = Math.min(Math.max(cardCount, 1), 3);
+  return (
+    <div
+      role="status"
+      aria-busy="true"
+      aria-label="Loading saved sacred places"
+      data-testid="saved-loading-skeleton"
+    >
+      {/* Itinerary Summary Bar Skeleton */}
+      <section
+        aria-label="Loading itinerary summary"
+        style={{
+          background: "linear-gradient(135deg, #F8EDDA 0%, #EED8B8 100%)",
+          border: "1px solid var(--color-light-sandalwood)",
+          borderRadius: 8,
+          padding: "18px 24px",
+          marginBottom: 24,
+        }}
+      >
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+            gap: 20,
+          }}
+        >
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <small
+              style={{
+                display: "block",
+                fontSize: 11,
+                color: "var(--color-soft-stone)",
+                textTransform: "uppercase",
+                letterSpacing: "0.04em",
+                fontWeight: 700,
+              }}
+            >
+              Selected Shrines
+            </small>
+            <div
+              className="saved-skeleton-shimmer"
+              style={{ height: 18, width: 96, borderRadius: 4 }}
+            />
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <small
+              style={{
+                display: "block",
+                fontSize: 11,
+                color: "var(--color-soft-stone)",
+                textTransform: "uppercase",
+                letterSpacing: "0.04em",
+                fontWeight: 700,
+              }}
+            >
+              Suggested Pace
+            </small>
+            <div
+              className="saved-skeleton-shimmer"
+              style={{ height: 18, width: 112, borderRadius: 4 }}
+            />
+          </div>
+          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+            <small
+              style={{
+                display: "block",
+                fontSize: 11,
+                color: "var(--color-soft-stone)",
+                textTransform: "uppercase",
+                letterSpacing: "0.04em",
+                fontWeight: 700,
+              }}
+            >
+              Straight-Line Span
+            </small>
+            <div
+              className="saved-skeleton-shimmer"
+              style={{ height: 18, width: 96, borderRadius: 4 }}
+            />
+          </div>
+        </div>
+      </section>
+
+      {/* Vertical Stack of Raised Parchment Shrine Card Skeletons */}
+      <section aria-hidden="true" style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+        {SKELETON_CARD_VARIANTS.slice(0, count).map((variant, idx) => (
+          <article
+            key={idx}
+            data-testid="saved-card-skeleton"
+            style={{
+              background: "var(--color-jasmine-raised)",
+              border: "1px solid var(--color-light-sandalwood)",
+              borderRadius: 8,
+              padding: "20px 24px",
+              display: "flex",
+              gap: 16,
+              alignItems: "flex-start",
+              boxShadow: "0 2px 6px rgba(51, 40, 32, 0.02)",
+            }}
+          >
+            {/* Circular Stop Badge Skeleton */}
+            <div
+              className="saved-skeleton-shimmer"
+              style={{
+                width: 32,
+                height: 32,
+                borderRadius: "50%",
+                flexShrink: 0,
+                marginTop: 2,
+              }}
+            />
+
+            {/* Right Card Content Skeletons */}
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div
+                style={{
+                  display: "flex",
+                  justifyContent: "space-between",
+                  alignItems: "flex-start",
+                  gap: 12,
+                }}
+              >
+                <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                  <div
+                    className="saved-skeleton-shimmer"
+                    style={{ height: 20, width: variant.badgeA, borderRadius: 4 }}
+                  />
+                  <div
+                    className="saved-skeleton-shimmer"
+                    style={{ height: 20, width: variant.badgeB, borderRadius: 4 }}
+                  />
+                </div>
+                <div
+                  className="saved-skeleton-shimmer"
+                  style={{ width: 30, height: 30, borderRadius: 4, flexShrink: 0 }}
+                />
+              </div>
+
+              <div
+                className="saved-skeleton-shimmer"
+                style={{ height: 22, width: variant.title, borderRadius: 4, marginTop: 10 }}
+              />
+              <div
+                className="saved-skeleton-shimmer"
+                style={{ height: 14, width: variant.subtitle, borderRadius: 4, marginTop: 8 }}
+              />
+
+              <div style={{ display: "flex", flexDirection: "column", gap: 8, marginTop: 14 }}>
+                <div
+                  className="saved-skeleton-shimmer"
+                  style={{ height: 14, width: "100%", borderRadius: 4 }}
+                />
+                <div
+                  className="saved-skeleton-shimmer"
+                  style={{ height: 14, width: variant.line2, borderRadius: 4 }}
+                />
+              </div>
+
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 20,
+                  marginTop: 16,
+                  paddingTop: 12,
+                  borderTop: "1px solid var(--color-pale-sandalwood)",
+                }}
+              >
+                <div
+                  className="saved-skeleton-shimmer"
+                  style={{ height: 14, width: 136, borderRadius: 4 }}
+                />
+                <div
+                  className="saved-skeleton-shimmer"
+                  style={{ height: 14, width: 88, borderRadius: 4 }}
+                />
+              </div>
+            </div>
+          </article>
+        ))}
+      </section>
+    </div>
+  );
+}
+
 function SavedPlacesContent() {
   const searchParams = useSearchParams();
   const sharedIdsParam = searchParams.get("ids");
@@ -120,63 +350,86 @@ function SavedPlacesContent() {
     [sharedIdsParam]
   );
 
-  const [liveTemples, setLiveTemples] = useState<Record<string, TempleDetail> | null>(null);
-  const [missingIds, setMissingIds] = useState<string[]>([]);
-  const { savedTempleIds, removeSave, clearAllSaved, addSave } = useSavedPlaces();
+  const [liveTemples, setLiveTemples] = useState<Record<string, TempleDetail>>({});
+  const [missingMap, setMissingMap] = useState<Record<string, true>>({});
+  const { savedTempleIds, isHydrated, isLoading: contextLoading, removeSave, clearAllSaved, addSave } =
+    useSavedPlaces();
   const { language: locale } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   const isSharedView = sharedIds.length > 0;
   const activeIds = isSharedView ? sharedIds : savedTempleIds;
 
+  const missingIds = useMemo(
+    () => activeIds.filter((id) => Boolean(missingMap[id]) && !liveTemples[id]),
+    [activeIds, missingMap, liveTemples]
+  );
+
+  const hasPendingActiveIds = useMemo(
+    () => activeIds.some((id) => !liveTemples[id] && !missingMap[id]),
+    [activeIds, liveTemples, missingMap]
+  );
+
   useEffect(() => {
-    if (activeIds.length === 0) {
-      setLiveTemples(null);
-      setMissingIds([]);
-      return;
-    }
+    if (!isSharedView && !isHydrated) return;
+    const toFetch = activeIds.filter((id) => !liveTemples[id] && !missingMap[id]);
+    if (toFetch.length === 0) return;
+
     const ctrl = new AbortController();
     Promise.allSettled(
-      activeIds.map((id) =>
+      toFetch.map((id) =>
         fetch(`/api/v1/temples/${encodeURIComponent(id)}`, { signal: ctrl.signal }).then((r) =>
           r.ok ? r.json() : Promise.reject(r.status)
         )
       )
     )
       .then((results) => {
-        const map: Record<string, TempleDetail> = {};
-        const miss: string[] = [];
+        if (ctrl.signal.aborted) return;
+        const resolvedBatch: Record<string, TempleDetail> = {};
+        const missingBatch: Record<string, true> = {};
         results.forEach((res, idx) => {
-          const id = activeIds[idx];
+          const id = toFetch[idx];
           if (res.status === "fulfilled") {
             const raw = (res.value as any)?.data ?? res.value;
             if (raw?.slug || raw?.id || raw?.canonical_slug) {
+              let normalized: TempleDetail;
               try {
-                map[id] = normalizeTemple(raw);
+                normalized = normalizeTemple(raw);
               } catch {
-                map[id] = raw as TempleDetail;
+                normalized = raw as TempleDetail;
+              }
+              resolvedBatch[id] = normalized;
+              if (normalized.slug && normalized.slug !== id) {
+                resolvedBatch[normalized.slug] = normalized;
               }
             } else {
-              miss.push(id);
+              missingBatch[id] = true;
             }
           } else {
-            miss.push(id);
+            missingBatch[id] = true;
           }
         });
-        setLiveTemples(map);
-        setMissingIds(miss);
+        if (Object.keys(resolvedBatch).length > 0) {
+          setLiveTemples((prev) => ({ ...prev, ...resolvedBatch }));
+        }
+        if (Object.keys(missingBatch).length > 0) {
+          setMissingMap((prev) => ({ ...prev, ...missingBatch }));
+        }
       })
       .catch(() => {
-        setLiveTemples({});
-        setMissingIds(activeIds.slice());
+        if (ctrl.signal.aborted) return;
+        const missingBatch: Record<string, true> = {};
+        toFetch.forEach((id) => {
+          missingBatch[id] = true;
+        });
+        setMissingMap((prev) => ({ ...prev, ...missingBatch }));
       });
     return () => ctrl.abort();
-  }, [activeIds]);
+  }, [activeIds, isHydrated, isSharedView, liveTemples, missingMap]);
 
   const savedTemples: TempleDetail[] = useMemo(() => {
     const result: TempleDetail[] = [];
     const seen = new Set<string>();
-    if (!liveTemples) return result;
     activeIds.forEach((id) => {
       const temple = liveTemples[id];
       if (temple && !seen.has(temple.slug)) {
@@ -187,8 +440,13 @@ function SavedPlacesContent() {
     return result;
   }, [activeIds, liveTemples]);
 
-  const handleRemove = (templeId: string) => {
-    removeSave(templeId);
+  const showLoading =
+    (!isSharedView && !isHydrated) ||
+    hasPendingActiveIds ||
+    (!isSharedView && contextLoading && savedTempleIds.length > 0 && savedTemples.length === 0);
+
+  const handleRemove = (templeSlug: string) => {
+    removeSave(templeSlug);
   };
 
   const handleClearAll = () => {
@@ -198,7 +456,9 @@ function SavedPlacesContent() {
   };
 
   const handleSaveSharedToDevice = () => {
-    sharedIds.forEach((id) => addSave(id));
+    const slugsToSave =
+      savedTemples.length > 0 ? savedTemples.map((t) => t.slug || t.id) : sharedIds;
+    slugsToSave.forEach((slug) => addSave(slug));
   };
 
   const handlePrint = () => {
@@ -295,7 +555,9 @@ function SavedPlacesContent() {
             </p>
           </div>
 
-          {savedTemples.length > 0 && (
+          {showLoading ? (
+            <SavedHeaderActionSkeletons />
+          ) : savedTemples.length > 0 ? (
             <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
               {isSharedView && (
                 <button
@@ -383,11 +645,13 @@ function SavedPlacesContent() {
                 </button>
               )}
             </div>
-          )}
+          ) : null}
         </div>
 
-        {/* Empty State */}
-        {savedTemples.length === 0 ? (
+        {/* Loading, Empty, or Populated State */}
+        {showLoading ? (
+          <SavedPlacesSkeleton cardCount={activeIds.length > 0 ? activeIds.length : 3} />
+        ) : savedTemples.length === 0 ? (
           <div
             style={{
               padding: "64px 24px",
@@ -510,7 +774,7 @@ function SavedPlacesContent() {
 
                 return (
                   <div
-                    key={temple.id || temple.slug}
+                    key={temple.slug || temple.id}
                     style={{
                       background: "var(--color-jasmine-raised)",
                       border: "1px solid var(--color-light-sandalwood)",
@@ -617,8 +881,9 @@ function SavedPlacesContent() {
                           <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                             <button
                               type="button"
-                              onClick={() => handleRemove(temple.id)}
+                              onClick={() => handleRemove(temple.slug || temple.id)}
                               title="Remove from saved places"
+                              aria-label={`Remove ${temple.name} from saved places`}
                               style={{
                                 background: "none",
                                 border: "1px solid var(--color-light-sandalwood)",
@@ -703,7 +968,49 @@ function SavedPlacesContent() {
 
 export default function SavedPlacesPage() {
   return (
-    <Suspense fallback={<div style={{ padding: 40, textAlign: "center" }}>Loading saved places…</div>}>
+    <Suspense
+      fallback={
+        <div
+          style={{
+            minHeight: "100vh",
+            background: "var(--color-jasmine-canvas)",
+            fontFamily: "var(--font-sans)",
+            color: "var(--color-black-stone)",
+          }}
+        >
+          <div style={{ maxWidth: 880, margin: "0 auto", padding: "28px 20px 80px" }}>
+            <div
+              style={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "flex-start",
+                marginBottom: 24,
+                flexWrap: "wrap",
+                gap: 16,
+              }}
+            >
+              <div>
+                <h1
+                  style={{
+                    fontFamily: "var(--font-telugu), serif",
+                    fontSize: "clamp(24px, 4vw, 32px)",
+                    fontWeight: 600,
+                    margin: "0 0 6px",
+                  }}
+                >
+                  Saved Sacred Places
+                </h1>
+                <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
+                  Your custom pilgrimage wishlist and visit sequence stored privately on this device.
+                </p>
+              </div>
+              <SavedHeaderActionSkeletons />
+            </div>
+            <SavedPlacesSkeleton cardCount={3} />
+          </div>
+        </div>
+      }
+    >
       <SavedPlacesContent />
     </Suspense>
   );

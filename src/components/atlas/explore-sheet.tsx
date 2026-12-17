@@ -286,7 +286,7 @@ export function ExploreSheet({
   const listRef = useRef<HTMLDivElement | null>(null);
   const drag = useRef<DragState | null>(null);
   const suppressClickUntil = useRef(0);
-  const { savedTempleIds, toggleSave } = useSavedPlaces();
+  const { isSaved: isTempleSaved, toggleSave } = useSavedPlaces();
 
   // Query key: bbox (3 decimals), zoom gate, locale. Near is sent only once the user has located
   // themselves; otherwise the list is ordered by editorial prominence. Filters are applied client-side.
@@ -495,7 +495,7 @@ export function ExploreSheet({
 
   // ── Actions ───────────────────────────────────────────────────────────────
 
-  const isSaved = selected ? savedTempleIds.includes(selected.id) : false;
+  const isSaved = selected ? isTempleSaved(selected.slug || selected.id) : false;
 
   const handleShare = async (temple: ExploreTemple) => {
     const url = window.location.href;
@@ -613,7 +613,7 @@ export function ExploreSheet({
         <button
           type="button"
           className={`explore-icon${isSaved ? " is-saved" : ""}`}
-          onClick={() => toggleSave(selected.id)}
+          onClick={() => toggleSave(selected.slug || selected.id)}
           aria-label={isSaved ? "Remove from saved" : "Save"}
           aria-pressed={isSaved}
         >

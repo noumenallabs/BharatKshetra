@@ -200,7 +200,7 @@ export function AtlasShell({
   const [sheetHeight, setSheetHeight] = useState(0);
   const [sheetWidth, setSheetWidth] = useState(0);
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>("peek");
-  const { savedTempleIds: savedIds, toggleSave } = useSavedPlaces();
+  const { savedTempleIds: savedIds, toggleSave, removeSave } = useSavedPlaces();
   const savedTempleIds = useMemo(() => new Set(savedIds), [savedIds]);
   const [filters, setFilters] = useState<AtlasFilters>(() => filtersFromUrl(initialUrlState));
   // Params this phase reads and writes back unchanged (architecture, era, layers, circuit, view).
@@ -211,9 +211,13 @@ export function AtlasShell({
   // The first write tidies the address the page opened on (e.g. ?district=), so it replaces.
   const firstWriteRef = useRef(true);
 
-  const handleToggleSave = useCallback((templeId: string) => {
-    toggleSave(templeId);
+  const handleToggleSave = useCallback((templeSlug: string) => {
+    toggleSave(templeSlug);
   }, [toggleSave]);
+
+  const handleRemoveSave = useCallback((templeSlug: string) => {
+    removeSave(templeSlug);
+  }, [removeSave]);
 
   // Read the address on mount and on back/forward. The server already parsed the same params, so
   // this only matters for history steps and for links from before the revamp (?district=).
@@ -532,7 +536,7 @@ export function AtlasShell({
             onClose={() => setShowSaved(false)}
             savedTempleIds={savedTempleIds}
             onSelectTemple={handleSelectDistrictAndTemple}
-            onRemoveSave={handleToggleSave}
+            onRemoveSave={handleRemoveSave}
             locale={locale}
           />
         )}

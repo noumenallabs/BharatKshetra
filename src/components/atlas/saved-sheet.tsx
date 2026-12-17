@@ -74,12 +74,13 @@ export function SavedSheet({
       .then((results) => {
         if (cancelled) return;
         const filtered = results.filter(Boolean) as SavedTemple[];
-        // defensive dedupe by id (ALIAS_IDS semantics preserved via id dedupe)
+        // defensive dedupe by canonical slug
         const seen = new Set<string>();
         const deduped: SavedTemple[] = [];
         for (const s of filtered) {
-          if (seen.has(s.id)) continue;
-          seen.add(s.id);
+          const key = s.slug || s.id;
+          if (seen.has(key)) continue;
+          seen.add(key);
           deduped.push(s);
         }
         setSavedTemples(deduped);
@@ -144,7 +145,7 @@ export function SavedSheet({
         <div className="saved-list" style={{ marginTop: "12px" }}>
           {savedTemples.map((t) => (
             <div
-              key={t.id}
+              key={t.slug || t.id}
               style={{
                 display: "flex",
                 alignItems: "center",
@@ -204,7 +205,7 @@ export function SavedSheet({
               </button>
               <button
                 type="button"
-                onClick={() => onRemoveSave(t.id)}
+                onClick={() => onRemoveSave(t.slug || t.id)}
                 aria-label="Remove saved temple"
                 title="Remove"
                 style={{

@@ -42,12 +42,12 @@ export interface Festival {
 }
 
 export interface Logistics {
-  dressCode: string;
-  timings: string;
+  dressCode?: string;
+  timings?: string;
   morning?: string;
   evening?: string;
-  nearestRail: string;
-  nearestAirport: string;
+  nearestRail?: string;
+  nearestAirport?: string;
   accommodationAvailable: boolean;
   annadanamAvailable?: boolean;
   stepFreeApproach?: boolean;
@@ -71,22 +71,22 @@ export interface Temple {
   slug: string;
   name: BilingualText;
   locality: BilingualText;
-  primaryDeity: string;
+  primaryDeity?: string;
   deityTe?: string;
   complexType: string;
-  tradition: string;
+  tradition?: string;
   traditionTe?: string;
-  dynasty: string;
-  architectureStyle: string;
-  century: string;
-  centuryCe: number;
-  districtSlug: string;
-  districtName: string;
+  dynasty?: string;
+  architectureStyle?: string;
+  century?: string;
+  centuryCe?: number;
+  districtSlug?: string;
+  districtName?: string;
   districtNameTe?: string;
-  stateSlug: string;
-  setting: TempleSetting;
+  stateSlug?: string;
+  setting?: TempleSetting;
   settingIcon: SettingIcon;
-  coordinates: Coordinates;
+  coordinates?: Coordinates;
   sthalaPurana: string;
   sthalaPuranaTe?: string;
   overview: string;
