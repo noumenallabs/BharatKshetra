@@ -7,7 +7,8 @@ export type SavedState = {
   updatedAt: string;
 };
 
-const UUID_REGEX = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export function isUuid(value: string): boolean {
   return UUID_REGEX.test(value.trim());
@@ -28,7 +29,7 @@ export function dedupePreserveOrder(ids: string[]): string[] {
 export function migrateSavedStateToSlugs(
   prev: SavedState,
   uuidToSlug: Record<string, string>,
-  nowIso: string = new Date().toISOString()
+  nowIso: string = new Date().toISOString(),
 ): { next: SavedState; changed: boolean } {
   const mappedIds = prev.ids.map((id) => uuidToSlug[id] || id);
   const dedupedIds = dedupePreserveOrder(mappedIds);
@@ -86,48 +87,56 @@ function asNonEmptyString(value: unknown): string | undefined {
 }
 
 function asFiniteNumber(value: unknown): number | undefined {
-  return typeof value === "number" && Number.isFinite(value) ? value : undefined;
+  return typeof value === "number" && Number.isFinite(value)
+    ? value
+    : undefined;
 }
 
-export function extractCanonicalSlug(raw: Record<string, unknown>): string | undefined {
+export function extractCanonicalSlug(
+  raw: Record<string, unknown>,
+): string | undefined {
   return asNonEmptyString(raw.slug) ?? asNonEmptyString(raw.canonical_slug);
 }
 
-export function mapApiTempleToSavedTemple(raw: Record<string, unknown>): Temple | null {
+export function mapApiTempleToSavedTemple(
+  raw: Record<string, unknown>,
+): Temple | null {
   const slug = extractCanonicalSlug(raw);
   const id = asNonEmptyString(raw.id) ?? slug;
   if (!id || !slug) return null;
 
-  const district = (raw.district && typeof raw.district === "object"
-    ? raw.district
-    : null) as Record<string, unknown> | null;
-  const state = (raw.state && typeof raw.state === "object"
-    ? raw.state
-    : null) as Record<string, unknown> | null;
-  const location = (raw.location && typeof raw.location === "object"
-    ? raw.location
-    : null) as Record<string, unknown> | null;
-  const rawCoords = (raw.coordinates && typeof raw.coordinates === "object"
-    ? raw.coordinates
-    : null) as Record<string, unknown> | null;
-  const rawName = (raw.name && typeof raw.name === "object"
-    ? raw.name
-    : null) as Record<string, unknown> | null;
-  const rawLocality = (raw.locality && typeof raw.locality === "object"
-    ? raw.locality
-    : null) as Record<string, unknown> | null;
-  const rawOverview = (raw.overview && typeof raw.overview === "object"
-    ? raw.overview
-    : null) as Record<string, unknown> | null;
-  const rawLogistics = (raw.logistics && typeof raw.logistics === "object"
-    ? raw.logistics
-    : null) as Record<string, unknown> | null;
-  const rawVisit = (raw.visit && typeof raw.visit === "object"
-    ? raw.visit
-    : null) as Record<string, unknown> | null;
-  const rawThumbnail = (raw.thumbnail && typeof raw.thumbnail === "object"
-    ? raw.thumbnail
-    : null) as Record<string, unknown> | null;
+  const district = (
+    raw.district && typeof raw.district === "object" ? raw.district : null
+  ) as Record<string, unknown> | null;
+  const state = (
+    raw.state && typeof raw.state === "object" ? raw.state : null
+  ) as Record<string, unknown> | null;
+  const location = (
+    raw.location && typeof raw.location === "object" ? raw.location : null
+  ) as Record<string, unknown> | null;
+  const rawCoords = (
+    raw.coordinates && typeof raw.coordinates === "object"
+      ? raw.coordinates
+      : null
+  ) as Record<string, unknown> | null;
+  const rawName = (
+    raw.name && typeof raw.name === "object" ? raw.name : null
+  ) as Record<string, unknown> | null;
+  const rawLocality = (
+    raw.locality && typeof raw.locality === "object" ? raw.locality : null
+  ) as Record<string, unknown> | null;
+  const rawOverview = (
+    raw.overview && typeof raw.overview === "object" ? raw.overview : null
+  ) as Record<string, unknown> | null;
+  const rawLogistics = (
+    raw.logistics && typeof raw.logistics === "object" ? raw.logistics : null
+  ) as Record<string, unknown> | null;
+  const rawVisit = (
+    raw.visit && typeof raw.visit === "object" ? raw.visit : null
+  ) as Record<string, unknown> | null;
+  const rawThumbnail = (
+    raw.thumbnail && typeof raw.thumbnail === "object" ? raw.thumbnail : null
+  ) as Record<string, unknown> | null;
   const traditions = Array.isArray(raw.traditions) ? raw.traditions : [];
   const firstTradition =
     traditions[0] && typeof traditions[0] === "object"
@@ -139,13 +148,16 @@ export function mapApiTempleToSavedTemple(raw: Record<string, unknown>): Temple 
     asNonEmptyString(
       firstSetting && typeof firstSetting === "object"
         ? (firstSetting as Record<string, unknown>).name
-        : firstSetting
+        : firstSetting,
     ) ?? asNonEmptyString(raw.setting);
 
-  const districtName = asNonEmptyString(district?.name) ?? asNonEmptyString(raw.districtName);
-  const districtSlug = asNonEmptyString(district?.slug) ?? asNonEmptyString(raw.districtSlug);
+  const districtName =
+    asNonEmptyString(district?.name) ?? asNonEmptyString(raw.districtName);
+  const districtSlug =
+    asNonEmptyString(district?.slug) ?? asNonEmptyString(raw.districtSlug);
   const districtNameTe =
-    asNonEmptyString(district?.localName) ?? asNonEmptyString(raw.districtNameTe);
+    asNonEmptyString(district?.localName) ??
+    asNonEmptyString(raw.districtNameTe);
   const stateSlug =
     asNonEmptyString(state?.slug) ??
     asNonEmptyString(raw.stateSlug) ??
@@ -177,7 +189,9 @@ export function mapApiTempleToSavedTemple(raw: Record<string, unknown>): Temple 
   const localityEn =
     asNonEmptyString(rawLocality?.en) ??
     asNonEmptyString(raw.locality_en) ??
-    (typeof raw.locality === "string" ? asNonEmptyString(raw.locality) : undefined) ??
+    (typeof raw.locality === "string"
+      ? asNonEmptyString(raw.locality)
+      : undefined) ??
     "";
   const localityTe =
     asNonEmptyString(rawLocality?.te) ??
@@ -198,7 +212,11 @@ export function mapApiTempleToSavedTemple(raw: Record<string, unknown>): Temple 
   if (settingName) {
     const sLow = settingName.toLowerCase();
     if (sLow.includes("hill") || sLow.includes("mountain")) icon = "mountain";
-    else if (sLow.includes("river") || sLow.includes("coast") || sLow.includes("water")) {
+    else if (
+      sLow.includes("river") ||
+      sLow.includes("coast") ||
+      sLow.includes("water")
+    ) {
       icon = "waves";
     } else if (sLow.includes("forest") || sLow.includes("tree")) icon = "trees";
   }
@@ -211,7 +229,8 @@ export function mapApiTempleToSavedTemple(raw: Record<string, unknown>): Temple 
     asNonEmptyString(rawLogistics?.timings) ??
     (visitHours.length > 0 ? visitHours.join(" / ") : undefined);
   const dressCode =
-    asNonEmptyString(rawLogistics?.dressCode) ?? asNonEmptyString(rawVisit?.etiquette);
+    asNonEmptyString(rawLogistics?.dressCode) ??
+    asNonEmptyString(rawVisit?.etiquette);
   const nearestRail = asNonEmptyString(rawLogistics?.nearestRail);
   const nearestAirport = asNonEmptyString(rawLogistics?.nearestAirport);
 
@@ -237,22 +256,30 @@ export function mapApiTempleToSavedTemple(raw: Record<string, unknown>): Temple 
     settingIcon: icon,
     coordinates,
     sthalaPurana:
-      asNonEmptyString(raw.sthalaPurana) ?? asNonEmptyString(rawOverview?.summary) ?? "",
+      asNonEmptyString(raw.sthalaPurana) ??
+      asNonEmptyString(rawOverview?.summary) ??
+      "",
     sthalaPuranaTe:
-      asNonEmptyString(raw.sthalaPuranaTe) ?? asNonEmptyString(rawOverview?.summaryTe),
+      asNonEmptyString(raw.sthalaPuranaTe) ??
+      asNonEmptyString(rawOverview?.summaryTe),
     overview:
       asNonEmptyString(rawOverview?.summary) ??
-      (typeof raw.overview === "string" ? asNonEmptyString(raw.overview) : undefined) ??
+      (typeof raw.overview === "string"
+        ? asNonEmptyString(raw.overview)
+        : undefined) ??
       "",
     overviewTe:
-      asNonEmptyString(rawOverview?.summaryTe) ?? asNonEmptyString(raw.overviewTe),
+      asNonEmptyString(rawOverview?.summaryTe) ??
+      asNonEmptyString(raw.overviewTe),
     architecturalHighlights: Array.isArray(raw.architecturalHighlights)
       ? (raw.architecturalHighlights as string[])
       : [],
     epigraphicalRecords: Array.isArray(raw.epigraphicalRecords)
       ? (raw.epigraphicalRecords as Temple["epigraphicalRecords"])
       : [],
-    festivals: Array.isArray(raw.festivals) ? (raw.festivals as Temple["festivals"]) : [],
+    festivals: Array.isArray(raw.festivals)
+      ? (raw.festivals as Temple["festivals"])
+      : [],
     logistics: {
       dressCode,
       timings,
@@ -282,7 +309,7 @@ export function calculateDistanceBetweenPoints(
   lat1: number,
   lon1: number,
   lat2: number,
-  lon2: number
+  lon2: number,
 ): number {
   const R = 6371; // Earth radius in km
   const dLat = ((lat2 - lat1) * Math.PI) / 180;
@@ -302,14 +329,19 @@ export function computeTotalDistanceKm(temples: Temple[]): number {
     (t): t is Temple & { coordinates: Coordinates } =>
       t.coordinates !== undefined &&
       Number.isFinite(t.coordinates.lat) &&
-      Number.isFinite(t.coordinates.lng)
+      Number.isFinite(t.coordinates.lng),
   );
   if (withCoords.length < 2) return 0;
   let distance = 0;
   for (let i = 0; i < withCoords.length - 1; i++) {
     const p1 = withCoords[i].coordinates;
     const p2 = withCoords[i + 1].coordinates;
-    const geodesic = calculateDistanceBetweenPoints(p1.lat, p1.lng, p2.lat, p2.lng);
+    const geodesic = calculateDistanceBetweenPoints(
+      p1.lat,
+      p1.lng,
+      p2.lat,
+      p2.lng,
+    );
     distance += Math.round(geodesic * 1.25);
   }
   return distance;
@@ -344,7 +376,7 @@ export function buildItineraryJson(
   savedTemples: Temple[],
   totalDistanceKm: number,
   customNotes: Record<string, string>,
-  generatedAt: string = new Date().toISOString()
+  generatedAt: string = new Date().toISOString(),
 ): ItineraryJsonExport {
   return {
     title: "Bharat Kshetra Sacred Pilgrimage Itinerary",
@@ -366,8 +398,10 @@ export function buildItineraryJson(
       if (t.coordinates) waypoint.coordinates = t.coordinates;
       if (t.logistics.timings) waypoint.timings = t.logistics.timings;
       if (t.logistics.dressCode) waypoint.dressCode = t.logistics.dressCode;
-      if (t.logistics.nearestRail) waypoint.nearestRail = t.logistics.nearestRail;
-      if (t.logistics.nearestAirport) waypoint.nearestAirport = t.logistics.nearestAirport;
+      if (t.logistics.nearestRail)
+        waypoint.nearestRail = t.logistics.nearestRail;
+      if (t.logistics.nearestAirport)
+        waypoint.nearestAirport = t.logistics.nearestAirport;
       if (note) waypoint.notes = note;
       return waypoint;
     }),
@@ -378,16 +412,21 @@ export function buildItineraryMarkdown(
   savedTemples: Temple[],
   totalDistanceKm: number,
   customNotes: Record<string, string>,
-  dateLabel: string = new Date().toLocaleDateString("en-IN", { dateStyle: "full" })
+  dateLabel: string = new Date().toLocaleDateString("en-IN", {
+    dateStyle: "full",
+  }),
 ): string {
   let md = `# Bharat Kshetra Sacred Pilgrimage Itinerary\n\n`;
   md += `*Generated on ${dateLabel}*\n\n`;
   const distancePart =
-    totalDistanceKm > 0 ? ` | **Estimated Travel Distance**: ~${totalDistanceKm} km` : "";
+    totalDistanceKm > 0
+      ? ` | **Estimated Travel Distance**: ~${totalDistanceKm} km`
+      : "";
   md += `**Total Sacred Stops**: ${savedTemples.length}${distancePart}\n\n---\n\n`;
 
   savedTemples.forEach((t, index) => {
-    const localSuffix = t.name.te && t.name.te !== t.name.en ? ` (${t.name.te})` : "";
+    const localSuffix =
+      t.name.te && t.name.te !== t.name.en ? ` (${t.name.te})` : "";
     md += `### ${index + 1}. ${t.name.en}${localSuffix}\n`;
     if (t.primaryDeity) {
       md += `- **Primary Deity**: ${t.primaryDeity}\n`;

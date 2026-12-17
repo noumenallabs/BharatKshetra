@@ -30,8 +30,15 @@ describe("saved-places canonical slug helpers", () => {
   describe("dedupePreserveOrder", () => {
     it("removes duplicate and blank entries while preserving first-seen order", () => {
       assert.deepEqual(
-        dedupePreserveOrder(["tirumala", "srisailam", "tirumala", " ", "kanaka-durga", "srisailam"]),
-        ["tirumala", "srisailam", "kanaka-durga"]
+        dedupePreserveOrder([
+          "tirumala",
+          "srisailam",
+          "tirumala",
+          " ",
+          "kanaka-durga",
+          "srisailam",
+        ]),
+        ["tirumala", "srisailam", "kanaka-durga"],
       );
     });
   });
@@ -54,7 +61,7 @@ describe("saved-places canonical slug helpers", () => {
       const { next, changed } = migrateSavedStateToSlugs(
         prev,
         { [uuidA]: "tirumala", [uuidB]: "srisailam" },
-        "2026-12-16T00:00:00.000Z"
+        "2026-12-16T00:00:00.000Z",
       );
 
       assert.equal(changed, true);
@@ -80,7 +87,7 @@ describe("saved-places canonical slug helpers", () => {
       const { next, changed } = migrateSavedStateToSlugs(
         prev,
         { [uuidA]: "tirumala" },
-        "2026-12-16T00:00:00.000Z"
+        "2026-12-16T00:00:00.000Z",
       );
 
       assert.equal(changed, true);
@@ -104,13 +111,24 @@ describe("saved-places canonical slug helpers", () => {
 
   describe("extractCanonicalSlug & mapApiTempleToSavedTemple", () => {
     it("extracts slug or canonical_slug", () => {
-      assert.equal(extractCanonicalSlug({ slug: "brihadeeswarar" }), "brihadeeswarar");
-      assert.equal(extractCanonicalSlug({ canonical_slug: "meenakshi-amman" }), "meenakshi-amman");
+      assert.equal(
+        extractCanonicalSlug({ slug: "brihadeeswarar" }),
+        "brihadeeswarar",
+      );
+      assert.equal(
+        extractCanonicalSlug({ canonical_slug: "meenakshi-amman" }),
+        "meenakshi-amman",
+      );
       assert.equal(extractCanonicalSlug({}), undefined);
     });
 
     it("returns null when slug is missing", () => {
-      assert.equal(mapApiTempleToSavedTemple({ id: "11111111-1111-4111-8111-111111111111" }), null);
+      assert.equal(
+        mapApiTempleToSavedTemple({
+          id: "11111111-1111-4111-8111-111111111111",
+        }),
+        null,
+      );
     });
 
     it("leaves missing fields unset without injecting Andhra Pradesh defaults", () => {
@@ -142,7 +160,10 @@ describe("saved-places canonical slug helpers", () => {
       const mapped = mapApiTempleToSavedTemple({
         id: "22222222-2222-4222-8222-222222222222",
         slug: "srisailam-mallikarjuna",
-        name: { primary: "Sri Bhramaramba Mallikarjuna Swamy", local: "శ్రీశైలం" },
+        name: {
+          primary: "Sri Bhramaramba Mallikarjuna Swamy",
+          local: "శ్రీశైలం",
+        },
         district: { name: "Nandyal", slug: "nandyal", localName: "నంద్యాల" },
         state: { slug: "andhra-pradesh" },
         locality: { en: "Srisailam", te: "శ్రీశైలం" },
@@ -154,8 +175,16 @@ describe("saved-places canonical slug helpers", () => {
         century: "2nd Century CE",
         centuryCe: 200,
         overview: { summary: "One of the twelve Jyotirlingas." },
-        visit: { morning: "4:30 AM - 3:30 PM", evening: "6:00 PM - 10:00 PM", etiquette: "Modest attire" },
-        logistics: { nearestRail: "Markapur Road", nearestAirport: "Hyderabad", accommodationAvailable: true },
+        visit: {
+          morning: "4:30 AM - 3:30 PM",
+          evening: "6:00 PM - 10:00 PM",
+          etiquette: "Modest attire",
+        },
+        logistics: {
+          nearestRail: "Markapur Road",
+          nearestAirport: "Hyderabad",
+          accommodationAvailable: true,
+        },
         prominence: "flagship",
         thumbnail: { url: "https://example.org/srisailam.jpg", alt: "Gopuram" },
       });
@@ -164,7 +193,10 @@ describe("saved-places canonical slug helpers", () => {
       assert.equal(mapped.settingIcon, "mountain");
       assert.deepEqual(mapped.coordinates, { lat: 16.074, lng: 78.868 });
       assert.equal(mapped.dynasty, "Satavahana");
-      assert.equal(mapped.logistics.timings, "4:30 AM - 3:30 PM / 6:00 PM - 10:00 PM");
+      assert.equal(
+        mapped.logistics.timings,
+        "4:30 AM - 3:30 PM / 6:00 PM - 10:00 PM",
+      );
       assert.equal(mapped.logistics.dressCode, "Modest attire");
       assert.equal(mapped.logistics.nearestRail, "Markapur Road");
       assert.equal(mapped.logistics.nearestAirport, "Hyderabad");
@@ -173,8 +205,14 @@ describe("saved-places canonical slug helpers", () => {
     });
 
     it("detects river and forest setting icons", () => {
-      const river = mapApiTempleToSavedTemple({ slug: "river-shrine", settings: ["River"] });
-      const forest = mapApiTempleToSavedTemple({ slug: "forest-shrine", settings: ["Forest"] });
+      const river = mapApiTempleToSavedTemple({
+        slug: "river-shrine",
+        settings: ["River"],
+      });
+      const forest = mapApiTempleToSavedTemple({
+        slug: "forest-shrine",
+        settings: ["Forest"],
+      });
       assert.equal(river?.settingIcon, "waves");
       assert.equal(forest?.settingIcon, "trees");
     });
@@ -199,7 +237,7 @@ describe("saved-places canonical slug helpers", () => {
 
       assert.equal(computeTotalDistanceKm([t1, tNoCoords]), 0);
       const expected = Math.round(
-        calculateDistanceBetweenPoints(13.6833, 79.3472, 16.074, 78.868) * 1.25
+        calculateDistanceBetweenPoints(13.6833, 79.3472, 16.074, 78.868) * 1.25,
       );
       assert.equal(computeTotalDistanceKm([t1, tNoCoords, t2]), expected);
     });
@@ -234,7 +272,12 @@ describe("saved-places canonical slug helpers", () => {
         "uuid-sparse": "Should not be read by UUID",
       };
 
-      const json = buildItineraryJson([sparse, rich], 0, notes, "2026-12-16T00:00:00.000Z");
+      const json = buildItineraryJson(
+        [sparse, rich],
+        0,
+        notes,
+        "2026-12-16T00:00:00.000Z",
+      );
       assert.equal(json.waypoints.length, 2);
 
       const wpSparse = json.waypoints[0];
@@ -256,7 +299,12 @@ describe("saved-places canonical slug helpers", () => {
       assert.equal(wpRich.timings, "4:30 AM - 10:00 PM");
       assert.equal(wpRich.nearestAirport, "Hyderabad");
 
-      const md = buildItineraryMarkdown([sparse, rich], 120, notes, "16 December 2026");
+      const md = buildItineraryMarkdown(
+        [sparse, rich],
+        120,
+        notes,
+        "16 December 2026",
+      );
       assert.ok(!md.includes("Historical Andhra"));
       assert.ok(!md.includes("Vijayawada Airport"));
       assert.ok(!md.includes("6:00 AM - 8:30 PM"));
