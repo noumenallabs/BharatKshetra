@@ -75,13 +75,16 @@ function AdminShell({ children }: { children: React.ReactNode }) {
           </button>
 
           <Link href="/admin" className="flex items-center gap-2.5 no-underline shrink-0">
-            <div className="w-[34px] h-[34px] bg-[var(--color-kumkum)] rounded-md flex items-center justify-center text-white font-bold text-[18px] shadow-[0_2px_8px_rgba(197,40,61,0.25)]">
+            <div
+              lang="te"
+              className="w-[34px] h-[34px] bg-[var(--color-kumkum)] rounded-md flex items-center justify-center text-white font-normal text-[18px] leading-[1.4] [font-family:var(--font-telugu)] shadow-[0_2px_8px_rgba(197,40,61,0.25)]"
+            >
               ద్వా
             </div>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-bold text-[18px] tracking-[0.02em] text-[var(--color-black-stone)] [font-family:var(--font-telugu)]">
-                  ద్వార Dvara
+                <span className="font-normal text-[var(--bk-text-lead)] leading-[var(--bk-leading-lead)] text-[var(--color-black-stone)] [font-family:var(--font-display)] [font-synthesis:none]">
+                  <span lang="te">ద్వార</span> Dvara
                 </span>
                 <span className="bg-[rgba(197,40,61,0.1)] text-[var(--color-kumkum)] text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-widest">
                   Workbench
@@ -99,11 +102,11 @@ function AdminShell({ children }: { children: React.ReactNode }) {
               <span className="font-semibold">System Live</span>
             </div>
             <span className="text-[var(--color-sandalwood)]">|</span>
-            <span suppressHydrationWarning>
+            <span suppressHydrationWarning className="tabular-nums">
               <strong>{stats.publishedTemples}</strong> / {stats.totalTemples} Published
             </span>
             <span className="text-[var(--color-sandalwood)]">|</span>
-            <span suppressHydrationWarning>
+            <span suppressHydrationWarning className="tabular-nums">
               <strong>{stats.totalDistricts}</strong> Districts
             </span>
           </div>

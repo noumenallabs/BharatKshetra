@@ -60,10 +60,12 @@ function AboutPage() {
           </div>
 
           <h1
-            className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight"
+            lang={language === "te" ? "te" : undefined}
+            className={`text-3xl sm:text-4xl md:text-5xl ${language === "te" ? "font-normal" : "font-bold tracking-tight"}`}
             style={{
               color: "var(--color-black-stone)",
               fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
+              fontSynthesis: language === "te" ? "none" : undefined,
             }}
           >
             {language === "te" ? "భారత క్షేత్ర: జీవించే ఆలయ పటం" : "Bharat Kshetra: The Living Temple Atlas"}

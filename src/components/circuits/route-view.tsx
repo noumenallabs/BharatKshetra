@@ -207,11 +207,14 @@ export function CanonicalRouteView({
                 </div>
 
                 <h1
+                  lang={locale === "te" ? "te" : undefined}
                   style={{
-                    fontFamily: "var(--font-telugu), serif",
-                    fontSize: "clamp(22px, 4vw, 32px)",
-                    lineHeight: 1.2,
-                    fontWeight: 600,
+                    fontFamily: "var(--font-display)",
+                    fontSize: "var(--bk-text-h1)",
+                    lineHeight: "var(--bk-leading-h1)",
+                    fontWeight: 400,
+                    fontSynthesis: "none",
+                    textWrap: "balance",
                     margin: "0 0 6px",
                     color: "var(--color-black-stone)",
                   }}
@@ -221,9 +224,13 @@ export function CanonicalRouteView({
 
                 {route.title.te && (
                   <p
+                    lang="te"
                     style={{
-                      fontFamily: "var(--font-telugu), serif",
-                      fontSize: 18,
+                      fontFamily: "var(--font-native)",
+                      fontSize: "var(--bk-text-lead)",
+                      lineHeight: "var(--bk-leading-lead)",
+                      fontWeight: 400,
+                      fontSynthesis: "none",
                       color: "var(--color-kumkum)",
                       margin: "0 0 12px",
                     }}
@@ -233,8 +240,11 @@ export function CanonicalRouteView({
                 )}
 
                 <p
+                  lang={
+                    locale === "te" && route.descriptionTe ? "te" : undefined
+                  }
                   style={{
-                    fontSize: 15,
+                    fontSize: "var(--bk-text-body)",
                     lineHeight: 1.6,
                     color: "var(--color-black-stone)",
                     maxWidth: 720,
@@ -454,14 +464,24 @@ export function CanonicalRouteView({
           >
             <h2
               style={{
-                fontFamily: "var(--font-telugu), serif",
-                fontSize: 24,
+                fontFamily: "var(--font-display)",
+                fontSize: "var(--bk-text-h2)",
+                lineHeight: "var(--bk-leading-h2)",
+                fontWeight: 400,
+                fontSynthesis: "none",
+                textWrap: "balance",
                 margin: 0,
               }}
             >
               Sequential Pilgrimage Itinerary
             </h2>
-            <span style={{ fontSize: 13, color: "var(--color-soft-stone)" }}>
+            <span
+              style={{
+                fontSize: 13,
+                color: "var(--color-soft-stone)",
+                fontVariantNumeric: "tabular-nums",
+              }}
+            >
               {route.waypoints.length} Ordered Shrines
             </span>
           </div>
@@ -494,6 +514,7 @@ export function CanonicalRouteView({
                     justifyContent: "center",
                     fontWeight: 700,
                     fontSize: 16,
+                    fontVariantNumeric: "tabular-nums",
                     flexShrink: 0,
                     boxShadow: "0 2px 6px rgba(197, 40, 61, 0.25)",
                   }}
@@ -514,9 +535,13 @@ export function CanonicalRouteView({
                   >
                     <div>
                       <h3
+                        lang={
+                          locale === "te" && wp.templeName.te ? "te" : undefined
+                        }
                         style={{
                           fontSize: 18,
-                          fontWeight: 700,
+                          fontWeight:
+                            locale === "te" && wp.templeName.te ? 400 : 700,
                           margin: "0 0 4px",
                           color: "var(--color-black-stone)",
                         }}
@@ -527,9 +552,13 @@ export function CanonicalRouteView({
                       </h3>
                       {wp.templeName.te && (
                         <p
+                          lang="te"
                           style={{
-                            fontFamily: "var(--font-telugu), serif",
+                            fontFamily: "var(--font-native)",
                             fontSize: 14,
+                            lineHeight: 1.45,
+                            fontWeight: 400,
+                            fontSynthesis: "none",
                             color: "var(--color-kumkum)",
                             margin: "0 0 8px",
                           }}

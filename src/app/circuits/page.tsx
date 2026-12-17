@@ -18,7 +18,7 @@ export default async function CircuitsPage() {
 
   return (
     <div className="mx-auto w-full max-w-4xl px-5 py-10 text-[var(--color-text-primary)]">
-      <h1 className="font-[family-name:var(--font-display)] text-4xl leading-tight">
+      <h1 className="font-display text-[length:var(--bk-text-display)] leading-[var(--bk-leading-display)]">
         Sacred circuits
       </h1>
       <p className="mt-3 max-w-2xl text-[var(--color-text-secondary)]">
@@ -39,7 +39,7 @@ export default async function CircuitsPage() {
               key={route.id}
               className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
             >
-              <h2 className="font-[family-name:var(--font-display)] text-2xl leading-snug">
+              <h2 className="font-display text-[length:var(--bk-text-h2)] leading-[var(--bk-leading-h2)]">
                 <Link
                   href={`/circuits/${route.slug}`}
                   className="hover:text-[var(--color-accent)] hover:underline"
@@ -50,7 +50,7 @@ export default async function CircuitsPage() {
               {route.title.te && (
                 <p
                   lang="te"
-                  className="mt-1 font-[family-name:var(--font-native)] text-[var(--color-text-secondary)]"
+                  className="mt-1 font-native text-[var(--color-text-secondary)]"
                 >
                   {route.title.te}
                 </p>
@@ -60,7 +60,7 @@ export default async function CircuitsPage() {
                 <dt className="text-[var(--color-text-muted)]">State</dt>
                 <dd>{route.stateName}</dd>
                 <dt className="text-[var(--color-text-muted)]">Shrines</dt>
-                <dd>{route.stopCount}</dd>
+                <dd className="tabular-nums">{route.stopCount}</dd>
                 <dt className="text-[var(--color-text-muted)]">Span</dt>
                 <dd>{route.geographicSpan}</dd>
                 {route.suggestedDuration && (

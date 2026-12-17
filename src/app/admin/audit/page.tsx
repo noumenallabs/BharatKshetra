@@ -74,9 +74,11 @@ export default function AdminAuditPage() {
         <div>
           <h1
             style={{
-              fontFamily: "var(--font-telugu), serif",
-              fontSize: 28,
-              fontWeight: 600,
+              fontFamily: "var(--font-display)",
+              fontSize: "var(--bk-text-h2)",
+              lineHeight: "var(--bk-leading-h2)",
+              fontWeight: 400,
+              fontSynthesis: "none",
               margin: "0 0 4px 0",
               color: "var(--color-black-stone)",
             }}

@@ -117,6 +117,7 @@ export function SiteHeader({
         >
           <Link
             href="/"
+            lang={te ? "te" : undefined}
             className={styles.navLink}
             aria-current={section === "atlas" ? "page" : undefined}
           >
@@ -124,6 +125,7 @@ export function SiteHeader({
           </Link>
           <Link
             href="/circuits"
+            lang={te ? "te" : undefined}
             className={styles.navLink}
             aria-current={section === "circuits" ? "page" : undefined}
           >
@@ -132,6 +134,7 @@ export function SiteHeader({
           {onSavedClick ? (
             <button
               type="button"
+              lang={te ? "te" : undefined}
               className={styles.navLink}
               aria-pressed={savedOpen}
               onClick={onSavedClick}
@@ -144,6 +147,7 @@ export function SiteHeader({
           ) : (
             <Link
               href="/saved"
+              lang={te ? "te" : undefined}
               className={styles.navLink}
               aria-current={section === "saved" ? "page" : undefined}
             >
@@ -194,17 +198,17 @@ export function SiteTabs({
         aria-current={onAtlas && !savedOpen ? "page" : undefined}
       >
         <Glyph name="map" size={22} />
-        <span>{te ? "పటం" : "Map"}</span>
+        <span lang={te ? "te" : undefined}>{te ? "పటం" : "Map"}</span>
       </Link>
       {onNearMe ? (
         <button type="button" className={styles.tab} onClick={onNearMe}>
           <Glyph name="locate" size={22} />
-          <span>{te ? "సమీపంలో" : "Near me"}</span>
+          <span lang={te ? "te" : undefined}>{te ? "సమీపంలో" : "Near me"}</span>
         </button>
       ) : (
         <Link href="/#near-me" className={styles.tab}>
           <Glyph name="locate" size={22} />
-          <span>{te ? "సమీపంలో" : "Near me"}</span>
+          <span lang={te ? "te" : undefined}>{te ? "సమీపంలో" : "Near me"}</span>
         </Link>
       )}
       <Link
@@ -213,7 +217,7 @@ export function SiteTabs({
         aria-current={section === "circuits" ? "page" : undefined}
       >
         <Glyph name="route" size={22} />
-        <span>{te ? "యాత్రలు" : "Circuits"}</span>
+        <span lang={te ? "te" : undefined}>{te ? "యాత్రలు" : "Circuits"}</span>
       </Link>
       {onSavedClick ? (
         <button
@@ -226,7 +230,7 @@ export function SiteTabs({
           {savedCount > 0 ? (
             <i className={styles.tabBadge}>{savedCount}</i>
           ) : null}
-          <span>{te ? "దాచినవి" : "Saved"}</span>
+          <span lang={te ? "te" : undefined}>{te ? "దాచినవి" : "Saved"}</span>
         </button>
       ) : (
         <Link
@@ -238,7 +242,7 @@ export function SiteTabs({
           {savedCount > 0 ? (
             <i className={styles.tabBadge}>{savedCount}</i>
           ) : null}
-          <span>{te ? "దాచినవి" : "Saved"}</span>
+          <span lang={te ? "te" : undefined}>{te ? "దాచినవి" : "Saved"}</span>
         </Link>
       )}
     </nav>

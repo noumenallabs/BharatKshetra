@@ -129,9 +129,11 @@ export default function AdminDashboardPage() {
         <div>
           <h1
             style={{
-              fontFamily: "var(--font-telugu), serif",
-              fontSize: 30,
-              fontWeight: 600,
+              fontFamily: "var(--font-display)",
+              fontSize: "var(--bk-text-h1)",
+              lineHeight: "var(--bk-leading-h1)",
+              fontWeight: 400,
+              fontSynthesis: "none",
               color: "var(--color-black-stone)",
               margin: "0 0 6px 0",
               letterSpacing: "-0.01em",

@@ -101,8 +101,8 @@ const CSS = `
 .tp-crumbs a { text-decoration: underline; text-decoration-color: var(--color-bk-rule-strong); text-underline-offset: 3px; }
 .tp-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 32px; align-items: start; padding-bottom: 40px; }
 .tp-kicker { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--color-bk-ink-3); margin: 0 0 14px; }
-.tp-h1 { font-family: var(--font-display); font-weight: 600; font-size: clamp(34px, 5vw, 52px); line-height: 1.05; margin: 0; color: var(--color-bk-ink); }
-.tp-native { font-family: var(--font-native); font-size: clamp(20px, 3vw, 31px); line-height: 1.3; color: var(--color-bk-ink-2); margin: 12px 0 0; }
+.tp-h1 { font-family: var(--font-display); font-weight: 400; font-synthesis: none; font-size: var(--bk-text-display); line-height: var(--bk-leading-display); text-wrap: balance; margin: 0; color: var(--color-bk-ink); }
+.tp-native { font-family: var(--font-native); font-weight: 400; font-synthesis: none; font-size: var(--bk-text-lead); line-height: 1.45; color: var(--color-bk-ink-2); margin: 12px 0 0; }
 .tp-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--color-bk-ink-3); margin: 18px 0 0; }
 .tp-meta .tp-num { font-variant-numeric: tabular-nums; }
 .tp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
@@ -112,7 +112,7 @@ const CSS = `
 .tp-main { min-width: 0; }
 .tp-aside { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 14px; }
 .tp-sec + .tp-sec { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--color-bk-rule); }
-.tp-h2 { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.15; margin: 0 0 10px; color: var(--color-bk-ink); }
+.tp-h2 { font-family: var(--font-display); font-weight: 400; font-synthesis: none; font-size: var(--bk-text-h2); line-height: var(--bk-leading-h2); text-wrap: balance; margin: 0 0 10px; color: var(--color-bk-ink); }
 .tp-lede { font-size: 15px; line-height: 1.55; color: var(--color-bk-ink-3); margin: 0 0 22px; max-width: 66ch; }
 .tp-h3 { font-size: 13px; font-weight: 600; color: var(--color-bk-ink-3); margin: 0; display: flex; align-items: center; gap: 8px; }
 .tp-dl { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0 32px; margin: 0; }
@@ -154,7 +154,6 @@ const CSS = `
 }
 @media (max-width: 599px) {
   .tp-wrap { padding: 20px 20px 56px; }
-  .tp-h2 { font-size: 24px; }
   .tp-sec + .tp-sec { margin-top: 40px; padding-top: 40px; }
 }
 `;

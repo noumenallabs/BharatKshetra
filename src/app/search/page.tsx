@@ -250,17 +250,24 @@ function SearchContent() {
       <div style={{ maxWidth: 840, margin: "0 auto", padding: "28px 20px 80px" }}>
         <div style={{ marginBottom: 20 }}>
           <h1
+            lang={locale === "te" ? "te" : undefined}
             style={{
-              fontFamily: "var(--font-telugu), serif",
-              fontSize: "clamp(22px, 4vw, 28px)",
-              fontWeight: 600,
+              fontFamily: "var(--font-display)",
+              fontSize: "var(--bk-text-h1)",
+              lineHeight: "var(--bk-leading-h1)",
+              fontWeight: 400,
+              fontSynthesis: "none",
+              textWrap: "balance",
               color: "var(--color-black-stone)",
               margin: 0,
             }}
           >
             {locale === "en" ? "Universal Sacred Search" : "సమగ్ర ఆలయ శోధన"}
           </h1>
-          <p style={{ margin: "4px 0 0", fontSize: 13.5, color: "var(--color-soft-stone)" }}>
+          <p
+            lang={locale === "te" ? "te" : undefined}
+            style={{ margin: "4px 0 0", fontSize: 13.5, color: "var(--color-soft-stone)" }}
+          >
             {locale === "en"
               ? "Search the pan-India living temple atlas — documented kshetras, districts, and curated pilgrimage routes."
               : "పవిత్ర క్షేత్రాలు, జిల్లాలు మరియు యాత్రా పథాలను శోధించండి."}
@@ -270,7 +277,10 @@ function SearchContent() {
         {/* Pan-India Popular Suggestion Chips */}
         {!query && (
           <div style={{ marginBottom: 20, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 12, color: "var(--color-soft-stone)", fontWeight: 500 }}>
+            <span
+              lang={locale === "te" ? "te" : undefined}
+              style={{ fontSize: 12, color: "var(--color-soft-stone)", fontWeight: 500 }}
+            >
               {locale === "en" ? "Popular Searches:" : "ప్రముఖ శోధనలు:"}
             </span>
             {["Tirupati", "Varanasi", "Madurai", "Srisailam", "Puri", "Kedarnath", "Hampi"].map((tag) => (
@@ -602,11 +612,12 @@ function SearchContent() {
 
                         {item.type === "temple" && item.evidenceTier === "community_attributed" && (
                           <span
+                            lang={locale === "te" ? "te" : undefined}
                             style={{
                               fontSize: 9,
-                              fontWeight: 700,
-                              textTransform: "uppercase",
-                              letterSpacing: "0.05em",
+                              fontWeight: locale === "te" ? 400 : 700,
+                              textTransform: locale === "te" ? "none" : "uppercase",
+                              letterSpacing: locale === "te" ? "normal" : "0.05em",
                               padding: "2px 6px",
                               borderRadius: 4,
                               background: "#fef3c7",
@@ -621,9 +632,13 @@ function SearchContent() {
 
                         {item.titleTe && (
                           <span
+                            lang="te"
                             style={{
-                              fontFamily: "var(--font-telugu), serif",
+                              fontFamily: "var(--font-native)",
                               fontSize: 13,
+                              lineHeight: 1.45,
+                              fontWeight: 400,
+                              fontSynthesis: "none",
                               color: "var(--color-kumkum)",
                             }}
                           >

@@ -24,6 +24,30 @@
 
   /* Display face: Tiro Telugu, loaded with next/font in src/app/layout.tsx. */
   --bk-font-display: var(--font-telugu), "Tiro Telugu", Georgia, serif;
+
+  /*
+   * Gazetteer fluid type scale tokens (docs/design/gazetteer-for-pilgrims.md §3.4).
+   * Single-weight Tiro display faces always render at weight 400.
+   */
+  --bk-text-caption: 0.75rem;
+  --bk-leading-caption: 1.4;
+  --bk-text-small: 0.8125rem;
+  --bk-leading-small: 1.45;
+  --bk-text-body: 0.9375rem;
+  --bk-leading-body: 1.5;
+  --bk-text-body-lg: 1rem;
+  --bk-leading-body-lg: 1.5;
+  --bk-text-lead: 1.125rem;
+  --bk-leading-lead: 1.4;
+  --bk-text-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.375rem);
+  --bk-leading-h3: 1.25;
+  --bk-text-h2: clamp(1.5rem, 1.35rem + 0.75vw, 1.75rem);
+  --bk-leading-h2: 1.15;
+  --bk-text-h1: clamp(1.75rem, 1.5rem + 1.25vw, 2rem);
+  --bk-leading-h1: 1.1;
+  --bk-text-display: clamp(1.75rem, 1.4rem + 1.75vw, 2.5rem);
+  --bk-leading-display: 1.08;
+  --bk-leading-te: 1.55;
 }
 
 @theme inline {
@@ -218,9 +242,37 @@ img {
 .font-telugu,
 .font-sacred {
   font-family: var(--font-sacred);
-  line-height: 1.55;
+  font-synthesis: none;
+  line-height: 1.55 !important;
+  line-height: max(1.4, var(--bk-te-leading, 1.55)) !important;
   letter-spacing: normal !important;
   text-transform: none !important;
+}
+
+/* Single-weight Tiro display & native faces: lock native weight 400 and disable faux bold */
+.font-display,
+.font-brand,
+.font-native,
+.font-telugu,
+.font-sacred {
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+/* Balanced headings & pretty paragraphs with graceful degradation */
+@supports (text-wrap: balance) {
+  h1,
+  h2,
+  h3,
+  .font-display {
+    text-wrap: balance;
+  }
+}
+
+@supports (text-wrap: pretty) {
+  p {
+    text-wrap: pretty;
+  }
 }
 
 /* Cartographic Tabular Numerals */

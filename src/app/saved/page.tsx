@@ -273,10 +273,14 @@ function SavedPlacesContent() {
         >
           <div>
             <h1
+              lang={locale === "te" ? "te" : undefined}
               style={{
-                fontFamily: "var(--font-telugu), serif",
-                fontSize: "clamp(24px, 4vw, 32px)",
-                fontWeight: 600,
+                fontFamily: "var(--font-display)",
+                fontSize: "var(--bk-text-h1)",
+                lineHeight: "var(--bk-leading-h1)",
+                fontWeight: 400,
+                fontSynthesis: "none",
+                textWrap: "balance",
                 margin: "0 0 6px",
               }}
             >
@@ -580,15 +584,26 @@ function SavedPlacesContent() {
                             </span>
                           </div>
 
-                          <h3 style={{ fontSize: 18, fontWeight: 700, margin: "0 0 2px" }}>
+                          <h3
+                            lang={locale === "te" && temple.nameTe ? "te" : undefined}
+                            style={{
+                              fontSize: 18,
+                              fontWeight: locale === "te" && temple.nameTe ? 400 : 700,
+                              margin: "0 0 2px",
+                            }}
+                          >
                             {locale === "en" ? temple.name : temple.nameTe || temple.name}
                           </h3>
 
                           {temple.nameTe && (
                             <p
+                              lang="te"
                               style={{
-                                fontFamily: "var(--font-telugu), serif",
+                                fontFamily: "var(--font-native)",
                                 fontSize: 13.5,
+                                lineHeight: 1.45,
+                                fontWeight: 400,
+                                fontSynthesis: "none",
                                 color: "var(--color-kumkum)",
                                 margin: "0 0 6px",
                               }}

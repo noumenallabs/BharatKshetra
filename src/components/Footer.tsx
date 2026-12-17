@@ -19,15 +19,20 @@ export function Footer() {
           {/* Brand & Cultural Mission */}
           <div className="lg:col-span-2 space-y-4">
             <p
+              lang={language === "te" ? "te" : undefined}
               className="text-xl leading-tight text-bk-ink"
               style={{
                 fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-display)",
+                fontSynthesis: "none",
               }}
             >
               {language === "te" ? "భారత క్షేత్ర · జీవించే ఆలయ పటం" : "Bharat Kshetra · Living Temple Atlas"}
             </p>
 
-            <p className="text-sm leading-relaxed text-bk-ink-2 max-w-md">
+            <p
+              lang={language === "te" ? "te" : undefined}
+              className="text-sm leading-relaxed text-bk-ink-2 max-w-md"
+            >
               {language === "te"
                 ? "ఆంధ్రప్రదేశ్ మరియు భారతదేశంలోని పవిత్ర భౌగోళికం, శాసనాలు, శిల్పకళ మరియు జీవించే ఆచారాల పరిశోధనా భాండాగారం. పర్యాటక ప్రచారం కాకుండా ప్రాచీన రికార్డులు మరియు సాక్ష్యాల ఆధారంగా నిర్మించబడిన విశ్వసనీయ సమాచార వేదిక."
                 : "A map-first cultural atlas for discovering Hindu temples through geography, recorded epigraphy, living traditions, and practical visit information. Built on scholarly evidence and honest coverage."}
