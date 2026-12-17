@@ -23,7 +23,7 @@ function MethodologyPage() {
       level: "Level A",
       label: "Primary Epigraphical & Inscription Records",
       labelTe: "స్థాయి A: ప్రాథమిక శిలా & తామ్ర శాసనాలు",
-      badgeColor: "var(--color-kumkum)",
+      badgeColor: "var(--color-accent)",
       description:
         "Directly inscribed lithic or copper-plate records deciphered by ASI or state archaeology departments (e.g. South Indian Inscriptions, TTD Epigraphy Series). Carries maximum confidence.",
     },
@@ -31,7 +31,7 @@ function MethodologyPage() {
       level: "Level B",
       label: "Peer-Reviewed Scholarship & Gazetteers",
       labelTe: "స్థాయి B: పరిశోధనా గ్రంథాలు & బ్రిటిష్ గెజిటీర్లు",
-      badgeColor: "var(--color-aged-brass)",
+      badgeColor: "var(--color-brass)",
       description:
         "Academic monographs, architectural surveys by recognized art historians (e.g. C. Sivaramamurti, Percy Brown), and colonial district gazetteers (Madras District Gazetteers).",
     },
@@ -39,7 +39,7 @@ function MethodologyPage() {
       level: "Level C",
       label: "Institutional Devasthanam Publications & Puranas",
       labelTe: "స్థాయి C: దేవస్థాన ప్రచురణలు & స్థల పురాణాలు",
-      badgeColor: "var(--color-soft-stone)",
+      badgeColor: "var(--color-text-muted)",
       description:
         "Official temple administration sthala mahatmyams, Skanda/Padma Purana references, and classical Telugu prabandha texts (e.g. Srinatha's Bhimeswara Puranamu).",
     },
@@ -47,7 +47,7 @@ function MethodologyPage() {
       level: "Level D",
       label: "Field Interviews & Unverified Oral Lore",
       labelTe: "స్థాయి D: క్షేత్ర స్థాయి మౌఖిక సంప్రదాయాలు",
-      badgeColor: "#9CA3AF",
+      badgeColor: "var(--color-text-muted)",
       description:
         "Priestly oral accounts, folk legends, and visitor reports. Must be clearly flagged as 'Oral Tradition' and never presented as historical inscription.",
     },
@@ -77,17 +77,17 @@ function MethodologyPage() {
       <section
         className="w-full border-b py-12 md:py-16"
         style={{
-          backgroundColor: "var(--color-jasmine-canvas)",
-          borderColor: "var(--color-light-sandalwood)",
+          backgroundColor: "var(--color-canvas)",
+          borderColor: "var(--color-border)",
         }}
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <div
             className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-xs border"
             style={{
-              backgroundColor: "var(--color-pale-sandalwood)",
-              borderColor: "var(--color-sandalwood)",
-              color: "var(--color-kumkum)",
+              backgroundColor: "var(--color-surface-alt)",
+              borderColor: "var(--color-border-muted)",
+              color: "var(--color-accent)",
             }}
           >
             <FileCheck size={14} />
@@ -97,14 +97,14 @@ function MethodologyPage() {
           <h1
             className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight"
             style={{
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
             }}
           >
             {language === "te" ? "పరిశోధనా విధానం & ఆధారాల వర్గీకరణ" : "Academic Methodology"}
           </h1>
 
-          <p className="text-base sm:text-lg leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
+          <p className="text-base sm:text-lg leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
             {language === "te"
               ? "భారత క్షేత్ర రికార్డులలోని ప్రతి చారిత్రక, శిల్పకళా మరియు సందర్శన సమాచారం ఏ విధంగా సేకరించబడుతుందో మరియు ధృవీకరించబడుతుందో వివరించే సమగ్ర ప్రమాణ పత్రం."
               : "How Bharat Kshetra sources, classifies, and verifies temple records. Evidence levels, timing freshness, coverage policy, and peer-review processes."}
@@ -113,11 +113,11 @@ function MethodologyPage() {
       </section>
 
       {/* Main Content */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-sm leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
         {/* Section 1: Inclusion Criteria */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: "var(--color-black-stone)" }}>
-            <ShieldCheck size={18} style={{ color: "var(--color-kumkum)" }} />
+          <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: "var(--color-text-primary)" }}>
+            <ShieldCheck size={18} style={{ color: "var(--color-accent)" }} />
             <span>1. Inclusion Criteria & Cataloging Gates</span>
           </h2>
           <p>
@@ -129,15 +129,15 @@ function MethodologyPage() {
             <li>Verified historic architectural fabric dating prior to the 19th century CE.</li>
             <li>Inclusion in recognized regional pilgrimage circuits (e.g. Pancharamas, Nava Narasimhas).</li>
           </ul>
-          <p className="text-xs leading-relaxed bg-stone-100/60 p-3 rounded-sm border">
+          <p className="text-xs leading-relaxed bg-[var(--color-surface-alt)] p-3 rounded-sm border">
             <strong>Coverage Tiers:</strong> Records in Bharat Kshetra are explicitly badged by verification stage: <em>Governed</em> (epigraphically reviewed), <em>Source-attributed</em> (ingested from ASI/gazetteer registries pending full review), and <em>Community-sourced</em> (geographic baselines from OpenStreetMap awaiting field verification). We never fabricate darshan timings or historical claims for unverified records.
           </p>
         </div>
 
         {/* Section 2: Source Quality Grading */}
         <div id="sources" className="space-y-4">
-          <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: "var(--color-black-stone)" }}>
-            <ScrollText size={18} style={{ color: "var(--color-aged-brass)" }} />
+          <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: "var(--color-text-primary)" }}>
+            <ScrollText size={18} style={{ color: "var(--color-brass)" }} />
             <span>2. Four-Tier Source Quality Hierarchy</span>
           </h2>
           <p>
@@ -150,18 +150,18 @@ function MethodologyPage() {
                 key={item.level}
                 className="p-4 rounded-sm border shadow-2xs space-y-1.5"
                 style={{
-                  backgroundColor: "var(--color-jasmine-raised)",
-                  borderColor: "var(--color-light-sandalwood)",
+                  backgroundColor: "var(--color-surface)",
+                  borderColor: "var(--color-border)",
                 }}
               >
                 <div className="flex items-center gap-2">
                   <span
-                    className="px-2 py-0.5 text-xs font-bold text-white rounded-xs"
+                    className="px-2 py-0.5 text-xs font-bold text-[var(--color-text-inverse)] rounded-xs"
                     style={{ backgroundColor: item.badgeColor }}
                   >
                     {item.level}
                   </span>
-                  <strong className="text-sm" style={{ color: "var(--color-black-stone)" }}>
+                  <strong className="text-sm" style={{ color: "var(--color-text-primary)" }}>
                     {language === "te" ? item.labelTe : item.label}
                   </strong>
                 </div>
@@ -173,8 +173,8 @@ function MethodologyPage() {
 
         {/* Section 3: Timing Freshness Policy */}
         <div id="freshness" className="space-y-4">
-          <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: "var(--color-black-stone)" }}>
-            <Clock3 size={18} style={{ color: "var(--color-kumkum)" }} />
+          <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: "var(--color-text-primary)" }}>
+            <Clock3 size={18} style={{ color: "var(--color-accent)" }} />
             <span>3. Darshan Timings & Freshness Controls</span>
           </h2>
           <p>
@@ -187,12 +187,12 @@ function MethodologyPage() {
                 key={idx}
                 className="p-4 rounded-sm border space-y-2"
                 style={{
-                  backgroundColor: "var(--color-jasmine-raised)",
-                  borderColor: "var(--color-light-sandalwood)",
+                  backgroundColor: "var(--color-surface)",
+                  borderColor: "var(--color-border)",
                 }}
               >
-                <span className="text-[11px] font-mono font-bold uppercase text-amber-800">{f.validity}</span>
-                <h4 className="font-bold text-xs" style={{ color: "var(--color-black-stone)" }}>{f.type}</h4>
+                <span className="text-[11px] font-mono font-bold uppercase text-[var(--color-brass)]">{f.validity}</span>
+                <h4 className="font-bold text-xs" style={{ color: "var(--color-text-primary)" }}>{f.type}</h4>
                 <p className="text-xs leading-relaxed">{f.rule}</p>
               </div>
             ))}
@@ -200,9 +200,9 @@ function MethodologyPage() {
         </div>
 
         {/* Section 4: Public Corrections & Submissions */}
-        <div className="space-y-4 border-t pt-8" style={{ borderColor: "var(--color-light-sandalwood)" }}>
-          <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: "var(--color-black-stone)" }}>
-            <HelpCircle size={18} style={{ color: "var(--color-aged-brass)" }} />
+        <div className="space-y-4 border-t pt-8" style={{ borderColor: "var(--color-border)" }}>
+          <h2 className="text-xl font-bold flex items-center gap-2" style={{ color: "var(--color-text-primary)" }}>
+            <HelpCircle size={18} style={{ color: "var(--color-brass)" }} />
             <span>4. Public Corrections & Triage Workflow</span>
           </h2>
           <p>
@@ -212,8 +212,8 @@ function MethodologyPage() {
           <div className="pt-2">
             <Link
               href="/corrections"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold rounded-sm text-white shadow-2xs"
-              style={{ backgroundColor: "var(--color-kumkum)" }}
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold rounded-sm text-[var(--color-text-inverse)] shadow-2xs"
+              style={{ backgroundColor: "var(--color-accent)" }}
             >
               <span>Submit a Research Insight / Correction →</span>
             </Link>

@@ -306,22 +306,22 @@ function DistrictList({
         padding: 16,
         overflowY: "auto",
         height: "100%",
-        background: "var(--color-bk-paper)",
-        color: "var(--color-bk-ink)",
+        background: "var(--color-canvas)",
+        color: "var(--color-text-primary)",
         fontFamily: "var(--font-sans)",
       }}
     >
       <p
         role="status"
         aria-live="polite"
-        style={{ fontSize: 13, color: "var(--color-bk-ink-3)", margin: "0 0 12px" }}
+        style={{ fontSize: 13, color: "var(--color-text-muted)", margin: "0 0 12px" }}
       >
         Interactive map unavailable — showing the survey map and district list.
       </p>
       <div
         style={{
-          background: "var(--color-bk-sheet)",
-          border: "1px solid var(--color-bk-rule)",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
           borderRadius: 3,
           padding: 12,
           marginBottom: 16,
@@ -333,18 +333,18 @@ function DistrictList({
         role="list"
         aria-label="Districts list fallback from public-catalog-service"
         style={{
-          background: "var(--color-bk-sheet)",
-          border: "1px solid var(--color-bk-rule)",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
           borderRadius: 3,
         }}
       >
         {districts.length === 0 ? (
-          <p aria-live="polite" style={{ fontSize: 13, color: "var(--color-bk-ink-2)", margin: 0, padding: 14 }}>
+          <p aria-live="polite" style={{ fontSize: 13, color: "var(--color-text-secondary)", margin: 0, padding: 14 }}>
             No districts available. Please try again later.
           </p>
         ) : (
           districts.map((d) => (
-            <div key={d.id} role="listitem" style={{ borderTop: "1px solid var(--color-bk-rule)" }}>
+            <div key={d.id} role="listitem" style={{ borderTop: "1px solid var(--color-border)" }}>
               <button
                 type="button"
                 tabIndex={0}
@@ -367,9 +367,9 @@ function DistrictList({
                   width: "100%",
                   padding: "12px 14px",
                   border: 0,
-                  borderLeft: selectedDistrict === d.slug ? "3px solid var(--color-bk-verm)" : "3px solid transparent",
+                  borderLeft: selectedDistrict === d.slug ? "3px solid var(--color-accent)" : "3px solid transparent",
                   background: "transparent",
-                  color: "var(--color-bk-ink)",
+                  color: "var(--color-text-primary)",
                   cursor: "pointer",
                   textAlign: "left",
                   minHeight: 44,
@@ -380,7 +380,7 @@ function DistrictList({
                     style={{
                       fontSize: 16,
                       fontWeight: selectedDistrict === d.slug ? 600 : 500,
-                      color: "var(--color-bk-ink)",
+                      color: "var(--color-text-primary)",
                     }}
                   >
                     {d.nameEn}
@@ -390,7 +390,7 @@ function DistrictList({
                       style={{
                         fontFamily: "var(--font-native)",
                         fontSize: 12,
-                        color: "var(--color-bk-ink-2)",
+                        color: "var(--color-text-secondary)",
                         marginTop: 2,
                       }}
                     >
@@ -401,7 +401,7 @@ function DistrictList({
                 <span
                   style={{
                     fontSize: 13,
-                    color: "var(--color-bk-ink-3)",
+                    color: "var(--color-text-muted)",
                     fontVariantNumeric: "tabular-nums",
                     whiteSpace: "nowrap",
                   }}
@@ -1371,7 +1371,7 @@ export function AtlasMap({
           const coords = hit.geometry?.coordinates;
           if (nameEn && Array.isArray(coords)) {
             const el = document.createElement("div");
-            el.style.cssText = "font-size:12px;font-weight:600;color:var(--color-bk-ink);padding:2px 4px;";
+            el.style.cssText = "font-size:12px;font-weight:600;color:var(--color-text-primary);padding:2px 4px;";
             el.textContent = String(nameEn);
             pinPopup.setLngLat(coords as [number, number]).setDOMContent(el).addTo(map);
           }
@@ -1969,7 +1969,7 @@ export function AtlasMap({
   // Show loading while maplibre chunk loads (bundle-dynamic-imports)
   if (!maplibregl && !fallbackMode && !mapError && webglSupported) {
     return (
-      <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--color-bk-paper)", color: "var(--color-bk-ink-3)", fontSize: 13 }}>
+      <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--color-canvas)", color: "var(--color-text-muted)", fontSize: 13 }}>
         Loading map engine…
       </div>
     );
@@ -2008,8 +2008,8 @@ export function AtlasMap({
               bottom: 16,
               left: "50%",
               transform: "translateX(-50%)",
-              background: "var(--color-bk-ink-2)",
-              color: "var(--color-bk-sheet)",
+              background: "var(--color-text-secondary)",
+              color: "var(--color-surface)",
               padding: "8px 12px",
               borderRadius: 3,
               fontSize: 12,
@@ -2032,7 +2032,7 @@ export function AtlasMap({
         </div>
         {/* 429 handling toast also shown above */}
         {mapError && (
-          <p role="alert" style={{ padding: "4px 12px", fontSize: 12, color: "var(--color-bk-verm)", background: "var(--color-bk-sheet)", margin: 0 }}>
+          <p role="alert" style={{ padding: "4px 12px", fontSize: 12, color: "var(--color-accent)", background: "var(--color-surface)", margin: 0 }}>
             {mapError.includes("429") || mapError.includes("rate")
               ? "Rate limited (429) — district list remains available."
               : mapError}
@@ -2095,8 +2095,8 @@ export function AtlasMap({
             top: 12,
             left: "50%",
             transform: "translateX(-50%)",
-            background: "var(--color-bk-ink-2)",
-            color: "var(--color-bk-sheet)",
+            background: "var(--color-text-secondary)",
+            color: "var(--color-surface)",
             padding: "8px 12px",
             borderRadius: 3,
             fontSize: 12,
@@ -2193,7 +2193,7 @@ export function AtlasMap({
       </table>
 
       <noscript>
-        <div style={{ padding: 16, background: "var(--color-bk-sheet)", color: "var(--color-bk-ink)" }}>
+        <div style={{ padding: 16, background: "var(--color-surface)", color: "var(--color-text-primary)" }}>
           JavaScript is disabled — showing district list from public-catalog-service. Districts: {districts.map((d) => d.nameEn).join(", ")}.
         </div>
       </noscript>

@@ -174,12 +174,12 @@ export default function AdminRoutesPage() {
               fontSize: 28,
               fontWeight: 600,
               margin: "0 0 4px 0",
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
             }}
           >
             Pilgrimage Circuits & Routes
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: 13, margin: 0 }}>
             Construct and sequence sacred pilgrimage circuits, waypoint stopovers, and travel itineraries.
           </p>
           <NotSavedNotice>Circuit edits aren't saved to the server yet. They stay in this tab and are lost when you reload.</NotSavedNotice>
@@ -192,8 +192,8 @@ export default function AdminRoutesPage() {
             alignItems: "center",
             gap: 8,
             padding: "9px 18px",
-            background: "var(--color-kumkum)",
-            color: "#fff",
+            background: "var(--color-accent)",
+            color: "var(--color-text-inverse)",
             border: "none",
             borderRadius: 6,
             fontSize: 13,
@@ -213,8 +213,8 @@ export default function AdminRoutesPage() {
           <div
             key={route.slug}
             style={{
-              background: "var(--color-jasmine-raised)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border)",
               borderRadius: 8,
               padding: 20,
               display: "flex",
@@ -226,7 +226,7 @@ export default function AdminRoutesPage() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }}>
               <div>
                 <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
-                  <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "var(--color-black-stone)" }}>
+                  <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "var(--color-text-primary)" }}>
                     {route.title.en}
                   </h2>
                   <span
@@ -237,14 +237,14 @@ export default function AdminRoutesPage() {
                       fontWeight: 700,
                       textTransform: "uppercase",
                       background: route.status === "published" ? "rgba(22, 163, 74, 0.1)" : "rgba(116, 95, 75, 0.1)",
-                      color: route.status === "published" ? "#16a34a" : "var(--color-soft-stone)",
+                      color: route.status === "published" ? "var(--color-status-verified)" : "var(--color-text-muted)",
                       border: `1px solid ${route.status === "published" ? "rgba(22, 163, 74, 0.3)" : "rgba(116, 95, 75, 0.3)"}`,
                     }}
                   >
                     {route.status}
                   </span>
                 </div>
-                <div style={{ fontFamily: "var(--font-telugu), serif", color: "var(--color-soft-stone)", fontSize: 13 }}>
+                <div style={{ fontFamily: "var(--font-telugu), serif", color: "var(--color-text-muted)", fontSize: 13 }}>
                   {route.title.te}
                 </div>
               </div>
@@ -254,10 +254,10 @@ export default function AdminRoutesPage() {
                   onClick={() => openEditModal(route)}
                   style={{
                     padding: "6px 12px",
-                    background: "var(--color-pale-sandalwood)",
-                    border: "1px solid var(--color-light-sandalwood)",
+                    background: "var(--color-surface-alt)",
+                    border: "1px solid var(--color-border)",
                     borderRadius: 4,
-                    color: "var(--color-black-stone)",
+                    color: "var(--color-text-primary)",
                     cursor: "pointer",
                     display: "inline-flex",
                     alignItems: "center",
@@ -266,7 +266,7 @@ export default function AdminRoutesPage() {
                     fontWeight: 600,
                   }}
                 >
-                  <Edit2 size={13} color="var(--color-kumkum)" />
+                  <Edit2 size={13} color="var(--color-accent)" />
                   <span>Edit Waypoints</span>
                 </button>
 
@@ -277,7 +277,7 @@ export default function AdminRoutesPage() {
                     background: "rgba(197, 40, 61, 0.08)",
                     border: "1px solid rgba(197, 40, 61, 0.2)",
                     borderRadius: 4,
-                    color: "var(--color-kumkum)",
+                    color: "var(--color-accent)",
                     cursor: "pointer",
                   }}
                 >
@@ -286,11 +286,11 @@ export default function AdminRoutesPage() {
               </div>
             </div>
 
-            <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: "var(--color-black-stone)" }}>
+            <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: "var(--color-text-primary)" }}>
               {route.description}
             </p>
 
-            <div style={{ display: "flex", gap: 20, flexWrap: "wrap", fontSize: 12, color: "var(--color-soft-stone)" }}>
+            <div style={{ display: "flex", gap: 20, flexWrap: "wrap", fontSize: 12, color: "var(--color-text-muted)" }}>
               <span>
                 <strong>Theme:</strong> {route.theme}
               </span>
@@ -309,12 +309,12 @@ export default function AdminRoutesPage() {
             <div
               style={{
                 padding: "12px 16px",
-                background: "var(--color-pale-sandalwood)",
+                background: "var(--color-surface-alt)",
                 borderRadius: 6,
-                border: "1px solid var(--color-light-sandalwood)",
+                border: "1px solid var(--color-border)",
               }}
             >
-              <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-aged-brass)", marginBottom: 8 }}>
+              <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-brass)", marginBottom: 8 }}>
                 Circuit Waypoint Sequence ({route.waypoints.length} Sacred Stops)
               </div>
 
@@ -324,9 +324,9 @@ export default function AdminRoutesPage() {
                     <div
                       style={{
                         padding: "6px 12px",
-                        background: "var(--color-jasmine-raised)",
+                        background: "var(--color-surface)",
                         borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
+                        border: "1px solid var(--color-border)",
                         display: "flex",
                         alignItems: "center",
                         gap: 8,
@@ -338,8 +338,8 @@ export default function AdminRoutesPage() {
                           width: 20,
                           height: 20,
                           borderRadius: "50%",
-                          background: "var(--color-kumkum)",
-                          color: "#fff",
+                          background: "var(--color-accent)",
+                          color: "var(--color-text-inverse)",
                           display: "flex",
                           alignItems: "center",
                           justifyContent: "center",
@@ -349,12 +349,12 @@ export default function AdminRoutesPage() {
                       >
                         {wp.order}
                       </span>
-                      <strong style={{ color: "var(--color-black-stone)" }}>{wp.templeName.en}</strong>
-                      <span style={{ color: "var(--color-soft-stone)", fontSize: 11 }}>({wp.recommendedStay})</span>
+                      <strong style={{ color: "var(--color-text-primary)" }}>{wp.templeName.en}</strong>
+                      <span style={{ color: "var(--color-text-muted)", fontSize: 11 }}>({wp.recommendedStay})</span>
                     </div>
 
                     {idx < route.waypoints.length - 1 && (
-                      <span style={{ color: "var(--color-sandalwood)", fontWeight: 700 }}>→</span>
+                      <span style={{ color: "var(--color-border-muted)", fontWeight: 700 }}>→</span>
                     )}
                   </React.Fragment>
                 ))}
@@ -384,9 +384,9 @@ export default function AdminRoutesPage() {
               width: "100%",
               maxWidth: 880,
               maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
+              background: "var(--color-canvas)",
               borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
+              border: "1px solid var(--color-border)",
               boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
               display: "flex",
               flexDirection: "column",
@@ -396,8 +396,8 @@ export default function AdminRoutesPage() {
             <div
               style={{
                 padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
+                background: "var(--color-surface)",
+                borderBottom: "1px solid var(--color-border)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -405,17 +405,17 @@ export default function AdminRoutesPage() {
             >
               <div>
                 <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <Route size={20} color="var(--color-kumkum)" />
+                  <Route size={20} color="var(--color-accent)" />
                   <span>{editingRoute ? `Edit Circuit: ${editingRoute.title.en}` : "Create Pilgrimage Circuit"}</span>
                 </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
+                <small style={{ color: "var(--color-text-muted)", fontSize: 12 }}>
                   Configure waypoint sequence, recommended duration, and route metadata
                 </small>
               </div>
 
               <button
                 onClick={() => setIsModalOpen(false)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
+                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-text-muted)" }}
               >
                 <X size={20} />
               </button>
@@ -433,7 +433,7 @@ export default function AdminRoutesPage() {
                     value={formData.title?.en || ""}
                     onChange={(e) => setFormData({ ...formData, title: { ...formData.title!, en: e.target.value } })}
                     placeholder="e.g. Pancharama Kshetras Circuit"
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                   />
                 </div>
 
@@ -446,7 +446,7 @@ export default function AdminRoutesPage() {
                     value={formData.title?.te || ""}
                     onChange={(e) => setFormData({ ...formData, title: { ...formData.title!, te: e.target.value } })}
                     placeholder="ఉదా: పంచారామ క్షేత్రాల యాత్ర"
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontFamily: "var(--font-telugu), serif", fontSize: 13 }}
+                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontFamily: "var(--font-telugu), serif", fontSize: 13 }}
                   />
                 </div>
 
@@ -459,7 +459,7 @@ export default function AdminRoutesPage() {
                     value={formData.theme || ""}
                     onChange={(e) => setFormData({ ...formData, theme: e.target.value })}
                     placeholder="e.g. Shaiva / Pancharama / Narasimha Yatra"
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                   />
                 </div>
 
@@ -472,7 +472,7 @@ export default function AdminRoutesPage() {
                     value={formData.geographicSpan || ""}
                     onChange={(e) => setFormData({ ...formData, geographicSpan: e.target.value })}
                     placeholder="e.g. East & West Godavari, Palnadu"
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                   />
                 </div>
 
@@ -484,7 +484,7 @@ export default function AdminRoutesPage() {
                     type="number"
                     value={formData.totalDistanceKm || 300}
                     onChange={(e) => setFormData({ ...formData, totalDistanceKm: parseInt(e.target.value) || 0 })}
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                   />
                 </div>
 
@@ -496,7 +496,7 @@ export default function AdminRoutesPage() {
                     type="number"
                     value={formData.estimatedDays || 2}
                     onChange={(e) => setFormData({ ...formData, estimatedDays: parseInt(e.target.value) || 1 })}
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                   />
                 </div>
               </div>
@@ -510,16 +510,16 @@ export default function AdminRoutesPage() {
                   value={formData.description || ""}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Overview of the spiritual narrative, sequence of temples, and significance..."
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
 
               {/* Waypoints Sequence Builder */}
-              <div style={{ background: "var(--color-pale-sandalwood)", padding: 16, borderRadius: 8, border: "1px solid var(--color-light-sandalwood)" }}>
+              <div style={{ background: "var(--color-surface-alt)", padding: 16, borderRadius: 8, border: "1px solid var(--color-border)" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
                   <div>
                     <strong style={{ fontSize: 13 }}>Waypoints Sequence Builder</strong>
-                    <div style={{ fontSize: 11, color: "var(--color-soft-stone)" }}>
+                    <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>
                       Add temples from the registry and arrange stop order
                     </div>
                   </div>
@@ -534,8 +534,8 @@ export default function AdminRoutesPage() {
                     }}
                     style={{
                       padding: "6px 12px",
-                      background: "var(--color-kumkum)",
-                      color: "#fff",
+                      background: "var(--color-accent)",
+                      color: "var(--color-text-inverse)",
                       borderRadius: 4,
                       border: "none",
                       fontSize: 12,
@@ -553,7 +553,7 @@ export default function AdminRoutesPage() {
                 </div>
 
                 {formData.waypoints?.length === 0 ? (
-                  <div style={{ padding: 16, textAlign: "center", color: "var(--color-soft-stone)", fontSize: 12 }}>
+                  <div style={{ padding: 16, textAlign: "center", color: "var(--color-text-muted)", fontSize: 12 }}>
                     No temples added to this circuit yet. Use the dropdown above to add waypoints.
                   </div>
                 ) : (
@@ -566,9 +566,9 @@ export default function AdminRoutesPage() {
                           alignItems: "center",
                           justifyContent: "space-between",
                           padding: "10px 14px",
-                          background: "var(--color-jasmine-raised)",
+                          background: "var(--color-surface)",
                           borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
+                          border: "1px solid var(--color-border)",
                           gap: 12,
                         }}
                       >
@@ -578,8 +578,8 @@ export default function AdminRoutesPage() {
                               width: 22,
                               height: 22,
                               borderRadius: "50%",
-                              background: "var(--color-aged-brass)",
-                              color: "#fff",
+                              background: "var(--color-brass)",
+                              color: "var(--color-text-inverse)",
                               display: "flex",
                               alignItems: "center",
                               justifyContent: "center",
@@ -591,7 +591,7 @@ export default function AdminRoutesPage() {
                           </span>
                           <div>
                             <strong style={{ fontSize: 13, display: "block" }}>{wp.templeName.en}</strong>
-                            <small style={{ color: "var(--color-soft-stone)" }}>{wp.districtName}</small>
+                            <small style={{ color: "var(--color-text-muted)" }}>{wp.districtName}</small>
                           </div>
                         </div>
 
@@ -605,7 +605,7 @@ export default function AdminRoutesPage() {
                               items[idx].recommendedStay = e.target.value;
                               setFormData({ ...formData, waypoints: items });
                             }}
-                            style={{ width: 140, padding: "4px 8px", borderRadius: 4, border: "1px solid var(--color-light-sandalwood)", fontSize: 12 }}
+                            style={{ width: 140, padding: "4px 8px", borderRadius: 4, border: "1px solid var(--color-border)", fontSize: 12 }}
                           />
 
                           <button
@@ -614,8 +614,8 @@ export default function AdminRoutesPage() {
                             onClick={() => handleMoveWaypoint(idx, "up")}
                             style={{
                               padding: 4,
-                              background: "var(--color-pale-sandalwood)",
-                              border: "1px solid var(--color-light-sandalwood)",
+                              background: "var(--color-surface-alt)",
+                              border: "1px solid var(--color-border)",
                               borderRadius: 4,
                               cursor: idx === 0 ? "not-allowed" : "pointer",
                               opacity: idx === 0 ? 0.4 : 1,
@@ -630,8 +630,8 @@ export default function AdminRoutesPage() {
                             onClick={() => handleMoveWaypoint(idx, "down")}
                             style={{
                               padding: 4,
-                              background: "var(--color-pale-sandalwood)",
-                              border: "1px solid var(--color-light-sandalwood)",
+                              background: "var(--color-surface-alt)",
+                              border: "1px solid var(--color-border)",
                               borderRadius: 4,
                               cursor: idx === (formData.waypoints?.length || 0) - 1 ? "not-allowed" : "pointer",
                               opacity: idx === (formData.waypoints?.length || 0) - 1 ? 0.4 : 1,
@@ -646,9 +646,9 @@ export default function AdminRoutesPage() {
                             style={{
                               padding: 4,
                               background: "none",
-                              border: "1px solid var(--color-light-sandalwood)",
+                              border: "1px solid var(--color-border)",
                               borderRadius: 4,
-                              color: "var(--color-kumkum)",
+                              color: "var(--color-accent)",
                               cursor: "pointer",
                             }}
                           >
@@ -665,7 +665,7 @@ export default function AdminRoutesPage() {
                 style={{
                   marginTop: 16,
                   paddingTop: 16,
-                  borderTop: "1px solid var(--color-light-sandalwood)",
+                  borderTop: "1px solid var(--color-border)",
                   display: "flex",
                   justifyContent: "flex-end",
                   gap: 10,
@@ -676,8 +676,8 @@ export default function AdminRoutesPage() {
                   onClick={() => setIsModalOpen(false)}
                   style={{
                     padding: "8px 16px",
-                    background: "var(--color-pale-sandalwood)",
-                    border: "1px solid var(--color-light-sandalwood)",
+                    background: "var(--color-surface-alt)",
+                    border: "1px solid var(--color-border)",
                     borderRadius: 6,
                     fontSize: 13,
                     cursor: "pointer",
@@ -690,8 +690,8 @@ export default function AdminRoutesPage() {
                   type="submit"
                   style={{
                     padding: "8px 20px",
-                    background: "var(--color-kumkum)",
-                    color: "#fff",
+                    background: "var(--color-accent)",
+                    color: "var(--color-text-inverse)",
                     border: "none",
                     borderRadius: 6,
                     fontSize: 13,
@@ -730,20 +730,20 @@ export default function AdminRoutesPage() {
             style={{
               width: "100%",
               maxWidth: 420,
-              background: "var(--color-jasmine-raised)",
+              background: "var(--color-surface)",
               borderRadius: 8,
-              border: "1px solid var(--color-light-sandalwood)",
+              border: "1px solid var(--color-border)",
               padding: 24,
             }}
           >
             <h3 style={{ margin: "0 0 12px 0", fontSize: 16, fontWeight: 700 }}>Delete Pilgrimage Circuit</h3>
-            <p style={{ fontSize: 13, color: "var(--color-black-stone)", marginBottom: 20 }}>
+            <p style={{ fontSize: 13, color: "var(--color-text-primary)", marginBottom: 20 }}>
               Are you sure you want to delete the circuit <strong>"{deletingRoute.title.en}"</strong>?
             </p>
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
               <button
                 onClick={() => setDeletingRoute(null)}
-                style={{ padding: "8px 14px", background: "var(--color-pale-sandalwood)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6, fontSize: 13 }}
+                style={{ padding: "8px 14px", background: "var(--color-surface-alt)", border: "1px solid var(--color-border)", borderRadius: 6, fontSize: 13 }}
               >
                 Cancel
               </button>
@@ -752,7 +752,7 @@ export default function AdminRoutesPage() {
                   deleteRoute(deletingRoute.slug);
                   setDeletingRoute(null);
                 }}
-                style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 600 }}
+                style={{ padding: "8px 16px", background: "var(--color-accent)", color: "var(--color-text-inverse)", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 600 }}
               >
                 Delete Circuit
               </button>

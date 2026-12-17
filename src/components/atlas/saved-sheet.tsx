@@ -117,7 +117,7 @@ export function SavedSheet({
           style={{
             background: "transparent",
             border: "0",
-            color: "var(--color-black-stone)",
+            color: "var(--color-text-primary)",
             padding: 4,
             cursor: "pointer",
           }}
@@ -127,11 +127,11 @@ export function SavedSheet({
       </div>
 
       {loading ? (
-        <p style={{ marginTop: "12px", color: "var(--color-soft-stone)", fontSize: 13 }}>
+        <p style={{ marginTop: "12px", color: "var(--color-text-muted)", fontSize: 13 }}>
           {locale === "en" ? "Loading saved places…" : "దాచిన ప్రదేశాలు లోడ్ అవుతున్నాయి…"}
         </p>
       ) : savedTemples.length === 0 ? (
-        <p style={{ marginTop: "12px", color: "var(--color-soft-stone)" }}>
+        <p style={{ marginTop: "12px", color: "var(--color-text-muted)" }}>
           {Array.from(savedTempleIds).length === 0
             ? locale === "en"
               ? "No temples saved yet. Use the bookmark icon on any temple record to save it."
@@ -149,7 +149,7 @@ export function SavedSheet({
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
+                borderBottom: "1px solid var(--color-border)",
                 padding: "8px 0",
               }}
             >
@@ -178,7 +178,7 @@ export function SavedSheet({
                   <strong
                     style={{
                       fontSize: "13px",
-                      color: "var(--color-black-stone)",
+                      color: "var(--color-text-primary)",
                       display: "block",
                       overflow: "hidden",
                       textOverflow: "ellipsis",
@@ -189,7 +189,7 @@ export function SavedSheet({
                   </strong>
                   <small
                     style={{
-                      color: "var(--color-soft-stone)",
+                      color: "var(--color-text-muted)",
                       fontSize: "11px",
                       display: "block",
                       overflow: "hidden",
@@ -200,7 +200,7 @@ export function SavedSheet({
                     {t.locality} · {locale === "en" ? t.districtName : t.districtNameTe ?? t.districtName}
                   </small>
                 </span>
-                <ArrowUpRight size={16} style={{ color: "var(--color-black-stone)", flexShrink: 0, marginRight: "4px" }} />
+                <ArrowUpRight size={16} style={{ color: "var(--color-text-primary)", flexShrink: 0, marginRight: "4px" }} />
               </button>
               <button
                 type="button"
@@ -210,7 +210,7 @@ export function SavedSheet({
                 style={{
                   background: "transparent",
                   border: "0",
-                  color: "var(--color-soft-stone)",
+                  color: "var(--color-text-muted)",
                   cursor: "pointer",
                   padding: "4px",
                 }}

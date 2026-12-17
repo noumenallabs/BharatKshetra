@@ -1,0 +1,295 @@
+/*
+ * Gazetteer for pilgrims: shared zero-dependency UI primitives.
+ * Consumes canonical semantic `--color-*` tokens only.
+ */
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background-color 150ms var(--ease-atlas),
+    border-color 150ms var(--ease-atlas),
+    color 150ms var(--ease-atlas);
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 3px;
+}
+
+.button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.buttonSm {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.buttonMd {
+  min-height: 44px;
+  padding: 0 16px;
+  font-size: 14px;
+}
+
+.buttonLg {
+  min-height: 48px;
+  padding: 0 20px;
+  font-size: 15px;
+}
+
+.buttonPrimary {
+  background: var(--color-text-primary);
+  color: var(--color-canvas);
+  border: 1.5px solid var(--color-text-primary);
+}
+
+.buttonPrimary:hover:not(:disabled) {
+  background: color-mix(in oklch, var(--color-text-primary) 88%, var(--color-canvas));
+  border-color: color-mix(in oklch, var(--color-text-primary) 88%, var(--color-canvas));
+}
+
+.buttonSecondary {
+  background: transparent;
+  color: var(--color-text-primary);
+  border: 1.5px solid var(--color-border-strong);
+}
+
+.buttonSecondary:hover:not(:disabled) {
+  background: var(--color-surface);
+}
+
+.buttonGhost {
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+
+.buttonGhost:hover:not(:disabled) {
+  border-color: var(--color-border-strong);
+}
+
+.buttonDestructive {
+  background: transparent;
+  color: var(--color-accent);
+  border: 1.5px solid var(--color-accent);
+}
+
+.buttonDestructive:hover:not(:disabled) {
+  background: var(--color-accent-soft);
+}
+
+/* ── Hairline Frame ───────────────────────────────────────────────────── */
+
+.frame {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-none);
+  background: var(--color-surface);
+}
+
+.frameCanvas {
+  background: var(--color-canvas);
+}
+
+.frameAlt {
+  background: var(--color-surface-alt);
+}
+
+.frameStrong {
+  border-color: var(--color-border-strong);
+}
+
+.frameSelected {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-left: 4px solid var(--color-accent);
+}
+
+.framePadNone {
+  padding: 0;
+}
+
+.framePadSm {
+  padding: 12px 16px;
+}
+
+.framePadMd {
+  padding: 20px 24px;
+}
+
+.framePadLg {
+  padding: 28px 32px;
+}
+
+/* ── Inputs & Fields ──────────────────────────────────────────────────── */
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.fieldLabel {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+}
+
+.fieldRequired {
+  margin-left: 4px;
+  color: var(--color-accent);
+}
+
+.input {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  font-size: 15px;
+  line-height: 1.4;
+  transition: border-color 150ms var(--ease-atlas);
+}
+
+.inputSubtle {
+  border-width: 1px;
+  border-color: var(--color-border);
+}
+
+.input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+  border-color: var(--color-focus);
+}
+
+.textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.fieldHint {
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.fieldError {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--color-accent);
+}
+
+/* ── Status Badges ────────────────────────────────────────────────────── */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  font-family: var(--font-sans);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.badgeSquare {
+  border-radius: var(--radius-none);
+  padding: 4px 8px;
+}
+
+.badgeNeutral {
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+  border-color: var(--color-border);
+}
+
+.badgeInk {
+  background: transparent;
+  color: var(--color-text-primary);
+  border-color: var(--color-border-strong);
+}
+
+.badgeUnverified {
+  background: var(--color-status-unverified-wash);
+  color: var(--color-text-primary);
+  border-color: var(--color-status-unverified);
+  text-transform: none;
+  letter-spacing: 0;
+  font-size: 12px;
+}
+
+.badgeCorrection {
+  background: transparent;
+  color: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.badgeVerified {
+  background: var(--color-status-verified-wash);
+  color: var(--color-status-verified);
+  border-color: var(--color-status-verified);
+}
+
+/* ── Breadcrumbs ──────────────────────────────────────────────────────── */
+
+.breadcrumbs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--color-text-muted);
+}
+
+.breadcrumbLink {
+  color: var(--color-text-muted);
+  text-decoration: none;
+  transition: color 150ms var(--ease-atlas);
+}
+
+.breadcrumbLink:hover {
+  color: var(--color-text-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.breadcrumbSep {
+  color: var(--color-border-muted);
+  user-select: none;
+}
+
+.breadcrumbCurrent {
+  color: var(--color-text-primary);
+  font-weight: 600;
+}

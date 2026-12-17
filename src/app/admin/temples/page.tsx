@@ -308,12 +308,12 @@ export default function AdminTemplesPage() {
   ];
 
   const statusBadges: Record<string, { bg: string; text: string; border: string }> = {
-    published: { bg: "rgba(22, 163, 74, 0.1)", text: "#16a34a", border: "rgba(22, 163, 74, 0.3)" },
-    review: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-aged-brass)", border: "rgba(183, 123, 54, 0.3)" },
-    draft: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-soft-stone)", border: "rgba(116, 95, 75, 0.3)" },
-    needs_sources: { bg: "rgba(217, 119, 6, 0.1)", text: "#d97706", border: "rgba(217, 119, 6, 0.3)" },
-    ready_to_publish: { bg: "rgba(2, 132, 199, 0.1)", text: "#0284c7", border: "rgba(2, 132, 199, 0.3)" },
-    archived: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-soft-stone)", border: "rgba(116, 95, 75, 0.3)" },
+    published: { bg: "rgba(22, 163, 74, 0.1)", text: "var(--color-status-verified)", border: "rgba(22, 163, 74, 0.3)" },
+    review: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-brass)", border: "rgba(183, 123, 54, 0.3)" },
+    draft: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-text-muted)", border: "rgba(116, 95, 75, 0.3)" },
+    needs_sources: { bg: "rgba(217, 119, 6, 0.1)", text: "var(--color-brass)", border: "rgba(217, 119, 6, 0.3)" },
+    ready_to_publish: { bg: "rgba(2, 132, 199, 0.1)", text: "var(--color-ev-inscription)", border: "rgba(2, 132, 199, 0.3)" },
+    archived: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-text-muted)", border: "rgba(116, 95, 75, 0.3)" },
   };
 
   return (
@@ -336,12 +336,12 @@ export default function AdminTemplesPage() {
               fontSize: 28,
               fontWeight: 600,
               margin: "0 0 4px 0",
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
             }}
           >
             Temple Records Manager
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: 13, margin: 0 }}>
             Inspect, edit, publish, and curate epigraphical data for sacred shrines across all of India.
           </p>
         </div>
@@ -353,8 +353,8 @@ export default function AdminTemplesPage() {
             alignItems: "center",
             gap: 8,
             padding: "9px 18px",
-            background: "var(--color-kumkum)",
-            color: "#fff",
+            background: "var(--color-accent)",
+            color: "var(--color-text-inverse)",
             border: "none",
             borderRadius: 6,
             fontSize: 13,
@@ -371,8 +371,8 @@ export default function AdminTemplesPage() {
       {/* Filter & Search Bar */}
       <div
         style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
           borderRadius: 8,
           padding: "16px 20px",
           marginBottom: 24,
@@ -389,13 +389,13 @@ export default function AdminTemplesPage() {
               display: "flex",
               alignItems: "center",
               gap: 8,
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               padding: "0 12px",
             }}
           >
-            <Search size={16} color="var(--color-soft-stone)" />
+            <Search size={16} color="var(--color-text-muted)" />
             <input
               type="text"
               placeholder="Search temple name, Telugu title, deity, dynasty, locality..."
@@ -408,7 +408,7 @@ export default function AdminTemplesPage() {
                 border: "none",
                 outline: "none",
                 fontSize: 13,
-                color: "var(--color-black-stone)",
+                color: "var(--color-text-primary)",
               }}
             />
             {searchQuery && (
@@ -416,7 +416,7 @@ export default function AdminTemplesPage() {
                 onClick={() => onSearchChange("")}
                 style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}
               >
-                <X size={14} color="var(--color-soft-stone)" />
+                <X size={14} color="var(--color-text-muted)" />
               </button>
             )}
           </div>
@@ -427,11 +427,11 @@ export default function AdminTemplesPage() {
             onChange={(e) => setSelectedDistrict(e.target.value)}
             style={{
               padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               cursor: "pointer",
             }}
           >
@@ -449,11 +449,11 @@ export default function AdminTemplesPage() {
             onChange={(e) => setSelectedDeity(e.target.value)}
             style={{
               padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               cursor: "pointer",
             }}
           >
@@ -471,11 +471,11 @@ export default function AdminTemplesPage() {
             onChange={(e) => { setSelectedState(e.target.value); refreshTemples(e.target.value, searchQuery); }}
             style={{
               padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               cursor: "pointer",
             }}
           >
@@ -493,11 +493,11 @@ export default function AdminTemplesPage() {
             onChange={(e) => setSelectedStatus(e.target.value)}
             style={{
               padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               cursor: "pointer",
             }}
           >
@@ -522,10 +522,10 @@ export default function AdminTemplesPage() {
               style={{
                 padding: "8px 12px",
                 background: "none",
-                border: "1px solid var(--color-light-sandalwood)",
+                border: "1px solid var(--color-border)",
                 borderRadius: 6,
                 fontSize: 12,
-                color: "var(--color-kumkum)",
+                color: "var(--color-accent)",
                 cursor: "pointer",
                 fontWeight: 600,
               }}
@@ -535,7 +535,7 @@ export default function AdminTemplesPage() {
           )}
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, color: "var(--color-soft-stone)" }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, color: "var(--color-text-muted)" }}>
           <span>
             Showing <strong>{filteredTemples.length}</strong> of {temples.length} loaded
             {templesTotal > temples.length ? ` (${templesTotal.toLocaleString("en-IN")} total in catalog)` : " temple records"}
@@ -543,7 +543,7 @@ export default function AdminTemplesPage() {
               <button
                 onClick={loadMoreTemples}
                 disabled={templesLoading}
-                style={{ marginLeft: 10, padding: "4px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", background: "var(--color-pale-sandalwood)", fontWeight: 700, cursor: templesLoading ? "wait" : "pointer", fontSize: 12 }}
+                style={{ marginLeft: 10, padding: "4px 12px", borderRadius: 6, border: "1px solid var(--color-border)", background: "var(--color-surface-alt)", fontWeight: 700, cursor: templesLoading ? "wait" : "pointer", fontSize: 12 }}
               >
                 {templesLoading ? "Loading…" : "Load more"}
               </button>
@@ -558,8 +558,8 @@ export default function AdminTemplesPage() {
                 else setSortBy("name");
               }}
               style={{
-                background: sortBy === "name" ? "var(--color-pale-sandalwood)" : "none",
-                border: "1px solid var(--color-light-sandalwood)",
+                background: sortBy === "name" ? "var(--color-surface-alt)" : "none",
+                border: "1px solid var(--color-border)",
                 padding: "2px 8px",
                 borderRadius: 4,
                 cursor: "pointer",
@@ -575,8 +575,8 @@ export default function AdminTemplesPage() {
                 else setSortBy("century");
               }}
               style={{
-                background: sortBy === "century" ? "var(--color-pale-sandalwood)" : "none",
-                border: "1px solid var(--color-light-sandalwood)",
+                background: sortBy === "century" ? "var(--color-surface-alt)" : "none",
+                border: "1px solid var(--color-border)",
                 padding: "2px 8px",
                 borderRadius: 4,
                 cursor: "pointer",
@@ -592,8 +592,8 @@ export default function AdminTemplesPage() {
                 else setSortBy("updated");
               }}
               style={{
-                background: sortBy === "updated" ? "var(--color-pale-sandalwood)" : "none",
-                border: "1px solid var(--color-light-sandalwood)",
+                background: sortBy === "updated" ? "var(--color-surface-alt)" : "none",
+                border: "1px solid var(--color-border)",
                 padding: "2px 8px",
                 borderRadius: 4,
                 cursor: "pointer",
@@ -613,14 +613,14 @@ export default function AdminTemplesPage() {
           style={{
             padding: 48,
             textAlign: "center",
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border)",
             borderRadius: 8,
           }}
         >
-          <Landmark size={36} color="var(--color-sandalwood)" style={{ margin: "0 auto 12px" }} />
+          <Landmark size={36} color="var(--color-border-muted)" style={{ margin: "0 auto 12px" }} />
           <h3 style={{ fontSize: 16, margin: "0 0 6px 0" }}>No temples match your filter</h3>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: "0 0 16px 0" }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: 13, margin: "0 0 16px 0" }}>
             Try broadening your search query or clear existing filter criteria.
           </p>
           <button
@@ -632,8 +632,8 @@ export default function AdminTemplesPage() {
             }}
             style={{
               padding: "8px 16px",
-              background: "var(--color-kumkum)",
-              color: "#fff",
+              background: "var(--color-accent)",
+              color: "var(--color-text-inverse)",
               border: "none",
               borderRadius: 6,
               fontSize: 13,
@@ -646,8 +646,8 @@ export default function AdminTemplesPage() {
       ) : (
         <div
           style={{
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border)",
             borderRadius: 8,
             overflow: "hidden",
             boxShadow: "0 1px 4px rgba(51, 40, 32, 0.05)",
@@ -658,13 +658,13 @@ export default function AdminTemplesPage() {
               <thead>
                 <tr
                   style={{
-                    background: "var(--color-pale-sandalwood)",
-                    borderBottom: "1px solid var(--color-light-sandalwood)",
+                    background: "var(--color-surface-alt)",
+                    borderBottom: "1px solid var(--color-border)",
                     fontSize: 11,
                     fontWeight: 700,
                     textTransform: "uppercase",
                     letterSpacing: "0.06em",
-                    color: "var(--color-aged-brass)",
+                    color: "var(--color-brass)",
                   }}
                 >
                   <th className="col-media" style={{ padding: "12px 16px", width: 50 }}>Media</th>
@@ -686,7 +686,7 @@ export default function AdminTemplesPage() {
                     <tr
                       key={temple.slug}
                       style={{
-                        borderBottom: "1px solid var(--color-pale-sandalwood)",
+                        borderBottom: "1px solid var(--color-surface-alt)",
                         transition: "background 0.1s ease",
                       }}
                       onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(238, 216, 184, 0.2)")}
@@ -702,20 +702,20 @@ export default function AdminTemplesPage() {
                             height: 42,
                             borderRadius: 6,
                             objectFit: "cover",
-                            border: "1px solid var(--color-light-sandalwood)",
+                            border: "1px solid var(--color-border)",
                           }}
                         />
                       </td>
 
                       {/* Name & Locality */}
                       <td className="col-identity" style={{ padding: "12px 16px", minWidth: 220 }}>
-                        <div style={{ fontWeight: 600, color: "var(--color-black-stone)", fontSize: 14 }}>
+                        <div style={{ fontWeight: 600, color: "var(--color-text-primary)", fontSize: 14 }}>
                           {temple.name.en}
                         </div>
-                        <div style={{ fontFamily: "var(--font-telugu), serif", color: "var(--color-soft-stone)", fontSize: 12 }}>
+                        <div style={{ fontFamily: "var(--font-telugu), serif", color: "var(--color-text-muted)", fontSize: 12 }}>
                           {temple.name.te}
                         </div>
-                        <small style={{ color: "var(--color-aged-brass)", fontSize: 11 }}>
+                        <small style={{ color: "var(--color-brass)", fontSize: 11 }}>
                           {temple.locality?.en || temple.districtName}
                         </small>
                       </td>
@@ -728,9 +728,9 @@ export default function AdminTemplesPage() {
                             display: "inline-block",
                             padding: "2px 6px",
                             borderRadius: 4,
-                            background: "var(--color-pale-sandalwood)",
+                            background: "var(--color-surface-alt)",
                             fontSize: 10,
-                            color: "var(--color-soft-stone)",
+                            color: "var(--color-text-muted)",
                           }}
                         >
                           {temple.setting}
@@ -745,7 +745,7 @@ export default function AdminTemplesPage() {
                       {/* Dynasty & Period */}
                       <td style={{ padding: "12px 16px" }}>
                         <div style={{ fontSize: 12 }}>{temple.dynasty}</div>
-                        <small style={{ color: "var(--color-soft-stone)", fontSize: 11 }}>{temple.century}</small>
+                        <small style={{ color: "var(--color-text-muted)", fontSize: 11 }}>{temple.century}</small>
                       </td>
 
                       {/* Inscriptions Badge */}
@@ -758,8 +758,8 @@ export default function AdminTemplesPage() {
                             whiteSpace: "nowrap",
                             padding: "3px 8px",
                             borderRadius: 12,
-                            background: temple.epigraphicalRecords.length > 0 ? "rgba(5, 150, 105, 0.1)" : "var(--color-pale-sandalwood)",
-                            color: temple.epigraphicalRecords.length > 0 ? "#059669" : "var(--color-soft-stone)",
+                            background: temple.epigraphicalRecords.length > 0 ? "rgba(5, 150, 105, 0.1)" : "var(--color-surface-alt)",
+                            color: temple.epigraphicalRecords.length > 0 ? "var(--color-status-verified)" : "var(--color-text-muted)",
                             fontSize: 11,
                             fontWeight: 600,
                           }}
@@ -803,10 +803,10 @@ export default function AdminTemplesPage() {
                             title="Edit full temple record"
                             style={{
                               padding: "6px 10px",
-                              background: "var(--color-pale-sandalwood)",
-                              border: "1px solid var(--color-light-sandalwood)",
+                              background: "var(--color-surface-alt)",
+                              border: "1px solid var(--color-border)",
                               borderRadius: 4,
-                              color: "var(--color-black-stone)",
+                              color: "var(--color-text-primary)",
                               cursor: "pointer",
                               display: "flex",
                               alignItems: "center",
@@ -815,7 +815,7 @@ export default function AdminTemplesPage() {
                               fontWeight: 600,
                             }}
                           >
-                            <Edit2 size={13} color="var(--color-kumkum)" />
+                            <Edit2 size={13} color="var(--color-accent)" />
                             <span>Edit</span>
                           </button>
 
@@ -827,7 +827,7 @@ export default function AdminTemplesPage() {
                               background: "rgba(197, 40, 61, 0.08)",
                               border: "1px solid rgba(197, 40, 61, 0.2)",
                               borderRadius: 4,
-                              color: "var(--color-kumkum)",
+                              color: "var(--color-accent)",
                               cursor: "pointer",
                             }}
                           >
@@ -864,9 +864,9 @@ export default function AdminTemplesPage() {
               width: "100%",
               maxWidth: 960,
               maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
+              background: "var(--color-canvas)",
               borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
+              border: "1px solid var(--color-border)",
               boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
               display: "flex",
               flexDirection: "column",
@@ -877,8 +877,8 @@ export default function AdminTemplesPage() {
             <div
               style={{
                 padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
+                background: "var(--color-surface)",
+                borderBottom: "1px solid var(--color-border)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -886,17 +886,17 @@ export default function AdminTemplesPage() {
             >
               <div>
                 <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <Landmark size={20} color="var(--color-kumkum)" />
+                  <Landmark size={20} color="var(--color-accent)" />
                   <span>{editingTemple ? `Edit Record: ${editingTemple.name.en}` : "Add New Temple Record"}</span>
                 </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
+                <small style={{ color: "var(--color-text-muted)", fontSize: 12 }}>
                   Comprehensive cultural, epigraphical, and logistics curation
                 </small>
               </div>
 
               <button
                 onClick={() => setIsEditorOpen(false)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
+                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-text-muted)" }}
               >
                 <X size={20} />
               </button>
@@ -906,8 +906,8 @@ export default function AdminTemplesPage() {
             <div
               style={{
                 display: "flex",
-                background: "var(--color-pale-sandalwood)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
+                background: "var(--color-surface-alt)",
+                borderBottom: "1px solid var(--color-border)",
                 overflowX: "auto",
                 padding: "0 16px",
               }}
@@ -930,8 +930,8 @@ export default function AdminTemplesPage() {
                       padding: "12px 16px",
                       background: "none",
                       border: "none",
-                      borderBottom: isActive ? "3px solid var(--color-kumkum)" : "3px solid transparent",
-                      color: isActive ? "var(--color-kumkum)" : "var(--color-black-stone)",
+                      borderBottom: isActive ? "3px solid var(--color-accent)" : "3px solid transparent",
+                      color: isActive ? "var(--color-accent)" : "var(--color-text-primary)",
                       fontWeight: isActive ? 700 : 500,
                       fontSize: 13,
                       cursor: "pointer",
@@ -941,7 +941,7 @@ export default function AdminTemplesPage() {
                       whiteSpace: "nowrap",
                     }}
                   >
-                    <Icon size={15} color={isActive ? "var(--color-kumkum)" : "var(--color-soft-stone)"} />
+                    <Icon size={15} color={isActive ? "var(--color-accent)" : "var(--color-text-muted)"} />
                     <span>{tab.label}</span>
                   </button>
                 );
@@ -967,8 +967,8 @@ export default function AdminTemplesPage() {
                         width: "100%",
                         padding: "8px 12px",
                         borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
+                        border: "1px solid var(--color-border)",
+                        background: "var(--color-surface)",
                         fontSize: 13,
                       }}
                     />
@@ -987,8 +987,8 @@ export default function AdminTemplesPage() {
                         width: "100%",
                         padding: "8px 12px",
                         borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
+                        border: "1px solid var(--color-border)",
+                        background: "var(--color-surface)",
                         fontFamily: "var(--font-telugu), serif",
                         fontSize: 13,
                       }}
@@ -1008,8 +1008,8 @@ export default function AdminTemplesPage() {
                         width: "100%",
                         padding: "8px 12px",
                         borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
+                        border: "1px solid var(--color-border)",
+                        background: "var(--color-surface)",
                         fontSize: 13,
                       }}
                     />
@@ -1034,8 +1034,8 @@ export default function AdminTemplesPage() {
                         width: "100%",
                         padding: "8px 12px",
                         borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
+                        border: "1px solid var(--color-border)",
+                        background: "var(--color-surface)",
                         fontSize: 13,
                       }}
                     >
@@ -1060,8 +1060,8 @@ export default function AdminTemplesPage() {
                         width: "100%",
                         padding: "8px 12px",
                         borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
+                        border: "1px solid var(--color-border)",
+                        background: "var(--color-surface)",
                         fontSize: 13,
                       }}
                     />
@@ -1080,8 +1080,8 @@ export default function AdminTemplesPage() {
                         width: "100%",
                         padding: "8px 12px",
                         borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
+                        border: "1px solid var(--color-border)",
+                        background: "var(--color-surface)",
                         fontSize: 13,
                       }}
                     />
@@ -1098,8 +1098,8 @@ export default function AdminTemplesPage() {
                         width: "100%",
                         padding: "8px 12px",
                         borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
+                        border: "1px solid var(--color-border)",
+                        background: "var(--color-surface)",
                         fontSize: 13,
                       }}
                     >
@@ -1125,8 +1125,8 @@ export default function AdminTemplesPage() {
                         width: "100%",
                         padding: "8px 12px",
                         borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
+                        border: "1px solid var(--color-border)",
+                        background: "var(--color-surface)",
                         fontSize: 13,
                       }}
                     >
@@ -1155,8 +1155,8 @@ export default function AdminTemplesPage() {
                         width: "100%",
                         padding: "10px 12px",
                         borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
+                        border: "1px solid var(--color-border)",
+                        background: "var(--color-surface)",
                         fontSize: 13,
                       }}
                     />
@@ -1175,8 +1175,8 @@ export default function AdminTemplesPage() {
                         width: "100%",
                         padding: "10px 12px",
                         borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
+                        border: "1px solid var(--color-border)",
+                        background: "var(--color-surface)",
                         fontFamily: "var(--font-telugu), serif",
                         fontSize: 13,
                       }}
@@ -1197,8 +1197,8 @@ export default function AdminTemplesPage() {
                           width: "100%",
                           padding: "8px 12px",
                           borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          background: "var(--color-jasmine-raised)",
+                          border: "1px solid var(--color-border)",
+                          background: "var(--color-surface)",
                           fontSize: 13,
                         }}
                       />
@@ -1217,8 +1217,8 @@ export default function AdminTemplesPage() {
                           width: "100%",
                           padding: "8px 12px",
                           borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          background: "var(--color-jasmine-raised)",
+                          border: "1px solid var(--color-border)",
+                          background: "var(--color-surface)",
                           fontSize: 13,
                         }}
                       />
@@ -1244,8 +1244,8 @@ export default function AdminTemplesPage() {
                           width: "100%",
                           padding: "8px 12px",
                           borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          background: "var(--color-jasmine-raised)",
+                          border: "1px solid var(--color-border)",
+                          background: "var(--color-surface)",
                           fontSize: 13,
                         }}
                       />
@@ -1264,8 +1264,8 @@ export default function AdminTemplesPage() {
                           width: "100%",
                           padding: "8px 12px",
                           borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          background: "var(--color-jasmine-raised)",
+                          border: "1px solid var(--color-border)",
+                          background: "var(--color-surface)",
                           fontSize: 13,
                         }}
                       />
@@ -1284,8 +1284,8 @@ export default function AdminTemplesPage() {
                           width: "100%",
                           padding: "8px 12px",
                           borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          background: "var(--color-jasmine-raised)",
+                          border: "1px solid var(--color-border)",
+                          background: "var(--color-surface)",
                           fontSize: 13,
                         }}
                       />
@@ -1304,8 +1304,8 @@ export default function AdminTemplesPage() {
                           width: "100%",
                           padding: "8px 12px",
                           borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          background: "var(--color-jasmine-raised)",
+                          border: "1px solid var(--color-border)",
+                          background: "var(--color-surface)",
                           fontSize: 13,
                         }}
                       />
@@ -1326,8 +1326,8 @@ export default function AdminTemplesPage() {
                         }
                         style={{
                           padding: "4px 8px",
-                          background: "var(--color-pale-sandalwood)",
-                          border: "1px solid var(--color-light-sandalwood)",
+                          background: "var(--color-surface-alt)",
+                          border: "1px solid var(--color-border)",
                           borderRadius: 4,
                           fontSize: 11,
                           fontWeight: 600,
@@ -1353,8 +1353,8 @@ export default function AdminTemplesPage() {
                             flex: 1,
                             padding: "8px 12px",
                             borderRadius: 6,
-                            border: "1px solid var(--color-light-sandalwood)",
-                            background: "var(--color-jasmine-raised)",
+                            border: "1px solid var(--color-border)",
+                            background: "var(--color-surface)",
                             fontSize: 13,
                           }}
                         />
@@ -1367,9 +1367,9 @@ export default function AdminTemplesPage() {
                           style={{
                             padding: "6px 10px",
                             background: "none",
-                            border: "1px solid var(--color-light-sandalwood)",
+                            border: "1px solid var(--color-border)",
                             borderRadius: 4,
-                            color: "var(--color-kumkum)",
+                            color: "var(--color-accent)",
                             cursor: "pointer",
                           }}
                         >
@@ -1387,7 +1387,7 @@ export default function AdminTemplesPage() {
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                     <div>
                       <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Epigraphical Inscriptions Registry</h3>
-                      <small style={{ color: "var(--color-soft-stone)" }}>
+                      <small style={{ color: "var(--color-text-muted)" }}>
                         Primary lithic and copper-plate records found at this temple site
                       </small>
                     </div>
@@ -1412,8 +1412,8 @@ export default function AdminTemplesPage() {
                       }}
                       style={{
                         padding: "6px 12px",
-                        background: "var(--color-kumkum)",
-                        color: "#fff",
+                        background: "var(--color-accent)",
+                        color: "var(--color-text-inverse)",
                         border: "none",
                         borderRadius: 4,
                         fontSize: 12,
@@ -1426,7 +1426,7 @@ export default function AdminTemplesPage() {
                   </div>
 
                   {formData.epigraphicalRecords?.length === 0 ? (
-                    <div style={{ padding: 24, textAlign: "center", color: "var(--color-soft-stone)", fontSize: 13 }}>
+                    <div style={{ padding: 24, textAlign: "center", color: "var(--color-text-muted)", fontSize: 13 }}>
                       No epigraphical records added yet. Click "+ Add Inscription Record" to attach primary citations.
                     </div>
                   ) : (
@@ -1435,9 +1435,9 @@ export default function AdminTemplesPage() {
                         key={idx}
                         style={{
                           padding: 16,
-                          background: "var(--color-pale-sandalwood)",
+                          background: "var(--color-surface-alt)",
                           borderRadius: 8,
-                          border: "1px solid var(--color-light-sandalwood)",
+                          border: "1px solid var(--color-border)",
                           display: "flex",
                           flexDirection: "column",
                           gap: 10,
@@ -1454,7 +1454,7 @@ export default function AdminTemplesPage() {
                                 updated[idx].inscriptionId = e.target.value;
                                 setFormData({ ...formData, epigraphicalRecords: updated });
                               }}
-                              style={{ width: "100%", padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-light-sandalwood)", fontSize: 12 }}
+                              style={{ width: "100%", padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-border)", fontSize: 12 }}
                             />
                           </div>
 
@@ -1468,7 +1468,7 @@ export default function AdminTemplesPage() {
                                 updated[idx].ruler = e.target.value;
                                 setFormData({ ...formData, epigraphicalRecords: updated });
                               }}
-                              style={{ width: "100%", padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-light-sandalwood)", fontSize: 12 }}
+                              style={{ width: "100%", padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-border)", fontSize: 12 }}
                             />
                           </div>
 
@@ -1482,7 +1482,7 @@ export default function AdminTemplesPage() {
                                 updated[idx].year = e.target.value;
                                 setFormData({ ...formData, epigraphicalRecords: updated });
                               }}
-                              style={{ width: "100%", padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-light-sandalwood)", fontSize: 12 }}
+                              style={{ width: "100%", padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-border)", fontSize: 12 }}
                             />
                           </div>
                         </div>
@@ -1497,7 +1497,7 @@ export default function AdminTemplesPage() {
                               updated[idx].summary = e.target.value;
                               setFormData({ ...formData, epigraphicalRecords: updated });
                             }}
-                            style={{ width: "100%", padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-light-sandalwood)", fontSize: 12 }}
+                            style={{ width: "100%", padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-border)", fontSize: 12 }}
                           />
                         </div>
 
@@ -1511,7 +1511,7 @@ export default function AdminTemplesPage() {
                               updated[idx].sourceReference = e.target.value;
                               setFormData({ ...formData, epigraphicalRecords: updated });
                             }}
-                            style={{ flex: 1, maxWidth: 400, padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-light-sandalwood)", fontSize: 12 }}
+                            style={{ flex: 1, maxWidth: 400, padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-border)", fontSize: 12 }}
                           />
 
                           <button
@@ -1523,9 +1523,9 @@ export default function AdminTemplesPage() {
                             style={{
                               padding: "4px 8px",
                               background: "none",
-                              border: "1px solid var(--color-light-sandalwood)",
+                              border: "1px solid var(--color-border)",
                               borderRadius: 4,
-                              color: "var(--color-kumkum)",
+                              color: "var(--color-accent)",
                               cursor: "pointer",
                               fontSize: 11,
                             }}
@@ -1557,7 +1557,7 @@ export default function AdminTemplesPage() {
                           })
                         }
                         placeholder="06:00 AM – 12:30 PM & 04:00 PM – 08:30 PM"
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                       />
                     </div>
 
@@ -1575,7 +1575,7 @@ export default function AdminTemplesPage() {
                           })
                         }
                         placeholder="Traditional attire required (Dhoti/Kurta for men, Saree for women)"
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                       />
                     </div>
 
@@ -1593,7 +1593,7 @@ export default function AdminTemplesPage() {
                           })
                         }
                         placeholder="e.g. Samalkot Junction (12 km)"
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                       />
                     </div>
 
@@ -1611,12 +1611,12 @@ export default function AdminTemplesPage() {
                           })
                         }
                         placeholder="e.g. Rajahmundry Airport (RJA) - 45 km"
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                       />
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", gap: 24, padding: "12px 16px", background: "var(--color-pale-sandalwood)", borderRadius: 6 }}>
+                  <div style={{ display: "flex", gap: 24, padding: "12px 16px", background: "var(--color-surface-alt)", borderRadius: 6 }}>
                     <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: 13 }}>
                       <input
                         type="checkbox"
@@ -1680,7 +1680,7 @@ export default function AdminTemplesPage() {
                             coordinates: { lat: parseFloat(e.target.value) || 0, lng: formData.coordinates?.lng || 0 },
                           })
                         }
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                       />
                     </div>
 
@@ -1698,7 +1698,7 @@ export default function AdminTemplesPage() {
                             coordinates: { lat: formData.coordinates?.lat || 0, lng: parseFloat(e.target.value) || 0 },
                           })
                         }
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                       />
                     </div>
                   </div>
@@ -1720,14 +1720,14 @@ export default function AdminTemplesPage() {
                         setFormData({ ...formData, images: updatedImages });
                       }}
                       placeholder="/images/temple-placeholder.svg"
-                      style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                      style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                     />
                     {formData.images?.[0]?.url && (
                       <div style={{ marginTop: 8 }}>
                         <img
                           src={formData.images[0].url}
                           alt="Preview"
-                          style={{ maxHeight: 160, borderRadius: 6, border: "1px solid var(--color-light-sandalwood)" }}
+                          style={{ maxHeight: 160, borderRadius: 6, border: "1px solid var(--color-border)" }}
                         />
                       </div>
                     )}
@@ -1740,13 +1740,13 @@ export default function AdminTemplesPage() {
                 style={{
                   marginTop: 24,
                   paddingTop: 16,
-                  borderTop: "1px solid var(--color-light-sandalwood)",
+                  borderTop: "1px solid var(--color-border)",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
                 }}
               >
-                <div style={{ fontSize: 12, color: "var(--color-soft-stone)" }}>
+                <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
                   * Required fields will be validated before persisting to database
                 </div>
 
@@ -1756,8 +1756,8 @@ export default function AdminTemplesPage() {
                     onClick={() => setIsEditorOpen(false)}
                     style={{
                       padding: "8px 16px",
-                      background: "var(--color-pale-sandalwood)",
-                      border: "1px solid var(--color-light-sandalwood)",
+                      background: "var(--color-surface-alt)",
+                      border: "1px solid var(--color-border)",
                       borderRadius: 6,
                       fontSize: 13,
                       cursor: "pointer",
@@ -1770,8 +1770,8 @@ export default function AdminTemplesPage() {
                     type="submit"
                     style={{
                       padding: "8px 20px",
-                      background: "var(--color-kumkum)",
-                      color: "#fff",
+                      background: "var(--color-accent)",
+                      color: "var(--color-text-inverse)",
                       border: "none",
                       borderRadius: 6,
                       fontSize: 13,
@@ -1812,9 +1812,9 @@ export default function AdminTemplesPage() {
             style={{
               width: "100%",
               maxWidth: 440,
-              background: "var(--color-jasmine-raised)",
+              background: "var(--color-surface)",
               borderRadius: 8,
-              border: "1px solid var(--color-light-sandalwood)",
+              border: "1px solid var(--color-border)",
               padding: 24,
               boxShadow: "0 20px 40px rgba(0, 0, 0, 0.2)",
             }}
@@ -1831,12 +1831,12 @@ export default function AdminTemplesPage() {
                   justifyContent: "center",
                 }}
               >
-                <AlertTriangle size={22} color="var(--color-kumkum)" />
+                <AlertTriangle size={22} color="var(--color-accent)" />
               </div>
               <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Archive this temple?</h3>
             </div>
 
-            <p style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-black-stone)", marginBottom: 20 }}>
+            <p style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-text-primary)", marginBottom: 20 }}>
               <strong>&ldquo;{deletingTemple.name.en}&rdquo;</strong> will be archived and taken off the public atlas. Its inscriptions, timings and sthala purana stay on file, and you can restore it by changing its status.
             </p>
 
@@ -1845,8 +1845,8 @@ export default function AdminTemplesPage() {
                 onClick={() => setDeletingTemple(null)}
                 style={{
                   padding: "8px 14px",
-                  background: "var(--color-pale-sandalwood)",
-                  border: "1px solid var(--color-light-sandalwood)",
+                  background: "var(--color-surface-alt)",
+                  border: "1px solid var(--color-border)",
                   borderRadius: 6,
                   fontSize: 13,
                   cursor: "pointer",
@@ -1862,8 +1862,8 @@ export default function AdminTemplesPage() {
                 }}
                 style={{
                   padding: "8px 16px",
-                  background: "var(--color-kumkum)",
-                  color: "#fff",
+                  background: "var(--color-accent)",
+                  color: "var(--color-text-inverse)",
                   border: "none",
                   borderRadius: 6,
                   fontSize: 13,

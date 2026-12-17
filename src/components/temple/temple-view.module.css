@@ -1,0 +1,397 @@
+/*
+ * Gazetteer temple dossier page styles.
+ * Extracted from inline <style> in temple-view.tsx.
+ * Consumes semantic `--color-*` tokens only; primary action uses ink fill.
+ */
+
+.page {
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+  min-height: 100vh;
+}
+
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 24px 20px 72px;
+}
+
+.page a {
+  color: inherit;
+}
+
+.page a:focus-visible,
+.page button:focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 2px;
+}
+
+.crumbs {
+  margin: 0 0 32px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 32px;
+  align-items: start;
+  padding-bottom: 40px;
+}
+
+.heroCopy {
+  min-width: 0;
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0 0 14px;
+}
+
+.h1 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.05;
+  margin: 0;
+  color: var(--color-text-primary);
+}
+
+.native {
+  font-family: var(--font-native);
+  font-size: clamp(20px, 3vw, 31px);
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+  margin: 12px 0 0;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  font-size: 14px;
+  color: var(--color-text-muted);
+  margin: 18px 0 0;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+/* Primary action uses ink fill per Gazetteer spec (never kumkum fill). */
+.directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 44px;
+  padding: 0 18px;
+  border-radius: var(--radius-sm);
+  background: var(--color-text-primary);
+  color: var(--color-canvas);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background-color 150ms var(--ease-atlas);
+}
+
+.directions:hover {
+  background: color-mix(in oklch, var(--color-text-primary) 88%, var(--color-canvas));
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 56px;
+  align-items: start;
+  border-top: 1px solid var(--color-border);
+  padding-top: 48px;
+}
+
+.main {
+  min-width: 0;
+}
+
+.aside {
+  position: sticky;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sec + .sec {
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid var(--color-border);
+}
+
+.h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 28px;
+  line-height: 1.15;
+  margin: 0 0 10px;
+  color: var(--color-text-primary);
+}
+
+.lede {
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--color-text-muted);
+  margin: 0 0 22px;
+  max-width: 66ch;
+}
+
+.h3 {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-muted);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.h3Spaced {
+  margin-bottom: 6px;
+}
+
+.dl {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 32px;
+  margin: 0;
+}
+
+.dl > div {
+  border-top: 1px solid var(--color-border);
+  padding: 14px 0 16px;
+}
+
+.dl dt {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0 0 4px;
+}
+
+.dl dd {
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+  margin: 0;
+}
+
+.missing {
+  color: var(--color-text-muted);
+  font-style: italic;
+  margin: 0;
+}
+
+.overview {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 66ch;
+  margin: 0 0 16px;
+}
+
+.overviewCompact {
+  font-size: 16px;
+}
+
+.note {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  max-width: 66ch;
+  margin: 0;
+  border-left: 3px solid var(--color-border-muted);
+  padding-left: 16px;
+}
+
+.lane {
+  margin-top: 28px;
+}
+
+.laneHead {
+  margin-bottom: 4px;
+}
+
+.laneGlyph {
+  display: inline-flex;
+}
+
+.claims {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.claims li {
+  border-top: 1px solid var(--color-border);
+  padding: 16px 0;
+}
+
+.claimLabel {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--color-text-primary);
+  margin: 0 0 2px;
+}
+
+.claimPeriod {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0 0 6px;
+}
+
+.claimText {
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text-secondary);
+  margin: 0 0 6px;
+  max-width: 66ch;
+}
+
+.claimConf {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0;
+}
+
+.list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.list li {
+  border-top: 1px solid var(--color-border);
+  padding: 12px 0;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-text-primary);
+}
+
+.list li:last-child {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.subgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+}
+
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius-none);
+  padding: 12px;
+}
+
+.card svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.caption {
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+
+.link {
+  color: var(--color-accent);
+  font-weight: 600;
+  font-size: 15px;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.linkRow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  font-size: 15px;
+  margin: 18px 0 0;
+}
+
+/* Keep axis labels legible on phones: scroll rather than shrink */
+.ribbon {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.ribbon > * {
+  min-width: 520px;
+}
+
+@media (min-width: 600px) {
+  .dl {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+
+  .subgrid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 899px) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .actions {
+    justify-content: flex-start;
+  }
+
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 40px;
+  }
+
+  .aside {
+    position: static;
+  }
+
+  .asideMap {
+    max-width: 520px;
+  }
+}
+
+@media (max-width: 599px) {
+  .wrap {
+    padding: 20px 20px 56px;
+  }
+
+  .h2 {
+    font-size: 24px;
+  }
+
+  .sec + .sec {
+    margin-top: 40px;
+    padding-top: 40px;
+  }
+}

@@ -70,10 +70,10 @@ export default function AdminCorrectionsPage() {
   }, [corrections, searchQuery, selectedStatus, selectedCategory]);
 
   const statusPills: Record<string, { bg: string; text: string; border: string }> = {
-    pending: { bg: "rgba(197, 40, 61, 0.1)", text: "var(--color-kumkum)", border: "rgba(197, 40, 61, 0.3)" },
-    in_review: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-aged-brass)", border: "rgba(183, 123, 54, 0.3)" },
-    approved: { bg: "rgba(22, 163, 74, 0.1)", text: "#16a34a", border: "rgba(22, 163, 74, 0.3)" },
-    rejected: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-soft-stone)", border: "rgba(116, 95, 75, 0.3)" },
+    pending: { bg: "rgba(197, 40, 61, 0.1)", text: "var(--color-accent)", border: "rgba(197, 40, 61, 0.3)" },
+    in_review: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-brass)", border: "rgba(183, 123, 54, 0.3)" },
+    approved: { bg: "rgba(22, 163, 74, 0.1)", text: "var(--color-status-verified)", border: "rgba(22, 163, 74, 0.3)" },
+    rejected: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-text-muted)", border: "rgba(116, 95, 75, 0.3)" },
   };
 
   return (
@@ -96,12 +96,12 @@ export default function AdminCorrectionsPage() {
               fontSize: 28,
               fontWeight: 600,
               margin: "0 0 4px 0",
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
             }}
           >
             Community Corrections Workbench
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: 13, margin: 0 }}>
             Triage, diff-inspect, and moderate public community submissions for temple lore, epigraphy, and logistics.
           </p>
         </div>
@@ -110,8 +110,8 @@ export default function AdminCorrectionsPage() {
       {/* Filter Row */}
       <div
         style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
           borderRadius: 8,
           padding: "14px 18px",
           marginBottom: 24,
@@ -129,13 +129,13 @@ export default function AdminCorrectionsPage() {
               display: "flex",
               alignItems: "center",
               gap: 8,
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               padding: "0 12px",
             }}
           >
-            <Search size={16} color="var(--color-soft-stone)" />
+            <Search size={16} color="var(--color-text-muted)" />
             <input
               type="text"
               placeholder="Search temple, submitter, email, or proposed text..."
@@ -148,7 +148,7 @@ export default function AdminCorrectionsPage() {
                 border: "none",
                 outline: "none",
                 fontSize: 13,
-                color: "var(--color-black-stone)",
+                color: "var(--color-text-primary)",
               }}
             />
           </div>
@@ -158,11 +158,11 @@ export default function AdminCorrectionsPage() {
             onChange={(e) => setSelectedStatus(e.target.value)}
             style={{
               padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               cursor: "pointer",
             }}
           >
@@ -178,11 +178,11 @@ export default function AdminCorrectionsPage() {
             onChange={(e) => setSelectedCategory(e.target.value)}
             style={{
               padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               cursor: "pointer",
             }}
           >
@@ -195,7 +195,7 @@ export default function AdminCorrectionsPage() {
           </select>
         </div>
 
-        <div style={{ fontSize: 12, color: "var(--color-soft-stone)" }}>
+        <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
           Showing <strong>{filteredCorrections.length}</strong> submissions
         </div>
       </div>
@@ -206,22 +206,22 @@ export default function AdminCorrectionsPage() {
           style={{
             padding: 48,
             textAlign: "center",
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border)",
             borderRadius: 8,
           }}
         >
-          <CheckCircle2 size={36} color="#16a34a" style={{ margin: "0 auto 12px" }} />
+          <CheckCircle2 size={36} color="var(--color-status-verified)" style={{ margin: "0 auto 12px" }} />
           <h3 style={{ fontSize: 16, margin: "0 0 6px 0" }}>Moderation queue is clean</h3>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: 13, margin: 0 }}>
             No community suggestions match the active filters.
           </p>
         </div>
       ) : (
         <div
           style={{
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border)",
             borderRadius: 8,
             overflow: "hidden",
             boxShadow: "0 1px 4px rgba(51, 40, 32, 0.05)",
@@ -232,13 +232,13 @@ export default function AdminCorrectionsPage() {
               <thead>
                 <tr
                   style={{
-                    background: "var(--color-pale-sandalwood)",
-                    borderBottom: "1px solid var(--color-light-sandalwood)",
+                    background: "var(--color-surface-alt)",
+                    borderBottom: "1px solid var(--color-border)",
                     fontSize: 11,
                     fontWeight: 700,
                     textTransform: "uppercase",
                     letterSpacing: "0.06em",
-                    color: "var(--color-aged-brass)",
+                    color: "var(--color-brass)",
                   }}
                 >
                   <th style={{ padding: "12px 16px" }}>Temple</th>
@@ -258,14 +258,14 @@ export default function AdminCorrectionsPage() {
                     <tr
                       key={item.id}
                       style={{
-                        borderBottom: "1px solid var(--color-pale-sandalwood)",
+                        borderBottom: "1px solid var(--color-surface-alt)",
                         transition: "background 0.1s ease",
                       }}
                       onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(238, 216, 184, 0.2)")}
                       onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                     >
                       <td style={{ padding: "12px 16px" }}>
-                        <strong style={{ color: "var(--color-black-stone)", fontSize: 13 }}>{item.templeName}</strong>
+                        <strong style={{ color: "var(--color-text-primary)", fontSize: 13 }}>{item.templeName}</strong>
                       </td>
 
                       <td style={{ padding: "12px 16px" }}>
@@ -274,10 +274,10 @@ export default function AdminCorrectionsPage() {
                             display: "inline-block",
                             padding: "2px 8px",
                             borderRadius: 4,
-                            background: "var(--color-pale-sandalwood)",
+                            background: "var(--color-surface-alt)",
                             fontSize: 11,
                             fontWeight: 600,
-                            color: "var(--color-soft-stone)",
+                            color: "var(--color-text-muted)",
                             textTransform: "capitalize",
                           }}
                         >
@@ -287,14 +287,14 @@ export default function AdminCorrectionsPage() {
 
                       <td style={{ padding: "12px 16px" }}>
                         <div style={{ fontWeight: 600 }}>{item.submittedBy}</div>
-                        <small style={{ color: "var(--color-soft-stone)", fontSize: 11 }}>{item.email}</small>
+                        <small style={{ color: "var(--color-text-muted)", fontSize: 11 }}>{item.email}</small>
                       </td>
 
                       <td style={{ padding: "12px 16px", maxWidth: 280 }}>
                         <div
                           style={{
                             fontSize: 12,
-                            color: "var(--color-black-stone)",
+                            color: "var(--color-text-primary)",
                             textOverflow: "ellipsis",
                             overflow: "hidden",
                             whiteSpace: "nowrap",
@@ -304,7 +304,7 @@ export default function AdminCorrectionsPage() {
                         </div>
                       </td>
 
-                      <td suppressHydrationWarning style={{ padding: "12px 16px", fontSize: 12, color: "var(--color-soft-stone)" }}>
+                      <td suppressHydrationWarning style={{ padding: "12px 16px", fontSize: 12, color: "var(--color-text-muted)" }}>
                         {new Date(item.createdAt).toLocaleDateString()}
                       </td>
 
@@ -331,8 +331,8 @@ export default function AdminCorrectionsPage() {
                           onClick={() => openTriageModal(item)}
                           style={{
                             padding: "6px 12px",
-                            background: "var(--color-kumkum)",
-                            color: "#fff",
+                            background: "var(--color-accent)",
+                            color: "var(--color-text-inverse)",
                             border: "none",
                             borderRadius: 4,
                             fontSize: 12,
@@ -376,9 +376,9 @@ export default function AdminCorrectionsPage() {
               width: "100%",
               maxWidth: 820,
               maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
+              background: "var(--color-canvas)",
               borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
+              border: "1px solid var(--color-border)",
               boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
               display: "flex",
               flexDirection: "column",
@@ -389,8 +389,8 @@ export default function AdminCorrectionsPage() {
             <div
               style={{
                 padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
+                background: "var(--color-surface)",
+                borderBottom: "1px solid var(--color-border)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -398,17 +398,17 @@ export default function AdminCorrectionsPage() {
             >
               <div>
                 <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <FileDiff size={20} color="var(--color-kumkum)" />
+                  <FileDiff size={20} color="var(--color-accent)" />
                   <span>Correction Triage: {triagingItem.templeName}</span>
                 </h2>
-                <small suppressHydrationWarning style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
+                <small suppressHydrationWarning style={{ color: "var(--color-text-muted)", fontSize: 12 }}>
                   Category: {triagingItem.category.replace(/_/g, " ")} • Submitted {new Date(triagingItem.createdAt).toLocaleString()}
                 </small>
               </div>
 
               <button
                 onClick={() => setTriagingItem(null)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
+                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-text-muted)" }}
               >
                 <X size={20} />
               </button>
@@ -419,9 +419,9 @@ export default function AdminCorrectionsPage() {
               <div
                 style={{
                   padding: "12px 16px",
-                  background: "var(--color-pale-sandalwood)",
+                  background: "var(--color-surface-alt)",
                   borderRadius: 6,
-                  border: "1px solid var(--color-light-sandalwood)",
+                  border: "1px solid var(--color-border)",
                   display: "grid",
                   gridTemplateColumns: "1fr 1fr",
                   gap: 12,
@@ -438,7 +438,7 @@ export default function AdminCorrectionsPage() {
 
               {/* Side-by-Side Diff View */}
               <div>
-                <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-aged-brass)", marginBottom: 8 }}>
+                <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-brass)", marginBottom: 8 }}>
                   Side-by-Side Record Diff
                 </div>
 
@@ -446,18 +446,18 @@ export default function AdminCorrectionsPage() {
                   {/* Current Record Data */}
                   <div
                     style={{
-                      background: "var(--color-jasmine-raised)",
-                      border: "1px solid var(--color-light-sandalwood)",
+                      background: "var(--color-surface)",
+                      border: "1px solid var(--color-border)",
                       borderRadius: 6,
                       padding: 14,
                       display: "flex",
                       flexDirection: "column",
                     }}
                   >
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "var(--color-soft-stone)", marginBottom: 6, textTransform: "uppercase" }}>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "var(--color-text-muted)", marginBottom: 6, textTransform: "uppercase" }}>
                       Current Temple Record
                     </div>
-                    <div style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-soft-stone)", flex: 1 }}>
+                    <div style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-text-muted)", flex: 1 }}>
                       {triagingItem.currentValue || "(No prior value recorded or general suggestion)"}
                     </div>
                   </div>
@@ -473,10 +473,10 @@ export default function AdminCorrectionsPage() {
                       flexDirection: "column",
                     }}
                   >
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#16a34a", marginBottom: 6, textTransform: "uppercase" }}>
+                    <div style={{ fontSize: 11, fontWeight: 700, color: "var(--color-status-verified)", marginBottom: 6, textTransform: "uppercase" }}>
                       Proposed Community Amendment
                     </div>
-                    <div style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-black-stone)", flex: 1 }}>
+                    <div style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-text-primary)", flex: 1 }}>
                       {triagingItem.proposedChanges}
                     </div>
                   </div>
@@ -497,8 +497,8 @@ export default function AdminCorrectionsPage() {
                     width: "100%",
                     padding: "8px 12px",
                     borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
+                    border: "1px solid var(--color-border)",
+                    background: "var(--color-surface)",
                     fontSize: 13,
                   }}
                 />
@@ -507,7 +507,7 @@ export default function AdminCorrectionsPage() {
               {/* Rejection Prompt Box (if triggered) */}
               {rejectingMode && (
                 <div style={{ padding: 14, background: "rgba(197, 40, 61, 0.08)", border: "1px solid rgba(197, 40, 61, 0.3)", borderRadius: 6 }}>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "var(--color-kumkum)", marginBottom: 6 }}>
+                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "var(--color-accent)", marginBottom: 6 }}>
                     Rejection Reason (Will be logged to audit) *
                   </label>
                   <input
@@ -521,7 +521,7 @@ export default function AdminCorrectionsPage() {
                       padding: "8px 12px",
                       borderRadius: 6,
                       border: "1px solid rgba(197, 40, 61, 0.4)",
-                      background: "var(--color-jasmine-raised)",
+                      background: "var(--color-surface)",
                       fontSize: 13,
                     }}
                   />
@@ -533,8 +533,8 @@ export default function AdminCorrectionsPage() {
             <div
               style={{
                 padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderTop: "1px solid var(--color-light-sandalwood)",
+                background: "var(--color-surface)",
+                borderTop: "1px solid var(--color-border)",
                 display: "flex",
                 justifyContent: "space-between",
                 alignItems: "center",
@@ -547,8 +547,8 @@ export default function AdminCorrectionsPage() {
                 onClick={() => setTriagingItem(null)}
                 style={{
                   padding: "8px 16px",
-                  background: "var(--color-pale-sandalwood)",
-                  border: "1px solid var(--color-light-sandalwood)",
+                  background: "var(--color-surface-alt)",
+                  border: "1px solid var(--color-border)",
                   borderRadius: 6,
                   fontSize: 13,
                   cursor: "pointer",
@@ -566,7 +566,7 @@ export default function AdminCorrectionsPage() {
                       style={{
                         padding: "8px 14px",
                         background: "none",
-                        border: "1px solid var(--color-light-sandalwood)",
+                        border: "1px solid var(--color-border)",
                         borderRadius: 6,
                         fontSize: 13,
                         cursor: "pointer",
@@ -579,8 +579,8 @@ export default function AdminCorrectionsPage() {
                       onClick={handleReject}
                       style={{
                         padding: "8px 18px",
-                        background: "var(--color-kumkum)",
-                        color: "#fff",
+                        background: "var(--color-accent)",
+                        color: "var(--color-text-inverse)",
                         border: "none",
                         borderRadius: 6,
                         fontSize: 13,
@@ -599,7 +599,7 @@ export default function AdminCorrectionsPage() {
                       style={{
                         padding: "8px 14px",
                         background: "rgba(197, 40, 61, 0.1)",
-                        color: "var(--color-kumkum)",
+                        color: "var(--color-accent)",
                         border: "1px solid rgba(197, 40, 61, 0.3)",
                         borderRadius: 6,
                         fontSize: 13,
@@ -616,7 +616,7 @@ export default function AdminCorrectionsPage() {
                       style={{
                         padding: "8px 14px",
                         background: "rgba(183, 123, 54, 0.1)",
-                        color: "var(--color-aged-brass)",
+                        color: "var(--color-brass)",
                         border: "1px solid rgba(183, 123, 54, 0.3)",
                         borderRadius: 6,
                         fontSize: 13,
@@ -632,8 +632,8 @@ export default function AdminCorrectionsPage() {
                       onClick={handleApprove}
                       style={{
                         padding: "8px 20px",
-                        background: "#16a34a",
-                        color: "#fff",
+                        background: "var(--color-status-verified)",
+                        color: "var(--color-text-inverse)",
                         border: "none",
                         borderRadius: 6,
                         fontSize: 13,

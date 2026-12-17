@@ -53,29 +53,31 @@ export default async function CircuitPage({ params }: CircuitPageProps) {
       <section className="mx-auto w-full max-w-2xl px-4 py-10">
         <h1
           className="text-2xl font-semibold"
-          style={{ color: "var(--color-bk-ink)" }}
+          style={{ color: "var(--color-text-primary)" }}
         >
           {matches[0].title}
         </h1>
-        <p className="mt-2" style={{ color: "var(--color-bk-ink-2)" }}>
+        <p className="mt-2" style={{ color: "var(--color-text-secondary)" }}>
           More than one state has a circuit with this name. Pick the one you
           mean.
         </p>
         <ul
           className="mt-6"
-          style={{ borderTop: "1px solid var(--color-bk-rule)" }}
+          style={{ borderTop: "1px solid var(--color-border)" }}
         >
           {matches.map((m) => (
             <li
               key={m.stateSlug}
-              style={{ borderBottom: "1px solid var(--color-bk-rule)" }}
+              style={{ borderBottom: "1px solid var(--color-border)" }}
             >
               <Link
                 href={`/${m.stateSlug}/routes/${slug}`}
                 className="flex justify-between py-3"
               >
-                <span style={{ color: "var(--color-bk-ink)" }}>{m.title}</span>
-                <span style={{ color: "var(--color-bk-ink-2)" }}>
+                <span style={{ color: "var(--color-text-primary)" }}>
+                  {m.title}
+                </span>
+                <span style={{ color: "var(--color-text-secondary)" }}>
                   {m.stateName}
                 </span>
               </Link>

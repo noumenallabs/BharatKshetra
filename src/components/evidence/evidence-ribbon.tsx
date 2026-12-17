@@ -101,7 +101,7 @@ export function EvidenceRibbon({
             y1={4}
             y2={AXIS_Y}
             strokeWidth={0.6}
-            style={{ stroke: "var(--color-bk-rule)" }}
+            style={{ stroke: "var(--color-border)" }}
           />
         ))}
         <line
@@ -110,7 +110,7 @@ export function EvidenceRibbon({
           y1={AXIS_Y}
           y2={AXIS_Y}
           strokeWidth={1}
-          style={{ stroke: "var(--color-bk-rule-strong)" }}
+          style={{ stroke: "var(--color-border-muted)" }}
         />
         {ticks.map((t, i) => (
           <text
@@ -119,7 +119,7 @@ export function EvidenceRibbon({
             y={HEIGHT - 4}
             fontSize={11}
             textAnchor={i === 0 ? "start" : i === lastTick ? "end" : "middle"}
-            style={{ fill: "var(--color-bk-ink-3)", fontVariantNumeric: "tabular-nums" }}
+            style={{ fill: "var(--color-text-muted)", fontVariantNumeric: "tabular-nums" }}
           >
             {formatYear(t)}
           </text>
@@ -134,7 +134,7 @@ export function EvidenceRibbon({
               <g transform={`translate(0 ${y - 8})`}>
                 <Glyph name={meta.glyph} size={16} strokeWidth={1.6} style={{ color: meta.color }} />
               </g>
-              <text x={22} y={y + 4.5} fontSize={13} style={{ fill: "var(--color-bk-ink-3)" }}>
+              <text x={22} y={y + 4.5} fontSize={13} style={{ fill: "var(--color-text-muted)" }}>
                 {meta.label}
               </text>
             </g>
@@ -152,7 +152,7 @@ export function EvidenceRibbon({
               y2={LANE_Y[key]}
               strokeWidth={1}
               strokeDasharray="3 4"
-              style={{ stroke: "var(--color-bk-rule-strong)" }}
+              style={{ stroke: "var(--color-border-muted)" }}
             />
           ))}
 
@@ -186,7 +186,7 @@ export function EvidenceRibbon({
                       y={y + 4}
                       fontSize={11}
                       fontWeight={600}
-                      style={{ fill: "var(--color-bk-sheet)" }}
+                      style={{ fill: "var(--color-surface)" }}
                     >
                       {span.label}
                     </text>
@@ -218,7 +218,7 @@ export function EvidenceRibbon({
               textAnchor="end"
               style={{
                 fill: "var(--color-ev-tradition)",
-                stroke: "var(--color-bk-sheet)",
+                stroke: "var(--color-surface)",
                 strokeWidth: 3,
                 paintOrder: "stroke",
               }}
@@ -236,8 +236,8 @@ export function EvidenceRibbon({
             fontSize={13}
             fontWeight={600}
             style={{
-              fill: "var(--color-bk-ink-3)",
-              stroke: "var(--color-bk-sheet)",
+              fill: "var(--color-text-muted)",
+              stroke: "var(--color-surface)",
               strokeWidth: 4,
               paintOrder: "stroke",
             }}
@@ -311,7 +311,7 @@ export function EvidenceSparkline({
           y2={SPARK_H / 2}
           strokeWidth={1}
           strokeDasharray="1.5 2.5"
-          style={{ stroke: "var(--color-bk-rule-strong)" }}
+          style={{ stroke: "var(--color-border-muted)" }}
         />
       ) : (
         SPARK_ROWS.map((row) => {

@@ -16,10 +16,10 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900">
+        <h1 className="text-2xl font-bold tracking-tight text-[var(--color-text-primary)]">
           State Configuration & Atlas Settings
         </h1>
-        <p className="text-sm text-stone-500 mt-0.5">
+        <p className="text-sm text-[var(--color-text-muted)] mt-0.5">
           Configure admission gates, localization defaults, and publication thresholds.
         </p>
       </div>
@@ -30,33 +30,33 @@ export default function AdminSettingsPage() {
 
       <form onSubmit={handleSave} className="space-y-6">
         <div
-          className="p-5 bg-white rounded-sm border shadow-2xs space-y-4"
-          style={{ borderColor: "var(--color-light-sandalwood)" }}
+          className="p-5 bg-[var(--color-surface)] rounded-sm border shadow-2xs space-y-4"
+          style={{ borderColor: "var(--color-border)" }}
         >
-          <h2 className="text-sm font-bold uppercase tracking-wider text-stone-900 flex items-center gap-2">
-            <Globe size={16} style={{ color: "var(--color-kumkum)" }} />
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--color-text-primary)] flex items-center gap-2">
+            <Globe size={16} style={{ color: "var(--color-accent)" }} />
             <span>State & Localization Governance</span>
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="block font-semibold text-stone-700 mb-1">State Entity</label>
+              <label className="block font-semibold text-[var(--color-text-secondary)] mb-1">State Entity</label>
               <input
                 type="text"
                 disabled
                 value="Andhra Pradesh (ఆంధ్రప్రదేశ్)"
-                className="w-full px-3 py-2 bg-stone-100 border rounded-xs font-medium text-stone-600"
-                style={{ borderColor: "var(--color-light-sandalwood)" }}
+                className="w-full px-3 py-2 bg-[var(--color-surface-alt)] border rounded-xs font-medium text-[var(--color-text-muted)]"
+                style={{ borderColor: "var(--color-border)" }}
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-stone-700 mb-1">Default Locale</label>
+              <label className="block font-semibold text-[var(--color-text-secondary)] mb-1">Default Locale</label>
               <select
                 value={defaultLocale}
                 onChange={(e) => setDefaultLocale(e.target.value)}
-                className="w-full px-3 py-2 bg-white border rounded-xs font-medium text-stone-800"
-                style={{ borderColor: "var(--color-light-sandalwood)" }}
+                className="w-full px-3 py-2 bg-[var(--color-surface)] border rounded-xs font-medium text-[var(--color-text-primary)]"
+                style={{ borderColor: "var(--color-border)" }}
               >
                 <option value="en">English (Primary Catalog)</option>
                 <option value="te">Telugu (తెలుగు)</option>
@@ -66,17 +66,17 @@ export default function AdminSettingsPage() {
         </div>
 
         <div
-          className="p-5 bg-white rounded-sm border shadow-2xs space-y-4"
-          style={{ borderColor: "var(--color-light-sandalwood)" }}
+          className="p-5 bg-[var(--color-surface)] rounded-sm border shadow-2xs space-y-4"
+          style={{ borderColor: "var(--color-border)" }}
         >
-          <h2 className="text-sm font-bold uppercase tracking-wider text-stone-900 flex items-center gap-2">
-            <Database size={16} style={{ color: "var(--color-aged-brass)" }} />
+          <h2 className="text-sm font-bold uppercase tracking-wider text-[var(--color-text-primary)] flex items-center gap-2">
+            <Database size={16} style={{ color: "var(--color-brass)" }} />
             <span>District Admission & Coverage Thresholds</span>
           </h2>
 
           <div className="text-xs space-y-3">
             <div>
-              <label className="block font-semibold text-stone-700 mb-1">
+              <label className="block font-semibold text-[var(--color-text-secondary)] mb-1">
                 Minimum Verified Records Per District for Public Beta
               </label>
               <input
@@ -85,10 +85,10 @@ export default function AdminSettingsPage() {
                 max="10"
                 value={coverageThreshold}
                 onChange={(e) => setCoverageThreshold(Number(e.target.value))}
-                className="w-32 px-3 py-1.5 bg-white border rounded-xs font-medium text-stone-800"
-                style={{ borderColor: "var(--color-light-sandalwood)" }}
+                className="w-32 px-3 py-1.5 bg-[var(--color-surface)] border rounded-xs font-medium text-[var(--color-text-primary)]"
+                style={{ borderColor: "var(--color-border)" }}
               />
-              <p className="text-[11px] text-stone-500 mt-1">
+              <p className="text-[11px] text-[var(--color-text-muted)] mt-1">
                 Current requirement: minimum 2 verified records per district across all 26 Andhra Pradesh districts.
               </p>
             </div>
@@ -100,8 +100,8 @@ export default function AdminSettingsPage() {
             type="submit"
             disabled
             title="Saving settings isn't built yet"
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xs shadow-2xs text-white opacity-50 cursor-not-allowed"
-            style={{ backgroundColor: "var(--color-kumkum)" }}
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xs shadow-2xs text-[var(--color-text-inverse)] opacity-50 cursor-not-allowed"
+            style={{ backgroundColor: "var(--color-accent)" }}
           >
             <Save size={14} />
             <span>Save Configuration</span>

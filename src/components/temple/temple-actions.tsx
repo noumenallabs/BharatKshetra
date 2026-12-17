@@ -11,9 +11,9 @@ const BUTTON_STYLE = {
   alignItems: "center",
   justifyContent: "center",
   borderRadius: 3,
-  border: "1px solid var(--color-bk-rule-strong)",
-  background: "var(--color-bk-sheet)",
-  color: "var(--color-bk-ink)",
+  border: "1px solid var(--color-border-muted)",
+  background: "var(--color-surface)",
+  color: "var(--color-text-primary)",
   cursor: "pointer",
   padding: 0,
 } as const;
@@ -49,9 +49,9 @@ export function TempleActions({
           ...BUTTON_STYLE,
           ...(saved
             ? {
-                background: "var(--color-bk-verm-soft)",
-                borderColor: "var(--color-bk-verm)",
-                color: "var(--color-bk-verm)",
+                background: "var(--color-accent-soft)",
+                borderColor: "var(--color-accent)",
+                color: "var(--color-accent)",
               }
             : {}),
         }}
@@ -69,7 +69,7 @@ export function TempleActions({
       <span
         role="status"
         aria-live="polite"
-        style={{ fontSize: 13, color: "var(--color-bk-ink-3)" }}
+        style={{ fontSize: 13, color: "var(--color-text-muted)" }}
       >
         {copied ? "Link copied" : ""}
       </span>

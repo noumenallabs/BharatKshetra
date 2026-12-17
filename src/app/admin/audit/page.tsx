@@ -48,14 +48,14 @@ export default function AdminAuditPage() {
   };
 
   const actionPills: Record<string, { bg: string; text: string; border: string }> = {
-    CREATE: { bg: "rgba(22, 163, 74, 0.1)", text: "#16a34a", border: "rgba(22, 163, 74, 0.3)" },
-    UPDATE: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-aged-brass)", border: "rgba(183, 123, 54, 0.3)" },
-    DELETE: { bg: "rgba(197, 40, 61, 0.1)", text: "var(--color-kumkum)", border: "rgba(197, 40, 61, 0.3)" },
-    PUBLISH: { bg: "rgba(22, 163, 74, 0.15)", text: "#16a34a", border: "rgba(22, 163, 74, 0.4)" },
-    UNPUBLISH: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-soft-stone)", border: "rgba(116, 95, 75, 0.3)" },
-    APPROVE_CORRECTION: { bg: "rgba(2, 132, 199, 0.1)", text: "#0284c7", border: "rgba(2, 132, 199, 0.3)" },
-    REJECT_CORRECTION: { bg: "rgba(197, 40, 61, 0.1)", text: "var(--color-kumkum)", border: "rgba(197, 40, 61, 0.3)" },
-    STATUS_CHANGE: { bg: "rgba(124, 58, 237, 0.1)", text: "#7c3aed", border: "rgba(124, 58, 237, 0.3)" },
+    CREATE: { bg: "rgba(22, 163, 74, 0.1)", text: "var(--color-status-verified)", border: "rgba(22, 163, 74, 0.3)" },
+    UPDATE: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-brass)", border: "rgba(183, 123, 54, 0.3)" },
+    DELETE: { bg: "rgba(197, 40, 61, 0.1)", text: "var(--color-accent)", border: "rgba(197, 40, 61, 0.3)" },
+    PUBLISH: { bg: "rgba(22, 163, 74, 0.15)", text: "var(--color-status-verified)", border: "rgba(22, 163, 74, 0.4)" },
+    UNPUBLISH: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-text-muted)", border: "rgba(116, 95, 75, 0.3)" },
+    APPROVE_CORRECTION: { bg: "rgba(2, 132, 199, 0.1)", text: "var(--color-ev-inscription)", border: "rgba(2, 132, 199, 0.3)" },
+    REJECT_CORRECTION: { bg: "rgba(197, 40, 61, 0.1)", text: "var(--color-accent)", border: "rgba(197, 40, 61, 0.3)" },
+    STATUS_CHANGE: { bg: "rgba(124, 58, 237, 0.1)", text: "var(--color-ev-inscription)", border: "rgba(124, 58, 237, 0.3)" },
   };
 
   return (
@@ -78,12 +78,12 @@ export default function AdminAuditPage() {
               fontSize: 28,
               fontWeight: 600,
               margin: "0 0 4px 0",
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
             }}
           >
             Administrative Audit & Changelog
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: 13, margin: 0 }}>
             Immutable chronological trace of all curation events, editorial reviews, publications, and schema changes.
           </p>
         </div>
@@ -95,9 +95,9 @@ export default function AdminAuditPage() {
             alignItems: "center",
             gap: 8,
             padding: "9px 16px",
-            background: "var(--color-jasmine-raised)",
-            color: "var(--color-black-stone)",
-            border: "1px solid var(--color-light-sandalwood)",
+            background: "var(--color-surface)",
+            color: "var(--color-text-primary)",
+            border: "1px solid var(--color-border)",
             borderRadius: 6,
             fontSize: 13,
             fontWeight: 600,
@@ -112,8 +112,8 @@ export default function AdminAuditPage() {
       {/* Filters */}
       <div
         style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
           borderRadius: 8,
           padding: "14px 18px",
           marginBottom: 24,
@@ -131,13 +131,13 @@ export default function AdminAuditPage() {
               display: "flex",
               alignItems: "center",
               gap: 8,
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               padding: "0 12px",
             }}
           >
-            <Search size={16} color="var(--color-soft-stone)" />
+            <Search size={16} color="var(--color-text-muted)" />
             <input
               type="text"
               placeholder="Search target entity, summary, actor..."
@@ -150,7 +150,7 @@ export default function AdminAuditPage() {
                 border: "none",
                 outline: "none",
                 fontSize: 13,
-                color: "var(--color-black-stone)",
+                color: "var(--color-text-primary)",
               }}
             />
           </div>
@@ -160,11 +160,11 @@ export default function AdminAuditPage() {
             onChange={(e) => setSelectedAction(e.target.value)}
             style={{
               padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               cursor: "pointer",
             }}
           >
@@ -183,11 +183,11 @@ export default function AdminAuditPage() {
             onChange={(e) => setSelectedEntityType(e.target.value)}
             style={{
               padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               cursor: "pointer",
             }}
           >
@@ -201,7 +201,7 @@ export default function AdminAuditPage() {
           </select>
         </div>
 
-        <div style={{ fontSize: 12, color: "var(--color-soft-stone)" }}>
+        <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
           Showing <strong>{filteredLogs.length}</strong> changelog events
         </div>
       </div>
@@ -209,8 +209,8 @@ export default function AdminAuditPage() {
       {/* Audit Changelog Table */}
       <div
         style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
           borderRadius: 8,
           overflow: "hidden",
           boxShadow: "0 1px 4px rgba(51, 40, 32, 0.05)",
@@ -221,13 +221,13 @@ export default function AdminAuditPage() {
             <thead>
               <tr
                 style={{
-                  background: "var(--color-pale-sandalwood)",
-                  borderBottom: "1px solid var(--color-light-sandalwood)",
+                  background: "var(--color-surface-alt)",
+                  borderBottom: "1px solid var(--color-border)",
                   fontSize: 11,
                   fontWeight: 700,
                   textTransform: "uppercase",
                   letterSpacing: "0.06em",
-                  color: "var(--color-aged-brass)",
+                  color: "var(--color-brass)",
                 }}
               >
                 <th style={{ padding: "12px 16px", width: 150 }}>Timestamp</th>
@@ -246,15 +246,15 @@ export default function AdminAuditPage() {
                   <tr
                     key={log.id}
                     style={{
-                      borderBottom: "1px solid var(--color-pale-sandalwood)",
+                      borderBottom: "1px solid var(--color-surface-alt)",
                       transition: "background 0.1s ease",
                     }}
                     onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(238, 216, 184, 0.2)")}
                     onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                   >
                     {/* Timestamp */}
-                    <td suppressHydrationWarning style={{ padding: "12px 16px", color: "var(--color-soft-stone)", fontSize: 12 }}>
-                      <div style={{ fontWeight: 600, color: "var(--color-black-stone)" }}>
+                    <td suppressHydrationWarning style={{ padding: "12px 16px", color: "var(--color-text-muted)", fontSize: 12 }}>
+                      <div style={{ fontWeight: 600, color: "var(--color-text-primary)" }}>
                         {new Date(log.timestamp).toLocaleDateString()}
                       </div>
                       <div>{new Date(log.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>
@@ -263,7 +263,7 @@ export default function AdminAuditPage() {
                     {/* Actor */}
                     <td style={{ padding: "12px 16px" }}>
                       <div style={{ fontWeight: 600 }}>{log.actor.name}</div>
-                      <small style={{ color: "var(--color-soft-stone)", fontSize: 11 }}>{log.actor.email}</small>
+                      <small style={{ color: "var(--color-text-muted)", fontSize: 11 }}>{log.actor.email}</small>
                     </td>
 
                     {/* Action Pill */}
@@ -286,14 +286,14 @@ export default function AdminAuditPage() {
 
                     {/* Entity */}
                     <td style={{ padding: "12px 16px" }}>
-                      <strong style={{ color: "var(--color-black-stone)" }}>{log.entityName}</strong>
-                      <div style={{ fontSize: 11, color: "var(--color-soft-stone)", textTransform: "capitalize" }}>
+                      <strong style={{ color: "var(--color-text-primary)" }}>{log.entityName}</strong>
+                      <div style={{ fontSize: 11, color: "var(--color-text-muted)", textTransform: "capitalize" }}>
                         Type: {log.entityType}
                       </div>
                     </td>
 
                     {/* Summary */}
-                    <td style={{ padding: "12px 16px", color: "var(--color-soft-stone)" }}>
+                    <td style={{ padding: "12px 16px", color: "var(--color-text-muted)" }}>
                       {log.summary}
                     </td>
 
@@ -303,10 +303,10 @@ export default function AdminAuditPage() {
                         onClick={() => setInspectingLog(log)}
                         style={{
                           padding: "5px 10px",
-                          background: "var(--color-pale-sandalwood)",
-                          border: "1px solid var(--color-light-sandalwood)",
+                          background: "var(--color-surface-alt)",
+                          border: "1px solid var(--color-border)",
                           borderRadius: 4,
-                          color: "var(--color-black-stone)",
+                          color: "var(--color-text-primary)",
                           cursor: "pointer",
                           display: "inline-flex",
                           alignItems: "center",
@@ -315,7 +315,7 @@ export default function AdminAuditPage() {
                           fontWeight: 600,
                         }}
                       >
-                        <FileCode size={13} color="var(--color-aged-brass)" />
+                        <FileCode size={13} color="var(--color-brass)" />
                         <span>Diff / JSON</span>
                       </button>
                     </td>
@@ -347,9 +347,9 @@ export default function AdminAuditPage() {
               width: "100%",
               maxWidth: 700,
               maxHeight: "85vh",
-              background: "var(--color-jasmine-canvas)",
+              background: "var(--color-canvas)",
               borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
+              border: "1px solid var(--color-border)",
               boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
               display: "flex",
               flexDirection: "column",
@@ -359,8 +359,8 @@ export default function AdminAuditPage() {
             <div
               style={{
                 padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
+                background: "var(--color-surface)",
+                borderBottom: "1px solid var(--color-border)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -368,17 +368,17 @@ export default function AdminAuditPage() {
             >
               <div>
                 <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <FileCode size={18} color="var(--color-kumkum)" />
+                  <FileCode size={18} color="var(--color-accent)" />
                   <span>Audit Event Payload: {inspectingLog.id}</span>
                 </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
+                <small style={{ color: "var(--color-text-muted)", fontSize: 12 }}>
                   {inspectingLog.action} on {inspectingLog.entityType}: {inspectingLog.entityName}
                 </small>
               </div>
 
               <button
                 onClick={() => setInspectingLog(null)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
+                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-text-muted)" }}
               >
                 <X size={20} />
               </button>
@@ -397,14 +397,14 @@ export default function AdminAuditPage() {
                 </div>
               </div>
 
-              <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-aged-brass)", marginBottom: 6 }}>
+              <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-brass)", marginBottom: 6 }}>
                 Raw Audit Event Snapshot
               </div>
 
               <pre
                 style={{
-                  background: "#1e1e1e",
-                  color: "#d4d4d4",
+                  background: "var(--color-text-primary)",
+                  color: "var(--color-canvas)",
                   padding: 16,
                   borderRadius: 6,
                   fontSize: 12,
@@ -421,8 +421,8 @@ export default function AdminAuditPage() {
             <div
               style={{
                 padding: "12px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderTop: "1px solid var(--color-light-sandalwood)",
+                background: "var(--color-surface)",
+                borderTop: "1px solid var(--color-border)",
                 display: "flex",
                 justifyContent: "flex-end",
               }}
@@ -431,8 +431,8 @@ export default function AdminAuditPage() {
                 onClick={() => setInspectingLog(null)}
                 style={{
                   padding: "6px 16px",
-                  background: "var(--color-pale-sandalwood)",
-                  border: "1px solid var(--color-light-sandalwood)",
+                  background: "var(--color-surface-alt)",
+                  border: "1px solid var(--color-border)",
                   borderRadius: 6,
                   fontSize: 13,
                   cursor: "pointer",

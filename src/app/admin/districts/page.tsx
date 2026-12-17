@@ -81,9 +81,9 @@ export default function AdminDistrictsPage() {
   }, [districtsWithCounts, searchQuery, selectedRegion]);
 
   const regionBadges: Record<string, { bg: string; text: string; border: string }> = {
-    "Coastal Andhra": { bg: "rgba(197, 40, 61, 0.1)", text: "var(--color-kumkum)", border: "rgba(197, 40, 61, 0.3)" },
-    Rayalaseema: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-aged-brass)", border: "rgba(183, 123, 54, 0.3)" },
-    Uttarandhra: { bg: "rgba(2, 132, 199, 0.1)", text: "#0284c7", border: "rgba(2, 132, 199, 0.3)" },
+    "Coastal Andhra": { bg: "rgba(197, 40, 61, 0.1)", text: "var(--color-accent)", border: "rgba(197, 40, 61, 0.3)" },
+    Rayalaseema: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-brass)", border: "rgba(183, 123, 54, 0.3)" },
+    Uttarandhra: { bg: "rgba(2, 132, 199, 0.1)", text: "var(--color-ev-inscription)", border: "rgba(2, 132, 199, 0.3)" },
   };
 
   return (
@@ -106,12 +106,12 @@ export default function AdminDistrictsPage() {
               fontSize: 28,
               fontWeight: 600,
               margin: "0 0 4px 0",
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
             }}
           >
             Andhra Pradesh Districts (26)
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: 13, margin: 0 }}>
             Manage regional boundaries, river networks, cultural summaries, and heritage temple density.
           </p>
           <NotSavedNotice>District edits aren't saved to the server yet. They stay in this tab and are lost when you reload.</NotSavedNotice>
@@ -121,8 +121,8 @@ export default function AdminDistrictsPage() {
       {/* Filter Row */}
       <div
         style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
           borderRadius: 8,
           padding: "14px 18px",
           marginBottom: 24,
@@ -140,13 +140,13 @@ export default function AdminDistrictsPage() {
               display: "flex",
               alignItems: "center",
               gap: 8,
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               padding: "0 12px",
             }}
           >
-            <Search size={16} color="var(--color-soft-stone)" />
+            <Search size={16} color="var(--color-text-muted)" />
             <input
               type="text"
               placeholder="Search district, Telugu name, headquarters, code..."
@@ -159,12 +159,12 @@ export default function AdminDistrictsPage() {
                 border: "none",
                 outline: "none",
                 fontSize: 13,
-                color: "var(--color-black-stone)",
+                color: "var(--color-text-primary)",
               }}
             />
             {searchQuery && (
               <button onClick={() => setSearchQuery("")} style={{ background: "none", border: "none", cursor: "pointer" }}>
-                <X size={14} color="var(--color-soft-stone)" />
+                <X size={14} color="var(--color-text-muted)" />
               </button>
             )}
           </div>
@@ -174,11 +174,11 @@ export default function AdminDistrictsPage() {
             onChange={(e) => setSelectedRegion(e.target.value)}
             style={{
               padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               cursor: "pointer",
             }}
           >
@@ -189,7 +189,7 @@ export default function AdminDistrictsPage() {
           </select>
         </div>
 
-        <div style={{ fontSize: 12, color: "var(--color-soft-stone)" }}>
+        <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
           Showing <strong>{filteredDistricts.length}</strong> of 26 districts
         </div>
       </div>
@@ -197,8 +197,8 @@ export default function AdminDistrictsPage() {
       {/* Districts Table */}
       <div
         style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
           borderRadius: 8,
           overflow: "hidden",
           boxShadow: "0 1px 4px rgba(51, 40, 32, 0.05)",
@@ -209,13 +209,13 @@ export default function AdminDistrictsPage() {
             <thead>
               <tr
                 style={{
-                  background: "var(--color-pale-sandalwood)",
-                  borderBottom: "1px solid var(--color-light-sandalwood)",
+                  background: "var(--color-surface-alt)",
+                  borderBottom: "1px solid var(--color-border)",
                   fontSize: 11,
                   fontWeight: 700,
                   textTransform: "uppercase",
                   letterSpacing: "0.06em",
-                  color: "var(--color-aged-brass)",
+                  color: "var(--color-brass)",
                 }}
               >
                 <th style={{ padding: "12px 16px", width: 70 }}>Code</th>
@@ -235,23 +235,23 @@ export default function AdminDistrictsPage() {
                   <tr
                     key={district.slug}
                     style={{
-                      borderBottom: "1px solid var(--color-pale-sandalwood)",
+                      borderBottom: "1px solid var(--color-surface-alt)",
                       transition: "background 0.1s ease",
                     }}
                     onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(238, 216, 184, 0.2)")}
                     onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
                   >
                     {/* Code */}
-                    <td style={{ padding: "12px 16px", fontWeight: 700, color: "var(--color-aged-brass)" }}>
+                    <td style={{ padding: "12px 16px", fontWeight: 700, color: "var(--color-brass)" }}>
                       {district.code}
                     </td>
 
                     {/* Name */}
                     <td style={{ padding: "12px 16px" }}>
-                      <div style={{ fontWeight: 600, color: "var(--color-black-stone)", fontSize: 14 }}>
+                      <div style={{ fontWeight: 600, color: "var(--color-text-primary)", fontSize: 14 }}>
                         {district.name.en}
                       </div>
-                      <div style={{ fontFamily: "var(--font-telugu), serif", color: "var(--color-soft-stone)", fontSize: 12 }}>
+                      <div style={{ fontFamily: "var(--font-telugu), serif", color: "var(--color-text-muted)", fontSize: 12 }}>
                         {district.name.te}
                       </div>
                     </td>
@@ -259,7 +259,7 @@ export default function AdminDistrictsPage() {
                     {/* Headquarters */}
                     <td style={{ padding: "12px 16px" }}>
                       <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                        <Building size={14} color="var(--color-soft-stone)" />
+                        <Building size={14} color="var(--color-text-muted)" />
                         <span>{district.headquarters}</span>
                       </div>
                     </td>
@@ -291,16 +291,16 @@ export default function AdminDistrictsPage() {
                             style={{
                               padding: "1px 6px",
                               borderRadius: 4,
-                              background: "var(--color-pale-sandalwood)",
+                              background: "var(--color-surface-alt)",
                               fontSize: 11,
-                              color: "var(--color-soft-stone)",
+                              color: "var(--color-text-muted)",
                             }}
                           >
                             {r}
                           </span>
                         ))}
                         {district.rivers.length > 3 && (
-                          <span style={{ fontSize: 10, color: "var(--color-soft-stone)", alignSelf: "center" }}>
+                          <span style={{ fontSize: 10, color: "var(--color-text-muted)", alignSelf: "center" }}>
                             +{district.rivers.length - 3}
                           </span>
                         )}
@@ -314,8 +314,8 @@ export default function AdminDistrictsPage() {
                           display: "inline-block",
                           padding: "2px 8px",
                           borderRadius: 12,
-                          background: district.templeCount > 0 ? "rgba(22, 163, 74, 0.1)" : "var(--color-pale-sandalwood)",
-                          color: district.templeCount > 0 ? "#16a34a" : "var(--color-soft-stone)",
+                          background: district.templeCount > 0 ? "rgba(22, 163, 74, 0.1)" : "var(--color-surface-alt)",
+                          color: district.templeCount > 0 ? "var(--color-status-verified)" : "var(--color-text-muted)",
                           fontSize: 12,
                           fontWeight: 700,
                         }}
@@ -330,10 +330,10 @@ export default function AdminDistrictsPage() {
                         onClick={() => openEditModal(district)}
                         style={{
                           padding: "6px 12px",
-                          background: "var(--color-pale-sandalwood)",
-                          border: "1px solid var(--color-light-sandalwood)",
+                          background: "var(--color-surface-alt)",
+                          border: "1px solid var(--color-border)",
                           borderRadius: 4,
-                          color: "var(--color-black-stone)",
+                          color: "var(--color-text-primary)",
                           cursor: "pointer",
                           display: "inline-flex",
                           alignItems: "center",
@@ -342,7 +342,7 @@ export default function AdminDistrictsPage() {
                           fontWeight: 600,
                         }}
                       >
-                        <Edit2 size={13} color="var(--color-kumkum)" />
+                        <Edit2 size={13} color="var(--color-accent)" />
                         <span>Edit</span>
                       </button>
                     </td>
@@ -374,9 +374,9 @@ export default function AdminDistrictsPage() {
               width: "100%",
               maxWidth: 720,
               maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
+              background: "var(--color-canvas)",
               borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
+              border: "1px solid var(--color-border)",
               boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
               display: "flex",
               flexDirection: "column",
@@ -386,8 +386,8 @@ export default function AdminDistrictsPage() {
             <div
               style={{
                 padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
+                background: "var(--color-surface)",
+                borderBottom: "1px solid var(--color-border)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -395,17 +395,17 @@ export default function AdminDistrictsPage() {
             >
               <div>
                 <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <MapPin size={20} color="var(--color-kumkum)" />
+                  <MapPin size={20} color="var(--color-accent)" />
                   <span>Edit District: {editingDistrict.name.en} ({editingDistrict.name.te})</span>
                 </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
+                <small style={{ color: "var(--color-text-muted)", fontSize: 12 }}>
                   Update cultural summary, headquarters, and river networks
                 </small>
               </div>
 
               <button
                 onClick={() => setEditingDistrict(null)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
+                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-text-muted)" }}
               >
                 <X size={20} />
               </button>
@@ -426,8 +426,8 @@ export default function AdminDistrictsPage() {
                       width: "100%",
                       padding: "8px 12px",
                       borderRadius: 6,
-                      border: "1px solid var(--color-light-sandalwood)",
-                      background: "var(--color-jasmine-raised)",
+                      border: "1px solid var(--color-border)",
+                      background: "var(--color-surface)",
                       fontSize: 13,
                     }}
                   />
@@ -444,8 +444,8 @@ export default function AdminDistrictsPage() {
                       width: "100%",
                       padding: "8px 12px",
                       borderRadius: 6,
-                      border: "1px solid var(--color-light-sandalwood)",
-                      background: "var(--color-jasmine-raised)",
+                      border: "1px solid var(--color-border)",
+                      background: "var(--color-surface)",
                       fontSize: 13,
                     }}
                   >
@@ -469,8 +469,8 @@ export default function AdminDistrictsPage() {
                     width: "100%",
                     padding: "8px 12px",
                     borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
+                    border: "1px solid var(--color-border)",
+                    background: "var(--color-surface)",
                     fontSize: 13,
                   }}
                 />
@@ -489,8 +489,8 @@ export default function AdminDistrictsPage() {
                     width: "100%",
                     padding: "10px 12px",
                     borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
+                    border: "1px solid var(--color-border)",
+                    background: "var(--color-surface)",
                     fontSize: 13,
                   }}
                 />
@@ -508,8 +508,8 @@ export default function AdminDistrictsPage() {
                     width: "100%",
                     padding: "10px 12px",
                     borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
+                    border: "1px solid var(--color-border)",
+                    background: "var(--color-surface)",
                     fontFamily: "var(--font-telugu), serif",
                     fontSize: 13,
                   }}
@@ -528,8 +528,8 @@ export default function AdminDistrictsPage() {
                     width: "100%",
                     padding: "8px 12px",
                     borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
+                    border: "1px solid var(--color-border)",
+                    background: "var(--color-surface)",
                     fontSize: 13,
                   }}
                 />
@@ -539,7 +539,7 @@ export default function AdminDistrictsPage() {
                 style={{
                   marginTop: 16,
                   paddingTop: 16,
-                  borderTop: "1px solid var(--color-light-sandalwood)",
+                  borderTop: "1px solid var(--color-border)",
                   display: "flex",
                   justifyContent: "flex-end",
                   gap: 10,
@@ -550,8 +550,8 @@ export default function AdminDistrictsPage() {
                   onClick={() => setEditingDistrict(null)}
                   style={{
                     padding: "8px 16px",
-                    background: "var(--color-pale-sandalwood)",
-                    border: "1px solid var(--color-light-sandalwood)",
+                    background: "var(--color-surface-alt)",
+                    border: "1px solid var(--color-border)",
                     borderRadius: 6,
                     fontSize: 13,
                     cursor: "pointer",
@@ -564,8 +564,8 @@ export default function AdminDistrictsPage() {
                   type="submit"
                   style={{
                     padding: "8px 20px",
-                    background: "var(--color-kumkum)",
-                    color: "#fff",
+                    background: "var(--color-accent)",
+                    color: "var(--color-text-inverse)",
                     border: "none",
                     borderRadius: 6,
                     fontSize: 13,

@@ -1,0 +1,300 @@
+/* Scoped Gazetteer map dock, choropleth legend, and route band. */
+.scope {
+  box-sizing: border-box;
+}
+
+.scope :global(.map-dock) {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 82px;
+  z-index: 20;
+  min-height: 54px;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  padding: 8px 14px;
+  background: var(--color-surface);
+  border-top: 2px solid var(--color-text-primary);
+  box-shadow: none;
+  min-width: 0;
+  border-radius: var(--radius-sm);
+}
+
+.scope :global(.map-dock .summary) {
+  display: flex;
+  gap: 16px;
+  min-width: 0;
+  flex-wrap: wrap;
+  border-right: 1px solid var(--color-border);
+  padding-right: 16px;
+}
+
+.scope :global(.summary-item) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+}
+
+.scope :global(.summary-item svg) {
+  width: 17px;
+  height: 17px;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.scope :global(.summary-item strong) {
+  display: inline;
+  color: var(--color-text-primary);
+  font-size: 16px;
+}
+
+.scope :global(.map-dock .map-alt) {
+  color: var(--color-text-muted);
+  line-height: 1.3;
+  border-right: 1px solid var(--color-border);
+  padding-right: 16px;
+  font-size: 12px;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+}
+
+.scope :global(.map-dock .map-alt strong) {
+  color: var(--color-text-primary);
+}
+
+.scope :global(.map-alt-text) {
+  min-width: 0;
+}
+
+.scope :global(.map-alt-compact) {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  min-width: 0;
+}
+
+.scope :global(.map-alt-info) {
+  display: none;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 11px;
+  line-height: 1;
+  cursor: help;
+}
+
+.scope :global(.map-alt-info:hover),
+.scope :global(.map-alt-info:focus-visible) {
+  border-color: var(--color-text-muted);
+  color: var(--color-text-primary);
+  background: var(--color-canvas);
+}
+
+.scope :global(.map-dock .legend) {
+  grid-column: -2;
+  white-space: nowrap;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.scope :global(.map-dock .legend small) {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 0 0 4px;
+  color: var(--color-text-muted);
+}
+
+.scope :global(.map-dock .legend small svg) {
+  width: 15px;
+  height: 15px;
+  color: var(--color-accent);
+}
+
+.scope :global(.legend-scale) {
+  display: flex;
+  height: 10px;
+}
+
+.scope :global(.legend-scale i) {
+  flex: 1;
+}
+
+.scope :global(.legend-labels) {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+}
+
+.scope :global(.bottom-band) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  z-index: 25;
+}
+
+.scope :global(.route-band) {
+  min-height: 70px;
+  height: 70px;
+  padding: 8px 20px;
+  gap: 14px;
+  display: flex;
+  align-items: center;
+}
+
+.scope :global(.route-band h2) {
+  font-size: 13px;
+  margin: 0;
+  flex: 0 0 auto;
+  min-width: max-content;
+  white-space: nowrap;
+  color: var(--color-text-muted);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.scope :global(.route-band h2 svg) {
+  width: 16px;
+  height: 16px;
+  color: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.scope :global(.route) {
+  align-items: center;
+}
+
+.scope :global(.route svg) {
+  flex-shrink: 0;
+}
+
+.scope :global(.routes) {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  position: relative;
+}
+
+.scope :global(.routes::before) {
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 50%;
+  border-top: 1px solid var(--color-border);
+  z-index: 0;
+}
+
+.scope :global(.route) {
+  position: relative;
+  display: grid;
+  grid-template-columns: 19px 22px minmax(0, 1fr) 17px;
+  align-items: center;
+  gap: 7px;
+  min-height: 58px;
+  padding: 4px 14px;
+  border: 0;
+  border-left: 1px solid var(--color-border);
+  text-align: left;
+  background: transparent;
+  color: var(--color-text-primary);
+  z-index: 1;
+  border-radius: var(--radius-sm);
+}
+
+.scope :global(.route::after) {
+  content: "";
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  bottom: 0;
+  height: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.2s var(--ease-atlas);
+}
+
+.scope :global(.route:hover),
+.scope :global(.route:focus-visible) {
+  background: var(--color-canvas);
+  transform: translateX(2px);
+}
+
+.scope :global(.route:hover::after),
+.scope :global(.route:focus-visible::after) {
+  transform: scaleX(1);
+}
+
+.scope :global(.route:active) {
+  transform: translate(2px, 1px);
+}
+
+.scope :global(.route > svg:first-child) {
+  width: 18px;
+  height: 18px;
+  color: var(--color-text-muted);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.scope :global(.route:hover > svg:first-child),
+.scope :global(.route:focus-visible > svg:first-child) {
+  color: var(--color-accent);
+  transform: translateY(-2px);
+}
+
+.scope :global(.route-number) {
+  align-self: start;
+  padding-top: 2px;
+  color: var(--color-text-muted);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.scope :global(.route-copy) {
+  min-width: 0;
+  line-height: 1.25;
+  font-size: 13px;
+}
+
+.scope :global(.route-copy small) {
+  display: block;
+  margin-top: 3px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scope :global(.route-arrow) {
+  width: 17px;
+  height: 17px;
+  color: var(--color-text-primary);
+  transition: transform 0.2s, color 0.2s;
+}
+
+.scope :global(.route:hover .route-arrow),
+.scope :global(.route:focus-visible .route-arrow) {
+  color: var(--color-accent);
+  transform: translate(2px, -2px);
+}
+

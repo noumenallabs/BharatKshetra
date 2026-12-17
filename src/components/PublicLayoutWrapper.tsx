@@ -20,7 +20,7 @@ export function PublicLayoutWrapper({ children }: { children: React.ReactNode })
   }
 
   return (
-    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--color-bk-paper)" }}>
+    <div className="min-h-screen flex flex-col" style={{ backgroundColor: "var(--color-canvas)" }}>
       <SiteHeader />
       <main id="main" tabIndex={-1} className="outline-none flex-1 flex flex-col">
         {children}

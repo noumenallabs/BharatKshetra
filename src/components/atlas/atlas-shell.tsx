@@ -4,7 +4,10 @@
 
 import { useState, useCallback, useMemo, useEffect, useRef, startTransition } from "react";
 import { useRouter } from "next/navigation";
-import "@/app/atlas.css";
+import shellStyles from "./atlas-shell.module.css";
+import dockStyles from "./atlas-dock.module.css";
+import drawerStyles from "./atlas-drawer.module.css";
+import sheetsStyles from "./atlas-sheets.module.css";
 import dynamic from "next/dynamic";
 import { SiteHeader, SiteTabs } from "@/components/site/site-header";
 import { districtFromPath } from "@/components/site/atlas-paths";
@@ -482,7 +485,9 @@ export function AtlasShell({
   }, []);
 
   return (
-    <div className={`atlas-root app ${selectedDistrict ? "is-district" : ""}`}>
+    <div
+      className={`${shellStyles.scope} ${dockStyles.scope} ${drawerStyles.scope} ${sheetsStyles.scope} atlas-root app ${selectedDistrict ? "is-district" : ""}`}
+    >
       <SiteHeader
         variant="atlas"
         omnibox={{

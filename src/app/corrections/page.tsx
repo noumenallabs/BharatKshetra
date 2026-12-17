@@ -192,17 +192,17 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       <section
         className="w-full border-b py-10 md:py-14"
         style={{
-          backgroundColor: "var(--color-jasmine-canvas)",
-          borderColor: "var(--color-light-sandalwood)",
+          backgroundColor: "var(--color-canvas)",
+          borderColor: "var(--color-border)",
         }}
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
           <div
             className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-xs border"
             style={{
-              backgroundColor: "var(--color-pale-sandalwood)",
-              borderColor: "var(--color-sandalwood)",
-              color: "var(--color-kumkum)",
+              backgroundColor: "var(--color-surface-alt)",
+              borderColor: "var(--color-border-muted)",
+              color: "var(--color-accent)",
             }}
           >
             <MessageSquarePlus size={14} />
@@ -212,14 +212,14 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
           <h1
             className="text-3xl sm:text-4xl font-bold tracking-tight"
             style={{
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
             }}
           >
             {language === "te" ? "క్షేత్ర సమాచార సవరణ సమర్పణ" : "Suggest a Temple Record Correction"}
           </h1>
 
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
+          <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
             {language === "te"
               ? "భారత క్షేత్ర పటం విశ్వసనీయ సమాచారంపై ఆధారపడి ఉంటుంది. ఏదైనా ఆలయ చరిత్ర, శాసన వివరాలు లేదా దర్శన సమయాలలో లోపాలు ఉంటే సవరణను సూచించండి."
               : "Bharat Kshetra depends on accurate, peer-reviewed knowledge. If you have verified inscription citations, epigraphical corrections, or updated temple timings, submit them below for editorial review."}
@@ -235,8 +235,8 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
               onSubmit={handleSubmit}
               className="p-6 sm:p-8 rounded-sm border shadow-sm space-y-5"
               style={{
-                backgroundColor: "var(--color-jasmine-raised)",
-                borderColor: "var(--color-light-sandalwood)",
+                backgroundColor: "var(--color-surface)",
+                borderColor: "var(--color-border)",
               }}
             >
               {statusMessage && (
@@ -244,14 +244,14 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   role="status"
                   className={`p-4 rounded-sm border flex items-start gap-3 text-sm leading-relaxed ${
                     statusMessage.type === "success"
-                      ? "bg-emerald-50 border-emerald-300 text-emerald-900"
-                      : "bg-red-50 border-red-300 text-red-900"
+                      ? "bg-[var(--color-status-verified-wash)] border-[var(--color-status-verified)] text-[var(--color-status-verified)]"
+                      : "bg-[var(--color-accent-soft)] border-[var(--color-accent)] text-[var(--color-accent)]"
                   }`}
                 >
                   {statusMessage.type === "success" ? (
-                    <CheckCircle2 size={18} className="text-emerald-700 shrink-0 mt-0.5" />
+                    <CheckCircle2 size={18} className="text-[var(--color-status-verified)] shrink-0 mt-0.5" />
                   ) : (
-                    <AlertCircle size={18} className="text-red-700 shrink-0 mt-0.5" />
+                    <AlertCircle size={18} className="text-[var(--color-accent)] shrink-0 mt-0.5" />
                   )}
                   <p>{statusMessage.text}</p>
                 </div>
@@ -261,15 +261,15 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
               <div className="space-y-1.5 relative" ref={comboRef}>
                 <label
                   htmlFor="temple-search-input"
-                  className="block text-xs font-bold uppercase tracking-wider text-stone-700"
+                  className="block text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]"
                 >
-                  Search or Enter Temple Name <span className="text-red-600">*</span>
+                  Search or Enter Temple Name <span className="text-[var(--color-accent)]">*</span>
                 </label>
                 <div className="relative">
                   <Search
                     size={16}
                     className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                    style={{ color: "var(--color-aged-brass)" }}
+                    style={{ color: "var(--color-brass)" }}
                   />
                   <input
                     id="temple-search-input"
@@ -284,7 +284,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                     placeholder="Type at least 2 characters to search temples"
                     required
                     className="w-full min-h-[44px] pl-9 pr-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                    style={{ borderColor: "var(--color-light-sandalwood)" }}
+                    style={{ borderColor: "var(--color-border)" }}
                   />
                 </div>
                 {showSuggestions && (searchingTemples || suggestions.length > 0) && (
@@ -292,12 +292,12 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                     role="listbox"
                     className="absolute left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-sm border shadow-md z-30"
                     style={{
-                      backgroundColor: "var(--color-jasmine-raised)",
-                      borderColor: "var(--color-sandalwood)",
+                      backgroundColor: "var(--color-surface)",
+                      borderColor: "var(--color-border-muted)",
                     }}
                   >
                     {searchingTemples ? (
-                      <div className="px-3 py-2.5 text-sm" style={{ color: "var(--color-soft-stone)" }}>
+                      <div className="px-3 py-2.5 text-sm" style={{ color: "var(--color-text-muted)" }}>
                         Searching catalog…
                       </div>
                     ) : (
@@ -311,14 +311,14 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                             setTempleName(s.name);
                             setShowSuggestions(false);
                           }}
-                          className="w-full text-left px-3 py-2.5 border-b last:border-b-0 hover:bg-[var(--color-pale-sandalwood)] transition-colors"
-                          style={{ borderColor: "var(--color-light-sandalwood)" }}
+                          className="w-full text-left px-3 py-2.5 border-b last:border-b-0 hover:bg-[var(--color-surface-alt)] transition-colors"
+                          style={{ borderColor: "var(--color-border)" }}
                         >
-                          <div className="text-sm font-semibold" style={{ color: "var(--color-black-stone)" }}>
+                          <div className="text-sm font-semibold" style={{ color: "var(--color-text-primary)" }}>
                             {s.name}
                           </div>
                           {s.district && (
-                            <div className="text-xs" style={{ color: "var(--color-soft-stone)" }}>
+                            <div className="text-xs" style={{ color: "var(--color-text-muted)" }}>
                               {s.district}
                             </div>
                           )}
@@ -332,8 +332,8 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
               {/* Submitter Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="reporter-name" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                    Your Name <span className="text-red-600">*</span>
+                  <label htmlFor="reporter-name" className="block text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                    Your Name <span className="text-[var(--color-accent)]">*</span>
                   </label>
                   <input
                   id="reporter-name"
@@ -343,13 +343,13 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                     placeholder="e.g. Dr. K. Ramanathan"
                     required
                     className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                    style={{ borderColor: "var(--color-light-sandalwood)" }}
+                    style={{ borderColor: "var(--color-border)" }}
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="reporter-email" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                    Email Address <span className="text-red-600">*</span>
+                  <label htmlFor="reporter-email" className="block text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                    Email Address <span className="text-[var(--color-accent)]">*</span>
                   </label>
                   <input
                   id="reporter-email"
@@ -359,22 +359,22 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                     placeholder="name@institution.edu"
                     required
                     className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                    style={{ borderColor: "var(--color-light-sandalwood)" }}
+                    style={{ borderColor: "var(--color-border)" }}
                   />
                 </div>
               </div>
 
               {/* Category of Correction */}
               <div className="space-y-1.5">
-                <label htmlFor="correction-category" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                  Correction Category <span className="text-red-600">*</span>
+                <label htmlFor="correction-category" className="block text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  Correction Category <span className="text-[var(--color-accent)]">*</span>
                 </label>
                 <select
                   id="correction-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as any)}
                   className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                  style={{ borderColor: "var(--color-light-sandalwood)" }}
+                  style={{ borderColor: "var(--color-border)" }}
                 >
                   <option value="sthala_purana">Sthala Purana &amp; Origin Lore</option>
                   <option value="epigraphy">Epigraphy &amp; Inscriptions (Rulers, Dates, Dynasties)</option>
@@ -387,8 +387,8 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
 
               {/* Proposed Changes */}
               <div className="space-y-1.5">
-                <label htmlFor="proposed-changes" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                  Proposed Changes / Field Evidence <span className="text-red-600">*</span>
+                <label htmlFor="proposed-changes" className="block text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
+                  Proposed Changes / Field Evidence <span className="text-[var(--color-accent)]">*</span>
                 </label>
                 <textarea
                   id="proposed-changes"
@@ -398,13 +398,13 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   placeholder="Clearly describe the correction, pointing out specific dates, inscriptions, or updated ritual hours..."
                   required
                   className="w-full px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                  style={{ borderColor: "var(--color-light-sandalwood)" }}
+                  style={{ borderColor: "var(--color-border)" }}
                 />
               </div>
 
               {/* Source References & Citations */}
               <div className="space-y-1.5">
-                <label htmlFor="source-references" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
+                <label htmlFor="source-references" className="block text-xs font-bold uppercase tracking-wider text-[var(--color-text-secondary)]">
                   Source Citation / Book / Reference URL
                 </label>
                 <input
@@ -414,12 +414,12 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   onChange={(e) => setSourceReferences(e.target.value)}
                   placeholder="e.g. South Indian Inscriptions Vol. IV, No. 120 or official devasthanam notice"
                   className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                  style={{ borderColor: "var(--color-light-sandalwood)" }}
+                  style={{ borderColor: "var(--color-border)" }}
                 />
               </div>
 
               {/* Consent check */}
-              <div className="flex items-start gap-2.5 pt-1 text-sm text-stone-600">
+              <div className="flex items-start gap-2.5 pt-1 text-sm text-[var(--color-text-muted)]">
                 <input
                   type="checkbox"
                   id="consent-check"
@@ -440,8 +440,8 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                 <button
                   type="submit"
                   disabled={isSubmitting || !consentGiven}
-                  className="w-full min-h-[46px] flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold rounded-sm text-white shadow-xs transition-all hover:scale-101 active:scale-98 disabled:opacity-50"
-                  style={{ backgroundColor: "var(--color-kumkum)" }}
+                  className="w-full min-h-[46px] flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold rounded-sm text-[var(--color-text-inverse)] shadow-xs transition-all hover:scale-101 active:scale-98 disabled:opacity-50"
+                  style={{ backgroundColor: "var(--color-accent)" }}
                 >
                   <Send size={16} />
                   <span>{isSubmitting ? "Submitting to Editorial Queue..." : "Submit Correction for Review"}</span>
@@ -455,13 +455,13 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
             <div
               className="p-5 rounded-sm border space-y-3 text-sm leading-relaxed"
               style={{
-                backgroundColor: "var(--color-pale-sandalwood)",
-                borderColor: "var(--color-sandalwood)",
+                backgroundColor: "var(--color-surface-alt)",
+                borderColor: "var(--color-border-muted)",
               }}
             >
               <div className="flex items-center gap-2">
-                <ShieldCheck size={16} style={{ color: "var(--color-kumkum)" }} />
-                <h3 className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
+                <ShieldCheck size={16} style={{ color: "var(--color-accent)" }} />
+                <h3 className="font-bold text-sm" style={{ color: "var(--color-text-primary)" }}>
                   Editorial Triage Protocol
                 </h3>
               </div>
@@ -473,13 +473,13 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
             <div
               className="p-5 rounded-sm border space-y-3 text-sm leading-relaxed"
               style={{
-                backgroundColor: "var(--color-jasmine-raised)",
-                borderColor: "var(--color-light-sandalwood)",
+                backgroundColor: "var(--color-surface)",
+                borderColor: "var(--color-border)",
               }}
             >
               <div className="flex items-center gap-2">
-                <BookOpen size={16} style={{ color: "var(--color-aged-brass)" }} />
-                <h3 className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
+                <BookOpen size={16} style={{ color: "var(--color-brass)" }} />
+                <h3 className="font-bold text-sm" style={{ color: "var(--color-text-primary)" }}>
                   Evidence Requirements
                 </h3>
               </div>

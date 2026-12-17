@@ -42,17 +42,17 @@ function AboutPage() {
       <section
         className="w-full border-b py-12 md:py-16"
         style={{
-          backgroundColor: "var(--color-jasmine-canvas)",
-          borderColor: "var(--color-light-sandalwood)",
+          backgroundColor: "var(--color-canvas)",
+          borderColor: "var(--color-border)",
         }}
       >
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
           <div
             className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-xs border"
             style={{
-              backgroundColor: "var(--color-pale-sandalwood)",
-              borderColor: "var(--color-sandalwood)",
-              color: "var(--color-kumkum)",
+              backgroundColor: "var(--color-surface-alt)",
+              borderColor: "var(--color-border-muted)",
+              color: "var(--color-accent)",
             }}
           >
             <Landmark size={14} />
@@ -62,14 +62,14 @@ function AboutPage() {
           <h1
             className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight"
             style={{
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
             }}
           >
             {language === "te" ? "భారత క్షేత్ర: జీవించే ఆలయ పటం" : "Bharat Kshetra: The Living Temple Atlas"}
           </h1>
 
-          <p className="text-base sm:text-lg leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
+          <p className="text-base sm:text-lg leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
             {language === "te"
               ? "భారతదేశ ఆలయ వారసత్వాన్ని భౌగోళిక విస్తృతి, శిలా శాసనాలు, శిల్పకళ మరియు జీవించే ఆచారాల ద్వారా స్పష్టంగా అర్థం చేసుకోవడానికి రూపొందించబడిన ఆధునిక సాంస్కృతిక వేదిక."
               : "A contemporary cultural atlas for discovering Hindu temples through geography, recorded history, living traditions, and practical visit information."}
@@ -78,10 +78,10 @@ function AboutPage() {
       </section>
 
       {/* Main Content */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-sm leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
+      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
         {/* Mission Statement */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold" style={{ color: "var(--color-black-stone)" }}>
+          <h2 className="text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
             {language === "te" ? "మా లక్ష్యం (Our Mission)" : "Our Cultural Mission"}
           </h2>
           <p>
@@ -94,7 +94,7 @@ function AboutPage() {
 
         {/* Product Principles */}
         <div className="space-y-6">
-          <h2 className="text-xl font-bold" style={{ color: "var(--color-black-stone)" }}>
+          <h2 className="text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
             {language === "te" ? "ప్రాథమిక సూత్రాలు (Core Principles)" : "Foundational Principles"}
           </h2>
 
@@ -104,11 +104,11 @@ function AboutPage() {
                 key={idx}
                 className="p-4 sm:p-5 rounded-sm border shadow-2xs space-y-2"
                 style={{
-                  backgroundColor: "var(--color-jasmine-raised)",
-                  borderColor: "var(--color-light-sandalwood)",
+                  backgroundColor: "var(--color-surface)",
+                  borderColor: "var(--color-border)",
                 }}
               >
-                <h3 className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
+                <h3 className="font-bold text-sm" style={{ color: "var(--color-text-primary)" }}>
                   {language === "te" ? p.titleTe : p.title}
                 </h3>
                 <p className="text-xs leading-relaxed">{p.desc}</p>
@@ -121,24 +121,24 @@ function AboutPage() {
         <div
           className="p-6 rounded-sm border space-y-3"
           style={{
-            backgroundColor: "var(--color-pale-sandalwood)",
-            borderColor: "var(--color-sandalwood)",
+            backgroundColor: "var(--color-surface-alt)",
+            borderColor: "var(--color-border-muted)",
           }}
         >
           <div className="flex items-center gap-2">
-            <ScrollText size={18} style={{ color: "var(--color-kumkum)" }} />
-            <h3 className="font-bold text-base" style={{ color: "var(--color-black-stone)" }}>
+            <ScrollText size={18} style={{ color: "var(--color-accent)" }} />
+            <h3 className="font-bold text-base" style={{ color: "var(--color-text-primary)" }}>
               {language === "te" ? "శాసన ఆధారాల ప్రాధాన్యత" : "The Primacy of Epigraphy"}
             </h3>
           </div>
-          <p className="text-xs sm:text-sm leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
+          <p className="text-xs sm:text-sm leading-relaxed" style={{ color: "var(--color-text-muted)" }}>
             Our historical claims are cross-referenced against authoritative compilations including the Archaeological Survey of India&apos;s <em>South Indian Inscriptions</em>, <em>Epigraphia Andhrica</em>, the Tirumala Tirupati Devasthanams Inscriptions Series, and classical Telugu works by Srinatha, Bammera Pothana, and Sri Krishnadevaraya.
           </p>
           <div className="pt-2">
             <Link
               href="/methodology"
               className="inline-flex items-center gap-1 text-xs font-bold hover:underline"
-              style={{ color: "var(--color-kumkum)" }}
+              style={{ color: "var(--color-accent)" }}
             >
               <span>Read Full Academic Methodology →</span>
             </Link>
@@ -147,7 +147,7 @@ function AboutPage() {
 
         {/* Non-Commercial & Community Contribution */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold" style={{ color: "var(--color-black-stone)" }}>
+          <h2 className="text-xl font-bold" style={{ color: "var(--color-text-primary)" }}>
             {language === "te" ? "పరిశోధనలో పాల్గొనండి" : "Participate in Sacred Documentation"}
           </h2>
           <p>
@@ -157,8 +157,8 @@ function AboutPage() {
           <div className="pt-2">
             <Link
               href="/corrections"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-sm text-white shadow-2xs"
-              style={{ backgroundColor: "var(--color-kumkum)" }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-sm text-[var(--color-text-inverse)] shadow-2xs"
+              style={{ backgroundColor: "var(--color-accent)" }}
             >
               <HeartHandshake size={15} />
               <span>{t("temple_suggest_correction", "Suggest a Correction")}</span>

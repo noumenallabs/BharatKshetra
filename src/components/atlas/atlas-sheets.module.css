@@ -1,0 +1,735 @@
+/* Scoped Gazetteer explore sheet, filters sheet, and saved sheet. */
+.scope {
+  box-sizing: border-box;
+}
+
+.scope :global(.sheet) {
+  position: absolute;
+  z-index: 200;
+  top: 16px;
+  bottom: 16px;
+  left: 16px;
+  width: 320px;
+  max-width: calc(100vw - 32px);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+  padding: 24px;
+  transform: translate3d(calc(-100% - 32px), 0, 0);
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), visibility 320ms cubic-bezier(0.16, 1, 0.3, 1);
+  overflow-y: auto;
+  visibility: hidden;
+  pointer-events: none;
+  contain: layout paint;
+  will-change: transform;
+}
+
+.scope :global(.sheet.open) {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.scope :global(.saved-sheet) {
+  left: auto;
+  right: 16px;
+  transform: translate3d(calc(100% + 32px), 0, 0);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.scope :global(.saved-sheet.open) {
+  transform: translate3d(0, 0, 0);
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.scope :global(.sheet h2) {
+  font: 400 22px var(--font-display);
+  margin: 0 0 4px;
+}
+
+.scope :global(.sheet p) {
+  color: var(--color-text-muted);
+  margin: 0 0 15px;
+  font-size: 13px;
+}
+
+.scope :global(.filter-group) {
+  border-top: 1px solid var(--color-border);
+  padding: 13px 0;
+}
+
+.scope :global(.filter-group strong) {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 13px;
+}
+
+.scope :global(.check) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 5px 0;
+  color: var(--color-text-muted);
+  font-size: 13px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.scope :global(.check input) {
+  accent-color: var(--color-accent);
+}
+
+.scope :global(.clear) {
+  margin-top: 6px;
+  border: 0;
+  background: transparent;
+  color: var(--color-accent);
+  padding: 7px 0;
+  text-decoration: underline;
+  font-size: 13px;
+}
+
+.scope :global(.filters-sheet) {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.scope :global(.filters-sheet-head),
+.scope :global(.filters-sheet-foot) {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 20px 12px;
+}
+
+.scope :global(.filters-sheet-foot) {
+  padding: 12px 20px 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+.scope :global(.filters-sheet-close) {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.scope :global(.filters-sheet-body) {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 0 20px;
+}
+
+.scope :global(.filters-sheet fieldset.filter-group) {
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--color-border);
+  padding: 12px 0;
+}
+
+.scope :global(.filters-sheet legend) {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding: 0 0 6px;
+  font: 600 14px/1.3 var(--font-sans);
+  color: var(--color-text-primary);
+}
+
+.scope :global(.filters-sheet .check) {
+  color: var(--color-text-primary);
+  font-size: 14px;
+  min-height: 40px;
+}
+
+.scope :global(.filters-native) {
+  font-family: var(--font-native);
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.scope :global(.filters-state-search) {
+  width: 100%;
+  height: 40px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
+  font-size: 15px;
+}
+
+.scope :global(.filters-state-search:focus) {
+  outline: 0;
+  border-color: var(--color-text-primary);
+}
+
+.scope :global(.filters-state-list) {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  max-height: 220px;
+  overflow-y: auto;
+}
+
+.scope :global(.filters-state-row) {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 6px 4px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: transparent;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.scope :global(.filters-state-row > svg) {
+  margin-left: auto;
+  color: var(--color-accent);
+}
+
+.scope :global(.filters-state-row[aria-current="true"]) {
+  font-weight: 600;
+}
+
+.scope :global(.filters-done) {
+  height: 40px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-sm);
+  background: var(--color-text-primary);
+  color: var(--color-surface);
+  font: 600 14px/1 var(--font-sans);
+  cursor: pointer;
+}
+
+@media (min-width: 900px) {
+  .scope :global(.filters-sheet) {
+    left: 396px;
+    top: 12px;
+    bottom: auto;
+    width: 360px;
+    max-height: calc(100% - 24px);
+  }
+
+  .scope :global(.filters-done) {
+    display: none;
+  }
+
+}
+.scope :global(.atlas-tokens) {
+  position: absolute;
+  z-index: 26;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+}
+
+@media (min-width: 900px) {
+  .scope :global(.atlas-tokens) {
+    left: 396px;
+    right: auto;
+    max-width: calc(100% - 420px);
+  }
+
+}
+@media (max-width: 767px) {
+  .scope :global(.atlas-tokens) {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 68px);
+    z-index: 44;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+}
+.scope :global(.saved-list) {
+  border-top: 1px solid var(--color-border);
+}
+
+.scope :global(.saved-row) {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+  border-left: 0;
+  border-right: 0;
+  border-top: 0;
+  background: transparent;
+  text-align: left;
+  width: 100%;
+  color: var(--color-text-primary);
+  font-size: 13px;
+}
+
+.scope :global(.saved-row small) {
+  color: var(--color-text-muted);
+}
+
+.scope :global(.explore-sheet) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 25;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 72dvh;
+  overflow: hidden;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  box-shadow: 0 -1px 0 var(--color-border), 0 -8px 24px color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+  will-change: transform;
+  transition: transform 260ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  color: var(--color-text-primary);
+}
+
+.scope :global(.explore-sheet.is-above-tabbar) {
+  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+}
+
+.scope :global(.explore-sheet.is-dragging) {
+  transition: none;
+}
+
+@media (max-width: 899px) {
+  .scope :global(.explore-sheet:not([style])) {
+    height: calc(100dvh - 72px);
+    transform: translateY(calc(100% - 132px));
+  }
+
+}
+.scope :global(.explore-sheet :focus-visible) {
+  outline: 2px solid var(--color-text-primary);
+  outline-offset: 2px;
+}
+
+.scope :global(.explore-head) {
+  flex-shrink: 0;
+  padding: 0 16px 10px;
+  border-bottom: 1px solid var(--color-border);
+  touch-action: none;
+}
+
+.scope :global(.explore-handle) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 28px;
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+}
+
+.scope :global(.explore-handle span) {
+  display: block;
+  width: 36px;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--color-border-muted);
+}
+
+.scope :global(.explore-context) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.scope :global(.explore-context-back),
+.scope :global(.explore-back) {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  cursor: pointer;
+}
+
+.scope :global(.explore-context-district) {
+  color: var(--color-text-secondary);
+  font-weight: 600;
+}
+
+.scope :global(.explore-title-row) {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.scope :global(.explore-title) {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--color-text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.scope :global(.explore-updating) {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.scope :global(.explore-sub) {
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.scope :global(.explore-list) {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+  padding: 0 0 24px;
+  overscroll-behavior: contain;
+}
+
+.scope :global(.explore-list.is-scrollable) {
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.scope :global(.explore-empty) {
+  margin: 0;
+  padding: 20px 16px;
+  font-size: 14px;
+  color: var(--color-text-secondary);
+}
+
+.scope :global(.explore-empty p) {
+  margin: 0;
+}
+
+.scope :global(.explore-empty-sub) {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.scope :global(.explore-list-items) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.scope :global(.explore-list-items li + li) {
+  border-top: 1px solid var(--color-border);
+}
+
+.scope :global(.explore-row) {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  width: 100%;
+  min-height: 56px;
+  margin: 0;
+  padding: 10px 16px 10px 13px;
+  background: transparent;
+  border: 0;
+  border-left: 3px solid transparent;
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.scope :global(.explore-row:hover),
+.scope :global(.explore-row:focus-visible) {
+  background: var(--color-surface-alt);
+}
+
+.scope :global(.explore-row.is-selected) {
+  border-left-color: var(--color-accent);
+}
+
+.scope :global(.explore-row.is-selected .explore-row-name) {
+  font-weight: 600;
+}
+
+.scope :global(.explore-row-glyph) {
+  flex-shrink: 0;
+  margin-top: 1px;
+  color: var(--color-text-muted);
+}
+
+.scope :global(.explore-row-body) {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.scope :global(.explore-row-name) {
+  font-size: 16px;
+  line-height: 1.3;
+  color: var(--color-text-primary);
+}
+
+.scope :global(.explore-row-native) {
+  margin-top: 2px;
+  font-family: var(--font-native);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+}
+
+.scope :global(.explore-row-meta) {
+  margin-top: 2px;
+  overflow: hidden;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scope :global(.explore-row-dist) {
+  flex-shrink: 0;
+  margin-top: 3px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.scope :global(.explore-card) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 16px 0;
+}
+
+.scope :global(.explore-card-kicker) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.scope :global(.explore-card-name) {
+  margin: 2px 0 0;
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--color-text-primary);
+}
+
+.scope :global(.explore-card-native) {
+  margin: 0;
+  font-family: var(--font-native);
+  font-size: 16px;
+  color: var(--color-text-secondary);
+}
+
+.scope :global(.explore-card-evidence) {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  margin: 2px 0 0;
+  font-size: 13px;
+  color: var(--color-text-secondary);
+}
+
+.scope :global(.explore-card-back) {
+  align-self: flex-start;
+  margin-top: 12px;
+  padding-left: 0;
+}
+
+.scope :global(.explore-routes) {
+  flex-shrink: 0;
+  padding: 10px 0 12px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.scope :global(.explore-routes-title) {
+  margin: 0 16px 8px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--color-text-muted);
+}
+
+.scope :global(.explore-routes-row) {
+  display: flex;
+  gap: 8px;
+  padding: 0 16px 2px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  touch-action: pan-x;
+}
+
+.scope :global(.explore-route-card) {
+  flex: 0 0 200px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-height: 64px;
+  padding: 8px 10px;
+  scroll-snap-align: start;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  text-align: left;
+  cursor: pointer;
+}
+
+.scope :global(.explore-route-top) {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--color-text-muted);
+}
+
+.scope :global(.explore-route-title) {
+  font-size: 13px;
+  line-height: 1.25;
+}
+
+.scope :global(.explore-route-start) {
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--color-text-muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.scope :global(.explore-card-distance) {
+  margin: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.scope :global(.explore-actions) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.scope :global(.explore-primary),
+.scope :global(.explore-secondary) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.scope :global(.explore-primary) {
+  background: var(--color-accent);
+  border: 1px solid var(--color-accent);
+  color: var(--color-surface);
+}
+
+.scope :global(.explore-primary.is-disabled) {
+  background: transparent;
+  border-color: var(--color-border-muted);
+  color: var(--color-text-muted);
+  cursor: default;
+}
+
+.scope :global(.explore-secondary) {
+  background: transparent;
+  border: 1px solid var(--color-border-muted);
+  color: var(--color-text-primary);
+}
+
+.scope :global(.explore-icon) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: transparent;
+  border: 1px solid var(--color-border-muted);
+  border-radius: var(--radius-sm);
+  color: var(--color-text-primary);
+  cursor: pointer;
+}
+
+.scope :global(.explore-icon.is-saved) {
+  color: var(--color-accent);
+}
+
+@media (min-width: 900px) {
+  .scope :global(.explore-sheet.is-desktop) {
+    top: 0;
+    right: auto;
+    bottom: 0;
+    left: 0;
+    width: 380px;
+    height: auto;
+    transform: none;
+    transition: none;
+    border-top: 0;
+    border-right: 1px solid var(--color-border);
+    box-shadow: none;
+  }
+
+  .scope :global(.explore-sheet.is-desktop .explore-list) {
+    overflow-y: auto;
+  }
+
+  .scope :global(.explore-sheet.is-desktop .explore-head) {
+    padding-top: 20px;
+  }
+
+}
+@media (prefers-reduced-motion: reduce) {
+  .scope :global(.explore-sheet) {
+    transition: none;
+  }
+
+}
+.scope :global(.explore-actions > .explore-primary) {
+  flex: 1 0 100%;
+  justify-content: center;
+}
+

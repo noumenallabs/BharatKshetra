@@ -2,87 +2,61 @@
 
 :root {
   /*
-   * Gazetteer for pilgrims: primitive palette.
+   * Gazetteer for pilgrims: primitive palette in OKLCH.
    * Spec: docs/design/gazetteer-for-pilgrims.md. No other colour belongs in
-   * public UI. Map paint reads the same values from src/lib/design/tokens.ts.
+   * public UI. Map paint reads synchronized sRGB hex values from
+   * src/lib/design/tokens.ts (verified by tests/unit/design-tokens.test.ts).
    */
-  --bk-paper: #f6f0e4;
-  --bk-paper-raised: #fbf8f1;
-  --bk-paper-sunk: #efe7d6;
-  --bk-ink: #24201b;
-  --bk-ink-muted: #5e5548;
-  --bk-hairline: #d8cdb8;
-  --bk-rule-strong: #b3a68e;
-  --bk-kumkum: #a4233a;
-  --bk-kumkum-deep: #7e1a2c;
-  --bk-brass: #7a5726;
-  --bk-turmeric: #e7a82a;
-  --bk-turmeric-wash: #fbefd3;
-  --bk-river: #7e9c9f;
-  --bk-sea: #dce3dc;
-  --bk-water-label: #4e6668;
+  --bk-paper: oklch(95.65% 0.0172 84.59);
+  --bk-paper-raised: oklch(97.95% 0.0098 87.47);
+  --bk-paper-sunk: oklch(92.97% 0.0242 85.79);
+  --bk-ink: oklch(24.62% 0.0111 73.41);
+  --bk-ink-muted: oklch(45.43% 0.0236 77.08);
+  --bk-hairline: oklch(85.16% 0.0309 83.63);
+  --bk-rule-strong: oklch(72.97% 0.0367 82.86);
+  --bk-kumkum: oklch(47.53% 0.1637 16.74);
+  --bk-kumkum-deep: oklch(39.38% 0.1338 16.30);
+  --bk-brass: oklch(48.39% 0.0799 72.98);
+  --bk-turmeric: oklch(77.19% 0.1491 79.18);
+  --bk-turmeric-wash: oklch(95.43% 0.0389 87.56);
+  --bk-river: oklch(67.10% 0.0337 203.89);
+  --bk-sea: oklch(90.85% 0.0120 145.48);
+  --bk-water-label: oklch(49.17% 0.0287 202.60);
+  --bk-ev-inscription: oklch(43.52% 0.0300 257.68);
+  --bk-ev-scholarship: oklch(44.26% 0.0539 186.70);
 
   /* Display face: Tiro Telugu, loaded with next/font in src/app/layout.tsx. */
   --bk-font-display: var(--font-telugu), "Tiro Telugu", Georgia, serif;
 }
 
 @theme inline {
-  /* Semantic tokens. Components read these. */
+  /* Canonical semantic tokens. All components read these and never --bk-* directly. */
   --color-canvas: var(--bk-paper);
   --color-surface: var(--bk-paper-raised);
   --color-surface-alt: var(--bk-paper-sunk);
   --color-text-primary: var(--bk-ink);
   --color-text-secondary: var(--bk-ink-muted);
   --color-text-muted: var(--bk-ink-muted);
+  --color-text-inverse: var(--bk-paper-raised);
   --color-accent: var(--bk-kumkum);
+  --color-accent-hover: var(--bk-kumkum-deep);
+  --color-accent-soft: color-mix(in oklch, var(--bk-kumkum) 12%, var(--bk-paper-raised));
+  --color-brass: var(--bk-brass);
   --color-border: var(--bk-hairline);
+  --color-border-muted: var(--bk-rule-strong);
   --color-border-strong: var(--bk-ink);
   --color-focus: var(--bk-kumkum);
   --color-status-unverified: var(--bk-turmeric);
   --color-status-unverified-wash: var(--bk-turmeric-wash);
+  --color-status-verified: var(--bk-ev-scholarship);
+  --color-status-verified-wash: color-mix(in oklch, var(--bk-ev-scholarship) 12%, var(--bk-paper-raised));
+  --color-map-river: var(--bk-river);
+  --color-map-sea: var(--bk-sea);
+  --color-map-water-label: var(--bk-water-label);
 
-  /*
-   * Legacy names, kept as aliases so every existing component moves to the
-   * new palette at once. Migrate components to the semantic tokens above,
-   * then delete these (rollout phase 5).
-   */
-  --color-jasmine-canvas: var(--bk-paper);
-  --color-jasmine-raised: var(--bk-paper-raised);
-  --color-pale-sandalwood: var(--bk-paper-sunk);
-  --color-light-sandalwood: var(--bk-hairline);
-  --color-sandalwood: var(--bk-rule-strong);
-  --color-deep-sandalwood: var(--bk-rule-strong);
-  --color-dark-sandalwood: var(--bk-brass);
-  --color-black-stone: var(--bk-ink);
-  --color-soft-stone: var(--bk-ink-muted);
-  --color-kumkum: var(--bk-kumkum);
-  --color-aged-brass: var(--bk-brass);
-  --sand-500: var(--bk-ink-muted);
-  --sand-700: var(--bk-ink-muted);
-  --sand-900: var(--bk-ink);
-  --kumkum-vivid: var(--bk-kumkum);
-  --kumkum-deep: var(--bk-kumkum-deep);
-
-  /*
-   * Survey-atlas names used by the atlas, explore sheet and temple page,
-   * pointed at the Gazetteer primitives so both read one palette.
-   */
-  --color-bk-paper: var(--bk-paper);
-  --color-bk-sheet: var(--bk-paper-raised);
-  --color-bk-sea: var(--bk-sea);
-  --color-bk-neighbour: var(--bk-paper-sunk);
-  --color-bk-rule: var(--bk-hairline);
-  --color-bk-rule-strong: var(--bk-rule-strong);
-  --color-bk-ink: var(--bk-ink);
-  --color-bk-ink-2: var(--bk-ink-muted);
-  --color-bk-ink-3: var(--bk-ink-muted);
-  --color-bk-verm: var(--bk-kumkum);
-  --color-bk-verm-soft: color-mix(in srgb, var(--bk-kumkum) 12%, var(--bk-paper-raised));
-  --color-bk-water: var(--bk-water-label);
-  --color-bk-state-line: var(--bk-rule-strong);
   /* One colour per kind of evidence (inscription, scholarship, tradition). */
-  --color-ev-inscription: #475262;
-  --color-ev-scholarship: #2c5d58;
+  --color-ev-inscription: var(--bk-ev-inscription);
+  --color-ev-scholarship: var(--bk-ev-scholarship);
   --color-ev-tradition: var(--bk-brass);
 
   /*
@@ -135,6 +109,13 @@ body {
   overflow-x: clip;
 }
 
+html:has(.atlas-root),
+body:has(.atlas-root) {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
 body {
   background: var(--color-canvas);
   color: var(--color-text-primary);
@@ -147,7 +128,7 @@ body {
 
 /* Focus visible */
 :focus-visible {
-  outline: 2px solid var(--color-kumkum);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -161,9 +142,9 @@ body {
   overflow: hidden;
   z-index: 100;
   padding: 8px 12px;
-  background: var(--color-jasmine-raised);
-  color: var(--color-black-stone);
-  border: 1px solid var(--color-light-sandalwood);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
   text-decoration: none;
   font-size: 13px;
   font-weight: 600;
@@ -176,7 +157,7 @@ body {
   width: auto;
   height: auto;
   overflow: visible;
-  outline: 2px solid var(--color-kumkum);
+  outline: 2px solid var(--color-focus);
   outline-offset: 3px;
 }
 
@@ -254,7 +235,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: var(--color-pale-sandalwood);
+  background: var(--color-surface-alt);
   white-space: nowrap;
   vertical-align: middle;
 }
@@ -274,8 +255,8 @@ img {
     position: sticky;
     left: 0;
     z-index: 3;
-    background: var(--color-jasmine-raised);
-    box-shadow: 1px 0 0 var(--color-light-sandalwood);
+    background: var(--color-surface);
+    box-shadow: 1px 0 0 var(--color-border);
     min-width: 180px;
   }
   .admin-records-table thead .col-identity {

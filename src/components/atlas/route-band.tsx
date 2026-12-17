@@ -145,7 +145,7 @@ export function RouteBand({
         </div>
       ) : (
         <div className="routes" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px", gap: 12 }}>
-          <span style={{ fontSize: 13, color: "var(--color-soft-stone)" }}>
+          <span style={{ fontSize: 13, color: "var(--color-text-muted)" }}>
             {locale === "en"
               ? `Curated pilgrimage circuits for ${stateName} are being compiled. Select any district on the map to explore shrines.`
               : `${stateName} యాత్రా పథాలు సిద్ధమవుతున్నాయి.`}
@@ -158,7 +158,7 @@ export function RouteBand({
               gap: 4,
               fontSize: 12.5,
               fontWeight: 600,
-              color: "var(--color-kumkum)",
+              color: "var(--color-accent)",
               whiteSpace: "nowrap",
               flexShrink: 0,
             }}

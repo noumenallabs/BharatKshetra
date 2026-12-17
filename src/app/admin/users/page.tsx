@@ -72,10 +72,10 @@ export default function AdminUsersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-stone-900">
+          <h1 className="text-2xl font-bold tracking-tight text-[var(--color-text-primary)]">
             Editorial Staff & Role Management
           </h1>
-          <p className="text-sm text-stone-500 mt-0.5">
+          <p className="text-sm text-[var(--color-text-muted)] mt-0.5">
             Role-based access control with separation of duties enforcement.
           </p>
           <NotSavedNotice>
@@ -87,8 +87,8 @@ export default function AdminUsersPage() {
           type="button"
           disabled
           title="Inviting staff isn't built yet"
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xs shadow-2xs text-white opacity-50 cursor-not-allowed"
-          style={{ backgroundColor: "var(--color-kumkum)" }}
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xs shadow-2xs text-[var(--color-text-inverse)] opacity-50 cursor-not-allowed"
+          style={{ backgroundColor: "var(--color-accent)" }}
         >
           <UserPlus size={14} />
           <span>Invite Editorial Member</span>
@@ -97,30 +97,30 @@ export default function AdminUsersPage() {
 
       <div className="flex items-center gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-text-muted)]" />
           <input
             type="text"
             placeholder="Search by name, email, or role..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xs border bg-white focus:outline-none focus:ring-1"
-            style={{ borderColor: "var(--color-light-sandalwood)" }}
+            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xs border bg-[var(--color-surface)] focus:outline-none focus:ring-1"
+            style={{ borderColor: "var(--color-border)" }}
           />
         </div>
       </div>
 
       <div
-        className="rounded-sm border overflow-hidden bg-white shadow-2xs"
-        style={{ borderColor: "var(--color-light-sandalwood)" }}
+        className="rounded-sm border overflow-hidden bg-[var(--color-surface)] shadow-2xs"
+        style={{ borderColor: "var(--color-border)" }}
       >
         <table className="w-full text-left text-xs border-collapse">
           <thead>
             <tr
               className="border-b font-semibold uppercase tracking-wider"
               style={{
-                backgroundColor: "var(--color-pale-sandalwood)",
-                borderColor: "var(--color-light-sandalwood)",
-                color: "var(--color-black-stone)",
+                backgroundColor: "var(--color-surface-alt)",
+                borderColor: "var(--color-border)",
+                color: "var(--color-text-primary)",
               }}
             >
               <th className="py-2.5 px-4">Member</th>
@@ -130,38 +130,38 @@ export default function AdminUsersPage() {
               <th className="py-2.5 px-4 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y" style={{ borderColor: "var(--color-light-sandalwood)" }}>
+          <tbody className="divide-y" style={{ borderColor: "var(--color-border)" }}>
             {filtered.map((user) => (
-              <tr key={user.id} className="hover:bg-[#FFFAF3]">
+              <tr key={user.id} className="hover:bg-[var(--color-surface-alt)]">
                 <td className="py-3 px-4">
-                  <div className="font-semibold text-stone-900">{user.name}</div>
-                  <div className="text-stone-500 font-mono text-[11px]">{user.email}</div>
+                  <div className="font-semibold text-[var(--color-text-primary)]">{user.name}</div>
+                  <div className="text-[var(--color-text-muted)] font-mono text-[11px]">{user.email}</div>
                 </td>
                 <td className="py-3 px-4">
                   <span
                     className="inline-flex items-center gap-1 px-2 py-0.5 rounded-xs font-mono font-medium text-[11px] uppercase border"
                     style={{
-                      backgroundColor: "var(--color-jasmine-canvas)",
-                      borderColor: "var(--color-sandalwood)",
-                      color: "var(--color-black-stone)",
+                      backgroundColor: "var(--color-canvas)",
+                      borderColor: "var(--color-border-muted)",
+                      color: "var(--color-text-primary)",
                     }}
                   >
-                    <Shield size={11} style={{ color: "var(--color-aged-brass)" }} />
+                    <Shield size={11} style={{ color: "var(--color-brass)" }} />
                     <span>{user.role}</span>
                   </span>
                 </td>
                 <td className="py-3 px-4">
-                  <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                  <span className="inline-flex items-center gap-1 text-[var(--color-status-verified)] font-medium">
                     <CheckCircle2 size={12} />
                     <span>Active</span>
                   </span>
                 </td>
-                <td className="py-3 px-4 text-stone-500">{user.lastActive}</td>
+                <td className="py-3 px-4 text-[var(--color-text-muted)]">{user.lastActive}</td>
                 <td className="py-3 px-4 text-right">
                   <button
                     type="button"
                     className="text-[11px] font-semibold hover:underline"
-                    style={{ color: "var(--color-kumkum)" }}
+                    style={{ color: "var(--color-accent)" }}
                   >
                     Edit Role
                   </button>

@@ -262,18 +262,18 @@ export default function NewTemplePage() {
               alignItems: "center",
               gap: 6,
               padding: "6px 12px",
-              background: "var(--color-jasmine-raised)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               textDecoration: "none",
             }}
           >
             <ArrowLeft size={16} />
             <span>Back to Temples</span>
           </Link>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 700, color: "var(--color-black-stone)" }}>
+          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 700, color: "var(--color-text-primary)" }}>
             New Temple Record
           </h1>
         </div>
@@ -285,8 +285,8 @@ export default function NewTemplePage() {
             style={{
               padding: "8px 12px",
               borderRadius: 6,
-              border: "1px solid var(--color-light-sandalwood)",
-              background: "var(--color-jasmine-raised)",
+              border: "1px solid var(--color-border)",
+              background: "var(--color-surface)",
               fontSize: 13,
               fontWeight: 600,
             }}
@@ -304,8 +304,8 @@ export default function NewTemplePage() {
               alignItems: "center",
               gap: 6,
               padding: "8px 18px",
-              background: "var(--color-kumkum)",
-              color: "#fff",
+              background: "var(--color-accent)",
+              color: "var(--color-text-inverse)",
               border: "none",
               borderRadius: 6,
               fontSize: 13,
@@ -324,9 +324,9 @@ export default function NewTemplePage() {
       <div
         style={{
           display: "flex",
-          borderBottom: "1px solid var(--color-light-sandalwood)",
+          borderBottom: "1px solid var(--color-border)",
           marginBottom: 24,
-          background: "var(--color-jasmine-raised)",
+          background: "var(--color-surface)",
           borderRadius: "8px 8px 0 0",
           overflowX: "auto",
         }}
@@ -345,9 +345,9 @@ export default function NewTemplePage() {
                 gap: 8,
                 padding: "12px 18px",
                 border: "none",
-                background: isActive ? "var(--color-pale-sandalwood)" : "transparent",
-                borderBottom: isActive ? "3px solid var(--color-kumkum)" : "3px solid transparent",
-                color: isActive ? "var(--color-kumkum)" : "var(--color-black-stone)",
+                background: isActive ? "var(--color-surface-alt)" : "transparent",
+                borderBottom: isActive ? "3px solid var(--color-accent)" : "3px solid transparent",
+                color: isActive ? "var(--color-accent)" : "var(--color-text-primary)",
                 fontWeight: isActive ? 700 : 500,
                 fontSize: 13,
                 cursor: "pointer",
@@ -365,8 +365,8 @@ export default function NewTemplePage() {
       <form
         onSubmit={handleSubmit}
         style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
           borderRadius: "0 0 8px 8px",
           padding: 24,
           display: "flex",
@@ -388,7 +388,7 @@ export default function NewTemplePage() {
                   placeholder="e.g. Srikalahasteeswara Temple"
                   value={formData.name?.en || ""}
                   onChange={(e) => setFormData({ ...formData, name: { ...formData.name!, en: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
 
@@ -401,7 +401,7 @@ export default function NewTemplePage() {
                   placeholder="ఉదా: శ్రీకాళహస్తీశ్వర స్వామి దేవస్థానం"
                   value={formData.name?.te || ""}
                   onChange={(e) => setFormData({ ...formData, name: { ...formData.name!, te: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontFamily: "var(--font-telugu), serif", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontFamily: "var(--font-telugu), serif", fontSize: 13 }}
                 />
               </div>
             </div>
@@ -416,7 +416,7 @@ export default function NewTemplePage() {
                   placeholder="e.g. Srikalahasti"
                   value={formData.locality?.en || ""}
                   onChange={(e) => setFormData({ ...formData, locality: { ...formData.locality!, en: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
 
@@ -429,7 +429,7 @@ export default function NewTemplePage() {
                   placeholder="ఉదా: శ్రీకాళహస్తి"
                   value={formData.locality?.te || ""}
                   onChange={(e) => setFormData({ ...formData, locality: { ...formData.locality!, te: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontFamily: "var(--font-telugu), serif", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontFamily: "var(--font-telugu), serif", fontSize: 13 }}
                 />
               </div>
             </div>
@@ -442,7 +442,7 @@ export default function NewTemplePage() {
                 <select
                   value={formData.districtSlug}
                   onChange={(e) => handleDistrictChange(e.target.value)}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 >
                   {districts.map((d) => (
                     <option key={d.slug} value={d.slug}>
@@ -460,7 +460,7 @@ export default function NewTemplePage() {
                   type="text"
                   value={formData.primaryDeity || ""}
                   onChange={(e) => setFormData({ ...formData, primaryDeity: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
 
@@ -472,7 +472,7 @@ export default function NewTemplePage() {
                   type="text"
                   value={formData.tradition || ""}
                   onChange={(e) => setFormData({ ...formData, tradition: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
             </div>
@@ -487,7 +487,7 @@ export default function NewTemplePage() {
                   placeholder="e.g. Eastern Chalukya / Vijayanagara / Chola"
                   value={formData.dynasty || ""}
                   onChange={(e) => setFormData({ ...formData, dynasty: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
 
@@ -500,7 +500,7 @@ export default function NewTemplePage() {
                   placeholder="e.g. Dravidian / Kalinga Confluence"
                   value={formData.architectureStyle || ""}
                   onChange={(e) => setFormData({ ...formData, architectureStyle: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
 
@@ -513,7 +513,7 @@ export default function NewTemplePage() {
                   placeholder="e.g. 11th Century CE"
                   value={formData.century || ""}
                   onChange={(e) => setFormData({ ...formData, century: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
             </div>
@@ -526,7 +526,7 @@ export default function NewTemplePage() {
                 <select
                   value={formData.setting}
                   onChange={(e) => setFormData({ ...formData, setting: e.target.value as any })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 >
                   <option value="Town">Town</option>
                   <option value="Hill">Hill</option>
@@ -548,7 +548,7 @@ export default function NewTemplePage() {
                   step="any"
                   value={formData.coordinates?.lat || 16.5}
                   onChange={(e) => setFormData({ ...formData, coordinates: { lat: parseFloat(e.target.value) || 0, lng: formData.coordinates?.lng || 0 } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
 
@@ -561,7 +561,7 @@ export default function NewTemplePage() {
                   step="any"
                   value={formData.coordinates?.lng || 80.5}
                   onChange={(e) => setFormData({ ...formData, coordinates: { lat: formData.coordinates?.lat || 0, lng: parseFloat(e.target.value) || 0 } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
             </div>
@@ -580,7 +580,7 @@ export default function NewTemplePage() {
                 placeholder="Sacred narrative of deity manifestation, mythological origins, and historical revelations..."
                 value={formData.sthalaPurana || ""}
                 onChange={(e) => setFormData({ ...formData, sthalaPurana: e.target.value })}
-                style={{ width: "100%", padding: "10px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                style={{ width: "100%", padding: "10px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
               />
             </div>
 
@@ -593,7 +593,7 @@ export default function NewTemplePage() {
                 placeholder="స్థల పురాణం మరియు ఆలయ ప్రాశస్త్యం..."
                 value={formData.sthalaPuranaTe || ""}
                 onChange={(e) => setFormData({ ...formData, sthalaPuranaTe: e.target.value })}
-                style={{ width: "100%", padding: "10px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontFamily: "var(--font-telugu), serif", fontSize: 13 }}
+                style={{ width: "100%", padding: "10px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontFamily: "var(--font-telugu), serif", fontSize: 13 }}
               />
             </div>
 
@@ -607,7 +607,7 @@ export default function NewTemplePage() {
                   placeholder="e.g. Bilva / Parijata / Vata Vriksha"
                   value={formData.sthalaVriksha || ""}
                   onChange={(e) => setFormData({ ...formData, sthalaVriksha: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
 
@@ -620,7 +620,7 @@ export default function NewTemplePage() {
                   placeholder="e.g. Swarnamukhi / Gangadhara Theertham"
                   value={formData.sacredTirtha || ""}
                   onChange={(e) => setFormData({ ...formData, sacredTirtha: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
             </div>
@@ -633,7 +633,7 @@ export default function NewTemplePage() {
                 rows={3}
                 value={formData.overview || ""}
                 onChange={(e) => setFormData({ ...formData, overview: e.target.value })}
-                style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
               />
             </div>
           </div>
@@ -653,12 +653,12 @@ export default function NewTemplePage() {
                   placeholder="e.g. Monolithic stone chariot with detailed wheels"
                   value={highlightInput}
                   onChange={(e) => setHighlightInput(e.target.value)}
-                  style={{ flex: 1, padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ flex: 1, padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
                 <button
                   type="button"
                   onClick={handleAddHighlight}
-                  style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer" }}
+                  style={{ padding: "8px 16px", background: "var(--color-accent)", color: "var(--color-text-inverse)", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer" }}
                 >
                   Add Feature
                 </button>
@@ -673,9 +673,9 @@ export default function NewTemplePage() {
                       alignItems: "center",
                       justifyContent: "space-between",
                       padding: "8px 12px",
-                      background: "var(--color-pale-sandalwood)",
+                      background: "var(--color-surface-alt)",
                       borderRadius: 6,
-                      border: "1px solid var(--color-light-sandalwood)",
+                      border: "1px solid var(--color-border)",
                       fontSize: 13,
                     }}
                   >
@@ -683,7 +683,7 @@ export default function NewTemplePage() {
                     <button
                       type="button"
                       onClick={() => handleRemoveHighlight(idx)}
-                      style={{ background: "none", border: "none", color: "var(--color-kumkum)", cursor: "pointer" }}
+                      style={{ background: "none", border: "none", color: "var(--color-accent)", cursor: "pointer" }}
                     >
                       <Trash2 size={14} />
                     </button>
@@ -700,7 +700,7 @@ export default function NewTemplePage() {
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <div>
                 <strong style={{ fontSize: 14 }}>Lithic Inscriptions & Epigraphical Records</strong>
-                <div style={{ fontSize: 12, color: "var(--color-soft-stone)" }}>
+                <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
                   Document primary stone and copper-plate inscriptions associated with this kshetra
                 </div>
               </div>
@@ -712,8 +712,8 @@ export default function NewTemplePage() {
                   alignItems: "center",
                   gap: 4,
                   padding: "6px 12px",
-                  background: "var(--color-kumkum)",
-                  color: "#fff",
+                  background: "var(--color-accent)",
+                  color: "var(--color-text-inverse)",
                   border: "none",
                   borderRadius: 6,
                   fontSize: 12,
@@ -727,7 +727,7 @@ export default function NewTemplePage() {
             </div>
 
             {formData.epigraphicalRecords?.length === 0 ? (
-              <div style={{ padding: 24, textAlign: "center", background: "var(--color-pale-sandalwood)", borderRadius: 6, color: "var(--color-soft-stone)", fontSize: 13 }}>
+              <div style={{ padding: 24, textAlign: "center", background: "var(--color-surface-alt)", borderRadius: 6, color: "var(--color-text-muted)", fontSize: 13 }}>
                 No inscriptions recorded yet. Click "+ Add Inscription" to register an epigraph.
               </div>
             ) : (
@@ -737,30 +737,30 @@ export default function NewTemplePage() {
                     key={idx}
                     style={{
                       padding: 14,
-                      background: "var(--color-pale-sandalwood)",
+                      background: "var(--color-surface-alt)",
                       borderRadius: 6,
-                      border: "1px solid var(--color-light-sandalwood)",
+                      border: "1px solid var(--color-border)",
                       display: "flex",
                       flexDirection: "column",
                       gap: 8,
                     }}
                   >
                     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <strong style={{ fontSize: 13, color: "var(--color-black-stone)" }}>
+                      <strong style={{ fontSize: 13, color: "var(--color-text-primary)" }}>
                         {ins.inscriptionId} — {ins.ruler} ({ins.year})
                       </strong>
                       <button
                         type="button"
                         onClick={() => handleRemoveInscription(idx)}
-                        style={{ background: "none", border: "none", color: "var(--color-kumkum)", cursor: "pointer" }}
+                        style={{ background: "none", border: "none", color: "var(--color-accent)", cursor: "pointer" }}
                       >
                         <Trash2 size={14} />
                       </button>
                     </div>
-                    <div style={{ fontSize: 12, color: "var(--color-black-stone)" }}>
+                    <div style={{ fontSize: 12, color: "var(--color-text-primary)" }}>
                       {ins.summary}
                     </div>
-                    <small style={{ color: "var(--color-aged-brass)" }}>
+                    <small style={{ color: "var(--color-brass)" }}>
                       Source: {ins.sourceReference || "State Archaeology Archives"}
                     </small>
                   </div>
@@ -782,7 +782,7 @@ export default function NewTemplePage() {
                   type="text"
                   value={formData.logistics?.timings || ""}
                   onChange={(e) => setFormData({ ...formData, logistics: { ...formData.logistics!, timings: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
 
@@ -794,7 +794,7 @@ export default function NewTemplePage() {
                   type="text"
                   value={formData.logistics?.dressCode || ""}
                   onChange={(e) => setFormData({ ...formData, logistics: { ...formData.logistics!, dressCode: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
             </div>
@@ -809,7 +809,7 @@ export default function NewTemplePage() {
                   placeholder="e.g. Tirupati Main (TPTY) - 2 km"
                   value={formData.logistics?.nearestRail || ""}
                   onChange={(e) => setFormData({ ...formData, logistics: { ...formData.logistics!, nearestRail: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
 
@@ -822,7 +822,7 @@ export default function NewTemplePage() {
                   placeholder="e.g. Tirupati Airport (TIR) - 14 km"
                   value={formData.logistics?.nearestAirport || ""}
                   onChange={(e) => setFormData({ ...formData, logistics: { ...formData.logistics!, nearestAirport: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
             </div>
@@ -881,7 +881,7 @@ export default function NewTemplePage() {
                     ],
                   })
                 }
-                style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
               />
             </div>
 
@@ -895,12 +895,12 @@ export default function NewTemplePage() {
                   placeholder="e.g. South Indian Inscriptions Vol VI"
                   value={sourceInput}
                   onChange={(e) => setSourceInput(e.target.value)}
-                  style={{ flex: 1, padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ flex: 1, padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
                 <button
                   type="button"
                   onClick={handleAddSource}
-                  style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer" }}
+                  style={{ padding: "8px 16px", background: "var(--color-accent)", color: "var(--color-text-inverse)", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer" }}
                 >
                   Add Source
                 </button>
@@ -916,14 +916,14 @@ export default function NewTemplePage() {
                       gap: 6,
                       padding: "4px 10px",
                       borderRadius: 12,
-                      background: "var(--color-pale-sandalwood)",
+                      background: "var(--color-surface-alt)",
                       fontSize: 12,
-                      border: "1px solid var(--color-light-sandalwood)",
+                      border: "1px solid var(--color-border)",
                     }}
                   >
                     <span>{s}</span>
                     <button type="button" onClick={() => handleRemoveSource(idx)} style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}>
-                      <Trash2 size={12} color="var(--color-kumkum)" />
+                      <Trash2 size={12} color="var(--color-accent)" />
                     </button>
                   </span>
                 ))}
@@ -940,12 +940,12 @@ export default function NewTemplePage() {
                   placeholder="e.g. Jyotirlinga, Pancharama, Chola"
                   value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
-                  style={{ flex: 1, padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ flex: 1, padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
                 <button
                   type="button"
                   onClick={handleAddTag}
-                  style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer" }}
+                  style={{ padding: "8px 16px", background: "var(--color-accent)", color: "var(--color-text-inverse)", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer" }}
                 >
                   Add Tag
                 </button>
@@ -961,14 +961,14 @@ export default function NewTemplePage() {
                       gap: 6,
                       padding: "3px 8px",
                       borderRadius: 4,
-                      background: "var(--color-pale-sandalwood)",
+                      background: "var(--color-surface-alt)",
                       fontSize: 11,
-                      border: "1px solid var(--color-light-sandalwood)",
+                      border: "1px solid var(--color-border)",
                     }}
                   >
                     <span>#{t}</span>
                     <button type="button" onClick={() => handleRemoveTag(idx)} style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}>
-                      <Trash2 size={11} color="var(--color-kumkum)" />
+                      <Trash2 size={11} color="var(--color-accent)" />
                     </button>
                   </span>
                 ))}
@@ -978,16 +978,16 @@ export default function NewTemplePage() {
         )}
 
         {/* Form Action Footer */}
-        <div style={{ display: "flex", justifyContent: "flex-end", gap: 12, marginTop: 12, paddingTop: 16, borderTop: "1px solid var(--color-light-sandalwood)" }}>
+        <div style={{ display: "flex", justifyContent: "flex-end", gap: 12, marginTop: 12, paddingTop: 16, borderTop: "1px solid var(--color-border)" }}>
           <Link
             href="/admin/temples"
             style={{
               padding: "8px 16px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               textDecoration: "none",
             }}
           >
@@ -1001,8 +1001,8 @@ export default function NewTemplePage() {
               alignItems: "center",
               gap: 6,
               padding: "8px 24px",
-              background: "var(--color-kumkum)",
-              color: "#fff",
+              background: "var(--color-accent)",
+              color: "var(--color-text-inverse)",
               border: "none",
               borderRadius: 6,
               fontSize: 13,

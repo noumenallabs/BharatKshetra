@@ -1,6 +1,6 @@
 /*
  * One header for every public page (design spec 4.3), the omnibox (8.7) and the phone tabs (8.2).
- * Tokens only: every colour is a --bk-* primitive from globals.css.
+ * Tokens only: every colour reads canonical semantic --color-* tokens from globals.css.
  */
 
 /* ── Header bar ─────────────────────────────────────────────────────── */
@@ -14,32 +14,32 @@
   align-items: center;
   gap: 24px;
   padding: 0 24px;
-  background: var(--bk-paper-raised);
-  border-bottom: 1px solid var(--bk-hairline);
-  color: var(--bk-ink);
+  background: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  color: var(--color-text-primary);
 }
 
 .wordmark {
   display: inline-flex;
   align-items: baseline;
   gap: 10px;
-  color: var(--bk-ink);
+  color: var(--color-text-primary);
   text-decoration: none;
   white-space: nowrap;
 }
 
 .wordmark:focus-visible {
-  outline: 2px solid var(--bk-ink);
+  outline: 2px solid var(--color-text-primary);
   outline-offset: 4px;
 }
 
 .wordmarkName {
-  font: 400 22px/1 var(--bk-font-display);
+  font: 400 22px/1 var(--font-display);
 }
 
 .wordmarkLocal {
   font: 400 14px/1 var(--font-native);
-  color: var(--bk-ink-muted);
+  color: var(--color-text-muted);
 }
 
 .right {
@@ -66,7 +66,7 @@
   border-bottom: 2px solid transparent;
   margin-bottom: -1px;
   background: transparent;
-  color: var(--bk-ink-muted);
+  color: var(--color-text-muted);
   font: 500 14px/1 var(--font-sans);
   text-decoration: none;
   cursor: pointer;
@@ -74,22 +74,22 @@
 }
 
 .navLink:hover {
-  color: var(--bk-ink);
+  color: var(--color-text-primary);
 }
 
 .navLink:focus-visible {
-  outline: 2px solid var(--bk-ink);
+  outline: 2px solid var(--color-text-primary);
   outline-offset: -4px;
 }
 
 .navLink[aria-current="page"],
 .navLink[aria-pressed="true"] {
-  color: var(--bk-ink);
-  border-bottom-color: var(--bk-kumkum);
+  color: var(--color-text-primary);
+  border-bottom-color: var(--color-accent);
 }
 
 .count {
-  color: var(--bk-ink-muted);
+  color: var(--color-text-muted);
   font-variant-numeric: tabular-nums;
 }
 
@@ -99,9 +99,9 @@
   display: inline-flex;
   align-items: center;
   height: 32px;
-  border: 1px solid var(--bk-hairline);
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: var(--bk-paper);
+  background: var(--color-canvas);
 }
 
 .langOption {
@@ -110,13 +110,13 @@
   padding: 0 8px;
   border: 0;
   background: transparent;
-  color: var(--bk-ink-muted);
+  color: var(--color-text-muted);
   font: 500 13px/1 var(--font-sans);
   cursor: pointer;
 }
 
 .langOption + .langOption {
-  border-left: 1px solid var(--bk-hairline);
+  border-left: 1px solid var(--color-border);
 }
 
 .langOption[lang="te"] {
@@ -125,12 +125,12 @@
 }
 
 .langOption[aria-pressed="true"] {
-  color: var(--bk-ink);
-  box-shadow: inset 0 -2px 0 var(--bk-kumkum);
+  color: var(--color-text-primary);
+  box-shadow: inset 0 -2px 0 var(--color-accent);
 }
 
 .langOption:focus-visible {
-  outline: 2px solid var(--bk-ink);
+  outline: 2px solid var(--color-text-primary);
   outline-offset: -2px;
 }
 
@@ -148,14 +148,14 @@
   align-items: center;
   gap: 8px;
   padding: 0 4px 0 12px;
-  background: var(--bk-paper);
-  border: 1px solid var(--bk-hairline);
+  background: var(--color-canvas);
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  color: var(--bk-ink-muted);
+  color: var(--color-text-muted);
 }
 
 .field:focus-within {
-  border-color: var(--bk-ink);
+  border-color: var(--color-text-primary);
 }
 
 .input {
@@ -165,12 +165,12 @@
   border: 0;
   outline: 0;
   background: transparent;
-  color: var(--bk-ink);
+  color: var(--color-text-primary);
   font: 400 15px/1.2 var(--font-sans);
 }
 
 .input::placeholder {
-  color: var(--bk-ink-muted);
+  color: var(--color-text-muted);
 }
 
 .input::-webkit-search-cancel-button {
@@ -184,7 +184,7 @@
   place-items: center;
   border: 0;
   background: transparent;
-  color: var(--bk-ink-muted);
+  color: var(--color-text-muted);
   cursor: pointer;
 }
 
@@ -203,20 +203,20 @@
   max-height: min(480px, 70vh);
   overflow-y: auto;
   overscroll-behavior: contain;
-  background: var(--bk-paper-raised);
-  border: 1px solid var(--bk-hairline);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
   border-radius: 4px;
   z-index: 60;
 }
 
 .group + .group {
-  border-top: 1px solid var(--bk-hairline);
+  border-top: 1px solid var(--color-border);
 }
 
 .groupLabel {
   margin: 0;
   padding: 10px 14px 4px;
-  color: var(--bk-ink-muted);
+  color: var(--color-text-muted);
   font: 500 12px/1.2 var(--font-sans);
 }
 
@@ -225,18 +225,18 @@
   align-items: center;
   gap: 10px;
   padding: 8px 14px;
-  color: var(--bk-ink);
+  color: var(--color-text-primary);
   cursor: pointer;
 }
 
 .option[aria-selected="true"] {
-  background: var(--bk-paper-sunk);
-  box-shadow: inset 3px 0 0 var(--bk-kumkum);
+  background: var(--color-surface-alt);
+  box-shadow: inset 3px 0 0 var(--color-accent);
 }
 
 .optionIcon {
   flex-shrink: 0;
-  color: var(--bk-ink-muted);
+  color: var(--color-text-muted);
 }
 
 .optionText {
@@ -256,13 +256,13 @@
   margin-left: 6px;
   font-family: var(--font-native);
   font-weight: 400;
-  color: var(--bk-ink-muted);
+  color: var(--color-text-muted);
 }
 
 .optionMeta {
   display: block;
   font: 400 13px/1.3 var(--font-sans);
-  color: var(--bk-ink-muted);
+  color: var(--color-text-muted);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -271,31 +271,31 @@
 .showOnMap {
   flex-shrink: 0;
   padding: 4px 8px;
-  border: 1px solid var(--bk-hairline);
+  border: 1px solid var(--color-border);
   border-radius: 4px;
-  background: var(--bk-paper);
-  color: var(--bk-ink);
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
   font: 500 12px/1 var(--font-sans);
   cursor: pointer;
 }
 
 .showOnMap:hover,
 .showOnMap:focus-visible {
-  border-color: var(--bk-ink);
+  border-color: var(--color-text-primary);
 }
 
 .status {
   margin: 0;
   padding: 12px 14px;
-  color: var(--bk-ink-muted);
+  color: var(--color-text-muted);
   font: 400 14px/1.4 var(--font-sans);
 }
 
 .allResults {
   display: block;
   padding: 10px 14px;
-  border-top: 1px solid var(--bk-hairline);
-  color: var(--bk-ink);
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text-primary);
   font: 500 14px/1.3 var(--font-sans);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -310,19 +310,19 @@
   gap: 6px;
   padding: 0 10px;
   border: 0;
-  border-left: 1px solid var(--bk-hairline);
+  border-left: 1px solid var(--color-border);
   background: transparent;
-  color: var(--bk-ink);
+  color: var(--color-text-primary);
   font: 500 14px/1 var(--font-sans);
   cursor: pointer;
 }
 
 .filtersButton[aria-expanded="true"] {
-  box-shadow: inset 0 -2px 0 var(--bk-kumkum);
+  box-shadow: inset 0 -2px 0 var(--color-accent);
 }
 
 .filtersButton:focus-visible {
-  outline: 2px solid var(--bk-ink);
+  outline: 2px solid var(--color-text-primary);
   outline-offset: -2px;
 }
 
@@ -333,8 +333,8 @@
   place-items: center;
   padding: 0 6px;
   border-radius: 10px;
-  background: var(--bk-kumkum);
-  color: var(--bk-paper-raised);
+  background: var(--color-accent);
+  color: var(--color-surface);
   font: 600 12px/1 var(--font-sans);
   font-variant-numeric: tabular-nums;
 }
@@ -354,17 +354,17 @@
   gap: 4px;
   height: 28px;
   padding: 0 6px 0 10px;
-  border: 1px solid var(--bk-ink);
+  border: 1px solid var(--color-text-primary);
   border-radius: 4px;
-  background: var(--bk-paper-raised);
-  color: var(--bk-ink);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
   font: 400 13px/1 var(--font-sans);
   cursor: pointer;
 }
 
 .token:focus-visible,
 .clearAll:focus-visible {
-  outline: 2px solid var(--bk-ink);
+  outline: 2px solid var(--color-text-primary);
   outline-offset: 2px;
 }
 
@@ -373,7 +373,7 @@
   padding: 0 6px;
   border: 0;
   background: transparent;
-  color: var(--bk-ink);
+  color: var(--color-text-primary);
   font: 500 13px/1 var(--font-sans);
   text-decoration: underline;
   text-underline-offset: 3px;
@@ -437,12 +437,12 @@
 
   .headerAtlas .lang {
     height: 48px;
-    background: var(--bk-paper-raised);
+    background: var(--color-surface);
   }
 
   .headerAtlas .field {
     height: 48px;
-    background: var(--bk-paper-raised);
+    background: var(--color-surface);
   }
 
   .headerAtlas .input {
@@ -460,8 +460,8 @@
     grid-template-columns: repeat(4, 1fr);
     height: calc(56px + env(safe-area-inset-bottom, 0px));
     padding-bottom: env(safe-area-inset-bottom, 0px);
-    background: var(--bk-paper-raised);
-    border-top: 1px solid var(--bk-hairline);
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
   }
 
   .tabsHidden {
@@ -482,7 +482,7 @@
     gap: 3px;
     border: 0;
     background: transparent;
-    color: var(--bk-ink-muted);
+    color: var(--color-text-muted);
     font: 500 12px/1 var(--font-sans);
     text-decoration: none;
     cursor: pointer;
@@ -490,11 +490,11 @@
 
   .tab[aria-current="page"],
   .tab[aria-pressed="true"] {
-    color: var(--bk-kumkum);
+    color: var(--color-accent);
   }
 
   .tab:focus-visible {
-    outline: 2px solid var(--bk-ink);
+    outline: 2px solid var(--color-text-primary);
     outline-offset: -4px;
   }
 
@@ -508,8 +508,8 @@
     place-items: center;
     padding: 0 4px;
     border-radius: 8px;
-    background: var(--bk-kumkum);
-    color: var(--bk-paper-raised);
+    background: var(--color-accent);
+    color: var(--color-surface);
     font: 600 10px/1 var(--font-sans);
   }
 }

@@ -109,10 +109,10 @@ export default function AdminSourcesPage() {
   }, [sources, searchQuery, selectedType, selectedQuality]);
 
   const qualityBadges: Record<string, { label: string; bg: string; text: string; border: string }> = {
-    A: { label: "Level A: Primary / Epigraphic", bg: "rgba(22, 163, 74, 0.1)", text: "#16a34a", border: "rgba(22, 163, 74, 0.3)" },
-    B: { label: "Level B: Scholarly Secondary", bg: "rgba(2, 132, 199, 0.1)", text: "#0284c7", border: "rgba(2, 132, 199, 0.3)" },
-    C: { label: "Level C: Field / Survey", bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-aged-brass)", border: "rgba(183, 123, 54, 0.3)" },
-    D: { label: "Level D: Unverified Local", bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-soft-stone)", border: "rgba(116, 95, 75, 0.3)" },
+    A: { label: "Level A: Primary / Epigraphic", bg: "rgba(22, 163, 74, 0.1)", text: "var(--color-status-verified)", border: "rgba(22, 163, 74, 0.3)" },
+    B: { label: "Level B: Scholarly Secondary", bg: "rgba(2, 132, 199, 0.1)", text: "var(--color-ev-inscription)", border: "rgba(2, 132, 199, 0.3)" },
+    C: { label: "Level C: Field / Survey", bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-brass)", border: "rgba(183, 123, 54, 0.3)" },
+    D: { label: "Level D: Unverified Local", bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-text-muted)", border: "rgba(116, 95, 75, 0.3)" },
   };
 
   return (
@@ -135,12 +135,12 @@ export default function AdminSourcesPage() {
               fontSize: 28,
               fontWeight: 600,
               margin: "0 0 4px 0",
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
             }}
           >
             Sources & Inscription Registry
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: 13, margin: 0 }}>
             Master bibliography of epigraphical volumes (Epigraphia Indica, South Indian Inscriptions), Mackenzie Kaifiyats, gazetteers, and puranic manuscripts.
           </p>
           <NotSavedNotice>Source edits aren't saved to the server yet. They stay in this tab and are lost when you reload.</NotSavedNotice>
@@ -153,8 +153,8 @@ export default function AdminSourcesPage() {
             alignItems: "center",
             gap: 8,
             padding: "9px 18px",
-            background: "var(--color-kumkum)",
-            color: "#fff",
+            background: "var(--color-accent)",
+            color: "var(--color-text-inverse)",
             border: "none",
             borderRadius: 6,
             fontSize: 13,
@@ -171,8 +171,8 @@ export default function AdminSourcesPage() {
       {/* Filter Row */}
       <div
         style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
           borderRadius: 8,
           padding: "14px 18px",
           marginBottom: 24,
@@ -190,13 +190,13 @@ export default function AdminSourcesPage() {
               display: "flex",
               alignItems: "center",
               gap: 8,
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               padding: "0 12px",
             }}
           >
-            <Search size={16} color="var(--color-soft-stone)" />
+            <Search size={16} color="var(--color-text-muted)" />
             <input
               type="text"
               placeholder="Search source title, inscriber, reference number..."
@@ -209,7 +209,7 @@ export default function AdminSourcesPage() {
                 border: "none",
                 outline: "none",
                 fontSize: 13,
-                color: "var(--color-black-stone)",
+                color: "var(--color-text-primary)",
               }}
             />
           </div>
@@ -219,11 +219,11 @@ export default function AdminSourcesPage() {
             onChange={(e) => setSelectedType(e.target.value)}
             style={{
               padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               cursor: "pointer",
             }}
           >
@@ -240,11 +240,11 @@ export default function AdminSourcesPage() {
             onChange={(e) => setSelectedQuality(e.target.value)}
             style={{
               padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface-alt)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               cursor: "pointer",
             }}
           >
@@ -256,7 +256,7 @@ export default function AdminSourcesPage() {
           </select>
         </div>
 
-        <div style={{ fontSize: 12, color: "var(--color-soft-stone)" }}>
+        <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
           Showing <strong>{filteredSources.length}</strong> sources
         </div>
       </div>
@@ -270,8 +270,8 @@ export default function AdminSourcesPage() {
             <div
               key={source.id}
               style={{
-                background: "var(--color-jasmine-raised)",
-                border: "1px solid var(--color-light-sandalwood)",
+                background: "var(--color-surface)",
+                border: "1px solid var(--color-border)",
                 borderRadius: 8,
                 padding: 18,
                 display: "flex",
@@ -300,14 +300,14 @@ export default function AdminSourcesPage() {
                   <div style={{ display: "flex", gap: 4 }}>
                     <button
                       onClick={() => openEditModal(source)}
-                      style={{ padding: 4, background: "none", border: "none", cursor: "pointer", color: "var(--color-soft-stone)" }}
+                      style={{ padding: 4, background: "none", border: "none", cursor: "pointer", color: "var(--color-text-muted)" }}
                       title="Edit source"
                     >
                       <Edit2 size={15} />
                     </button>
                     <button
                       onClick={() => setDeletingSource(source)}
-                      style={{ padding: 4, background: "none", border: "none", cursor: "pointer", color: "var(--color-kumkum)" }}
+                      style={{ padding: 4, background: "none", border: "none", cursor: "pointer", color: "var(--color-accent)" }}
                       title="Delete source"
                     >
                       <Trash2 size={15} />
@@ -315,14 +315,14 @@ export default function AdminSourcesPage() {
                   </div>
                 </div>
 
-                <h3 style={{ margin: "0 0 4px 0", fontSize: 16, fontWeight: 700, color: "var(--color-black-stone)" }}>
+                <h3 style={{ margin: "0 0 4px 0", fontSize: 16, fontWeight: 700, color: "var(--color-text-primary)" }}>
                   {source.title}
                 </h3>
-                <div style={{ fontSize: 12, color: "var(--color-aged-brass)", fontWeight: 600, marginBottom: 8 }}>
+                <div style={{ fontSize: 12, color: "var(--color-brass)", fontWeight: 600, marginBottom: 8 }}>
                   {source.authorOrInscriber} • {source.yearOrPeriod}
                 </div>
 
-                <p style={{ fontSize: 12.5, lineHeight: 1.45, color: "var(--color-soft-stone)", margin: "0 0 10px 0" }}>
+                <p style={{ fontSize: 12.5, lineHeight: 1.45, color: "var(--color-text-muted)", margin: "0 0 10px 0" }}>
                   "{source.excerpt}"
                 </p>
               </div>
@@ -330,12 +330,12 @@ export default function AdminSourcesPage() {
               <div
                 style={{
                   paddingTop: 10,
-                  borderTop: "1px solid var(--color-pale-sandalwood)",
+                  borderTop: "1px solid var(--color-surface-alt)",
                   display: "flex",
                   justifyContent: "space-between",
                   alignItems: "center",
                   fontSize: 11,
-                  color: "var(--color-soft-stone)",
+                  color: "var(--color-text-muted)",
                 }}
               >
                 <code>{source.referenceNumber}</code>
@@ -349,7 +349,7 @@ export default function AdminSourcesPage() {
                       display: "flex",
                       alignItems: "center",
                       gap: 4,
-                      color: "var(--color-kumkum)",
+                      color: "var(--color-accent)",
                       fontWeight: 600,
                       textDecoration: "none",
                     }}
@@ -384,9 +384,9 @@ export default function AdminSourcesPage() {
               width: "100%",
               maxWidth: 680,
               maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
+              background: "var(--color-canvas)",
               borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
+              border: "1px solid var(--color-border)",
               boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
               display: "flex",
               flexDirection: "column",
@@ -396,8 +396,8 @@ export default function AdminSourcesPage() {
             <div
               style={{
                 padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
+                background: "var(--color-surface)",
+                borderBottom: "1px solid var(--color-border)",
                 display: "flex",
                 alignItems: "center",
                 justifyContent: "space-between",
@@ -405,17 +405,17 @@ export default function AdminSourcesPage() {
             >
               <div>
                 <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <BookOpen size={20} color="var(--color-kumkum)" />
+                  <BookOpen size={20} color="var(--color-accent)" />
                   <span>{editingSource ? "Edit Source Citation" : "Add New Source Citation"}</span>
                 </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
+                <small style={{ color: "var(--color-text-muted)", fontSize: 12 }}>
                   Register authoritative primary corpus records and historical references
                 </small>
               </div>
 
               <button
                 onClick={() => setIsModalOpen(false)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
+                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-text-muted)" }}
               >
                 <X size={20} />
               </button>
@@ -432,7 +432,7 @@ export default function AdminSourcesPage() {
                   value={formData.title || ""}
                   onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                   placeholder="e.g. Epigraphia Indica Vol. XXVI"
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
 
@@ -446,7 +446,7 @@ export default function AdminSourcesPage() {
                     value={formData.authorOrInscriber || ""}
                     onChange={(e) => setFormData({ ...formData, authorOrInscriber: e.target.value })}
                     placeholder="e.g. Archaeological Survey of India"
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                   />
                 </div>
 
@@ -459,7 +459,7 @@ export default function AdminSourcesPage() {
                     value={formData.yearOrPeriod || ""}
                     onChange={(e) => setFormData({ ...formData, yearOrPeriod: e.target.value })}
                     placeholder="e.g. 1098 CE / 1941 CE"
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                   />
                 </div>
 
@@ -470,7 +470,7 @@ export default function AdminSourcesPage() {
                   <select
                     value={formData.type}
                     onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                   >
                     <option value="epigraphical">Epigraphical</option>
                     <option value="literary">Literary</option>
@@ -487,7 +487,7 @@ export default function AdminSourcesPage() {
                   <select
                     value={formData.qualityLevel}
                     onChange={(e) => setFormData({ ...formData, qualityLevel: e.target.value as any })}
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                   >
                     <option value="A">Level A (Primary / Epigraphic Edition)</option>
                     <option value="B">Level B (Scholarly Secondary Source)</option>
@@ -508,7 +508,7 @@ export default function AdminSourcesPage() {
                     value={formData.referenceNumber || ""}
                     onChange={(e) => setFormData({ ...formData, referenceNumber: e.target.value })}
                     placeholder="e.g. ASI-EI-VOL-XXVI-P62"
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                   />
                 </div>
 
@@ -521,7 +521,7 @@ export default function AdminSourcesPage() {
                     value={formData.url || ""}
                     onChange={(e) => setFormData({ ...formData, url: e.target.value })}
                     placeholder="https://..."
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                   />
                 </div>
               </div>
@@ -535,7 +535,7 @@ export default function AdminSourcesPage() {
                   value={formData.excerpt || ""}
                   onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
                   placeholder="Key quotation, inscription translation summary, or critical findings..."
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-border)", fontSize: 13 }}
                 />
               </div>
 
@@ -543,7 +543,7 @@ export default function AdminSourcesPage() {
                 style={{
                   marginTop: 16,
                   paddingTop: 16,
-                  borderTop: "1px solid var(--color-light-sandalwood)",
+                  borderTop: "1px solid var(--color-border)",
                   display: "flex",
                   justifyContent: "flex-end",
                   gap: 10,
@@ -552,7 +552,7 @@ export default function AdminSourcesPage() {
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  style={{ padding: "8px 16px", background: "var(--color-pale-sandalwood)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6, fontSize: 13, cursor: "pointer" }}
+                  style={{ padding: "8px 16px", background: "var(--color-surface-alt)", border: "1px solid var(--color-border)", borderRadius: 6, fontSize: 13, cursor: "pointer" }}
                 >
                   Cancel
                 </button>
@@ -561,8 +561,8 @@ export default function AdminSourcesPage() {
                   type="submit"
                   style={{
                     padding: "8px 20px",
-                    background: "var(--color-kumkum)",
-                    color: "#fff",
+                    background: "var(--color-accent)",
+                    color: "var(--color-text-inverse)",
                     border: "none",
                     borderRadius: 6,
                     fontSize: 13,
@@ -601,20 +601,20 @@ export default function AdminSourcesPage() {
             style={{
               width: "100%",
               maxWidth: 420,
-              background: "var(--color-jasmine-raised)",
+              background: "var(--color-surface)",
               borderRadius: 8,
-              border: "1px solid var(--color-light-sandalwood)",
+              border: "1px solid var(--color-border)",
               padding: 24,
             }}
           >
             <h3 style={{ margin: "0 0 12px 0", fontSize: 16, fontWeight: 700 }}>Delete Source Citation</h3>
-            <p style={{ fontSize: 13, color: "var(--color-black-stone)", marginBottom: 20 }}>
+            <p style={{ fontSize: 13, color: "var(--color-text-primary)", marginBottom: 20 }}>
               Are you sure you want to delete the source <strong>"{deletingSource.title}"</strong>?
             </p>
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
               <button
                 onClick={() => setDeletingSource(null)}
-                style={{ padding: "8px 14px", background: "var(--color-pale-sandalwood)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6, fontSize: 13 }}
+                style={{ padding: "8px 14px", background: "var(--color-surface-alt)", border: "1px solid var(--color-border)", borderRadius: 6, fontSize: 13 }}
               >
                 Cancel
               </button>
@@ -623,7 +623,7 @@ export default function AdminSourcesPage() {
                   deleteSource(deletingSource.id);
                   setDeletingSource(null);
                 }}
-                style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 600 }}
+                style={{ padding: "8px 16px", background: "var(--color-accent)", color: "var(--color-text-inverse)", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 600 }}
               >
                 Delete Source
               </button>

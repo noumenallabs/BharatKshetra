@@ -31,7 +31,7 @@ export default function AdminDashboardPage() {
       value: stats.totalTemples,
       subtext: `${stats.publishedTemples} published • ${stats.draftTemples} drafts`,
       icon: Landmark,
-      color: "var(--color-kumkum)",
+      color: "var(--color-accent)",
       href: "/admin/temples",
     },
     {
@@ -39,7 +39,7 @@ export default function AdminDashboardPage() {
       value: stats.totalDistricts,
       subtext: "26 administrative districts",
       icon: MapPin,
-      color: "var(--color-aged-brass)",
+      color: "var(--color-brass)",
       href: "/admin/districts",
     },
     {
@@ -47,7 +47,7 @@ export default function AdminDashboardPage() {
       value: stats.totalRoutes,
       subtext: "Pancharama & heritage trails",
       icon: Route,
-      color: "#0284c7",
+      color: "var(--color-ev-inscription)",
       href: "/admin/routes",
     },
     {
@@ -55,7 +55,7 @@ export default function AdminDashboardPage() {
       value: stats.totalSources,
       subtext: "Primary citations & gazetteers",
       icon: BookOpen,
-      color: "#059669",
+      color: "var(--color-status-verified)",
       href: "/admin/sources",
     },
     {
@@ -63,7 +63,7 @@ export default function AdminDashboardPage() {
       value: stats.pendingCorrections,
       subtext: stats.pendingCorrections > 0 ? "Requires editorial triage" : "Queue clear",
       icon: CheckSquare,
-      color: stats.pendingCorrections > 0 ? "var(--color-kumkum)" : "#16a34a",
+      color: stats.pendingCorrections > 0 ? "var(--color-accent)" : "var(--color-status-verified)",
       alert: stats.pendingCorrections > 0,
       href: "/admin/corrections",
     },
@@ -72,7 +72,7 @@ export default function AdminDashboardPage() {
       value: stats.totalMedia,
       subtext: "Photographs & floor plans",
       icon: ImageIcon,
-      color: "#7c3aed",
+      color: "var(--color-ev-inscription)",
       href: "/admin/media",
     },
   ];
@@ -83,28 +83,28 @@ export default function AdminDashboardPage() {
       count: stats.publishedTemples,
       desc: "Live on Public Atlas",
       href: "/admin/temples?status=published",
-      badgeColor: "#16a34a",
+      badgeColor: "var(--color-status-verified)",
     },
     {
       label: "In Editorial Review",
       count: stats.reviewTemples,
       desc: "Awaiting fact-check sign-off",
       href: "/admin/temples?status=review",
-      badgeColor: "var(--color-aged-brass)",
+      badgeColor: "var(--color-brass)",
     },
     {
       label: "Needs Sources",
       count: stats.needsSourcesTemples,
       desc: "Missing epigraphical citations",
       href: "/admin/temples?status=needs_sources",
-      badgeColor: "#d97706",
+      badgeColor: "var(--color-brass)",
     },
     {
       label: "Drafts in Progress",
       count: stats.draftTemples,
       desc: "Unpublished working drafts",
       href: "/admin/temples?status=draft",
-      badgeColor: "var(--color-soft-stone)",
+      badgeColor: "var(--color-text-muted)",
     },
   ];
 
@@ -132,14 +132,14 @@ export default function AdminDashboardPage() {
               fontFamily: "var(--font-telugu), serif",
               fontSize: 30,
               fontWeight: 600,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               margin: "0 0 6px 0",
               letterSpacing: "-0.01em",
             }}
           >
             Editorial Command Center
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 14, margin: 0 }}>
+          <p style={{ color: "var(--color-text-muted)", fontSize: 14, margin: 0 }}>
             Curate temples, review inscriptions, manage pilgrimage circuits, and moderate community corrections.
           </p>
         </div>
@@ -153,8 +153,8 @@ export default function AdminDashboardPage() {
               alignItems: "center",
               gap: 6,
               padding: "9px 16px",
-              background: "var(--color-kumkum)",
-              color: "#fff",
+              background: "var(--color-accent)",
+              color: "var(--color-text-inverse)",
               borderRadius: 6,
               fontSize: 13,
               fontWeight: 600,
@@ -173,16 +173,16 @@ export default function AdminDashboardPage() {
               alignItems: "center",
               gap: 6,
               padding: "9px 14px",
-              background: "var(--color-jasmine-raised)",
-              color: "var(--color-black-stone)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface)",
+              color: "var(--color-text-primary)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
               fontWeight: 600,
               textDecoration: "none",
             }}
           >
-            <Route size={16} color="#0284c7" />
+            <Route size={16} color="var(--color-ev-inscription)" />
             <span>Create Circuit</span>
           </Link>
 
@@ -193,16 +193,16 @@ export default function AdminDashboardPage() {
               alignItems: "center",
               gap: 6,
               padding: "9px 14px",
-              background: "var(--color-jasmine-raised)",
-              color: "var(--color-black-stone)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface)",
+              color: "var(--color-text-primary)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               fontSize: 13,
               fontWeight: 600,
               textDecoration: "none",
             }}
           >
-            <BookOpen size={16} color="#059669" />
+            <BookOpen size={16} color="var(--color-status-verified)" />
             <span>Add Source</span>
           </Link>
         </div>
@@ -225,12 +225,12 @@ export default function AdminDashboardPage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <AlertTriangle size={20} color="var(--color-kumkum)" />
+            <AlertTriangle size={20} color="var(--color-accent)" />
             <div>
-              <strong style={{ color: "var(--color-kumkum)", fontSize: 14 }}>
+              <strong style={{ color: "var(--color-accent)", fontSize: 14 }}>
                 {stats.pendingCorrections} Community Suggestions Awaiting Moderation
               </strong>
-              <div style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
+              <div style={{ color: "var(--color-text-muted)", fontSize: 12 }}>
                 Visitors submitted corrections for temple epigraphy, sthala purana, and logistics.
               </div>
             </div>
@@ -242,8 +242,8 @@ export default function AdminDashboardPage() {
               alignItems: "center",
               gap: 6,
               padding: "6px 12px",
-              background: "var(--color-kumkum)",
-              color: "#fff",
+              background: "var(--color-accent)",
+              color: "var(--color-text-inverse)",
               borderRadius: 6,
               fontSize: 12,
               fontWeight: 600,
@@ -274,8 +274,8 @@ export default function AdminDashboardPage() {
               style={{
                 display: "block",
                 padding: "18px 20px",
-                background: "var(--color-jasmine-raised)",
-                border: "1px solid var(--color-light-sandalwood)",
+                background: "var(--color-surface)",
+                border: "1px solid var(--color-border)",
                 borderRadius: 8,
                 textDecoration: "none",
                 color: "inherit",
@@ -284,7 +284,7 @@ export default function AdminDashboardPage() {
               }}
             >
               <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-soft-stone)" }}>{metric.label}</span>
+                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text-muted)" }}>{metric.label}</span>
                 <div
                   style={{
                     width: 32,
@@ -304,14 +304,14 @@ export default function AdminDashboardPage() {
                 style={{
                   fontSize: 28,
                   fontWeight: 700,
-                  color: metric.alert ? "var(--color-kumkum)" : "var(--color-black-stone)",
+                  color: metric.alert ? "var(--color-accent)" : "var(--color-text-primary)",
                   lineHeight: 1,
                   marginBottom: 6,
                 }}
               >
                 {metric.value}
               </div>
-              <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>{metric.subtext}</small>
+              <small style={{ color: "var(--color-text-muted)", fontSize: 12 }}>{metric.subtext}</small>
             </Link>
           );
         })}
@@ -329,20 +329,20 @@ export default function AdminDashboardPage() {
         {/* Editorial Workflow Queues */}
         <div
           style={{
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border)",
             borderRadius: 8,
             padding: 20,
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
             <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-              <ShieldCheck size={18} color="var(--color-aged-brass)" />
+              <ShieldCheck size={18} color="var(--color-brass)" />
               <span>Editorial Status Breakdown</span>
             </h2>
             <Link
               href="/admin/temples"
-              style={{ fontSize: 12, color: "var(--color-kumkum)", fontWeight: 600, textDecoration: "none" }}
+              style={{ fontSize: 12, color: "var(--color-accent)", fontWeight: 600, textDecoration: "none" }}
             >
               View Table →
             </Link>
@@ -354,7 +354,7 @@ export default function AdminDashboardPage() {
               style={{
                 height: 10,
                 borderRadius: 5,
-                background: "var(--color-pale-sandalwood)",
+                background: "var(--color-surface-alt)",
                 display: "flex",
                 overflow: "hidden",
                 marginBottom: 8,
@@ -363,7 +363,7 @@ export default function AdminDashboardPage() {
               <div
                 style={{
                   width: `${publishedPercent}%`,
-                  background: "#16a34a",
+                  background: "var(--color-status-verified)",
                   transition: "width 0.3s ease",
                 }}
                 title={`Published: ${publishedPercent}%`}
@@ -371,7 +371,7 @@ export default function AdminDashboardPage() {
               <div
                 style={{
                   width: `${reviewPercent}%`,
-                  background: "var(--color-aged-brass)",
+                  background: "var(--color-brass)",
                   transition: "width 0.3s ease",
                 }}
                 title={`In Review: ${reviewPercent}%`}
@@ -379,22 +379,22 @@ export default function AdminDashboardPage() {
               <div
                 style={{
                   width: `${draftPercent}%`,
-                  background: "var(--color-sandalwood)",
+                  background: "var(--color-border-muted)",
                   transition: "width 0.3s ease",
                 }}
                 title={`Drafts: ${draftPercent}%`}
               />
             </div>
 
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--color-soft-stone)" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--color-text-muted)" }}>
               <span>
-                <strong style={{ color: "#16a34a" }}>{publishedPercent}%</strong> Published
+                <strong style={{ color: "var(--color-status-verified)" }}>{publishedPercent}%</strong> Published
               </span>
               <span>
-                <strong style={{ color: "var(--color-aged-brass)" }}>{reviewPercent}%</strong> In Review
+                <strong style={{ color: "var(--color-brass)" }}>{reviewPercent}%</strong> In Review
               </span>
               <span>
-                <strong style={{ color: "var(--color-dark-sandalwood)" }}>{draftPercent}%</strong> Draft
+                <strong style={{ color: "var(--color-brass)" }}>{draftPercent}%</strong> Draft
               </span>
             </div>
           </div>
@@ -410,16 +410,16 @@ export default function AdminDashboardPage() {
                   alignItems: "center",
                   justifyContent: "space-between",
                   padding: "10px 14px",
-                  background: "var(--color-pale-sandalwood)",
+                  background: "var(--color-surface-alt)",
                   borderRadius: 6,
                   textDecoration: "none",
                   color: "inherit",
-                  border: "1px solid var(--color-light-sandalwood)",
+                  border: "1px solid var(--color-border)",
                 }}
               >
                 <div>
                   <strong style={{ fontSize: 13, display: "block" }}>{q.label}</strong>
-                  <span style={{ fontSize: 11, color: "var(--color-soft-stone)" }}>{q.desc}</span>
+                  <span style={{ fontSize: 11, color: "var(--color-text-muted)" }}>{q.desc}</span>
                 </div>
                 <span
                   style={{
@@ -427,9 +427,9 @@ export default function AdminDashboardPage() {
                     fontWeight: 700,
                     color: q.badgeColor,
                     padding: "2px 10px",
-                    background: "var(--color-jasmine-raised)",
+                    background: "var(--color-surface)",
                     borderRadius: 12,
-                    border: "1px solid var(--color-light-sandalwood)",
+                    border: "1px solid var(--color-border)",
                   }}
                 >
                   {q.count}
@@ -442,20 +442,20 @@ export default function AdminDashboardPage() {
         {/* District Coverage Spotlight */}
         <div
           style={{
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border)",
             borderRadius: 8,
             padding: 20,
           }}
         >
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
             <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-              <MapPin size={18} color="var(--color-kumkum)" />
+              <MapPin size={18} color="var(--color-accent)" />
               <span>Regional Coverage Snapshot</span>
             </h2>
             <Link
               href="/admin/districts"
-              style={{ fontSize: 12, color: "var(--color-kumkum)", fontWeight: 600, textDecoration: "none" }}
+              style={{ fontSize: 12, color: "var(--color-accent)", fontWeight: 600, textDecoration: "none" }}
             >
               All 26 Districts →
             </Link>
@@ -467,36 +467,36 @@ export default function AdminDashboardPage() {
                 region: "Coastal Andhra",
                 count: "12 Districts",
                 temples: "Srikakulam, Kakinada, Konaseema, Guntur, Bapatla, Nellore...",
-                color: "var(--color-kumkum)",
+                color: "var(--color-accent)",
               },
               {
                 region: "Rayalaseema",
                 count: "8 Districts",
                 temples: "Tirupati, YSR Kadapa, Nandyal, Kurnool, Anantapur, Sathya Sai...",
-                color: "var(--color-aged-brass)",
+                color: "var(--color-brass)",
               },
               {
                 region: "Uttarandhra",
                 count: "6 Districts",
                 temples: "Visakhapatnam, Vizianagaram, Parvathipuram, Alluri Sitarama Raju...",
-                color: "#0284c7",
+                color: "var(--color-ev-inscription)",
               },
             ].map((reg) => (
               <div
                 key={reg.region}
                 style={{
                   padding: "12px 14px",
-                  background: "var(--color-pale-sandalwood)",
+                  background: "var(--color-surface-alt)",
                   borderRadius: 6,
-                  border: "1px solid var(--color-light-sandalwood)",
+                  border: "1px solid var(--color-border)",
                   borderLeft: `4px solid ${reg.color}`,
                 }}
               >
                 <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
                   <strong style={{ fontSize: 13 }}>{reg.region}</strong>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: "var(--color-soft-stone)" }}>{reg.count}</span>
+                  <span style={{ fontSize: 12, fontWeight: 600, color: "var(--color-text-muted)" }}>{reg.count}</span>
                 </div>
-                <div style={{ fontSize: 11, color: "var(--color-soft-stone)" }}>{reg.temples}</div>
+                <div style={{ fontSize: 11, color: "var(--color-text-muted)" }}>{reg.temples}</div>
               </div>
             ))}
           </div>
@@ -506,41 +506,41 @@ export default function AdminDashboardPage() {
       {/* Recent Activity / Audit Stream */}
       <div
         style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
+          background: "var(--color-surface)",
+          border: "1px solid var(--color-border)",
           borderRadius: 8,
           padding: 20,
         }}
       >
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
           <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-            <Clock size={18} color="var(--color-aged-brass)" />
+            <Clock size={18} color="var(--color-brass)" />
             <span>Recent Editorial Activity</span>
           </h2>
           <Link
             href="/admin/audit"
-            style={{ fontSize: 12, color: "var(--color-kumkum)", fontWeight: 600, textDecoration: "none" }}
+            style={{ fontSize: 12, color: "var(--color-accent)", fontWeight: 600, textDecoration: "none" }}
           >
             Full Audit Logs →
           </Link>
         </div>
 
         {auditLogs.length === 0 ? (
-          <div style={{ padding: 24, textAlign: "center", color: "var(--color-soft-stone)", fontSize: 13 }}>
+          <div style={{ padding: 24, textAlign: "center", color: "var(--color-text-muted)", fontSize: 13 }}>
             No recent activity recorded.
           </div>
         ) : (
           <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
             {auditLogs.slice(0, 5).map((log) => {
               const actionColors: Record<string, string> = {
-                CREATE: "#16a34a",
-                UPDATE: "var(--color-aged-brass)",
-                DELETE: "var(--color-kumkum)",
-                PUBLISH: "#16a34a",
-                UNPUBLISH: "var(--color-soft-stone)",
-                APPROVE_CORRECTION: "#0284c7",
-                REJECT_CORRECTION: "var(--color-kumkum)",
-                STATUS_CHANGE: "#7c3aed",
+                CREATE: "var(--color-status-verified)",
+                UPDATE: "var(--color-brass)",
+                DELETE: "var(--color-accent)",
+                PUBLISH: "var(--color-status-verified)",
+                UNPUBLISH: "var(--color-text-muted)",
+                APPROVE_CORRECTION: "var(--color-ev-inscription)",
+                REJECT_CORRECTION: "var(--color-accent)",
+                STATUS_CHANGE: "var(--color-ev-inscription)",
               };
 
               return (
@@ -551,9 +551,9 @@ export default function AdminDashboardPage() {
                     alignItems: "center",
                     justifyContent: "space-between",
                     padding: "10px 14px",
-                    background: "var(--color-pale-sandalwood)",
+                    background: "var(--color-surface-alt)",
                     borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
+                    border: "1px solid var(--color-border)",
                     fontSize: 13,
                     flexWrap: "wrap",
                     gap: 8,
@@ -566,18 +566,18 @@ export default function AdminDashboardPage() {
                         fontWeight: 700,
                         padding: "2px 6px",
                         borderRadius: 4,
-                        background: actionColors[log.action] ?? "var(--color-soft-stone)",
-                        color: "#fff",
+                        background: actionColors[log.action] ?? "var(--color-text-muted)",
+                        color: "var(--color-text-inverse)",
                         textTransform: "uppercase",
                       }}
                     >
                       {log.action}
                     </span>
-                    <strong style={{ color: "var(--color-black-stone)" }}>{log.entityName}</strong>
-                    <span style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>— {log.summary}</span>
+                    <strong style={{ color: "var(--color-text-primary)" }}>{log.entityName}</strong>
+                    <span style={{ color: "var(--color-text-muted)", fontSize: 12 }}>— {log.summary}</span>
                   </div>
 
-                  <div style={{ display: "flex", alignItems: "center", gap: 12, color: "var(--color-soft-stone)", fontSize: 11 }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: 12, color: "var(--color-text-muted)", fontSize: 11 }}>
                     <span>{log.actor.name}</span>
                     <span>•</span>
                     <span suppressHydrationWarning>

@@ -60,7 +60,7 @@ export default async function StateDistrictDetailPage({
   if (!district) notFound();
 
   return (
-    <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading atlas…</div>}>
+    <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-text-muted)" }}>Loading atlas…</div>}>
       <AtlasShell
         stateName={state?.name.en || stateSlug}
         stateNameTe={state?.name.te || ""}

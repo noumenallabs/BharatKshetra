@@ -3,23 +3,24 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowLeft,
-  Route as RouteIcon,
-  Compass,
-  Clock,
-  Calendar,
-  Car,
-  MapPin,
+  ArrowUpRight,
   Bookmark,
-  Share2,
+  Car,
   CheckCircle2,
-  ExternalLink,
   ChevronRight,
+  Info,
   Printer,
+  Share2,
 } from "lucide-react";
 import { PilgrimageRoute } from "@/types";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { Breadcrumbs, Button, StatusBadge } from "@/components/ui";
+import styles from "./route-view.module.css";
+
+function formatStopNumber(order: number): string {
+  return String(order).padStart(2, "0");
+}
 
 export function CanonicalRouteView({
   route,
@@ -32,6 +33,9 @@ export function CanonicalRouteView({
   const { addSave } = useSavedPlaces();
   const [savedAll, setSavedAll] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [selectedIndex, setSelectedIndex] = useState<number>(
+    route.waypoints.length > 0 ? 0 : -1,
+  );
 
   const handleSaveAllWaypoints = () => {
     route.waypoints.forEach((w) => {
@@ -56,574 +60,244 @@ export function CanonicalRouteView({
     }
   };
 
+  const unverifiedStopsCount = route.waypoints.filter(
+    (w) => !w.recommendedStay,
+  ).length;
+  const noticeText =
+    unverifiedStopsCount > 0
+      ? `Visit timings unverified for ${unverifiedStopsCount} ${unverifiedStopsCount === 1 ? "stop" : "stops"}`
+      : "Confirm local temple darshan timings before travel";
+
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "var(--color-jasmine-canvas)",
-        fontFamily: "var(--font-sans)",
-        color: "var(--color-black-stone)",
-      }}
-    >
-      {/* Sub-navigation bar (non-header so it never clashes with global Navbar/atlas.css) */}
-      <div
-        style={{
-          borderBottom: "1px solid var(--color-light-sandalwood)",
-          background: "var(--color-jasmine-raised)",
-          padding: "10px 20px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: 10,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <Link
-            href={`/${stateSlug}`}
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 6,
-              fontSize: 13,
-              fontWeight: 600,
-              color: "var(--color-black-stone)",
-              textDecoration: "none",
-              padding: "6px 12px",
-              borderRadius: 4,
-              border: "1px solid var(--color-light-sandalwood)",
-              background: "var(--color-jasmine-canvas)",
-            }}
-          >
-            <ArrowLeft size={14} />
-            <span>State Atlas</span>
-          </Link>
-          <span style={{ color: "var(--color-sandalwood)" }}>/</span>
-          <Link
-            href="/circuits"
-            style={{
-              fontSize: 13,
-              color: "var(--color-soft-stone)",
-              fontWeight: 500,
-              textDecoration: "none",
-            }}
-          >
-            Sacred Circuits
-          </Link>
+    <div className={styles.page}>
+      <div className={styles.container}>
+        {/* Sub-bar: Breadcrumb & Print Action */}
+        <div className={styles.subbar}>
+          <Breadcrumbs
+            items={[
+              { label: "Atlas", href: `/${stateSlug}` },
+              { label: "Sacred Circuits", href: "/circuits" },
+              {
+                label:
+                  locale === "en"
+                    ? route.title.en
+                    : route.title.te || route.title.en,
+              },
+            ]}
+          />
+
+          <div className={styles.subbarActions}>
+            <Button variant="ghost" size="sm" onClick={handleShare}>
+              {copied ? <CheckCircle2 size={14} /> : <Share2 size={14} />}
+              <span>{copied ? "Copied" : "Share"}</span>
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              onClick={handleSaveAllWaypoints}
+            >
+              {savedAll ? <CheckCircle2 size={14} /> : <Bookmark size={14} />}
+              <span>{savedAll ? "Saved all stops" : "Save Itinerary"}</span>
+            </Button>
+            <Button variant="primary" size="sm" onClick={handlePrint}>
+              <Printer size={14} />
+              <span>Print Itinerary</span>
+            </Button>
+          </div>
         </div>
 
-        <button
-          type="button"
-          onClick={handlePrint}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            padding: "6px 12px",
-            border: "1px solid var(--color-light-sandalwood)",
-            background: "var(--color-jasmine-canvas)",
-            borderRadius: 4,
-            fontSize: 12,
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
-        >
-          <Printer size={13} />
-          <span>Print Itinerary</span>
-        </button>
-      </div>
-
-      {/* Main Content Area */}
-      <div
-        style={{
-          maxWidth: 960,
-          margin: "0 auto",
-          padding: "clamp(20px, 4vw, 32px) clamp(16px, 3vw, 24px) 64px",
-        }}
-      >
-        {/* Route Hero Card */}
-        <div
-          style={{
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
-            borderRadius: 8,
-            overflow: "hidden",
-            marginBottom: 32,
-            boxShadow: "0 4px 16px rgba(51, 40, 32, 0.05)",
-          }}
-        >
-          <div
-            style={{
-              padding: "32px 32px 24px",
-              background:
-                "linear-gradient(135deg, #F8EDDA 0%, #EED8B8 50%, #DFC092 100%)",
-              borderBottom: "1px solid var(--color-light-sandalwood)",
-            }}
-          >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "flex-start",
-                gap: 16,
-                flexWrap: "wrap",
-              }}
-            >
-              <div>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 8,
-                    marginBottom: 8,
-                  }}
-                >
-                  <span
-                    style={{
-                      background: "var(--color-kumkum)",
-                      color: "#fff",
-                      fontSize: 11,
-                      fontWeight: 700,
-                      padding: "3px 8px",
-                      borderRadius: 4,
-                      textTransform: "uppercase",
-                      letterSpacing: "0.06em",
-                    }}
-                  >
-                    Pilgrimage Circuit
-                  </span>
-                  <span
-                    style={{
-                      background: "rgba(51, 40, 32, 0.08)",
-                      color: "var(--color-black-stone)",
-                      fontSize: 11,
-                      fontWeight: 600,
-                      padding: "3px 8px",
-                      borderRadius: 4,
-                    }}
-                  >
-                    {route.theme}
-                  </span>
-                </div>
-
-                <h1
-                  style={{
-                    fontFamily: "var(--font-telugu), serif",
-                    fontSize: "clamp(22px, 4vw, 32px)",
-                    lineHeight: 1.2,
-                    fontWeight: 600,
-                    margin: "0 0 6px",
-                    color: "var(--color-black-stone)",
-                  }}
-                >
-                  {locale === "en" ? route.title.en : route.title.te}
-                </h1>
-
-                {route.title.te && (
-                  <p
-                    style={{
-                      fontFamily: "var(--font-telugu), serif",
-                      fontSize: 18,
-                      color: "var(--color-kumkum)",
-                      margin: "0 0 12px",
-                    }}
-                  >
-                    {route.title.te}
-                  </p>
-                )}
-
-                <p
-                  style={{
-                    fontSize: 15,
-                    lineHeight: 1.6,
-                    color: "var(--color-black-stone)",
-                    maxWidth: 720,
-                    margin: 0,
-                  }}
-                >
-                  {locale === "en"
-                    ? route.description
-                    : route.descriptionTe || route.description}
-                </p>
-              </div>
-
-              {/* Action Buttons */}
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <button
-                  onClick={handleSaveAllWaypoints}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "8px 14px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-kumkum)",
-                    background: savedAll ? "#16a34a" : "var(--color-kumkum)",
-                    color: "#fff",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    transition: "all 0.15s ease",
-                  }}
-                >
-                  {savedAll ? (
-                    <CheckCircle2 size={14} />
-                  ) : (
-                    <Bookmark size={14} />
-                  )}
-                  <span>
-                    {savedAll ? "Saved all stops!" : "Save Full Circuit"}
-                  </span>
-                </button>
-
-                <button
-                  onClick={handleShare}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "8px 14px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
-                    color: "var(--color-black-stone)",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    cursor: "pointer",
-                  }}
-                >
-                  {copied ? (
-                    <CheckCircle2 size={14} color="#16a34a" />
-                  ) : (
-                    <Share2 size={14} />
-                  )}
-                  <span>{copied ? "Copied" : "Share"}</span>
-                </button>
-              </div>
-            </div>
-
-            {/* Circuit Key Stats Row */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-                gap: 16,
-                marginTop: 24,
-                paddingTop: 20,
-                borderTop: "1px solid rgba(223, 192, 146, 0.6)",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <Compass size={20} color="var(--color-kumkum)" />
-                <div>
-                  <small
-                    style={{
-                      display: "block",
-                      fontSize: 11,
-                      color: "var(--color-soft-stone)",
-                      textTransform: "uppercase",
-                      fontWeight: 700,
-                    }}
-                  >
-                    Geographic Span
-                  </small>
-                  <strong style={{ fontSize: 13.5 }}>
-                    {route.geographicSpan}
-                  </strong>
-                </div>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <RouteIcon size={20} color="var(--color-aged-brass)" />
-                <div>
-                  <small
-                    style={{
-                      display: "block",
-                      fontSize: 11,
-                      color: "var(--color-soft-stone)",
-                      textTransform: "uppercase",
-                      fontWeight: 700,
-                    }}
-                  >
-                    Total Distance
-                  </small>
-                  <strong style={{ fontSize: 13.5 }}>
-                    {route.totalDistanceKm && route.totalDistanceKm > 0
-                      ? `~${route.totalDistanceKm} km`
-                      : "Distance not yet verified"}
-                  </strong>
-                </div>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <Calendar size={20} color="#0284c7" />
-                <div>
-                  <small
-                    style={{
-                      display: "block",
-                      fontSize: 11,
-                      color: "var(--color-soft-stone)",
-                      textTransform: "uppercase",
-                      fontWeight: 700,
-                    }}
-                  >
-                    Recommended Duration
-                  </small>
-                  <strong style={{ fontSize: 13.5 }}>
-                    {route.estimatedDays && route.estimatedDays > 0
-                      ? `${route.estimatedDays} Days`
-                      : "Duration not yet verified"}
-                  </strong>
-                </div>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <MapPin size={20} color="#059669" />
-                <div>
-                  <small
-                    style={{
-                      display: "block",
-                      fontSize: 11,
-                      color: "var(--color-soft-stone)",
-                      textTransform: "uppercase",
-                      fontWeight: 700,
-                    }}
-                  >
-                    Sacred Waypoints
-                  </small>
-                  <strong style={{ fontSize: 13.5 }}>
-                    {route.waypoints.length} Shrines
-                  </strong>
-                </div>
-              </div>
-            </div>
+        {/* Flat Bilingual Editorial Header Band */}
+        <section className={styles.header}>
+          <div className={styles.kickerRow}>
+            <p className={styles.kicker}>Pilgrimage Circuit</p>
+            {route.theme ? (
+              <StatusBadge variant="neutral" shape="square">
+                {route.theme}
+              </StatusBadge>
+            ) : null}
           </div>
 
-          {/* Transport Guidance */}
-          {route.transportAdvice && (
-            <div
-              style={{
-                padding: "16px 32px",
-                background: "var(--color-pale-sandalwood)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                alignItems: "flex-start",
-                gap: 12,
-              }}
-            >
-              <Car
-                size={18}
-                color="var(--color-aged-brass)"
-                style={{ marginTop: 2, flexShrink: 0 }}
-              />
-              <div>
-                <strong
-                  style={{
-                    display: "block",
-                    fontSize: 13,
-                    color: "var(--color-black-stone)",
-                    marginBottom: 2,
-                  }}
-                >
-                  Road & Transit Logistics:
-                </strong>
-                <p
-                  style={{
-                    fontSize: 13,
-                    lineHeight: 1.5,
-                    color: "var(--color-soft-stone)",
-                    margin: 0,
-                  }}
-                >
-                  {route.transportAdvice}
-                </p>
-              </div>
-            </div>
-          )}
-        </div>
-
-        {/* Sequential Waypoint Timeline */}
-        <section>
-          <div
-            style={{
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "space-between",
-              marginBottom: 20,
-            }}
-          >
-            <h2
-              style={{
-                fontFamily: "var(--font-telugu), serif",
-                fontSize: 24,
-                margin: 0,
-              }}
-            >
-              Sequential Pilgrimage Itinerary
-            </h2>
-            <span style={{ fontSize: 13, color: "var(--color-soft-stone)" }}>
-              {route.waypoints.length} Ordered Shrines
-            </span>
+          <div className={styles.titleRow}>
+            <h1 className={styles.title}>
+              {locale === "en"
+                ? route.title.en
+                : route.title.te || route.title.en}
+            </h1>
+            {route.title.te && locale === "en" ? (
+              <span className={styles.titleLocal} lang="te">
+                {route.title.te}
+              </span>
+            ) : null}
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-            {route.waypoints.map((wp, index) => (
-              <div
-                key={wp.templeSlug || index}
-                style={{
-                  background: "var(--color-jasmine-raised)",
-                  border: "1px solid var(--color-light-sandalwood)",
-                  borderRadius: 8,
-                  padding: "24px",
-                  display: "flex",
-                  gap: 20,
-                  boxShadow: "0 2px 8px rgba(51, 40, 32, 0.03)",
-                  position: "relative",
-                }}
-              >
-                {/* Step Order Badge */}
-                <div
-                  style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: "50%",
-                    background: "var(--color-kumkum)",
-                    color: "#fff",
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontWeight: 700,
-                    fontSize: 16,
-                    flexShrink: 0,
-                    boxShadow: "0 2px 6px rgba(197, 40, 61, 0.25)",
-                  }}
-                >
-                  {wp.order}
-                </div>
+          <p className={styles.description}>
+            {locale === "en"
+              ? route.description
+              : route.descriptionTe || route.description}
+          </p>
+        </section>
 
-                {/* Waypoint Details */}
-                <div style={{ flex: 1 }}>
-                  <div
-                    style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "flex-start",
-                      gap: 12,
-                      flexWrap: "wrap",
-                    }}
+        {/* Hairline-Bordered Horizontal Summary Strip */}
+        <section aria-label="Circuit summary" className={styles.summaryStrip}>
+          <div className={styles.summaryCell}>
+            <p className={styles.summaryLabel}>Itinerary</p>
+            <p className={styles.summaryValue}>
+              {route.waypoints.length} Stops
+            </p>
+          </div>
+          <div className={styles.summaryCell}>
+            <p className={styles.summaryLabel}>Distance</p>
+            <p className={styles.summaryValue}>
+              {route.totalDistanceKm && route.totalDistanceKm > 0
+                ? `${route.totalDistanceKm} km`
+                : "Not verified"}
+            </p>
+          </div>
+          <div className={styles.summaryCell}>
+            <p className={styles.summaryLabel}>Duration</p>
+            <p className={styles.summaryValue}>
+              {route.estimatedDays && route.estimatedDays > 0
+                ? `${route.estimatedDays} ${route.estimatedDays === 1 ? "Day" : "Days"}`
+                : "Not verified"}
+            </p>
+          </div>
+          <div className={styles.summaryNotice} role="status">
+            <Info
+              size={16}
+              className={styles.summaryNoticeIcon}
+              aria-hidden="true"
+            />
+            <span>{noticeText}</span>
+          </div>
+        </section>
+
+        {route.transportAdvice ? (
+          <div className={styles.transportRow}>
+            <Car
+              size={16}
+              className={styles.transportIcon}
+              aria-hidden="true"
+            />
+            <div>
+              <strong>Road &amp; Transit:</strong> {route.transportAdvice}
+            </div>
+          </div>
+        ) : null}
+
+        {/* Vertical Numbered Gazetteer Stop List */}
+        <section aria-label="Temple Stops" className={styles.stopsSection}>
+          <div className={styles.stopsList}>
+            {route.waypoints.map((wp, index) => {
+              const isSelected = index === selectedIndex;
+              const directionsUrl = wp.coordinates
+                ? `https://www.google.com/maps/dir/?api=1&destination=${wp.coordinates.lat},${wp.coordinates.lng}`
+                : null;
+
+              return (
+                <article
+                  key={wp.templeSlug || index}
+                  className={
+                    isSelected ? styles.stopRowSelected : styles.stopRow
+                  }
+                >
+                  <button
+                    type="button"
+                    className={styles.stopTrigger}
+                    aria-expanded={isSelected}
+                    onClick={() => setSelectedIndex(isSelected ? -1 : index)}
                   >
-                    <div>
-                      <h3
-                        style={{
-                          fontSize: 18,
-                          fontWeight: 700,
-                          margin: "0 0 4px",
-                          color: "var(--color-black-stone)",
-                        }}
-                      >
+                    <span
+                      className={
+                        isSelected
+                          ? `${styles.stopNumber} ${styles.stopNumberSelected}`
+                          : styles.stopNumber
+                      }
+                    >
+                      {formatStopNumber(wp.order)}
+                    </span>
+
+                    <div className={styles.stopNames}>
+                      <h2 className={styles.stopName}>
                         {locale === "en"
                           ? wp.templeName.en
                           : wp.templeName.te || wp.templeName.en}
-                      </h3>
-                      {wp.templeName.te && (
-                        <p
-                          style={{
-                            fontFamily: "var(--font-telugu), serif",
-                            fontSize: 14,
-                            color: "var(--color-kumkum)",
-                            margin: "0 0 8px",
-                          }}
-                        >
+                      </h2>
+                      {wp.templeName.te && locale === "en" ? (
+                        <span className={styles.stopNameLocal} lang="te">
                           {wp.templeName.te}
-                        </p>
-                      )}
+                        </span>
+                      ) : null}
                     </div>
 
-                    <div
-                      style={{ display: "flex", alignItems: "center", gap: 8 }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 4,
-                          fontSize: 12,
-                          fontWeight: 600,
-                          padding: "4px 10px",
-                          borderRadius: 20,
-                          background: "var(--color-pale-sandalwood)",
-                          color: "var(--color-aged-brass)",
-                          border: "1px solid var(--color-light-sandalwood)",
-                        }}
-                      >
-                        <Clock size={12} />
-                        <span>{wp.recommendedStay}</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  {wp.notes && (
-                    <p
-                      style={{
-                        fontSize: 14,
-                        lineHeight: 1.6,
-                        color: "var(--color-soft-stone)",
-                        margin: "10px 0 16px",
-                      }}
-                    >
-                      {wp.notes}
+                    <p className={styles.stopLocation}>
+                      {route.geographicSpan || "Sacred waypoint"}
                     </p>
-                  )}
 
-                  {/* Waypoint Actions */}
-                  <div
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 14,
-                      paddingTop: 12,
-                      borderTop: "1px solid var(--color-pale-sandalwood)",
-                    }}
-                  >
-                    <Link
-                      href={`/${stateSlug}/temples/${wp.templeSlug}`}
-                      style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 4,
-                        fontSize: 13,
-                        fontWeight: 600,
-                        color: "var(--color-kumkum)",
-                        textDecoration: "none",
-                      }}
-                    >
-                      <span>Explore Temple Profile & Story</span>
-                      <ChevronRight size={14} />
-                    </Link>
+                    <div className={styles.stopEnd}>
+                      {isSelected && directionsUrl ? (
+                        <a
+                          href={directionsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={styles.directionsLink}
+                          onClick={(e) => e.stopPropagation()}
+                        >
+                          <span>Directions</span>
+                          <ArrowUpRight size={14} aria-hidden="true" />
+                        </a>
+                      ) : wp.recommendedStay ? (
+                        <StatusBadge variant="neutral" shape="square">
+                          {wp.recommendedStay}
+                        </StatusBadge>
+                      ) : null}
+                    </div>
+                  </button>
 
-                    {wp.coordinates && (
-                      <a
-                        href={`https://www.google.com/maps/search/?api=1&query=${wp.coordinates.lat},${wp.coordinates.lng}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 4,
-                          fontSize: 12,
-                          color: "var(--color-soft-stone)",
-                          textDecoration: "none",
-                        }}
-                      >
-                        <MapPin size={12} />
-                        <span>View Map Coordinates</span>
-                        <ExternalLink size={10} />
-                      </a>
-                    )}
-                  </div>
-                </div>
-              </div>
-            ))}
+                  {isSelected ? (
+                    <div className={styles.stopDetails}>
+                      <div className={styles.stopDetailsInner}>
+                        <div>
+                          <p className={styles.detailLabel}>Recommended Stay</p>
+                          <p className={styles.detailValue}>
+                            {wp.recommendedStay || "Not yet verified"}
+                          </p>
+                        </div>
+
+                        <div>
+                          <p className={styles.detailLabel}>Sanctum Notes</p>
+                          <p className={styles.detailNotes}>
+                            {wp.notes ||
+                              "Detailed sanctum notes are being compiled from verified sources."}
+                          </p>
+                        </div>
+
+                        <div className={styles.stopActionsRow}>
+                          <Link
+                            href={`/${stateSlug}/temples/${wp.templeSlug}`}
+                            className={styles.profileLink}
+                          >
+                            <span>Open Temple Entry</span>
+                            <ChevronRight size={14} aria-hidden="true" />
+                          </Link>
+
+                          {directionsUrl ? (
+                            <a
+                              href={directionsUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={styles.directionsLink}
+                            >
+                              <span>Open in Maps</span>
+                              <ArrowUpRight size={13} aria-hidden="true" />
+                            </a>
+                          ) : null}
+                        </div>
+                      </div>
+                    </div>
+                  ) : null}
+                </article>
+              );
+            })}
           </div>
         </section>
       </div>
