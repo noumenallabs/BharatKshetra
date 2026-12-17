@@ -31,6 +31,9 @@ const ROUTES = [
   { caseId: 'PUB-ATL-001', route: '/andhra-pradesh', state: 'statewide-map' },
   { caseId: 'PUB-SRC-001', route: '/search', state: 'initial' },
   { caseId: 'PUB-SAV-001', route: '/saved', state: 'empty' },
+  { caseId: 'PUB-LAB-001', route: '/design-lab', state: 'design-lab' },
+  { caseId: 'PUB-TMP-001', route: '/andhra-pradesh/temples/srisailam-bhramaramba-mallikarjuna-temple', state: 'canonical-temple' },
+  { caseId: 'PUB-CIR-001', route: '/circuits/pancharama-kshetrams', state: 'pilgrimage-circuit' },
   { caseId: 'PUB-STA-006', route: '/unknown-route-404', state: '404' },
 ];
 

@@ -1,5 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
+const chromiumExecutable = process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE || undefined;
+
 /**
  * Dvara Visual QA Playwright Config
  * Implements docs/qa/2026-09-01-dvara-manual-visual-test-plan.md §4 (browsers, viewports) + §2 (screenshot naming)
@@ -44,7 +46,11 @@ export default defineConfig({
     // B1 chromium - full plan
     {
       name: 'B1-chromium-V1-1440x900',
-      use: { ...devices['Desktop Chrome'], viewport: { width: 1440, height: 900 } },
+      use: {
+        ...devices['Desktop Chrome'],
+        viewport: { width: 1440, height: 900 },
+        ...(chromiumExecutable ? { launchOptions: { executablePath: chromiumExecutable } } : {}),
+      },
     },
     {
       name: 'B1-chromium-V2-1280x800',
@@ -60,7 +66,12 @@ export default defineConfig({
     },
     {
       name: 'B1-chromium-V5-390x844',
-      use: { ...devices['iPhone 12'], viewport: { width: 390, height: 844 } },
+      use: {
+        ...devices['iPhone 12'],
+        browserName: 'chromium',
+        viewport: { width: 390, height: 844 },
+        ...(chromiumExecutable ? { launchOptions: { executablePath: chromiumExecutable } } : {}),
+      },
     },
     {
       name: 'B1-chromium-V6-360x800',

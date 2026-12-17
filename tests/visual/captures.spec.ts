@@ -52,6 +52,9 @@ const ROUTES: Array<{ caseId: string; route: string; state: string; viewports: s
   { caseId: 'PUB-TMP-011', route: '/andhra-pradesh/temples/srisailam-bhramaramba-mallikarjuna-temple', state: 'long-content-stress', viewports: ['320x568'] },
   // Saved
   { caseId: 'PUB-SAV-001', route: '/saved', state: 'empty', viewports: ['1440x900', '390x844'] },
+  // Design Lab (dev-gated) & Pilgrimage Circuit
+  { caseId: 'PUB-LAB-001', route: '/design-lab', state: 'design-lab', viewports: ['1440x900', '390x844'] },
+  { caseId: 'PUB-CIR-001', route: '/circuits/pancharama-kshetrams', state: 'pilgrimage-circuit', viewports: ['1440x900', '390x844'] },
   // Routes (routes table empty in seed → missing-route 404 is the honest state)
   { caseId: 'PUB-RTE-001', route: '/andhra-pradesh/routes/panchavati-circuit', state: 'missing-route-404', viewports: ['1440x900', '390x844'] },
   // Corrections
