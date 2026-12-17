@@ -5,6 +5,12 @@ import useSWR from "swr";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { DistrictWithCount } from "@/lib/queries/public";
 import type { MapCamera } from "@/lib/atlas/url-state";
+import {
+  buildDistrictTemplesUrl,
+  buildMvtTileQueryString,
+  buildMvtTileUrl,
+  matchesFacilityFilter,
+} from "@/lib/atlas/tile-filters";
 import { ZoomIn, ZoomOut, LocateFixed } from "lucide-react";
 import { Glyph } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
@@ -486,12 +492,17 @@ export function AtlasMap({
   const [fallbackMode, setFallbackMode] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [focusedDistrict, setFocusedDistrict] = useState<string | null>(null);
+  const filtersRef = useRef(filters);
+  useEffect(() => {
+    filtersRef.current = filters;
+  }, [filters]);
   const lastMvtStateRef = useRef<string>(stateSlug);
+  const lastMvtQueryRef = useRef<string>(buildMvtTileQueryString(stateSlug, filters));
   const prevSelectedDistrictRef = useRef<string | null>(selectedDistrict);
   const prevStateSlugRef = useRef<string>(stateSlug);
   // Overview mode renders live PostGIS MVT vector dots; only fetch district JSON when a district is selected.
   const templeApiUrl = selectedDistrict
-    ? `/api/v1/temples?district=${encodeURIComponent(selectedDistrict)}&limit=100`
+    ? buildDistrictTemplesUrl(selectedDistrict, filters, 100)
     : null;
 
   const { data: districtTemplesData } = useSWR(
@@ -562,7 +573,7 @@ export function AtlasMap({
   }, [districtTemplesData]);
 
   const preloadDistrict = useCallback((slug: string) => {
-    fetch(`/api/v1/temples?district=${encodeURIComponent(slug)}&limit=100`, {
+    fetch(buildDistrictTemplesUrl(slug, filtersRef.current, 100), {
       headers: { accept: "application/json" },
     }).catch(() => {});
   }, []);
@@ -1035,13 +1046,11 @@ export function AtlasMap({
 
         // Live PostGIS Mapbox Vector Tile (MVT) source serving all 33,000+ published temples pan-India
         const tileOrigin = typeof window !== "undefined" ? window.location.origin : "";
-        const mvtStateParam =
-          stateSlug && stateSlug !== "all" && stateSlug !== "pan-india"
-            ? `?state=${encodeURIComponent(stateSlug)}`
-            : "";
+        const initialMvtQuery = buildMvtTileQueryString(stateSlug, filtersRef.current);
+        lastMvtQueryRef.current = initialMvtQuery;
         map.addSource("temples-mvt", {
           type: "vector",
-          tiles: [`${tileOrigin}/api/v1/tiles/{z}/{x}/{y}${mvtStateParam}`],
+          tiles: [`${tileOrigin}/api/v1/tiles/{z}/{x}/{y}${initialMvtQuery}`],
           minzoom: 3,
           maxzoom: 16,
         });
@@ -1702,11 +1711,7 @@ export function AtlasMap({
         if (!matchesSettingFilter(t, filters.setting)) {
           return false;
         }
-        if (
-          filters.facility.length > 0 &&
-          t.features.length > 0 &&
-          !filters.facility.some((f) => t.features.includes(f))
-        ) {
+        if (!matchesFacilityFilter(t.features, filters.facility)) {
           return false;
         }
         return true;
@@ -1862,33 +1867,37 @@ export function AtlasMap({
     }
   }, [selectedTemple, districtTemples, mapReady, fallbackMode, webglSupported, mapError]);
 
-  // Keep live PostGIS MVT vector tiles & AP district polygon visibility synchronized only when stateSlug changes
+  // Keep live PostGIS MVT vector tiles synchronized whenever stateSlug or filters change,
+  // and keep AP district polygon visibility synchronized when stateSlug changes.
   useEffect(() => {
     if (!mapReady || fallbackMode || !webglSupported || mapError) return;
-    if (lastMvtStateRef.current === stateSlug) return;
-    lastMvtStateRef.current = stateSlug;
     const map = mapRef.current;
     if (!map) return;
-    const mvtSource = map.getSource("temples-mvt") as any;
-    if (mvtSource && typeof mvtSource.setTiles === "function") {
-      const origin = typeof window !== "undefined" ? window.location.origin : "";
-      const param =
-        stateSlug && stateSlug !== "all" && stateSlug !== "pan-india"
-          ? `?state=${encodeURIComponent(stateSlug)}`
-          : "";
-      try {
-        mvtSource.setTiles([`${origin}/api/v1/tiles/{z}/{x}/{y}${param}`]);
-      } catch {}
+
+    const nextMvtQuery = buildMvtTileQueryString(stateSlug, filters);
+    if (lastMvtQueryRef.current !== nextMvtQuery) {
+      lastMvtQueryRef.current = nextMvtQuery;
+      const mvtSource = map.getSource("temples-mvt") as any;
+      if (mvtSource && typeof mvtSource.setTiles === "function") {
+        const origin = typeof window !== "undefined" ? window.location.origin : "";
+        try {
+          mvtSource.setTiles([buildMvtTileUrl(origin, stateSlug, filters)]);
+        } catch {}
+      }
     }
-    const apVis = stateSlug === "andhra-pradesh" ? "visible" : "none";
-    ["district-fill", "district-stroke", "district-hover", "district-label"].forEach((layerId) => {
-      try {
-        if (map.getLayer(layerId)) {
-          map.setLayoutProperty(layerId, "visibility", apVis);
-        }
-      } catch {}
-    });
-  }, [stateSlug, mapReady, fallbackMode, webglSupported, mapError]);
+
+    if (lastMvtStateRef.current !== stateSlug) {
+      lastMvtStateRef.current = stateSlug;
+      const apVis = stateSlug === "andhra-pradesh" ? "visible" : "none";
+      ["district-fill", "district-stroke", "district-hover", "district-label"].forEach((layerId) => {
+        try {
+          if (map.getLayer(layerId)) {
+            map.setLayoutProperty(layerId, "visibility", apVis);
+          }
+        } catch {}
+      });
+    }
+  }, [stateSlug, filters, mapReady, fallbackMode, webglSupported, mapError]);
 
   const stepZoom = useCallback((delta: number) => {
     const map = mapRef.current;

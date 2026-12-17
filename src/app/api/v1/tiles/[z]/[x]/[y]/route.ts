@@ -1,6 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
 import { sql } from "kysely";
+import {
+  getTileCacheControl,
+  parseTileFilterParams,
+} from "@/lib/atlas/tile-filters";
 
 export const dynamic = "force-dynamic";
 
@@ -32,6 +36,16 @@ export async function GET(
   const track = searchParams.get("track");
   const state = searchParams.get("state");
 
+  const parsedFilters = parseTileFilterParams(searchParams);
+  if (!parsedFilters.ok) {
+    return new NextResponse(parsedFilters.error, { status: 400 });
+  }
+  const { tradition: traditions, setting: settings, facility: facilities } = parsedFilters.filters;
+  const isFiltered =
+    parsedFilters.hasFacetFilters ||
+    Boolean(era && era !== "all") ||
+    Boolean(track);
+
   try {
     const db = getDb();
 
@@ -42,6 +56,37 @@ export async function GET(
     const eraFilter =
       era && era !== "all" ? sql`AND t.era_category = ${era}` : sql``;
     const trackFilter = track ? sql`AND t.admission_track = ${track}` : sql``;
+    const traditionFilter =
+      traditions.length > 0
+        ? sql`AND EXISTS (
+            SELECT 1
+            FROM temple_traditions tt
+            INNER JOIN traditions tr ON tr.id = tt.tradition_id
+            WHERE tt.temple_id = t.id
+              AND tr.slug IN (${sql.join(traditions.map((v) => sql`${v}`), sql`, `)})
+          )`
+        : sql``;
+    const settingFilter =
+      settings.length > 0
+        ? sql`AND EXISTS (
+            SELECT 1
+            FROM temple_settings ts
+            INNER JOIN settings s ON s.id = ts.setting_id
+            WHERE ts.temple_id = t.id
+              AND s.slug IN (${sql.join(settings.map((v) => sql`${v}`), sql`, `)})
+          )`
+        : sql``;
+    const facilityFilter =
+      facilities.length > 0
+        ? sql`AND EXISTS (
+            SELECT 1
+            FROM temple_facilities tf
+            INNER JOIN facility_types ft ON ft.id = tf.facility_id
+            WHERE tf.temple_id = t.id
+              AND ft.slug IN (${sql.join(facilities.map((v) => sql`${v}`), sql`, `)})
+              AND tf.status IN ('available', 'limited')
+          )`
+        : sql``;
 
     // At low zoom levels (z <= 7), thousands of shrines fall into the same few pixels.
     // Snap to a zoom-scaled degree grid and keep the highest-prominence shrine per cell.
@@ -75,6 +120,9 @@ export async function GET(
           ${stateFilter}
           ${eraFilter}
           ${trackFilter}
+          ${traditionFilter}
+          ${settingFilter}
+          ${facilityFilter}
         ORDER BY
           ST_SnapToGrid(t.location, bounds.g),
           CASE t.prominence
@@ -132,6 +180,9 @@ export async function GET(
           ${stateFilter}
           ${eraFilter}
           ${trackFilter}
+          ${traditionFilter}
+          ${settingFilter}
+          ${facilityFilter}
       )
       SELECT ST_AsMVT(mvtgeom.*, 'temples') AS mvt FROM mvtgeom;
     `;
@@ -143,7 +194,7 @@ export async function GET(
       return new NextResponse(null, {
         status: 204,
         headers: {
-          "Cache-Control": "public, max-age=86400, s-maxage=604800",
+          "Cache-Control": getTileCacheControl(204, isFiltered),
           "Surrogate-Key": "catalog:all mvt:tiles",
         },
       });
@@ -155,7 +206,7 @@ export async function GET(
     const body = mvtBuffer;
     const headers: Record<string, string> = {
       "Content-Type": "application/vnd.mapbox-vector-tile",
-      "Cache-Control": "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+      "Cache-Control": getTileCacheControl(200, isFiltered),
       "Surrogate-Key": "catalog:all mvt:tiles",
     };
 

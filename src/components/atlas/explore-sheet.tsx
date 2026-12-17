@@ -10,6 +10,7 @@ import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import type { MapViewport, UserLocation } from "./atlas-map";
 import { directionsUrl, formatDistance, haversineKm } from "@/lib/geo/distance";
+import { buildExploreTemplesUrl, matchesFacilityFilter } from "@/lib/atlas/tile-filters";
 import { SACRED_ROUTES, type SacredRoute } from "./route-band";
 
 export type SheetSnap = "peek" | "half" | "full";
@@ -148,9 +149,7 @@ function matchesSetting(t: ExploreTemple, wanted: string[]): boolean {
 }
 
 function matchesFacility(t: ExploreTemple, wanted: string[]): boolean {
-  // Honest: a temple with no facility data is kept, never hidden by a facility filter.
-  if (wanted.length === 0 || t.features.length === 0) return true;
-  return wanted.some((f) => t.features.includes(f));
+  return matchesFacilityFilter(t.features, wanted);
 }
 
 // ── Data normalisation (list item and detail share the same core fields) ────
@@ -288,16 +287,20 @@ export function ExploreSheet({
   const suppressClickUntil = useRef(0);
   const { savedTempleIds, toggleSave } = useSavedPlaces();
 
-  // Query key: bbox (3 decimals), zoom gate, locale. Near is sent only once the user has located
-  // themselves; otherwise the list is ordered by editorial prominence. Filters are applied client-side.
+  // Query key: bbox (3 decimals), zoom gate, locale, and canonical active filters.
+  // Near is sent only once the user has located themselves; otherwise ordered by editorial prominence.
   const bboxParam = viewport ? viewport.bbox.map(r3).join(",") : null;
   const nearParam = userLocation ? `${r3(userLocation.lat)},${r3(userLocation.lng)}` : null;
   const listEnabled = Boolean(viewport && viewport.zoom >= ZOOM_LIST_MIN);
   const listKey =
     listEnabled && bboxParam
-      ? nearParam
-        ? `/api/v1/temples?bbox=${bboxParam}&limit=${LIST_LIMIT}&near=${nearParam}&sort=distance&locale=${locale}`
-        : `/api/v1/temples?bbox=${bboxParam}&limit=${LIST_LIMIT}&sort=prominence&locale=${locale}`
+      ? buildExploreTemplesUrl({
+          bbox: bboxParam,
+          limit: LIST_LIMIT,
+          locale,
+          near: nearParam,
+          filters,
+        })
       : null;
 
   const {
@@ -670,22 +673,20 @@ export function ExploreSheet({
     );
   } else if (!listRaw && listLoading) {
     body = <p className="explore-empty">Loading temples…</p>;
-  } else if (listAll.length === 0) {
-    body = (
-      <div className="explore-empty">
-        <p>No published temples in this area.</p>
-        <p className="explore-empty-sub">Pan or zoom out to see more.</p>
-      </div>
-    );
   } else if (list.length === 0) {
-    body = (
+    body = hasFilters ? (
       <div className="explore-empty">
         <p>No temples match these filters.</p>
-        {hasFilters && onClearFilters && (
+        {onClearFilters && (
           <button type="button" className="explore-back" onClick={onClearFilters}>
             Clear filters
           </button>
         )}
+      </div>
+    ) : (
+      <div className="explore-empty">
+        <p>No published temples in this area.</p>
+        <p className="explore-empty-sub">Pan or zoom out to see more.</p>
       </div>
     );
   } else {
