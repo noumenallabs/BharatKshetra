@@ -44,6 +44,12 @@ describe("Database Fail-Closed & Connection Configuration", () => {
     assert.strictEqual(MIGRATIONS[1].name, "v002_governance_and_jobs");
     assert.ok(MIGRATIONS[1].checksum.length > 0);
     assert.strictEqual(typeof MIGRATIONS[1].up, "function");
+
+    const v015 = MIGRATIONS.find((m) => m.name === "v015_search_trgm_indexes");
+    assert.ok(v015, "expected v015_search_trgm_indexes to be registered");
+    assert.ok(v015.checksum.length > 0);
+    assert.strictEqual(typeof v015.up, "function");
+    assert.strictEqual(typeof v015.down, "function");
   });
 
   describe("closeDb() Lifecycle and Pool Teardown", () => {

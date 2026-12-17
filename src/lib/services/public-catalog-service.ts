@@ -435,76 +435,94 @@ export class PublicCatalogService {
       stateId = state.id;
     }
 
-    // 1. Search Published Temples
-    let templeQuery = db
-      .selectFrom("temples as t")
-      .innerJoin("districts as d", "d.id", "t.district_id")
-      .innerJoin("states as s", "s.id", "t.state_id")
-      .select([
-        "t.id",
-        "t.canonical_slug as slug",
-        "t.name_en as nameEn",
-        "t.name_te as nameTe",
-        "t.locality_en as localityEn",
-        "t.locality_te as localityTe",
-        "d.name_en as districtName",
-        "d.slug as districtSlug",
-        "s.name_en as stateName",
-        "s.slug as stateSlug",
-        "t.prominence",
-        "t.evidence_tier as evidenceTier",
-      ])
-      .select(
-        sql<number>`(
-          -- FTS English rank (weight: 5.0)
-          coalesce(ts_rank_cd(t.search_document_en, plainto_tsquery('english', unaccent(${q}))), 0) * 5.0
-          -- Trigram similarity on English name (weight: 4.0)
-          + (similarity(unaccent(t.name_en), unaccent(${q})) * 4.0)
-          -- Trigram similarity on Telugu name (weight: 4.0)
-          + (similarity(coalesce(t.name_te, ''), ${q}) * 4.0)
-          -- Exact name match boost (weight: 8.0)
-          + (CASE WHEN lower(unaccent(t.name_en)) = lower(unaccent(${q})) OR t.name_te = ${q} THEN 8.0 ELSE 0.0 END)
-          -- Name prefix match boost (weight: 4.0)
-          + (CASE WHEN lower(unaccent(t.name_en)) LIKE lower(unaccent(${q})) || '%' OR t.name_te LIKE ${q} || '%' THEN 4.0 ELSE 0.0 END)
-          -- Editorial prominence boost (weight: 1.0)
-          + (CASE WHEN t.prominence = 'flagship' THEN 1.0 ELSE 0.0 END)
-          -- Evidence tier ordering: governed above source-attributed above community
-          + (CASE t.evidence_tier WHEN 'governed' THEN 1.0 WHEN 'source_attributed' THEN 0.5 ELSE 0.0 END)
-        )`.as("rankScore")
-      )
-      .where("t.status", "=", "published")
-      .where(inPublicProjection("t.id"))
-      .where((eb) =>
-        eb.or([
-          sql<boolean>`t.search_document_en @@ plainto_tsquery('english', unaccent(${q}))`,
-          sql<boolean>`similarity(unaccent(t.name_en), unaccent(${q})) > 0.2`,
-          sql<boolean>`similarity(coalesce(t.name_te, ''), ${q}) > 0.2`,
-          sql<boolean>`unaccent(t.name_en) ILIKE '%' || unaccent(${q}) || '%'`,
-          sql<boolean>`t.name_te ILIKE '%' || ${q} || '%'`,
-          sql<boolean>`unaccent(t.locality_en) ILIKE '%' || unaccent(${q}) || '%'`,
-          eb.exists(
-            eb
-              .selectFrom("temple_names as tn")
-              .whereRef("tn.temple_id", "=", "t.id")
-              .where((ebTn) =>
-                ebTn.or([
-                  sql<boolean>`similarity(unaccent(tn.text), unaccent(${q})) > 0.25`,
-                  sql<boolean>`unaccent(tn.text) ILIKE '%' || unaccent(${q}) || '%'`,
-                ])
-              )
-          ),
-        ])
-      );
+    // 1. Search Published Temples using indexed immutable_unaccent() trigram & FTS predicates
+    // inside a read-only transaction so SET LOCAL pg_trgm.similarity_threshold never leaks to pooled connections.
+    const templePromise = db
+      .transaction()
+      .setAccessMode("read only")
+      .execute(async (trx) => {
+        await sql`SET LOCAL pg_trgm.similarity_threshold = 0.2`.execute(trx);
 
-    if (stateId) {
-      templeQuery = templeQuery.where("t.state_id", "=", stateId);
-    }
+        let directMatches = trx
+          .selectFrom("temples as t")
+          .select("t.id as id")
+          .where("t.status", "=", "published")
+          .where((eb) =>
+            eb.or([
+              sql<boolean>`t.search_document_en @@ plainto_tsquery('english', immutable_unaccent(${q}))`,
+              sql<boolean>`immutable_unaccent(t.name_en) % immutable_unaccent(${q})`,
+              sql<boolean>`t.name_te % ${q}`,
+              sql<boolean>`immutable_unaccent(t.name_en) ILIKE '%' || immutable_unaccent(${q}) || '%'`,
+              sql<boolean>`t.name_te ILIKE '%' || ${q} || '%'`,
+              sql<boolean>`immutable_unaccent(t.locality_en) ILIKE '%' || immutable_unaccent(${q}) || '%'`,
+            ])
+          );
 
-    const templeResults = await templeQuery
-      .orderBy(sql`"rankScore"`, "desc")
-      .orderBy("t.name_en", "asc")
-      .limit(limit)
-      .execute();
+        if (stateId) {
+          directMatches = directMatches.where("t.state_id", "=", stateId);
+        }
+
+        const altNameMatches = trx
+          .selectFrom("temple_names as tn")
+          .select("tn.temple_id as id")
+          .where((ebTn) =>
+            ebTn.or([
+              sql<boolean>`(immutable_unaccent(tn.text) % immutable_unaccent(${q}) AND similarity(immutable_unaccent(tn.text), immutable_unaccent(${q})) > 0.25)`,
+              sql<boolean>`immutable_unaccent(tn.text) ILIKE '%' || immutable_unaccent(${q}) || '%'`,
+            ])
+          );
+
+        let templeQuery = trx
+          .with("candidate_ids", () => directMatches.union(altNameMatches))
+          .selectFrom("candidate_ids as c")
+          .innerJoin("temples as t", "t.id", "c.id")
+          .innerJoin("districts as d", "d.id", "t.district_id")
+          .innerJoin("states as s", "s.id", "t.state_id")
+          .select([
+            "t.id",
+            "t.canonical_slug as slug",
+            "t.name_en as nameEn",
+            "t.name_te as nameTe",
+            "t.locality_en as localityEn",
+            "t.locality_te as localityTe",
+            "d.name_en as districtName",
+            "d.slug as districtSlug",
+            "s.name_en as stateName",
+            "s.slug as stateSlug",
+            "t.prominence",
+            "t.evidence_tier as evidenceTier",
+          ])
+          .select(
+            sql<number>`(
+              -- FTS English rank (weight: 5.0)
+              coalesce(ts_rank_cd(t.search_document_en, plainto_tsquery('english', unaccent(${q}))), 0) * 5.0
+              -- Trigram similarity on English name (weight: 4.0)
+              + (similarity(unaccent(t.name_en), unaccent(${q})) * 4.0)
+              -- Trigram similarity on Telugu name (weight: 4.0)
+              + (similarity(coalesce(t.name_te, ''), ${q}) * 4.0)
+              -- Exact name match boost (weight: 8.0)
+              + (CASE WHEN lower(unaccent(t.name_en)) = lower(unaccent(${q})) OR t.name_te = ${q} THEN 8.0 ELSE 0.0 END)
+              -- Name prefix match boost (weight: 4.0)
+              + (CASE WHEN lower(unaccent(t.name_en)) LIKE lower(unaccent(${q})) || '%' OR t.name_te LIKE ${q} || '%' THEN 4.0 ELSE 0.0 END)
+              -- Editorial prominence boost (weight: 1.0)
+              + (CASE WHEN t.prominence = 'flagship' THEN 1.0 ELSE 0.0 END)
+              -- Evidence tier ordering: governed above source-attributed above community
+              + (CASE t.evidence_tier WHEN 'governed' THEN 1.0 WHEN 'source_attributed' THEN 0.5 ELSE 0.0 END)
+            )`.as("rankScore")
+          )
+          .where("t.status", "=", "published")
+          .where(inPublicProjection("t.id"));
+
+        if (stateId) {
+          templeQuery = templeQuery.where("t.state_id", "=", stateId);
+        }
+
+        return templeQuery
+          .orderBy(sql`"rankScore"`, "desc")
+          .orderBy("t.name_en", "asc")
+          .limit(limit)
+          .execute();
+      });
 
     // 2. Search Active Districts
     let districtQuery = db
@@ -542,7 +560,7 @@ export class PublicCatalogService {
       districtQuery = districtQuery.where("d.state_id", "=", stateId);
     }
 
-    const districtResults = await districtQuery
+    const districtPromise = districtQuery
       .orderBy(sql`"rankScore"`, "desc")
       .limit(5)
       .execute();
@@ -578,12 +596,12 @@ export class PublicCatalogService {
     if (stateId) {
       circuitQuery = circuitQuery.where("r.state_id", "=", stateId);
     }
-    const circuitResults = await circuitQuery.orderBy(sql`"rankScore"`, "desc").limit(5).execute();
+    const circuitPromise = circuitQuery.orderBy(sql`"rankScore"`, "desc").limit(5).execute();
 
     // 4. States and union territories by name (only when not already scoped to one state).
-    const stateResults = stateId
-      ? []
-      : await db
+    const statePromise = stateId
+      ? Promise.resolve([])
+      : db
           .selectFrom("states as s")
           .select(["s.id", "s.slug", "s.name_en as nameEn", "s.name_te as nameTe"])
           .select(
@@ -603,6 +621,13 @@ export class PublicCatalogService {
           .orderBy(sql`"rankScore"`, "desc")
           .limit(3)
           .execute();
+
+    const [templeResults, districtResults, circuitResults, stateResults] = await Promise.all([
+      templePromise,
+      districtPromise,
+      circuitPromise,
+      statePromise,
+    ]);
 
     const results: PublicSearchResult["results"] = [];
 
