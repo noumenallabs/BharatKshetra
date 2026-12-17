@@ -8,6 +8,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, 
 import useSWR from "swr";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
+import { translate, type TranslationKey } from "@/lib/i18n/dictionary";
 import type { MapViewport, UserLocation } from "./atlas-map";
 import { directionsUrl, formatDistance, haversineKm } from "@/lib/geo/distance";
 import { SACRED_ROUTES, type SacredRoute } from "./route-band";
@@ -87,10 +88,10 @@ const FLICK_VELOCITY = 0.5; // px per ms
 const SNAP_ORDER: SheetSnap[] = ["peek", "half", "full"];
 
 // One-line evidence statement for the selected card. Colours are the evidence tokens.
-const EVIDENCE_LINES: Record<EvidenceTier, { glyph: GlyphName; color: string; text: string }> = {
-  governed: { glyph: "scholarship", color: "var(--color-ev-scholarship)", text: "Editorially reviewed" },
-  source_attributed: { glyph: "inscription", color: "var(--color-ev-inscription)", text: "Source attributed" },
-  community_attributed: { glyph: "tradition", color: "var(--color-ev-tradition)", text: "Community pin — not yet reviewed" },
+const EVIDENCE_LINES: Record<EvidenceTier, { glyph: GlyphName; color: string; textKey: TranslationKey }> = {
+  governed: { glyph: "scholarship", color: "var(--color-ev-scholarship)", textKey: "explore_evidence_governed" },
+  source_attributed: { glyph: "inscription", color: "var(--color-ev-inscription)", textKey: "explore_evidence_source" },
+  community_attributed: { glyph: "tradition", color: "var(--color-ev-tradition)", textKey: "explore_evidence_community" },
 };
 
 function snapHeight(snap: SheetSnap, vh: number): number {
@@ -512,14 +513,19 @@ export function ExploreSheet({
 
   // ── Render helpers ────────────────────────────────────────────────────────
 
+  const t = useCallback((key: TranslationKey) => translate(key, locale), [locale]);
   const countLabel = listEnabled && listKey ? `${list.length}${listRaw?.hasMore ? "+" : ""}` : null;
-  const sortLabel = userLocation
-    ? "Nearest to you"
-    : "Most significant first";
+  const sortLabel = userLocation ? t("explore_sort_nearest") : t("explore_sort_prominence");
   const evidenceLine = selected?.evidenceTier ? EVIDENCE_LINES[selected.evidenceTier] : null;
-  const displayName = (t: ExploreTemple) => (locale === "te" && t.nameTe ? t.nameTe : t.name);
-  const displayDistrict = (t: ExploreTemple) =>
-    locale === "te" && t.districtNameTe ? t.districtNameTe : t.districtName;
+  const displayName = (item: ExploreTemple) => (locale === "te" && item.nameTe ? item.nameTe : item.name);
+  const displayDistrict = (item: ExploreTemple) =>
+    locale === "te" && item.districtNameTe ? item.districtNameTe : item.districtName;
+  const templesInViewHeading =
+    countLabel !== null
+      ? locale === "te"
+        ? `${t("explore_in_view_suffix")} ${countLabel} ${countLabel === "1" ? t("explore_temple_singular") : t("explore_temples_plural")}`
+        : `${countLabel} ${countLabel === "1" ? t("explore_temple_singular") : t("explore_temples_plural")} ${t("explore_in_view_suffix")}`
+      : t("explore_temples_in_view");
 
   const header = (
     <div className="explore-head" data-grabber>
@@ -528,7 +534,7 @@ export function ExploreSheet({
           type="button"
           className="explore-handle"
           data-handle
-          aria-label={snap === "full" ? "Collapse list" : "Expand list"}
+          aria-label={snap === "full" ? t("explore_collapse_list") : t("explore_expand_list")}
           aria-expanded={snap === "full"}
           onClick={cycleSnap}
         >
@@ -548,12 +554,8 @@ export function ExploreSheet({
         </div>
       )}
       <div className="explore-title-row">
-        <h2 className="explore-title">
-          {countLabel !== null
-            ? `${countLabel} ${countLabel === "1" ? "temple" : "temples"} in view`
-            : "Temples in view"}
-        </h2>
-        {listValidating && listAll.length > 0 && <span className="explore-updating">Updating…</span>}
+        <h2 className="explore-title">{templesInViewHeading}</h2>
+        {listValidating && listAll.length > 0 && <span className="explore-updating">{t("explore_updating")}</span>}
       </div>
       <p className="explore-sub">{sortLabel}</p>
     </div>
@@ -567,36 +569,43 @@ export function ExploreSheet({
           {[selected.tradition, displayDistrict(selected)].filter(Boolean).join(" · ")}
         </span>
       </div>
-      <h2 className="explore-card-name">{displayName(selected)}</h2>
+      <h2 className="explore-card-name" lang={locale === "te" && selected.nameTe ? "te" : undefined}>
+        {displayName(selected)}
+      </h2>
       {locale === "en" && selected.nameTe && (
         <p className="explore-card-native" lang="te">
           {selected.nameTe}
         </p>
       )}
+      {locale === "te" && selected.nameTe && selected.name && selected.name !== selected.nameTe && (
+        <p className="explore-card-native" lang="en">
+          {selected.name}
+        </p>
+      )}
       {evidenceLine && (
         <p className="explore-card-evidence">
           <Glyph name={evidenceLine.glyph} size={16} style={{ color: evidenceLine.color }} />
-          <span>{evidenceLine.text}</span>
+          <span>{t(evidenceLine.textKey)}</span>
         </p>
       )}
       {selectedDistance !== null && (
         <p className="explore-card-distance">
-          {formatDistance(selectedDistance)} away · straight line
+          {formatDistance(selectedDistance)} {t("explore_away_straight_line")}
         </p>
       )}
       <div className="explore-actions">
         {selected.stateSlug ? (
           <a className="explore-primary" href={`/${selected.stateSlug}/temples/${selected.slug}`}>
-            <span>View temple</span>
+            <span>{t("explore_view_temple")}</span>
           </a>
         ) : (
           <button type="button" className="explore-primary" onClick={() => onOpenDetails(selected.slug || selected.id)}>
-            Details
+            {t("explore_details")}
           </button>
         )}
         {selected.stateSlug && (
           <button type="button" className="explore-secondary" onClick={() => onOpenDetails(selected.slug || selected.id)}>
-            Details
+            {t("explore_details")}
           </button>
         )}
         {selected.lat !== null && selected.lng !== null && (
@@ -607,14 +616,14 @@ export function ExploreSheet({
             rel="noopener noreferrer"
           >
             <Glyph name="route" size={18} />
-            <span>Directions</span>
+            <span>{t("explore_directions")}</span>
           </a>
         )}
         <button
           type="button"
           className={`explore-icon${isSaved ? " is-saved" : ""}`}
           onClick={() => toggleSave(selected.id)}
-          aria-label={isSaved ? "Remove from saved" : "Save"}
+          aria-label={isSaved ? t("explore_remove_saved") : t("explore_save")}
           aria-pressed={isSaved}
         >
           <Glyph name="save" size={18} style={{ fill: isSaved ? "currentColor" : "none" }} />
@@ -623,14 +632,14 @@ export function ExploreSheet({
           type="button"
           className="explore-icon"
           onClick={() => handleShare(selected)}
-          aria-label="Share"
+          aria-label={t("explore_share")}
         >
           <Glyph name="share" size={18} />
         </button>
       </div>
       <button type="button" className="explore-back explore-card-back" onClick={() => onSelect(null)}>
         <Glyph name="back" size={16} />
-        <span>All temples in view</span>
+        <span>{t("explore_all_in_view")}</span>
       </button>
     </div>
   );
@@ -642,55 +651,63 @@ export function ExploreSheet({
     } else if (detailError) {
       body = (
         <div className="explore-empty">
-          <p>Could not load this temple.</p>
+          <p>{t("explore_load_error")}</p>
           <button type="button" className="explore-back" onClick={() => onSelect(null)}>
             <Glyph name="back" size={16} />
-            <span>All temples in view</span>
+            <span>{t("explore_all_in_view")}</span>
           </button>
         </div>
       );
     } else {
-      body = <p className="explore-empty">{detailLoading || !detailRaw ? "Loading temple…" : "Temple not found."}</p>;
+      body = (
+        <p className="explore-empty">
+          {detailLoading || !detailRaw ? t("explore_loading_temple") : t("explore_not_found")}
+        </p>
+      );
     }
   } else if (!viewport) {
-    body = <p className="explore-empty">Loading map…</p>;
+    body = <p className="explore-empty">{t("explore_loading_map")}</p>;
   } else if (!listEnabled) {
     body = (
       <div className="explore-empty">
-        <p>Zoom in to list temples{stateName ? ` in ${stateName}` : ""}.</p>
-        <p className="explore-empty-sub">Temples are listed once the map is zoomed closer.</p>
+        <p>
+          {locale === "te"
+            ? `${stateName ? `${stateName} ` : ""}${t("explore_zoom_in_temples")}.`
+            : `${t("explore_zoom_in_temples")}${stateName ? ` in ${stateName}` : ""}.`}
+        </p>
+        <p className="explore-empty-sub">{t("explore_zoom_in_sub")}</p>
       </div>
     );
   } else if (listError && !listRaw) {
     body = (
       <div className="explore-empty">
-        <p>Could not load temples in this area.</p>
-        <p className="explore-empty-sub">Pan the map to try again.</p>
+        <p>{t("explore_area_error")}</p>
+        <p className="explore-empty-sub">{t("explore_pan_retry")}</p>
       </div>
     );
   } else if (!listRaw && listLoading) {
-    body = <p className="explore-empty">Loading temples…</p>;
+    body = <p className="explore-empty">{t("explore_loading_temples")}</p>;
   } else if (listAll.length === 0) {
     body = (
       <div className="explore-empty">
-        <p>No published temples in this area.</p>
-        <p className="explore-empty-sub">Pan or zoom out to see more.</p>
+        <p>{t("explore_none_in_area")}</p>
+        <p className="explore-empty-sub">{t("explore_pan_zoom_out")}</p>
       </div>
     );
   } else if (list.length === 0) {
     body = (
       <div className="explore-empty">
-        <p>No temples match these filters.</p>
+        <p>{t("explore_none_match_filters")}</p>
         {hasFilters && onClearFilters && (
           <button type="button" className="explore-back" onClick={onClearFilters}>
-            Clear filters
+            {t("explore_clear_filters")}
           </button>
         )}
       </div>
     );
   } else {
     body = (
-      <ul className="explore-list-items" aria-label="Temples in view">
+      <ul className="explore-list-items" aria-label={t("explore_temples_in_view")}>
         {list.map((t) => {
           const d = distanceOf(t);
           const selectedRow = t.id === selectedTempleId || t.slug === selectedTempleId;
@@ -745,7 +762,7 @@ export function ExploreSheet({
     !desktop && showRoutes && onRouteSelect && !selectedTempleId && !district ? (
       <section className="explore-routes" aria-labelledby="explore-routes-title">
         <h3 id="explore-routes-title" className="explore-routes-title">
-          Sacred routes
+          {t("explore_sacred_routes")}
         </h3>
         <div className="explore-routes-row">
           {SACRED_ROUTES.map((route) => (
@@ -774,7 +791,7 @@ export function ExploreSheet({
         type="button"
         className="explore-handle"
         data-handle
-        aria-label={snap === "full" ? "Collapse list" : "Expand list"}
+        aria-label={snap === "full" ? t("explore_collapse_list") : t("explore_expand_list")}
         aria-expanded={snap === "full"}
         onClick={cycleSnap}
       >
@@ -787,7 +804,7 @@ export function ExploreSheet({
     <section
       ref={sheetRef}
       className={sheetClass}
-      aria-label="Temples in view"
+      aria-label={t("explore_temples_in_view")}
       style={sheetStyle}
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}

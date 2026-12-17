@@ -20,6 +20,7 @@ import {
 import { PilgrimageRoute } from "@/types";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { resolveBilingualHeading } from "@/lib/i18n/dictionary";
 
 export function CanonicalRouteView({
   route,
@@ -28,10 +29,17 @@ export function CanonicalRouteView({
   route: PilgrimageRoute;
   stateSlug?: string;
 }) {
-  const { language: locale } = useLanguage();
+  const { language: locale, t } = useLanguage();
+  const te = locale === "te";
   const { addSave } = useSavedPlaces();
   const [savedAll, setSavedAll] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const routeHeading = resolveBilingualHeading(
+    route.title.en,
+    route.title.te,
+    locale,
+  );
 
   const handleSaveAllWaypoints = () => {
     route.waypoints.forEach((w) => {
@@ -96,7 +104,7 @@ export function CanonicalRouteView({
             }}
           >
             <ArrowLeft size={14} />
-            <span>State Atlas</span>
+            <span>{t("route_state_atlas")}</span>
           </Link>
           <span style={{ color: "var(--color-sandalwood)" }}>/</span>
           <Link
@@ -108,7 +116,7 @@ export function CanonicalRouteView({
               textDecoration: "none",
             }}
           >
-            Sacred Circuits
+            {t("route_sacred_circuits")}
           </Link>
         </div>
 
@@ -129,7 +137,7 @@ export function CanonicalRouteView({
           }}
         >
           <Printer size={13} />
-          <span>Print Itinerary</span>
+          <span>{t("route_print_itinerary")}</span>
         </button>
       </div>
 
@@ -179,6 +187,7 @@ export function CanonicalRouteView({
                   }}
                 >
                   <span
+                    lang={te ? "te" : undefined}
                     style={{
                       background: "var(--color-kumkum)",
                       color: "#fff",
@@ -190,7 +199,7 @@ export function CanonicalRouteView({
                       letterSpacing: "0.06em",
                     }}
                   >
-                    Pilgrimage Circuit
+                    {t("route_pilgrimage_circuit")}
                   </span>
                   <span
                     style={{
@@ -207,6 +216,7 @@ export function CanonicalRouteView({
                 </div>
 
                 <h1
+                  lang={routeHeading.primaryLang === "te" ? "te" : undefined}
                   style={{
                     fontFamily: "var(--font-telugu), serif",
                     fontSize: "clamp(22px, 4vw, 32px)",
@@ -216,23 +226,31 @@ export function CanonicalRouteView({
                     color: "var(--color-black-stone)",
                   }}
                 >
-                  {locale === "en" ? route.title.en : route.title.te}
+                  {routeHeading.primary}
                 </h1>
 
-                {route.title.te && (
+                {routeHeading.secondary && (
                   <p
+                    lang={routeHeading.secondaryLang === "te" ? "te" : "en"}
                     style={{
-                      fontFamily: "var(--font-telugu), serif",
-                      fontSize: 18,
-                      color: "var(--color-kumkum)",
+                      fontFamily:
+                        routeHeading.secondaryLang === "te"
+                          ? "var(--font-telugu), serif"
+                          : "var(--font-sans)",
+                      fontSize: routeHeading.secondaryLang === "te" ? 18 : 15,
+                      color:
+                        routeHeading.secondaryLang === "te"
+                          ? "var(--color-kumkum)"
+                          : "var(--color-soft-stone)",
                       margin: "0 0 12px",
                     }}
                   >
-                    {route.title.te}
+                    {routeHeading.secondary}
                   </p>
                 )}
 
                 <p
+                  lang={te && route.descriptionTe ? "te" : undefined}
                   style={{
                     fontSize: 15,
                     lineHeight: 1.6,
@@ -250,6 +268,7 @@ export function CanonicalRouteView({
               {/* Action Buttons */}
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
                 <button
+                  type="button"
                   onClick={handleSaveAllWaypoints}
                   style={{
                     display: "inline-flex",
@@ -272,12 +291,16 @@ export function CanonicalRouteView({
                     <Bookmark size={14} />
                   )}
                   <span>
-                    {savedAll ? "Saved all stops!" : "Save Full Circuit"}
+                    {savedAll
+                      ? t("route_saved_all_stops")
+                      : t("route_save_full_circuit")}
                   </span>
                 </button>
 
                 <button
+                  type="button"
                   onClick={handleShare}
+                  aria-label={t("route_share")}
                   style={{
                     display: "inline-flex",
                     alignItems: "center",
@@ -297,8 +320,15 @@ export function CanonicalRouteView({
                   ) : (
                     <Share2 size={14} />
                   )}
-                  <span>{copied ? "Copied" : "Share"}</span>
+                  <span>{copied ? t("route_copied") : t("route_share")}</span>
                 </button>
+                <span className="sr-only" role="status" aria-live="polite">
+                  {copied
+                    ? t("route_link_copied")
+                    : savedAll
+                      ? t("route_saved_all_stops")
+                      : ""}
+                </span>
               </div>
             </div>
 
@@ -317,6 +347,7 @@ export function CanonicalRouteView({
                 <Compass size={20} color="var(--color-kumkum)" />
                 <div>
                   <small
+                    lang={te ? "te" : undefined}
                     style={{
                       display: "block",
                       fontSize: 11,
@@ -325,7 +356,7 @@ export function CanonicalRouteView({
                       fontWeight: 700,
                     }}
                   >
-                    Geographic Span
+                    {t("route_geographic_span")}
                   </small>
                   <strong style={{ fontSize: 13.5 }}>
                     {route.geographicSpan}
@@ -337,6 +368,7 @@ export function CanonicalRouteView({
                 <RouteIcon size={20} color="var(--color-aged-brass)" />
                 <div>
                   <small
+                    lang={te ? "te" : undefined}
                     style={{
                       display: "block",
                       fontSize: 11,
@@ -345,12 +377,12 @@ export function CanonicalRouteView({
                       fontWeight: 700,
                     }}
                   >
-                    Total Distance
+                    {t("route_total_distance")}
                   </small>
                   <strong style={{ fontSize: 13.5 }}>
                     {route.totalDistanceKm && route.totalDistanceKm > 0
                       ? `~${route.totalDistanceKm} km`
-                      : "Distance not yet verified"}
+                      : t("route_distance_unverified")}
                   </strong>
                 </div>
               </div>
@@ -359,6 +391,7 @@ export function CanonicalRouteView({
                 <Calendar size={20} color="#0284c7" />
                 <div>
                   <small
+                    lang={te ? "te" : undefined}
                     style={{
                       display: "block",
                       fontSize: 11,
@@ -367,12 +400,12 @@ export function CanonicalRouteView({
                       fontWeight: 700,
                     }}
                   >
-                    Recommended Duration
+                    {t("route_recommended_duration")}
                   </small>
                   <strong style={{ fontSize: 13.5 }}>
                     {route.estimatedDays && route.estimatedDays > 0
-                      ? `${route.estimatedDays} Days`
-                      : "Duration not yet verified"}
+                      ? `${route.estimatedDays} ${route.estimatedDays === 1 ? t("route_day") : t("route_days")}`
+                      : t("route_duration_unverified")}
                   </strong>
                 </div>
               </div>
@@ -381,6 +414,7 @@ export function CanonicalRouteView({
                 <MapPin size={20} color="#059669" />
                 <div>
                   <small
+                    lang={te ? "te" : undefined}
                     style={{
                       display: "block",
                       fontSize: 11,
@@ -389,10 +423,10 @@ export function CanonicalRouteView({
                       fontWeight: 700,
                     }}
                   >
-                    Sacred Waypoints
+                    {t("route_sacred_waypoints")}
                   </small>
                   <strong style={{ fontSize: 13.5 }}>
-                    {route.waypoints.length} Shrines
+                    {route.waypoints.length} {t("route_shrines")}
                   </strong>
                 </div>
               </div>
@@ -425,7 +459,7 @@ export function CanonicalRouteView({
                     marginBottom: 2,
                   }}
                 >
-                  Road & Transit Logistics:
+                  {t("route_road_transit")}
                 </strong>
                 <p
                   style={{
@@ -453,177 +487,205 @@ export function CanonicalRouteView({
             }}
           >
             <h2
+              lang={te ? "te" : undefined}
               style={{
                 fontFamily: "var(--font-telugu), serif",
                 fontSize: 24,
                 margin: 0,
               }}
             >
-              Sequential Pilgrimage Itinerary
+              {t("route_sequential_itinerary")}
             </h2>
             <span style={{ fontSize: 13, color: "var(--color-soft-stone)" }}>
-              {route.waypoints.length} Ordered Shrines
+              {route.waypoints.length} {t("route_ordered_shrines")}
             </span>
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
-            {route.waypoints.map((wp, index) => (
-              <div
-                key={wp.templeSlug || index}
-                style={{
-                  background: "var(--color-jasmine-raised)",
-                  border: "1px solid var(--color-light-sandalwood)",
-                  borderRadius: 8,
-                  padding: "24px",
-                  display: "flex",
-                  gap: 20,
-                  boxShadow: "0 2px 8px rgba(51, 40, 32, 0.03)",
-                  position: "relative",
-                }}
-              >
-                {/* Step Order Badge */}
+            {route.waypoints.map((wp, index) => {
+              const wpHeading = resolveBilingualHeading(
+                wp.templeName.en,
+                wp.templeName.te,
+                locale,
+              );
+              const stayLabel =
+                wp.recommendedStay === "Visit — timing not yet verified"
+                  ? t("route_visit_timing_unverified")
+                  : wp.recommendedStay;
+
+              return (
                 <div
+                  key={wp.templeSlug || index}
                   style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: "50%",
-                    background: "var(--color-kumkum)",
-                    color: "#fff",
+                    background: "var(--color-jasmine-raised)",
+                    border: "1px solid var(--color-light-sandalwood)",
+                    borderRadius: 8,
+                    padding: "24px",
                     display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                    fontWeight: 700,
-                    fontSize: 16,
-                    flexShrink: 0,
-                    boxShadow: "0 2px 6px rgba(197, 40, 61, 0.25)",
+                    gap: 20,
+                    boxShadow: "0 2px 8px rgba(51, 40, 32, 0.03)",
+                    position: "relative",
                   }}
                 >
-                  {wp.order}
-                </div>
-
-                {/* Waypoint Details */}
-                <div style={{ flex: 1 }}>
+                  {/* Step Order Badge */}
                   <div
                     style={{
-                      display: "flex",
-                      justifyContent: "space-between",
-                      alignItems: "flex-start",
-                      gap: 12,
-                      flexWrap: "wrap",
-                    }}
-                  >
-                    <div>
-                      <h3
-                        style={{
-                          fontSize: 18,
-                          fontWeight: 700,
-                          margin: "0 0 4px",
-                          color: "var(--color-black-stone)",
-                        }}
-                      >
-                        {locale === "en"
-                          ? wp.templeName.en
-                          : wp.templeName.te || wp.templeName.en}
-                      </h3>
-                      {wp.templeName.te && (
-                        <p
-                          style={{
-                            fontFamily: "var(--font-telugu), serif",
-                            fontSize: 14,
-                            color: "var(--color-kumkum)",
-                            margin: "0 0 8px",
-                          }}
-                        >
-                          {wp.templeName.te}
-                        </p>
-                      )}
-                    </div>
-
-                    <div
-                      style={{ display: "flex", alignItems: "center", gap: 8 }}
-                    >
-                      <span
-                        style={{
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 4,
-                          fontSize: 12,
-                          fontWeight: 600,
-                          padding: "4px 10px",
-                          borderRadius: 20,
-                          background: "var(--color-pale-sandalwood)",
-                          color: "var(--color-aged-brass)",
-                          border: "1px solid var(--color-light-sandalwood)",
-                        }}
-                      >
-                        <Clock size={12} />
-                        <span>{wp.recommendedStay}</span>
-                      </span>
-                    </div>
-                  </div>
-
-                  {wp.notes && (
-                    <p
-                      style={{
-                        fontSize: 14,
-                        lineHeight: 1.6,
-                        color: "var(--color-soft-stone)",
-                        margin: "10px 0 16px",
-                      }}
-                    >
-                      {wp.notes}
-                    </p>
-                  )}
-
-                  {/* Waypoint Actions */}
-                  <div
-                    style={{
+                      width: 38,
+                      height: 38,
+                      borderRadius: "50%",
+                      background: "var(--color-kumkum)",
+                      color: "#fff",
                       display: "flex",
                       alignItems: "center",
-                      gap: 14,
-                      paddingTop: 12,
-                      borderTop: "1px solid var(--color-pale-sandalwood)",
+                      justifyContent: "center",
+                      fontWeight: 700,
+                      fontSize: 16,
+                      flexShrink: 0,
+                      boxShadow: "0 2px 6px rgba(197, 40, 61, 0.25)",
                     }}
                   >
-                    <Link
-                      href={`/${stateSlug}/temples/${wp.templeSlug}`}
+                    {wp.order}
+                  </div>
+
+                  {/* Waypoint Details */}
+                  <div style={{ flex: 1 }}>
+                    <div
                       style={{
-                        display: "inline-flex",
-                        alignItems: "center",
-                        gap: 4,
-                        fontSize: 13,
-                        fontWeight: 600,
-                        color: "var(--color-kumkum)",
-                        textDecoration: "none",
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "flex-start",
+                        gap: 12,
+                        flexWrap: "wrap",
                       }}
                     >
-                      <span>Explore Temple Profile & Story</span>
-                      <ChevronRight size={14} />
-                    </Link>
+                      <div>
+                        <h3
+                          lang={
+                            wpHeading.primaryLang === "te" ? "te" : undefined
+                          }
+                          style={{
+                            fontSize: 18,
+                            fontWeight: 700,
+                            margin: "0 0 4px",
+                            color: "var(--color-black-stone)",
+                          }}
+                        >
+                          {wpHeading.primary}
+                        </h3>
+                        {wpHeading.secondary && (
+                          <p
+                            lang={
+                              wpHeading.secondaryLang === "te" ? "te" : "en"
+                            }
+                            style={{
+                              fontFamily:
+                                wpHeading.secondaryLang === "te"
+                                  ? "var(--font-telugu), serif"
+                                  : "var(--font-sans)",
+                              fontSize:
+                                wpHeading.secondaryLang === "te" ? 14 : 13,
+                              color:
+                                wpHeading.secondaryLang === "te"
+                                  ? "var(--color-kumkum)"
+                                  : "var(--color-soft-stone)",
+                              margin: "0 0 8px",
+                            }}
+                          >
+                            {wpHeading.secondary}
+                          </p>
+                        )}
+                      </div>
 
-                    {wp.coordinates && (
-                      <a
-                        href={`https://www.google.com/maps/search/?api=1&query=${wp.coordinates.lat},${wp.coordinates.lng}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
+                      <div
+                        style={{
+                          display: "flex",
+                          alignItems: "center",
+                          gap: 8,
+                        }}
+                      >
+                        <span
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 4,
+                            fontSize: 12,
+                            fontWeight: 600,
+                            padding: "4px 10px",
+                            borderRadius: 20,
+                            background: "var(--color-pale-sandalwood)",
+                            color: "var(--color-aged-brass)",
+                            border: "1px solid var(--color-light-sandalwood)",
+                          }}
+                        >
+                          <Clock size={12} />
+                          <span>{stayLabel}</span>
+                        </span>
+                      </div>
+                    </div>
+
+                    {wp.notes && (
+                      <p
+                        style={{
+                          fontSize: 14,
+                          lineHeight: 1.6,
+                          color: "var(--color-soft-stone)",
+                          margin: "10px 0 16px",
+                        }}
+                      >
+                        {wp.notes}
+                      </p>
+                    )}
+
+                    {/* Waypoint Actions */}
+                    <div
+                      style={{
+                        display: "flex",
+                        alignItems: "center",
+                        gap: 14,
+                        paddingTop: 12,
+                        borderTop: "1px solid var(--color-pale-sandalwood)",
+                      }}
+                    >
+                      <Link
+                        href={`/${stateSlug}/temples/${wp.templeSlug}`}
                         style={{
                           display: "inline-flex",
                           alignItems: "center",
                           gap: 4,
-                          fontSize: 12,
-                          color: "var(--color-soft-stone)",
+                          fontSize: 13,
+                          fontWeight: 600,
+                          color: "var(--color-kumkum)",
                           textDecoration: "none",
                         }}
                       >
-                        <MapPin size={12} />
-                        <span>View Map Coordinates</span>
-                        <ExternalLink size={10} />
-                      </a>
-                    )}
+                        <span>{t("route_explore_temple_profile")}</span>
+                        <ChevronRight size={14} />
+                      </Link>
+
+                      {wp.coordinates && (
+                        <a
+                          href={`https://www.google.com/maps/search/?api=1&query=${wp.coordinates.lat},${wp.coordinates.lng}`}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 4,
+                            fontSize: 12,
+                            color: "var(--color-soft-stone)",
+                            textDecoration: "none",
+                          }}
+                        >
+                          <MapPin size={12} />
+                          <span>{t("route_view_coordinates")}</span>
+                          <ExternalLink size={10} />
+                        </a>
+                      )}
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </section>
       </div>

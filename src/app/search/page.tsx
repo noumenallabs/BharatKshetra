@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { resolveBilingualHeading, type TranslationKey } from "@/lib/i18n/dictionary";
 import { normaliseKind, searchResultHref } from "@/lib/search/result-href";
 
 interface SearchResult {
@@ -39,38 +40,43 @@ interface ApiRouteSummary {
 
 // Published circuits from the public routes API (its default scope is Andhra Pradesh,
 // where every circuit is published today). Circuits open at /circuits/[slug].
-function useRouteSearchItems(): SearchResult[] {
-  const [items, setItems] = useState<SearchResult[]>([]);
+function useRouteSearchItems(locale: "en" | "te"): SearchResult[] {
+  const [raw, setRaw] = useState<ApiRouteSummary[]>([]);
   useEffect(() => {
     let cancelled = false;
     fetch("/api/v1/routes", { headers: { accept: "application/json" } })
       .then((r) => (r.ok ? r.json() : null))
       .then((j: { items?: ApiRouteSummary[] } | null) => {
         if (cancelled || !j?.items) return;
-        setItems(
-          j.items.map((r) => ({
-            type: "route",
-            id: r.id,
-            slug: r.slug,
-            titleEn: r.title.en,
-            titleTe: r.title.te,
-            subtitle: `${r.theme} · ${r.geographicSpan} (${r.stopCount} shrines)`,
-            url: `/circuits/${r.slug}`,
-          }))
-        );
+        setRaw(j.items);
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
   }, []);
-  return items;
+  return useMemo(
+    () =>
+      raw.map((r) => ({
+        type: "route",
+        id: r.id,
+        slug: r.slug,
+        titleEn: r.title.en,
+        titleTe: r.title.te,
+        subtitle: `${r.theme} · ${r.geographicSpan} (${r.stopCount} ${
+          locale === "te" ? "దేవాలయాలు" : "shrines"
+        })`,
+        url: `/circuits/${r.slug}`,
+      })),
+    [raw, locale]
+  );
 }
 
 function SearchContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { language: locale } = useLanguage();
+  const { language: locale, t } = useLanguage();
+  const te = locale === "te";
   const initialQuery = searchParams.get("q") || "";
   const initialType = (searchParams.get("type") as "all" | "temple" | "district" | "route") || "all";
   const initialSetting = searchParams.get("setting") || "all";
@@ -80,7 +86,7 @@ function SearchContent() {
   const [selectedSetting, setSelectedSetting] = useState<string>(initialSetting);
   const [liveResults, setLiveResults] = useState<SearchResult[] | null>(null);
   const [liveError, setLiveError] = useState<string | null>(null);
-  const routeSearchItems = useRouteSearchItems();
+  const routeSearchItems = useRouteSearchItems(locale);
 
   useEffect(() => {
     const q = query.trim();
@@ -123,7 +129,7 @@ function SearchContent() {
         .catch((e) => {
           if (e.name !== "AbortError") {
             setLiveResults([]);
-            setLiveError("Live catalog unavailable — please try again.");
+            setLiveError(t("search_error_unavailable"));
           }
         });
     }, 250);
@@ -250,6 +256,7 @@ function SearchContent() {
       <div style={{ maxWidth: 840, margin: "0 auto", padding: "28px 20px 80px" }}>
         <div style={{ marginBottom: 20 }}>
           <h1
+            lang={te ? "te" : undefined}
             style={{
               fontFamily: "var(--font-telugu), serif",
               fontSize: "clamp(22px, 4vw, 28px)",
@@ -258,12 +265,10 @@ function SearchContent() {
               margin: 0,
             }}
           >
-            {locale === "en" ? "Universal Sacred Search" : "సమగ్ర ఆలయ శోధన"}
+            {t("search_title")}
           </h1>
           <p style={{ margin: "4px 0 0", fontSize: 13.5, color: "var(--color-soft-stone)" }}>
-            {locale === "en"
-              ? "Search the pan-India living temple atlas — documented kshetras, districts, and curated pilgrimage routes."
-              : "పవిత్ర క్షేత్రాలు, జిల్లాలు మరియు యాత్రా పథాలను శోధించండి."}
+            {t("search_subtitle")}
           </p>
         </div>
 
@@ -271,7 +276,7 @@ function SearchContent() {
         {!query && (
           <div style={{ marginBottom: 20, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
             <span style={{ fontSize: 12, color: "var(--color-soft-stone)", fontWeight: 500 }}>
-              {locale === "en" ? "Popular Searches:" : "ప్రముఖ శోధనలు:"}
+              {t("search_popular")}
             </span>
             {["Tirupati", "Varanasi", "Madurai", "Srisailam", "Puri", "Kedarnath", "Hampi"].map((tag) => (
               <button
@@ -317,11 +322,7 @@ function SearchContent() {
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              locale === "en"
-                ? "Search temples, deities, districts, or pilgrimage routes (e.g. Shiva, Tirupati, Pancharama)..."
-                : "ఆలయాలు, దేవుళ్లు, జిల్లాలు లేదా యాత్రా పథాల కోసం వెతకండి..."
-            }
+            placeholder={t("search_placeholder")}
             autoFocus
             style={{
               width: "100%",
@@ -349,7 +350,7 @@ function SearchContent() {
                 cursor: "pointer",
                 padding: 4,
               }}
-              aria-label="Clear search input"
+              aria-label={t("search_clear_input")}
             >
               <X size={18} />
             </button>
@@ -368,63 +369,90 @@ function SearchContent() {
             borderBottom: "1px solid var(--color-light-sandalwood)",
           }}
         >
-          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--color-aged-brass)", textTransform: "uppercase" }}>
-            Filter:
+          <span
+            lang={te ? "te" : undefined}
+            style={{ fontSize: 12, fontWeight: 700, color: "var(--color-aged-brass)", textTransform: "uppercase" }}
+          >
+            {t("search_filter_label")}
           </span>
 
-          {(["all", "temple", "district", "route"] as const).map((t) => (
+          {(
+            [
+              { value: "all", key: "search_type_all" },
+              { value: "temple", key: "search_type_temple" },
+              { value: "district", key: "search_type_district" },
+              { value: "route", key: "search_type_route" },
+            ] as const satisfies ReadonlyArray<{
+              value: "all" | "temple" | "district" | "route";
+              key: TranslationKey;
+            }>
+          ).map(({ value: typeVal, key }) => (
             <button
-              key={t}
+              key={typeVal}
               type="button"
-              onClick={() => handleTypeChange(t)}
-              aria-pressed={selectedType === t}
+              onClick={() => handleTypeChange(typeVal)}
+              aria-pressed={selectedType === typeVal}
+              lang={te ? "te" : undefined}
               style={{
                 padding: "6px 12px",
                 borderRadius: 20,
                 fontSize: 12.5,
                 fontWeight: 600,
-                border: selectedType === t ? "2px solid var(--color-kumkum)" : "1px solid var(--color-light-sandalwood)",
-                background: selectedType === t ? "var(--color-kumkum)" : "var(--color-jasmine-raised)",
-                color: selectedType === t ? "#fff" : "var(--color-black-stone)",
+                border:
+                  selectedType === typeVal
+                    ? "2px solid var(--color-kumkum)"
+                    : "1px solid var(--color-light-sandalwood)",
+                background: selectedType === typeVal ? "var(--color-kumkum)" : "var(--color-jasmine-raised)",
+                color: selectedType === typeVal ? "#fff" : "var(--color-black-stone)",
                 cursor: "pointer",
-                textTransform: "capitalize",
               }}
             >
-              {selectedType === t ? "✓ " : ""}
-              {t === "all" ? "All Results" : t === "temple" ? "Temples" : t === "district" ? "Districts" : "Routes"}
+              {selectedType === typeVal ? "✓ " : ""}
+              {t(key)}
             </button>
           ))}
 
           <span style={{ color: "var(--color-sandalwood)" }}>|</span>
 
-          {(["all", "Hill", "River", "Coast", "Town", "Forest"] as const).map((s) => (
+          {(
+            [
+              { value: "all", key: "search_setting_all" },
+              { value: "Hill", key: "search_setting_hill" },
+              { value: "River", key: "search_setting_river" },
+              { value: "Coast", key: "search_setting_coast" },
+              { value: "Town", key: "search_setting_town" },
+              { value: "Forest", key: "search_setting_forest" },
+            ] as const satisfies ReadonlyArray<{ value: string; key: TranslationKey }>
+          ).map(({ value: settingVal, key }) => (
             <button
-              key={s}
+              key={settingVal}
               type="button"
-              onClick={() => handleSettingChange(s)}
-              aria-pressed={selectedSetting === s}
+              onClick={() => handleSettingChange(settingVal)}
+              aria-pressed={selectedSetting === settingVal}
+              lang={te ? "te" : undefined}
               style={{
                 padding: "6px 12px",
                 borderRadius: 20,
                 fontSize: 12,
                 fontWeight: 500,
                 border:
-                  selectedSetting === s
+                  selectedSetting === settingVal
                     ? "2px solid var(--color-aged-brass)"
                     : "1px solid var(--color-light-sandalwood)",
-                background: selectedSetting === s ? "var(--color-aged-brass)" : "var(--color-jasmine-raised)",
-                color: selectedSetting === s ? "#fff" : "var(--color-soft-stone)",
+                background: selectedSetting === settingVal ? "var(--color-aged-brass)" : "var(--color-jasmine-raised)",
+                color: selectedSetting === settingVal ? "#fff" : "var(--color-soft-stone)",
                 cursor: "pointer",
               }}
             >
-              {selectedSetting === s ? "✓ " : ""}
-              {s === "all" ? "All Settings" : `${s} Setting`}
+              {selectedSetting === settingVal ? "✓ " : ""}
+              {t(key)}
             </button>
           ))}
         </div>
 
         {liveError && (
           <div
+            role="alert"
             style={{
               marginBottom: 12,
               padding: "8px 12px",
@@ -446,8 +474,8 @@ function SearchContent() {
           style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}
         >
           <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-soft-stone)" }}>
-            Found <strong>{filteredResults.length}</strong> matching{" "}
-            {filteredResults.length === 1 ? "result" : "results"}
+            {t("search_found_prefix")} <strong>{filteredResults.length}</strong>{" "}
+            {filteredResults.length === 1 ? t("search_result_singular") : t("search_result_plural")}
           </span>
         </div>
 
@@ -463,9 +491,11 @@ function SearchContent() {
               }}
             >
               <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>Start typing to explore</h3>
+              <h3 lang={te ? "te" : undefined} style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>
+                {t("search_start_heading")}
+              </h3>
               <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-                Search across 33,000+ documented temples, districts, and curated pilgrimage routes.
+                {t("search_start_body")}
               </p>
             </div>
           ) : query.trim() === "" ? (
@@ -479,9 +509,11 @@ function SearchContent() {
               }}
             >
               <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>No results with these filters</h3>
+              <h3 lang={te ? "te" : undefined} style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>
+                {t("search_no_filter_heading")}
+              </h3>
               <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-                Try entering a search term or clearing the active type and landscape filters.
+                {t("search_no_filter_body")}
               </p>
               <button
                 type="button"
@@ -498,7 +530,7 @@ function SearchContent() {
                   cursor: "pointer",
                 }}
               >
-                Clear filters
+                {t("search_clear_filters")}
               </button>
             </div>
           ) : (
@@ -512,9 +544,11 @@ function SearchContent() {
               }}
             >
               <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>No matches for &quot;{query}&quot;</h3>
+              <h3 lang={te ? "te" : undefined} style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>
+                {t("search_no_match_prefix")} &quot;{query}&quot;
+              </h3>
               <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-                Try another spelling, locality, deity, or district name.
+                {t("search_no_match_body")}
               </p>
               <button
                 type="button"
@@ -531,7 +565,7 @@ function SearchContent() {
                   cursor: "pointer",
                 }}
               >
-                Clear search
+                {t("search_clear_search")}
               </button>
             </div>
           )
@@ -545,6 +579,13 @@ function SearchContent() {
                   : item.type === "district"
                   ? "var(--color-aged-brass)"
                   : "#0284c7";
+              const typeBadgeLabel =
+                item.type === "temple"
+                  ? t("search_badge_temple")
+                  : item.type === "district"
+                  ? t("search_badge_district")
+                  : t("search_badge_route");
+              const heading = resolveBilingualHeading(item.titleEn, item.titleTe, locale);
 
               return (
                 <div key={`${item.type}-${item.id}`} role="listitem">
@@ -586,6 +627,7 @@ function SearchContent() {
                     <div>
                       <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 2, flexWrap: "wrap" }}>
                         <span
+                          lang={te ? "te" : undefined}
                           style={{
                             fontSize: 10,
                             fontWeight: 700,
@@ -597,11 +639,12 @@ function SearchContent() {
                             color: typeBadgeColor,
                           }}
                         >
-                          {item.type}
+                          {typeBadgeLabel}
                         </span>
 
                         {item.type === "temple" && item.evidenceTier === "community_attributed" && (
                           <span
+                            lang={te ? "te" : undefined}
                             style={{
                               fontSize: 9,
                               fontWeight: 700,
@@ -613,21 +656,33 @@ function SearchContent() {
                               color: "#92400e",
                             }}
                           >
-                            {locale === "en" ? "Community" : "సంఘ-ఆధారిత"}
+                            {t("search_badge_community")}
                           </span>
                         )}
 
-                        <strong style={{ fontSize: 16, color: "var(--color-black-stone)" }}>{item.titleEn}</strong>
+                        <strong
+                          lang={heading.primaryLang === "te" ? "te" : undefined}
+                          style={{ fontSize: 16, color: "var(--color-black-stone)" }}
+                        >
+                          {heading.primary}
+                        </strong>
 
-                        {item.titleTe && (
+                        {heading.secondary && (
                           <span
+                            lang={heading.secondaryLang === "te" ? "te" : "en"}
                             style={{
-                              fontFamily: "var(--font-telugu), serif",
+                              fontFamily:
+                                heading.secondaryLang === "te"
+                                  ? "var(--font-telugu), serif"
+                                  : "var(--font-sans)",
                               fontSize: 13,
-                              color: "var(--color-kumkum)",
+                              color:
+                                heading.secondaryLang === "te"
+                                  ? "var(--color-kumkum)"
+                                  : "var(--color-soft-stone)",
                             }}
                           >
-                            ({item.titleTe})
+                            ({heading.secondary})
                           </span>
                         )}
                       </div>

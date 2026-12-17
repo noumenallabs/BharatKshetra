@@ -28,7 +28,8 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   const resolvedParams = searchParams ? use(searchParams) : undefined;
   const initialTempleId = resolvedParams?.templeId || resolvedParams?.temple || "";
 
-  const { language } = useLanguage();
+  const { language, t } = useLanguage();
+  const te = language === "te";
   const [templeId, setTempleId] = useState(initialTempleId);
   const [templeName, setTempleName] = useState("");
   const [suggestions, setSuggestions] = useState<TempleSuggestion[]>([]);
@@ -119,21 +120,21 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
     setStatusMessage(null);
 
     if (!templeName.trim()) {
-      setStatusMessage({ type: "error", text: "Please enter or select a temple name." });
+      setStatusMessage({ type: "error", text: t("corr_err_temple") });
       return;
     }
     if (!submittedBy.trim()) {
-      setStatusMessage({ type: "error", text: "Please provide your name." });
+      setStatusMessage({ type: "error", text: t("corr_err_name") });
       return;
     }
     if (!email.trim() || !email.includes("@")) {
-      setStatusMessage({ type: "error", text: "Please enter a valid email address." });
+      setStatusMessage({ type: "error", text: t("corr_err_email") });
       return;
     }
     if (proposedChanges.trim().length < 10) {
       setStatusMessage({
         type: "error",
-        text: "Please provide detailed proposed changes (at least 10 characters).",
+        text: t("corr_err_changes"),
       });
       return;
     }
@@ -165,20 +166,20 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       if (res.ok && (data.success || data.status === "accepted" || data.id)) {
         setStatusMessage({
           type: "success",
-          text: "Thank you! Your correction has been submitted to the editorial review queue. Our heritage editors will inspect the cited sources.",
+          text: t("corr_success"),
         });
         setProposedChanges("");
         setSourceReferences("");
       } else {
         setStatusMessage({
           type: "error",
-          text: data.error?.message || "Failed to submit correction. Please try again.",
+          text: data.error?.message || t("corr_err_failed"),
         });
       }
     } catch {
       setStatusMessage({
         type: "error",
-        text: "Network error submitting correction. Please verify your connection.",
+        text: t("corr_err_network"),
       });
     } finally {
       setIsSubmitting(false);
@@ -206,23 +207,22 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
             }}
           >
             <MessageSquarePlus size={14} />
-            <span>{language === "te" ? "సవరణలు & పరిశోధనా సహకారం" : "Public Corrections & Contribution"}</span>
+            <span lang={te ? "te" : undefined}>{t("corr_badge")}</span>
           </div>
 
           <h1
+            lang={te ? "te" : undefined}
             className="text-3xl sm:text-4xl font-bold tracking-tight"
             style={{
               color: "var(--color-black-stone)",
-              fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
+              fontFamily: te ? "var(--font-telugu)" : "var(--font-sans)",
             }}
           >
-            {language === "te" ? "క్షేత్ర సమాచార సవరణ సమర్పణ" : "Suggest a Temple Record Correction"}
+            {t("corr_title")}
           </h1>
 
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
-            {language === "te"
-              ? "భారత క్షేత్ర పటం విశ్వసనీయ సమాచారంపై ఆధారపడి ఉంటుంది. ఏదైనా ఆలయ చరిత్ర, శాసన వివరాలు లేదా దర్శన సమయాలలో లోపాలు ఉంటే సవరణను సూచించండి."
-              : "Bharat Kshetra depends on accurate, peer-reviewed knowledge. If you have verified inscription citations, epigraphical corrections, or updated temple timings, submit them below for editorial review."}
+            {t("corr_subtitle")}
           </p>
         </div>
       </section>
@@ -261,9 +261,10 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
               <div className="space-y-1.5 relative" ref={comboRef}>
                 <label
                   htmlFor="temple-search-input"
+                  lang={te ? "te" : undefined}
                   className="block text-xs font-bold uppercase tracking-wider text-stone-700"
                 >
-                  Search or Enter Temple Name <span className="text-red-600">*</span>
+                  {t("corr_temple_label")} <span className="text-red-600">*</span>
                 </label>
                 <div className="relative">
                   <Search
@@ -281,7 +282,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                       setTempleId("");
                       setShowSuggestions(true);
                     }}
-                    placeholder="Type at least 2 characters to search temples"
+                    placeholder={t("corr_temple_placeholder")}
                     required
                     className="w-full min-h-[44px] pl-9 pr-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                     style={{ borderColor: "var(--color-light-sandalwood)" }}
@@ -298,7 +299,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   >
                     {searchingTemples ? (
                       <div className="px-3 py-2.5 text-sm" style={{ color: "var(--color-soft-stone)" }}>
-                        Searching catalog…
+                        {t("corr_searching_catalog")}
                       </div>
                     ) : (
                       suggestions.map((s) => (
@@ -332,15 +333,19 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
               {/* Submitter Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="reporter-name" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                    Your Name <span className="text-red-600">*</span>
+                  <label
+                    htmlFor="reporter-name"
+                    lang={te ? "te" : undefined}
+                    className="block text-xs font-bold uppercase tracking-wider text-stone-700"
+                  >
+                    {t("corr_name_label")} <span className="text-red-600">*</span>
                   </label>
                   <input
-                  id="reporter-name"
+                    id="reporter-name"
                     type="text"
                     value={submittedBy}
                     onChange={(e) => setSubmittedBy(e.target.value)}
-                    placeholder="e.g. Dr. K. Ramanathan"
+                    placeholder={t("corr_name_placeholder")}
                     required
                     className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                     style={{ borderColor: "var(--color-light-sandalwood)" }}
@@ -348,15 +353,19 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="reporter-email" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                    Email Address <span className="text-red-600">*</span>
+                  <label
+                    htmlFor="reporter-email"
+                    lang={te ? "te" : undefined}
+                    className="block text-xs font-bold uppercase tracking-wider text-stone-700"
+                  >
+                    {t("corr_email_label")} <span className="text-red-600">*</span>
                   </label>
                   <input
-                  id="reporter-email"
+                    id="reporter-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="name@institution.edu"
+                    placeholder={t("corr_email_placeholder")}
                     required
                     className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                     style={{ borderColor: "var(--color-light-sandalwood)" }}
@@ -366,8 +375,12 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
 
               {/* Category of Correction */}
               <div className="space-y-1.5">
-                <label htmlFor="correction-category" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                  Correction Category <span className="text-red-600">*</span>
+                <label
+                  htmlFor="correction-category"
+                  lang={te ? "te" : undefined}
+                  className="block text-xs font-bold uppercase tracking-wider text-stone-700"
+                >
+                  {t("corr_category_label")} <span className="text-red-600">*</span>
                 </label>
                 <select
                   id="correction-category"
@@ -376,26 +389,30 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                   style={{ borderColor: "var(--color-light-sandalwood)" }}
                 >
-                  <option value="sthala_purana">Sthala Purana &amp; Origin Lore</option>
-                  <option value="epigraphy">Epigraphy &amp; Inscriptions (Rulers, Dates, Dynasties)</option>
-                  <option value="logistics">Darshan Timings, Sevas &amp; Transport Logistics</option>
-                  <option value="architecture">Architectural Highlights &amp; Style</option>
-                  <option value="coordinates">Coordinates &amp; Locality Boundary</option>
-                  <option value="other">Other Historical or Administrative Details</option>
+                  <option value="sthala_purana">{t("corr_cat_sthala_purana")}</option>
+                  <option value="epigraphy">{t("corr_cat_epigraphy")}</option>
+                  <option value="logistics">{t("corr_cat_logistics")}</option>
+                  <option value="architecture">{t("corr_cat_architecture")}</option>
+                  <option value="coordinates">{t("corr_cat_coordinates")}</option>
+                  <option value="other">{t("corr_cat_other")}</option>
                 </select>
               </div>
 
               {/* Proposed Changes */}
               <div className="space-y-1.5">
-                <label htmlFor="proposed-changes" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                  Proposed Changes / Field Evidence <span className="text-red-600">*</span>
+                <label
+                  htmlFor="proposed-changes"
+                  lang={te ? "te" : undefined}
+                  className="block text-xs font-bold uppercase tracking-wider text-stone-700"
+                >
+                  {t("corr_changes_label")} <span className="text-red-600">*</span>
                 </label>
                 <textarea
                   id="proposed-changes"
                   rows={4}
                   value={proposedChanges}
                   onChange={(e) => setProposedChanges(e.target.value)}
-                  placeholder="Clearly describe the correction, pointing out specific dates, inscriptions, or updated ritual hours..."
+                  placeholder={t("corr_changes_placeholder")}
                   required
                   className="w-full px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                   style={{ borderColor: "var(--color-light-sandalwood)" }}
@@ -404,15 +421,19 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
 
               {/* Source References & Citations */}
               <div className="space-y-1.5">
-                <label htmlFor="source-references" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                  Source Citation / Book / Reference URL
+                <label
+                  htmlFor="source-references"
+                  lang={te ? "te" : undefined}
+                  className="block text-xs font-bold uppercase tracking-wider text-stone-700"
+                >
+                  {t("corr_sources_label")}
                 </label>
                 <input
                   id="source-references"
                   type="text"
                   value={sourceReferences}
                   onChange={(e) => setSourceReferences(e.target.value)}
-                  placeholder="e.g. South Indian Inscriptions Vol. IV, No. 120 or official devasthanam notice"
+                  placeholder={t("corr_sources_placeholder")}
                   className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                   style={{ borderColor: "var(--color-light-sandalwood)" }}
                 />
@@ -428,7 +449,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   className="mt-1 h-4 w-4 rounded-xs"
                 />
                 <label htmlFor="consent-check" className="cursor-pointer">
-                  I confirm this observation is submitted in good faith under open cultural research ethics.
+                  {t("corr_consent_label")}
                 </label>
               </div>
 
@@ -444,7 +465,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   style={{ backgroundColor: "var(--color-kumkum)" }}
                 >
                   <Send size={16} />
-                  <span>{isSubmitting ? "Submitting to Editorial Queue..." : "Submit Correction for Review"}</span>
+                  <span>{isSubmitting ? t("corr_submitting") : t("corr_submit")}</span>
                 </button>
               </div>
             </form>
@@ -461,13 +482,13 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
             >
               <div className="flex items-center gap-2">
                 <ShieldCheck size={16} style={{ color: "var(--color-kumkum)" }} />
-                <h3 className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
-                  Editorial Triage Protocol
+                <h3 lang={te ? "te" : undefined} className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
+                  {t("corr_protocol_title")}
                 </h3>
               </div>
-              <p>1. Every submission is assigned to an editorial curator within 3 business days.</p>
-              <p>2. Citations are cross-checked against the ASI epigraphical library and gazetteers.</p>
-              <p>3. Accepted corrections update the live catalog with a versioned audit record.</p>
+              <p>{t("corr_protocol_1")}</p>
+              <p>{t("corr_protocol_2")}</p>
+              <p>{t("corr_protocol_3")}</p>
             </div>
 
             <div
@@ -479,12 +500,12 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
             >
               <div className="flex items-center gap-2">
                 <BookOpen size={16} style={{ color: "var(--color-aged-brass)" }} />
-                <h3 className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
-                  Evidence Requirements
+                <h3 lang={te ? "te" : undefined} className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
+                  {t("corr_evidence_title")}
                 </h3>
               </div>
-              <p>- Inscription edits must quote inscription volume numbers or photographic evidence.</p>
-              <p>- Timing changes must cite active devasthanam notices or priest confirmations.</p>
+              <p>{t("corr_evidence_1")}</p>
+              <p>{t("corr_evidence_2")}</p>
             </div>
           </div>
         </div>

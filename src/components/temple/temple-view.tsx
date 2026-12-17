@@ -1,7 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap } from "@/components/atlas/india-survey-map";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
+import { useLanguage } from "@/context/LanguageContext";
+import {
+  resolveBilingualHeading,
+  translateSetting,
+  translateStateName,
+  type TranslationKey,
+} from "@/lib/i18n/dictionary";
 import { TempleActions } from "./temple-actions";
 
 export interface TempleDetail {
@@ -49,34 +58,40 @@ export interface TempleDetail {
 const EVIDENCE_LANES = [
   {
     key: "inscription",
-    label: "Inscription & official record",
+    labelKey: "temple_lane_inscription" as TranslationKey,
     glyph: "inscription" as GlyphName,
     color: "var(--color-ev-inscription)",
     kinds: ["official_record", "inscription"],
   },
   {
     key: "scholarship",
-    label: "Scholarly interpretation",
+    labelKey: "temple_lane_scholarship" as TranslationKey,
     glyph: "scholarship" as GlyphName,
     color: "var(--color-ev-scholarship)",
     kinds: ["scholarly_interpretation"],
   },
   {
     key: "tradition",
-    label: "Oral tradition",
+    labelKey: "temple_lane_tradition" as TranslationKey,
     glyph: "tradition" as GlyphName,
     color: "var(--color-ev-tradition)",
     kinds: ["oral_tradition"],
   },
 ] as const;
 
-const TIER_TEXT: Record<TempleDetail["evidenceTier"], string> = {
-  governed: "Editorially reviewed",
-  source_attributed: "Source attributed",
-  community_attributed: "Community pin, not yet reviewed",
+const TIER_KEYS: Record<TempleDetail["evidenceTier"], TranslationKey> = {
+  governed: "temple_tier_governed",
+  source_attributed: "temple_tier_source_attributed",
+  community_attributed: "temple_tier_community_attributed",
 };
 
-const NOT_VERIFIED = <span className="tp-missing">Not yet verified</span>;
+function confidenceKey(confidence: string): TranslationKey | null {
+  const c = confidence.toLowerCase();
+  if (c === "high") return "temple_confidence_high";
+  if (c === "medium") return "temple_confidence_medium";
+  if (c === "low") return "temple_confidence_low";
+  return null;
+}
 
 function clean(value: string | null | undefined): string | null {
   return value && value.trim() ? value.trim() : null;
@@ -168,28 +183,57 @@ export function CanonicalTempleView({
   stateSlug?: string;
   stateName?: string;
 }) {
+  const { language, t } = useLanguage();
+  const te = language === "te";
+
   const stateSlug = propStateSlug || temple.stateSlug || "andhra-pradesh";
-  const stateName =
+  const rawStateName =
     propStateName ||
     temple.stateName ||
     stateSlug
       .split("-")
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
       .join(" ");
+  const stateName = translateStateName(stateSlug, rawStateName, language);
+
+  const heading = resolveBilingualHeading(temple.name, temple.nameTe, language);
+  const displayDistrict =
+    (te && clean(temple.districtNameTe)) || temple.districtName;
+  const displayDeity = (te && clean(temple.deityTe)) || clean(temple.deity);
+  const displayLocality =
+    (te && clean(temple.localityTe)) || clean(temple.locality);
+  const displaySetting = translateSetting(clean(temple.setting), language);
+  const overviewTe = clean(temple.overviewTe);
+  const overviewEn = clean(temple.overview);
+  const isOverviewEnglishOnly = te && !overviewTe && Boolean(overviewEn);
 
   const hasCoords =
     typeof temple.lat === "number" && typeof temple.lng === "number";
   const lat = temple.lat as number;
   const lng = temple.lng as number;
-  const locality = clean(temple.locality);
   const visit = temple.visit ?? {};
   const isCommunity = temple.evidenceTier === "community_attributed";
   const history = temple.history ?? [];
   const specialities = temple.specialities ?? [];
   const features = temple.features ?? [];
 
+  const notVerified = (
+    <span className="tp-missing">{t("temple_not_verified")}</span>
+  );
+
+  const displaySourceStatus = te
+    ? temple.evidenceTier === "community_attributed"
+      ? t("temple_source_status_community")
+      : temple.evidenceTier === "source_attributed"
+        ? `${t("temple_source_status_source_attributed")} (${history.length})`
+        : history.length > 0
+          ? `${t("temple_source_status_documented")} (${history.length})`
+          : t("temple_source_status_in_progress")
+    : temple.sourceStatus;
+
   const lanes = EVIDENCE_LANES.map((lane) => ({
     ...lane,
+    label: t(lane.labelKey),
     claims: history.filter((h) =>
       (lane.kinds as readonly string[]).includes(h.kind),
     ),
@@ -199,25 +243,26 @@ export function CanonicalTempleView({
   );
 
   const visitRows: Array<{ label: string; value: string | undefined }> = [
-    { label: "Morning hours", value: visit.morning },
-    { label: "Evening hours", value: visit.evening },
-    { label: "Best window", value: visit.bestWindow },
-    { label: "Etiquette", value: visit.etiquette },
-    { label: "Accessibility", value: visit.accessibility },
-    { label: "Getting there", value: visit.transport },
+    { label: t("temple_visit_morning"), value: visit.morning },
+    { label: t("temple_visit_evening"), value: visit.evening },
+    { label: t("temple_visit_best_window"), value: visit.bestWindow },
+    { label: t("temple_visit_etiquette"), value: visit.etiquette },
+    { label: t("temple_visit_accessibility"), value: visit.accessibility },
+    { label: t("temple_visit_getting_there"), value: visit.transport },
   ];
+  const hasVisitNotes = visitRows.some((row) => Boolean(clean(row.value)));
 
   return (
     <div className="tp">
       <style dangerouslySetInnerHTML={{ __html: CSS }} />
       <div className="tp-wrap">
-        <nav aria-label="Breadcrumb" className="tp-crumbs">
-          <Link href="/">Atlas</Link>
+        <nav aria-label={t("temple_breadcrumb_aria")} className="tp-crumbs">
+          <Link href="/">{t("nav_atlas")}</Link>
           <span aria-hidden="true">/</span>
           <Link href={`/${stateSlug}`}>{stateName}</Link>
           <span aria-hidden="true">/</span>
           <Link href={`/${stateSlug}/districts/${temple.districtSlug}`}>
-            {temple.districtName} District
+            {displayDistrict} {t("temple_district_suffix")}
           </Link>
         </nav>
 
@@ -226,21 +271,29 @@ export function CanonicalTempleView({
             <p className="tp-kicker">
               <Glyph name="temple" size={16} />
               <span>
-                {temple.deity} · {temple.districtName}, {stateName}
+                {displayDeity ?? temple.deity} · {displayDistrict}, {stateName}
               </span>
             </p>
-            <h1 className="tp-h1">{temple.name}</h1>
-            {clean(temple.nameTe) && (
-              <p className="tp-native" lang="te">
-                {temple.nameTe}
+            <h1
+              className="tp-h1"
+              lang={heading.primaryLang === "te" ? "te" : undefined}
+            >
+              {heading.primary}
+            </h1>
+            {heading.secondary && (
+              <p
+                className="tp-native"
+                lang={heading.secondaryLang === "te" ? "te" : "en"}
+              >
+                {heading.secondary}
               </p>
             )}
             <p className="tp-meta">
               {hasCoords && (
                 <span className="tp-num">{formatCoordinates(lat, lng)}</span>
               )}
-              {locality && <span>{locality}</span>}
-              <span>{temple.sourceStatus}</span>
+              {displayLocality && <span>{displayLocality}</span>}
+              <span>{displaySourceStatus}</span>
             </p>
           </div>
 
@@ -253,7 +306,7 @@ export function CanonicalTempleView({
                 rel="noopener noreferrer"
               >
                 <Glyph name="route" size={18} />
-                <span>Directions</span>
+                <span>{t("temple_directions")}</span>
               </a>
             )}
             <TempleActions templeId={temple.id} templeSlug={temple.slug} />
@@ -263,62 +316,101 @@ export function CanonicalTempleView({
         <div className="tp-grid">
           <main className="tp-main">
             <section className="tp-sec" aria-labelledby="tp-glance">
-              <h2 id="tp-glance" className="tp-h2">
-                At a glance
+              <h2 id="tp-glance" className="tp-h2" lang={te ? "te" : undefined}>
+                {t("temple_at_a_glance")}
               </h2>
               <dl className="tp-dl">
                 <div>
-                  <dt>Deity</dt>
-                  <dd>{clean(temple.deity) ?? NOT_VERIFIED}</dd>
+                  <dt>{t("temple_label_deity")}</dt>
+                  <dd>{displayDeity ?? notVerified}</dd>
                 </div>
                 <div>
-                  <dt>District</dt>
-                  <dd>{temple.districtName}</dd>
+                  <dt>{t("temple_label_district")}</dt>
+                  <dd>{displayDistrict}</dd>
                 </div>
                 <div>
-                  <dt>Setting</dt>
-                  <dd>{clean(temple.setting) ?? NOT_VERIFIED}</dd>
+                  <dt>{t("temple_label_setting")}</dt>
+                  <dd>{displaySetting ?? notVerified}</dd>
                 </div>
                 <div>
-                  <dt>Locality</dt>
-                  <dd>{locality ?? NOT_VERIFIED}</dd>
+                  <dt>{t("temple_label_locality")}</dt>
+                  <dd>{displayLocality ?? notVerified}</dd>
                 </div>
                 <div>
-                  <dt>Evidence tier</dt>
-                  <dd>{TIER_TEXT[temple.evidenceTier] ?? NOT_VERIFIED}</dd>
+                  <dt>{t("temple_label_evidence_tier")}</dt>
+                  <dd>
+                    {TIER_KEYS[temple.evidenceTier]
+                      ? t(TIER_KEYS[temple.evidenceTier])
+                      : notVerified}
+                  </dd>
                 </div>
               </dl>
             </section>
 
             <section className="tp-sec" aria-labelledby="tp-overview">
-              <h2 id="tp-overview" className="tp-h2">
-                Overview
+              <h2
+                id="tp-overview"
+                className="tp-h2"
+                lang={te ? "te" : undefined}
+              >
+                {t("temple_overview_heading")}
               </h2>
               {isCommunity ? (
-                <p className="tp-note">
-                  The history of this temple has not been reviewed yet. This
-                  page currently shows the map location and name only, from a
-                  community-sourced record.
+                <p className="tp-note" lang={te ? "te" : undefined}>
+                  {t("temple_community_overview_note")}
                 </p>
-              ) : clean(temple.overview) ? (
-                <p className="tp-overview">{temple.overview}</p>
+              ) : te && overviewTe ? (
+                <p className="tp-overview" lang="te">
+                  {overviewTe}
+                </p>
+              ) : overviewEn ? (
+                <>
+                  {isOverviewEnglishOnly && (
+                    <p
+                      className="tp-note"
+                      lang="te"
+                      style={{ marginBottom: 16, fontSize: 14 }}
+                    >
+                      {t("temple_overview_english_only_note")}
+                    </p>
+                  )}
+                  <p className="tp-overview" lang="en">
+                    {overviewEn}
+                  </p>
+                </>
               ) : (
-                <p className="tp-note">Overview not yet written.</p>
+                <p className="tp-note" lang={te ? "te" : undefined}>
+                  {t("temple_overview_not_written")}
+                </p>
               )}
             </section>
 
             <section className="tp-sec" aria-labelledby="tp-evidence">
-              <h2 id="tp-evidence" className="tp-h2">
-                Evidence
+              <h2
+                id="tp-evidence"
+                className="tp-h2"
+                lang={te ? "te" : undefined}
+              >
+                {t("temple_evidence_heading")}
               </h2>
-              <p className="tp-lede">
-                Dated bars come from named periods in the claims; tradition is
-                undated.
-              </p>
+              <p className="tp-lede">{t("temple_evidence_lede")}</p>
+              {te && history.length > 0 && (
+                <p
+                  className="tp-note"
+                  lang="te"
+                  style={{ marginBottom: 20, fontSize: 14 }}
+                >
+                  {t("temple_evidence_english_only_note")}
+                </p>
+              )}
               {history.length > 0 ? (
                 <>
                   <div className="tp-ribbon">
-                    <EvidenceRibbon history={history} caption />
+                    <EvidenceRibbon
+                      history={history}
+                      caption
+                      locale={language}
+                    />
                   </div>
                   {lanes.map((lane, laneIndex) => {
                     const start = laneStarts[laneIndex];
@@ -336,39 +428,50 @@ export function CanonicalTempleView({
                           <span>{lane.label}</span>
                         </h3>
                         <ol className="tp-claims" start={start + 1}>
-                          {lane.claims.map((claim, i) => (
-                            <li key={`${claim.kind}-${claim.label}-${i}`}>
-                              <p className="tp-claim-label">{claim.label}</p>
-                              {clean(claim.periodLabel) && (
-                                <p className="tp-claim-period">
-                                  {claim.periodLabel}
+                          {lane.claims.map((claim, i) => {
+                            const confKey = confidenceKey(claim.confidence);
+                            return (
+                              <li key={`${claim.kind}-${claim.label}-${i}`}>
+                                <p className="tp-claim-label">{claim.label}</p>
+                                {clean(claim.periodLabel) && (
+                                  <p className="tp-claim-period">
+                                    {claim.periodLabel}
+                                  </p>
+                                )}
+                                <p className="tp-claim-text" lang="en">
+                                  {claim.text}
                                 </p>
-                              )}
-                              <p className="tp-claim-text">{claim.text}</p>
-                              <p className="tp-claim-conf">
-                                {capitalise(claim.confidence)} confidence
-                              </p>
-                            </li>
-                          ))}
+                                <p className="tp-claim-conf">
+                                  {confKey
+                                    ? t(confKey)
+                                    : `${capitalise(claim.confidence)} confidence`}
+                                </p>
+                              </li>
+                            );
+                          })}
                         </ol>
                       </div>
                     );
                   })}
                 </>
               ) : (
-                <p className="tp-note">No dated evidence yet.</p>
+                <p className="tp-note">{t("temple_evidence_none")}</p>
               )}
             </section>
 
             {(specialities.length > 0 || features.length > 0) && (
               <section className="tp-sec" aria-labelledby="tp-distinctions">
-                <h2 id="tp-distinctions" className="tp-h2">
-                  Specialities and features
+                <h2
+                  id="tp-distinctions"
+                  className="tp-h2"
+                  lang={te ? "te" : undefined}
+                >
+                  {t("temple_distinctions_heading")}
                 </h2>
                 <div className="tp-subgrid">
                   <div>
                     <h3 className="tp-h3" style={{ marginBottom: 6 }}>
-                      Specialities
+                      {t("temple_specialities_heading")}
                     </h3>
                     {specialities.length > 0 ? (
                       <ul className="tp-list">
@@ -378,13 +481,13 @@ export function CanonicalTempleView({
                       </ul>
                     ) : (
                       <p className="tp-missing" style={{ margin: 0 }}>
-                        Not yet verified
+                        {t("temple_not_verified")}
                       </p>
                     )}
                   </div>
                   <div>
                     <h3 className="tp-h3" style={{ marginBottom: 6 }}>
-                      Features
+                      {t("temple_features_heading")}
                     </h3>
                     {features.length > 0 ? (
                       <ul className="tp-list">
@@ -394,7 +497,7 @@ export function CanonicalTempleView({
                       </ul>
                     ) : (
                       <p className="tp-missing" style={{ margin: 0 }}>
-                        Not yet verified
+                        {t("temple_not_verified")}
                       </p>
                     )}
                   </div>
@@ -403,38 +506,51 @@ export function CanonicalTempleView({
             )}
 
             <section className="tp-sec" aria-labelledby="tp-visit">
-              <h2 id="tp-visit" className="tp-h2">
-                Visit
+              <h2 id="tp-visit" className="tp-h2" lang={te ? "te" : undefined}>
+                {t("temple_visit_heading")}
               </h2>
+              {te && hasVisitNotes && (
+                <p
+                  className="tp-note"
+                  lang="te"
+                  style={{ marginBottom: 20, fontSize: 14 }}
+                >
+                  {t("temple_visit_english_only_note")}
+                </p>
+              )}
               <dl className="tp-dl">
                 {visitRows.map((row) => (
                   <div key={row.label}>
                     <dt>{row.label}</dt>
-                    <dd>{clean(row.value) ?? NOT_VERIFIED}</dd>
+                    <dd>{clean(row.value) ?? notVerified}</dd>
                   </div>
                 ))}
               </dl>
             </section>
 
             <section className="tp-sec" aria-labelledby="tp-sources">
-              <h2 id="tp-sources" className="tp-h2">
-                Sources
+              <h2
+                id="tp-sources"
+                className="tp-h2"
+                lang={te ? "te" : undefined}
+              >
+                {t("temple_sources_heading")}
               </h2>
               <p className="tp-overview" style={{ fontSize: 16 }}>
-                Source status: {temple.sourceStatus}.
+                {t("temple_source_status_prefix")} {displaySourceStatus}.
               </p>
               <div className="tp-link-row">
                 <Link
                   className="tp-link"
                   href={`/corrections?templeId=${temple.id}&temple=${temple.slug}`}
                 >
-                  Suggest a correction
+                  {t("temple_suggest_correction_short")}
                 </Link>
               </div>
             </section>
           </main>
 
-          <aside className="tp-aside" aria-label="Location">
+          <aside className="tp-aside" aria-label={t("temple_location_aria")}>
             <div className="tp-card tp-aside-map">
               {hasCoords ? (
                 <IndiaSurveyMap
@@ -444,27 +560,31 @@ export function CanonicalTempleView({
                       id: temple.id,
                       lat,
                       lng,
-                      label: temple.name,
+                      label: heading.primary,
                       selected: true,
                     },
                   ]}
-                  title={`Location of ${temple.name}`}
+                  title={`${t("temple_location_of")} ${heading.primary}`}
                 />
               ) : (
                 <p className="tp-caption">
-                  Exact coordinates not yet surveyed. Location is at district
-                  level.
+                  {t("temple_coordinates_not_surveyed")}
                 </p>
               )}
             </div>
             {hasCoords && (
-              <p className="tp-caption">{formatCoordinates(lat, lng)}</p>
+              <p className="tp-caption">
+                {te ? `${t("temple_coordinates_label")}: ` : ""}
+                {formatCoordinates(lat, lng)}
+              </p>
             )}
             <Link
               className="tp-link"
               href={`/${stateSlug}/districts/${temple.districtSlug}`}
             >
-              More temples in {temple.districtName}
+              {te
+                ? `${displayDistrict} ${t("temple_more_in_district_prefix")}`
+                : `${t("temple_more_in_district_prefix")} ${displayDistrict}`}
             </Link>
           </aside>
         </div>

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Glyph } from "@/components/glyphs/glyph";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
+import { useLanguage } from "@/context/LanguageContext";
 
 const BUTTON_STYLE = {
   width: 44,
@@ -18,7 +19,7 @@ const BUTTON_STYLE = {
   padding: 0,
 } as const;
 
-/** Save and Share for the temple page. The only client code on the canonical page. */
+/** Save and Share for the temple page. */
 export function TempleActions({
   templeId,
   templeSlug,
@@ -27,6 +28,7 @@ export function TempleActions({
   templeSlug: string;
 }) {
   const { isSaved, toggleSave } = useSavedPlaces();
+  const { t } = useLanguage();
   const key = templeId || templeSlug;
   const saved = isSaved(templeId) || isSaved(templeSlug);
   const [copied, setCopied] = useState(false);
@@ -43,7 +45,9 @@ export function TempleActions({
       <button
         type="button"
         onClick={() => toggleSave(key)}
-        aria-label={saved ? "Remove from saved places" : "Save this temple"}
+        aria-label={
+          saved ? t("actions_remove_saved") : t("actions_save_temple")
+        }
         aria-pressed={saved}
         style={{
           ...BUTTON_STYLE,
@@ -61,7 +65,7 @@ export function TempleActions({
       <button
         type="button"
         onClick={handleShare}
-        aria-label="Copy link to this temple"
+        aria-label={t("actions_copy_link")}
         style={BUTTON_STYLE}
       >
         <Glyph name="share" size={20} />
@@ -71,7 +75,7 @@ export function TempleActions({
         aria-live="polite"
         style={{ fontSize: 13, color: "var(--color-bk-ink-3)" }}
       >
-        {copied ? "Link copied" : ""}
+        {copied ? t("actions_link_copied") : ""}
       </span>
     </div>
   );

@@ -27,7 +27,11 @@ function sectionFor(pathname: string): Section {
 export function LanguageSwitch() {
   const { language, setLanguage } = useLanguage();
   return (
-    <div className={styles.lang} role="group" aria-label="Language">
+    <div
+      className={styles.lang}
+      role="group"
+      aria-label={language === "te" ? "భాష" : "Language"}
+    >
       <button
         type="button"
         lang="en"
@@ -90,7 +94,7 @@ export function SiteHeader({
       <Link
         href="/"
         className={styles.wordmark}
-        aria-label="Bharat Kshetra, home"
+        aria-label={te ? "భారత క్షేత్ర, హోమ్" : "Bharat Kshetra, home"}
       >
         {te ? (
           <span lang="te" className={styles.wordmarkName}>
