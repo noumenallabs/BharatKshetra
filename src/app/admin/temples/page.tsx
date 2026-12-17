@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
+import { AdminModal } from "@/app/admin/ui";
 import { AdminTemple } from "@/lib/admin/admin-data";
 import {
   Landmark,
@@ -845,63 +846,14 @@ export default function AdminTemplesPage() {
       )}
 
       {/* Rich Multi-Tab Temple Editor Modal */}
-      {isEditorOpen && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 960,
-              maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-            }}
-          >
-            {/* Modal Header */}
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <div>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <Landmark size={20} color="var(--color-kumkum)" />
-                  <span>{editingTemple ? `Edit Record: ${editingTemple.name.en}` : "Add New Temple Record"}</span>
-                </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
-                  Comprehensive cultural, epigraphical, and logistics curation
-                </small>
-              </div>
-
-              <button
-                onClick={() => setIsEditorOpen(false)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+      <AdminModal
+        open={isEditorOpen}
+        onOpenChange={setIsEditorOpen}
+        title={editingTemple ? `Edit Record: ${editingTemple.name.en}` : "Add New Temple Record"}
+        titleIcon={<Landmark size={20} color="var(--color-kumkum)" />}
+        description="Comprehensive cultural, epigraphical, and logistics curation"
+        maxWidth={960}
+      >
             {/* Editor Tabs Navigation */}
             <div
               style={{
@@ -1789,36 +1741,26 @@ export default function AdminTemplesPage() {
                 </div>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </AdminModal>
 
       {/* Delete Confirmation Modal */}
-      {deletingTemple && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 440,
-              background: "var(--color-jasmine-raised)",
-              borderRadius: 8,
-              border: "1px solid var(--color-light-sandalwood)",
-              padding: 24,
-              boxShadow: "0 20px 40px rgba(0, 0, 0, 0.2)",
-            }}
-          >
+      <AdminModal
+        open={Boolean(deletingTemple)}
+        onOpenChange={(open) => {
+          if (!open) setDeletingTemple(null);
+        }}
+        title="Archive this temple?"
+        hideHeader
+        maxWidth={440}
+        contentStyle={{
+          background: "var(--color-jasmine-raised)",
+          borderRadius: 8,
+          padding: 24,
+          boxShadow: "0 20px 40px rgba(0, 0, 0, 0.2)",
+        }}
+      >
+        {deletingTemple && (
+          <>
             <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
               <div
                 style={{
@@ -1842,6 +1784,7 @@ export default function AdminTemplesPage() {
 
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
               <button
+                type="button"
                 onClick={() => setDeletingTemple(null)}
                 style={{
                   padding: "8px 14px",
@@ -1856,6 +1799,7 @@ export default function AdminTemplesPage() {
               </button>
 
               <button
+                type="button"
                 onClick={() => {
                   deleteTemple(deletingTemple.slug);
                   setDeletingTemple(null);
@@ -1874,9 +1818,9 @@ export default function AdminTemplesPage() {
                 Archive record
               </button>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AdminModal>
     </div>
   );
 }

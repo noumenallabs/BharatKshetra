@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { NotSavedNotice } from "@/app/admin/ui";
+import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
 import { AdminDistrict } from "@/lib/admin/admin-data";
 import {
   MapPin,
@@ -355,62 +355,21 @@ export default function AdminDistrictsPage() {
       </div>
 
       {/* Edit District Modal */}
-      {editingDistrict && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 720,
-              maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-            }}
-          >
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <div>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <MapPin size={20} color="var(--color-kumkum)" />
-                  <span>Edit District: {editingDistrict.name.en} ({editingDistrict.name.te})</span>
-                </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
-                  Update cultural summary, headquarters, and river networks
-                </small>
-              </div>
-
-              <button
-                onClick={() => setEditingDistrict(null)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+      <AdminModal
+        open={Boolean(editingDistrict)}
+        onOpenChange={(open) => {
+          if (!open) setEditingDistrict(null);
+        }}
+        title={
+          editingDistrict
+            ? `Edit District: ${editingDistrict.name.en} (${editingDistrict.name.te})`
+            : "Edit District"
+        }
+        titleIcon={<MapPin size={20} color="var(--color-kumkum)" />}
+        description="Update cultural summary, headquarters, and river networks"
+        maxWidth={720}
+      >
+        {editingDistrict && (
             <form onSubmit={handleSave} style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                 <div>
@@ -581,9 +540,8 @@ export default function AdminDistrictsPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+        )}
+      </AdminModal>
     </div>
   );
 }

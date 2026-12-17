@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { NotSavedNotice } from "@/app/admin/ui";
+import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
 import { AdminMediaItem } from "@/lib/admin/admin-data";
 import {
   Image as ImageIcon,
@@ -336,8 +336,20 @@ export default function AdminMediaPage() {
                 boxShadow: "0 1px 3px rgba(51, 40, 32, 0.05)",
               }}
             >
-              <div
-                style={{ position: "relative", height: 180, cursor: "pointer", background: "#000" }}
+              <button
+                type="button"
+                aria-label={`Preview ${item.title}`}
+                style={{
+                  position: "relative",
+                  height: 180,
+                  width: "100%",
+                  padding: 0,
+                  border: "none",
+                  display: "block",
+                  textAlign: "left",
+                  cursor: "pointer",
+                  background: "#000",
+                }}
                 onClick={() => setPreviewingMedia(item)}
               >
                 <img
@@ -361,7 +373,7 @@ export default function AdminMediaPage() {
                 >
                   {item.type.replace(/_/g, " ")}
                 </span>
-              </div>
+              </button>
 
               <div style={{ padding: 14, display: "flex", flexDirection: "column", gap: 8, flex: 1 }}>
                 <div>
@@ -513,54 +525,13 @@ export default function AdminMediaPage() {
       )}
 
       {/* Add / Edit Modal */}
-      {isModalOpen && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 680,
-              maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-            }}
-          >
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                <ImageIcon size={20} color="var(--color-kumkum)" />
-                <span>{editingMedia ? "Edit Media Asset" : "Upload New Media Asset"}</span>
-              </h2>
-
-              <button onClick={() => setIsModalOpen(false)} style={{ background: "none", border: "none", cursor: "pointer" }}>
-                <X size={20} />
-              </button>
-            </div>
-
+      <AdminModal
+        open={isModalOpen}
+        onOpenChange={setIsModalOpen}
+        title={editingMedia ? "Edit Media Asset" : "Upload New Media Asset"}
+        titleIcon={<ImageIcon size={20} color="var(--color-kumkum)" />}
+        maxWidth={680}
+      >
             <form onSubmit={handleSave} style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
               <div>
                 <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
@@ -694,94 +665,89 @@ export default function AdminMediaPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </AdminModal>
 
       {/* Preview Modal */}
-      {previewingMedia && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.8)",
-            backdropFilter: "blur(6px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-          onClick={() => setPreviewingMedia(null)}
-        >
-          <div
-            style={{
-              maxWidth: 900,
-              width: "100%",
-              background: "var(--color-jasmine-raised)",
-              borderRadius: 8,
-              overflow: "hidden",
-              border: "1px solid var(--color-light-sandalwood)",
-            }}
-            onClick={(e) => e.stopPropagation()}
-          >
+      <AdminModal
+        open={Boolean(previewingMedia)}
+        onOpenChange={(open) => {
+          if (!open) setPreviewingMedia(null);
+        }}
+        title={previewingMedia ? previewingMedia.title : "Media Preview"}
+        hideHeader
+        maxWidth={900}
+        overlayStyle={{ background: "rgba(51, 40, 32, 0.8)", backdropFilter: "blur(6px)" }}
+        contentStyle={{ background: "var(--color-jasmine-raised)", borderRadius: 8 }}
+      >
+        {previewingMedia && (
+          <>
             <img src={previewingMedia.url} alt={previewingMedia.altTextEn} style={{ width: "100%", maxHeight: "65vh", objectFit: "contain", background: "#111" }} />
-            <div style={{ padding: 16, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+            <div style={{ padding: 16, display: "flex", justifyContent: "space-between", alignItems: "center", gap: 12 }}>
               <div>
                 <strong style={{ fontSize: 15, display: "block" }}>{previewingMedia.title}</strong>
                 <small style={{ color: "var(--color-soft-stone)" }}>
                   {previewingMedia.credit} • {previewingMedia.license}
                 </small>
               </div>
-              <button
-                onClick={() => handleCopyUrl(previewingMedia.url)}
-                style={{ padding: "6px 12px", background: "var(--color-pale-sandalwood)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 4, fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}
-              >
-                <Copy size={14} />
-                <span>Copy URL</span>
-              </button>
+              <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                <button
+                  type="button"
+                  onClick={() => handleCopyUrl(previewingMedia.url)}
+                  style={{ padding: "6px 12px", background: "var(--color-pale-sandalwood)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 4, fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", gap: 6 }}
+                >
+                  <Copy size={14} />
+                  <span>Copy URL</span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPreviewingMedia(null)}
+                  aria-label="Close preview"
+                  style={{ padding: "6px 12px", background: "var(--color-jasmine-canvas)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 4, fontSize: 12, cursor: "pointer", display: "flex", alignItems: "center", gap: 6, color: "var(--color-black-stone)" }}
+                >
+                  <X size={14} />
+                  <span>Close</span>
+                </button>
+              </div>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AdminModal>
 
       {/* Delete Modal */}
-      {deletingMedia && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div style={{ width: "100%", maxWidth: 420, background: "var(--color-jasmine-raised)", borderRadius: 8, border: "1px solid var(--color-light-sandalwood)", padding: 24 }}>
+      <AdminModal
+        open={Boolean(deletingMedia)}
+        onOpenChange={(open) => {
+          if (!open) setDeletingMedia(null);
+        }}
+        title="Delete Media Asset"
+        hideHeader
+        maxWidth={420}
+        contentStyle={{ background: "var(--color-jasmine-raised)", borderRadius: 8, padding: 24 }}
+      >
+        {deletingMedia && (
+          <>
             <h3 style={{ margin: "0 0 12px 0", fontSize: 16, fontWeight: 700 }}>Delete Media Asset</h3>
             <p style={{ fontSize: 13, color: "var(--color-black-stone)", marginBottom: 20 }}>
               Are you sure you want to delete <strong>"{deletingMedia.title}"</strong>?
             </p>
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
-              <button onClick={() => setDeletingMedia(null)} style={{ padding: "8px 14px", background: "var(--color-pale-sandalwood)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6, fontSize: 13 }}>
+              <button type="button" onClick={() => setDeletingMedia(null)} style={{ padding: "8px 14px", background: "var(--color-pale-sandalwood)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6, fontSize: 13, cursor: "pointer" }}>
                 Cancel
               </button>
               <button
+                type="button"
                 onClick={() => {
                   deleteMedia(deletingMedia.id);
                   setDeletingMedia(null);
                 }}
-                style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 600 }}
+                style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: "pointer" }}
               >
                 Delete Asset
               </button>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AdminModal>
     </div>
   );
 }

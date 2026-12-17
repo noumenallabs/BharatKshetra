@@ -67,9 +67,11 @@ function AdminShell({ children }: { children: React.ReactNode }) {
       <header className="min-h-16 py-2 bg-[var(--color-jasmine-raised)] border-b border-[var(--color-light-sandalwood)] flex items-center justify-between gap-4 px-6 sticky top-0 z-40">
         <div className="flex items-center gap-4">
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden bg-transparent border border-[var(--color-light-sandalwood)] rounded-sm p-1.5 flex items-center text-[var(--color-black-stone)] hover:bg-[var(--color-pale-sandalwood)] transition-colors"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -217,15 +219,22 @@ function AdminShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Global Action Toasts Notification Container */}
-      <div className="fixed bottom-6 right-6 z-[9999] flex flex-col gap-2.5 max-w-[380px] w-[calc(100vw-32px)] sm:w-auto">
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="false"
+        className="fixed bottom-6 right-6 z-[9999] flex flex-col gap-2.5 max-w-[380px] w-[calc(100vw-32px)] sm:w-auto"
+      >
         {toasts.map((toast) => {
           const accent: "kumkum" | "agedBrass" | "sandalwood" =
             toast.type === "success" ? "sandalwood" : toast.type === "error" ? "kumkum" : "agedBrass";
           // Map success to green left border via override class — use Card then tweak via className
           const isSuccess = toast.type === "success";
+          const isError = toast.type === "error";
           return (
             <Card
               key={toast.id}
+              role={isError ? "alert" : undefined}
               padding="sm"
               borderColor="lightSandalwood"
               leftAccent={isSuccess ? "sandalwood" : accent === "kumkum" ? "kumkum" : "agedBrass"}
@@ -244,6 +253,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
               <div className="flex-1 text-[13px] leading-[1.4]">{toast.message}</div>
 
               <button
+                type="button"
                 onClick={() => removeToast(toast.id)}
                 className="bg-transparent border-0 text-[var(--color-soft-stone)] p-0 hover:text-[var(--color-black-stone)] transition-colors"
                 aria-label="Dismiss toast"

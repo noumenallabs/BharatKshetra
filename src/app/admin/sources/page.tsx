@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { NotSavedNotice } from "@/app/admin/ui";
+import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
 import { AdminSourceCitation } from "@/lib/admin/admin-data";
 import {
   BookOpen,
@@ -11,7 +11,6 @@ import {
   Trash2,
   Search,
   ExternalLink,
-  X,
   Save,
   ShieldCheck,
   FileText,
@@ -365,62 +364,14 @@ export default function AdminSourcesPage() {
       </div>
 
       {/* Add / Edit Source Modal */}
-      {isModalOpen && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 680,
-              maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-            }}
-          >
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <div>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <BookOpen size={20} color="var(--color-kumkum)" />
-                  <span>{editingSource ? "Edit Source Citation" : "Add New Source Citation"}</span>
-                </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
-                  Register authoritative primary corpus records and historical references
-                </small>
-              </div>
-
-              <button
-                onClick={() => setIsModalOpen(false)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+      <AdminModal
+        open={isModalOpen}
+        onOpenChange={setIsModalOpen}
+        title={editingSource ? "Edit Source Citation" : "Add New Source Citation"}
+        titleIcon={<BookOpen size={20} color="var(--color-kumkum)" />}
+        description="Register authoritative primary corpus records and historical references"
+        maxWidth={680}
+      >
             <form onSubmit={handleSave} style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
               <div>
                 <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
@@ -578,59 +529,51 @@ export default function AdminSourcesPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </AdminModal>
 
       {/* Delete Modal */}
-      {deletingSource && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 420,
-              background: "var(--color-jasmine-raised)",
-              borderRadius: 8,
-              border: "1px solid var(--color-light-sandalwood)",
-              padding: 24,
-            }}
-          >
+      <AdminModal
+        open={Boolean(deletingSource)}
+        onOpenChange={(open) => {
+          if (!open) setDeletingSource(null);
+        }}
+        title="Delete Source Citation"
+        hideHeader
+        maxWidth={420}
+        contentStyle={{
+          background: "var(--color-jasmine-raised)",
+          borderRadius: 8,
+          padding: 24,
+        }}
+      >
+        {deletingSource && (
+          <>
             <h3 style={{ margin: "0 0 12px 0", fontSize: 16, fontWeight: 700 }}>Delete Source Citation</h3>
             <p style={{ fontSize: 13, color: "var(--color-black-stone)", marginBottom: 20 }}>
               Are you sure you want to delete the source <strong>"{deletingSource.title}"</strong>?
             </p>
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
               <button
+                type="button"
                 onClick={() => setDeletingSource(null)}
-                style={{ padding: "8px 14px", background: "var(--color-pale-sandalwood)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6, fontSize: 13 }}
+                style={{ padding: "8px 14px", background: "var(--color-pale-sandalwood)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6, fontSize: 13, cursor: "pointer" }}
               >
                 Cancel
               </button>
               <button
+                type="button"
                 onClick={() => {
                   deleteSource(deletingSource.id);
                   setDeletingSource(null);
                 }}
-                style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 600 }}
+                style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: "pointer" }}
               >
                 Delete Source
               </button>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AdminModal>
     </div>
   );
 }

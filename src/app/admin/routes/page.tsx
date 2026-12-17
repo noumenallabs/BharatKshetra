@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { NotSavedNotice } from "@/app/admin/ui";
+import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
 import { AdminPilgrimageRoute, RouteWaypoint } from "@/lib/admin/admin-data";
 import {
   Route,
@@ -365,62 +365,14 @@ export default function AdminRoutesPage() {
       </div>
 
       {/* Create / Edit Circuit Modal */}
-      {isModalOpen && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 880,
-              maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-            }}
-          >
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <div>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <Route size={20} color="var(--color-kumkum)" />
-                  <span>{editingRoute ? `Edit Circuit: ${editingRoute.title.en}` : "Create Pilgrimage Circuit"}</span>
-                </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
-                  Configure waypoint sequence, recommended duration, and route metadata
-                </small>
-              </div>
-
-              <button
-                onClick={() => setIsModalOpen(false)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+      <AdminModal
+        open={isModalOpen}
+        onOpenChange={setIsModalOpen}
+        title={editingRoute ? `Edit Circuit: ${editingRoute.title.en}` : "Create Pilgrimage Circuit"}
+        titleIcon={<Route size={20} color="var(--color-kumkum)" />}
+        description="Configure waypoint sequence, recommended duration, and route metadata"
+        maxWidth={880}
+      >
             <form onSubmit={handleSave} style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                 <div>
@@ -707,59 +659,51 @@ export default function AdminRoutesPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </AdminModal>
 
       {/* Delete Modal */}
-      {deletingRoute && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 420,
-              background: "var(--color-jasmine-raised)",
-              borderRadius: 8,
-              border: "1px solid var(--color-light-sandalwood)",
-              padding: 24,
-            }}
-          >
+      <AdminModal
+        open={Boolean(deletingRoute)}
+        onOpenChange={(open) => {
+          if (!open) setDeletingRoute(null);
+        }}
+        title="Delete Pilgrimage Circuit"
+        hideHeader
+        maxWidth={420}
+        contentStyle={{
+          background: "var(--color-jasmine-raised)",
+          borderRadius: 8,
+          padding: 24,
+        }}
+      >
+        {deletingRoute && (
+          <>
             <h3 style={{ margin: "0 0 12px 0", fontSize: 16, fontWeight: 700 }}>Delete Pilgrimage Circuit</h3>
             <p style={{ fontSize: 13, color: "var(--color-black-stone)", marginBottom: 20 }}>
               Are you sure you want to delete the circuit <strong>"{deletingRoute.title.en}"</strong>?
             </p>
             <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
               <button
+                type="button"
                 onClick={() => setDeletingRoute(null)}
-                style={{ padding: "8px 14px", background: "var(--color-pale-sandalwood)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6, fontSize: 13 }}
+                style={{ padding: "8px 14px", background: "var(--color-pale-sandalwood)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6, fontSize: 13, cursor: "pointer" }}
               >
                 Cancel
               </button>
               <button
+                type="button"
                 onClick={() => {
                   deleteRoute(deletingRoute.slug);
                   setDeletingRoute(null);
                 }}
-                style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 600 }}
+                style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 600, cursor: "pointer" }}
               >
                 Delete Circuit
               </button>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AdminModal>
     </div>
   );
 }

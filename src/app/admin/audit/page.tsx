@@ -2,13 +2,13 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
+import { AdminModal } from "@/app/admin/ui";
 import { AdminAuditEvent } from "@/lib/admin/admin-data";
 import {
   History,
   Search,
   Download,
   Eye,
-  X,
   FileCode,
 } from "lucide-react";
 
@@ -328,62 +328,23 @@ export default function AdminAuditPage() {
       </div>
 
       {/* JSON Payload Diff Modal */}
-      {inspectingLog && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 700,
-              maxHeight: "85vh",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-            }}
-          >
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <div>
-                <h2 style={{ margin: 0, fontSize: 16, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <FileCode size={18} color="var(--color-kumkum)" />
-                  <span>Audit Event Payload: {inspectingLog.id}</span>
-                </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
-                  {inspectingLog.action} on {inspectingLog.entityType}: {inspectingLog.entityName}
-                </small>
-              </div>
-
-              <button
-                onClick={() => setInspectingLog(null)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+      <AdminModal
+        open={Boolean(inspectingLog)}
+        onOpenChange={(open) => {
+          if (!open) setInspectingLog(null);
+        }}
+        title={inspectingLog ? `Audit Event Payload: ${inspectingLog.id}` : "Audit Event Payload"}
+        titleIcon={<FileCode size={18} color="var(--color-kumkum)" />}
+        description={
+          inspectingLog
+            ? `${inspectingLog.action} on ${inspectingLog.entityType}: ${inspectingLog.entityName}`
+            : undefined
+        }
+        maxWidth={700}
+        contentStyle={{ maxHeight: "85vh" }}
+      >
+        {inspectingLog && (
+          <>
             <div style={{ flex: 1, overflowY: "auto", padding: 20 }}>
               <div style={{ marginBottom: 16, fontSize: 13, lineHeight: 1.5 }}>
                 <div>
@@ -428,6 +389,7 @@ export default function AdminAuditPage() {
               }}
             >
               <button
+                type="button"
                 onClick={() => setInspectingLog(null)}
                 style={{
                   padding: "6px 16px",
@@ -441,9 +403,9 @@ export default function AdminAuditPage() {
                 Close
               </button>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AdminModal>
     </div>
   );
 }

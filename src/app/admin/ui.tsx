@@ -192,3 +192,11 @@ export function NotSavedNotice({ children, className }: { children: React.ReactN
     </p>
   );
 }
+
+export {
+  AdminModal,
+  AdminModalClose,
+  AdminModalDescription,
+  AdminModalTitle,
+  type AdminModalProps,
+} from "@/components/ui/dialog";

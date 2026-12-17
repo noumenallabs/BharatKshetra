@@ -4,6 +4,7 @@ import React, { useState, useEffect, use } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAdmin } from "@/lib/admin/admin-context";
+import { AdminModal } from "@/app/admin/ui";
 import { AdminTemple } from "@/lib/admin/admin-data";
 import {
   Landmark,
@@ -1078,30 +1079,18 @@ export default function EditTemplePage({
       </form>
 
       {/* Delete Confirmation Modal */}
-      {isDeleting && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 420,
-              background: "var(--color-jasmine-raised)",
-              borderRadius: 8,
-              border: "1px solid var(--color-light-sandalwood)",
-              padding: 24,
-            }}
-          >
+      <AdminModal
+        open={isDeleting}
+        onOpenChange={setIsDeleting}
+        title="Delete Temple Record"
+        hideHeader
+        maxWidth={420}
+        contentStyle={{
+          background: "var(--color-jasmine-raised)",
+          borderRadius: 8,
+          padding: 24,
+        }}
+      >
             <h3 style={{ margin: "0 0 12px 0", fontSize: 16, fontWeight: 700, color: "var(--color-black-stone)" }}>
               Delete Temple Record
             </h3>
@@ -1124,9 +1113,7 @@ export default function EditTemplePage({
                 Confirm Delete
               </button>
             </div>
-          </div>
-        </div>
-      )}
+      </AdminModal>
     </div>
   );
 }

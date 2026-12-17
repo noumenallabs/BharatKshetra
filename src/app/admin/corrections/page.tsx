@@ -2,12 +2,12 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
+import { AdminModal } from "@/app/admin/ui";
 import { AdminCorrectionSubmission } from "@/lib/admin/admin-data";
 import {
   Search,
   CheckCircle2,
   Eye,
-  X,
   FileDiff,
 } from "lucide-react";
 
@@ -357,63 +357,22 @@ export default function AdminCorrectionsPage() {
       )}
 
       {/* Deep Triage / Diff Inspection Modal */}
-      {triagingItem && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 820,
-              maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-            }}
-          >
-            {/* Modal Header */}
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
-              <div>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <FileDiff size={20} color="var(--color-kumkum)" />
-                  <span>Correction Triage: {triagingItem.templeName}</span>
-                </h2>
-                <small suppressHydrationWarning style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
-                  Category: {triagingItem.category.replace(/_/g, " ")} • Submitted {new Date(triagingItem.createdAt).toLocaleString()}
-                </small>
-              </div>
-
-              <button
-                onClick={() => setTriagingItem(null)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+      <AdminModal
+        open={Boolean(triagingItem)}
+        onOpenChange={(open) => {
+          if (!open) setTriagingItem(null);
+        }}
+        title={triagingItem ? `Correction Triage: ${triagingItem.templeName}` : "Correction Triage"}
+        titleIcon={<FileDiff size={20} color="var(--color-kumkum)" />}
+        description={
+          triagingItem
+            ? `Category: ${triagingItem.category.replace(/_/g, " ")} • Submitted ${new Date(triagingItem.createdAt).toLocaleString()}`
+            : undefined
+        }
+        maxWidth={820}
+      >
+        {triagingItem && (
+          <>
             <div style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 20 }}>
               {/* Submitter & Citation Metadata */}
               <div
@@ -652,9 +611,9 @@ export default function AdminCorrectionsPage() {
                 )}
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AdminModal>
     </div>
   );
 }

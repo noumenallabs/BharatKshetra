@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { X, ArrowUpRight } from "lucide-react";
+import { SheetDialog, SheetDialogTitle } from "@/components/ui/dialog";
 
 interface SavedSheetProps {
   open: boolean;
@@ -97,9 +98,12 @@ export function SavedSheet({
   }, [open, savedTempleIds]);
 
   return (
-    <aside
+    <SheetDialog
+      open={open}
+      onOpenChange={(nextOpen) => {
+        if (!nextOpen) onClose();
+      }}
       className={`sheet saved-sheet ${open ? "open" : ""}`}
-      aria-label="Saved places"
     >
       <div className="sheet-handle" aria-hidden="true" />
       <div
@@ -109,7 +113,9 @@ export function SavedSheet({
           alignItems: "center",
         }}
       >
-        <h2>{locale === "en" ? "Saved places" : "దాచిన ప్రదేశాలు"}</h2>
+        <SheetDialogTitle asChild>
+          <h2>{locale === "en" ? "Saved places" : "దాచిన ప్రదేశాలు"}</h2>
+        </SheetDialogTitle>
         <button
           type="button"
           onClick={onClose}
@@ -221,6 +227,6 @@ export function SavedSheet({
           ))}
         </div>
       )}
-    </aside>
+    </SheetDialog>
   );
 }
