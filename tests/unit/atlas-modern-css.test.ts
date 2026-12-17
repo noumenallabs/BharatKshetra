@@ -24,7 +24,11 @@ describe("modern CSS primitives and native top-layer overlays", () => {
       assert.match(src, /<dialog\b/, `${name} must render a native <dialog>`);
       assert.match(src, /\.showModal\(\)/, `${name} must open via showModal()`);
       assert.match(src, /\.close\(\)/, `${name} must close via close()`);
-      assert.doesNotMatch(src, /<aside\b/, `${name} must not render a custom <aside>`);
+      assert.doesNotMatch(
+        src,
+        /<aside\b/,
+        `${name} must not render a custom <aside>`,
+      );
     }
   });
 
@@ -66,11 +70,16 @@ describe("modern CSS primitives and native top-layer overlays", () => {
     const durations = [...atlasCss.matchAll(/(\d+(?:\.\d+)?)(ms|s)\b/g)];
     for (const [, raw, unit] of durations) {
       const ms = unit === "s" ? Number(raw) * 1000 : Number(raw);
-      assert.ok(ms <= 250, `Expected duration <= 250ms in atlas.css, found ${raw}${unit}`);
+      assert.ok(
+        ms <= 250,
+        `Expected duration <= 250ms in atlas.css, found ${raw}${unit}`,
+      );
     }
 
     // Closed panels must not declare permanent will-change: transform.
-    const willChangeMatches = [...atlasCss.matchAll(/([^{}]+)\{[^}]*will-change:\s*transform/g)];
+    const willChangeMatches = [
+      ...atlasCss.matchAll(/([^{}]+)\{[^}]*will-change:\s*transform/g),
+    ];
     for (const [, selector] of willChangeMatches) {
       assert.match(
         selector,
