@@ -242,6 +242,355 @@
   display: none;
 }
 
+/* ── Additional Atlas UI Elements ─────────────────────────────────────── */
+@keyframes dropdown-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.scope :global(.map-tools) {
+  position: absolute;
+  right: 24px;
+  top: 20px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.scope :global(.map-tool) {
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+}
+
+.scope :global(.map-tool:last-child) {
+  border-bottom: 0;
+}
+
+.scope :global(.map-tool:hover),
+.scope :global(.map-tool:focus-visible) {
+  background: var(--color-canvas);
+  color: var(--color-accent);
+}
+
+.scope :global(.map-title) {
+  position: absolute;
+  left: 20px;
+  top: 18px;
+  z-index: 20;
+  pointer-events: auto;
+  max-width: 336px;
+  background: var(--color-surface);
+  padding: 16px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  box-shadow: none;
+}
+
+.scope :global(.map-title h1) {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 5px 0 6px;
+}
+
+.scope :global(.map-title p) {
+  margin: 0;
+  color: var(--color-text-muted);
+  max-width: 330px;
+}
+
+.scope :global(.rail) {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  min-height: 96px;
+  padding: 12px 28px;
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  z-index: 25;
+}
+
+.scope :global(.rail-title) {
+  color: var(--color-text-muted);
+  font-size: 13px;
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.scope :global(.rail-list) {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+}
+
+.scope :global(.temple-item) {
+  flex: 1;
+  min-width: 220px;
+  padding: 10px 14px 10px 12px;
+  text-align: left;
+  background: transparent;
+  border: 0;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  transition:
+    background 180ms var(--ease-atlas),
+    border-color 180ms var(--ease-atlas);
+}
+
+.scope :global(.temple-item:hover),
+.scope :global(.temple-item:focus-visible) {
+  background: var(--color-canvas);
+}
+
+.scope :global(.temple-item.selected) {
+  background: transparent;
+  border-left: 3px solid var(--color-accent);
+  padding-left: 10px;
+  font-weight: 600;
+}
+
+.scope :global(.marker) {
+  cursor: pointer;
+}
+
+.scope :global(.marker.selected .marker-pin) {
+  border-color: var(--color-accent);
+  background: var(--color-accent);
+  color: var(--color-surface);
+}
+
+/* ── Survey-atlas additions ──────────────────────────────────────────── */
+.scope :global(.temple-name) {
+  display: block;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--color-text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scope :global(.temple-native) {
+  display: block;
+  margin-top: 1px;
+  font-family: var(--font-native);
+  font-size: 12px;
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scope :global(.temple-meta) {
+  display: block;
+  margin-top: 2px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.scope :global(.drawer-kicker) {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.scope :global(.drawer-name-native) {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--font-native);
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--color-text-secondary);
+}
+
+.scope :global(.drawer-primary) {
+  margin-top: 12px;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent);
+  color: var(--color-surface);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.scope :global(.drawer-tier) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.scope :global(.claim-kind) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+/* Evidence ribbon inside the temple drawer */
+.scope :global(.drawer-ribbon) {
+  margin: 4px 0 16px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* ── Map loading placeholder (dynamic AtlasMap) ──────────────────────── */
+.scope :global(.atlas-map-loading) {
+  padding: 40px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+/* ── No-JS explore fallback (server-rendered inside <noscript>) ──────── */
+/* The survey map and district links replace the map and its title card. */
+.scope :global(.atlas-noscript) {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  background: var(--color-canvas);
+  overflow: hidden;
+}
+
+.scope :global(.map-area:has(.atlas-noscript) > .map-title),
+.scope :global(.map-area:has(.atlas-noscript) > .map-dock),
+.scope :global(.map-area:has(.atlas-noscript) > .route-band) {
+  display: none;
+}
+
+.scope :global(.atlas-noscript-map) {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+/* The survey SVG carries inline width/height; override so it fits the box, keeping its aspect ratio. */
+.scope :global(.atlas-noscript-map > svg) {
+  position: absolute;
+  top: 24px;
+  left: 24px;
+  width: calc(100% - 48px);
+  height: calc(100% - 48px);
+}
+
+.scope :global(.atlas-noscript-list) {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 20px;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+}
+
+.scope :global(.atlas-noscript-list .eyebrow) {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.scope :global(.atlas-noscript-list h1) {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 4px 0 8px;
+  color: var(--color-text-primary);
+}
+
+.scope :global(.atlas-noscript-list > p) {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.scope :global(.atlas-noscript-districts) {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.scope :global(.atlas-noscript-districts li) {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.scope :global(.atlas-noscript-districts a),
+.scope :global(.atlas-noscript-row) {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 4px;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.scope :global(.atlas-noscript-districts a:hover),
+.scope :global(.atlas-noscript-districts a:focus-visible) {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.scope :global(.atlas-noscript-name) {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.scope :global(.atlas-noscript-native) {
+  margin-top: 2px;
+  font-family: var(--font-native);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.scope :global(.atlas-noscript-count) {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
 @media (max-width: 767px) {
   .scope:global(.app) {
     display: block;
@@ -283,341 +632,34 @@
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     box-shadow: none;
-    /* ── Additional Atlas UI Elements ─────────────────────────────────────── */
-    @keyframes dropdown-fade-in {
-      from {
-        opacity: 0;
-        transform: translateY(-4px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .map-tools {
-      position: absolute;
-      right: 24px;
-      top: 20px;
-      z-index: 20;
-      display: flex;
-      flex-direction: column;
-      border: 1px solid var(--color-border);
-      background: var(--color-surface);
-      border-radius: var(--radius-sm);
-      overflow: hidden;
-    }
-    .map-tool {
-      width: 40px;
-      height: 40px;
-      border: 0;
-      border-bottom: 1px solid var(--color-border);
-      background: var(--color-surface);
-      color: var(--color-text-primary);
-      display: grid;
-      place-items: center;
-      cursor: pointer;
-    }
-    .map-tool:last-child {
-      border-bottom: 0;
-    }
-    .map-tool:hover,
-    .map-tool:focus-visible {
-      background: var(--color-canvas);
-      color: var(--color-accent);
-    }
-    .map-title {
-      position: absolute;
-      left: 20px;
-      top: 18px;
-      z-index: 20;
-      pointer-events: auto;
-      max-width: 336px;
-      background: var(--color-surface);
-      padding: 16px 18px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--color-border);
-      box-shadow: none;
-    }
-    .map-title h1 {
-      font-family: var(--font-display);
-      font-size: 30px;
-      font-weight: 400;
-      line-height: 1.1;
-      margin: 5px 0 6px;
-    }
-    .map-title p {
-      margin: 0;
-      color: var(--color-text-muted);
-      max-width: 330px;
-    }
-    .rail {
-      position: absolute;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      min-height: 96px;
-      padding: 12px 28px;
-      background: var(--color-surface);
-      border-top: 1px solid var(--color-border);
-      z-index: 25;
-    }
-    @media (max-width: 767px) {
-      .rail.drawer-is-open {
-        display: none;
-      }
-    }
-    .rail-title {
-      color: var(--color-text-muted);
-      font-size: 13px;
-      margin-bottom: 8px;
-      font-weight: 600;
-    }
-    .rail-list {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-    }
-    .temple-item {
-      flex: 1;
-      min-width: 220px;
-      padding: 10px 14px 10px 12px;
-      text-align: left;
-      background: transparent;
-      border: 0;
-      border-bottom: 1px solid var(--color-border);
-      border-radius: 0;
-      color: var(--color-text-primary);
-      cursor: pointer;
-      transition:
-        background 180ms var(--ease-atlas),
-        border-color 180ms var(--ease-atlas);
-    }
-    .temple-item:hover,
-    .temple-item:focus-visible {
-      background: var(--color-canvas);
-    }
-    .temple-item.selected {
-      background: transparent;
-      border-left: 3px solid var(--color-accent);
-      padding-left: 10px;
-      font-weight: 600;
-    }
-    .marker {
-      cursor: pointer;
-    }
-    .marker.selected .marker-pin {
-      border-color: var(--color-accent);
-      background: var(--color-accent);
-      color: var(--color-surface);
-    }
-    /* ── Survey-atlas additions ──────────────────────────────────────────── */
-    .temple-name {
-      display: block;
-      font-size: 16px;
-      font-weight: 500;
-      line-height: 1.25;
-      color: var(--color-text-primary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .temple-native {
-      display: block;
-      margin-top: 1px;
-      font-family: var(--font-native);
-      font-size: 12px;
-      line-height: 1.3;
-      color: var(--color-text-secondary);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .temple-meta {
-      display: block;
-      margin-top: 2px;
-      font-size: 13px;
-      color: var(--color-text-muted);
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .drawer-kicker {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      min-width: 0;
-      font-size: 13px;
-      color: var(--color-text-muted);
-    }
-    .drawer-name-native {
-      display: block;
-      margin-top: 2px;
-      font-family: var(--font-native);
-      font-size: 16px;
-      line-height: 1.4;
-      color: var(--color-text-secondary);
-    }
-    .drawer-primary {
-      margin-top: 12px;
-      min-height: 44px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 0 16px;
-      border-radius: var(--radius-sm);
-      background: var(--color-accent);
-      color: var(--color-surface);
-      font-size: 15px;
-      font-weight: 600;
-      text-decoration: none;
-    }
-    .drawer-tier {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
-    .claim-kind {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-    /* Evidence ribbon inside the temple drawer */
-    .drawer-ribbon {
-      margin: 4px 0 16px;
-      padding-top: 12px;
-      border-top: 1px solid var(--color-border);
-    }
-    /* ── Map loading placeholder (dynamic AtlasMap) ──────────────────────── */
-    .atlas-map-loading {
-      padding: 40px;
-      text-align: center;
-      font-size: 13px;
-      color: var(--color-text-muted);
-    }
-    /* ── No-JS explore fallback (server-rendered inside <noscript>) ──────── */
-    /* The survey map and district links replace the map and its title card. */
-    .atlas-noscript {
-      position: absolute;
-      inset: 0;
-      z-index: 5;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 340px;
-      background: var(--color-canvas);
-      overflow: hidden;
-    }
-    .map-area:has(.atlas-noscript) > .map-title,
-    .map-area:has(.atlas-noscript) > .map-dock,
-    .map-area:has(.atlas-noscript) > .route-band {
-      display: none;
-    }
-    .atlas-noscript-map {
-      position: relative;
-      min-width: 0;
-      min-height: 0;
-    }
-    /* The survey SVG carries inline width/height; override so it fits the box, keeping its aspect ratio. */
-    .atlas-noscript-map > svg {
-      position: absolute;
-      top: 24px;
-      left: 24px;
-      width: calc(100% - 48px);
-      height: calc(100% - 48px);
-    }
-    .atlas-noscript-list {
-      min-height: 0;
-      overflow-y: auto;
-      padding: 24px 20px;
-      background: var(--color-surface);
-      border-left: 1px solid var(--color-border);
-    }
-    .atlas-noscript-list .eyebrow {
-      font-size: 13px;
-      color: var(--color-text-muted);
-    }
-    .atlas-noscript-list h1 {
-      font-family: var(--font-display);
-      font-size: 30px;
-      font-weight: 400;
-      line-height: 1.1;
-      margin: 4px 0 8px;
-      color: var(--color-text-primary);
-    }
-    .atlas-noscript-list > p {
-      margin: 0 0 16px;
-      font-size: 13px;
-      color: var(--color-text-muted);
-    }
-    .atlas-noscript-districts {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      border-top: 1px solid var(--color-border);
-    }
-    .atlas-noscript-districts li {
-      border-bottom: 1px solid var(--color-border);
-    }
-    .atlas-noscript-districts a,
-    .atlas-noscript-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      min-height: 44px;
-      padding: 10px 4px;
-      color: var(--color-text-primary);
-      text-decoration: none;
-    }
-    .atlas-noscript-districts a:hover,
-    .atlas-noscript-districts a:focus-visible {
-      text-decoration: underline;
-      text-underline-offset: 3px;
-    }
-    .atlas-noscript-name {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      font-size: 16px;
-      font-weight: 500;
-    }
-    .atlas-noscript-native {
-      margin-top: 2px;
-      font-family: var(--font-native);
-      font-size: 12px;
-      font-weight: 400;
-      color: var(--color-text-secondary);
-    }
-    .atlas-noscript-count {
-      font-size: 13px;
-      color: var(--color-text-muted);
-      font-variant-numeric: tabular-nums;
-      white-space: nowrap;
-    }
-    @media (max-width: 767px) {
-      .atlas-noscript {
-        top: 76px;
-        display: block;
-        overflow-y: auto;
-        padding-bottom: 80px;
-      }
-      .atlas-noscript-map {
-        height: min(52vh, 420px);
-      }
-      .atlas-noscript-map > svg {
-        top: 12px;
-        left: 12px;
-        width: calc(100% - 24px);
-        height: calc(100% - 24px);
-      }
-      .atlas-noscript-list {
-        overflow: visible;
-        border-left: 0;
-        border-top: 1px solid var(--color-border);
-        padding: 16px 16px 24px;
-      }
-    }
+  }
+
+  .scope :global(.rail.drawer-is-open) {
+    display: none;
+  }
+
+  .scope :global(.atlas-noscript) {
+    top: 76px;
+    display: block;
+    overflow-y: auto;
+    padding-bottom: 80px;
+  }
+
+  .scope :global(.atlas-noscript-map) {
+    height: min(52vh, 420px);
+  }
+
+  .scope :global(.atlas-noscript-map > svg) {
+    top: 12px;
+    left: 12px;
+    width: calc(100% - 24px);
+    height: calc(100% - 24px);
+  }
+
+  .scope :global(.atlas-noscript-list) {
+    overflow: visible;
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+    padding: 16px 16px 24px;
   }
 }
