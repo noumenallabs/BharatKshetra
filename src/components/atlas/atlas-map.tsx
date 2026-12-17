@@ -8,6 +8,7 @@ import type { MapCamera } from "@/lib/atlas/url-state";
 import { ZoomIn, ZoomOut, LocateFixed } from "lucide-react";
 import { Glyph } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
+import { createTemplePinElement } from "./temple-pin";
 import styles from "./map-controls.module.css";
 import { mapPalette, palette } from "@/lib/design/tokens";
 
@@ -155,20 +156,6 @@ function pickNearestPin(map: any, point: { x: number; y: number }): any | null {
     }
   }
   return best;
-}
-
-function getSettingPinIconSvg(settingIcon: string): string {
-  switch (settingIcon) {
-    case "mountain":
-      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></svg>';
-    case "waves":
-      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6c.6.5 1.2 1 2.5 1C7 7 7 5 9.5 5c2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/><path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/></svg>';
-    case "trees":
-      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 10v.2A3 3 0 0 1 8.9 16H5a3 3 0 0 1-1-5.8V10a3 3 0 0 1 6 0Z"/><path d="M7 16v6"/><path d="M13 19v3"/><path d="M12 19h8.3a1 1 0 0 0 .7-1.7L18 14h.3a1 1 0 0 0 .7-1.7L16 9h.2a1 1 0 0 0 .8-1.7L13 3l-1.4 1.5"/></svg>';
-    case "building-2":
-    default:
-      return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="3" x2="21" y1="22" y2="22"/><line x1="6" x2="6" y1="18"/><line x1="10" x2="10" y1="18"/><line x1="14" x2="14" y1="18"/><line x1="18" x2="18" y1="18"/><polygon points="12 2 20 7 4 7"/></svg>';
-  }
 }
 
 // First locate fix frames the user with the temples around them (~150 km across),
@@ -1718,16 +1705,12 @@ export function AtlasMap({
       // Attach authentic Lucide map pin markers
       for (const t of activeTemplesToRender) {
         const isSelected = t.id === selectedTemple;
-        const el = document.createElement("button");
-        el.type = "button";
-        el.className = `dvara-temple-pin ${isSelected ? "is-selected" : ""}`;
-        el.setAttribute("aria-label", `${t.name} (${t.setting} setting)`);
-        el.innerHTML = `
-          <span class="pin-body">
-            <span class="pin-icon">${getSettingPinIconSvg(t.settingIcon)}</span>
-          </span>
-          <span class="pin-tooltip">${t.name}</span>
-        `;
+        const el = createTemplePinElement({
+          name: t.name,
+          setting: t.setting,
+          settingIcon: t.settingIcon,
+          isSelected,
+        });
         el.addEventListener("click", (ev) => {
           ev.stopPropagation();
           if (t.districtSlug) onDistrictSelectRef.current(t.districtSlug);
