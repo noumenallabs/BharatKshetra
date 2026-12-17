@@ -93,7 +93,7 @@ function formatCoordinates(lat: number, lng: number): string {
 }
 
 const CSS = `
-.tp { background: var(--color-bk-paper); color: var(--color-bk-ink); font-family: var(--font-sans); min-height: 100vh; }
+.tp { background: var(--color-bk-paper); color: var(--color-bk-ink); font-family: var(--font-sans); min-height: 100vh; container-name: temple-page; container-type: inline-size; }
 .tp-wrap { max-width: 1120px; margin: 0 auto; padding: 24px 20px 72px; }
 .tp a { color: inherit; }
 .tp a:focus-visible, .tp button:focus-visible { outline: 2px solid var(--color-bk-ink); outline-offset: 2px; }
@@ -109,7 +109,7 @@ const CSS = `
 .tp-directions { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 3px; background: var(--color-bk-verm); color: var(--color-bk-sheet); font-size: 15px; font-weight: 600; text-decoration: none; }
 .tp-directions:hover { filter: brightness(0.94); }
 .tp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; border-top: 1px solid var(--color-bk-rule); padding-top: 48px; }
-.tp-main { min-width: 0; }
+.tp-main { min-width: 0; container-name: temple-main; container-type: inline-size; }
 .tp-aside { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 14px; }
 .tp-sec + .tp-sec { margin-top: 48px; padding-top: 48px; border-top: 1px solid var(--color-bk-rule); }
 .tp-h2 { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.15; margin: 0 0 10px; color: var(--color-bk-ink); }
@@ -133,7 +133,8 @@ const CSS = `
 .tp-list { list-style: none; margin: 0; padding: 0; }
 .tp-list li { border-top: 1px solid var(--color-bk-rule); padding: 12px 0; font-size: 16px; line-height: 1.5; color: var(--color-bk-ink); }
 .tp-list li:last-child { border-bottom: 1px solid var(--color-bk-rule); }
-.tp-subgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; }
+.tp-subgrid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 32px; }
+.tp-subgrid > div { display: grid; grid-template-rows: auto 1fr; align-content: start; gap: 6px; }
 .tp-card { background: var(--color-bk-sheet); border: 1px solid var(--color-bk-rule); border-radius: 3px; padding: 12px; }
 .tp-card svg { display: block; width: 100%; height: auto; }
 .tp-caption { font-size: 13px; line-height: 1.5; color: var(--color-bk-ink-3); margin: 0; font-variant-numeric: tabular-nums; }
@@ -142,17 +143,19 @@ const CSS = `
 /* keep axis labels legible on phones: scroll rather than shrink */
 .tp-ribbon { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .tp-ribbon > * { min-width: 520px; }
-@media (min-width: 600px) {
+@container temple-main (min-width: 520px) {
   .tp-dl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tp-dl > div { display: grid; grid-row: span 2; grid-template-rows: subgrid; align-content: start; }
   .tp-subgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tp-subgrid > div { grid-row: span 2; grid-template-rows: subgrid; }
 }
-@media (max-width: 899px) {
+@container temple-page (max-width: 899px) {
   .tp-hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .tp-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .tp-aside { position: static; }
   .tp-aside-map { max-width: 520px; }
 }
-@media (max-width: 599px) {
+@container temple-page (max-width: 599px) {
   .tp-wrap { padding: 20px 20px 56px; }
   .tp-h2 { font-size: 24px; }
   .tp-sec + .tp-sec { margin-top: 40px; padding-top: 40px; }

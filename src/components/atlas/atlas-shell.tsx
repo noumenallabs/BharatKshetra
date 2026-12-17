@@ -194,6 +194,21 @@ export function AtlasShell({
   const [showSaved, setShowSaved] = useState(false);
   // Details drawer is separate from selection: selecting shows the sheet card, Details opens the drawer.
   const [detailsOpen, setDetailsOpen] = useState(false);
+  const [everOpenedFilters, setEverOpenedFilters] = useState(false);
+  const [everOpenedSaved, setEverOpenedSaved] = useState(false);
+  const [everOpenedDrawer, setEverOpenedDrawer] = useState(false);
+
+  useEffect(() => {
+    if (showFilters) setEverOpenedFilters(true);
+  }, [showFilters]);
+
+  useEffect(() => {
+    if (showSaved) setEverOpenedSaved(true);
+  }, [showSaved]);
+
+  useEffect(() => {
+    if (detailsOpen && selectedTemple !== null) setEverOpenedDrawer(true);
+  }, [detailsOpen, selectedTemple]);
   const [viewport, setViewport] = useState<MapViewport | null>(null);
   const [userLocation, setUserLocation] = useState<UserLocation | null>(null);
   const [locateRequest, setLocateRequest] = useState(0);
@@ -395,7 +410,6 @@ export function AtlasShell({
   );
 
   const activeFilterCount = filters.tradition.length + filters.setting.length + filters.facility.length;
-  const hasOpenMobileSheet = showFilters || showSaved || detailsOpen;
   // The tabs give way to the explore sheet at full height and while a temple is selected.
   const tabBarHidden = selectedTemple !== null || sheetSnap === "full";
   const showTokens = activeFilterCount > 0 && !showFilters;
@@ -512,7 +526,7 @@ export function AtlasShell({
           />
         )}
 
-        {showFilters && (
+        {(showFilters || everOpenedFilters) && (
           <FiltersSheet
             open={showFilters}
             filters={filters}
@@ -526,7 +540,7 @@ export function AtlasShell({
           />
         )}
 
-        {showSaved && (
+        {(showSaved || everOpenedSaved) && (
           <SavedSheet
             open={showSaved}
             onClose={() => setShowSaved(false)}
@@ -648,19 +662,10 @@ export function AtlasShell({
           </div>
         )}
 
-        {/* Mobile dimmed backdrop behind active bottom sheet */}
-        {hasOpenMobileSheet && (
-          <div
-            className="mobile-scrim"
-            onClick={closeAllSheets}
-            aria-hidden="true"
-          />
-        )}
-
-        {detailsOpen && selectedTemple !== null && (
+        {(everOpenedDrawer || (detailsOpen && selectedTemple !== null)) && (
           <TempleDrawer
             templeId={selectedTemple}
-            open={true}
+            open={detailsOpen && selectedTemple !== null}
             onClose={handleCloseDrawer}
             locale={locale}
             savedTempleIds={savedTempleIds}

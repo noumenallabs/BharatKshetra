@@ -93,6 +93,7 @@ export function Omnibox({
   const listboxId = useId();
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
   const [query, setQuery] = useState("");
   const [open, setOpen] = useState(false);
@@ -248,6 +249,44 @@ export function Omnibox({
   const showPanel = open && query.trim().length > 0;
   const activeId =
     showPanel && flat[active] ? `${listboxId}-${active}` : undefined;
+
+  // Position and toggle the native top-layer popover directly beneath the field.
+  useEffect(() => {
+    const panel = panelRef.current;
+    if (!panel) return;
+
+    const syncPosition = () => {
+      const wrap = wrapRef.current;
+      if (!wrap) return;
+      const rect = wrap.getBoundingClientRect();
+      panel.style.top = `${Math.round(rect.bottom + 6)}px`;
+      panel.style.left = `${Math.round(rect.left)}px`;
+      panel.style.width = `${Math.round(rect.width)}px`;
+    };
+
+    if (showPanel) {
+      syncPosition();
+      if (
+        typeof panel.showPopover === "function" &&
+        !panel.matches(":popover-open")
+      ) {
+        panel.showPopover();
+      }
+      window.addEventListener("resize", syncPosition);
+      window.addEventListener("scroll", syncPosition, true);
+      return () => {
+        window.removeEventListener("resize", syncPosition);
+        window.removeEventListener("scroll", syncPosition, true);
+      };
+    }
+
+    if (
+      typeof panel.hidePopover === "function" &&
+      panel.matches(":popover-open")
+    ) {
+      panel.hidePopover();
+    }
+  }, [showPanel]);
   // Each group's first position in the flat option list, for ids and the active row.
   const groupStart = groups.reduce<number[]>(
     (starts, g, n) => [
@@ -304,111 +343,115 @@ export function Omnibox({
         {trailing ? <div className={styles.trailing}>{trailing}</div> : null}
       </div>
 
-      {showPanel && (
-        <div className={styles.panel}>
-          <div
-            id={listboxId}
-            role="listbox"
-            aria-label={te ? "శోధన ఫలితాలు" : "Search results"}
-          >
-            {groups.map((group, groupIndex) => {
-              const label = SEARCH_GROUPS.find((g) => g.kind === group.kind);
-              const labelId = `${listboxId}-${group.kind}`;
-              return (
-                <div
-                  key={group.kind}
-                  role="group"
-                  aria-labelledby={labelId}
-                  className={styles.group}
-                >
-                  <p id={labelId} className={styles.groupLabel}>
-                    {te ? label?.te : label?.en}
-                  </p>
-                  {group.items.map((hit, itemIndex) => {
-                    const i = groupStart[groupIndex] + itemIndex;
-                    return (
-                      <div
-                        key={hit.id}
-                        id={`${listboxId}-${i}`}
-                        role="option"
-                        aria-selected={i === active}
-                        className={styles.option}
-                        onMouseEnter={() => setActive(i)}
-                        onMouseDown={(e) => e.preventDefault()}
-                        onClick={(e) => choose(hit, e.altKey ? "map" : "open")}
-                      >
-                        <span className={styles.optionIcon}>
-                          <Glyph name={KIND_GLYPH[hit.kind]} size={18} />
-                        </span>
-                        <span className={styles.optionText}>
-                          <span className={styles.optionTitle}>
-                            {hit.title}
-                            {!te && hit.titleTe ? (
-                              <span lang="te" className={styles.optionLocal}>
-                                {hit.titleTe}
+      <div ref={panelRef} popover="manual" className={styles.panel}>
+        {showPanel && (
+          <>
+            <div
+              id={listboxId}
+              role="listbox"
+              aria-label={te ? "శోధన ఫలితాలు" : "Search results"}
+            >
+              {groups.map((group, groupIndex) => {
+                const label = SEARCH_GROUPS.find((g) => g.kind === group.kind);
+                const labelId = `${listboxId}-${group.kind}`;
+                return (
+                  <div
+                    key={group.kind}
+                    role="group"
+                    aria-labelledby={labelId}
+                    className={styles.group}
+                  >
+                    <p id={labelId} className={styles.groupLabel}>
+                      {te ? label?.te : label?.en}
+                    </p>
+                    {group.items.map((hit, itemIndex) => {
+                      const i = groupStart[groupIndex] + itemIndex;
+                      return (
+                        <div
+                          key={hit.id}
+                          id={`${listboxId}-${i}`}
+                          role="option"
+                          aria-selected={i === active}
+                          className={styles.option}
+                          onMouseEnter={() => setActive(i)}
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={(e) =>
+                            choose(hit, e.altKey ? "map" : "open")
+                          }
+                        >
+                          <span className={styles.optionIcon}>
+                            <Glyph name={KIND_GLYPH[hit.kind]} size={18} />
+                          </span>
+                          <span className={styles.optionText}>
+                            <span className={styles.optionTitle}>
+                              {hit.title}
+                              {!te && hit.titleTe ? (
+                                <span lang="te" className={styles.optionLocal}>
+                                  {hit.titleTe}
+                                </span>
+                              ) : null}
+                            </span>
+                            {hit.subtitle ? (
+                              <span className={styles.optionMeta}>
+                                {hit.subtitle}
                               </span>
                             ) : null}
                           </span>
-                          {hit.subtitle ? (
-                            <span className={styles.optionMeta}>
-                              {hit.subtitle}
-                            </span>
+                          {hit.kind === "temple" && onShowOnMap ? (
+                            <button
+                              type="button"
+                              tabIndex={-1}
+                              className={styles.showOnMap}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                choose(hit, "map");
+                              }}
+                            >
+                              {te ? "పటంలో చూపు" : "Show on map"}
+                            </button>
                           ) : null}
-                        </span>
-                        {hit.kind === "temple" && onShowOnMap ? (
-                          <button
-                            type="button"
-                            tabIndex={-1}
-                            className={styles.showOnMap}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              choose(hit, "map");
-                            }}
-                          >
-                            {te ? "పటంలో చూపు" : "Show on map"}
-                          </button>
-                        ) : null}
-                      </div>
-                    );
-                  })}
-                </div>
-              );
-            })}
-          </div>
-          {status === "loading" && flat.length === 0 ? (
-            <p className={styles.status} role="status">
-              {te ? "వెతుకుతోంది…" : "Searching…"}
-            </p>
-          ) : null}
-          {status === "done" && flat.length === 0 ? (
-            <p className={styles.status} role="status">
-              {te
-                ? "ఏమీ దొరకలేదు. మరో పేరు ప్రయత్నించండి."
-                : "Nothing found. Try another name or spelling."}
-            </p>
-          ) : null}
-          {status === "error" ? (
-            <p className={styles.status} role="status">
-              {te
-                ? "శోధన ఇప్పుడు అందుబాటులో లేదు."
-                : "Search is unavailable right now. Try again shortly."}
-            </p>
-          ) : null}
-          <a
-            className={styles.allResults}
-            href={`/search?q=${encodeURIComponent(query.trim())}`}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={(e) => {
-              e.preventDefault();
-              const q = query.trim();
-              reset();
-              router.push(`/search?q=${encodeURIComponent(q)}`);
-            }}
-          >
-            {te ? "అన్ని ఫలితాలు" : "All results"}
-          </a>
-        </div>
-      )}
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })}
+            </div>
+            {status === "loading" && flat.length === 0 ? (
+              <p className={styles.status} role="status">
+                {te ? "వెతుకుతోంది…" : "Searching…"}
+              </p>
+            ) : null}
+            {status === "done" && flat.length === 0 ? (
+              <p className={styles.status} role="status">
+                {te
+                  ? "ఏమీ దొరకలేదు. మరో పేరు ప్రయత్నించండి."
+                  : "Nothing found. Try another name or spelling."}
+              </p>
+            ) : null}
+            {status === "error" ? (
+              <p className={styles.status} role="status">
+                {te
+                  ? "శోధన ఇప్పుడు అందుబాటులో లేదు."
+                  : "Search is unavailable right now. Try again shortly."}
+              </p>
+            ) : null}
+            <a
+              className={styles.allResults}
+              href={`/search?q=${encodeURIComponent(query.trim())}`}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={(e) => {
+                e.preventDefault();
+                const q = query.trim();
+                reset();
+                router.push(`/search?q=${encodeURIComponent(q)}`);
+              }}
+            >
+              {te ? "అన్ని ఫలితాలు" : "All results"}
+            </a>
+          </>
+        )}
+      </div>
     </div>
   );
 }

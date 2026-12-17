@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState, type MouseEvent } from "react";
 import { Glyph } from "@/components/glyphs/glyph";
 import { FILTER_GROUPS, type FilterCategory } from "@/lib/atlas/filter-options";
 
@@ -46,8 +46,31 @@ export function FiltersSheet({
 }: FiltersSheetProps) {
   const te = locale === "te";
   const titleId = useId();
+  const dialogRef = useRef<HTMLDialogElement>(null);
   const [stateQuery, setStateQuery] = useState("");
   const active = filters.tradition.length + filters.setting.length + filters.facility.length;
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
+
+  const handleBackdropClick = (e: MouseEvent<HTMLDialogElement>) => {
+    const dialog = dialogRef.current;
+    if (!dialog || e.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    const inside =
+      e.clientX >= rect.left &&
+      e.clientX <= rect.right &&
+      e.clientY >= rect.top &&
+      e.clientY <= rect.bottom;
+    if (!inside) onClose();
+  };
 
   const visibleStates = useMemo(() => {
     const q = stateQuery.trim().toLowerCase();
@@ -56,7 +79,13 @@ export function FiltersSheet({
   }, [stateQuery, states]);
 
   return (
-    <aside className={`sheet filters-sheet ${open ? "open" : ""}`} aria-labelledby={titleId}>
+    <dialog
+      ref={dialogRef}
+      className="sheet filters-sheet"
+      aria-labelledby={titleId}
+      onClose={onClose}
+      onClick={handleBackdropClick}
+    >
       <div className="sheet-handle" aria-hidden="true" />
       <div className="filters-sheet-head">
         <h2 id={titleId}>{te ? "వడపోతలు" : "Filters"}</h2>
@@ -143,6 +172,6 @@ export function FiltersSheet({
           {te ? "ఆలయాలు చూపు" : "Show temples"}
         </button>
       </div>
-    </aside>
+    </dialog>
   );
 }

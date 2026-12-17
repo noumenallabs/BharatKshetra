@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { X, ArrowUpRight } from "lucide-react";
 
 interface SavedSheetProps {
@@ -33,6 +33,29 @@ export function SavedSheet({
 }: SavedSheetProps) {
   const [savedTemples, setSavedTemples] = useState<SavedTemple[]>([]);
   const [loading, setLoading] = useState(false);
+  const dialogRef = useRef<HTMLDialogElement>(null);
+
+  useEffect(() => {
+    const dialog = dialogRef.current;
+    if (!dialog) return;
+    if (open) {
+      if (!dialog.open) dialog.showModal();
+    } else if (dialog.open) {
+      dialog.close();
+    }
+  }, [open]);
+
+  const handleBackdropClick = (e: MouseEvent<HTMLDialogElement>) => {
+    const dialog = dialogRef.current;
+    if (!dialog || e.target !== dialog) return;
+    const rect = dialog.getBoundingClientRect();
+    const inside =
+      e.clientX >= rect.left &&
+      e.clientX <= rect.right &&
+      e.clientY >= rect.top &&
+      e.clientY <= rect.bottom;
+    if (!inside) onClose();
+  };
 
   useEffect(() => {
     if (!open) return;
@@ -97,9 +120,12 @@ export function SavedSheet({
   }, [open, savedTempleIds]);
 
   return (
-    <aside
-      className={`sheet saved-sheet ${open ? "open" : ""}`}
-      aria-label="Saved places"
+    <dialog
+      ref={dialogRef}
+      className="sheet saved-sheet"
+      aria-label={locale === "en" ? "Saved places" : "దాచిన ప్రదేశాలు"}
+      onClose={onClose}
+      onClick={handleBackdropClick}
     >
       <div className="sheet-handle" aria-hidden="true" />
       <div
@@ -221,6 +247,6 @@ export function SavedSheet({
           ))}
         </div>
       )}
-    </aside>
+    </dialog>
   );
 }
