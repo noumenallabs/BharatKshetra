@@ -17,6 +17,7 @@ import {
   Navigation,
 } from "lucide-react";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import { extractScheduleHours } from "@/lib/saved-places";
 
 const fetcher = (url: string) =>
   fetch(url, { headers: { accept: "application/json" } }).then(async (r) => {
@@ -113,8 +114,11 @@ export function TempleDrawer({
   >("overview");
   const drawerRef = useRef<HTMLElement | null>(null);
   const previousFocusRef = useRef<HTMLElement | null>(null);
+  const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "error">("idle");
 
-  const isSaved = templeId ? savedTempleIds.has(templeId) : false;
+  useEffect(() => {
+    setShareStatus("idle");
+  }, [templeId]);
 
   const {
     data: rawData,
@@ -221,24 +225,12 @@ export function TempleDrawer({
       .map((f: any) => String(f.slug || f.name_en || f.name || ""))
       .filter(Boolean);
 
-    let morning: string | undefined;
-    let evening: string | undefined;
+    const { morning, evening } = extractScheduleHours(data);
     let bestWindow: string | undefined;
     let etiquette: string | undefined;
     let accessibility: string | undefined;
     let transport: string | undefined;
     if (data.schedule) {
-      const wins: any[] = Array.isArray(data.scheduleWindows)
-        ? data.scheduleWindows
-        : Array.isArray(data.schedule?.windows)
-          ? data.schedule.windows
-          : [];
-      if (wins.length > 0) {
-        const m = wins[0];
-        if (m.opens_at && m.closes_at) {
-          morning = `${m.opens_at} – ${m.closes_at}`;
-        }
-      }
       bestWindow = data.schedule.best_window || data.schedule.bestWindow;
       etiquette = data.schedule.etiquette || data.practices?.[0]?.description;
       accessibility = data.schedule.accessibility;
@@ -388,6 +380,12 @@ export function TempleDrawer({
     );
   }
 
+  const isSaved = Boolean(
+    (templeId && savedTempleIds.has(templeId)) ||
+      (temple.id && savedTempleIds.has(temple.id)) ||
+      (temple.slug && savedTempleIds.has(temple.slug))
+  );
+
   const SettingIcon = ICON_MAP[temple.settingIcon] || Landmark;
   const networkGlyph = networkGlyphFor(temple.slug);
   const networkLabel = NETWORK_LABEL[networkGlyph] ?? temple.setting;
@@ -396,11 +394,20 @@ export function TempleDrawer({
     try {
       if (typeof navigator.share === "function") {
         await navigator.share({ title: temple.name, url });
-      } else {
-        await navigator.clipboard?.writeText(url);
+        return;
       }
-    } catch {
-      // Share sheet dismissed or clipboard blocked: nothing to report.
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(url);
+      setShareStatus("copied");
+      setTimeout(() => setShareStatus("idle"), 3000);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        return;
+      }
+      setShareStatus("error");
+      setTimeout(() => setShareStatus("idle"), 3500);
     }
   };
   const hasKnownDeity = Boolean(temple.deity && temple.deity.toLowerCase() !== "unknown");
@@ -436,18 +443,9 @@ export function TempleDrawer({
         <div className="drawer-actions">
           <button
             type="button"
-            className="drawer-back-btn"
-            onClick={handleClose}
-            aria-label={locale === "en" ? "Back to district" : "జిల్లాకు తిరిగి వెళ్ళు"}
-            title={locale === "en" ? "Back to district" : "జిల్లాకు తిరిగి వెళ్ళు"}
-            style={{ width: 44, height: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", border: "1px solid var(--color-bk-rule)", background: "var(--color-bk-sheet)", color: "var(--color-bk-ink)", borderRadius: 3, cursor: "pointer" }}
-          >
-            <Glyph name="back" size={18} />
-          </button>
-          <button
-            type="button"
             className={`save ${isSaved ? "saved" : ""}`}
             onClick={() => onToggleSave(temple.id)}
+            aria-pressed={isSaved}
             aria-label={
               isSaved
                 ? locale === "en"
@@ -473,10 +471,26 @@ export function TempleDrawer({
             type="button"
             className="save"
             onClick={handleShare}
-            aria-label={locale === "en" ? "Share" : "పంచుకోండి"}
-            title={locale === "en" ? "Share" : "పంచుకోండి"}
+            aria-label={
+              shareStatus === "copied"
+                ? locale === "en"
+                  ? "Link copied"
+                  : "లింక్ కాపీ చేయబడింది"
+                : locale === "en"
+                ? "Share"
+                : "పంచుకోండి"
+            }
+            title={
+              shareStatus === "copied"
+                ? locale === "en"
+                  ? "Link copied"
+                  : "లింక్ కాపీ చేయబడింది"
+                : locale === "en"
+                ? "Share"
+                : "పంచుకోండి"
+            }
           >
-            <Glyph name="share" size={18} />
+            <Glyph name={shareStatus === "copied" ? "check" : "share"} size={18} />
           </button>
           <button
             type="button"
@@ -489,6 +503,29 @@ export function TempleDrawer({
           </button>
         </div>
       </div>
+
+      {shareStatus !== "idle" && (
+        <div
+          role="status"
+          aria-live="polite"
+          style={{
+            padding: "6px 20px",
+            fontSize: 12,
+            fontWeight: 600,
+            color: shareStatus === "copied" ? "#166534" : "var(--color-bk-verm)",
+            background: shareStatus === "copied" ? "#f0fdf4" : "#fef2f2",
+            borderBottom: "1px solid var(--color-bk-rule)",
+          }}
+        >
+          {shareStatus === "copied"
+            ? locale === "en"
+              ? "Link copied to clipboard"
+              : "లింక్ క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది"
+            : locale === "en"
+            ? "Could not copy link"
+            : "లింక్ కాపీ కాలేదు"}
+        </div>
+      )}
 
       <div className="drawer-head">
         {locationLabel && <small>{locationLabel}</small>}
@@ -825,12 +862,6 @@ export function TempleDrawer({
           )}
           <span>{locale === "en" ? `Status: ${temple.sourceStatus}` : `స్థితి: ${temple.sourceStatus}`}</span>
         </div>
-        <a
-          href={`/${temple.stateSlug}/temples/${temple.slug}`}
-          style={{ color: "var(--color-bk-verm)", fontWeight: 600, textDecoration: "none" }}
-        >
-          {locale === "en" ? "Full Documentation →" : "పూర్తి వివరాలు →"}
-        </a>
       </footer>
     </aside>
   );

@@ -4,7 +4,7 @@
 
 import React, { useState, useMemo, useEffect, Suspense } from "react";
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import {
   Bookmark,
   Trash2,
@@ -15,7 +15,12 @@ import {
   ChevronRight,
   Share2,
   CheckCircle2,
+  AlertCircle,
   Navigation,
+  ArrowUp,
+  ArrowDown,
+  Download,
+  FileText,
 } from "lucide-react";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
@@ -107,6 +112,7 @@ function normalizeTemple(raw: any): TempleDetail {
 }
 
 function SavedPlacesContent() {
+  const router = useRouter();
   const searchParams = useSearchParams();
   const sharedIdsParam = searchParams.get("ids");
   const sharedIds = useMemo(
@@ -122,9 +128,20 @@ function SavedPlacesContent() {
 
   const [liveTemples, setLiveTemples] = useState<Record<string, TempleDetail> | null>(null);
   const [missingIds, setMissingIds] = useState<string[]>([]);
-  const { savedTempleIds, removeSave, clearAllSaved, addSave } = useSavedPlaces();
+  const {
+    savedTempleIds,
+    removeSave,
+    clearAllSaved,
+    addSave,
+    reorderSaved,
+    customNotes,
+    setCustomNote,
+    exportItineraryJson,
+    exportItineraryMarkdown,
+  } = useSavedPlaces();
   const { language: locale } = useLanguage();
-  const [copied, setCopied] = useState(false);
+  const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "error">("idle");
+  const [statusBanner, setStatusBanner] = useState<{ kind: "success" | "error"; text: string } | null>(null);
 
   const isSharedView = sharedIds.length > 0;
   const activeIds = isSharedView ? sharedIds : savedTempleIds;
@@ -191,14 +208,57 @@ function SavedPlacesContent() {
     removeSave(templeId);
   };
 
+  const handleMove = (index: number, direction: -1 | 1) => {
+    const targetIndex = index + direction;
+    if (targetIndex < 0 || targetIndex >= savedTemples.length) return;
+    const currentTemple = savedTemples[index];
+    const targetTemple = savedTemples[targetIndex];
+    const fromIdx = savedTempleIds.findIndex(
+      (id) => id === currentTemple.id || id === currentTemple.slug
+    );
+    const toIdx = savedTempleIds.findIndex(
+      (id) => id === targetTemple.id || id === targetTemple.slug
+    );
+    if (fromIdx >= 0 && toIdx >= 0) {
+      reorderSaved(fromIdx, toIdx);
+    }
+  };
+
   const handleClearAll = () => {
-    if (window.confirm("Are you sure you want to remove all saved temples from this device?")) {
+    const confirmMsg =
+      locale === "en"
+        ? "Are you sure you want to remove all saved temples from this device?"
+        : "ఈ పరికరం నుండి భద్రపరచిన అన్ని ఆలయాలను తీసివేయాలని ఖచ్చితంగా అనుకుంటున్నారా?";
+    if (window.confirm(confirmMsg)) {
       clearAllSaved();
+      setStatusBanner(null);
     }
   };
 
   const handleSaveSharedToDevice = () => {
-    sharedIds.forEach((id) => addSave(id));
+    const idsToSave =
+      savedTemples.length > 0
+        ? savedTemples.map((t) => t.id || t.slug).filter(Boolean)
+        : sharedIds;
+    if (idsToSave.length === 0) {
+      setStatusBanner({
+        kind: "error",
+        text:
+          locale === "en"
+            ? "Could not save this shared itinerary because no temples could be resolved."
+            : "ఏ ఆలయాలు కనుగొనబడనందున ఈ భాగస్వామ్య ప్రణాళికను భద్రపరచలేకపోయాము.",
+      });
+      return;
+    }
+    idsToSave.forEach((id) => addSave(id));
+    setStatusBanner({
+      kind: "success",
+      text:
+        locale === "en"
+          ? `Saved ${idsToSave.length} ${idsToSave.length === 1 ? "temple" : "temples"} to this device. You can now reorder stops, add notes, or export.`
+          : `ఈ పరికరంలో ${idsToSave.length} ఆలయాలు భద్రపరచబడ్డాయి. మీరు ఇప్పుడు క్రమాన్ని మార్చవచ్చు, గమనికలు జోడించవచ్చు లేదా ఎగుమతి చేయవచ్చు.`,
+    });
+    router.replace("/saved", { scroll: false });
   };
 
   const handlePrint = () => {
@@ -207,14 +267,52 @@ function SavedPlacesContent() {
     }
   };
 
-  const handleShareItinerary = () => {
-    if (typeof window !== "undefined" && savedTemples.length > 0) {
-      const slugs = savedTemples.map((t) => t.slug || t.id);
-      const shareUrl = `${window.location.origin}/saved?ids=${encodeURIComponent(slugs.join(","))}`;
-      navigator.clipboard?.writeText(shareUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
+  const handleShareItinerary = async () => {
+    if (typeof window === "undefined" || savedTemples.length === 0) return;
+    const slugs = savedTemples.map((t) => t.slug || t.id);
+    const shareUrl = `${window.location.origin}/saved?ids=${encodeURIComponent(slugs.join(","))}`;
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(shareUrl);
+      setShareStatus("copied");
+      setStatusBanner({
+        kind: "success",
+        text:
+          locale === "en"
+            ? "Share link copied to clipboard."
+            : "భాగస్వామ్య లింక్ క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది.",
+      });
+      setTimeout(() => setShareStatus("idle"), 3000);
+    } catch {
+      setShareStatus("error");
+      setStatusBanner({
+        kind: "error",
+        text:
+          locale === "en"
+            ? "Could not copy the share link automatically. Please copy the URL from your browser address bar."
+            : "భాగస్వామ్య లింక్ కాపీ కాలేదు. దయచేసి బ్రౌజర్ అడ్రస్ బార్ నుండి URL ను కాపీ చేయండి.",
+      });
+      setTimeout(() => setShareStatus("idle"), 4000);
     }
+  };
+
+  const handleExportMarkdown = () => {
+    if (typeof window === "undefined" || savedTemples.length === 0) return;
+    const md = exportItineraryMarkdown();
+    const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `bharatkshetra-pilgrimage-itinerary-${new Date().toISOString().slice(0, 10)}.md`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const handleExportJson = () => {
+    if (typeof window === "undefined" || savedTemples.length === 0) return;
+    exportItineraryJson();
   };
 
   const estimatedDays = Math.max(1, Math.ceil(savedTemples.length / 2));
@@ -290,13 +388,17 @@ function SavedPlacesContent() {
             </h1>
             <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
               {isSharedView
-                ? "Viewing a shared pilgrimage list. Save it to this device to customize your own sequence."
-                : "Your custom pilgrimage wishlist and visit sequence stored privately on this device."}
+                ? locale === "en"
+                  ? "Viewing a shared pilgrimage list. Save it to this device to customize your own sequence."
+                  : "భాగస్వామ్య యాత్రా జాబితాను చూస్తున్నారు. మీ స్వంత క్రమాన్ని మార్చుకోవడానికి ఈ పరికరంలో భద్రపరచండి."
+                : locale === "en"
+                ? "Your custom pilgrimage wishlist and visit sequence stored privately on this device."
+                : "ఈ పరికరంలో గోప్యంగా భద్రపరచబడిన మీ యాత్రా జాబితా మరియు సందర్శన క్రమం."}
             </p>
           </div>
 
           {savedTemples.length > 0 && (
-            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
               {isSharedView && (
                 <button
                   type="button"
@@ -316,7 +418,7 @@ function SavedPlacesContent() {
                   }}
                 >
                   <Bookmark size={14} />
-                  <span>Save to My Device</span>
+                  <span>{locale === "en" ? "Save to My Device" : "నా పరికరంలో భద్రపరచు"}</span>
                 </button>
               )}
 
@@ -336,9 +438,71 @@ function SavedPlacesContent() {
                   cursor: "pointer",
                 }}
               >
-                {copied ? <CheckCircle2 size={14} color="#16a34a" /> : <Share2 size={14} />}
-                <span>{copied ? "Share Link Copied" : "Share Itinerary"}</span>
+                {shareStatus === "copied" ? (
+                  <CheckCircle2 size={14} color="#16a34a" />
+                ) : shareStatus === "error" ? (
+                  <AlertCircle size={14} color="var(--color-kumkum)" />
+                ) : (
+                  <Share2 size={14} />
+                )}
+                <span>
+                  {shareStatus === "copied"
+                    ? locale === "en"
+                      ? "Share Link Copied"
+                      : "లింక్ కాపీ చేయబడింది"
+                    : shareStatus === "error"
+                    ? locale === "en"
+                      ? "Copy Failed"
+                      : "కాపీ విఫలమైంది"
+                    : locale === "en"
+                    ? "Share Itinerary"
+                    : "ప్రణాళికను పంచుకోండి"}
+                </span>
               </button>
+
+              {!isSharedView && (
+                <>
+                  <button
+                    type="button"
+                    onClick={handleExportMarkdown}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      padding: "8px 14px",
+                      borderRadius: 6,
+                      border: "1px solid var(--color-light-sandalwood)",
+                      background: "var(--color-jasmine-raised)",
+                      fontSize: 13,
+                      fontWeight: 600,
+                      cursor: "pointer",
+                    }}
+                  >
+                    <FileText size={14} />
+                    <span>{locale === "en" ? "Export Markdown" : "మార్క్‌డౌన్ ఎగుమతి"}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={handleExportJson}
+                    style={{
+                      display: "inline-flex",
+                      alignItems: "center",
+                      gap: 6,
+                      padding: "8px 14px",
+                      borderRadius: 6,
+                      border: "1px solid var(--color-light-sandalwood)",
+                      background: "var(--color-jasmine-raised)",
+                      fontSize: 13,
+                      fontWeight: 600,
+                      cursor: "pointer",
+                    }}
+                  >
+                    <Download size={14} />
+                    <span>{locale === "en" ? "Export JSON" : "JSON ఎగుమతి"}</span>
+                  </button>
+                </>
+              )}
 
               <button
                 type="button"
@@ -357,7 +521,7 @@ function SavedPlacesContent() {
                 }}
               >
                 <Printer size={14} />
-                <span>Print</span>
+                <span>{locale === "en" ? "Print" : "ముద్రించు"}</span>
               </button>
 
               {!isSharedView && (
@@ -379,12 +543,39 @@ function SavedPlacesContent() {
                   }}
                 >
                   <Trash2 size={14} />
-                  <span>Clear All</span>
+                  <span>{locale === "en" ? "Clear All" : "అన్నీ తీసివేయి"}</span>
                 </button>
               )}
             </div>
           )}
         </div>
+
+        {statusBanner && (
+          <div
+            role="status"
+            aria-live="polite"
+            style={{
+              display: "flex",
+              alignItems: "center",
+              gap: 8,
+              padding: "10px 14px",
+              marginBottom: 20,
+              borderRadius: 6,
+              fontSize: 13,
+              fontWeight: 500,
+              background: statusBanner.kind === "success" ? "#f0fdf4" : "#fef2f2",
+              border: `1px solid ${statusBanner.kind === "success" ? "#bbf7d0" : "#fecaca"}`,
+              color: statusBanner.kind === "success" ? "#166534" : "#991b1b",
+            }}
+          >
+            {statusBanner.kind === "success" ? (
+              <CheckCircle2 size={16} style={{ flexShrink: 0 }} />
+            ) : (
+              <AlertCircle size={16} style={{ flexShrink: 0 }} />
+            )}
+            <span>{statusBanner.text}</span>
+          </div>
+        )}
 
         {/* Empty State */}
         {savedTemples.length === 0 ? (
@@ -614,11 +805,62 @@ function SavedPlacesContent() {
                         </div>
 
                         {!isSharedView && (
-                          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                          <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+                            <button
+                              type="button"
+                              onClick={() => handleMove(index, -1)}
+                              disabled={index === 0}
+                              aria-label={locale === "en" ? "Move up" : "పైకి జరుపు"}
+                              title={locale === "en" ? "Move up" : "పైకి జరుపు"}
+                              style={{
+                                background: "none",
+                                border: "1px solid var(--color-light-sandalwood)",
+                                borderRadius: 4,
+                                padding: "6px 8px",
+                                color: "var(--color-soft-stone)",
+                                opacity: index === 0 ? 0.4 : 1,
+                                cursor: index === 0 ? "not-allowed" : "pointer",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                              }}
+                            >
+                              <ArrowUp size={14} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => handleMove(index, 1)}
+                              disabled={index === savedTemples.length - 1}
+                              aria-label={locale === "en" ? "Move down" : "కిందికి జరుపు"}
+                              title={locale === "en" ? "Move down" : "కిందికి జరుపు"}
+                              style={{
+                                background: "none",
+                                border: "1px solid var(--color-light-sandalwood)",
+                                borderRadius: 4,
+                                padding: "6px 8px",
+                                color: "var(--color-soft-stone)",
+                                opacity: index === savedTemples.length - 1 ? 0.4 : 1,
+                                cursor: index === savedTemples.length - 1 ? "not-allowed" : "pointer",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                              }}
+                            >
+                              <ArrowDown size={14} />
+                            </button>
                             <button
                               type="button"
                               onClick={() => handleRemove(temple.id)}
-                              title="Remove from saved places"
+                              aria-label={
+                                locale === "en"
+                                  ? "Remove from saved places"
+                                  : "భద్రపరచిన వాటి నుండి తీసివేయి"
+                              }
+                              title={
+                                locale === "en"
+                                  ? "Remove from saved places"
+                                  : "భద్రపరచిన వాటి నుండి తీసివేయి"
+                              }
                               style={{
                                 background: "none",
                                 border: "1px solid var(--color-light-sandalwood)",
@@ -626,6 +868,10 @@ function SavedPlacesContent() {
                                 padding: "6px 8px",
                                 color: "var(--color-soft-stone)",
                                 cursor: "pointer",
+                                display: "inline-flex",
+                                alignItems: "center",
+                                justifyContent: "center",
+                                marginLeft: 2,
                               }}
                             >
                               <Trash2 size={14} />
@@ -645,10 +891,49 @@ function SavedPlacesContent() {
                         {locale === "en" ? temple.overview : temple.overviewTe || temple.overview}
                       </p>
 
+                      {!isSharedView && (
+                        <div style={{ marginBottom: 14 }}>
+                          <label
+                            htmlFor={`pilgrim-note-${temple.id || temple.slug}`}
+                            style={{
+                              display: "block",
+                              fontSize: 12,
+                              fontWeight: 600,
+                              color: "var(--color-black-stone)",
+                              marginBottom: 6,
+                            }}
+                          >
+                            {locale === "en" ? "Pilgrim Notes" : "యాత్రికుల గమనికలు"}
+                          </label>
+                          <input
+                            id={`pilgrim-note-${temple.id || temple.slug}`}
+                            type="text"
+                            value={customNotes[temple.id] ?? customNotes[temple.slug] ?? ""}
+                            onChange={(e) => setCustomNote(temple.id, e.target.value)}
+                            placeholder={
+                              locale === "en"
+                                ? "Add darshan timing, dress code, or travel notes..."
+                                : "దర్శన సమయం, వస్త్రధారణ లేదా ప్రయాణ గమనికలను జోడించండి..."
+                            }
+                            style={{
+                              width: "100%",
+                              padding: "8px 12px",
+                              borderRadius: 6,
+                              border: "1px solid var(--color-light-sandalwood)",
+                              background: "var(--color-jasmine-canvas)",
+                              color: "var(--color-black-stone)",
+                              fontSize: 13,
+                              boxSizing: "border-box",
+                            }}
+                          />
+                        </div>
+                      )}
+
                       <div
                         style={{
                           display: "flex",
                           alignItems: "center",
+                          justifyContent: "space-between",
                           gap: 16,
                           paddingTop: 10,
                           borderTop: "1px solid var(--color-pale-sandalwood)",

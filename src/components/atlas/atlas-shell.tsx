@@ -200,7 +200,7 @@ export function AtlasShell({
   const [sheetHeight, setSheetHeight] = useState(0);
   const [sheetWidth, setSheetWidth] = useState(0);
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>("peek");
-  const { savedTempleIds: savedIds, toggleSave } = useSavedPlaces();
+  const { savedTempleIds: savedIds, toggleSave, removeSave } = useSavedPlaces();
   const savedTempleIds = useMemo(() => new Set(savedIds), [savedIds]);
   const [filters, setFilters] = useState<AtlasFilters>(() => filtersFromUrl(initialUrlState));
   // Params this phase reads and writes back unchanged (architecture, era, layers, circuit, view).
@@ -532,7 +532,7 @@ export function AtlasShell({
             onClose={() => setShowSaved(false)}
             savedTempleIds={savedTempleIds}
             onSelectTemple={handleSelectDistrictAndTemple}
-            onRemoveSave={handleToggleSave}
+            onRemoveSave={removeSave}
             locale={locale}
           />
         )}

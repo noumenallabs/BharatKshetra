@@ -2,6 +2,15 @@
 
 import React, { createContext, useContext, useState, useCallback, useMemo, useEffect, useRef } from "react";
 import { Temple } from "@/types";
+import {
+  addSavedId,
+  buildResolvedNotesMap,
+  isTempleSaved,
+  normalizeSavedState,
+  removeSavedId,
+  setNormalizedNote,
+  toggleSavedId,
+} from "@/lib/saved-places";
 
 interface SavedPlacesContextType {
   savedTempleIds: string[];
@@ -201,22 +210,35 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
   }, []);
 
   const savedTempleIds = state.ids;
-  const customNotes = state.notes;
-
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+  const [resolvedTemples, setResolvedTemples] = useState<Record<string, Temple>>({});
+  const resolvedTemplesRef = useRef<Record<string, Temple>>(resolvedTemples);
+  const attemptedFetchRef = useRef<Set<string>>(new Set());
+
+  useEffect(() => {
+    resolvedTemplesRef.current = resolvedTemples;
+  }, [resolvedTemples]);
+
+  const customNotes = useMemo(
+    () => buildResolvedNotesMap(state.notes, resolvedTemples),
+    [state.notes, resolvedTemples]
+  );
 
   const isSaved = useCallback(
     (templeId: string): boolean => {
-      return savedTempleIds.includes(templeId);
+      return isTempleSaved(savedTempleIds, templeId, resolvedTemples);
     },
-    [savedTempleIds]
+    [savedTempleIds, resolvedTemples]
   );
 
   const addSave = useCallback(
     (templeId: string) => {
       setState((prev) => {
-        if (prev.ids.includes(templeId)) return prev;
-        const next: SavedState = { v: 1, ids: [...prev.ids, templeId], notes: prev.notes, updatedAt: new Date().toISOString() };
+        const nextIds = addSavedId(prev.ids, templeId, resolvedTemplesRef.current);
+        if (nextIds.length === prev.ids.length && nextIds.every((id, i) => id === prev.ids[i])) {
+          return prev;
+        }
+        const next: SavedState = { v: 1, ids: nextIds, notes: prev.notes, updatedAt: new Date().toISOString() };
         persist(next);
         return next;
       });
@@ -227,7 +249,7 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
   const removeSave = useCallback(
     (templeId: string) => {
       setState((prev) => {
-        const nextIds = prev.ids.filter((id) => id !== templeId);
+        const nextIds = removeSavedId(prev.ids, templeId, resolvedTemplesRef.current);
         if (nextIds.length === prev.ids.length) return prev;
         const next: SavedState = { v: 1, ids: nextIds, notes: prev.notes, updatedAt: new Date().toISOString() };
         persist(next);
@@ -240,8 +262,7 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
   const toggleSave = useCallback(
     (templeId: string) => {
       setState((prev) => {
-        const exists = prev.ids.includes(templeId);
-        const nextIds = exists ? prev.ids.filter((id) => id !== templeId) : [...prev.ids, templeId];
+        const nextIds = toggleSavedId(prev.ids, templeId, resolvedTemplesRef.current);
         const next: SavedState = { v: 1, ids: nextIds, notes: prev.notes, updatedAt: new Date().toISOString() };
         persist(next);
         return next;
@@ -282,7 +303,8 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
   const setCustomNote = useCallback(
     (templeId: string, note: string) => {
       setState((prev) => {
-        const next: SavedState = { v: 1, ids: prev.ids, notes: { ...prev.notes, [templeId]: note }, updatedAt: new Date().toISOString() };
+        const nextNotes = setNormalizedNote(prev.notes, templeId, note, resolvedTemplesRef.current);
+        const next: SavedState = { v: 1, ids: prev.ids, notes: nextNotes, updatedAt: new Date().toISOString() };
         persist(next);
         return next;
       });
@@ -293,15 +315,28 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
   const openDrawer = useCallback(() => setIsDrawerOpen(true), []);
   const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
   const toggleDrawer = useCallback(() => setIsDrawerOpen((prev) => !prev), []);
-  const [resolvedTemples, setResolvedTemples] = useState<Record<string, Temple>>({});
+
+  // Deduplicate and normalize saved IDs/notes once temple metadata resolves
+  useEffect(() => {
+    if (Object.keys(resolvedTemples).length === 0) return;
+    setState((prev) => {
+      const { next, changed } = normalizeSavedState(prev, resolvedTemples);
+      if (!changed) return prev;
+      persist(next);
+      return next;
+    });
+  }, [resolvedTemples, persist]);
 
   // Asynchronously resolve saved temple details via /api/v1/temples for all published records
   useEffect(() => {
     let cancelled = false;
-    const unresolved = savedTempleIds.filter((id) => !resolvedTemples[id]);
+    const unresolved = savedTempleIds.filter(
+      (id) => !resolvedTemples[id] && !attemptedFetchRef.current.has(id)
+    );
     if (unresolved.length === 0) return;
 
     unresolved.forEach(async (id) => {
+      attemptedFetchRef.current.add(id);
       // Resolve from the database catalog API (published records only)
       try {
         const res = await fetch(`/api/v1/temples/${encodeURIComponent(id)}`);
@@ -374,7 +409,12 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
         };
 
         if (!cancelled) {
-          setResolvedTemples((prev) => ({ ...prev, [id]: mapped }));
+          setResolvedTemples((prev) => {
+            const next = { ...prev, [id]: mapped };
+            if (mapped.id) next[mapped.id] = mapped;
+            if (mapped.slug) next[mapped.slug] = mapped;
+            return next;
+          });
         }
       } catch {
         // Fallback swallow
@@ -386,11 +426,19 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
     };
   }, [savedTempleIds, resolvedTemples]);
 
-  // Map savedTempleIds to resolved published temples
+  // Map savedTempleIds to resolved published temples (deduped by canonical id/slug)
   const savedTemples = useMemo(() => {
-    return savedTempleIds
-      .map((id) => resolvedTemples[id])
-      .filter((t): t is Temple => Boolean(t));
+    const seen = new Set<string>();
+    const list: Temple[] = [];
+    for (const id of savedTempleIds) {
+      const temple = resolvedTemples[id];
+      if (!temple) continue;
+      const key = temple.id || temple.slug;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      list.push(temple);
+    }
+    return list;
   }, [savedTempleIds, resolvedTemples]);
 
   // Compute total road distance between consecutive waypoints
@@ -425,7 +473,7 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
         coordinates: t.coordinates,
         timings: t.logistics.timings,
         dressCode: t.logistics.dressCode,
-        notes: customNotes[t.id] || "",
+        notes: customNotes[t.id] || customNotes[t.slug] || "",
       })),
     };
 
@@ -450,8 +498,9 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
       md += `- **Tradition & Era**: ${t.tradition} · ${t.century}\n`;
       md += `- **Visiting Hours**: ${t.logistics.timings}\n`;
       md += `- **Dress Code**: ${t.logistics.dressCode}\n`;
-      if (customNotes[t.id]) {
-        md += `- **Pilgrim Notes**: ${customNotes[t.id]}\n`;
+      const note = customNotes[t.id] || customNotes[t.slug];
+      if (note) {
+        md += `- **Pilgrim Notes**: ${note}\n`;
       }
       md += `\n`;
     });

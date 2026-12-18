@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { X, ArrowUpRight } from "lucide-react";
 
 interface SavedSheetProps {
@@ -126,6 +127,33 @@ export function SavedSheet({
         </button>
       </div>
 
+      <div style={{ marginTop: "10px", marginBottom: "4px" }}>
+        <Link
+          href="/saved"
+          onClick={onClose}
+          style={{
+            display: "inline-flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            width: "100%",
+            padding: "8px 12px",
+            borderRadius: "6px",
+            border: "1px solid var(--color-light-sandalwood)",
+            background: "var(--color-jasmine-canvas)",
+            color: "var(--color-kumkum)",
+            fontSize: "13px",
+            fontWeight: 600,
+            textDecoration: "none",
+            boxSizing: "border-box",
+          }}
+        >
+          <span>
+            {locale === "en" ? "Open Full Itinerary" : "పూర్తి యాత్రా ప్రణాళిక చూడండి"}
+          </span>
+          <ArrowUpRight size={15} />
+        </Link>
+      </div>
+
       {loading ? (
         <p style={{ marginTop: "12px", color: "var(--color-soft-stone)", fontSize: 13 }}>
           {locale === "en" ? "Loading saved places…" : "దాచిన ప్రదేశాలు లోడ్ అవుతున్నాయి…"}
@@ -205,8 +233,8 @@ export function SavedSheet({
               <button
                 type="button"
                 onClick={() => onRemoveSave(t.id)}
-                aria-label="Remove saved temple"
-                title="Remove"
+                aria-label={locale === "en" ? "Remove saved temple" : "దాచిన ఆలయాన్ని తీసివేయి"}
+                title={locale === "en" ? "Remove" : "తీసివేయి"}
                 style={{
                   background: "transparent",
                   border: "0",

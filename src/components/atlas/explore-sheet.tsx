@@ -187,6 +187,9 @@ function normalizeTemple(raw: RawTemple | null | undefined): ExploreTemple | nul
     ? raw.features.map((f: unknown) => (typeof f === "string" ? f : String((f as RawTemple)?.slug ?? "")))
     : [];
   const name = String(raw.name?.primary ?? raw.name_en ?? raw.slug ?? raw.id);
+  const canonicalMatch =
+    typeof raw.canonicalUrl === "string" ? /^\/([^/]+)\/temples\//.exec(raw.canonicalUrl) : null;
+  const rawStateSlug = raw.state?.slug ?? raw.stateSlug ?? canonicalMatch?.[1] ?? null;
   return {
     id: String(raw.id),
     slug: String(raw.slug ?? raw.id),
@@ -203,7 +206,7 @@ function normalizeTemple(raw: RawTemple | null | undefined): ExploreTemple | nul
     districtNameTe: raw.district?.localName ?? raw.district?.name_te ?? null,
     lat: toCoord(loc.latitude ?? raw.latitude ?? raw.lat),
     lng: toCoord(loc.longitude ?? raw.longitude ?? raw.lng),
-    stateSlug: typeof (raw.state?.slug ?? raw.stateSlug) === "string" ? String(raw.state?.slug ?? raw.stateSlug) : null,
+    stateSlug: typeof rawStateSlug === "string" && rawStateSlug ? String(rawStateSlug) : null,
     evidenceTier: normalizeTier(raw.evidenceTier ?? raw.evidence_tier),
   };
 }
@@ -286,7 +289,12 @@ export function ExploreSheet({
   const listRef = useRef<HTMLDivElement | null>(null);
   const drag = useRef<DragState | null>(null);
   const suppressClickUntil = useRef(0);
-  const { savedTempleIds, toggleSave } = useSavedPlaces();
+  const { isSaved: isTempleSaved, toggleSave } = useSavedPlaces();
+  const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "error">("idle");
+
+  useEffect(() => {
+    setShareStatus("idle");
+  }, [selectedTempleId]);
 
   // Query key: bbox (3 decimals), zoom gate, locale. Near is sent only once the user has located
   // themselves; otherwise the list is ordered by editorial prominence. Filters are applied client-side.
@@ -495,18 +503,27 @@ export function ExploreSheet({
 
   // ── Actions ───────────────────────────────────────────────────────────────
 
-  const isSaved = selected ? savedTempleIds.includes(selected.id) : false;
+  const isSaved = selected ? isTempleSaved(selected.id) || isTempleSaved(selected.slug) : false;
 
   const handleShare = async (temple: ExploreTemple) => {
     const url = window.location.href;
     try {
       if (typeof navigator.share === "function") {
         await navigator.share({ title: temple.name, url });
-      } else {
-        await navigator.clipboard?.writeText(url);
+        return;
       }
-    } catch {
-      // Share sheet dismissed or clipboard blocked: nothing to report.
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(url);
+      setShareStatus("copied");
+      setTimeout(() => setShareStatus("idle"), 3000);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        return;
+      }
+      setShareStatus("error");
+      setTimeout(() => setShareStatus("idle"), 3500);
     }
   };
 
@@ -587,18 +604,16 @@ export function ExploreSheet({
       <div className="explore-actions">
         {selected.stateSlug ? (
           <a className="explore-primary" href={`/${selected.stateSlug}/temples/${selected.slug}`}>
-            <span>View temple</span>
+            <span>{locale === "en" ? "View temple" : "ఆలయం చూడండి"}</span>
           </a>
         ) : (
-          <button type="button" className="explore-primary" onClick={() => onOpenDetails(selected.slug || selected.id)}>
-            Details
-          </button>
+          <span className="explore-primary is-disabled" aria-disabled="true">
+            <span>{locale === "en" ? "View temple" : "ఆలయం చూడండి"}</span>
+          </span>
         )}
-        {selected.stateSlug && (
-          <button type="button" className="explore-secondary" onClick={() => onOpenDetails(selected.slug || selected.id)}>
-            Details
-          </button>
-        )}
+        <button type="button" className="explore-secondary" onClick={() => onOpenDetails(selected.slug || selected.id)}>
+          {locale === "en" ? "Details" : "వివరాలు"}
+        </button>
         {selected.lat !== null && selected.lng !== null && (
           <a
             className="explore-secondary"
@@ -607,14 +622,22 @@ export function ExploreSheet({
             rel="noopener noreferrer"
           >
             <Glyph name="route" size={18} />
-            <span>Directions</span>
+            <span>{locale === "en" ? "Directions" : "మార్గం"}</span>
           </a>
         )}
         <button
           type="button"
           className={`explore-icon${isSaved ? " is-saved" : ""}`}
           onClick={() => toggleSave(selected.id)}
-          aria-label={isSaved ? "Remove from saved" : "Save"}
+          aria-label={
+            isSaved
+              ? locale === "en"
+                ? "Remove from saved"
+                : "దాచిన వాటి నుండి తీసివేయి"
+              : locale === "en"
+              ? "Save"
+              : "దాచు"
+          }
           aria-pressed={isSaved}
         >
           <Glyph name="save" size={18} style={{ fill: isSaved ? "currentColor" : "none" }} />
@@ -623,11 +646,39 @@ export function ExploreSheet({
           type="button"
           className="explore-icon"
           onClick={() => handleShare(selected)}
-          aria-label="Share"
+          aria-label={
+            shareStatus === "copied"
+              ? locale === "en"
+                ? "Link copied"
+                : "లింక్ కాపీ చేయబడింది"
+              : locale === "en"
+              ? "Share"
+              : "పంచుకోండి"
+          }
         >
-          <Glyph name="share" size={18} />
+          <Glyph name={shareStatus === "copied" ? "check" : "share"} size={18} />
         </button>
       </div>
+      {shareStatus !== "idle" && (
+        <p
+          role="status"
+          aria-live="polite"
+          style={{
+            margin: "8px 0 0",
+            fontSize: 12,
+            fontWeight: 600,
+            color: shareStatus === "copied" ? "#166534" : "var(--color-bk-verm)",
+          }}
+        >
+          {shareStatus === "copied"
+            ? locale === "en"
+              ? "Link copied to clipboard"
+              : "లింక్ క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది"
+            : locale === "en"
+            ? "Could not copy link"
+            : "లింక్ కాపీ కాలేదు"}
+        </p>
+      )}
       <button type="button" className="explore-back explore-card-back" onClick={() => onSelect(null)}>
         <Glyph name="back" size={16} />
         <span>All temples in view</span>
