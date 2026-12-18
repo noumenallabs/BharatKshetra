@@ -93,5 +93,43 @@
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kohima_Ao_Baptist_Church",
     "official_url": null
+  },
+  {
+    "slug": "shree-shree-durga-mandir-dimapur",
+    "name_en": "Shree Shree Durga Mandir, Dimapur",
+    "name_local": "श्री श्री दुर्गा मंदिर, दीमापुर",
+    "state_slug": "nagaland",
+    "district_slug": "dimapur",
+    "locality_en": "Kalibari Road, Dimapur",
+    "presiding_deity": "Goddess Durga",
+    "tradition": "shakta",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 25.9066,
+    "longitude": 93.7262,
+    "summary_en": "Located on Kalibari Road in central Dimapur, Shree Shree Durga Mandir is a prominent Shakta temple serving Nagaland's largest commercial city. Devotees gather throughout the year for daily worship, with major community celebrations held during Sharadiya Durga Puja and Navaratri.",
+    "historical_claim": "Established as a central urban Durga temple in Dimapur and verified in OpenStreetMap (node/6875570488).",
+    "evidence_level": "C",
+    "source_url": "https://www.openstreetmap.org/node/6875570488",
+    "official_url": null
+  },
+  {
+    "slug": "shiv-nepali-mandir-kohima",
+    "name_en": "Shiv Nepali Mandir, Kohima",
+    "name_local": "शिव नेपाली मन्दिर, कोहिमा",
+    "state_slug": "nagaland",
+    "district_slug": "kohima",
+    "locality_en": "Upper Chandmari, Kohima",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "hill",
+    "prominence": "standard",
+    "latitude": 25.6591,
+    "longitude": 94.1045,
+    "summary_en": "Situated in Upper Chandmari along Mohonkhola Road in Nagaland's hilltop capital Kohima, Shiv Nepali Mandir is an active Shaiva shrine serving the Gorkha and wider Hindu community of Kohima. It is a focal point for Maha Shivaratri, Teej, and Dashain observances.",
+    "historical_claim": "Maintained by Kohima's resident Hindu community in Chandmari and verified via OpenStreetMap (node/12896431101).",
+    "evidence_level": "C",
+    "source_url": "https://www.openstreetmap.org/node/12896431101",
+    "official_url": null
   }
 ]
