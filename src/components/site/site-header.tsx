@@ -1,5 +1,13 @@
 "use client";
 
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
@@ -76,16 +84,140 @@ export function SiteHeader({
   const te = language === "te";
   const section = sectionFor(pathname);
   const savedCount = savedTempleIds.length;
+  const isAtlas = variant === "atlas";
+
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [infoOpen, setInfoOpen] = useState(false);
+
+  const headerRef = useRef<HTMLElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const infoWrapRef = useRef<HTMLDivElement>(null);
+  const infoButtonRef = useRef<HTMLButtonElement>(null);
+  const infoMenuRef = useRef<HTMLDivElement>(null);
+
+  const mobileSearchId = useId();
+  const infoMenuId = useId();
+
+  const closeSearch = useCallback((returnFocus = false) => {
+    setSearchOpen(false);
+    if (returnFocus) {
+      requestAnimationFrame(() => searchButtonRef.current?.focus());
+    }
+  }, []);
+
+  const closeInfo = useCallback((returnFocus = false) => {
+    setInfoOpen(false);
+    if (returnFocus) {
+      requestAnimationFrame(() => infoButtonRef.current?.focus());
+    }
+  }, []);
+
+  // Close overlays when the route changes.
+  useEffect(() => {
+    setSearchOpen(false);
+    setInfoOpen(false);
+  }, [pathname]);
+
+  // Focus the search input as soon as the mobile search overlay opens.
+  useEffect(() => {
+    if (!searchOpen || isAtlas) return;
+    const frame = requestAnimationFrame(() => {
+      searchInputRef.current?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [searchOpen, isAtlas]);
+
+  // Dismiss mobile search or Info menu on outside tap/click or Escape.
+  useEffect(() => {
+    if (!searchOpen && !infoOpen) return;
+
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (!target) return;
+      if (
+        infoOpen &&
+        infoWrapRef.current &&
+        !infoWrapRef.current.contains(target)
+      ) {
+        setInfoOpen(false);
+      }
+      if (
+        searchOpen &&
+        headerRef.current &&
+        !headerRef.current.contains(target)
+      ) {
+        setSearchOpen(false);
+      }
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (infoOpen) {
+        e.preventDefault();
+        closeInfo(true);
+      } else if (searchOpen) {
+        e.preventDefault();
+        closeSearch(true);
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [searchOpen, infoOpen, closeInfo, closeSearch]);
+
+  const onInfoMenuKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const items = Array.from(
+      infoMenuRef.current?.querySelectorAll<HTMLAnchorElement>(
+        '[role="menuitem"]',
+      ) ?? [],
+    );
+    if (items.length === 0) return;
+    const currentIndex = items.indexOf(
+      document.activeElement as HTMLAnchorElement,
+    );
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      items[(currentIndex + 1 + items.length) % items.length]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      items[(currentIndex - 1 + items.length) % items.length]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      items[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      items[items.length - 1]?.focus();
+    }
+  };
 
   const label = {
     atlas: te ? "పటం" : "Atlas",
     circuits: te ? "యాత్రలు" : "Circuits",
     saved: te ? "దాచినవి" : "Saved",
+    search: te ? "వెతకండి" : "Search",
+    closeSearch: te ? "శోధన మూసివేయండి" : "Close search",
+    infoMenu: te ? "మరిన్ని వివరాలు" : "More options",
+    methodology: te ? "సాక్ష్యాల వర్గీకరణ పద్ధతి" : "Evidence Methodology",
+    about: te ? "భారత క్షేత్ర గురించి" : "About Bharat Kshetra",
+    corrections: te ? "సవరణను సమర్పించండి" : "Submit a Correction",
   };
+
+  const infoLinks = [
+    { href: "/methodology", text: label.methodology, accent: false },
+    { href: "/about", text: label.about, accent: false },
+    { href: "/corrections", text: label.corrections, accent: true },
+  ];
 
   return (
     <header
-      className={`${styles.header} ${variant === "atlas" ? styles.headerAtlas : ""}`}
+      ref={headerRef}
+      className={`${styles.header} ${isAtlas ? styles.headerAtlas : ""} ${!isAtlas && searchOpen ? styles.headerSearchOpen : ""}`}
     >
       <Link
         href="/"
@@ -106,7 +238,29 @@ export function SiteHeader({
         )}
       </Link>
 
-      <Omnibox {...omnibox} />
+      <div id={mobileSearchId} className={styles.searchWrap}>
+        <Omnibox
+          {...omnibox}
+          inputRef={omnibox?.inputRef ?? searchInputRef}
+          onEscape={
+            !isAtlas && searchOpen ? () => closeSearch(true) : omnibox?.onEscape
+          }
+          onNavigate={() => {
+            omnibox?.onNavigate?.();
+            setSearchOpen(false);
+          }}
+        />
+        {!isAtlas && (
+          <button
+            type="button"
+            className={styles.searchClose}
+            aria-label={label.closeSearch}
+            onClick={() => closeSearch(true)}
+          >
+            <Glyph name="close" size={18} />
+          </button>
+        )}
+      </div>
 
       <span className={styles.spacer} aria-hidden="true" />
 
@@ -154,6 +308,68 @@ export function SiteHeader({
             </Link>
           )}
         </nav>
+
+        {!isAtlas && (
+          <button
+            ref={searchButtonRef}
+            type="button"
+            className={styles.searchToggle}
+            aria-label={label.search}
+            aria-expanded={searchOpen}
+            aria-controls={mobileSearchId}
+            onClick={() => {
+              setInfoOpen(false);
+              setSearchOpen(true);
+            }}
+          >
+            <Glyph name="search" size={19} />
+          </button>
+        )}
+
+        <div className={styles.infoWrap} ref={infoWrapRef}>
+          <button
+            ref={infoButtonRef}
+            type="button"
+            className={styles.infoButton}
+            aria-label={label.infoMenu}
+            aria-expanded={infoOpen}
+            aria-controls={infoMenuId}
+            aria-haspopup="menu"
+            onClick={() => {
+              setSearchOpen(false);
+              setInfoOpen((open) => !open);
+            }}
+          >
+            <Glyph name="more-vertical" size={19} />
+          </button>
+          {infoOpen && (
+            <div
+              ref={infoMenuRef}
+              id={infoMenuId}
+              className={styles.infoMenu}
+              role="menu"
+              aria-label={label.infoMenu}
+              onKeyDown={onInfoMenuKeyDown}
+            >
+              {infoLinks.map((item, idx) => (
+                <div key={item.href}>
+                  {idx > 0 && (
+                    <div className={styles.infoDivider} role="separator" />
+                  )}
+                  <Link
+                    href={item.href}
+                    role="menuitem"
+                    className={`${styles.infoItem} ${item.accent ? styles.infoItemAccent : ""}`}
+                    onClick={() => setInfoOpen(false)}
+                  >
+                    {item.text}
+                  </Link>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
         <LanguageSwitch />
       </div>
     </header>

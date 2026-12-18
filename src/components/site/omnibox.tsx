@@ -9,6 +9,7 @@ import {
   useState,
   type KeyboardEvent,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { useRouter } from "next/navigation";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
@@ -41,6 +42,12 @@ export interface OmniboxProps {
   onFrameDistrict?: (hit: OmniboxHit) => boolean;
   /** Rendered inside the field's right edge (the Filters control on the atlas). */
   trailing?: ReactNode;
+  /** Optional ref to the search input element (used by mobile header search toggle to focus). */
+  inputRef?: RefObject<HTMLInputElement | null>;
+  /** Called when Escape is pressed inside the search input. */
+  onEscape?: () => void;
+  /** Called after choosing a result or navigating to all results. */
+  onNavigate?: () => void;
 }
 
 const KIND_GLYPH: Record<SearchKind, GlyphName> = {
@@ -86,12 +93,16 @@ export function Omnibox({
   onShowOnMap,
   onFrameDistrict,
   trailing,
+  inputRef: externalInputRef,
+  onEscape,
+  onNavigate,
 }: OmniboxProps) {
   const router = useRouter();
   const { language } = useLanguage();
   const te = language === "te";
   const listboxId = useId();
-  const inputRef = useRef<HTMLInputElement>(null);
+  const internalInputRef = useRef<HTMLInputElement>(null);
+  const inputRef = externalInputRef ?? internalInputRef;
   const wrapRef = useRef<HTMLDivElement>(null);
 
   const [query, setQuery] = useState("");
@@ -206,13 +217,19 @@ export function Omnibox({
         return;
       }
       reset();
+      onNavigate?.();
       router.push(hit.href);
     },
-    [onFrameDistrict, onShowOnMap, reset, router],
+    [onFrameDistrict, onNavigate, onShowOnMap, reset, router],
   );
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Escape") {
+      if (onEscape) {
+        setOpen(false);
+        onEscape();
+        return;
+      }
       if (open) {
         setOpen(false);
       } else {
@@ -240,6 +257,7 @@ export function Omnibox({
         choose(hit, e.altKey ? "map" : "open");
       } else {
         reset();
+        onNavigate?.();
         router.push(`/search?q=${encodeURIComponent(q)}`);
       }
     }
@@ -402,6 +420,7 @@ export function Omnibox({
               e.preventDefault();
               const q = query.trim();
               reset();
+              onNavigate?.();
               router.push(`/search?q=${encodeURIComponent(q)}`);
             }}
           >

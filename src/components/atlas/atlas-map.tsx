@@ -66,7 +66,7 @@ const PIN_LAYERS = ["temples-mvt-dots", "temples-unclustered", "temples-cluster"
 const PIN_PICK_RADIUS = 14;
 
 function defaultMapPadding(): MapPadding {
-  const mobile = typeof window !== "undefined" && window.innerWidth <= 767;
+  const mobile = typeof window !== "undefined" && window.innerWidth <= 899;
   return mobile
     ? { top: 56, right: 12, bottom: 118, left: 12 }
     : { top: 64, right: 40, bottom: 150, left: 340 };

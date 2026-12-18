@@ -446,7 +446,7 @@ font-size: 13px;
 }
 
 /* Desktop state overview: dock and routes band stacked in the map area, right of the 380px explore panel.
-   Rendered by atlas-shell.tsx only at >=900px. Overrides the absolute positioning above. */
+   Hidden via CSS below 900px so desktop SSR renders immediately without a post-hydration mount/refit. */
 .map-bottom-desktop {
   position: absolute;
   left: 380px;
@@ -456,6 +456,12 @@ font-size: 13px;
   display: flex;
   flex-direction: column;
   min-width: 0;
+}
+
+@media (max-width: 899px) {
+  .map-bottom-desktop {
+    display: none;
+  }
 }
 
 .map-bottom-desktop .map-dock {
@@ -1116,7 +1122,7 @@ font-size: 13px;
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .atlas-tokens {
     position: fixed;
     top: calc(env(safe-area-inset-top, 0px) + 68px);
@@ -1168,9 +1174,9 @@ outline: 2px solid var(--color-bk-ink);
   }
 }
 
-/* ── Responsive: Tablet ───────────────────────────────────────────────── */
+/* ── Responsive: Compact Desktop ──────────────────────────────────────── */
 
-@media (max-width: 1023px) and (min-width: 768px) {
+@media (max-width: 1023px) and (min-width: 900px) {
 
   .drawer {
     width: 46%;
@@ -1209,7 +1215,7 @@ outline: 2px solid var(--color-bk-ink);
 
 /* ── Responsive: Mobile-First Native Map App Layout ──────────────────── */
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .app {
     display: block;
     position: relative;
@@ -1798,7 +1804,7 @@ outline: 2px solid var(--color-bk-ink);
   z-index: 25;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .rail.drawer-is-open {
     display: none !important;
   }
@@ -2063,7 +2069,7 @@ flex: 1;
   white-space: nowrap;
 }
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .atlas-noscript {
     top: 76px;
     display: block;
@@ -2114,10 +2120,6 @@ flex: 1;
   color: var(--color-bk-ink);
 }
 
-.explore-sheet.is-above-tabbar {
-  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
-}
-
 .explore-sheet.is-dragging {
   transition: none;
 }
@@ -2125,6 +2127,10 @@ flex: 1;
 /* Before hydration, sit at the peek snap the script will choose (full height = 100dvh - 72px,
    translated down so 132px shows). Without this the sheet painted at 72dvh, covering the map, then jumped. */
 @media (max-width: 899px) {
+  .explore-sheet.is-above-tabbar {
+    bottom: calc(56px + env(safe-area-inset-bottom, 0px));
+  }
+
   .explore-sheet:not([style]) {
     height: calc(100dvh - 72px);
     transform: translateY(calc(100% - 132px));
@@ -2509,9 +2515,9 @@ flex: 1;
   color: var(--color-bk-verm);
 }
 
-/* Desktop: fixed left panel, no drag or snap */
+/* Desktop: fixed left panel, no drag or snap (pure CSS so SSR renders with zero hydration jump) */
 @media (min-width: 900px) {
-  .explore-sheet.is-desktop {
+  .explore-sheet {
     top: 0;
     right: auto;
     bottom: 0;
@@ -2525,13 +2531,19 @@ flex: 1;
     box-shadow: none;
   }
 
-  .explore-sheet.is-desktop .explore-list {
+  .explore-sheet .explore-list {
     overflow-y: auto;
   }
 
   /* No drag handle on desktop, so give the header its own top breathing room */
-  .explore-sheet.is-desktop .explore-head {
+  .explore-sheet .explore-head {
     padding-top: 20px;
+  }
+
+  /* Hide mobile-only controls before JS hydration resolves */
+  .explore-sheet .explore-handle,
+  .explore-sheet .explore-routes {
+    display: none;
   }
 }
 

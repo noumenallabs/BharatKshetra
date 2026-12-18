@@ -133,19 +133,8 @@ function loadIndiaStatesOnce(): Promise<StateOption[] | null> {
 }
 
 // Desktop (>=900px) layout: the explore panel is a 380px left column, and the dock and routes band sit
-// in the map area to its right. Mobile renders neither; the explore sheet owns the bottom there.
+// in the map area to its right. Below 900px, CSS hides .map-bottom-desktop (offsetHeight === 0).
 const DESKTOP_QUERY = "(min-width: 900px)";
-function useIsDesktop(): boolean {
-  const [desktop, setDesktop] = useState(false);
-  useEffect(() => {
-    const mql = window.matchMedia(DESKTOP_QUERY);
-    const update = () => setDesktop(mql.matches);
-    update();
-    mql.addEventListener("change", update);
-    return () => mql.removeEventListener("change", update);
-  }, []);
-  return desktop;
-}
 
 interface AtlasShellProps {
   stateName: string;
@@ -400,9 +389,8 @@ export function AtlasShell({
   const tabBarHidden = selectedTemple !== null || sheetSnap === "full";
   const showTokens = activeFilterCount > 0 && !showFilters;
   // Desktop state overview: the dock and routes band stack at the bottom of the map area. Measure the
-  // stack so the camera centres above it; mobile has no such stack (the sheet's height covers it).
-  const isDesktop = useIsDesktop();
-  const showDesktopBottom = isDesktop && !selectedDistrict;
+  // stack so the camera centres above it; below 900px CSS hides it (offsetHeight === 0).
+  const showDesktopBottom = !selectedDistrict;
   const bottomStackRef = useRef<HTMLDivElement | null>(null);
   const [bottomStackPx, setBottomStackPx] = useState(0);
   useEffect(() => {
@@ -415,7 +403,12 @@ export function AtlasShell({
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
-    return () => ro.disconnect();
+    const mql = window.matchMedia(DESKTOP_QUERY);
+    mql.addEventListener("change", update);
+    return () => {
+      ro.disconnect();
+      mql.removeEventListener("change", update);
+    };
   }, [showDesktopBottom]);
   const mapPadding = useMemo<MapPadding>(
     // On phones the search bar (and the filter tokens under it) float over the map's top edge.
