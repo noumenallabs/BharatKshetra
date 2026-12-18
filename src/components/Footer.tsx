@@ -34,7 +34,23 @@ export function Footer() {
             </p>
 
             <p className="text-[13px] text-bk-ink-3">
-              Drawn from a Level A epigraphy corpus, with 36 states and union territories mapped.
+              {language === "te" ? (
+                <>
+                  భారతదేశంలోని 36 రాష్ట్రాలు మరియు కేంద్రపాలిత ప్రాంతాలలో ప్రచురిత శాసనాలు, చారిత్రక గెజిటీర్లు మరియు ధృవీకరించిన క్షేత్ర ఆధారాల నుండి రికార్డులు సేకరించబడ్డాయి.{" "}
+                  <Link href="/methodology" className="underline underline-offset-4 hover:text-bk-ink">
+                    మా పరిశోధనా విధానాన్ని చదవండి
+                  </Link>
+                  .
+                </>
+              ) : (
+                <>
+                  Records are drawn from published inscriptions, historical gazetteers, and verified field sources across 36 states and union territories.{" "}
+                  <Link href="/methodology" className="underline underline-offset-4 hover:text-bk-ink">
+                    Read our methodology
+                  </Link>
+                  .
+                </>
+              )}
             </p>
           </div>
 

@@ -365,62 +365,86 @@ function SearchContent() {
             flexWrap: "wrap",
             marginBottom: 28,
             paddingBottom: 16,
-            borderBottom: "1px solid var(--color-light-sandalwood)",
+            borderBottom: "1px solid var(--color-border)",
           }}
         >
-          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--color-aged-brass)", textTransform: "uppercase" }}>
-            Filter:
+          <span
+            style={{
+              fontSize: 12,
+              fontWeight: 700,
+              color: "var(--bk-brass)",
+              textTransform: locale === "te" ? "none" : "uppercase",
+            }}
+          >
+            {locale === "te" ? "వడపోత:" : "Filter:"}
           </span>
 
-          {(["all", "temple", "district", "route"] as const).map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => handleTypeChange(t)}
-              aria-pressed={selectedType === t}
-              style={{
-                padding: "6px 12px",
-                borderRadius: 20,
-                fontSize: 12.5,
-                fontWeight: 600,
-                border: selectedType === t ? "2px solid var(--color-kumkum)" : "1px solid var(--color-light-sandalwood)",
-                background: selectedType === t ? "var(--color-kumkum)" : "var(--color-jasmine-raised)",
-                color: selectedType === t ? "#fff" : "var(--color-black-stone)",
-                cursor: "pointer",
-                textTransform: "capitalize",
-              }}
-            >
-              {selectedType === t ? "✓ " : ""}
-              {t === "all" ? "All Results" : t === "temple" ? "Temples" : t === "district" ? "Districts" : "Routes"}
-            </button>
-          ))}
+          {(["all", "temple", "district", "route"] as const).map((t) => {
+            const typeLabels: Record<typeof t, { en: string; te: string }> = {
+              all: { en: "All Results", te: "అన్ని ఫలితాలు" },
+              temple: { en: "Temples", te: "ఆలయాలు" },
+              district: { en: "Districts", te: "జిల్లాలు" },
+              route: { en: "Routes", te: "యాత్రా పథాలు" },
+            };
+            return (
+              <button
+                key={t}
+                type="button"
+                onClick={() => handleTypeChange(t)}
+                aria-pressed={selectedType === t}
+                style={{
+                  padding: "6px 12px",
+                  borderRadius: 20,
+                  fontSize: 12.5,
+                  fontWeight: 600,
+                  border: selectedType === t ? "2px solid var(--color-accent)" : "1px solid var(--color-border)",
+                  background: selectedType === t ? "var(--color-accent)" : "var(--color-surface)",
+                  color: selectedType === t ? "var(--bk-paper-raised)" : "var(--color-text-primary)",
+                  cursor: "pointer",
+                }}
+              >
+                {selectedType === t ? "✓ " : ""}
+                {locale === "te" ? typeLabels[t].te : typeLabels[t].en}
+              </button>
+            );
+          })}
 
-          <span style={{ color: "var(--color-sandalwood)" }}>|</span>
+          <span style={{ color: "var(--bk-rule-strong)" }}>|</span>
 
-          {(["all", "Hill", "River", "Coast", "Town", "Forest"] as const).map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => handleSettingChange(s)}
-              aria-pressed={selectedSetting === s}
-              style={{
-                padding: "6px 12px",
-                borderRadius: 20,
-                fontSize: 12,
-                fontWeight: 500,
-                border:
-                  selectedSetting === s
-                    ? "2px solid var(--color-aged-brass)"
-                    : "1px solid var(--color-light-sandalwood)",
-                background: selectedSetting === s ? "var(--color-aged-brass)" : "var(--color-jasmine-raised)",
-                color: selectedSetting === s ? "#fff" : "var(--color-soft-stone)",
-                cursor: "pointer",
-              }}
-            >
-              {selectedSetting === s ? "✓ " : ""}
-              {s === "all" ? "All Settings" : `${s} Setting`}
-            </button>
-          ))}
+          {(["all", "Hill", "River", "Coast", "Town", "Forest"] as const).map((s) => {
+            const settingLabels: Record<typeof s, { en: string; te: string }> = {
+              all: { en: "All Settings", te: "అన్ని ప్రదేశాలు" },
+              Hill: { en: "Hill Setting", te: "కొండ ప్రాంతం" },
+              River: { en: "River Setting", te: "నదీ తీరం" },
+              Coast: { en: "Coast Setting", te: "సముద్ర తీరం" },
+              Town: { en: "Town Setting", te: "నగర ప్రాంతం" },
+              Forest: { en: "Forest Setting", te: "అటవీ ప్రాంతం" },
+            };
+            return (
+              <button
+                key={s}
+                type="button"
+                onClick={() => handleSettingChange(s)}
+                aria-pressed={selectedSetting === s}
+                style={{
+                  padding: "6px 12px",
+                  borderRadius: 20,
+                  fontSize: 12,
+                  fontWeight: 500,
+                  border:
+                    selectedSetting === s
+                      ? "2px solid var(--bk-brass)"
+                      : "1px solid var(--color-border)",
+                  background: selectedSetting === s ? "var(--bk-brass)" : "var(--color-surface)",
+                  color: selectedSetting === s ? "var(--bk-paper-raised)" : "var(--color-text-secondary)",
+                  cursor: "pointer",
+                }}
+              >
+                {selectedSetting === s ? "✓ " : ""}
+                {locale === "te" ? settingLabels[s].te : settingLabels[s].en}
+              </button>
+            );
+          })}
         </div>
 
         {liveError && (
@@ -428,11 +452,11 @@ function SearchContent() {
             style={{
               marginBottom: 12,
               padding: "8px 12px",
-              background: "#fffbeb",
-              border: "1px solid #fde68a",
-              borderRadius: 6,
+              background: "var(--color-status-unverified-wash)",
+              border: "1px solid var(--color-status-unverified)",
+              borderRadius: "var(--radius-sm)",
               fontSize: 12,
-              color: "#92400e",
+              color: "var(--color-text-primary)",
             }}
           >
             {liveError}
@@ -445,9 +469,17 @@ function SearchContent() {
           aria-atomic="true"
           style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}
         >
-          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-soft-stone)" }}>
-            Found <strong>{filteredResults.length}</strong> matching{" "}
-            {filteredResults.length === 1 ? "result" : "results"}
+          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text-secondary)" }}>
+            {locale === "te" ? (
+              <>
+                <strong>{filteredResults.length}</strong> సరిపోయే ఫలితాలు కనుగొనబడ్డాయి
+              </>
+            ) : (
+              <>
+                Found <strong>{filteredResults.length}</strong> matching{" "}
+                {filteredResults.length === 1 ? "result" : "results"}
+              </>
+            )}
           </span>
         </div>
 
@@ -457,15 +489,19 @@ function SearchContent() {
               style={{
                 padding: "48px 24px",
                 textAlign: "center",
-                background: "var(--color-jasmine-raised)",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 8,
+                background: "var(--color-surface)",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-lg)",
               }}
             >
-              <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>Start typing to explore</h3>
-              <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-                Search across 33,000+ documented temples, districts, and curated pilgrimage routes.
+              <Landmark size={32} color="var(--bk-brass)" style={{ margin: "0 auto 12px" }} />
+              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>
+                {locale === "te" ? "అన్వేషించడానికి టైప్ చేయండి" : "Start typing to explore"}
+              </h3>
+              <p style={{ fontSize: 14, color: "var(--color-text-secondary)", margin: 0 }}>
+                {locale === "te"
+                  ? "భారతదేశంలోని ఆలయాలు, జిల్లాలు మరియు పవిత్ర యాత్రా పథాలను వెతకండి."
+                  : "Search across 33,000+ documented temples, districts, and curated pilgrimage routes."}
               </p>
             </div>
           ) : query.trim() === "" ? (
@@ -473,15 +509,19 @@ function SearchContent() {
               style={{
                 padding: "48px 24px",
                 textAlign: "center",
-                background: "var(--color-jasmine-raised)",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 8,
+                background: "var(--color-surface)",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-lg)",
               }}
             >
-              <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>No results with these filters</h3>
-              <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-                Try entering a search term or clearing the active type and landscape filters.
+              <Landmark size={32} color="var(--bk-brass)" style={{ margin: "0 auto 12px" }} />
+              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>
+                {locale === "te" ? "ఈ వడపోతలతో ఫలితాలు లేవు" : "No results with these filters"}
+              </h3>
+              <p style={{ fontSize: 14, color: "var(--color-text-secondary)", margin: 0 }}>
+                {locale === "te"
+                  ? "దయచేసి శోధన పదాన్ని నమోదు చేయండి లేదా ఎంచుకున్న వడపోతలను తొలగించండి."
+                  : "Try entering a search term or clearing the active type and landscape filters."}
               </p>
               <button
                 type="button"
@@ -489,16 +529,16 @@ function SearchContent() {
                 style={{
                   marginTop: 16,
                   padding: "8px 16px",
-                  background: "var(--color-kumkum)",
-                  color: "#fff",
+                  background: "var(--color-accent)",
+                  color: "var(--bk-paper-raised)",
                   border: "none",
-                  borderRadius: 4,
+                  borderRadius: "var(--radius-sm)",
                   fontSize: 13,
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
               >
-                Clear filters
+                {locale === "te" ? "వడపోతలు తొలగించు" : "Clear filters"}
               </button>
             </div>
           ) : (
@@ -506,15 +546,19 @@ function SearchContent() {
               style={{
                 padding: "48px 24px",
                 textAlign: "center",
-                background: "var(--color-jasmine-raised)",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 8,
+                background: "var(--color-surface)",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-lg)",
               }}
             >
-              <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>No matches for &quot;{query}&quot;</h3>
-              <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-                Try another spelling, locality, deity, or district name.
+              <Landmark size={32} color="var(--bk-brass)" style={{ margin: "0 auto 12px" }} />
+              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>
+                {locale === "te" ? `"${query}" కోసం ఫలితాలు కనుగొనబడలేదు` : `No matches for "${query}"`}
+              </h3>
+              <p style={{ fontSize: 14, color: "var(--color-text-secondary)", margin: 0 }}>
+                {locale === "te"
+                  ? "మరొక పేరు, ప్రాంతం, దేవత లేదా జిల్లా పేరుతో ప్రయత్నించండి."
+                  : "Try another spelling, locality, deity, or district name."}
               </p>
               <button
                 type="button"
@@ -522,16 +566,16 @@ function SearchContent() {
                 style={{
                   marginTop: 16,
                   padding: "8px 16px",
-                  background: "var(--color-kumkum)",
-                  color: "#fff",
+                  background: "var(--color-accent)",
+                  color: "var(--bk-paper-raised)",
                   border: "none",
-                  borderRadius: 4,
+                  borderRadius: "var(--radius-sm)",
                   fontSize: 13,
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
               >
-                Clear search
+                {locale === "te" ? "శోధనను తొలగించు" : "Clear search"}
               </button>
             </div>
           )
@@ -541,10 +585,18 @@ function SearchContent() {
               const Icon = item.type === "temple" ? Landmark : item.type === "district" ? MapPin : RouteIcon;
               const typeBadgeColor =
                 item.type === "temple"
-                  ? "var(--color-kumkum)"
+                  ? "var(--color-accent)"
                   : item.type === "district"
-                  ? "var(--color-aged-brass)"
-                  : "#0284c7";
+                    ? "var(--bk-brass)"
+                    : "var(--bk-water-label)";
+              const itemTypeLabel =
+                locale === "te"
+                  ? item.type === "temple"
+                    ? "ఆలయం"
+                    : item.type === "district"
+                      ? "జిల్లా"
+                      : "యాత్రా పథం"
+                  : item.type;
 
               return (
                 <div key={`${item.type}-${item.id}`} role="listitem">
@@ -556,12 +608,11 @@ function SearchContent() {
                     justifyContent: "space-between",
                     gap: 16,
                     padding: "16px 20px",
-                    background: "var(--color-jasmine-raised)",
-                    border: "1px solid var(--color-light-sandalwood)",
-                    borderRadius: 8,
+                    background: "var(--color-surface)",
+                    border: "1px solid var(--color-border)",
+                    borderRadius: "var(--radius-lg)",
                     textDecoration: "none",
                     color: "inherit",
-                    boxShadow: "0 2px 6px rgba(51, 40, 32, 0.02)",
                     transition: "transform 0.15s ease, border-color 0.15s ease",
                   }}
                 >
@@ -570,8 +621,8 @@ function SearchContent() {
                       style={{
                         width: 36,
                         height: 36,
-                        borderRadius: 6,
-                        background: "var(--color-pale-sandalwood)",
+                        borderRadius: "var(--radius-sm)",
+                        background: "var(--color-surface-alt)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -589,15 +640,15 @@ function SearchContent() {
                           style={{
                             fontSize: 10,
                             fontWeight: 700,
-                            textTransform: "uppercase",
-                            letterSpacing: "0.05em",
+                            textTransform: locale === "te" ? "none" : "uppercase",
+                            letterSpacing: locale === "te" ? "normal" : "0.05em",
                             padding: "2px 6px",
-                            borderRadius: 4,
-                            background: "var(--color-pale-sandalwood)",
+                            borderRadius: "var(--radius-sm)",
+                            background: "var(--color-surface-alt)",
                             color: typeBadgeColor,
                           }}
                         >
-                          {item.type}
+                          {itemTypeLabel}
                         </span>
 
                         {item.type === "temple" && item.evidenceTier === "community_attributed" && (
@@ -605,26 +656,29 @@ function SearchContent() {
                             style={{
                               fontSize: 9,
                               fontWeight: 700,
-                              textTransform: "uppercase",
-                              letterSpacing: "0.05em",
+                              textTransform: locale === "te" ? "none" : "uppercase",
+                              letterSpacing: locale === "te" ? "normal" : "0.05em",
                               padding: "2px 6px",
-                              borderRadius: 4,
-                              background: "#fef3c7",
-                              color: "#92400e",
+                              borderRadius: "var(--radius-sm)",
+                              background: "var(--color-status-unverified-wash)",
+                              color: "var(--bk-brass)",
                             }}
                           >
                             {locale === "en" ? "Community" : "సంఘ-ఆధారిత"}
                           </span>
                         )}
 
-                        <strong style={{ fontSize: 16, color: "var(--color-black-stone)" }}>{item.titleEn}</strong>
+                        <strong style={{ fontSize: 16, color: "var(--color-text-primary)" }}>
+                          {locale === "te" && item.titleTe ? item.titleTe : item.titleEn}
+                        </strong>
 
-                        {item.titleTe && (
+                        {locale === "en" && item.titleTe && (
                           <span
+                            lang="te"
                             style={{
-                              fontFamily: "var(--font-telugu), serif",
+                              fontFamily: "var(--font-native)",
                               fontSize: 13,
-                              color: "var(--color-kumkum)",
+                              color: "var(--color-accent)",
                             }}
                           >
                             ({item.titleTe})
@@ -632,13 +686,13 @@ function SearchContent() {
                         )}
                       </div>
 
-                      <p style={{ fontSize: 13, color: "var(--color-soft-stone)", margin: 0, lineHeight: 1.4 }}>
+                      <p style={{ fontSize: 13, color: "var(--color-text-secondary)", margin: 0, lineHeight: 1.4 }}>
                         {item.subtitle}
                       </p>
                     </div>
                   </div>
 
-                  <div style={{ color: "var(--color-soft-stone)", display: "flex", alignItems: "center" }}>
+                  <div style={{ color: "var(--color-text-secondary)", display: "flex", alignItems: "center" }}>
                     <ArrowRight size={16} />
                   </div>
                 </Link>

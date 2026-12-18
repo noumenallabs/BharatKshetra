@@ -248,15 +248,17 @@ function SavedPlacesContent() {
             maxWidth: 880,
             margin: "16px auto 0",
             padding: "8px 16px",
-            background: "#fffbeb",
-            border: "1px solid #fde68a",
-            borderRadius: 6,
+            background: "var(--color-status-unverified-wash)",
+            border: "1px solid var(--color-status-unverified)",
+            borderRadius: "var(--radius-sm)",
             fontSize: 12,
-            color: "#92400e",
+            color: "var(--color-text-primary)",
             textAlign: "center",
           }}
         >
-          {missingIds.length} saved place(s) could not be resolved from the live catalog.
+          {locale === "te"
+            ? `${missingIds.length} దాచిన ప్రదేశం(లు) ప్రత్యక్ష జాబితాలో కనుగొనబడలేదు.`
+            : `${missingIds.length} saved place(s) could not be resolved from the live catalog.`}
         </div>
       )}
 
@@ -274,7 +276,7 @@ function SavedPlacesContent() {
           <div>
             <h1
               style={{
-                fontFamily: "var(--font-telugu), serif",
+                fontFamily: "var(--font-display)",
                 fontSize: "clamp(24px, 4vw, 32px)",
                 fontWeight: 600,
                 margin: "0 0 6px",
@@ -285,13 +287,17 @@ function SavedPlacesContent() {
                   ? "Shared Pilgrimage Itinerary"
                   : "భాగస్వామ్య యాత్రా ప్రణాళిక"
                 : locale === "en"
-                ? "Saved Sacred Places"
-                : "భద్రపరచిన పుణ్యక్షేత్రాలు"}
+                  ? "Saved Sacred Places"
+                  : "భద్రపరచిన పుణ్యక్షేత్రాలు"}
             </h1>
-            <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
+            <p style={{ fontSize: 14, color: "var(--color-text-secondary)", margin: 0 }}>
               {isSharedView
-                ? "Viewing a shared pilgrimage list. Save it to this device to customize your own sequence."
-                : "Your custom pilgrimage wishlist and visit sequence stored privately on this device."}
+                ? locale === "te"
+                  ? "భాగస్వామ్య యాత్రా జాబితాను చూస్తున్నారు. మీ స్వంత క్రమాన్ని మార్చుకోవడానికి ఈ పరికరంలో దాచండి."
+                  : "Viewing a shared pilgrimage list. Save it to this device to customize your own sequence."
+                : locale === "te"
+                  ? "ఈ పరికరంలో వ్యక్తిగతంగా భద్రపరచబడిన మీ యాత్రా జాబితా మరియు సందర్శన క్రమం."
+                  : "Your custom pilgrimage wishlist and visit sequence stored privately on this device."}
             </p>
           </div>
 
@@ -306,17 +312,17 @@ function SavedPlacesContent() {
                     alignItems: "center",
                     gap: 6,
                     padding: "8px 14px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-kumkum)",
-                    background: "var(--color-kumkum)",
-                    color: "#fff",
+                    borderRadius: "var(--radius-sm)",
+                    border: "1px solid var(--color-accent)",
+                    background: "var(--color-accent)",
+                    color: "var(--bk-paper-raised)",
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: "pointer",
                   }}
                 >
                   <Bookmark size={14} />
-                  <span>Save to My Device</span>
+                  <span>{locale === "te" ? "నా పరికరంలో దాచండి" : "Save to My Device"}</span>
                 </button>
               )}
 
@@ -328,16 +334,25 @@ function SavedPlacesContent() {
                   alignItems: "center",
                   gap: 6,
                   padding: "8px 14px",
-                  borderRadius: 6,
-                  border: "1px solid var(--color-light-sandalwood)",
-                  background: "var(--color-jasmine-raised)",
+                  borderRadius: "var(--radius-sm)",
+                  border: "1px solid var(--color-border)",
+                  background: "var(--color-surface)",
+                  color: "var(--color-text-primary)",
                   fontSize: 13,
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
               >
-                {copied ? <CheckCircle2 size={14} color="#16a34a" /> : <Share2 size={14} />}
-                <span>{copied ? "Share Link Copied" : "Share Itinerary"}</span>
+                {copied ? <CheckCircle2 size={14} color="var(--bk-brass)" /> : <Share2 size={14} />}
+                <span>
+                  {copied
+                    ? locale === "te"
+                      ? "లింక్ కాపీ చేయబడింది"
+                      : "Share Link Copied"
+                    : locale === "te"
+                      ? "ప్రణాళికను భాగస్వామ్యం చేయండి"
+                      : "Share Itinerary"}
+                </span>
               </button>
 
               <button
@@ -348,16 +363,17 @@ function SavedPlacesContent() {
                   alignItems: "center",
                   gap: 6,
                   padding: "8px 14px",
-                  borderRadius: 6,
-                  border: "1px solid var(--color-light-sandalwood)",
-                  background: "var(--color-jasmine-raised)",
+                  borderRadius: "var(--radius-sm)",
+                  border: "1px solid var(--color-border)",
+                  background: "var(--color-surface)",
+                  color: "var(--color-text-primary)",
                   fontSize: 13,
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
               >
                 <Printer size={14} />
-                <span>Print</span>
+                <span>{locale === "te" ? "ముద్రించండి" : "Print"}</span>
               </button>
 
               {!isSharedView && (
@@ -369,17 +385,17 @@ function SavedPlacesContent() {
                     alignItems: "center",
                     gap: 6,
                     padding: "8px 14px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
-                    color: "var(--color-kumkum)",
+                    borderRadius: "var(--radius-sm)",
+                    border: "1px solid var(--color-border)",
+                    background: "var(--color-surface)",
+                    color: "var(--color-accent)",
                     fontSize: 13,
                     fontWeight: 600,
                     cursor: "pointer",
                   }}
                 >
                   <Trash2 size={14} />
-                  <span>Clear All</span>
+                  <span>{locale === "te" ? "అన్నీ తొలగించు" : "Clear All"}</span>
                 </button>
               )}
             </div>
@@ -392,24 +408,27 @@ function SavedPlacesContent() {
             style={{
               padding: "64px 24px",
               textAlign: "center",
-              background: "var(--color-jasmine-raised)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 8,
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border)",
+              borderRadius: "var(--radius-lg)",
             }}
           >
-            <Bookmark size={40} color="var(--color-aged-brass)" style={{ margin: "0 auto 16px" }} />
-            <h2 style={{ fontSize: 20, fontWeight: 600, margin: "0 0 8px" }}>No saved temples yet</h2>
+            <Bookmark size={40} color="var(--bk-brass)" style={{ margin: "0 auto 16px" }} />
+            <h2 style={{ fontSize: 20, fontWeight: 600, margin: "0 0 8px" }}>
+              {locale === "te" ? "ఇంకా ఏ ఆలయాలు దాచబడలేదు" : "No saved temples yet"}
+            </h2>
             <p
               style={{
                 fontSize: 14,
-                color: "var(--color-soft-stone)",
+                color: "var(--color-text-secondary)",
                 maxWidth: 460,
                 margin: "0 auto 24px",
                 lineHeight: 1.6,
               }}
             >
-              Explore temples across India on the interactive living atlas and tap &quot;Save Place&quot; on any shrine
-              profile to build your personalized pilgrimage plan.
+              {locale === "te"
+                ? "భారత క్షేత్ర పటంలో ఆలయాలను అన్వేషించి, మీ వ్యక్తిగత యాత్రా ప్రణాళికను రూపొందించుకోవడానికి ఏదైనా ఆలయంపై 'దాచు' గుర్తును నొక్కండి."
+                : 'Explore temples across India on the interactive living atlas and tap "Save Place" on any shrine profile to build your personalized pilgrimage plan.'}
             </p>
             <Link
               href="/"
@@ -418,17 +437,16 @@ function SavedPlacesContent() {
                 alignItems: "center",
                 gap: 8,
                 padding: "10px 20px",
-                background: "var(--color-kumkum)",
-                color: "#fff",
-                borderRadius: 6,
+                background: "var(--color-accent)",
+                color: "var(--bk-paper-raised)",
+                borderRadius: "var(--radius-sm)",
                 fontSize: 14,
                 fontWeight: 600,
                 textDecoration: "none",
-                boxShadow: "0 2px 8px rgba(197, 40, 61, 0.2)",
               }}
             >
               <Compass size={16} />
-              <span>Explore the Living Atlas</span>
+              <span>{locale === "te" ? "జీవించే ఆలయ పటాన్ని చూడండి" : "Explore the Living Atlas"}</span>
             </Link>
           </div>
         ) : (
@@ -436,9 +454,9 @@ function SavedPlacesContent() {
             {/* Itinerary Summary Bar */}
             <div
               style={{
-                background: "linear-gradient(135deg, #F8EDDA 0%, #EED8B8 100%)",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 8,
+                background: "var(--color-surface-alt)",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-lg)",
                 padding: "16px 24px",
                 marginBottom: 24,
                 display: "flex",
@@ -454,29 +472,33 @@ function SavedPlacesContent() {
                     style={{
                       display: "block",
                       fontSize: 11,
-                      color: "var(--color-soft-stone)",
-                      textTransform: "uppercase",
+                      color: "var(--color-text-secondary)",
+                      textTransform: locale === "te" ? "none" : "uppercase",
                       fontWeight: 700,
                     }}
                   >
-                    Selected Shrines
+                    {locale === "te" ? "ఎంచుకున్న ఆలయాలు" : "Selected Shrines"}
                   </small>
-                  <strong style={{ fontSize: 15 }}>{savedTemples.length} Temples</strong>
+                  <strong style={{ fontSize: 15 }}>
+                    {locale === "te" ? `${savedTemples.length} ఆలయాలు` : `${savedTemples.length} Temples`}
+                  </strong>
                 </div>
                 <div>
                   <small
                     style={{
                       display: "block",
                       fontSize: 11,
-                      color: "var(--color-soft-stone)",
-                      textTransform: "uppercase",
+                      color: "var(--color-text-secondary)",
+                      textTransform: locale === "te" ? "none" : "uppercase",
                       fontWeight: 700,
                     }}
                   >
-                    Suggested Pace
+                    {locale === "te" ? "సూచించిన వ్యవధి" : "Suggested Pace"}
                   </small>
                   <strong style={{ fontSize: 15 }}>
-                    ~{estimatedDays} {estimatedDays === 1 ? "Day" : "Days"}
+                    {locale === "te"
+                      ? `~${estimatedDays} రోజులు`
+                      : `~${estimatedDays} ${estimatedDays === 1 ? "Day" : "Days"}`}
                   </strong>
                 </div>
                 {estimatedKm !== null && (
@@ -485,14 +507,16 @@ function SavedPlacesContent() {
                       style={{
                         display: "block",
                         fontSize: 11,
-                        color: "var(--color-soft-stone)",
-                        textTransform: "uppercase",
+                        color: "var(--color-text-secondary)",
+                        textTransform: locale === "te" ? "none" : "uppercase",
                         fontWeight: 700,
                       }}
                     >
-                      Straight-Line Span
+                      {locale === "te" ? "నేరుగా దూరం" : "Straight-Line Span"}
                     </small>
-                    <strong style={{ fontSize: 15 }}>~{estimatedKm.toLocaleString()} km</strong>
+                    <strong style={{ fontSize: 15 }}>
+                      {locale === "te" ? `~${estimatedKm.toLocaleString()} కి.మీ.` : `~${estimatedKm.toLocaleString()} km`}
+                    </strong>
                   </div>
                 )}
               </div>
@@ -512,14 +536,13 @@ function SavedPlacesContent() {
                   <div
                     key={temple.id || temple.slug}
                     style={{
-                      background: "var(--color-jasmine-raised)",
-                      border: "1px solid var(--color-light-sandalwood)",
-                      borderRadius: 8,
+                      background: "var(--color-surface)",
+                      border: "1px solid var(--color-border)",
+                      borderRadius: "var(--radius-lg)",
                       padding: "20px 24px",
                       display: "flex",
                       gap: 16,
                       alignItems: "flex-start",
-                      boxShadow: "0 2px 6px rgba(51, 40, 32, 0.02)",
                     }}
                   >
                     <div
@@ -527,8 +550,8 @@ function SavedPlacesContent() {
                         width: 32,
                         height: 32,
                         borderRadius: "50%",
-                        background: "var(--color-kumkum)",
-                        color: "#fff",
+                        background: "var(--color-accent)",
+                        color: "var(--bk-paper-raised)",
                         display: "flex",
                         alignItems: "center",
                         justifyContent: "center",
@@ -559,9 +582,9 @@ function SavedPlacesContent() {
                                 fontWeight: 700,
                                 textTransform: "uppercase",
                                 padding: "2px 6px",
-                                borderRadius: 4,
-                                background: "var(--color-pale-sandalwood)",
-                                color: "var(--color-kumkum)",
+                                borderRadius: "var(--radius-sm)",
+                                background: "var(--color-surface-alt)",
+                                color: "var(--color-accent)",
                               }}
                             >
                               {temple.deity}
@@ -571,9 +594,9 @@ function SavedPlacesContent() {
                                 fontSize: 10.5,
                                 fontWeight: 600,
                                 padding: "2px 6px",
-                                borderRadius: 4,
-                                background: "var(--color-pale-sandalwood)",
-                                color: "var(--color-aged-brass)",
+                                borderRadius: "var(--radius-sm)",
+                                background: "var(--color-surface-alt)",
+                                color: "var(--bk-brass)",
                               }}
                             >
                               {temple.setting}
@@ -584,12 +607,13 @@ function SavedPlacesContent() {
                             {locale === "en" ? temple.name : temple.nameTe || temple.name}
                           </h3>
 
-                          {temple.nameTe && (
+                          {locale === "en" && temple.nameTe && (
                             <p
+                              lang="te"
                               style={{
-                                fontFamily: "var(--font-telugu), serif",
+                                fontFamily: "var(--font-native)",
                                 fontSize: 13.5,
-                                color: "var(--color-kumkum)",
+                                color: "var(--color-accent)",
                                 margin: "0 0 6px",
                               }}
                             >
@@ -603,12 +627,21 @@ function SavedPlacesContent() {
                               alignItems: "center",
                               gap: 6,
                               fontSize: 12.5,
-                              color: "var(--color-soft-stone)",
+                              color: "var(--color-text-secondary)",
                             }}
                           >
-                            <MapPin size={13} color="var(--color-aged-brass)" />
+                            <MapPin size={13} color="var(--bk-brass)" />
                             <span>
-                              {temple.locality}, {temple.districtName} District
+                              {[
+                                temple.locality,
+                                temple.districtName
+                                  ? locale === "te"
+                                    ? `${temple.districtName} జిల్లా`
+                                    : `${temple.districtName} District`
+                                  : "",
+                              ]
+                                .filter(Boolean)
+                                .join(", ")}
                             </span>
                           </div>
                         </div>
@@ -618,13 +651,14 @@ function SavedPlacesContent() {
                             <button
                               type="button"
                               onClick={() => handleRemove(temple.id)}
-                              title="Remove from saved places"
+                              title={locale === "te" ? "దాచిన ప్రదేశాల నుండి తొలగించు" : "Remove from saved places"}
+                              aria-label={locale === "te" ? "దాచిన ప్రదేశాల నుండి తొలగించు" : "Remove from saved places"}
                               style={{
                                 background: "none",
-                                border: "1px solid var(--color-light-sandalwood)",
-                                borderRadius: 4,
+                                border: "1px solid var(--color-border)",
+                                borderRadius: "var(--radius-sm)",
                                 padding: "6px 8px",
-                                color: "var(--color-soft-stone)",
+                                color: "var(--color-text-secondary)",
                                 cursor: "pointer",
                               }}
                             >
@@ -638,7 +672,7 @@ function SavedPlacesContent() {
                         style={{
                           fontSize: 13.5,
                           lineHeight: 1.5,
-                          color: "var(--color-black-stone)",
+                          color: "var(--color-text-primary)",
                           margin: "10px 0 14px",
                         }}
                       >
@@ -651,7 +685,7 @@ function SavedPlacesContent() {
                           alignItems: "center",
                           gap: 16,
                           paddingTop: 10,
-                          borderTop: "1px solid var(--color-pale-sandalwood)",
+                          borderTop: "1px solid var(--color-border)",
                           flexWrap: "wrap",
                         }}
                       >
@@ -663,11 +697,11 @@ function SavedPlacesContent() {
                             gap: 4,
                             fontSize: 13,
                             fontWeight: 600,
-                            color: "var(--color-kumkum)",
+                            color: "var(--color-accent)",
                             textDecoration: "none",
                           }}
                         >
-                          <span>View Full Story &amp; History</span>
+                          <span>{locale === "te" ? "పూర్తి చరిత్ర & వివరాలు చూడండి" : "View Full Story & History"}</span>
                           <ChevronRight size={14} />
                         </Link>
 
@@ -680,12 +714,12 @@ function SavedPlacesContent() {
                             alignItems: "center",
                             gap: 4,
                             fontSize: 12,
-                            color: "var(--color-soft-stone)",
+                            color: "var(--color-text-secondary)",
                             textDecoration: "none",
                           }}
                         >
                           <Navigation size={12} />
-                          <span>Directions</span>
+                          <span>{locale === "te" ? "మార్గం" : "Directions"}</span>
                           <ExternalLink size={10} />
                         </a>
                       </div>

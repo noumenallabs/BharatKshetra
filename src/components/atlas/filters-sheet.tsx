@@ -1,6 +1,6 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { Glyph } from "@/components/glyphs/glyph";
 import { FILTER_GROUPS, type FilterCategory } from "@/lib/atlas/filter-options";
 
@@ -48,6 +48,33 @@ export function FiltersSheet({
   const titleId = useId();
   const [stateQuery, setStateQuery] = useState("");
   const active = filters.tradition.length + filters.setting.length + filters.facility.length;
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeBtnRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        onCloseRef.current();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      if (previouslyFocused && previouslyFocused.isConnected) {
+        previouslyFocused.focus();
+      }
+    };
+  }, [open]);
 
   const visibleStates = useMemo(() => {
     const q = stateQuery.trim().toLowerCase();
@@ -60,7 +87,13 @@ export function FiltersSheet({
       <div className="sheet-handle" aria-hidden="true" />
       <div className="filters-sheet-head">
         <h2 id={titleId}>{te ? "వడపోతలు" : "Filters"}</h2>
-        <button type="button" className="filters-sheet-close" onClick={onClose} aria-label={te ? "మూసివేయండి" : "Close filters"}>
+        <button
+          ref={closeBtnRef}
+          type="button"
+          className="filters-sheet-close"
+          onClick={onClose}
+          aria-label={te ? "మూసివేయండి" : "Close filters"}
+        >
           <Glyph name="close" size={20} />
         </button>
       </div>

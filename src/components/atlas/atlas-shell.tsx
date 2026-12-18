@@ -430,10 +430,14 @@ export function AtlasShell({
 
   const handleRouteSelect = useCallback(
     (route: SacredRoute) => {
-      handleDistrictSelect(route.districtSlug);
-      handleTempleSelect(route.firstTempleId);
+      if (route.districtSlug && route.firstTempleId) {
+        handleDistrictSelect(route.districtSlug);
+        handleTempleSelect(route.firstTempleId);
+      } else if (route.slug) {
+        router.push(`/circuits/${route.slug}`);
+      }
     },
-    [handleDistrictSelect, handleTempleSelect]
+    [handleDistrictSelect, handleTempleSelect, router]
   );
 
   const handleFilterChange = useCallback((category: FilterCategory, value: string) => {

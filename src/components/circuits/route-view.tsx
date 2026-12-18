@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowLeft,
@@ -13,6 +13,7 @@ import {
   Bookmark,
   Share2,
   CheckCircle2,
+  AlertCircle,
   ExternalLink,
   ChevronRight,
   Printer,
@@ -20,6 +21,8 @@ import {
 import { PilgrimageRoute } from "@/types";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+
+type CopyState = "idle" | "copied" | "error";
 
 export function CanonicalRouteView({
   route,
@@ -29,9 +32,19 @@ export function CanonicalRouteView({
   stateSlug?: string;
 }) {
   const { language: locale } = useLanguage();
+  const te = locale === "te";
   const { addSave } = useSavedPlaces();
   const [savedAll, setSavedAll] = useState(false);
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<CopyState>("idle");
+  const saveTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+      if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    };
+  }, []);
 
   const handleSaveAllWaypoints = () => {
     route.waypoints.forEach((w) => {
@@ -39,15 +52,23 @@ export function CanonicalRouteView({
       if (key) addSave(key);
     });
     setSavedAll(true);
-    setTimeout(() => setSavedAll(false), 3500);
+    if (saveTimerRef.current) clearTimeout(saveTimerRef.current);
+    saveTimerRef.current = setTimeout(() => setSavedAll(false), 3500);
   };
 
-  const handleShare = () => {
-    if (typeof window !== "undefined") {
-      navigator.clipboard?.writeText(window.location.href);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 3000);
+  const handleShare = async () => {
+    if (typeof window === "undefined") return;
+    if (copyTimerRef.current) clearTimeout(copyTimerRef.current);
+    try {
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard API unavailable");
+      }
+      await navigator.clipboard.writeText(window.location.href);
+      setCopyState("copied");
+    } catch {
+      setCopyState("error");
     }
+    copyTimerRef.current = setTimeout(() => setCopyState("idle"), 3000);
   };
 
   const handlePrint = () => {
@@ -56,81 +77,97 @@ export function CanonicalRouteView({
     }
   };
 
+  const routeTitle = te ? route.title.te || route.title.en : route.title.en;
+  const waypointCount = route.waypoints.length;
+
   return (
     <div
       style={{
         minHeight: "100vh",
-        background: "var(--color-jasmine-canvas)",
+        background: "var(--color-canvas)",
         fontFamily: "var(--font-sans)",
-        color: "var(--color-black-stone)",
+        color: "var(--color-text-primary)",
       }}
     >
       {/* Sub-navigation bar (non-header so it never clashes with global Navbar/atlas.css) */}
       <div
         style={{
-          borderBottom: "1px solid var(--color-light-sandalwood)",
-          background: "var(--color-jasmine-raised)",
+          borderBottom: "1px solid var(--color-border)",
+          background: "var(--color-surface-alt)",
           padding: "10px 20px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: 10,
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <Link
-            href={`/${stateSlug}`}
+        <div
+          style={{
+            maxWidth: 960,
+            margin: "0 auto",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 10,
+          }}
+        >
+          <nav
+            aria-label={te ? "మార్గదర్శిని" : "Breadcrumb"}
+            style={{ display: "flex", alignItems: "center", gap: 8 }}
+          >
+            <Link
+              href="/circuits"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 6,
+                fontSize: 13,
+                fontWeight: 600,
+                color: "var(--color-text-primary)",
+                textDecoration: "none",
+                padding: "5px 10px",
+                borderRadius: "var(--radius-sm)",
+                border: "1px solid var(--color-border)",
+                background: "var(--color-surface)",
+              }}
+            >
+              <ArrowLeft size={14} />
+              <span>{te ? "పవిత్ర యాత్రా పథాలు" : "Sacred Circuits"}</span>
+            </Link>
+            <span aria-hidden="true" style={{ color: "var(--bk-rule-strong)" }}>
+              /
+            </span>
+            <Link
+              href={`/${stateSlug}`}
+              style={{
+                fontSize: 13,
+                color: "var(--color-text-secondary)",
+                fontWeight: 500,
+                textDecoration: "none",
+              }}
+            >
+              {te ? "రాష్ట్ర పటం" : "State Atlas"}
+            </Link>
+          </nav>
+
+          <button
+            type="button"
+            onClick={handlePrint}
             style={{
               display: "inline-flex",
               alignItems: "center",
               gap: 6,
-              fontSize: 13,
-              fontWeight: 600,
-              color: "var(--color-black-stone)",
-              textDecoration: "none",
               padding: "6px 12px",
-              borderRadius: 4,
-              border: "1px solid var(--color-light-sandalwood)",
-              background: "var(--color-jasmine-canvas)",
+              border: "1px solid var(--color-border)",
+              background: "var(--color-surface)",
+              color: "var(--color-text-primary)",
+              borderRadius: "var(--radius-sm)",
+              fontSize: 12.5,
+              fontWeight: 600,
+              cursor: "pointer",
             }}
           >
-            <ArrowLeft size={14} />
-            <span>State Atlas</span>
-          </Link>
-          <span style={{ color: "var(--color-sandalwood)" }}>/</span>
-          <Link
-            href="/circuits"
-            style={{
-              fontSize: 13,
-              color: "var(--color-soft-stone)",
-              fontWeight: 500,
-              textDecoration: "none",
-            }}
-          >
-            Sacred Circuits
-          </Link>
+            <Printer size={13} color="var(--color-text-secondary)" />
+            <span>{te ? "ప్రణాళికను ముద్రించండి" : "Print Itinerary"}</span>
+          </button>
         </div>
-
-        <button
-          type="button"
-          onClick={handlePrint}
-          style={{
-            display: "inline-flex",
-            alignItems: "center",
-            gap: 6,
-            padding: "6px 12px",
-            border: "1px solid var(--color-light-sandalwood)",
-            background: "var(--color-jasmine-canvas)",
-            borderRadius: 4,
-            fontSize: 12,
-            fontWeight: 600,
-            cursor: "pointer",
-          }}
-        >
-          <Printer size={13} />
-          <span>Print Itinerary</span>
-        </button>
       </div>
 
       {/* Main Content Area */}
@@ -142,270 +179,349 @@ export function CanonicalRouteView({
         }}
       >
         {/* Route Hero Card */}
-        <div
+        <section
           style={{
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
-            borderRadius: 8,
-            overflow: "hidden",
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border)",
+            borderRadius: "var(--radius-lg)",
+            padding: "clamp(20px, 3.5vw, 32px)",
             marginBottom: 32,
-            boxShadow: "0 4px 16px rgba(51, 40, 32, 0.05)",
           }}
         >
           <div
             style={{
-              padding: "32px 32px 24px",
-              background:
-                "linear-gradient(135deg, #F8EDDA 0%, #EED8B8 50%, #DFC092 100%)",
-              borderBottom: "1px solid var(--color-light-sandalwood)",
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "flex-start",
+              gap: 20,
+              flexWrap: "wrap",
             }}
           >
-            <div
-              style={{
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "flex-start",
-                gap: 16,
-                flexWrap: "wrap",
-              }}
-            >
-              <div>
-                <div
+            <div style={{ flex: "1 1 420px", minWidth: 0 }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  flexWrap: "wrap",
+                  gap: 8,
+                  marginBottom: 10,
+                }}
+              >
+                <span
                   style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 8,
-                    marginBottom: 8,
+                    color: "var(--color-accent)",
+                    fontSize: 11,
+                    fontWeight: 700,
+                    textTransform: te ? "none" : "uppercase",
+                    letterSpacing: te ? "normal" : "0.06em",
                   }}
                 >
+                  {te ? "యాత్రా పథం" : "Pilgrimage Circuit"}
+                </span>
+                {route.theme && (
                   <span
                     style={{
-                      background: "var(--color-kumkum)",
-                      color: "#fff",
-                      fontSize: 11,
-                      fontWeight: 700,
-                      padding: "3px 8px",
-                      borderRadius: 4,
-                      textTransform: "uppercase",
-                      letterSpacing: "0.06em",
-                    }}
-                  >
-                    Pilgrimage Circuit
-                  </span>
-                  <span
-                    style={{
-                      background: "rgba(51, 40, 32, 0.08)",
-                      color: "var(--color-black-stone)",
-                      fontSize: 11,
+                      background: "var(--color-surface-alt)",
+                      border: "1px solid var(--color-border)",
+                      color: "var(--color-text-secondary)",
+                      fontSize: 11.5,
                       fontWeight: 600,
-                      padding: "3px 8px",
-                      borderRadius: 4,
+                      padding: "2px 8px",
+                      borderRadius: "var(--radius-sm)",
                     }}
                   >
                     {route.theme}
                   </span>
-                </div>
-
-                <h1
-                  style={{
-                    fontFamily: "var(--font-telugu), serif",
-                    fontSize: "clamp(22px, 4vw, 32px)",
-                    lineHeight: 1.2,
-                    fontWeight: 600,
-                    margin: "0 0 6px",
-                    color: "var(--color-black-stone)",
-                  }}
-                >
-                  {locale === "en" ? route.title.en : route.title.te}
-                </h1>
-
-                {route.title.te && (
-                  <p
-                    style={{
-                      fontFamily: "var(--font-telugu), serif",
-                      fontSize: 18,
-                      color: "var(--color-kumkum)",
-                      margin: "0 0 12px",
-                    }}
-                  >
-                    {route.title.te}
-                  </p>
                 )}
-
-                <p
-                  style={{
-                    fontSize: 15,
-                    lineHeight: 1.6,
-                    color: "var(--color-black-stone)",
-                    maxWidth: 720,
-                    margin: 0,
-                  }}
-                >
-                  {locale === "en"
-                    ? route.description
-                    : route.descriptionTe || route.description}
-                </p>
               </div>
 
-              {/* Action Buttons */}
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <button
-                  onClick={handleSaveAllWaypoints}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "8px 14px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-kumkum)",
-                    background: savedAll ? "#16a34a" : "var(--color-kumkum)",
-                    color: "#fff",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    transition: "all 0.15s ease",
-                  }}
-                >
-                  {savedAll ? (
-                    <CheckCircle2 size={14} />
-                  ) : (
-                    <Bookmark size={14} />
-                  )}
-                  <span>
-                    {savedAll ? "Saved all stops!" : "Save Full Circuit"}
-                  </span>
-                </button>
+              <h1
+                lang={te ? "te" : "en"}
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: "clamp(24px, 4vw, 32px)",
+                  lineHeight: 1.25,
+                  fontWeight: 600,
+                  margin: "0 0 6px",
+                  color: "var(--color-text-primary)",
+                }}
+              >
+                {routeTitle}
+              </h1>
 
-                <button
-                  onClick={handleShare}
+              {!te && route.title.te && (
+                <p
+                  lang="te"
                   style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "8px 14px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
-                    color: "var(--color-black-stone)",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    cursor: "pointer",
+                    fontFamily: "var(--font-native)",
+                    fontSize: 18,
+                    color: "var(--color-accent)",
+                    margin: "0 0 12px",
                   }}
                 >
-                  {copied ? (
-                    <CheckCircle2 size={14} color="#16a34a" />
-                  ) : (
-                    <Share2 size={14} />
-                  )}
-                  <span>{copied ? "Copied" : "Share"}</span>
-                </button>
+                  {route.title.te}
+                </p>
+              )}
+
+              <p
+                style={{
+                  fontSize: 15,
+                  lineHeight: 1.6,
+                  color: "var(--color-text-secondary)",
+                  maxWidth: 720,
+                  margin: 0,
+                }}
+              >
+                {te
+                  ? route.descriptionTe || route.description
+                  : route.description}
+              </p>
+            </div>
+
+            {/* Action Buttons */}
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                flexShrink: 0,
+                flexWrap: "wrap",
+              }}
+            >
+              <button
+                type="button"
+                onClick={handleSaveAllWaypoints}
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  padding: "8px 14px",
+                  borderRadius: "var(--radius-sm)",
+                  border: savedAll
+                    ? "1px solid var(--bk-brass)"
+                    : "1px solid var(--color-accent)",
+                  background: savedAll
+                    ? "var(--bk-brass)"
+                    : "var(--color-accent)",
+                  color: "var(--bk-paper-raised)",
+                  fontSize: 13,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                  transition:
+                    "background-color 0.15s ease, border-color 0.15s ease",
+                }}
+              >
+                {savedAll ? <CheckCircle2 size={14} /> : <Bookmark size={14} />}
+                <span>
+                  {savedAll
+                    ? te
+                      ? "అన్ని క్షేత్రాలు దాచబడ్డాయి!"
+                      : "Saved all stops!"
+                    : te
+                      ? "పూర్తి పథాన్ని దాచండి"
+                      : "Save Full Circuit"}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                onClick={handleShare}
+                aria-live="polite"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 6,
+                  padding: "8px 14px",
+                  borderRadius: "var(--radius-sm)",
+                  border:
+                    copyState === "error"
+                      ? "1px solid var(--color-accent)"
+                      : "1px solid var(--color-border)",
+                  background: "var(--color-surface)",
+                  color:
+                    copyState === "error"
+                      ? "var(--color-accent)"
+                      : "var(--color-text-primary)",
+                  fontSize: 13,
+                  fontWeight: 600,
+                  cursor: "pointer",
+                }}
+              >
+                {copyState === "copied" ? (
+                  <CheckCircle2 size={14} color="var(--bk-brass)" />
+                ) : copyState === "error" ? (
+                  <AlertCircle size={14} color="var(--color-accent)" />
+                ) : (
+                  <Share2 size={14} color="var(--color-text-secondary)" />
+                )}
+                <span>
+                  {copyState === "copied"
+                    ? te
+                      ? "కాపీ చేయబడింది"
+                      : "Copied"
+                    : copyState === "error"
+                      ? te
+                        ? "కాపీ విఫలమైంది"
+                        : "Copy failed"
+                      : te
+                        ? "భాగస్వామ్యం"
+                        : "Share"}
+                </span>
+              </button>
+            </div>
+          </div>
+
+          {/* Circuit Key Stats Row */}
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
+              gap: 16,
+              marginTop: 24,
+              paddingTop: 20,
+              borderTop: "1px solid var(--color-border)",
+            }}
+          >
+            <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+              <Compass
+                size={18}
+                color="var(--color-accent)"
+                style={{ marginTop: 2, flexShrink: 0 }}
+              />
+              <div>
+                <small
+                  style={{
+                    display: "block",
+                    fontSize: 11,
+                    color: "var(--color-text-secondary)",
+                    textTransform: te ? "none" : "uppercase",
+                    fontWeight: 600,
+                  }}
+                >
+                  {te ? "భౌగోళిక విస్తృతి" : "Geographic Span"}
+                </small>
+                <strong
+                  style={{
+                    fontSize: 14,
+                    color: "var(--color-text-primary)",
+                  }}
+                >
+                  {route.geographicSpan}
+                </strong>
               </div>
             </div>
 
-            {/* Circuit Key Stats Row */}
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "repeat(auto-fit, minmax(180px, 1fr))",
-                gap: 16,
-                marginTop: 24,
-                paddingTop: 20,
-                borderTop: "1px solid rgba(223, 192, 146, 0.6)",
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <Compass size={20} color="var(--color-kumkum)" />
-                <div>
-                  <small
-                    style={{
-                      display: "block",
-                      fontSize: 11,
-                      color: "var(--color-soft-stone)",
-                      textTransform: "uppercase",
-                      fontWeight: 700,
-                    }}
-                  >
-                    Geographic Span
-                  </small>
-                  <strong style={{ fontSize: 13.5 }}>
-                    {route.geographicSpan}
-                  </strong>
-                </div>
-              </div>
-
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <RouteIcon size={20} color="var(--color-aged-brass)" />
-                <div>
-                  <small
-                    style={{
-                      display: "block",
-                      fontSize: 11,
-                      color: "var(--color-soft-stone)",
-                      textTransform: "uppercase",
-                      fontWeight: 700,
-                    }}
-                  >
-                    Total Distance
-                  </small>
-                  <strong style={{ fontSize: 13.5 }}>
-                    {route.totalDistanceKm && route.totalDistanceKm > 0
-                      ? `~${route.totalDistanceKm} km`
+            <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+              <RouteIcon
+                size={18}
+                color="var(--bk-brass)"
+                style={{ marginTop: 2, flexShrink: 0 }}
+              />
+              <div>
+                <small
+                  style={{
+                    display: "block",
+                    fontSize: 11,
+                    color: "var(--color-text-secondary)",
+                    textTransform: te ? "none" : "uppercase",
+                    fontWeight: 600,
+                  }}
+                >
+                  {te ? "మొత్తం దూరం" : "Total Distance"}
+                </small>
+                <strong
+                  style={{
+                    fontSize: 14,
+                    color: "var(--color-text-primary)",
+                  }}
+                >
+                  {route.totalDistanceKm && route.totalDistanceKm > 0
+                    ? te
+                      ? `~${route.totalDistanceKm} కి.మీ.`
+                      : `~${route.totalDistanceKm} km`
+                    : te
+                      ? "దూరం ఇంకా ధృవీకరించబడలేదు"
                       : "Distance not yet verified"}
-                  </strong>
-                </div>
+                </strong>
               </div>
+            </div>
 
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <Calendar size={20} color="#0284c7" />
-                <div>
-                  <small
-                    style={{
-                      display: "block",
-                      fontSize: 11,
-                      color: "var(--color-soft-stone)",
-                      textTransform: "uppercase",
-                      fontWeight: 700,
-                    }}
-                  >
-                    Recommended Duration
-                  </small>
-                  <strong style={{ fontSize: 13.5 }}>
-                    {route.estimatedDays && route.estimatedDays > 0
-                      ? `${route.estimatedDays} Days`
+            <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+              <Calendar
+                size={18}
+                color="var(--bk-brass)"
+                style={{ marginTop: 2, flexShrink: 0 }}
+              />
+              <div>
+                <small
+                  style={{
+                    display: "block",
+                    fontSize: 11,
+                    color: "var(--color-text-secondary)",
+                    textTransform: te ? "none" : "uppercase",
+                    fontWeight: 600,
+                  }}
+                >
+                  {te ? "సూచించిన వ్యవధి" : "Recommended Duration"}
+                </small>
+                <strong
+                  style={{
+                    fontSize: 14,
+                    color: "var(--color-text-primary)",
+                  }}
+                >
+                  {route.estimatedDays && route.estimatedDays > 0
+                    ? te
+                      ? `${route.estimatedDays} రోజులు`
+                      : `${route.estimatedDays} ${route.estimatedDays === 1 ? "Day" : "Days"}`
+                    : te
+                      ? "వ్యవధి ఇంకా ధృవీకరించబడలేదు"
                       : "Duration not yet verified"}
-                  </strong>
-                </div>
+                </strong>
               </div>
+            </div>
 
-              <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <MapPin size={20} color="#059669" />
-                <div>
-                  <small
-                    style={{
-                      display: "block",
-                      fontSize: 11,
-                      color: "var(--color-soft-stone)",
-                      textTransform: "uppercase",
-                      fontWeight: 700,
-                    }}
-                  >
-                    Sacred Waypoints
-                  </small>
-                  <strong style={{ fontSize: 13.5 }}>
-                    {route.waypoints.length} Shrines
-                  </strong>
-                </div>
+            <div style={{ display: "flex", alignItems: "flex-start", gap: 10 }}>
+              <MapPin
+                size={18}
+                color="var(--color-accent)"
+                style={{ marginTop: 2, flexShrink: 0 }}
+              />
+              <div>
+                <small
+                  style={{
+                    display: "block",
+                    fontSize: 11,
+                    color: "var(--color-text-secondary)",
+                    textTransform: te ? "none" : "uppercase",
+                    fontWeight: 600,
+                  }}
+                >
+                  {te ? "పవిత్ర క్షేత్రాలు" : "Sacred Waypoints"}
+                </small>
+                <strong
+                  style={{
+                    fontSize: 14,
+                    color: "var(--color-text-primary)",
+                  }}
+                >
+                  {te
+                    ? `${waypointCount} ఆలయాలు`
+                    : `${waypointCount} ${waypointCount === 1 ? "Shrine" : "Shrines"}`}
+                </strong>
               </div>
             </div>
           </div>
 
-          {/* Transport Guidance */}
+          {/* Inset Sand-Tinted Transport Guidance */}
           {route.transportAdvice && (
             <div
               style={{
-                padding: "16px 32px",
-                background: "var(--color-pale-sandalwood)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
+                marginTop: 24,
+                padding: "14px 16px",
+                background: "var(--color-surface-alt)",
+                border: "1px solid var(--color-border)",
+                borderRadius: "var(--radius-sm)",
                 display: "flex",
                 alignItems: "flex-start",
                 gap: 12,
@@ -413,7 +529,7 @@ export function CanonicalRouteView({
             >
               <Car
                 size={18}
-                color="var(--color-aged-brass)"
+                color="var(--bk-brass)"
                 style={{ marginTop: 2, flexShrink: 0 }}
               />
               <div>
@@ -421,17 +537,17 @@ export function CanonicalRouteView({
                   style={{
                     display: "block",
                     fontSize: 13,
-                    color: "var(--color-black-stone)",
+                    color: "var(--color-text-primary)",
                     marginBottom: 2,
                   }}
                 >
-                  Road & Transit Logistics:
+                  {te ? "రహదారి & ప్రయాణ వివరాలు" : "Road & Transit Logistics"}
                 </strong>
                 <p
                   style={{
                     fontSize: 13,
                     lineHeight: 1.5,
-                    color: "var(--color-soft-stone)",
+                    color: "var(--color-text-secondary)",
                     margin: 0,
                   }}
                 >
@@ -440,69 +556,83 @@ export function CanonicalRouteView({
               </div>
             </div>
           )}
-        </div>
+        </section>
 
         {/* Sequential Waypoint Timeline */}
         <section>
           <div
             style={{
               display: "flex",
-              alignItems: "center",
+              alignItems: "baseline",
               justifyContent: "space-between",
+              gap: 12,
+              flexWrap: "wrap",
+              paddingBottom: 12,
               marginBottom: 20,
+              borderBottom: "1px solid var(--color-border)",
             }}
           >
             <h2
               style={{
-                fontFamily: "var(--font-telugu), serif",
+                fontFamily: "var(--font-display)",
                 fontSize: 24,
                 margin: 0,
+                color: "var(--color-text-primary)",
               }}
             >
-              Sequential Pilgrimage Itinerary
+              {te
+                ? "క్రమబద్ధమైన యాత్రా ప్రణాళిక"
+                : "Sequential Pilgrimage Itinerary"}
             </h2>
-            <span style={{ fontSize: 13, color: "var(--color-soft-stone)" }}>
-              {route.waypoints.length} Ordered Shrines
+            <span
+              style={{
+                fontSize: 13,
+                color: "var(--color-text-secondary)",
+                fontWeight: 500,
+              }}
+            >
+              {te
+                ? `${waypointCount} వరుస ఆలయాలు`
+                : `${waypointCount} Ordered ${waypointCount === 1 ? "Shrine" : "Shrines"}`}
             </span>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
             {route.waypoints.map((wp, index) => (
-              <div
+              <article
                 key={wp.templeSlug || index}
                 style={{
-                  background: "var(--color-jasmine-raised)",
-                  border: "1px solid var(--color-light-sandalwood)",
-                  borderRadius: 8,
+                  background: "var(--color-surface)",
+                  border: "1px solid var(--color-border)",
+                  borderRadius: "var(--radius-lg)",
                   padding: "24px",
                   display: "flex",
-                  gap: 20,
-                  boxShadow: "0 2px 8px rgba(51, 40, 32, 0.03)",
+                  gap: 16,
                   position: "relative",
                 }}
               >
                 {/* Step Order Badge */}
                 <div
                   style={{
-                    width: 38,
-                    height: 38,
-                    borderRadius: "50%",
-                    background: "var(--color-kumkum)",
-                    color: "#fff",
+                    width: 34,
+                    height: 34,
+                    borderRadius: "var(--radius-pill)",
+                    background: "var(--color-accent)",
+                    color: "var(--bk-paper-raised)",
                     display: "flex",
                     alignItems: "center",
                     justifyContent: "center",
                     fontWeight: 700,
-                    fontSize: 16,
+                    fontSize: 14,
                     flexShrink: 0,
-                    boxShadow: "0 2px 6px rgba(197, 40, 61, 0.25)",
+                    marginTop: 2,
                   }}
                 >
                   {wp.order}
                 </div>
 
                 {/* Waypoint Details */}
-                <div style={{ flex: 1 }}>
+                <div style={{ flex: 1, minWidth: 0 }}>
                   <div
                     style={{
                       display: "flex",
@@ -514,23 +644,26 @@ export function CanonicalRouteView({
                   >
                     <div>
                       <h3
+                        lang={te ? "te" : "en"}
                         style={{
-                          fontSize: 18,
-                          fontWeight: 700,
+                          fontFamily: "var(--font-display)",
+                          fontSize: 19,
+                          fontWeight: 600,
                           margin: "0 0 4px",
-                          color: "var(--color-black-stone)",
+                          color: "var(--color-text-primary)",
                         }}
                       >
-                        {locale === "en"
-                          ? wp.templeName.en
-                          : wp.templeName.te || wp.templeName.en}
+                        {te
+                          ? wp.templeName.te || wp.templeName.en
+                          : wp.templeName.en}
                       </h3>
-                      {wp.templeName.te && (
+                      {!te && wp.templeName.te && (
                         <p
+                          lang="te"
                           style={{
-                            fontFamily: "var(--font-telugu), serif",
+                            fontFamily: "var(--font-native)",
                             fontSize: 14,
-                            color: "var(--color-kumkum)",
+                            color: "var(--color-accent)",
                             margin: "0 0 8px",
                           }}
                         >
@@ -539,27 +672,26 @@ export function CanonicalRouteView({
                       )}
                     </div>
 
-                    <div
-                      style={{ display: "flex", alignItems: "center", gap: 8 }}
-                    >
+                    {wp.recommendedStay && (
                       <span
                         style={{
                           display: "inline-flex",
                           alignItems: "center",
-                          gap: 4,
+                          gap: 5,
                           fontSize: 12,
                           fontWeight: 600,
                           padding: "4px 10px",
-                          borderRadius: 20,
-                          background: "var(--color-pale-sandalwood)",
-                          color: "var(--color-aged-brass)",
-                          border: "1px solid var(--color-light-sandalwood)",
+                          borderRadius: "var(--radius-sm)",
+                          background: "var(--color-surface-alt)",
+                          color: "var(--color-text-secondary)",
+                          border: "1px solid var(--color-border)",
+                          flexShrink: 0,
                         }}
                       >
-                        <Clock size={12} />
+                        <Clock size={12} color="var(--bk-brass)" />
                         <span>{wp.recommendedStay}</span>
                       </span>
-                    </div>
+                    )}
                   </div>
 
                   {wp.notes && (
@@ -567,7 +699,7 @@ export function CanonicalRouteView({
                       style={{
                         fontSize: 14,
                         lineHeight: 1.6,
-                        color: "var(--color-soft-stone)",
+                        color: "var(--color-text-secondary)",
                         margin: "10px 0 16px",
                       }}
                     >
@@ -580,9 +712,10 @@ export function CanonicalRouteView({
                     style={{
                       display: "flex",
                       alignItems: "center",
-                      gap: 14,
+                      flexWrap: "wrap",
+                      gap: 20,
                       paddingTop: 12,
-                      borderTop: "1px solid var(--color-pale-sandalwood)",
+                      borderTop: "1px solid var(--color-border)",
                     }}
                   >
                     <Link
@@ -593,11 +726,15 @@ export function CanonicalRouteView({
                         gap: 4,
                         fontSize: 13,
                         fontWeight: 600,
-                        color: "var(--color-kumkum)",
+                        color: "var(--color-accent)",
                         textDecoration: "none",
                       }}
                     >
-                      <span>Explore Temple Profile & Story</span>
+                      <span>
+                        {te
+                          ? "ఆలయ వివరాలు & చరిత్ర చూడండి"
+                          : "Explore Temple Profile & Story"}
+                      </span>
                       <ChevronRight size={14} />
                     </Link>
 
@@ -610,19 +747,23 @@ export function CanonicalRouteView({
                           display: "inline-flex",
                           alignItems: "center",
                           gap: 4,
-                          fontSize: 12,
-                          color: "var(--color-soft-stone)",
+                          fontSize: 12.5,
+                          color: "var(--color-text-secondary)",
                           textDecoration: "none",
                         }}
                       >
                         <MapPin size={12} />
-                        <span>View Map Coordinates</span>
+                        <span>
+                          {te
+                            ? "పటంలో స్థానాన్ని చూడండి"
+                            : "View Map Coordinates"}
+                        </span>
                         <ExternalLink size={10} />
                       </a>
                     )}
                   </div>
                 </div>
-              </div>
+              </article>
             ))}
           </div>
         </section>

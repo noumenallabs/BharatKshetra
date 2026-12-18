@@ -1,7 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { X, ArrowUpRight } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Glyph } from "@/components/glyphs/glyph";
 
 interface SavedSheetProps {
   open: boolean;
@@ -33,6 +33,33 @@ export function SavedSheet({
 }: SavedSheetProps) {
   const [savedTemples, setSavedTemples] = useState<SavedTemple[]>([]);
   const [loading, setLoading] = useState(false);
+  const closeBtnRef = useRef<HTMLButtonElement | null>(null);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  }, [onClose]);
+
+  useEffect(() => {
+    if (!open) return;
+    const previouslyFocused =
+      document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    closeBtnRef.current?.focus();
+
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        e.stopPropagation();
+        onCloseRef.current();
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      if (previouslyFocused && previouslyFocused.isConnected) {
+        previouslyFocused.focus();
+      }
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -96,10 +123,12 @@ export function SavedSheet({
     };
   }, [open, savedTempleIds]);
 
+  const te = locale === "te";
+
   return (
     <aside
       className={`sheet saved-sheet ${open ? "open" : ""}`}
-      aria-label="Saved places"
+      aria-label={te ? "దాచిన ప్రదేశాలు" : "Saved places"}
     >
       <div className="sheet-handle" aria-hidden="true" />
       <div
@@ -109,116 +138,132 @@ export function SavedSheet({
           alignItems: "center",
         }}
       >
-        <h2>{locale === "en" ? "Saved places" : "దాచిన ప్రదేశాలు"}</h2>
+        <h2>{te ? "దాచిన ప్రదేశాలు" : "Saved places"}</h2>
         <button
+          ref={closeBtnRef}
           type="button"
           onClick={onClose}
-          aria-label={locale === "en" ? "Close saved places" : "మూసివేయి"}
+          aria-label={te ? "దాచిన ప్రదేశాలు మూసివేయి" : "Close saved places"}
           style={{
             background: "transparent",
             border: "0",
-            color: "var(--color-black-stone)",
+            color: "var(--color-text-primary)",
             padding: 4,
             cursor: "pointer",
           }}
         >
-          <X size={20} />
+          <Glyph name="close" size={20} />
         </button>
       </div>
 
       {loading ? (
-        <p style={{ marginTop: "12px", color: "var(--color-soft-stone)", fontSize: 13 }}>
-          {locale === "en" ? "Loading saved places…" : "దాచిన ప్రదేశాలు లోడ్ అవుతున్నాయి…"}
+        <p style={{ marginTop: "12px", color: "var(--color-text-secondary)", fontSize: 13 }}>
+          {te ? "దాచిన ప్రదేశాలు లోడ్ అవుతున్నాయి…" : "Loading saved places…"}
         </p>
       ) : savedTemples.length === 0 ? (
-        <p style={{ marginTop: "12px", color: "var(--color-soft-stone)" }}>
+        <p style={{ marginTop: "12px", color: "var(--color-text-secondary)" }}>
           {Array.from(savedTempleIds).length === 0
-            ? locale === "en"
-              ? "No temples saved yet. Use the bookmark icon on any temple record to save it."
-              : "ఇంకా ఏ ఆలయాలు దాచబడలేదు."
-            : locale === "en"
-            ? "Saved records not yet published or no longer available. They will appear when published."
-            : "దాచిన రికార్డులు ఇంకా ప్రచురించబడలేదు."}
+            ? te
+              ? "ఇంకా ఏ ఆలయాలు దాచబడలేదు. ఆలయ రికార్డులో బుక్‌మార్క్ గుర్తును నొక్కి దాచండి."
+              : "No temples saved yet. Use the bookmark icon on any temple record to save it."
+            : te
+              ? "దాచిన రికార్డులు ఇంకా ప్రచురించబడలేదు."
+              : "Saved records not yet published or no longer available. They will appear when published."}
         </p>
       ) : (
         <div className="saved-list" style={{ marginTop: "12px" }}>
-          {savedTemples.map((t) => (
-            <div
-              key={t.id}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                padding: "8px 0",
-              }}
-            >
-              <button
-                type="button"
-                className="saved-row"
+          {savedTemples.map((t) => {
+            const districtLabel = te ? t.districtNameTe ?? t.districtName : t.districtName;
+            const metaText = [t.locality.trim(), districtLabel.trim()].filter(Boolean).join(" · ");
+            return (
+              <div
+                key={t.id}
                 style={{
-                  flex: 1,
-                  minWidth: 0,
-                  background: "transparent",
-                  border: "0",
-                  textAlign: "left",
-                  cursor: "pointer",
-                  padding: 0,
                   display: "flex",
                   alignItems: "center",
                   justifyContent: "space-between",
-                  gap: "8px",
-                }}
-                onClick={() => {
-                  onSelectTemple(t.districtSlug, t.slug || t.id);
-                  onClose();
+                  borderBottom: "1px solid var(--color-border)",
+                  padding: "8px 0",
                 }}
               >
-                <span style={{ minWidth: 0, flex: 1 }}>
-                  <strong
+                <button
+                  type="button"
+                  className="saved-row"
+                  style={{
+                    flex: 1,
+                    minWidth: 0,
+                    background: "transparent",
+                    border: "0",
+                    textAlign: "left",
+                    cursor: "pointer",
+                    padding: 0,
+                    display: "flex",
+                    alignItems: "center",
+                    justifyContent: "space-between",
+                    gap: "8px",
+                  }}
+                  onClick={() => {
+                    onSelectTemple(t.districtSlug, t.slug || t.id);
+                    onClose();
+                  }}
+                >
+                  <span style={{ minWidth: 0, flex: 1 }}>
+                    <strong
+                      style={{
+                        fontSize: "13px",
+                        color: "var(--color-text-primary)",
+                        display: "block",
+                        overflow: "hidden",
+                        textOverflow: "ellipsis",
+                        whiteSpace: "nowrap",
+                      }}
+                    >
+                      {te ? t.nameTe ?? t.name : t.name}
+                    </strong>
+                    {metaText && (
+                      <small
+                        style={{
+                          color: "var(--color-text-secondary)",
+                          fontSize: "11px",
+                          display: "block",
+                          overflow: "hidden",
+                          textOverflow: "ellipsis",
+                          whiteSpace: "nowrap",
+                        }}
+                      >
+                        {metaText}
+                      </small>
+                    )}
+                  </span>
+                  <Glyph
+                    name="arrow"
+                    size={16}
                     style={{
-                      fontSize: "13px",
-                      color: "var(--color-black-stone)",
-                      display: "block",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
+                      color: "var(--color-text-primary)",
+                      flexShrink: 0,
+                      marginRight: "4px",
+                      transform: "rotate(-45deg)",
                     }}
-                  >
-                    {locale === "en" ? t.name : t.nameTe ?? t.name}
-                  </strong>
-                  <small
-                    style={{
-                      color: "var(--color-soft-stone)",
-                      fontSize: "11px",
-                      display: "block",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {t.locality} · {locale === "en" ? t.districtName : t.districtNameTe ?? t.districtName}
-                  </small>
-                </span>
-                <ArrowUpRight size={16} style={{ color: "var(--color-black-stone)", flexShrink: 0, marginRight: "4px" }} />
-              </button>
-              <button
-                type="button"
-                onClick={() => onRemoveSave(t.id)}
-                aria-label="Remove saved temple"
-                title="Remove"
-                style={{
-                  background: "transparent",
-                  border: "0",
-                  color: "var(--color-soft-stone)",
-                  cursor: "pointer",
-                  padding: "4px",
-                }}
-              >
-                <X size={14} />
-              </button>
-            </div>
-          ))}
+                  />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onRemoveSave(t.id)}
+                  aria-label={te ? "దాచిన ఆలయాన్ని తొలగించు" : "Remove saved temple"}
+                  title={te ? "తొలగించు" : "Remove"}
+                  style={{
+                    background: "transparent",
+                    border: "0",
+                    color: "var(--color-text-secondary)",
+                    cursor: "pointer",
+                    padding: "4px",
+                  }}
+                >
+                  <Glyph name="close" size={14} />
+                </button>
+              </div>
+            );
+          })}
         </div>
       )}
     </aside>
