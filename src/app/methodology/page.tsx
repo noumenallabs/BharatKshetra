@@ -192,7 +192,7 @@ function MethodologyPage() {
                 }}
               >
                 <span className="text-[11px] font-mono font-bold uppercase text-amber-800">{f.validity}</span>
-                <h4 className="font-bold text-xs" style={{ color: "var(--color-black-stone)" }}>{f.type}</h4>
+                <h3 className="font-bold text-xs" style={{ color: "var(--color-black-stone)" }}>{f.type}</h3>
                 <p className="text-xs leading-relaxed">{f.rule}</p>
               </div>
             ))}

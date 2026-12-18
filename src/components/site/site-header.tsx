@@ -87,11 +87,7 @@ export function SiteHeader({
     <header
       className={`${styles.header} ${variant === "atlas" ? styles.headerAtlas : ""}`}
     >
-      <Link
-        href="/"
-        className={styles.wordmark}
-        aria-label="Bharat Kshetra, home"
-      >
+      <Link href="/" className={styles.wordmark}>
         {te ? (
           <span lang="te" className={styles.wordmarkName}>
             భారత క్షేత్ర
@@ -104,6 +100,7 @@ export function SiteHeader({
             </span>
           </>
         )}
+        <span className="sr-only">, home</span>
       </Link>
 
       <Omnibox {...omnibox} />

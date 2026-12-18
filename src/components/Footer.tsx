@@ -39,10 +39,10 @@ export function Footer() {
           </div>
 
           {/* Sacred Geography & Exploration */}
-          <div className="space-y-3">
-            <h4 className={headingClass}>
+          <nav aria-labelledby="footer-sacred-geography" className="space-y-3">
+            <p id="footer-sacred-geography" className={headingClass}>
               {language === "te" ? "పవిత్ర భౌగోళికం" : "Sacred geography"}
-            </h4>
+            </p>
             <ul className="space-y-2">
               <li>
                 <Link href="/" className={linkClass}>
@@ -70,13 +70,13 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Research & Methodology */}
-          <div className="space-y-3">
-            <h4 className={headingClass}>
+          <nav aria-labelledby="footer-research-evidence" className="space-y-3">
+            <p id="footer-research-evidence" className={headingClass}>
               {language === "te" ? "పరిశోధన & ప్రమాణాలు" : "Research and evidence"}
-            </h4>
+            </p>
             <ul className="space-y-2">
               <li>
                 <Link href="/methodology" className={linkClass}>
@@ -104,13 +104,13 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Contribute & Legal */}
-          <div className="space-y-3">
-            <h4 className={headingClass}>
+          <nav aria-labelledby="footer-contribute-legal" className="space-y-3">
+            <p id="footer-contribute-legal" className={headingClass}>
               {language === "te" ? "సహకారం & నిబంధనలు" : "Contribute and legal"}
-            </h4>
+            </p>
             <ul className="space-y-2">
               <li>
                 <Link href="/corrections" className={linkClass}>
@@ -128,7 +128,7 @@ export function Footer() {
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
         </div>
 
         {/* Bottom line with disclaimer and copyright */}

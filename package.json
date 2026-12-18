@@ -2,7 +2,7 @@
   "name": "bharatkshetra",
   "version": "0.1.0",
   "private": true,
-  "description": "Bharat Kshetra \u2014 The Living Temple Atlas",
+  "description": "Bharat Kshetra — The Living Temple Atlas",
   "scripts": {
     "dev": "next dev",
     "dev:worker": "tsx src/worker/index.ts",
@@ -21,7 +21,7 @@
     "test:integration": "tsx --test --test-concurrency=1 'tests/integration/**/*.test.ts'",
     "test:contract": "tsx --test 'tests/contract/**/*.test.ts'",
     "test:e2e": "tsx --test 'tests/e2e/**/*.test.ts'",
-    "test:a11y": "tsx --test 'tests/a11y/**/*.test.ts'",
+    "test:a11y": "playwright test --config=playwright.a11y.config.ts",
     "test:visual": "playwright test --config=playwright.config.ts",
     "test:regression": "playwright test --config=playwright.regression.config.ts",
     "test:visual:update": "UPDATE_SNAPSHOTS=1 playwright test --config=playwright.config.ts --update-snapshots",
@@ -63,6 +63,7 @@
     "zod": "^4.6.6"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "1.62.1",
     "@tailwindcss/postcss": "^4",
     "@types/node": "^20",

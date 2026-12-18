@@ -461,9 +461,9 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
             >
               <div className="flex items-center gap-2">
                 <ShieldCheck size={16} style={{ color: "var(--color-kumkum)" }} />
-                <h3 className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
+                <h2 className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
                   Editorial Triage Protocol
-                </h3>
+                </h2>
               </div>
               <p>1. Every submission is assigned to an editorial curator within 3 business days.</p>
               <p>2. Citations are cross-checked against the ASI epigraphical library and gazetteers.</p>
@@ -479,9 +479,9 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
             >
               <div className="flex items-center gap-2">
                 <BookOpen size={16} style={{ color: "var(--color-aged-brass)" }} />
-                <h3 className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
+                <h2 className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
                   Evidence Requirements
-                </h3>
+                </h2>
               </div>
               <p>- Inscription edits must quote inscription volume numbers or photographic evidence.</p>
               <p>- Timing changes must cite active devasthanam notices or priest confirmations.</p>

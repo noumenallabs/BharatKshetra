@@ -106,8 +106,8 @@ const CSS = `
 .tp-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--color-bk-ink-3); margin: 18px 0 0; }
 .tp-meta .tp-num { font-variant-numeric: tabular-nums; }
 .tp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
-.tp-directions { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 3px; background: var(--color-bk-verm); color: var(--color-bk-sheet); font-size: 15px; font-weight: 600; text-decoration: none; }
-.tp-directions:hover { filter: brightness(0.94); }
+.tp a.tp-directions { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 3px; background: var(--color-bk-verm); color: var(--color-bk-sheet); font-size: 15px; font-weight: 600; text-decoration: none; }
+.tp a.tp-directions:hover { filter: brightness(0.94); }
 .tp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; border-top: 1px solid var(--color-bk-rule); padding-top: 48px; }
 .tp-main { min-width: 0; }
 .tp-aside { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 14px; }
@@ -261,7 +261,7 @@ export function CanonicalTempleView({
         </header>
 
         <div className="tp-grid">
-          <main className="tp-main">
+          <div className="tp-main">
             <section className="tp-sec" aria-labelledby="tp-glance">
               <h2 id="tp-glance" className="tp-h2">
                 At a glance
@@ -432,7 +432,7 @@ export function CanonicalTempleView({
                 </Link>
               </div>
             </section>
-          </main>
+          </div>
 
           <aside className="tp-aside" aria-label="Location">
             <div className="tp-card tp-aside-map">

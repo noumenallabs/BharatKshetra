@@ -154,6 +154,7 @@ export default function AdminCorrectionsPage() {
           </div>
 
           <select
+            aria-label="Filter by status"
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
             style={{
@@ -174,6 +175,7 @@ export default function AdminCorrectionsPage() {
           </select>
 
           <select
+            aria-label="Filter by category"
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
             style={{

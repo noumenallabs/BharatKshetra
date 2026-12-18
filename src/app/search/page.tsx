@@ -463,7 +463,7 @@ function SearchContent() {
               }}
             >
               <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>Start typing to explore</h3>
+              <h2 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>Start typing to explore</h2>
               <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
                 Search across 33,000+ documented temples, districts, and curated pilgrimage routes.
               </p>
@@ -479,7 +479,7 @@ function SearchContent() {
               }}
             >
               <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>No results with these filters</h3>
+              <h2 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>No results with these filters</h2>
               <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
                 Try entering a search term or clearing the active type and landscape filters.
               </p>
@@ -512,7 +512,7 @@ function SearchContent() {
               }}
             >
               <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>No matches for &quot;{query}&quot;</h3>
+              <h2 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>No matches for &quot;{query}&quot;</h2>
               <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
                 Try another spelling, locality, deity, or district name.
               </p>

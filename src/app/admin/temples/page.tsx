@@ -308,7 +308,7 @@ export default function AdminTemplesPage() {
   ];
 
   const statusBadges: Record<string, { bg: string; text: string; border: string }> = {
-    published: { bg: "rgba(22, 163, 74, 0.1)", text: "#16a34a", border: "rgba(22, 163, 74, 0.3)" },
+    published: { bg: "rgba(22, 163, 74, 0.1)", text: "#166534", border: "rgba(22, 163, 74, 0.3)" },
     review: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-aged-brass)", border: "rgba(183, 123, 54, 0.3)" },
     draft: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-soft-stone)", border: "rgba(116, 95, 75, 0.3)" },
     needs_sources: { bg: "rgba(217, 119, 6, 0.1)", text: "#d97706", border: "rgba(217, 119, 6, 0.3)" },
@@ -423,6 +423,7 @@ export default function AdminTemplesPage() {
 
           {/* District Dropdown */}
           <select
+            aria-label="Filter by district"
             value={selectedDistrict}
             onChange={(e) => setSelectedDistrict(e.target.value)}
             style={{
@@ -445,6 +446,7 @@ export default function AdminTemplesPage() {
 
           {/* Deity Dropdown */}
           <select
+            aria-label="Filter by deity"
             value={selectedDeity}
             onChange={(e) => setSelectedDeity(e.target.value)}
             style={{
@@ -467,6 +469,7 @@ export default function AdminTemplesPage() {
 
           {/* State Dropdown (server-driven: loads that state's review queue) */}
           <select
+            aria-label="Filter by state"
             value={selectedState}
             onChange={(e) => { setSelectedState(e.target.value); refreshTemples(e.target.value, searchQuery); }}
             style={{
@@ -489,6 +492,7 @@ export default function AdminTemplesPage() {
 
           {/* Status Dropdown */}
           <select
+            aria-label="Filter by status"
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
             style={{
@@ -759,7 +763,7 @@ export default function AdminTemplesPage() {
                             padding: "3px 8px",
                             borderRadius: 12,
                             background: temple.epigraphicalRecords.length > 0 ? "rgba(5, 150, 105, 0.1)" : "var(--color-pale-sandalwood)",
-                            color: temple.epigraphicalRecords.length > 0 ? "#059669" : "var(--color-soft-stone)",
+                            color: temple.epigraphicalRecords.length > 0 ? "#065f46" : "var(--color-soft-stone)",
                             fontSize: 11,
                             fontWeight: 600,
                           }}
@@ -772,6 +776,7 @@ export default function AdminTemplesPage() {
                       {/* Quick Status Toggle */}
                       <td style={{ padding: "12px 16px" }}>
                         <select
+                          aria-label={`Publication status for ${temple.name.en}`}
                           value={temple.status}
                           onChange={(e) => toggleTempleStatus(temple.slug, e.target.value as AdminTemple["status"])}
                           style={{

@@ -112,7 +112,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
           <Link
             href="/"
             target="_blank"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[var(--color-kumkum)] text-white rounded-md text-[13px] font-semibold no-underline shadow-[0_2px_6px_rgba(197,40,61,0.2)] hover:bg-[#b02335] transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[var(--color-kumkum)] !text-white rounded-md text-[13px] font-semibold no-underline shadow-[0_2px_6px_rgba(197,40,61,0.2)] hover:bg-[#b02335] transition-colors"
           >
             <span>View Public Atlas</span>
             <ExternalLink size={14} />
@@ -186,7 +186,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
         </aside>
 
         {/* Content Area with Breadcrumbs */}
-        <main className="flex-1 px-6 sm:px-8 py-6 pb-12 overflow-y-auto min-w-0">
+        <main id="main" tabIndex={-1} className="outline-none flex-1 px-6 sm:px-8 py-6 pb-12 overflow-y-auto min-w-0">
           {/* Breadcrumbs Row */}
           <div className="flex items-center gap-2 text-xs text-[var(--color-soft-stone)] mb-5 flex-wrap">
             <Link href="/admin" className="text-inherit no-underline hover:text-[var(--color-kumkum)] hover:underline">

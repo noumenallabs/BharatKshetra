@@ -388,7 +388,7 @@ export default function AdminDashboardPage() {
 
             <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--color-soft-stone)" }}>
               <span>
-                <strong style={{ color: "#16a34a" }}>{publishedPercent}%</strong> Published
+                <strong style={{ color: "#166534" }}>{publishedPercent}%</strong> Published
               </span>
               <span>
                 <strong style={{ color: "var(--color-aged-brass)" }}>{reviewPercent}%</strong> In Review
