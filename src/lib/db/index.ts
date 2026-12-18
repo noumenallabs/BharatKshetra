@@ -441,6 +441,8 @@ export interface RouteTranslationTable {
 export interface CorrectionSubmissionTable {
   id: string;
   temple_id: string | null;
+  reported_name: string | null;
+  submitted_by: string | null;
   field: string;
   suggested_correction: string;
   source_url: string | null;

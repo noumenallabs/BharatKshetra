@@ -17,6 +17,17 @@ import {
   Navigation,
 } from "lucide-react";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import { buildCorrectionHref, type CorrectionCategory } from "@/lib/corrections-helpers";
+
+const TAB_CORRECTION_CATEGORY: Record<
+  "overview" | "history" | "speciality" | "visit",
+  CorrectionCategory
+> = {
+  overview: "sthala_purana",
+  history: "epigraphy",
+  speciality: "architecture",
+  visit: "logistics",
+};
 
 const fetcher = (url: string) =>
   fetch(url, { headers: { accept: "application/json" } }).then(async (r) => {
@@ -541,7 +552,23 @@ export function TempleDrawer({
         >
           {locale === "en"
             ? "Map pin is indicative — exact location pending field verification."
-            : "మ్యాప్ గుర్తు సూచనాత్మకమైనది — ఖచ్చితమైన స్థానం ధృవీకరణలో ఉంది."}
+            : "మ్యాప్ గుర్తు సూచనాత్మకమైనది — ఖచ్చితమైన స్థానం ధృవీకరణలో ఉంది."}{" "}
+          <a
+            href={buildCorrectionHref({
+              templeId: temple.id,
+              templeSlug: temple.slug,
+              category: "coordinates",
+            })}
+            style={{
+              color: "var(--color-bk-verm)",
+              fontWeight: 600,
+              fontStyle: "normal",
+              textDecoration: "underline",
+              textUnderlineOffset: "2px",
+            }}
+          >
+            {locale === "en" ? "Suggest an edit" : "సవరణ సూచించండి"}
+          </a>
         </p>
       )}
 
@@ -637,7 +664,28 @@ export function TempleDrawer({
             <h3>
               {locale === "en" ? "Place, practice, and setting" : "స్థలం, ఆచారం మరియు పరిసరాలు"}
             </h3>
-            {temple.overview ? <p>{temple.overview}</p> : <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>{locale === "en" ? "No overview published yet." : "అవలోకనం ఇంకా ప్రచురించబడలేదు."}</p>}
+            {temple.overview ? (
+              <p>{temple.overview}</p>
+            ) : (
+              <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>
+                {locale === "en" ? "No overview published yet." : "అవలోకనం ఇంకా ప్రచురించబడలేదు."}{" "}
+                <a
+                  href={buildCorrectionHref({
+                    templeId: temple.id,
+                    templeSlug: temple.slug,
+                    category: "sthala_purana",
+                  })}
+                  style={{
+                    color: "var(--color-bk-verm)",
+                    fontWeight: 600,
+                    textDecoration: "underline",
+                    textUnderlineOffset: "2px",
+                  }}
+                >
+                  {locale === "en" ? "Suggest an edit" : "సవరణ సూచించండి"}
+                </a>
+              </p>
+            )}
 
             {(hasKnownDeity || temple.specialities[1]) && (
               <div className="ruled">
@@ -674,7 +722,26 @@ export function TempleDrawer({
 
             <div className="ruled">
               {temple.history.length === 0 ? (
-                <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>{locale === "en" ? "No history claims published for this temple yet." : "ఈ ఆలయానికి చరిత్ర వివరాలు ఇంకా ప్రచురించబడలేదు."}</p>
+                <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>
+                  {locale === "en"
+                    ? "No history claims published for this temple yet."
+                    : "ఈ ఆలయానికి చరిత్ర వివరాలు ఇంకా ప్రచురించబడలేదు."}{" "}
+                  <a
+                    href={buildCorrectionHref({
+                      templeId: temple.id,
+                      templeSlug: temple.slug,
+                      category: "epigraphy",
+                    })}
+                    style={{
+                      color: "var(--color-bk-verm)",
+                      fontWeight: 600,
+                      textDecoration: "underline",
+                      textUnderlineOffset: "2px",
+                    }}
+                  >
+                    {locale === "en" ? "Suggest an edit" : "సవరణ సూచించండి"}
+                  </a>
+                </p>
               ) : (
                 temple.history.map((h, i) => (
                   <div key={`${h.kind}-${h.label}-${i}`} className="ruled-row">
@@ -703,7 +770,26 @@ export function TempleDrawer({
 
             <div className="ruled">
               {temple.specialities.length === 0 ? (
-                <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>{locale === "en" ? "No specialities published yet." : "విశిష్టతలు ఇంకా ప్రచురించబడలేదు."}</p>
+                <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>
+                  {locale === "en"
+                    ? "No specialities published yet."
+                    : "విశిష్టతలు ఇంకా ప్రచురించబడలేదు."}{" "}
+                  <a
+                    href={buildCorrectionHref({
+                      templeId: temple.id,
+                      templeSlug: temple.slug,
+                      category: "architecture",
+                    })}
+                    style={{
+                      color: "var(--color-bk-verm)",
+                      fontWeight: 600,
+                      textDecoration: "underline",
+                      textUnderlineOffset: "2px",
+                    }}
+                  >
+                    {locale === "en" ? "Suggest an edit" : "సవరణ సూచించండి"}
+                  </a>
+                </p>
               ) : (
                 temple.specialities.map((item, i) => (
                   <div key={`spec-${i}-${item.slice(0, 24)}`} className="ruled-row">
@@ -778,7 +864,26 @@ export function TempleDrawer({
                 </div>
               )}
               {!temple.visit.etiquette && !temple.visit.transport && (
-                <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>{locale === "en" ? "No visit guidance published yet." : "సందర్శన మార్గదర్శి ఇంకా ప్రచురించబడలేదు."}</p>
+                <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>
+                  {locale === "en"
+                    ? "No visit guidance published yet."
+                    : "సందర్శన మార్గదర్శి ఇంకా ప్రచురించబడలేదు."}{" "}
+                  <a
+                    href={buildCorrectionHref({
+                      templeId: temple.id,
+                      templeSlug: temple.slug,
+                      category: "logistics",
+                    })}
+                    style={{
+                      color: "var(--color-bk-verm)",
+                      fontWeight: 600,
+                      textDecoration: "underline",
+                      textUnderlineOffset: "2px",
+                    }}
+                  >
+                    {locale === "en" ? "Suggest an edit" : "సవరణ సూచించండి"}
+                  </a>
+                </p>
               )}
             </div>
 
@@ -825,12 +930,29 @@ export function TempleDrawer({
           )}
           <span>{locale === "en" ? `Status: ${temple.sourceStatus}` : `స్థితి: ${temple.sourceStatus}`}</span>
         </div>
-        <a
-          href={`/${temple.stateSlug}/temples/${temple.slug}`}
-          style={{ color: "var(--color-bk-verm)", fontWeight: 600, textDecoration: "none" }}
-        >
-          {locale === "en" ? "Full Documentation →" : "పూర్తి వివరాలు →"}
-        </a>
+        <div style={{ display: "inline-flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
+          <a
+            href={buildCorrectionHref({
+              templeId: temple.id,
+              templeSlug: temple.slug,
+              category: TAB_CORRECTION_CATEGORY[activeTab],
+            })}
+            style={{
+              color: "var(--color-bk-ink-2)",
+              fontWeight: 600,
+              textDecoration: "underline",
+              textUnderlineOffset: "2px",
+            }}
+          >
+            {locale === "en" ? "Suggest an edit" : "సవరణ సూచించండి"}
+          </a>
+          <a
+            href={`/${temple.stateSlug}/temples/${temple.slug}`}
+            style={{ color: "var(--color-bk-verm)", fontWeight: 600, textDecoration: "none" }}
+          >
+            {locale === "en" ? "Full Documentation →" : "పూర్తి వివరాలు →"}
+          </a>
+        </div>
       </footer>
     </aside>
   );

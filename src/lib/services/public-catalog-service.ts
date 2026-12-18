@@ -928,6 +928,8 @@ export class PublicCatalogService {
       .values({
         id,
         temple_id: resolvedTempleId || null,
+        reported_name: input.templeName?.trim() || null,
+        submitted_by: input.submittedBy?.trim() || null,
         field: input.category || "general",
         suggested_correction: input.proposedChanges,
         source_url: input.sourceReferences || null,
