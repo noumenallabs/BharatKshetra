@@ -12,7 +12,9 @@ export interface PopulatedVisitRow {
   value: string;
 }
 
-export function cleanVisitValue(value: string | null | undefined): string | null {
+export function cleanVisitValue(
+  value: string | null | undefined,
+): string | null {
   return value && value.trim() ? value.trim() : null;
 }
 

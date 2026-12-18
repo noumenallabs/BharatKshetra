@@ -120,10 +120,7 @@ describe("Gazetteer spec alignment across public UI components", () => {
 
     const corrections = readSource("src/app/corrections/page.tsx");
     assert.match(corrections, /placeholder="Search temple name"/);
-    assert.match(
-      corrections,
-      /placeholder="Book, inscription, or source URL"/,
-    );
+    assert.match(corrections, /placeholder="Book, inscription, or source URL"/);
   });
 
   it("applies var(--font-display) to /about and /corrections H1 headings", () => {
