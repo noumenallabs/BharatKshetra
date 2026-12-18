@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
 
 export interface TempleDetail {
   id: string;
@@ -125,6 +126,7 @@ function SavedPlacesContent() {
   const { savedTempleIds, removeSave, clearAllSaved, addSave } = useSavedPlaces();
   const { language: locale } = useLanguage();
   const [copied, setCopied] = useState(false);
+  const [confirmClearOpen, setConfirmClearOpen] = useState(false);
 
   const isSharedView = sharedIds.length > 0;
   const activeIds = isSharedView ? sharedIds : savedTempleIds;
@@ -192,9 +194,7 @@ function SavedPlacesContent() {
   };
 
   const handleClearAll = () => {
-    if (window.confirm("Are you sure you want to remove all saved temples from this device?")) {
-      clearAllSaved();
-    }
+    setConfirmClearOpen(true);
   };
 
   const handleSaveSharedToDevice = () => {
@@ -697,6 +697,17 @@ function SavedPlacesContent() {
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        open={confirmClearOpen}
+        onOpenChange={setConfirmClearOpen}
+        title="Clear all saved temples?"
+        titleTe="భద్రపరచిన ఆలయాలన్నింటినీ తొలగించాలా?"
+        description="This removes all saved temples from this device. You can save temples again from the atlas at any time."
+        confirmLabel="Clear all"
+        cancelLabel="Cancel"
+        onConfirm={clearAllSaved}
+      />
     </div>
   );
 }

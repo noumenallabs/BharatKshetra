@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { NotSavedNotice } from "@/app/admin/ui";
 import { AdminSourceCitation } from "@/lib/admin/admin-data";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   BookOpen,
   Plus,
@@ -29,6 +30,7 @@ export default function AdminSourcesPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSource, setEditingSource] = useState<AdminSourceCitation | null>(null);
   const [deletingSource, setDeletingSource] = useState<AdminSourceCitation | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<Partial<AdminSourceCitation>>({
     title: "",
@@ -43,6 +45,7 @@ export default function AdminSourcesPage() {
 
   const openCreateModal = () => {
     setEditingSource(null);
+    setFormError(null);
     setFormData({
       title: "",
       authorOrInscriber: "",
@@ -58,16 +61,18 @@ export default function AdminSourcesPage() {
 
   const openEditModal = (source: AdminSourceCitation) => {
     setEditingSource(source);
+    setFormError(null);
     setFormData(JSON.parse(JSON.stringify(source)));
     setIsModalOpen(true);
   };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.title || !formData.referenceNumber) {
-      alert("Please provide the source title and reference number.");
+    if (!formData.title?.trim() || !formData.referenceNumber?.trim()) {
+      setFormError("Please provide the source title and reference number.");
       return;
     }
+    setFormError(null);
 
     const payload: AdminSourceCitation = {
       id: editingSource ? editingSource.id : `src-${Date.now()}`,
@@ -421,7 +426,14 @@ export default function AdminSourcesPage() {
               </button>
             </div>
 
-            <form onSubmit={handleSave} style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
+            <form onSubmit={handleSave} noValidate style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
+              {formError && (
+                <InlineFeedbackBanner
+                  variant="error"
+                  message={formError}
+                  onDismiss={() => setFormError(null)}
+                />
+              )}
               <div>
                 <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
                   Source Title *

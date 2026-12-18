@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminTemple } from "@/lib/admin/admin-data";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Landmark,
   ArrowLeft,
@@ -27,6 +28,7 @@ export default function NewTemplePage() {
   const { districts, addTemple } = useAdmin();
 
   const [activeTab, setActiveTab] = useState<"general" | "purana" | "architecture" | "epigraphy" | "logistics" | "media">("general");
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<Partial<AdminTemple>>({
     name: { en: "", te: "" },
@@ -178,10 +180,12 @@ export default function NewTemplePage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name?.en || !formData.districtSlug) {
-      alert("Please provide at least the English temple name and district.");
+    if (!formData.name?.en?.trim() || !formData.districtSlug) {
+      setFormError("Please provide at least the English temple name and district.");
+      setActiveTab("general");
       return;
     }
+    setFormError(null);
 
     const generatedSlug =
       formData.slug ||
@@ -364,6 +368,7 @@ export default function NewTemplePage() {
       {/* Tab Content Container */}
       <form
         onSubmit={handleSubmit}
+        noValidate
         style={{
           background: "var(--color-jasmine-raised)",
           border: "1px solid var(--color-light-sandalwood)",
@@ -374,6 +379,13 @@ export default function NewTemplePage() {
           gap: 20,
         }}
       >
+        {formError && (
+          <InlineFeedbackBanner
+            variant="error"
+            message={formError}
+            onDismiss={() => setFormError(null)}
+          />
+        )}
         {/* Tab 1: General */}
         {activeTab === "general" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>

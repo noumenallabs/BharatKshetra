@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminTemple } from "@/lib/admin/admin-data";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Landmark,
   Search,
@@ -48,6 +49,7 @@ export default function AdminTemplesPage() {
   const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [editingTemple, setEditingTemple] = useState<AdminTemple | null>(null);
   const [activeTab, setActiveTab] = useState<"general" | "purana" | "architecture" | "epigraphy" | "logistics" | "geo_media">("general");
+  const [formError, setFormError] = useState<string | null>(null);
 
   // Delete Modal State
   const [deletingTemple, setDeletingTemple] = useState<AdminTemple | null>(null);
@@ -167,6 +169,7 @@ export default function AdminTemplesPage() {
       tags: ["Heritage Temple", "Andhra Pradesh", "Sculpture"],
     });
     setActiveTab("general");
+    setFormError(null);
     setIsEditorOpen(true);
   };
 
@@ -175,6 +178,7 @@ export default function AdminTemplesPage() {
     setEditingTemple(temple);
     setFormData(JSON.parse(JSON.stringify(temple)));
     setActiveTab("general");
+    setFormError(null);
     setIsEditorOpen(true);
   };
 
@@ -182,10 +186,12 @@ export default function AdminTemplesPage() {
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name?.en || !formData.districtSlug) {
-      alert("Please provide at least the English temple name and district.");
+    if (!formData.name?.en?.trim() || !formData.districtSlug) {
+      setFormError("Please provide at least the English temple name and district.");
+      setActiveTab("general");
       return;
     }
+    setFormError(null);
 
     const generatedSlug =
       formData.slug ||
@@ -949,7 +955,15 @@ export default function AdminTemplesPage() {
             </div>
 
             {/* Modal Form Body */}
-            <form onSubmit={handleSave} style={{ flex: 1, overflowY: "auto", padding: 24 }}>
+            <form onSubmit={handleSave} noValidate style={{ flex: 1, overflowY: "auto", padding: 24 }}>
+              {formError && (
+                <InlineFeedbackBanner
+                  variant="error"
+                  message={formError}
+                  onDismiss={() => setFormError(null)}
+                  className="mb-4"
+                />
+              )}
               {/* TAB 1: GENERAL INFO */}
               {activeTab === "general" && (
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>

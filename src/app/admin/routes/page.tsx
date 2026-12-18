@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { NotSavedNotice } from "@/app/admin/ui";
 import { AdminPilgrimageRoute, RouteWaypoint } from "@/lib/admin/admin-data";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Route,
   Plus,
@@ -27,6 +28,7 @@ export default function AdminRoutesPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingRoute, setEditingRoute] = useState<AdminPilgrimageRoute | null>(null);
   const [deletingRoute, setDeletingRoute] = useState<AdminPilgrimageRoute | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<Partial<AdminPilgrimageRoute>>({
     title: { en: "", te: "" },
@@ -44,6 +46,7 @@ export default function AdminRoutesPage() {
 
   const openCreateModal = () => {
     setEditingRoute(null);
+    setFormError(null);
     setFormData({
       title: { en: "", te: "" },
       slug: "",
@@ -62,6 +65,7 @@ export default function AdminRoutesPage() {
 
   const openEditModal = (route: AdminPilgrimageRoute) => {
     setEditingRoute(route);
+    setFormError(null);
     setFormData(JSON.parse(JSON.stringify(route)));
     setIsModalOpen(true);
   };
@@ -116,10 +120,11 @@ export default function AdminRoutesPage() {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.title?.en) {
-      alert("Please provide the route title.");
+    if (!formData.title?.en?.trim()) {
+      setFormError("Please provide the route title.");
       return;
     }
+    setFormError(null);
 
     const generatedSlug =
       formData.slug ||
@@ -421,7 +426,14 @@ export default function AdminRoutesPage() {
               </button>
             </div>
 
-            <form onSubmit={handleSave} style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
+            <form onSubmit={handleSave} noValidate style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
+              {formError && (
+                <InlineFeedbackBanner
+                  variant="error"
+                  message={formError}
+                  onDismiss={() => setFormError(null)}
+                />
+              )}
               <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
                 <div>
                   <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>

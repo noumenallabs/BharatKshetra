@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { NotSavedNotice } from "@/app/admin/ui";
 import { AdminMediaItem } from "@/lib/admin/admin-data";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Image as ImageIcon,
   Plus,
@@ -33,6 +34,7 @@ export default function AdminMediaPage() {
   const [editingMedia, setEditingMedia] = useState<AdminMediaItem | null>(null);
   const [previewingMedia, setPreviewingMedia] = useState<AdminMediaItem | null>(null);
   const [deletingMedia, setDeletingMedia] = useState<AdminMediaItem | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<Partial<AdminMediaItem>>({
     title: "",
@@ -53,6 +55,7 @@ export default function AdminMediaPage() {
 
   const openCreateModal = () => {
     setEditingMedia(null);
+    setFormError(null);
     setFormData({
       title: "",
       url: "",
@@ -73,6 +76,7 @@ export default function AdminMediaPage() {
 
   const openEditModal = (media: AdminMediaItem) => {
     setEditingMedia(media);
+    setFormError(null);
     setFormData(JSON.parse(JSON.stringify(media)));
     setTagsInput(media.tags.join(", "));
     setIsModalOpen(true);
@@ -80,10 +84,11 @@ export default function AdminMediaPage() {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.title || !formData.url) {
-      alert("Please provide the media title and valid image URL.");
+    if (!formData.title?.trim() || !formData.url?.trim()) {
+      setFormError("Please provide the media title and valid image URL.");
       return;
     }
+    setFormError(null);
 
     const tagsArray = tagsInput
       .split(",")
@@ -561,7 +566,14 @@ export default function AdminMediaPage() {
               </button>
             </div>
 
-            <form onSubmit={handleSave} style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
+            <form onSubmit={handleSave} noValidate style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
+              {formError && (
+                <InlineFeedbackBanner
+                  variant="error"
+                  message={formError}
+                  onDismiss={() => setFormError(null)}
+                />
+              )}
               <div>
                 <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
                   Asset Title *

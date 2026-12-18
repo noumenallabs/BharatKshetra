@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminTemple } from "@/lib/admin/admin-data";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Landmark,
   ArrowLeft,
@@ -34,6 +35,7 @@ export default function EditTemplePage({
   const [activeTab, setActiveTab] = useState<"general" | "purana" | "architecture" | "epigraphy" | "logistics" | "media">("general");
   const [formData, setFormData] = useState<AdminTemple | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [highlightInput, setHighlightInput] = useState("");
   const [sourceInput, setSourceInput] = useState("");
@@ -250,10 +252,12 @@ export default function EditTemplePage({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name?.en || !formData.districtSlug) {
-      alert("Please provide at least the English temple name and district.");
+    if (!formData.name?.en?.trim() || !formData.districtSlug) {
+      setFormError("Please provide at least the English temple name and district.");
+      setActiveTab("general");
       return;
     }
+    setFormError(null);
 
     const payload: AdminTemple = {
       ...formData,
@@ -436,6 +440,7 @@ export default function EditTemplePage({
       {/* Tab Content Container */}
       <form
         onSubmit={handleSubmit}
+        noValidate
         style={{
           background: "var(--color-jasmine-raised)",
           border: "1px solid var(--color-light-sandalwood)",
@@ -446,6 +451,13 @@ export default function EditTemplePage({
           gap: 20,
         }}
       >
+        {formError && (
+          <InlineFeedbackBanner
+            variant="error"
+            message={formError}
+            onDismiss={() => setFormError(null)}
+          />
+        )}
         {/* Tab 1: General */}
         {activeTab === "general" && (
           <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>

@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { normaliseKind, searchResultHref } from "@/lib/search/result-href";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 
 interface SearchResult {
   type: "temple" | "district" | "route";
@@ -238,13 +239,16 @@ function SearchContent() {
     });
   }, [liveResults, routeSearchItems, query, selectedType, selectedSetting]);
 
+  const hasActiveSearch =
+    query.trim() !== "" || selectedType !== "all" || selectedSetting !== "all";
+
   return (
     <div
       style={{
         minHeight: "100vh",
-        background: "var(--color-jasmine-canvas)",
+        background: "var(--color-canvas)",
         fontFamily: "var(--font-sans)",
-        color: "var(--color-black-stone)",
+        color: "var(--color-text-primary)",
       }}
     >
       <div style={{ maxWidth: 840, margin: "0 auto", padding: "28px 20px 80px" }}>
@@ -298,39 +302,40 @@ function SearchContent() {
         <div
           style={{
             position: "relative",
-            marginBottom: 24,
-            boxShadow: "0 4px 16px rgba(51, 40, 32, 0.06)",
-            borderRadius: 8,
+            marginBottom: 20,
           }}
         >
           <SearchIcon
-            size={20}
-            color="var(--color-aged-brass)"
+            size={18}
+            color="var(--color-text-muted)"
+            aria-hidden="true"
             style={{
               position: "absolute",
-              left: 18,
+              left: 16,
               top: "50%",
               transform: "translateY(-50%)",
+              pointerEvents: "none",
             }}
           />
           <input
-            type="text"
+            type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               locale === "en"
-                ? "Search temples, deities, districts, or pilgrimage routes (e.g. Shiva, Tirupati, Pancharama)..."
-                : "ఆలయాలు, దేవుళ్లు, జిల్లాలు లేదా యాత్రా పథాల కోసం వెతకండి..."
+                ? "Search a temple, town or deity"
+                : "ఆలయం, పట్టణం లేదా దేవుని కోసం వెతకండి"
             }
             autoFocus
             style={{
               width: "100%",
-              padding: "16px 48px 16px 50px",
-              fontSize: 16,
-              background: "var(--color-jasmine-raised)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 8,
-              color: "var(--color-black-stone)",
+              minHeight: 48,
+              padding: "12px 44px 12px 44px",
+              fontSize: 15,
+              background: "var(--color-surface)",
+              border: "1.5px solid var(--color-border-strong)",
+              borderRadius: 4,
+              color: "var(--color-text-primary)",
               boxSizing: "border-box",
             }}
           />
@@ -340,14 +345,18 @@ function SearchContent() {
               onClick={() => setQuery("")}
               style={{
                 position: "absolute",
-                right: 16,
+                right: 4,
                 top: "50%",
                 transform: "translateY(-50%)",
                 background: "none",
                 border: "none",
-                color: "var(--color-soft-stone)",
+                color: "var(--color-text-muted)",
                 cursor: "pointer",
-                padding: 4,
+                minWidth: 44,
+                minHeight: 44,
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
               }}
               aria-label="Clear search input"
             >
@@ -363,12 +372,20 @@ function SearchContent() {
             alignItems: "center",
             gap: 8,
             flexWrap: "wrap",
-            marginBottom: 28,
-            paddingBottom: 16,
-            borderBottom: "1px solid var(--color-light-sandalwood)",
+            marginBottom: 24,
+            paddingBottom: 18,
+            borderBottom: "1px solid var(--color-border)",
           }}
         >
-          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--color-aged-brass)", textTransform: "uppercase" }}>
+          <span
+            style={{
+              fontSize: 12,
+              fontWeight: 600,
+              color: "var(--color-text-muted)",
+              textTransform: "uppercase",
+              letterSpacing: "0.08em",
+            }}
+          >
             Filter:
           </span>
 
@@ -380,14 +397,23 @@ function SearchContent() {
               aria-pressed={selectedType === t}
               style={{
                 padding: "6px 12px",
-                borderRadius: 20,
+                minHeight: 34,
+                borderRadius: 999,
                 fontSize: 12.5,
-                fontWeight: 600,
-                border: selectedType === t ? "2px solid var(--color-kumkum)" : "1px solid var(--color-light-sandalwood)",
-                background: selectedType === t ? "var(--color-kumkum)" : "var(--color-jasmine-raised)",
-                color: selectedType === t ? "#fff" : "var(--color-black-stone)",
+                fontWeight: 500,
+                border:
+                  selectedType === t
+                    ? "1px solid var(--color-border-strong)"
+                    : "1px solid var(--color-border)",
+                background:
+                  selectedType === t
+                    ? "var(--color-text-primary)"
+                    : "var(--color-surface)",
+                color:
+                  selectedType === t
+                    ? "var(--color-canvas)"
+                    : "var(--color-text-primary)",
                 cursor: "pointer",
-                textTransform: "capitalize",
               }}
             >
               {selectedType === t ? "✓ " : ""}
@@ -395,7 +421,7 @@ function SearchContent() {
             </button>
           ))}
 
-          <span style={{ color: "var(--color-sandalwood)" }}>|</span>
+          <span style={{ color: "var(--color-border)" }} aria-hidden="true">|</span>
 
           {(["all", "Hill", "River", "Coast", "Town", "Forest"] as const).map((s) => (
             <button
@@ -405,15 +431,22 @@ function SearchContent() {
               aria-pressed={selectedSetting === s}
               style={{
                 padding: "6px 12px",
-                borderRadius: 20,
-                fontSize: 12,
+                minHeight: 34,
+                borderRadius: 999,
+                fontSize: 12.5,
                 fontWeight: 500,
                 border:
                   selectedSetting === s
-                    ? "2px solid var(--color-aged-brass)"
-                    : "1px solid var(--color-light-sandalwood)",
-                background: selectedSetting === s ? "var(--color-aged-brass)" : "var(--color-jasmine-raised)",
-                color: selectedSetting === s ? "#fff" : "var(--color-soft-stone)",
+                    ? "1px solid var(--color-border-strong)"
+                    : "1px solid var(--color-border)",
+                background:
+                  selectedSetting === s
+                    ? "var(--color-text-primary)"
+                    : "var(--color-surface)",
+                color:
+                  selectedSetting === s
+                    ? "var(--color-canvas)"
+                    : "var(--color-text-primary)",
                 cursor: "pointer",
               }}
             >
@@ -424,116 +457,191 @@ function SearchContent() {
         </div>
 
         {liveError && (
+          <InlineFeedbackBanner
+            variant="warning"
+            message={liveError}
+            className="mb-4"
+          />
+        )}
+
+        {hasActiveSearch && (
           <div
-            style={{
-              marginBottom: 12,
-              padding: "8px 12px",
-              background: "#fffbeb",
-              border: "1px solid #fde68a",
-              borderRadius: 6,
-              fontSize: 12,
-              color: "#92400e",
-            }}
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}
           >
-            {liveError}
+            <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-text-muted)" }}>
+              Found <strong>{filteredResults.length}</strong> matching{" "}
+              {filteredResults.length === 1 ? "result" : "results"}
+            </span>
           </div>
         )}
 
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}
-        >
-          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-soft-stone)" }}>
-            Found <strong>{filteredResults.length}</strong> matching{" "}
-            {filteredResults.length === 1 ? "result" : "results"}
-          </span>
-        </div>
-
         {filteredResults.length === 0 ? (
-          query.trim() === "" && selectedType === "all" && selectedSetting === "all" ? (
-            <div
+          !hasActiveSearch ? (
+            <section
               style={{
-                padding: "48px 24px",
+                padding: "40px 24px",
                 textAlign: "center",
-                background: "var(--color-jasmine-raised)",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 8,
+                background: "var(--color-surface)",
+                border: "1px solid var(--color-border-strong)",
+                borderRadius: 0,
               }}
             >
-              <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>Start typing to explore</h3>
-              <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-                Search across 33,000+ documented temples, districts, and curated pilgrimage routes.
+              <Landmark
+                size={32}
+                color="var(--color-text-muted)"
+                aria-hidden="true"
+                style={{ margin: "0 auto 12px" }}
+              />
+              <h3
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: 20,
+                  fontWeight: 400,
+                  margin: "0 0 4px",
+                  color: "var(--color-text-primary)",
+                }}
+              >
+                Start typing to explore
+              </h3>
+              <p
+                lang="te"
+                style={{
+                  fontSize: 13,
+                  color: "var(--color-text-muted)",
+                  margin: "0 0 12px",
+                }}
+              >
+                వెతకడానికి టైప్ చేయండి
               </p>
-            </div>
+              <p
+                style={{
+                  fontSize: 13.5,
+                  color: "var(--color-text-muted)",
+                  margin: "0 auto",
+                  maxWidth: 320,
+                  lineHeight: 1.55,
+                }}
+              >
+                Search across documented temples, districts, and curated pilgrimage routes.
+              </p>
+            </section>
           ) : query.trim() === "" ? (
-            <div
+            <section
               style={{
-                padding: "48px 24px",
+                padding: "40px 24px",
                 textAlign: "center",
-                background: "var(--color-jasmine-raised)",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 8,
+                background: "var(--color-surface)",
+                border: "1px solid var(--color-border-strong)",
+                borderRadius: 0,
               }}
             >
-              <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>No results with these filters</h3>
-              <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-                Try entering a search term or clearing the active type and landscape filters.
+              <Landmark
+                size={32}
+                color="var(--color-text-muted)"
+                aria-hidden="true"
+                style={{ margin: "0 auto 12px" }}
+              />
+              <h3
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: 20,
+                  fontWeight: 400,
+                  margin: "0 0 8px",
+                  color: "var(--color-text-primary)",
+                }}
+              >
+                No temples match these filters
+              </h3>
+              <p
+                style={{
+                  fontSize: 14,
+                  color: "var(--color-text-muted)",
+                  margin: "0 auto",
+                  maxWidth: 360,
+                  lineHeight: 1.55,
+                }}
+              >
+                Try entering a search term or clearing the active type and setting filters.
               </p>
               <button
                 type="button"
                 onClick={clearAllFilters}
                 style={{
-                  marginTop: 16,
-                  padding: "8px 16px",
-                  background: "var(--color-kumkum)",
-                  color: "#fff",
-                  border: "none",
+                  marginTop: 18,
+                  minHeight: 44,
+                  padding: "0 20px",
+                  background: "var(--color-text-primary)",
+                  color: "var(--color-canvas)",
+                  border: "1.5px solid var(--color-text-primary)",
                   borderRadius: 4,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
               >
                 Clear filters
               </button>
-            </div>
+            </section>
           ) : (
-            <div
+            <section
               style={{
-                padding: "48px 24px",
+                padding: "40px 24px",
                 textAlign: "center",
-                background: "var(--color-jasmine-raised)",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 8,
+                background: "var(--color-surface)",
+                border: "1px solid var(--color-border-strong)",
+                borderRadius: 0,
               }}
             >
-              <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>No matches for &quot;{query}&quot;</h3>
-              <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
+              <Landmark
+                size={32}
+                color="var(--color-text-muted)"
+                aria-hidden="true"
+                style={{ margin: "0 auto 12px" }}
+              />
+              <h3
+                style={{
+                  fontFamily: "var(--font-display)",
+                  fontSize: 20,
+                  fontWeight: 400,
+                  margin: "0 0 8px",
+                  color: "var(--color-text-primary)",
+                }}
+              >
+                No matches for &quot;{query}&quot;
+              </h3>
+              <p
+                style={{
+                  fontSize: 14,
+                  color: "var(--color-text-muted)",
+                  margin: "0 auto",
+                  maxWidth: 360,
+                  lineHeight: 1.55,
+                }}
+              >
                 Try another spelling, locality, deity, or district name.
               </p>
               <button
                 type="button"
                 onClick={clearAllFilters}
                 style={{
-                  marginTop: 16,
-                  padding: "8px 16px",
-                  background: "var(--color-kumkum)",
-                  color: "#fff",
-                  border: "none",
+                  marginTop: 18,
+                  minHeight: 44,
+                  padding: "0 20px",
+                  background: "var(--color-text-primary)",
+                  color: "var(--color-canvas)",
+                  border: "1.5px solid var(--color-text-primary)",
                   borderRadius: 4,
-                  fontSize: 13,
+                  fontSize: 14,
                   fontWeight: 600,
                   cursor: "pointer",
                 }}
               >
                 Clear search
               </button>
-            </div>
+            </section>
           )
         ) : (
           <div role="list" style={{ display: "flex", flexDirection: "column", gap: 12 }}>

@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminCorrectionSubmission } from "@/lib/admin/admin-data";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Search,
   CheckCircle2,
@@ -23,12 +24,14 @@ export default function AdminCorrectionsPage() {
   const [adminNotes, setAdminNotes] = useState("");
   const [rejectionReason, setRejectionReason] = useState("");
   const [rejectingMode, setRejectingMode] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const openTriageModal = (item: AdminCorrectionSubmission) => {
     setTriagingItem(item);
     setAdminNotes(item.adminNotes || "");
     setRejectionReason(item.rejectionReason || "");
     setRejectingMode(false);
+    setFormError(null);
   };
 
   const handleApprove = () => {
@@ -40,9 +43,10 @@ export default function AdminCorrectionsPage() {
   const handleReject = () => {
     if (!triagingItem) return;
     if (!rejectionReason.trim()) {
-      alert("Please provide a reason for rejecting this correction submission.");
+      setFormError("Please provide a reason for rejecting this correction submission.");
       return;
     }
+    setFormError(null);
     rejectCorrection(triagingItem.id, rejectionReason, adminNotes);
     setTriagingItem(null);
   };
@@ -507,6 +511,14 @@ export default function AdminCorrectionsPage() {
               {/* Rejection Prompt Box (if triggered) */}
               {rejectingMode && (
                 <div style={{ padding: 14, background: "rgba(197, 40, 61, 0.08)", border: "1px solid rgba(197, 40, 61, 0.3)", borderRadius: 6 }}>
+                  {formError && (
+                    <InlineFeedbackBanner
+                      variant="error"
+                      message={formError}
+                      onDismiss={() => setFormError(null)}
+                      className="mb-3"
+                    />
+                  )}
                   <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "var(--color-kumkum)", marginBottom: 6 }}>
                     Rejection Reason (Will be logged to audit) *
                   </label>
@@ -514,7 +526,10 @@ export default function AdminCorrectionsPage() {
                     type="text"
                     required
                     value={rejectionReason}
-                    onChange={(e) => setRejectionReason(e.target.value)}
+                    onChange={(e) => {
+                      setRejectionReason(e.target.value);
+                      if (formError) setFormError(null);
+                    }}
                     placeholder="e.g. Inconsistent with ASI epigraphical record Vol VI; citation unverified."
                     style={{
                       width: "100%",
@@ -562,7 +577,10 @@ export default function AdminCorrectionsPage() {
                   <>
                     <button
                       type="button"
-                      onClick={() => setRejectingMode(false)}
+                      onClick={() => {
+                        setRejectingMode(false);
+                        setFormError(null);
+                      }}
                       style={{
                         padding: "8px 14px",
                         background: "none",
