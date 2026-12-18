@@ -213,10 +213,10 @@ export function CanonicalTempleView({
       warn: isScheduleWarn,
     },
     { label: "Schedule notes", value: visit.notes, optional: true },
-    { label: "Best window", value: visit.bestWindow, optional: true },
-    { label: "Etiquette", value: visit.etiquette, optional: true },
+    { label: "Best window", value: visit.bestWindow },
+    { label: "Etiquette", value: visit.etiquette },
     { label: "Accessibility", value: visit.accessibility },
-    { label: "Getting there", value: visit.transport, optional: true },
+    { label: "Getting there", value: visit.transport },
   ].filter((row) => !row.optional || Boolean(clean(row.value)));
 
   return (

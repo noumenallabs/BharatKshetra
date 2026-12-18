@@ -390,4 +390,36 @@ describe("CanonicalTempleView SSR output", () => {
     assert.doesNotMatch(html, /id="tp-festivals"/);
     assert.doesNotMatch(html, /id="tp-circuits"/);
   });
+
+  it("renders missing core visit facts as Not yet verified instead of omitting them", () => {
+    const detail = mapPublishedToDetail(
+      buildPublishedFixture({
+        schedule: { verificationStatus: "unknown", weekly: [] },
+        facilities: [],
+        visitInfo: {},
+      }),
+    );
+    const html = renderToStaticMarkup(
+      React.createElement(
+        SavedPlacesProvider,
+        null,
+        React.createElement(CanonicalTempleView, {
+          temple: detail,
+          stateSlug: "andhra-pradesh",
+        }),
+      ),
+    );
+
+    for (const label of [
+      "Morning hours",
+      "Evening hours",
+      "Best window",
+      "Etiquette",
+      "Accessibility",
+      "Getting there",
+    ]) {
+      assert.match(html, new RegExp(`<dt>${label}</dt>`));
+    }
+    assert.match(html, /Not yet verified/);
+  });
 });
