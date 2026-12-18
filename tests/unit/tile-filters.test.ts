@@ -32,21 +32,24 @@ describe("normalizeFilterValues", () => {
   it("deduplicates, lowercases, splits commas, and sorts canonically", () => {
     assert.deepEqual(
       normalizeFilterValues(["Vishnu", "shiva,shakti", "SHIVA", ""]),
-      ["shakti", "shiva", "vishnu"]
+      ["shakti", "shiva", "vishnu"],
     );
   });
 
   it("handles empty or null inputs and drops invalid slugs", () => {
     assert.deepEqual(normalizeFilterValues(null), []);
     assert.deepEqual(normalizeFilterValues(undefined), []);
-    assert.deepEqual(normalizeFilterValues(["step_free_approach", "bad slug!", "hill"]), [
-      "hill",
-      "step_free_approach",
-    ]);
+    assert.deepEqual(
+      normalizeFilterValues(["step_free_approach", "bad slug!", "hill"]),
+      ["hill", "step_free_approach"],
+    );
   });
 
   it("caps normalized values at 12", () => {
-    const many = Array.from({ length: 20 }, (_, i) => `slug-${String(i).padStart(2, "0")}`);
+    const many = Array.from(
+      { length: 20 },
+      (_, i) => `slug-${String(i).padStart(2, "0")}`,
+    );
     assert.equal(normalizeFilterValues(many).length, 12);
   });
 });
@@ -63,7 +66,7 @@ describe("buildTileQueryString", () => {
         setting: [],
         facility: [],
       }),
-      ""
+      "",
     );
   });
 
@@ -83,14 +86,14 @@ describe("buildTileQueryString", () => {
     assert.equal(a, b);
     assert.equal(
       a,
-      "?state=andhra-pradesh&tradition=shiva&tradition=vishnu&setting=hill&setting=river&facility=annadanam&facility=step_free_approach"
+      "?state=andhra-pradesh&tradition=shiva&tradition=vishnu&setting=hill&setting=river&facility=annadanam&facility=step_free_approach",
     );
   });
 
   it("preserves era and track query parameters", () => {
     assert.equal(
       buildTileQueryString({ era: "medieval", track: "governed" }),
-      "?era=medieval&track=governed"
+      "?era=medieval&track=governed",
     );
     assert.equal(buildTileQueryString({ era: "all" }), "");
   });
@@ -109,7 +112,7 @@ describe("buildTemplesListUrl", () => {
     });
     assert.equal(
       url,
-      "/api/v1/temples?bbox=77.000%2C13.000%2C82.000%2C18.000&limit=60&sort=prominence&locale=en&state=andhra-pradesh&tradition=shiva&tradition=vishnu&setting=hill&facility=annadanam&facility=step_free_approach"
+      "/api/v1/temples?bbox=77.000%2C13.000%2C82.000%2C18.000&limit=60&sort=prominence&locale=en&state=andhra-pradesh&tradition=shiva&tradition=vishnu&setting=hill&facility=annadanam&facility=step_free_approach",
     );
   });
 
@@ -126,7 +129,7 @@ describe("buildTemplesListUrl", () => {
     });
     assert.equal(
       url,
-      "/api/v1/temples?bbox=77.000%2C13.000%2C82.000%2C18.000&limit=60&near=16.074%2C78.868&sort=distance&locale=te"
+      "/api/v1/temples?bbox=77.000%2C13.000%2C82.000%2C18.000&limit=60&near=16.074%2C78.868&sort=distance&locale=te",
     );
   });
 });
@@ -135,8 +138,8 @@ describe("parseTileFilterParams", () => {
   it("parses single and combined tradition, setting, facility, state, era, and track", () => {
     const parsed = parseTileFilterParams(
       new URLSearchParams(
-        "state=andhra-pradesh&era=ancient&track=governed&tradition=vishnu&tradition=shiva&setting=hill,river&facility=step_free_approach"
-      )
+        "state=andhra-pradesh&era=ancient&track=governed&tradition=vishnu&tradition=shiva&setting=hill,river&facility=step_free_approach",
+      ),
     );
     assert.equal(parsed.ok, true);
     if (!parsed.ok) return;
@@ -151,7 +154,9 @@ describe("parseTileFilterParams", () => {
   });
 
   it("treats state=all and era=all as unscoped", () => {
-    const parsed = parseTileFilterParams(new URLSearchParams("state=all&era=all"));
+    const parsed = parseTileFilterParams(
+      new URLSearchParams("state=all&era=all"),
+    );
     assert.equal(parsed.ok, true);
     if (!parsed.ok) return;
     assert.equal(parsed.filters.state, null);
@@ -159,11 +164,26 @@ describe("parseTileFilterParams", () => {
   });
 
   it("rejects invalid filter slugs and excessive value counts", () => {
-    assert.equal(parseTileFilterParams(new URLSearchParams("state=bad%20state")).ok, false);
-    assert.equal(parseTileFilterParams(new URLSearchParams("tradition=shiva;drop")).ok, false);
-    assert.equal(parseTileFilterParams(new URLSearchParams("setting=hill/cave")).ok, false);
-    assert.equal(parseTileFilterParams(new URLSearchParams("facility=bad$val")).ok, false);
-    const tooMany = Array.from({ length: 13 }, (_, i) => `tradition=t${i}`).join("&");
+    assert.equal(
+      parseTileFilterParams(new URLSearchParams("state=bad%20state")).ok,
+      false,
+    );
+    assert.equal(
+      parseTileFilterParams(new URLSearchParams("tradition=shiva;drop")).ok,
+      false,
+    );
+    assert.equal(
+      parseTileFilterParams(new URLSearchParams("setting=hill/cave")).ok,
+      false,
+    );
+    assert.equal(
+      parseTileFilterParams(new URLSearchParams("facility=bad$val")).ok,
+      false,
+    );
+    const tooMany = Array.from(
+      { length: 13 },
+      (_, i) => `tradition=t${i}`,
+    ).join("&");
     assert.equal(parseTileFilterParams(new URLSearchParams(tooMany)).ok, false);
   });
 });
@@ -179,7 +199,10 @@ describe("buildTileMvtQuery", () => {
       facilities: ["annadanam", "step_free_approach"],
     }).compile(compilerDb);
 
-    assert.match(compiled.sql, /DISTINCT ON \(ST_SnapToGrid\(t\.location, bounds\.g\)\)/);
+    assert.match(
+      compiled.sql,
+      /DISTINCT ON \(ST_SnapToGrid\(t\.location, bounds\.g\)\)/,
+    );
     assert.match(compiled.sql, /FROM temple_traditions tt/);
     assert.match(compiled.sql, /FROM temple_settings ts/);
     assert.match(compiled.sql, /FROM temple_facilities tf/);
@@ -244,7 +267,9 @@ describe("GET /api/v1/tiles/[z]/[x]/[y] input validation", () => {
   });
 
   it("returns 400 for invalid filter query parameters", async () => {
-    const req = new NextRequest("http://localhost:3000/api/v1/tiles/6/46/28?tradition=bad;sql");
+    const req = new NextRequest(
+      "http://localhost:3000/api/v1/tiles/6/46/28?tradition=bad;sql",
+    );
     const res = await GET_tile(req, {
       params: Promise.resolve({ z: "6", x: "46", y: "28" }),
     });

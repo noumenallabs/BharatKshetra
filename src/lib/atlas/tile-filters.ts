@@ -7,7 +7,9 @@ export interface AtlasFilterValues {
   facility?: string[];
 }
 
-export function isScopedState(state: string | null | undefined): state is string {
+export function isScopedState(
+  state: string | null | undefined,
+): state is string {
   return Boolean(state && state !== "all" && state !== "pan-india");
 }
 
@@ -16,7 +18,9 @@ export function isScopedState(state: string | null | undefined): state is string
  * lowercases, validates against the slug pattern, deduplicates, and sorts
  * alphabetically so identical filter sets share one canonical cache key.
  */
-export function normalizeFilterValues(raw: string | string[] | null | undefined): string[] {
+export function normalizeFilterValues(
+  raw: string | string[] | null | undefined,
+): string[] {
   if (!raw) return [];
   const list = Array.isArray(raw) ? raw : [raw];
   const seen = new Set<string>();
@@ -51,7 +55,10 @@ export function buildTileQueryString(params: {
   const qs = new URLSearchParams();
 
   const normalizedState = params.stateSlug?.trim().toLowerCase() ?? null;
-  if (isScopedState(normalizedState) && TILE_FILTER_SLUG_RE.test(normalizedState)) {
+  if (
+    isScopedState(normalizedState) &&
+    TILE_FILTER_SLUG_RE.test(normalizedState)
+  ) {
     qs.set("state", normalizedState);
   }
 
@@ -103,7 +110,10 @@ export function buildTemplesListUrl(params: {
   qs.set("locale", params.locale);
 
   const normalizedState = params.stateSlug?.trim().toLowerCase() ?? null;
-  if (isScopedState(normalizedState) && TILE_FILTER_SLUG_RE.test(normalizedState)) {
+  if (
+    isScopedState(normalizedState) &&
+    TILE_FILTER_SLUG_RE.test(normalizedState)
+  ) {
     qs.set("state", normalizedState);
   }
 

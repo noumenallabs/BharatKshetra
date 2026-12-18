@@ -5,11 +5,17 @@ import { getDb } from "../../src/lib/db";
 import { GET as GET_tile } from "../../src/app/api/v1/tiles/[z]/[x]/[y]/route";
 
 // Slippy-map tile coordinates covering Srisailam / Andhra Pradesh (lat 16.074, lng 78.8683)
-function lonLatToTile(lng: number, lat: number, z: number): { x: number; y: number } {
+function lonLatToTile(
+  lng: number,
+  lat: number,
+  z: number,
+): { x: number; y: number } {
   const n = 2 ** z;
   const x = Math.floor(((lng + 180) / 360) * n);
   const latRad = (lat * Math.PI) / 180;
-  const y = Math.floor(((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n);
+  const y = Math.floor(
+    ((1 - Math.log(Math.tan(latRad) + 1 / Math.cos(latRad)) / Math.PI) / 2) * n,
+  );
   return { x, y };
 }
 
@@ -18,7 +24,7 @@ const AP_HIGH_ZOOM = { z: 10, ...lonLatToTile(78.8683, 16.074, 10) };
 
 async function fetchTile(
   coords: { z: number; x: number; y: number },
-  query = ""
+  query = "",
 ): Promise<{ status: number; contentType: string | null; byteLength: number }> {
   const url = `http://localhost:3000/api/v1/tiles/${coords.z}/${coords.x}/${coords.y}${query}`;
   const res = await GET_tile(new NextRequest(url), {
@@ -73,10 +79,16 @@ describe("GET /api/v1/tiles/[z]/[x]/[y] server-side filter parity (database)", (
     assert.equal(bySetting.status, 200);
     assert.ok(bySetting.byteLength > 0);
 
-    const noMatchTradition = await fetchTile(AP_LOW_ZOOM, "?tradition=no-such-tradition");
+    const noMatchTradition = await fetchTile(
+      AP_LOW_ZOOM,
+      "?tradition=no-such-tradition",
+    );
     assert.equal(noMatchTradition.status, 204);
 
-    const noMatchFacility = await fetchTile(AP_LOW_ZOOM, "?facility=no-such-facility");
+    const noMatchFacility = await fetchTile(
+      AP_LOW_ZOOM,
+      "?facility=no-such-facility",
+    );
     assert.equal(noMatchFacility.status, 204);
   });
 
@@ -85,25 +97,25 @@ describe("GET /api/v1/tiles/[z]/[x]/[y] server-side filter parity (database)", (
 
     const lowZoom = await fetchTile(
       AP_LOW_ZOOM,
-      "?state=andhra-pradesh&tradition=shiva&setting=hill"
+      "?state=andhra-pradesh&tradition=shiva&setting=hill",
     );
     assert.equal(lowZoom.status, 200);
     assert.ok(lowZoom.byteLength > 0);
 
     const highZoom = await fetchTile(
       AP_HIGH_ZOOM,
-      "?state=andhra-pradesh&tradition=shiva&setting=hill"
+      "?state=andhra-pradesh&tradition=shiva&setting=hill",
     );
     assert.equal(highZoom.status, 200);
     assert.ok(highZoom.byteLength > 0);
 
     const combinedFacility = await fetchTile(
       AP_LOW_ZOOM,
-      "?tradition=shiva&setting=hill&facility=annadanam"
+      "?tradition=shiva&setting=hill&facility=annadanam",
     );
     assert.ok(
       combinedFacility.status === 200 || combinedFacility.status === 204,
-      `expected 200 or 204, got ${combinedFacility.status}`
+      `expected 200 or 204, got ${combinedFacility.status}`,
     );
   });
 });

@@ -16,12 +16,11 @@ export interface TileQueryFilters {
 }
 
 export type ParseTileFiltersResult =
-  | { ok: true; filters: TileQueryFilters }
-  | { ok: false; error: string };
+  { ok: true; filters: TileQueryFilters } | { ok: false; error: string };
 
 function extractAndValidateSlugs(
   searchParams: URLSearchParams,
-  key: "tradition" | "setting" | "facility"
+  key: "tradition" | "setting" | "facility",
 ): { ok: true; values: string[] } | { ok: false; error: string } {
   const rawAll = searchParams.getAll(key);
   if (rawAll.length === 0) return { ok: true, values: [] };
@@ -38,7 +37,9 @@ function extractAndValidateSlugs(
     }
   }
 
-  const deduped = Array.from(new Set(tokens)).sort((a, b) => a.localeCompare(b));
+  const deduped = Array.from(new Set(tokens)).sort((a, b) =>
+    a.localeCompare(b),
+  );
   if (deduped.length > TILE_FILTER_MAX_VALUES) {
     return { ok: false, error: `Too many ${key} filter values` };
   }
@@ -49,7 +50,9 @@ function extractAndValidateSlugs(
  * Parses and validates tile route query parameters (`state`, `era`, `track`,
  * `tradition`, `setting`, `facility`), reusing `templeFilterQuerySchema` semantics.
  */
-export function parseTileFilterParams(searchParams: URLSearchParams): ParseTileFiltersResult {
+export function parseTileFilterParams(
+  searchParams: URLSearchParams,
+): ParseTileFiltersResult {
   const stateRaw = searchParams.get("state")?.trim().toLowerCase() || null;
   const eraRaw = searchParams.get("era")?.trim() || null;
   const trackRaw = searchParams.get("track")?.trim() || null;
@@ -98,13 +101,17 @@ export function buildTileMvtQuery(
   z: number,
   x: number,
   y: number,
-  filters: TileQueryFilters
+  filters: TileQueryFilters,
 ): RawBuilder<{ mvt: Buffer | null }> {
   const stateFilter = filters.state
     ? sql`AND t.state_id = (SELECT id FROM states WHERE slug = ${filters.state} LIMIT 1)`
     : sql``;
-  const eraFilter = filters.era ? sql`AND t.era_category = ${filters.era}` : sql``;
-  const trackFilter = filters.track ? sql`AND t.admission_track = ${filters.track}` : sql``;
+  const eraFilter = filters.era
+    ? sql`AND t.era_category = ${filters.era}`
+    : sql``;
+  const trackFilter = filters.track
+    ? sql`AND t.admission_track = ${filters.track}`
+    : sql``;
 
   const traditionFilter =
     filters.traditions.length > 0
