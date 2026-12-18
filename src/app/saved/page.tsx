@@ -19,6 +19,12 @@ import {
 } from "lucide-react";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { totalPathDistanceKm } from "@/lib/geo/distance";
+import {
+  buildMultiStopDirectionsLegs,
+  buildSingleStopDirectionsUrl,
+} from "@/lib/geo/google-maps";
+import { GoogleMapsExportButton } from "@/components/circuits/google-maps-export-button";
 
 export interface TempleDetail {
   id: string;
@@ -40,45 +46,54 @@ export interface TempleDetail {
   specialities?: string[];
   features?: string[];
   history?: any[];
-  visit?: { morning?: string; evening?: string; accessibility?: string; transport?: string };
+  visit?: {
+    morning?: string;
+    evening?: string;
+    accessibility?: string;
+    transport?: string;
+  };
   sourceStatus?: string;
 }
 
-function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
-  const R = 6371;
-  const toRad = (d: number) => (d * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLng = toRad(lng2 - lng1);
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
-  return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-}
-
 function normalizeTemple(raw: any): TempleDetail {
-  const name = raw?.name?.primary ?? raw?.name_en ?? raw?.name ?? raw?.title ?? raw?.slug ?? "Unknown Temple";
+  const name =
+    raw?.name?.primary ??
+    raw?.name_en ??
+    raw?.name ??
+    raw?.title ??
+    raw?.slug ??
+    "Unknown Temple";
   const nameTe = raw?.name?.local ?? raw?.name_te ?? raw?.nameTe ?? null;
-  const districtName = raw?.district?.name ?? raw?.districtName ?? raw?.district_name ?? "India";
-  const districtSlug = raw?.district?.slug ?? raw?.districtSlug ?? raw?.district_slug ?? "unknown";
-  const stateSlug = raw?.state?.slug ?? raw?.stateSlug ?? raw?.state_slug ?? "andhra-pradesh";
-  const locality = raw?.locality?.en ?? raw?.locality_en ?? raw?.locality ?? districtName;
+  const districtName =
+    raw?.district?.name ?? raw?.districtName ?? raw?.district_name ?? "India";
+  const districtSlug =
+    raw?.district?.slug ?? raw?.districtSlug ?? raw?.district_slug ?? "unknown";
+  const stateSlug =
+    raw?.state?.slug ?? raw?.stateSlug ?? raw?.state_slug ?? "andhra-pradesh";
+  const locality =
+    raw?.locality?.en ?? raw?.locality_en ?? raw?.locality ?? districtName;
   const lat =
     typeof raw?.location?.latitude === "number"
       ? raw.location.latitude
       : typeof raw?.latitude === "number"
-      ? raw.latitude
-      : typeof raw?.lat === "number"
-      ? raw.lat
-      : null;
+        ? raw.latitude
+        : typeof raw?.lat === "number"
+          ? raw.lat
+          : null;
   const lng =
     typeof raw?.location?.longitude === "number"
       ? raw.location.longitude
       : typeof raw?.longitude === "number"
-      ? raw.longitude
-      : typeof raw?.lng === "number"
-      ? raw.lng
-      : null;
-  const overview = raw?.overview?.summary ?? raw?.summary_en ?? raw?.overview ?? raw?.description ?? "";
+        ? raw.longitude
+        : typeof raw?.lng === "number"
+          ? raw.lng
+          : null;
+  const overview =
+    raw?.overview?.summary ??
+    raw?.summary_en ??
+    raw?.overview ??
+    raw?.description ??
+    "";
   return {
     id: raw?.id ?? raw?.slug,
     slug: raw?.slug ?? raw?.canonical_slug ?? raw?.id,
@@ -90,12 +105,19 @@ function normalizeTemple(raw: any): TempleDetail {
     districtName,
     districtSlug,
     districtNameTe: raw?.district?.localName ?? raw?.districtNameTe ?? null,
-    deity: raw?.traditions?.[0]?.name ?? raw?.deity ?? raw?.primaryDeity ?? "Sacred Kshetram",
+    deity:
+      raw?.traditions?.[0]?.name ??
+      raw?.deity ??
+      raw?.primaryDeity ??
+      "Sacred Kshetram",
     setting: raw?.settings?.[0]?.name ?? raw?.setting ?? "Town",
     lat,
     lng,
-    overview: overview || "Architectural and historical overview is currently being compiled.",
-    overviewTe: raw?.overview?.summaryTe ?? raw?.summary_te ?? raw?.overviewTe ?? null,
+    overview:
+      overview ||
+      "Architectural and historical overview is currently being compiled.",
+    overviewTe:
+      raw?.overview?.summaryTe ?? raw?.summary_te ?? raw?.overviewTe ?? null,
     specialities: (raw?.specialities ?? raw?.temple_specialities ?? [])
       .map((s: any) => (typeof s === "string" ? s : s.text))
       .filter(Boolean),
@@ -117,12 +139,16 @@ function SavedPlacesContent() {
             .map((s) => s.trim())
             .filter(Boolean)
         : [],
-    [sharedIdsParam]
+    [sharedIdsParam],
   );
 
-  const [liveTemples, setLiveTemples] = useState<Record<string, TempleDetail> | null>(null);
+  const [liveTemples, setLiveTemples] = useState<Record<
+    string,
+    TempleDetail
+  > | null>(null);
   const [missingIds, setMissingIds] = useState<string[]>([]);
-  const { savedTempleIds, removeSave, clearAllSaved, addSave } = useSavedPlaces();
+  const { savedTempleIds, removeSave, clearAllSaved, addSave } =
+    useSavedPlaces();
   const { language: locale } = useLanguage();
   const [copied, setCopied] = useState(false);
 
@@ -138,10 +164,10 @@ function SavedPlacesContent() {
     const ctrl = new AbortController();
     Promise.allSettled(
       activeIds.map((id) =>
-        fetch(`/api/v1/temples/${encodeURIComponent(id)}`, { signal: ctrl.signal }).then((r) =>
-          r.ok ? r.json() : Promise.reject(r.status)
-        )
-      )
+        fetch(`/api/v1/temples/${encodeURIComponent(id)}`, {
+          signal: ctrl.signal,
+        }).then((r) => (r.ok ? r.json() : Promise.reject(r.status))),
+      ),
     )
       .then((results) => {
         const map: Record<string, TempleDetail> = {};
@@ -192,7 +218,11 @@ function SavedPlacesContent() {
   };
 
   const handleClearAll = () => {
-    if (window.confirm("Are you sure you want to remove all saved temples from this device?")) {
+    if (
+      window.confirm(
+        "Are you sure you want to remove all saved temples from this device?",
+      )
+    ) {
       clearAllSaved();
     }
   };
@@ -221,17 +251,28 @@ function SavedPlacesContent() {
 
   // Real Haversine straight-line distance across stops with verified coordinates
   const estimatedKm = useMemo(() => {
-    const withCoords = savedTemples.filter(
-      (t): t is TempleDetail & { lat: number; lng: number } =>
-        typeof t.lat === "number" && typeof t.lng === "number"
-    );
+    const withCoords = savedTemples
+      .filter(
+        (t): t is TempleDetail & { lat: number; lng: number } =>
+          typeof t.lat === "number" && typeof t.lng === "number",
+      )
+      .map((t) => ({ lat: t.lat, lng: t.lng }));
     if (withCoords.length < 2) return null;
-    let total = 0;
-    for (let i = 1; i < withCoords.length; i++) {
-      total += haversineKm(withCoords[i - 1].lat, withCoords[i - 1].lng, withCoords[i].lat, withCoords[i].lng);
-    }
-    return Math.round(total);
+    return Math.round(totalPathDistanceKm(withCoords));
   }, [savedTemples]);
+
+  const navigationLegs = useMemo(
+    () =>
+      buildMultiStopDirectionsLegs(
+        savedTemples.map((temple, index) => ({
+          lat: temple.lat,
+          lng: temple.lng,
+          query: `${temple.name} ${temple.districtName}`.trim(),
+          stopNumber: index + 1,
+        })),
+      ),
+    [savedTemples],
+  );
 
   return (
     <div
@@ -256,11 +297,14 @@ function SavedPlacesContent() {
             textAlign: "center",
           }}
         >
-          {missingIds.length} saved place(s) could not be resolved from the live catalog.
+          {missingIds.length} saved place(s) could not be resolved from the live
+          catalog.
         </div>
       )}
 
-      <div style={{ maxWidth: 880, margin: "0 auto", padding: "28px 20px 80px" }}>
+      <div
+        style={{ maxWidth: 880, margin: "0 auto", padding: "28px 20px 80px" }}
+      >
         <div
           style={{
             display: "flex",
@@ -285,10 +329,16 @@ function SavedPlacesContent() {
                   ? "Shared Pilgrimage Itinerary"
                   : "భాగస్వామ్య యాత్రా ప్రణాళిక"
                 : locale === "en"
-                ? "Saved Sacred Places"
-                : "భద్రపరచిన పుణ్యక్షేత్రాలు"}
+                  ? "Saved Sacred Places"
+                  : "భద్రపరచిన పుణ్యక్షేత్రాలు"}
             </h1>
-            <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
+            <p
+              style={{
+                fontSize: 14,
+                color: "var(--color-soft-stone)",
+                margin: 0,
+              }}
+            >
               {isSharedView
                 ? "Viewing a shared pilgrimage list. Save it to this device to customize your own sequence."
                 : "Your custom pilgrimage wishlist and visit sequence stored privately on this device."}
@@ -296,7 +346,19 @@ function SavedPlacesContent() {
           </div>
 
           {savedTemples.length > 0 && (
-            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+                flexWrap: "wrap",
+              }}
+            >
+              <GoogleMapsExportButton
+                legs={navigationLegs}
+                disabledReason="Save at least 2 temples with location data to open multi-stop directions."
+              />
+
               {isSharedView && (
                 <button
                   type="button"
@@ -336,7 +398,11 @@ function SavedPlacesContent() {
                   cursor: "pointer",
                 }}
               >
-                {copied ? <CheckCircle2 size={14} color="#16a34a" /> : <Share2 size={14} />}
+                {copied ? (
+                  <CheckCircle2 size={14} color="#16a34a" />
+                ) : (
+                  <Share2 size={14} />
+                )}
                 <span>{copied ? "Share Link Copied" : "Share Itinerary"}</span>
               </button>
 
@@ -397,8 +463,14 @@ function SavedPlacesContent() {
               borderRadius: 8,
             }}
           >
-            <Bookmark size={40} color="var(--color-aged-brass)" style={{ margin: "0 auto 16px" }} />
-            <h2 style={{ fontSize: 20, fontWeight: 600, margin: "0 0 8px" }}>No saved temples yet</h2>
+            <Bookmark
+              size={40}
+              color="var(--color-aged-brass)"
+              style={{ margin: "0 auto 16px" }}
+            />
+            <h2 style={{ fontSize: 20, fontWeight: 600, margin: "0 0 8px" }}>
+              No saved temples yet
+            </h2>
             <p
               style={{
                 fontSize: 14,
@@ -408,8 +480,9 @@ function SavedPlacesContent() {
                 lineHeight: 1.6,
               }}
             >
-              Explore temples across India on the interactive living atlas and tap &quot;Save Place&quot; on any shrine
-              profile to build your personalized pilgrimage plan.
+              Explore temples across India on the interactive living atlas and
+              tap &quot;Save Place&quot; on any shrine profile to build your
+              personalized pilgrimage plan.
             </p>
             <Link
               href="/"
@@ -448,7 +521,14 @@ function SavedPlacesContent() {
                 gap: 16,
               }}
             >
-              <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+              <div
+                style={{
+                  display: "flex",
+                  alignItems: "center",
+                  gap: 20,
+                  flexWrap: "wrap",
+                }}
+              >
                 <div>
                   <small
                     style={{
@@ -461,7 +541,9 @@ function SavedPlacesContent() {
                   >
                     Selected Shrines
                   </small>
-                  <strong style={{ fontSize: 15 }}>{savedTemples.length} Temples</strong>
+                  <strong style={{ fontSize: 15 }}>
+                    {savedTemples.length} Temples
+                  </strong>
                 </div>
                 <div>
                   <small
@@ -492,7 +574,9 @@ function SavedPlacesContent() {
                     >
                       Straight-Line Span
                     </small>
-                    <strong style={{ fontSize: 15 }}>~{estimatedKm.toLocaleString()} km</strong>
+                    <strong style={{ fontSize: 15 }}>
+                      ~{estimatedKm.toLocaleString()} km
+                    </strong>
                   </div>
                 )}
               </div>
@@ -501,12 +585,11 @@ function SavedPlacesContent() {
             {/* List of Saved Temples */}
             <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
               {savedTemples.map((temple, index) => {
-                const directionsHref =
-                  typeof temple.lat === "number" && typeof temple.lng === "number"
-                    ? `https://www.google.com/maps/search/?api=1&query=${temple.lat},${temple.lng}`
-                    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                        `${temple.name} ${temple.districtName}`
-                      )}`;
+                const directionsHref = buildSingleStopDirectionsUrl({
+                  lat: temple.lat,
+                  lng: temple.lng,
+                  query: `${temple.name} ${temple.districtName}`.trim(),
+                });
 
                 return (
                   <div
@@ -552,7 +635,14 @@ function SavedPlacesContent() {
                         }}
                       >
                         <div>
-                          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 8,
+                              marginBottom: 4,
+                            }}
+                          >
                             <span
                               style={{
                                 fontSize: 10.5,
@@ -580,8 +670,16 @@ function SavedPlacesContent() {
                             </span>
                           </div>
 
-                          <h3 style={{ fontSize: 18, fontWeight: 700, margin: "0 0 2px" }}>
-                            {locale === "en" ? temple.name : temple.nameTe || temple.name}
+                          <h3
+                            style={{
+                              fontSize: 18,
+                              fontWeight: 700,
+                              margin: "0 0 2px",
+                            }}
+                          >
+                            {locale === "en"
+                              ? temple.name
+                              : temple.nameTe || temple.name}
                           </h3>
 
                           {temple.nameTe && (
@@ -614,14 +712,21 @@ function SavedPlacesContent() {
                         </div>
 
                         {!isSharedView && (
-                          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                          <div
+                            style={{
+                              display: "flex",
+                              alignItems: "center",
+                              gap: 8,
+                            }}
+                          >
                             <button
                               type="button"
                               onClick={() => handleRemove(temple.id)}
                               title="Remove from saved places"
                               style={{
                                 background: "none",
-                                border: "1px solid var(--color-light-sandalwood)",
+                                border:
+                                  "1px solid var(--color-light-sandalwood)",
                                 borderRadius: 4,
                                 padding: "6px 8px",
                                 color: "var(--color-soft-stone)",
@@ -642,7 +747,9 @@ function SavedPlacesContent() {
                           margin: "10px 0 14px",
                         }}
                       >
-                        {locale === "en" ? temple.overview : temple.overviewTe || temple.overview}
+                        {locale === "en"
+                          ? temple.overview
+                          : temple.overviewTe || temple.overview}
                       </p>
 
                       <div
@@ -671,23 +778,25 @@ function SavedPlacesContent() {
                           <ChevronRight size={14} />
                         </Link>
 
-                        <a
-                          href={directionsHref}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          style={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: 4,
-                            fontSize: 12,
-                            color: "var(--color-soft-stone)",
-                            textDecoration: "none",
-                          }}
-                        >
-                          <Navigation size={12} />
-                          <span>Directions</span>
-                          <ExternalLink size={10} />
-                        </a>
+                        {directionsHref && (
+                          <a
+                            href={directionsHref}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            style={{
+                              display: "inline-flex",
+                              alignItems: "center",
+                              gap: 4,
+                              fontSize: 12,
+                              color: "var(--color-soft-stone)",
+                              textDecoration: "none",
+                            }}
+                          >
+                            <Navigation size={12} />
+                            <span>Directions</span>
+                            <ExternalLink size={10} />
+                          </a>
+                        )}
                       </div>
                     </div>
                   </div>
@@ -703,7 +812,13 @@ function SavedPlacesContent() {
 
 export default function SavedPlacesPage() {
   return (
-    <Suspense fallback={<div style={{ padding: 40, textAlign: "center" }}>Loading saved places…</div>}>
+    <Suspense
+      fallback={
+        <div style={{ padding: 40, textAlign: "center" }}>
+          Loading saved places…
+        </div>
+      }
+    >
       <SavedPlacesContent />
     </Suspense>
   );
