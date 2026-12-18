@@ -1,3 +1,5 @@
+import type { PublishedTempleProfile } from "@/lib/repositories/temple-repository";
+
 // Local TempleDetail view-model (decoupled from mock fixtures — DB is authority)
 export interface TempleDetail {
   id: string;
@@ -13,8 +15,8 @@ export interface TempleDetail {
   districtNameTe: string | null;
   deity: string;
   deityTe?: string;
-  setting: "Hill" | "River" | "Coast" | "Town" | "Forest";
-  settingIcon: "mountain" | "waves" | "building-2" | "trees";
+  setting: string;
+  settingIcon: string;
   lat: number | null;
   lng: number | null;
   overview: string;
@@ -22,7 +24,7 @@ export interface TempleDetail {
   specialities: string[];
   features: string[];
   history: Array<{
-    kind: "official_record" | "inscription" | "scholarly_interpretation" | "oral_tradition";
+    kind: string;
     label: string;
     text: string;
     periodLabel?: string | null;
@@ -35,71 +37,188 @@ export interface TempleDetail {
     etiquette?: string;
     accessibility?: string;
     transport?: string;
+    scheduleStatus?: "verified" | "stale" | "unknown";
+    verifiedAt?: string;
+    scheduleNotes?: string;
   };
   sourceStatus: string;
   evidenceTier: "source_attributed" | "community_attributed" | "governed";
 }
 
-export function mapPublishedToDetail(published: any): TempleDetail {
-  const name = published?.name?.primary || published?.name_en || "Unknown Temple";
-  const nameTe = published?.name?.local || published?.name_te || null;
-  const districtName = published?.district?.name || published?.districtName || "India";
-  const districtSlug = published?.district?.slug || published?.districtSlug || "unknown";
-  const districtNameTe = published?.district?.localName || published?.districtNameTe || null;
+const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 
-  const lat = typeof published?.location?.latitude === "number" ? published.location.latitude : published?.latitude;
-  const lng = typeof published?.location?.longitude === "number" ? published.location.longitude : published?.longitude;
+function formatTime12h(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return "";
+  if (/[ap]\.?m\.?$/i.test(trimmed)) return trimmed;
+  const match = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(trimmed);
+  if (!match) return trimmed;
+  const hours = Number(match[1]);
+  const minutes = match[2];
+  if (hours < 0 || hours > 23) return trimmed;
+  const period = hours >= 12 ? "PM" : "AM";
+  const h12 = hours % 12 === 0 ? 12 : hours % 12;
+  return `${h12}:${minutes} ${period}`;
+}
 
-  const overview = published?.overview?.summary || published?.overview || published?.summary_en || "";
-  const overviewTe = published?.overview?.summaryTe || published?.summary_te || null;
+function parseStartHour(raw: string): number | null {
+  const trimmed = raw.trim();
+  const match24 = /^(\d{1,2}):(\d{2})(?::\d{2})?$/.exec(trimmed);
+  if (match24) {
+    const hours = Number(match24[1]);
+    return hours >= 0 && hours <= 23 ? hours : null;
+  }
+  const match12 = /^(\d{1,2}):(\d{2})\s*([ap])\.?m\.?$/i.exec(trimmed);
+  if (match12) {
+    let hours = Number(match12[1]) % 12;
+    if (match12[3].toLowerCase() === "p") hours += 12;
+    return hours;
+  }
+  return null;
+}
 
-  const specialities: string[] = (published?.specialities || published?.temple_specialities || [])
-    .map((s: any) => (typeof s === "string" ? s : s.text))
+function classifyWindowBucket(
+  label: string,
+  opensAt: string,
+): "morning" | "evening" {
+  const normalized = label.toLowerCase();
+  if (/(morning|forenoon|suprabhatam|\bam\b)/.test(normalized)) {
+    return "morning";
+  }
+  if (/(evening|afternoon|night|sayaraksha|\bpm\b)/.test(normalized)) {
+    return "evening";
+  }
+  const startHour = parseStartHour(opensAt);
+  return startHour !== null && startHour >= 12 ? "evening" : "morning";
+}
+
+function formatWeeklyWindows(
+  weekly: NonNullable<PublishedTempleProfile["schedule"]>["weekly"],
+): { morning?: string; evening?: string } {
+  const morningRanges: string[] = [];
+  const eveningRanges: string[] = [];
+
+  for (const w of weekly) {
+    const open = formatTime12h(w.opensAt);
+    const close = formatTime12h(w.closesAt);
+    if (!open || !close) continue;
+    const range = `${open} – ${close}`;
+    const bucket = classifyWindowBucket(w.label ?? "", w.opensAt);
+    const target = bucket === "morning" ? morningRanges : eveningRanges;
+    if (!target.includes(range)) {
+      target.push(range);
+    }
+  }
+
+  return {
+    morning: morningRanges.length > 0 ? morningRanges.join(", ") : undefined,
+    evening: eveningRanges.length > 0 ? eveningRanges.join(", ") : undefined,
+  };
+}
+
+export function mapPublishedToDetail(
+  published: PublishedTempleProfile,
+  options?: { now?: Date },
+): TempleDetail {
+  const name = published.name.primary || "Unknown Temple";
+  const nameTe = published.name.local || null;
+  const districtName = published.district.name || "India";
+  const districtSlug = published.district.slug || "unknown";
+  const districtNameTe = published.district.localName || null;
+
+  const lat =
+    typeof published.location?.latitude === "number"
+      ? published.location.latitude
+      : null;
+  const lng =
+    typeof published.location?.longitude === "number"
+      ? published.location.longitude
+      : null;
+
+  const overview = published.overview.summary || "";
+
+  const specialities: string[] = published.specialities
+    .map((s) => s.text)
     .filter(Boolean);
 
-  const claims = (published?.claims || []).map((c: any) => ({
-    kind: c.kind || "record",
-    label: c.periodLabel || c.period_label || c.kind || "Record",
+  const claims = published.claims.map((c) => ({
+    kind: c.kind || "official_record",
+    label: c.periodLabel || c.kind || "Record",
     text: c.text,
-    periodLabel: c.periodLabel || c.period_label || null,
+    periodLabel: c.periodLabel || null,
     confidence: c.confidence || "low",
   }));
 
-  const schedule = published?.schedule || published?.temple_schedules || null;
-  const scheduleStatus: string | null = schedule?.verification_status || published?.scheduleStatus || null;
-  const isStale = scheduleStatus === "stale";
-  const isUnknown = !schedule || scheduleStatus === "unknown" || !schedule?.verified_at;
+  const schedule = published.schedule;
+  const rawScheduleStatus = schedule?.verificationStatus ?? null;
+  const verifiedAt = schedule?.verifiedAt ?? null;
+  const parsedVerifiedAt = verifiedAt ? new Date(verifiedAt) : null;
+  const hasValidVerifiedAt =
+    parsedVerifiedAt !== null && !Number.isNaN(parsedVerifiedAt.getTime());
 
-  const facilities = published?.facilities || published?.temple_facilities || [];
+  const isUnknown =
+    !schedule ||
+    (rawScheduleStatus !== "verified" && rawScheduleStatus !== "stale") ||
+    !hasValidVerifiedAt;
+
+  const now = options?.now ?? new Date();
+  const isExpiredByAge =
+    hasValidVerifiedAt &&
+    now.getTime() - parsedVerifiedAt.getTime() > NINETY_DAYS_MS;
+
+  const effectiveScheduleStatus: "verified" | "stale" | "unknown" = isUnknown
+    ? "unknown"
+    : rawScheduleStatus === "stale" || isExpiredByAge
+      ? "stale"
+      : "verified";
+
+  const facilities = published.facilities;
   const hasStepFree = facilities.some(
-    (f: any) => f.slug === "step_free_approach" && (f.status === "available" || f.status === "limited")
+    (f) =>
+      f.slug === "step_free_approach" &&
+      (f.status === "available" || f.status === "limited"),
   );
 
-  const evidenceTier: TempleDetail["evidenceTier"] = published?.evidenceTier || "governed";
+  const evidenceTier: TempleDetail["evidenceTier"] = published.evidenceTier;
+
+  const accessibility =
+    published.visit.accessibilityNote?.trim() ||
+    (hasStepFree
+      ? "Step-free approach available at main prakara entrance."
+      : undefined);
+  const transport = published.visit.transportNote?.trim() || undefined;
 
   // Honesty rule (docs/editorial/content-admission.md): never synthesize default darshan timings.
-  const visit =
-    evidenceTier === "community_attributed" || isUnknown
-      ? {
-          morning: undefined,
-          evening: undefined,
-          bestWindow: undefined,
-          etiquette: undefined,
-          accessibility: hasStepFree ? "Step-free approach available at main prakara entrance." : undefined,
-          transport: published?.location?.addressLine ? `Address: ${published.location.addressLine}` : undefined,
-        }
-      : {
-          morning: isStale
-            ? `Timings last verified ${schedule?.verified_at ? new Date(schedule.verified_at).toLocaleDateString() : "previously"} — confirm locally before visiting.`
-            : schedule?.notes_en || undefined,
-          evening: undefined,
-          bestWindow: schedule?.best_window || undefined,
-          etiquette: schedule?.etiquette || undefined,
-          accessibility: hasStepFree ? "Step-free approach available at main prakara entrance." : undefined,
-          transport: published?.location?.addressLine
-            ? `Address: ${published.location.addressLine}`
-            : undefined,
-        };
+  let visit: TempleDetail["visit"];
+  if (evidenceTier === "community_attributed" || isUnknown) {
+    visit = {
+      morning: undefined,
+      evening: undefined,
+      bestWindow: undefined,
+      etiquette: undefined,
+      accessibility,
+      transport,
+      scheduleStatus: "unknown",
+      verifiedAt: undefined,
+      scheduleNotes: undefined,
+    };
+  } else {
+    const formatted = formatWeeklyWindows(schedule.weekly ?? []);
+    const notes = schedule.notes?.trim() || undefined;
+    const hasWindows = Boolean(formatted.morning || formatted.evening);
+
+    visit = {
+      morning: hasWindows ? formatted.morning : notes,
+      evening: formatted.evening,
+      bestWindow: published.visit.bestWindow?.trim() || undefined,
+      etiquette: published.visit.etiquette?.trim() || undefined,
+      accessibility,
+      transport,
+      scheduleStatus: effectiveScheduleStatus,
+      verifiedAt: verifiedAt ?? undefined,
+      scheduleNotes: hasWindows ? notes : undefined,
+    };
+  }
 
   const sourceStatus =
     evidenceTier === "community_attributed"
@@ -110,38 +229,31 @@ export function mapPublishedToDetail(published: any): TempleDetail {
           ? `Documented — ${claims.length} verified epigraphical/historical record(s)`
           : "Archival and epigraphical documentation in progress";
 
+  const primaryTradition =
+    published.traditions.find((t) => t.primary) ?? published.traditions[0];
+
   return {
-    id: published?.id,
-    slug: published?.slug || published?.canonical_slug,
-    stateSlug: published?.state?.slug || published?.stateSlug || undefined,
-    stateName: published?.state?.name || published?.stateName || undefined,
+    id: published.id,
+    slug: published.slug,
+    stateSlug: published.state.slug || undefined,
+    stateName: published.state.name || undefined,
     name,
     nameTe,
-    locality: published?.locality?.en || published?.locality_en || districtName,
-    localityTe: published?.locality?.te || published?.locality_te || null,
+    locality: published.locality.en || districtName,
+    localityTe: published.locality.te || null,
     districtName,
     districtSlug,
     districtNameTe,
-    deity:
-      published?.tradition ||
-      (published?.traditions?.[0]?.name as string) ||
-      published?.primaryDeity ||
-      "Hindu Sacred Kshetram",
-    deityTe: published?.traditionTe || (published?.traditions?.[0]?.nameTe as string) || undefined,
-    setting: ((published?.settings?.[0]?.name as string) ||
-      published?.setting ||
-      "Town") as unknown as TempleDetail["setting"],
-    settingIcon: ((published?.settings?.[0]?.icon as string) ||
-      published?.settingIcon ||
-      "building-2") as TempleDetail["settingIcon"],
-    lat: typeof lat === "number" ? lat : null,
-    lng: typeof lng === "number" ? lng : null,
+    deity: primaryTradition?.name || "Hindu Sacred Kshetram",
+    setting: published.settings[0]?.name || "Town",
+    settingIcon: published.settings[0]?.icon || "building-2",
+    lat,
+    lng,
     overview:
       overview ||
       "Sthala purana and architectural overview are actively being compiled from regional epigraphical gazetteers.",
-    overviewTe,
     specialities,
-    features: facilities.map((f: any) => f.slug).filter(Boolean),
+    features: facilities.map((f) => f.slug).filter(Boolean),
     history: claims,
     visit,
     sourceStatus,

@@ -576,6 +576,7 @@ export class TempleRepository {
       slug: temple.canonical_slug,
       revisionId: temple.published_revision_id || temple.id,
       locale,
+      evidenceTier: temple.evidence_tier,
       name: {
         primary: locale === "te" && temple.name_te ? temple.name_te : temple.name_en,
         local: temple.name_te,
@@ -656,22 +657,26 @@ export class TempleRepository {
             })),
             exceptions: [],
             notes: locale === "te" && schedule.notes_te ? schedule.notes_te : schedule.notes_en,
-            verificationStatus: schedule.verification_status,
-            verifiedAt: schedule.verified_at,
-            expiresAt: schedule.expires_at,
+            verificationStatus: schedule.verification_status as
+              | "verified"
+              | "stale"
+              | "disputed"
+              | "unknown",
+            verifiedAt: schedule.verified_at as string | null,
+            expiresAt: schedule.expires_at as string | null,
           }
         : null,
       visit: {
-        bestWindow: null,
-        etiquette: null,
+        bestWindow: null as string | null,
+        etiquette: null as string | null,
         photographyPolicy: "restricted",
-        dressGuidance: null,
-        accessibilityNote: null,
-        transportNote: null,
-        nearestRail: null,
-        nearestAirport: null,
-        officialPhone: null,
-        officialWebsite: null,
+        dressGuidance: null as string | null,
+        accessibilityNote: null as string | null,
+        transportNote: null as string | null,
+        nearestRail: null as string | null,
+        nearestAirport: null as string | null,
+        officialPhone: null as string | null,
+        officialWebsite: null as string | null,
       },
       facilities: facilities.map((f) => ({
         id: f.id,
@@ -715,3 +720,7 @@ export class TempleRepository {
 }
 
 export const templeRepository = new TempleRepository();
+
+export type PublishedTempleProfile = NonNullable<
+  Awaited<ReturnType<TempleRepository["getPublishedTempleBySlug"]>>
+>;

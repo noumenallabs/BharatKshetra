@@ -3,47 +3,9 @@ import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap } from "@/components/atlas/india-survey-map";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
 import { TempleActions } from "./temple-actions";
+import type { TempleDetail } from "@/lib/domain/temple-detail";
 
-export interface TempleDetail {
-  id: string;
-  slug: string;
-  stateSlug?: string;
-  stateName?: string;
-  name: string;
-  nameTe: string | null;
-  locality: string;
-  localityTe?: string | null;
-  districtName: string;
-  districtSlug: string;
-  districtNameTe: string | null;
-  deity: string;
-  deityTe?: string;
-  setting: string;
-  settingIcon: string;
-  lat: number | null;
-  lng: number | null;
-  overview: string;
-  overviewTe?: string | null;
-  specialities: string[];
-  features: string[];
-  history: Array<{
-    kind: string;
-    label: string;
-    text: string;
-    periodLabel?: string | null;
-    confidence: string;
-  }>;
-  visit: {
-    morning?: string;
-    evening?: string;
-    bestWindow?: string;
-    etiquette?: string;
-    accessibility?: string;
-    transport?: string;
-  };
-  sourceStatus: string;
-  evidenceTier: "source_attributed" | "community_attributed" | "governed";
-}
+export type { TempleDetail };
 
 /** Evidence lanes, kept distinct. Claim kinds map to exactly one lane; nothing is blended. */
 const EVIDENCE_LANES = [
@@ -76,7 +38,26 @@ const TIER_TEXT: Record<TempleDetail["evidenceTier"], string> = {
   community_attributed: "Community pin, not yet reviewed",
 };
 
+const TIER_DETAIL: Record<TempleDetail["evidenceTier"], string> = {
+  governed: "Reviewed against epigraphical and archival sources",
+  source_attributed:
+    "Machine-collected historical citations; editorial verification ongoing",
+  community_attributed:
+    "Crowd-sourced map location only; history and timings unverified",
+};
+
 const NOT_VERIFIED = <span className="tp-missing">Not yet verified</span>;
+
+function formatVerifiedMonth(isoDate: string | undefined): string | null {
+  if (!isoDate) return null;
+  const parsed = new Date(isoDate);
+  if (Number.isNaN(parsed.getTime())) return null;
+  return parsed.toLocaleDateString("en-US", {
+    month: "short",
+    year: "numeric",
+    timeZone: "UTC",
+  });
+}
 
 function clean(value: string | null | undefined): string | null {
   return value && value.trim() ? value.trim() : null;
@@ -119,6 +100,11 @@ const CSS = `
 .tp-dl > div { border-top: 1px solid var(--color-bk-rule); padding: 14px 0 16px; }
 .tp-dl dt { font-size: 13px; color: var(--color-bk-ink-3); margin: 0 0 4px; }
 .tp-dl dd { font-size: 16px; line-height: 1.5; color: var(--color-bk-ink); margin: 0; }
+.tp-tier-sub { display: block; font-size: 13px; line-height: 1.45; color: var(--color-bk-ink-3); margin-top: 2px; }
+.tp-timing-val { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; font-variant-numeric: tabular-nums; }
+.tp-freshness { font-size: 12px; line-height: 1.4; color: var(--color-bk-ink-3); letter-spacing: 0.02em; }
+.tp-visit-note { font-size: 14px; line-height: 1.55; color: var(--color-bk-ink-3); margin: 16px 0 0; }
+.tp-stale-note { font-size: 14px; line-height: 1.55; color: var(--color-bk-ink-2); margin: 16px 0 0; border-left: 3px solid var(--color-bk-verm); padding-left: 14px; }
 .tp-missing { color: var(--color-bk-ink-3); font-style: italic; }
 .tp-overview { font-size: 18px; line-height: 1.6; color: var(--color-bk-ink-2); max-width: 66ch; margin: 0 0 16px; }
 .tp-note { font-size: 16px; line-height: 1.6; color: var(--color-bk-ink-2); max-width: 66ch; margin: 0; border-left: 3px solid var(--color-bk-rule-strong); padding-left: 16px; }
@@ -184,6 +170,19 @@ export function CanonicalTempleView({
   const locality = clean(temple.locality);
   const visit = temple.visit ?? {};
   const isCommunity = temple.evidenceTier === "community_attributed";
+  const scheduleStatus = visit.scheduleStatus;
+  const isScheduleVerified = !isCommunity && scheduleStatus === "verified";
+  const isScheduleStale = !isCommunity && scheduleStatus === "stale";
+  const verifiedMonth = formatVerifiedMonth(visit.verifiedAt);
+  const freshnessLabel = isScheduleVerified
+    ? verifiedMonth
+      ? `Verified ${verifiedMonth}`
+      : "Verified"
+    : isScheduleStale
+      ? verifiedMonth
+        ? `Last verified ${verifiedMonth}`
+        : "May be outdated"
+      : null;
   const history = temple.history ?? [];
   const specialities = temple.specialities ?? [];
   const features = temple.features ?? [];
@@ -198,9 +197,13 @@ export function CanonicalTempleView({
     lanes.slice(0, i).reduce((sum, l) => sum + l.claims.length, 0),
   );
 
-  const visitRows: Array<{ label: string; value: string | undefined }> = [
-    { label: "Morning hours", value: visit.morning },
-    { label: "Evening hours", value: visit.evening },
+  const visitRows: Array<{
+    label: string;
+    value: string | undefined;
+    isTiming?: boolean;
+  }> = [
+    { label: "Morning hours", value: visit.morning, isTiming: true },
+    { label: "Evening hours", value: visit.evening, isTiming: true },
     { label: "Best window", value: visit.bestWindow },
     { label: "Etiquette", value: visit.etiquette },
     { label: "Accessibility", value: visit.accessibility },
@@ -285,7 +288,16 @@ export function CanonicalTempleView({
                 </div>
                 <div>
                   <dt>Evidence tier</dt>
-                  <dd>{TIER_TEXT[temple.evidenceTier] ?? NOT_VERIFIED}</dd>
+                  <dd>
+                    <span>
+                      {TIER_TEXT[temple.evidenceTier] ?? NOT_VERIFIED}
+                    </span>
+                    {TIER_DETAIL[temple.evidenceTier] && (
+                      <span className="tp-tier-sub">
+                        {TIER_DETAIL[temple.evidenceTier]}
+                      </span>
+                    )}
+                  </dd>
                 </div>
               </dl>
             </section>
@@ -407,13 +419,46 @@ export function CanonicalTempleView({
                 Visit
               </h2>
               <dl className="tp-dl">
-                {visitRows.map((row) => (
-                  <div key={row.label}>
-                    <dt>{row.label}</dt>
-                    <dd>{clean(row.value) ?? NOT_VERIFIED}</dd>
-                  </div>
-                ))}
+                {visitRows.map((row) => {
+                  const value = clean(row.value);
+                  return (
+                    <div key={row.label}>
+                      <dt>{row.label}</dt>
+                      <dd>
+                        {value ? (
+                          row.isTiming && freshnessLabel ? (
+                            <span className="tp-timing-val">
+                              <span>{value}</span>
+                              <span className="tp-freshness">
+                                {freshnessLabel}
+                              </span>
+                            </span>
+                          ) : (
+                            value
+                          )
+                        ) : (
+                          NOT_VERIFIED
+                        )}
+                      </dd>
+                    </div>
+                  );
+                })}
               </dl>
+              {isScheduleStale && (
+                <p className="tp-stale-note" role="status">
+                  Timings last verified {verifiedMonth ?? "previously"} —
+                  schedule may be outdated; confirm locally before visiting.
+                </p>
+              )}
+              {!isCommunity && clean(visit.scheduleNotes) && (
+                <p className="tp-visit-note">{visit.scheduleNotes}</p>
+              )}
+              {isScheduleVerified && !clean(visit.scheduleNotes) && (
+                <p className="tp-visit-note">
+                  Schedule verified from temple records · Confirm festival-day
+                  changes locally.
+                </p>
+              )}
             </section>
 
             <section className="tp-sec" aria-labelledby="tp-sources">
