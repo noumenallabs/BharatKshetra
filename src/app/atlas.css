@@ -570,6 +570,61 @@ position: relative;
   object-fit: cover;
 }
 
+.drawer-hero-photo {
+  margin: 12px 20px 0;
+  border: 1px solid var(--color-bk-rule);
+  background: var(--color-bk-paper);
+  height: 164px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.drawer-hero-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.drawer-schedule-notice {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-bk-ink-3);
+}
+
+.drawer-schedule-notice.is-warn {
+  background: var(--color-status-unverified-wash);
+  border-left: 3px solid var(--color-status-unverified);
+  padding: 6px 10px;
+  color: var(--color-bk-ink);
+}
+
+.drawer-facilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.drawer-facility-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--color-bk-rule);
+  background: var(--color-bk-sheet);
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-bk-ink-2);
+}
+
+.drawer-facility-badge.is-limited {
+  border-left: 2px solid var(--bk-brass);
+  color: var(--bk-brass);
+}
+
 .drawer-head {
   padding: 16px 20px 12px;
   background: var(--color-bk-sheet);

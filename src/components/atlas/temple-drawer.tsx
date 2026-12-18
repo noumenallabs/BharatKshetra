@@ -17,6 +17,19 @@ import {
   Navigation,
 } from "lucide-react";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import {
+  formatFacilityStatus,
+  normalizeTempleFacilities,
+  normalizeTempleFestivals,
+  normalizeTempleMedia,
+  normalizeTempleRelatedRoutes,
+  normalizeTempleVisit,
+  type TempleFacility,
+  type TempleFestival,
+  type TempleMediaItem,
+  type TempleRelatedRoute,
+  type TempleVisit,
+} from "@/lib/domain/temple-detail";
 
 const fetcher = (url: string) =>
   fetch(url, { headers: { accept: "application/json" } }).then(async (r) => {
@@ -85,14 +98,11 @@ interface DrawerTemple {
   history: Array<{ kind: string; label: string; text: string; periodLabel?: string | null; confidence: string }>;
   specialities: string[];
   features: string[];
-  visit: {
-    morning?: string;
-    evening?: string;
-    bestWindow?: string;
-    etiquette?: string;
-    accessibility?: string;
-    transport?: string;
-  };
+  facilities: TempleFacility[];
+  media: TempleMediaItem[];
+  festivals: TempleFestival[];
+  relatedRoutes: TempleRelatedRoute[];
+  visit: TempleVisit;
   sourceStatus: string;
   /** How the record's public content is backed; absent on legacy fixtures = governed. */
   evidenceTier?: "source_attributed" | "community_attributed" | "governed";
@@ -216,37 +226,21 @@ export function TempleDrawer({
           ? data.specialities.map((s: any) => String(s))
           : [];
 
-    const facilities: any[] = Array.isArray(data.facilities) ? data.facilities : [];
-    const features: string[] = facilities
-      .map((f: any) => String(f.slug || f.name_en || f.name || ""))
-      .filter(Boolean);
-
-    let morning: string | undefined;
-    let evening: string | undefined;
-    let bestWindow: string | undefined;
-    let etiquette: string | undefined;
-    let accessibility: string | undefined;
-    let transport: string | undefined;
-    if (data.schedule) {
-      const wins: any[] = Array.isArray(data.scheduleWindows)
-        ? data.scheduleWindows
-        : Array.isArray(data.schedule?.windows)
-          ? data.schedule.windows
-          : [];
-      if (wins.length > 0) {
-        const m = wins[0];
-        if (m.opens_at && m.closes_at) {
-          morning = `${m.opens_at} – ${m.closes_at}`;
-        }
-      }
-      bestWindow = data.schedule.best_window || data.schedule.bestWindow;
-      etiquette = data.schedule.etiquette || data.practices?.[0]?.description;
-      accessibility = data.schedule.accessibility;
-      transport = data.schedule.transport;
-    }
-    if (!etiquette && Array.isArray(data.practices)) {
-      etiquette = data.practices[0]?.description || data.practices[0]?.text;
-    }
+    const primaryName = String(
+      data.name?.primary || data.name_en || data.slug || data.id,
+    );
+    const facilities = normalizeTempleFacilities(
+      data.facilities || data.temple_facilities || [],
+      locale,
+    );
+    const features: string[] = facilities.map((f) => f.name);
+    const media = normalizeTempleMedia(data.media || [], primaryName, locale);
+    const festivals = normalizeTempleFestivals(data.festivals || []);
+    const relatedRoutes = normalizeTempleRelatedRoutes(
+      data.relatedRoutes || [],
+      locale,
+    );
+    const visit = normalizeTempleVisit(data, facilities, locale);
 
     const latVal = data.location?.latitude ?? data.latitude ?? data.lat;
     const lngVal = data.location?.longitude ?? data.longitude ?? data.lng;
@@ -256,7 +250,7 @@ export function TempleDrawer({
       stateSlug: String(data.state?.slug || data.stateSlug || data.state_slug || "andhra-pradesh"),
       lat: typeof latVal === "number" ? latVal : null,
       lng: typeof lngVal === "number" ? lngVal : null,
-      name: String(data.name?.primary || data.name_en || data.slug || data.id),
+      name: primaryName,
       nameTe: data.name?.local || data.name_te || null,
       locality: String(data.locality?.en || data.locality_en || data.locality || ""),
       districtName: String(data.district?.name || data.districtName || ""),
@@ -270,7 +264,11 @@ export function TempleDrawer({
       history,
       specialities: specialities.length > 0 ? specialities : [],
       features,
-      visit: { morning, evening, bestWindow, etiquette, accessibility, transport },
+      facilities,
+      media,
+      festivals,
+      relatedRoutes,
+      visit,
       sourceStatus: sourceStatusText,
       evidenceTier:
         data.evidenceTier || data.evidence_tier || undefined,
@@ -280,7 +278,7 @@ export function TempleDrawer({
         : "unverified",
     };
     return mapped;
-  }, [rawData, open, templeId]);
+  }, [rawData, open, templeId, locale]);
 
   useEffect(() => {
     if (open) {
@@ -489,6 +487,16 @@ export function TempleDrawer({
           </button>
         </div>
       </div>
+
+      {temple.media.length > 0 && (
+        <div className="drawer-hero-photo">
+          <img
+            src={temple.media[0].url}
+            alt={temple.media[0].alt}
+            loading="lazy"
+          />
+        </div>
+      )}
 
       <div className="drawer-head">
         {locationLabel && <small>{locationLabel}</small>}
@@ -732,14 +740,20 @@ export function TempleDrawer({
                 <Clock3 size={16} />
                 <div className="fact-content">
                   <small>{locale === "en" ? "Morning" : "ఉదయం"}</small>
-                  <strong>{temple.visit.morning ?? "—"}</strong>
+                  <strong className="font-tabular">
+                    {temple.visit.morning ??
+                      (locale === "en" ? "Not yet verified" : "ఇంకా ధృవీకరించబడలేదు")}
+                  </strong>
                 </div>
               </div>
               <div className="fact">
                 <Clock3 size={16} />
                 <div className="fact-content">
                   <small>{locale === "en" ? "Evening" : "సాయంత్రం"}</small>
-                  <strong>{temple.visit.evening ?? "—"}</strong>
+                  <strong className="font-tabular">
+                    {temple.visit.evening ??
+                      (locale === "en" ? "Not yet verified" : "ఇంకా ధృవీకరించబడలేదు")}
+                  </strong>
                 </div>
               </div>
               <div className="fact">
@@ -758,7 +772,50 @@ export function TempleDrawer({
               </div>
             </div>
 
+            {temple.visit.scheduleNotice && (
+              <p
+                className={`drawer-schedule-notice font-tabular${
+                  temple.visit.scheduleStatus === "stale" ||
+                  temple.visit.scheduleStatus === "disputed"
+                    ? " is-warn"
+                    : ""
+                }`}
+              >
+                {temple.visit.scheduleNotice}
+              </p>
+            )}
+
+            {temple.facilities.length > 0 && (
+              <div
+                className="drawer-facilities"
+                aria-label={locale === "en" ? "Facilities" : "సౌకర్యాలు"}
+              >
+                {temple.facilities.map((facility, idx) => {
+                  const statusKey = String(facility.status || "unknown")
+                    .trim()
+                    .toLowerCase();
+                  return (
+                    <span
+                      key={facility.id || `${facility.slug}-${idx}`}
+                      className={`drawer-facility-badge${statusKey === "limited" ? " is-limited" : ""}`}
+                      title={facility.note || undefined}
+                    >
+                      <span>{facility.name}</span>
+                      <span aria-hidden="true">·</span>
+                      <span>{formatFacilityStatus(facility.status, locale)}</span>
+                    </span>
+                  );
+                })}
+              </div>
+            )}
+
             <div className="ruled" style={{ marginTop: "16px" }}>
+              {temple.visit.notes && (
+                <div className="ruled-row">
+                  <strong>{locale === "en" ? "Schedule notes" : "సమయ గమనికలు"}</strong>
+                  <span>{temple.visit.notes}</span>
+                </div>
+              )}
               {temple.visit.etiquette && (
                 <div className="ruled-row">
                   <strong>
@@ -777,7 +834,7 @@ export function TempleDrawer({
                   <span>{temple.visit.transport}</span>
                 </div>
               )}
-              {!temple.visit.etiquette && !temple.visit.transport && (
+              {!temple.visit.notes && !temple.visit.etiquette && !temple.visit.transport && (
                 <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>{locale === "en" ? "No visit guidance published yet." : "సందర్శన మార్గదర్శి ఇంకా ప్రచురించబడలేదు."}</p>
               )}
             </div>

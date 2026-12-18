@@ -2,48 +2,14 @@ import Link from "next/link";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap } from "@/components/atlas/india-survey-map";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
+import {
+  formatFacilityStatus,
+  type TempleDetail,
+} from "@/lib/domain/temple-detail";
 import { TempleActions } from "./temple-actions";
+import { TempleGallery } from "./temple-gallery";
 
-export interface TempleDetail {
-  id: string;
-  slug: string;
-  stateSlug?: string;
-  stateName?: string;
-  name: string;
-  nameTe: string | null;
-  locality: string;
-  localityTe?: string | null;
-  districtName: string;
-  districtSlug: string;
-  districtNameTe: string | null;
-  deity: string;
-  deityTe?: string;
-  setting: string;
-  settingIcon: string;
-  lat: number | null;
-  lng: number | null;
-  overview: string;
-  overviewTe?: string | null;
-  specialities: string[];
-  features: string[];
-  history: Array<{
-    kind: string;
-    label: string;
-    text: string;
-    periodLabel?: string | null;
-    confidence: string;
-  }>;
-  visit: {
-    morning?: string;
-    evening?: string;
-    bestWindow?: string;
-    etiquette?: string;
-    accessibility?: string;
-    transport?: string;
-  };
-  sourceStatus: string;
-  evidenceTier: "source_attributed" | "community_attributed" | "governed";
-}
+export type { TempleDetail };
 
 /** Evidence lanes, kept distinct. Claim kinds map to exactly one lane; nothing is blended. */
 const EVIDENCE_LANES = [
@@ -139,12 +105,33 @@ const CSS = `
 .tp-caption { font-size: 13px; line-height: 1.5; color: var(--color-bk-ink-3); margin: 0; font-variant-numeric: tabular-nums; }
 .tp-link { color: var(--color-bk-verm); font-weight: 600; font-size: 15px; }
 .tp-link-row { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 15px; margin: 18px 0 0; }
+.tp-num { font-variant-numeric: tabular-nums; }
+.tp-schedule-warn { display: inline-block; background: var(--color-status-unverified-wash); border-left: 3px solid var(--color-status-unverified); padding: 4px 10px; font-size: 14px; color: var(--color-bk-ink); font-variant-numeric: tabular-nums; }
+.tp-facilities { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+.tp-facility-badge { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--color-bk-rule); background: var(--color-bk-sheet); padding: 5px 11px; font-size: 12px; font-weight: 500; line-height: 1.35; color: var(--color-bk-ink-2); }
+.tp-facility-badge.is-limited { border-left: 2px solid var(--bk-brass); color: var(--bk-brass); }
+.tp-facility-badge.is-unavailable { opacity: 0.72; }
+.tp-festivals { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--color-bk-rule); }
+.tp-festival-item { border-bottom: 1px solid var(--color-bk-rule); padding: 16px 0; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 16px; }
+.tp-festival-main { min-width: 0; flex: 1 1 260px; }
+.tp-festival-name { font-size: 16px; font-weight: 600; color: var(--color-bk-ink); margin: 0; }
+.tp-festival-desc { font-size: 14px; line-height: 1.55; color: var(--color-bk-ink-2); margin: 4px 0 0; max-width: 62ch; }
+.tp-festival-date { font-size: 14px; color: var(--color-bk-ink-3); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tp-circuits { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; }
+.tp-circuit-card { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; border: 1px solid var(--color-bk-rule); background: var(--color-bk-sheet); padding: 18px 20px; text-decoration: none; transition: border-color 150ms ease; }
+.tp-circuit-card:hover { border-color: var(--color-bk-verm); }
+.tp-circuit-card:hover .tp-circuit-title, .tp-circuit-card:hover .tp-circuit-arrow { color: var(--color-bk-verm); }
+.tp-circuit-kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: var(--bk-brass); margin: 0 0 6px; }
+.tp-circuit-title { font-size: 16px; font-weight: 500; line-height: 1.4; color: var(--color-bk-ink); margin: 0; }
+.tp-circuit-stop { font-size: 13px; color: var(--color-bk-ink-3); margin: 4px 0 0; font-variant-numeric: tabular-nums; }
+.tp-circuit-arrow { color: var(--color-bk-ink-3); flex-shrink: 0; margin-top: 2px; }
 /* keep axis labels legible on phones: scroll rather than shrink */
 .tp-ribbon { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .tp-ribbon > * { min-width: 520px; }
 @media (min-width: 600px) {
   .tp-dl { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
   .tp-subgrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
+  .tp-circuits { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); }
 }
 @media (max-width: 899px) {
   .tp-hero { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -186,7 +173,16 @@ export function CanonicalTempleView({
   const isCommunity = temple.evidenceTier === "community_attributed";
   const history = temple.history ?? [];
   const specialities = temple.specialities ?? [];
-  const features = temple.features ?? [];
+  const facilities = temple.facilities ?? [];
+  const media = temple.media ?? [];
+  const festivals = temple.festivals ?? [];
+  const relatedRoutes = temple.relatedRoutes ?? [];
+  const features =
+    facilities.length > 0
+      ? facilities.map(
+          (f) => `${f.name} · ${formatFacilityStatus(f.status, "en")}`,
+        )
+      : (temple.features ?? []);
 
   const lanes = EVIDENCE_LANES.map((lane) => ({
     ...lane,
@@ -198,14 +194,30 @@ export function CanonicalTempleView({
     lanes.slice(0, i).reduce((sum, l) => sum + l.claims.length, 0),
   );
 
-  const visitRows: Array<{ label: string; value: string | undefined }> = [
-    { label: "Morning hours", value: visit.morning },
-    { label: "Evening hours", value: visit.evening },
-    { label: "Best window", value: visit.bestWindow },
-    { label: "Etiquette", value: visit.etiquette },
+  const isScheduleWarn =
+    visit.scheduleStatus === "stale" || visit.scheduleStatus === "disputed";
+
+  const visitRows: Array<{
+    label: string;
+    value: string | undefined;
+    tabular?: boolean;
+    warn?: boolean;
+    optional?: boolean;
+  }> = [
+    { label: "Morning hours", value: visit.morning, tabular: true },
+    { label: "Evening hours", value: visit.evening, tabular: true },
+    {
+      label: "Schedule status",
+      value: visit.scheduleNotice,
+      tabular: true,
+      warn: isScheduleWarn,
+    },
+    { label: "Schedule notes", value: visit.notes, optional: true },
+    { label: "Best window", value: visit.bestWindow, optional: true },
+    { label: "Etiquette", value: visit.etiquette, optional: true },
     { label: "Accessibility", value: visit.accessibility },
-    { label: "Getting there", value: visit.transport },
-  ];
+    { label: "Getting there", value: visit.transport, optional: true },
+  ].filter((row) => !row.optional || Boolean(clean(row.value)));
 
   return (
     <div className="tp">
@@ -259,6 +271,10 @@ export function CanonicalTempleView({
             <TempleActions templeId={temple.id} templeSlug={temple.slug} />
           </div>
         </header>
+
+        {media.length > 0 && (
+          <TempleGallery media={media} templeName={temple.name} />
+        )}
 
         <div className="tp-grid">
           <main className="tp-main">
@@ -407,14 +423,124 @@ export function CanonicalTempleView({
                 Visit
               </h2>
               <dl className="tp-dl">
-                {visitRows.map((row) => (
-                  <div key={row.label}>
-                    <dt>{row.label}</dt>
-                    <dd>{clean(row.value) ?? NOT_VERIFIED}</dd>
-                  </div>
-                ))}
+                {visitRows.map((row) => {
+                  const val = clean(row.value);
+                  return (
+                    <div key={row.label}>
+                      <dt>{row.label}</dt>
+                      <dd className={row.tabular ? "tp-num" : undefined}>
+                        {val ? (
+                          row.warn ? (
+                            <span className="tp-schedule-warn">{val}</span>
+                          ) : (
+                            val
+                          )
+                        ) : (
+                          NOT_VERIFIED
+                        )}
+                      </dd>
+                    </div>
+                  );
+                })}
               </dl>
+
+              {facilities.length > 0 && (
+                <div
+                  className="tp-facilities"
+                  aria-label="Temple facilities and accessibility"
+                >
+                  {facilities.map((facility, idx) => {
+                    const statusKey = String(facility.status || "unknown")
+                      .trim()
+                      .toLowerCase();
+                    const statusLabel = formatFacilityStatus(
+                      facility.status,
+                      "en",
+                    );
+                    const badgeClass =
+                      statusKey === "limited"
+                        ? "tp-facility-badge is-limited"
+                        : statusKey === "unavailable"
+                          ? "tp-facility-badge is-unavailable"
+                          : "tp-facility-badge";
+                    return (
+                      <span
+                        key={facility.id || `${facility.slug}-${idx}`}
+                        className={badgeClass}
+                        title={facility.note || undefined}
+                      >
+                        <span>{facility.name}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{statusLabel}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
             </section>
+
+            {festivals.length > 0 && (
+              <section className="tp-sec" aria-labelledby="tp-festivals">
+                <h2 id="tp-festivals" className="tp-h2">
+                  Festivals
+                </h2>
+                <ul className="tp-festivals">
+                  {festivals.map((festival) => {
+                    const dateLabel = [
+                      clean(festival.lunarDate),
+                      clean(festival.annualDate),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ");
+                    return (
+                      <li key={festival.id} className="tp-festival-item">
+                        <div className="tp-festival-main">
+                          <p className="tp-festival-name">{festival.name}</p>
+                          {clean(festival.description) && (
+                            <p className="tp-festival-desc">
+                              {festival.description}
+                            </p>
+                          )}
+                        </div>
+                        {dateLabel && (
+                          <span className="tp-festival-date">{dateLabel}</span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+
+            {relatedRoutes.length > 0 && (
+              <section className="tp-sec" aria-labelledby="tp-circuits">
+                <h2 id="tp-circuits" className="tp-h2">
+                  Related pilgrimage circuits
+                </h2>
+                <div className="tp-circuits">
+                  {relatedRoutes.map((route) => (
+                    <Link
+                      key={route.id}
+                      href={`/${stateSlug}/routes/${route.slug}`}
+                      className="tp-circuit-card"
+                    >
+                      <div>
+                        <p className="tp-circuit-kicker">Pilgrimage Circuit</p>
+                        <p className="tp-circuit-title">{route.title}</p>
+                        {route.stopOrder > 0 && (
+                          <p className="tp-circuit-stop">
+                            Stop {route.stopOrder}
+                          </p>
+                        )}
+                      </div>
+                      <span className="tp-circuit-arrow">
+                        <Glyph name="arrow" size={18} />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
 
             <section className="tp-sec" aria-labelledby="tp-sources">
               <h2 id="tp-sources" className="tp-h2">
