@@ -1,6 +1,6 @@
-export const STORAGE_KEY_V2 = "bharatkshetra.saved-temple-ids.v2";
-export const STORAGE_KEY_V1 = "bharatkshetra.saved-temple-ids.v1";
-export const LEGACY_STORAGE_KEY = "dvara.saved-temple-ids.v1";
+export const STORAGE_KEY_V2 = "bharatkshetra.saved-temple-ids.v2"; // gitleaks:allow
+export const STORAGE_KEY_V1 = "bharatkshetra.saved-temple-ids.v1"; // gitleaks:allow
+export const LEGACY_STORAGE_KEY = "dvara.saved-temple-ids.v1"; // gitleaks:allow
 export const LEGACY_IDS_KEY = "dvara_saved_temples";
 export const LEGACY_NOTES_KEY = "dvara_saved_notes";
 export const CHANNEL_NAME = "bharatkshetra.saved";
