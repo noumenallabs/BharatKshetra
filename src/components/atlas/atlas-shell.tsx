@@ -398,10 +398,10 @@ export function AtlasShell({
   const hasOpenMobileSheet = showFilters || showSaved || detailsOpen;
   // The tabs give way to the explore sheet at full height and while a temple is selected.
   const tabBarHidden = selectedTemple !== null || sheetSnap === "full";
-  const showTokens = activeFilterCount > 0 && !showFilters;
+  const isDesktop = useIsDesktop();
+  const showTokens = activeFilterCount > 0 && !showFilters && !isDesktop;
   // Desktop state overview: the dock and routes band stack at the bottom of the map area. Measure the
   // stack so the camera centres above it; mobile has no such stack (the sheet's height covers it).
-  const isDesktop = useIsDesktop();
   const showDesktopBottom = isDesktop && !selectedDistrict;
   const bottomStackRef = useRef<HTMLDivElement | null>(null);
   const [bottomStackPx, setBottomStackPx] = useState(0);
@@ -608,6 +608,7 @@ export function AtlasShell({
           filters={filters}
           locale={locale}
           stateName={locale === "te" ? stateNameTe || stateName : stateName}
+          stateSlug={stateSlug}
           district={
             selectedDistrictData
               ? { slug: selectedDistrictData.slug, nameEn: selectedDistrictData.nameEn, nameTe: selectedDistrictData.nameTe }
@@ -617,6 +618,7 @@ export function AtlasShell({
           selectedTempleId={selectedTemple}
           onSelect={handleSheetSelect}
           onOpenDetails={handleOpenDetails}
+          onRemoveFilter={handleFilterChange}
           onClearFilters={handleClearFilters}
           onHeightChange={setSheetHeight}
           onWidthChange={setSheetWidth}

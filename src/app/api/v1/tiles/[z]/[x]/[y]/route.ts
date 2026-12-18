@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
-import { sql } from "kysely";
+import { buildTileMvtQuery, parseTileFilterParams } from "@/lib/atlas/tile-query";
 
 export const dynamic = "force-dynamic";
 
@@ -28,116 +28,17 @@ export async function GET(
   }
 
   const { searchParams } = new URL(request.url);
-  const era = searchParams.get("era");
-  const track = searchParams.get("track");
-  const state = searchParams.get("state");
+  const parsed = parseTileFilterParams(searchParams);
+  if (!parsed.ok) {
+    return new NextResponse(parsed.error, { status: 400 });
+  }
 
   try {
     const db = getDb();
+    const query = buildTileMvtQuery(z, x, y, parsed.filters);
 
-    const stateFilter =
-      state && state !== "all" && state !== "pan-india"
-        ? sql`AND t.state_id = (SELECT id FROM states WHERE slug = ${state} LIMIT 1)`
-        : sql``;
-    const eraFilter =
-      era && era !== "all" ? sql`AND t.era_category = ${era}` : sql``;
-    const trackFilter = track ? sql`AND t.admission_track = ${track}` : sql``;
-
-    // At low zoom levels (z <= 7), thousands of shrines fall into the same few pixels.
-    // Snap to a zoom-scaled degree grid and keep the highest-prominence shrine per cell.
-    // At z >= 8, return every shrine in the tile with full detail.
-    const gridSize =
-      z <= 4 ? 0.18 : z === 5 ? 0.09 : z === 6 ? 0.045 : z === 7 ? 0.02 : 0;
-
-    const query =
-      gridSize > 0
-        ? sql`
-      WITH bounds AS (
-        SELECT
-          ST_TileEnvelope(${z}, ${x}, ${y}) AS env_3857,
-          ST_Transform(ST_TileEnvelope(${z}, ${x}, ${y}), 4326) AS env_4326,
-          ${gridSize}::double precision AS g
-      ),
-      candidates AS (
-        SELECT DISTINCT ON (ST_SnapToGrid(t.location, bounds.g))
-          t.location,
-          t.canonical_slug,
-          t.name_en,
-          t.prominence,
-          d.slug AS district_slug
-        FROM temples t
-        CROSS JOIN bounds
-        LEFT JOIN districts d ON d.id = t.district_id
-        WHERE t.location IS NOT NULL
-          AND t.status = 'published'
-          AND EXISTS (SELECT 1 FROM public_places pp WHERE pp.id = t.id)
-          AND t.location && bounds.env_4326
-          ${stateFilter}
-          ${eraFilter}
-          ${trackFilter}
-        ORDER BY
-          ST_SnapToGrid(t.location, bounds.g),
-          CASE t.prominence
-            WHEN 'flagship' THEN 0
-            WHEN 'standard' THEN 1
-            ELSE 2
-          END,
-          t.id
-      ),
-      mvtgeom AS (
-        SELECT
-          ST_AsMVTGeom(
-            ST_Transform(c.location, 3857),
-            bounds.env_3857,
-            4096,
-            256,
-            true
-          ) AS geom,
-          c.canonical_slug,
-          c.name_en,
-          c.prominence,
-          c.district_slug
-        FROM candidates c
-        CROSS JOIN bounds
-      )
-      SELECT ST_AsMVT(mvtgeom.*, 'temples') AS mvt FROM mvtgeom;
-    `
-        : sql`
-      WITH bounds AS (
-        SELECT
-          ST_TileEnvelope(${z}, ${x}, ${y}) AS env_3857,
-          ST_Transform(ST_TileEnvelope(${z}, ${x}, ${y}), 4326) AS env_4326
-      ),
-      mvtgeom AS (
-        SELECT
-          ST_AsMVTGeom(
-            ST_Transform(t.location, 3857),
-            bounds.env_3857,
-            4096,
-            256,
-            true
-          ) AS geom,
-          t.canonical_slug,
-          t.name_en,
-          t.prominence,
-          t.point_accuracy,
-          d.slug AS district_slug
-        FROM temples t
-        CROSS JOIN bounds
-        LEFT JOIN districts d ON d.id = t.district_id
-        WHERE t.location IS NOT NULL
-          AND t.status = 'published'
-          AND EXISTS (SELECT 1 FROM public_places pp WHERE pp.id = t.id)
-          AND t.location && bounds.env_4326
-          ${stateFilter}
-          ${eraFilter}
-          ${trackFilter}
-      )
-      SELECT ST_AsMVT(mvtgeom.*, 'temples') AS mvt FROM mvtgeom;
-    `;
-
-    const result: any = await query.execute(db);
-    const mvtBuffer: Buffer | undefined = result.rows?.[0]?.mvt;
+    const result = await query.execute(db);
+    const mvtBuffer: Buffer | null | undefined = result.rows?.[0]?.mvt;
 
     if (!mvtBuffer || mvtBuffer.length === 0) {
       return new NextResponse(null, {
