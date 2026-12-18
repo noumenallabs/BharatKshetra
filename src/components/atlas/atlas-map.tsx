@@ -10,6 +10,7 @@ import { Glyph } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import styles from "./map-controls.module.css";
 import { mapPalette, palette } from "@/lib/design/tokens";
+import { buildMvtFilterExpression, combineMvtFilters } from "@/lib/atlas/mvt-filter";
 
 /** Camera area covered by UI (sheet/panel), CSS px. The map centres content in the rest. */
 export interface MapPadding {
@@ -1653,6 +1654,9 @@ export function AtlasMap({
     markersRef.current.forEach((m) => m.remove());
     markersRef.current = [];
 
+    // Compile MapLibre attribute filter for MVT vector layers from active tradition/setting/facility filters
+    const mvtAttrFilter = buildMvtFilterExpression(filters);
+
     if (selectedDistrict) {
       // Stroke for selected district
       map.setPaintProperty("district-stroke", "line-color", [
@@ -1704,7 +1708,6 @@ export function AtlasMap({
         }
         if (
           filters.facility.length > 0 &&
-          t.features.length > 0 &&
           !filters.facility.some((f) => t.features.includes(f))
         ) {
           return false;
@@ -1741,21 +1744,23 @@ export function AtlasMap({
         } catch {}
       }
 
-      // The district's temples are drawn as HTML pins above, so hide their vector dots to avoid double pins.
+      // The district's temples are drawn as HTML pins above, so hide their vector dots to avoid double pins,
+      // while still enforcing any active tradition/setting/facility MVT filters on all remaining vector dots.
       const pinnedIds = activeTemplesToRender.map((t) => t.id);
       const notPinned = [
         "!",
         ["in", ["coalesce", ["get", "canonical_slug"], ["to-string", ["get", "id"]]], ["literal", pinnedIds]],
       ];
+      const combinedMvtFilter = combineMvtFilters(mvtAttrFilter, notPinned);
       ["temples-mvt-dots", "temples-mvt-labels"].forEach((layerId) => {
         try {
-          if (map.getLayer(layerId)) map.setFilter(layerId, notPinned);
+          if (map.getLayer(layerId)) map.setFilter(layerId, combinedMvtFilter);
         } catch {}
       });
     } else {
       ["temples-mvt-dots", "temples-mvt-labels"].forEach((layerId) => {
         try {
-          if (map.getLayer(layerId)) map.setFilter(layerId, null);
+          if (map.getLayer(layerId)) map.setFilter(layerId, mvtAttrFilter);
         } catch {}
       });
 

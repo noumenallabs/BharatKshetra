@@ -2143,6 +2143,10 @@ flex: 1;
   touch-action: none;
 }
 
+.explore-tokens {
+  margin-top: 10px;
+}
+
 .explore-handle {
   display: flex;
   align-items: center;

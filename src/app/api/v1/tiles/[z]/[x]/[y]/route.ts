@@ -60,6 +60,7 @@ export async function GET(
       ),
       candidates AS (
         SELECT DISTINCT ON (ST_SnapToGrid(t.location, bounds.g))
+          t.id,
           t.location,
           t.canonical_slug,
           t.name_en,
@@ -96,7 +97,35 @@ export async function GET(
           c.canonical_slug,
           c.name_en,
           c.prominence,
-          c.district_slug
+          c.district_slug,
+          COALESCE(
+            (
+              SELECT '|' || string_agg(DISTINCT tr.slug, '|' ORDER BY tr.slug) || '|'
+              FROM temple_traditions tt
+              INNER JOIN traditions tr ON tr.id = tt.tradition_id
+              WHERE tt.temple_id = c.id
+            ),
+            ''
+          ) AS tradition_slugs,
+          COALESCE(
+            (
+              SELECT '|' || string_agg(DISTINCT s.slug, '|' ORDER BY s.slug) || '|'
+              FROM temple_settings ts
+              INNER JOIN settings s ON s.id = ts.setting_id
+              WHERE ts.temple_id = c.id
+            ),
+            ''
+          ) AS setting_slugs,
+          COALESCE(
+            (
+              SELECT '|' || string_agg(DISTINCT ft.slug, '|' ORDER BY ft.slug) || '|'
+              FROM temple_facilities tf
+              INNER JOIN facility_types ft ON ft.id = tf.facility_id
+              WHERE tf.temple_id = c.id
+                AND tf.status IN ('available', 'limited')
+            ),
+            ''
+          ) AS facility_slugs
         FROM candidates c
         CROSS JOIN bounds
       )
@@ -121,7 +150,35 @@ export async function GET(
           t.name_en,
           t.prominence,
           t.point_accuracy,
-          d.slug AS district_slug
+          d.slug AS district_slug,
+          COALESCE(
+            (
+              SELECT '|' || string_agg(DISTINCT tr.slug, '|' ORDER BY tr.slug) || '|'
+              FROM temple_traditions tt
+              INNER JOIN traditions tr ON tr.id = tt.tradition_id
+              WHERE tt.temple_id = t.id
+            ),
+            ''
+          ) AS tradition_slugs,
+          COALESCE(
+            (
+              SELECT '|' || string_agg(DISTINCT s.slug, '|' ORDER BY s.slug) || '|'
+              FROM temple_settings ts
+              INNER JOIN settings s ON s.id = ts.setting_id
+              WHERE ts.temple_id = t.id
+            ),
+            ''
+          ) AS setting_slugs,
+          COALESCE(
+            (
+              SELECT '|' || string_agg(DISTINCT ft.slug, '|' ORDER BY ft.slug) || '|'
+              FROM temple_facilities tf
+              INNER JOIN facility_types ft ON ft.id = tf.facility_id
+              WHERE tf.temple_id = t.id
+                AND tf.status IN ('available', 'limited')
+            ),
+            ''
+          ) AS facility_slugs
         FROM temples t
         CROSS JOIN bounds
         LEFT JOIN districts d ON d.id = t.district_id

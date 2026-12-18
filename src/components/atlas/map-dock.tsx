@@ -6,6 +6,8 @@ import { mapPalette } from "@/lib/design/tokens";
 interface MapDockProps {
   districtCount: number;
   templeCount: number;
+  templeCountHasMore?: boolean;
+  filtered?: boolean;
   locale: "en" | "te";
   stateName: string;
   stateNameTe: string | null;
@@ -18,24 +20,40 @@ const CHORO_COLORS = mapPalette.choropleth;
 export function MapDock({
   districtCount,
   templeCount,
+  templeCountHasMore = false,
+  filtered = false,
   locale,
   showChoropleth = false,
 }: MapDockProps) {
+  const districtLabel =
+    locale === "en" ? (districtCount === 1 ? "district" : "districts") : "జిల్లాలు";
+  const templeLabel = filtered
+    ? locale === "en"
+      ? templeCount === 1 && !templeCountHasMore
+        ? "matching temple"
+        : "matching temples"
+      : "సరిపోలే ఆలయాలు"
+    : locale === "en"
+      ? "mapped temples"
+      : "మ్యాప్ చేయబడిన ఆలయాలు";
+
   return (
     <div className="map-dock">
       <div className="summary">
         <div className="summary-item">
           <Map size={17} />
           <span>
-            <strong>{districtCount.toLocaleString()}</strong>{" "}
-            {locale === "en" ? "districts" : "జిల్లాలు"}
+            <strong>{districtCount.toLocaleString()}</strong> {districtLabel}
           </span>
         </div>
         <div className="summary-item">
           <Landmark size={17} />
           <span>
-            <strong>{templeCount.toLocaleString()}</strong>{" "}
-            {locale === "en" ? "mapped temples" : "మ్యాప్ చేయబడిన ఆలయాలు"}
+            <strong>
+              {templeCount.toLocaleString()}
+              {templeCountHasMore ? "+" : ""}
+            </strong>{" "}
+            {templeLabel}
           </span>
         </div>
       </div>

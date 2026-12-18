@@ -21,7 +21,7 @@ import {
   type MapCamera,
 } from "@/lib/atlas/url-state";
 import { useLanguage } from "@/context/LanguageContext";
-import { ExploreSheet, type ExploreTemple, type SheetSnap } from "./explore-sheet";
+import { ExploreSheet, type ExploreSummary, type ExploreTemple, type SheetSnap } from "./explore-sheet";
 import { MapDock } from "./map-dock";
 import { RouteBand, type SacredRoute } from "./route-band";
 import type { DistrictWithCount } from "@/lib/queries/public";
@@ -200,6 +200,7 @@ export function AtlasShell({
   const [sheetHeight, setSheetHeight] = useState(0);
   const [sheetWidth, setSheetWidth] = useState(0);
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>("peek");
+  const [exploreSummary, setExploreSummary] = useState<ExploreSummary | null>(null);
   const { savedTempleIds: savedIds, toggleSave } = useSavedPlaces();
   const savedTempleIds = useMemo(() => new Set(savedIds), [savedIds]);
   const [filters, setFilters] = useState<AtlasFilters>(() => filtersFromUrl(initialUrlState));
@@ -419,8 +420,9 @@ export function AtlasShell({
   }, [showDesktopBottom]);
   const mapPadding = useMemo<MapPadding>(
     // On phones the search bar (and the filter tokens under it) float over the map's top edge.
+    // On desktop the filter tokens live inside the left ExploreSheet header.
     () => ({
-      top: sheetWidth > 0 ? (showTokens ? 52 : 0) : showTokens ? 112 : 72,
+      top: sheetWidth > 0 ? 0 : showTokens ? 112 : 72,
       right: 0,
       bottom: sheetHeight + bottomStackPx,
       left: sheetWidth,
@@ -502,7 +504,7 @@ export function AtlasShell({
       />
 
       <div className="map-area">
-        {showTokens && (
+        {!isDesktop && showTokens && (
           <FilterTokens
             className="atlas-tokens"
             filters={filters}
@@ -608,6 +610,7 @@ export function AtlasShell({
           filters={filters}
           locale={locale}
           stateName={locale === "te" ? stateNameTe || stateName : stateName}
+          stateSlug={stateSlug}
           district={
             selectedDistrictData
               ? { slug: selectedDistrictData.slug, nameEn: selectedDistrictData.nameEn, nameTe: selectedDistrictData.nameTe }
@@ -617,7 +620,9 @@ export function AtlasShell({
           selectedTempleId={selectedTemple}
           onSelect={handleSheetSelect}
           onOpenDetails={handleOpenDetails}
+          onRemoveFilter={handleFilterChange}
           onClearFilters={handleClearFilters}
+          onSummaryChange={setExploreSummary}
           onHeightChange={setSheetHeight}
           onWidthChange={setSheetWidth}
           onSnapChange={setSheetSnap}
@@ -629,8 +634,10 @@ export function AtlasShell({
         {showDesktopBottom && (
           <div className="map-bottom-desktop" ref={bottomStackRef}>
             <MapDock
-              districtCount={districtCount}
-              templeCount={templeCount}
+              districtCount={activeFilterCount > 0 && exploreSummary !== null ? exploreSummary.districtCount : districtCount}
+              templeCount={activeFilterCount > 0 && exploreSummary !== null ? exploreSummary.count : templeCount}
+              templeCountHasMore={activeFilterCount > 0 && exploreSummary !== null ? exploreSummary.hasMore : false}
+              filtered={activeFilterCount > 0 && exploreSummary !== null}
               locale={locale}
               stateName={stateName}
               stateNameTe={stateNameTe}
