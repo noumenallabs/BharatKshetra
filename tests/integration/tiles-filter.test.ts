@@ -102,12 +102,19 @@ describe("GET /api/v1/tiles/[z]/[x]/[y] server-side filter parity (database)", (
     assert.equal(lowZoom.status, 200);
     assert.ok(lowZoom.byteLength > 0);
 
-    const highZoom = await fetchTile(
+    // Srisailam (lat 16.0744, lng 78.8683) is seeded with tradition=shiva and setting=forest.
+    const highZoomMatch = await fetchTile(
+      AP_HIGH_ZOOM,
+      "?state=andhra-pradesh&tradition=shiva&setting=forest",
+    );
+    assert.equal(highZoomMatch.status, 200);
+    assert.ok(highZoomMatch.byteLength > 0);
+
+    const highZoomNonMatch = await fetchTile(
       AP_HIGH_ZOOM,
       "?state=andhra-pradesh&tradition=shiva&setting=hill",
     );
-    assert.equal(highZoom.status, 200);
-    assert.ok(highZoom.byteLength > 0);
+    assert.equal(highZoomNonMatch.status, 204);
 
     const combinedFacility = await fetchTile(
       AP_LOW_ZOOM,
