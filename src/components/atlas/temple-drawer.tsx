@@ -17,12 +17,13 @@ import {
   Navigation,
 } from "lucide-react";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import { InlineErrorState } from "@/components/ui/inline-error-state";
+import { HttpStatusError, isNotFoundError } from "@/lib/http/fetch-error";
 
 const fetcher = (url: string) =>
-  fetch(url, { headers: { accept: "application/json" } }).then(async (r) => {
+  fetch(url, { headers: { accept: "application/json" } }).then((r) => {
     if (!r.ok) {
-      const txt = await r.text().catch(() => "");
-      throw new Error(txt || `HTTP ${r.status}`);
+      throw new HttpStatusError(r.status);
     }
     return r.json();
   });
@@ -120,6 +121,8 @@ export function TempleDrawer({
     data: rawData,
     error,
     isLoading,
+    isValidating,
+    mutate,
   } = useSWR(
     open && templeId
       ? `/api/v1/temples/${encodeURIComponent(templeId)}?locale=${locale}`
@@ -128,11 +131,7 @@ export function TempleDrawer({
     { dedupingInterval: 30000, keepPreviousData: true }
   );
 
-  const fetchError = error
-    ? error instanceof Error
-      ? error.message
-      : String(error)
-    : null;
+  const isNotFound = isNotFoundError(error);
   const loading = isLoading;
 
   const temple = useMemo<DrawerTemple | null>(() => {
@@ -353,9 +352,22 @@ export function TempleDrawer({
     );
   }
 
-  if (fetchError || !temple) {
+  if (error || !temple) {
     return (
-      <aside className="drawer open" role="dialog" aria-label="Temple not found" onKeyDown={handleKeyDown}>
+      <aside
+        className="drawer open"
+        role="dialog"
+        aria-label={
+          isNotFound || !error
+            ? locale === "en"
+              ? "Temple record not available"
+              : "ఆలయ రికార్డు అందుబాటులో లేదు"
+            : locale === "en"
+              ? "Could not load temple record"
+              : "ఆలయ రికార్డు లోడ్ కాలేదు"
+        }
+        onKeyDown={handleKeyDown}
+      >
         <div className="drawer-photo">
           <span className="drawer-kicker">
             <Glyph name="temple" size={18} />
@@ -367,22 +379,56 @@ export function TempleDrawer({
           </div>
         </div>
         <div style={{ padding: 24 }}>
-          <h2 style={{ fontSize: 16, color: "var(--color-black-stone)", marginBottom: 8 }}>
-            {locale === "en" ? "Temple record not available" : "ఆలయ రికార్డు అందుబాటులో లేదు"}
-          </h2>
-          <p style={{ fontSize: 13, color: "var(--color-soft-stone)", lineHeight: 1.6 }}>
-            {fetchError && fetchError.includes("404")
-              ? locale === "en"
-                ? "This temple is not yet published or was not found. Publish via Admin → Temples workflow."
-                : "ఈ ఆలయం ఇంకా ప్రచురించబడలేదు."
-              : locale === "en"
-              ? "Could not load this temple record. Please try again."
-              : "ఆలయ రికార్డు లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి."}
-          </p>
-          {fetchError && <small style={{ display: "block", marginTop: 8, color: "var(--color-soft-stone)", fontSize: 11 }}>{fetchError}</small>}
-          <button type="button" onClick={handleClose} style={{ marginTop: 16, color: "var(--color-bk-verm)", background: "transparent", border: 0, textDecoration: "underline", cursor: "pointer" }}>
-            {locale === "en" ? "Close" : "మూసివేయి"}
-          </button>
+          {isNotFound || !error ? (
+            <>
+              <h2 style={{ fontSize: 16, color: "var(--color-black-stone)", marginBottom: 8 }}>
+                {locale === "en" ? "Temple record not available" : "ఆలయ రికార్డు అందుబాటులో లేదు"}
+              </h2>
+              <p style={{ fontSize: 13, color: "var(--color-soft-stone)", lineHeight: 1.6 }}>
+                {locale === "en"
+                  ? "This temple record is not available in the public atlas."
+                  : "ఈ ఆలయ రికార్డు పబ్లిక్ అట్లాస్‌లో అందుబాటులో లేదు."}
+              </p>
+              <button
+                type="button"
+                onClick={handleClose}
+                style={{
+                  marginTop: 16,
+                  color: "var(--color-bk-verm)",
+                  background: "transparent",
+                  border: 0,
+                  textDecoration: "underline",
+                  cursor: "pointer",
+                  padding: 0,
+                }}
+              >
+                {locale === "en" ? "Close" : "మూసివేయి"}
+              </button>
+            </>
+          ) : (
+            <InlineErrorState
+              compact
+              locale={locale}
+              title={
+                locale === "en"
+                  ? "Could not load this temple record"
+                  : "ఆలయ రికార్డు లోడ్ కాలేదు"
+              }
+              description={
+                locale === "en"
+                  ? "A temporary connection issue stopped this temple from loading. Try again without leaving the map."
+                  : "తాత్కాలిక కనెక్షన్ సమస్య వల్ల ఈ ఆలయ వివరాలు లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి."
+              }
+              onRetry={() => {
+                void mutate();
+              }}
+              isRetrying={isValidating}
+              secondaryAction={{
+                label: locale === "en" ? "Close" : "మూసివేయి",
+                onClick: handleClose,
+              }}
+            />
+          )}
         </div>
       </aside>
     );

@@ -11,6 +11,8 @@ import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import type { MapViewport, UserLocation } from "./atlas-map";
 import { directionsUrl, formatDistance, haversineKm } from "@/lib/geo/distance";
 import { SACRED_ROUTES, type SacredRoute } from "./route-band";
+import { InlineErrorState } from "@/components/ui/inline-error-state";
+import { HttpStatusError, isNotFoundError } from "@/lib/http/fetch-error";
 
 export type SheetSnap = "peek" | "half" | "full";
 
@@ -214,7 +216,7 @@ function normalizeTier(v: unknown): EvidenceTier | null {
 
 const fetcher = (url: string) =>
   fetch(url, { headers: { accept: "application/json" } }).then((r) => {
-    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    if (!r.ok) throw new HttpStatusError(r.status);
     return r.json();
   });
 
@@ -305,6 +307,7 @@ export function ExploreSheet({
     error: listError,
     isLoading: listLoading,
     isValidating: listValidating,
+    mutate: mutateList,
   } = useSWR(listKey, fetcher, { keepPreviousData: true, revalidateOnFocus: false, dedupingInterval: 2000 });
 
   const listAll = useMemo<ExploreTemple[]>(() => {
@@ -355,7 +358,13 @@ export function ExploreSheet({
   const detailKey = selectedTempleId
     ? `/api/v1/temples/${encodeURIComponent(selectedTempleId)}?locale=${locale}`
     : null;
-  const { data: detailRaw, error: detailError, isLoading: detailLoading } = useSWR(detailKey, fetcher, {
+  const {
+    data: detailRaw,
+    error: detailError,
+    isLoading: detailLoading,
+    isValidating: detailValidating,
+    mutate: mutateDetail,
+  } = useSWR(detailKey, fetcher, {
     dedupingInterval: 30000,
     keepPreviousData: true,
   });
@@ -640,13 +649,38 @@ export function ExploreSheet({
     if (selectedCard) {
       body = selectedCard;
     } else if (detailError) {
-      body = (
+      body = isNotFoundError(detailError) ? (
         <div className="explore-empty">
-          <p>Could not load this temple.</p>
+          <p>
+            {locale === "te"
+              ? "ఈ ఆలయ రికార్డు పబ్లిక్ అట్లాస్‌లో అందుబాటులో లేదు."
+              : "This temple record is not available in the public atlas."}
+          </p>
           <button type="button" className="explore-back" onClick={() => onSelect(null)}>
             <Glyph name="back" size={16} />
-            <span>All temples in view</span>
+            <span>{locale === "te" ? "దృశ్యంలోని అన్ని ఆలయాలు" : "All temples in view"}</span>
           </button>
+        </div>
+      ) : (
+        <div className="p-4">
+          <InlineErrorState
+            compact
+            locale={locale}
+            title={locale === "te" ? "ఈ ఆలయాన్ని లోడ్ చేయలేకపోయాము" : "Could not load this temple"}
+            description={
+              locale === "te"
+                ? "తాత్కాలిక కనెక్షన్ సమస్య వల్ల వివరాలు లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి."
+                : "A temporary connection issue stopped this temple from loading."
+            }
+            onRetry={() => {
+              void mutateDetail();
+            }}
+            isRetrying={detailValidating}
+            secondaryAction={{
+              label: locale === "te" ? "దృశ్యంలోని అన్ని ఆలయాలు" : "All temples in view",
+              onClick: () => onSelect(null),
+            }}
+          />
         </div>
       );
     } else {
@@ -663,9 +697,25 @@ export function ExploreSheet({
     );
   } else if (listError && !listRaw) {
     body = (
-      <div className="explore-empty">
-        <p>Could not load temples in this area.</p>
-        <p className="explore-empty-sub">Pan the map to try again.</p>
+      <div className="p-4">
+        <InlineErrorState
+          compact
+          locale={locale}
+          title={
+            locale === "te"
+              ? "ఈ ప్రాంతంలోని ఆలయాలను లోడ్ చేయలేకపోయాము"
+              : "Could not load temples in this area"
+          }
+          description={
+            locale === "te"
+              ? "తాత్కాలిక కనెక్షన్ సమస్య ఏర్పడింది. మీ మ్యాప్ స్థానాన్ని కోల్పోకుండా మళ్లీ ప్రయత్నించండి."
+              : "A temporary connection issue stopped this list from loading. Try again without losing your map position."
+          }
+          onRetry={() => {
+            void mutateList();
+          }}
+          isRetrying={listValidating}
+        />
       </div>
     );
   } else if (!listRaw && listLoading) {

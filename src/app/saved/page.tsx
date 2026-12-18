@@ -19,6 +19,12 @@ import {
 } from "lucide-react";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { InlineErrorState } from "@/components/ui/inline-error-state";
+import {
+  isAbortError,
+  partitionSavedFetchOutcomes,
+  type SavedFetchOutcome,
+} from "@/lib/http/fetch-error";
 
 export interface TempleDetail {
   id: string;
@@ -122,6 +128,9 @@ function SavedPlacesContent() {
 
   const [liveTemples, setLiveTemples] = useState<Record<string, TempleDetail> | null>(null);
   const [missingIds, setMissingIds] = useState<string[]>([]);
+  const [failedIds, setFailedIds] = useState<string[]>([]);
+  const [loading, setLoading] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const { savedTempleIds, removeSave, clearAllSaved, addSave } = useSavedPlaces();
   const { language: locale } = useLanguage();
   const [copied, setCopied] = useState(false);
@@ -133,45 +142,67 @@ function SavedPlacesContent() {
     if (activeIds.length === 0) {
       setLiveTemples(null);
       setMissingIds([]);
+      setFailedIds([]);
+      setLoading(false);
       return;
     }
+    let cancelled = false;
     const ctrl = new AbortController();
-    Promise.allSettled(
-      activeIds.map((id) =>
-        fetch(`/api/v1/temples/${encodeURIComponent(id)}`, { signal: ctrl.signal }).then((r) =>
-          r.ok ? r.json() : Promise.reject(r.status)
-        )
-      )
-    )
-      .then((results) => {
-        const map: Record<string, TempleDetail> = {};
-        const miss: string[] = [];
-        results.forEach((res, idx) => {
-          const id = activeIds[idx];
-          if (res.status === "fulfilled") {
-            const raw = (res.value as any)?.data ?? res.value;
-            if (raw?.slug || raw?.id || raw?.canonical_slug) {
-              try {
-                map[id] = normalizeTemple(raw);
-              } catch {
-                map[id] = raw as TempleDetail;
-              }
-            } else {
-              miss.push(id);
+    setLoading(true);
+    setFailedIds([]);
+
+    Promise.all(
+      activeIds.map(async (id): Promise<SavedFetchOutcome<{ id: string; detail: TempleDetail }>> => {
+        try {
+          const r = await fetch(`/api/v1/temples/${encodeURIComponent(id)}`, {
+            signal: ctrl.signal,
+            headers: { accept: "application/json" },
+          });
+          if (r.status === 404) return { status: "missing", id };
+          if (!r.ok) return { status: "transient", id };
+          const json = await r.json();
+          const raw = (json as any)?.data ?? json;
+          if (raw?.slug || raw?.id || raw?.canonical_slug) {
+            let detail: TempleDetail;
+            try {
+              detail = normalizeTemple(raw);
+            } catch {
+              detail = raw as TempleDetail;
             }
-          } else {
-            miss.push(id);
+            return { status: "ok", id, item: { id, detail } };
           }
-        });
-        setLiveTemples(map);
-        setMissingIds(miss);
+          return { status: "missing", id };
+        } catch (err) {
+          if (isAbortError(err)) throw err;
+          return { status: "transient", id };
+        }
       })
-      .catch(() => {
+    )
+      .then((outcomes) => {
+        if (cancelled) return;
+        const { items, missingIds: nextMissing, failedIds: nextFailed } =
+          partitionSavedFetchOutcomes(outcomes, (entry) => entry.id);
+        const map: Record<string, TempleDetail> = {};
+        for (const entry of items) {
+          map[entry.id] = entry.detail;
+        }
+        setLiveTemples(map);
+        setMissingIds(nextMissing);
+        setFailedIds(nextFailed);
+        setLoading(false);
+      })
+      .catch((err) => {
+        if (cancelled || isAbortError(err)) return;
         setLiveTemples({});
-        setMissingIds(activeIds.slice());
+        setMissingIds([]);
+        setFailedIds(activeIds.slice());
+        setLoading(false);
       });
-    return () => ctrl.abort();
-  }, [activeIds]);
+    return () => {
+      cancelled = true;
+      ctrl.abort();
+    };
+  }, [activeIds, retryCount]);
 
   const savedTemples: TempleDetail[] = useMemo(() => {
     const result: TempleDetail[] = [];
@@ -233,6 +264,14 @@ function SavedPlacesContent() {
     return Math.round(total);
   }, [savedTemples]);
 
+  const isInitialPending =
+    activeIds.length > 0 &&
+    liveTemples === null &&
+    failedIds.length === 0 &&
+    missingIds.length === 0;
+  const isLoadingSaved = loading || isInitialPending;
+  const hasTransientError = failedIds.length > 0;
+
   return (
     <div
       style={{
@@ -242,21 +281,23 @@ function SavedPlacesContent() {
         color: "var(--color-black-stone)",
       }}
     >
-      {missingIds.length > 0 && (
+      {!isLoadingSaved && missingIds.length > 0 && (
         <div
           style={{
             maxWidth: 880,
             margin: "16px auto 0",
             padding: "8px 16px",
-            background: "#fffbeb",
-            border: "1px solid #fde68a",
-            borderRadius: 6,
+            background: "var(--color-status-unverified-wash)",
+            border: "1px solid var(--color-status-unverified)",
+            borderRadius: 4,
             fontSize: 12,
-            color: "#92400e",
+            color: "var(--color-text-primary)",
             textAlign: "center",
           }}
         >
-          {missingIds.length} saved place(s) could not be resolved from the live catalog.
+          {locale === "en"
+            ? `${missingIds.length} saved ${missingIds.length === 1 ? "place is" : "places are"} not yet published or no longer available in the public atlas.`
+            : `${missingIds.length} దాచిన ${missingIds.length === 1 ? "క్షేత్రం" : "క్షేత్రాలు"} పబ్లిక్ అట్లాస్‌లో అందుబాటులో లేవు.`}
         </div>
       )}
 
@@ -386,51 +427,139 @@ function SavedPlacesContent() {
           )}
         </div>
 
-        {/* Empty State */}
-        {savedTemples.length === 0 ? (
+        {hasTransientError && !isLoadingSaved && (
+          <div style={{ marginBottom: 24 }}>
+            <InlineErrorState
+              locale={locale}
+              title={
+                locale === "en"
+                  ? "We could not load your saved places"
+                  : "మీరు దాచిన ప్రదేశాలు లోడ్ కాలేదు"
+              }
+              description={
+                locale === "en"
+                  ? "A temporary connection issue stopped the catalog from responding. Your saved list is safe on this device."
+                  : "తాత్కాలిక కనెక్షన్ సమస్య వల్ల కేటలాగ్ స్పందించలేదు. మీ దాచిన జాబితా ఈ పరికరంలో సురక్షితంగా ఉంది."
+              }
+              onRetry={() => setRetryCount((c) => c + 1)}
+              isRetrying={loading}
+              secondaryAction={{
+                label: locale === "en" ? "Back to the atlas" : "అట్లాస్‌కు తిరిగి వెళ్ళండి",
+                href: "/",
+              }}
+            />
+          </div>
+        )}
+
+        {/* Loading, Empty, or Saved List */}
+        {isLoadingSaved ? (
           <div
+            role="status"
+            aria-live="polite"
             style={{
-              padding: "64px 24px",
+              padding: "48px 24px",
               textAlign: "center",
               background: "var(--color-jasmine-raised)",
               border: "1px solid var(--color-light-sandalwood)",
               borderRadius: 8,
+              color: "var(--color-soft-stone)",
+              fontSize: 14,
             }}
           >
-            <Bookmark size={40} color="var(--color-aged-brass)" style={{ margin: "0 auto 16px" }} />
-            <h2 style={{ fontSize: 20, fontWeight: 600, margin: "0 0 8px" }}>No saved temples yet</h2>
-            <p
-              style={{
-                fontSize: 14,
-                color: "var(--color-soft-stone)",
-                maxWidth: 460,
-                margin: "0 auto 24px",
-                lineHeight: 1.6,
-              }}
-            >
-              Explore temples across India on the interactive living atlas and tap &quot;Save Place&quot; on any shrine
-              profile to build your personalized pilgrimage plan.
-            </p>
-            <Link
-              href="/"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "10px 20px",
-                background: "var(--color-kumkum)",
-                color: "#fff",
-                borderRadius: 6,
-                fontSize: 14,
-                fontWeight: 600,
-                textDecoration: "none",
-                boxShadow: "0 2px 8px rgba(197, 40, 61, 0.2)",
-              }}
-            >
-              <Compass size={16} />
-              <span>Explore the Living Atlas</span>
-            </Link>
+            {locale === "en" ? "Loading saved places…" : "దాచిన ప్రదేశాలు లోడ్ అవుతున్నాయి…"}
           </div>
+        ) : savedTemples.length === 0 ? (
+          hasTransientError ? null : activeIds.length > 0 ? (
+            <div
+              style={{
+                padding: "48px 24px",
+                textAlign: "center",
+                background: "var(--color-jasmine-raised)",
+                border: "1px solid var(--color-light-sandalwood)",
+                borderRadius: 8,
+              }}
+            >
+              <Bookmark size={36} color="var(--color-aged-brass)" style={{ margin: "0 auto 14px" }} />
+              <h2 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>
+                {locale === "en" ? "Saved places unavailable" : "దాచిన ప్రదేశాలు అందుబాటులో లేవు"}
+              </h2>
+              <p
+                style={{
+                  fontSize: 14,
+                  color: "var(--color-soft-stone)",
+                  maxWidth: 460,
+                  margin: "0 auto 20px",
+                  lineHeight: 1.6,
+                }}
+              >
+                {locale === "en"
+                  ? "None of the saved temple records in this list are currently published in the public atlas."
+                  : "ఈ జాబితాలోని దాచిన ఆలయ రికార్డులు ప్రస్తుతం పబ్లిక్ అట్లాస్‌లో ప్రచురించబడలేదు."}
+              </p>
+              <Link
+                href="/"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "10px 20px",
+                  background: "var(--color-kumkum)",
+                  color: "#fff",
+                  borderRadius: 6,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  textDecoration: "none",
+                }}
+              >
+                <Compass size={16} />
+                <span>{locale === "en" ? "Explore the Living Atlas" : "అట్లాస్ చూడండి"}</span>
+              </Link>
+            </div>
+          ) : (
+            <div
+              style={{
+                padding: "64px 24px",
+                textAlign: "center",
+                background: "var(--color-jasmine-raised)",
+                border: "1px solid var(--color-light-sandalwood)",
+                borderRadius: 8,
+              }}
+            >
+              <Bookmark size={40} color="var(--color-aged-brass)" style={{ margin: "0 auto 16px" }} />
+              <h2 style={{ fontSize: 20, fontWeight: 600, margin: "0 0 8px" }}>No saved temples yet</h2>
+              <p
+                style={{
+                  fontSize: 14,
+                  color: "var(--color-soft-stone)",
+                  maxWidth: 460,
+                  margin: "0 auto 24px",
+                  lineHeight: 1.6,
+                }}
+              >
+                Explore temples across India on the interactive living atlas and tap &quot;Save Place&quot; on any shrine
+                profile to build your personalized pilgrimage plan.
+              </p>
+              <Link
+                href="/"
+                style={{
+                  display: "inline-flex",
+                  alignItems: "center",
+                  gap: 8,
+                  padding: "10px 20px",
+                  background: "var(--color-kumkum)",
+                  color: "#fff",
+                  borderRadius: 6,
+                  fontSize: 14,
+                  fontWeight: 600,
+                  textDecoration: "none",
+                  boxShadow: "0 2px 8px rgba(197, 40, 61, 0.2)",
+                }}
+              >
+                <Compass size={16} />
+                <span>Explore the Living Atlas</span>
+              </Link>
+            </div>
+          )
         ) : (
           <div>
             {/* Itinerary Summary Bar */}

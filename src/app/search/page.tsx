@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { normaliseKind, searchResultHref } from "@/lib/search/result-href";
+import { InlineErrorState } from "@/components/ui/inline-error-state";
+import { HttpStatusError, isAbortError } from "@/lib/http/fetch-error";
 
 interface SearchResult {
   type: "temple" | "district" | "route";
@@ -79,24 +81,35 @@ function SearchContent() {
   const [selectedType, setSelectedType] = useState<"all" | "temple" | "district" | "route">(initialType);
   const [selectedSetting, setSelectedSetting] = useState<string>(initialSetting);
   const [liveResults, setLiveResults] = useState<SearchResult[] | null>(null);
-  const [liveError, setLiveError] = useState<string | null>(null);
+  const [liveError, setLiveError] = useState<boolean>(false);
+  const [isLoading, setIsLoading] = useState<boolean>(() => initialQuery.trim().length > 0);
+  const [retryCount, setRetryCount] = useState(0);
   const routeSearchItems = useRouteSearchItems();
 
   useEffect(() => {
     const q = query.trim();
     if (q.length < 1) {
       setLiveResults(null);
-      setLiveError(null);
+      setLiveError(false);
+      setIsLoading(false);
       return;
     }
+    let cancelled = false;
     const ctrl = new AbortController();
+    setIsLoading(true);
+    setLiveError(false);
+    const delayMs = retryCount > 0 ? 0 : 250;
     const timer = setTimeout(() => {
       fetch(`/api/v1/search?q=${encodeURIComponent(q)}&limit=20&locale=${locale}`, {
         signal: ctrl.signal,
         headers: { "x-request-id": crypto.randomUUID() },
       })
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`search ${r.status}`))))
+        .then((r) => {
+          if (!r.ok) throw new HttpStatusError(r.status);
+          return r.json();
+        })
         .then((j) => {
+          if (cancelled) return;
           const items = (j?.data ?? j?.results ?? []) as any[];
           // Every result opens its own page (spec 8.7); a hit with no page is left out.
           const mapped: SearchResult[] = items.flatMap((it: any) => {
@@ -118,20 +131,23 @@ function SearchContent() {
             }];
           });
           setLiveResults(mapped);
-          setLiveError(null);
+          setLiveError(false);
+          setIsLoading(false);
         })
         .catch((e) => {
-          if (e.name !== "AbortError") {
+          if (!cancelled && !isAbortError(e)) {
             setLiveResults([]);
-            setLiveError("Live catalog unavailable — please try again.");
+            setLiveError(true);
+            setIsLoading(false);
           }
         });
-    }, 250);
+    }, delayMs);
     return () => {
+      cancelled = true;
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [query, locale]);
+  }, [query, locale, retryCount]);
 
   useEffect(() => {
     const q = searchParams.get("q");
@@ -423,35 +439,57 @@ function SearchContent() {
           ))}
         </div>
 
-        {liveError && (
-          <div
-            style={{
-              marginBottom: 12,
-              padding: "8px 12px",
-              background: "#fffbeb",
-              border: "1px solid #fde68a",
-              borderRadius: 6,
-              fontSize: 12,
-              color: "#92400e",
-            }}
-          >
-            {liveError}
+        {liveError && !isLoading && (
+          <div style={{ marginBottom: 20 }}>
+            <InlineErrorState
+              locale={locale}
+              title={
+                locale === "en"
+                  ? "Could not complete your search"
+                  : "శోధన పూర్తి కాలేదు"
+              }
+              description={
+                locale === "en"
+                  ? "The live catalog is temporarily unavailable. Try again without losing your query."
+                  : "లైవ్ కేటలాగ్ తాత్కాలికంగా అందుబాటులో లేదు. మీ శోధనను కోల్పోకుండా మళ్లీ ప్రయత్నించండి."
+              }
+              onRetry={() => setRetryCount((c) => c + 1)}
+              isRetrying={isLoading}
+            />
           </div>
         )}
 
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}
-        >
-          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-soft-stone)" }}>
-            Found <strong>{filteredResults.length}</strong> matching{" "}
-            {filteredResults.length === 1 ? "result" : "results"}
-          </span>
-        </div>
+        {!isLoading && !liveError && (
+          <div
+            role="status"
+            aria-live="polite"
+            aria-atomic="true"
+            style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}
+          >
+            <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-soft-stone)" }}>
+              Found <strong>{filteredResults.length}</strong> matching{" "}
+              {filteredResults.length === 1 ? "result" : "results"}
+            </span>
+          </div>
+        )}
 
-        {filteredResults.length === 0 ? (
+        {isLoading ? (
+          <div
+            role="status"
+            aria-live="polite"
+            style={{
+              padding: "48px 24px",
+              textAlign: "center",
+              background: "var(--color-jasmine-raised)",
+              border: "1px solid var(--color-light-sandalwood)",
+              borderRadius: 8,
+              color: "var(--color-soft-stone)",
+              fontSize: 14,
+            }}
+          >
+            {locale === "en" ? "Searching the atlas…" : "అట్లాస్‌లో శోధిస్తోంది…"}
+          </div>
+        ) : liveError && filteredResults.length === 0 ? null : filteredResults.length === 0 ? (
           query.trim() === "" && selectedType === "all" && selectedSetting === "all" ? (
             <div
               style={{

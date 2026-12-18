@@ -44,18 +44,11 @@ export default async function StateDistrictDetailPage({
   const { stateSlug, slug } = await params;
   const urlState = parseAtlasState(await searchParams);
 
-  let district: Awaited<ReturnType<typeof getDistrictCached>>;
-  let state: Awaited<ReturnType<typeof getStateCached>>;
-  let districts: Awaited<ReturnType<typeof listDistrictsCached>>;
-  try {
-    [district, state, districts] = await Promise.all([
-      getDistrictCached(stateSlug, slug),
-      getStateCached(stateSlug),
-      listDistrictsCached(stateSlug),
-    ]);
-  } catch {
-    notFound();
-  }
+  const [district, state, districts] = await Promise.all([
+    getDistrictCached(stateSlug, slug),
+    getStateCached(stateSlug),
+    listDistrictsCached(stateSlug),
+  ]);
 
   if (!district) notFound();
 
