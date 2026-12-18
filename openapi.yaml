@@ -167,10 +167,31 @@ paths:
         - {
             name: limit,
             in: query,
-            schema: { type: integer, minimum: 1, maximum: 20 },
+            schema: { type: integer, minimum: 1, maximum: 50, default: 20 },
+          }
+        - {
+            name: offset,
+            in: query,
+            schema: { type: integer, minimum: 0, default: 0 },
+          }
+        - {
+            name: cursor,
+            in: query,
+            schema: { type: string },
+            description: "Opaque pagination cursor returned as nextCursor from a previous search response.",
+          }
+        - {
+            name: state,
+            in: query,
+            schema: { type: string },
+            description: "Optional state slug to scope search results.",
           }
       responses:
-        "200": { description: Search results }
+        "200":
+          description: Search results
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/SearchResponse" }
         "400": { $ref: "#/components/responses/ValidationError" }
   /api/v1/routes:
     get:
@@ -286,6 +307,56 @@ paths:
       }
 components:
   schemas:
+    SearchResultItem:
+      type: object
+      required: [id, kind, slug, title, subtitle, districtSlug]
+      properties:
+        id: { type: string }
+        kind: { type: string, enum: [temple, district, circuit, state] }
+        slug: { type: string }
+        title: { type: string }
+        titleTe: { type: string }
+        subtitle: { type: string }
+        districtSlug: { type: string }
+        stateSlug: { type: string }
+        districtName: { type: string }
+        deity:
+          {
+            type: string,
+            description: "Primary tradition or deity label for temple results when verified in the catalog.",
+          }
+        setting:
+          {
+            type: string,
+            description: "Primary landscape setting label for temple results when verified in the catalog.",
+          }
+        settings:
+          {
+            type: array,
+            items: { type: string },
+            description: "Verified landscape settings for temple results.",
+          }
+        evidenceTier:
+          {
+            type: string,
+            enum: [source_attributed, community_attributed, governed],
+          }
+        rankScore: { type: number }
+    SearchResponse:
+      type: object
+      required: [query, results, nextCursor, totalCount]
+      properties:
+        query: { type: string }
+        results:
+          type: array
+          items: { $ref: "#/components/schemas/SearchResultItem" }
+        nextCursor:
+          type: [string, "null"]
+          description: "Opaque cursor for fetching the next page, or null when no more results exist."
+        totalCount:
+          type: integer
+          minimum: 0
+          description: "Total number of matching results across all pages."
     TempleSummary:
       type: object
       properties:
