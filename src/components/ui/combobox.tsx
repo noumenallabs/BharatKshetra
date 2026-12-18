@@ -99,8 +99,7 @@ export function Combobox<T>({
   const wrapRef = useRef<HTMLDivElement>(null);
   const [activeIndex, setActiveIndex] = useState(-1);
 
-  const showPopup =
-    open && (loading || items.length > 0 || Boolean(emptyText));
+  const showPopup = open && (loading || items.length > 0 || Boolean(emptyText));
   const resolvedActiveIndex =
     showPopup && activeIndex >= 0 && activeIndex < items.length
       ? activeIndex
@@ -169,13 +168,17 @@ export function Combobox<T>({
 
     if (e.key === "Home" && showPopup && items.length > 0) {
       e.preventDefault();
-      setActiveIndex(nextComboboxIndex(resolvedActiveIndex, items.length, "Home"));
+      setActiveIndex(
+        nextComboboxIndex(resolvedActiveIndex, items.length, "Home"),
+      );
       return;
     }
 
     if (e.key === "End" && showPopup && items.length > 0) {
       e.preventDefault();
-      setActiveIndex(nextComboboxIndex(resolvedActiveIndex, items.length, "End"));
+      setActiveIndex(
+        nextComboboxIndex(resolvedActiveIndex, items.length, "End"),
+      );
       return;
     }
 
@@ -191,7 +194,10 @@ export function Combobox<T>({
   };
 
   return (
-    <div className={className ? `relative ${className}` : "relative"} ref={wrapRef}>
+    <div
+      className={className ? `relative ${className}` : "relative"}
+      ref={wrapRef}
+    >
       <div className="relative">
         {leadingIcon}
         <input

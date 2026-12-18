@@ -88,7 +88,9 @@ describe("Combobox keyboard navigation (WCAG 2.1.1 / 4.1.2)", () => {
     const listboxId = controlsMatch[1];
     assert.match(
       openHtml,
-      new RegExp(`id="${listboxId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"[^>]*role="listbox"`),
+      new RegExp(
+        `id="${listboxId.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}"[^>]*role="listbox"`,
+      ),
     );
     assert.match(openHtml, /role="option"/);
     assert.match(openHtml, /aria-selected="false"/);
@@ -180,9 +182,9 @@ describe("Radix Dialog overlays & dependency hygiene (WCAG 2.1.1 / 2.4.3 / 4.1.2
     const radixDeps = Object.keys(pkg.dependencies ?? {}).filter((d) =>
       d.startsWith("@radix-ui/"),
     );
-    assert.deepEqual(
-      radixDeps.sort(),
-      ["@radix-ui/react-dialog", "@radix-ui/react-visually-hidden"],
-    );
+    assert.deepEqual(radixDeps.sort(), [
+      "@radix-ui/react-dialog",
+      "@radix-ui/react-visually-hidden",
+    ]);
   });
 });

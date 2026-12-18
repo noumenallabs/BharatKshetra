@@ -7,7 +7,10 @@ const MOCK_TEMPLE_RESPONSE = {
     id: "tirumala-venkateswara",
     slug: "tirumala-venkateswara",
     stateSlug: "andhra-pradesh",
-    name: { primary: "Sri Venkateswara Swamy Temple", local: "శ్రీ వేంకటేశ్వర స్వామి ఆలయం" },
+    name: {
+      primary: "Sri Venkateswara Swamy Temple",
+      local: "శ్రీ వేంకటేశ్వర స్వామి ఆలయం",
+    },
     locality: { en: "Tirumala" },
     district: { name: "Tirupati", slug: "tirupati", localName: "తిరుపతి" },
     traditions: [{ name: "Vaishnava", primary: true }],
@@ -124,7 +127,13 @@ test.describe("Accessible Radix Dialog sheets & drawer (WCAG 2.1.1 / 2.4.3 / 4.1
         status: 200,
         contentType: "application/json",
         body: JSON.stringify({
-          items: [{ ...MOCK_TEMPLE_RESPONSE.data, id: "loading-temple", slug: "loading-temple" }],
+          items: [
+            {
+              ...MOCK_TEMPLE_RESPONSE.data,
+              id: "loading-temple",
+              slug: "loading-temple",
+            },
+          ],
         }),
       });
     });
@@ -157,7 +166,13 @@ test.describe("Accessible Radix Dialog sheets & drawer (WCAG 2.1.1 / 2.4.3 / 4.1
         status: 200,
         contentType: "application/json",
         body: JSON.stringify({
-          items: [{ ...MOCK_TEMPLE_RESPONSE.data, id: "missing-temple", slug: "missing-temple" }],
+          items: [
+            {
+              ...MOCK_TEMPLE_RESPONSE.data,
+              id: "missing-temple",
+              slug: "missing-temple",
+            },
+          ],
         }),
       });
     });
@@ -177,13 +192,16 @@ test.describe("Accessible Radix Dialog sheets & drawer (WCAG 2.1.1 / 2.4.3 / 4.1
     await expect(dialog).toBeHidden();
 
     // 3. Loaded state
-    await page.route("**/api/v1/temples/tirumala-venkateswara*", async (route) => {
-      await route.fulfill({
-        status: 200,
-        contentType: "application/json",
-        body: JSON.stringify(MOCK_TEMPLE_RESPONSE),
-      });
-    });
+    await page.route(
+      "**/api/v1/temples/tirumala-venkateswara*",
+      async (route) => {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          body: JSON.stringify(MOCK_TEMPLE_RESPONSE),
+        });
+      },
+    );
     await page.route("**/api/v1/temples?*", async (route) => {
       await route.fulfill({
         status: 200,
