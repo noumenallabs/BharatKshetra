@@ -162,7 +162,10 @@ describe("SiteHeader .wordmark WCAG 2.2 SC 2.5.3 compliance", () => {
       "utf8",
     );
     assert.doesNotMatch(headerSource, /aria-label="Bharat Kshetra, home"/);
-    assert.match(headerSource, /<Link href="\/" className=\{styles\.wordmark\}>/);
+    assert.match(
+      headerSource,
+      /<Link href="\/" className=\{styles\.wordmark\}>/,
+    );
     assert.match(
       headerSource,
       /<TeluguText className=\{styles\.wordmarkLocal\}>/,
@@ -180,7 +183,8 @@ describe("bharatkshetra/require-telugu-lang ESLint guard", () => {
     );
     assert.ok(
       badResult.messages.some(
-        (m) => m.ruleId === "bharatkshetra/require-telugu-lang" && m.severity === 2,
+        (m) =>
+          m.ruleId === "bharatkshetra/require-telugu-lang" && m.severity === 2,
       ),
       "Expected bharatkshetra/require-telugu-lang error for untagged Telugu JSXText",
     );
@@ -191,7 +195,8 @@ describe("bharatkshetra/require-telugu-lang ESLint guard", () => {
     );
     assert.ok(
       badTernary.messages.some(
-        (m) => m.ruleId === "bharatkshetra/require-telugu-lang" && m.severity === 2,
+        (m) =>
+          m.ruleId === "bharatkshetra/require-telugu-lang" && m.severity === 2,
       ),
       "Expected bharatkshetra/require-telugu-lang error for untagged Telugu string literal",
     );
