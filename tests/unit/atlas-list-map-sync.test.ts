@@ -20,9 +20,10 @@ const REPO_ROOT = resolve(import.meta.dirname, "../..");
 
 describe("extractTempleCoords & getExploreTempleKey", () => {
   it("extracts [lng, lat] when both coordinates are finite numbers", () => {
-    assert.deepEqual(extractTempleCoords({ lng: 79.3474, lat: 13.6833 }), [
-      79.3474, 13.6833,
-    ]);
+    assert.deepEqual(
+      extractTempleCoords({ lng: 79.3474, lat: 13.6833 }),
+      [79.3474, 13.6833],
+    );
   });
 
   it("returns null on deselection or missing/invalid coordinates", () => {
@@ -202,7 +203,10 @@ describe("resolveOverviewBounds for Reset view", () => {
       [77, 13],
       [84, 19],
     ];
-    assert.deepEqual(resolveOverviewBounds(cached, "andhra-pradesh", []), cached);
+    assert.deepEqual(
+      resolveOverviewBounds(cached, "andhra-pradesh", []),
+      cached,
+    );
   });
 
   it("falls back to pan-India or Andhra Pradesh bounds when overviewBoundsRef is null", () => {
@@ -265,12 +269,23 @@ describe("Atlas component wiring verification", () => {
       "utf8",
     );
 
-    assert.match(mapSource, /import \{ ZoomIn, ZoomOut, RotateCcw \} from "lucide-react"/);
-    assert.match(mapSource, /resolveOverviewBounds\(overviewBoundsRef\.current, stateSlug, districts\)/);
+    assert.match(
+      mapSource,
+      /import \{ ZoomIn, ZoomOut, RotateCcw \} from "lucide-react"/,
+    );
+    assert.match(
+      mapSource,
+      /resolveOverviewBounds\(overviewBoundsRef\.current, stateSlug, districts\)/,
+    );
 
-    const liveToolbarStart = mapSource.indexOf('role="group" aria-label="Map controls"');
+    const liveToolbarStart = mapSource.indexOf(
+      'role="group" aria-label="Map controls"',
+    );
     assert.ok(liveToolbarStart > -1, "live toolbar should exist");
-    const liveToolbarSlice = mapSource.slice(liveToolbarStart, liveToolbarStart + 2000);
+    const liveToolbarSlice = mapSource.slice(
+      liveToolbarStart,
+      liveToolbarStart + 2000,
+    );
     assert.match(liveToolbarSlice, /title="Reset view"/);
     assert.match(liveToolbarSlice, /onClick=\{handleReset\}/);
     assert.match(liveToolbarSlice, /<RotateCcw size=\{18\} \/>/);
