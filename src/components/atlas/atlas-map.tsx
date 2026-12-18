@@ -5,11 +5,19 @@ import useSWR from "swr";
 import "maplibre-gl/dist/maplibre-gl.css";
 import type { DistrictWithCount } from "@/lib/queries/public";
 import type { MapCamera } from "@/lib/atlas/url-state";
-import { ZoomIn, ZoomOut, LocateFixed } from "lucide-react";
+import { ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 import { Glyph } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import styles from "./map-controls.module.css";
 import { mapPalette, palette } from "@/lib/design/tokens";
+import {
+  buildMvtHoverFilter,
+  buildUnclusteredHoverPaint,
+  isPointInSafeViewport,
+  resolveActiveHoverKey,
+  resolveOverviewBounds,
+  resolveSelectionCoords,
+} from "@/lib/atlas/map-sync";
 
 /** Camera area covered by UI (sheet/panel), CSS px. The map centres content in the rest. */
 export interface MapPadding {
@@ -251,6 +259,10 @@ interface AtlasMapProps {
   districts: DistrictWithCount[];
   selectedDistrict: string | null;
   selectedTemple: string | null;
+  /** Optional `[lng, lat]` fallback for the selected temple (e.g. ExploreSheet selection or deep link). */
+  selectedTempleCoords?: [number, number] | null;
+  /** Temple slug or id currently hovered in ExploreSheet. */
+  hoveredTemple?: string | null;
   onDistrictSelect: (districtSlug: string) => void;
   onTempleSelect: (templeId: string) => void;
   onResetView?: () => void;
@@ -424,6 +436,8 @@ export function AtlasMap({
   districts,
   selectedDistrict,
   selectedTemple,
+  selectedTempleCoords = null,
+  hoveredTemple = null,
   onDistrictSelect,
   onTempleSelect,
   onResetView,
@@ -465,10 +479,39 @@ export function AtlasMap({
   const locateModeRef = useRef<LocateMode>("idle");
   const selectedDistrictRef = useRef(selectedDistrict);
   const selectedTempleRef = useRef(selectedTemple);
+  const pointerHoveredPinRef = useRef<string | null>(null);
+  const hoveredTempleRef = useRef<string | null>(hoveredTemple);
   useEffect(() => {
     selectedDistrictRef.current = selectedDistrict;
     selectedTempleRef.current = selectedTemple;
   }, [selectedDistrict, selectedTemple]);
+
+  const applyHoverHighlight = useCallback((map: any) => {
+    const activeKey = resolveActiveHoverKey(pointerHoveredPinRef.current, hoveredTempleRef.current);
+    try {
+      if (map.getLayer("temples-mvt-hover")) {
+        map.setFilter("temples-mvt-hover", buildMvtHoverFilter(activeKey));
+      }
+    } catch {}
+    try {
+      if (map.getLayer("temples-unclustered")) {
+        const paint = buildUnclusteredHoverPaint(activeKey, {
+          selected: mapPalette.selected,
+          ink: palette.ink,
+          inkMuted: palette.inkMuted,
+        });
+        map.setPaintProperty("temples-unclustered", "circle-radius", paint.circleRadius);
+        map.setPaintProperty("temples-unclustered", "circle-stroke-width", paint.circleStrokeWidth);
+        map.setPaintProperty("temples-unclustered", "circle-stroke-color", paint.circleStrokeColor);
+      }
+    } catch {}
+    for (const marker of markersRef.current) {
+      const el = marker.getElement?.() as HTMLElement | undefined;
+      if (!el) continue;
+      const id = el.dataset.templeId;
+      el.classList.toggle("is-hovered", Boolean(activeKey && id === activeKey));
+    }
+  }, []);
   const [locateMessage, setLocateMessage] = useState<string | null>(null);
   const watchIdRef = useRef<number | null>(null);
   const lastFixRef = useRef<UserLocation | null>(null);
@@ -1333,13 +1376,10 @@ export function AtlasMap({
           closeOnClick: false,
           offset: 10,
         });
-        let hoveredPinKey: string | null = null;
         let cursorOnPin = false;
         const clearPinHover = () => {
-          hoveredPinKey = null;
-          try {
-            map.setFilter("temples-mvt-hover", ["boolean", false]);
-          } catch {}
+          pointerHoveredPinRef.current = null;
+          applyHoverHighlight(map);
           pinPopup.remove();
           if (cursorOnPin) {
             map.getCanvas().style.cursor = "";
@@ -1360,13 +1400,9 @@ export function AtlasMap({
           if (hit.layer?.id !== "temples-mvt-dots") return;
           const props = hit.properties as any;
           const key = String(props?.canonical_slug || props?.id || "");
-          if (!key || key === hoveredPinKey) return;
-          hoveredPinKey = key;
-          map.setFilter("temples-mvt-hover", [
-            "==",
-            ["to-string", ["coalesce", ["get", "canonical_slug"], ["get", "id"]]],
-            key,
-          ]);
+          if (!key || key === pointerHoveredPinRef.current) return;
+          pointerHoveredPinRef.current = key;
+          applyHoverHighlight(map);
           const nameEn = props?.name_en;
           const coords = hit.geometry?.coordinates;
           if (nameEn && Array.isArray(coords)) {
@@ -1718,9 +1754,11 @@ export function AtlasMap({
       // Attach authentic Lucide map pin markers
       for (const t of activeTemplesToRender) {
         const isSelected = t.id === selectedTemple;
+        const isHovered = t.id === resolveActiveHoverKey(pointerHoveredPinRef.current, hoveredTempleRef.current);
         const el = document.createElement("button");
         el.type = "button";
-        el.className = `dvara-temple-pin ${isSelected ? "is-selected" : ""}`;
+        el.dataset.templeId = t.id;
+        el.className = `dvara-temple-pin${isSelected ? " is-selected" : ""}${isHovered ? " is-hovered" : ""}`;
         el.setAttribute("aria-label", `${t.name} (${t.setting} setting)`);
         el.innerHTML = `
           <span class="pin-body">
@@ -1817,6 +1855,15 @@ export function AtlasMap({
     prevStateSlugRef.current = stateSlug;
   }, [selectedDistrict, selectedTemple, districts, filters, fallbackMode, webglSupported, mapError, showToast, districtTemples, maplibregl, mapReady, stateSlug]);
 
+  // Sync list hover from ExploreSheet into MVT hover halo, unclustered pins, and district markers.
+  useEffect(() => {
+    hoveredTempleRef.current = hoveredTemple ?? null;
+    if (!mapReady || fallbackMode || !webglSupported || mapError) return;
+    const map = mapRef.current;
+    if (!map) return;
+    applyHoverHighlight(map);
+  }, [hoveredTemple, mapReady, fallbackMode, webglSupported, mapError, applyHoverHighlight]);
+
   // Selection camera: fly to a newly selected temple at >= z12.5, padded. Skip the fly when the
   // temple is already in the middle 60% of the visible area; the selected ring is paint-driven either way.
   useEffect(() => {
@@ -1828,27 +1875,23 @@ export function AtlasMap({
       return;
     }
     if (prevSelectedTempleRef.current === selectedTemple) return;
-    const fromList = districtTemples.find((t) => t.id === selectedTemple);
-    const coords: [number, number] | undefined = fromList
-      ? [fromList.lng, fromList.lat]
-      : templeCoordsRef.current.get(selectedTemple);
-    // Coordinates not known yet (district data still loading): retried when districtTemples arrives
+    const coords = resolveSelectionCoords(
+      selectedTemple,
+      districtTemples,
+      templeCoordsRef.current,
+      selectedTempleCoords
+    );
+    // Coordinates not known yet (district or detail data still loading): retried when they arrive
     if (!coords) return;
+    templeCoordsRef.current.set(selectedTemple, coords);
     prevSelectedTempleRef.current = selectedTemple;
 
     const p = paddingRef.current;
     const container = map.getContainer() as HTMLElement;
     const w = container.clientWidth;
     const h = container.clientHeight;
-    const innerW = w - p.left - p.right;
-    const innerH = h - p.top - p.bottom;
     const pt = map.project(coords);
-    const inView =
-      pt.x >= p.left + innerW * 0.2 &&
-      pt.x <= p.left + innerW * 0.8 &&
-      pt.y >= p.top + innerH * 0.2 &&
-      pt.y <= p.top + innerH * 0.8;
-    if (inView) return;
+    if (isPointInSafeViewport(pt, w, h, p)) return;
 
     try {
       map.flyTo({
@@ -1860,7 +1903,7 @@ export function AtlasMap({
     } catch {
       // map destroyed mid-flight — nothing to frame
     }
-  }, [selectedTemple, districtTemples, mapReady, fallbackMode, webglSupported, mapError]);
+  }, [selectedTemple, selectedTempleCoords, districtTemples, mapReady, fallbackMode, webglSupported, mapError]);
 
   // Keep live PostGIS MVT vector tiles & AP district polygon visibility synchronized only when stateSlug changes
   useEffect(() => {
@@ -1904,19 +1947,32 @@ export function AtlasMap({
   const handleZoomOut = useCallback(() => stepZoom(-1), [stepZoom]);
 
   const handleReset = useCallback(() => {
-    if (onResetView) {
-      onResetView();
-    } else {
-      const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
-      try {
-        if (isAllIndia) {
-          mapRef.current?.fitBounds(ALL_INDIA_BOUNDS, { duration: motionMs(400), padding: paddingRef.current });
-        } else {
-          mapRef.current?.easeTo({ center: [80.5, 15.8], zoom: 6.0, duration: motionMs(400), padding: paddingRef.current });
-        }
-      } catch {}
-    }
-  }, [onResetView, stateSlug]);
+    userMovedRef.current = false;
+    prevSelectedTempleRef.current = null;
+    onResetView?.();
+    const map = mapRef.current;
+    if (!map) return;
+    const bounds = resolveOverviewBounds(overviewBoundsRef.current, stateSlug, districts);
+    try {
+      if (bounds) {
+        map.fitBounds(bounds, {
+          duration: motionMs(400),
+          padding: paddingRef.current,
+          bearing: 0,
+          pitch: 0,
+        });
+      } else {
+        map.easeTo({
+          center: [80.5, 15.8],
+          zoom: 6.0,
+          bearing: 0,
+          pitch: 0,
+          duration: motionMs(400),
+          padding: paddingRef.current,
+        });
+      }
+    } catch {}
+  }, [onResetView, stateSlug, districts]);
 
   // Compass: reset bearing and pitch to north-up
   const handleCompass = useCallback(() => {
@@ -2027,7 +2083,7 @@ export function AtlasMap({
             aria-label={`Return to ${stateLabel} overview`}
             onClick={handleReset}
           >
-            <LocateFixed size={18} />
+            <RotateCcw size={18} />
           </button>
         </div>
         {/* 429 handling toast also shown above */}
@@ -2143,6 +2199,15 @@ export function AtlasMap({
           onClick={handleZoomOut}
         >
           <ZoomOut size={18} />
+        </button>
+        <button
+          type="button"
+          className={styles.control}
+          title="Reset view"
+          aria-label={`Return to ${stateLabel} overview`}
+          onClick={handleReset}
+        >
+          <RotateCcw size={18} />
         </button>
         <button
           type="button"

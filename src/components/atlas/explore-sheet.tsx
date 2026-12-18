@@ -10,6 +10,7 @@ import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import type { MapViewport, UserLocation } from "./atlas-map";
 import { directionsUrl, formatDistance, haversineKm } from "@/lib/geo/distance";
+import { extractTempleCoords, getExploreTempleKey } from "@/lib/atlas/map-sync";
 import { SACRED_ROUTES, type SacredRoute } from "./route-band";
 
 export type SheetSnap = "peek" | "half" | "full";
@@ -56,6 +57,8 @@ export interface ExploreSheetProps {
   selectedTempleId: string | null;
   /** Row tap (or back, with null). Selection only; the shell decides whether details open. */
   onSelect: (temple: ExploreTemple | null) => void;
+  /** Reports resolved `[lng, lat]` for the active `selectedTempleId` (e.g. `?p=<slug>` deep links). */
+  onSelectedCoords?: (coords: [number, number] | null) => void;
   onHover?: (templeId: string | null) => void;
   onOpenDetails: (templeId: string) => void;
   onClearFilters?: () => void;
@@ -269,6 +272,7 @@ export function ExploreSheet({
   onBackToState,
   selectedTempleId,
   onSelect,
+  onSelectedCoords,
   onHover,
   onOpenDetails,
   onClearFilters,
@@ -384,6 +388,24 @@ export function ExploreSheet({
     selected && userLocation && selected.lat !== null && selected.lng !== null
       ? haversineKm({ lat: userLocation.lat, lng: userLocation.lng }, { lat: selected.lat, lng: selected.lng })
       : null;
+
+  // Report resolved coordinates for the selected temple so `?p=<slug>` deep links and omnibox hits pan the map.
+  useEffect(() => {
+    if (!selectedTempleId) return;
+    const coords = extractTempleCoords(selected);
+    if (coords) onSelectedCoords?.(coords);
+  }, [selectedTempleId, selected, onSelectedCoords]);
+
+  // Clear hover highlight when a temple is selected (list unmounts) or when the sheet unmounts.
+  useEffect(() => {
+    if (selectedTempleId) onHover?.(null);
+  }, [selectedTempleId, onHover]);
+
+  useEffect(() => {
+    return () => {
+      onHover?.(null);
+    };
+  }, [onHover]);
 
   // Mobile: selecting a temple from peek opens the sheet to half so the card is readable.
   useEffect(() => {
@@ -690,7 +712,11 @@ export function ExploreSheet({
     );
   } else {
     body = (
-      <ul className="explore-list-items" aria-label="Temples in view">
+      <ul
+        className="explore-list-items"
+        aria-label="Temples in view"
+        onPointerLeave={() => onHover?.(null)}
+      >
         {list.map((t) => {
           const d = distanceOf(t);
           const selectedRow = t.id === selectedTempleId || t.slug === selectedTempleId;
@@ -700,9 +726,12 @@ export function ExploreSheet({
                 type="button"
                 className={`explore-row${selectedRow ? " is-selected" : ""}`}
                 aria-current={selectedRow ? "true" : undefined}
-                onClick={() => onSelect(t)}
+                onClick={() => {
+                  onHover?.(null);
+                  onSelect(t);
+                }}
                 onPointerEnter={(e) => {
-                  if (e.pointerType === "mouse") onHover?.(t.id);
+                  if (e.pointerType === "mouse") onHover?.(getExploreTempleKey(t));
                 }}
                 onPointerLeave={(e) => {
                   if (e.pointerType === "mouse") onHover?.(null);

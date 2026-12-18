@@ -28,6 +28,7 @@ import type { DistrictWithCount } from "@/lib/queries/public";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import type { MapPadding, MapViewport, UserLocation } from "./atlas-map";
+import { extractTempleCoords, getExploreTempleKey } from "@/lib/atlas/map-sync";
 
 const FiltersSheet = dynamic(() => import("./filters-sheet").then((m) => m.FiltersSheet), { ssr: false });
 const SavedSheet = dynamic(() => import("./saved-sheet").then((m) => m.SavedSheet), { ssr: false });
@@ -189,6 +190,8 @@ export function AtlasShell({
   const [selectedDistrict, setSelectedDistrict] = useState<string | null>(initialDistrictSlug);
   // Selection is by temple slug, which is also the map's feature id and the `p` param.
   const [selectedTemple, setSelectedTemple] = useState<string | null>(initialUrlState.place);
+  const [selectedTempleCoords, setSelectedTempleCoords] = useState<[number, number] | null>(null);
+  const [hoveredTemple, setHoveredTemple] = useState<string | null>(null);
   const [urlHydrated, setUrlHydrated] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [showSaved, setShowSaved] = useState(false);
@@ -225,6 +228,8 @@ export function AtlasShell({
       lastWrittenRef.current = null;
       setSelectedDistrict(districtFromPath(window.location.pathname) || params.get("district") || null);
       setSelectedTemple(state.place);
+      setSelectedTempleCoords(null);
+      setHoveredTemple(null);
       setFilters(filtersFromUrl(state));
       setDetailsOpen(false);
     };
@@ -288,6 +293,8 @@ export function AtlasShell({
       startTransition(() => {
         setSelectedDistrict(districtSlug);
         setSelectedTemple(null);
+        setSelectedTempleCoords(null);
+        setHoveredTemple(null);
         setDetailsOpen(false);
       });
     },
@@ -298,6 +305,8 @@ export function AtlasShell({
   const handleTempleSelect = useCallback((templeId: string) => {
     startTransition(() => {
       setSelectedTemple(templeId);
+      setSelectedTempleCoords(null);
+      setHoveredTemple(null);
       setDetailsOpen(false);
     });
   }, []);
@@ -305,14 +314,26 @@ export function AtlasShell({
   // Sheet rows and back: selection only.
   const handleSheetSelect = useCallback((temple: ExploreTemple | null) => {
     startTransition(() => {
-      setSelectedTemple(temple ? temple.slug || temple.id : null);
+      setSelectedTemple(temple ? getExploreTempleKey(temple) : null);
+      setSelectedTempleCoords(extractTempleCoords(temple));
+      setHoveredTemple(null);
       setDetailsOpen(false);
+    });
+  }, []);
+
+  const handleSelectedCoords = useCallback((coords: [number, number] | null) => {
+    setSelectedTempleCoords((prev) => {
+      if (prev === coords) return prev;
+      if (prev && coords && prev[0] === coords[0] && prev[1] === coords[1]) return prev;
+      return coords;
     });
   }, []);
 
   const handleOpenDetails = useCallback((templeId: string) => {
     startTransition(() => {
       setSelectedTemple(templeId);
+      setSelectedTempleCoords(null);
+      setHoveredTemple(null);
       setDetailsOpen(true);
     });
   }, []);
@@ -323,6 +344,8 @@ export function AtlasShell({
       startTransition(() => {
         setSelectedDistrict(districtSlug || null);
         setSelectedTemple(templeId);
+        setSelectedTempleCoords(null);
+        setHoveredTemple(null);
         setDetailsOpen(true);
       });
     },
@@ -333,6 +356,8 @@ export function AtlasShell({
     startTransition(() => {
       setSelectedDistrict(null);
       setSelectedTemple(null);
+      setSelectedTempleCoords(null);
+      setHoveredTemple(null);
       setDetailsOpen(false);
     });
   }, []);
@@ -379,6 +404,8 @@ export function AtlasShell({
       startTransition(() => {
         if (hit.districtSlug) setSelectedDistrict(hit.districtSlug);
         setSelectedTemple(hit.slug);
+        setSelectedTempleCoords(null);
+        setHoveredTemple(null);
         setDetailsOpen(false);
       });
     },
@@ -590,6 +617,8 @@ export function AtlasShell({
           districts={districts}
           selectedDistrict={selectedDistrict}
           selectedTemple={selectedTemple}
+          selectedTempleCoords={selectedTempleCoords}
+          hoveredTemple={hoveredTemple}
           onDistrictSelect={handleDistrictSelect}
           onTempleSelect={handleTempleSelect}
           onResetView={handleBackToState}
@@ -616,6 +645,8 @@ export function AtlasShell({
           onBackToState={handleBackToState}
           selectedTempleId={selectedTemple}
           onSelect={handleSheetSelect}
+          onSelectedCoords={handleSelectedCoords}
+          onHover={setHoveredTemple}
           onOpenDetails={handleOpenDetails}
           onClearFilters={handleClearFilters}
           onHeightChange={setSheetHeight}
