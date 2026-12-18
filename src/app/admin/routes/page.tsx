@@ -443,6 +443,7 @@ export default function AdminRoutesPage() {
                   </label>
                   <input
                     type="text"
+                    lang="te"
                     value={formData.title?.te || ""}
                     onChange={(e) => setFormData({ ...formData, title: { ...formData.title!, te: e.target.value } })}
                     placeholder="ఉదా: పంచారామ క్షేత్రాల యాత్ర"

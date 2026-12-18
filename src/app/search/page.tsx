@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import { TeluguText } from "@/components/ui/telugu-text";
 import { normaliseKind, searchResultHref } from "@/lib/search/result-href";
 
 interface SearchResult {
@@ -258,12 +259,14 @@ function SearchContent() {
               margin: 0,
             }}
           >
-            {locale === "en" ? "Universal Sacred Search" : "సమగ్ర ఆలయ శోధన"}
+            {locale === "en" ? "Universal Sacred Search" : <TeluguText>సమగ్ర ఆలయ శోధన</TeluguText>}
           </h1>
           <p style={{ margin: "4px 0 0", fontSize: 13.5, color: "var(--color-soft-stone)" }}>
-            {locale === "en"
-              ? "Search the pan-India living temple atlas — documented kshetras, districts, and curated pilgrimage routes."
-              : "పవిత్ర క్షేత్రాలు, జిల్లాలు మరియు యాత్రా పథాలను శోధించండి."}
+            {locale === "en" ? (
+              "Search the pan-India living temple atlas — documented kshetras, districts, and curated pilgrimage routes."
+            ) : (
+              <TeluguText>పవిత్ర క్షేత్రాలు, జిల్లాలు మరియు యాత్రా పథాలను శోధించండి.</TeluguText>
+            )}
           </p>
         </div>
 
@@ -271,7 +274,7 @@ function SearchContent() {
         {!query && (
           <div style={{ marginBottom: 20, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
             <span style={{ fontSize: 12, color: "var(--color-soft-stone)", fontWeight: 500 }}>
-              {locale === "en" ? "Popular Searches:" : "ప్రముఖ శోధనలు:"}
+              {locale === "en" ? "Popular Searches:" : <TeluguText>ప్రముఖ శోధనలు:</TeluguText>}
             </span>
             {["Tirupati", "Varanasi", "Madurai", "Srisailam", "Puri", "Kedarnath", "Hampi"].map((tag) => (
               <button
@@ -315,6 +318,7 @@ function SearchContent() {
           />
           <input
             type="text"
+            lang={locale === "te" ? "te" : undefined}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
@@ -613,14 +617,14 @@ function SearchContent() {
                               color: "#92400e",
                             }}
                           >
-                            {locale === "en" ? "Community" : "సంఘ-ఆధారిత"}
+                            {locale === "en" ? "Community" : <TeluguText>సంఘ-ఆధారిత</TeluguText>}
                           </span>
                         )}
 
                         <strong style={{ fontSize: 16, color: "var(--color-black-stone)" }}>{item.titleEn}</strong>
 
                         {item.titleTe && (
-                          <span
+                          <TeluguText
                             style={{
                               fontFamily: "var(--font-telugu), serif",
                               fontSize: 13,
@@ -628,7 +632,7 @@ function SearchContent() {
                             }}
                           >
                             ({item.titleTe})
-                          </span>
+                          </TeluguText>
                         )}
                       </div>
 

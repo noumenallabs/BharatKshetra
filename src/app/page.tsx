@@ -3,6 +3,7 @@ import { getStateCached, listDistrictsCached } from "@/lib/services/public-catal
 import type { DistrictWithCount } from "@/lib/queries/public";
 import type { Metadata } from "next";
 import { describeView, parseAtlasState } from "@/lib/atlas/url-state";
+import { ALL_INDIA_NAME_TE } from "@/lib/atlas/india-states";
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
@@ -41,7 +42,7 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
   return (
     <AtlasShell
       stateName="All India"
-      stateNameTe="అఖిల భారత"
+      stateNameTe={ALL_INDIA_NAME_TE}
       stateSlug="all"
       districtCount={districtCount}
       templeCount={templeCount}

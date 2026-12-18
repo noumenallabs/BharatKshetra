@@ -2,6 +2,7 @@
 
 import { useId, useMemo, useState } from "react";
 import { Glyph } from "@/components/glyphs/glyph";
+import { TeluguText } from "@/components/ui/telugu-text";
 import { FILTER_GROUPS, type FilterCategory } from "@/lib/atlas/filter-options";
 
 export interface AtlasFilters {
@@ -59,8 +60,14 @@ export function FiltersSheet({
     <aside className={`sheet filters-sheet ${open ? "open" : ""}`} aria-labelledby={titleId}>
       <div className="sheet-handle" aria-hidden="true" />
       <div className="filters-sheet-head">
-        <h2 id={titleId}>{te ? "వడపోతలు" : "Filters"}</h2>
-        <button type="button" className="filters-sheet-close" onClick={onClose} aria-label={te ? "మూసివేయండి" : "Close filters"}>
+        <h2 id={titleId}>{te ? <TeluguText>వడపోతలు</TeluguText> : "Filters"}</h2>
+        <button
+          type="button"
+          className="filters-sheet-close"
+          onClick={onClose}
+          lang={te ? "te" : undefined}
+          aria-label={te ? "మూసివేయండి" : "Close filters"}
+        >
           <Glyph name="close" size={20} />
         </button>
       </div>
@@ -69,13 +76,12 @@ export function FiltersSheet({
         <fieldset className="filter-group">
           <legend>
             State
-            <span lang="te" className="filters-native">
-              రాష్ట్రం
-            </span>
+            <TeluguText className="filters-native">రాష్ట్రం</TeluguText>
           </legend>
           <input
             type="search"
             className="filters-state-search"
+            lang={te ? "te" : undefined}
             value={stateQuery}
             onChange={(e) => setStateQuery(e.target.value)}
             placeholder={te ? "రాష్ట్రాన్ని వెతకండి" : "Find a state or union territory"}
@@ -134,13 +140,13 @@ export function FiltersSheet({
       <div className="filters-sheet-foot">
         {active > 0 ? (
           <button type="button" className="clear" onClick={onClear}>
-            {te ? "అన్నీ తొలగించు" : "Clear all"}
+            {te ? <TeluguText>అన్నీ తొలగించు</TeluguText> : "Clear all"}
           </button>
         ) : (
           <span />
         )}
         <button type="button" className="filters-done" onClick={onClose}>
-          {te ? "ఆలయాలు చూపు" : "Show temples"}
+          {te ? <TeluguText>ఆలయాలు చూపు</TeluguText> : "Show temples"}
         </button>
       </div>
     </aside>

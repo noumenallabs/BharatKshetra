@@ -3,6 +3,7 @@
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminTemple } from "@/lib/admin/admin-data";
+import { DEFAULT_TELUGU_TEMPLE_FIELDS } from "@/lib/admin/temple-form-defaults";
 import {
   Landmark,
   Search,
@@ -61,7 +62,7 @@ export default function AdminTemplesPage() {
     deityTe: "",
     complexType: "Standalone Temple Complex",
     tradition: "Shaiva",
-    traditionTe: "శైవ",
+    traditionTe: DEFAULT_TELUGU_TEMPLE_FIELDS.traditionTe,
     dynasty: "Eastern Chalukya",
     architectureStyle: "Dravidian Style",
     century: "10th Century CE",
@@ -111,10 +112,10 @@ export default function AdminTemplesPage() {
       locality: { en: "", te: "" },
       slug: "",
       primaryDeity: "Shiva",
-      deityTe: "శివ",
+      deityTe: DEFAULT_TELUGU_TEMPLE_FIELDS.deityTe,
       complexType: "Pancharama / Heritage Complex",
       tradition: "Shaiva",
-      traditionTe: "శైవ",
+      traditionTe: DEFAULT_TELUGU_TEMPLE_FIELDS.traditionTe,
       dynasty: "Eastern Chalukya",
       architectureStyle: "Dravidian Temple Style",
       century: "10th Century CE",
@@ -136,7 +137,7 @@ export default function AdminTemplesPage() {
       festivals: [
         {
           name: "Annual Brahmotsavam",
-          nameTe: "వార్షిక బ్రహ్మోత్సవాలు",
+          nameTe: DEFAULT_TELUGU_TEMPLE_FIELDS.festivalNameTe,
           tithiOrMonth: "Magha Masam",
           description: "Seven day celestial festival and rathotsavam car procession.",
         },
@@ -980,6 +981,7 @@ export default function AdminTemplesPage() {
                     </label>
                     <input
                       type="text"
+                      lang="te"
                       value={formData.name?.te || ""}
                       onChange={(e) => setFormData({ ...formData, name: { en: formData.name?.en || "", te: e.target.value } })}
                       placeholder="ఉదా: అరసవల్లి సూర్యనారాయణ స్వామి ఆలయం"
@@ -1168,6 +1170,7 @@ export default function AdminTemplesPage() {
                     </label>
                     <textarea
                       rows={4}
+                      lang="te"
                       value={formData.sthalaPuranaTe || ""}
                       onChange={(e) => setFormData({ ...formData, sthalaPuranaTe: e.target.value })}
                       placeholder="స్థల పురాణ గాథ మరియు క్షేత్ర మహత్యం..."

@@ -3,6 +3,7 @@
 import { Challenge } from "./challenge";
 import React, { useState, useEffect, use, useRef } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { TeluguText } from "@/components/ui/telugu-text";
 import {
   MessageSquarePlus,
   Send,
@@ -206,7 +207,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
             }}
           >
             <MessageSquarePlus size={14} />
-            <span>{language === "te" ? "సవరణలు & పరిశోధనా సహకారం" : "Public Corrections & Contribution"}</span>
+            {language === "te" ? <TeluguText>సవరణలు & పరిశోధనా సహకారం</TeluguText> : <span>Public Corrections & Contribution</span>}
           </div>
 
           <h1
@@ -216,13 +217,17 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
               fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
             }}
           >
-            {language === "te" ? "క్షేత్ర సమాచార సవరణ సమర్పణ" : "Suggest a Temple Record Correction"}
+            {language === "te" ? <TeluguText>క్షేత్ర సమాచార సవరణ సమర్పణ</TeluguText> : "Suggest a Temple Record Correction"}
           </h1>
 
           <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
-            {language === "te"
-              ? "భారత క్షేత్ర పటం విశ్వసనీయ సమాచారంపై ఆధారపడి ఉంటుంది. ఏదైనా ఆలయ చరిత్ర, శాసన వివరాలు లేదా దర్శన సమయాలలో లోపాలు ఉంటే సవరణను సూచించండి."
-              : "Bharat Kshetra depends on accurate, peer-reviewed knowledge. If you have verified inscription citations, epigraphical corrections, or updated temple timings, submit them below for editorial review."}
+            {language === "te" ? (
+              <TeluguText>
+                భారత క్షేత్ర పటం విశ్వసనీయ సమాచారంపై ఆధారపడి ఉంటుంది. ఏదైనా ఆలయ చరిత్ర, శాసన వివరాలు లేదా దర్శన సమయాలలో లోపాలు ఉంటే సవరణను సూచించండి.
+              </TeluguText>
+            ) : (
+              "Bharat Kshetra depends on accurate, peer-reviewed knowledge. If you have verified inscription citations, epigraphical corrections, or updated temple timings, submit them below for editorial review."
+            )}
           </p>
         </div>
       </section>

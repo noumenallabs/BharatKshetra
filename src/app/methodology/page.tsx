@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import { TeluguText } from "@/components/ui/telugu-text";
 import {
   FileCheck,
   ScrollText,
@@ -22,7 +23,7 @@ function MethodologyPage() {
     {
       level: "Level A",
       label: "Primary Epigraphical & Inscription Records",
-      labelTe: "స్థాయి A: ప్రాథమిక శిలా & తామ్ర శాసనాలు",
+      labelTe: <TeluguText>స్థాయి A: ప్రాథమిక శిలా & తామ్ర శాసనాలు</TeluguText>,
       badgeColor: "var(--color-kumkum)",
       description:
         "Directly inscribed lithic or copper-plate records deciphered by ASI or state archaeology departments (e.g. South Indian Inscriptions, TTD Epigraphy Series). Carries maximum confidence.",
@@ -30,7 +31,7 @@ function MethodologyPage() {
     {
       level: "Level B",
       label: "Peer-Reviewed Scholarship & Gazetteers",
-      labelTe: "స్థాయి B: పరిశోధనా గ్రంథాలు & బ్రిటిష్ గెజిటీర్లు",
+      labelTe: <TeluguText>స్థాయి B: పరిశోధనా గ్రంథాలు & బ్రిటిష్ గెజిటీర్లు</TeluguText>,
       badgeColor: "var(--color-aged-brass)",
       description:
         "Academic monographs, architectural surveys by recognized art historians (e.g. C. Sivaramamurti, Percy Brown), and colonial district gazetteers (Madras District Gazetteers).",
@@ -38,7 +39,7 @@ function MethodologyPage() {
     {
       level: "Level C",
       label: "Institutional Devasthanam Publications & Puranas",
-      labelTe: "స్థాయి C: దేవస్థాన ప్రచురణలు & స్థల పురాణాలు",
+      labelTe: <TeluguText>స్థాయి C: దేవస్థాన ప్రచురణలు & స్థల పురాణాలు</TeluguText>,
       badgeColor: "var(--color-soft-stone)",
       description:
         "Official temple administration sthala mahatmyams, Skanda/Padma Purana references, and classical Telugu prabandha texts (e.g. Srinatha's Bhimeswara Puranamu).",
@@ -46,7 +47,7 @@ function MethodologyPage() {
     {
       level: "Level D",
       label: "Field Interviews & Unverified Oral Lore",
-      labelTe: "స్థాయి D: క్షేత్ర స్థాయి మౌఖిక సంప్రదాయాలు",
+      labelTe: <TeluguText>స్థాయి D: క్షేత్ర స్థాయి మౌఖిక సంప్రదాయాలు</TeluguText>,
       badgeColor: "#9CA3AF",
       description:
         "Priestly oral accounts, folk legends, and visitor reports. Must be clearly flagged as 'Oral Tradition' and never presented as historical inscription.",
@@ -91,7 +92,7 @@ function MethodologyPage() {
             }}
           >
             <FileCheck size={14} />
-            <span>{language === "te" ? "పరిశోధనా ప్రమాణాలు" : "Research & Evidence Standards"}</span>
+            {language === "te" ? <TeluguText>పరిశోధనా ప్రమాణాలు</TeluguText> : <span>Research & Evidence Standards</span>}
           </div>
 
           <h1
@@ -101,13 +102,17 @@ function MethodologyPage() {
               fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
             }}
           >
-            {language === "te" ? "పరిశోధనా విధానం & ఆధారాల వర్గీకరణ" : "Academic Methodology"}
+            {language === "te" ? <TeluguText>పరిశోధనా విధానం & ఆధారాల వర్గీకరణ</TeluguText> : "Academic Methodology"}
           </h1>
 
           <p className="text-base sm:text-lg leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
-            {language === "te"
-              ? "భారత క్షేత్ర రికార్డులలోని ప్రతి చారిత్రక, శిల్పకళా మరియు సందర్శన సమాచారం ఏ విధంగా సేకరించబడుతుందో మరియు ధృవీకరించబడుతుందో వివరించే సమగ్ర ప్రమాణ పత్రం."
-              : "How Bharat Kshetra sources, classifies, and verifies temple records. Evidence levels, timing freshness, coverage policy, and peer-review processes."}
+            {language === "te" ? (
+              <TeluguText>
+                భారత క్షేత్ర రికార్డులలోని ప్రతి చారిత్రక, శిల్పకళా మరియు సందర్శన సమాచారం ఏ విధంగా సేకరించబడుతుందో మరియు ధృవీకరించబడుతుందో వివరించే సమగ్ర ప్రమాణ పత్రం.
+              </TeluguText>
+            ) : (
+              "How Bharat Kshetra sources, classifies, and verifies temple records. Evidence levels, timing freshness, coverage policy, and peer-review processes."
+            )}
           </p>
         </div>
       </section>

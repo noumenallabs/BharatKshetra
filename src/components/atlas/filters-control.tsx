@@ -1,6 +1,7 @@
 "use client";
 
 import { Glyph } from "@/components/glyphs/glyph";
+import { TeluguText } from "@/components/ui/telugu-text";
 import { filterLabel, type FilterCategory } from "@/lib/atlas/filter-options";
 import type { AtlasFilters } from "./filters-sheet";
 import styles from "@/components/site/site.module.css";
@@ -22,6 +23,7 @@ export function FiltersControl({
     <button
       type="button"
       className={styles.filtersButton}
+      lang={te ? "te" : undefined}
       aria-expanded={open}
       aria-label={
         count > 0
@@ -35,7 +37,11 @@ export function FiltersControl({
       onClick={onToggle}
     >
       <Glyph name="filter" size={18} />
-      <span aria-hidden="true">{te ? "వడపోత" : "Filters"}</span>
+      {te ? (
+        <TeluguText aria-hidden="true">వడపోత</TeluguText>
+      ) : (
+        <span aria-hidden="true">Filters</span>
+      )}
       {count > 0 ? (
         <span className={styles.filtersCount} aria-hidden="true">
           {count}
@@ -79,6 +85,7 @@ export function FilterTokens({
     <div
       className={`${styles.tokens} ${className ?? ""}`}
       role="group"
+      lang={te ? "te" : undefined}
       aria-label={te ? "ఎంచుకున్న వడపోతలు" : "Active filters"}
     >
       {items.map(({ category, value }) => {
@@ -91,13 +98,13 @@ export function FilterTokens({
             onClick={() => onRemove(category, value)}
             aria-label={te ? `${label} తొలగించు` : `Remove ${label}`}
           >
-            <span>{label}</span>
+            {te ? <TeluguText>{label}</TeluguText> : <span>{label}</span>}
             <Glyph name="close" size={14} />
           </button>
         );
       })}
       <button type="button" className={styles.clearAll} onClick={onClear}>
-        {te ? "అన్నీ తొలగించు" : "Clear all"}
+        {te ? <TeluguText>అన్నీ తొలగించు</TeluguText> : "Clear all"}
       </button>
     </div>
   );

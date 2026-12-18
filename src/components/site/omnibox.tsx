@@ -12,6 +12,7 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import { TeluguText } from "@/components/ui/telugu-text";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   SEARCH_GROUPS,
@@ -266,6 +267,7 @@ export function Omnibox({
           className={styles.input}
           type="search"
           role="combobox"
+          lang={te ? "te" : undefined}
           aria-expanded={showPanel}
           aria-controls={listboxId}
           aria-activedescendant={activeId}
@@ -292,6 +294,7 @@ export function Omnibox({
           <button
             type="button"
             className={styles.clearButton}
+            lang={te ? "te" : undefined}
             aria-label={te ? "శోధన తుడిచివేయండి" : "Clear search"}
             onClick={() => {
               setQuery("");
@@ -309,6 +312,7 @@ export function Omnibox({
           <div
             id={listboxId}
             role="listbox"
+            lang={te ? "te" : undefined}
             aria-label={te ? "శోధన ఫలితాలు" : "Search results"}
           >
             {groups.map((group, groupIndex) => {
@@ -365,7 +369,11 @@ export function Omnibox({
                               choose(hit, "map");
                             }}
                           >
-                            {te ? "పటంలో చూపు" : "Show on map"}
+                            {te ? (
+                              <TeluguText>పటంలో చూపు</TeluguText>
+                            ) : (
+                              "Show on map"
+                            )}
                           </button>
                         ) : null}
                       </div>
@@ -377,21 +385,25 @@ export function Omnibox({
           </div>
           {status === "loading" && flat.length === 0 ? (
             <p className={styles.status} role="status">
-              {te ? "వెతుకుతోంది…" : "Searching…"}
+              {te ? <TeluguText>వెతుకుతోంది…</TeluguText> : "Searching…"}
             </p>
           ) : null}
           {status === "done" && flat.length === 0 ? (
             <p className={styles.status} role="status">
-              {te
-                ? "ఏమీ దొరకలేదు. మరో పేరు ప్రయత్నించండి."
-                : "Nothing found. Try another name or spelling."}
+              {te ? (
+                <TeluguText>ఏమీ దొరకలేదు. మరో పేరు ప్రయత్నించండి.</TeluguText>
+              ) : (
+                "Nothing found. Try another name or spelling."
+              )}
             </p>
           ) : null}
           {status === "error" ? (
             <p className={styles.status} role="status">
-              {te
-                ? "శోధన ఇప్పుడు అందుబాటులో లేదు."
-                : "Search is unavailable right now. Try again shortly."}
+              {te ? (
+                <TeluguText>శోధన ఇప్పుడు అందుబాటులో లేదు.</TeluguText>
+              ) : (
+                "Search is unavailable right now. Try again shortly."
+              )}
             </p>
           ) : null}
           <a
@@ -405,7 +417,7 @@ export function Omnibox({
               router.push(`/search?q=${encodeURIComponent(q)}`);
             }}
           >
-            {te ? "అన్ని ఫలితాలు" : "All results"}
+            {te ? <TeluguText>అన్ని ఫలితాలు</TeluguText> : "All results"}
           </a>
         </div>
       )}

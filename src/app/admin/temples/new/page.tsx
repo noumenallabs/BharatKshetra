@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminTemple } from "@/lib/admin/admin-data";
+import { DEFAULT_TELUGU_TEMPLE_FIELDS } from "@/lib/admin/temple-form-defaults";
 import {
   Landmark,
   ArrowLeft,
@@ -33,17 +34,17 @@ export default function NewTemplePage() {
     locality: { en: "", te: "" },
     slug: "",
     primaryDeity: "Shiva",
-    deityTe: "శివ",
+    deityTe: DEFAULT_TELUGU_TEMPLE_FIELDS.deityTe,
     complexType: "Standalone Temple Complex",
     tradition: "Shaiva",
-    traditionTe: "శైవ",
+    traditionTe: DEFAULT_TELUGU_TEMPLE_FIELDS.traditionTe,
     dynasty: "Eastern Chalukya",
     architectureStyle: "Dravidian Style",
     century: "10th Century CE",
     centuryCe: 950,
     districtSlug: districts[0]?.slug || "srikakulam",
     districtName: districts[0]?.name.en || "Srikakulam",
-    districtNameTe: districts[0]?.name.te || "శ్రీకాకుళం",
+    districtNameTe: districts[0]?.name.te || DEFAULT_TELUGU_TEMPLE_FIELDS.districtNameTe,
     stateSlug: "andhra-pradesh",
     setting: "Town",
     settingIcon: "building-2",
@@ -59,7 +60,7 @@ export default function NewTemplePage() {
     festivals: [
       {
         name: "Annual Brahmotsavam",
-        nameTe: "వార్షిక బ్రహ్మోత్సవాలు",
+        nameTe: DEFAULT_TELUGU_TEMPLE_FIELDS.festivalNameTe,
         tithiOrMonth: "Magha Masam",
         description: "Celestial wedding celebrations and grand rathotsavam procession.",
       },
@@ -398,6 +399,7 @@ export default function NewTemplePage() {
                 </label>
                 <input
                   type="text"
+                  lang="te"
                   placeholder="ఉదా: శ్రీకాళహస్తీశ్వర స్వామి దేవస్థానం"
                   value={formData.name?.te || ""}
                   onChange={(e) => setFormData({ ...formData, name: { ...formData.name!, te: e.target.value } })}
@@ -426,6 +428,7 @@ export default function NewTemplePage() {
                 </label>
                 <input
                   type="text"
+                  lang="te"
                   placeholder="ఉదా: శ్రీకాళహస్తి"
                   value={formData.locality?.te || ""}
                   onChange={(e) => setFormData({ ...formData, locality: { ...formData.locality!, te: e.target.value } })}
@@ -590,6 +593,7 @@ export default function NewTemplePage() {
               </label>
               <textarea
                 rows={3}
+                lang="te"
                 placeholder="స్థల పురాణం మరియు ఆలయ ప్రాశస్త్యం..."
                 value={formData.sthalaPuranaTe || ""}
                 onChange={(e) => setFormData({ ...formData, sthalaPuranaTe: e.target.value })}

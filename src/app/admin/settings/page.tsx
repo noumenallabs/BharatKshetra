@@ -44,6 +44,7 @@ export default function AdminSettingsPage() {
               <input
                 type="text"
                 disabled
+                lang="te"
                 value="Andhra Pradesh (ఆంధ్రప్రదేశ్)"
                 className="w-full px-3 py-2 bg-stone-100 border rounded-xs font-medium text-stone-600"
                 style={{ borderColor: "var(--color-light-sandalwood)" }}
@@ -59,7 +60,9 @@ export default function AdminSettingsPage() {
                 style={{ borderColor: "var(--color-light-sandalwood)" }}
               >
                 <option value="en">English (Primary Catalog)</option>
-                <option value="te">Telugu (తెలుగు)</option>
+                <option value="te" lang="te">
+                  Telugu (తెలుగు)
+                </option>
               </select>
             </div>
           </div>

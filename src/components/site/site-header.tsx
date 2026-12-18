@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { Glyph } from "@/components/glyphs/glyph";
+import { TeluguText } from "@/components/ui/telugu-text";
 import { Omnibox, type OmniboxProps } from "./omnibox";
 import { isAtlasPath } from "./atlas-paths";
 import styles from "./site.module.css";
@@ -78,30 +79,24 @@ export function SiteHeader({
   const savedCount = savedTempleIds.length;
 
   const label = {
-    atlas: te ? "పటం" : "Atlas",
-    circuits: te ? "యాత్రలు" : "Circuits",
-    saved: te ? "దాచినవి" : "Saved",
+    atlas: te ? <TeluguText>పటం</TeluguText> : "Atlas",
+    circuits: te ? <TeluguText>యాత్రలు</TeluguText> : "Circuits",
+    saved: te ? <TeluguText>దాచినవి</TeluguText> : "Saved",
   };
 
   return (
     <header
       className={`${styles.header} ${variant === "atlas" ? styles.headerAtlas : ""}`}
     >
-      <Link
-        href="/"
-        className={styles.wordmark}
-        aria-label="Bharat Kshetra, home"
-      >
+      <Link href="/" className={styles.wordmark}>
         {te ? (
-          <span lang="te" className={styles.wordmarkName}>
-            భారత క్షేత్ర
-          </span>
+          <TeluguText className={styles.wordmarkName}>భారత క్షేత్ర</TeluguText>
         ) : (
           <>
             <span className={styles.wordmarkName}>Bharat Kshetra</span>
-            <span lang="te" className={styles.wordmarkLocal} aria-hidden="true">
+            <TeluguText className={styles.wordmarkLocal}>
               భారత క్షేత్ర
-            </span>
+            </TeluguText>
           </>
         )}
       </Link>
@@ -113,6 +108,7 @@ export function SiteHeader({
       <div className={styles.right}>
         <nav
           className={styles.nav}
+          lang={te ? "te" : undefined}
           aria-label={te ? "ప్రధాన విభాగాలు" : "Main"}
         >
           <Link
@@ -186,6 +182,7 @@ export function SiteTabs({
   return (
     <nav
       className={`${styles.tabs} ${hidden ? styles.tabsHidden : ""}`}
+      lang={te ? "te" : undefined}
       aria-label={te ? "విభాగాలు" : "Sections"}
     >
       <Link
@@ -194,17 +191,17 @@ export function SiteTabs({
         aria-current={onAtlas && !savedOpen ? "page" : undefined}
       >
         <Glyph name="map" size={22} />
-        <span>{te ? "పటం" : "Map"}</span>
+        {te ? <TeluguText>పటం</TeluguText> : <span>Map</span>}
       </Link>
       {onNearMe ? (
         <button type="button" className={styles.tab} onClick={onNearMe}>
           <Glyph name="locate" size={22} />
-          <span>{te ? "సమీపంలో" : "Near me"}</span>
+          {te ? <TeluguText>సమీపంలో</TeluguText> : <span>Near me</span>}
         </button>
       ) : (
         <Link href="/#near-me" className={styles.tab}>
           <Glyph name="locate" size={22} />
-          <span>{te ? "సమీపంలో" : "Near me"}</span>
+          {te ? <TeluguText>సమీపంలో</TeluguText> : <span>Near me</span>}
         </Link>
       )}
       <Link
@@ -213,7 +210,7 @@ export function SiteTabs({
         aria-current={section === "circuits" ? "page" : undefined}
       >
         <Glyph name="route" size={22} />
-        <span>{te ? "యాత్రలు" : "Circuits"}</span>
+        {te ? <TeluguText>యాత్రలు</TeluguText> : <span>Circuits</span>}
       </Link>
       {onSavedClick ? (
         <button
@@ -226,7 +223,7 @@ export function SiteTabs({
           {savedCount > 0 ? (
             <i className={styles.tabBadge}>{savedCount}</i>
           ) : null}
-          <span>{te ? "దాచినవి" : "Saved"}</span>
+          {te ? <TeluguText>దాచినవి</TeluguText> : <span>Saved</span>}
         </button>
       ) : (
         <Link
@@ -238,7 +235,7 @@ export function SiteTabs({
           {savedCount > 0 ? (
             <i className={styles.tabBadge}>{savedCount}</i>
           ) : null}
-          <span>{te ? "దాచినవి" : "Saved"}</span>
+          {te ? <TeluguText>దాచినవి</TeluguText> : <span>Saved</span>}
         </Link>
       )}
     </nav>

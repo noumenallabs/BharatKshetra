@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { TeluguText } from "@/components/ui/telugu-text";
 import { usePathname } from "next/navigation";
 import { AdminProvider, useAdmin } from "@/lib/admin/admin-context";
 import { Card, Pill } from "./ui";
@@ -75,13 +76,16 @@ function AdminShell({ children }: { children: React.ReactNode }) {
           </button>
 
           <Link href="/admin" className="flex items-center gap-2.5 no-underline shrink-0">
-            <div className="w-[34px] h-[34px] bg-[var(--color-kumkum)] rounded-md flex items-center justify-center text-white font-bold text-[18px] shadow-[0_2px_8px_rgba(197,40,61,0.25)]">
+            <TeluguText
+              as="div"
+              className="w-[34px] h-[34px] bg-[var(--color-kumkum)] rounded-md flex items-center justify-center text-white font-bold text-[18px] shadow-[0_2px_8px_rgba(197,40,61,0.25)]"
+            >
               ద్వా
-            </div>
+            </TeluguText>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-bold text-[18px] tracking-[0.02em] text-[var(--color-black-stone)] [font-family:var(--font-telugu)]">
-                  ద్వార Dvara
+                <span className="font-bold text-[18px] tracking-[0.02em] text-[var(--color-black-stone)]">
+                  <TeluguText>ద్వార</TeluguText> Dvara
                 </span>
                 <span className="bg-[rgba(197,40,61,0.1)] text-[var(--color-kumkum)] text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-widest">
                   Workbench

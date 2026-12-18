@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { X, ArrowUpRight } from "lucide-react";
+import { TeluguText } from "@/components/ui/telugu-text";
 
 interface SavedSheetProps {
   open: boolean;
@@ -109,10 +110,11 @@ export function SavedSheet({
           alignItems: "center",
         }}
       >
-        <h2>{locale === "en" ? "Saved places" : "దాచిన ప్రదేశాలు"}</h2>
+        <h2>{locale === "en" ? "Saved places" : <TeluguText>దాచిన ప్రదేశాలు</TeluguText>}</h2>
         <button
           type="button"
           onClick={onClose}
+          lang={locale === "te" ? "te" : undefined}
           aria-label={locale === "en" ? "Close saved places" : "మూసివేయి"}
           style={{
             background: "transparent",
@@ -128,17 +130,25 @@ export function SavedSheet({
 
       {loading ? (
         <p style={{ marginTop: "12px", color: "var(--color-soft-stone)", fontSize: 13 }}>
-          {locale === "en" ? "Loading saved places…" : "దాచిన ప్రదేశాలు లోడ్ అవుతున్నాయి…"}
+          {locale === "en" ? (
+            "Loading saved places…"
+          ) : (
+            <TeluguText>దాచిన ప్రదేశాలు లోడ్ అవుతున్నాయి…</TeluguText>
+          )}
         </p>
       ) : savedTemples.length === 0 ? (
         <p style={{ marginTop: "12px", color: "var(--color-soft-stone)" }}>
-          {Array.from(savedTempleIds).length === 0
-            ? locale === "en"
-              ? "No temples saved yet. Use the bookmark icon on any temple record to save it."
-              : "ఇంకా ఏ ఆలయాలు దాచబడలేదు."
-            : locale === "en"
-            ? "Saved records not yet published or no longer available. They will appear when published."
-            : "దాచిన రికార్డులు ఇంకా ప్రచురించబడలేదు."}
+          {Array.from(savedTempleIds).length === 0 ? (
+            locale === "en" ? (
+              "No temples saved yet. Use the bookmark icon on any temple record to save it."
+            ) : (
+              <TeluguText>ఇంకా ఏ ఆలయాలు దాచబడలేదు.</TeluguText>
+            )
+          ) : locale === "en" ? (
+            "Saved records not yet published or no longer available. They will appear when published."
+          ) : (
+            <TeluguText>దాచిన రికార్డులు ఇంకా ప్రచురించబడలేదు.</TeluguText>
+          )}
         </p>
       ) : (
         <div className="saved-list" style={{ marginTop: "12px" }}>

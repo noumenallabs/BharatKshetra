@@ -17,6 +17,7 @@ import {
   Navigation,
 } from "lucide-react";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import { TeluguText } from "@/components/ui/telugu-text";
 
 const fetcher = (url: string) =>
   fetch(url, { headers: { accept: "application/json" } }).then(async (r) => {
@@ -347,7 +348,7 @@ export function TempleDrawer({
     return (
       <aside className="drawer open" role="dialog" aria-label="Loading temple details" onKeyDown={handleKeyDown}>
         <div style={{ padding: 24, color: "var(--color-soft-stone)", textAlign: "center" }}>
-          {locale === "en" ? "Loading temple record…" : "ఆలయ రికార్డు లోడ్ అవుతోంది…"}
+          {locale === "en" ? "Loading temple record…" : <TeluguText>ఆలయ రికార్డు లోడ్ అవుతోంది…</TeluguText>}
         </div>
       </aside>
     );
@@ -361,27 +362,37 @@ export function TempleDrawer({
             <Glyph name="temple" size={18} />
           </span>
           <div className="drawer-actions">
-            <button type="button" className="drawer-close" onClick={handleClose} aria-label={locale === "en" ? "Close" : "మూసివేయి"}>
+            <button
+              type="button"
+              className="drawer-close"
+              onClick={handleClose}
+              lang={locale === "te" ? "te" : undefined}
+              aria-label={locale === "en" ? "Close" : "మూసివేయి"}
+            >
               <Glyph name="close" size={18} />
             </button>
           </div>
         </div>
         <div style={{ padding: 24 }}>
           <h2 style={{ fontSize: 16, color: "var(--color-black-stone)", marginBottom: 8 }}>
-            {locale === "en" ? "Temple record not available" : "ఆలయ రికార్డు అందుబాటులో లేదు"}
+            {locale === "en" ? "Temple record not available" : <TeluguText>ఆలయ రికార్డు అందుబాటులో లేదు</TeluguText>}
           </h2>
           <p style={{ fontSize: 13, color: "var(--color-soft-stone)", lineHeight: 1.6 }}>
-            {fetchError && fetchError.includes("404")
-              ? locale === "en"
-                ? "This temple is not yet published or was not found. Publish via Admin → Temples workflow."
-                : "ఈ ఆలయం ఇంకా ప్రచురించబడలేదు."
-              : locale === "en"
-              ? "Could not load this temple record. Please try again."
-              : "ఆలయ రికార్డు లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి."}
+            {fetchError && fetchError.includes("404") ? (
+              locale === "en" ? (
+                "This temple is not yet published or was not found. Publish via Admin → Temples workflow."
+              ) : (
+                <TeluguText>ఈ ఆలయం ఇంకా ప్రచురించబడలేదు.</TeluguText>
+              )
+            ) : locale === "en" ? (
+              "Could not load this temple record. Please try again."
+            ) : (
+              <TeluguText>ఆలయ రికార్డు లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి.</TeluguText>
+            )}
           </p>
           {fetchError && <small style={{ display: "block", marginTop: 8, color: "var(--color-soft-stone)", fontSize: 11 }}>{fetchError}</small>}
           <button type="button" onClick={handleClose} style={{ marginTop: 16, color: "var(--color-bk-verm)", background: "transparent", border: 0, textDecoration: "underline", cursor: "pointer" }}>
-            {locale === "en" ? "Close" : "మూసివేయి"}
+            {locale === "en" ? "Close" : <TeluguText>మూసివేయి</TeluguText>}
           </button>
         </div>
       </aside>
@@ -438,6 +449,7 @@ export function TempleDrawer({
             type="button"
             className="drawer-back-btn"
             onClick={handleClose}
+            lang={locale === "te" ? "te" : undefined}
             aria-label={locale === "en" ? "Back to district" : "జిల్లాకు తిరిగి వెళ్ళు"}
             title={locale === "en" ? "Back to district" : "జిల్లాకు తిరిగి వెళ్ళు"}
             style={{ width: 44, height: 44, display: "inline-flex", alignItems: "center", justifyContent: "center", border: "1px solid var(--color-bk-rule)", background: "var(--color-bk-sheet)", color: "var(--color-bk-ink)", borderRadius: 3, cursor: "pointer" }}
@@ -448,6 +460,7 @@ export function TempleDrawer({
             type="button"
             className={`save ${isSaved ? "saved" : ""}`}
             onClick={() => onToggleSave(temple.id)}
+            lang={locale === "te" ? "te" : undefined}
             aria-label={
               isSaved
                 ? locale === "en"
@@ -473,6 +486,7 @@ export function TempleDrawer({
             type="button"
             className="save"
             onClick={handleShare}
+            lang={locale === "te" ? "te" : undefined}
             aria-label={locale === "en" ? "Share" : "పంచుకోండి"}
             title={locale === "en" ? "Share" : "పంచుకోండి"}
           >
@@ -482,6 +496,7 @@ export function TempleDrawer({
             type="button"
             className="drawer-close"
             onClick={handleClose}
+            lang={locale === "te" ? "te" : undefined}
             aria-label={locale === "en" ? "Close" : "మూసివేయి"}
             title={locale === "en" ? "Close" : "మూసివేయి"}
           >
@@ -493,15 +508,20 @@ export function TempleDrawer({
       <div className="drawer-head">
         {locationLabel && <small>{locationLabel}</small>}
         <h2>
-          {locale === "en" ? temple.name : temple.nameTe ?? temple.name}
+          {locale === "en" ? temple.name : temple.nameTe ? <TeluguText>{temple.nameTe}</TeluguText> : temple.name}
         </h2>
         {locale === "en" && temple.nameTe && (
-          <span className="drawer-name-native" lang="te">{temple.nameTe}</span>
+          <TeluguText className="drawer-name-native">{temple.nameTe}</TeluguText>
         )}
         <p>
-          {hasKnownDeity
-            ? `${locale === "en" ? temple.deity : temple.deityTe ?? temple.deity} · ${temple.setting}`
-            : `${temple.setting} ${locale === "en" ? "shrine" : "క్షేత్రం"}`}
+          {hasKnownDeity ? (
+            `${locale === "en" ? temple.deity : temple.deityTe ?? temple.deity} · ${temple.setting}`
+          ) : (
+            <>
+              {temple.setting}{" "}
+              {locale === "en" ? "shrine" : <TeluguText>క్షేత్రం</TeluguText>}
+            </>
+          )}
         </p>
         <div className="drawer-ribbon">
           <EvidenceRibbon history={temple.history} width={400} caption={false} />
@@ -510,7 +530,7 @@ export function TempleDrawer({
           href={`/${temple.stateSlug}/temples/${temple.slug}`}
           className="drawer-primary"
         >
-          {locale === "en" ? "View full page" : "పూర్తి పేజీ చూడండి"} →
+          {locale === "en" ? "View full page" : <TeluguText>పూర్తి పేజీ చూడండి</TeluguText>} →
         </a>
       </div>
 
@@ -539,9 +559,11 @@ export function TempleDrawer({
           className="drawer-accuracy-note"
           style={{ fontSize: 12, fontStyle: "italic", opacity: 0.85, margin: "4px 0 0" }}
         >
-          {locale === "en"
-            ? "Map pin is indicative — exact location pending field verification."
-            : "మ్యాప్ గుర్తు సూచనాత్మకమైనది — ఖచ్చితమైన స్థానం ధృవీకరణలో ఉంది."}
+          {locale === "en" ? (
+            "Map pin is indicative — exact location pending field verification."
+          ) : (
+            <TeluguText>మ్యాప్ గుర్తు సూచనాత్మకమైనది — ఖచ్చితమైన స్థానం ధృవీకరణలో ఉంది.</TeluguText>
+          )}
         </p>
       )}
 
@@ -585,7 +607,7 @@ export function TempleDrawer({
           onClick={() => setActiveTab("overview")}
           style={{ whiteSpace: "nowrap", scrollSnapAlign: "start", flexShrink: 0 }}
         >
-          {locale === "en" ? "Overview" : "అవలోకనం"}
+          {locale === "en" ? "Overview" : <TeluguText>అవలోకనం</TeluguText>}
         </button>
         <button
           id="drawer-tab-history"
@@ -598,7 +620,7 @@ export function TempleDrawer({
           onClick={() => setActiveTab("history")}
           style={{ whiteSpace: "nowrap", scrollSnapAlign: "start", flexShrink: 0 }}
         >
-          {locale === "en" ? "History" : "చరిత్ర"}
+          {locale === "en" ? "History" : <TeluguText>చరిత్ర</TeluguText>}
         </button>
         <button
           id="drawer-tab-speciality"
@@ -611,7 +633,7 @@ export function TempleDrawer({
           onClick={() => setActiveTab("speciality")}
           style={{ whiteSpace: "nowrap", scrollSnapAlign: "start", flexShrink: 0 }}
         >
-          {locale === "en" ? "Speciality" : "విశిష్టత"}
+          {locale === "en" ? "Speciality" : <TeluguText>విశిష్టత</TeluguText>}
         </button>
         <button
           id="drawer-tab-visit"
@@ -624,7 +646,7 @@ export function TempleDrawer({
           onClick={() => setActiveTab("visit")}
           style={{ whiteSpace: "nowrap", scrollSnapAlign: "start", flexShrink: 0 }}
         >
-          {locale === "en" ? "Visit" : "సందర్శన"}
+          {locale === "en" ? "Visit" : <TeluguText>సందర్శన</TeluguText>}
         </button>
       </div>
 
@@ -632,24 +654,30 @@ export function TempleDrawer({
         {activeTab === "overview" && (
           <div id="drawer-panel-overview" role="tabpanel" aria-labelledby="drawer-tab-overview">
             <span className="section-label">
-              {locale === "en" ? "Living tradition" : "జీవించే సంప్రదాయం"}
+              {locale === "en" ? "Living tradition" : <TeluguText>జీవించే సంప్రదాయం</TeluguText>}
             </span>
             <h3>
-              {locale === "en" ? "Place, practice, and setting" : "స్థలం, ఆచారం మరియు పరిసరాలు"}
+              {locale === "en" ? "Place, practice, and setting" : <TeluguText>స్థలం, ఆచారం మరియు పరిసరాలు</TeluguText>}
             </h3>
-            {temple.overview ? <p>{temple.overview}</p> : <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>{locale === "en" ? "No overview published yet." : "అవలోకనం ఇంకా ప్రచురించబడలేదు."}</p>}
+            {temple.overview ? (
+              <p>{temple.overview}</p>
+            ) : (
+              <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>
+                {locale === "en" ? "No overview published yet." : <TeluguText>అవలోకనం ఇంకా ప్రచురించబడలేదు.</TeluguText>}
+              </p>
+            )}
 
             {(hasKnownDeity || temple.specialities[1]) && (
               <div className="ruled">
                 {hasKnownDeity && (
                   <div className="ruled-row">
-                    <strong>{locale === "en" ? "Deity / tradition" : "దేవత / సంప్రదాయం"}</strong>
+                    <strong>{locale === "en" ? "Deity / tradition" : <TeluguText>దేవత / సంప్రదాయం</TeluguText>}</strong>
                     <span>{locale === "en" ? temple.deity : temple.deityTe ?? temple.deity}</span>
                   </div>
                 )}
                 {temple.specialities[1] && (
                   <div className="ruled-row">
-                    <strong>{locale === "en" ? "Notable ritual" : "ప్రధాన ఆచారం"}</strong>
+                    <strong>{locale === "en" ? "Notable ritual" : <TeluguText>ప్రధాన ఆచారం</TeluguText>}</strong>
                     <span>{temple.specialities[1]}</span>
                   </div>
                 )}
@@ -661,20 +689,30 @@ export function TempleDrawer({
         {activeTab === "history" && (
           <div id="drawer-panel-history" role="tabpanel" aria-labelledby="drawer-tab-history">
             <span className="section-label">
-              {locale === "en" ? "Recorded history" : "చారిత్రక ఆధారాలు"}
+              {locale === "en" ? "Recorded history" : <TeluguText>చారిత్రక ఆధారాలు</TeluguText>}
             </span>
             <h3>
-              {locale === "en" ? "Evidence kept in layers" : "ఆధారాల వారీగా వర్గీకరణ"}
+              {locale === "en" ? "Evidence kept in layers" : <TeluguText>ఆధారాల వారీగా వర్గీకరణ</TeluguText>}
             </h3>
             <p>
-              {locale === "en"
-                ? "These statements are illustrative and intentionally separate record, interpretation, and oral tradition."
-                : "ఈ వివరాలు శాసనాలు, విద్వాంసుల వివరణలు మరియు స్థానిక కథనాల మధ్య స్పష్టమైన భేదాన్ని చూపుతాయి."}
+              {locale === "en" ? (
+                "These statements are illustrative and intentionally separate record, interpretation, and oral tradition."
+              ) : (
+                <TeluguText>
+                  ఈ వివరాలు శాసనాలు, విద్వాంసుల వివరణలు మరియు స్థానిక కథనాల మధ్య స్పష్టమైన భేదాన్ని చూపుతాయి.
+                </TeluguText>
+              )}
             </p>
 
             <div className="ruled">
               {temple.history.length === 0 ? (
-                <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>{locale === "en" ? "No history claims published for this temple yet." : "ఈ ఆలయానికి చరిత్ర వివరాలు ఇంకా ప్రచురించబడలేదు."}</p>
+                <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>
+                  {locale === "en" ? (
+                    "No history claims published for this temple yet."
+                  ) : (
+                    <TeluguText>ఈ ఆలయానికి చరిత్ర వివరాలు ఇంకా ప్రచురించబడలేదు.</TeluguText>
+                  )}
+                </p>
               ) : (
                 temple.history.map((h, i) => (
                   <div key={`${h.kind}-${h.label}-${i}`} className="ruled-row">
@@ -695,20 +733,22 @@ export function TempleDrawer({
         {activeTab === "speciality" && (
           <div id="drawer-panel-speciality" role="tabpanel" aria-labelledby="drawer-tab-speciality">
             <span className="section-label">
-              {locale === "en" ? "Living tradition" : "ప్రత్యేకతలు"}
+              {locale === "en" ? "Living tradition" : <TeluguText>ప్రత్యేకతలు</TeluguText>}
             </span>
             <h3>
-              {locale === "en" ? "What makes this place distinctive" : "ఈ క్షేత్ర విశిష్టత"}
+              {locale === "en" ? "What makes this place distinctive" : <TeluguText>ఈ క్షేత్ర విశిష్టత</TeluguText>}
             </h3>
 
             <div className="ruled">
               {temple.specialities.length === 0 ? (
-                <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>{locale === "en" ? "No specialities published yet." : "విశిష్టతలు ఇంకా ప్రచురించబడలేదు."}</p>
+                <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>
+                  {locale === "en" ? "No specialities published yet." : <TeluguText>విశిష్టతలు ఇంకా ప్రచురించబడలేదు.</TeluguText>}
+                </p>
               ) : (
                 temple.specialities.map((item, i) => (
                   <div key={`spec-${i}-${item.slice(0, 24)}`} className="ruled-row">
                     <strong>
-                      {locale === "en" ? `Distinctive 0${i + 1}` : `విశేషం 0${i + 1}`}
+                      {locale === "en" ? `Distinctive 0${i + 1}` : <TeluguText>{`విశేషం 0${i + 1}`}</TeluguText>}
                     </strong>
                     <span>{item}</span>
                   </div>
@@ -721,39 +761,53 @@ export function TempleDrawer({
         {activeTab === "visit" && (
           <div id="drawer-panel-visit" role="tabpanel" aria-labelledby="drawer-tab-visit">
             <span className="section-label">
-              {locale === "en" ? "Visit window" : "సందర్శన సమయాలు"}
+              {locale === "en" ? "Visit window" : <TeluguText>సందర్శన సమయాలు</TeluguText>}
             </span>
             <h3>
-              {locale === "en" ? "Practical guidance" : "సందర్శకుల మార్గదర్శి"}
+              {locale === "en" ? "Practical guidance" : <TeluguText>సందర్శకుల మార్గదర్శి</TeluguText>}
             </h3>
 
             <div className="facts">
               <div className="fact">
                 <Clock3 size={16} />
                 <div className="fact-content">
-                  <small>{locale === "en" ? "Morning" : "ఉదయం"}</small>
+                  <small>{locale === "en" ? "Morning" : <TeluguText>ఉదయం</TeluguText>}</small>
                   <strong>{temple.visit.morning ?? "—"}</strong>
                 </div>
               </div>
               <div className="fact">
                 <Clock3 size={16} />
                 <div className="fact-content">
-                  <small>{locale === "en" ? "Evening" : "సాయంత్రం"}</small>
+                  <small>{locale === "en" ? "Evening" : <TeluguText>సాయంత్రం</TeluguText>}</small>
                   <strong>{temple.visit.evening ?? "—"}</strong>
                 </div>
               </div>
               <div className="fact">
                 <MapPin size={16} />
                 <div className="fact-content">
-                  <small>{locale === "en" ? "Best visit window" : "అనుకూల సమయం"}</small>
-                  <strong>{temple.visit.bestWindow ?? (locale === "en" ? "Check with temple office" : "ఆలయ కార్యాలయాన్ని సంప్రదించండి")}</strong>
+                  <small>{locale === "en" ? "Best visit window" : <TeluguText>అనుకూల సమయం</TeluguText>}</small>
+                  <strong>
+                    {temple.visit.bestWindow ??
+                      (locale === "en" ? (
+                        "Check with temple office"
+                      ) : (
+                        <TeluguText>ఆలయ కార్యాలయాన్ని సంప్రదించండి</TeluguText>
+                      ))}
+                  </strong>
                 </div>
               </div>
               <div className="fact">
                 <Accessibility size={16} />
                 <div className="fact-content">
-                  <small>{locale === "en" ? "Accessibility" : "సౌలభ్యం"}</small>
-                  <strong>{temple.visit.accessibility ?? (locale === "en" ? "Contact temple for accessibility info" : "సౌలభ్య సమాచారం కోసం సంప్రదించండి")}</strong>
+                  <small>{locale === "en" ? "Accessibility" : <TeluguText>సౌలభ్యం</TeluguText>}</small>
+                  <strong>
+                    {temple.visit.accessibility ??
+                      (locale === "en" ? (
+                        "Contact temple for accessibility info"
+                      ) : (
+                        <TeluguText>సౌలభ్య సమాచారం కోసం సంప్రదించండి</TeluguText>
+                      ))}
+                  </strong>
                 </div>
               </div>
             </div>
@@ -763,7 +817,7 @@ export function TempleDrawer({
                 <div className="ruled-row">
                   <strong>
                     <Shirt size={14} style={{ display: "inline", marginRight: "6px", verticalAlign: "middle" }} />
-                    {locale === "en" ? "Dress / etiquette" : "వస్త్రధారణ"}
+                    {locale === "en" ? "Dress / etiquette" : <TeluguText>వస్త్రధారణ</TeluguText>}
                   </strong>
                   <span>{temple.visit.etiquette}</span>
                 </div>
@@ -772,13 +826,19 @@ export function TempleDrawer({
                 <div className="ruled-row">
                   <strong>
                     <TrainFront size={14} style={{ display: "inline", marginRight: "6px", verticalAlign: "middle" }} />
-                    {locale === "en" ? "Nearest transport" : "రవాణా"}
+                    {locale === "en" ? "Nearest transport" : <TeluguText>రవాణా</TeluguText>}
                   </strong>
                   <span>{temple.visit.transport}</span>
                 </div>
               )}
               {!temple.visit.etiquette && !temple.visit.transport && (
-                <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>{locale === "en" ? "No visit guidance published yet." : "సందర్శన మార్గదర్శి ఇంకా ప్రచురించబడలేదు."}</p>
+                <p style={{ color: "var(--color-soft-stone)", fontSize: 13 }}>
+                  {locale === "en" ? (
+                    "No visit guidance published yet."
+                  ) : (
+                    <TeluguText>సందర్శన మార్గదర్శి ఇంకా ప్రచురించబడలేదు.</TeluguText>
+                  )}
+                </p>
               )}
             </div>
 
@@ -796,7 +856,7 @@ export function TempleDrawer({
               }}
             >
               <Navigation size={16} />
-              {locale === "en" ? "Directions in Google Maps" : "గూగుల్ మ్యాప్స్‌లో మార్గం"}
+              {locale === "en" ? "Directions in Google Maps" : <TeluguText>గూగుల్ మ్యాప్స్‌లో మార్గం</TeluguText>}
             </a>
           </div>
         )}
@@ -815,21 +875,31 @@ export function TempleDrawer({
                 }}
               />
               <span>
-                {locale === "en"
-                  ? temple.evidenceTier === "community_attributed" ? "Community-sourced" : "Source-attributed"
-                  : temple.evidenceTier === "community_attributed" ? "సంఘ-ఆధారిత" : "మూల-ఆధారిత"}
+                {locale === "en" ? (
+                  temple.evidenceTier === "community_attributed" ? "Community-sourced" : "Source-attributed"
+                ) : (
+                  <TeluguText>
+                    {temple.evidenceTier === "community_attributed" ? "సంఘ-ఆధారిత" : "మూల-ఆధారిత"}
+                  </TeluguText>
+                )}
               </span>
             </>
           ) : (
             <Glyph name="check" size={16} style={{ color: "var(--color-bk-ink-3)", flexShrink: 0 }} />
           )}
-          <span>{locale === "en" ? `Status: ${temple.sourceStatus}` : `స్థితి: ${temple.sourceStatus}`}</span>
+          <span>
+            {locale === "en" ? (
+              `Status: ${temple.sourceStatus}`
+            ) : (
+              <TeluguText>{`స్థితి: ${temple.sourceStatus}`}</TeluguText>
+            )}
+          </span>
         </div>
         <a
           href={`/${temple.stateSlug}/temples/${temple.slug}`}
           style={{ color: "var(--color-bk-verm)", fontWeight: 600, textDecoration: "none" }}
         >
-          {locale === "en" ? "Full Documentation →" : "పూర్తి వివరాలు →"}
+          {locale === "en" ? "Full Documentation →" : <TeluguText>పూర్తి వివరాలు →</TeluguText>}
         </a>
       </footer>
     </aside>

@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useState, useCallback, useMemo } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useCallback,
+  useMemo,
+  useEffect,
+} from "react";
 import { Language } from "@/types";
 
 interface LanguageContextType {
@@ -138,8 +145,17 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     return "en";
   });
 
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = language;
+    }
+  }, [language]);
+
   const setLanguage = useCallback((lang: Language) => {
     setLanguageState(lang);
+    if (typeof document !== "undefined") {
+      document.documentElement.lang = lang;
+    }
     try {
       document.cookie = `bharatkshetra.locale=${lang}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
       localStorage.setItem("bharatkshetra.locale", lang);
@@ -151,6 +167,9 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   const toggleLanguage = useCallback(() => {
     setLanguageState((prev) => {
       const next: Language = prev === "en" ? "te" : "en";
+      if (typeof document !== "undefined") {
+        document.documentElement.lang = next;
+      }
       try {
         document.cookie = `bharatkshetra.locale=${next}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
         localStorage.setItem("bharatkshetra.locale", next);

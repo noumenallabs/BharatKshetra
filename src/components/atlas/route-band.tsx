@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import { TeluguText } from "@/components/ui/telugu-text";
 
 export interface SacredRoute {
   id: string;
@@ -94,12 +95,17 @@ export function RouteBand({
           >
             <strong>
               {templeCount !== undefined ? templeCount.toLocaleString() : "33,023"}{" "}
-              {locale === "en" ? "shrines" : "ఆలయాలు"}
+              {locale === "en" ? "shrines" : <TeluguText>ఆలయాలు</TeluguText>}
             </strong>
             <span>
-              {stateSlug === "all"
-                ? `${districtCount !== undefined ? districtCount.toLocaleString() : "1,283"} ${locale === "en" ? "districts" : "జిల్లాలు"}`
-                : stateName}
+              {stateSlug === "all" ? (
+                <>
+                  {districtCount !== undefined ? districtCount.toLocaleString() : "1,283"}{" "}
+                  {locale === "en" ? "districts" : <TeluguText>జిల్లాలు</TeluguText>}
+                </>
+              ) : (
+                stateName
+              )}
               <Glyph name="arrow" size={13} style={{ transform: collapsed ? "rotate(-90deg)" : "rotate(90deg)" }} />
             </span>
           </button>
@@ -109,7 +115,7 @@ export function RouteBand({
               className="mobile-explore-cta"
               onClick={onFeaturedClick}
             >
-              {locale === "en" ? "Featured →" : "ప్రముఖం →"}
+              {locale === "en" ? "Featured →" : <TeluguText>ప్రముఖం →</TeluguText>}
             </button>
           )}
         </div>
@@ -118,7 +124,7 @@ export function RouteBand({
       <h2>
         <Glyph name="route" size={16} />
         <Link href="/circuits" style={{ color: "inherit", textDecoration: "none" }}>
-          {locale === "en" ? "Sacred routes" : "యాత్రా పథాలు"}
+          {locale === "en" ? "Sacred routes" : <TeluguText>యాత్రా పథాలు</TeluguText>}
         </Link>
       </h2>
       {showApRoutes ? (
@@ -146,9 +152,11 @@ export function RouteBand({
       ) : (
         <div className="routes" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px", gap: 12 }}>
           <span style={{ fontSize: 13, color: "var(--color-soft-stone)" }}>
-            {locale === "en"
-              ? `Curated pilgrimage circuits for ${stateName} are being compiled. Select any district on the map to explore shrines.`
-              : `${stateName} యాత్రా పథాలు సిద్ధమవుతున్నాయి.`}
+            {locale === "en" ? (
+              `Curated pilgrimage circuits for ${stateName} are being compiled. Select any district on the map to explore shrines.`
+            ) : (
+              <TeluguText>{`${stateName} యాత్రా పథాలు సిద్ధమవుతున్నాయి.`}</TeluguText>
+            )}
           </span>
           <Link
             href="/circuits"
@@ -163,7 +171,7 @@ export function RouteBand({
               flexShrink: 0,
             }}
           >
-            <span>{locale === "en" ? "View all circuits" : "అన్ని పథాలు"}</span>
+            {locale === "en" ? <span>View all circuits</span> : <TeluguText>అన్ని పథాలు</TeluguText>}
             <Glyph name="arrow" size={15} />
           </Link>
         </div>

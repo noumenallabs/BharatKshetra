@@ -19,6 +19,7 @@ import {
 } from "lucide-react";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { TeluguText } from "@/components/ui/telugu-text";
 
 export interface TempleDetail {
   id: string;
@@ -280,13 +281,17 @@ function SavedPlacesContent() {
                 margin: "0 0 6px",
               }}
             >
-              {isSharedView
-                ? locale === "en"
-                  ? "Shared Pilgrimage Itinerary"
-                  : "భాగస్వామ్య యాత్రా ప్రణాళిక"
-                : locale === "en"
-                ? "Saved Sacred Places"
-                : "భద్రపరచిన పుణ్యక్షేత్రాలు"}
+              {isSharedView ? (
+                locale === "en" ? (
+                  "Shared Pilgrimage Itinerary"
+                ) : (
+                  <TeluguText>భాగస్వామ్య యాత్రా ప్రణాళిక</TeluguText>
+                )
+              ) : locale === "en" ? (
+                "Saved Sacred Places"
+              ) : (
+                <TeluguText>భద్రపరచిన పుణ్యక్షేత్రాలు</TeluguText>
+              )}
             </h1>
             <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
               {isSharedView
