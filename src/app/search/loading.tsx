@@ -1,6 +1,6 @@
 import React from "react";
 import { PublicPageSkeleton } from "@/components/feedback/PageSkeleton";
 
-export default function Loading() {
+export default function SearchLoading() {
   return <PublicPageSkeleton />;
 }

@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
-import { readdirSync, readFileSync, statSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import path from "node:path";
 import { formatIngestFeedback } from "../../src/lib/feedback/ingest-messages";
 
@@ -95,13 +95,14 @@ describe("Gazetteer feedback kit", () => {
       assert.deepEqual(offenders, []);
     });
 
-    it("defines root and admin error/loading boundaries without load animations", () => {
+    it("defines root/admin error boundaries and scoped loading boundaries without load animations", () => {
       const requiredBoundaries = [
         "src/app/error.tsx",
         "src/app/global-error.tsx",
-        "src/app/loading.tsx",
         "src/app/admin/error.tsx",
         "src/app/admin/loading.tsx",
+        "src/app/search/loading.tsx",
+        "src/app/saved/loading.tsx",
       ];
 
       for (const rel of requiredBoundaries) {
@@ -110,9 +111,19 @@ describe("Gazetteer feedback kit", () => {
         assert.ok(content.length > 0, `${rel} should exist and be non-empty`);
       }
 
+      // A root src/app/loading.tsx wraps dynamic canonical SSR routes (e.g.
+      // /[stateSlug]/temples/[slug]) in a Suspense streaming boundary whose
+      // resolved HTML requires JS ($RC) to swap in, violating no-JS SSR.
+      assert.equal(
+        existsSync(path.join(repoRoot, "src/app/loading.tsx")),
+        false,
+        "src/app/loading.tsx must not exist at root because it breaks no-JS SSR on canonical routes",
+      );
+
       const skeletonFiles = [
-        "src/app/loading.tsx",
         "src/app/admin/loading.tsx",
+        "src/app/search/loading.tsx",
+        "src/app/saved/loading.tsx",
         "src/components/feedback/PageSkeleton.tsx",
       ];
       for (const rel of skeletonFiles) {
