@@ -24,6 +24,15 @@
 
   /* Display face: Tiro Telugu, loaded with next/font in src/app/layout.tsx. */
   --bk-font-display: var(--font-telugu), "Tiro Telugu", Georgia, serif;
+
+  /*
+   * Shared interaction tokens.
+   * Spec: docs/design/gazetteer-for-pilgrims.md (sections 3.2, 3.5, 8).
+   */
+  --color-focus: var(--bk-kumkum);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --touch-target-min: 44px;
 }
 
 @theme inline {
@@ -146,9 +155,31 @@ body {
 }
 
 /* Focus visible */
-:focus-visible {
-  outline: 2px solid var(--color-kumkum);
-  outline-offset: 3px;
+:focus-visible,
+.bk-focus-ring:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Shared interactive target utilities (44px minimum touch target floor) */
+.bk-target {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+}
+
+.bk-icon-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.bk-field {
+  min-height: var(--touch-target-min);
 }
 
 /* Skip link */
@@ -176,8 +207,8 @@ body {
   width: auto;
   height: auto;
   overflow: visible;
-  outline: 2px solid var(--color-kumkum);
-  outline-offset: 3px;
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Reduced motion */

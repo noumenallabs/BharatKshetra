@@ -39,7 +39,7 @@ export default function NotFound() {
           name="q"
           type="search"
           placeholder="Search a temple, town or deity"
-          className="h-12 min-w-0 flex-1 rounded-sm px-3.5 text-base outline-none"
+          className="bk-field h-12 min-w-0 flex-1 rounded-sm px-3.5 text-base"
           style={{
             border: "1.5px solid var(--color-border-strong)",
             background: "var(--color-surface)",

@@ -112,14 +112,11 @@ export function SavedSheet({
         <h2>{locale === "en" ? "Saved places" : "దాచిన ప్రదేశాలు"}</h2>
         <button
           type="button"
+          className="bk-icon-button"
           onClick={onClose}
           aria-label={locale === "en" ? "Close saved places" : "మూసివేయి"}
           style={{
-            background: "transparent",
-            border: "0",
             color: "var(--color-black-stone)",
-            padding: 4,
-            cursor: "pointer",
           }}
         >
           <X size={20} />
@@ -159,6 +156,7 @@ export function SavedSheet({
                 style={{
                   flex: 1,
                   minWidth: 0,
+                  minHeight: "var(--touch-target-min)",
                   background: "transparent",
                   border: "0",
                   textAlign: "left",
@@ -204,15 +202,13 @@ export function SavedSheet({
               </button>
               <button
                 type="button"
+                className="bk-icon-button"
                 onClick={() => onRemoveSave(t.id)}
                 aria-label="Remove saved temple"
                 title="Remove"
                 style={{
-                  background: "transparent",
-                  border: "0",
                   color: "var(--color-soft-stone)",
-                  cursor: "pointer",
-                  padding: "4px",
+                  flexShrink: 0,
                 }}
               >
                 <X size={14} />

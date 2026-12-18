@@ -283,7 +283,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                     }}
                     placeholder="Type at least 2 characters to search temples"
                     required
-                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
+                    className="bk-field w-full pl-9 pr-3 py-2.5 text-base rounded-sm border bg-transparent"
                     style={{ borderColor: "var(--color-light-sandalwood)" }}
                   />
                 </div>
@@ -342,7 +342,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                     onChange={(e) => setSubmittedBy(e.target.value)}
                     placeholder="e.g. Dr. K. Ramanathan"
                     required
-                    className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
+                    className="bk-field w-full px-3 py-2.5 text-base rounded-sm border bg-transparent"
                     style={{ borderColor: "var(--color-light-sandalwood)" }}
                   />
                 </div>
@@ -358,7 +358,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@institution.edu"
                     required
-                    className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
+                    className="bk-field w-full px-3 py-2.5 text-base rounded-sm border bg-transparent"
                     style={{ borderColor: "var(--color-light-sandalwood)" }}
                   />
                 </div>
@@ -373,7 +373,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   id="correction-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as any)}
-                  className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
+                  className="bk-field w-full px-3 py-2.5 text-base rounded-sm border bg-transparent"
                   style={{ borderColor: "var(--color-light-sandalwood)" }}
                 >
                   <option value="sthala_purana">Sthala Purana &amp; Origin Lore</option>
@@ -397,7 +397,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   onChange={(e) => setProposedChanges(e.target.value)}
                   placeholder="Clearly describe the correction, pointing out specific dates, inscriptions, or updated ritual hours..."
                   required
-                  className="w-full px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
+                  className="bk-field w-full px-3 py-2.5 text-base rounded-sm border bg-transparent"
                   style={{ borderColor: "var(--color-light-sandalwood)" }}
                 />
               </div>
@@ -413,7 +413,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   value={sourceReferences}
                   onChange={(e) => setSourceReferences(e.target.value)}
                   placeholder="e.g. South Indian Inscriptions Vol. IV, No. 120 or official devasthanam notice"
-                  className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
+                  className="bk-field w-full px-3 py-2.5 text-base rounded-sm border bg-transparent"
                   style={{ borderColor: "var(--color-light-sandalwood)" }}
                 />
               </div>
