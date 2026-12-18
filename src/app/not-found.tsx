@@ -10,23 +10,16 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <section className="mx-auto flex w-full max-w-[680px] flex-col gap-5 px-5 py-16 sm:py-24">
-      <p
-        className="text-xs font-semibold uppercase tracking-[0.08em]"
-        style={{ color: "var(--color-accent)" }}
-      >
+      <p className="text-xs font-semibold uppercase tracking-[0.08em] text-accent">
         Not found
       </p>
-      <h1 className="font-display text-[32px] font-normal leading-[1.1] sm:text-[40px] sm:leading-[1.08]">
+      <h1 className="font-display text-[32px] font-normal leading-[1.1] sm:text-[40px] sm:leading-[1.08] text-text-primary">
         This page isn&apos;t in the atlas
       </h1>
-      <p
-        lang="te"
-        className="text-lg"
-        style={{ color: "var(--color-text-muted)" }}
-      >
+      <p lang="te" className="text-lg text-text-muted">
         ఈ పేజీ అట్లాస్‌లో లేదు
       </p>
-      <p className="text-[15px] leading-normal">
+      <p className="text-[15px] leading-normal text-text-primary">
         The link may be old, or the temple may not be published yet. Search for
         it, or go back to the atlas.
       </p>
@@ -39,28 +32,18 @@ export default function NotFound() {
           name="q"
           type="search"
           placeholder="Search a temple, town or deity"
-          className="h-12 min-w-0 flex-1 rounded-sm px-3.5 text-base outline-none"
-          style={{
-            border: "1.5px solid var(--color-border-strong)",
-            background: "var(--color-surface)",
-            color: "var(--color-text-primary)",
-          }}
+          className="h-12 min-w-0 flex-1 rounded-[4px] border-[1.5px] border-border-strong bg-surface px-3.5 text-base text-text-primary placeholder:text-text-muted"
         />
         <button
           type="submit"
-          className="h-12 rounded-sm px-5 text-[15px] font-semibold"
-          style={{
-            background: "var(--color-text-primary)",
-            color: "var(--color-canvas)",
-          }}
+          className="h-12 rounded-[4px] bg-text-primary px-5 text-[15px] font-semibold text-canvas"
         >
           Search
         </button>
       </form>
       <Link
         href="/"
-        className="text-[15px] font-medium hover:underline focus-visible:underline"
-        style={{ color: "var(--color-accent)" }}
+        className="text-[15px] font-medium text-accent hover:text-accent-strong hover:underline focus-visible:underline"
       >
         Back to the atlas
       </Link>

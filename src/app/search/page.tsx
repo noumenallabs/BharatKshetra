@@ -239,28 +239,16 @@ function SearchContent() {
   }, [liveResults, routeSearchItems, query, selectedType, selectedSetting]);
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "var(--color-jasmine-canvas)",
-        fontFamily: "var(--font-sans)",
-        color: "var(--color-black-stone)",
-      }}
-    >
-      <div style={{ maxWidth: 840, margin: "0 auto", padding: "28px 20px 80px" }}>
-        <div style={{ marginBottom: 20 }}>
+    <div className="min-h-screen bg-canvas font-sans text-text-primary">
+      <div className="max-w-[840px] mx-auto px-5 pt-7 pb-20">
+        <div className="mb-5">
           <h1
-            style={{
-              fontFamily: "var(--font-telugu), serif",
-              fontSize: "clamp(22px, 4vw, 28px)",
-              fontWeight: 600,
-              color: "var(--color-black-stone)",
-              margin: 0,
-            }}
+            lang={locale === "te" ? "te" : undefined}
+            className="font-display text-2xl sm:text-3xl font-normal text-text-primary m-0"
           >
             {locale === "en" ? "Universal Sacred Search" : "సమగ్ర ఆలయ శోధన"}
           </h1>
-          <p style={{ margin: "4px 0 0", fontSize: 13.5, color: "var(--color-soft-stone)" }}>
+          <p className="mt-1 text-[13.5px] text-text-muted">
             {locale === "en"
               ? "Search the pan-India living temple atlas — documented kshetras, districts, and curated pilgrimage routes."
               : "పవిత్ర క్షేత్రాలు, జిల్లాలు మరియు యాత్రా పథాలను శోధించండి."}
@@ -269,24 +257,24 @@ function SearchContent() {
 
         {/* Pan-India Popular Suggestion Chips */}
         {!query && (
-          <div style={{ marginBottom: 20, display: "flex", flexWrap: "wrap", alignItems: "center", gap: 8 }}>
-            <span style={{ fontSize: 12, color: "var(--color-soft-stone)", fontWeight: 500 }}>
+          <div className="mb-5 flex flex-wrap items-center gap-2">
+            <span className="text-xs text-text-muted font-medium">
               {locale === "en" ? "Popular Searches:" : "ప్రముఖ శోధనలు:"}
             </span>
-            {["Tirupati", "Varanasi", "Madurai", "Srisailam", "Puri", "Kedarnath", "Hampi"].map((tag) => (
+            {[
+              "Tirupati",
+              "Varanasi",
+              "Madurai",
+              "Srisailam",
+              "Puri",
+              "Kedarnath",
+              "Hampi",
+            ].map((tag) => (
               <button
                 key={tag}
                 type="button"
                 onClick={() => setQuery(tag)}
-                style={{
-                  background: "var(--color-jasmine-raised)",
-                  border: "1px solid var(--color-light-sandalwood)",
-                  borderRadius: 999,
-                  padding: "6px 12px",
-                  fontSize: 12.5,
-                  color: "var(--color-black-stone)",
-                  cursor: "pointer",
-                }}
+                className="bg-surface border border-border hover:border-border-hover rounded-[4px] px-3 py-1.5 text-[12.5px] text-text-primary transition-colors"
               >
                 {tag}
               </button>
@@ -295,23 +283,10 @@ function SearchContent() {
         )}
 
         {/* Search Input Box */}
-        <div
-          style={{
-            position: "relative",
-            marginBottom: 24,
-            boxShadow: "0 4px 16px rgba(51, 40, 32, 0.06)",
-            borderRadius: 8,
-          }}
-        >
+        <div className="relative mb-6">
           <SearchIcon
             size={20}
-            color="var(--color-aged-brass)"
-            style={{
-              position: "absolute",
-              left: 18,
-              top: "50%",
-              transform: "translateY(-50%)",
-            }}
+            className="text-accent-brass absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
           />
           <input
             type="text"
@@ -323,32 +298,13 @@ function SearchContent() {
                 : "ఆలయాలు, దేవుళ్లు, జిల్లాలు లేదా యాత్రా పథాల కోసం వెతకండి..."
             }
             autoFocus
-            style={{
-              width: "100%",
-              padding: "16px 48px 16px 50px",
-              fontSize: 16,
-              background: "var(--color-jasmine-raised)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 8,
-              color: "var(--color-black-stone)",
-              boxSizing: "border-box",
-            }}
+            className="w-full py-3.5 pl-12 pr-12 text-base bg-surface border-[1.5px] border-border-strong rounded-[4px] text-text-primary placeholder:text-text-muted box-border"
           />
           {query && (
             <button
               type="button"
               onClick={() => setQuery("")}
-              style={{
-                position: "absolute",
-                right: 16,
-                top: "50%",
-                transform: "translateY(-50%)",
-                background: "none",
-                border: "none",
-                color: "var(--color-soft-stone)",
-                cursor: "pointer",
-                padding: 4,
-              }}
+              className="absolute right-3 top-1/2 -translate-y-1/2 bg-transparent border-0 text-text-muted hover:text-text-primary p-1.5 min-w-[36px] min-h-[36px] inline-flex items-center justify-center"
               aria-label="Clear search input"
             >
               <X size={18} />
@@ -357,18 +313,8 @@ function SearchContent() {
         </div>
 
         {/* Filter Pills */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            flexWrap: "wrap",
-            marginBottom: 28,
-            paddingBottom: 16,
-            borderBottom: "1px solid var(--color-light-sandalwood)",
-          }}
-        >
-          <span style={{ fontSize: 12, fontWeight: 700, color: "var(--color-aged-brass)", textTransform: "uppercase" }}>
+        <div className="flex items-center gap-2 flex-wrap mb-7 pb-4 border-b border-border">
+          <span className="text-xs font-bold text-accent-brass uppercase">
             Filter:
           </span>
 
@@ -378,63 +324,47 @@ function SearchContent() {
               type="button"
               onClick={() => handleTypeChange(t)}
               aria-pressed={selectedType === t}
-              style={{
-                padding: "6px 12px",
-                borderRadius: 20,
-                fontSize: 12.5,
-                fontWeight: 600,
-                border: selectedType === t ? "2px solid var(--color-kumkum)" : "1px solid var(--color-light-sandalwood)",
-                background: selectedType === t ? "var(--color-kumkum)" : "var(--color-jasmine-raised)",
-                color: selectedType === t ? "#fff" : "var(--color-black-stone)",
-                cursor: "pointer",
-                textTransform: "capitalize",
-              }}
+              className={`px-3 py-1.5 rounded-[4px] text-[12.5px] font-semibold capitalize transition-colors ${
+                selectedType === t
+                  ? "border border-text-primary bg-text-primary text-surface"
+                  : "border border-border bg-surface hover:border-border-hover text-text-primary"
+              }`}
             >
               {selectedType === t ? "✓ " : ""}
-              {t === "all" ? "All Results" : t === "temple" ? "Temples" : t === "district" ? "Districts" : "Routes"}
+              {t === "all"
+                ? "All Results"
+                : t === "temple"
+                  ? "Temples"
+                  : t === "district"
+                    ? "Districts"
+                    : "Routes"}
             </button>
           ))}
 
-          <span style={{ color: "var(--color-sandalwood)" }}>|</span>
+          <span className="text-border-hover">|</span>
 
-          {(["all", "Hill", "River", "Coast", "Town", "Forest"] as const).map((s) => (
-            <button
-              key={s}
-              type="button"
-              onClick={() => handleSettingChange(s)}
-              aria-pressed={selectedSetting === s}
-              style={{
-                padding: "6px 12px",
-                borderRadius: 20,
-                fontSize: 12,
-                fontWeight: 500,
-                border:
+          {(["all", "Hill", "River", "Coast", "Town", "Forest"] as const).map(
+            (s) => (
+              <button
+                key={s}
+                type="button"
+                onClick={() => handleSettingChange(s)}
+                aria-pressed={selectedSetting === s}
+                className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors ${
                   selectedSetting === s
-                    ? "2px solid var(--color-aged-brass)"
-                    : "1px solid var(--color-light-sandalwood)",
-                background: selectedSetting === s ? "var(--color-aged-brass)" : "var(--color-jasmine-raised)",
-                color: selectedSetting === s ? "#fff" : "var(--color-soft-stone)",
-                cursor: "pointer",
-              }}
-            >
-              {selectedSetting === s ? "✓ " : ""}
-              {s === "all" ? "All Settings" : `${s} Setting`}
-            </button>
-          ))}
+                    ? "border border-accent-brass bg-accent-brass text-surface"
+                    : "border border-border bg-surface hover:border-border-hover text-text-muted"
+                }`}
+              >
+                {selectedSetting === s ? "✓ " : ""}
+                {s === "all" ? "All Settings" : `${s} Setting`}
+              </button>
+            ),
+          )}
         </div>
 
         {liveError && (
-          <div
-            style={{
-              marginBottom: 12,
-              padding: "8px 12px",
-              background: "#fffbeb",
-              border: "1px solid #fde68a",
-              borderRadius: 6,
-              fontSize: 12,
-              color: "#92400e",
-            }}
-          >
+          <div className="mb-3 px-3 py-2 bg-status-unverified-wash border border-status-unverified rounded-none text-xs text-text-primary">
             {liveError}
           </div>
         )}
@@ -443,205 +373,132 @@ function SearchContent() {
           role="status"
           aria-live="polite"
           aria-atomic="true"
-          style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}
+          className="flex justify-between items-center mb-4"
         >
-          <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-soft-stone)" }}>
+          <span className="text-[13px] font-semibold text-text-muted">
             Found <strong>{filteredResults.length}</strong> matching{" "}
             {filteredResults.length === 1 ? "result" : "results"}
           </span>
         </div>
 
         {filteredResults.length === 0 ? (
-          query.trim() === "" && selectedType === "all" && selectedSetting === "all" ? (
-            <div
-              style={{
-                padding: "48px 24px",
-                textAlign: "center",
-                background: "var(--color-jasmine-raised)",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 8,
-              }}
-            >
-              <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>Start typing to explore</h3>
-              <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-                Search across 33,000+ documented temples, districts, and curated pilgrimage routes.
+          query.trim() === "" &&
+          selectedType === "all" &&
+          selectedSetting === "all" ? (
+            <div className="py-12 px-6 text-center bg-surface border border-border rounded-none">
+              <Landmark size={32} className="text-accent-brass mx-auto mb-3" />
+              <h3 className="text-lg font-semibold mb-2 text-text-primary">
+                Start typing to explore
+              </h3>
+              <p className="text-sm text-text-muted m-0">
+                Search across 33,000+ documented temples, districts, and curated
+                pilgrimage routes.
               </p>
             </div>
           ) : query.trim() === "" ? (
-            <div
-              style={{
-                padding: "48px 24px",
-                textAlign: "center",
-                background: "var(--color-jasmine-raised)",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 8,
-              }}
-            >
-              <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>No results with these filters</h3>
-              <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
-                Try entering a search term or clearing the active type and landscape filters.
+            <div className="py-12 px-6 text-center bg-surface border border-border rounded-none">
+              <Landmark size={32} className="text-accent-brass mx-auto mb-3" />
+              <h3 className="text-lg font-semibold mb-2 text-text-primary">
+                No results with these filters
+              </h3>
+              <p className="text-sm text-text-muted m-0">
+                Try entering a search term or clearing the active type and
+                landscape filters.
               </p>
               <button
                 type="button"
                 onClick={clearAllFilters}
-                style={{
-                  marginTop: 16,
-                  padding: "8px 16px",
-                  background: "var(--color-kumkum)",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: 4,
-                  fontSize: 13,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
+                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-[4px] text-[13px] font-semibold transition-colors"
               >
                 Clear filters
               </button>
             </div>
           ) : (
-            <div
-              style={{
-                padding: "48px 24px",
-                textAlign: "center",
-                background: "var(--color-jasmine-raised)",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 8,
-              }}
-            >
-              <Landmark size={32} color="var(--color-aged-brass)" style={{ margin: "0 auto 12px" }} />
-              <h3 style={{ fontSize: 18, fontWeight: 600, margin: "0 0 8px" }}>No matches for &quot;{query}&quot;</h3>
-              <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
+            <div className="py-12 px-6 text-center bg-surface border border-border rounded-none">
+              <Landmark size={32} className="text-accent-brass mx-auto mb-3" />
+              <h3 className="text-lg font-semibold mb-2 text-text-primary">
+                No matches for &quot;{query}&quot;
+              </h3>
+              <p className="text-sm text-text-muted m-0">
                 Try another spelling, locality, deity, or district name.
               </p>
               <button
                 type="button"
                 onClick={clearAllFilters}
-                style={{
-                  marginTop: 16,
-                  padding: "8px 16px",
-                  background: "var(--color-kumkum)",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: 4,
-                  fontSize: 13,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
+                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-[4px] text-[13px] font-semibold transition-colors"
               >
                 Clear search
               </button>
             </div>
           )
         ) : (
-          <div role="list" style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+          <div role="list" className="flex flex-col gap-3">
             {filteredResults.map((item) => {
-              const Icon = item.type === "temple" ? Landmark : item.type === "district" ? MapPin : RouteIcon;
-              const typeBadgeColor =
+              const Icon =
                 item.type === "temple"
-                  ? "var(--color-kumkum)"
+                  ? Landmark
                   : item.type === "district"
-                  ? "var(--color-aged-brass)"
-                  : "#0284c7";
+                    ? MapPin
+                    : RouteIcon;
+              const typeBadgeClass =
+                item.type === "temple"
+                  ? "text-accent"
+                  : item.type === "district"
+                    ? "text-accent-brass"
+                    : "text-map-water";
 
               return (
                 <div key={`${item.type}-${item.id}`} role="listitem">
-                <Link
-                  href={item.url}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    gap: 16,
-                    padding: "16px 20px",
-                    background: "var(--color-jasmine-raised)",
-                    border: "1px solid var(--color-light-sandalwood)",
-                    borderRadius: 8,
-                    textDecoration: "none",
-                    color: "inherit",
-                    boxShadow: "0 2px 6px rgba(51, 40, 32, 0.02)",
-                    transition: "transform 0.15s ease, border-color 0.15s ease",
-                  }}
-                >
-                  <div style={{ display: "flex", alignItems: "flex-start", gap: 14 }}>
-                    <div
-                      style={{
-                        width: 36,
-                        height: 36,
-                        borderRadius: 6,
-                        background: "var(--color-pale-sandalwood)",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        color: typeBadgeColor,
-                        flexShrink: 0,
-                        marginTop: 2,
-                      }}
-                    >
-                      <Icon size={18} />
-                    </div>
-
-                    <div>
-                      <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 2, flexWrap: "wrap" }}>
-                        <span
-                          style={{
-                            fontSize: 10,
-                            fontWeight: 700,
-                            textTransform: "uppercase",
-                            letterSpacing: "0.05em",
-                            padding: "2px 6px",
-                            borderRadius: 4,
-                            background: "var(--color-pale-sandalwood)",
-                            color: typeBadgeColor,
-                          }}
-                        >
-                          {item.type}
-                        </span>
-
-                        {item.type === "temple" && item.evidenceTier === "community_attributed" && (
-                          <span
-                            style={{
-                              fontSize: 9,
-                              fontWeight: 700,
-                              textTransform: "uppercase",
-                              letterSpacing: "0.05em",
-                              padding: "2px 6px",
-                              borderRadius: 4,
-                              background: "#fef3c7",
-                              color: "#92400e",
-                            }}
-                          >
-                            {locale === "en" ? "Community" : "సంఘ-ఆధారిత"}
-                          </span>
-                        )}
-
-                        <strong style={{ fontSize: 16, color: "var(--color-black-stone)" }}>{item.titleEn}</strong>
-
-                        {item.titleTe && (
-                          <span
-                            style={{
-                              fontFamily: "var(--font-telugu), serif",
-                              fontSize: 13,
-                              color: "var(--color-kumkum)",
-                            }}
-                          >
-                            ({item.titleTe})
-                          </span>
-                        )}
+                  <Link
+                    href={item.url}
+                    className="flex items-center justify-between gap-4 px-5 py-4 bg-surface border border-border hover:border-border-hover rounded-none text-inherit transition-colors"
+                  >
+                    <div className="flex items-start gap-3.5">
+                      <div
+                        className={`w-9 h-9 rounded-[4px] bg-surface-alt flex items-center justify-center shrink-0 mt-0.5 ${typeBadgeClass}`}
+                      >
+                        <Icon size={18} />
                       </div>
 
-                      <p style={{ fontSize: 13, color: "var(--color-soft-stone)", margin: 0, lineHeight: 1.4 }}>
-                        {item.subtitle}
-                      </p>
-                    </div>
-                  </div>
+                      <div>
+                        <div className="flex items-center gap-2 mb-0.5 flex-wrap">
+                          <span
+                            className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[4px] bg-surface-alt ${typeBadgeClass}`}
+                          >
+                            {item.type}
+                          </span>
 
-                  <div style={{ color: "var(--color-soft-stone)", display: "flex", alignItems: "center" }}>
-                    <ArrowRight size={16} />
-                  </div>
-                </Link>
+                          {item.type === "temple" &&
+                            item.evidenceTier === "community_attributed" && (
+                              <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-status-unverified-wash border border-status-unverified text-text-primary">
+                                {locale === "en" ? "Community" : "సంఘ-ఆధారిత"}
+                              </span>
+                            )}
+
+                          <strong className="text-base text-text-primary">
+                            {item.titleEn}
+                          </strong>
+
+                          {item.titleTe && (
+                            <span
+                              lang="te"
+                              className="font-sacred text-[13px] text-accent"
+                            >
+                              ({item.titleTe})
+                            </span>
+                          )}
+                        </div>
+
+                        <p className="text-[13px] text-text-muted m-0 leading-snug">
+                          {item.subtitle}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="text-text-muted flex items-center shrink-0">
+                      <ArrowRight size={16} />
+                    </div>
+                  </Link>
                 </div>
               );
             })}
@@ -654,7 +511,13 @@ function SearchContent() {
 
 export default function SearchPage() {
   return (
-    <Suspense fallback={<div style={{ padding: 40, textAlign: "center" }}>Loading Bharat Kshetra search…</div>}>
+    <Suspense
+      fallback={
+        <div className="p-10 text-center text-text-muted">
+          Loading Bharat Kshetra search…
+        </div>
+      }
+    >
       <SearchContent />
     </Suspense>
   );

@@ -4,6 +4,7 @@ import * as ReactDOM from "react-dom";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { PublicLayoutWrapper } from "@/components/PublicLayoutWrapper";
+import { palette } from "@/lib/design/tokens";
 
 // Interface face for Latin and Telugu. See docs/design/gazetteer-for-pilgrims.md.
 const hindGuntur = Hind_Guntur({
@@ -40,7 +41,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#F6F0E4",
+  themeColor: palette.paper,
 };
 
 export const metadata: Metadata = {

@@ -51,33 +51,22 @@ export default async function CircuitPage({ params }: CircuitPageProps) {
     // Two states published a circuit under the same slug: ask which one.
     return (
       <section className="mx-auto w-full max-w-2xl px-4 py-10">
-        <h1
-          className="text-2xl font-semibold"
-          style={{ color: "var(--color-bk-ink)" }}
-        >
+        <h1 className="text-2xl font-semibold text-text-primary">
           {matches[0].title}
         </h1>
-        <p className="mt-2" style={{ color: "var(--color-bk-ink-2)" }}>
+        <p className="mt-2 text-text-secondary">
           More than one state has a circuit with this name. Pick the one you
           mean.
         </p>
-        <ul
-          className="mt-6"
-          style={{ borderTop: "1px solid var(--color-bk-rule)" }}
-        >
+        <ul className="mt-6 border-t border-border">
           {matches.map((m) => (
-            <li
-              key={m.stateSlug}
-              style={{ borderBottom: "1px solid var(--color-bk-rule)" }}
-            >
+            <li key={m.stateSlug} className="border-b border-border">
               <Link
                 href={`/${m.stateSlug}/routes/${slug}`}
                 className="flex justify-between py-3"
               >
-                <span style={{ color: "var(--color-bk-ink)" }}>{m.title}</span>
-                <span style={{ color: "var(--color-bk-ink-2)" }}>
-                  {m.stateName}
-                </span>
+                <span className="text-text-primary">{m.title}</span>
+                <span className="text-text-secondary">{m.stateName}</span>
               </Link>
             </li>
           ))}

@@ -1,12 +1,11 @@
 /*
- * Map controls (zoom, locate, compass) inside the existing .map-tools stack.
- * Survey-atlas tokens from globals.css: sheet, rule, ink, ink-2, paper, water.
+ * Map controls (zoom, locate, compass) inside the map-tools stack.
+ * Uses Gazetteer semantic tokens from globals.css.
  * Touch targets are 44x44. The only shadow allowed is the hairline in .status.
  */
 
-/* The stack keeps its border and radius from atlas.css; overflow is visible so the
-   status message can sit beside the stack. */
-:global(.map-tools).root {
+/* Overflow is visible so the status message can sit beside the stack. */
+.root {
   overflow: visible;
 }
 
@@ -21,10 +20,10 @@
   margin: 0;
   padding: 0;
   border: 0;
-  border-bottom: 1px solid var(--color-bk-rule);
+  border-bottom: 1px solid var(--color-border);
   border-radius: 0;
-  background: var(--color-bk-sheet);
-  color: var(--color-bk-ink);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
   cursor: pointer;
 }
 
@@ -37,22 +36,17 @@
 }
 
 .control:hover {
-  background: var(--color-bk-paper);
+  background: var(--color-canvas);
 }
 
-.control:focus-visible {
-  outline: 2px solid var(--color-bk-ink);
-  outline-offset: 2px;
-}
-
-/* Tracking and following: filled ink, sheet icon */
+/* Tracking and following: filled ink, surface icon */
 .control.following {
-  background: var(--color-bk-ink);
-  color: var(--color-bk-sheet);
+  background: var(--color-text-primary);
+  color: var(--color-surface);
 }
 
 .control.following:hover {
-  background: var(--color-bk-ink-2);
+  background: var(--color-text-secondary);
 }
 
 /* Tracking, but the user has panned or zoomed away: ink frame, tap to recentre */
@@ -60,21 +54,21 @@
   content: "";
   position: absolute;
   inset: 4px;
-  border: 1.5px solid var(--color-bk-ink);
-  border-radius: 3px;
+  border: 1.5px solid var(--color-border-strong);
+  border-radius: 4px;
   pointer-events: none;
 }
 
 /* Requesting a first fix: pulsing water ring */
 .control.requesting {
-  color: var(--color-bk-ink-2);
+  color: var(--color-text-secondary);
 }
 
 .control.requesting::after {
   content: "";
   position: absolute;
   inset: 9px;
-  border: 2px solid var(--color-bk-water);
+  border: 2px solid var(--color-map-water);
   border-radius: 50%;
   pointer-events: none;
   animation: locate-pulse 1.2s ease-out infinite;
@@ -113,11 +107,11 @@
   max-width: 240px;
   margin: 0;
   padding: 8px 10px;
-  border: 1px solid var(--color-bk-rule);
-  border-radius: 3px;
-  background: var(--color-bk-sheet);
-  color: var(--color-bk-ink-2);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background: var(--color-surface);
+  color: var(--color-text-secondary);
   font-size: 13px;
   line-height: 1.35;
-  box-shadow: 0 1px 2px rgba(29, 22, 17, 0.12);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--color-text-primary) 20%, transparent);
 }

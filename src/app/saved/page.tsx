@@ -234,61 +234,30 @@ function SavedPlacesContent() {
   }, [savedTemples]);
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        background: "var(--color-jasmine-canvas)",
-        fontFamily: "var(--font-sans)",
-        color: "var(--color-black-stone)",
-      }}
-    >
+    <div className="min-h-screen bg-canvas font-sans text-text-primary">
       {missingIds.length > 0 && (
-        <div
-          style={{
-            maxWidth: 880,
-            margin: "16px auto 0",
-            padding: "8px 16px",
-            background: "#fffbeb",
-            border: "1px solid #fde68a",
-            borderRadius: 6,
-            fontSize: 12,
-            color: "#92400e",
-            textAlign: "center",
-          }}
-        >
-          {missingIds.length} saved place(s) could not be resolved from the live catalog.
+        <div className="max-w-[880px] mx-auto mt-4 px-4 py-2 bg-status-unverified-wash border border-status-unverified rounded-none text-xs text-text-primary text-center">
+          {missingIds.length} saved place(s) could not be resolved from the live
+          catalog.
         </div>
       )}
 
-      <div style={{ maxWidth: 880, margin: "0 auto", padding: "28px 20px 80px" }}>
-        <div
-          style={{
-            display: "flex",
-            justifyContent: "space-between",
-            alignItems: "flex-start",
-            marginBottom: 24,
-            flexWrap: "wrap",
-            gap: 16,
-          }}
-        >
+      <div className="max-w-[880px] mx-auto px-5 pt-7 pb-20">
+        <div className="flex justify-between items-start mb-6 flex-wrap gap-4">
           <div>
             <h1
-              style={{
-                fontFamily: "var(--font-telugu), serif",
-                fontSize: "clamp(24px, 4vw, 32px)",
-                fontWeight: 600,
-                margin: "0 0 6px",
-              }}
+              lang={locale === "te" ? "te" : undefined}
+              className="font-display text-2xl sm:text-3xl font-normal mb-1.5 text-text-primary"
             >
               {isSharedView
                 ? locale === "en"
                   ? "Shared Pilgrimage Itinerary"
                   : "భాగస్వామ్య యాత్రా ప్రణాళిక"
                 : locale === "en"
-                ? "Saved Sacred Places"
-                : "భద్రపరచిన పుణ్యక్షేత్రాలు"}
+                  ? "Saved Sacred Places"
+                  : "భద్రపరచిన పుణ్యక్షేత్రాలు"}
             </h1>
-            <p style={{ fontSize: 14, color: "var(--color-soft-stone)", margin: 0 }}>
+            <p className="text-sm text-text-muted m-0">
               {isSharedView
                 ? "Viewing a shared pilgrimage list. Save it to this device to customize your own sequence."
                 : "Your custom pilgrimage wishlist and visit sequence stored privately on this device."}
@@ -296,24 +265,12 @@ function SavedPlacesContent() {
           </div>
 
           {savedTemples.length > 0 && (
-            <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap" }}>
+            <div className="flex items-center gap-2.5 flex-wrap">
               {isSharedView && (
                 <button
                   type="button"
                   onClick={handleSaveSharedToDevice}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "8px 14px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-kumkum)",
-                    background: "var(--color-kumkum)",
-                    color: "#fff",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    cursor: "pointer",
-                  }}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-[4px] border border-accent bg-accent hover:bg-accent-strong text-surface text-[13px] font-semibold transition-colors"
                 >
                   <Bookmark size={14} />
                   <span>Save to My Device</span>
@@ -323,38 +280,20 @@ function SavedPlacesContent() {
               <button
                 type="button"
                 onClick={handleShareItinerary}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  padding: "8px 14px",
-                  borderRadius: 6,
-                  border: "1px solid var(--color-light-sandalwood)",
-                  background: "var(--color-jasmine-raised)",
-                  fontSize: 13,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-[4px] border border-border bg-surface hover:border-border-hover text-text-primary text-[13px] font-semibold transition-colors"
               >
-                {copied ? <CheckCircle2 size={14} color="#16a34a" /> : <Share2 size={14} />}
+                {copied ? (
+                  <CheckCircle2 size={14} className="text-ev-scholarship" />
+                ) : (
+                  <Share2 size={14} />
+                )}
                 <span>{copied ? "Share Link Copied" : "Share Itinerary"}</span>
               </button>
 
               <button
                 type="button"
                 onClick={handlePrint}
-                style={{
-                  display: "inline-flex",
-                  alignItems: "center",
-                  gap: 6,
-                  padding: "8px 14px",
-                  borderRadius: 6,
-                  border: "1px solid var(--color-light-sandalwood)",
-                  background: "var(--color-jasmine-raised)",
-                  fontSize: 13,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
+                className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-[4px] border border-border bg-surface hover:border-border-hover text-text-primary text-[13px] font-semibold transition-colors"
               >
                 <Printer size={14} />
                 <span>Print</span>
@@ -364,19 +303,7 @@ function SavedPlacesContent() {
                 <button
                   type="button"
                   onClick={handleClearAll}
-                  style={{
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 6,
-                    padding: "8px 14px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
-                    color: "var(--color-kumkum)",
-                    fontSize: 13,
-                    fontWeight: 600,
-                    cursor: "pointer",
-                  }}
+                  className="inline-flex items-center gap-1.5 min-h-[44px] px-3.5 py-2 rounded-[4px] border border-border bg-surface hover:border-accent text-accent text-[13px] font-semibold transition-colors"
                 >
                   <Trash2 size={14} />
                   <span>Clear All</span>
@@ -388,44 +315,19 @@ function SavedPlacesContent() {
 
         {/* Empty State */}
         {savedTemples.length === 0 ? (
-          <div
-            style={{
-              padding: "64px 24px",
-              textAlign: "center",
-              background: "var(--color-jasmine-raised)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 8,
-            }}
-          >
-            <Bookmark size={40} color="var(--color-aged-brass)" style={{ margin: "0 auto 16px" }} />
-            <h2 style={{ fontSize: 20, fontWeight: 600, margin: "0 0 8px" }}>No saved temples yet</h2>
-            <p
-              style={{
-                fontSize: 14,
-                color: "var(--color-soft-stone)",
-                maxWidth: 460,
-                margin: "0 auto 24px",
-                lineHeight: 1.6,
-              }}
-            >
-              Explore temples across India on the interactive living atlas and tap &quot;Save Place&quot; on any shrine
-              profile to build your personalized pilgrimage plan.
+          <div className="py-16 px-6 text-center bg-surface border border-border rounded-none">
+            <Bookmark size={40} className="text-accent-brass mx-auto mb-4" />
+            <h2 className="text-xl font-semibold mb-2 text-text-primary">
+              No saved temples yet
+            </h2>
+            <p className="text-sm text-text-muted max-w-[460px] mx-auto mb-6 leading-relaxed">
+              Explore temples across India on the interactive living atlas and
+              tap &quot;Save Place&quot; on any shrine profile to build your
+              personalized pilgrimage plan.
             </p>
             <Link
               href="/"
-              style={{
-                display: "inline-flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "10px 20px",
-                background: "var(--color-kumkum)",
-                color: "#fff",
-                borderRadius: 6,
-                fontSize: 14,
-                fontWeight: 600,
-                textDecoration: "none",
-                boxShadow: "0 2px 8px rgba(197, 40, 61, 0.2)",
-              }}
+              className="inline-flex items-center gap-2 min-h-[44px] px-5 py-2.5 bg-accent hover:bg-accent-strong text-surface rounded-[4px] text-sm font-semibold transition-colors"
             >
               <Compass size={16} />
               <span>Explore the Living Atlas</span>
@@ -434,179 +336,89 @@ function SavedPlacesContent() {
         ) : (
           <div>
             {/* Itinerary Summary Bar */}
-            <div
-              style={{
-                background: "linear-gradient(135deg, #F8EDDA 0%, #EED8B8 100%)",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 8,
-                padding: "16px 24px",
-                marginBottom: 24,
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: 16,
-              }}
-            >
-              <div style={{ display: "flex", alignItems: "center", gap: 20, flexWrap: "wrap" }}>
+            <div className="bg-surface-alt border border-border rounded-none px-6 py-4 mb-6 flex justify-between items-center flex-wrap gap-4">
+              <div className="flex items-center gap-5 flex-wrap">
                 <div>
-                  <small
-                    style={{
-                      display: "block",
-                      fontSize: 11,
-                      color: "var(--color-soft-stone)",
-                      textTransform: "uppercase",
-                      fontWeight: 700,
-                    }}
-                  >
+                  <small className="block text-[11px] text-text-muted uppercase font-bold">
                     Selected Shrines
                   </small>
-                  <strong style={{ fontSize: 15 }}>{savedTemples.length} Temples</strong>
+                  <strong className="text-[15px] text-text-primary">
+                    {savedTemples.length} Temples
+                  </strong>
                 </div>
                 <div>
-                  <small
-                    style={{
-                      display: "block",
-                      fontSize: 11,
-                      color: "var(--color-soft-stone)",
-                      textTransform: "uppercase",
-                      fontWeight: 700,
-                    }}
-                  >
+                  <small className="block text-[11px] text-text-muted uppercase font-bold">
                     Suggested Pace
                   </small>
-                  <strong style={{ fontSize: 15 }}>
+                  <strong className="text-[15px] text-text-primary">
                     ~{estimatedDays} {estimatedDays === 1 ? "Day" : "Days"}
                   </strong>
                 </div>
                 {estimatedKm !== null && (
                   <div>
-                    <small
-                      style={{
-                        display: "block",
-                        fontSize: 11,
-                        color: "var(--color-soft-stone)",
-                        textTransform: "uppercase",
-                        fontWeight: 700,
-                      }}
-                    >
+                    <small className="block text-[11px] text-text-muted uppercase font-bold">
                       Straight-Line Span
                     </small>
-                    <strong style={{ fontSize: 15 }}>~{estimatedKm.toLocaleString()} km</strong>
+                    <strong className="text-[15px] text-text-primary font-tabular">
+                      ~{estimatedKm.toLocaleString()} km
+                    </strong>
                   </div>
                 )}
               </div>
             </div>
 
             {/* List of Saved Temples */}
-            <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+            <div className="flex flex-col gap-4">
               {savedTemples.map((temple, index) => {
                 const directionsHref =
-                  typeof temple.lat === "number" && typeof temple.lng === "number"
+                  typeof temple.lat === "number" &&
+                  typeof temple.lng === "number"
                     ? `https://www.google.com/maps/search/?api=1&query=${temple.lat},${temple.lng}`
                     : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                        `${temple.name} ${temple.districtName}`
+                        `${temple.name} ${temple.districtName}`,
                       )}`;
 
                 return (
                   <div
                     key={temple.id || temple.slug}
-                    style={{
-                      background: "var(--color-jasmine-raised)",
-                      border: "1px solid var(--color-light-sandalwood)",
-                      borderRadius: 8,
-                      padding: "20px 24px",
-                      display: "flex",
-                      gap: 16,
-                      alignItems: "flex-start",
-                      boxShadow: "0 2px 6px rgba(51, 40, 32, 0.02)",
-                    }}
+                    className="bg-surface border border-border rounded-none px-6 py-5 flex gap-4 items-start"
                   >
-                    <div
-                      style={{
-                        width: 32,
-                        height: 32,
-                        borderRadius: "50%",
-                        background: "var(--color-kumkum)",
-                        color: "#fff",
-                        display: "flex",
-                        alignItems: "center",
-                        justifyContent: "center",
-                        fontWeight: 700,
-                        fontSize: 14,
-                        flexShrink: 0,
-                        marginTop: 2,
-                      }}
-                    >
+                    <div className="w-8 h-8 rounded-full bg-accent text-surface flex items-center justify-center font-bold text-sm shrink-0 mt-0.5 font-tabular">
                       {index + 1}
                     </div>
 
-                    <div style={{ flex: 1 }}>
-                      <div
-                        style={{
-                          display: "flex",
-                          justifyContent: "space-between",
-                          alignItems: "flex-start",
-                          gap: 12,
-                          flexWrap: "wrap",
-                        }}
-                      >
+                    <div className="flex-1 min-w-0">
+                      <div className="flex justify-between items-start gap-3 flex-wrap">
                         <div>
-                          <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-                            <span
-                              style={{
-                                fontSize: 10.5,
-                                fontWeight: 700,
-                                textTransform: "uppercase",
-                                padding: "2px 6px",
-                                borderRadius: 4,
-                                background: "var(--color-pale-sandalwood)",
-                                color: "var(--color-kumkum)",
-                              }}
-                            >
+                          <div className="flex items-center gap-2 mb-1">
+                            <span className="text-[11px] font-bold uppercase px-1.5 py-0.5 rounded-[4px] bg-surface-alt text-accent">
                               {temple.deity}
                             </span>
-                            <span
-                              style={{
-                                fontSize: 10.5,
-                                fontWeight: 600,
-                                padding: "2px 6px",
-                                borderRadius: 4,
-                                background: "var(--color-pale-sandalwood)",
-                                color: "var(--color-aged-brass)",
-                              }}
-                            >
+                            <span className="text-[11px] font-semibold px-1.5 py-0.5 rounded-[4px] bg-surface-alt text-accent-brass">
                               {temple.setting}
                             </span>
                           </div>
 
-                          <h3 style={{ fontSize: 18, fontWeight: 700, margin: "0 0 2px" }}>
-                            {locale === "en" ? temple.name : temple.nameTe || temple.name}
+                          <h3
+                            lang={locale === "te" ? "te" : undefined}
+                            className="text-lg font-bold mb-0.5 text-text-primary"
+                          >
+                            {locale === "en"
+                              ? temple.name
+                              : temple.nameTe || temple.name}
                           </h3>
 
                           {temple.nameTe && (
                             <p
-                              style={{
-                                fontFamily: "var(--font-telugu), serif",
-                                fontSize: 13.5,
-                                color: "var(--color-kumkum)",
-                                margin: "0 0 6px",
-                              }}
+                              lang="te"
+                              className="font-sacred text-sm text-accent mb-1.5"
                             >
                               {temple.nameTe}
                             </p>
                           )}
 
-                          <div
-                            style={{
-                              display: "flex",
-                              alignItems: "center",
-                              gap: 6,
-                              fontSize: 12.5,
-                              color: "var(--color-soft-stone)",
-                            }}
-                          >
-                            <MapPin size={13} color="var(--color-aged-brass)" />
+                          <div className="flex items-center gap-1.5 text-xs text-text-muted">
+                            <MapPin size={13} className="text-accent-brass" />
                             <span>
                               {temple.locality}, {temple.districtName} District
                             </span>
@@ -614,19 +426,13 @@ function SavedPlacesContent() {
                         </div>
 
                         {!isSharedView && (
-                          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                          <div className="flex items-center gap-2">
                             <button
                               type="button"
                               onClick={() => handleRemove(temple.id)}
                               title="Remove from saved places"
-                              style={{
-                                background: "none",
-                                border: "1px solid var(--color-light-sandalwood)",
-                                borderRadius: 4,
-                                padding: "6px 8px",
-                                color: "var(--color-soft-stone)",
-                                cursor: "pointer",
-                              }}
+                              aria-label={`Remove ${temple.name} from saved places`}
+                              className="min-w-[44px] min-h-[44px] inline-flex items-center justify-center bg-transparent border border-border hover:border-border-hover rounded-[4px] text-text-muted hover:text-accent transition-colors"
                             >
                               <Trash2 size={14} />
                             </button>
@@ -634,38 +440,16 @@ function SavedPlacesContent() {
                         )}
                       </div>
 
-                      <p
-                        style={{
-                          fontSize: 13.5,
-                          lineHeight: 1.5,
-                          color: "var(--color-black-stone)",
-                          margin: "10px 0 14px",
-                        }}
-                      >
-                        {locale === "en" ? temple.overview : temple.overviewTe || temple.overview}
+                      <p className="text-[13.5px] leading-relaxed text-text-primary my-2.5">
+                        {locale === "en"
+                          ? temple.overview
+                          : temple.overviewTe || temple.overview}
                       </p>
 
-                      <div
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          gap: 16,
-                          paddingTop: 10,
-                          borderTop: "1px solid var(--color-pale-sandalwood)",
-                          flexWrap: "wrap",
-                        }}
-                      >
+                      <div className="flex items-center gap-4 pt-2.5 border-t border-border flex-wrap">
                         <Link
                           href={`/${temple.stateSlug}/temples/${temple.slug}`}
-                          style={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: 4,
-                            fontSize: 13,
-                            fontWeight: 600,
-                            color: "var(--color-kumkum)",
-                            textDecoration: "none",
-                          }}
+                          className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent hover:text-accent-strong hover:underline"
                         >
                           <span>View Full Story &amp; History</span>
                           <ChevronRight size={14} />
@@ -675,14 +459,7 @@ function SavedPlacesContent() {
                           href={directionsHref}
                           target="_blank"
                           rel="noopener noreferrer"
-                          style={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: 4,
-                            fontSize: 12,
-                            color: "var(--color-soft-stone)",
-                            textDecoration: "none",
-                          }}
+                          className="inline-flex items-center gap-1 text-xs text-text-muted hover:text-text-primary"
                         >
                           <Navigation size={12} />
                           <span>Directions</span>
@@ -703,7 +480,13 @@ function SavedPlacesContent() {
 
 export default function SavedPlacesPage() {
   return (
-    <Suspense fallback={<div style={{ padding: 40, textAlign: "center" }}>Loading saved places…</div>}>
+    <Suspense
+      fallback={
+        <div className="p-10 text-center text-text-muted">
+          Loading saved places…
+        </div>
+      }
+    >
       <SavedPlacesContent />
     </Suspense>
   );

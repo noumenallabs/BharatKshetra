@@ -4,7 +4,6 @@ import { Challenge } from "./challenge";
 import React, { useState, useEffect, use, useRef } from "react";
 import { useLanguage } from "@/context/LanguageContext";
 import {
-  MessageSquarePlus,
   Send,
   CheckCircle2,
   AlertCircle,
@@ -187,39 +186,35 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full bg-canvas text-text-primary">
       {/* Header Banner */}
-      <section
-        className="w-full border-b py-10 md:py-14"
-        style={{
-          backgroundColor: "var(--color-jasmine-canvas)",
-          borderColor: "var(--color-light-sandalwood)",
-        }}
-      >
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-3">
-          <div
-            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-xs border"
-            style={{
-              backgroundColor: "var(--color-pale-sandalwood)",
-              borderColor: "var(--color-sandalwood)",
-              color: "var(--color-kumkum)",
-            }}
-          >
-            <MessageSquarePlus size={14} />
-            <span>{language === "te" ? "సవరణలు & పరిశోధనా సహకారం" : "Public Corrections & Contribution"}</span>
-          </div>
+      <section className="w-full bg-surface border-b border-border py-10 md:py-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 space-y-2.5">
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-accent">
+            {language === "te" ? (
+              <span lang="te" className="normal-case tracking-normal">
+                సవరణలు &amp; పరిశోధనా సహకారం
+              </span>
+            ) : (
+              "Public Corrections & Contribution"
+            )}
+          </p>
 
           <h1
-            className="text-3xl sm:text-4xl font-bold tracking-tight"
-            style={{
-              color: "var(--color-black-stone)",
-              fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
-            }}
+            lang={language === "te" ? "te" : undefined}
+            className={`text-3xl sm:text-4xl font-medium tracking-tight text-text-primary ${
+              language === "te" ? "font-sacred" : "font-display"
+            }`}
           >
-            {language === "te" ? "క్షేత్ర సమాచార సవరణ సమర్పణ" : "Suggest a Temple Record Correction"}
+            {language === "te"
+              ? "క్షేత్ర సమాచార సవరణ సమర్పణ"
+              : "Suggest a Temple Record Correction"}
           </h1>
 
-          <p className="text-sm sm:text-base leading-relaxed" style={{ color: "var(--color-soft-stone)" }}>
+          <p
+            lang={language === "te" ? "te" : undefined}
+            className="text-sm sm:text-base leading-relaxed text-text-muted max-w-3xl"
+          >
             {language === "te"
               ? "భారత క్షేత్ర పటం విశ్వసనీయ సమాచారంపై ఆధారపడి ఉంటుంది. ఏదైనా ఆలయ చరిత్ర, శాసన వివరాలు లేదా దర్శన సమయాలలో లోపాలు ఉంటే సవరణను సూచించండి."
               : "Bharat Kshetra depends on accurate, peer-reviewed knowledge. If you have verified inscription citations, epigraphical corrections, or updated temple timings, submit them below for editorial review."}
@@ -228,30 +223,32 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       </section>
 
       {/* Main Submission Form Section */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
           <div className="lg:col-span-8">
             <form
               onSubmit={handleSubmit}
-              className="p-6 sm:p-8 rounded-sm border shadow-sm space-y-5"
-              style={{
-                backgroundColor: "var(--color-jasmine-raised)",
-                borderColor: "var(--color-light-sandalwood)",
-              }}
+              className="p-6 sm:p-7 rounded-none border border-border bg-surface space-y-5"
             >
               {statusMessage && (
                 <div
                   role="status"
-                  className={`p-4 rounded-sm border flex items-start gap-3 text-sm leading-relaxed ${
+                  className={`px-4 py-3 rounded-none border-l-[3px] flex items-start gap-3 text-sm leading-relaxed text-text-primary font-medium ${
                     statusMessage.type === "success"
-                      ? "bg-emerald-50 border-emerald-300 text-emerald-900"
-                      : "bg-red-50 border-red-300 text-red-900"
+                      ? "bg-status-unverified-wash border-status-unverified"
+                      : "bg-accent-soft border-accent"
                   }`}
                 >
                   {statusMessage.type === "success" ? (
-                    <CheckCircle2 size={18} className="text-emerald-700 shrink-0 mt-0.5" />
+                    <CheckCircle2
+                      size={18}
+                      className="text-accent-brass shrink-0 mt-0.5"
+                    />
                   ) : (
-                    <AlertCircle size={18} className="text-red-700 shrink-0 mt-0.5" />
+                    <AlertCircle
+                      size={18}
+                      className="text-accent shrink-0 mt-0.5"
+                    />
                   )}
                   <p>{statusMessage.text}</p>
                 </div>
@@ -261,15 +258,15 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
               <div className="space-y-1.5 relative" ref={comboRef}>
                 <label
                   htmlFor="temple-search-input"
-                  className="block text-xs font-bold uppercase tracking-wider text-stone-700"
+                  className="block text-xs font-bold uppercase tracking-[0.06em] text-text-primary"
                 >
-                  Search or Enter Temple Name <span className="text-red-600">*</span>
+                  Search or Enter Temple Name{" "}
+                  <span className="text-accent">*</span>
                 </label>
                 <div className="relative">
                   <Search
                     size={16}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                    style={{ color: "var(--color-aged-brass)" }}
+                    className="absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none text-text-muted"
                   />
                   <input
                     id="temple-search-input"
@@ -283,112 +280,130 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                     }}
                     placeholder="Type at least 2 characters to search temples"
                     required
-                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                    style={{ borderColor: "var(--color-light-sandalwood)" }}
+                    className="w-full min-h-[44px] pl-10 pr-3.5 py-2.5 text-base rounded-[4px] border border-border-hover bg-surface text-text-primary placeholder:text-text-muted"
                   />
                 </div>
-                {showSuggestions && (searchingTemples || suggestions.length > 0) && (
-                  <div
-                    role="listbox"
-                    className="absolute left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-sm border shadow-md z-30"
-                    style={{
-                      backgroundColor: "var(--color-jasmine-raised)",
-                      borderColor: "var(--color-sandalwood)",
-                    }}
-                  >
-                    {searchingTemples ? (
-                      <div className="px-3 py-2.5 text-sm" style={{ color: "var(--color-soft-stone)" }}>
-                        Searching catalog…
-                      </div>
-                    ) : (
-                      suggestions.map((s) => (
-                        <button
-                          key={s.id}
-                          type="button"
-                          role="option"
-                          onClick={() => {
-                            setTempleId(s.id);
-                            setTempleName(s.name);
-                            setShowSuggestions(false);
-                          }}
-                          className="w-full text-left px-3 py-2.5 border-b last:border-b-0 hover:bg-[var(--color-pale-sandalwood)] transition-colors"
-                          style={{ borderColor: "var(--color-light-sandalwood)" }}
-                        >
-                          <div className="text-sm font-semibold" style={{ color: "var(--color-black-stone)" }}>
-                            {s.name}
-                          </div>
-                          {s.district && (
-                            <div className="text-xs" style={{ color: "var(--color-soft-stone)" }}>
-                              {s.district}
+                {showSuggestions &&
+                  (searchingTemples || suggestions.length > 0) && (
+                    <div
+                      role="listbox"
+                      className="absolute left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-[4px] border border-border-strong bg-surface z-30"
+                    >
+                      {searchingTemples ? (
+                        <div className="px-3 py-2.5 text-sm text-text-muted">
+                          Searching catalog…
+                        </div>
+                      ) : (
+                        suggestions.map((s) => (
+                          <button
+                            key={s.id}
+                            type="button"
+                            role="option"
+                            aria-selected={templeId === s.id}
+                            onClick={() => {
+                              setTempleId(s.id);
+                              setTempleName(s.name);
+                              setShowSuggestions(false);
+                            }}
+                            className="w-full text-left px-3 py-2.5 border-b border-border last:border-b-0 hover:bg-surface-alt transition-colors"
+                          >
+                            <div className="text-sm font-semibold text-text-primary">
+                              {s.name}
                             </div>
-                          )}
-                        </button>
-                      ))
-                    )}
-                  </div>
-                )}
+                            {s.district && (
+                              <div className="text-xs text-text-muted">
+                                {s.district}
+                              </div>
+                            )}
+                          </button>
+                        ))
+                      )}
+                    </div>
+                  )}
               </div>
 
               {/* Submitter Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-1.5">
-                  <label htmlFor="reporter-name" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                    Your Name <span className="text-red-600">*</span>
+                  <label
+                    htmlFor="reporter-name"
+                    className="block text-xs font-bold uppercase tracking-[0.06em] text-text-primary"
+                  >
+                    Your Name <span className="text-accent">*</span>
                   </label>
                   <input
-                  id="reporter-name"
+                    id="reporter-name"
                     type="text"
                     value={submittedBy}
                     onChange={(e) => setSubmittedBy(e.target.value)}
                     placeholder="e.g. Dr. K. Ramanathan"
                     required
-                    className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                    style={{ borderColor: "var(--color-light-sandalwood)" }}
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base rounded-[4px] border border-border-hover bg-surface text-text-primary placeholder:text-text-muted"
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <label htmlFor="reporter-email" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                    Email Address <span className="text-red-600">*</span>
+                  <label
+                    htmlFor="reporter-email"
+                    className="block text-xs font-bold uppercase tracking-[0.06em] text-text-primary"
+                  >
+                    Email Address <span className="text-accent">*</span>
                   </label>
                   <input
-                  id="reporter-email"
+                    id="reporter-email"
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="name@institution.edu"
                     required
-                    className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                    style={{ borderColor: "var(--color-light-sandalwood)" }}
+                    className="w-full min-h-[44px] px-3.5 py-2.5 text-base rounded-[4px] border border-border-hover bg-surface text-text-primary placeholder:text-text-muted"
                   />
                 </div>
               </div>
 
               {/* Category of Correction */}
               <div className="space-y-1.5">
-                <label htmlFor="correction-category" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                  Correction Category <span className="text-red-600">*</span>
+                <label
+                  htmlFor="correction-category"
+                  className="block text-xs font-bold uppercase tracking-[0.06em] text-text-primary"
+                >
+                  Correction Category <span className="text-accent">*</span>
                 </label>
                 <select
                   id="correction-category"
                   value={category}
                   onChange={(e) => setCategory(e.target.value as any)}
-                  className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                  style={{ borderColor: "var(--color-light-sandalwood)" }}
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base rounded-[4px] border border-border-hover bg-surface text-text-primary"
                 >
-                  <option value="sthala_purana">Sthala Purana &amp; Origin Lore</option>
-                  <option value="epigraphy">Epigraphy &amp; Inscriptions (Rulers, Dates, Dynasties)</option>
-                  <option value="logistics">Darshan Timings, Sevas &amp; Transport Logistics</option>
-                  <option value="architecture">Architectural Highlights &amp; Style</option>
-                  <option value="coordinates">Coordinates &amp; Locality Boundary</option>
-                  <option value="other">Other Historical or Administrative Details</option>
+                  <option value="sthala_purana">
+                    Sthala Purana &amp; Origin Lore
+                  </option>
+                  <option value="epigraphy">
+                    Epigraphy &amp; Inscriptions (Rulers, Dates, Dynasties)
+                  </option>
+                  <option value="logistics">
+                    Darshan Timings, Sevas &amp; Transport Logistics
+                  </option>
+                  <option value="architecture">
+                    Architectural Highlights &amp; Style
+                  </option>
+                  <option value="coordinates">
+                    Coordinates &amp; Locality Boundary
+                  </option>
+                  <option value="other">
+                    Other Historical or Administrative Details
+                  </option>
                 </select>
               </div>
 
               {/* Proposed Changes */}
               <div className="space-y-1.5">
-                <label htmlFor="proposed-changes" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
-                  Proposed Changes / Field Evidence <span className="text-red-600">*</span>
+                <label
+                  htmlFor="proposed-changes"
+                  className="block text-xs font-bold uppercase tracking-[0.06em] text-text-primary"
+                >
+                  Proposed Changes / Field Evidence{" "}
+                  <span className="text-accent">*</span>
                 </label>
                 <textarea
                   id="proposed-changes"
@@ -397,14 +412,16 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   onChange={(e) => setProposedChanges(e.target.value)}
                   placeholder="Clearly describe the correction, pointing out specific dates, inscriptions, or updated ritual hours..."
                   required
-                  className="w-full px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                  style={{ borderColor: "var(--color-light-sandalwood)" }}
+                  className="w-full px-3.5 py-2.5 text-base rounded-[4px] border border-border-hover bg-surface text-text-primary placeholder:text-text-muted"
                 />
               </div>
 
               {/* Source References & Citations */}
               <div className="space-y-1.5">
-                <label htmlFor="source-references" className="block text-xs font-bold uppercase tracking-wider text-stone-700">
+                <label
+                  htmlFor="source-references"
+                  className="block text-xs font-bold uppercase tracking-[0.06em] text-text-primary"
+                >
                   Source Citation / Book / Reference URL
                 </label>
                 <input
@@ -413,80 +430,90 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   value={sourceReferences}
                   onChange={(e) => setSourceReferences(e.target.value)}
                   placeholder="e.g. South Indian Inscriptions Vol. IV, No. 120 or official devasthanam notice"
-                  className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                  style={{ borderColor: "var(--color-light-sandalwood)" }}
+                  className="w-full min-h-[44px] px-3.5 py-2.5 text-base rounded-[4px] border border-border-hover bg-surface text-text-primary placeholder:text-text-muted"
                 />
               </div>
 
               {/* Consent check */}
-              <div className="flex items-start gap-2.5 pt-1 text-sm text-stone-600">
+              <div className="flex items-start gap-2.5 pt-1 text-sm text-text-muted">
                 <input
                   type="checkbox"
                   id="consent-check"
                   checked={consentGiven}
                   onChange={(e) => setConsentGiven(e.target.checked)}
-                  className="mt-1 h-4 w-4 rounded-xs"
+                  className="mt-1 h-4 w-4 rounded-[4px] accent-accent"
                 />
                 <label htmlFor="consent-check" className="cursor-pointer">
-                  I confirm this observation is submitted in good faith under open cultural research ethics.
+                  I confirm this observation is submitted in good faith under
+                  open cultural research ethics.
                 </label>
               </div>
 
               {/* Spam check (Cloudflare Turnstile); renders nothing until keys are configured */}
               <Challenge key={attempt} />
 
-              {/* Submit Button */}
-              <div className="pt-2">
+              {/* Form Footer / Submit Action */}
+              <div className="pt-4 border-t border-border flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <p className="text-xs text-text-muted">
+                  All submissions are logged in the public editorial audit
+                  trail.
+                </p>
                 <button
                   type="submit"
                   disabled={isSubmitting || !consentGiven}
-                  className="w-full min-h-[46px] flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold rounded-sm text-white shadow-xs transition-all hover:scale-101 active:scale-98 disabled:opacity-50"
-                  style={{ backgroundColor: "var(--color-kumkum)" }}
+                  className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-[4px] bg-accent hover:bg-accent-strong text-surface transition-colors disabled:opacity-50 shrink-0"
                 >
-                  <Send size={16} />
-                  <span>{isSubmitting ? "Submitting to Editorial Queue..." : "Submit Correction for Review"}</span>
+                  <Send size={15} />
+                  <span>
+                    {isSubmitting
+                      ? "Submitting to Editorial Queue..."
+                      : "Submit Correction"}
+                  </span>
                 </button>
               </div>
             </form>
           </div>
 
           {/* Right Sidebar: Policy & Ethics */}
-          <div className="lg:col-span-4 space-y-6">
-            <div
-              className="p-5 rounded-sm border space-y-3 text-sm leading-relaxed"
-              style={{
-                backgroundColor: "var(--color-pale-sandalwood)",
-                borderColor: "var(--color-sandalwood)",
-              }}
-            >
-              <div className="flex items-center gap-2">
-                <ShieldCheck size={16} style={{ color: "var(--color-kumkum)" }} />
-                <h3 className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
-                  Editorial Triage Protocol
-                </h3>
-              </div>
-              <p>1. Every submission is assigned to an editorial curator within 3 business days.</p>
-              <p>2. Citations are cross-checked against the ASI epigraphical library and gazetteers.</p>
-              <p>3. Accepted corrections update the live catalog with a versioned audit record.</p>
-            </div>
+          <aside className="lg:col-span-4 space-y-5">
+            <section className="p-5 rounded-none border border-border bg-surface-alt space-y-3 text-sm leading-relaxed text-text-muted">
+              <h2 className="flex items-center gap-2 font-bold text-sm text-text-primary">
+                <ShieldCheck size={16} className="text-accent shrink-0" />
+                <span>Editorial Triage Protocol</span>
+              </h2>
+              <ol className="space-y-2.5">
+                <li>
+                  1. Every submission is assigned to an editorial curator within
+                  3 business days.
+                </li>
+                <li>
+                  2. Citations are cross-checked against the ASI epigraphical
+                  library and gazetteers.
+                </li>
+                <li>
+                  3. Accepted corrections update the live catalog with a
+                  versioned audit record.
+                </li>
+              </ol>
+            </section>
 
-            <div
-              className="p-5 rounded-sm border space-y-3 text-sm leading-relaxed"
-              style={{
-                backgroundColor: "var(--color-jasmine-raised)",
-                borderColor: "var(--color-light-sandalwood)",
-              }}
-            >
-              <div className="flex items-center gap-2">
-                <BookOpen size={16} style={{ color: "var(--color-aged-brass)" }} />
-                <h3 className="font-bold text-sm" style={{ color: "var(--color-black-stone)" }}>
-                  Evidence Requirements
-                </h3>
-              </div>
-              <p>- Inscription edits must quote inscription volume numbers or photographic evidence.</p>
-              <p>- Timing changes must cite active devasthanam notices or priest confirmations.</p>
-            </div>
-          </div>
+            <section className="p-5 rounded-none border border-border bg-surface-alt space-y-3 text-sm leading-relaxed text-text-muted">
+              <h2 className="flex items-center gap-2 font-bold text-sm text-text-primary">
+                <BookOpen size={16} className="text-accent shrink-0" />
+                <span>Evidence Requirements</span>
+              </h2>
+              <ul className="space-y-2.5">
+                <li>
+                  - Inscription edits must quote inscription volume numbers or
+                  photographic evidence.
+                </li>
+                <li>
+                  - Timing changes must cite active devasthanam notices or
+                  priest confirmations.
+                </li>
+              </ul>
+            </section>
+          </aside>
         </div>
       </section>
     </div>
