@@ -84,10 +84,12 @@ describe("buildRibbon", () => {
     assert.deepEqual(model.axis, { from: 900, to: 1900, ticks: [900, 1100, 1300, 1500, 1700, 1900] });
   });
 
-  it("is empty when only undated claims exist with no tradition", () => {
+  it("marks undated-only claims as non-empty and undated-only", () => {
     const model = buildRibbon([{ kind: "inscription", periodLabel: "local lore" }]);
-    assert.equal(model.isEmpty, true);
+    assert.equal(model.isEmpty, false);
+    assert.equal(model.isUndatedOnly, true);
     assert.equal(model.counts.inscription, 1);
+    assert.equal(model.undatedCounts.inscription, 1);
     assert.equal(model.lanes.inscription.length, 0);
   });
 
@@ -155,9 +157,59 @@ describe("EvidenceRibbon and EvidenceSparkline markup", () => {
     assert.doesNotMatch(html, /<rect/);
   });
 
+  it("renders undated-claims state rather than empty state for undated inscription or scholarly claims", () => {
+    const html = renderToStaticMarkup(
+      createElement(EvidenceRibbon, {
+        history: [
+          { kind: "inscription", periodLabel: "local lore" },
+          { kind: "scholarly_interpretation", periodLabel: null },
+        ],
+      }),
+    );
+    assert.match(html, /Undated claims recorded/);
+    assert.doesNotMatch(html, /No dated evidence yet/);
+    assert.match(
+      html,
+      /aria-label="Evidence timeline: inscriptions, undated \(1 claim\); scholarship, undated \(1 claim\)\."/,
+    );
+    assert.match(html, /1 inscription · 1 scholarly · 0 tradition/);
+    assert.match(html, /<li>Inscription: undated, 1 claim<\/li>/);
+    assert.match(html, /<li>Scholarship: undated, 1 claim<\/li>/);
+  });
+
+  it("renders undated lane indicator when mixed with tradition claims", () => {
+    const html = renderToStaticMarkup(
+      createElement(EvidenceRibbon, {
+        history: [
+          { kind: "inscription", periodLabel: null },
+          { kind: "oral_tradition" },
+        ],
+      }),
+    );
+    assert.doesNotMatch(html, /No dated evidence yet/);
+    assert.match(
+      html,
+      /aria-label="Evidence timeline: inscriptions, undated \(1 claim\); tradition, undated \(1 claim\)\."/,
+    );
+    assert.match(html, /1 inscription · 0 scholarly · 1 tradition/);
+  });
+
   it("renders sparkline bars and a summary for the full case", () => {
     const html = renderToStaticMarkup(createElement(EvidenceSparkline, { history: MALLIKARJUNA }));
     assert.match(html, /<title>Evidence timeline: inscriptions in Kakatiya/);
     assert.match(html, /<rect/);
+  });
+
+  it("renders sparkline with accurate undated summary for undated claims", () => {
+    const html = renderToStaticMarkup(
+      createElement(EvidenceSparkline, {
+        history: [{ kind: "scholarly_interpretation", periodLabel: null }],
+      }),
+    );
+    assert.match(
+      html,
+      /aria-label="Evidence timeline: scholarship, undated \(1 claim\)\."/,
+    );
+    assert.doesNotMatch(html, /no dated evidence yet/i);
   });
 });

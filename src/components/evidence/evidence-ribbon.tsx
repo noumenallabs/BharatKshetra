@@ -141,8 +141,8 @@ export function EvidenceRibbon({
           );
         })}
 
-        {/* Empty state: dashed hairlines */}
-        {model.isEmpty &&
+        {/* Empty or undated-only state: dashed hairlines */}
+        {(model.isEmpty || model.isUndatedOnly) &&
           (Object.keys(LANE_Y) as Array<keyof typeof LANE_Y>).map((key) => (
             <line
               key={`empty-${key}`}
@@ -158,10 +158,43 @@ export function EvidenceRibbon({
 
         {/* Dated lanes */}
         {!model.isEmpty &&
+          !model.isUndatedOnly &&
           lanes.map((key) => {
             const spans = lanesWithSpans[key];
             const color = LANE_META[key].color;
             const y = LANE_Y[key];
+            if (spans.length === 0 && model.undatedCounts[key] > 0) {
+              return (
+                <g key={`undated-${key}`}>
+                  <line
+                    x1={PLOT_LEFT}
+                    x2={plotRight}
+                    y1={y}
+                    y2={y}
+                    strokeWidth={1}
+                    strokeDasharray="3 4"
+                    style={{ stroke: color, opacity: 0.55 }}
+                  >
+                    <title>{`${LANE_META[key].label}, undated · ${claimsWord(model.undatedCounts[key])}`}</title>
+                  </line>
+                  <text
+                    x={plotRight - 4}
+                    y={y + 4}
+                    fontSize={11}
+                    fontStyle="italic"
+                    textAnchor="end"
+                    style={{
+                      fill: color,
+                      stroke: "var(--color-bk-sheet)",
+                      strokeWidth: 3,
+                      paintOrder: "stroke",
+                    }}
+                  >
+                    Undated
+                  </text>
+                </g>
+              );
+            }
             return spans.map((span) => {
               const x = px(span.start);
               const w = Math.max(px(span.end) - x, 1.5);
@@ -228,7 +261,7 @@ export function EvidenceRibbon({
           </g>
         )}
 
-        {model.isEmpty && (
+        {(model.isEmpty || model.isUndatedOnly) && (
           <text
             x={PLOT_LEFT + plotW / 2}
             y={LANE_Y.scholarship + 4}
@@ -242,7 +275,7 @@ export function EvidenceRibbon({
               paintOrder: "stroke",
             }}
           >
-            No dated evidence yet
+            {model.isEmpty ? "No dated evidence yet" : "Undated claims recorded"}
           </text>
         )}
       </svg>
@@ -251,9 +284,15 @@ export function EvidenceRibbon({
         {model.lanes.inscription.map((s) => (
           <li key={`sr-i-${s.label}`}>{`Inscription: ${s.label}, ${spanRange(s)}, ${claimsWord(s.count)}`}</li>
         ))}
+        {model.undatedCounts.inscription > 0 && (
+          <li>{`Inscription: undated, ${claimsWord(model.undatedCounts.inscription)}`}</li>
+        )}
         {model.lanes.scholarship.map((s) => (
           <li key={`sr-s-${s.label}`}>{`Scholarship: ${s.label}, ${spanRange(s)}, ${claimsWord(s.count)}`}</li>
         ))}
+        {model.undatedCounts.scholarship > 0 && (
+          <li>{`Scholarship: undated, ${claimsWord(model.undatedCounts.scholarship)}`}</li>
+        )}
         {model.lanes.tradition.present && (
           <li>{`Tradition: undated, ${claimsWord(model.lanes.tradition.count)}`}</li>
         )}
@@ -303,7 +342,7 @@ export function EvidenceSparkline({
       style={{ display: "block" }}
     >
       <title>{summary}</title>
-      {model.isEmpty ? (
+      {model.isEmpty || model.isUndatedOnly ? (
         <line
           x1={0}
           x2={SPARK_W}

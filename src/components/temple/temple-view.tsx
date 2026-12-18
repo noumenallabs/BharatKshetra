@@ -2,48 +2,13 @@ import Link from "next/link";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap } from "@/components/atlas/india-survey-map";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
+import type {
+  TempleClaimSource,
+  TempleDetail,
+} from "@/lib/domain/temple-detail";
 import { TempleActions } from "./temple-actions";
 
-export interface TempleDetail {
-  id: string;
-  slug: string;
-  stateSlug?: string;
-  stateName?: string;
-  name: string;
-  nameTe: string | null;
-  locality: string;
-  localityTe?: string | null;
-  districtName: string;
-  districtSlug: string;
-  districtNameTe: string | null;
-  deity: string;
-  deityTe?: string;
-  setting: string;
-  settingIcon: string;
-  lat: number | null;
-  lng: number | null;
-  overview: string;
-  overviewTe?: string | null;
-  specialities: string[];
-  features: string[];
-  history: Array<{
-    kind: string;
-    label: string;
-    text: string;
-    periodLabel?: string | null;
-    confidence: string;
-  }>;
-  visit: {
-    morning?: string;
-    evening?: string;
-    bestWindow?: string;
-    etiquette?: string;
-    accessibility?: string;
-    transport?: string;
-  };
-  sourceStatus: string;
-  evidenceTier: "source_attributed" | "community_attributed" | "governed";
-}
+export type { TempleDetail };
 
 /** Evidence lanes, kept distinct. Claim kinds map to exactly one lane; nothing is blended. */
 const EVIDENCE_LANES = [
@@ -70,10 +35,10 @@ const EVIDENCE_LANES = [
   },
 ] as const;
 
-const TIER_TEXT: Record<TempleDetail["evidenceTier"], string> = {
+const EDITORIAL_STATUS_TEXT: Record<TempleDetail["evidenceTier"], string> = {
   governed: "Editorially reviewed",
-  source_attributed: "Source attributed",
-  community_attributed: "Community pin, not yet reviewed",
+  source_attributed: "Cited sources, under editorial review",
+  community_attributed: "Community submission, not yet reviewed",
 };
 
 const NOT_VERIFIED = <span className="tp-missing">Not yet verified</span>;
@@ -84,6 +49,64 @@ function clean(value: string | null | undefined): string | null {
 
 function capitalise(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+function safeHttpUrl(url: string | null | undefined): string | null {
+  const trimmed = clean(url);
+  if (!trimmed) return null;
+  try {
+    const parsed = new URL(trimmed);
+    if (parsed.protocol === "http:" || parsed.protocol === "https:") {
+      return parsed.toString();
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+function formatClaimHeading(
+  label: string | null | undefined,
+  periodLabel: string | null | undefined,
+): string {
+  const cleanLabel = clean(label);
+  const cleanPeriod = clean(periodLabel);
+  if (cleanLabel && cleanPeriod) {
+    if (cleanLabel.toLowerCase() === cleanPeriod.toLowerCase()) {
+      return cleanLabel;
+    }
+    return `${cleanLabel} · ${cleanPeriod}`;
+  }
+  return cleanLabel || cleanPeriod || "Historical record";
+}
+
+function collectBibliography(
+  history: TempleDetail["history"],
+): TempleClaimSource[] {
+  const seen = new Set<string>();
+  const out: TempleClaimSource[] = [];
+  for (const claim of history) {
+    for (const src of claim.sources ?? []) {
+      const title = clean(src.title);
+      if (!title) continue;
+      const author = clean(src.author);
+      const url = safeHttpUrl(src.url);
+      const key =
+        src.id && src.id !== src.title
+          ? `id:${src.id}`
+          : `ref:${title.toLowerCase()}|${(author ?? "").toLowerCase()}|${(url ?? "").toLowerCase()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({
+        id: src.id || key,
+        title,
+        author,
+        qualityLevel: src.qualityLevel ?? null,
+        url,
+      });
+    }
+  }
+  return out;
 }
 
 function formatCoordinates(lat: number, lng: number): string {
@@ -125,11 +148,24 @@ const CSS = `
 .tp-lane { margin-top: 28px; }
 .tp-lane-head { margin-bottom: 4px; }
 .tp-claims { list-style: none; margin: 0; padding: 0; }
-.tp-claims li { border-top: 1px solid var(--color-bk-rule); padding: 16px 0; }
-.tp-claim-label { font-size: 16px; font-weight: 600; color: var(--color-bk-ink); margin: 0 0 2px; }
-.tp-claim-period { font-size: 13px; color: var(--color-bk-ink-3); margin: 0 0 6px; }
-.tp-claim-text { font-size: 16px; line-height: 1.6; color: var(--color-bk-ink-2); margin: 0 0 6px; max-width: 66ch; }
+.tp-claims li { border-top: 1px solid var(--color-bk-rule); padding: 18px 0; }
+.tp-claim-head { display: flex; align-items: baseline; gap: 10px; margin: 0 0 6px; }
+.tp-claim-num { font-size: 12px; font-weight: 600; color: var(--color-bk-ink-3); font-variant-numeric: tabular-nums; flex-shrink: 0; }
+.tp-claim-label { font-family: var(--font-display); font-size: 19px; font-weight: 600; line-height: 1.3; color: var(--color-bk-ink); margin: 0; }
+.tp-claim-text { font-size: 16px; line-height: 1.6; color: var(--color-bk-ink-2); margin: 0 0 10px; max-width: 66ch; }
+.tp-dispute { background: var(--color-bk-sheet); border-left: 2px solid var(--color-bk-verm); border-radius: 0 3px 3px 0; padding: 10px 14px; margin: 0 0 10px; max-width: 66ch; }
+.tp-dispute-title { font-size: 12px; font-weight: 600; color: var(--color-bk-verm); margin: 0 0 4px; }
+.tp-dispute-text { font-size: 14px; line-height: 1.55; color: var(--color-bk-ink-2); margin: 0; }
+.tp-claim-sources { display: flex; flex-direction: column; gap: 4px; margin: 0 0 6px; }
+.tp-claim-source { font-size: 14px; line-height: 1.5; color: var(--color-bk-ink-3); margin: 0; }
+.tp-source-link { color: var(--color-bk-verm); text-decoration: underline; text-decoration-color: var(--color-bk-rule-strong); text-underline-offset: 3px; }
+.tp-source-link:hover { text-decoration-color: var(--color-bk-verm); }
 .tp-claim-conf { font-size: 13px; color: var(--color-bk-ink-3); margin: 0; }
+.tp-sources-list { list-style: none; margin: 0 0 20px; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.tp-sources-list li { display: flex; gap: 10px; font-size: 14px; line-height: 1.55; color: var(--color-bk-ink-2); border-top: 1px solid var(--color-bk-rule); padding-top: 12px; }
+.tp-sources-num { font-size: 13px; font-weight: 600; color: var(--color-bk-ink-3); font-variant-numeric: tabular-nums; min-width: 22px; flex-shrink: 0; }
+.tp-sources-title { color: var(--color-bk-ink); font-weight: 500; }
+.tp-status-pill { display: inline-flex; align-items: center; gap: 6px; }
 .tp-list { list-style: none; margin: 0; padding: 0; }
 .tp-list li { border-top: 1px solid var(--color-bk-rule); padding: 12px 0; font-size: 16px; line-height: 1.5; color: var(--color-bk-ink); }
 .tp-list li:last-child { border-bottom: 1px solid var(--color-bk-rule); }
@@ -197,6 +233,13 @@ export function CanonicalTempleView({
   const laneStarts = lanes.map((_, i) =>
     lanes.slice(0, i).reduce((sum, l) => sum + l.claims.length, 0),
   );
+  const bibliography = collectBibliography(
+    lanes.flatMap((lane) => lane.claims).length > 0
+      ? lanes.flatMap((lane) => lane.claims)
+      : history,
+  );
+  const editorialStatus = EDITORIAL_STATUS_TEXT[temple.evidenceTier] ?? null;
+  const formattedSourceStatus = clean(temple.sourceStatus);
 
   const visitRows: Array<{ label: string; value: string | undefined }> = [
     { label: "Morning hours", value: visit.morning },
@@ -284,8 +327,23 @@ export function CanonicalTempleView({
                   <dd>{locality ?? NOT_VERIFIED}</dd>
                 </div>
                 <div>
-                  <dt>Evidence tier</dt>
-                  <dd>{TIER_TEXT[temple.evidenceTier] ?? NOT_VERIFIED}</dd>
+                  <dt>Editorial status</dt>
+                  <dd>
+                    {editorialStatus ? (
+                      <span className="tp-status-pill">
+                        {temple.evidenceTier === "governed" && (
+                          <Glyph
+                            name="check"
+                            size={15}
+                            style={{ color: "var(--color-bk-verm)" }}
+                          />
+                        )}
+                        <span>{editorialStatus}</span>
+                      </span>
+                    ) : (
+                      NOT_VERIFIED
+                    )}
+                  </dd>
                 </div>
               </dl>
             </section>
@@ -312,8 +370,8 @@ export function CanonicalTempleView({
                 Evidence
               </h2>
               <p className="tp-lede">
-                Dated bars come from named periods in the claims; tradition is
-                undated.
+                Historical records, scholarly studies, and oral traditions are
+                listed separately so you can trace each claim.
               </p>
               {history.length > 0 ? (
                 <>
@@ -336,27 +394,88 @@ export function CanonicalTempleView({
                           <span>{lane.label}</span>
                         </h3>
                         <ol className="tp-claims" start={start + 1}>
-                          {lane.claims.map((claim, i) => (
-                            <li key={`${claim.kind}-${claim.label}-${i}`}>
-                              <p className="tp-claim-label">{claim.label}</p>
-                              {clean(claim.periodLabel) && (
-                                <p className="tp-claim-period">
-                                  {claim.periodLabel}
+                          {lane.claims.map((claim, i) => {
+                            const heading = formatClaimHeading(
+                              claim.label,
+                              claim.periodLabel,
+                            );
+                            const claimSources = (claim.sources ?? []).filter(
+                              (s) => clean(s.title),
+                            );
+                            const disputeNote = clean(claim.disputeNote);
+                            const claimNum = String(start + i + 1).padStart(
+                              2,
+                              "0",
+                            );
+                            return (
+                              <li key={`${claim.id ?? claim.kind}-${i}`}>
+                                <div className="tp-claim-head">
+                                  <span
+                                    className="tp-claim-num"
+                                    aria-hidden="true"
+                                  >
+                                    {claimNum}
+                                  </span>
+                                  <h4 className="tp-claim-label">{heading}</h4>
+                                </div>
+                                <p className="tp-claim-text">{claim.text}</p>
+                                {claim.disputed && (
+                                  <div
+                                    className="tp-dispute"
+                                    role="note"
+                                    aria-label="Disputed note"
+                                  >
+                                    <p className="tp-dispute-title">
+                                      Disputed note
+                                    </p>
+                                    <p className="tp-dispute-text">
+                                      {disputeNote ??
+                                        "Scholars or historical records differ on this claim."}
+                                    </p>
+                                  </div>
+                                )}
+                                {claimSources.length > 0 && (
+                                  <div className="tp-claim-sources">
+                                    {claimSources.map((src, srcIdx) => {
+                                      const href = safeHttpUrl(src.url);
+                                      const author = clean(src.author);
+                                      return (
+                                        <p
+                                          key={`${src.id}-${srcIdx}`}
+                                          className="tp-claim-source"
+                                        >
+                                          <span>Source: </span>
+                                          {href ? (
+                                            <a
+                                              href={href}
+                                              target="_blank"
+                                              rel="noopener noreferrer"
+                                              className="tp-source-link"
+                                            >
+                                              {src.title}
+                                            </a>
+                                          ) : (
+                                            <span>{src.title}</span>
+                                          )}
+                                          {author && <span> — {author}</span>}
+                                        </p>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+                                <p className="tp-claim-conf">
+                                  {capitalise(claim.confidence)} confidence
                                 </p>
-                              )}
-                              <p className="tp-claim-text">{claim.text}</p>
-                              <p className="tp-claim-conf">
-                                {capitalise(claim.confidence)} confidence
-                              </p>
-                            </li>
-                          ))}
+                              </li>
+                            );
+                          })}
                         </ol>
                       </div>
                     );
                   })}
                 </>
               ) : (
-                <p className="tp-note">No dated evidence yet.</p>
+                <p className="tp-note">No historical claims recorded yet.</p>
               )}
             </section>
 
@@ -420,9 +539,43 @@ export function CanonicalTempleView({
               <h2 id="tp-sources" className="tp-h2">
                 Sources
               </h2>
-              <p className="tp-overview" style={{ fontSize: 16 }}>
-                Source status: {temple.sourceStatus}.
-              </p>
+              {bibliography.length > 0 && (
+                <ol className="tp-sources-list">
+                  {bibliography.map((src, idx) => {
+                    const href = safeHttpUrl(src.url);
+                    const author = clean(src.author);
+                    return (
+                      <li key={`${src.id}-${idx}`}>
+                        <span className="tp-sources-num">{idx + 1}.</span>
+                        <div>
+                          <span className="tp-sources-title">{src.title}</span>
+                          {author && <span>. {author}</span>}
+                          {href && (
+                            <>
+                              {" "}
+                              <a
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="tp-source-link"
+                              >
+                                View source
+                              </a>
+                            </>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+              {formattedSourceStatus && (
+                <p className="tp-overview" style={{ fontSize: 16 }}>
+                  {formattedSourceStatus.endsWith(".")
+                    ? formattedSourceStatus
+                    : `${formattedSourceStatus}.`}
+                </p>
+              )}
               <div className="tp-link-row">
                 <Link
                   className="tp-link"

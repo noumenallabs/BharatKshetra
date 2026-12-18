@@ -31,7 +31,9 @@ export interface RibbonModel {
     tradition: { present: boolean; count: number };
   };
   counts: { inscription: number; scholarship: number; tradition: number };
+  undatedCounts: { inscription: number; scholarship: number };
   isEmpty: boolean;
+  isUndatedOnly: boolean;
 }
 
 const DEFAULT_FROM = 900;
@@ -73,12 +75,24 @@ export function spanTitle(span: Span): string {
 export function describeRibbon(model: RibbonModel): string {
   if (model.isEmpty) return "Evidence timeline: no dated evidence yet.";
   const parts: string[] = [];
-  const describe = (name: string, spans: Span[]) => {
-    if (spans.length === 0) return;
-    parts.push(`${name} in ${spans.map((s) => `${s.label} (${spanRange(s)})`).join(", ")}`);
+  const describe = (name: string, spans: Span[], undatedCount: number) => {
+    if (spans.length > 0) {
+      const spanSummary = spans
+        .map((s) => `${s.label} (${spanRange(s)})`)
+        .join(", ");
+      parts.push(
+        undatedCount > 0
+          ? `${name} in ${spanSummary}, plus ${claimsWord(undatedCount)} undated`
+          : `${name} in ${spanSummary}`,
+      );
+      return;
+    }
+    if (undatedCount > 0) {
+      parts.push(`${name}, undated (${claimsWord(undatedCount)})`);
+    }
   };
-  describe("inscriptions", model.lanes.inscription);
-  describe("scholarship", model.lanes.scholarship);
+  describe("inscriptions", model.lanes.inscription, model.undatedCounts.inscription);
+  describe("scholarship", model.lanes.scholarship, model.undatedCounts.scholarship);
   if (model.lanes.tradition.present) {
     parts.push(`tradition, undated (${claimsWord(model.lanes.tradition.count)})`);
   }
@@ -140,6 +154,21 @@ export function buildRibbon(
   const scholarship = clip(merged.scholarship);
   const tradition = { present: counts.tradition > 0, count: counts.tradition };
 
+  const datedInscriptionCount = inscription.reduce((sum, s) => sum + s.count, 0);
+  const datedScholarshipCount = scholarship.reduce((sum, s) => sum + s.count, 0);
+  const undatedCounts = {
+    inscription: Math.max(0, counts.inscription - datedInscriptionCount),
+    scholarship: Math.max(0, counts.scholarship - datedScholarshipCount),
+  };
+
+  const totalClaims = counts.inscription + counts.scholarship + counts.tradition;
+  const isEmpty = totalClaims === 0;
+  const isUndatedOnly =
+    !isEmpty &&
+    inscription.length === 0 &&
+    scholarship.length === 0 &&
+    !tradition.present;
+
   const ticks: number[] = [];
   for (let t = from; t <= to; t += TICK_STEP) ticks.push(t);
 
@@ -147,6 +176,8 @@ export function buildRibbon(
     axis: { from, to, ticks },
     lanes: { inscription, scholarship, tradition },
     counts,
-    isEmpty: inscription.length === 0 && scholarship.length === 0 && !tradition.present,
+    undatedCounts,
+    isEmpty,
+    isUndatedOnly,
   };
 }

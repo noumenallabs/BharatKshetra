@@ -1,3 +1,28 @@
+export interface TempleClaimSource {
+  id: string;
+  title: string;
+  author?: string | null;
+  qualityLevel?: string | null;
+  url?: string | null;
+}
+
+export interface TempleHistoryClaim {
+  id?: string;
+  kind:
+    | "official_record"
+    | "inscription"
+    | "scholarly_interpretation"
+    | "oral_tradition"
+    | string;
+  label: string;
+  text: string;
+  periodLabel?: string | null;
+  confidence: "high" | "medium" | "low" | string;
+  disputed?: boolean;
+  disputeNote?: string | null;
+  sources?: TempleClaimSource[];
+}
+
 // Local TempleDetail view-model (decoupled from mock fixtures — DB is authority)
 export interface TempleDetail {
   id: string;
@@ -21,13 +46,7 @@ export interface TempleDetail {
   overviewTe?: string | null;
   specialities: string[];
   features: string[];
-  history: Array<{
-    kind: "official_record" | "inscription" | "scholarly_interpretation" | "oral_tradition";
-    label: string;
-    text: string;
-    periodLabel?: string | null;
-    confidence: "high" | "medium" | "low";
-  }>;
+  history: TempleHistoryClaim[];
   visit: {
     morning?: string;
     evening?: string;
@@ -38,6 +57,76 @@ export interface TempleDetail {
   };
   sourceStatus: string;
   evidenceTier: "source_attributed" | "community_attributed" | "governed";
+}
+
+const CLAIM_KIND_LABELS: Record<string, string> = {
+  official_record: "Official record",
+  inscription: "Inscription",
+  scholarly_interpretation: "Scholarly note",
+  oral_tradition: "Oral tradition",
+};
+
+function cleanText(value: unknown): string | null {
+  return typeof value === "string" && value.trim().length > 0
+    ? value.trim()
+    : null;
+}
+
+function humanizeSlug(slug: string): string {
+  return slug
+    .trim()
+    .split(/[_-]+/)
+    .filter(Boolean)
+    .map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
+    .join(" ");
+}
+
+function formatFacilityName(facility: any): string | null {
+  if (typeof facility === "string") {
+    const trimmed = cleanText(facility);
+    if (!trimmed) return null;
+    return trimmed.includes("_") ? humanizeSlug(trimmed) : trimmed;
+  }
+  const localized =
+    cleanText(facility?.name) ||
+    cleanText(facility?.nameEn) ||
+    cleanText(facility?.name_en);
+  if (localized) return localized;
+  const slug = cleanText(facility?.slug);
+  return slug ? humanizeSlug(slug) : null;
+}
+
+function mapClaimSources(rawSources: unknown): TempleClaimSource[] {
+  if (!Array.isArray(rawSources)) return [];
+  const mapped: TempleClaimSource[] = [];
+  for (const s of rawSources) {
+    const title = cleanText((s as any)?.title);
+    if (!title) continue;
+    mapped.push({
+      id: cleanText((s as any)?.id) || title,
+      title,
+      author: cleanText((s as any)?.author),
+      qualityLevel: cleanText(
+        (s as any)?.qualityLevel ?? (s as any)?.quality_level,
+      ),
+      url: cleanText((s as any)?.url),
+    });
+  }
+  return mapped;
+}
+
+function countUniqueSources(claims: readonly TempleHistoryClaim[]): number {
+  const seen = new Set<string>();
+  for (const claim of claims) {
+    for (const src of claim.sources ?? []) {
+      const key =
+        src.id && src.id !== src.title
+          ? `id:${src.id}`
+          : `ref:${src.title.toLowerCase()}|${(src.author ?? "").toLowerCase()}|${(src.url ?? "").toLowerCase()}`;
+      seen.add(key);
+    }
+  }
+  return seen.size;
 }
 
 export function mapPublishedToDetail(published: any): TempleDetail {
@@ -57,13 +146,29 @@ export function mapPublishedToDetail(published: any): TempleDetail {
     .map((s: any) => (typeof s === "string" ? s : s.text))
     .filter(Boolean);
 
-  const claims = (published?.claims || []).map((c: any) => ({
-    kind: c.kind || "record",
-    label: c.periodLabel || c.period_label || c.kind || "Record",
-    text: c.text,
-    periodLabel: c.periodLabel || c.period_label || null,
-    confidence: c.confidence || "low",
-  }));
+  const claims: TempleHistoryClaim[] = (published?.claims || []).map(
+    (c: any) => {
+      const kind = cleanText(c.kind) || "official_record";
+      const periodLabel = cleanText(c.periodLabel ?? c.period_label);
+      const explicitLabel = cleanText(c.label);
+      const label =
+        explicitLabel ||
+        periodLabel ||
+        CLAIM_KIND_LABELS[kind] ||
+        "Historical record";
+      return {
+        id: cleanText(c.id) || undefined,
+        kind,
+        label,
+        text: c.text,
+        periodLabel,
+        confidence: cleanText(c.confidence) || "low",
+        disputed: Boolean(c.disputed),
+        disputeNote: cleanText(c.disputeNote ?? c.dispute_note),
+        sources: mapClaimSources(c.sources),
+      };
+    },
+  );
 
   const schedule = published?.schedule || published?.temple_schedules || null;
   const scheduleStatus: string | null = schedule?.verification_status || published?.scheduleStatus || null;
@@ -73,6 +178,13 @@ export function mapPublishedToDetail(published: any): TempleDetail {
   const facilities = published?.facilities || published?.temple_facilities || [];
   const hasStepFree = facilities.some(
     (f: any) => f.slug === "step_free_approach" && (f.status === "available" || f.status === "limited")
+  );
+  const features: string[] = Array.from(
+    new Set<string>(
+      (facilities as unknown[])
+        .map((f) => formatFacilityName(f))
+        .filter((item): item is string => Boolean(item)),
+    ),
   );
 
   const evidenceTier: TempleDetail["evidenceTier"] = published?.evidenceTier || "governed";
@@ -101,14 +213,21 @@ export function mapPublishedToDetail(published: any): TempleDetail {
             : undefined,
         };
 
+  const citedSourceCount = countUniqueSources(claims);
   const sourceStatus =
     evidenceTier === "community_attributed"
-      ? "Community-sourced record — not yet verified; help improve it"
+      ? "Community-submitted location — not yet editorially reviewed"
       : evidenceTier === "source_attributed"
-        ? `Source-attributed — ${claims.length} machine-collected citation(s), verification ongoing`
-        : claims.length > 0
-          ? `Documented — ${claims.length} verified epigraphical/historical record(s)`
-          : "Archival and epigraphical documentation in progress";
+        ? citedSourceCount > 0
+          ? `Based on ${citedSourceCount} cited ${citedSourceCount === 1 ? "source" : "sources"} — editorial review ongoing`
+          : claims.length > 0
+            ? `Based on ${claims.length} recorded ${claims.length === 1 ? "claim" : "claims"} — editorial review ongoing`
+            : "Initial record compiled — editorial review ongoing"
+        : citedSourceCount > 0
+          ? `Based on ${citedSourceCount} cited ${citedSourceCount === 1 ? "source" : "sources"}`
+          : claims.length > 0
+            ? `Based on ${claims.length} documented ${claims.length === 1 ? "record" : "records"}`
+            : "Historical documentation in progress";
 
   return {
     id: published?.id,
@@ -141,7 +260,7 @@ export function mapPublishedToDetail(published: any): TempleDetail {
       "Sthala purana and architectural overview are actively being compiled from regional epigraphical gazetteers.",
     overviewTe,
     specialities,
-    features: facilities.map((f: any) => f.slug).filter(Boolean),
+    features,
     history: claims,
     visit,
     sourceStatus,
