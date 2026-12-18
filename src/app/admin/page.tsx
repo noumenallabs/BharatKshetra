@@ -31,7 +31,7 @@ export default function AdminDashboardPage() {
       value: stats.totalTemples,
       subtext: `${stats.publishedTemples} published • ${stats.draftTemples} drafts`,
       icon: Landmark,
-      color: "var(--color-kumkum)",
+      iconClass: "text-accent",
       href: "/admin/temples",
     },
     {
@@ -39,7 +39,7 @@ export default function AdminDashboardPage() {
       value: stats.totalDistricts,
       subtext: "26 administrative districts",
       icon: MapPin,
-      color: "var(--color-aged-brass)",
+      iconClass: "text-accent-brass",
       href: "/admin/districts",
     },
     {
@@ -47,7 +47,7 @@ export default function AdminDashboardPage() {
       value: stats.totalRoutes,
       subtext: "Pancharama & heritage trails",
       icon: Route,
-      color: "#0284c7",
+      iconClass: "text-map-water",
       href: "/admin/routes",
     },
     {
@@ -55,7 +55,7 @@ export default function AdminDashboardPage() {
       value: stats.totalSources,
       subtext: "Primary citations & gazetteers",
       icon: BookOpen,
-      color: "#059669",
+      iconClass: "text-status-verified",
       href: "/admin/sources",
     },
     {
@@ -63,7 +63,7 @@ export default function AdminDashboardPage() {
       value: stats.pendingCorrections,
       subtext: stats.pendingCorrections > 0 ? "Requires editorial triage" : "Queue clear",
       icon: CheckSquare,
-      color: stats.pendingCorrections > 0 ? "var(--color-kumkum)" : "#16a34a",
+      iconClass: stats.pendingCorrections > 0 ? "text-accent" : "text-status-verified",
       alert: stats.pendingCorrections > 0,
       href: "/admin/corrections",
     },
@@ -72,7 +72,7 @@ export default function AdminDashboardPage() {
       value: stats.totalMedia,
       subtext: "Photographs & floor plans",
       icon: ImageIcon,
-      color: "#7c3aed",
+      iconClass: "text-ev-scholarship",
       href: "/admin/media",
     },
   ];
@@ -83,28 +83,28 @@ export default function AdminDashboardPage() {
       count: stats.publishedTemples,
       desc: "Live on Public Atlas",
       href: "/admin/temples?status=published",
-      badgeColor: "#16a34a",
+      badgeClass: "text-status-verified",
     },
     {
       label: "In Editorial Review",
       count: stats.reviewTemples,
       desc: "Awaiting fact-check sign-off",
       href: "/admin/temples?status=review",
-      badgeColor: "var(--color-aged-brass)",
+      badgeClass: "text-accent-brass",
     },
     {
       label: "Needs Sources",
       count: stats.needsSourcesTemples,
       desc: "Missing epigraphical citations",
       href: "/admin/temples?status=needs_sources",
-      badgeColor: "#d97706",
+      badgeClass: "text-status-unverified",
     },
     {
       label: "Drafts in Progress",
       count: stats.draftTemples,
       desc: "Unpublished working drafts",
       href: "/admin/temples?status=draft",
-      badgeColor: "var(--color-soft-stone)",
+      badgeClass: "text-text-muted",
     },
   ];
 
@@ -114,53 +114,23 @@ export default function AdminDashboardPage() {
   const draftPercent = stats.totalTemples > 0 ? Math.round((stats.draftTemples / stats.totalTemples) * 100) : 0;
 
   return (
-    <div style={{ maxWidth: 1200 }}>
+    <div className="max-w-[1200px]">
       {/* Page Title & Welcome */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "flex-start",
-          marginBottom: 28,
-          flexWrap: "wrap",
-          gap: 16,
-        }}
-      >
+      <div className="flex justify-between items-start mb-7 flex-wrap gap-4">
         <div>
-          <h1
-            style={{
-              fontFamily: "var(--font-telugu), serif",
-              fontSize: 30,
-              fontWeight: 600,
-              color: "var(--color-black-stone)",
-              margin: "0 0 6px 0",
-              letterSpacing: "-0.01em",
-            }}
-          >
+          <h1 className="font-telugu text-[30px] font-semibold text-text-primary mb-1.5 tracking-tight">
             Editorial Command Center
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 14, margin: 0 }}>
+          <p className="text-text-muted text-sm m-0">
             Curate temples, review inscriptions, manage pilgrimage circuits, and moderate community corrections.
           </p>
         </div>
 
         {/* Quick Action Buttons */}
-        <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
+        <div className="flex gap-2.5 flex-wrap">
           <Link
             href="/admin/temples?action=new"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "9px 16px",
-              background: "var(--color-kumkum)",
-              color: "#fff",
-              borderRadius: 6,
-              fontSize: 13,
-              fontWeight: 600,
-              textDecoration: "none",
-              boxShadow: "0 2px 6px rgba(197, 40, 61, 0.2)",
-            }}
+            className="flex items-center gap-1.5 px-4 py-2 bg-accent hover:bg-accent-strong text-surface rounded-sm text-[13px] font-semibold no-underline shadow-sm transition-colors"
           >
             <Plus size={16} />
             <span>New Temple Record</span>
@@ -168,41 +138,17 @@ export default function AdminDashboardPage() {
 
           <Link
             href="/admin/routes"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "9px 14px",
-              background: "var(--color-jasmine-raised)",
-              color: "var(--color-black-stone)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              fontSize: 13,
-              fontWeight: 600,
-              textDecoration: "none",
-            }}
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-surface text-text-primary border border-border rounded-sm text-[13px] font-semibold no-underline hover:bg-surface-alt transition-colors"
           >
-            <Route size={16} color="#0284c7" />
+            <Route size={16} className="text-map-water" />
             <span>Create Circuit</span>
           </Link>
 
           <Link
             href="/admin/sources"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "9px 14px",
-              background: "var(--color-jasmine-raised)",
-              color: "var(--color-black-stone)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              fontSize: 13,
-              fontWeight: 600,
-              textDecoration: "none",
-            }}
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-surface text-text-primary border border-border rounded-sm text-[13px] font-semibold no-underline hover:bg-surface-alt transition-colors"
           >
-            <BookOpen size={16} color="#059669" />
+            <BookOpen size={16} className="text-status-verified" />
             <span>Add Source</span>
           </Link>
         </div>
@@ -210,45 +156,21 @@ export default function AdminDashboardPage() {
 
       {/* Critical Alert Banner if Pending Corrections */}
       {stats.pendingCorrections > 0 && (
-        <div
-          style={{
-            marginBottom: 24,
-            padding: "14px 18px",
-            background: "rgba(197, 40, 61, 0.08)",
-            border: "1px solid rgba(197, 40, 61, 0.3)",
-            borderRadius: 8,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "space-between",
-            flexWrap: "wrap",
-            gap: 12,
-          }}
-        >
-          <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-            <AlertTriangle size={20} color="var(--color-kumkum)" />
+        <div className="mb-6 px-4.5 py-3.5 bg-accent-soft border border-accent/30 rounded-md flex items-center justify-between flex-wrap gap-3">
+          <div className="flex items-center gap-3">
+            <AlertTriangle size={20} className="text-accent" />
             <div>
-              <strong style={{ color: "var(--color-kumkum)", fontSize: 14 }}>
+              <strong className="text-accent text-sm">
                 {stats.pendingCorrections} Community Suggestions Awaiting Moderation
               </strong>
-              <div style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
+              <div className="text-text-muted text-xs">
                 Visitors submitted corrections for temple epigraphy, sthala purana, and logistics.
               </div>
             </div>
           </div>
           <Link
             href="/admin/corrections"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "6px 12px",
-              background: "var(--color-kumkum)",
-              color: "#fff",
-              borderRadius: 6,
-              fontSize: 12,
-              fontWeight: 600,
-              textDecoration: "none",
-            }}
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-accent hover:bg-accent-strong text-surface rounded-sm text-xs font-semibold no-underline transition-colors"
           >
             <span>Open Moderation Queue</span>
             <ArrowRight size={14} />
@@ -257,180 +179,99 @@ export default function AdminDashboardPage() {
       )}
 
       {/* Live Metrics Grid */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(220px, 1fr))",
-          gap: 16,
-          marginBottom: 32,
-        }}
-      >
+      <div className="grid grid-cols-[repeat(auto-fill,minmax(220px,1fr))] gap-4 mb-8">
         {primaryMetrics.map((metric) => {
           const Icon = metric.icon;
           return (
             <Link
               key={metric.label}
               href={metric.href}
-              style={{
-                display: "block",
-                padding: "18px 20px",
-                background: "var(--color-jasmine-raised)",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 8,
-                textDecoration: "none",
-                color: "inherit",
-                transition: "all 0.15s ease",
-                boxShadow: "0 1px 3px rgba(51, 40, 32, 0.05)",
-              }}
+              className="block px-5 py-4.5 bg-surface border border-border rounded-md no-underline text-inherit transition-all shadow-2xs hover:border-border-strong"
             >
-              <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 12 }}>
-                <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-soft-stone)" }}>{metric.label}</span>
-                <div
-                  style={{
-                    width: 32,
-                    height: 32,
-                    borderRadius: 6,
-                    background: `rgba(197, 40, 61, 0.06)`,
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "center",
-                  }}
-                >
-                  <Icon size={18} color={metric.color} />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-[13px] font-semibold text-text-muted">{metric.label}</span>
+                <div className="w-8 h-8 rounded-sm bg-accent-soft flex items-center justify-center">
+                  <Icon size={18} className={metric.iconClass} />
                 </div>
               </div>
 
               <div
-                style={{
-                  fontSize: 28,
-                  fontWeight: 700,
-                  color: metric.alert ? "var(--color-kumkum)" : "var(--color-black-stone)",
-                  lineHeight: 1,
-                  marginBottom: 6,
-                }}
+                className={`text-[28px] font-bold leading-none mb-1.5 ${
+                  metric.alert ? "text-accent" : "text-text-primary"
+                }`}
               >
                 {metric.value}
               </div>
-              <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>{metric.subtext}</small>
+              <small className="text-text-muted text-xs">{metric.subtext}</small>
             </Link>
           );
         })}
       </div>
 
       {/* Two Column Layout: Publishing Workflow & District Summary */}
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fit, minmax(320px, 1fr))",
-          gap: 24,
-          marginBottom: 32,
-        }}
-      >
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(320px,1fr))] gap-6 mb-8">
         {/* Editorial Workflow Queues */}
-        <div
-          style={{
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
-            borderRadius: 8,
-            padding: 20,
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-            <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-              <ShieldCheck size={18} color="var(--color-aged-brass)" />
+        <div className="bg-surface border border-border rounded-md p-5">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-base font-bold m-0 flex items-center gap-2 text-text-primary">
+              <ShieldCheck size={18} className="text-accent-brass" />
               <span>Editorial Status Breakdown</span>
             </h2>
             <Link
               href="/admin/temples"
-              style={{ fontSize: 12, color: "var(--color-kumkum)", fontWeight: 600, textDecoration: "none" }}
+              className="text-xs text-accent font-semibold no-underline hover:underline"
             >
               View Table →
             </Link>
           </div>
 
           {/* Visual Progress Bar */}
-          <div style={{ marginBottom: 16 }}>
-            <div
-              style={{
-                height: 10,
-                borderRadius: 5,
-                background: "var(--color-pale-sandalwood)",
-                display: "flex",
-                overflow: "hidden",
-                marginBottom: 8,
-              }}
-            >
+          <div className="mb-4">
+            <div className="h-2.5 rounded-full bg-surface-alt flex overflow-hidden mb-2">
               <div
-                style={{
-                  width: `${publishedPercent}%`,
-                  background: "#16a34a",
-                  transition: "width 0.3s ease",
-                }}
+                className="bg-status-verified transition-[width] duration-300"
+                style={{ width: `${publishedPercent}%` }}
                 title={`Published: ${publishedPercent}%`}
               />
               <div
-                style={{
-                  width: `${reviewPercent}%`,
-                  background: "var(--color-aged-brass)",
-                  transition: "width 0.3s ease",
-                }}
+                className="bg-accent-brass transition-[width] duration-300"
+                style={{ width: `${reviewPercent}%` }}
                 title={`In Review: ${reviewPercent}%`}
               />
               <div
-                style={{
-                  width: `${draftPercent}%`,
-                  background: "var(--color-sandalwood)",
-                  transition: "width 0.3s ease",
-                }}
+                className="bg-border-strong transition-[width] duration-300"
+                style={{ width: `${draftPercent}%` }}
                 title={`Drafts: ${draftPercent}%`}
               />
             </div>
 
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: 11, color: "var(--color-soft-stone)" }}>
+            <div className="flex justify-between text-[11px] text-text-muted">
               <span>
-                <strong style={{ color: "#16a34a" }}>{publishedPercent}%</strong> Published
+                <strong className="text-status-verified">{publishedPercent}%</strong> Published
               </span>
               <span>
-                <strong style={{ color: "var(--color-aged-brass)" }}>{reviewPercent}%</strong> In Review
+                <strong className="text-accent-brass">{reviewPercent}%</strong> In Review
               </span>
               <span>
-                <strong style={{ color: "var(--color-dark-sandalwood)" }}>{draftPercent}%</strong> Draft
+                <strong className="text-text-secondary">{draftPercent}%</strong> Draft
               </span>
             </div>
           </div>
 
           {/* Queue Items */}
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div className="flex flex-col gap-2">
             {workflowQueues.map((q) => (
               <Link
                 key={q.label}
                 href={q.href}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  padding: "10px 14px",
-                  background: "var(--color-pale-sandalwood)",
-                  borderRadius: 6,
-                  textDecoration: "none",
-                  color: "inherit",
-                  border: "1px solid var(--color-light-sandalwood)",
-                }}
+                className="flex items-center justify-between px-3.5 py-2.5 bg-surface-alt rounded-sm no-underline text-inherit border border-border hover:border-border-strong transition-colors"
               >
                 <div>
-                  <strong style={{ fontSize: 13, display: "block" }}>{q.label}</strong>
-                  <span style={{ fontSize: 11, color: "var(--color-soft-stone)" }}>{q.desc}</span>
+                  <strong className="text-[13px] block text-text-primary">{q.label}</strong>
+                  <span className="text-[11px] text-text-muted">{q.desc}</span>
                 </div>
                 <span
-                  style={{
-                    fontSize: 14,
-                    fontWeight: 700,
-                    color: q.badgeColor,
-                    padding: "2px 10px",
-                    background: "var(--color-jasmine-raised)",
-                    borderRadius: 12,
-                    border: "1px solid var(--color-light-sandalwood)",
-                  }}
+                  className={`text-sm font-bold px-2.5 py-0.5 bg-surface rounded-full border border-border ${q.badgeClass}`}
                 >
                   {q.count}
                 </span>
@@ -440,63 +281,50 @@ export default function AdminDashboardPage() {
         </div>
 
         {/* District Coverage Spotlight */}
-        <div
-          style={{
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
-            borderRadius: 8,
-            padding: 20,
-          }}
-        >
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-            <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-              <MapPin size={18} color="var(--color-kumkum)" />
+        <div className="bg-surface border border-border rounded-md p-5">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-base font-bold m-0 flex items-center gap-2 text-text-primary">
+              <MapPin size={18} className="text-accent" />
               <span>Regional Coverage Snapshot</span>
             </h2>
             <Link
               href="/admin/districts"
-              style={{ fontSize: 12, color: "var(--color-kumkum)", fontWeight: 600, textDecoration: "none" }}
+              className="text-xs text-accent font-semibold no-underline hover:underline"
             >
               All 26 Districts →
             </Link>
           </div>
 
-          <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
+          <div className="flex flex-col gap-2.5">
             {[
               {
                 region: "Coastal Andhra",
                 count: "12 Districts",
                 temples: "Srikakulam, Kakinada, Konaseema, Guntur, Bapatla, Nellore...",
-                color: "var(--color-kumkum)",
+                borderClass: "border-l-accent",
               },
               {
                 region: "Rayalaseema",
                 count: "8 Districts",
                 temples: "Tirupati, YSR Kadapa, Nandyal, Kurnool, Anantapur, Sathya Sai...",
-                color: "var(--color-aged-brass)",
+                borderClass: "border-l-accent-brass",
               },
               {
                 region: "Uttarandhra",
                 count: "6 Districts",
                 temples: "Visakhapatnam, Vizianagaram, Parvathipuram, Alluri Sitarama Raju...",
-                color: "#0284c7",
+                borderClass: "border-l-map-water",
               },
             ].map((reg) => (
               <div
                 key={reg.region}
-                style={{
-                  padding: "12px 14px",
-                  background: "var(--color-pale-sandalwood)",
-                  borderRadius: 6,
-                  border: "1px solid var(--color-light-sandalwood)",
-                  borderLeft: `4px solid ${reg.color}`,
-                }}
+                className={`px-3.5 py-3 bg-surface-alt rounded-sm border border-border border-l-4 ${reg.borderClass}`}
               >
-                <div style={{ display: "flex", justifyContent: "space-between", marginBottom: 4 }}>
-                  <strong style={{ fontSize: 13 }}>{reg.region}</strong>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: "var(--color-soft-stone)" }}>{reg.count}</span>
+                <div className="flex justify-between mb-1">
+                  <strong className="text-[13px] text-text-primary">{reg.region}</strong>
+                  <span className="text-xs font-semibold text-text-muted">{reg.count}</span>
                 </div>
-                <div style={{ fontSize: 11, color: "var(--color-soft-stone)" }}>{reg.temples}</div>
+                <div className="text-[11px] text-text-muted">{reg.temples}</div>
               </div>
             ))}
           </div>
@@ -504,80 +332,56 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Recent Activity / Audit Stream */}
-      <div
-        style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
-          borderRadius: 8,
-          padding: 20,
-        }}
-      >
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-          <h2 style={{ fontSize: 16, fontWeight: 700, margin: 0, display: "flex", alignItems: "center", gap: 8 }}>
-            <Clock size={18} color="var(--color-aged-brass)" />
+      <div className="bg-surface border border-border rounded-md p-5">
+        <div className="flex justify-between items-center mb-4">
+          <h2 className="text-base font-bold m-0 flex items-center gap-2 text-text-primary">
+            <Clock size={18} className="text-accent-brass" />
             <span>Recent Editorial Activity</span>
           </h2>
           <Link
             href="/admin/audit"
-            style={{ fontSize: 12, color: "var(--color-kumkum)", fontWeight: 600, textDecoration: "none" }}
+            className="text-xs text-accent font-semibold no-underline hover:underline"
           >
             Full Audit Logs →
           </Link>
         </div>
 
         {auditLogs.length === 0 ? (
-          <div style={{ padding: 24, textAlign: "center", color: "var(--color-soft-stone)", fontSize: 13 }}>
+          <div className="p-6 text-center text-text-muted text-[13px]">
             No recent activity recorded.
           </div>
         ) : (
-          <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+          <div className="flex flex-col gap-2">
             {auditLogs.slice(0, 5).map((log) => {
-              const actionColors: Record<string, string> = {
-                CREATE: "#16a34a",
-                UPDATE: "var(--color-aged-brass)",
-                DELETE: "var(--color-kumkum)",
-                PUBLISH: "#16a34a",
-                UNPUBLISH: "var(--color-soft-stone)",
-                APPROVE_CORRECTION: "#0284c7",
-                REJECT_CORRECTION: "var(--color-kumkum)",
-                STATUS_CHANGE: "#7c3aed",
+              const actionBgClasses: Record<string, string> = {
+                CREATE: "bg-status-verified",
+                UPDATE: "bg-accent-brass",
+                DELETE: "bg-accent",
+                PUBLISH: "bg-status-verified",
+                UNPUBLISH: "bg-text-muted",
+                APPROVE_CORRECTION: "bg-map-water",
+                REJECT_CORRECTION: "bg-accent",
+                STATUS_CHANGE: "bg-ev-scholarship",
               };
 
               return (
                 <div
                   key={log.id}
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    justifyContent: "space-between",
-                    padding: "10px 14px",
-                    background: "var(--color-pale-sandalwood)",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    fontSize: 13,
-                    flexWrap: "wrap",
-                    gap: 8,
-                  }}
+                  className="flex items-center justify-between px-3.5 py-2.5 bg-surface-alt rounded-sm border border-border text-[13px] flex-wrap gap-2"
                 >
-                  <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
+                  <div className="flex items-center gap-2.5">
                     <span
-                      style={{
-                        fontSize: 10,
-                        fontWeight: 700,
-                        padding: "2px 6px",
-                        borderRadius: 4,
-                        background: actionColors[log.action] ?? "var(--color-soft-stone)",
-                        color: "#fff",
-                        textTransform: "uppercase",
-                      }}
+                      className={`text-[10px] font-bold px-1.5 py-0.5 rounded-sm text-surface uppercase ${
+                        actionBgClasses[log.action] ?? "bg-text-muted"
+                      }`}
                     >
                       {log.action}
                     </span>
-                    <strong style={{ color: "var(--color-black-stone)" }}>{log.entityName}</strong>
-                    <span style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>— {log.summary}</span>
+                    <strong className="text-text-primary">{log.entityName}</strong>
+                    <span className="text-text-muted text-xs">— {log.summary}</span>
                   </div>
 
-                  <div style={{ display: "flex", alignItems: "center", gap: 12, color: "var(--color-soft-stone)", fontSize: 11 }}>
+                  <div className="flex items-center gap-3 text-text-muted text-[11px]">
                     <span>{log.actor.name}</span>
                     <span>•</span>
                     <span suppressHydrationWarning>

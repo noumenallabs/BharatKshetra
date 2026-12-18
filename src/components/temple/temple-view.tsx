@@ -170,7 +170,9 @@ export function CanonicalTempleView({
             )}
             <p className={styles.meta}>
               {hasCoords && (
-                <span className={styles.num}>{formatCoordinates(lat, lng)}</span>
+                <span className={styles.num}>
+                  {formatCoordinates(lat, lng)}
+                </span>
               )}
               {locality && <span>{locality}</span>}
               <span>{temple.sourceStatus}</span>
@@ -258,7 +260,9 @@ export function CanonicalTempleView({
                     return (
                       <div key={lane.key} className={styles.lane}>
                         <h3 className={`${styles.h3} ${styles.laneHead}`}>
-                          <span className={`${styles.laneIcon} ${lane.iconClass}`}>
+                          <span
+                            className={`${styles.laneIcon} ${lane.iconClass}`}
+                          >
                             <Glyph name={lane.glyph} size={18} />
                           </span>
                           <span>{lane.label}</span>

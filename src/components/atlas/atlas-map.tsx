@@ -9,6 +9,8 @@ import { ZoomIn, ZoomOut, LocateFixed } from "lucide-react";
 import { Glyph } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import styles from "./map-controls.module.css";
+import layoutStyles from "./atlas-layout.module.css";
+import overlayStyles from "./atlas-overlays.module.css";
 import { mapPalette, palette } from "@/lib/design/tokens";
 
 /** Camera area covered by UI (sheet/panel), CSS px. The map centres content in the rest. */
@@ -300,55 +302,29 @@ function DistrictList({
   });
 
   return (
-    <div
-      className="district-fallback"
-      style={{
-        padding: 16,
-        overflowY: "auto",
-        height: "100%",
-        background: "var(--color-bk-paper)",
-        color: "var(--color-bk-ink)",
-        fontFamily: "var(--font-sans)",
-      }}
-    >
-      <p
-        role="status"
-        aria-live="polite"
-        style={{ fontSize: 13, color: "var(--color-bk-ink-3)", margin: "0 0 12px" }}
-      >
+    <div className={`district-fallback ${layoutStyles.districtFallback}`}>
+      <p role="status" aria-live="polite" className={layoutStyles.districtFallbackStatus}>
         Interactive map unavailable — showing the survey map and district list.
       </p>
-      <div
-        style={{
-          background: "var(--color-bk-sheet)",
-          border: "1px solid var(--color-bk-rule)",
-          borderRadius: 3,
-          padding: 12,
-          marginBottom: 16,
-        }}
-      >
+      <div className={layoutStyles.districtFallbackMapCard}>
         <IndiaSurveyMap variant="full" title="Districts with published temples" cluster={30} labels pins={pins} />
       </div>
       <div
         role="list"
         aria-label="Districts list fallback from public-catalog-service"
-        style={{
-          background: "var(--color-bk-sheet)",
-          border: "1px solid var(--color-bk-rule)",
-          borderRadius: 3,
-        }}
+        className={layoutStyles.districtFallbackListCard}
       >
         {districts.length === 0 ? (
-          <p aria-live="polite" style={{ fontSize: 13, color: "var(--color-bk-ink-2)", margin: 0, padding: 14 }}>
+          <p aria-live="polite" className={layoutStyles.districtFallbackEmpty}>
             No districts available. Please try again later.
           </p>
         ) : (
           districts.map((d) => (
-            <div key={d.id} role="listitem" style={{ borderTop: "1px solid var(--color-bk-rule)" }}>
+            <div key={d.id} role="listitem" className={layoutStyles.districtFallbackRowWrap}>
               <button
                 type="button"
                 tabIndex={0}
-                className="district-fallback-item"
+                className={`district-fallback-item ${layoutStyles.districtFallbackItem}${selectedDistrict === d.slug ? ` ${layoutStyles.districtFallbackItemSelected}` : ""}`}
                 onMouseEnter={() => onPreload?.(d.slug)}
                 onFocus={() => onPreload?.(d.slug)}
                 onClick={() => onDistrictSelect(d.slug)}
@@ -359,53 +335,14 @@ function DistrictList({
                   }
                 }}
                 aria-label={`${d.nameEn}${d.nameTe ? ` (${d.nameTe})` : ""} district with ${d.templeCount} published temples`}
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                  gap: 12,
-                  width: "100%",
-                  padding: "12px 14px",
-                  border: 0,
-                  borderLeft: selectedDistrict === d.slug ? "3px solid var(--color-bk-verm)" : "3px solid transparent",
-                  background: "transparent",
-                  color: "var(--color-bk-ink)",
-                  cursor: "pointer",
-                  textAlign: "left",
-                  minHeight: 44,
-                }}
               >
-                <span style={{ display: "flex", flexDirection: "column", minWidth: 0 }}>
-                  <span
-                    style={{
-                      fontSize: 16,
-                      fontWeight: selectedDistrict === d.slug ? 600 : 500,
-                      color: "var(--color-bk-ink)",
-                    }}
-                  >
-                    {d.nameEn}
-                  </span>
+                <span className={layoutStyles.districtFallbackItemText}>
+                  <span className={layoutStyles.districtFallbackItemName}>{d.nameEn}</span>
                   {d.nameTe && (
-                    <span
-                      style={{
-                        fontFamily: "var(--font-native)",
-                        fontSize: 12,
-                        color: "var(--color-bk-ink-2)",
-                        marginTop: 2,
-                      }}
-                    >
-                      {d.nameTe}
-                    </span>
+                    <span className={layoutStyles.districtFallbackItemNative}>{d.nameTe}</span>
                   )}
                 </span>
-                <span
-                  style={{
-                    fontSize: 13,
-                    color: "var(--color-bk-ink-3)",
-                    fontVariantNumeric: "tabular-nums",
-                    whiteSpace: "nowrap",
-                  }}
-                >
+                <span className={layoutStyles.districtFallbackItemCount}>
                   {`${d.templeCount.toLocaleString()} ${d.templeCount === 1 ? "temple" : "temples"}`}
                 </span>
               </button>
@@ -1371,7 +1308,7 @@ export function AtlasMap({
           const coords = hit.geometry?.coordinates;
           if (nameEn && Array.isArray(coords)) {
             const el = document.createElement("div");
-            el.style.cssText = "font-size:12px;font-weight:600;color:var(--color-bk-ink);padding:2px 4px;";
+            el.style.cssText = "font-size:12px;font-weight:600;color:var(--color-text-primary);padding:2px 4px;";
             el.textContent = String(nameEn);
             pinPopup.setLngLat(coords as [number, number]).setDOMContent(el).addTo(map);
           }
@@ -1969,7 +1906,7 @@ export function AtlasMap({
   // Show loading while maplibre chunk loads (bundle-dynamic-imports)
   if (!maplibregl && !fallbackMode && !mapError && webglSupported) {
     return (
-      <div style={{ position: "relative", width: "100%", height: "100%", display: "flex", alignItems: "center", justifyContent: "center", background: "var(--color-bk-paper)", color: "var(--color-bk-ink-3)", fontSize: 13 }}>
+      <div className={layoutStyles.mapEngineLoading}>
         Loading map engine…
       </div>
     );
@@ -1987,7 +1924,7 @@ export function AtlasMap({
   if (fallbackMode || !webglSupported || mapError) {
     return (
       <div
-        style={{ position: "relative", width: "100%", height: "100%", display: "flex", flexDirection: "column" }}
+        className={layoutStyles.mapFallbackRoot}
         role="application"
         aria-label={`${stateLabel} sacred geography, explore by district — list fallback`}
       >
@@ -2003,25 +1940,14 @@ export function AtlasMap({
             role="status"
             aria-live="polite"
             aria-atomic="true"
-            style={{
-              position: "absolute",
-              bottom: 16,
-              left: "50%",
-              transform: "translateX(-50%)",
-              background: "var(--color-bk-ink-2)",
-              color: "var(--color-bk-sheet)",
-              padding: "8px 12px",
-              borderRadius: 3,
-              fontSize: 12,
-              zIndex: 10,
-            }}
+            className={layoutStyles.mapToastBottom}
           >
             {toastMessage}
           </div>
         )}
-        <div className="map-tools" aria-label="Map controls fallback">
+        <div className={overlayStyles.mapTools} aria-label="Map controls fallback">
           <button
-            className="map-tool"
+            className={overlayStyles.mapTool}
             type="button"
             title="Reset view"
             aria-label={`Return to ${stateLabel} overview`}
@@ -2032,7 +1958,7 @@ export function AtlasMap({
         </div>
         {/* 429 handling toast also shown above */}
         {mapError && (
-          <p role="alert" style={{ padding: "4px 12px", fontSize: 12, color: "var(--color-bk-verm)", background: "var(--color-bk-sheet)", margin: 0 }}>
+          <p role="alert" className={layoutStyles.mapErrorBanner}>
             {mapError.includes("429") || mapError.includes("rate")
               ? "Rate limited (429) — district list remains available."
               : mapError}
@@ -2044,7 +1970,7 @@ export function AtlasMap({
 
   return (
     <div
-      style={{ position: "relative", width: "100%", height: "100%" }}
+      className={layoutStyles.mapContainerRoot}
       role="application"
       aria-label={`${stateLabel} sacred geography, explore by district`}
       tabIndex={0}
@@ -2054,16 +1980,16 @@ export function AtlasMap({
       }}
       aria-describedby="atlas-map-instructions"
     >
-      <p id="atlas-map-instructions" className="sr-only" style={{ position: "absolute", left: -9999, top: "auto", width: 1, height: 1, overflow: "hidden" }}>
+      <p id="atlas-map-instructions" className={`sr-only ${layoutStyles.srOnlyHidden}`}>
         {`Interactive map of ${stateLabel} districts. Use Tab to focus districts, Enter or Space to select a district, arrow keys to navigate. If map fails, a district list fallback from public-catalog-service is available.`}
       </p>
-      <div ref={mapContainer} className="map-svg" style={{ width: "100%", height: "100%" }} role="presentation" aria-hidden="true" />
+      <div ref={mapContainer} className={layoutStyles.mapSvg} role="presentation" aria-hidden="true" />
 
       {/* Keyboard-accessible district list for screen readers, hidden visually but reachable via roving focus */}
       <div
         role="list"
         aria-label="Districts — keyboard navigation"
-        style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}
+        className={layoutStyles.srOnlyHidden}
       >
         {districts.map((d) => (
           <div key={`sr-${d.id}`} role="listitem">
@@ -2090,26 +2016,13 @@ export function AtlasMap({
           role="status"
           aria-live="polite"
           aria-atomic="true"
-          style={{
-            position: "absolute",
-            top: 12,
-            left: "50%",
-            transform: "translateX(-50%)",
-            background: "var(--color-bk-ink-2)",
-            color: "var(--color-bk-sheet)",
-            padding: "8px 12px",
-            borderRadius: 3,
-            fontSize: 12,
-            zIndex: 10,
-            maxWidth: "90%",
-            textAlign: "center",
-          }}
+          className={layoutStyles.mapToastTop}
         >
           {toastMessage}
         </div>
       )}
 
-      <div className={`map-tools ${styles.root}`} role="group" aria-label="Map controls">
+      <div className={`${overlayStyles.mapTools} ${styles.root}`} role="group" aria-label="Map controls">
         {compassVisible && (
           <button
             type="button"
@@ -2171,10 +2084,7 @@ export function AtlasMap({
       </div>
 
       {/* Hidden table fallback for choropleth a11y when map present but JS-off or screen reader */}
-      <table
-        style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}
-        aria-hidden="true"
-      >
+      <table className={layoutStyles.srOnlyHidden} aria-hidden="true">
         <caption>Sacred geography by district — from public-catalog-service DistrictList</caption>
         <thead>
           <tr>
@@ -2193,7 +2103,7 @@ export function AtlasMap({
       </table>
 
       <noscript>
-        <div style={{ padding: 16, background: "var(--color-bk-sheet)", color: "var(--color-bk-ink)" }}>
+        <div className={layoutStyles.noscriptNotice}>
           JavaScript is disabled — showing district list from public-catalog-service. Districts: {districts.map((d) => d.nameEn).join(", ")}.
         </div>
       </noscript>

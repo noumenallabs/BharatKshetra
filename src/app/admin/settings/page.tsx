@@ -16,10 +16,10 @@ export default function AdminSettingsPage() {
   return (
     <div className="space-y-6 max-w-4xl">
       <div>
-        <h1 className="text-2xl font-bold tracking-tight text-stone-900">
+        <h1 className="text-2xl font-bold tracking-tight text-text-primary">
           State Configuration & Atlas Settings
         </h1>
-        <p className="text-sm text-stone-500 mt-0.5">
+        <p className="text-sm text-text-muted mt-0.5">
           Configure admission gates, localization defaults, and publication thresholds.
         </p>
       </div>
@@ -29,34 +29,29 @@ export default function AdminSettingsPage() {
       </NotSavedNotice>
 
       <form onSubmit={handleSave} className="space-y-6">
-        <div
-          className="p-5 bg-white rounded-sm border shadow-2xs space-y-4"
-          style={{ borderColor: "var(--color-light-sandalwood)" }}
-        >
-          <h2 className="text-sm font-bold uppercase tracking-wider text-stone-900 flex items-center gap-2">
-            <Globe size={16} style={{ color: "var(--color-kumkum)" }} />
+        <div className="p-5 bg-surface rounded-sm border border-border shadow-2xs space-y-4">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-text-primary flex items-center gap-2">
+            <Globe size={16} className="text-accent" />
             <span>State & Localization Governance</span>
           </h2>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs">
             <div>
-              <label className="block font-semibold text-stone-700 mb-1">State Entity</label>
+              <label className="block font-semibold text-text-secondary mb-1">State Entity</label>
               <input
                 type="text"
                 disabled
                 value="Andhra Pradesh (ఆంధ్రప్రదేశ్)"
-                className="w-full px-3 py-2 bg-stone-100 border rounded-xs font-medium text-stone-600"
-                style={{ borderColor: "var(--color-light-sandalwood)" }}
+                className="w-full px-3 py-2 bg-surface-alt border border-border rounded-sm font-medium text-text-muted"
               />
             </div>
 
             <div>
-              <label className="block font-semibold text-stone-700 mb-1">Default Locale</label>
+              <label className="block font-semibold text-text-secondary mb-1">Default Locale</label>
               <select
                 value={defaultLocale}
                 onChange={(e) => setDefaultLocale(e.target.value)}
-                className="w-full px-3 py-2 bg-white border rounded-xs font-medium text-stone-800"
-                style={{ borderColor: "var(--color-light-sandalwood)" }}
+                className="w-full px-3 py-2 bg-surface border border-border rounded-sm font-medium text-text-primary"
               >
                 <option value="en">English (Primary Catalog)</option>
                 <option value="te">Telugu (తెలుగు)</option>
@@ -65,18 +60,15 @@ export default function AdminSettingsPage() {
           </div>
         </div>
 
-        <div
-          className="p-5 bg-white rounded-sm border shadow-2xs space-y-4"
-          style={{ borderColor: "var(--color-light-sandalwood)" }}
-        >
-          <h2 className="text-sm font-bold uppercase tracking-wider text-stone-900 flex items-center gap-2">
-            <Database size={16} style={{ color: "var(--color-aged-brass)" }} />
+        <div className="p-5 bg-surface rounded-sm border border-border shadow-2xs space-y-4">
+          <h2 className="text-sm font-bold uppercase tracking-wider text-text-primary flex items-center gap-2">
+            <Database size={16} className="text-accent-brass" />
             <span>District Admission & Coverage Thresholds</span>
           </h2>
 
           <div className="text-xs space-y-3">
             <div>
-              <label className="block font-semibold text-stone-700 mb-1">
+              <label className="block font-semibold text-text-secondary mb-1">
                 Minimum Verified Records Per District for Public Beta
               </label>
               <input
@@ -85,10 +77,9 @@ export default function AdminSettingsPage() {
                 max="10"
                 value={coverageThreshold}
                 onChange={(e) => setCoverageThreshold(Number(e.target.value))}
-                className="w-32 px-3 py-1.5 bg-white border rounded-xs font-medium text-stone-800"
-                style={{ borderColor: "var(--color-light-sandalwood)" }}
+                className="w-32 px-3 py-1.5 bg-surface border border-border rounded-sm font-medium text-text-primary"
               />
-              <p className="text-[11px] text-stone-500 mt-1">
+              <p className="text-[11px] text-text-muted mt-1">
                 Current requirement: minimum 2 verified records per district across all 26 Andhra Pradesh districts.
               </p>
             </div>
@@ -100,8 +91,7 @@ export default function AdminSettingsPage() {
             type="submit"
             disabled
             title="Saving settings isn't built yet"
-            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-xs shadow-2xs text-white opacity-50 cursor-not-allowed"
-            style={{ backgroundColor: "var(--color-kumkum)" }}
+            className="inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold rounded-sm shadow-2xs bg-accent text-surface opacity-50 cursor-not-allowed"
           >
             <Save size={14} />
             <span>Save Configuration</span>

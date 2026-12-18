@@ -1,0 +1,521 @@
+/* ── Atlas Shell & Map Layout ────────────────────────────────────────────── */
+
+.app {
+  display: grid;
+  grid-template-rows: 64px 1fr;
+  height: 100vh;
+  height: 100dvh;
+  max-height: 100dvh;
+  min-height: 0;
+  width: 100%;
+  max-width: 100vw;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-canvas);
+  container-type: inline-size;
+}
+
+@supports (height: 100dvh) {
+  .app {
+    height: 100dvh;
+    max-height: 100dvh;
+  }
+}
+
+.mapArea {
+  position: relative;
+  overflow: hidden;
+  min-height: 0;
+  min-width: 0;
+}
+
+.mapArea > .mapSvg {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  box-shadow: none;
+  overflow: hidden;
+  position: absolute;
+  inset: 8px;
+}
+
+.mapSvg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.mapContainerRoot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.mapFallbackRoot {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.mapEngineLoading {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-canvas);
+  color: var(--color-text-muted);
+  font-size: 13px;
+}
+
+.mapLoading {
+  padding: 40px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.mapToastBottom {
+  position: absolute;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-text-secondary);
+  color: var(--color-surface);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  z-index: 10;
+}
+
+.mapToastTop {
+  position: absolute;
+  top: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--color-text-secondary);
+  color: var(--color-surface);
+  padding: 8px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px;
+  z-index: 10;
+  max-width: 90%;
+  text-align: center;
+}
+
+.mapErrorBanner {
+  padding: 4px 12px;
+  font-size: 12px;
+  color: var(--color-accent);
+  background: var(--color-surface);
+  margin: 0;
+}
+
+.srOnlyHidden {
+  position: absolute;
+  left: -9999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.noscriptNotice {
+  padding: 16px;
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+}
+
+/* ── MapLibre Control Overrides ──────────────────────────────────────────── */
+
+.mapArea :global(.maplibregl-ctrl-bottom-left),
+.mapArea :global(.maplibregl-ctrl-bottom-right),
+.mapArea :global(.maplibregl-ctrl-top-left),
+.mapArea :global(.maplibregl-ctrl-attrib) {
+  display: none !important;
+}
+
+/* ── Imperative Temple Map Pin Markers ───────────────────────────────────── */
+
+.mapArea :global(.dvara-temple-pin) {
+  position: relative;
+  background: transparent;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  user-select: none;
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 5;
+}
+
+.mapArea :global(.dvara-temple-pin:hover) {
+  transform: translateY(-4px) scale(1.15);
+  z-index: 15 !important;
+}
+
+.mapArea :global(.dvara-temple-pin .pin-body) {
+  width: 30px;
+  height: 30px;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  background: var(--color-surface);
+  border: 1.5px solid var(--color-text-primary);
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 180ms ease;
+}
+
+.mapArea :global(.dvara-temple-pin .pin-icon) {
+  transform: rotate(45deg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+  transition: color 180ms ease;
+}
+
+.mapArea :global(.dvara-temple-pin:hover .pin-body),
+.mapArea :global(.dvara-temple-pin.is-selected .pin-body) {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  box-shadow: none;
+}
+
+.mapArea :global(.dvara-temple-pin:hover .pin-icon),
+.mapArea :global(.dvara-temple-pin.is-selected .pin-icon) {
+  color: var(--color-surface);
+}
+
+.mapArea :global(.dvara-temple-pin .pin-tooltip) {
+  position: absolute;
+  bottom: 38px;
+  left: 50%;
+  transform: translateX(-50%) translateY(4px);
+  background: var(--color-text-primary);
+  color: var(--color-surface);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  padding: 4px 10px;
+  border-radius: var(--radius-sm);
+  pointer-events: none;
+  opacity: 0;
+  transition: all 160ms ease;
+  box-shadow: none;
+}
+
+.mapArea :global(.dvara-temple-pin:hover .pin-tooltip) {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+/* ── Desktop Bottom Stack & Active Filter Tokens ─────────────────────────── */
+
+.mapBottomDesktop {
+  position: absolute;
+  left: 380px;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.atlasTokens {
+  position: absolute;
+  z-index: 26;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+}
+
+@media (min-width: 900px) {
+  .atlasTokens {
+    left: 396px;
+    right: auto;
+    max-width: calc(100% - 420px);
+  }
+}
+
+.mobileScrim {
+  display: none;
+}
+
+/* ── District List Fallback (WebGL unavailable) ──────────────────────────── */
+
+.districtFallback {
+  padding: 16px;
+  overflow-y: auto;
+  height: 100%;
+  background: var(--color-canvas);
+  color: var(--color-text-primary);
+  font-family: var(--font-sans);
+}
+
+.districtFallbackStatus {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  margin: 0 0 12px;
+}
+
+.districtFallbackMapCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 12px;
+  margin-bottom: 16px;
+}
+
+.districtFallbackListCard {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.districtFallbackEmpty {
+  font-size: 13px;
+  color: var(--color-text-secondary);
+  margin: 0;
+  padding: 14px;
+}
+
+.districtFallbackRowWrap {
+  border-top: 1px solid var(--color-border);
+}
+
+.districtFallbackItem {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 0;
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: var(--color-text-primary);
+  cursor: pointer;
+  text-align: left;
+  min-height: 44px;
+}
+
+.districtFallbackItemSelected {
+  border-left-color: var(--color-accent);
+}
+
+.districtFallbackItemText {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.districtFallbackItemName {
+  font-size: 16px;
+  font-weight: 500;
+  color: var(--color-text-primary);
+}
+
+.districtFallbackItemSelected .districtFallbackItemName {
+  font-weight: 600;
+}
+
+.districtFallbackItemNative {
+  font-family: var(--font-native);
+  font-size: 12px;
+  color: var(--color-text-secondary);
+  margin-top: 2px;
+}
+
+.districtFallbackItemCount {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── No-JS Explore Fallback (<noscript>) ─────────────────────────────────── */
+
+.atlasNoscript {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  background: var(--color-canvas);
+  overflow: hidden;
+}
+
+.atlasNoscriptMap {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+
+.atlasNoscriptMap > svg {
+  position: absolute !important;
+  top: 24px;
+  left: 24px;
+  width: calc(100% - 48px) !important;
+  height: calc(100% - 48px) !important;
+}
+
+.atlasNoscriptList {
+  min-height: 0;
+  overflow-y: auto;
+  padding: 24px 20px;
+  background: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+}
+
+.atlasNoscriptEyebrow {
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.atlasNoscriptList h1 {
+  font-family: var(--font-display);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 4px 0 8px;
+  color: var(--color-text-primary);
+}
+
+.atlasNoscriptList > p {
+  margin: 0 0 16px;
+  font-size: 13px;
+  color: var(--color-text-muted);
+}
+
+.atlasNoscriptDistricts {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+}
+
+.atlasNoscriptDistricts li {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.atlasNoscriptDistricts a,
+.atlasNoscriptRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 10px 4px;
+  color: var(--color-text-primary);
+  text-decoration: none;
+}
+
+.atlasNoscriptDistricts a:hover,
+.atlasNoscriptDistricts a:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.atlasNoscriptName {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.atlasNoscriptNative {
+  margin-top: 2px;
+  font-family: var(--font-native);
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.atlasNoscriptCount {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* ── Mobile Layout (< 768px) ─────────────────────────────────────────────── */
+
+@media (max-width: 767px) {
+  .app {
+    display: block;
+    position: relative;
+    height: 100dvh;
+    max-height: 100dvh;
+    font-size: 13px;
+    touch-action: manipulation;
+    overflow: hidden;
+    container-type: normal;
+  }
+
+  .mapArea {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100dvh;
+    z-index: auto;
+  }
+
+  .mapArea > .mapSvg {
+    inset: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .atlasTokens {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 68px);
+    z-index: 44;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .mobileScrim {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 105;
+    background: color-mix(in srgb, var(--bk-ink) 36%, transparent);
+  }
+
+  .atlasNoscript {
+    top: 76px;
+    display: block;
+    overflow-y: auto;
+    padding-bottom: 80px;
+  }
+
+  .atlasNoscriptMap {
+    height: min(52vh, 420px);
+  }
+
+  .atlasNoscriptMap > svg {
+    top: 12px;
+    left: 12px;
+    width: calc(100% - 24px) !important;
+    height: calc(100% - 24px) !important;
+  }
+
+  .atlasNoscriptList {
+    overflow: visible;
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+    padding: 16px 16px 24px;
+  }
+}

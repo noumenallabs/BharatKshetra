@@ -18,48 +18,49 @@ export default function IngestPage(){
     alert(res.ok? `Enqueued ${j.data?.jobId||''}` : `Failed ${res.status} ${j.error?.message||''}`);
   };
   return (
-    <div style={{maxWidth:960, margin:"0 auto", padding:"24px 20px"}}>
-      <h1 style={{fontSize:22, fontWeight:700, marginBottom:6}}>Auto-Maintenance — Ingest</h1>
-      <p style={{color:"var(--color-soft-stone)", fontSize:13, marginBottom:18}}>Connectors propose drafts; publishing stays human-gated. All writes are idempotent and watermarked.</p>
-      <div style={{display:"grid", gap:12}}>
+    <div className="max-w-[960px] mx-auto px-5 py-6">
+      <h1 className="text-[22px] font-bold mb-1.5 text-text-primary">Auto-Maintenance — Ingest</h1>
+      <p className="text-text-muted text-[13px] mb-4.5">Connectors propose drafts; publishing stays human-gated. All writes are idempotent and watermarked.</p>
+      <div className="grid gap-3">
         {data.map(c=> (
-          <div key={c.id} style={{border:"1px solid var(--color-light-sandalwood)", background:"var(--color-jasmine-raised)", borderRadius:8, padding:"14px 16px", display:"flex", justifyContent:"space-between", alignItems:"flex-start", gap:12}}>
-            <div style={{flex:1, minWidth:0}}>
-              <strong style={{fontSize:14}}>{c.id}</strong> <span style={{fontSize:11, padding:"2px 6px", borderRadius:4, background: c.status==="rejected"? "#fee2e2":"var(--color-pale-sandalwood)", color: c.status==="rejected"? "#b91c1c":"var(--color-black-stone)"}}>{c.status}</span>
-              <div style={{fontSize:12, color:"var(--color-soft-stone)", marginTop:4}}>quality {c.sourceQuality} · cron {c.schedule.cron} · licenses {c.licenseAllowlist.join(", ")||"— (rejected)"} · updated {c.lastWatermark? new Date(c.lastWatermark).toLocaleString():"none"}</div>
+          <div key={c.id} className="border border-border bg-surface rounded-md px-4 py-3.5 flex justify-between items-start gap-3">
+            <div className="flex-1 min-w-0">
+              <strong className="text-sm text-text-primary">{c.id}</strong>{" "}
+              <span className={`text-[11px] px-1.5 py-0.5 rounded-sm ${c.status==="rejected" ? "bg-accent-soft text-accent" : "bg-surface-alt text-text-primary"}`}>{c.status}</span>
+              <div className="text-xs text-text-muted mt-1">quality {c.sourceQuality} · cron {c.schedule.cron} · licenses {c.licenseAllowlist.join(", ")||"— (rejected)"} · updated {c.lastWatermark? new Date(c.lastWatermark).toLocaleString():"none"}</div>
               {(c.states||[]).length>0 && (
-                <table style={{width:"100%", fontSize:12, borderCollapse:"collapse", marginTop:8}}>
-                  <thead><tr style={{textAlign:"left", color:"var(--color-soft-stone)"}}><th style={{padding:"4px 8px 4px 0"}}>state</th><th style={{padding:"4px 8px"}}>last tick</th><th style={{padding:"4px 8px"}}>cursor</th><th style={{padding:"4px 0 4px 8px"}}>updated</th></tr></thead>
+                <table className="w-full text-xs border-collapse mt-2">
+                  <thead><tr className="text-left text-text-muted"><th className="py-1 pr-2">state</th><th className="py-1 px-2">last tick</th><th className="py-1 px-2">cursor</th><th className="py-1 pl-2">updated</th></tr></thead>
                   <tbody>
                     {c.states!.map(s=>(
-                      <tr key={s.stateSlug||"global"} style={{borderTop:"1px solid var(--color-light-sandalwood)"}}>
-                        <td style={{padding:"4px 8px 4px 0", fontWeight:600}}>{s.stateSlug||"global"}</td>
-                        <td style={{padding:"4px 8px"}}>{s.processed==null?"—":`+${s.processed}/+${s.failed??0}`}</td>
-                        <td style={{padding:"4px 8px"}}>{s.cursor||"—"}</td>
-                        <td style={{padding:"4px 0 4px 8px", color:"var(--color-soft-stone)"}}>{s.updatedAt? new Date(s.updatedAt).toLocaleString():"—"}</td>
+                      <tr key={s.stateSlug||"global"} className="border-t border-border">
+                        <td className="py-1 pr-2 font-semibold text-text-primary">{s.stateSlug||"global"}</td>
+                        <td className="py-1 px-2 text-text-primary">{s.processed==null?"—":`+${s.processed}/+${s.failed??0}`}</td>
+                        <td className="py-1 px-2 text-text-primary">{s.cursor||"—"}</td>
+                        <td className="py-1 pl-2 text-text-muted">{s.updatedAt? new Date(s.updatedAt).toLocaleString():"—"}</td>
                       </tr>
                     ))}
                   </tbody>
                 </table>
               )}
             </div>
-            <button onClick={()=>trigger(c.id)} disabled={c.status==="rejected"} style={{flex:"0 0 auto", alignSelf:"flex-start", padding:"8px 12px", borderRadius:6, border:"1px solid var(--color-light-sandalwood)", background: c.status==="rejected"?"#f5f5f5":"var(--color-kumkum)", color: c.status==="rejected"?"#999":"#fff", fontWeight:600, cursor: c.status==="rejected"?"not-allowed":"pointer", whiteSpace:"nowrap"}}>{c.status==="rejected"?"Rejected":"Trigger"}</button>
+            <button onClick={()=>trigger(c.id)} disabled={c.status==="rejected"} className={`shrink-0 self-start px-3 py-2 rounded-sm border border-border font-semibold whitespace-nowrap ${c.status==="rejected" ? "bg-surface-alt text-text-muted cursor-not-allowed" : "bg-accent hover:bg-accent-strong text-surface cursor-pointer"}`}>{c.status==="rejected"?"Rejected":"Trigger"}</button>
           </div>
         ))}
       </div>
-      <h2 style={{marginTop:24, fontSize:16, fontWeight:700}}>Recent import jobs</h2>
-      <div style={{border:"1px solid var(--color-light-sandalwood)", borderRadius:8, overflow:"hidden", marginTop:8}}>
-        <table style={{width:"100%", fontSize:12, borderCollapse:"collapse"}}>
-          <thead><tr style={{background:"var(--color-pale-sandalwood)", textAlign:"left"}}><th style={{padding:"8px 10px"}}>connector</th><th style={{padding:"8px 10px"}}>external</th><th style={{padding:"8px 10px"}}>status</th><th style={{padding:"8px 10px"}}>watermark</th></tr></thead>
+      <h2 className="mt-6 text-base font-bold text-text-primary">Recent import jobs</h2>
+      <div className="border border-border rounded-md overflow-hidden mt-2 bg-surface">
+        <table className="w-full text-xs border-collapse">
+          <thead><tr className="bg-surface-alt text-left text-text-primary"><th className="py-2 px-2.5">connector</th><th className="py-2 px-2.5">external</th><th className="py-2 px-2.5">status</th><th className="py-2 px-2.5">watermark</th></tr></thead>
           <tbody>
-            {jobs.slice(0,20).map((j:any)=>(<tr key={j.id} style={{borderTop:"1px solid var(--color-light-sandalwood)"}}><td style={{padding:"8px 10px"}}>{j.connector}</td><td style={{padding:"8px 10px", maxWidth:240, overflow:"hidden", textOverflow:"ellipsis"}}>{j.external_id||j.watermark||"—"}</td><td style={{padding:"8px 10px"}}>{j.status}</td><td style={{padding:"8px 10px"}}>{j.watermark||""}</td></tr>))}
-            {jobs.length===0 && <tr><td colSpan={4} style={{padding:"14px 10px", color:"var(--color-soft-stone)"}}>No jobs yet — trigger a connector or wait for schedule.</td></tr>}
+            {jobs.slice(0,20).map((j:any)=>(<tr key={j.id} className="border-t border-border text-text-primary"><td className="py-2 px-2.5">{j.connector}</td><td className="py-2 px-2.5 max-w-[240px] truncate">{j.external_id||j.watermark||"—"}</td><td className="py-2 px-2.5">{j.status}</td><td className="py-2 px-2.5">{j.watermark||""}</td></tr>))}
+            {jobs.length===0 && <tr><td colSpan={4} className="py-3.5 px-2.5 text-text-muted">No jobs yet — trigger a connector or wait for schedule.</td></tr>}
           </tbody>
         </table>
       </div>
-      <div style={{marginTop:16, display:"flex", gap:10}}>
-        <button onClick={()=>trigger()} style={{padding:"8px 14px", borderRadius:6, border:"1px solid var(--color-light-sandalwood)", background:"var(--color-jasmine-raised)", fontWeight:600}}>Trigger all (weekly sweep)</button>
-        <Link href="/admin" style={{padding:"8px 14px", border:"1px solid transparent", color:"var(--color-kumkum)", fontWeight:600}}>Back to Admin</Link>
+      <div className="mt-4 flex gap-2.5">
+        <button onClick={()=>trigger()} className="px-3.5 py-2 rounded-sm border border-border bg-surface text-text-primary font-semibold hover:bg-surface-alt cursor-pointer">Trigger all (weekly sweep)</button>
+        <Link href="/admin" className="px-3.5 py-2 border border-transparent text-accent font-semibold no-underline hover:underline">Back to Admin</Link>
       </div>
     </div>
   );

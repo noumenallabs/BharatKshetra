@@ -4,7 +4,7 @@
 
 import { useState, useCallback, useMemo, useEffect, useRef, startTransition } from "react";
 import { useRouter } from "next/navigation";
-import "@/app/atlas.css";
+import styles from "./atlas-layout.module.css";
 import dynamic from "next/dynamic";
 import { SiteHeader, SiteTabs } from "@/components/site/site-header";
 import { districtFromPath } from "@/components/site/atlas-paths";
@@ -36,7 +36,7 @@ const TempleDrawer = dynamic(() => import("./temple-drawer").then((m) => m.Templ
 // P0 bundle-dynamic-imports: maplibre-gl (~300KB + pmtiles) split to separate chunk, ssr:false keeps it off initial JS
 const AtlasMap = dynamic(() => import("./atlas-map").then((m) => m.AtlasMap), {
   ssr: false,
-  loading: () => <div className="atlas-map-loading">Loading map…</div>,
+  loading: () => <div className={styles.mapLoading}>Loading map…</div>,
 });
 
 // Districts carry no state slug, so only state-scoped shells can link to them.
@@ -482,7 +482,7 @@ export function AtlasShell({
   }, []);
 
   return (
-    <div className={`atlas-root app ${selectedDistrict ? "is-district" : ""}`}>
+    <div className={`atlas-root ${styles.app}`}>
       <SiteHeader
         variant="atlas"
         omnibox={{
@@ -501,10 +501,10 @@ export function AtlasShell({
         savedOpen={showSaved}
       />
 
-      <div className="map-area">
+      <div className={styles.mapArea}>
         {showTokens && (
           <FilterTokens
-            className="atlas-tokens"
+            className={styles.atlasTokens}
             filters={filters}
             onRemove={handleFilterChange}
             onClear={handleClearFilters}
@@ -540,8 +540,8 @@ export function AtlasShell({
         {/* No-JS fallback: the survey map and district links are server-rendered. */}
         {!selectedDistrict && (
           <noscript>
-            <div className="atlas-noscript">
-              <div className="atlas-noscript-map">
+            <div className={styles.atlasNoscript}>
+              <div className={styles.atlasNoscriptMap}>
                 <IndiaSurveyMap
                   variant="full"
                   title="Districts with published temples"
@@ -550,8 +550,8 @@ export function AtlasShell({
                   pins={districtSurveyPins(districts, stateSlug)}
                 />
               </div>
-              <section className="atlas-noscript-list" aria-labelledby="atlas-noscript-title">
-                <span className="eyebrow">
+              <section className={styles.atlasNoscriptList} aria-labelledby="atlas-noscript-title">
+                <span className={styles.atlasNoscriptEyebrow}>
                   {stateSlug === "all" ? "Bharat Kshetra · Living Sacred Atlas of India" : `Bharat Kshetra · ${stateName} Sacred Geography`}
                 </span>
                 <h1 id="atlas-noscript-title">
@@ -560,23 +560,23 @@ export function AtlasShell({
                 <p>
                   {`${templeCount.toLocaleString()} documented sacred shrines across ${districtCount.toLocaleString()} districts. Pins mark districts with published temples. The list below links to each district.`}
                 </p>
-                <ul className="atlas-noscript-districts">
+                <ul className={styles.atlasNoscriptDistricts}>
                   {districts.map((d) => {
                     const href = districtHref(d.stateSlug ?? stateSlug, d.slug);
                     const inner = (
                       <>
-                        <span className="atlas-noscript-name">
+                        <span className={styles.atlasNoscriptName}>
                           {d.nameEn}
-                          {d.nameTe ? <span className="atlas-noscript-native">{d.nameTe}</span> : null}
+                          {d.nameTe ? <span className={styles.atlasNoscriptNative}>{d.nameTe}</span> : null}
                         </span>
-                        <span className="atlas-noscript-count">
+                        <span className={styles.atlasNoscriptCount}>
                           {`${d.templeCount.toLocaleString()} ${d.templeCount === 1 ? "temple" : "temples"}`}
                         </span>
                       </>
                     );
                     return (
                       <li key={d.id}>
-                        {href ? <a href={href}>{inner}</a> : <span className="atlas-noscript-row">{inner}</span>}
+                        {href ? <a href={href}>{inner}</a> : <span className={styles.atlasNoscriptRow}>{inner}</span>}
                       </li>
                     );
                   })}
@@ -627,7 +627,7 @@ export function AtlasShell({
         />
 
         {showDesktopBottom && (
-          <div className="map-bottom-desktop" ref={bottomStackRef}>
+          <div className={styles.mapBottomDesktop} ref={bottomStackRef}>
             <MapDock
               districtCount={districtCount}
               templeCount={templeCount}
@@ -635,6 +635,7 @@ export function AtlasShell({
               stateName={stateName}
               stateNameTe={stateNameTe}
               showChoropleth={stateSlug === "andhra-pradesh"}
+              desktopStacked
             />
             <RouteBand
               stateSlug={stateSlug}
@@ -642,6 +643,7 @@ export function AtlasShell({
               templeCount={templeCount}
               districtCount={districtCount}
               locale={locale}
+              desktopStacked
               onDistrictSelect={handleDistrictSelect}
               onTempleSelect={handleTempleSelect}
             />
@@ -651,7 +653,7 @@ export function AtlasShell({
         {/* Mobile dimmed backdrop behind active bottom sheet */}
         {hasOpenMobileSheet && (
           <div
-            className="mobile-scrim"
+            className={styles.mobileScrim}
             onClick={closeAllSheets}
             aria-hidden="true"
           />

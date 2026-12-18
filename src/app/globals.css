@@ -42,51 +42,14 @@
   --color-border-hover: var(--bk-rule-strong);
   --color-border-strong: var(--bk-ink);
   --color-focus: var(--bk-kumkum);
+  --color-status-verified: var(--bk-water-label);
+  --color-status-verified-wash: color-mix(in srgb, var(--bk-water-label) 12%, var(--bk-paper-raised));
   --color-status-unverified: var(--bk-turmeric);
   --color-status-unverified-wash: var(--bk-turmeric-wash);
   --color-map-sea: var(--bk-sea);
   --color-map-water: var(--bk-water-label);
   --color-map-river: var(--bk-river);
 
-  /*
-   * Legacy names, kept as aliases so every existing component moves to the
-   * new palette at once. Migrate components to the semantic tokens above,
-   * then delete these (rollout phase 5).
-   */
-  --color-jasmine-canvas: var(--bk-paper);
-  --color-jasmine-raised: var(--bk-paper-raised);
-  --color-pale-sandalwood: var(--bk-paper-sunk);
-  --color-light-sandalwood: var(--bk-hairline);
-  --color-sandalwood: var(--bk-rule-strong);
-  --color-deep-sandalwood: var(--bk-rule-strong);
-  --color-dark-sandalwood: var(--bk-brass);
-  --color-black-stone: var(--bk-ink);
-  --color-soft-stone: var(--bk-ink-muted);
-  --color-kumkum: var(--bk-kumkum);
-  --color-aged-brass: var(--bk-brass);
-  --sand-500: var(--bk-ink-muted);
-  --sand-700: var(--bk-ink-muted);
-  --sand-900: var(--bk-ink);
-  --kumkum-vivid: var(--bk-kumkum);
-  --kumkum-deep: var(--bk-kumkum-deep);
-
-  /*
-   * Survey-atlas names used by the atlas, explore sheet and temple page,
-   * pointed at the Gazetteer primitives so both read one palette.
-   */
-  --color-bk-paper: var(--bk-paper);
-  --color-bk-sheet: var(--bk-paper-raised);
-  --color-bk-sea: var(--bk-sea);
-  --color-bk-neighbour: var(--bk-paper-sunk);
-  --color-bk-rule: var(--bk-hairline);
-  --color-bk-rule-strong: var(--bk-rule-strong);
-  --color-bk-ink: var(--bk-ink);
-  --color-bk-ink-2: var(--bk-ink-muted);
-  --color-bk-ink-3: var(--bk-ink-muted);
-  --color-bk-verm: var(--bk-kumkum);
-  --color-bk-verm-soft: color-mix(in srgb, var(--bk-kumkum) 12%, var(--bk-paper-raised));
-  --color-bk-water: var(--bk-water-label);
-  --color-bk-state-line: var(--bk-rule-strong);
   /* One colour per kind of evidence (inscription, scholarship, tradition). */
   --color-ev-inscription: #475262;
   --color-ev-scholarship: #2c5d58;
@@ -196,6 +159,14 @@ body {
     animation-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Atlas viewport lock when interactive map shell is mounted */
+html:has(.atlas-root),
+body:has(.atlas-root) {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
 }
 
 /* Minimal base reset */

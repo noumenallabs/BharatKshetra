@@ -155,31 +155,14 @@ export default function AdminRoutesPage() {
   };
 
   return (
-    <div style={{ maxWidth: 1200 }}>
+    <div className="max-w-[1200px]">
       {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 24,
-          flexWrap: "wrap",
-          gap: 16,
-        }}
-      >
+      <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
-          <h1
-            style={{
-              fontFamily: "var(--font-telugu), serif",
-              fontSize: 28,
-              fontWeight: 600,
-              margin: "0 0 4px 0",
-              color: "var(--color-black-stone)",
-            }}
-          >
+          <h1 className="font-telugu text-[28px] font-semibold mb-1 text-text-primary">
             Pilgrimage Circuits & Routes
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
+          <p className="text-text-muted text-[13px] m-0">
             Construct and sequence sacred pilgrimage circuits, waypoint stopovers, and travel itineraries.
           </p>
           <NotSavedNotice>Circuit edits aren't saved to the server yet. They stay in this tab and are lost when you reload.</NotSavedNotice>
@@ -187,20 +170,7 @@ export default function AdminRoutesPage() {
 
         <button
           onClick={openCreateModal}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            padding: "9px 18px",
-            background: "var(--color-kumkum)",
-            color: "#fff",
-            border: "none",
-            borderRadius: 6,
-            fontSize: 13,
-            fontWeight: 600,
-            cursor: "pointer",
-            boxShadow: "0 2px 6px rgba(197, 40, 61, 0.2)",
-          }}
+          className="flex items-center gap-2 px-4.5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer shadow-sm transition-colors"
         >
           <Plus size={16} />
           <span>Create New Circuit</span>
@@ -208,89 +178,56 @@ export default function AdminRoutesPage() {
       </div>
 
       {/* Routes List Cards */}
-      <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+      <div className="flex flex-col gap-4">
         {routes.map((route) => (
           <div
             key={route.slug}
-            style={{
-              background: "var(--color-jasmine-raised)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 8,
-              padding: 20,
-              display: "flex",
-              flexDirection: "column",
-              gap: 14,
-              boxShadow: "0 1px 4px rgba(51, 40, 32, 0.05)",
-            }}
+            className="bg-surface border border-border rounded-md p-5 flex flex-col gap-3.5 shadow-2xs"
           >
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: 12 }}>
+            <div className="flex justify-between items-start flex-wrap gap-3">
               <div>
-                <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 4 }}>
-                  <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, color: "var(--color-black-stone)" }}>
+                <div className="flex items-center gap-2.5 mb-1">
+                  <h2 className="m-0 text-lg font-bold text-text-primary">
                     {route.title.en}
                   </h2>
                   <span
-                    style={{
-                      padding: "2px 8px",
-                      borderRadius: 12,
-                      fontSize: 11,
-                      fontWeight: 700,
-                      textTransform: "uppercase",
-                      background: route.status === "published" ? "rgba(22, 163, 74, 0.1)" : "rgba(116, 95, 75, 0.1)",
-                      color: route.status === "published" ? "#16a34a" : "var(--color-soft-stone)",
-                      border: `1px solid ${route.status === "published" ? "rgba(22, 163, 74, 0.3)" : "rgba(116, 95, 75, 0.3)"}`,
-                    }}
+                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold uppercase border ${
+                      route.status === "published"
+                        ? "bg-status-verified-wash text-status-verified border-status-verified/30"
+                        : "bg-surface-alt text-text-muted border-border-strong"
+                    }`}
                   >
                     {route.status}
                   </span>
                 </div>
-                <div style={{ fontFamily: "var(--font-telugu), serif", color: "var(--color-soft-stone)", fontSize: 13 }}>
+                <div lang="te" className="font-telugu text-text-muted text-[13px]">
                   {route.title.te}
                 </div>
               </div>
 
-              <div style={{ display: "flex", gap: 8 }}>
+              <div className="flex gap-2">
                 <button
                   onClick={() => openEditModal(route)}
-                  style={{
-                    padding: "6px 12px",
-                    background: "var(--color-pale-sandalwood)",
-                    border: "1px solid var(--color-light-sandalwood)",
-                    borderRadius: 4,
-                    color: "var(--color-black-stone)",
-                    cursor: "pointer",
-                    display: "inline-flex",
-                    alignItems: "center",
-                    gap: 4,
-                    fontSize: 12,
-                    fontWeight: 600,
-                  }}
+                  className="px-3 py-1.5 bg-surface-alt border border-border rounded-sm text-text-primary cursor-pointer inline-flex items-center gap-1 text-xs font-semibold hover:border-border-strong transition-colors"
                 >
-                  <Edit2 size={13} color="var(--color-kumkum)" />
+                  <Edit2 size={13} className="text-accent" />
                   <span>Edit Waypoints</span>
                 </button>
 
                 <button
                   onClick={() => setDeletingRoute(route)}
-                  style={{
-                    padding: "6px 8px",
-                    background: "rgba(197, 40, 61, 0.08)",
-                    border: "1px solid rgba(197, 40, 61, 0.2)",
-                    borderRadius: 4,
-                    color: "var(--color-kumkum)",
-                    cursor: "pointer",
-                  }}
+                  className="px-2 py-1.5 bg-accent-soft border border-accent/20 rounded-sm text-accent cursor-pointer hover:bg-accent/15 transition-colors"
                 >
                   <Trash2 size={13} />
                 </button>
               </div>
             </div>
 
-            <p style={{ margin: 0, fontSize: 13, lineHeight: 1.5, color: "var(--color-black-stone)" }}>
+            <p className="m-0 text-[13px] leading-relaxed text-text-primary">
               {route.description}
             </p>
 
-            <div style={{ display: "flex", gap: 20, flexWrap: "wrap", fontSize: 12, color: "var(--color-soft-stone)" }}>
+            <div className="flex gap-5 flex-wrap text-xs text-text-muted">
               <span>
                 <strong>Theme:</strong> {route.theme}
               </span>
@@ -306,55 +243,24 @@ export default function AdminRoutesPage() {
             </div>
 
             {/* Waypoints Sequence Display */}
-            <div
-              style={{
-                padding: "12px 16px",
-                background: "var(--color-pale-sandalwood)",
-                borderRadius: 6,
-                border: "1px solid var(--color-light-sandalwood)",
-              }}
-            >
-              <div style={{ fontSize: 11, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-aged-brass)", marginBottom: 8 }}>
+            <div className="px-4 py-3 bg-surface-alt rounded-sm border border-border">
+              <div className="text-[11px] font-bold uppercase tracking-wider text-accent-brass mb-2">
                 Circuit Waypoint Sequence ({route.waypoints.length} Sacred Stops)
               </div>
 
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+              <div className="flex flex-wrap gap-2 items-center">
                 {route.waypoints.map((wp, idx) => (
                   <React.Fragment key={wp.templeSlug + idx}>
-                    <div
-                      style={{
-                        padding: "6px 12px",
-                        background: "var(--color-jasmine-raised)",
-                        borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 8,
-                        fontSize: 12,
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: 20,
-                          height: 20,
-                          borderRadius: "50%",
-                          background: "var(--color-kumkum)",
-                          color: "#fff",
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "center",
-                          fontSize: 10,
-                          fontWeight: 700,
-                        }}
-                      >
+                    <div className="px-3 py-1.5 bg-surface rounded-sm border border-border flex items-center gap-2 text-xs">
+                      <span className="w-5 h-5 rounded-full bg-accent text-surface flex items-center justify-center text-[10px] font-bold">
                         {wp.order}
                       </span>
-                      <strong style={{ color: "var(--color-black-stone)" }}>{wp.templeName.en}</strong>
-                      <span style={{ color: "var(--color-soft-stone)", fontSize: 11 }}>({wp.recommendedStay})</span>
+                      <strong className="text-text-primary">{wp.templeName.en}</strong>
+                      <span className="text-text-muted text-[11px]">({wp.recommendedStay})</span>
                     </div>
 
                     {idx < route.waypoints.length - 1 && (
-                      <span style={{ color: "var(--color-sandalwood)", fontWeight: 700 }}>→</span>
+                      <span className="text-border-strong font-bold">→</span>
                     )}
                   </React.Fragment>
                 ))}
@@ -366,65 +272,31 @@ export default function AdminRoutesPage() {
 
       {/* Create / Edit Circuit Modal */}
       {isModalOpen && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 880,
-              maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-            }}
-          >
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
+        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
+          <div className="w-full max-w-[880px] max-h-[90vh] bg-canvas rounded-lg border border-border shadow-xl flex flex-col overflow-hidden">
+            <div className="px-6 py-4 bg-surface border-b border-border flex items-center justify-between">
               <div>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <Route size={20} color="var(--color-kumkum)" />
+                <h2 className="m-0 text-lg font-bold flex items-center gap-2 text-text-primary">
+                  <Route size={20} className="text-accent" />
                   <span>{editingRoute ? `Edit Circuit: ${editingRoute.title.en}` : "Create Pilgrimage Circuit"}</span>
                 </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
+                <small className="text-text-muted text-xs">
                   Configure waypoint sequence, recommended duration, and route metadata
                 </small>
               </div>
 
               <button
                 onClick={() => setIsModalOpen(false)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
+                className="bg-transparent border-0 cursor-pointer p-1 text-text-muted hover:text-text-primary"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <form onSubmit={handleSave} style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
+                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
                     Circuit Title (English) *
                   </label>
                   <input
@@ -433,25 +305,26 @@ export default function AdminRoutesPage() {
                     value={formData.title?.en || ""}
                     onChange={(e) => setFormData({ ...formData, title: { ...formData.title!, en: e.target.value } })}
                     placeholder="e.g. Pancharama Kshetras Circuit"
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
+                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
                     Circuit Title (Telugu)
                   </label>
                   <input
                     type="text"
+                    lang="te"
                     value={formData.title?.te || ""}
                     onChange={(e) => setFormData({ ...formData, title: { ...formData.title!, te: e.target.value } })}
                     placeholder="ఉదా: పంచారామ క్షేత్రాల యాత్ర"
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontFamily: "var(--font-telugu), serif", fontSize: 13 }}
+                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary font-telugu text-[13px]"
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
+                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
                     Theme & Tradition
                   </label>
                   <input
@@ -459,12 +332,12 @@ export default function AdminRoutesPage() {
                     value={formData.theme || ""}
                     onChange={(e) => setFormData({ ...formData, theme: e.target.value })}
                     placeholder="e.g. Shaiva / Pancharama / Narasimha Yatra"
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
+                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
                     Geographic Span
                   </label>
                   <input
@@ -472,37 +345,37 @@ export default function AdminRoutesPage() {
                     value={formData.geographicSpan || ""}
                     onChange={(e) => setFormData({ ...formData, geographicSpan: e.target.value })}
                     placeholder="e.g. East & West Godavari, Palnadu"
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
+                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
                     Total Distance (km)
                   </label>
                   <input
                     type="number"
                     value={formData.totalDistanceKm || 300}
                     onChange={(e) => setFormData({ ...formData, totalDistanceKm: parseInt(e.target.value) || 0 })}
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
                   />
                 </div>
 
                 <div>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
+                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
                     Estimated Days
                   </label>
                   <input
                     type="number"
                     value={formData.estimatedDays || 2}
                     onChange={(e) => setFormData({ ...formData, estimatedDays: parseInt(e.target.value) || 1 })}
-                    style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
                   />
                 </div>
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
+                <label className="block text-xs font-bold mb-1.5 text-text-primary">
                   Circuit Description (English)
                 </label>
                 <textarea
@@ -510,16 +383,16 @@ export default function AdminRoutesPage() {
                   value={formData.description || ""}
                   onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                   placeholder="Overview of the spiritual narrative, sequence of temples, and significance..."
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
                 />
               </div>
 
               {/* Waypoints Sequence Builder */}
-              <div style={{ background: "var(--color-pale-sandalwood)", padding: 16, borderRadius: 8, border: "1px solid var(--color-light-sandalwood)" }}>
-                <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
+              <div className="bg-surface-alt p-4 rounded-md border border-border">
+                <div className="flex justify-between items-center mb-3">
                   <div>
-                    <strong style={{ fontSize: 13 }}>Waypoints Sequence Builder</strong>
-                    <div style={{ fontSize: 11, color: "var(--color-soft-stone)" }}>
+                    <strong className="text-[13px] text-text-primary">Waypoints Sequence Builder</strong>
+                    <div className="text-[11px] text-text-muted">
                       Add temples from the registry and arrange stop order
                     </div>
                   </div>
@@ -532,16 +405,7 @@ export default function AdminRoutesPage() {
                         e.target.value = "";
                       }
                     }}
-                    style={{
-                      padding: "6px 12px",
-                      background: "var(--color-kumkum)",
-                      color: "#fff",
-                      borderRadius: 4,
-                      border: "none",
-                      fontSize: 12,
-                      fontWeight: 600,
-                      cursor: "pointer",
-                    }}
+                    className="px-3 py-1.5 bg-accent text-surface rounded-sm border-0 text-xs font-semibold cursor-pointer"
                   >
                     <option value="">+ Add Temple Stop...</option>
                     {temples.map((t) => (
@@ -553,49 +417,27 @@ export default function AdminRoutesPage() {
                 </div>
 
                 {formData.waypoints?.length === 0 ? (
-                  <div style={{ padding: 16, textAlign: "center", color: "var(--color-soft-stone)", fontSize: 12 }}>
+                  <div className="p-4 text-center text-text-muted text-xs">
                     No temples added to this circuit yet. Use the dropdown above to add waypoints.
                   </div>
                 ) : (
-                  <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+                  <div className="flex flex-col gap-2">
                     {formData.waypoints?.map((wp, idx) => (
                       <div
                         key={idx}
-                        style={{
-                          display: "flex",
-                          alignItems: "center",
-                          justifyContent: "space-between",
-                          padding: "10px 14px",
-                          background: "var(--color-jasmine-raised)",
-                          borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          gap: 12,
-                        }}
+                        className="flex items-center justify-between px-3.5 py-2.5 bg-surface rounded-sm border border-border gap-3"
                       >
-                        <div style={{ display: "flex", alignItems: "center", gap: 10, flex: 1 }}>
-                          <span
-                            style={{
-                              width: 22,
-                              height: 22,
-                              borderRadius: "50%",
-                              background: "var(--color-aged-brass)",
-                              color: "#fff",
-                              display: "flex",
-                              alignItems: "center",
-                              justifyContent: "center",
-                              fontSize: 11,
-                              fontWeight: 700,
-                            }}
-                          >
+                        <div className="flex items-center gap-2.5 flex-1">
+                          <span className="w-5.5 h-5.5 rounded-full bg-accent-brass text-surface flex items-center justify-center text-[11px] font-bold">
                             {wp.order}
                           </span>
                           <div>
-                            <strong style={{ fontSize: 13, display: "block" }}>{wp.templeName.en}</strong>
-                            <small style={{ color: "var(--color-soft-stone)" }}>{wp.districtName}</small>
+                            <strong className="text-[13px] block text-text-primary">{wp.templeName.en}</strong>
+                            <small className="text-text-muted">{wp.districtName}</small>
                           </div>
                         </div>
 
-                        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+                        <div className="flex items-center gap-2">
                           <input
                             type="text"
                             placeholder="Stay duration (e.g. 3 Hours)"
@@ -605,21 +447,16 @@ export default function AdminRoutesPage() {
                               items[idx].recommendedStay = e.target.value;
                               setFormData({ ...formData, waypoints: items });
                             }}
-                            style={{ width: 140, padding: "4px 8px", borderRadius: 4, border: "1px solid var(--color-light-sandalwood)", fontSize: 12 }}
+                            className="w-[140px] px-2 py-1 rounded-sm border border-border bg-canvas text-text-primary text-xs"
                           />
 
                           <button
                             type="button"
                             disabled={idx === 0}
                             onClick={() => handleMoveWaypoint(idx, "up")}
-                            style={{
-                              padding: 4,
-                              background: "var(--color-pale-sandalwood)",
-                              border: "1px solid var(--color-light-sandalwood)",
-                              borderRadius: 4,
-                              cursor: idx === 0 ? "not-allowed" : "pointer",
-                              opacity: idx === 0 ? 0.4 : 1,
-                            }}
+                            className={`p-1 bg-surface-alt border border-border rounded-sm text-text-primary ${
+                              idx === 0 ? "cursor-not-allowed opacity-40" : "cursor-pointer"
+                            }`}
                           >
                             <ArrowUp size={14} />
                           </button>
@@ -628,14 +465,9 @@ export default function AdminRoutesPage() {
                             type="button"
                             disabled={idx === (formData.waypoints?.length || 0) - 1}
                             onClick={() => handleMoveWaypoint(idx, "down")}
-                            style={{
-                              padding: 4,
-                              background: "var(--color-pale-sandalwood)",
-                              border: "1px solid var(--color-light-sandalwood)",
-                              borderRadius: 4,
-                              cursor: idx === (formData.waypoints?.length || 0) - 1 ? "not-allowed" : "pointer",
-                              opacity: idx === (formData.waypoints?.length || 0) - 1 ? 0.4 : 1,
-                            }}
+                            className={`p-1 bg-surface-alt border border-border rounded-sm text-text-primary ${
+                              idx === (formData.waypoints?.length || 0) - 1 ? "cursor-not-allowed opacity-40" : "cursor-pointer"
+                            }`}
                           >
                             <ArrowDown size={14} />
                           </button>
@@ -643,14 +475,7 @@ export default function AdminRoutesPage() {
                           <button
                             type="button"
                             onClick={() => handleRemoveWaypoint(idx)}
-                            style={{
-                              padding: 4,
-                              background: "none",
-                              border: "1px solid var(--color-light-sandalwood)",
-                              borderRadius: 4,
-                              color: "var(--color-kumkum)",
-                              cursor: "pointer",
-                            }}
+                            className="p-1 bg-transparent border border-border rounded-sm text-accent cursor-pointer hover:bg-accent-soft"
                           >
                             <Trash2 size={14} />
                           </button>
@@ -661,46 +486,18 @@ export default function AdminRoutesPage() {
                 )}
               </div>
 
-              <div
-                style={{
-                  marginTop: 16,
-                  paddingTop: 16,
-                  borderTop: "1px solid var(--color-light-sandalwood)",
-                  display: "flex",
-                  justifyContent: "flex-end",
-                  gap: 10,
-                }}
-              >
+              <div className="mt-4 pt-4 border-t border-border flex justify-end gap-2.5">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  style={{
-                    padding: "8px 16px",
-                    background: "var(--color-pale-sandalwood)",
-                    border: "1px solid var(--color-light-sandalwood)",
-                    borderRadius: 6,
-                    fontSize: 13,
-                    cursor: "pointer",
-                  }}
+                  className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
                 >
                   Cancel
                 </button>
 
                 <button
                   type="submit"
-                  style={{
-                    padding: "8px 20px",
-                    background: "var(--color-kumkum)",
-                    color: "#fff",
-                    border: "none",
-                    borderRadius: 6,
-                    fontSize: 13,
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 6,
-                  }}
+                  className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5"
                 >
                   <Save size={15} />
                   <span>Save Circuit</span>
@@ -713,37 +510,16 @@ export default function AdminRoutesPage() {
 
       {/* Delete Modal */}
       {deletingRoute && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 420,
-              background: "var(--color-jasmine-raised)",
-              borderRadius: 8,
-              border: "1px solid var(--color-light-sandalwood)",
-              padding: 24,
-            }}
-          >
-            <h3 style={{ margin: "0 0 12px 0", fontSize: 16, fontWeight: 700 }}>Delete Pilgrimage Circuit</h3>
-            <p style={{ fontSize: 13, color: "var(--color-black-stone)", marginBottom: 20 }}>
+        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
+          <div className="w-full max-w-[420px] bg-surface rounded-md border border-border p-6">
+            <h3 className="mb-3 text-base font-bold text-text-primary">Delete Pilgrimage Circuit</h3>
+            <p className="text-[13px] text-text-primary mb-5">
               Are you sure you want to delete the circuit <strong>"{deletingRoute.title.en}"</strong>?
             </p>
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
+            <div className="flex justify-end gap-2.5">
               <button
                 onClick={() => setDeletingRoute(null)}
-                style={{ padding: "8px 14px", background: "var(--color-pale-sandalwood)", border: "1px solid var(--color-light-sandalwood)", borderRadius: 6, fontSize: 13 }}
+                className="px-3.5 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
               >
                 Cancel
               </button>
@@ -752,7 +528,7 @@ export default function AdminRoutesPage() {
                   deleteRoute(deletingRoute.slug);
                   setDeletingRoute(null);
                 }}
-                style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 13, fontWeight: 600 }}
+                className="px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer"
               >
                 Delete Circuit
               </button>

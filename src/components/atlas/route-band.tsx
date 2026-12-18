@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import styles from "./atlas-overlays.module.css";
 
 export interface SacredRoute {
   id: string;
@@ -51,6 +52,7 @@ interface RouteBandProps {
   districtCount?: number;
   locale?: "en" | "te";
   collapsed?: boolean;
+  desktopStacked?: boolean;
   onToggleCollapse?: () => void;
   onFeaturedClick?: () => void;
   onDistrictSelect: (districtSlug: string) => void;
@@ -64,6 +66,7 @@ export function RouteBand({
   districtCount,
   locale = "en",
   collapsed = false,
+  desktopStacked = false,
   onToggleCollapse,
   onFeaturedClick,
   onDistrictSelect,
@@ -73,23 +76,23 @@ export function RouteBand({
 
   return (
     <section
-      className={`route-band bottom-band ${collapsed ? "is-collapsed" : ""}`}
+      className={`${styles.routeBand}${desktopStacked ? ` ${styles.routeBandStacked}` : ""}${collapsed ? ` ${styles.isCollapsed}` : ""}`}
       aria-label="Sacred routes"
     >
       {/* Mobile-only native bottom-sheet grabber & summary header */}
-      <div className="mobile-explore-head">
+      <div className={styles.mobileExploreHead}>
         <button
           type="button"
-          className="mobile-sheet-grabber-btn"
+          className={styles.mobileSheetGrabberBtn}
           onClick={onToggleCollapse}
           aria-label={collapsed ? "Expand explore tray" : "Collapse explore tray"}
         >
-          <span className="mobile-sheet-grabber" aria-hidden="true" />
+          <span className={styles.mobileSheetGrabber} aria-hidden="true" />
         </button>
-        <div className="mobile-explore-row">
+        <div className={styles.mobileExploreRow}>
           <button
             type="button"
-            className="mobile-explore-stats"
+            className={styles.mobileExploreStats}
             onClick={onToggleCollapse}
           >
             <strong>
@@ -100,13 +103,17 @@ export function RouteBand({
               {stateSlug === "all"
                 ? `${districtCount !== undefined ? districtCount.toLocaleString() : "1,283"} ${locale === "en" ? "districts" : "జిల్లాలు"}`
                 : stateName}
-              <Glyph name="arrow" size={13} style={{ transform: collapsed ? "rotate(-90deg)" : "rotate(90deg)" }} />
+              <Glyph
+                name="arrow"
+                size={13}
+                className={collapsed ? styles.chevronCollapsed : styles.chevronExpanded}
+              />
             </span>
           </button>
           {onFeaturedClick && (
             <button
               type="button"
-              className="mobile-explore-cta"
+              className={styles.mobileExploreCta}
               onClick={onFeaturedClick}
             >
               {locale === "en" ? "Featured →" : "ప్రముఖం →"}
@@ -117,52 +124,40 @@ export function RouteBand({
 
       <h2>
         <Glyph name="route" size={16} />
-        <Link href="/circuits" style={{ color: "inherit", textDecoration: "none" }}>
+        <Link href="/circuits" className={styles.routeBandHeadingLink}>
           {locale === "en" ? "Sacred routes" : "యాత్రా పథాలు"}
         </Link>
       </h2>
       {showApRoutes ? (
-        <div className="routes">
+        <div className={styles.routes}>
           {SACRED_ROUTES.map((route) => (
             <button
               key={route.id}
               type="button"
-              className="route"
+              className={styles.route}
               onClick={() => {
                 onDistrictSelect(route.districtSlug);
                 onTempleSelect(route.firstTempleId);
               }}
             >
               <Glyph name={route.glyph} size={18} />
-              <span className="route-number">{route.number}</span>
-              <span className="route-copy">
+              <span className={styles.routeNumber}>{route.number}</span>
+              <span className={styles.routeCopy}>
                 {route.title}
                 <small>{route.start}</small>
               </span>
-              <Glyph name="arrow" size={17} className="route-arrow" />
+              <Glyph name="arrow" size={17} className={styles.routeArrow} />
             </button>
           ))}
         </div>
       ) : (
-        <div className="routes" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", padding: "0 14px", gap: 12 }}>
-          <span style={{ fontSize: 13, color: "var(--color-soft-stone)" }}>
+        <div className={styles.routesEmpty}>
+          <span className={styles.routesEmptyText}>
             {locale === "en"
               ? `Curated pilgrimage circuits for ${stateName} are being compiled. Select any district on the map to explore shrines.`
               : `${stateName} యాత్రా పథాలు సిద్ధమవుతున్నాయి.`}
           </span>
-          <Link
-            href="/circuits"
-            style={{
-              display: "inline-flex",
-              alignItems: "center",
-              gap: 4,
-              fontSize: 12.5,
-              fontWeight: 600,
-              color: "var(--color-kumkum)",
-              whiteSpace: "nowrap",
-              flexShrink: 0,
-            }}
-          >
+          <Link href="/circuits" className={styles.routesEmptyLink}>
             <span>{locale === "en" ? "View all circuits" : "అన్ని పథాలు"}</span>
             <Glyph name="arrow" size={15} />
           </Link>

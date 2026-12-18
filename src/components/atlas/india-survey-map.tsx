@@ -58,8 +58,8 @@ function inFrame(x: number, y: number): boolean {
 
 function SurveyPinMark({ pin, x, y }: PlacedPin) {
   const selected = pin.selected === true;
-  const fill = selected ? "var(--color-bk-verm)" : "var(--color-bk-sheet)";
-  const ink = selected ? "var(--color-bk-sheet)" : "var(--color-bk-ink)";
+  const fill = selected ? "var(--color-accent)" : "var(--color-surface)";
+  const ink = selected ? "var(--color-surface)" : "var(--color-text-primary)";
   const major = pin.major === true;
 
   const body = (
@@ -70,7 +70,7 @@ function SurveyPinMark({ pin, x, y }: PlacedPin) {
           <circle
             r={major ? MAJOR_PIN_R : PIN_R}
             fill={fill}
-            stroke="var(--color-bk-ink)"
+            stroke="var(--color-text-primary)"
             strokeWidth={major ? 1.8 : 1.2}
           />
           <text
@@ -80,7 +80,7 @@ function SurveyPinMark({ pin, x, y }: PlacedPin) {
             fontSize={12}
             fontWeight={600}
             fill={ink}
-            style={{ fontVariantNumeric: "tabular-nums" }}
+            className="tabular-nums"
           >
             {pin.token}
           </text>
@@ -88,8 +88,8 @@ function SurveyPinMark({ pin, x, y }: PlacedPin) {
       ) : (
         <circle
           r={major ? 7 : 5}
-          fill={selected ? "var(--color-bk-verm)" : "var(--color-bk-ink)"}
-          stroke="var(--color-bk-sheet)"
+          fill={selected ? "var(--color-accent)" : "var(--color-text-primary)"}
+          stroke="var(--color-surface)"
           strokeWidth={1.2}
         />
       )}
@@ -133,8 +133,8 @@ function ClusterMark({
       {sharedHref ? <circle r={HIT_R} fill="transparent" /> : null}
       <circle
         r={PIN_R + 2}
-        fill="var(--color-bk-ink)"
-        stroke={selected ? "var(--color-bk-verm)" : "var(--color-bk-sheet)"}
+        fill="var(--color-text-primary)"
+        stroke={selected ? "var(--color-accent)" : "var(--color-surface)"}
         strokeWidth={selected ? 3 : 1.5}
       />
       <text
@@ -143,8 +143,8 @@ function ClusterMark({
         fontFamily="var(--font-sans)"
         fontSize={12}
         fontWeight={600}
-        fill="var(--color-bk-sheet)"
-        style={{ fontVariantNumeric: "tabular-nums" }}
+        fill="var(--color-surface)"
+        className="tabular-nums"
       >
         {members.length}
       </text>
@@ -174,8 +174,8 @@ function PinLabel({ pin, x, y, flip }: PlacedPin & { flip: boolean }) {
       textAnchor={flip ? "end" : "start"}
       fontFamily="var(--font-sans)"
       fontSize={12}
-      fill="var(--color-bk-ink-2)"
-      stroke="var(--color-bk-sheet)"
+      fill="var(--color-text-secondary)"
+      stroke="var(--color-surface)"
       strokeWidth={3}
       paintOrder="stroke"
     >
@@ -238,8 +238,8 @@ function LocatorPinMark({ pin, x, y }: PlacedPin) {
     <>
       <circle
         r={7}
-        fill={selected ? "var(--color-bk-verm)" : "var(--color-bk-ink)"}
-        stroke="var(--color-bk-sheet)"
+        fill={selected ? "var(--color-accent)" : "var(--color-text-primary)"}
+        stroke="var(--color-surface)"
         strokeWidth={1.2}
       />
       <title>{pin.label}</title>
@@ -313,8 +313,7 @@ export function IndiaSurveyMap({
       viewBox={`0 0 ${MAP_W} ${MAP_H}`}
       role="img"
       aria-label={title ?? "Map of India"}
-      className={className}
-      style={{ width: "100%", height: "auto", display: "block" }}
+      className={className ? `block h-auto w-full ${className}` : "block h-auto w-full"}
     >
       <defs>
         <path id={landId} d={survey.land} />
@@ -326,21 +325,21 @@ export function IndiaSurveyMap({
         y={0}
         width={MAP_W}
         height={MAP_H}
-        fill="var(--color-bk-sea)"
+        fill="var(--color-map-sea)"
       />
 
       {/* 2. waterlines around the coast */}
       <use
         href={`#${landId}`}
         fill="none"
-        stroke="var(--color-bk-water)"
+        stroke="var(--color-map-water)"
         strokeOpacity={0.18}
         strokeWidth={18}
       />
       <use
         href={`#${landId}`}
         fill="none"
-        stroke="var(--color-bk-water)"
+        stroke="var(--color-map-water)"
         strokeOpacity={0.1}
         strokeWidth={9}
       />
@@ -348,8 +347,8 @@ export function IndiaSurveyMap({
       {/* 3. neighbouring countries */}
       <path
         d={survey.neighbours}
-        fill="var(--color-bk-neighbour)"
-        stroke="var(--color-bk-rule-strong)"
+        fill="var(--color-surface-alt)"
+        stroke="var(--color-border-strong)"
         strokeWidth={0.6}
       />
 
@@ -359,11 +358,11 @@ export function IndiaSurveyMap({
           <path
             d={survey.graticule}
             fill="none"
-            stroke="var(--color-bk-rule)"
+            stroke="var(--color-border)"
             strokeWidth={0.5}
           />
           <g
-            fill="var(--color-bk-ink-3)"
+            fill="var(--color-text-muted)"
             fontFamily="var(--font-sans)"
             fontSize={10}
           >
@@ -382,13 +381,13 @@ export function IndiaSurveyMap({
       ) : null}
 
       {/* 5. land */}
-      <use href={`#${landId}`} fill="var(--color-bk-sheet)" stroke="none" />
+      <use href={`#${landId}`} fill="var(--color-surface)" stroke="none" />
 
       {/* 6. internal state boundaries */}
       <path
         d={survey.states}
         fill="none"
-        stroke="var(--color-bk-state-line)"
+        stroke="var(--color-border-strong)"
         strokeWidth={0.7}
       />
 
@@ -396,7 +395,7 @@ export function IndiaSurveyMap({
       <path
         d={survey.rivers}
         fill="none"
-        stroke="var(--color-bk-water)"
+        stroke="var(--color-map-water)"
         strokeWidth={0.8}
         strokeOpacity={0.55}
       />
@@ -405,14 +404,14 @@ export function IndiaSurveyMap({
       <use
         href={`#${landId}`}
         fill="none"
-        stroke="var(--color-bk-ink-2)"
+        stroke="var(--color-text-secondary)"
         strokeWidth={1.1}
       />
 
       {/* 9. sea labels */}
       {isFull ? (
         <g
-          fill="var(--color-bk-ink-3)"
+          fill="var(--color-text-muted)"
           fontFamily="var(--font-sans)"
           fontSize={13}
           fontStyle="italic"
@@ -431,8 +430,8 @@ export function IndiaSurveyMap({
       {isFull ? (
         <g
           transform="translate(24 872)"
-          stroke="var(--color-bk-ink-2)"
-          fill="var(--color-bk-ink-2)"
+          stroke="var(--color-text-secondary)"
+          fill="var(--color-text-secondary)"
           strokeWidth={1}
           fontFamily="var(--font-sans)"
           fontSize={11}
@@ -451,7 +450,7 @@ export function IndiaSurveyMap({
         <polyline
           points={routePoints}
           fill="none"
-          stroke="var(--color-bk-verm)"
+          stroke="var(--color-accent)"
           strokeWidth={1.4}
           strokeDasharray="4 4"
         />

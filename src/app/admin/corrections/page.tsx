@@ -69,102 +69,45 @@ export default function AdminCorrectionsPage() {
     });
   }, [corrections, searchQuery, selectedStatus, selectedCategory]);
 
-  const statusPills: Record<string, { bg: string; text: string; border: string }> = {
-    pending: { bg: "rgba(197, 40, 61, 0.1)", text: "var(--color-kumkum)", border: "rgba(197, 40, 61, 0.3)" },
-    in_review: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-aged-brass)", border: "rgba(183, 123, 54, 0.3)" },
-    approved: { bg: "rgba(22, 163, 74, 0.1)", text: "#16a34a", border: "rgba(22, 163, 74, 0.3)" },
-    rejected: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-soft-stone)", border: "rgba(116, 95, 75, 0.3)" },
+  const statusPillClasses: Record<string, string> = {
+    pending: "bg-accent-soft text-accent border-accent/30",
+    in_review: "bg-status-unverified-wash text-accent-brass border-accent-brass/30",
+    approved: "bg-status-verified-wash text-status-verified border-status-verified/30",
+    rejected: "bg-surface-alt text-text-muted border-border-strong",
   };
 
   return (
-    <div style={{ maxWidth: 1200 }}>
+    <div className="max-w-[1200px]">
       {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 24,
-          flexWrap: "wrap",
-          gap: 16,
-        }}
-      >
+      <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
-          <h1
-            style={{
-              fontFamily: "var(--font-telugu), serif",
-              fontSize: 28,
-              fontWeight: 600,
-              margin: "0 0 4px 0",
-              color: "var(--color-black-stone)",
-            }}
-          >
+          <h1 className="font-telugu text-[28px] font-semibold mb-1 text-text-primary">
             Community Corrections Workbench
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
+          <p className="text-text-muted text-[13px] m-0">
             Triage, diff-inspect, and moderate public community submissions for temple lore, epigraphy, and logistics.
           </p>
         </div>
       </div>
 
       {/* Filter Row */}
-      <div
-        style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
-          borderRadius: 8,
-          padding: "14px 18px",
-          marginBottom: 24,
-          display: "flex",
-          gap: 12,
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <div style={{ display: "flex", gap: 12, flex: "1 1 320px", flexWrap: "wrap" }}>
-          <div
-            style={{
-              flex: "1 1 240px",
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              padding: "0 12px",
-            }}
-          >
-            <Search size={16} color="var(--color-soft-stone)" />
+      <div className="bg-surface border border-border rounded-md px-4.5 py-3.5 mb-6 flex gap-3 flex-wrap items-center justify-between">
+        <div className="flex gap-3 flex-[1_1_320px] flex-wrap">
+          <div className="flex-[1_1_240px] flex items-center gap-2 bg-surface-alt border border-border rounded-sm px-3">
+            <Search size={16} className="text-text-muted shrink-0" />
             <input
               type="text"
               placeholder="Search temple, submitter, email, or proposed text..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "8px 0",
-                background: "transparent",
-                border: "none",
-                outline: "none",
-                fontSize: 13,
-                color: "var(--color-black-stone)",
-              }}
+              className="w-full py-2 bg-transparent border-0 outline-none text-[13px] text-text-primary"
             />
           </div>
 
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            style={{
-              padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              fontSize: 13,
-              color: "var(--color-black-stone)",
-              cursor: "pointer",
-            }}
+            className="px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
           >
             <option value="all">All Statuses</option>
             <option value="pending">Pending Triage</option>
@@ -176,15 +119,7 @@ export default function AdminCorrectionsPage() {
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            style={{
-              padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              fontSize: 13,
-              color: "var(--color-black-stone)",
-              cursor: "pointer",
-            }}
+            className="px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
           >
             <option value="all">All Categories</option>
             <option value="epigraphy">Epigraphy & Inscriptions</option>
@@ -195,153 +130,81 @@ export default function AdminCorrectionsPage() {
           </select>
         </div>
 
-        <div style={{ fontSize: 12, color: "var(--color-soft-stone)" }}>
+        <div className="text-xs text-text-muted">
           Showing <strong>{filteredCorrections.length}</strong> submissions
         </div>
       </div>
 
       {/* Corrections Table */}
       {filteredCorrections.length === 0 ? (
-        <div
-          style={{
-            padding: 48,
-            textAlign: "center",
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
-            borderRadius: 8,
-          }}
-        >
-          <CheckCircle2 size={36} color="#16a34a" style={{ margin: "0 auto 12px" }} />
-          <h3 style={{ fontSize: 16, margin: "0 0 6px 0" }}>Moderation queue is clean</h3>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
+        <div className="p-12 text-center bg-surface border border-border rounded-md">
+          <CheckCircle2 size={36} className="text-status-verified mx-auto mb-3" />
+          <h3 className="text-base font-semibold mb-1.5 text-text-primary">Moderation queue is clean</h3>
+          <p className="text-text-muted text-[13px] m-0">
             No community suggestions match the active filters.
           </p>
         </div>
       ) : (
-        <div
-          style={{
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
-            borderRadius: 8,
-            overflow: "hidden",
-            boxShadow: "0 1px 4px rgba(51, 40, 32, 0.05)",
-          }}
-        >
-          <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: 13 }}>
+        <div className="bg-surface border border-border rounded-md overflow-hidden shadow-2xs">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-[13px]">
               <thead>
-                <tr
-                  style={{
-                    background: "var(--color-pale-sandalwood)",
-                    borderBottom: "1px solid var(--color-light-sandalwood)",
-                    fontSize: 11,
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.06em",
-                    color: "var(--color-aged-brass)",
-                  }}
-                >
-                  <th style={{ padding: "12px 16px" }}>Temple</th>
-                  <th style={{ padding: "12px 16px" }}>Category</th>
-                  <th style={{ padding: "12px 16px" }}>Submitter Info</th>
-                  <th style={{ padding: "12px 16px" }}>Proposed Change Preview</th>
-                  <th style={{ padding: "12px 16px" }}>Submitted Date</th>
-                  <th style={{ padding: "12px 16px" }}>Status</th>
-                  <th style={{ padding: "12px 16px", textAlign: "right" }}>Action</th>
+                <tr className="bg-surface-alt border-b border-border text-[11px] font-bold uppercase tracking-wider text-accent-brass">
+                  <th className="py-3 px-4">Temple</th>
+                  <th className="py-3 px-4">Category</th>
+                  <th className="py-3 px-4">Submitter Info</th>
+                  <th className="py-3 px-4">Proposed Change Preview</th>
+                  <th className="py-3 px-4">Submitted Date</th>
+                  <th className="py-3 px-4">Status</th>
+                  <th className="py-3 px-4 text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredCorrections.map((item) => {
-                  const statusStyle = statusPills[item.status] || statusPills.pending;
+                  const statusClass = statusPillClasses[item.status] || statusPillClasses.pending;
 
                   return (
                     <tr
                       key={item.id}
-                      style={{
-                        borderBottom: "1px solid var(--color-pale-sandalwood)",
-                        transition: "background 0.1s ease",
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(238, 216, 184, 0.2)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                      className="border-b border-surface-alt transition-colors hover:bg-surface-alt/50"
                     >
-                      <td style={{ padding: "12px 16px" }}>
-                        <strong style={{ color: "var(--color-black-stone)", fontSize: 13 }}>{item.templeName}</strong>
+                      <td className="py-3 px-4">
+                        <strong className="text-text-primary text-[13px]">{item.templeName}</strong>
                       </td>
 
-                      <td style={{ padding: "12px 16px" }}>
-                        <span
-                          style={{
-                            display: "inline-block",
-                            padding: "2px 8px",
-                            borderRadius: 4,
-                            background: "var(--color-pale-sandalwood)",
-                            fontSize: 11,
-                            fontWeight: 600,
-                            color: "var(--color-soft-stone)",
-                            textTransform: "capitalize",
-                          }}
-                        >
+                      <td className="py-3 px-4">
+                        <span className="inline-block px-2 py-0.5 rounded-sm bg-surface-alt text-[11px] font-semibold text-text-muted capitalize">
                           {item.category.replace(/_/g, " ")}
                         </span>
                       </td>
 
-                      <td style={{ padding: "12px 16px" }}>
-                        <div style={{ fontWeight: 600 }}>{item.submittedBy}</div>
-                        <small style={{ color: "var(--color-soft-stone)", fontSize: 11 }}>{item.email}</small>
+                      <td className="py-3 px-4">
+                        <div className="font-semibold text-text-primary">{item.submittedBy}</div>
+                        <small className="text-text-muted text-[11px]">{item.email}</small>
                       </td>
 
-                      <td style={{ padding: "12px 16px", maxWidth: 280 }}>
-                        <div
-                          style={{
-                            fontSize: 12,
-                            color: "var(--color-black-stone)",
-                            textOverflow: "ellipsis",
-                            overflow: "hidden",
-                            whiteSpace: "nowrap",
-                          }}
-                        >
+                      <td className="py-3 px-4 max-w-[280px]">
+                        <div className="text-xs text-text-primary truncate">
                           {item.proposedChanges}
                         </div>
                       </td>
 
-                      <td suppressHydrationWarning style={{ padding: "12px 16px", fontSize: 12, color: "var(--color-soft-stone)" }}>
+                      <td suppressHydrationWarning className="py-3 px-4 text-xs text-text-muted">
                         {new Date(item.createdAt).toLocaleDateString()}
                       </td>
 
-                      <td style={{ padding: "12px 16px" }}>
+                      <td className="py-3 px-4">
                         <span
-                          style={{
-                            display: "inline-block",
-                            padding: "2px 8px",
-                            borderRadius: 12,
-                            fontSize: 11,
-                            fontWeight: 700,
-                            textTransform: "uppercase",
-                            background: statusStyle.bg,
-                            color: statusStyle.text,
-                            border: `1px solid ${statusStyle.border}`,
-                          }}
+                          className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-bold uppercase border ${statusClass}`}
                         >
                           {item.status.replace(/_/g, " ")}
                         </span>
                       </td>
 
-                      <td style={{ padding: "12px 16px", textAlign: "right" }}>
+                      <td className="py-3 px-4 text-right">
                         <button
                           onClick={() => openTriageModal(item)}
-                          style={{
-                            padding: "6px 12px",
-                            background: "var(--color-kumkum)",
-                            color: "#fff",
-                            border: "none",
-                            borderRadius: 4,
-                            fontSize: 12,
-                            fontWeight: 600,
-                            cursor: "pointer",
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: 4,
-                          }}
+                          className="px-3 py-1.5 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-xs font-semibold cursor-pointer inline-flex items-center gap-1 transition-colors"
                         >
                           <FileDiff size={13} />
                           <span>Triage & Diff</span>
@@ -358,76 +221,31 @@ export default function AdminCorrectionsPage() {
 
       {/* Deep Triage / Diff Inspection Modal */}
       {triagingItem && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 820,
-              maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-            }}
-          >
+        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
+          <div className="w-full max-w-[820px] max-h-[90vh] bg-canvas rounded-lg border border-border shadow-xl flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
+            <div className="px-6 py-4 bg-surface border-b border-border flex items-center justify-between">
               <div>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <FileDiff size={20} color="var(--color-kumkum)" />
+                <h2 className="m-0 text-lg font-bold flex items-center gap-2 text-text-primary">
+                  <FileDiff size={20} className="text-accent" />
                   <span>Correction Triage: {triagingItem.templeName}</span>
                 </h2>
-                <small suppressHydrationWarning style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
+                <small suppressHydrationWarning className="text-text-muted text-xs">
                   Category: {triagingItem.category.replace(/_/g, " ")} • Submitted {new Date(triagingItem.createdAt).toLocaleString()}
                 </small>
               </div>
 
               <button
                 onClick={() => setTriagingItem(null)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
+                className="bg-transparent border-0 cursor-pointer p-1 text-text-muted hover:text-text-primary"
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 20 }}>
+            <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5">
               {/* Submitter & Citation Metadata */}
-              <div
-                style={{
-                  padding: "12px 16px",
-                  background: "var(--color-pale-sandalwood)",
-                  borderRadius: 6,
-                  border: "1px solid var(--color-light-sandalwood)",
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: 12,
-                  fontSize: 12,
-                }}
-              >
+              <div className="px-4 py-3 bg-surface-alt rounded-sm border border-border grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-text-primary">
                 <div>
                   <strong>Submitter:</strong> {triagingItem.submittedBy} ({triagingItem.email})
                 </div>
@@ -438,45 +256,27 @@ export default function AdminCorrectionsPage() {
 
               {/* Side-by-Side Diff View */}
               <div>
-                <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-aged-brass)", marginBottom: 8 }}>
+                <div className="text-xs font-bold uppercase tracking-wider text-accent-brass mb-2">
                   Side-by-Side Record Diff
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Current Record Data */}
-                  <div
-                    style={{
-                      background: "var(--color-jasmine-raised)",
-                      border: "1px solid var(--color-light-sandalwood)",
-                      borderRadius: 6,
-                      padding: 14,
-                      display: "flex",
-                      flexDirection: "column",
-                    }}
-                  >
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "var(--color-soft-stone)", marginBottom: 6, textTransform: "uppercase" }}>
+                  <div className="bg-surface border border-border rounded-sm p-3.5 flex flex-col">
+                    <div className="text-[11px] font-bold text-text-muted mb-1.5 uppercase">
                       Current Temple Record
                     </div>
-                    <div style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-soft-stone)", flex: 1 }}>
+                    <div className="text-[13px] leading-relaxed text-text-muted flex-1">
                       {triagingItem.currentValue || "(No prior value recorded or general suggestion)"}
                     </div>
                   </div>
 
                   {/* Proposed Changes */}
-                  <div
-                    style={{
-                      background: "rgba(22, 163, 74, 0.05)",
-                      border: "1px solid rgba(22, 163, 74, 0.3)",
-                      borderRadius: 6,
-                      padding: 14,
-                      display: "flex",
-                      flexDirection: "column",
-                    }}
-                  >
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#16a34a", marginBottom: 6, textTransform: "uppercase" }}>
+                  <div className="bg-status-verified-wash border border-status-verified/30 rounded-sm p-3.5 flex flex-col">
+                    <div className="text-[11px] font-bold text-status-verified mb-1.5 uppercase">
                       Proposed Community Amendment
                     </div>
-                    <div style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-black-stone)", flex: 1 }}>
+                    <div className="text-[13px] leading-relaxed text-text-primary flex-1">
                       {triagingItem.proposedChanges}
                     </div>
                   </div>
@@ -485,7 +285,7 @@ export default function AdminCorrectionsPage() {
 
               {/* Admin Notes */}
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
+                <label className="block text-xs font-bold mb-1.5 text-text-primary">
                   Editorial Review Notes (Internal)
                 </label>
                 <textarea
@@ -493,21 +293,14 @@ export default function AdminCorrectionsPage() {
                   value={adminNotes}
                   onChange={(e) => setAdminNotes(e.target.value)}
                   placeholder="Verification details, consulted references, or decision justification..."
-                  style={{
-                    width: "100%",
-                    padding: "8px 12px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
-                    fontSize: 13,
-                  }}
+                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
                 />
               </div>
 
               {/* Rejection Prompt Box (if triggered) */}
               {rejectingMode && (
-                <div style={{ padding: 14, background: "rgba(197, 40, 61, 0.08)", border: "1px solid rgba(197, 40, 61, 0.3)", borderRadius: 6 }}>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "var(--color-kumkum)", marginBottom: 6 }}>
+                <div className="p-3.5 bg-accent-soft border border-accent/30 rounded-sm">
+                  <label className="block text-xs font-bold text-accent mb-1.5">
                     Rejection Reason (Will be logged to audit) *
                   </label>
                   <input
@@ -516,77 +309,36 @@ export default function AdminCorrectionsPage() {
                     value={rejectionReason}
                     onChange={(e) => setRejectionReason(e.target.value)}
                     placeholder="e.g. Inconsistent with ASI epigraphical record Vol VI; citation unverified."
-                    style={{
-                      width: "100%",
-                      padding: "8px 12px",
-                      borderRadius: 6,
-                      border: "1px solid rgba(197, 40, 61, 0.4)",
-                      background: "var(--color-jasmine-raised)",
-                      fontSize: 13,
-                    }}
+                    className="w-full px-3 py-2 rounded-sm border border-accent/40 bg-surface text-text-primary text-[13px]"
                   />
                 </div>
               )}
             </div>
 
             {/* Modal Actions Footer */}
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderTop: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: 12,
-              }}
-            >
+            <div className="px-6 py-4 bg-surface border-t border-border flex justify-between items-center flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => setTriagingItem(null)}
-                style={{
-                  padding: "8px 16px",
-                  background: "var(--color-pale-sandalwood)",
-                  border: "1px solid var(--color-light-sandalwood)",
-                  borderRadius: 6,
-                  fontSize: 13,
-                  cursor: "pointer",
-                }}
+                className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:border-border-strong"
               >
                 Close
               </button>
 
-              <div style={{ display: "flex", gap: 10 }}>
+              <div className="flex gap-2.5">
                 {rejectingMode ? (
                   <>
                     <button
                       type="button"
                       onClick={() => setRejectingMode(false)}
-                      style={{
-                        padding: "8px 14px",
-                        background: "none",
-                        border: "1px solid var(--color-light-sandalwood)",
-                        borderRadius: 6,
-                        fontSize: 13,
-                        cursor: "pointer",
-                      }}
+                      className="px-3.5 py-2 bg-transparent border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:bg-surface-alt"
                     >
                       Cancel Rejection
                     </button>
                     <button
                       type="button"
                       onClick={handleReject}
-                      style={{
-                        padding: "8px 18px",
-                        background: "var(--color-kumkum)",
-                        color: "#fff",
-                        border: "none",
-                        borderRadius: 6,
-                        fontSize: 13,
-                        fontWeight: 600,
-                        cursor: "pointer",
-                      }}
+                      className="px-4.5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer"
                     >
                       Confirm Rejection
                     </button>
@@ -596,16 +348,7 @@ export default function AdminCorrectionsPage() {
                     <button
                       type="button"
                       onClick={() => setRejectingMode(true)}
-                      style={{
-                        padding: "8px 14px",
-                        background: "rgba(197, 40, 61, 0.1)",
-                        color: "var(--color-kumkum)",
-                        border: "1px solid rgba(197, 40, 61, 0.3)",
-                        borderRadius: 6,
-                        fontSize: 13,
-                        fontWeight: 600,
-                        cursor: "pointer",
-                      }}
+                      className="px-3.5 py-2 bg-accent-soft text-accent border border-accent/30 rounded-sm text-[13px] font-semibold cursor-pointer hover:bg-accent/15"
                     >
                       Reject Submission
                     </button>
@@ -613,16 +356,7 @@ export default function AdminCorrectionsPage() {
                     <button
                       type="button"
                       onClick={handleMarkReview}
-                      style={{
-                        padding: "8px 14px",
-                        background: "rgba(183, 123, 54, 0.1)",
-                        color: "var(--color-aged-brass)",
-                        border: "1px solid rgba(183, 123, 54, 0.3)",
-                        borderRadius: 6,
-                        fontSize: 13,
-                        fontWeight: 600,
-                        cursor: "pointer",
-                      }}
+                      className="px-3.5 py-2 bg-status-unverified-wash text-accent-brass border border-accent-brass/30 rounded-sm text-[13px] font-semibold cursor-pointer"
                     >
                       Mark In Review
                     </button>
@@ -630,20 +364,7 @@ export default function AdminCorrectionsPage() {
                     <button
                       type="button"
                       onClick={handleApprove}
-                      style={{
-                        padding: "8px 20px",
-                        background: "#16a34a",
-                        color: "#fff",
-                        border: "none",
-                        borderRadius: 6,
-                        fontSize: 13,
-                        fontWeight: 600,
-                        cursor: "pointer",
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 6,
-                        boxShadow: "0 2px 6px rgba(22, 163, 74, 0.2)",
-                      }}
+                      className="px-5 py-2 bg-status-verified text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5 shadow-sm hover:opacity-95"
                     >
                       <CheckCircle2 size={16} />
                       <span>Approve & Apply to Temple</span>

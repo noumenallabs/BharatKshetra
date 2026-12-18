@@ -307,61 +307,38 @@ export default function AdminTemplesPage() {
     { label: "Needs Sources", value: "needs_sources" },
   ];
 
-  const statusBadges: Record<string, { bg: string; text: string; border: string }> = {
-    published: { bg: "rgba(22, 163, 74, 0.1)", text: "#16a34a", border: "rgba(22, 163, 74, 0.3)" },
-    review: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-aged-brass)", border: "rgba(183, 123, 54, 0.3)" },
-    draft: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-soft-stone)", border: "rgba(116, 95, 75, 0.3)" },
-    needs_sources: { bg: "rgba(217, 119, 6, 0.1)", text: "#d97706", border: "rgba(217, 119, 6, 0.3)" },
-    ready_to_publish: { bg: "rgba(2, 132, 199, 0.1)", text: "#0284c7", border: "rgba(2, 132, 199, 0.3)" },
-    archived: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-soft-stone)", border: "rgba(116, 95, 75, 0.3)" },
+  const statusBadgeClasses: Record<string, string> = {
+    published: "bg-ev-scholarship/10 text-ev-scholarship border border-ev-scholarship/30",
+    review: "bg-accent-brass/10 text-accent-brass border border-accent-brass/30",
+    draft: "bg-surface-alt text-text-muted border border-border",
+    needs_sources: "bg-status-unverified-wash text-accent-brass border border-status-unverified/40",
+    ready_to_publish: "bg-map-water/10 text-map-water border border-map-water/30",
+    archived: "bg-surface-alt text-text-muted border border-border",
   };
 
+  const selectFilterCls =
+    "px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer";
+  const modalInputCls =
+    "w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]";
+  const modalTeluguInputCls = `${modalInputCls} font-sacred`;
+  const modalLabelCls = "block text-xs font-bold mb-1.5 text-text-primary";
+
   return (
-    <div style={{ maxWidth: 1300 }}>
+    <div className="max-w-[1300px]">
       {/* Header Row */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 24,
-          flexWrap: "wrap",
-          gap: 16,
-        }}
-      >
+      <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
-          <h1
-            style={{
-              fontFamily: "var(--font-telugu), serif",
-              fontSize: 28,
-              fontWeight: 600,
-              margin: "0 0 4px 0",
-              color: "var(--color-black-stone)",
-            }}
-          >
+          <h1 className="font-display text-[28px] font-semibold m-0 mb-1 text-text-primary">
             Temple Records Manager
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
+          <p className="text-text-muted text-[13px] m-0">
             Inspect, edit, publish, and curate epigraphical data for sacred shrines across all of India.
           </p>
         </div>
 
         <button
           onClick={openCreateModal}
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 8,
-            padding: "9px 18px",
-            background: "var(--color-kumkum)",
-            color: "#fff",
-            border: "none",
-            borderRadius: 6,
-            fontSize: 13,
-            fontWeight: 600,
-            cursor: "pointer",
-            boxShadow: "0 2px 6px rgba(197, 40, 61, 0.2)",
-          }}
+          className="flex items-center gap-2 px-4.5 py-2.25 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer shadow-xs"
         >
           <Plus size={16} />
           <span>Add Temple Record</span>
@@ -369,54 +346,24 @@ export default function AdminTemplesPage() {
       </div>
 
       {/* Filter & Search Bar */}
-      <div
-        style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
-          borderRadius: 8,
-          padding: "16px 20px",
-          marginBottom: 24,
-          display: "flex",
-          flexDirection: "column",
-          gap: 12,
-        }}
-      >
-        <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+      <div className="bg-surface border border-border rounded-md px-5 py-4 mb-6 flex flex-col gap-3">
+        <div className="flex gap-3 flex-wrap">
           {/* Search Input */}
-          <div
-            style={{
-              flex: "1 1 280px",
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              padding: "0 12px",
-            }}
-          >
-            <Search size={16} color="var(--color-soft-stone)" />
+          <div className="flex-[1_1_280px] flex items-center gap-2 bg-surface-alt border border-border rounded-sm px-3">
+            <Search size={16} className="text-text-muted shrink-0" />
             <input
               type="text"
               placeholder="Search temple name, Telugu title, deity, dynasty, locality..."
               value={searchQuery}
               onChange={(e) => onSearchChange(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "8px 0",
-                background: "transparent",
-                border: "none",
-                outline: "none",
-                fontSize: 13,
-                color: "var(--color-black-stone)",
-              }}
+              className="w-full py-2 bg-transparent border-0 outline-none text-[13px] text-text-primary"
             />
             {searchQuery && (
               <button
                 onClick={() => onSearchChange("")}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}
+                className="bg-transparent border-0 cursor-pointer p-0 text-text-muted"
               >
-                <X size={14} color="var(--color-soft-stone)" />
+                <X size={14} />
               </button>
             )}
           </div>
@@ -425,15 +372,7 @@ export default function AdminTemplesPage() {
           <select
             value={selectedDistrict}
             onChange={(e) => setSelectedDistrict(e.target.value)}
-            style={{
-              padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              fontSize: 13,
-              color: "var(--color-black-stone)",
-              cursor: "pointer",
-            }}
+            className={selectFilterCls}
           >
             <option value="all">All Districts ({districts.length})</option>
             {districts.map((d) => (
@@ -447,15 +386,7 @@ export default function AdminTemplesPage() {
           <select
             value={selectedDeity}
             onChange={(e) => setSelectedDeity(e.target.value)}
-            style={{
-              padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              fontSize: 13,
-              color: "var(--color-black-stone)",
-              cursor: "pointer",
-            }}
+            className={selectFilterCls}
           >
             <option value="all">All Deities</option>
             {deitiesList.map((d) => (
@@ -469,15 +400,7 @@ export default function AdminTemplesPage() {
           <select
             value={selectedState}
             onChange={(e) => { setSelectedState(e.target.value); refreshTemples(e.target.value, searchQuery); }}
-            style={{
-              padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              fontSize: 13,
-              color: "var(--color-black-stone)",
-              cursor: "pointer",
-            }}
+            className={selectFilterCls}
           >
             <option value="all">All States ({statesList.length})</option>
             {statesList.map((s) => (
@@ -491,15 +414,7 @@ export default function AdminTemplesPage() {
           <select
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
-            style={{
-              padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              fontSize: 13,
-              color: "var(--color-black-stone)",
-              cursor: "pointer",
-            }}
+            className={selectFilterCls}
           >
             {statusesList.map((s) => (
               <option key={s.value} value={s.value}>
@@ -519,23 +434,14 @@ export default function AdminTemplesPage() {
                 setSelectedState("all");
                 refreshTemples("all", "");
               }}
-              style={{
-                padding: "8px 12px",
-                background: "none",
-                border: "1px solid var(--color-light-sandalwood)",
-                borderRadius: 6,
-                fontSize: 12,
-                color: "var(--color-kumkum)",
-                cursor: "pointer",
-                fontWeight: 600,
-              }}
+              className="px-3 py-2 bg-transparent border border-border rounded-sm text-xs text-accent cursor-pointer font-semibold hover:bg-surface-alt"
             >
               Reset Filters
             </button>
           )}
         </div>
 
-        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", fontSize: 12, color: "var(--color-soft-stone)" }}>
+        <div className="flex justify-between items-center text-xs text-text-muted flex-wrap gap-2">
           <span>
             Showing <strong>{filteredTemples.length}</strong> of {temples.length} loaded
             {templesTotal > temples.length ? ` (${templesTotal.toLocaleString("en-IN")} total in catalog)` : " temple records"}
@@ -543,29 +449,25 @@ export default function AdminTemplesPage() {
               <button
                 onClick={loadMoreTemples}
                 disabled={templesLoading}
-                style={{ marginLeft: 10, padding: "4px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", background: "var(--color-pale-sandalwood)", fontWeight: 700, cursor: templesLoading ? "wait" : "pointer", fontSize: 12 }}
+                className={`ml-2.5 px-3 py-1 rounded-sm border border-border bg-surface-alt font-bold text-xs text-text-primary ${
+                  templesLoading ? "cursor-wait opacity-70" : "cursor-pointer hover:bg-surface"
+                }`}
               >
                 {templesLoading ? "Loading…" : "Load more"}
               </button>
             )}
           </span>
 
-          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+          <div className="flex items-center gap-2">
             <span>Sort by:</span>
             <button
               onClick={() => {
                 if (sortBy === "name") setSortOrder(sortOrder === "asc" ? "desc" : "asc");
                 else setSortBy("name");
               }}
-              style={{
-                background: sortBy === "name" ? "var(--color-pale-sandalwood)" : "none",
-                border: "1px solid var(--color-light-sandalwood)",
-                padding: "2px 8px",
-                borderRadius: 4,
-                cursor: "pointer",
-                fontSize: 11,
-                fontWeight: sortBy === "name" ? 700 : 500,
-              }}
+              className={`border border-border px-2 py-0.5 rounded-sm cursor-pointer text-[11px] text-text-primary ${
+                sortBy === "name" ? "bg-surface-alt font-bold" : "bg-transparent font-medium"
+              }`}
             >
               Name {sortBy === "name" && (sortOrder === "asc" ? "↑" : "↓")}
             </button>
@@ -574,15 +476,9 @@ export default function AdminTemplesPage() {
                 if (sortBy === "century") setSortOrder(sortOrder === "asc" ? "desc" : "asc");
                 else setSortBy("century");
               }}
-              style={{
-                background: sortBy === "century" ? "var(--color-pale-sandalwood)" : "none",
-                border: "1px solid var(--color-light-sandalwood)",
-                padding: "2px 8px",
-                borderRadius: 4,
-                cursor: "pointer",
-                fontSize: 11,
-                fontWeight: sortBy === "century" ? 700 : 500,
-              }}
+              className={`border border-border px-2 py-0.5 rounded-sm cursor-pointer text-[11px] text-text-primary ${
+                sortBy === "century" ? "bg-surface-alt font-bold" : "bg-transparent font-medium"
+              }`}
             >
               Century {sortBy === "century" && (sortOrder === "asc" ? "↑" : "↓")}
             </button>
@@ -591,15 +487,9 @@ export default function AdminTemplesPage() {
                 if (sortBy === "updated") setSortOrder(sortOrder === "asc" ? "desc" : "asc");
                 else setSortBy("updated");
               }}
-              style={{
-                background: sortBy === "updated" ? "var(--color-pale-sandalwood)" : "none",
-                border: "1px solid var(--color-light-sandalwood)",
-                padding: "2px 8px",
-                borderRadius: 4,
-                cursor: "pointer",
-                fontSize: 11,
-                fontWeight: sortBy === "updated" ? 700 : 500,
-              }}
+              className={`border border-border px-2 py-0.5 rounded-sm cursor-pointer text-[11px] text-text-primary ${
+                sortBy === "updated" ? "bg-surface-alt font-bold" : "bg-transparent font-medium"
+              }`}
             >
               Recent {sortBy === "updated" && (sortOrder === "asc" ? "↑" : "↓")}
             </button>
@@ -609,18 +499,10 @@ export default function AdminTemplesPage() {
 
       {/* Main Temple Data Table */}
       {filteredTemples.length === 0 ? (
-        <div
-          style={{
-            padding: 48,
-            textAlign: "center",
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
-            borderRadius: 8,
-          }}
-        >
-          <Landmark size={36} color="var(--color-sandalwood)" style={{ margin: "0 auto 12px" }} />
-          <h3 style={{ fontSize: 16, margin: "0 0 6px 0" }}>No temples match your filter</h3>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: "0 0 16px 0" }}>
+        <div className="p-12 text-center bg-surface border border-border rounded-md">
+          <Landmark size={36} className="text-border-hover mx-auto mb-3" />
+          <h3 className="text-base font-semibold m-0 mb-1.5 text-text-primary">No temples match your filter</h3>
+          <p className="text-text-muted text-[13px] m-0 mb-4">
             Try broadening your search query or clear existing filter criteria.
           </p>
           <button
@@ -630,139 +512,86 @@ export default function AdminTemplesPage() {
               setSelectedDeity("all");
               setSelectedStatus("all");
             }}
-            style={{
-              padding: "8px 16px",
-              background: "var(--color-kumkum)",
-              color: "#fff",
-              border: "none",
-              borderRadius: 6,
-              fontSize: 13,
-              cursor: "pointer",
-            }}
+            className="px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer"
           >
             Clear Filters
           </button>
         </div>
       ) : (
-        <div
-          style={{
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
-            borderRadius: 8,
-            overflow: "hidden",
-            boxShadow: "0 1px 4px rgba(51, 40, 32, 0.05)",
-          }}
-        >
+        <div className="bg-surface border border-border rounded-md overflow-hidden shadow-xs">
           <div className="admin-records-scroll">
             <table className="admin-records-table">
               <thead>
-                <tr
-                  style={{
-                    background: "var(--color-pale-sandalwood)",
-                    borderBottom: "1px solid var(--color-light-sandalwood)",
-                    fontSize: 11,
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.06em",
-                    color: "var(--color-aged-brass)",
-                  }}
-                >
-                  <th className="col-media" style={{ padding: "12px 16px", width: 50 }}>Media</th>
-                  <th className="col-identity" style={{ padding: "12px 16px" }}>Temple Name & Locality</th>
-                  <th style={{ padding: "12px 16px" }}>Deity & Setting</th>
-                  <th style={{ padding: "12px 16px" }}>District</th>
-                  <th style={{ padding: "12px 16px" }}>Dynasty & Period</th>
-                  <th style={{ padding: "12px 16px" }}>Epigraphy</th>
-                  <th style={{ padding: "12px 16px" }}>Status</th>
-                  <th style={{ padding: "12px 16px", textAlign: "right" }}>Actions</th>
+                <tr className="bg-surface-alt border-b border-border text-[11px] font-bold uppercase tracking-[0.06em] text-accent-brass">
+                  <th className="col-media px-4 py-3 w-[50px]">Media</th>
+                  <th className="col-identity px-4 py-3">Temple Name & Locality</th>
+                  <th className="px-4 py-3">Deity & Setting</th>
+                  <th className="px-4 py-3">District</th>
+                  <th className="px-4 py-3">Dynasty & Period</th>
+                  <th className="px-4 py-3">Epigraphy</th>
+                  <th className="px-4 py-3">Status</th>
+                  <th className="px-4 py-3 text-right">Actions</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredTemples.map((temple) => {
-                  const statusStyle = statusBadges[temple.status] || statusBadges.draft;
+                  const statusCls = statusBadgeClasses[temple.status] || statusBadgeClasses.draft;
                   const thumb = temple.images?.[0]?.url || "/images/temple-placeholder.svg";
 
                   return (
                     <tr
                       key={temple.slug}
-                      style={{
-                        borderBottom: "1px solid var(--color-pale-sandalwood)",
-                        transition: "background 0.1s ease",
-                      }}
-                      onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(238, 216, 184, 0.2)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                      className="border-b border-surface-alt transition-colors duration-100 hover:bg-surface-alt/50"
                     >
                       {/* Media Thumbnail */}
-                      <td className="col-media" style={{ padding: "12px 16px" }}>
+                      <td className="col-media px-4 py-3">
                         <img
                           src={thumb}
                           alt={temple.name.en}
-                          style={{
-                            width: 42,
-                            height: 42,
-                            borderRadius: 6,
-                            objectFit: "cover",
-                            border: "1px solid var(--color-light-sandalwood)",
-                          }}
+                          className="w-[42px] h-[42px] rounded-sm object-cover border border-border"
                         />
                       </td>
 
                       {/* Name & Locality */}
-                      <td className="col-identity" style={{ padding: "12px 16px", minWidth: 220 }}>
-                        <div style={{ fontWeight: 600, color: "var(--color-black-stone)", fontSize: 14 }}>
+                      <td className="col-identity px-4 py-3 min-w-[220px]">
+                        <div className="font-semibold text-text-primary text-sm">
                           {temple.name.en}
                         </div>
-                        <div style={{ fontFamily: "var(--font-telugu), serif", color: "var(--color-soft-stone)", fontSize: 12 }}>
+                        <div lang="te" className="font-sacred text-text-muted text-xs">
                           {temple.name.te}
                         </div>
-                        <small style={{ color: "var(--color-aged-brass)", fontSize: 11 }}>
+                        <small className="text-accent-brass text-[11px]">
                           {temple.locality?.en || temple.districtName}
                         </small>
                       </td>
 
                       {/* Deity & Setting */}
-                      <td style={{ padding: "12px 16px" }}>
-                        <div style={{ fontWeight: 500 }}>{temple.primaryDeity}</div>
-                        <span
-                          style={{
-                            display: "inline-block",
-                            padding: "2px 6px",
-                            borderRadius: 4,
-                            background: "var(--color-pale-sandalwood)",
-                            fontSize: 10,
-                            color: "var(--color-soft-stone)",
-                          }}
-                        >
+                      <td className="px-4 py-3">
+                        <div className="font-medium text-text-primary">{temple.primaryDeity}</div>
+                        <span className="inline-block px-1.5 py-0.5 rounded-sm bg-surface-alt text-[10px] text-text-muted">
                           {temple.setting}
                         </span>
                       </td>
 
                       {/* District */}
-                      <td style={{ padding: "12px 16px" }}>
-                        <span style={{ fontWeight: 500 }}>{temple.districtName}</span>
+                      <td className="px-4 py-3">
+                        <span className="font-medium text-text-primary">{temple.districtName}</span>
                       </td>
 
                       {/* Dynasty & Period */}
-                      <td style={{ padding: "12px 16px" }}>
-                        <div style={{ fontSize: 12 }}>{temple.dynasty}</div>
-                        <small style={{ color: "var(--color-soft-stone)", fontSize: 11 }}>{temple.century}</small>
+                      <td className="px-4 py-3">
+                        <div className="text-xs text-text-primary">{temple.dynasty}</div>
+                        <small className="text-text-muted text-[11px]">{temple.century}</small>
                       </td>
 
                       {/* Inscriptions Badge */}
-                      <td style={{ padding: "12px 16px" }}>
+                      <td className="px-4 py-3">
                         <span
-                          style={{
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: 4,
-                            whiteSpace: "nowrap",
-                            padding: "3px 8px",
-                            borderRadius: 12,
-                            background: temple.epigraphicalRecords.length > 0 ? "rgba(5, 150, 105, 0.1)" : "var(--color-pale-sandalwood)",
-                            color: temple.epigraphicalRecords.length > 0 ? "#059669" : "var(--color-soft-stone)",
-                            fontSize: 11,
-                            fontWeight: 600,
-                          }}
+                          className={`inline-flex items-center gap-1 whitespace-nowrap px-2 py-0.5 rounded-full text-[11px] font-semibold ${
+                            temple.epigraphicalRecords.length > 0
+                              ? "bg-ev-scholarship/10 text-ev-scholarship"
+                              : "bg-surface-alt text-text-muted"
+                          }`}
                         >
                           <BookOpen size={12} />
                           <span>{temple.epigraphicalRecords.length} recorded</span>
@@ -770,22 +599,11 @@ export default function AdminTemplesPage() {
                       </td>
 
                       {/* Quick Status Toggle */}
-                      <td style={{ padding: "12px 16px" }}>
+                      <td className="px-4 py-3">
                         <select
                           value={temple.status}
                           onChange={(e) => toggleTempleStatus(temple.slug, e.target.value as AdminTemple["status"])}
-                          style={{
-                            padding: "3px 8px",
-                            borderRadius: 12,
-                            fontSize: 11,
-                            fontWeight: 700,
-                            textTransform: "uppercase",
-                            background: statusStyle.bg,
-                            color: statusStyle.text,
-                            border: `1px solid ${statusStyle.border}`,
-                            cursor: "pointer",
-                            outline: "none",
-                          }}
+                          className={`px-2 py-0.5 rounded-full text-[11px] font-bold uppercase cursor-pointer outline-none ${statusCls}`}
                         >
                           <option value="published">Published</option>
                           <option value="review">In Review</option>
@@ -796,40 +614,21 @@ export default function AdminTemplesPage() {
                       </td>
 
                       {/* Action Buttons */}
-                      <td style={{ padding: "12px 16px", textAlign: "right" }}>
-                        <div style={{ display: "inline-flex", gap: 6 }}>
+                      <td className="px-4 py-3 text-right">
+                        <div className="inline-flex gap-1.5">
                           <button
                             onClick={() => openEditModal(temple)}
                             title="Edit full temple record"
-                            style={{
-                              padding: "6px 10px",
-                              background: "var(--color-pale-sandalwood)",
-                              border: "1px solid var(--color-light-sandalwood)",
-                              borderRadius: 4,
-                              color: "var(--color-black-stone)",
-                              cursor: "pointer",
-                              display: "flex",
-                              alignItems: "center",
-                              gap: 4,
-                              fontSize: 12,
-                              fontWeight: 600,
-                            }}
+                            className="px-2.5 py-1.5 bg-surface-alt border border-border rounded-sm text-text-primary cursor-pointer flex items-center gap-1 text-xs font-semibold hover:bg-surface"
                           >
-                            <Edit2 size={13} color="var(--color-kumkum)" />
+                            <Edit2 size={13} className="text-accent" />
                             <span>Edit</span>
                           </button>
 
                           <button
                             onClick={() => setDeletingTemple(temple)}
                             title="Archive temple record"
-                            style={{
-                              padding: "6px 8px",
-                              background: "rgba(197, 40, 61, 0.08)",
-                              border: "1px solid rgba(197, 40, 61, 0.2)",
-                              borderRadius: 4,
-                              color: "var(--color-kumkum)",
-                              cursor: "pointer",
-                            }}
+                            className="px-2 py-1.5 bg-accent-soft border border-accent/25 rounded-sm text-accent cursor-pointer hover:bg-accent/20"
                           >
                             <Trash2 size={13} />
                           </button>
@@ -846,72 +645,30 @@ export default function AdminTemplesPage() {
 
       {/* Rich Multi-Tab Temple Editor Modal */}
       {isEditorOpen && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 960,
-              maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-            }}
-          >
+        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
+          <div className="w-full max-w-[960px] max-h-[90vh] bg-canvas rounded-lg border border-border shadow-xl flex flex-col overflow-hidden">
             {/* Modal Header */}
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
+            <div className="px-6 py-4 bg-surface border-b border-border flex items-center justify-between">
               <div>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <Landmark size={20} color="var(--color-kumkum)" />
+                <h2 className="m-0 text-lg font-bold text-text-primary flex items-center gap-2">
+                  <Landmark size={20} className="text-accent" />
                   <span>{editingTemple ? `Edit Record: ${editingTemple.name.en}` : "Add New Temple Record"}</span>
                 </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
+                <small className="text-text-muted text-xs">
                   Comprehensive cultural, epigraphical, and logistics curation
                 </small>
               </div>
 
               <button
                 onClick={() => setIsEditorOpen(false)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
+                className="bg-transparent border-0 cursor-pointer p-1 text-text-muted hover:text-text-primary"
               >
                 <X size={20} />
               </button>
             </div>
 
             {/* Editor Tabs Navigation */}
-            <div
-              style={{
-                display: "flex",
-                background: "var(--color-pale-sandalwood)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                overflowX: "auto",
-                padding: "0 16px",
-              }}
-            >
+            <div className="flex bg-surface-alt border-b border-border overflow-x-auto px-4">
               {[
                 { id: "general", label: "1. General Info", icon: Landmark },
                 { id: "purana", label: "2. Sthala Purana & Lore", icon: Sparkles },
@@ -926,22 +683,13 @@ export default function AdminTemplesPage() {
                   <button
                     key={tab.id}
                     onClick={() => setActiveTab(tab.id as typeof activeTab)}
-                    style={{
-                      padding: "12px 16px",
-                      background: "none",
-                      border: "none",
-                      borderBottom: isActive ? "3px solid var(--color-kumkum)" : "3px solid transparent",
-                      color: isActive ? "var(--color-kumkum)" : "var(--color-black-stone)",
-                      fontWeight: isActive ? 700 : 500,
-                      fontSize: 13,
-                      cursor: "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 6,
-                      whiteSpace: "nowrap",
-                    }}
+                    className={`px-4 py-3 bg-transparent border-0 border-b-[3px] text-[13px] cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
+                      isActive
+                        ? "border-b-accent text-accent font-bold"
+                        : "border-b-transparent text-text-primary font-medium hover:text-accent"
+                    }`}
                   >
-                    <Icon size={15} color={isActive ? "var(--color-kumkum)" : "var(--color-soft-stone)"} />
+                    <Icon size={15} className={isActive ? "text-accent" : "text-text-muted"} />
                     <span>{tab.label}</span>
                   </button>
                 );
@@ -949,76 +697,47 @@ export default function AdminTemplesPage() {
             </div>
 
             {/* Modal Form Body */}
-            <form onSubmit={handleSave} style={{ flex: 1, overflowY: "auto", padding: 24 }}>
+            <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-6">
               {/* TAB 1: GENERAL INFO */}
               {activeTab === "general" && (
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div>
-                    <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                      Temple Name (English) *
-                    </label>
+                    <label className={modalLabelCls}>Temple Name (English) *</label>
                     <input
                       type="text"
                       required
                       value={formData.name?.en || ""}
                       onChange={(e) => setFormData({ ...formData, name: { en: e.target.value, te: formData.name?.te || "" } })}
                       placeholder="e.g. Arasavalli Sun Temple"
-                      style={{
-                        width: "100%",
-                        padding: "8px 12px",
-                        borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
-                        fontSize: 13,
-                      }}
+                      className={modalInputCls}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                      Temple Name (Telugu)
-                    </label>
+                    <label className={modalLabelCls}>Temple Name (Telugu)</label>
                     <input
                       type="text"
+                      lang="te"
                       value={formData.name?.te || ""}
                       onChange={(e) => setFormData({ ...formData, name: { en: formData.name?.en || "", te: e.target.value } })}
                       placeholder="ఉదా: అరసవల్లి సూర్యనారాయణ స్వామి ఆలయం"
-                      style={{
-                        width: "100%",
-                        padding: "8px 12px",
-                        borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
-                        fontFamily: "var(--font-telugu), serif",
-                        fontSize: 13,
-                      }}
+                      className={modalTeluguInputCls}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                      Canonical Slug
-                    </label>
+                    <label className={modalLabelCls}>Canonical Slug</label>
                     <input
                       type="text"
                       value={formData.slug || ""}
                       onChange={(e) => setFormData({ ...formData, slug: e.target.value })}
                       placeholder="arasavalli-sun-temple"
-                      style={{
-                        width: "100%",
-                        padding: "8px 12px",
-                        borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
-                        fontSize: 13,
-                      }}
+                      className={modalInputCls}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                      District *
-                    </label>
+                    <label className={modalLabelCls}>District *</label>
                     <select
                       value={formData.districtSlug}
                       onChange={(e) => {
@@ -1030,14 +749,7 @@ export default function AdminTemplesPage() {
                           districtNameTe: dist?.name.te,
                         });
                       }}
-                      style={{
-                        width: "100%",
-                        padding: "8px 12px",
-                        borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
-                        fontSize: 13,
-                      }}
+                      className={modalInputCls}
                     >
                       {districts.map((d) => (
                         <option key={d.slug} value={d.slug}>
@@ -1048,60 +760,33 @@ export default function AdminTemplesPage() {
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                      Primary Deity
-                    </label>
+                    <label className={modalLabelCls}>Primary Deity</label>
                     <input
                       type="text"
                       value={formData.primaryDeity || ""}
                       onChange={(e) => setFormData({ ...formData, primaryDeity: e.target.value })}
                       placeholder="e.g. Shiva / Vishnu / Narasimha / Sun"
-                      style={{
-                        width: "100%",
-                        padding: "8px 12px",
-                        borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
-                        fontSize: 13,
-                      }}
+                      className={modalInputCls}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                      Tradition / Sampradaya
-                    </label>
+                    <label className={modalLabelCls}>Tradition / Sampradaya</label>
                     <input
                       type="text"
                       value={formData.tradition || ""}
                       onChange={(e) => setFormData({ ...formData, tradition: e.target.value })}
                       placeholder="e.g. Vaishnava / Shaiva / Smartha"
-                      style={{
-                        width: "100%",
-                        padding: "8px 12px",
-                        borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
-                        fontSize: 13,
-                      }}
+                      className={modalInputCls}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                      Setting
-                    </label>
+                    <label className={modalLabelCls}>Setting</label>
                     <select
                       value={formData.setting}
                       onChange={(e) => setFormData({ ...formData, setting: e.target.value as AdminTemple["setting"] })}
-                      style={{
-                        width: "100%",
-                        padding: "8px 12px",
-                        borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
-                        fontSize: 13,
-                      }}
+                      className={modalInputCls}
                     >
                       <option value="Town">Town</option>
                       <option value="Hill">Hill</option>
@@ -1115,20 +800,11 @@ export default function AdminTemplesPage() {
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                      Status
-                    </label>
+                    <label className={modalLabelCls}>Status</label>
                     <select
                       value={formData.status}
                       onChange={(e) => setFormData({ ...formData, status: e.target.value as AdminTemple["status"] })}
-                      style={{
-                        width: "100%",
-                        padding: "8px 12px",
-                        borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
-                        fontSize: 13,
-                      }}
+                      className={modalInputCls}
                     >
                       <option value="published">Published (Live)</option>
                       <option value="review">In Editorial Review</option>
@@ -1141,86 +817,50 @@ export default function AdminTemplesPage() {
 
               {/* TAB 2: STHALA PURANA & LORE */}
               {activeTab === "purana" && (
-                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+                <div className="flex flex-col gap-4">
                   <div>
-                    <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                      Sthala Purana Narrative (English)
-                    </label>
+                    <label className={modalLabelCls}>Sthala Purana Narrative (English)</label>
                     <textarea
                       rows={5}
                       value={formData.sthalaPurana || ""}
                       onChange={(e) => setFormData({ ...formData, sthalaPurana: e.target.value })}
                       placeholder="Sacred origin story, divine manifestion lore, and puranic associations..."
-                      style={{
-                        width: "100%",
-                        padding: "10px 12px",
-                        borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
-                        fontSize: 13,
-                      }}
+                      className={`${modalInputCls} py-2.5`}
                     />
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                      Sthala Purana (Telugu)
-                    </label>
+                    <label className={modalLabelCls}>Sthala Purana (Telugu)</label>
                     <textarea
                       rows={4}
+                      lang="te"
                       value={formData.sthalaPuranaTe || ""}
                       onChange={(e) => setFormData({ ...formData, sthalaPuranaTe: e.target.value })}
                       placeholder="స్థల పురాణ గాథ మరియు క్షేత్ర మహత్యం..."
-                      style={{
-                        width: "100%",
-                        padding: "10px 12px",
-                        borderRadius: 6,
-                        border: "1px solid var(--color-light-sandalwood)",
-                        background: "var(--color-jasmine-raised)",
-                        fontFamily: "var(--font-telugu), serif",
-                        fontSize: 13,
-                      }}
+                      className={`${modalTeluguInputCls} py-2.5`}
                     />
                   </div>
 
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                        Sacred Tirtha / Pushkarini
-                      </label>
+                      <label className={modalLabelCls}>Sacred Tirtha / Pushkarini</label>
                       <input
                         type="text"
                         value={formData.sacredTirtha || ""}
                         onChange={(e) => setFormData({ ...formData, sacredTirtha: e.target.value })}
                         placeholder="e.g. Indra Pushkarini / Sapta Godavari"
-                        style={{
-                          width: "100%",
-                          padding: "8px 12px",
-                          borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          background: "var(--color-jasmine-raised)",
-                          fontSize: 13,
-                        }}
+                        className={modalInputCls}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                        Sthala Vriksha (Sacred Tree)
-                      </label>
+                      <label className={modalLabelCls}>Sthala Vriksha (Sacred Tree)</label>
                       <input
                         type="text"
                         value={formData.sthalaVriksha || ""}
                         onChange={(e) => setFormData({ ...formData, sthalaVriksha: e.target.value })}
                         placeholder="e.g. Bilva / Kadamba / Arka"
-                        style={{
-                          width: "100%",
-                          padding: "8px 12px",
-                          borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          background: "var(--color-jasmine-raised)",
-                          fontSize: 13,
-                        }}
+                        className={modalInputCls}
                       />
                     </div>
                   </div>
@@ -1229,93 +869,57 @@ export default function AdminTemplesPage() {
 
               {/* TAB 3: ARCHITECTURE & HISTORY */}
               {activeTab === "architecture" && (
-                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div className="flex flex-col gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                        Dynasty / Royal Patron
-                      </label>
+                      <label className={modalLabelCls}>Dynasty / Royal Patron</label>
                       <input
                         type="text"
                         value={formData.dynasty || ""}
                         onChange={(e) => setFormData({ ...formData, dynasty: e.target.value })}
                         placeholder="e.g. Eastern Chalukya / Vijayanagara / Eastern Ganga"
-                        style={{
-                          width: "100%",
-                          padding: "8px 12px",
-                          borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          background: "var(--color-jasmine-raised)",
-                          fontSize: 13,
-                        }}
+                        className={modalInputCls}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                        Architecture Style
-                      </label>
+                      <label className={modalLabelCls}>Architecture Style</label>
                       <input
                         type="text"
                         value={formData.architectureStyle || ""}
                         onChange={(e) => setFormData({ ...formData, architectureStyle: e.target.value })}
                         placeholder="e.g. Kalinga Deula / Dravidian Two-Tiered"
-                        style={{
-                          width: "100%",
-                          padding: "8px 12px",
-                          borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          background: "var(--color-jasmine-raised)",
-                          fontSize: 13,
-                        }}
+                        className={modalInputCls}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                        Century Era
-                      </label>
+                      <label className={modalLabelCls}>Century Era</label>
                       <input
                         type="text"
                         value={formData.century || ""}
                         onChange={(e) => setFormData({ ...formData, century: e.target.value })}
                         placeholder="e.g. 7th Century CE"
-                        style={{
-                          width: "100%",
-                          padding: "8px 12px",
-                          borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          background: "var(--color-jasmine-raised)",
-                          fontSize: 13,
-                        }}
+                        className={modalInputCls}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                        Century CE (Year Number)
-                      </label>
+                      <label className={modalLabelCls}>Century CE (Year Number)</label>
                       <input
                         type="number"
                         value={formData.centuryCe || 1000}
                         onChange={(e) => setFormData({ ...formData, centuryCe: parseInt(e.target.value) || 1000 })}
                         placeholder="650"
-                        style={{
-                          width: "100%",
-                          padding: "8px 12px",
-                          borderRadius: 6,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          background: "var(--color-jasmine-raised)",
-                          fontSize: 13,
-                        }}
+                        className={modalInputCls}
                       />
                     </div>
                   </div>
 
                   {/* Architectural Highlights List */}
                   <div>
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-                      <label style={{ fontSize: 12, fontWeight: 700 }}>Architectural Highlights</label>
+                    <div className="flex justify-between items-center mb-2">
+                      <label className="text-xs font-bold text-text-primary">Architectural Highlights</label>
                       <button
                         type="button"
                         onClick={() =>
@@ -1324,22 +928,14 @@ export default function AdminTemplesPage() {
                             architecturalHighlights: [...(formData.architecturalHighlights || []), ""],
                           })
                         }
-                        style={{
-                          padding: "4px 8px",
-                          background: "var(--color-pale-sandalwood)",
-                          border: "1px solid var(--color-light-sandalwood)",
-                          borderRadius: 4,
-                          fontSize: 11,
-                          fontWeight: 600,
-                          cursor: "pointer",
-                        }}
+                        className="px-2 py-1 bg-surface-alt border border-border rounded-sm text-[11px] font-semibold text-text-primary cursor-pointer hover:bg-surface"
                       >
                         + Add Highlight
                       </button>
                     </div>
 
                     {formData.architecturalHighlights?.map((item, idx) => (
-                      <div key={idx} style={{ display: "flex", gap: 8, marginBottom: 8 }}>
+                      <div key={idx} className="flex gap-2 mb-2">
                         <input
                           type="text"
                           value={item}
@@ -1349,14 +945,7 @@ export default function AdminTemplesPage() {
                             setFormData({ ...formData, architecturalHighlights: updated });
                           }}
                           placeholder="e.g. Ornate 96-pillared kalyana mandapa"
-                          style={{
-                            flex: 1,
-                            padding: "8px 12px",
-                            borderRadius: 6,
-                            border: "1px solid var(--color-light-sandalwood)",
-                            background: "var(--color-jasmine-raised)",
-                            fontSize: 13,
-                          }}
+                          className={`flex-1 ${modalInputCls}`}
                         />
                         <button
                           type="button"
@@ -1364,14 +953,7 @@ export default function AdminTemplesPage() {
                             const updated = formData.architecturalHighlights?.filter((_, i) => i !== idx);
                             setFormData({ ...formData, architecturalHighlights: updated });
                           }}
-                          style={{
-                            padding: "6px 10px",
-                            background: "none",
-                            border: "1px solid var(--color-light-sandalwood)",
-                            borderRadius: 4,
-                            color: "var(--color-kumkum)",
-                            cursor: "pointer",
-                          }}
+                          className="px-2.5 py-1.5 bg-transparent border border-border rounded-sm text-accent cursor-pointer hover:bg-accent-soft"
                         >
                           <Trash2 size={14} />
                         </button>
@@ -1383,11 +965,11 @@ export default function AdminTemplesPage() {
 
               {/* TAB 4: EPIGRAPHY & INSCRIPTIONS */}
               {activeTab === "epigraphy" && (
-                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                <div className="flex flex-col gap-4">
+                  <div className="flex justify-between items-center">
                     <div>
-                      <h3 style={{ margin: 0, fontSize: 14, fontWeight: 700 }}>Epigraphical Inscriptions Registry</h3>
-                      <small style={{ color: "var(--color-soft-stone)" }}>
+                      <h3 className="m-0 text-sm font-bold text-text-primary">Epigraphical Inscriptions Registry</h3>
+                      <small className="text-text-muted">
                         Primary lithic and copper-plate records found at this temple site
                       </small>
                     </div>
@@ -1410,42 +992,25 @@ export default function AdminTemplesPage() {
                           epigraphicalRecords: [...(formData.epigraphicalRecords || []), newRecord],
                         });
                       }}
-                      style={{
-                        padding: "6px 12px",
-                        background: "var(--color-kumkum)",
-                        color: "#fff",
-                        border: "none",
-                        borderRadius: 4,
-                        fontSize: 12,
-                        fontWeight: 600,
-                        cursor: "pointer",
-                      }}
+                      className="px-3 py-1.5 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-xs font-semibold cursor-pointer"
                     >
                       + Add Inscription Record
                     </button>
                   </div>
 
                   {formData.epigraphicalRecords?.length === 0 ? (
-                    <div style={{ padding: 24, textAlign: "center", color: "var(--color-soft-stone)", fontSize: 13 }}>
+                    <div className="p-6 text-center text-text-muted text-[13px]">
                       No epigraphical records added yet. Click "+ Add Inscription Record" to attach primary citations.
                     </div>
                   ) : (
                     formData.epigraphicalRecords?.map((rec, idx) => (
                       <div
                         key={idx}
-                        style={{
-                          padding: 16,
-                          background: "var(--color-pale-sandalwood)",
-                          borderRadius: 8,
-                          border: "1px solid var(--color-light-sandalwood)",
-                          display: "flex",
-                          flexDirection: "column",
-                          gap: 10,
-                        }}
+                        className="p-4 bg-surface-alt rounded-md border border-border flex flex-col gap-2.5"
                       >
-                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 10 }}>
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
                           <div>
-                            <label style={{ fontSize: 11, fontWeight: 700 }}>Inscription ID</label>
+                            <label className="text-[11px] font-bold text-text-primary">Inscription ID</label>
                             <input
                               type="text"
                               value={rec.inscriptionId}
@@ -1454,12 +1019,12 @@ export default function AdminTemplesPage() {
                                 updated[idx].inscriptionId = e.target.value;
                                 setFormData({ ...formData, epigraphicalRecords: updated });
                               }}
-                              style={{ width: "100%", padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-light-sandalwood)", fontSize: 12 }}
+                              className="w-full px-2 py-1.5 rounded-sm border border-border bg-surface text-text-primary text-xs"
                             />
                           </div>
 
                           <div>
-                            <label style={{ fontSize: 11, fontWeight: 700 }}>Ruler / Inscriber</label>
+                            <label className="text-[11px] font-bold text-text-primary">Ruler / Inscriber</label>
                             <input
                               type="text"
                               value={rec.ruler}
@@ -1468,12 +1033,12 @@ export default function AdminTemplesPage() {
                                 updated[idx].ruler = e.target.value;
                                 setFormData({ ...formData, epigraphicalRecords: updated });
                               }}
-                              style={{ width: "100%", padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-light-sandalwood)", fontSize: 12 }}
+                              className="w-full px-2 py-1.5 rounded-sm border border-border bg-surface text-text-primary text-xs"
                             />
                           </div>
 
                           <div>
-                            <label style={{ fontSize: 11, fontWeight: 700 }}>Year / Period</label>
+                            <label className="text-[11px] font-bold text-text-primary">Year / Period</label>
                             <input
                               type="text"
                               value={rec.year}
@@ -1482,13 +1047,13 @@ export default function AdminTemplesPage() {
                                 updated[idx].year = e.target.value;
                                 setFormData({ ...formData, epigraphicalRecords: updated });
                               }}
-                              style={{ width: "100%", padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-light-sandalwood)", fontSize: 12 }}
+                              className="w-full px-2 py-1.5 rounded-sm border border-border bg-surface text-text-primary text-xs"
                             />
                           </div>
                         </div>
 
                         <div>
-                          <label style={{ fontSize: 11, fontWeight: 700 }}>Epigraph Content Summary</label>
+                          <label className="text-[11px] font-bold text-text-primary">Epigraph Content Summary</label>
                           <textarea
                             rows={2}
                             value={rec.summary}
@@ -1497,11 +1062,11 @@ export default function AdminTemplesPage() {
                               updated[idx].summary = e.target.value;
                               setFormData({ ...formData, epigraphicalRecords: updated });
                             }}
-                            style={{ width: "100%", padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-light-sandalwood)", fontSize: 12 }}
+                            className="w-full px-2 py-1.5 rounded-sm border border-border bg-surface text-text-primary text-xs"
                           />
                         </div>
 
-                        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+                        <div className="flex justify-between items-center gap-2">
                           <input
                             type="text"
                             placeholder="Source Citation (e.g. Epigraphia Indica Vol XXVI, pp. 62-67)"
@@ -1511,7 +1076,7 @@ export default function AdminTemplesPage() {
                               updated[idx].sourceReference = e.target.value;
                               setFormData({ ...formData, epigraphicalRecords: updated });
                             }}
-                            style={{ flex: 1, maxWidth: 400, padding: "6px 8px", borderRadius: 4, border: "1px solid var(--color-light-sandalwood)", fontSize: 12 }}
+                            className="flex-1 max-w-[400px] px-2 py-1.5 rounded-sm border border-border bg-surface text-text-primary text-xs"
                           />
 
                           <button
@@ -1520,15 +1085,7 @@ export default function AdminTemplesPage() {
                               const updated = formData.epigraphicalRecords?.filter((_, i) => i !== idx);
                               setFormData({ ...formData, epigraphicalRecords: updated });
                             }}
-                            style={{
-                              padding: "4px 8px",
-                              background: "none",
-                              border: "1px solid var(--color-light-sandalwood)",
-                              borderRadius: 4,
-                              color: "var(--color-kumkum)",
-                              cursor: "pointer",
-                              fontSize: 11,
-                            }}
+                            className="px-2 py-1 bg-transparent border border-border rounded-sm text-accent cursor-pointer text-[11px] hover:bg-accent-soft"
                           >
                             Delete Record
                           </button>
@@ -1541,12 +1098,10 @@ export default function AdminTemplesPage() {
 
               {/* TAB 5: FESTIVALS & LOGISTICS */}
               {activeTab === "logistics" && (
-                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div className="flex flex-col gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                        Darshan Timings
-                      </label>
+                      <label className={modalLabelCls}>Darshan Timings</label>
                       <input
                         type="text"
                         value={formData.logistics?.timings || ""}
@@ -1557,14 +1112,12 @@ export default function AdminTemplesPage() {
                           })
                         }
                         placeholder="06:00 AM – 12:30 PM & 04:00 PM – 08:30 PM"
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                        className={modalInputCls}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                        Dress Code Policy
-                      </label>
+                      <label className={modalLabelCls}>Dress Code Policy</label>
                       <input
                         type="text"
                         value={formData.logistics?.dressCode || ""}
@@ -1575,14 +1128,12 @@ export default function AdminTemplesPage() {
                           })
                         }
                         placeholder="Traditional attire required (Dhoti/Kurta for men, Saree for women)"
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                        className={modalInputCls}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                        Nearest Railway Station
-                      </label>
+                      <label className={modalLabelCls}>Nearest Railway Station</label>
                       <input
                         type="text"
                         value={formData.logistics?.nearestRail || ""}
@@ -1593,14 +1144,12 @@ export default function AdminTemplesPage() {
                           })
                         }
                         placeholder="e.g. Samalkot Junction (12 km)"
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                        className={modalInputCls}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                        Nearest Airport
-                      </label>
+                      <label className={modalLabelCls}>Nearest Airport</label>
                       <input
                         type="text"
                         value={formData.logistics?.nearestAirport || ""}
@@ -1611,13 +1160,13 @@ export default function AdminTemplesPage() {
                           })
                         }
                         placeholder="e.g. Rajahmundry Airport (RJA) - 45 km"
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                        className={modalInputCls}
                       />
                     </div>
                   </div>
 
-                  <div style={{ display: "flex", gap: 24, padding: "12px 16px", background: "var(--color-pale-sandalwood)", borderRadius: 6 }}>
-                    <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: 13 }}>
+                  <div className="flex flex-wrap gap-6 px-4 py-3 bg-surface-alt rounded-sm">
+                    <label className="flex items-center gap-2 cursor-pointer text-[13px] text-text-primary">
                       <input
                         type="checkbox"
                         checked={formData.logistics?.accommodationAvailable}
@@ -1631,7 +1180,7 @@ export default function AdminTemplesPage() {
                       <span>Devasthanam Choultries Available</span>
                     </label>
 
-                    <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: 13 }}>
+                    <label className="flex items-center gap-2 cursor-pointer text-[13px] text-text-primary">
                       <input
                         type="checkbox"
                         checked={formData.logistics?.annadanamAvailable}
@@ -1645,7 +1194,7 @@ export default function AdminTemplesPage() {
                       <span>Free Daily Nitya Annadanam</span>
                     </label>
 
-                    <label style={{ display: "flex", alignItems: "center", gap: 8, cursor: "pointer", fontSize: 13 }}>
+                    <label className="flex items-center gap-2 cursor-pointer text-[13px] text-text-primary">
                       <input
                         type="checkbox"
                         checked={formData.logistics?.stepFreeApproach}
@@ -1664,12 +1213,10 @@ export default function AdminTemplesPage() {
 
               {/* TAB 6: GEO COORDINATES & MEDIA */}
               {activeTab === "geo_media" && (
-                <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div className="flex flex-col gap-4">
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <div>
-                      <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                        Latitude (Decimal Degrees)
-                      </label>
+                      <label className={modalLabelCls}>Latitude (Decimal Degrees)</label>
                       <input
                         type="number"
                         step="any"
@@ -1680,14 +1227,12 @@ export default function AdminTemplesPage() {
                             coordinates: { lat: parseFloat(e.target.value) || 0, lng: formData.coordinates?.lng || 0 },
                           })
                         }
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                        className={modalInputCls}
                       />
                     </div>
 
                     <div>
-                      <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                        Longitude (Decimal Degrees)
-                      </label>
+                      <label className={modalLabelCls}>Longitude (Decimal Degrees)</label>
                       <input
                         type="number"
                         step="any"
@@ -1698,15 +1243,13 @@ export default function AdminTemplesPage() {
                             coordinates: { lat: formData.coordinates?.lat || 0, lng: parseFloat(e.target.value) || 0 },
                           })
                         }
-                        style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                        className={modalInputCls}
                       />
                     </div>
                   </div>
 
                   <div>
-                    <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                      Primary Image URL
-                    </label>
+                    <label className={modalLabelCls}>Primary Image URL</label>
                     <input
                       type="url"
                       value={formData.images?.[0]?.url || ""}
@@ -1720,14 +1263,14 @@ export default function AdminTemplesPage() {
                         setFormData({ ...formData, images: updatedImages });
                       }}
                       placeholder="/images/temple-placeholder.svg"
-                      style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                      className={modalInputCls}
                     />
                     {formData.images?.[0]?.url && (
-                      <div style={{ marginTop: 8 }}>
+                      <div className="mt-2">
                         <img
                           src={formData.images[0].url}
                           alt="Preview"
-                          style={{ maxHeight: 160, borderRadius: 6, border: "1px solid var(--color-light-sandalwood)" }}
+                          className="max-h-40 rounded-sm border border-border"
                         />
                       </div>
                     )}
@@ -1736,52 +1279,23 @@ export default function AdminTemplesPage() {
               )}
 
               {/* Modal Footer Controls */}
-              <div
-                style={{
-                  marginTop: 24,
-                  paddingTop: 16,
-                  borderTop: "1px solid var(--color-light-sandalwood)",
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "center",
-                }}
-              >
-                <div style={{ fontSize: 12, color: "var(--color-soft-stone)" }}>
+              <div className="mt-6 pt-4 border-t border-border flex justify-between items-center flex-wrap gap-3">
+                <div className="text-xs text-text-muted">
                   * Required fields will be validated before persisting to database
                 </div>
 
-                <div style={{ display: "flex", gap: 10 }}>
+                <div className="flex gap-2.5">
                   <button
                     type="button"
                     onClick={() => setIsEditorOpen(false)}
-                    style={{
-                      padding: "8px 16px",
-                      background: "var(--color-pale-sandalwood)",
-                      border: "1px solid var(--color-light-sandalwood)",
-                      borderRadius: 6,
-                      fontSize: 13,
-                      cursor: "pointer",
-                    }}
+                    className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:bg-surface"
                   >
                     Cancel
                   </button>
 
                   <button
                     type="submit"
-                    style={{
-                      padding: "8px 20px",
-                      background: "var(--color-kumkum)",
-                      color: "#fff",
-                      border: "none",
-                      borderRadius: 6,
-                      fontSize: 13,
-                      fontWeight: 600,
-                      cursor: "pointer",
-                      display: "flex",
-                      alignItems: "center",
-                      gap: 6,
-                      boxShadow: "0 2px 6px rgba(197, 40, 61, 0.2)",
-                    }}
+                    className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5 shadow-xs"
                   >
                     <Save size={15} />
                     <span>Save Temple Record</span>
@@ -1795,62 +1309,23 @@ export default function AdminTemplesPage() {
 
       {/* Delete Confirmation Modal */}
       {deletingTemple && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 440,
-              background: "var(--color-jasmine-raised)",
-              borderRadius: 8,
-              border: "1px solid var(--color-light-sandalwood)",
-              padding: 24,
-              boxShadow: "0 20px 40px rgba(0, 0, 0, 0.2)",
-            }}
-          >
-            <div style={{ display: "flex", alignItems: "center", gap: 12, marginBottom: 16 }}>
-              <div
-                style={{
-                  width: 40,
-                  height: 40,
-                  borderRadius: "50%",
-                  background: "rgba(197, 40, 61, 0.1)",
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <AlertTriangle size={22} color="var(--color-kumkum)" />
+        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
+          <div className="w-full max-w-[440px] bg-surface rounded-lg border border-border p-6 shadow-xl">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="w-10 h-10 rounded-full bg-accent-soft flex items-center justify-center shrink-0">
+                <AlertTriangle size={22} className="text-accent" />
               </div>
-              <h3 style={{ margin: 0, fontSize: 16, fontWeight: 700 }}>Archive this temple?</h3>
+              <h3 className="m-0 text-base font-bold text-text-primary">Archive this temple?</h3>
             </div>
 
-            <p style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-black-stone)", marginBottom: 20 }}>
+            <p className="text-[13px] leading-relaxed text-text-primary mb-5">
               <strong>&ldquo;{deletingTemple.name.en}&rdquo;</strong> will be archived and taken off the public atlas. Its inscriptions, timings and sthala purana stay on file, and you can restore it by changing its status.
             </p>
 
-            <div style={{ display: "flex", justifyContent: "flex-end", gap: 10 }}>
+            <div className="flex justify-end gap-2.5">
               <button
                 onClick={() => setDeletingTemple(null)}
-                style={{
-                  padding: "8px 14px",
-                  background: "var(--color-pale-sandalwood)",
-                  border: "1px solid var(--color-light-sandalwood)",
-                  borderRadius: 6,
-                  fontSize: 13,
-                  cursor: "pointer",
-                }}
+                className="px-3.5 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:bg-surface"
               >
                 Cancel
               </button>
@@ -1860,16 +1335,7 @@ export default function AdminTemplesPage() {
                   deleteTemple(deletingTemple.slug);
                   setDeletingTemple(null);
                 }}
-                style={{
-                  padding: "8px 16px",
-                  background: "var(--color-kumkum)",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: 6,
-                  fontSize: 13,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
+                className="px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer"
               >
                 Archive record
               </button>

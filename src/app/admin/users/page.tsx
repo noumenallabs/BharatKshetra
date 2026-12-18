@@ -72,10 +72,10 @@ export default function AdminUsersPage() {
     <div className="space-y-6">
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight text-stone-900">
+          <h1 className="text-2xl font-bold tracking-tight text-text-primary">
             Editorial Staff & Role Management
           </h1>
-          <p className="text-sm text-stone-500 mt-0.5">
+          <p className="text-sm text-text-muted mt-0.5">
             Role-based access control with separation of duties enforcement.
           </p>
           <NotSavedNotice>
@@ -87,8 +87,7 @@ export default function AdminUsersPage() {
           type="button"
           disabled
           title="Inviting staff isn't built yet"
-          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-xs shadow-2xs text-white opacity-50 cursor-not-allowed"
-          style={{ backgroundColor: "var(--color-kumkum)" }}
+          className="inline-flex items-center gap-2 px-3.5 py-2 text-xs font-semibold rounded-sm shadow-2xs bg-accent text-surface opacity-50 cursor-not-allowed"
         >
           <UserPlus size={14} />
           <span>Invite Editorial Member</span>
@@ -97,32 +96,21 @@ export default function AdminUsersPage() {
 
       <div className="flex items-center gap-3">
         <div className="relative flex-1 max-w-md">
-          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-stone-400" />
+          <Search size={14} className="absolute left-3 top-1/2 -translate-y-1/2 text-text-muted" />
           <input
             type="text"
             placeholder="Search by name, email, or role..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-xs border bg-white focus:outline-none focus:ring-1"
-            style={{ borderColor: "var(--color-light-sandalwood)" }}
+            className="w-full pl-9 pr-3 py-1.5 text-xs rounded-sm border border-border bg-surface text-text-primary focus:outline-none focus:ring-1 focus:ring-accent"
           />
         </div>
       </div>
 
-      <div
-        className="rounded-sm border overflow-hidden bg-white shadow-2xs"
-        style={{ borderColor: "var(--color-light-sandalwood)" }}
-      >
+      <div className="rounded-sm border border-border overflow-hidden bg-surface shadow-2xs">
         <table className="w-full text-left text-xs border-collapse">
           <thead>
-            <tr
-              className="border-b font-semibold uppercase tracking-wider"
-              style={{
-                backgroundColor: "var(--color-pale-sandalwood)",
-                borderColor: "var(--color-light-sandalwood)",
-                color: "var(--color-black-stone)",
-              }}
-            >
+            <tr className="border-b border-border bg-surface-alt text-text-primary font-semibold uppercase tracking-wider">
               <th className="py-2.5 px-4">Member</th>
               <th className="py-2.5 px-4">Assigned Role</th>
               <th className="py-2.5 px-4">Status</th>
@@ -130,38 +118,30 @@ export default function AdminUsersPage() {
               <th className="py-2.5 px-4 text-right">Actions</th>
             </tr>
           </thead>
-          <tbody className="divide-y" style={{ borderColor: "var(--color-light-sandalwood)" }}>
+          <tbody className="divide-y divide-border">
             {filtered.map((user) => (
-              <tr key={user.id} className="hover:bg-[#FFFAF3]">
+              <tr key={user.id} className="hover:bg-surface-alt/50">
                 <td className="py-3 px-4">
-                  <div className="font-semibold text-stone-900">{user.name}</div>
-                  <div className="text-stone-500 font-mono text-[11px]">{user.email}</div>
+                  <div className="font-semibold text-text-primary">{user.name}</div>
+                  <div className="text-text-muted font-mono text-[11px]">{user.email}</div>
                 </td>
                 <td className="py-3 px-4">
-                  <span
-                    className="inline-flex items-center gap-1 px-2 py-0.5 rounded-xs font-mono font-medium text-[11px] uppercase border"
-                    style={{
-                      backgroundColor: "var(--color-jasmine-canvas)",
-                      borderColor: "var(--color-sandalwood)",
-                      color: "var(--color-black-stone)",
-                    }}
-                  >
-                    <Shield size={11} style={{ color: "var(--color-aged-brass)" }} />
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-sm font-mono font-medium text-[11px] uppercase border border-border-strong bg-canvas text-text-primary">
+                    <Shield size={11} className="text-accent-brass" />
                     <span>{user.role}</span>
                   </span>
                 </td>
                 <td className="py-3 px-4">
-                  <span className="inline-flex items-center gap-1 text-emerald-700 font-medium">
+                  <span className="inline-flex items-center gap-1 text-status-verified font-medium">
                     <CheckCircle2 size={12} />
                     <span>Active</span>
                   </span>
                 </td>
-                <td className="py-3 px-4 text-stone-500">{user.lastActive}</td>
+                <td className="py-3 px-4 text-text-muted">{user.lastActive}</td>
                 <td className="py-3 px-4 text-right">
                   <button
                     type="button"
-                    className="text-[11px] font-semibold hover:underline"
-                    style={{ color: "var(--color-kumkum)" }}
+                    className="text-[11px] font-semibold text-accent hover:underline"
                   >
                     Edit Role
                   </button>

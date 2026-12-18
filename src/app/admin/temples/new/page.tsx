@@ -250,46 +250,32 @@ export default function NewTemplePage() {
     { id: "media", label: "Media & Citations", icon: ImageIcon },
   ];
 
+  const inputCls = "w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]";
+  const teluguInputCls = `${inputCls} font-sacred`;
+  const labelCls = "block text-xs font-bold mb-1.5 text-text-primary";
+
   return (
-    <div style={{ maxWidth: 1100 }}>
+    <div className="max-w-[1100px]">
       {/* Top Header Row */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+      <div className="flex justify-between items-center mb-5 flex-wrap gap-3">
+        <div className="flex items-center gap-3">
           <Link
             href="/admin/temples"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "6px 12px",
-              background: "var(--color-jasmine-raised)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              fontSize: 13,
-              color: "var(--color-black-stone)",
-              textDecoration: "none",
-            }}
+            className="flex items-center gap-1.5 px-3 py-1.5 bg-surface border border-border rounded-sm text-[13px] text-text-primary no-underline hover:bg-surface-alt"
           >
             <ArrowLeft size={16} />
             <span>Back to Temples</span>
           </Link>
-          <h1 style={{ margin: 0, fontSize: 24, fontWeight: 700, color: "var(--color-black-stone)" }}>
+          <h1 className="m-0 text-2xl font-bold text-text-primary">
             New Temple Record
           </h1>
         </div>
 
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+        <div className="flex items-center gap-3">
           <select
             value={formData.status}
             onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
-            style={{
-              padding: "8px 12px",
-              borderRadius: 6,
-              border: "1px solid var(--color-light-sandalwood)",
-              background: "var(--color-jasmine-raised)",
-              fontSize: 13,
-              fontWeight: 600,
-            }}
+            className="px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px] font-semibold"
           >
             <option value="published">Published</option>
             <option value="review">In Review</option>
@@ -299,20 +285,7 @@ export default function NewTemplePage() {
 
           <button
             onClick={handleSubmit}
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "8px 18px",
-              background: "var(--color-kumkum)",
-              color: "#fff",
-              border: "none",
-              borderRadius: 6,
-              fontSize: 13,
-              fontWeight: 600,
-              cursor: "pointer",
-              boxShadow: "0 2px 6px rgba(197, 40, 61, 0.2)",
-            }}
+            className="flex items-center gap-1.5 px-4.5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer shadow-xs"
           >
             <Save size={16} />
             <span>Create Temple</span>
@@ -321,16 +294,7 @@ export default function NewTemplePage() {
       </div>
 
       {/* Tabs Row */}
-      <div
-        style={{
-          display: "flex",
-          borderBottom: "1px solid var(--color-light-sandalwood)",
-          marginBottom: 24,
-          background: "var(--color-jasmine-raised)",
-          borderRadius: "8px 8px 0 0",
-          overflowX: "auto",
-        }}
-      >
+      <div className="flex border-b border-border mb-6 bg-surface rounded-t-md overflow-x-auto">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -339,20 +303,11 @@ export default function NewTemplePage() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id as any)}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                gap: 8,
-                padding: "12px 18px",
-                border: "none",
-                background: isActive ? "var(--color-pale-sandalwood)" : "transparent",
-                borderBottom: isActive ? "3px solid var(--color-kumkum)" : "3px solid transparent",
-                color: isActive ? "var(--color-kumkum)" : "var(--color-black-stone)",
-                fontWeight: isActive ? 700 : 500,
-                fontSize: 13,
-                cursor: "pointer",
-                whiteSpace: "nowrap",
-              }}
+              className={`flex items-center gap-2 px-4.5 py-3 border-0 border-b-[3px] text-[13px] cursor-pointer whitespace-nowrap ${
+                isActive
+                  ? "bg-surface-alt border-b-accent text-accent font-bold"
+                  : "bg-transparent border-b-transparent text-text-primary font-medium hover:bg-surface-alt/50"
+              }`}
             >
               <Icon size={16} />
               <span>{tab.label}</span>
@@ -364,85 +319,69 @@ export default function NewTemplePage() {
       {/* Tab Content Container */}
       <form
         onSubmit={handleSubmit}
-        style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
-          borderRadius: "0 0 8px 8px",
-          padding: 24,
-          display: "flex",
-          flexDirection: "column",
-          gap: 20,
-        }}
+        className="bg-surface border border-border rounded-b-md p-6 flex flex-col gap-5"
       >
         {/* Tab 1: General */}
         {activeTab === "general" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+          <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Temple Name (English) *
-                </label>
+                <label className={labelCls}>Temple Name (English) *</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Srikalahasteeswara Temple"
                   value={formData.name?.en || ""}
                   onChange={(e) => setFormData({ ...formData, name: { ...formData.name!, en: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Temple Name (Telugu)
-                </label>
+                <label className={labelCls}>Temple Name (Telugu)</label>
                 <input
                   type="text"
+                  lang="te"
                   placeholder="ఉదా: శ్రీకాళహస్తీశ్వర స్వామి దేవస్థానం"
                   value={formData.name?.te || ""}
                   onChange={(e) => setFormData({ ...formData, name: { ...formData.name!, te: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontFamily: "var(--font-telugu), serif", fontSize: 13 }}
+                  className={teluguInputCls}
                 />
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Locality / Town (English)
-                </label>
+                <label className={labelCls}>Locality / Town (English)</label>
                 <input
                   type="text"
                   placeholder="e.g. Srikalahasti"
                   value={formData.locality?.en || ""}
                   onChange={(e) => setFormData({ ...formData, locality: { ...formData.locality!, en: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Locality / Town (Telugu)
-                </label>
+                <label className={labelCls}>Locality / Town (Telugu)</label>
                 <input
                   type="text"
+                  lang="te"
                   placeholder="ఉదా: శ్రీకాళహస్తి"
                   value={formData.locality?.te || ""}
                   onChange={(e) => setFormData({ ...formData, locality: { ...formData.locality!, te: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontFamily: "var(--font-telugu), serif", fontSize: 13 }}
+                  className={teluguInputCls}
                 />
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  District *
-                </label>
+                <label className={labelCls}>District *</label>
                 <select
                   value={formData.districtSlug}
                   onChange={(e) => handleDistrictChange(e.target.value)}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 >
                   {districts.map((d) => (
                     <option key={d.slug} value={d.slug}>
@@ -453,80 +392,68 @@ export default function NewTemplePage() {
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Primary Deity
-                </label>
+                <label className={labelCls}>Primary Deity</label>
                 <input
                   type="text"
                   value={formData.primaryDeity || ""}
                   onChange={(e) => setFormData({ ...formData, primaryDeity: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Tradition
-                </label>
+                <label className={labelCls}>Tradition</label>
                 <input
                   type="text"
                   value={formData.tradition || ""}
                   onChange={(e) => setFormData({ ...formData, tradition: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Dynasty
-                </label>
+                <label className={labelCls}>Dynasty</label>
                 <input
                   type="text"
                   placeholder="e.g. Eastern Chalukya / Vijayanagara / Chola"
                   value={formData.dynasty || ""}
                   onChange={(e) => setFormData({ ...formData, dynasty: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Architecture Style
-                </label>
+                <label className={labelCls}>Architecture Style</label>
                 <input
                   type="text"
                   placeholder="e.g. Dravidian / Kalinga Confluence"
                   value={formData.architectureStyle || ""}
                   onChange={(e) => setFormData({ ...formData, architectureStyle: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Century / Era (CE)
-                </label>
+                <label className={labelCls}>Century / Era (CE)</label>
                 <input
                   type="text"
                   placeholder="e.g. 11th Century CE"
                   value={formData.century || ""}
                   onChange={(e) => setFormData({ ...formData, century: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 16 }}>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Geographic Setting
-                </label>
+                <label className={labelCls}>Geographic Setting</label>
                 <select
                   value={formData.setting}
                   onChange={(e) => setFormData({ ...formData, setting: e.target.value as any })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 >
                   <option value="Town">Town</option>
                   <option value="Hill">Hill</option>
@@ -540,28 +467,24 @@ export default function NewTemplePage() {
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Latitude
-                </label>
+                <label className={labelCls}>Latitude</label>
                 <input
                   type="number"
                   step="any"
                   value={formData.coordinates?.lat || 16.5}
                   onChange={(e) => setFormData({ ...formData, coordinates: { lat: parseFloat(e.target.value) || 0, lng: formData.coordinates?.lng || 0 } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Longitude
-                </label>
+                <label className={labelCls}>Longitude</label>
                 <input
                   type="number"
                   step="any"
                   value={formData.coordinates?.lng || 80.5}
                   onChange={(e) => setFormData({ ...formData, coordinates: { lat: formData.coordinates?.lat || 0, lng: parseFloat(e.target.value) || 0 } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
             </div>
@@ -570,70 +493,61 @@ export default function NewTemplePage() {
 
         {/* Tab 2: Sthala Purana */}
         {activeTab === "purana" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div className="flex flex-col gap-4">
             <div>
-              <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                Sthala Purana Narrative (English)
-              </label>
+              <label className={labelCls}>Sthala Purana Narrative (English)</label>
               <textarea
                 rows={4}
                 placeholder="Sacred narrative of deity manifestation, mythological origins, and historical revelations..."
                 value={formData.sthalaPurana || ""}
                 onChange={(e) => setFormData({ ...formData, sthalaPurana: e.target.value })}
-                style={{ width: "100%", padding: "10px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                className={`${inputCls} py-2.5`}
               />
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                Sthala Purana Narrative (Telugu)
-              </label>
+              <label className={labelCls}>Sthala Purana Narrative (Telugu)</label>
               <textarea
                 rows={3}
+                lang="te"
                 placeholder="స్థల పురాణం మరియు ఆలయ ప్రాశస్త్యం..."
                 value={formData.sthalaPuranaTe || ""}
                 onChange={(e) => setFormData({ ...formData, sthalaPuranaTe: e.target.value })}
-                style={{ width: "100%", padding: "10px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontFamily: "var(--font-telugu), serif", fontSize: 13 }}
+                className={`${teluguInputCls} py-2.5`}
               />
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Sthala Vriksha (Sacred Tree)
-                </label>
+                <label className={labelCls}>Sthala Vriksha (Sacred Tree)</label>
                 <input
                   type="text"
                   placeholder="e.g. Bilva / Parijata / Vata Vriksha"
                   value={formData.sthalaVriksha || ""}
                   onChange={(e) => setFormData({ ...formData, sthalaVriksha: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Sacred Tirtha / Pushkarini Tank
-                </label>
+                <label className={labelCls}>Sacred Tirtha / Pushkarini Tank</label>
                 <input
                   type="text"
                   placeholder="e.g. Swarnamukhi / Gangadhara Theertham"
                   value={formData.sacredTirtha || ""}
                   onChange={(e) => setFormData({ ...formData, sacredTirtha: e.target.value })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                Overview Summary (English)
-              </label>
+              <label className={labelCls}>Overview Summary (English)</label>
               <textarea
                 rows={3}
                 value={formData.overview || ""}
                 onChange={(e) => setFormData({ ...formData, overview: e.target.value })}
-                style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                className={inputCls}
               />
             </div>
           </div>
@@ -641,49 +555,38 @@ export default function NewTemplePage() {
 
         {/* Tab 3: Architecture */}
         {activeTab === "architecture" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div className="flex flex-col gap-4">
             <div>
-              <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                Architectural Highlights & Distinct Features
-              </label>
+              <label className={labelCls}>Architectural Highlights & Distinct Features</label>
 
-              <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
+              <div className="flex gap-2 mb-3">
                 <input
                   type="text"
                   placeholder="e.g. Monolithic stone chariot with detailed wheels"
                   value={highlightInput}
                   onChange={(e) => setHighlightInput(e.target.value)}
-                  style={{ flex: 1, padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={`flex-1 ${inputCls}`}
                 />
                 <button
                   type="button"
                   onClick={handleAddHighlight}
-                  style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer" }}
+                  className="px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-xs font-semibold cursor-pointer"
                 >
                   Add Feature
                 </button>
               </div>
 
-              <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
+              <div className="flex flex-col gap-2">
                 {formData.architecturalHighlights?.map((hl, idx) => (
                   <div
                     key={idx}
-                    style={{
-                      display: "flex",
-                      alignItems: "center",
-                      justifyContent: "space-between",
-                      padding: "8px 12px",
-                      background: "var(--color-pale-sandalwood)",
-                      borderRadius: 6,
-                      border: "1px solid var(--color-light-sandalwood)",
-                      fontSize: 13,
-                    }}
+                    className="flex items-center justify-between px-3 py-2 bg-surface-alt rounded-sm border border-border text-[13px] text-text-primary"
                   >
                     <span>• {hl}</span>
                     <button
                       type="button"
                       onClick={() => handleRemoveHighlight(idx)}
-                      style={{ background: "none", border: "none", color: "var(--color-kumkum)", cursor: "pointer" }}
+                      className="bg-transparent border-0 text-accent cursor-pointer"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -696,30 +599,18 @@ export default function NewTemplePage() {
 
         {/* Tab 4: Epigraphy */}
         {activeTab === "epigraphy" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+          <div className="flex flex-col gap-4">
+            <div className="flex justify-between items-center">
               <div>
-                <strong style={{ fontSize: 14 }}>Lithic Inscriptions & Epigraphical Records</strong>
-                <div style={{ fontSize: 12, color: "var(--color-soft-stone)" }}>
+                <strong className="text-sm text-text-primary">Lithic Inscriptions & Epigraphical Records</strong>
+                <div className="text-xs text-text-muted">
                   Document primary stone and copper-plate inscriptions associated with this kshetra
                 </div>
               </div>
               <button
                 type="button"
                 onClick={handleAddInscription}
-                style={{
-                  display: "flex",
-                  alignItems: "center",
-                  gap: 4,
-                  padding: "6px 12px",
-                  background: "var(--color-kumkum)",
-                  color: "#fff",
-                  border: "none",
-                  borderRadius: 6,
-                  fontSize: 12,
-                  fontWeight: 600,
-                  cursor: "pointer",
-                }}
+                className="flex items-center gap-1 px-3 py-1.5 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-xs font-semibold cursor-pointer"
               >
                 <Plus size={14} />
                 <span>Add Inscription</span>
@@ -727,40 +618,32 @@ export default function NewTemplePage() {
             </div>
 
             {formData.epigraphicalRecords?.length === 0 ? (
-              <div style={{ padding: 24, textAlign: "center", background: "var(--color-pale-sandalwood)", borderRadius: 6, color: "var(--color-soft-stone)", fontSize: 13 }}>
+              <div className="p-6 text-center bg-surface-alt rounded-sm text-text-muted text-[13px]">
                 No inscriptions recorded yet. Click "+ Add Inscription" to register an epigraph.
               </div>
             ) : (
-              <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+              <div className="flex flex-col gap-3">
                 {formData.epigraphicalRecords?.map((ins, idx) => (
                   <div
                     key={idx}
-                    style={{
-                      padding: 14,
-                      background: "var(--color-pale-sandalwood)",
-                      borderRadius: 6,
-                      border: "1px solid var(--color-light-sandalwood)",
-                      display: "flex",
-                      flexDirection: "column",
-                      gap: 8,
-                    }}
+                    className="p-3.5 bg-surface-alt rounded-sm border border-border flex flex-col gap-2"
                   >
-                    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-                      <strong style={{ fontSize: 13, color: "var(--color-black-stone)" }}>
+                    <div className="flex justify-between items-center">
+                      <strong className="text-[13px] text-text-primary">
                         {ins.inscriptionId} — {ins.ruler} ({ins.year})
                       </strong>
                       <button
                         type="button"
                         onClick={() => handleRemoveInscription(idx)}
-                        style={{ background: "none", border: "none", color: "var(--color-kumkum)", cursor: "pointer" }}
+                        className="bg-transparent border-0 text-accent cursor-pointer"
                       >
                         <Trash2 size={14} />
                       </button>
                     </div>
-                    <div style={{ fontSize: 12, color: "var(--color-black-stone)" }}>
+                    <div className="text-xs text-text-primary">
                       {ins.summary}
                     </div>
-                    <small style={{ color: "var(--color-aged-brass)" }}>
+                    <small className="text-accent-brass">
                       Source: {ins.sourceReference || "State Archaeology Archives"}
                     </small>
                   </div>
@@ -772,63 +655,55 @@ export default function NewTemplePage() {
 
         {/* Tab 5: Logistics */}
         {activeTab === "logistics" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+          <div className="flex flex-col gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Visiting Hours / Timings
-                </label>
+                <label className={labelCls}>Visiting Hours / Timings</label>
                 <input
                   type="text"
                   value={formData.logistics?.timings || ""}
                   onChange={(e) => setFormData({ ...formData, logistics: { ...formData.logistics!, timings: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Dress Code Guidance
-                </label>
+                <label className={labelCls}>Dress Code Guidance</label>
                 <input
                   type="text"
                   value={formData.logistics?.dressCode || ""}
                   onChange={(e) => setFormData({ ...formData, logistics: { ...formData.logistics!, dressCode: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Nearest Railway Hub
-                </label>
+                <label className={labelCls}>Nearest Railway Hub</label>
                 <input
                   type="text"
                   placeholder="e.g. Tirupati Main (TPTY) - 2 km"
                   value={formData.logistics?.nearestRail || ""}
                   onChange={(e) => setFormData({ ...formData, logistics: { ...formData.logistics!, nearestRail: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
 
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Nearest Airport Hub
-                </label>
+                <label className={labelCls}>Nearest Airport Hub</label>
                 <input
                   type="text"
                   placeholder="e.g. Tirupati Airport (TIR) - 14 km"
                   value={formData.logistics?.nearestAirport || ""}
                   onChange={(e) => setFormData({ ...formData, logistics: { ...formData.logistics!, nearestAirport: e.target.value } })}
-                  style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={inputCls}
                 />
               </div>
             </div>
 
-            <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 16 }}>
-              <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, cursor: "pointer" }}>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <label className="flex items-center gap-2 text-[13px] text-text-primary cursor-pointer">
                 <input
                   type="checkbox"
                   checked={formData.logistics?.accommodationAvailable}
@@ -837,7 +712,7 @@ export default function NewTemplePage() {
                 <span>Accommodation Available</span>
               </label>
 
-              <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, cursor: "pointer" }}>
+              <label className="flex items-center gap-2 text-[13px] text-text-primary cursor-pointer">
                 <input
                   type="checkbox"
                   checked={formData.logistics?.annadanamAvailable}
@@ -846,7 +721,7 @@ export default function NewTemplePage() {
                 <span>Nitya Annadanam Served</span>
               </label>
 
-              <label style={{ display: "flex", alignItems: "center", gap: 8, fontSize: 13, cursor: "pointer" }}>
+              <label className="flex items-center gap-2 text-[13px] text-text-primary cursor-pointer">
                 <input
                   type="checkbox"
                   checked={formData.logistics?.stepFreeApproach}
@@ -860,11 +735,9 @@ export default function NewTemplePage() {
 
         {/* Tab 6: Media */}
         {activeTab === "media" && (
-          <div style={{ display: "flex", flexDirection: "column", gap: 16 }}>
+          <div className="flex flex-col gap-4">
             <div>
-              <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                Primary Photograph URL
-              </label>
+              <label className={labelCls}>Primary Photograph URL</label>
               <input
                 type="url"
                 value={formData.images?.[0]?.url || ""}
@@ -881,49 +754,38 @@ export default function NewTemplePage() {
                     ],
                   })
                 }
-                style={{ width: "100%", padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                className={inputCls}
               />
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                Sources & Historical References
-              </label>
-              <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+              <label className={labelCls}>Sources & Historical References</label>
+              <div className="flex gap-2 mb-2.5">
                 <input
                   type="text"
                   placeholder="e.g. South Indian Inscriptions Vol VI"
                   value={sourceInput}
                   onChange={(e) => setSourceInput(e.target.value)}
-                  style={{ flex: 1, padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={`flex-1 ${inputCls}`}
                 />
                 <button
                   type="button"
                   onClick={handleAddSource}
-                  style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer" }}
+                  className="px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-xs font-semibold cursor-pointer"
                 >
                   Add Source
                 </button>
               </div>
 
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              <div className="flex flex-wrap gap-1.5">
                 {formData.sources?.map((s, idx) => (
                   <span
                     key={idx}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
-                      padding: "4px 10px",
-                      borderRadius: 12,
-                      background: "var(--color-pale-sandalwood)",
-                      fontSize: 12,
-                      border: "1px solid var(--color-light-sandalwood)",
-                    }}
+                    className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-surface-alt text-xs text-text-primary border border-border"
                   >
                     <span>{s}</span>
-                    <button type="button" onClick={() => handleRemoveSource(idx)} style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}>
-                      <Trash2 size={12} color="var(--color-kumkum)" />
+                    <button type="button" onClick={() => handleRemoveSource(idx)} className="bg-transparent border-0 cursor-pointer p-0 text-accent">
+                      <Trash2 size={12} />
                     </button>
                   </span>
                 ))}
@@ -931,44 +793,33 @@ export default function NewTemplePage() {
             </div>
 
             <div>
-              <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                Descriptive Tags
-              </label>
-              <div style={{ display: "flex", gap: 8, marginBottom: 10 }}>
+              <label className={labelCls}>Descriptive Tags</label>
+              <div className="flex gap-2 mb-2.5">
                 <input
                   type="text"
                   placeholder="e.g. Jyotirlinga, Pancharama, Chola"
                   value={tagInput}
                   onChange={(e) => setTagInput(e.target.value)}
-                  style={{ flex: 1, padding: "8px 12px", borderRadius: 6, border: "1px solid var(--color-light-sandalwood)", fontSize: 13 }}
+                  className={`flex-1 ${inputCls}`}
                 />
                 <button
                   type="button"
                   onClick={handleAddTag}
-                  style={{ padding: "8px 16px", background: "var(--color-kumkum)", color: "#fff", border: "none", borderRadius: 6, fontSize: 12, fontWeight: 600, cursor: "pointer" }}
+                  className="px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-xs font-semibold cursor-pointer"
                 >
                   Add Tag
                 </button>
               </div>
 
-              <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
+              <div className="flex flex-wrap gap-1.5">
                 {formData.tags?.map((t, idx) => (
                   <span
                     key={idx}
-                    style={{
-                      display: "inline-flex",
-                      alignItems: "center",
-                      gap: 6,
-                      padding: "3px 8px",
-                      borderRadius: 4,
-                      background: "var(--color-pale-sandalwood)",
-                      fontSize: 11,
-                      border: "1px solid var(--color-light-sandalwood)",
-                    }}
+                    className="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-sm bg-surface-alt text-[11px] text-text-primary border border-border"
                   >
                     <span>#{t}</span>
-                    <button type="button" onClick={() => handleRemoveTag(idx)} style={{ background: "none", border: "none", cursor: "pointer", padding: 0 }}>
-                      <Trash2 size={11} color="var(--color-kumkum)" />
+                    <button type="button" onClick={() => handleRemoveTag(idx)} className="bg-transparent border-0 cursor-pointer p-0 text-accent">
+                      <Trash2 size={11} />
                     </button>
                   </span>
                 ))}
@@ -978,37 +829,17 @@ export default function NewTemplePage() {
         )}
 
         {/* Form Action Footer */}
-        <div style={{ display: "flex", justifyContent: "flex-end", gap: 12, marginTop: 12, paddingTop: 16, borderTop: "1px solid var(--color-light-sandalwood)" }}>
+        <div className="flex justify-end gap-3 mt-3 pt-4 border-t border-border">
           <Link
             href="/admin/temples"
-            style={{
-              padding: "8px 16px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              fontSize: 13,
-              color: "var(--color-black-stone)",
-              textDecoration: "none",
-            }}
+            className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary no-underline hover:bg-surface"
           >
             Cancel
           </Link>
 
           <button
             type="submit"
-            style={{
-              display: "flex",
-              alignItems: "center",
-              gap: 6,
-              padding: "8px 24px",
-              background: "var(--color-kumkum)",
-              color: "#fff",
-              border: "none",
-              borderRadius: 6,
-              fontSize: 13,
-              fontWeight: 600,
-              cursor: "pointer",
-            }}
+            className="flex items-center gap-1.5 px-6 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer"
           >
             <Save size={16} />
             <span>Create Temple Record</span>

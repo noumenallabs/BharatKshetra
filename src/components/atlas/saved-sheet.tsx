@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { X, ArrowUpRight } from "lucide-react";
+import styles from "./atlas-sheets.module.css";
 
 interface SavedSheetProps {
   open: boolean;
@@ -98,40 +99,28 @@ export function SavedSheet({
 
   return (
     <aside
-      className={`sheet saved-sheet ${open ? "open" : ""}`}
+      className={`${styles.sheet} ${styles.savedSheet}${open ? ` ${styles.open}` : ""}`}
       aria-label="Saved places"
     >
-      <div className="sheet-handle" aria-hidden="true" />
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
+      <div className={styles.sheetHandle} aria-hidden="true" />
+      <div className={styles.savedHeader}>
         <h2>{locale === "en" ? "Saved places" : "దాచిన ప్రదేశాలు"}</h2>
         <button
           type="button"
           onClick={onClose}
           aria-label={locale === "en" ? "Close saved places" : "మూసివేయి"}
-          style={{
-            background: "transparent",
-            border: "0",
-            color: "var(--color-black-stone)",
-            padding: 4,
-            cursor: "pointer",
-          }}
+          className={styles.savedClose}
         >
           <X size={20} />
         </button>
       </div>
 
       {loading ? (
-        <p style={{ marginTop: "12px", color: "var(--color-soft-stone)", fontSize: 13 }}>
+        <p className={styles.savedMessage}>
           {locale === "en" ? "Loading saved places…" : "దాచిన ప్రదేశాలు లోడ్ అవుతున్నాయి…"}
         </p>
       ) : savedTemples.length === 0 ? (
-        <p style={{ marginTop: "12px", color: "var(--color-soft-stone)" }}>
+        <p className={styles.savedMessage}>
           {Array.from(savedTempleIds).length === 0
             ? locale === "en"
               ? "No temples saved yet. Use the bookmark icon on any temple record to save it."
@@ -141,79 +130,33 @@ export function SavedSheet({
             : "దాచిన రికార్డులు ఇంకా ప్రచురించబడలేదు."}
         </p>
       ) : (
-        <div className="saved-list" style={{ marginTop: "12px" }}>
+        <div className={styles.savedList}>
           {savedTemples.map((t) => (
-            <div
-              key={t.id}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                padding: "8px 0",
-              }}
-            >
+            <div key={t.id} className={styles.savedItem}>
               <button
                 type="button"
-                className="saved-row"
-                style={{
-                  flex: 1,
-                  minWidth: 0,
-                  background: "transparent",
-                  border: "0",
-                  textAlign: "left",
-                  cursor: "pointer",
-                  padding: 0,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "8px",
-                }}
+                className={styles.savedRow}
                 onClick={() => {
                   onSelectTemple(t.districtSlug, t.slug || t.id);
                   onClose();
                 }}
               >
-                <span style={{ minWidth: 0, flex: 1 }}>
-                  <strong
-                    style={{
-                      fontSize: "13px",
-                      color: "var(--color-black-stone)",
-                      display: "block",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
+                <span className={styles.savedRowBody}>
+                  <strong className={styles.savedRowTitle}>
                     {locale === "en" ? t.name : t.nameTe ?? t.name}
                   </strong>
-                  <small
-                    style={{
-                      color: "var(--color-soft-stone)",
-                      fontSize: "11px",
-                      display: "block",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
+                  <small className={styles.savedRowMeta}>
                     {t.locality} · {locale === "en" ? t.districtName : t.districtNameTe ?? t.districtName}
                   </small>
                 </span>
-                <ArrowUpRight size={16} style={{ color: "var(--color-black-stone)", flexShrink: 0, marginRight: "4px" }} />
+                <ArrowUpRight size={16} className={styles.savedRowArrow} />
               </button>
               <button
                 type="button"
                 onClick={() => onRemoveSave(t.id)}
                 aria-label="Remove saved temple"
                 title="Remove"
-                style={{
-                  background: "transparent",
-                  border: "0",
-                  color: "var(--color-soft-stone)",
-                  cursor: "pointer",
-                  padding: "4px",
-                }}
+                className={styles.savedRemove}
               >
                 <X size={14} />
               </button>
