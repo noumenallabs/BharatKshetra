@@ -395,7 +395,6 @@ export function AtlasShell({
   );
 
   const activeFilterCount = filters.tradition.length + filters.setting.length + filters.facility.length;
-  const hasOpenMobileSheet = showFilters || showSaved || detailsOpen;
   // The tabs give way to the explore sheet at full height and while a temple is selected.
   const tabBarHidden = selectedTemple !== null || sheetSnap === "full";
   const showTokens = activeFilterCount > 0 && !showFilters;
@@ -512,30 +511,26 @@ export function AtlasShell({
           />
         )}
 
-        {showFilters && (
-          <FiltersSheet
-            open={showFilters}
-            filters={filters}
-            onFilterChange={handleFilterChange}
-            onClear={handleClearFilters}
-            onClose={() => setShowFilters(false)}
-            locale={locale}
-            stateSlug={stateSlug}
-            states={indiaStates}
-            onSelectState={handleSelectState}
-          />
-        )}
+        <FiltersSheet
+          open={showFilters}
+          filters={filters}
+          onFilterChange={handleFilterChange}
+          onClear={handleClearFilters}
+          onClose={() => setShowFilters(false)}
+          locale={locale}
+          stateSlug={stateSlug}
+          states={indiaStates}
+          onSelectState={handleSelectState}
+        />
 
-        {showSaved && (
-          <SavedSheet
-            open={showSaved}
-            onClose={() => setShowSaved(false)}
-            savedTempleIds={savedTempleIds}
-            onSelectTemple={handleSelectDistrictAndTemple}
-            onRemoveSave={handleToggleSave}
-            locale={locale}
-          />
-        )}
+        <SavedSheet
+          open={showSaved}
+          onClose={() => setShowSaved(false)}
+          savedTempleIds={savedTempleIds}
+          onSelectTemple={handleSelectDistrictAndTemple}
+          onRemoveSave={handleToggleSave}
+          locale={locale}
+        />
 
         {/* No-JS fallback: the survey map and district links are server-rendered. */}
         {!selectedDistrict && (
@@ -648,25 +643,14 @@ export function AtlasShell({
           </div>
         )}
 
-        {/* Mobile dimmed backdrop behind active bottom sheet */}
-        {hasOpenMobileSheet && (
-          <div
-            className="mobile-scrim"
-            onClick={closeAllSheets}
-            aria-hidden="true"
-          />
-        )}
-
-        {detailsOpen && selectedTemple !== null && (
-          <TempleDrawer
-            templeId={selectedTemple}
-            open={true}
-            onClose={handleCloseDrawer}
-            locale={locale}
-            savedTempleIds={savedTempleIds}
-            onToggleSave={handleToggleSave}
-          />
-        )}
+        <TempleDrawer
+          templeId={selectedTemple}
+          open={detailsOpen && selectedTemple !== null}
+          onClose={handleCloseDrawer}
+          locale={locale}
+          savedTempleIds={savedTempleIds}
+          onToggleSave={handleToggleSave}
+        />
       </div>
 
       <SiteTabs

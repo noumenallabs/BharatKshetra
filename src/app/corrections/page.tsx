@@ -1,8 +1,9 @@
 "use client";
 
 import { Challenge } from "./challenge";
-import React, { useState, useEffect, use, useRef } from "react";
+import React, { useState, useEffect, use } from "react";
 import { useLanguage } from "@/context/LanguageContext";
+import { Combobox } from "@/components/ui/combobox";
 import {
   MessageSquarePlus,
   Send,
@@ -34,7 +35,6 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   const [suggestions, setSuggestions] = useState<TempleSuggestion[]>([]);
   const [showSuggestions, setShowSuggestions] = useState(false);
   const [searchingTemples, setSearchingTemples] = useState(false);
-  const comboRef = useRef<HTMLDivElement>(null);
 
   const [submittedBy, setSubmittedBy] = useState("");
   const [email, setEmail] = useState("");
@@ -71,8 +71,11 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   // Debounced live search
   useEffect(() => {
     const q = templeName.trim();
-    if (q.length < 2 || !showSuggestions) {
+    if (q.length < 2) {
       setSuggestions([]);
+      return;
+    }
+    if (!showSuggestions) {
       return;
     }
     const ctrl = new AbortController();
@@ -103,16 +106,6 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       ctrl.abort();
     };
   }, [templeName, showSuggestions, language]);
-
-  useEffect(() => {
-    function handleOutside(e: MouseEvent) {
-      if (comboRef.current && !comboRef.current.contains(e.target as Node)) {
-        setShowSuggestions(false);
-      }
-    }
-    document.addEventListener("mousedown", handleOutside);
-    return () => document.removeEventListener("mousedown", handleOutside);
-  }, []);
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -258,75 +251,64 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
               )}
 
               {/* Searchable Temple Combobox */}
-              <div className="space-y-1.5 relative" ref={comboRef}>
+              <div className="space-y-1.5">
                 <label
                   htmlFor="temple-search-input"
                   className="block text-xs font-bold uppercase tracking-wider text-stone-700"
                 >
                   Search or Enter Temple Name <span className="text-red-600">*</span>
                 </label>
-                <div className="relative">
-                  <Search
-                    size={16}
-                    className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
-                    style={{ color: "var(--color-aged-brass)" }}
-                  />
-                  <input
-                    id="temple-search-input"
-                    type="text"
-                    value={templeName}
-                    onFocus={() => setShowSuggestions(true)}
-                    onChange={(e) => {
-                      setTempleName(e.target.value);
-                      setTempleId("");
-                      setShowSuggestions(true);
-                    }}
-                    placeholder="Type at least 2 characters to search temples"
-                    required
-                    className="w-full min-h-[44px] pl-9 pr-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
-                    style={{ borderColor: "var(--color-light-sandalwood)" }}
-                  />
-                </div>
-                {showSuggestions && (searchingTemples || suggestions.length > 0) && (
-                  <div
-                    role="listbox"
-                    className="absolute left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-sm border shadow-md z-30"
-                    style={{
-                      backgroundColor: "var(--color-jasmine-raised)",
-                      borderColor: "var(--color-sandalwood)",
-                    }}
-                  >
-                    {searchingTemples ? (
-                      <div className="px-3 py-2.5 text-sm" style={{ color: "var(--color-soft-stone)" }}>
-                        Searching catalog…
+                <Combobox<TempleSuggestion>
+                  id="temple-search-input"
+                  value={templeName}
+                  onValueChange={(nextValue) => {
+                    setTempleName(nextValue);
+                    setTempleId("");
+                  }}
+                  items={suggestions}
+                  getItemKey={(s) => s.id}
+                  open={showSuggestions}
+                  onOpenChange={setShowSuggestions}
+                  loading={searchingTemples}
+                  loadingText="Searching catalog…"
+                  placeholder="Type at least 2 characters to search temples"
+                  required
+                  listboxLabel="Temple suggestions"
+                  onSelect={(s) => {
+                    setTempleId(s.id);
+                    setTempleName(s.name);
+                  }}
+                  leadingIcon={
+                    <Search
+                      size={16}
+                      aria-hidden="true"
+                      className="absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                      style={{ color: "var(--color-aged-brass)" }}
+                    />
+                  }
+                  inputClassName="w-full min-h-[44px] pl-9 pr-3 py-2.5 text-base rounded-sm border bg-transparent focus-visible:outline-2 focus-visible:outline-[var(--color-kumkum)] focus-visible:border-[var(--color-kumkum)]"
+                  inputStyle={{ borderColor: "var(--color-light-sandalwood)" }}
+                  listboxClassName="absolute left-0 right-0 mt-1 max-h-60 overflow-y-auto rounded-sm border shadow-md z-30"
+                  listboxStyle={{
+                    backgroundColor: "var(--color-jasmine-raised)",
+                    borderColor: "var(--color-sandalwood)",
+                  }}
+                  optionClassName="w-full text-left px-3 py-2.5 border-b last:border-b-0 cursor-pointer hover:bg-[var(--color-pale-sandalwood)] transition-colors"
+                  activeOptionClassName="bg-[var(--color-pale-sandalwood)] shadow-[inset_3px_0_0_var(--color-kumkum)]"
+                  optionStyle={{ borderColor: "var(--color-light-sandalwood)" }}
+                  renderItem={(s) => (
+                    <>
+                      <div className="text-sm font-semibold" style={{ color: "var(--color-black-stone)" }}>
+                        {s.name}
                       </div>
-                    ) : (
-                      suggestions.map((s) => (
-                        <button
-                          key={s.id}
-                          type="button"
-                          role="option"
-                          onClick={() => {
-                            setTempleId(s.id);
-                            setTempleName(s.name);
-                            setShowSuggestions(false);
-                          }}
-                          className="w-full text-left px-3 py-2.5 border-b last:border-b-0 hover:bg-[var(--color-pale-sandalwood)] transition-colors"
-                          style={{ borderColor: "var(--color-light-sandalwood)" }}
-                        >
-                          <div className="text-sm font-semibold" style={{ color: "var(--color-black-stone)" }}>
-                            {s.name}
-                          </div>
-                          {s.district && (
-                            <div className="text-xs" style={{ color: "var(--color-soft-stone)" }}>
-                              {s.district}
-                            </div>
-                          )}
-                        </button>
-                      ))
-                    )}
-                  </div>
-                )}
+                      {s.district && (
+                        <div className="text-xs" style={{ color: "var(--color-soft-stone)" }}>
+                          {s.district}
+                        </div>
+                      )}
+                    </>
+                  )}
+                />
               </div>
 
               {/* Submitter Name & Email */}

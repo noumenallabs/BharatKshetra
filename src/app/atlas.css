@@ -521,9 +521,9 @@ font-size: 13px;
 /* ── Drawer ───────────────────────────────────────────────────────────── */
 
 .drawer {
-  position: absolute;
-  z-index: 120;
-  top: 16px;
+  position: fixed;
+  z-index: 220;
+  top: 80px;
   right: 16px;
   bottom: 16px;
   width: 440px;
@@ -531,7 +531,7 @@ font-size: 13px;
   background: var(--color-bk-sheet);
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-bk-rule);
-  box-shadow: none;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--bk-ink) 18%, transparent);
   transform: translate3d(calc(100% + 32px), 0, 0);
   transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), visibility 320ms cubic-bezier(0.16, 1, 0.3, 1);
   display: flex;
@@ -543,7 +543,8 @@ font-size: 13px;
   will-change: transform;
 }
 
-.drawer.open {
+.drawer.open,
+.drawer[data-state="open"] {
   transform: translate3d(0, 0, 0);
   visibility: visible;
   pointer-events: auto;
@@ -861,12 +862,20 @@ font-size: 13px;
   font-weight: 600;
 }
 
-/* ── Side Sheets ──────────────────────────────────────────────────────── */
+/* ── Side Sheets & Modal Overlay ──────────────────────────────────────── */
+
+.sheet-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: color-mix(in srgb, var(--bk-ink) 40%, transparent);
+  backdrop-filter: blur(1px);
+}
 
 .sheet {
-  position: absolute;
-  z-index: 200;
-  top: 16px;
+  position: fixed;
+  z-index: 210;
+  top: 80px;
   bottom: 16px;
   left: 16px;
   width: 320px;
@@ -874,7 +883,7 @@ font-size: 13px;
   background: var(--color-bk-sheet);
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-bk-rule);
-  box-shadow: none;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--bk-ink) 18%, transparent);
   padding: 24px;
   transform: translate3d(calc(-100% - 32px), 0, 0);
   transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1), visibility 320ms cubic-bezier(0.16, 1, 0.3, 1);
@@ -885,7 +894,8 @@ font-size: 13px;
   will-change: transform;
 }
 
-.sheet.open {
+.sheet.open,
+.sheet[data-state="open"] {
   transform: translate3d(0, 0, 0);
   visibility: visible;
   pointer-events: auto;
@@ -899,7 +909,8 @@ font-size: 13px;
   pointer-events: none;
 }
 
-.saved-sheet.open {
+.saved-sheet.open,
+.saved-sheet[data-state="open"] {
   transform: translate3d(0, 0, 0);
   visibility: visible;
   pointer-events: auto;
@@ -982,10 +993,16 @@ font-size: 13px;
   height: 36px;
   display: grid;
   place-items: center;
-  border: 0;
-  background: transparent;
+  border: 1px solid var(--color-bk-rule);
+  border-radius: var(--radius-sm);
+  background: var(--color-bk-sheet);
   color: var(--color-bk-ink);
   cursor: pointer;
+}
+
+.filters-sheet-close:focus-visible {
+  outline: 2px solid var(--color-bk-verm);
+  outline-offset: 2px;
 }
 
 .filters-sheet-body {
@@ -1074,24 +1091,29 @@ font-size: 13px;
 }
 
 .filters-done {
-  height: 40px;
-  padding: 0 16px;
+  height: 44px;
+  padding: 0 20px;
   border: 0;
   border-radius: var(--radius-sm);
-  background: var(--color-bk-ink);
+  background: var(--color-bk-verm);
   color: var(--color-bk-sheet);
   font: 600 14px/1 var(--font-sans);
   cursor: pointer;
+}
+
+.filters-done:focus-visible {
+  outline: 2px solid var(--color-bk-verm);
+  outline-offset: 2px;
 }
 
 /* Desktop: the panel sits beside the 380 px list, under the header. */
 @media (min-width: 900px) {
   .filters-sheet {
     left: 396px;
-    top: 12px;
+    top: 76px;
     bottom: auto;
     width: 360px;
-    max-height: calc(100% - 24px);
+    max-height: calc(100dvh - 88px);
   }
 
   .filters-done {
@@ -1503,7 +1525,7 @@ outline: 2px solid var(--color-bk-ink);
   .saved-sheet,
   .states-sheet {
     position: fixed !important;
-    z-index: 150 !important;
+    z-index: 210 !important;
     top: auto !important;
     left: 0 !important;
     right: 0 !important;
@@ -1511,19 +1533,21 @@ outline: 2px solid var(--color-bk-ink);
     width: 100% !important;
     max-width: none !important;
     max-height: 78dvh;
-    border-radius: var(--radius-sm) !important;
+    border-radius: 16px 16px 0 0 !important;
     border: 1px solid var(--color-bk-rule);
     border-bottom: 0;
     padding: 10px 20px calc(20px + env(safe-area-inset-bottom, 0px)) !important;
     background: var(--color-bk-sheet);
-    box-shadow: none;
+    box-shadow: 0 -8px 30px color-mix(in srgb, var(--bk-ink) 22%, transparent);
     transform: translate3d(0, 100%, 0) !important;
     display: flex;
     flex-direction: column;
   }
 
   .sheet.open,
+  .sheet[data-state="open"],
   .saved-sheet.open,
+  .saved-sheet[data-state="open"],
   .states-sheet.open {
     transform: translate3d(0, 0, 0) !important;
   }
@@ -1587,7 +1611,7 @@ outline: 2px solid var(--color-bk-ink);
   /* Native Mobile TempleDrawer Bottom Sheet */
   .drawer {
     position: fixed !important;
-    z-index: 160 !important;
+    z-index: 220 !important;
     top: auto !important;
     left: 0 !important;
     right: 0 !important;
@@ -1597,15 +1621,16 @@ outline: 2px solid var(--color-bk-ink);
     min-width: 0 !important;
     height: 80dvh !important;
     max-height: 84dvh !important;
-    border-radius: var(--radius-sm) !important;
+    border-radius: 16px 16px 0 0 !important;
     border: 1px solid var(--color-bk-rule) !important;
     border-bottom: 0 !important;
     background: var(--color-bk-sheet) !important;
-    box-shadow: none;
+    box-shadow: 0 -8px 30px color-mix(in srgb, var(--bk-ink) 22%, transparent);
     transform: translate3d(0, 100%, 0);
   }
 
-  .drawer.open {
+  .drawer.open,
+  .drawer[data-state="open"] {
     transform: translate3d(0, 0, 0);
   }
 

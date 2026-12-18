@@ -1,7 +1,8 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Glyph } from "@/components/glyphs/glyph";
+import { SheetDialog, SheetDialogTitle } from "@/components/ui/sheet-dialog";
 import { FILTER_GROUPS, type FilterCategory } from "@/lib/atlas/filter-options";
 
 export interface AtlasFilters {
@@ -45,7 +46,6 @@ export function FiltersSheet({
   onSelectState,
 }: FiltersSheetProps) {
   const te = locale === "te";
-  const titleId = useId();
   const [stateQuery, setStateQuery] = useState("");
   const active = filters.tradition.length + filters.setting.length + filters.facility.length;
 
@@ -56,10 +56,19 @@ export function FiltersSheet({
   }, [stateQuery, states]);
 
   return (
-    <aside className={`sheet filters-sheet ${open ? "open" : ""}`} aria-labelledby={titleId}>
+    <SheetDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      visuallyHiddenTitle={false}
+      contentClassName={`sheet filters-sheet ${open ? "open" : ""}`}
+    >
       <div className="sheet-handle" aria-hidden="true" />
       <div className="filters-sheet-head">
-        <h2 id={titleId}>{te ? "వడపోతలు" : "Filters"}</h2>
+        <SheetDialogTitle asChild>
+          <h2>{te ? "వడపోతలు" : "Filters"}</h2>
+        </SheetDialogTitle>
         <button type="button" className="filters-sheet-close" onClick={onClose} aria-label={te ? "మూసివేయండి" : "Close filters"}>
           <Glyph name="close" size={20} />
         </button>
@@ -143,6 +152,6 @@ export function FiltersSheet({
           {te ? "ఆలయాలు చూపు" : "Show temples"}
         </button>
       </div>
-    </aside>
+    </SheetDialog>
   );
 }
