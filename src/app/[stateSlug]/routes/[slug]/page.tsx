@@ -28,18 +28,13 @@ export async function generateMetadata({ params }: StateRoutePageProps): Promise
     const desc = route.summary?.en || route.summary?.te || "";
     return { title, description: desc.slice(0, 160) };
   } catch {
-    return { title: "Route Not Found — Bharat Kshetra" };
+    return { title: "Sacred Route — Bharat Kshetra" };
   }
 }
 
 export default async function StateRouteDetailPage({ params }: StateRoutePageProps) {
   const { stateSlug, slug } = await params;
-  let routeDetail: Awaited<ReturnType<typeof getRouteCached>>;
-  try {
-    routeDetail = await getRouteCached(stateSlug, slug);
-  } catch {
-    notFound();
-  }
+  const routeDetail = await getRouteCached(stateSlug, slug);
   if (!routeDetail) notFound();
   if (!(await sharesSlug(slug))) permanentRedirect(`/circuits/${slug}`);
   const viewModel = mapPublishedRouteToView(routeDetail, stateSlug);

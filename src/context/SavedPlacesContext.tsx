@@ -6,6 +6,7 @@ import { Temple } from "@/types";
 interface SavedPlacesContextType {
   savedTempleIds: string[];
   savedTemples: Temple[];
+  isHydrated: boolean;
   isSaved: (templeId: string) => boolean;
   toggleSave: (templeId: string) => void;
   addSave: (templeId: string) => void;
@@ -139,8 +140,10 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
   // render mismatches server HTML for users with saves → hydration failure on
   // every full page load (QA: save → reload → pageerror).
   const [state, setState] = useState<SavedState>({ v: 1, ids: [], notes: {}, updatedAt: "" });
+  const [isHydrated, setIsHydrated] = useState(false);
   useEffect(() => {
     setState(loadInitial());
+    setIsHydrated(true);
   }, []);
   const channelRef = useRef<BroadcastChannel | null>(null);
 
@@ -464,6 +467,7 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
     () => ({
       savedTempleIds,
       savedTemples,
+      isHydrated,
       isSaved,
       toggleSave,
       addSave,
@@ -483,6 +487,7 @@ export function SavedPlacesProvider({ children }: { children: React.ReactNode })
     [
       savedTempleIds,
       savedTemples,
+      isHydrated,
       isSaved,
       toggleSave,
       addSave,

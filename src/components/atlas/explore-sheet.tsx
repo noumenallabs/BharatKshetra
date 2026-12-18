@@ -305,7 +305,13 @@ export function ExploreSheet({
     error: listError,
     isLoading: listLoading,
     isValidating: listValidating,
-  } = useSWR(listKey, fetcher, { keepPreviousData: true, revalidateOnFocus: false, dedupingInterval: 2000 });
+    mutate: retryList,
+  } = useSWR(listKey, fetcher, {
+    keepPreviousData: true,
+    revalidateOnFocus: false,
+    shouldRetryOnError: false,
+    dedupingInterval: 2000,
+  });
 
   const listAll = useMemo<ExploreTemple[]>(() => {
     const items: RawTemple[] = Array.isArray(listRaw?.items) ? listRaw.items : [];
@@ -355,9 +361,15 @@ export function ExploreSheet({
   const detailKey = selectedTempleId
     ? `/api/v1/temples/${encodeURIComponent(selectedTempleId)}?locale=${locale}`
     : null;
-  const { data: detailRaw, error: detailError, isLoading: detailLoading } = useSWR(detailKey, fetcher, {
+  const {
+    data: detailRaw,
+    error: detailError,
+    isLoading: detailLoading,
+    mutate: retryDetail,
+  } = useSWR(detailKey, fetcher, {
     dedupingInterval: 30000,
     keepPreviousData: true,
+    shouldRetryOnError: false,
   });
   // keepPreviousData can hand back the previous temple's detail; only use it when it is this temple.
   // The URL may carry a slug, so match on either id or slug.
@@ -635,25 +647,72 @@ export function ExploreSheet({
     </div>
   );
 
+  const skeletonRows = (
+    <div className="explore-skeleton-list" aria-hidden="true">
+      {[75, 66, 80].map((width, idx) => (
+        <div key={idx} className="explore-skeleton-row">
+          <div className="explore-skeleton-bar" style={{ width: `${width}%`, height: 14 }} />
+          <div className="explore-skeleton-bar is-sub" style={{ width: `${Math.max(40, width - 25)}%`, height: 10 }} />
+        </div>
+      ))}
+    </div>
+  );
+
   let body: ReactNode;
   if (selectedTempleId) {
     if (selectedCard) {
       body = selectedCard;
     } else if (detailError) {
       body = (
-        <div className="explore-empty">
-          <p>Could not load this temple.</p>
-          <button type="button" className="explore-back" onClick={() => onSelect(null)}>
-            <Glyph name="back" size={16} />
-            <span>All temples in view</span>
-          </button>
+        <div className="explore-recovery-wrap">
+          <section className="explore-recovery-card" role="alert">
+            <h2 className="explore-recovery-title">
+              {locale === "te" ? "ఈ ఆలయాన్ని లోడ్ చేయలేకపోయాము" : "Could not load this temple"}
+            </h2>
+            <p className="explore-recovery-body">
+              {locale === "te"
+                ? "ఆలయ వివరాలు తాత్కాలికంగా అందుబాటులో లేవు. దయచేసి మళ్లీ ప్రయత్నించండి."
+                : "The temple record is temporarily unavailable. Check your connection or try again."}
+            </p>
+            <div className="explore-recovery-actions">
+              <button
+                type="button"
+                className="explore-recovery-retry"
+                onClick={() => void retryDetail()}
+              >
+                {locale === "te" ? "మళ్లీ ప్రయత్నించండి" : "Retry"}
+              </button>
+              <button type="button" className="explore-back" onClick={() => onSelect(null)}>
+                <Glyph name="back" size={16} />
+                <span>{locale === "te" ? "దృశ్యంలోని అన్ని ఆలయాలు" : "All temples in view"}</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      );
+    } else if (detailLoading || !detailRaw) {
+      body = (
+        <div className="explore-recovery-wrap" role="status" aria-live="polite" aria-label={locale === "te" ? "ఆలయ వివరాలు లోడ్ అవుతున్నాయి" : "Loading temple"}>
+          {skeletonRows}
         </div>
       );
     } else {
-      body = <p className="explore-empty">{detailLoading || !detailRaw ? "Loading temple…" : "Temple not found."}</p>;
+      body = (
+        <div className="explore-empty">
+          <p>{locale === "te" ? "ఆలయం కనుగొనబడలేదు." : "Temple not found."}</p>
+          <button type="button" className="explore-back" onClick={() => onSelect(null)}>
+            <Glyph name="back" size={16} />
+            <span>{locale === "te" ? "దృశ్యంలోని అన్ని ఆలయాలు" : "All temples in view"}</span>
+          </button>
+        </div>
+      );
     }
   } else if (!viewport) {
-    body = <p className="explore-empty">Loading map…</p>;
+    body = (
+      <div className="explore-recovery-wrap" role="status" aria-live="polite" aria-label={locale === "te" ? "మ్యాప్ లోడ్ అవుతోంది" : "Loading map"}>
+        {skeletonRows}
+      </div>
+    );
   } else if (!listEnabled) {
     body = (
       <div className="explore-empty">
@@ -663,13 +722,35 @@ export function ExploreSheet({
     );
   } else if (listError && !listRaw) {
     body = (
-      <div className="explore-empty">
-        <p>Could not load temples in this area.</p>
-        <p className="explore-empty-sub">Pan the map to try again.</p>
+      <div className="explore-recovery-wrap">
+        <section className="explore-recovery-card" role="alert">
+          <h2 className="explore-recovery-title">
+            {locale === "te" ? "ఆలయాలను లోడ్ చేయలేకపోయాము" : "Could not load temples"}
+          </h2>
+          <p className="explore-recovery-body">
+            {locale === "te"
+              ? "ఆలయ జాబితా తాత్కాలికంగా అందుబాటులో లేదు. మీ కనెక్షన్‌ని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
+              : "The temple catalog is temporarily unavailable. Check your connection or try again."}
+          </p>
+          <div className="explore-recovery-actions">
+            <button
+              type="button"
+              className="explore-recovery-retry"
+              onClick={() => void retryList()}
+            >
+              {locale === "te" ? "మళ్లీ ప్రయత్నించండి" : "Retry"}
+            </button>
+          </div>
+        </section>
+        {skeletonRows}
       </div>
     );
   } else if (!listRaw && listLoading) {
-    body = <p className="explore-empty">Loading temples…</p>;
+    body = (
+      <div className="explore-recovery-wrap" role="status" aria-live="polite" aria-label={locale === "te" ? "ఆలయాలు లోడ్ అవుతున్నాయి" : "Loading temples"}>
+        {skeletonRows}
+      </div>
+    );
   } else if (listAll.length === 0) {
     body = (
       <div className="explore-empty">

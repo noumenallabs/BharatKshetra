@@ -4,7 +4,6 @@ import {
   getStateCached,
   listDistrictsCached,
 } from "@/lib/services/public-catalog-service.cached";
-import type { DistrictWithCount } from "@/lib/queries/public";
 import type { Metadata } from "next";
 import { describeView, parseAtlasState } from "@/lib/atlas/url-state";
 
@@ -32,31 +31,20 @@ export default async function DynamicStateAtlasPage({ params, searchParams }: St
     redirect("/");
   }
 
-  let state = null;
-  let districts: DistrictWithCount[] = [];
-  let dbAvailable = true;
+  const [fetchedState, districts] = await Promise.all([
+    getStateCached(stateSlug),
+    listDistrictsCached(stateSlug),
+  ]);
+  let state = fetchedState;
 
-  try {
-    const [fetchedState, liveDistricts] = await Promise.all([
-      getStateCached(stateSlug).catch(() => null),
-      listDistrictsCached(stateSlug).catch(() => []),
-    ]);
-
-    state = fetchedState;
-    districts = liveDistricts;
-  } catch {
-    dbAvailable = false;
-  }
-
-  if (!state && dbAvailable) {
-    // Check if it's a valid state in the system
+  if (!state) {
+    // Check if it's a valid state in the system; let DB errors propagate to error.tsx
     const { getDb } = await import("@/lib/db");
     const dbState = await getDb()
       .selectFrom("states")
       .select(["id", "name_en", "name_te", "slug"])
       .where("slug", "=", stateSlug)
-      .executeTakeFirst()
-      .catch(() => null);
+      .executeTakeFirst();
 
     if (!dbState) {
       notFound();
@@ -75,13 +63,13 @@ export default async function DynamicStateAtlasPage({ params, searchParams }: St
     };
   }
 
-  const districtCount = state?.districtCount ?? districts.length;
-  const templeCount = state?.publishedTempleCount ?? 0;
+  const districtCount = state.districtCount ?? districts.length;
+  const templeCount = state.publishedTempleCount ?? 0;
   return (
     <AtlasShell
-      stateName={state?.name?.en ?? stateSlug}
-      stateNameTe={state?.name?.te ?? null}
-      stateSlug={state?.slug ?? stateSlug}
+      stateName={state.name.en}
+      stateNameTe={state.name.te ?? null}
+      stateSlug={state.slug}
       districtCount={districtCount}
       templeCount={templeCount}
       districts={districts}

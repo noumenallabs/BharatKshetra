@@ -14,37 +14,31 @@ interface CircuitPageProps {
   params: Promise<{ slug: string }>;
 }
 
-async function matchesFor(slug: string) {
-  try {
-    return await listRouteStatesBySlugCached(slug);
-  } catch {
-    return [];
-  }
-}
-
 export async function generateMetadata({
   params,
 }: CircuitPageProps): Promise<Metadata> {
   const { slug } = await params;
-  const matches = await matchesFor(slug);
-  if (matches.length === 0)
-    return { title: "Circuit Not Found — Bharat Kshetra" };
-  if (matches.length > 1)
-    return { title: `${matches[0].title} — Bharat Kshetra` };
-  const route = await getRouteCached(matches[0].stateSlug, slug).catch(
-    () => null,
-  );
-  if (!route) return { title: "Circuit Not Found — Bharat Kshetra" };
-  const title = route.title?.en
-    ? `${route.title.en}${route.title.te ? ` (${route.title.te})` : ""} — Bharat Kshetra`
-    : "Circuit — Bharat Kshetra";
-  const desc = route.summary?.en || route.summary?.te || "";
-  return { title, description: desc.slice(0, 160) };
+  try {
+    const matches = await listRouteStatesBySlugCached(slug);
+    if (matches.length === 0)
+      return { title: "Circuit Not Found — Bharat Kshetra" };
+    if (matches.length > 1)
+      return { title: `${matches[0].title} — Bharat Kshetra` };
+    const route = await getRouteCached(matches[0].stateSlug, slug);
+    if (!route) return { title: "Circuit Not Found — Bharat Kshetra" };
+    const title = route.title?.en
+      ? `${route.title.en}${route.title.te ? ` (${route.title.te})` : ""} — Bharat Kshetra`
+      : "Circuit — Bharat Kshetra";
+    const desc = route.summary?.en || route.summary?.te || "";
+    return { title, description: desc.slice(0, 160) };
+  } catch {
+    return { title: "Sacred Circuit — Bharat Kshetra" };
+  }
 }
 
 export default async function CircuitPage({ params }: CircuitPageProps) {
   const { slug } = await params;
-  const matches = await matchesFor(slug);
+  const matches = await listRouteStatesBySlugCached(slug);
   if (matches.length === 0) notFound();
 
   if (matches.length > 1) {
@@ -87,7 +81,7 @@ export default async function CircuitPage({ params }: CircuitPageProps) {
   }
 
   const stateSlug = matches[0].stateSlug;
-  const routeDetail = await getRouteCached(stateSlug, slug).catch(() => null);
+  const routeDetail = await getRouteCached(stateSlug, slug);
   if (!routeDetail) notFound();
   return (
     <CanonicalRouteView

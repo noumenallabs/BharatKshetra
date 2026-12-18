@@ -122,20 +122,29 @@ function SavedPlacesContent() {
 
   const [liveTemples, setLiveTemples] = useState<Record<string, TempleDetail> | null>(null);
   const [missingIds, setMissingIds] = useState<string[]>([]);
-  const { savedTempleIds, removeSave, clearAllSaved, addSave } = useSavedPlaces();
+  const [isLoading, setIsLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [retryToken, setRetryToken] = useState(0);
+  const { savedTempleIds, isHydrated, removeSave, clearAllSaved, addSave } = useSavedPlaces();
   const { language: locale } = useLanguage();
   const [copied, setCopied] = useState(false);
 
   const isSharedView = sharedIds.length > 0;
   const activeIds = isSharedView ? sharedIds : savedTempleIds;
+  const waitingForHydration = !isSharedView && !isHydrated;
 
   useEffect(() => {
+    if (waitingForHydration) return;
     if (activeIds.length === 0) {
       setLiveTemples(null);
       setMissingIds([]);
+      setIsLoading(false);
+      setLoadError(false);
       return;
     }
     const ctrl = new AbortController();
+    setIsLoading(true);
+    setLoadError(false);
     Promise.allSettled(
       activeIds.map((id) =>
         fetch(`/api/v1/temples/${encodeURIComponent(id)}`, { signal: ctrl.signal }).then((r) =>
@@ -144,8 +153,10 @@ function SavedPlacesContent() {
       )
     )
       .then((results) => {
+        if (ctrl.signal.aborted) return;
         const map: Record<string, TempleDetail> = {};
         const miss: string[] = [];
+        let sawTransientFailure = false;
         results.forEach((res, idx) => {
           const id = activeIds[idx];
           if (res.status === "fulfilled") {
@@ -160,18 +171,28 @@ function SavedPlacesContent() {
               miss.push(id);
             }
           } else {
-            miss.push(id);
+            const reason = res.reason;
+            if (reason === 404) {
+              miss.push(id);
+            } else {
+              sawTransientFailure = true;
+            }
           }
         });
         setLiveTemples(map);
         setMissingIds(miss);
+        setLoadError(sawTransientFailure);
+        setIsLoading(false);
       })
       .catch(() => {
+        if (ctrl.signal.aborted) return;
         setLiveTemples({});
-        setMissingIds(activeIds.slice());
+        setMissingIds([]);
+        setLoadError(true);
+        setIsLoading(false);
       });
     return () => ctrl.abort();
-  }, [activeIds]);
+  }, [activeIds, waitingForHydration, retryToken]);
 
   const savedTemples: TempleDetail[] = useMemo(() => {
     const result: TempleDetail[] = [];
@@ -386,8 +407,96 @@ function SavedPlacesContent() {
           )}
         </div>
 
-        {/* Empty State */}
-        {savedTemples.length === 0 ? (
+        {/* Loading, Error, or Empty State */}
+        {waitingForHydration || isLoading || (activeIds.length > 0 && liveTemples === null && !loadError) ? (
+          <div
+            role="status"
+            aria-live="polite"
+            aria-label={locale === "te" ? "సేవ్ చేసిన ఆలయాలు లోడ్ అవుతున్నాయి" : "Loading saved temples"}
+            style={{ display: "flex", flexDirection: "column", gap: 14 }}
+          >
+            {[72, 60, 78].map((width, idx) => (
+              <div
+                key={idx}
+                aria-hidden="true"
+                style={{
+                  padding: "20px 24px",
+                  background: "var(--color-jasmine-raised)",
+                  border: "1px solid var(--color-light-sandalwood)",
+                  borderRadius: 8,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 10,
+                }}
+              >
+                <div
+                  style={{
+                    height: 16,
+                    width: `${width}%`,
+                    background: "var(--color-pale-sandalwood)",
+                    borderRadius: 4,
+                  }}
+                />
+                <div
+                  style={{
+                    height: 12,
+                    width: `${Math.max(35, width - 26)}%`,
+                    background: "var(--color-pale-sandalwood)",
+                    borderRadius: 4,
+                    opacity: 0.8,
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        ) : loadError && savedTemples.length === 0 ? (
+          <div
+            role="alert"
+            style={{
+              padding: "40px 24px",
+              textAlign: "center",
+              background: "var(--color-jasmine-raised)",
+              border: "1px solid var(--color-light-sandalwood)",
+              borderRadius: 8,
+            }}
+          >
+            <h2 style={{ fontSize: 20, fontWeight: 600, margin: "0 0 8px" }}>
+              {locale === "te" ? "సేవ్ చేసిన ఆలయాలను లోడ్ చేయలేకపోయాము" : "Could not load your saved temples"}
+            </h2>
+            <p
+              style={{
+                fontSize: 14,
+                color: "var(--color-soft-stone)",
+                maxWidth: 460,
+                margin: "0 auto 20px",
+                lineHeight: 1.6,
+              }}
+            >
+              {locale === "te"
+                ? "ఆలయ జాబితా తాత్కాలికంగా అందుబాటులో లేదు. మీ కనెక్షన్‌ని తనిఖీ చేసి మళ్లీ ప్రయత్నించండి."
+                : "The temple catalog is temporarily unavailable. Check your connection or try again."}
+            </p>
+            <button
+              type="button"
+              onClick={() => setRetryToken((n) => n + 1)}
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 8,
+                padding: "10px 20px",
+                background: "var(--color-kumkum)",
+                color: "#fff",
+                border: "none",
+                borderRadius: 6,
+                fontSize: 14,
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {locale === "te" ? "మళ్లీ ప్రయత్నించండి" : "Retry"}
+            </button>
+          </div>
+        ) : savedTemples.length === 0 ? (
           <div
             style={{
               padding: "64px 24px",

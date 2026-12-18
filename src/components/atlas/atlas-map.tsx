@@ -10,6 +10,7 @@ import { Glyph } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import styles from "./map-controls.module.css";
 import { mapPalette, palette } from "@/lib/design/tokens";
+import { classifyMapError } from "@/lib/atlas/recovery";
 
 /** Camera area covered by UI (sheet/panel), CSS px. The map centres content in the rest. */
 export interface MapPadding {
@@ -482,6 +483,8 @@ export function AtlasMap({
   const skipDistrictFlyRef = useRef<string | null>(null);
   const [webglSupported, setWebglSupported] = useState<boolean>(true);
   const [mapError, setMapError] = useState<string | null>(null);
+  const [mapDataNotice, setMapDataNotice] = useState<string | null>(null);
+  const [retryAttempt, setRetryAttempt] = useState(0);
   const [mapReady, setMapReady] = useState(false);
   const [fallbackMode, setFallbackMode] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -494,10 +497,14 @@ export function AtlasMap({
     ? `/api/v1/temples?district=${encodeURIComponent(selectedDistrict)}&limit=100`
     : null;
 
-  const { data: districtTemplesData } = useSWR(
+  const {
+    data: districtTemplesData,
+    error: districtTemplesError,
+    mutate: retryDistrictTemples,
+  } = useSWR(
     templeApiUrl,
     fetcher,
-    { dedupingInterval: 30000, keepPreviousData: true, revalidateOnFocus: false }
+    { dedupingInterval: 30000, keepPreviousData: true, revalidateOnFocus: false, shouldRetryOnError: false }
   );
 
   const districtTemples = useMemo(() => {
@@ -939,41 +946,36 @@ export function AtlasMap({
         },
       });
 
-      // Branch 3: map.on(error) — style/pmtile fetch must NOT hide map; only fatal canvas/worker falls back
+      // Branch 3: map.on(error) — transient tile/API/style failures must NOT tear down the map
       const onError = (e: unknown) => {
-        const err = e as { error?: { message?: string; status?: number }; status?: number; message?: string };
-        const msg = err?.error?.message || err?.message || String(e) || "Map error";
-        const status = err?.error?.status || err?.status;
-        // Non-fatal: style tiles or PMTiles 404/429/range — keep warm style + DistrictList available via toast, don't hide map
-        if (msg.includes("Failed to fetch") && (msg.includes("carto") || msg.includes("openstreetmap") || msg.includes("openfreemap") || msg.includes("liberty") || msg.includes("pmtiles") || msg.includes("PMTiles") || msg.includes("Range") || msg.includes("404") || msg.includes("429") || msg.toLowerCase().includes("rate limit"))) {
-          console.warn("AtlasMap style/tiles/pmtile fetch failed — keeping local warm style, not DistrictList", msg);
-          if (msg.includes("openfreemap") || msg.includes("liberty")) {
-            try { map.setStyle({ version: 8, name: "Bharat Kshetra", sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": mapPalette.land } }] } as any); } catch {}
-          }
-          if (msg.includes("pmtiles") || msg.includes("PMTiles")) {
-            console.warn("PMTiles tile fetch failed (likely 404 or CORS) — GeoJSON districts remain visible");
-          }
-          if (msg.includes("429") || msg.toLowerCase().includes("rate limit")) showToast("Map data rate limited (429). Retrying — showing cached view.");
-          if (status === 404 || msg.includes("404")) showToast("Map tiles unavailable (404) — showing cached districts.");
+        const { severity, shouldResetStyle } = classifyMapError(e);
+        if (severity === "rate_limit") {
+          console.warn("AtlasMap rate limited:", e);
+          setMapDataNotice("Map tiles are temporarily rate limited — districts remain browsable");
           return;
         }
-        if (status === 429 || status === 404 || msg.includes("429") || msg.includes("404") || msg.toLowerCase().includes("rate limit") || msg.toLowerCase().includes("too many requests")) {
-          const is404 = status === 404 || msg.includes("404");
-          showToast(is404 ? "Map tiles unavailable — district list remains available." : "Too many requests — map tiles rate limited (429). Please wait a moment and try again.");
-          console.warn(is404 ? "AtlasMap 404 tile not found:" : "AtlasMap 429 rate limit:", msg);
-          // 404/429 on tiles is non-fatal — keep map, don't fallback to list-only mode
-          if (msg.toLowerCase().includes("pmtiles") || msg.includes("404")) return;
+        if (severity === "transient") {
+          console.warn("AtlasMap transient tile/data error — keeping map mounted:", e);
+          if (shouldResetStyle) {
+            try {
+              map.setStyle({
+                version: 8,
+                name: "Bharat Kshetra",
+                sources: {},
+                layers: [{ id: "background", type: "background", paint: { "background-color": mapPalette.land } }],
+              } as any);
+            } catch {}
+          }
+          setMapDataNotice("Map pins temporarily unavailable — districts remain browsable");
+          return;
         }
-        console.error("AtlasMap map.on(error) — falling back to DistrictList:", msg, e);
-        setMapError(msg);
+        console.error("AtlasMap fatal map.on(error) — falling back to DistrictList:", e);
+        setMapError("The interactive map is temporarily unavailable — districts remain browsable.");
         setFallbackMode(true);
-        showToast("Map failed to load — showing district list fallback.");
       };
       const onStyleData = () => {
         // Style loaded successfully; clear prior transient errors
-        if (mapError && !fallbackMode) {
-          setMapError(null);
-        }
+        setMapDataNotice(null);
       };
       map.on("error", onError);
       map.on("styledata", onStyleData);
@@ -1623,20 +1625,14 @@ export function AtlasMap({
         setMapReady(false);
       };
     } catch (err) {
-      // Branch 5: initialization exception — catch worker crash / constructor failure -> fallback + toast, including 429 handling
-      const msg = err instanceof Error ? err.message : String(err);
+      // Branch 5: initialization exception — catch worker crash / constructor failure -> fallback
       console.error("MapLibre initialization failed:", err);
-      if (msg.includes("429") || msg.toLowerCase().includes("rate limit")) {
-        showToast("Map initialization rate limited (429). Showing district list fallback.");
-      } else {
-        showToast("Map failed to initialize — showing district list fallback.");
-      }
-      setMapError(msg);
+      setMapError("The interactive map could not be initialized — districts remain browsable.");
       setFallbackMode(true);
       initializedRef.current = false;
       setMapReady(false);
     }
-  }, [maplibregl, webglSupported, fallbackMode, districts.length, mapError, showToast]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [maplibregl, webglSupported, fallbackMode, districts.length, retryAttempt, showToast]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Update district visuals and markers when selection or filters change — vector districts: no setData, use feature-state + paint case
   useEffect(() => {
@@ -1966,6 +1962,26 @@ export function AtlasMap({
     if (map && el) el.style.transform = `rotate(${-map.getBearing()}deg)`;
   }, [compassVisible]);
 
+  const handleRetryMap = useCallback(() => {
+    setMapDataNotice(null);
+    if (districtTemplesError) {
+      void retryDistrictTemples();
+    }
+    if (fallbackMode || mapError) {
+      setMapError(null);
+      setFallbackMode(false);
+      initializedRef.current = false;
+      setRetryAttempt((n) => n + 1);
+      return;
+    }
+    const map = mapRef.current;
+    if (map) {
+      try {
+        map.triggerRepaint();
+      } catch {}
+    }
+  }, [districtTemplesError, retryDistrictTemples, fallbackMode, mapError]);
+
   // Show loading while maplibre chunk loads (bundle-dynamic-imports)
   if (!maplibregl && !fallbackMode && !mapError && webglSupported) {
     return (
@@ -1983,7 +1999,11 @@ export function AtlasMap({
           .map((w) => (w ? w[0].toUpperCase() + w.slice(1) : ""))
           .join(" ");
 
-  // Render fallback DistrictList when WebGL unsupported, map error, or explicit fallback
+  const activeMapNotice =
+    mapDataNotice ??
+    (districtTemplesError ? "Map pins temporarily unavailable — districts remain browsable" : null);
+
+  // Render fallback DistrictList when WebGL unsupported, fatal map error, or explicit fallback
   if (fallbackMode || !webglSupported || mapError) {
     return (
       <div
@@ -2005,7 +2025,7 @@ export function AtlasMap({
             aria-atomic="true"
             style={{
               position: "absolute",
-              bottom: 16,
+              bottom: 64,
               left: "50%",
               transform: "translateX(-50%)",
               background: "var(--color-bk-ink-2)",
@@ -2030,14 +2050,18 @@ export function AtlasMap({
             <LocateFixed size={18} />
           </button>
         </div>
-        {/* 429 handling toast also shown above */}
-        {mapError && (
-          <p role="alert" style={{ padding: "4px 12px", fontSize: 12, color: "var(--color-bk-verm)", background: "var(--color-bk-sheet)", margin: 0 }}>
-            {mapError.includes("429") || mapError.includes("rate")
-              ? "Rate limited (429) — district list remains available."
-              : mapError}
+        <div className="map-fallback-bar" role="alert">
+          <p className="map-fallback-text">
+            {!webglSupported
+              ? "Interactive map is unavailable on this device — districts remain browsable."
+              : "Map pins temporarily unavailable — districts remain browsable"}
           </p>
-        )}
+          {webglSupported && (
+            <button type="button" className="map-fallback-retry" onClick={handleRetryMap}>
+              Retry map
+            </button>
+          )}
+        </div>
       </div>
     );
   }
@@ -2055,9 +2079,17 @@ export function AtlasMap({
       aria-describedby="atlas-map-instructions"
     >
       <p id="atlas-map-instructions" className="sr-only" style={{ position: "absolute", left: -9999, top: "auto", width: 1, height: 1, overflow: "hidden" }}>
-        {`Interactive map of ${stateLabel} districts. Use Tab to focus districts, Enter or Space to select a district, arrow keys to navigate. If map fails, a district list fallback from public-catalog-service is available.`}
+        {`Interactive map of ${stateLabel} districts. Use Tab to focus districts, Enter or Space to select a district, arrow keys to navigate. If the map is unavailable, a district list fallback is available.`}
       </p>
       <div ref={mapContainer} className="map-svg" style={{ width: "100%", height: "100%" }} role="presentation" aria-hidden="true" />
+      {activeMapNotice && (
+        <div className="map-fallback-bar" role="alert">
+          <p className="map-fallback-text">{activeMapNotice}</p>
+          <button type="button" className="map-fallback-retry" onClick={handleRetryMap}>
+            Retry map
+          </button>
+        </div>
+      )}
 
       {/* Keyboard-accessible district list for screen readers, hidden visually but reachable via roving focus */}
       <div
@@ -2175,7 +2207,7 @@ export function AtlasMap({
         style={{ position: "absolute", left: -9999, width: 1, height: 1, overflow: "hidden" }}
         aria-hidden="true"
       >
-        <caption>Sacred geography by district — from public-catalog-service DistrictList</caption>
+        <caption>Sacred geography by district</caption>
         <thead>
           <tr>
             <th>District</th>
@@ -2194,7 +2226,7 @@ export function AtlasMap({
 
       <noscript>
         <div style={{ padding: 16, background: "var(--color-bk-sheet)", color: "var(--color-bk-ink)" }}>
-          JavaScript is disabled — showing district list from public-catalog-service. Districts: {districts.map((d) => d.nameEn).join(", ")}.
+          JavaScript is disabled — showing available districts: {districts.map((d) => d.nameEn).join(", ")}.
         </div>
       </noscript>
     </div>

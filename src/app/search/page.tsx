@@ -80,6 +80,8 @@ function SearchContent() {
   const [selectedSetting, setSelectedSetting] = useState<string>(initialSetting);
   const [liveResults, setLiveResults] = useState<SearchResult[] | null>(null);
   const [liveError, setLiveError] = useState<string | null>(null);
+  const [isSearching, setIsSearching] = useState(() => initialQuery.trim().length >= 1);
+  const [retryToken, setRetryToken] = useState(0);
   const routeSearchItems = useRouteSearchItems();
 
   useEffect(() => {
@@ -87,9 +89,12 @@ function SearchContent() {
     if (q.length < 1) {
       setLiveResults(null);
       setLiveError(null);
+      setIsSearching(false);
       return;
     }
     const ctrl = new AbortController();
+    setIsSearching(true);
+    setLiveError(null);
     const timer = setTimeout(() => {
       fetch(`/api/v1/search?q=${encodeURIComponent(q)}&limit=20&locale=${locale}`, {
         signal: ctrl.signal,
@@ -97,6 +102,7 @@ function SearchContent() {
       })
         .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`search ${r.status}`))))
         .then((j) => {
+          if (ctrl.signal.aborted) return;
           const items = (j?.data ?? j?.results ?? []) as any[];
           // Every result opens its own page (spec 8.7); a hit with no page is left out.
           const mapped: SearchResult[] = items.flatMap((it: any) => {
@@ -119,11 +125,17 @@ function SearchContent() {
           });
           setLiveResults(mapped);
           setLiveError(null);
+          setIsSearching(false);
         })
         .catch((e) => {
-          if (e.name !== "AbortError") {
+          if (e.name !== "AbortError" && !ctrl.signal.aborted) {
             setLiveResults([]);
-            setLiveError("Live catalog unavailable — please try again.");
+            setLiveError(
+              locale === "te"
+                ? "ఆలయ జాబితా తాత్కాలికంగా అందుబాటులో లేదు. దయచేసి మళ్లీ ప్రయత్నించండి."
+                : "The temple catalog is temporarily unavailable. Check your connection or try again."
+            );
+            setIsSearching(false);
           }
         });
     }, 250);
@@ -131,7 +143,7 @@ function SearchContent() {
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [query, locale]);
+  }, [query, locale, retryToken]);
 
   useEffect(() => {
     const q = searchParams.get("q");
@@ -423,19 +435,39 @@ function SearchContent() {
           ))}
         </div>
 
-        {liveError && (
+        {liveError && !isSearching && (
           <div
+            role="alert"
             style={{
-              marginBottom: 12,
-              padding: "8px 12px",
-              background: "#fffbeb",
-              border: "1px solid #fde68a",
+              marginBottom: 16,
+              padding: "14px 16px",
+              background: "var(--color-jasmine-raised)",
+              border: "1px solid var(--color-light-sandalwood)",
               borderRadius: 6,
-              fontSize: 12,
-              color: "#92400e",
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              justifyContent: "space-between",
+              gap: 12,
             }}
           >
-            {liveError}
+            <span style={{ fontSize: 13, color: "var(--color-black-stone)" }}>{liveError}</span>
+            <button
+              type="button"
+              onClick={() => setRetryToken((n) => n + 1)}
+              style={{
+                padding: "6px 14px",
+                background: "var(--color-kumkum)",
+                color: "#fff",
+                border: "none",
+                borderRadius: 4,
+                fontSize: 13,
+                fontWeight: 600,
+                cursor: "pointer",
+              }}
+            >
+              {locale === "te" ? "మళ్లీ ప్రయత్నించండి" : "Retry"}
+            </button>
           </div>
         )}
 
@@ -446,13 +478,60 @@ function SearchContent() {
           style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}
         >
           <span style={{ fontSize: 13, fontWeight: 600, color: "var(--color-soft-stone)" }}>
-            Found <strong>{filteredResults.length}</strong> matching{" "}
-            {filteredResults.length === 1 ? "result" : "results"}
+            {isSearching ? (
+              locale === "te" ? "శోధిస్తోంది…" : "Searching…"
+            ) : liveError && filteredResults.length === 0 ? (
+              locale === "te" ? "శోధన తాత్కాలికంగా అందుబాటులో లేదు" : "Search temporarily unavailable"
+            ) : (
+              <>
+                Found <strong>{filteredResults.length}</strong> matching{" "}
+                {filteredResults.length === 1 ? "result" : "results"}
+              </>
+            )}
           </span>
         </div>
 
-        {filteredResults.length === 0 ? (
-          query.trim() === "" && selectedType === "all" && selectedSetting === "all" ? (
+        {isSearching ? (
+          <div
+            aria-label={locale === "te" ? "ఫలితాలు లోడ్ అవుతున్నాయి" : "Loading search results"}
+            style={{ display: "flex", flexDirection: "column", gap: 12 }}
+          >
+            {[70, 58, 76].map((width, idx) => (
+              <div
+                key={idx}
+                aria-hidden="true"
+                style={{
+                  padding: "18px 20px",
+                  background: "var(--color-jasmine-raised)",
+                  border: "1px solid var(--color-light-sandalwood)",
+                  borderRadius: 8,
+                  display: "flex",
+                  flexDirection: "column",
+                  gap: 8,
+                }}
+              >
+                <div
+                  style={{
+                    height: 15,
+                    width: `${width}%`,
+                    background: "var(--color-pale-sandalwood)",
+                    borderRadius: 4,
+                  }}
+                />
+                <div
+                  style={{
+                    height: 11,
+                    width: `${Math.max(35, width - 25)}%`,
+                    background: "var(--color-pale-sandalwood)",
+                    borderRadius: 4,
+                    opacity: 0.8,
+                  }}
+                />
+              </div>
+            ))}
+          </div>
+        ) : filteredResults.length === 0 ? (
+          liveError ? null : query.trim() === "" && selectedType === "all" && selectedSetting === "all" ? (
             <div
               style={{
                 padding: "48px 24px",

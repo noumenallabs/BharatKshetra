@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { AtlasShell } from "@/components/atlas/atlas-shell";
+import { AtlasLoadingState } from "@/components/site/atlas-loading-state";
 import {
   getDistrictCached,
   getStateCached,
@@ -33,7 +34,7 @@ export async function generateMetadata({
       description: `Explore ${name} district — ${district.publishedTempleCount} published temples mapped in Bharat Kshetra.`,
     };
   } catch {
-    return { title: "District Not Found — Bharat Kshetra" };
+    return { title: "Bharat Kshetra" };
   }
 }
 
@@ -44,23 +45,16 @@ export default async function StateDistrictDetailPage({
   const { stateSlug, slug } = await params;
   const urlState = parseAtlasState(await searchParams);
 
-  let district: Awaited<ReturnType<typeof getDistrictCached>>;
-  let state: Awaited<ReturnType<typeof getStateCached>>;
-  let districts: Awaited<ReturnType<typeof listDistrictsCached>>;
-  try {
-    [district, state, districts] = await Promise.all([
-      getDistrictCached(stateSlug, slug),
-      getStateCached(stateSlug),
-      listDistrictsCached(stateSlug),
-    ]);
-  } catch {
-    notFound();
-  }
+  const [district, state, districts] = await Promise.all([
+    getDistrictCached(stateSlug, slug),
+    getStateCached(stateSlug),
+    listDistrictsCached(stateSlug),
+  ]);
 
   if (!district) notFound();
 
   return (
-    <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading atlas…</div>}>
+    <Suspense fallback={<AtlasLoadingState />}>
       <AtlasShell
         stateName={state?.name.en || stateSlug}
         stateNameTe={state?.name.te || ""}

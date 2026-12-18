@@ -22,20 +22,22 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
   let templeCount = 0;
   let districts: DistrictWithCount[] = [];
   let dbAvailable = true;
-  try {
-    const [allIndiaState, liveDistricts] = await Promise.all([
-      getStateCached("all").catch(() => null),
-      listDistrictsCached("all").catch(() => []),
-    ]);
-    if (allIndiaState) {
-      districtCount = allIndiaState.districtCount ?? 0;
-      templeCount = allIndiaState.publishedTempleCount ?? 0;
-    }
-    if (liveDistricts.length > 0) {
-      districts = liveDistricts;
-    }
-  } catch {
+  const [stateRes, districtsRes] = await Promise.allSettled([
+    getStateCached("all"),
+    listDistrictsCached("all"),
+  ]);
+
+  if (stateRes.status === "rejected" || districtsRes.status === "rejected") {
     dbAvailable = false;
+  }
+
+  if (stateRes.status === "fulfilled" && stateRes.value) {
+    districtCount = stateRes.value.districtCount ?? 0;
+    templeCount = stateRes.value.publishedTempleCount ?? 0;
+  }
+
+  if (districtsRes.status === "fulfilled" && districtsRes.value.length > 0) {
+    districts = districtsRes.value;
   }
 
   return (
@@ -46,6 +48,7 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
       districtCount={districtCount}
       templeCount={templeCount}
       districts={districts}
+      dbAvailable={dbAvailable}
       initialUrlState={urlState}
     />
   );

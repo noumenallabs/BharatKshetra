@@ -28,6 +28,7 @@ import type { DistrictWithCount } from "@/lib/queries/public";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import type { MapPadding, MapViewport, UserLocation } from "./atlas-map";
+import { districtHref } from "@/lib/atlas/recovery";
 
 const FiltersSheet = dynamic(() => import("./filters-sheet").then((m) => m.FiltersSheet), { ssr: false });
 const SavedSheet = dynamic(() => import("./saved-sheet").then((m) => m.SavedSheet), { ssr: false });
@@ -38,13 +39,6 @@ const AtlasMap = dynamic(() => import("./atlas-map").then((m) => m.AtlasMap), {
   ssr: false,
   loading: () => <div className="atlas-map-loading">Loading map…</div>,
 });
-
-// Districts carry no state slug, so only state-scoped shells can link to them.
-function districtHref(stateSlug: string, districtSlug: string): string | undefined {
-  return stateSlug && stateSlug !== "all" && stateSlug !== "pan-india"
-    ? `/${stateSlug}/districts/${districtSlug}`
-    : undefined;
-}
 
 // Survey-map pins for districts that have published temples and a usable centroid.
 // Mirrors the mapping in atlas-map.tsx DistrictList.
@@ -154,6 +148,7 @@ interface AtlasShellProps {
   districtCount: number;
   templeCount: number;
   districts: DistrictWithCount[];
+  dbAvailable?: boolean;
   initialDistrictSlug?: string | null;
   /** The view read from the page address on the server (spec 4.2). */
   initialUrlState?: AtlasUrlState;
@@ -181,6 +176,7 @@ export function AtlasShell({
   districtCount,
   templeCount,
   districts,
+  dbAvailable = true,
   initialDistrictSlug = null,
   initialUrlState = EMPTY_ATLAS_STATE,
 }: AtlasShellProps) {
@@ -502,6 +498,22 @@ export function AtlasShell({
       />
 
       <div className="map-area">
+        {!dbAvailable && (
+          <div className="atlas-outage-banner" role="status" aria-live="polite">
+            <p className="atlas-outage-text">
+              {locale === "te"
+                ? "ఆలయ జాబితా తాత్కాలికంగా అందుబాటులో లేదు. కొన్ని వివరాలు లోడ్ కాకపోవచ్చు."
+                : "The temple catalog is temporarily unavailable. Some counts and districts may not appear yet."}
+            </p>
+            <button
+              type="button"
+              className="atlas-outage-retry"
+              onClick={() => window.location.reload()}
+            >
+              {locale === "te" ? "మళ్లీ ప్రయత్నించండి" : "Retry"}
+            </button>
+          </div>
+        )}
         {showTokens && (
           <FilterTokens
             className="atlas-tokens"
@@ -576,7 +588,7 @@ export function AtlasShell({
                     );
                     return (
                       <li key={d.id}>
-                        {href ? <a href={href}>{inner}</a> : <span className="atlas-noscript-row">{inner}</span>}
+                        <a href={href}>{inner}</a>
                       </li>
                     );
                   })}
