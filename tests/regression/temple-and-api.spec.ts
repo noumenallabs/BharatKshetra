@@ -23,11 +23,14 @@ test.describe("temple page without JavaScript", () => {
     await expect(page.getByRole("tablist")).toHaveCount(0);
   });
 
-  test("missing visit facts say so instead of disappearing", async ({ page, request }) => {
+  test("missing visit facts show an unverified notice instead of disappearing", async ({ page, request }) => {
     await page.goto(await firstTemplePath(request));
     const visit = page.locator("section", { has: page.getByRole("heading", { level: 2, name: "Visit" }) });
-    for (const label of ["Morning hours", "Evening hours", "Getting there"]) {
-      await expect(visit).toContainText(label);
+    const rows = visit.locator("dl > div");
+    if ((await rows.count()) > 0) {
+      await expect(visit).not.toContainText("Not yet verified");
+    } else {
+      await expect(visit.locator(".tp-unverified")).toContainText(/not yet verified/i);
     }
   });
 });

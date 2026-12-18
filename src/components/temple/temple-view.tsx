@@ -3,6 +3,7 @@ import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap } from "@/components/atlas/india-survey-map";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
 import { TempleActions } from "./temple-actions";
+import { buildPopulatedVisitRows } from "./visit-rows";
 
 export interface TempleDetail {
   id: string;
@@ -106,8 +107,8 @@ const CSS = `
 .tp-meta { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 14px; color: var(--color-bk-ink-3); margin: 18px 0 0; }
 .tp-meta .tp-num { font-variant-numeric: tabular-nums; }
 .tp-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-top: 24px; }
-.tp-directions { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 3px; background: var(--color-bk-verm); color: var(--color-bk-sheet); font-size: 15px; font-weight: 600; text-decoration: none; }
-.tp-directions:hover { filter: brightness(0.94); }
+.tp-directions { display: inline-flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 4px; background: var(--color-bk-ink); color: var(--color-bk-paper); font-size: 15px; font-weight: 600; text-decoration: none; }
+.tp-directions:hover { opacity: 0.92; }
 .tp-grid { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 56px; align-items: start; border-top: 1px solid var(--color-bk-rule); padding-top: 48px; }
 .tp-main { min-width: 0; }
 .tp-aside { position: sticky; top: 24px; display: flex; flex-direction: column; gap: 14px; }
@@ -120,6 +121,7 @@ const CSS = `
 .tp-dl dt { font-size: 13px; color: var(--color-bk-ink-3); margin: 0 0 4px; }
 .tp-dl dd { font-size: 16px; line-height: 1.5; color: var(--color-bk-ink); margin: 0; }
 .tp-missing { color: var(--color-bk-ink-3); font-style: italic; }
+.tp-unverified { background: var(--color-status-unverified-wash); border: 1px solid var(--color-status-unverified); border-left: 3px solid var(--color-status-unverified); border-radius: 4px; padding: 12px 16px; color: var(--color-bk-ink); font-size: 15px; line-height: 1.5; margin: 0; max-width: 66ch; }
 .tp-overview { font-size: 18px; line-height: 1.6; color: var(--color-bk-ink-2); max-width: 66ch; margin: 0 0 16px; }
 .tp-note { font-size: 16px; line-height: 1.6; color: var(--color-bk-ink-2); max-width: 66ch; margin: 0; border-left: 3px solid var(--color-bk-rule-strong); padding-left: 16px; }
 .tp-lane { margin-top: 28px; }
@@ -198,14 +200,7 @@ export function CanonicalTempleView({
     lanes.slice(0, i).reduce((sum, l) => sum + l.claims.length, 0),
   );
 
-  const visitRows: Array<{ label: string; value: string | undefined }> = [
-    { label: "Morning hours", value: visit.morning },
-    { label: "Evening hours", value: visit.evening },
-    { label: "Best window", value: visit.bestWindow },
-    { label: "Etiquette", value: visit.etiquette },
-    { label: "Accessibility", value: visit.accessibility },
-    { label: "Getting there", value: visit.transport },
-  ];
+  const populatedVisitRows = buildPopulatedVisitRows(visit);
 
   return (
     <div className="tp">
@@ -406,14 +401,21 @@ export function CanonicalTempleView({
               <h2 id="tp-visit" className="tp-h2">
                 Visit
               </h2>
-              <dl className="tp-dl">
-                {visitRows.map((row) => (
-                  <div key={row.label}>
-                    <dt>{row.label}</dt>
-                    <dd>{clean(row.value) ?? NOT_VERIFIED}</dd>
-                  </div>
-                ))}
-              </dl>
+              {populatedVisitRows.length > 0 ? (
+                <dl className="tp-dl">
+                  {populatedVisitRows.map((row) => (
+                    <div key={row.label}>
+                      <dt>{row.label}</dt>
+                      <dd>{row.value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              ) : (
+                <p className="tp-unverified" role="status">
+                  Visit hours and practical details are not yet verified.
+                  Confirm timings locally before travelling.
+                </p>
+              )}
             </section>
 
             <section className="tp-sec" aria-labelledby="tp-sources">

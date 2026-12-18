@@ -373,13 +373,12 @@ export function TempleDrawer({
           <p style={{ fontSize: 13, color: "var(--color-soft-stone)", lineHeight: 1.6 }}>
             {fetchError && fetchError.includes("404")
               ? locale === "en"
-                ? "This temple is not yet published or was not found. Publish via Admin → Temples workflow."
+                ? "This temple record is not published in the atlas yet. Try searching for another temple or district."
                 : "ఈ ఆలయం ఇంకా ప్రచురించబడలేదు."
               : locale === "en"
               ? "Could not load this temple record. Please try again."
               : "ఆలయ రికార్డు లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి."}
           </p>
-          {fetchError && <small style={{ display: "block", marginTop: 8, color: "var(--color-soft-stone)", fontSize: 11 }}>{fetchError}</small>}
           <button type="button" onClick={handleClose} style={{ marginTop: 16, color: "var(--color-bk-verm)", background: "transparent", border: 0, textDecoration: "underline", cursor: "pointer" }}>
             {locale === "en" ? "Close" : "మూసివేయి"}
           </button>
@@ -668,7 +667,7 @@ export function TempleDrawer({
             </h3>
             <p>
               {locale === "en"
-                ? "These statements are illustrative and intentionally separate record, interpretation, and oral tradition."
+                ? "Published historical claims are organized to separate official record, scholarly interpretation, and oral tradition."
                 : "ఈ వివరాలు శాసనాలు, విద్వాంసుల వివరణలు మరియు స్థానిక కథనాల మధ్య స్పష్టమైన భేదాన్ని చూపుతాయి."}
             </p>
 

@@ -319,13 +319,13 @@ function SearchContent() {
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               locale === "en"
-                ? "Search temples, deities, districts, or pilgrimage routes (e.g. Shiva, Tirupati, Pancharama)..."
+                ? "Search temples, deities, or circuits"
                 : "ఆలయాలు, దేవుళ్లు, జిల్లాలు లేదా యాత్రా పథాల కోసం వెతకండి..."
             }
             autoFocus
             style={{
               width: "100%",
-              padding: "16px 48px 16px 50px",
+              padding: query ? "16px 48px 16px 50px" : "16px 16px 16px 50px",
               fontSize: 16,
               background: "var(--color-jasmine-raised)",
               border: "1px solid var(--color-light-sandalwood)",

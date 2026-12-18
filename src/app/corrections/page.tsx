@@ -213,7 +213,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
             className="text-3xl sm:text-4xl font-bold tracking-tight"
             style={{
               color: "var(--color-black-stone)",
-              fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
+              fontFamily: "var(--font-display)",
             }}
           >
             {language === "te" ? "క్షేత్ర సమాచార సవరణ సమర్పణ" : "Suggest a Temple Record Correction"}
@@ -281,7 +281,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                       setTempleId("");
                       setShowSuggestions(true);
                     }}
-                    placeholder="Type at least 2 characters to search temples"
+                    placeholder="Search temple name"
                     required
                     className="w-full min-h-[44px] pl-9 pr-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                     style={{ borderColor: "var(--color-light-sandalwood)" }}
@@ -412,7 +412,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   type="text"
                   value={sourceReferences}
                   onChange={(e) => setSourceReferences(e.target.value)}
-                  placeholder="e.g. South Indian Inscriptions Vol. IV, No. 120 or official devasthanam notice"
+                  placeholder="Book, inscription, or source URL"
                   className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border focus:outline-none bg-transparent"
                   style={{ borderColor: "var(--color-light-sandalwood)" }}
                 />

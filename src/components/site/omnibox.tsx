@@ -276,7 +276,7 @@ export function Omnibox({
               : "Search temples, towns, circuits and states"
           }
           placeholder={
-            te ? "ఆలయం, పట్టణం లేదా యాత్ర" : "Search temples, towns, circuits"
+            te ? "ఆలయం, పట్టణం లేదా యాత్ర" : "Search temples or towns"
           }
           autoComplete="off"
           spellCheck={false}

@@ -63,7 +63,7 @@ function AboutPage() {
             className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight"
             style={{
               color: "var(--color-black-stone)",
-              fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-sans)",
+              fontFamily: "var(--font-display)",
             }}
           >
             {language === "te" ? "భారత క్షేత్ర: జీవించే ఆలయ పటం" : "Bharat Kshetra: The Living Temple Atlas"}

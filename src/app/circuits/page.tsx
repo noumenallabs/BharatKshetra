@@ -3,7 +3,7 @@ import Link from "next/link";
 import { publicCatalogService } from "@/lib/services/public-catalog-service";
 
 export const metadata: Metadata = {
-  title: "Sacred circuits and pilgrimage routes | Bharat Kshetra",
+  title: "Sacred circuits and pilgrimage routes",
   description:
     "Published Hindu pilgrimage circuits in the atlas, with their shrines, span, suggested duration and travel notes.",
 };
