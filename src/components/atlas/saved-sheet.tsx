@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { X, ArrowUpRight, CalendarRange } from "lucide-react";
 
 interface SavedSheetProps {
   open: boolean;
@@ -59,17 +60,26 @@ export function SavedSheet({
           return {
             id: String(data.id),
             slug: String(data.slug || data.canonical_slug || data.id),
-            name: String(data.name?.primary || data.name_en || data.slug || data.id),
+            name: String(
+              data.name?.primary || data.name_en || data.slug || data.id,
+            ),
             nameTe: data.name?.local || data.name_te || null,
-            locality: String(data.locality?.en || data.locality_en || data.locality || ""),
-            districtName: String(data.district?.name || data.districtName || ""),
-            districtSlug: String(data.district?.slug || data.districtSlug || ""),
-            districtNameTe: data.district?.localName || data.districtNameTe || null,
+            locality: String(
+              data.locality?.en || data.locality_en || data.locality || "",
+            ),
+            districtName: String(
+              data.district?.name || data.districtName || "",
+            ),
+            districtSlug: String(
+              data.district?.slug || data.districtSlug || "",
+            ),
+            districtNameTe:
+              data.district?.localName || data.districtNameTe || null,
           } as SavedTemple;
         } catch {
           return null;
         }
-      })
+      }),
     )
       .then((results) => {
         if (cancelled) return;
@@ -127,8 +137,16 @@ export function SavedSheet({
       </div>
 
       {loading ? (
-        <p style={{ marginTop: "12px", color: "var(--color-soft-stone)", fontSize: 13 }}>
-          {locale === "en" ? "Loading saved places…" : "దాచిన ప్రదేశాలు లోడ్ అవుతున్నాయి…"}
+        <p
+          style={{
+            marginTop: "12px",
+            color: "var(--color-soft-stone)",
+            fontSize: 13,
+          }}
+        >
+          {locale === "en"
+            ? "Loading saved places…"
+            : "దాచిన ప్రదేశాలు లోడ్ అవుతున్నాయి…"}
         </p>
       ) : savedTemples.length === 0 ? (
         <p style={{ marginTop: "12px", color: "var(--color-soft-stone)" }}>
@@ -137,8 +155,8 @@ export function SavedSheet({
               ? "No temples saved yet. Use the bookmark icon on any temple record to save it."
               : "ఇంకా ఏ ఆలయాలు దాచబడలేదు."
             : locale === "en"
-            ? "Saved records not yet published or no longer available. They will appear when published."
-            : "దాచిన రికార్డులు ఇంకా ప్రచురించబడలేదు."}
+              ? "Saved records not yet published or no longer available. They will appear when published."
+              : "దాచిన రికార్డులు ఇంకా ప్రచురించబడలేదు."}
         </p>
       ) : (
         <div className="saved-list" style={{ marginTop: "12px" }}>
@@ -185,7 +203,7 @@ export function SavedSheet({
                       whiteSpace: "nowrap",
                     }}
                   >
-                    {locale === "en" ? t.name : t.nameTe ?? t.name}
+                    {locale === "en" ? t.name : (t.nameTe ?? t.name)}
                   </strong>
                   <small
                     style={{
@@ -197,10 +215,20 @@ export function SavedSheet({
                       whiteSpace: "nowrap",
                     }}
                   >
-                    {t.locality} · {locale === "en" ? t.districtName : t.districtNameTe ?? t.districtName}
+                    {t.locality} ·{" "}
+                    {locale === "en"
+                      ? t.districtName
+                      : (t.districtNameTe ?? t.districtName)}
                   </small>
                 </span>
-                <ArrowUpRight size={16} style={{ color: "var(--color-black-stone)", flexShrink: 0, marginRight: "4px" }} />
+                <ArrowUpRight
+                  size={16}
+                  style={{
+                    color: "var(--color-black-stone)",
+                    flexShrink: 0,
+                    marginRight: "4px",
+                  }}
+                />
               </button>
               <button
                 type="button"
@@ -221,6 +249,40 @@ export function SavedSheet({
           ))}
         </div>
       )}
+      <div
+        style={{
+          marginTop: "14px",
+          paddingTop: "12px",
+          borderTop: "1px solid var(--color-light-sandalwood)",
+        }}
+      >
+        <Link
+          href="/saved"
+          onClick={onClose}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "8px",
+            width: "100%",
+            padding: "10px 14px",
+            borderRadius: "4px",
+            background: "var(--color-kumkum)",
+            color: "#ffffff",
+            fontSize: "13px",
+            fontWeight: 600,
+            textDecoration: "none",
+          }}
+        >
+          <CalendarRange size={15} />
+          <span>
+            {locale === "en"
+              ? "Open full planner"
+              : "పూర్తి యాత్రా ప్రణాళిక తెరవండి"}
+          </span>
+          <ArrowUpRight size={14} />
+        </Link>
+      </div>
     </aside>
   );
 }
