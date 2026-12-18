@@ -1,6 +1,13 @@
 "use client";
 
-import React, { createContext, useContext, useState, useEffect, useCallback, useMemo } from "react";
+import React, {
+  createContext,
+  useContext,
+  useState,
+  useEffect,
+  useCallback,
+  useMemo,
+} from "react";
 import {
   AdminTemple,
   AdminDistrict,
@@ -9,13 +16,19 @@ import {
   AdminCorrectionSubmission,
   AdminAuditEvent,
   AdminMediaItem,
-  INITIAL_TEMPLES,
   INITIAL_DISTRICTS,
   INITIAL_ROUTES,
   INITIAL_SOURCES,
   INITIAL_CORRECTIONS,
   INITIAL_MEDIA,
 } from "./admin-data";
+import {
+  apiAdminRequest,
+  AdminMutationResult,
+  parseAdminApiResponse,
+} from "./admin-api";
+
+export type { AdminMutationResult };
 
 export interface ToastNotification {
   id: string;
@@ -47,20 +60,42 @@ interface AdminContextValue {
     totalSources: number;
     totalMedia: number;
   };
-  addTemple: (temple: Omit<AdminTemple, "id" | "updatedAt">) => AdminTemple;
-  updateTemple: (slug: string, updates: Partial<AdminTemple>) => void;
-  deleteTemple: (slug: string) => void;
-  toggleTempleStatus: (slug: string, status: AdminTemple["status"]) => void;
+  addTemple: (
+    temple: Omit<AdminTemple, "id" | "updatedAt">,
+  ) => Promise<AdminMutationResult<AdminTemple>>;
+  updateTemple: (
+    idOrSlug: string,
+    updates: Partial<AdminTemple>,
+  ) => Promise<AdminMutationResult<AdminTemple>>;
+  deleteTemple: (idOrSlug: string) => Promise<AdminMutationResult<AdminTemple>>;
+  toggleTempleStatus: (
+    idOrSlug: string,
+    status: AdminTemple["status"],
+  ) => Promise<AdminMutationResult<AdminTemple | null>>;
   updateDistrict: (slug: string, updates: Partial<AdminDistrict>) => void;
-  addRoute: (route: Omit<AdminPilgrimageRoute, "id" | "updatedAt">) => AdminPilgrimageRoute;
+  addRoute: (
+    route: Omit<AdminPilgrimageRoute, "id" | "updatedAt">,
+  ) => AdminPilgrimageRoute;
   updateRoute: (slug: string, updates: Partial<AdminPilgrimageRoute>) => void;
   deleteRoute: (slug: string) => void;
-  addSource: (source: Omit<AdminSourceCitation, "id" | "updatedAt">) => AdminSourceCitation;
+  addSource: (
+    source: Omit<AdminSourceCitation, "id" | "updatedAt">,
+  ) => AdminSourceCitation;
   updateSource: (id: string, updates: Partial<AdminSourceCitation>) => void;
   deleteSource: (id: string) => void;
-  approveCorrection: (id: string, adminNotes?: string) => void;
-  rejectCorrection: (id: string, reason: string, adminNotes?: string) => void;
-  markCorrectionInReview: (id: string, adminNotes?: string) => void;
+  approveCorrection: (
+    id: string,
+    adminNotes?: string,
+  ) => Promise<AdminMutationResult<AdminCorrectionSubmission>>;
+  rejectCorrection: (
+    id: string,
+    reason: string,
+    adminNotes?: string,
+  ) => Promise<AdminMutationResult<AdminCorrectionSubmission>>;
+  markCorrectionInReview: (
+    id: string,
+    adminNotes?: string,
+  ) => Promise<AdminMutationResult<AdminCorrectionSubmission>>;
   addMedia: (media: Omit<AdminMediaItem, "id" | "createdAt">) => AdminMediaItem;
   updateMedia: (id: string, updates: Partial<AdminMediaItem>) => void;
   deleteMedia: (id: string) => void;
@@ -71,7 +106,7 @@ interface AdminContextValue {
     entityName: string,
     summary: string,
     diffBefore?: unknown,
-    diffAfter?: unknown
+    diffAfter?: unknown,
   ) => void;
   showToast: (message: string, type?: "success" | "error" | "info") => void;
   removeToast: (id: string) => void;
@@ -80,6 +115,7 @@ interface AdminContextValue {
   loadMoreTemples: () => void;
   templesHasMore: boolean;
   templesLoading: boolean;
+  templesError: string | null;
   templesScope: string;
   templesTotal: number;
   allStates: { slug: string; name: string }[];
@@ -88,13 +124,17 @@ interface AdminContextValue {
 const AdminContext = createContext<AdminContextValue | null>(null);
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
-  const [temples, setTemples] = useState<AdminTemple[]>(INITIAL_TEMPLES);
-  const [districts, setDistricts] = useState<AdminDistrict[]>(INITIAL_DISTRICTS);
+  const [temples, setTemples] = useState<AdminTemple[]>([]);
+  const [districts, setDistricts] =
+    useState<AdminDistrict[]>(INITIAL_DISTRICTS);
   const [routes, setRoutes] = useState<AdminPilgrimageRoute[]>(INITIAL_ROUTES);
-  const [sources, setSources] = useState<AdminSourceCitation[]>(INITIAL_SOURCES);
-  const [corrections, setCorrections] = useState<AdminCorrectionSubmission[]>(INITIAL_CORRECTIONS);
+  const [sources, setSources] =
+    useState<AdminSourceCitation[]>(INITIAL_SOURCES);
+  const [corrections, setCorrections] =
+    useState<AdminCorrectionSubmission[]>(INITIAL_CORRECTIONS);
   const [auditLogs, setAuditLogs] = useState<AdminAuditEvent[]>([]);
-  const [mediaAssets, setMediaAssets] = useState<AdminMediaItem[]>(INITIAL_MEDIA);
+  const [mediaAssets, setMediaAssets] =
+    useState<AdminMediaItem[]>(INITIAL_MEDIA);
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
   const [isHydrated, setIsHydrated] = useState(false);
 
@@ -107,51 +147,82 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   // client only ever holds the loaded pages for the active state scope).
   const [templesTotal, setTemplesTotal] = useState<number>(0);
   const [publishedTotal, setPublishedTotal] = useState<number>(-1);
-  const [allStates, setAllStates] = useState<{ slug: string; name: string }[]>([]);
+  const [allStates, setAllStates] = useState<{ slug: string; name: string }[]>(
+    [],
+  );
   const [templesScope, setTemplesScope] = useState<string>("all");
   const [templesCursor, setTemplesCursor] = useState<string | null>(null);
   const [templesHasMore, setTemplesHasMore] = useState(false);
   const [templesLoading, setTemplesLoading] = useState(false);
+  const [templesError, setTemplesError] = useState<string | null>(null);
   const templesScopeRef = React.useRef("all");
   const templesCursorRef = React.useRef<string | null>(null);
 
   const templesSearchRef = React.useRef("");
-  const fetchTemplePage = useCallback(async (scope: string, cursor: string | null, append: boolean) => {
-    setTemplesLoading(true);
-    try {
-      const params = new URLSearchParams({ limit: "500" });
-      if (scope !== "all") params.set("stateSlug", scope);
-      if (templesSearchRef.current.trim()) params.set("search", templesSearchRef.current.trim());
-      if (cursor) params.set("cursor", cursor);
-      const r = await fetch(`/api/v1/admin/temples?${params.toString()}`, { credentials: "include" });
-      const j = await (r.ok ? r.json() : null);
-      if (!j?.data || !Array.isArray(j.data)) return;
-      const items = j.data as AdminTemple[];
-      if (typeof j.meta?.total === "number") setTemplesTotal(j.meta.total);
-      setTemples((prev) => {
-        if (!append) return items;
-        const existing = new Set(prev.map((t) => t.slug));
-        return [...prev, ...items.filter((t) => !existing.has(t.slug))];
-      });
-      const next = (j.meta?.nextCursor as string | null) ?? null;
-      templesCursorRef.current = next;
-      setTemplesCursor(next);
-      setTemplesHasMore(Boolean(j.meta?.hasMore));
-    } catch {
-      // best-effort; seeds remain visible
-    } finally {
-      setTemplesLoading(false);
-    }
-  }, []);
+  const fetchTemplePage = useCallback(
+    async (scope: string, cursor: string | null, append: boolean) => {
+      setTemplesLoading(true);
+      setTemplesError(null);
+      try {
+        const params = new URLSearchParams({ limit: "500" });
+        if (scope !== "all") params.set("stateSlug", scope);
+        if (templesSearchRef.current.trim())
+          params.set("search", templesSearchRef.current.trim());
+        if (cursor) params.set("cursor", cursor);
+        const r = await fetch(`/api/v1/admin/temples?${params.toString()}`, {
+          credentials: "include",
+        });
+        const j = await r.json().catch(() => null);
+        if (!r.ok || !j?.data || !Array.isArray(j.data)) {
+          const parsed = parseAdminApiResponse(r.ok, r.status, j);
+          setTemplesError(
+            parsed.error || "Failed to load temple records from the server.",
+          );
+          if (!append) {
+            setTemples([]);
+            setTemplesHasMore(false);
+          }
+          return;
+        }
+        const items = j.data as AdminTemple[];
+        if (typeof j.meta?.total === "number") setTemplesTotal(j.meta.total);
+        setTemples((prev) => {
+          if (!append) return items;
+          const existing = new Set(prev.map((t) => t.slug));
+          return [...prev, ...items.filter((t) => !existing.has(t.slug))];
+        });
+        const next = (j.meta?.nextCursor as string | null) ?? null;
+        templesCursorRef.current = next;
+        setTemplesCursor(next);
+        setTemplesHasMore(Boolean(j.meta?.hasMore));
+      } catch (err) {
+        setTemplesError(
+          err instanceof Error && err.message
+            ? `Could not load temple records: ${err.message}`
+            : "Could not load temple records from the server.",
+        );
+        if (!append) {
+          setTemples([]);
+          setTemplesHasMore(false);
+        }
+      } finally {
+        setTemplesLoading(false);
+      }
+    },
+    [],
+  );
 
-  const refreshTemples = useCallback((stateSlug: string = "all", search: string = "") => {
-    templesScopeRef.current = stateSlug;
-    setTemplesScope(stateSlug);
-    templesSearchRef.current = search;
-    templesCursorRef.current = null;
-    setTemplesCursor(null);
-    void fetchTemplePage(stateSlug, null, false);
-  }, [fetchTemplePage]);
+  const refreshTemples = useCallback(
+    (stateSlug: string = "all", search: string = "") => {
+      templesScopeRef.current = stateSlug;
+      setTemplesScope(stateSlug);
+      templesSearchRef.current = search;
+      templesCursorRef.current = null;
+      setTemplesCursor(null);
+      void fetchTemplePage(stateSlug, null, false);
+    },
+    [fetchTemplePage],
+  );
 
   const loadMoreTemples = useCallback(() => {
     const cursor = templesCursorRef.current;
@@ -193,7 +264,10 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
                 id: d.id || slug,
                 code: d.code || slug.slice(0, 3).toUpperCase(),
                 slug,
-                name: { en: d.name?.en || d.nameEn || d.name_en || slug, te: d.name?.te || d.nameTe || d.name_te || "" },
+                name: {
+                  en: d.name?.en || d.nameEn || d.name_en || slug,
+                  te: d.name?.te || d.nameTe || d.name_te || "",
+                },
                 stateSlug: d.stateSlug || d.state_slug || "unknown",
                 headquarters: d.name?.en || slug,
                 geographicalRegion: "",
@@ -202,7 +276,12 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
                 culturalSummaryTe: undefined,
                 historicalSignificance: "",
                 templeCount: d.templeCount ?? 0,
-                coordinates: d.centroid ? { lat: d.centroid.latitude ?? 0, lng: d.centroid.longitude ?? 0 } : { lat: 0, lng: 0 },
+                coordinates: d.centroid
+                  ? {
+                      lat: d.centroid.latitude ?? 0,
+                      lng: d.centroid.longitude ?? 0,
+                    }
+                  : { lat: 0, lng: 0 },
                 status: "active",
                 updatedAt: new Date().toISOString(),
               });
@@ -215,7 +294,9 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
 
     // 2a. Global published count (the loaded review page is mostly drafts;
     // without this the topbar reads "0 / N Published" forever).
-    fetch("/api/v1/admin/temples?status=published&limit=1", { credentials: "include" })
+    fetch("/api/v1/admin/temples?status=published&limit=1", {
+      credentials: "include",
+    })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => {
         if (cancelled || typeof j?.meta?.total !== "number") return;
@@ -232,7 +313,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         setAllStates(
           list
             .filter((s) => s?.slug)
-            .map((s) => ({ slug: s.slug, name: s.name?.en || s.slug }))
+            .map((s) => ({ slug: s.slug, name: s.name?.en || s.slug })),
         );
       })
       .catch(() => {});
@@ -248,7 +329,10 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
           for (const r of list) {
             if (!r?.slug) continue;
             const existing = bySlug.get(r.slug);
-            bySlug.set(r.slug, existing ? { ...existing, ...r } : (r as AdminPilgrimageRoute));
+            bySlug.set(
+              r.slug,
+              existing ? { ...existing, ...r } : (r as AdminPilgrimageRoute),
+            );
           }
           return Array.from(bySlug.values());
         });
@@ -276,7 +360,9 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         setAuditLogs((prev) => {
           const byId = new Map(prev.map((a) => [a.id, a]));
           for (const a of j.data) byId.set(a.id, a);
-          return Array.from(byId.values()).sort((a, b) => (b.timestamp ?? "").localeCompare(a.timestamp ?? ""));
+          return Array.from(byId.values()).sort((a, b) =>
+            (b.timestamp ?? "").localeCompare(a.timestamp ?? ""),
+          );
         });
       })
       .catch(() => {});
@@ -288,13 +374,19 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
 
   // Persistence is handled server-side via /api/v1/admin/* endpoints (no localStorage).
 
-  const showToast = useCallback((message: string, type: "success" | "error" | "info" = "success") => {
-    const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
-    setToasts((prev) => [...prev, { id, message, type, timestamp: Date.now() }]);
-    setTimeout(() => {
-      setToasts((prev) => prev.filter((t) => t.id !== id));
-    }, 4000);
-  }, []);
+  const showToast = useCallback(
+    (message: string, type: "success" | "error" | "info" = "success") => {
+      const id = `toast-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+      setToasts((prev) => [
+        ...prev,
+        { id, message, type, timestamp: Date.now() },
+      ]);
+      setTimeout(() => {
+        setToasts((prev) => prev.filter((t) => t.id !== id));
+      }, 4000);
+    },
+    [],
+  );
 
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -310,151 +402,250 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         setAuditLogs(
           (j.data as AdminAuditEvent[])
             .slice()
-            .sort((a, b) => (b.timestamp ?? "").localeCompare(a.timestamp ?? "")),
+            .sort((a, b) =>
+              (b.timestamp ?? "").localeCompare(a.timestamp ?? ""),
+            ),
         );
       })
       .catch(() => {});
   }, []);
 
   const addAuditLog = useCallback(
-    (..._event: [AdminAuditEvent["action"], AdminAuditEvent["entityType"], string, string, string, unknown?, unknown?]) => {
+    (
+      ..._event: [
+        AdminAuditEvent["action"],
+        AdminAuditEvent["entityType"],
+        string,
+        string,
+        string,
+        unknown?,
+        unknown?,
+      ]
+    ) => {
       refreshAuditLogs();
     },
-    [refreshAuditLogs]
+    [refreshAuditLogs],
   );
 
   // Temple Actions — all mutations persist via the admin API first (fail
-  // closed: on API failure local state is untouched and an error toasts).
-  async function apiTemple(method: string, url: string, body?: unknown): Promise<any | null> {
-    try {
-      const r = await fetch(url, {
-        method,
-        credentials: "include",
-        headers: { "content-type": "application/json" },
-        body: body === undefined ? undefined : JSON.stringify(body),
-      });
-      const j = await r.json().catch(() => null);
-      if (!r.ok || !j?.success) {
-        return null;
-      }
-      return j.data ?? null;
-    } catch {
-      return null;
-    }
-  }
-
+  // closed: on API failure local state is untouched and callers receive exact errors).
   const addTemple = useCallback(
-    (templeData: Omit<AdminTemple, "id" | "updatedAt">): AdminTemple => {
-      const fallback: AdminTemple = {
-        ...templeData,
-        id: templeData.slug || `temple-${Date.now()}`,
-        updatedAt: new Date().toISOString(),
-      };
-      void (async () => {
-        const created = await apiTemple("POST", "/api/v1/admin/temples", templeData);
-        if (!created) {
-          showToast(`Failed to save "${templeData.name.en}" — server rejected the record`, "error");
-          return;
-        }
-        setTemples((prev) => [created as AdminTemple, ...prev]);
-        addAuditLog("CREATE", "temple", (created as AdminTemple).slug, (created as AdminTemple).name.en, `Added new temple record: ${(created as AdminTemple).name.en}`);
-        showToast(`Created temple record: "${(created as AdminTemple).name.en}"`, "success");
-      })();
-      return fallback;
+    async (
+      templeData: Omit<AdminTemple, "id" | "updatedAt">,
+    ): Promise<AdminMutationResult<AdminTemple>> => {
+      const res = await apiAdminRequest<AdminTemple>(
+        "POST",
+        "/api/v1/admin/temples",
+        templeData,
+      );
+      if (!res.ok || !res.data) {
+        const message =
+          res.error ||
+          `Failed to save "${templeData.name.en}" — server rejected the record`;
+        showToast(message, "error");
+        return { ...res, ok: false, data: null, error: message };
+      }
+      const created = res.data;
+      setTemples((prev) => [created, ...prev]);
+      setTemplesTotal((prev) => (prev > 0 ? prev + 1 : prev));
+      addAuditLog(
+        "CREATE",
+        "temple",
+        created.slug,
+        created.name.en,
+        `Added new temple record: ${created.name.en}`,
+      );
+      showToast(`Created temple record: "${created.name.en}"`, "success");
+      return { ok: true, data: created, error: null };
     },
-    [addAuditLog, showToast]
+    [addAuditLog, showToast],
   );
 
   const updateTemple = useCallback(
-    (slug: string, updates: Partial<AdminTemple>) => {
-      const target = temples.find((t) => t.slug === slug);
-      void (async () => {
-        const saved = target?.id
-          ? await apiTemple("PUT", `/api/v1/admin/temples/${encodeURIComponent(target.id)}`, updates)
-          : null;
-        if (!saved) {
-          showToast(`Failed to save changes — server rejected the update`, "error");
-          return;
-        }
-        setTemples((prev) =>
-          prev.map((t) => (t.slug === slug ? { ...(saved as AdminTemple), slug: t.slug } : t))
+    async (
+      idOrSlug: string,
+      updates: Partial<AdminTemple>,
+    ): Promise<AdminMutationResult<AdminTemple>> => {
+      const target = temples.find(
+        (t) => t.slug === idOrSlug || t.id === idOrSlug,
+      );
+      const apiIdentifier = target?.id || updates.id || idOrSlug;
+      if (!apiIdentifier) {
+        const message = "Cannot update temple: missing temple identifier.";
+        showToast(message, "error");
+        return { ok: false, data: null, error: message };
+      }
+      const res = await apiAdminRequest<AdminTemple>(
+        "PUT",
+        `/api/v1/admin/temples/${encodeURIComponent(apiIdentifier)}`,
+        updates,
+      );
+      if (!res.ok || !res.data) {
+        const message =
+          res.error || "Failed to save changes — server rejected the update";
+        showToast(message, "error");
+        return { ...res, ok: false, data: null, error: message };
+      }
+      const saved = res.data;
+      setTemples((prev) => {
+        const idx = prev.findIndex(
+          (t) => t.id === saved.id || t.slug === idOrSlug || t.id === idOrSlug,
         );
-        addAuditLog("UPDATE", "temple", slug, (saved as AdminTemple).name?.en ?? slug, `Updated temple details`, target, updates);
-        showToast(`Updated temple record successfully`, "success");
-      })();
+        if (idx === -1) return prev;
+        const next = prev.slice();
+        next[idx] = { ...saved, slug: saved.slug || prev[idx].slug };
+        return next;
+      });
+      addAuditLog(
+        "UPDATE",
+        "temple",
+        saved.slug || idOrSlug,
+        saved.name?.en ?? idOrSlug,
+        "Updated temple details",
+        target,
+        updates,
+      );
+      showToast("Updated temple record successfully", "success");
+      return { ok: true, data: saved, error: null };
     },
-    [temples, addAuditLog, showToast]
+    [temples, addAuditLog, showToast],
   );
 
   const deleteTemple = useCallback(
-    (slug: string) => {
+    async (idOrSlug: string): Promise<AdminMutationResult<AdminTemple>> => {
       // No hard-delete endpoint: archive instead (reversible, keeps evidence).
-      const target = temples.find((t) => t.slug === slug);
-      if (!target?.id) return;
-      void (async () => {
-        const saved = await apiTemple("PUT", `/api/v1/admin/temples/${encodeURIComponent(target.id)}`, { status: "archived" });
-        if (!saved) {
-          showToast(`Failed to archive "${target.name.en}"`, "error");
-          return;
-        }
-        setTemples((prev) =>
-          prev.map((t) => (t.slug === slug ? { ...t, status: "archived" as AdminTemple["status"], updatedAt: new Date().toISOString() } : t))
-        );
-        addAuditLog("DELETE", "temple", slug, target.name.en, `Archived temple record: ${target.name.en}`);
-        showToast(`Archived temple: "${target.name.en}" (reversible via status)`, "info");
-      })();
+      const target = temples.find(
+        (t) => t.slug === idOrSlug || t.id === idOrSlug,
+      );
+      const apiIdentifier = target?.id || idOrSlug;
+      if (!apiIdentifier) {
+        const message = "Cannot archive temple: missing temple identifier.";
+        showToast(message, "error");
+        return { ok: false, data: null, error: message };
+      }
+      const res = await apiAdminRequest<AdminTemple>(
+        "PUT",
+        `/api/v1/admin/temples/${encodeURIComponent(apiIdentifier)}`,
+        { status: "archived" },
+      );
+      if (!res.ok) {
+        const message =
+          res.error || `Failed to archive "${target?.name.en || idOrSlug}"`;
+        showToast(message, "error");
+        return { ...res, ok: false, data: null, error: message };
+      }
+      const nowIso = new Date().toISOString();
+      setTemples((prev) =>
+        prev.map((t) =>
+          t.slug === idOrSlug ||
+          t.id === idOrSlug ||
+          (res.data?.id && t.id === res.data.id)
+            ? {
+                ...t,
+                status: "archived" as AdminTemple["status"],
+                updatedAt: nowIso,
+              }
+            : t,
+        ),
+      );
+      if (target?.status === "published") {
+        setPublishedTotal((p) => (p > 0 ? p - 1 : p));
+      }
+      const label = target?.name.en || res.data?.name?.en || idOrSlug;
+      addAuditLog(
+        "DELETE",
+        "temple",
+        target?.slug || idOrSlug,
+        label,
+        `Archived temple record: ${label}`,
+      );
+      showToast(`Archived temple: "${label}" (reversible via status)`, "info");
+      return { ok: true, data: res.data, error: null };
     },
-    [temples, addAuditLog, showToast]
+    [temples, addAuditLog, showToast],
   );
 
   const toggleTempleStatus = useCallback(
-    (slug: string, newStatus: AdminTemple["status"]) => {
+    async (
+      idOrSlug: string,
+      newStatus: AdminTemple["status"],
+    ): Promise<AdminMutationResult<AdminTemple | null>> => {
       // No optimistic update: local state changes only after the server
       // confirms, so a failed gate can never look published.
-      const target = temples.find((t) => t.slug === slug);
-      if (!target?.id) return;
-      const was = target.status;
-      void (async () => {
-        let ok = false;
-        if (newStatus === "published") {
-          const res = await apiTemple("POST", `/api/v1/admin/temples/${encodeURIComponent(target.id)}/publish`, {
-            reason: "Approved in admin review queue",
-          });
-          ok = !!res;
-          if (!res) {
-            showToast(`Publish blocked — see server response`, "error");
-          }
-        } else if (was === "published" && newStatus === "draft") {
-          ok = !!(await apiTemple("POST", `/api/v1/admin/temples/${encodeURIComponent(target.id)}/unpublish`, {
-            reason: "Returned to drafts from admin review queue",
-          }));
-        } else {
-          ok = !!(await apiTemple("PUT", `/api/v1/admin/temples/${encodeURIComponent(target.id)}`, { status: newStatus }));
-        }
-        if (!ok) {
-          showToast(`Status change to ${newStatus.replace(/_/g, " ")} failed on server`, "error");
-          return;
-        }
-        // Keep the global published counter in step with review actions.
-        if (newStatus === "published" && was !== "published") {
-          setPublishedTotal((p) => (p >= 0 ? p + 1 : p));
-        } else if (was === "published" && newStatus !== "published") {
-          setPublishedTotal((p) => (p > 0 ? p - 1 : p));
-        }
-        setTemples((prev) =>
-          prev.map((t) => {
-            if (t.slug === slug) {
-              const actionType = newStatus === "published" ? "PUBLISH" : newStatus === "draft" ? "UNPUBLISH" : "STATUS_CHANGE";
-              addAuditLog(actionType, "temple", slug, t.name.en, `Changed status of "${t.name.en}" to ${newStatus}`);
-              return { ...t, status: newStatus, updatedAt: new Date().toISOString() };
-            }
-            return t;
-          })
+      const target = temples.find(
+        (t) => t.slug === idOrSlug || t.id === idOrSlug,
+      );
+      const apiIdentifier = target?.id || idOrSlug;
+      if (!apiIdentifier) {
+        const message = "Cannot update status: missing temple identifier.";
+        showToast(message, "error");
+        return { ok: false, data: null, error: message };
+      }
+      const was = target?.status;
+      let res: AdminMutationResult<AdminTemple | null>;
+
+      if (newStatus === "published") {
+        res = await apiAdminRequest<AdminTemple | null>(
+          "POST",
+          `/api/v1/admin/temples/${encodeURIComponent(apiIdentifier)}/publish`,
+          { reason: "Approved in admin review queue" },
         );
-        showToast(`Status updated to ${newStatus.replace(/_/g, " ")}`, "success");
-      })();
+      } else if (was === "published" && newStatus === "draft") {
+        res = await apiAdminRequest<AdminTemple | null>(
+          "POST",
+          `/api/v1/admin/temples/${encodeURIComponent(apiIdentifier)}/unpublish`,
+          { reason: "Returned to drafts from admin review queue" },
+        );
+      } else {
+        res = await apiAdminRequest<AdminTemple | null>(
+          "PUT",
+          `/api/v1/admin/temples/${encodeURIComponent(apiIdentifier)}`,
+          { status: newStatus },
+        );
+      }
+
+      if (!res.ok) {
+        const message =
+          res.error ||
+          `Status change to ${newStatus.replace(/_/g, " ")} failed on server`;
+        showToast(message, "error");
+        return { ...res, ok: false, data: null, error: message };
+      }
+
+      // Keep the global published counter in step with review actions.
+      if (newStatus === "published" && was !== "published") {
+        setPublishedTotal((p) => (p >= 0 ? p + 1 : p));
+      } else if (was === "published" && newStatus !== "published") {
+        setPublishedTotal((p) => (p > 0 ? p - 1 : p));
+      }
+
+      const nowIso = new Date().toISOString();
+      setTemples((prev) =>
+        prev.map((t) => {
+          if (t.slug === idOrSlug || t.id === idOrSlug) {
+            return { ...t, status: newStatus, updatedAt: nowIso };
+          }
+          return t;
+        }),
+      );
+      const actionType =
+        newStatus === "published"
+          ? "PUBLISH"
+          : newStatus === "draft"
+            ? "UNPUBLISH"
+            : "STATUS_CHANGE";
+      const label = target?.name.en || idOrSlug;
+      addAuditLog(
+        actionType,
+        "temple",
+        target?.slug || idOrSlug,
+        label,
+        `Changed status of "${label}" to ${newStatus}`,
+      );
+      showToast(`Status updated to ${newStatus.replace(/_/g, " ")}`, "success");
+      return { ok: true, data: res.data, error: null };
     },
-    [temples, addAuditLog, showToast]
+    [temples, addAuditLog, showToast],
   );
 
   // District Actions
@@ -463,30 +654,42 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       setDistricts((prev) =>
         prev.map((d) => {
           if (d.slug === slug) {
-            const updated = { ...d, ...updates, updatedAt: new Date().toISOString() };
+            const updated = {
+              ...d,
+              ...updates,
+              updatedAt: new Date().toISOString(),
+            };
             return updated;
           }
           return d;
-        })
+        }),
       );
-      showToast(`District changes kept in this tab only. Saving districts isn't built yet.`, "info");
+      showToast(
+        `District changes kept in this tab only. Saving districts isn't built yet.`,
+        "info",
+      );
     },
-    [showToast]
+    [showToast],
   );
 
   // Route Actions
   const addRoute = useCallback(
-    (routeData: Omit<AdminPilgrimageRoute, "id" | "updatedAt">): AdminPilgrimageRoute => {
+    (
+      routeData: Omit<AdminPilgrimageRoute, "id" | "updatedAt">,
+    ): AdminPilgrimageRoute => {
       const newRoute: AdminPilgrimageRoute = {
         ...routeData,
         id: routeData.slug || `route-${Date.now()}`,
         updatedAt: new Date().toISOString(),
       };
       setRoutes((prev) => [newRoute, ...prev]);
-      showToast(`Circuit "${newRoute.title.en}" added in this tab only. Saving circuits isn't built yet.`, "info");
+      showToast(
+        `Circuit "${newRoute.title.en}" added in this tab only. Saving circuits isn't built yet.`,
+        "info",
+      );
       return newRoute;
     },
-    [showToast]
+    [showToast],
   );
 
   const updateRoute = useCallback(
@@ -494,15 +697,22 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       setRoutes((prev) =>
         prev.map((r) => {
           if (r.slug === slug) {
-            const updated = { ...r, ...updates, updatedAt: new Date().toISOString() };
+            const updated = {
+              ...r,
+              ...updates,
+              updatedAt: new Date().toISOString(),
+            };
             return updated;
           }
           return r;
-        })
+        }),
       );
-      showToast(`Circuit changes kept in this tab only. Saving circuits isn't built yet.`, "info");
+      showToast(
+        `Circuit changes kept in this tab only. Saving circuits isn't built yet.`,
+        "info",
+      );
     },
-    [showToast]
+    [showToast],
   );
 
   const deleteRoute = useCallback(
@@ -510,24 +720,32 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       const target = routes.find((r) => r.slug === slug);
       if (!target) return;
       setRoutes((prev) => prev.filter((r) => r.slug !== slug));
-      showToast(`Circuit "${target.title.en}" hidden in this tab only. Nothing was deleted on the server.`, "info");
+      showToast(
+        `Circuit "${target.title.en}" hidden in this tab only. Nothing was deleted on the server.`,
+        "info",
+      );
     },
-    [routes, showToast]
+    [routes, showToast],
   );
 
   // Source Actions
   const addSource = useCallback(
-    (sourceData: Omit<AdminSourceCitation, "id" | "updatedAt">): AdminSourceCitation => {
+    (
+      sourceData: Omit<AdminSourceCitation, "id" | "updatedAt">,
+    ): AdminSourceCitation => {
       const newSource: AdminSourceCitation = {
         ...sourceData,
         id: `src-${Date.now()}`,
         updatedAt: new Date().toISOString(),
       };
       setSources((prev) => [newSource, ...prev]);
-      showToast(`Source "${newSource.title}" added in this tab only. Saving sources isn't built yet.`, "info");
+      showToast(
+        `Source "${newSource.title}" added in this tab only. Saving sources isn't built yet.`,
+        "info",
+      );
       return newSource;
     },
-    [showToast]
+    [showToast],
   );
 
   const updateSource = useCallback(
@@ -535,15 +753,22 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       setSources((prev) =>
         prev.map((s) => {
           if (s.id === id) {
-            const updated = { ...s, ...updates, updatedAt: new Date().toISOString() };
+            const updated = {
+              ...s,
+              ...updates,
+              updatedAt: new Date().toISOString(),
+            };
             return updated;
           }
           return s;
-        })
+        }),
       );
-      showToast(`Source changes kept in this tab only. Saving sources isn't built yet.`, "info");
+      showToast(
+        `Source changes kept in this tab only. Saving sources isn't built yet.`,
+        "info",
+      );
     },
-    [showToast]
+    [showToast],
   );
 
   const deleteSource = useCallback(
@@ -551,101 +776,179 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       const target = sources.find((s) => s.id === id);
       if (!target) return;
       setSources((prev) => prev.filter((s) => s.id !== id));
-      showToast(`Source "${target.title}" hidden in this tab only. Nothing was deleted on the server.`, "info");
+      showToast(
+        `Source "${target.title}" hidden in this tab only. Nothing was deleted on the server.`,
+        "info",
+      );
     },
-    [sources, showToast]
+    [sources, showToast],
   );
 
   // Correction Actions — persisted to PostgreSQL via PATCH /api/v1/admin/corrections/:id (fail-closed)
   const approveCorrection = useCallback(
-    (id: string, adminNotes?: string) => {
+    async (
+      id: string,
+      adminNotes?: string,
+    ): Promise<AdminMutationResult<AdminCorrectionSubmission>> => {
       const target = corrections.find((c) => c.id === id);
-      if (!target) return;
+      if (!target) {
+        return {
+          ok: false,
+          data: null,
+          error: "Correction submission not found.",
+        };
+      }
 
-      void (async () => {
-        const updated = await apiTemple("PATCH", `/api/v1/admin/corrections/${encodeURIComponent(id)}`, {
+      const res = await apiAdminRequest<AdminCorrectionSubmission>(
+        "PATCH",
+        `/api/v1/admin/corrections/${encodeURIComponent(id)}`,
+        {
           status: "approved",
           notes: adminNotes ?? target.adminNotes,
-        });
-        if (!updated) {
-          showToast(`Failed to approve correction for ${target.templeName} — server rejected request`, "error");
-          return;
-        }
-        setCorrections((prev) =>
-          prev.map((c) =>
-            c.id === id
-              ? { ...c, status: "approved", adminNotes: adminNotes ?? c.adminNotes, updatedAt: new Date().toISOString() }
-              : c
-          )
-        );
-        addAuditLog("APPROVE_CORRECTION", "correction", id, target.templeName, `Approved community correction for ${target.templeName} submitted by ${target.submittedBy}`);
-        showToast(`Approved and applied correction for ${target.templeName}`, "success");
-      })();
+        },
+      );
+      if (!res.ok) {
+        const message =
+          res.error || `Failed to approve correction for ${target.templeName}`;
+        showToast(message, "error");
+        return { ...res, ok: false, data: null, error: message };
+      }
+      setCorrections((prev) =>
+        prev.map((c) =>
+          c.id === id
+            ? {
+                ...c,
+                status: "approved",
+                adminNotes: adminNotes ?? c.adminNotes,
+                updatedAt: new Date().toISOString(),
+              }
+            : c,
+        ),
+      );
+      addAuditLog(
+        "APPROVE_CORRECTION",
+        "correction",
+        id,
+        target.templeName,
+        `Approved community correction for ${target.templeName} submitted by ${target.submittedBy}`,
+      );
+      showToast(
+        `Approved and applied correction for ${target.templeName}`,
+        "success",
+      );
+      return { ok: true, data: res.data, error: null };
     },
-    [corrections, addAuditLog, showToast]
+    [corrections, addAuditLog, showToast],
   );
 
   const rejectCorrection = useCallback(
-    (id: string, reason: string, adminNotes?: string) => {
+    async (
+      id: string,
+      reason: string,
+      adminNotes?: string,
+    ): Promise<AdminMutationResult<AdminCorrectionSubmission>> => {
       const target = corrections.find((c) => c.id === id);
-      if (!target) return;
+      if (!target) {
+        return {
+          ok: false,
+          data: null,
+          error: "Correction submission not found.",
+        };
+      }
 
-      void (async () => {
-        const combinedNotes = [reason, adminNotes ?? target.adminNotes].filter(Boolean).join(" — ");
-        const updated = await apiTemple("PATCH", `/api/v1/admin/corrections/${encodeURIComponent(id)}`, {
+      const combinedNotes = [reason, adminNotes ?? target.adminNotes]
+        .filter(Boolean)
+        .join(" — ");
+      const res = await apiAdminRequest<AdminCorrectionSubmission>(
+        "PATCH",
+        `/api/v1/admin/corrections/${encodeURIComponent(id)}`,
+        {
           status: "rejected",
           notes: combinedNotes || undefined,
-        });
-        if (!updated) {
-          showToast(`Failed to reject correction for ${target.templeName} — server rejected request`, "error");
-          return;
-        }
-        setCorrections((prev) =>
-          prev.map((c) =>
-            c.id === id
-              ? {
-                  ...c,
-                  status: "rejected",
-                  rejectionReason: reason,
-                  adminNotes: adminNotes ?? c.adminNotes,
-                  updatedAt: new Date().toISOString(),
-                }
-              : c
-          )
-        );
-        addAuditLog("REJECT_CORRECTION", "correction", id, target.templeName, `Rejected correction for ${target.templeName}. Reason: ${reason}`);
-        showToast(`Rejected correction submission`, "info");
-      })();
+        },
+      );
+      if (!res.ok) {
+        const message =
+          res.error || `Failed to reject correction for ${target.templeName}`;
+        showToast(message, "error");
+        return { ...res, ok: false, data: null, error: message };
+      }
+      setCorrections((prev) =>
+        prev.map((c) =>
+          c.id === id
+            ? {
+                ...c,
+                status: "rejected",
+                rejectionReason: reason,
+                adminNotes: adminNotes ?? c.adminNotes,
+                updatedAt: new Date().toISOString(),
+              }
+            : c,
+        ),
+      );
+      addAuditLog(
+        "REJECT_CORRECTION",
+        "correction",
+        id,
+        target.templeName,
+        `Rejected correction for ${target.templeName}. Reason: ${reason}`,
+      );
+      showToast("Rejected correction submission", "info");
+      return { ok: true, data: res.data, error: null };
     },
-    [corrections, addAuditLog, showToast]
+    [corrections, addAuditLog, showToast],
   );
 
   const markCorrectionInReview = useCallback(
-    (id: string, adminNotes?: string) => {
+    async (
+      id: string,
+      adminNotes?: string,
+    ): Promise<AdminMutationResult<AdminCorrectionSubmission>> => {
       const target = corrections.find((c) => c.id === id);
-      if (!target) return;
+      if (!target) {
+        return {
+          ok: false,
+          data: null,
+          error: "Correction submission not found.",
+        };
+      }
 
-      void (async () => {
-        const updated = await apiTemple("PATCH", `/api/v1/admin/corrections/${encodeURIComponent(id)}`, {
+      const res = await apiAdminRequest<AdminCorrectionSubmission>(
+        "PATCH",
+        `/api/v1/admin/corrections/${encodeURIComponent(id)}`,
+        {
           status: "in_review",
           notes: adminNotes ?? target.adminNotes,
-        });
-        if (!updated) {
-          showToast(`Failed to mark correction as In Review — server rejected request`, "error");
-          return;
-        }
-        setCorrections((prev) =>
-          prev.map((c) =>
-            c.id === id
-              ? { ...c, status: "in_review", adminNotes: adminNotes ?? c.adminNotes, updatedAt: new Date().toISOString() }
-              : c
-          )
-        );
-        addAuditLog("STATUS_CHANGE", "correction", id, target.templeName, `Assigned correction for ${target.templeName} to active review`);
-        showToast(`Marked correction as In Review`, "info");
-      })();
+        },
+      );
+      if (!res.ok) {
+        const message = res.error || "Failed to mark correction as In Review";
+        showToast(message, "error");
+        return { ...res, ok: false, data: null, error: message };
+      }
+      setCorrections((prev) =>
+        prev.map((c) =>
+          c.id === id
+            ? {
+                ...c,
+                status: "in_review",
+                adminNotes: adminNotes ?? c.adminNotes,
+                updatedAt: new Date().toISOString(),
+              }
+            : c,
+        ),
+      );
+      addAuditLog(
+        "STATUS_CHANGE",
+        "correction",
+        id,
+        target.templeName,
+        `Assigned correction for ${target.templeName} to active review`,
+      );
+      showToast("Marked correction as In Review", "info");
+      return { ok: true, data: res.data, error: null };
     },
-    [corrections, addAuditLog, showToast]
+    [corrections, addAuditLog, showToast],
   );
 
   // Media Actions
@@ -657,10 +960,13 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         createdAt: new Date().toISOString(),
       };
       setMediaAssets((prev) => [newMedia, ...prev]);
-      showToast(`Media "${newMedia.title}" added in this tab only. Nothing was uploaded.`, "info");
+      showToast(
+        `Media "${newMedia.title}" added in this tab only. Nothing was uploaded.`,
+        "info",
+      );
       return newMedia;
     },
-    [showToast]
+    [showToast],
   );
 
   const updateMedia = useCallback(
@@ -672,11 +978,14 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
             return updated;
           }
           return m;
-        })
+        }),
       );
-      showToast(`Media changes kept in this tab only. Saving media isn't built yet.`, "info");
+      showToast(
+        `Media changes kept in this tab only. Saving media isn't built yet.`,
+        "info",
+      );
     },
-    [showToast]
+    [showToast],
   );
 
   const deleteMedia = useCallback(
@@ -684,38 +993,57 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       const target = mediaAssets.find((m) => m.id === id);
       if (!target) return;
       setMediaAssets((prev) => prev.filter((m) => m.id !== id));
-      showToast(`Media "${target.title}" hidden in this tab only. Nothing was deleted on the server.`, "info");
+      showToast(
+        `Media "${target.title}" hidden in this tab only. Nothing was deleted on the server.`,
+        "info",
+      );
     },
-    [mediaAssets, showToast]
+    [mediaAssets, showToast],
   );
 
   const resetToSeedData = useCallback(() => {
-    setTemples(INITIAL_TEMPLES);
+    setTemples([]);
     setDistricts(INITIAL_DISTRICTS);
     setRoutes(INITIAL_ROUTES);
     setSources(INITIAL_SOURCES);
     setCorrections(INITIAL_CORRECTIONS);
     setAuditLogs([]);
     setMediaAssets(INITIAL_MEDIA);
-    showToast("Reset admin workbench to initial seed data", "info");
-  }, [showToast]);
+    void fetchTemplePage(templesScopeRef.current, null, false);
+    showToast("Reloading temple catalog from server", "info");
+  }, [fetchTemplePage, showToast]);
 
   // Derived Stats
   const stats = useMemo(() => {
     return {
       totalTemples: templesTotal > 0 ? templesTotal : temples.length,
-      publishedTemples: publishedTotal >= 0 ? publishedTotal : temples.filter((t) => t.status === "published").length,
+      publishedTemples:
+        publishedTotal >= 0
+          ? publishedTotal
+          : temples.filter((t) => t.status === "published").length,
       draftTemples: temples.filter((t) => t.status === "draft").length,
       reviewTemples: temples.filter((t) => t.status === "review").length,
-      needsSourcesTemples: temples.filter((t) => t.status === "needs_sources").length,
+      needsSourcesTemples: temples.filter((t) => t.status === "needs_sources")
+        .length,
       totalDistricts: districts.length,
       totalRoutes: routes.length,
-      pendingCorrections: corrections.filter((c) => c.status === "pending").length,
-      inReviewCorrections: corrections.filter((c) => c.status === "in_review").length,
+      pendingCorrections: corrections.filter((c) => c.status === "pending")
+        .length,
+      inReviewCorrections: corrections.filter((c) => c.status === "in_review")
+        .length,
       totalSources: sources.length,
       totalMedia: mediaAssets.length,
     };
-  }, [temples, districts, routes, corrections, sources, mediaAssets, templesTotal, publishedTotal]);
+  }, [
+    temples,
+    districts,
+    routes,
+    corrections,
+    sources,
+    mediaAssets,
+    templesTotal,
+    publishedTotal,
+  ]);
 
   const value = useMemo(
     () => ({
@@ -754,6 +1082,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       loadMoreTemples,
       templesHasMore,
       templesLoading,
+      templesError,
       templesScope,
       templesTotal,
       allStates,
@@ -773,6 +1102,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       loadMoreTemples,
       templesHasMore,
       templesLoading,
+      templesError,
       templesScope,
       templesTotal,
       allStates,
@@ -797,10 +1127,12 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
       showToast,
       removeToast,
       resetToSeedData,
-    ]
+    ],
   );
 
-  return <AdminContext.Provider value={value}>{children}</AdminContext.Provider>;
+  return (
+    <AdminContext.Provider value={value}>{children}</AdminContext.Provider>
+  );
 }
 
 export function useAdmin() {
