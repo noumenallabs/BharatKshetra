@@ -349,7 +349,7 @@ export function CanonicalRouteView({
                   </small>
                   <strong style={{ fontSize: 13.5 }}>
                     {route.totalDistanceKm && route.totalDistanceKm > 0
-                      ? `~${route.totalDistanceKm} km`
+                      ? `~${Math.round(route.totalDistanceKm)} km (straight-line)`
                       : "Distance not yet verified"}
                   </strong>
                 </div>
@@ -370,9 +370,11 @@ export function CanonicalRouteView({
                     Recommended Duration
                   </small>
                   <strong style={{ fontSize: 13.5 }}>
-                    {route.estimatedDays && route.estimatedDays > 0
-                      ? `${route.estimatedDays} Days`
-                      : "Duration not yet verified"}
+                    {route.suggestedDuration?.trim()
+                      ? route.suggestedDuration.trim()
+                      : route.estimatedDays && route.estimatedDays > 0
+                        ? `${route.estimatedDays} ${route.estimatedDays === 1 ? "Day" : "Days"}`
+                        : "Duration not yet verified"}
                   </strong>
                 </div>
               </div>
@@ -539,27 +541,33 @@ export function CanonicalRouteView({
                       )}
                     </div>
 
-                    <div
-                      style={{ display: "flex", alignItems: "center", gap: 8 }}
-                    >
-                      <span
+                    {wp.recommendedStay?.trim() && (
+                      <div
                         style={{
-                          display: "inline-flex",
+                          display: "flex",
                           alignItems: "center",
-                          gap: 4,
-                          fontSize: 12,
-                          fontWeight: 600,
-                          padding: "4px 10px",
-                          borderRadius: 20,
-                          background: "var(--color-pale-sandalwood)",
-                          color: "var(--color-aged-brass)",
-                          border: "1px solid var(--color-light-sandalwood)",
+                          gap: 8,
                         }}
                       >
-                        <Clock size={12} />
-                        <span>{wp.recommendedStay}</span>
-                      </span>
-                    </div>
+                        <span
+                          style={{
+                            display: "inline-flex",
+                            alignItems: "center",
+                            gap: 4,
+                            fontSize: 12,
+                            fontWeight: 600,
+                            padding: "4px 10px",
+                            borderRadius: 20,
+                            background: "var(--color-pale-sandalwood)",
+                            color: "var(--color-aged-brass)",
+                            border: "1px solid var(--color-light-sandalwood)",
+                          }}
+                        >
+                          <Clock size={12} />
+                          <span>{wp.recommendedStay.trim()}</span>
+                        </span>
+                      </div>
+                    )}
                   </div>
 
                   {wp.notes && (

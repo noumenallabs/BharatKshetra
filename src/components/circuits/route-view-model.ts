@@ -1,10 +1,50 @@
 import type { getRouteCached } from "@/lib/services/public-catalog-service.cached";
+import { haversineKm } from "@/lib/geo/distance";
+import type { Coordinates, PilgrimageRoute, RouteWaypoint } from "@/types";
 
 /** Maps a published route to the view model CanonicalRouteView expects. */
 export function mapPublishedRouteToView(
   detail: NonNullable<Awaited<ReturnType<typeof getRouteCached>>>,
   stateSlug: string,
-) {
+): PilgrimageRoute {
+  const waypoints: RouteWaypoint[] = detail.stops.map((s) => {
+    const noteText = s.note?.en?.trim() || s.note?.te?.trim() || undefined;
+    const hasCoords =
+      typeof s.location?.latitude === "number" &&
+      typeof s.location?.longitude === "number" &&
+      Number.isFinite(s.location.latitude) &&
+      Number.isFinite(s.location.longitude);
+
+    return {
+      templeId: s.templeId,
+      templeSlug: s.templeSlug,
+      templeName: {
+        en: s.name.primary,
+        te: s.name.local ?? "",
+      },
+      order: s.stopOrder,
+      coordinates: hasCoords
+        ? { lat: s.location.latitude, lng: s.location.longitude }
+        : undefined,
+      notes: noteText,
+    };
+  });
+
+  const coordStops = waypoints
+    .map((wp) => wp.coordinates)
+    .filter((c): c is Coordinates => c !== undefined);
+
+  let totalDistanceKm: number | undefined;
+  if (coordStops.length >= 2) {
+    let sumKm = 0;
+    for (let i = 1; i < coordStops.length; i += 1) {
+      sumKm += haversineKm(coordStops[i - 1], coordStops[i]);
+    }
+    totalDistanceKm = Math.round(sumKm);
+  }
+
+  const suggestedDuration = detail.suggestedDuration?.trim() || undefined;
+
   return {
     id: detail.id,
     slug: detail.slug,
@@ -17,26 +57,9 @@ export function mapPublishedRouteToView(
     descriptionTe: detail.summary?.te || undefined,
     theme: detail.theme,
     geographicSpan: detail.geographicSpan,
-    waypoints: detail.stops.map((s: any) => ({
-      templeId: s.templeId,
-      templeSlug: s.templeSlug,
-      templeName: s.name,
-      order: s.stopOrder,
-      recommendedStay:
-        s.note?.en || s.note?.te || "Visit — timing not yet verified",
-      coordinates:
-        typeof s.location?.latitude === "number" &&
-        typeof s.location?.longitude === "number"
-          ? { lat: s.location.latitude, lng: s.location.longitude }
-          : undefined,
-      notes: s.note?.en || s.note?.te || undefined,
-    })),
-    totalDistanceKm: 0,
-    estimatedDays: detail.suggestedDuration
-      ? Number(String(detail.suggestedDuration).match(/\d+/)?.[0] || 1)
-      : detail.stops.length > 0
-        ? Math.max(1, Math.ceil(detail.stops.length / 2))
-        : 0,
+    waypoints,
+    totalDistanceKm,
+    suggestedDuration,
     transportAdvice: detail.transportCaveat || undefined,
     status: "published" as const,
   };

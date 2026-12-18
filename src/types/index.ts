@@ -130,7 +130,7 @@ export interface RouteWaypoint {
   templeSlug: string;
   templeName: BilingualText;
   order: number;
-  recommendedStay: string;
+  recommendedStay?: string;
   coordinates?: Coordinates;
   notes?: string;
 }
@@ -138,14 +138,16 @@ export interface RouteWaypoint {
 export interface PilgrimageRoute {
   id: string;
   slug: string;
+  stateSlug?: string;
   title: BilingualText;
   description: string;
   descriptionTe?: string;
   theme: string;
   geographicSpan: string;
   waypoints: RouteWaypoint[];
-  totalDistanceKm: number;
-  estimatedDays: number;
+  totalDistanceKm?: number;
+  estimatedDays?: number;
+  suggestedDuration?: string;
   transportAdvice?: string;
   status: 'published' | 'draft';
   isFeatured?: boolean;
