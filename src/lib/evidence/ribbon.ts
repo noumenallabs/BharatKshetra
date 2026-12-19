@@ -31,7 +31,9 @@ export interface RibbonModel {
     tradition: { present: boolean; count: number };
   };
   counts: { inscription: number; scholarship: number; tradition: number };
+  undatedCounts: { inscription: number; scholarship: number };
   isEmpty: boolean;
+  isUndatedOnly: boolean;
 }
 
 const DEFAULT_FROM = 900;
@@ -73,14 +75,36 @@ export function spanTitle(span: Span): string {
 export function describeRibbon(model: RibbonModel): string {
   if (model.isEmpty) return "Evidence timeline: no dated evidence yet.";
   const parts: string[] = [];
-  const describe = (name: string, spans: Span[]) => {
-    if (spans.length === 0) return;
-    parts.push(`${name} in ${spans.map((s) => `${s.label} (${spanRange(s)})`).join(", ")}`);
+  const describe = (name: string, spans: Span[], undatedCount: number) => {
+    if (spans.length > 0) {
+      const spanSummary = spans
+        .map((s) => `${s.label} (${spanRange(s)})`)
+        .join(", ");
+      parts.push(
+        undatedCount > 0
+          ? `${name} in ${spanSummary}, plus ${claimsWord(undatedCount)} undated`
+          : `${name} in ${spanSummary}`,
+      );
+      return;
+    }
+    if (undatedCount > 0) {
+      parts.push(`${name}, undated (${claimsWord(undatedCount)})`);
+    }
   };
-  describe("inscriptions", model.lanes.inscription);
-  describe("scholarship", model.lanes.scholarship);
+  describe(
+    "inscriptions",
+    model.lanes.inscription,
+    model.undatedCounts.inscription,
+  );
+  describe(
+    "scholarship",
+    model.lanes.scholarship,
+    model.undatedCounts.scholarship,
+  );
   if (model.lanes.tradition.present) {
-    parts.push(`tradition, undated (${claimsWord(model.lanes.tradition.count)})`);
+    parts.push(
+      `tradition, undated (${claimsWord(model.lanes.tradition.count)})`,
+    );
   }
   return `Evidence timeline: ${parts.join("; ")}.`;
 }
@@ -116,11 +140,19 @@ export function buildRibbon(
     if (existing) {
       existing.count += 1;
     } else {
-      bucket.set(period.key, { start: period.start, end: period.end, label: period.label, count: 1 });
+      bucket.set(period.key, {
+        start: period.start,
+        end: period.end,
+        label: period.label,
+        count: 1,
+      });
     }
   }
 
-  const resolved = [...merged.inscription.values(), ...merged.scholarship.values()];
+  const resolved = [
+    ...merged.inscription.values(),
+    ...merged.scholarship.values(),
+  ];
   let from = opts.from ?? DEFAULT_FROM;
   let to = opts.to ?? DEFAULT_TO;
   if (resolved.length > 0) {
@@ -132,13 +164,39 @@ export function buildRibbon(
 
   const clip = (bucket: Map<string, Span>): Span[] =>
     [...bucket.values()]
-      .map((s) => ({ ...s, start: Math.max(s.start, from), end: Math.min(s.end, to) }))
+      .map((s) => ({
+        ...s,
+        start: Math.max(s.start, from),
+        end: Math.min(s.end, to),
+      }))
       .filter((s) => s.end > s.start)
       .sort((a, b) => a.start - b.start || a.end - b.end);
 
   const inscription = clip(merged.inscription);
   const scholarship = clip(merged.scholarship);
   const tradition = { present: counts.tradition > 0, count: counts.tradition };
+
+  const datedInscriptionCount = inscription.reduce(
+    (sum, s) => sum + s.count,
+    0,
+  );
+  const datedScholarshipCount = scholarship.reduce(
+    (sum, s) => sum + s.count,
+    0,
+  );
+  const undatedCounts = {
+    inscription: Math.max(0, counts.inscription - datedInscriptionCount),
+    scholarship: Math.max(0, counts.scholarship - datedScholarshipCount),
+  };
+
+  const totalClaims =
+    counts.inscription + counts.scholarship + counts.tradition;
+  const isEmpty = totalClaims === 0;
+  const isUndatedOnly =
+    !isEmpty &&
+    inscription.length === 0 &&
+    scholarship.length === 0 &&
+    !tradition.present;
 
   const ticks: number[] = [];
   for (let t = from; t <= to; t += TICK_STEP) ticks.push(t);
@@ -147,6 +205,8 @@ export function buildRibbon(
     axis: { from, to, ticks },
     lanes: { inscription, scholarship, tradition },
     counts,
-    isEmpty: inscription.length === 0 && scholarship.length === 0 && !tradition.present,
+    undatedCounts,
+    isEmpty,
+    isUndatedOnly,
   };
 }

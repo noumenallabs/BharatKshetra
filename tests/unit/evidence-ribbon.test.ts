@@ -3,8 +3,14 @@ import assert from "node:assert/strict";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { resolvePeriod } from "../../src/lib/evidence/periods";
-import { buildRibbon, type RibbonHistoryItem } from "../../src/lib/evidence/ribbon";
-import { EvidenceRibbon, EvidenceSparkline } from "../../src/components/evidence/evidence-ribbon";
+import {
+  buildRibbon,
+  type RibbonHistoryItem,
+} from "../../src/lib/evidence/ribbon";
+import {
+  EvidenceRibbon,
+  EvidenceSparkline,
+} from "../../src/components/evidence/evidence-ribbon";
 
 const MALLIKARJUNA: RibbonHistoryItem[] = [
   { kind: "inscription", periodLabel: "Kakatiya" },
@@ -16,7 +22,10 @@ const MALLIKARJUNA: RibbonHistoryItem[] = [
 
 describe("resolvePeriod", () => {
   it("matches dynasty aliases as whole words, case-insensitively", () => {
-    assert.equal(resolvePeriod("Kakatiya inscription, 12th c.")?.label, "Kakatiya");
+    assert.equal(
+      resolvePeriod("Kakatiya inscription, 12th c.")?.label,
+      "Kakatiya",
+    );
     assert.equal(resolvePeriod("Vijayanagar")?.key, "vijayanagara");
     assert.equal(resolvePeriod("the Vijayanagara Empire")?.key, "vijayanagara");
     assert.equal(resolvePeriod("cholas of old")?.key, "chola");
@@ -29,8 +38,14 @@ describe("resolvePeriod", () => {
   });
 
   it("prefers the qualified Chalukya line over the bare name", () => {
-    assert.equal(resolvePeriod("Western Chalukya grant")?.key, "western-chalukya");
-    assert.equal(resolvePeriod("Eastern Chalukya grant")?.key, "eastern-chalukya");
+    assert.equal(
+      resolvePeriod("Western Chalukya grant")?.key,
+      "western-chalukya",
+    );
+    assert.equal(
+      resolvePeriod("Eastern Chalukya grant")?.key,
+      "eastern-chalukya",
+    );
     assert.equal(resolvePeriod("Chalukya grant")?.key, "badami-chalukya");
   });
 
@@ -74,20 +89,32 @@ describe("buildRibbon", () => {
       ["Vijayanagara", 1336, 1646],
     ]);
     assert.deepEqual(model.lanes.tradition, { present: true, count: 1 });
-    assert.deepEqual(model.counts, { inscription: 2, scholarship: 2, tradition: 1 });
+    assert.deepEqual(model.counts, {
+      inscription: 2,
+      scholarship: 2,
+      tradition: 1,
+    });
     assert.equal(model.isEmpty, false);
   });
 
   it("is empty for empty history", () => {
     const model = buildRibbon([]);
     assert.equal(model.isEmpty, true);
-    assert.deepEqual(model.axis, { from: 900, to: 1900, ticks: [900, 1100, 1300, 1500, 1700, 1900] });
+    assert.deepEqual(model.axis, {
+      from: 900,
+      to: 1900,
+      ticks: [900, 1100, 1300, 1500, 1700, 1900],
+    });
   });
 
-  it("is empty when only undated claims exist with no tradition", () => {
-    const model = buildRibbon([{ kind: "inscription", periodLabel: "local lore" }]);
-    assert.equal(model.isEmpty, true);
+  it("marks undated-only claims as non-empty and undated-only", () => {
+    const model = buildRibbon([
+      { kind: "inscription", periodLabel: "local lore" },
+    ]);
+    assert.equal(model.isEmpty, false);
+    assert.equal(model.isUndatedOnly, true);
     assert.equal(model.counts.inscription, 1);
+    assert.equal(model.undatedCounts.inscription, 1);
     assert.equal(model.lanes.inscription.length, 0);
   });
 
@@ -102,13 +129,17 @@ describe("buildRibbon", () => {
   });
 
   it("counts unresolved claims without drawing a span", () => {
-    const model = buildRibbon([{ kind: "scholarly_interpretation", periodLabel: null }]);
+    const model = buildRibbon([
+      { kind: "scholarly_interpretation", periodLabel: null },
+    ]);
     assert.equal(model.counts.scholarship, 1);
     assert.equal(model.lanes.scholarship.length, 0);
   });
 
   it("widens the axis for a Pallava claim", () => {
-    const model = buildRibbon([{ kind: "inscription", periodLabel: "Pallava" }]);
+    const model = buildRibbon([
+      { kind: "inscription", periodLabel: "Pallava" },
+    ]);
     assert.equal(model.axis.from, 200);
     assert.equal(model.axis.to, 1900);
     assert.equal(model.axis.ticks[0], 200);
@@ -116,7 +147,9 @@ describe("buildRibbon", () => {
   });
 
   it("widens the axis to the right for a Modern claim, rounded to 100", () => {
-    const model = buildRibbon([{ kind: "scholarly_interpretation", periodLabel: "Modern" }]);
+    const model = buildRibbon([
+      { kind: "scholarly_interpretation", periodLabel: "Modern" },
+    ]);
     assert.equal(model.axis.to, 2100);
   });
 
@@ -136,28 +169,92 @@ describe("buildRibbon", () => {
 
 describe("EvidenceRibbon and EvidenceSparkline markup", () => {
   it("renders the empty state text", () => {
-    const html = renderToStaticMarkup(createElement(EvidenceRibbon, { history: [] }));
+    const html = renderToStaticMarkup(
+      createElement(EvidenceRibbon, { history: [] }),
+    );
     assert.match(html, /No dated evidence yet/);
     assert.match(html, /role="img"/);
   });
 
   it("renders bar titles for the full case", () => {
-    const html = renderToStaticMarkup(createElement(EvidenceRibbon, { history: MALLIKARJUNA }));
+    const html = renderToStaticMarkup(
+      createElement(EvidenceRibbon, { history: MALLIKARJUNA }),
+    );
     assert.match(html, /<title>Kakatiya · ~1163–1323 · 1 claim<\/title>/);
     assert.match(html, /<title>Vijayanagara · ~1336–1646 · 1 claim<\/title>/);
-    assert.match(html, /1 inscription · 1 scholarly · 1 tradition|2 inscription · 2 scholarly · 1 tradition/);
+    assert.match(
+      html,
+      /1 inscription · 1 scholarly · 1 tradition|2 inscription · 2 scholarly · 1 tradition/,
+    );
     assert.match(html, /Undated/);
   });
 
   it("renders the empty sparkline without a title-less bar", () => {
-    const html = renderToStaticMarkup(createElement(EvidenceSparkline, { history: [] }));
-    assert.match(html, /aria-label="Evidence timeline: no dated evidence yet\."/);
+    const html = renderToStaticMarkup(
+      createElement(EvidenceSparkline, { history: [] }),
+    );
+    assert.match(
+      html,
+      /aria-label="Evidence timeline: no dated evidence yet\."/,
+    );
     assert.doesNotMatch(html, /<rect/);
   });
 
+  it("renders undated-claims state rather than empty state for undated inscription or scholarly claims", () => {
+    const html = renderToStaticMarkup(
+      createElement(EvidenceRibbon, {
+        history: [
+          { kind: "inscription", periodLabel: "local lore" },
+          { kind: "scholarly_interpretation", periodLabel: null },
+        ],
+      }),
+    );
+    assert.match(html, /Undated claims recorded/);
+    assert.doesNotMatch(html, /No dated evidence yet/);
+    assert.match(
+      html,
+      /aria-label="Evidence timeline: inscriptions, undated \(1 claim\); scholarship, undated \(1 claim\)\."/,
+    );
+    assert.match(html, /1 inscription · 1 scholarly · 0 tradition/);
+    assert.match(html, /<li>Inscription: undated, 1 claim<\/li>/);
+    assert.match(html, /<li>Scholarship: undated, 1 claim<\/li>/);
+  });
+
+  it("renders undated lane indicator when mixed with tradition claims", () => {
+    const html = renderToStaticMarkup(
+      createElement(EvidenceRibbon, {
+        history: [
+          { kind: "inscription", periodLabel: null },
+          { kind: "oral_tradition" },
+        ],
+      }),
+    );
+    assert.doesNotMatch(html, /No dated evidence yet/);
+    assert.match(
+      html,
+      /aria-label="Evidence timeline: inscriptions, undated \(1 claim\); tradition, undated \(1 claim\)\."/,
+    );
+    assert.match(html, /1 inscription · 0 scholarly · 1 tradition/);
+  });
+
   it("renders sparkline bars and a summary for the full case", () => {
-    const html = renderToStaticMarkup(createElement(EvidenceSparkline, { history: MALLIKARJUNA }));
+    const html = renderToStaticMarkup(
+      createElement(EvidenceSparkline, { history: MALLIKARJUNA }),
+    );
     assert.match(html, /<title>Evidence timeline: inscriptions in Kakatiya/);
     assert.match(html, /<rect/);
+  });
+
+  it("renders sparkline with accurate undated summary for undated claims", () => {
+    const html = renderToStaticMarkup(
+      createElement(EvidenceSparkline, {
+        history: [{ kind: "scholarly_interpretation", periodLabel: null }],
+      }),
+    );
+    assert.match(
+      html,
+      /aria-label="Evidence timeline: scholarship, undated \(1 claim\)\."/,
+    );
+    assert.doesNotMatch(html, /no dated evidence yet/i);
   });
 });

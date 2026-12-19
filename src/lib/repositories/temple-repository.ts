@@ -16,7 +16,10 @@ export interface NearPoint {
 export function parseNear(raw: string | null | undefined): NearPoint | null {
   if (typeof raw !== "string") return null;
   const parts = raw.split(",").map((p) => p.trim());
-  if (parts.length !== 2 || parts.some((p) => p === "" || !/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(p))) {
+  if (
+    parts.length !== 2 ||
+    parts.some((p) => p === "" || !/^[+-]?(\d+(\.\d*)?|\.\d+)$/.test(p))
+  ) {
     return null;
   }
   const lat = Number(parts[0]);
@@ -34,11 +37,20 @@ export interface TempleFilterParams {
   setting?: string | string[];
   facility?: string | string[];
   prominence?: "flagship" | "standard";
-  bbox?: { minLng: number; minLat: number; maxLng: number; maxLat: number } | [number, number, number, number];
+  bbox?:
+    | { minLng: number; minLat: number; maxLng: number; maxLat: number }
+    | [number, number, number, number];
   cursor?: string;
   limit?: number;
   locale?: "en" | "te";
-  sort?: "name" | "recently-reviewed" | "prominence" | "centuryCe" | "district" | "recent" | "distance";
+  sort?:
+    | "name"
+    | "recently-reviewed"
+    | "prominence"
+    | "centuryCe"
+    | "district"
+    | "recent"
+    | "distance";
   order?: "asc" | "desc";
   search?: string;
   /** Reference point for distance ordering. Required when sort === "distance". */
@@ -49,12 +61,18 @@ export class TempleRepository {
   /**
    * List published temples adhering to Appendix A schema
    */
-  async listPublishedTemples(stateId?: string | null, params: TempleFilterParams = {}) {
+  async listPublishedTemples(
+    stateId?: string | null,
+    params: TempleFilterParams = {},
+  ) {
     const db = getDb();
     const limit = Math.min(Math.max(params.limit ?? 20, 1), 100);
     const isDistanceSort = params.sort === "distance";
     if (isDistanceSort && !params.near) {
-      throw Object.assign(new Error("sort=distance requires near=<lat>,<lng>"), { status: 400 });
+      throw Object.assign(
+        new Error("sort=distance requires near=<lat>,<lng>"),
+        { status: 400 },
+      );
     }
     // Great-circle distance in metres from the `near` point (geography, WGS84 spheroid).
     // Only computed when `near` is given; otherwise selected as NULL.
@@ -91,7 +109,7 @@ export class TempleRepository {
           WHEN sch.verification_status = 'verified' THEN 'verified' 
           WHEN sch.verification_status = 'stale' THEN 'stale' 
           ELSE 'unknown' 
-        END`.as("scheduleStatus")
+        END`.as("scheduleStatus"),
       )
       .select(sql<number | null>`${distanceExpr}`.as("distanceM"))
       .where("t.status", "=", "published")
@@ -108,15 +126,28 @@ export class TempleRepository {
 
     // District filter — guard uuid comparison to avoid invalid input syntax for type uuid
     if (params.districtSlug) {
-      const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(params.districtSlug!);
+      const isUuid =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+          params.districtSlug!,
+        );
       query = query.where((eb) =>
-        isUuid ? eb.or([eb("d.slug", "=", params.districtSlug!), eb("d.id", "=", params.districtSlug!)]) : eb("d.slug", "=", params.districtSlug!)
+        isUuid
+          ? eb.or([
+              eb("d.slug", "=", params.districtSlug!),
+              eb("d.id", "=", params.districtSlug!),
+            ])
+          : eb("d.slug", "=", params.districtSlug!),
       );
     }
     if (params.districtId) {
-      const isUuidDistrictId = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(params.districtId);
+      const isUuidDistrictId =
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+          params.districtId,
+        );
       if (!isUuidDistrictId) {
-        throw Object.assign(new Error("districtId must be a UUID"), { status: 400 });
+        throw Object.assign(new Error("districtId must be a UUID"), {
+          status: 400,
+        });
       }
       query = query.where("t.district_id", "=", params.districtId);
     }
@@ -128,7 +159,9 @@ export class TempleRepository {
 
     // Tradition filter
     if (params.tradition) {
-      const trads = Array.isArray(params.tradition) ? params.tradition : [params.tradition];
+      const trads = Array.isArray(params.tradition)
+        ? params.tradition
+        : [params.tradition];
       if (trads.length > 0) {
         query = query.where((eb) =>
           eb.exists(
@@ -136,15 +169,17 @@ export class TempleRepository {
               .selectFrom("temple_traditions as tt")
               .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
               .whereRef("tt.temple_id", "=", "t.id")
-              .where("tr.slug", "in", trads)
-          )
+              .where("tr.slug", "in", trads),
+          ),
         );
       }
     }
 
     // Setting filter
     if (params.setting) {
-      const sets = Array.isArray(params.setting) ? params.setting : [params.setting];
+      const sets = Array.isArray(params.setting)
+        ? params.setting
+        : [params.setting];
       if (sets.length > 0) {
         query = query.where((eb) =>
           eb.exists(
@@ -152,15 +187,17 @@ export class TempleRepository {
               .selectFrom("temple_settings as ts")
               .innerJoin("settings as s", "s.id", "ts.setting_id")
               .whereRef("ts.temple_id", "=", "t.id")
-              .where("s.slug", "in", sets)
-          )
+              .where("s.slug", "in", sets),
+          ),
         );
       }
     }
 
     // Facility filter
     if (params.facility) {
-      const facs = Array.isArray(params.facility) ? params.facility : [params.facility];
+      const facs = Array.isArray(params.facility)
+        ? params.facility
+        : [params.facility];
       if (facs.length > 0) {
         query = query.where((eb) =>
           eb.exists(
@@ -169,8 +206,8 @@ export class TempleRepository {
               .innerJoin("facility_types as ft", "ft.id", "tf.facility_id")
               .whereRef("tf.temple_id", "=", "t.id")
               .where("ft.slug", "in", facs)
-              .where("tf.status", "in", ["available", "limited"])
-          )
+              .where("tf.status", "in", ["available", "limited"]),
+          ),
         );
       }
     }
@@ -184,7 +221,7 @@ export class TempleRepository {
             sql<boolean>`t.search_document_en @@ plainto_tsquery('english', unaccent(${rawQ}))`,
             sql<boolean>`unaccent(t.name_en) ILIKE '%' || unaccent(${rawQ}) || '%'`,
             sql<boolean>`coalesce(t.name_te, '') LIKE '%' || ${rawQ} || '%'`,
-          ])
+          ]),
         );
       }
     }
@@ -198,7 +235,7 @@ export class TempleRepository {
         ({ minLng, minLat, maxLng, maxLat } = params.bbox);
       }
       query = query.where(
-        sql<boolean>`t.location && ST_MakeEnvelope(${minLng}, ${minLat}, ${maxLng}, ${maxLat}, 4326)`
+        sql<boolean>`t.location && ST_MakeEnvelope(${minLng}, ${minLat}, ${maxLng}, ${maxLat}, 4326)`,
       );
     }
 
@@ -210,27 +247,44 @@ export class TempleRepository {
     if (isDistanceSort && params.cursor) {
       let decoded: { d?: unknown; id?: unknown };
       try {
-        decoded = JSON.parse(Buffer.from(params.cursor, "base64").toString("utf8"));
+        decoded = JSON.parse(
+          Buffer.from(params.cursor, "base64").toString("utf8"),
+        );
       } catch {
-        throw Object.assign(new Error("cursor is not valid for sort=distance"), { status: 400 });
+        throw Object.assign(
+          new Error("cursor is not valid for sort=distance"),
+          { status: 400 },
+        );
       }
-      if (typeof decoded.d !== "number" || !Number.isFinite(decoded.d) || typeof decoded.id !== "string") {
-        throw Object.assign(new Error("cursor is not valid for sort=distance"), { status: 400 });
+      if (
+        typeof decoded.d !== "number" ||
+        !Number.isFinite(decoded.d) ||
+        typeof decoded.id !== "string"
+      ) {
+        throw Object.assign(
+          new Error("cursor is not valid for sort=distance"),
+          { status: 400 },
+        );
       }
       const d = decoded.d;
       const id = decoded.id;
       query = query.where(
-        sql<boolean>`(${distanceExpr} > ${d} OR (${distanceExpr} = ${d} AND t.id > ${id}))`
+        sql<boolean>`(${distanceExpr} > ${d} OR (${distanceExpr} = ${d} AND t.id > ${id}))`,
       );
     } else if (params.cursor) {
       try {
-        const decoded = JSON.parse(Buffer.from(params.cursor, "base64").toString("utf8"));
+        const decoded = JSON.parse(
+          Buffer.from(params.cursor, "base64").toString("utf8"),
+        );
         if (decoded.name && decoded.id) {
           query = query.where((eb) =>
             eb.or([
               eb("t.name_en", ">", decoded.name),
-              eb.and([eb("t.name_en", "=", decoded.name), eb("t.id", ">", decoded.id)]),
-            ])
+              eb.and([
+                eb("t.name_en", "=", decoded.name),
+                eb("t.id", ">", decoded.id),
+              ]),
+            ]),
           );
         } else if (decoded.id) {
           query = query.where("t.id", ">", decoded.id);
@@ -246,7 +300,9 @@ export class TempleRepository {
     if (isDistanceSort) {
       query = query.orderBy(distanceExpr, "asc").orderBy("t.id", "asc");
     } else if (sort === "recently-reviewed" || sort === "recent") {
-      query = query.orderBy("t.last_reviewed_at", "desc").orderBy("t.id", "asc");
+      query = query
+        .orderBy("t.last_reviewed_at", "desc")
+        .orderBy("t.id", "asc");
     } else if (sort === "prominence") {
       query = query.orderBy("t.prominence", "asc").orderBy("t.name_en", "asc");
     } else {
@@ -316,60 +372,83 @@ export class TempleRepository {
         : [],
     ]);
 
-    const items: Array<TempleSummary & { distanceKm?: number }> = itemsToReturn.map((r) => {
-      const primaryTradObj =
-        traditions.find((t) => t.templeId === r.id && t.isPrimary) ||
-        traditions.find((t) => t.templeId === r.id) ||
-        null;
-      const primaryTrad = primaryTradObj?.nameEn || null; // honest unknown — never synthesize tradition (P0-05)
-      const templeSettings = settings.filter((s) => s.templeId === r.id).map((s) => s.nameEn);
-      const templeSettingSlugs = settings.filter((s) => s.templeId === r.id).map((s) => s.slug);
-      const templeFeatures = facilities.filter((f) => f.templeId === r.id).map((f) => f.slug);
-      const primaryMedia = mediaList.find((m) => m.templeId === r.id);
+    const items: Array<TempleSummary & { distanceKm?: number }> =
+      itemsToReturn.map((r) => {
+        const primaryTradObj =
+          traditions.find((t) => t.templeId === r.id && t.isPrimary) ||
+          traditions.find((t) => t.templeId === r.id) ||
+          null;
+        const primaryTrad = primaryTradObj?.nameEn || null; // honest unknown — never synthesize tradition (P0-05)
+        const templeSettings = settings
+          .filter((s) => s.templeId === r.id)
+          .map((s) => s.nameEn);
+        const templeSettingSlugs = settings
+          .filter((s) => s.templeId === r.id)
+          .map((s) => s.slug);
+        const templeFeatures = facilities
+          .filter((f) => f.templeId === r.id)
+          .map((f) => f.slug);
+        const primaryMedia = mediaList.find((m) => m.templeId === r.id);
 
-      // distanceKm only when `near` was supplied (rounded to 2 decimals, great-circle).
-      const distanceKm =
-        params.near && typeof r.distanceM === "number" ? Math.round(r.distanceM / 10) / 100 : undefined;
+        // distanceKm only when `near` was supplied (rounded to 2 decimals, great-circle).
+        const distanceKm =
+          params.near && typeof r.distanceM === "number"
+            ? Math.round(r.distanceM / 10) / 100
+            : undefined;
 
-      return {
-        id: r.id,
-        slug: r.slug,
-        ...(distanceKm !== undefined ? { distanceKm } : {}),
-        name: {
-          primary: params.locale === "te" && r.nameTe ? r.nameTe : r.nameEn,
-          local: r.nameTe,
-        },
-        district: {
-          id: r.districtId,
-          slug: r.districtSlug,
-          name: r.districtName,
-          localName: r.districtNameTe,
-        },
-        locality: params.locale === "te" && r.localityTe ? r.localityTe : r.localityEn,
-        tradition: primaryTrad ?? "Unknown", // data honest null mapped to display Unknown only at view layer (P0-05)
-        traditionSlug: primaryTradObj?.slug || null,
-        settings: templeSettings.length > 0 ? templeSettings : [], // honest empty — never invent setting (P0-05)
-        settingSlugs: templeSettingSlugs,
-        features: templeFeatures,
-        location: {
-          latitude: r.latitude,
-          longitude: r.longitude,
-          accuracy: (r.pointAccuracy as PointAccuracy) || "unverified", // honest — geometry unverified until admitted
-        },
-        thumbnail: primaryMedia
-          ? {
-              url: primaryMedia.sourceUrl || (primaryMedia.objectKey.startsWith("http") ? primaryMedia.objectKey : `/media/${primaryMedia.objectKey}`),
-              width: primaryMedia.width,
-              height: primaryMedia.height,
-              alt: primaryMedia.altText,
-            }
-          : null,
-        scheduleStatus: (r.scheduleStatus as "verified" | "stale" | "unknown") || "unknown",
-        sourceStatus: ((r as any).sourceStatus as "reviewed" | "unknown" | "disputed" | "history_reviewed_visit_stale" | "oral_tradition_only") || "unknown", // honest — never synthesize reviewed (P0-05)
-        saved: false,
-        canonicalUrl: `/${r.stateSlug}/temples/${r.slug}`,
-      };
-    });
+        return {
+          id: r.id,
+          slug: r.slug,
+          ...(distanceKm !== undefined ? { distanceKm } : {}),
+          name: {
+            primary: params.locale === "te" && r.nameTe ? r.nameTe : r.nameEn,
+            local: r.nameTe,
+          },
+          district: {
+            id: r.districtId,
+            slug: r.districtSlug,
+            name: r.districtName,
+            localName: r.districtNameTe,
+          },
+          locality:
+            params.locale === "te" && r.localityTe
+              ? r.localityTe
+              : r.localityEn,
+          tradition: primaryTrad ?? "Unknown", // data honest null mapped to display Unknown only at view layer (P0-05)
+          traditionSlug: primaryTradObj?.slug || null,
+          settings: templeSettings.length > 0 ? templeSettings : [], // honest empty — never invent setting (P0-05)
+          settingSlugs: templeSettingSlugs,
+          features: templeFeatures,
+          location: {
+            latitude: r.latitude,
+            longitude: r.longitude,
+            accuracy: (r.pointAccuracy as PointAccuracy) || "unverified", // honest — geometry unverified until admitted
+          },
+          thumbnail: primaryMedia
+            ? {
+                url:
+                  primaryMedia.sourceUrl ||
+                  (primaryMedia.objectKey.startsWith("http")
+                    ? primaryMedia.objectKey
+                    : `/media/${primaryMedia.objectKey}`),
+                width: primaryMedia.width,
+                height: primaryMedia.height,
+                alt: primaryMedia.altText,
+              }
+            : null,
+          scheduleStatus:
+            (r.scheduleStatus as "verified" | "stale" | "unknown") || "unknown",
+          sourceStatus:
+            ((r as any).sourceStatus as
+              | "reviewed"
+              | "unknown"
+              | "disputed"
+              | "history_reviewed_visit_stale"
+              | "oral_tradition_only") || "unknown", // honest — never synthesize reviewed (P0-05)
+          saved: false,
+          canonicalUrl: `/${r.stateSlug}/temples/${r.slug}`,
+        };
+      });
 
     let nextCursor: string | null = null;
     if (hasMore && itemsToReturn.length > 0) {
@@ -377,7 +456,9 @@ export class TempleRepository {
       const cursorPayload = isDistanceSort
         ? { d: last.distanceM, id: last.id }
         : { name: last.nameEn, id: last.id };
-      nextCursor = Buffer.from(JSON.stringify(cursorPayload)).toString("base64");
+      nextCursor = Buffer.from(JSON.stringify(cursorPayload)).toString(
+        "base64",
+      );
     }
 
     return {
@@ -391,11 +472,18 @@ export class TempleRepository {
   /**
    * Fetch full published temple profile with all relations (Appendix B)
    */
-  async getPublishedTempleBySlug(stateId: string, slug: string, locale: "en" | "te" = "en") {
+  async getPublishedTempleBySlug(
+    stateId: string,
+    slug: string,
+    locale: "en" | "te" = "en",
+  ) {
     const db = getDb();
 
     // 1. Fetch base temple record (Fail-closed: published only)
-    const isSlugUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
+    const isSlugUuid =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        slug,
+      );
     const temple = await db
       .selectFrom("temples as t")
       .innerJoin("districts as d", "d.id", "t.district_id")
@@ -412,7 +500,11 @@ export class TempleRepository {
         "s.name_en as stateNameEn",
       ])
       .where("t.state_id", "=", stateId)
-      .where((eb) => (isSlugUuid ? eb.or([eb("t.canonical_slug", "=", slug), eb("t.id", "=", slug)]) : eb("t.canonical_slug", "=", slug)))
+      .where((eb) =>
+        isSlugUuid
+          ? eb.or([eb("t.canonical_slug", "=", slug), eb("t.id", "=", slug)])
+          : eb("t.canonical_slug", "=", slug),
+      )
       .where("t.status", "=", "published")
       .where(inPublicProjection("t.id"))
       .executeTakeFirst();
@@ -438,14 +530,26 @@ export class TempleRepository {
       db
         .selectFrom("temple_traditions as tt")
         .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
-        .select(["tr.id", "tr.slug", "tr.name_en as nameEn", "tr.name_te as nameTe", "tt.is_primary as isPrimary"])
+        .select([
+          "tr.id",
+          "tr.slug",
+          "tr.name_en as nameEn",
+          "tr.name_te as nameTe",
+          "tt.is_primary as isPrimary",
+        ])
         .where("tt.temple_id", "=", templeId)
         .execute(),
 
       db
         .selectFrom("temple_settings as ts")
         .innerJoin("settings as s", "s.id", "ts.setting_id")
-        .select(["s.id", "s.slug", "s.name_en as nameEn", "s.name_te as nameTe", "s.icon"])
+        .select([
+          "s.id",
+          "s.slug",
+          "s.name_en as nameEn",
+          "s.name_te as nameTe",
+          "s.icon",
+        ])
         .where("ts.temple_id", "=", templeId)
         .execute(),
 
@@ -525,7 +629,10 @@ export class TempleRepository {
         .selectFrom("temple_media as tm")
         .innerJoin("media_assets as m", "m.id", "tm.media_id")
         .selectAll("m")
-        .select(["tm.is_primary as isPrimary", "tm.display_order as displayOrder"])
+        .select([
+          "tm.is_primary as isPrimary",
+          "tm.display_order as displayOrder",
+        ])
         .where("tm.temple_id", "=", templeId)
         .where("m.moderation_status", "=", "approved")
         .orderBy("tm.display_order", "asc")
@@ -576,8 +683,10 @@ export class TempleRepository {
       slug: temple.canonical_slug,
       revisionId: temple.published_revision_id || temple.id,
       locale,
+      evidenceTier: temple.evidence_tier,
       name: {
-        primary: locale === "te" && temple.name_te ? temple.name_te : temple.name_en,
+        primary:
+          locale === "te" && temple.name_te ? temple.name_te : temple.name_en,
         local: temple.name_te,
         alternates: alternateNames.map((an) => ({
           locale: an.locale,
@@ -585,7 +694,11 @@ export class TempleRepository {
           text: an.text,
         })),
       },
-      state: { id: temple.stateId, slug: temple.stateSlug, name: temple.stateNameEn },
+      state: {
+        id: temple.stateId,
+        slug: temple.stateSlug,
+        name: temple.stateNameEn,
+      },
       district: {
         id: temple.districtId,
         slug: temple.districtSlug,
@@ -602,7 +715,8 @@ export class TempleRepository {
           ? {
               latitude: temple.latitude,
               longitude: temple.longitude,
-              accuracy: (temple.point_accuracy as PointAccuracy) || "unverified",
+              accuracy:
+                (temple.point_accuracy as PointAccuracy) || "unverified",
             }
           : null,
       traditions: traditions.map((tr) => ({
@@ -618,7 +732,10 @@ export class TempleRepository {
         icon: st.icon,
       })),
       overview: {
-        summary: locale === "te" && temple.summary_te ? temple.summary_te : temple.summary_en,
+        summary:
+          locale === "te" && temple.summary_te
+            ? temple.summary_te
+            : temple.summary_en,
         status: temple.summary_en_status || "reviewed",
       },
       claims: claims.map((c) => ({
@@ -644,7 +761,11 @@ export class TempleRepository {
           : [],
       })),
       specialities: specialities.map((s) => ({ id: s.id, text: s.text })),
-      practices: practices.map((p) => ({ id: p.id, name: p.name, description: p.description })),
+      practices: practices.map((p) => ({
+        id: p.id,
+        name: p.name,
+        description: p.description,
+      })),
       schedule: schedule
         ? {
             timezone: "Asia/Kolkata",
@@ -655,23 +776,27 @@ export class TempleRepository {
               label: w.label,
             })),
             exceptions: [],
-            notes: locale === "te" && schedule.notes_te ? schedule.notes_te : schedule.notes_en,
-            verificationStatus: schedule.verification_status,
-            verifiedAt: schedule.verified_at,
-            expiresAt: schedule.expires_at,
+            notes:
+              locale === "te" && schedule.notes_te
+                ? schedule.notes_te
+                : schedule.notes_en,
+            verificationStatus: schedule.verification_status as
+              "verified" | "stale" | "disputed" | "unknown",
+            verifiedAt: schedule.verified_at as string | null,
+            expiresAt: schedule.expires_at as string | null,
           }
         : null,
       visit: {
-        bestWindow: null,
-        etiquette: null,
+        bestWindow: null as string | null,
+        etiquette: null as string | null,
         photographyPolicy: "restricted",
-        dressGuidance: null,
-        accessibilityNote: null,
-        transportNote: null,
-        nearestRail: null,
-        nearestAirport: null,
-        officialPhone: null,
-        officialWebsite: null,
+        dressGuidance: null as string | null,
+        accessibilityNote: null as string | null,
+        transportNote: null as string | null,
+        nearestRail: null as string | null,
+        nearestAirport: null as string | null,
+        officialPhone: null as string | null,
+        officialWebsite: null as string | null,
       },
       facilities: facilities.map((f) => ({
         id: f.id,
@@ -689,7 +814,11 @@ export class TempleRepository {
       })),
       media: media.map((m) => ({
         id: m.id,
-        url: m.source_url || (m.object_key.startsWith("http") ? m.object_key : `/media/${m.object_key}`),
+        url:
+          m.source_url ||
+          (m.object_key.startsWith("http")
+            ? m.object_key
+            : `/media/${m.object_key}`),
         width: m.width,
         height: m.height,
         alt: locale === "te" && m.alt_text_te ? m.alt_text_te : m.alt_text_en,
@@ -699,7 +828,8 @@ export class TempleRepository {
       })),
       sourceStatus: {
         status: "reviewed",
-        lastReviewedAt: temple.last_reviewed_at || temple.published_at || temple.created_at,
+        lastReviewedAt:
+          temple.last_reviewed_at || temple.published_at || temple.created_at,
         reviewNote: null,
       },
       relatedRoutes: routeStops.map((rs) => ({
@@ -715,3 +845,7 @@ export class TempleRepository {
 }
 
 export const templeRepository = new TempleRepository();
+
+export type PublishedTempleProfile = NonNullable<
+  Awaited<ReturnType<TempleRepository["getPublishedTempleBySlug"]>>
+>;
