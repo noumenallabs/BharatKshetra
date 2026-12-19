@@ -8,7 +8,7 @@
  */
 import { randomUUID } from "crypto";
 import { getDb } from "../db";
-import { fetchScoredRows, toReviewScoreInput } from "./score-rows";
+import { DEFAULT_SCORE_PAGE_SIZE, fetchScoredRows, toReviewScoreInput } from "./score-rows";
 import { scoreTemple } from "./review-score";
 
 export interface BatchCertificate {
@@ -33,13 +33,31 @@ function createUuidV7(): string {
   return randomUUID();
 }
 
-export async function buildBatchCertificate(status = "ready_for_editorial_review", batchSize = 500): Promise<BatchCertificate> {
+export async function buildBatchCertificate(
+  status = "ready_for_editorial_review",
+  batchSize = 500,
+  options: { pageSize?: number } = {},
+): Promise<BatchCertificate> {
   const db = getDb();
   const { allIndiaStateSlugs } = await import("../ingest/india-states");
-  const rows = await fetchScoredRows(allIndiaStateSlugs(), status);
-  const scored = rows.map((r) => ({ row: r, s: scoreTemple(toReviewScoreInput(r)) }));
+  const states = allIndiaStateSlugs();
+  const pageSize = options.pageSize ?? Math.min(Math.max(batchSize, 100), DEFAULT_SCORE_PAGE_SIZE);
   // Certificate covers machine-passing records; the rest stay queued.
-  const passing = scored.filter((x) => x.s.machinePass).slice(0, batchSize);
+  const passing: Array<{ row: any; s: ReturnType<typeof scoreTemple> }> = [];
+  let afterId: string | undefined;
+
+  while (passing.length < batchSize) {
+    const rows = await fetchScoredRows(states, status, { afterId, limit: pageSize });
+    if (rows.length === 0) break;
+    for (const r of rows) {
+      const s = scoreTemple(toReviewScoreInput(r));
+      if (!s.machinePass) continue;
+      passing.push({ row: r, s });
+      if (passing.length >= batchSize) break;
+    }
+    afterId = rows[rows.length - 1].id;
+    if (rows.length < pageSize) break;
+  }
 
   const scoreHist: Record<string, number> = {};
   const blockers: Record<string, number> = {};

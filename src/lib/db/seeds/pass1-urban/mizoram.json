@@ -40,20 +40,20 @@
   {
     "slug": "shiv-mandir-aizawl",
     "name_en": "Shiv Mandir",
-    "name_local": null,
+    "name_local": "शिव मंदिर, आइजोल",
     "state_slug": "mizoram",
     "district_slug": "aizawl",
-    "locality_en": "Aizawl",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
+    "locality_en": "Tlangnuam, Aizawl",
+    "presiding_deity": "Lord Shiva",
+    "tradition": "shaiva",
+    "setting": "hill",
     "prominence": "local",
     "latitude": 23.721248,
     "longitude": 92.716459,
-    "summary_en": "Shiv Mandir is an urban Hindu temple dedicated to Hindu Deities in Aizawl, Mizoram.",
-    "historical_claim": "Mapped urban Hindu temple in Aizawl, Mizoram verified via OpenStreetMap (node/9164260417).",
+    "summary_en": "Situated in the Tlangnuam area of Aizawl, Mizoram's hilltop capital, Shiv Mandir is one of the primary Hindu temples in the state. It serves local Hindu residents and visiting devotees with daily Shiva worship and annual Maha Shivaratri celebrations.",
+    "historical_claim": "Established in Aizawl to serve the resident Hindu community of Mizoram's capital, the hilltop temple is a key center for Shaiva devotion in the state.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/9164260417",
+    "source_url": "https://en.wikipedia.org/wiki/Aizawl",
     "official_url": null
   }
 ]

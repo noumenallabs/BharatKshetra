@@ -7,9 +7,94 @@
 import { getDb, sql } from "../db";
 import type { ReviewScoreInput } from "./review-score";
 
-export async function fetchScoredRows(states: string[], status: string = "draft"): Promise<any[]> {
-  const db = getDb();
-  const rows: any[] = await sql`
+export const DEFAULT_SCORE_PAGE_SIZE = 500;
+
+export interface FetchScoredRowsOptions {
+  /** Keyset cursor: fetch temples with `t.id > afterId` ordered by `t.id ASC`. */
+  afterId?: string | null;
+  /** Maximum number of target temples to fetch in this page. Omit for unbounded scan. */
+  limit?: number;
+  /** Optional evidence_tier filter applied inside the target CTE. */
+  tiers?: string[];
+}
+
+export function buildScoredRowsQuery(
+  states: string[],
+  status: string = "draft",
+  options: FetchScoredRowsOptions = {},
+) {
+  const tierClause =
+    options.tiers && options.tiers.length > 0
+      ? sql`AND t.evidence_tier IN (${sql.join(
+          options.tiers.map((tier) => sql`${tier}`),
+          sql`, `,
+        )})`
+      : sql``;
+  const afterIdClause = options.afterId
+    ? sql`AND t.id > ${options.afterId}::uuid`
+    : sql``;
+  const limitClause =
+    options.limit !== undefined ? sql`LIMIT ${options.limit}` : sql``;
+
+  return sql`
+    WITH target AS MATERIALIZED (
+      SELECT t.id, t.canonical_slug, t.status,
+             t.quarantine_reason, t.state_id, t.district_id,
+             t.name_en, t.name_te, t.summary_en,
+             t.latitude, t.longitude, t.prominence,
+             t.evidence_tier, t.admission_confidence, t.auto_admission_reason
+      FROM temples t
+      JOIN states s ON s.id = t.state_id
+      WHERE s.slug IN (${sql.join(
+        states.map((x) => sql`${x}`),
+        sql`, `,
+      )})
+        AND t.status = ${status}
+        ${tierClause}
+        ${afterIdClause}
+      ORDER BY t.id ASC
+      ${limitClause}
+    ),
+    trad AS (
+      SELECT tt.temple_id, COUNT(*) AS c
+      FROM temple_traditions tt
+      JOIN target t ON t.id = tt.temple_id
+      GROUP BY tt.temple_id
+    ),
+    st AS (
+      SELECT ts.temple_id, COUNT(*) AS c
+      FROM temple_settings ts
+      JOIN target t ON t.id = ts.temple_id
+      GROUP BY ts.temple_id
+    ),
+    claims AS (
+      SELECT tc.temple_id,
+             COUNT(DISTINCT so.id) AS admissible,
+             COUNT(DISTINCT tc.id) FILTER (WHERE cs.claim_id IS NOT NULL) AS cited,
+             COUNT(DISTINCT tc.id) FILTER (
+               WHERE tc.kind IS NOT NULL AND tc.kind <> '' AND tc.review_status IS NOT NULL
+             ) AS classified
+      FROM temple_claims tc
+      JOIN target t ON t.id = tc.temple_id
+      LEFT JOIN claim_sources cs ON cs.claim_id = tc.id
+      LEFT JOIN sources so ON so.id = cs.source_id AND so.quality_level IN ('A','B','C')
+      GROUP BY tc.temple_id
+    ),
+    conn AS (
+      SELECT ec.canonical_temple_id AS temple_id,
+             STRING_AGG(DISTINCT m.connector_id, ',') AS list
+      FROM entity_clusters ec
+      JOIN target t ON t.id = ec.canonical_temple_id
+      JOIN entity_cluster_members m ON m.cluster_id = ec.id
+      GROUP BY ec.canonical_temple_id
+    ),
+    cor AS (
+      SELECT cs2.temple_id, COUNT(*) AS c
+      FROM correction_submissions cs2
+      JOIN target t ON t.id = cs2.temple_id
+      WHERE cs2.status IN ('new','triaged','needs_source','accepted')
+      GROUP BY cs2.temple_id
+    )
     SELECT t.id, t.canonical_slug AS slug, t.status,
            t.quarantine_reason AS "quarantineReason",
            t.state_id AS "stateId", t.district_id AS "districtId",
@@ -21,51 +106,50 @@ export async function fetchScoredRows(states: string[], status: string = "draft"
            t.auto_admission_reason AS "autoAdmissionReason",
            COALESCE(trad.c, 0) AS "traditionsCount",
            COALESCE(st.c, 0) AS "settingsCount",
-           COALESCE(adm.c, 0) AS "admissibleSourceCount",
-           COALESCE(cl.cited, 0) AS "citedClaimsCount",
-           COALESCE(cl.classified, 0) AS "classifiedClaimsCount",
+           COALESCE(claims.admissible, 0) AS "admissibleSourceCount",
+           COALESCE(claims.cited, 0) AS "citedClaimsCount",
+           COALESCE(claims.classified, 0) AS "classifiedClaimsCount",
            COALESCE(conn.list, '') AS connectors,
-           (prim.id IS NOT NULL) AS "hasPrimaryImage",
+           EXISTS (
+             SELECT 1
+             FROM temple_media tm
+             JOIN media_assets prim ON prim.id = tm.media_id
+             WHERE tm.temple_id = t.id AND tm.is_primary
+           ) AS "hasPrimaryImage",
            COALESCE(cor.c, 0) AS "openCorrectionsCount",
            (fc.id IS NOT NULL) AS "factCheckApproved"
-    FROM temples t
-    JOIN states s ON s.id = t.state_id
-    LEFT JOIN (SELECT temple_id, COUNT(*) AS c FROM temple_traditions GROUP BY 1) trad ON trad.temple_id = t.id
-    LEFT JOIN (SELECT temple_id, COUNT(*) AS c FROM temple_settings GROUP BY 1) st ON st.temple_id = t.id
-    LEFT JOIN (
-      SELECT tc.temple_id, COUNT(DISTINCT so.id) AS c
-      FROM temple_claims tc
-      JOIN claim_sources cs ON cs.claim_id = tc.id
-      JOIN sources so ON so.id = cs.source_id AND so.quality_level IN ('A','B','C')
-      GROUP BY 1
-    ) adm ON adm.temple_id = t.id
-    LEFT JOIN (
-      SELECT tc.temple_id,
-             COUNT(*) FILTER (WHERE EXISTS (SELECT 1 FROM claim_sources cs WHERE cs.claim_id = tc.id)) AS cited,
-             COUNT(*) FILTER (WHERE tc.kind IS NOT NULL AND tc.kind <> '' AND tc.review_status IS NOT NULL) AS classified
-      FROM temple_claims tc GROUP BY 1
-    ) cl ON cl.temple_id = t.id
-    LEFT JOIN (
-      SELECT ec.canonical_temple_id AS temple_id, STRING_AGG(DISTINCT m.connector_id, ',') AS list
-      FROM entity_clusters ec
-      JOIN entity_cluster_members m ON m.cluster_id = ec.id
-      WHERE ec.canonical_temple_id IS NOT NULL
-      GROUP BY 1
-    ) conn ON conn.temple_id = t.id
-    LEFT JOIN temple_media tm ON tm.temple_id = t.id AND tm.is_primary
-    LEFT JOIN media_assets prim ON prim.id = tm.media_id
+    FROM target t
+    LEFT JOIN trad ON trad.temple_id = t.id
+    LEFT JOIN st ON st.temple_id = t.id
+    LEFT JOIN claims ON claims.temple_id = t.id
+    LEFT JOIN conn ON conn.temple_id = t.id
+    LEFT JOIN cor ON cor.temple_id = t.id
     LEFT JOIN LATERAL (
-      SELECT COUNT(*) AS c FROM correction_submissions cs2
-      WHERE cs2.temple_id = t.id AND cs2.status IN ('new','triaged','needs_source','accepted')
-    ) cor ON true
-    LEFT JOIN LATERAL (
-      SELECT er.id FROM editorial_reviews er
-      WHERE er.record_id = t.id AND er.stage = 'fact_check' AND er.decision = 'approved'
-      ORDER BY er.reviewed_at DESC LIMIT 1
+      SELECT er.id
+      FROM editorial_reviews er
+      WHERE er.record_id = t.id
+        AND er.stage = 'fact_check'
+        AND er.decision = 'approved'
+      ORDER BY er.reviewed_at DESC
+      LIMIT 1
     ) fc ON true
-    WHERE s.slug IN (${sql.join(states.map((x) => sql`${x}`), sql`, `)})
-      AND t.status = ${status}
-  `.execute(db).then((r: any) => r.rows || []);
+    ORDER BY t.id ASC
+  `;
+}
+
+export async function fetchScoredRows(
+  states: string[],
+  status: string = "draft",
+  options: FetchScoredRowsOptions = {},
+): Promise<any[]> {
+  if (states.length === 0) return [];
+  if (options.tiers && options.tiers.length === 0) return [];
+  if (options.limit !== undefined && options.limit <= 0) return [];
+
+  const db = getDb();
+  const rows: any[] = await buildScoredRowsQuery(states, status, options)
+    .execute(db)
+    .then((r: any) => r.rows || []);
   return rows;
 }
 
