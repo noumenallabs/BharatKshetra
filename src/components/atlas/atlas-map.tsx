@@ -1113,7 +1113,8 @@ export function AtlasMap({
                 fitBoundsOptions: { padding: initialPadding },
               }
             : { center: defaultCenter, zoom: defaultZoom }),
-        minZoom: 3.5,
+        // Low enough for all of India to fit a phone's width (the old 3.5 cut off Gujarat).
+        minZoom: 2.8,
         maxZoom: 16,
         maxPitch: 0,
         touchPitch: false,

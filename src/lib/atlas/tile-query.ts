@@ -190,7 +190,17 @@ export function buildTileMvtQuery(
   // Coarser at country zoom: one pin per ~40 km cell keeps all-India readable (thousands of
   // pins otherwise merge into a grey smear); detail returns as the reader zooms in.
   const gridSize =
-    z <= 4 ? 0.36 : z === 5 ? 0.18 : z === 6 ? 0.08 : z === 7 ? 0.03 : 0;
+    z <= 3
+      ? 0.7
+      : z === 4
+        ? 0.36
+        : z === 5
+          ? 0.18
+          : z === 6
+            ? 0.08
+            : z === 7
+              ? 0.03
+              : 0;
 
   if (gridSize > 0) {
     return sql<{ mvt: Buffer | null }>`
