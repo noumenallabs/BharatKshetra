@@ -254,8 +254,10 @@ const r3 = (n: number) => n.toFixed(3);
 
 // ── Hooks ───────────────────────────────────────────────────────────────────
 
-function useMediaMatch(query: string): boolean {
-  const [matches, setMatches] = useState(false);
+// Null until the first client render: the server cannot know the viewport, so the sheet carries
+// isPending and lets CSS pick the layout until JS knows (no phone layout flashing on desktop).
+function useMediaMatch(query: string): boolean | null {
+  const [matches, setMatches] = useState<boolean | null>(null);
   useEffect(() => {
     const mql = window.matchMedia(query);
     const update = () => setMatches(mql.matches);
@@ -315,7 +317,9 @@ export function ExploreSheet({
   showRoutes = false,
   onRouteSelect,
 }: ExploreSheetProps) {
-  const desktop = useMediaMatch(DESKTOP_QUERY);
+  const desktopMatch = useMediaMatch(DESKTOP_QUERY);
+  const desktop = desktopMatch === true;
+  const layoutPending = desktopMatch === null;
   const vh = useWindowHeight();
   const [snap, setSnap] = useState<SheetSnap>("peek");
   const sheetRef = useRef<HTMLElement | null>(null);
@@ -1099,6 +1103,7 @@ export function ExploreSheet({
     "explore-sheet",
     styles.exploreSheet,
     desktop ? styles.isDesktop : "",
+    layoutPending ? styles.isPending : "",
     !desktop && tabBarVisible ? styles.isAboveTabbar : "",
   ]
     .filter(Boolean)

@@ -52,15 +52,21 @@ export function FiltersSheet({
   const active =
     filters.tradition.length + filters.setting.length + filters.facility.length;
 
+  // No list inside the scrolling sheet: with no query, show only All India and the current state;
+  // typing narrows the full list to a few matches.
   const visibleStates = useMemo(() => {
     const q = stateQuery.trim().toLowerCase();
-    if (!q) return states;
-    return states.filter(
-      (s) =>
-        s.en.toLowerCase().includes(q) ||
-        (s.te ?? "").includes(stateQuery.trim()),
-    );
-  }, [stateQuery, states]);
+    if (!q) {
+      return states.filter((s) => s.slug === "all" || s.slug === stateSlug);
+    }
+    return states
+      .filter(
+        (s) =>
+          s.en.toLowerCase().includes(q) ||
+          (s.te ?? "").includes(stateQuery.trim()),
+      )
+      .slice(0, 8);
+  }, [stateQuery, states, stateSlug]);
 
   return (
     <SheetDialog
@@ -143,6 +149,7 @@ export function FiltersSheet({
               <label key={opt.value} className={styles.check}>
                 <input
                   type="checkbox"
+                  className={styles.checkInput}
                   checked={filters[group.category].includes(opt.value)}
                   onChange={() => onFilterChange(group.category, opt.value)}
                 />

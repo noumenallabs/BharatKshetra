@@ -1443,7 +1443,14 @@ export function AtlasMap({
           source: "temples-mvt",
           "source-layer": "temples",
           paint: {
-            "circle-color": palette.paperRaised,
+            // Solid ink for a checked location; hollow only where the legend says so (unverified).
+            "circle-color": [
+              "match",
+              ["get", "point_accuracy"],
+              "verified",
+              palette.ink,
+              palette.paperRaised,
+            ],
             "circle-radius": [
               "interpolate",
               ["linear"],
@@ -2269,7 +2276,9 @@ export function AtlasMap({
     const w = container.clientWidth;
     const h = container.clientHeight;
     const pt = map.project(coords);
-    if (isPointInSafeViewport(pt, w, h, p)) return;
+    // Only skip when the reader is already looking at the temple up close. At state or India zoom
+    // every temple is "in view", and picking one from the list must still take the map there.
+    if (isPointInSafeViewport(pt, w, h, p) && map.getZoom() >= 11) return;
 
     try {
       map.flyTo({

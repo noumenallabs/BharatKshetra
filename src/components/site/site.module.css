@@ -293,6 +293,17 @@
   color: var(--bk-ink-muted);
 }
 
+/* The whole field shows focus (border above); a second ring round the bare input looked broken. */
+.input:focus,
+.input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.field:focus-within {
+  box-shadow: 0 0 0 1px var(--bk-ink);
+}
+
 .input::-webkit-search-cancel-button {
   display: none;
 }
@@ -327,6 +338,14 @@
   border: 1px solid var(--bk-hairline);
   border-radius: 4px;
   z-index: 60;
+}
+
+/* Desktop: temple names are long; let the results run wider than the search field. */
+@media (min-width: 900px) {
+  .panel {
+    right: auto;
+    width: max(100%, 480px);
+  }
 }
 
 .group + .group {
@@ -633,6 +652,19 @@
   .headerAtlas .lang {
     height: 48px;
     background: var(--bk-paper-raised);
+  }
+
+  /* Over the map, only the language you can switch to: two buttons crowded the search bar. */
+  .headerAtlas .langOption[aria-pressed="true"] {
+    display: none;
+  }
+
+  .headerAtlas .langOption + .langOption {
+    border-left: 0;
+  }
+
+  .headerAtlas .langOption {
+    min-width: 44px;
   }
 
   .headerAtlas .field {

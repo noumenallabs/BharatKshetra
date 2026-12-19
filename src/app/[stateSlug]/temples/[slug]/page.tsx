@@ -18,7 +18,7 @@ export async function generateMetadata({
   try {
     const published = await getTempleCached(stateSlug, slug, "en");
     if (!published) {
-      return { title: "Temple Not Found — Bharat Kshetra" };
+      return { title: "Temple Not Found" };
     }
     const temple = published as any;
     const primary = temple?.name?.primary || temple?.name_en || slug;
@@ -27,12 +27,12 @@ export async function generateMetadata({
     const nameLocal = temple?.name?.local || "";
     return {
       title: districtName
-        ? `${primary}${nameLocal ? ` (${nameLocal})` : ""} — ${districtName} | Bharat Kshetra`
-        : `${primary} | Bharat Kshetra`,
+        ? `${primary}${nameLocal ? ` (${nameLocal})` : ""} — ${districtName}`
+        : `${primary}`,
       description: temple.summary?.en ?? overview.slice(0, 160),
     };
   } catch {
-    return { title: "Temple Not Found — Bharat Kshetra" };
+    return { title: "Temple Not Found" };
   }
 }
 
