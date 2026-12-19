@@ -1,6 +1,9 @@
 import { getDb, createUuidV7, sql } from "@/lib/db";
 import { geographyRepository } from "@/lib/repositories/geography-repository";
-import { templeRepository, type TempleFilterParams } from "@/lib/repositories/temple-repository";
+import {
+  templeRepository,
+  type TempleFilterParams,
+} from "@/lib/repositories/temple-repository";
 import type { Filters, Locale, TempleSummary } from "@/lib/domain/schemas";
 import { inPublicProjection } from "@/lib/repositories/public-gate";
 
@@ -39,7 +42,11 @@ export interface PublicDistrictDetail {
   centroid: { latitude: number; longitude: number };
   headquarters?: string;
   coverageNote?: string;
-  featuredTemples?: Array<{ id: string; slug: string; name: { primary: string; local: string | null } }>;
+  featuredTemples?: Array<{
+    id: string;
+    slug: string;
+    name: { primary: string; local: string | null };
+  }>;
 }
 
 export interface PublicTempleQueryParams extends TempleFilterParams {
@@ -114,7 +121,8 @@ export interface PublicCorrectionInput {
   templeSlug?: string;
   templeName: string;
   submittedBy: string;
-  email: string;  category: string;
+  email: string;
+  category: string;
   proposedChanges: string;
   sourceReferences?: string;
   consentGiven?: boolean;
@@ -161,14 +169,21 @@ export class PublicCatalogService {
       };
     }
 
-    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
+    const isUuid =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        slug,
+      );
     const state = await db
       .selectFrom("states")
       .selectAll()
       .where((eb) =>
         isUuid
-          ? eb.or([eb("slug", "=", slug), eb("id", "=", slug), eb("code", "=", slug.toUpperCase())])
-          : eb.or([eb("slug", "=", slug), eb("code", "=", slug.toUpperCase())])
+          ? eb.or([
+              eb("slug", "=", slug),
+              eb("id", "=", slug),
+              eb("code", "=", slug.toUpperCase()),
+            ])
+          : eb.or([eb("slug", "=", slug), eb("code", "=", slug.toUpperCase())]),
       )
       .where("status", "=", "active")
       .executeTakeFirst();
@@ -217,9 +232,13 @@ export class PublicCatalogService {
   async listDistricts(
     stateSlugOrId: string = "all",
     filters?: Filters,
-    _options?: { includeGeometry?: boolean; locale?: Locale }
+    _options?: { includeGeometry?: boolean; locale?: Locale },
   ): Promise<PublicDistrictSummary[]> {
-    if (!stateSlugOrId || stateSlugOrId === "all" || stateSlugOrId === "pan-india") {
+    if (
+      !stateSlugOrId ||
+      stateSlugOrId === "all" ||
+      stateSlugOrId === "pan-india"
+    ) {
       const rows = await geographyRepository.listDistricts(null, filters);
       return rows.map((r) => ({
         id: r.id,
@@ -256,7 +275,7 @@ export class PublicCatalogService {
   async getDistricts(
     stateSlugOrId: string = "all",
     filters?: Filters,
-    options?: { includeGeometry?: boolean; locale?: Locale }
+    options?: { includeGeometry?: boolean; locale?: Locale },
   ) {
     return await this.listDistricts(stateSlugOrId, filters, options);
   }
@@ -264,7 +283,10 @@ export class PublicCatalogService {
   /**
    * Fetch single district by slug with published temple count and featured temples
    */
-  async getDistrict(stateSlugOrId: string = "andhra-pradesh", districtSlug: string): Promise<PublicDistrictDetail | null> {
+  async getDistrict(
+    stateSlugOrId: string = "andhra-pradesh",
+    districtSlug: string,
+  ): Promise<PublicDistrictDetail | null> {
     const db = getDb();
     const state = await this.getStateBySlug(stateSlugOrId);
     if (!state) return null;
@@ -298,7 +320,12 @@ export class PublicCatalogService {
 
     const featuredTemples = await db
       .selectFrom("temples")
-      .select(["id", "canonical_slug as slug", "name_en as nameEn", "name_te as nameTe"])
+      .select([
+        "id",
+        "canonical_slug as slug",
+        "name_en as nameEn",
+        "name_te as nameTe",
+      ])
       .where("district_id", "=", district.id)
       .where("status", "=", "published")
       .where(inPublicProjection("temples.id"))
@@ -313,7 +340,10 @@ export class PublicCatalogService {
       slug: district.slug,
       name: { en: district.nameEn, te: district.nameTe },
       publishedTempleCount: Number(countRes?.count ?? 0),
-      centroid: { latitude: district.centroidLat, longitude: district.centroidLng },
+      centroid: {
+        latitude: district.centroidLat,
+        longitude: district.centroidLng,
+      },
       featuredTemples: featuredTemples.map((t) => ({
         id: t.id,
         slug: t.slug,
@@ -334,14 +364,18 @@ export class PublicCatalogService {
    */
   async listTemples(
     stateSlugOrId: string = "all",
-    params: PublicTempleQueryParams = {}
+    params: PublicTempleQueryParams = {},
   ): Promise<PublicTempleListResult> {
     const filterParams: TempleFilterParams = {
       ...params,
       districtSlug: params.district || params.districtSlug,
     };
 
-    if (!stateSlugOrId || stateSlugOrId === "all" || stateSlugOrId === "pan-india") {
+    if (
+      !stateSlugOrId ||
+      stateSlugOrId === "all" ||
+      stateSlugOrId === "pan-india"
+    ) {
       return await templeRepository.listPublishedTemples(null, filterParams);
     }
 
@@ -371,24 +405,33 @@ export class PublicCatalogService {
   async getTemple(
     stateSlugOrId: string = "all",
     templeSlug: string,
-    locale: Locale = "en"
+    locale: Locale = "en",
   ) {
     const db = getDb();
-    const isAll = !stateSlugOrId || stateSlugOrId === "all" || stateSlugOrId === "pan-india";
+    const isAll =
+      !stateSlugOrId ||
+      stateSlugOrId === "all" ||
+      stateSlugOrId === "pan-india";
     const state = isAll ? null : await this.getStateBySlug(stateSlugOrId);
     if (!isAll && !state) return null;
 
     // Guard uuid comparison: binding a slug (e.g. "synth-temple-10-ntr") as
     // t.id raises `invalid input syntax for type uuid` in Postgres. Same guard
     // as geography-repository getDistrictBySlug.
-    const isUuidTemple = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(templeSlug);
+    const isUuidTemple =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        templeSlug,
+      );
     let templeQuery = db
       .selectFrom("temples as t")
       .select(["t.id", "t.state_id as stateId", "t.canonical_slug as slug"])
       .where((eb) =>
         isUuidTemple
-          ? eb.or([eb("t.canonical_slug", "=", templeSlug), eb("t.id", "=", templeSlug)])
-          : eb("t.canonical_slug", "=", templeSlug)
+          ? eb.or([
+              eb("t.canonical_slug", "=", templeSlug),
+              eb("t.id", "=", templeSlug),
+            ])
+          : eb("t.canonical_slug", "=", templeSlug),
       )
       .where("t.status", "=", "published") // Fail closed!
       .where(inPublicProjection("t.id"));
@@ -400,13 +443,21 @@ export class PublicCatalogService {
     const temple = await templeQuery.executeTakeFirst();
     if (!temple) return null;
 
-    return await templeRepository.getPublishedTempleBySlug(temple.stateId, temple.slug, locale);
+    return await templeRepository.getPublishedTempleBySlug(
+      temple.stateId,
+      temple.slug,
+      locale,
+    );
   }
 
   /**
    * Alias for getTempleBySlug
    */
-  async getTempleBySlug(slug: string, stateSlug: string = "all", locale: Locale = "en") {
+  async getTempleBySlug(
+    slug: string,
+    stateSlug: string = "all",
+    locale: Locale = "en",
+  ) {
     return await this.getTemple(stateSlug, slug, locale);
   }
 
@@ -420,14 +471,18 @@ export class PublicCatalogService {
   async search(
     query: string,
     locale: Locale = "en",
-    options: { limit?: number; cursor?: string; stateSlug?: string } = {}
+    options: { limit?: number; cursor?: string; stateSlug?: string } = {},
   ): Promise<PublicSearchResult> {
     const db = getDb();
     const q = query.trim();
     if (!q) return { query: "", results: [], nextCursor: null };
 
     const limit = Math.min(Math.max(options.limit ?? 10, 1), 20);
-    const isStateFiltered = Boolean(options.stateSlug && options.stateSlug !== "all" && options.stateSlug !== "pan-india");
+    const isStateFiltered = Boolean(
+      options.stateSlug &&
+      options.stateSlug !== "all" &&
+      options.stateSlug !== "pan-india",
+    );
     let stateId: string | null = null;
     if (isStateFiltered) {
       const state = await this.getStateBySlug(options.stateSlug!);
@@ -470,7 +525,7 @@ export class PublicCatalogService {
           + (CASE WHEN t.prominence = 'flagship' THEN 1.0 ELSE 0.0 END)
           -- Evidence tier ordering: governed above source-attributed above community
           + (CASE t.evidence_tier WHEN 'governed' THEN 1.0 WHEN 'source_attributed' THEN 0.5 ELSE 0.0 END)
-        )`.as("rankScore")
+        )`.as("rankScore"),
       )
       .where("t.status", "=", "published")
       .where(inPublicProjection("t.id"))
@@ -490,10 +545,10 @@ export class PublicCatalogService {
                 ebTn.or([
                   sql<boolean>`similarity(unaccent(tn.text), unaccent(${q})) > 0.25`,
                   sql<boolean>`unaccent(tn.text) ILIKE '%' || unaccent(${q}) || '%'`,
-                ])
-              )
+                ]),
+              ),
           ),
-        ])
+        ]),
       );
 
     if (stateId) {
@@ -525,7 +580,7 @@ export class PublicCatalogService {
           + (similarity(coalesce(d.name_te, ''), ${q}) * 5.0)
           + (CASE WHEN lower(unaccent(d.name_en)) = lower(unaccent(${q})) OR d.name_te = ${q} THEN 8.0 ELSE 0.0 END)
           + (CASE WHEN lower(unaccent(d.name_en)) LIKE lower(unaccent(${q})) || '%' THEN 4.0 ELSE 0.0 END)
-        )`.as("rankScore")
+        )`.as("rankScore"),
       )
       .where("d.status", "=", "active")
       .where((eb) =>
@@ -535,7 +590,7 @@ export class PublicCatalogService {
           sql<boolean>`unaccent(d.name_en) ILIKE '%' || unaccent(${q}) || '%'`,
           sql<boolean>`d.name_te ILIKE '%' || ${q} || '%'`,
           sql<boolean>`d.code ILIKE ${q}`,
-        ])
+        ]),
       );
 
     if (stateId) {
@@ -565,7 +620,7 @@ export class PublicCatalogService {
           (similarity(unaccent(r.title_en), unaccent(${q})) * 4.0)
           + (similarity(coalesce(r.title_te, ''), ${q}) * 4.0)
           + (CASE WHEN lower(unaccent(r.title_en)) LIKE lower(unaccent(${q})) || '%' THEN 4.0 ELSE 0.0 END)
-        )`.as("rankScore")
+        )`.as("rankScore"),
       )
       .where("r.status", "=", "published")
       .where((eb) =>
@@ -573,24 +628,32 @@ export class PublicCatalogService {
           sql<boolean>`similarity(unaccent(r.title_en), unaccent(${q})) > 0.2`,
           sql<boolean>`unaccent(r.title_en) ILIKE '%' || unaccent(${q}) || '%'`,
           sql<boolean>`r.title_te ILIKE '%' || ${q} || '%'`,
-        ])
+        ]),
       );
     if (stateId) {
       circuitQuery = circuitQuery.where("r.state_id", "=", stateId);
     }
-    const circuitResults = await circuitQuery.orderBy(sql`"rankScore"`, "desc").limit(5).execute();
+    const circuitResults = await circuitQuery
+      .orderBy(sql`"rankScore"`, "desc")
+      .limit(5)
+      .execute();
 
     // 4. States and union territories by name (only when not already scoped to one state).
     const stateResults = stateId
       ? []
       : await db
           .selectFrom("states as s")
-          .select(["s.id", "s.slug", "s.name_en as nameEn", "s.name_te as nameTe"])
+          .select([
+            "s.id",
+            "s.slug",
+            "s.name_en as nameEn",
+            "s.name_te as nameTe",
+          ])
           .select(
             sql<number>`(
               (similarity(unaccent(s.name_en), unaccent(${q})) * 5.0)
               + (CASE WHEN lower(unaccent(s.name_en)) LIKE lower(unaccent(${q})) || '%' THEN 4.0 ELSE 0.0 END)
-            )`.as("rankScore")
+            )`.as("rankScore"),
           )
           .where("s.status", "!=", "archived")
           .where((eb) =>
@@ -598,7 +661,7 @@ export class PublicCatalogService {
               sql<boolean>`similarity(unaccent(s.name_en), unaccent(${q})) > 0.3`,
               sql<boolean>`unaccent(s.name_en) ILIKE unaccent(${q}) || '%'`,
               sql<boolean>`s.name_te ILIKE ${q} || '%'`,
-            ])
+            ]),
           )
           .orderBy(sql`"rankScore"`, "desc")
           .limit(3)
@@ -651,7 +714,9 @@ export class PublicCatalogService {
 
     for (const t of templeResults) {
       const loc = locale === "te" && t.localityTe ? t.localityTe : t.localityEn;
-      const subtitle = [loc, t.districtName, t.stateName].filter(Boolean).join(" • ");
+      const subtitle = [loc, t.districtName, t.stateName]
+        .filter(Boolean)
+        .join(" • ");
       results.push({
         id: t.id,
         kind: "temple",
@@ -679,7 +744,9 @@ export class PublicCatalogService {
   /**
    * List published sacred routes
    */
-  async listRoutes(stateSlugOrId: string = "andhra-pradesh"): Promise<PublicRouteSummary[]> {
+  async listRoutes(
+    stateSlugOrId: string = "andhra-pradesh",
+  ): Promise<PublicRouteSummary[]> {
     const state = await this.getStateBySlug(stateSlugOrId);
     if (!state) return [];
     const routes = await this.publishedRoutes(state.id);
@@ -687,7 +754,9 @@ export class PublicCatalogService {
   }
 
   /** Every published sacred route in every state, each with its state for linking. */
-  async listRoutesNationwide(): Promise<Array<PublicRouteSummary & { stateSlug: string; stateName: string }>> {
+  async listRoutesNationwide(): Promise<
+    Array<PublicRouteSummary & { stateSlug: string; stateName: string }>
+  > {
     return await this.publishedRoutes(null);
   }
 
@@ -729,7 +798,9 @@ export class PublicCatalogService {
         : [];
 
     return routes.map((r) => {
-      const stopCount = Number(stopCounts.find((sc) => sc.routeId === r.id)?.count ?? 0);
+      const stopCount = Number(
+        stopCounts.find((sc) => sc.routeId === r.id)?.count ?? 0,
+      );
       return {
         stateSlug: r.stateSlug,
         stateName: r.stateName,
@@ -751,14 +822,20 @@ export class PublicCatalogService {
   /**
    * Alias for getRoutes
    */
-  async getRoutes(stateSlugOrId: string = "andhra-pradesh", _locale: Locale = "en") {
+  async getRoutes(
+    stateSlugOrId: string = "andhra-pradesh",
+    _locale: Locale = "en",
+  ) {
     return await this.listRoutes(stateSlugOrId);
   }
 
   /**
    * Fetch single published sacred route detail with ordered stops
    */
-  async getRoute(stateSlugOrId: string = "andhra-pradesh", routeSlug: string): Promise<PublicRouteDetail | null> {
+  async getRoute(
+    stateSlugOrId: string = "andhra-pradesh",
+    routeSlug: string,
+  ): Promise<PublicRouteDetail | null> {
     const db = getDb();
     const state = await this.getStateBySlug(stateSlugOrId);
     if (!state) return null;
@@ -820,12 +897,18 @@ export class PublicCatalogService {
    * States that publish a circuit with this slug. Slugs are unique per state, so a slug can in
    * principle name circuits in two states; `/circuits/[slug]` uses this to tell them apart.
    */
-  async listRouteStatesBySlug(routeSlug: string): Promise<Array<{ stateSlug: string; stateName: string; title: string }>> {
+  async listRouteStatesBySlug(
+    routeSlug: string,
+  ): Promise<Array<{ stateSlug: string; stateName: string; title: string }>> {
     const db = getDb();
     const rows = await db
       .selectFrom("sacred_routes as r")
       .innerJoin("states as s", "s.id", "r.state_id")
-      .select(["s.slug as stateSlug", "s.name_en as stateName", "r.title_en as title"])
+      .select([
+        "s.slug as stateSlug",
+        "s.name_en as stateName",
+        "r.title_en as title",
+      ])
       .where("r.slug", "=", routeSlug)
       .where("r.status", "=", "published")
       .orderBy("s.slug", "asc")
@@ -836,7 +919,11 @@ export class PublicCatalogService {
   /**
    * Alias for getRouteBySlug
    */
-  async getRouteBySlug(slug: string, stateSlug: string = "andhra-pradesh", _locale: Locale = "en") {
+  async getRouteBySlug(
+    slug: string,
+    stateSlug: string = "andhra-pradesh",
+    _locale: Locale = "en",
+  ) {
     return await this.getRoute(stateSlug, slug);
   }
 
@@ -896,12 +983,15 @@ export class PublicCatalogService {
   /**
    * Submit a public correction suggestion into PostgreSQL
    */
-  async submitCorrection(input: PublicCorrectionInput): Promise<{ id: string; status: string }> {
+  async submitCorrection(
+    input: PublicCorrectionInput,
+  ): Promise<{ id: string; status: string }> {
     const db = getDb();
     // Static TEMPLES_DATA ids (e.g. "temple-tirumala-venkateswara") are not DB
     // UUIDs — binding one as temple_id raises invalid-UUID/FK 500s. Only use a
     // supplied templeId when UUID-shaped AND present; else resolve via slug.
-    const uuidRe = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const uuidRe =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     let resolvedTempleId: string | undefined;
     if (input.templeId && uuidRe.test(input.templeId)) {
       const ex = await db
@@ -928,6 +1018,8 @@ export class PublicCatalogService {
       .values({
         id,
         temple_id: resolvedTempleId || null,
+        reported_name: input.templeName?.trim() || null,
+        submitted_by: input.submittedBy?.trim() || null,
         field: input.category || "general",
         suggested_correction: input.proposedChanges,
         source_url: input.sourceReferences || null,

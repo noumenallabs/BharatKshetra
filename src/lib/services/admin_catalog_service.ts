@@ -1,6 +1,9 @@
 import { getDb, sql, createUuidV7 } from "@/lib/db";
 import { geographyRepository } from "@/lib/repositories/geography-repository";
-import { templeRepository, type TempleFilterParams } from "@/lib/repositories/temple-repository";
+import {
+  templeRepository,
+  type TempleFilterParams,
+} from "@/lib/repositories/temple-repository";
 import type {
   AdminTemple,
   AdminDistrict,
@@ -80,7 +83,8 @@ function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
       te: row.locality_te ?? row.localityTe ?? row.locality_en ?? "Unknown",
     },
     primaryDeity: row.primary_deity
-      ? String(row.primary_deity).charAt(0).toUpperCase() + String(row.primary_deity).slice(1)
+      ? String(row.primary_deity).charAt(0).toUpperCase() +
+        String(row.primary_deity).slice(1)
       : "Unknown",
     deityTe: undefined,
     complexType: "Standalone Temple Complex",
@@ -90,8 +94,10 @@ function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
     architectureStyle: "Unknown",
     century: "Unknown",
     centuryCe: 0,
-    districtSlug: district?.slug ?? row.district_slug ?? row.districtSlug ?? "unknown",
-    districtName: district?.name_en ?? district?.nameEn ?? row.district_name ?? "Unknown",
+    districtSlug:
+      district?.slug ?? row.district_slug ?? row.districtSlug ?? "unknown",
+    districtName:
+      district?.name_en ?? district?.nameEn ?? row.district_name ?? "Unknown",
     districtNameTe: district?.name_te ?? district?.nameTe ?? undefined,
     stateSlug: row.state_slug ?? row.stateSlug ?? "unknown",
     setting: "Town",
@@ -100,7 +106,11 @@ function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
       lat: Number(row.latitude ?? row.lat ?? 0),
       lng: Number(row.longitude ?? row.lng ?? 0),
     },
-    sthalaPurana: row.summary_en ?? row.summaryEn ?? row.sthala_purana ?? "Stala Purana not yet curated.",
+    sthalaPurana:
+      row.summary_en ??
+      row.summaryEn ??
+      row.sthala_purana ??
+      "Stala Purana not yet curated.",
     sthalaPuranaTe: row.summary_te ?? row.summaryTe ?? undefined,
     sthalaVriksha: undefined,
     sacredTirtha: undefined,
@@ -124,13 +134,18 @@ function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
     sources: [],
     status: mappedStatus,
     prominence: (row.prominence as AdminTemple["prominence"]) ?? "standard",
-    evidenceTier: (row.evidence_tier as AdminTemple["evidenceTier"]) ?? "governed",
+    evidenceTier:
+      (row.evidence_tier as AdminTemple["evidenceTier"]) ?? "governed",
     autoAdmittedAt: row.auto_admitted_at ?? undefined,
     images: [],
     tags: [],
     rating: undefined,
     isFeatured: row.prominence === "flagship",
-    updatedAt: row.updated_at ?? row.updatedAt ?? row.created_at ?? new Date().toISOString(),
+    updatedAt:
+      row.updated_at ??
+      row.updatedAt ??
+      row.created_at ??
+      new Date().toISOString(),
   };
 }
 
@@ -139,7 +154,10 @@ function mapDistrictRowToAdmin(row: any): AdminDistrict {
     id: row.id,
     code: row.code,
     slug: row.slug,
-    name: { en: row.name_en ?? row.nameEn ?? row.code, te: row.name_te ?? row.nameTe ?? row.name_en ?? "" },
+    name: {
+      en: row.name_en ?? row.nameEn ?? row.code,
+      te: row.name_te ?? row.nameTe ?? row.name_en ?? "",
+    },
     stateSlug: "andhra-pradesh",
     headquarters: row.headquarters ?? row.name_en ?? row.code,
     geographicalRegion: "Coastal Andhra",
@@ -152,7 +170,11 @@ function mapDistrictRowToAdmin(row: any): AdminDistrict {
       lat: Number(row.centroid_lat ?? row.centroidLat ?? 0),
       lng: Number(row.centroid_lng ?? row.centroidLng ?? 0),
     },
-    status: (row.status === "active" ? "active" : row.status === "draft" ? "draft" : "archived") as AdminDistrict["status"],
+    status: (row.status === "active"
+      ? "active"
+      : row.status === "draft"
+        ? "draft"
+        : "archived") as AdminDistrict["status"],
     updatedAt: row.updated_at ?? row.updatedAt ?? new Date().toISOString(),
   };
 }
@@ -161,7 +183,10 @@ function mapRouteRowToAdmin(row: any, stops: any[] = []): AdminPilgrimageRoute {
   return {
     id: row.id,
     slug: row.slug,
-    title: { en: row.title_en ?? row.titleEn ?? row.slug, te: row.title_te ?? row.titleTe ?? row.title_en ?? "" },
+    title: {
+      en: row.title_en ?? row.titleEn ?? row.slug,
+      te: row.title_te ?? row.titleTe ?? row.title_en ?? "",
+    },
     description: row.summary_en ?? row.summaryEn ?? "",
     descriptionTe: row.summary_te ?? row.summaryTe ?? undefined,
     theme: row.theme ?? "General",
@@ -170,21 +195,37 @@ function mapRouteRowToAdmin(row: any, stops: any[] = []): AdminPilgrimageRoute {
       templeId: s.temple_id ?? s.templeId ?? s.id ?? `stop-${idx}`,
       templeSlug: s.temple_slug ?? s.templeSlug ?? s.temple_id ?? `stop-${idx}`,
       templeName: {
-        en: s.temple_name_en ?? s.templeNameEn ?? s.name_en ?? s.temple_slug ?? "Unknown",
+        en:
+          s.temple_name_en ??
+          s.templeNameEn ??
+          s.name_en ??
+          s.temple_slug ??
+          "Unknown",
         te: s.temple_name_te ?? s.templeNameTe ?? s.temple_name_en ?? "Unknown",
       },
       districtName: s.district_name ?? s.districtName ?? undefined,
       order: Number(s.stop_order ?? s.stopOrder ?? idx + 1),
       recommendedStay: "3 Hours",
-      coordinates: s.latitude && s.longitude ? { lat: Number(s.latitude), lng: Number(s.longitude) } : undefined,
+      coordinates:
+        s.latitude && s.longitude
+          ? { lat: Number(s.latitude), lng: Number(s.longitude) }
+          : undefined,
       notes: s.note_en ?? s.noteEn ?? undefined,
     })),
     totalDistanceKm: 0,
     estimatedDays: Math.max(1, Math.ceil(stops.length / 2)),
     transportAdvice: row.transport_caveat ?? row.transportCaveat ?? undefined,
-    status: (row.status === "published" ? "published" : row.status === "archived" ? "archived" : "draft") as AdminPilgrimageRoute["status"],
+    status: (row.status === "published"
+      ? "published"
+      : row.status === "archived"
+        ? "archived"
+        : "draft") as AdminPilgrimageRoute["status"],
     isFeatured: false,
-    updatedAt: row.updated_at ?? row.updatedAt ?? row.created_at ?? new Date().toISOString(),
+    updatedAt:
+      row.updated_at ??
+      row.updatedAt ??
+      row.created_at ??
+      new Date().toISOString(),
   };
 }
 
@@ -193,18 +234,26 @@ function mapSourceRowToAdmin(row: any): AdminSourceCitation {
     id: row.id,
     title: row.title ?? "Untitled Source",
     authorOrInscriber: row.author ?? row.publication ?? "Unknown",
-    type: (row.type === "inscription" ? "epigraphical" : row.type === "institutional_publication" ? "scholarly_work" : "scholarly_work") as AdminSourceCitation["type"],
+    type: (row.type === "inscription"
+      ? "epigraphical"
+      : row.type === "institutional_publication"
+        ? "scholarly_work"
+        : "scholarly_work") as AdminSourceCitation["type"],
     yearOrPeriod: row.published_year ? String(row.published_year) : "Unknown",
     referenceNumber: row.id,
     excerpt: row.note ?? row.title ?? "",
     url: row.url ?? undefined,
-    qualityLevel: (row.quality_level as AdminSourceCitation["qualityLevel"]) ?? "B",
+    qualityLevel:
+      (row.quality_level as AdminSourceCitation["qualityLevel"]) ?? "B",
     templeCount: undefined,
     updatedAt: row.created_at ?? new Date().toISOString(),
   };
 }
 
-function mapCorrectionRowToAdmin(row: any, temple?: any): AdminCorrectionSubmission {
+function mapCorrectionRowToAdmin(
+  row: any,
+  temple?: any,
+): AdminCorrectionSubmission {
   const categoryMap: Record<string, AdminCorrectionSubmission["category"]> = {
     sthala_purana: "sthala_purana",
     epigraphy: "epigraphy",
@@ -231,8 +280,9 @@ function mapCorrectionRowToAdmin(row: any, temple?: any): AdminCorrectionSubmiss
     id: row.id,
     templeId: row.temple_id ?? row.templeId ?? "",
     templeSlug: temple?.canonical_slug ?? temple?.slug ?? row.temple_id ?? "",
-    templeName: temple?.name_en ?? row.temple_id ?? "Unknown Temple",
-    submittedBy: "Community Contributor",
+    templeName:
+      temple?.name_en ?? row.reported_name ?? row.temple_id ?? "Unknown Temple",
+    submittedBy: row.submitted_by ?? "Community Contributor",
     email: row.contact_email ?? row.contactEmail ?? "",
     category: categoryMap[row.field ?? "other"] ?? "other",
     proposedChanges: row.suggested_correction ?? row.suggestedCorrection ?? "",
@@ -250,12 +300,18 @@ function mapAuditRowToAdmin(row: any): AdminAuditEvent {
   return {
     id: row.id,
     timestamp: row.created_at ?? new Date().toISOString(),
-    actor: { name: row.actor_id ?? "System", email: row.actor_id ?? "system@dvara.heritage.in", role: row.actor_role ?? row.actorRole ?? "system" },
-    action: (row.action?.toUpperCase() as AdminAuditEvent["action"]) ?? "UPDATE",
+    actor: {
+      name: row.actor_id ?? "System",
+      email: row.actor_id ?? "system@dvara.heritage.in",
+      role: row.actor_role ?? row.actorRole ?? "system",
+    },
+    action:
+      (row.action?.toUpperCase() as AdminAuditEvent["action"]) ?? "UPDATE",
     entityType: (row.entity_type as AdminAuditEvent["entityType"]) ?? "temple",
     entityId: row.entity_id ?? row.id,
     entityName: row.entity_id ?? row.id,
-    summary: `${row.action ?? "update"} ${row.entity_type ?? "entity"} ${row.entity_id ?? ""}`.trim(),
+    summary:
+      `${row.action ?? "update"} ${row.entity_type ?? "entity"} ${row.entity_id ?? ""}`.trim(),
     diffBefore: (row.diff as any)?.before ?? undefined,
     diffAfter: (row.diff as any)?.after ?? row.diff ?? undefined,
     ipAddress: undefined,
@@ -266,7 +322,11 @@ function mapMediaRowToAdmin(row: any): AdminMediaItem {
   return {
     id: row.id,
     title: row.object_key ?? row.title ?? row.id,
-    url: row.source_url ?? (row.object_key?.startsWith("http") ? row.object_key : `/media/${row.object_key ?? row.id}`),
+    url:
+      row.source_url ??
+      (row.object_key?.startsWith("http")
+        ? row.object_key
+        : `/media/${row.object_key ?? row.id}`),
     type: "photo",
     templeId: undefined,
     templeName: undefined,
@@ -280,7 +340,9 @@ function mapMediaRowToAdmin(row: any): AdminMediaItem {
     width: row.width ?? 0,
     height: row.height ?? 0,
     bytes: row.bytes ?? 0,
-    moderationStatus: (row.moderation_status as AdminMediaItem["moderationStatus"]) ?? "pending",
+    moderationStatus:
+      (row.moderation_status as AdminMediaItem["moderationStatus"]) ??
+      "pending",
     createdAt: row.created_at ?? new Date().toISOString(),
   };
 }
@@ -307,8 +369,13 @@ export class AdminCatalogService {
    */
   async listTemples(
     filters: TempleFilterParams & { status?: string; search?: string } = {},
-    options: AdminListTemplesOptions = {}
-  ): Promise<{ items: AdminTemple[]; hasMore: boolean; nextCursor: string | null; total?: number }> {
+    options: AdminListTemplesOptions = {},
+  ): Promise<{
+    items: AdminTemple[];
+    hasMore: boolean;
+    nextCursor: string | null;
+    total?: number;
+  }> {
     const includeDrafts = options.includeDrafts ?? false;
     const role = options.role;
     try {
@@ -327,7 +394,8 @@ export class AdminCatalogService {
       try {
         const stateSlug = options.stateSlug;
         const state = await geographyRepository.getStateBySlug(stateSlug);
-        if (!state) return { items: [], hasMore: false, nextCursor: null, total: 0 };
+        if (!state)
+          return { items: [], hasMore: false, nextCursor: null, total: 0 };
         const repoParams: TempleFilterParams = {
           ...filters,
           limit: options.limit,
@@ -336,7 +404,10 @@ export class AdminCatalogService {
           search: options.search ?? filters.search,
           districtSlug: options.districtSlug ?? filters.districtSlug,
         };
-        const result = await templeRepository.listPublishedTemples(state.id, repoParams);
+        const result = await templeRepository.listPublishedTemples(
+          state.id,
+          repoParams,
+        );
         // Map TempleSummary -> AdminTemple via DB fetch for full shape? Use summary mapping
         // For performance, map summaries directly
         const items: AdminTemple[] = (result.items as any[]).map((s: any) =>
@@ -354,10 +425,15 @@ export class AdminCatalogService {
               summary_en: "",
               updated_at: new Date().toISOString(),
             },
-            { slug: s.district?.slug, name_en: s.district?.name }
-          )
+            { slug: s.district?.slug, name_en: s.district?.name },
+          ),
         );
-        return { items, hasMore: result.hasMore, nextCursor: result.nextCursor, total: result.total };
+        return {
+          items,
+          hasMore: result.hasMore,
+          nextCursor: result.nextCursor,
+          total: result.total,
+        };
       } catch {
         // fall through to DB query
       }
@@ -371,7 +447,8 @@ export class AdminCatalogService {
       let state: { id: string } | null = null;
       if (options.stateSlug) {
         state = await geographyRepository.getStateBySlug(options.stateSlug);
-        if (!state) return { items: [], hasMore: false, nextCursor: null, total: 0 };
+        if (!state)
+          return { items: [], hasMore: false, nextCursor: null, total: 0 };
       }
 
       const limit = Math.min(Math.max(options.limit ?? 100, 1), 500);
@@ -380,7 +457,9 @@ export class AdminCatalogService {
         .innerJoin("districts as d", "d.id", "t.district_id")
         .innerJoin("states as s", "s.id", "t.state_id")
         .leftJoin("temple_traditions as tt", (join) =>
-          join.onRef("tt.temple_id", "=", "t.id").on("tt.is_primary", "=", true as any)
+          join
+            .onRef("tt.temple_id", "=", "t.id")
+            .on("tt.is_primary", "=", true as any),
         )
         .leftJoin("traditions as tr", "tr.id", "tt.tradition_id")
         .select([
@@ -419,9 +498,11 @@ export class AdminCatalogService {
         // Guard the uuid comparison: a slug value would throw
         // "invalid input syntax for type uuid" and empty the whole list.
         query = query.where((eb) =>
-          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(dSlug)
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+            dSlug,
+          )
             ? eb.or([eb("d.slug", "=", dSlug), eb("d.id", "=", dSlug)])
-            : eb("d.slug", "=", dSlug)
+            : eb("d.slug", "=", dSlug),
         );
       }
 
@@ -433,19 +514,24 @@ export class AdminCatalogService {
             sql<boolean>`t.search_document_en @@ plainto_tsquery('english', unaccent(${q}))`,
             sql<boolean>`unaccent(t.name_en) ILIKE '%' || unaccent(${q}) || '%'`,
             sql<boolean>`coalesce(t.name_te, '') LIKE '%' || ${q} || '%'`,
-          ])
+          ]),
         );
       }
 
       if (options.cursor) {
         try {
-          const decoded = JSON.parse(Buffer.from(options.cursor, "base64").toString("utf8"));
+          const decoded = JSON.parse(
+            Buffer.from(options.cursor, "base64").toString("utf8"),
+          );
           if (decoded.name && decoded.id) {
             query = query.where((eb) =>
               eb.or([
                 eb("t.name_en", ">", decoded.name),
-                eb.and([eb("t.name_en", "=", decoded.name), eb("t.id", ">", decoded.id)]),
-              ])
+                eb.and([
+                  eb("t.name_en", "=", decoded.name),
+                  eb("t.id", ">", decoded.id),
+                ]),
+              ]),
             );
           } else if (decoded.id) {
             query = query.where("t.id", ">", decoded.id);
@@ -473,13 +559,19 @@ export class AdminCatalogService {
       const page = hasMore ? rows.slice(0, limit) : rows;
 
       const items = page.map((r: any) =>
-        mapTempleRowToAdmin(r, { slug: r.districtSlug, name_en: r.districtName, name_te: r.districtNameTe })
+        mapTempleRowToAdmin(r, {
+          slug: r.districtSlug,
+          name_en: r.districtName,
+          name_te: r.districtNameTe,
+        }),
       );
 
       let nextCursor: string | null = null;
       if (hasMore && page.length > 0) {
         const last = page[page.length - 1] as any;
-        nextCursor = Buffer.from(JSON.stringify({ name: last.name_en, id: last.id })).toString("base64");
+        nextCursor = Buffer.from(
+          JSON.stringify({ name: last.name_en, id: last.id }),
+        ).toString("base64");
       }
 
       return { items, hasMore, nextCursor, total };
@@ -494,7 +586,11 @@ export class AdminCatalogService {
    */
   async getTempleById(
     id: string,
-    options: { includeDrafts?: boolean; role?: AdminRole; locale?: Locale } = {}
+    options: {
+      includeDrafts?: boolean;
+      role?: AdminRole;
+      locale?: Locale;
+    } = {},
   ): Promise<AdminTemple | null> {
     try {
       assertCanViewDrafts(options.role, options.includeDrafts);
@@ -505,11 +601,20 @@ export class AdminCatalogService {
         .leftJoin("districts as d", "d.id", "t.district_id")
         .leftJoin("states as s", "s.id", "t.state_id")
         .leftJoin("temple_traditions as tt", (join) =>
-          join.onRef("tt.temple_id", "=", "t.id").on("tt.is_primary", "=", true as any)
+          join
+            .onRef("tt.temple_id", "=", "t.id")
+            .on("tt.is_primary", "=", true as any),
         )
         .leftJoin("traditions as tr", "tr.id", "tt.tradition_id")
         .selectAll("t")
-        .select(["rr.snapshot", "d.slug as districtSlug", "d.name_en as districtName", "d.name_te as districtNameTe", "s.slug as state_slug", "tr.slug as primary_deity"])
+        .select([
+          "rr.snapshot",
+          "d.slug as districtSlug",
+          "d.name_en as districtName",
+          "d.name_te as districtNameTe",
+          "s.slug as state_slug",
+          "tr.slug as primary_deity",
+        ])
         .where("t.id", "=", id)
         .executeTakeFirst();
 
@@ -552,7 +657,12 @@ export class AdminCatalogService {
    */
   async getTempleBySlug(
     slug: string,
-    options: { includeDrafts?: boolean; role?: AdminRole; stateSlug?: string; locale?: Locale } = {}
+    options: {
+      includeDrafts?: boolean;
+      role?: AdminRole;
+      stateSlug?: string;
+      locale?: Locale;
+    } = {},
   ): Promise<AdminTemple | null> {
     try {
       assertCanViewDrafts(options.role, options.includeDrafts);
@@ -565,15 +675,26 @@ export class AdminCatalogService {
         .leftJoin("districts as d", "d.id", "t.district_id")
         .leftJoin("states as s", "s.id", "t.state_id")
         .leftJoin("temple_traditions as tt", (join) =>
-          join.onRef("tt.temple_id", "=", "t.id").on("tt.is_primary", "=", true as any)
+          join
+            .onRef("tt.temple_id", "=", "t.id")
+            .on("tt.is_primary", "=", true as any),
         )
         .leftJoin("traditions as tr", "tr.id", "tt.tradition_id")
         .selectAll("t")
-        .select(["rr.snapshot", "d.slug as districtSlug", "d.name_en as districtName", "d.name_te as districtNameTe", "s.slug as state_slug", "tr.slug as primary_deity"])
+        .select([
+          "rr.snapshot",
+          "d.slug as districtSlug",
+          "d.name_en as districtName",
+          "d.name_te as districtNameTe",
+          "s.slug as state_slug",
+          "tr.slug as primary_deity",
+        ])
         .where((eb) =>
-          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug)
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+            slug,
+          )
             ? eb.or([eb("t.canonical_slug", "=", slug), eb("t.id", "=", slug)])
-            : eb("t.canonical_slug", "=", slug)
+            : eb("t.canonical_slug", "=", slug),
         );
 
       if (stateSlug) {
@@ -610,14 +731,27 @@ export class AdminCatalogService {
     stateSlugOrId: string = "andhra-pradesh",
     templeSlug: string,
     locale: Locale = "en",
-    options: { role?: AdminRole } = {}
+    options: { role?: AdminRole } = {},
   ): Promise<AdminTemple | null> {
-    return this.getTempleBySlug(templeSlug, { stateSlug: stateSlugOrId, locale, role: options.role, includeDrafts: true });
+    return this.getTempleBySlug(templeSlug, {
+      stateSlug: stateSlugOrId,
+      locale,
+      role: options.role,
+      includeDrafts: true,
+    });
   }
 
   /** Convenience alias for getTempleBySlug with state */
-  async getTempleBySlugWithState(slug: string, stateSlug: string = "andhra-pradesh", locale: Locale = "en"): Promise<AdminTemple | null> {
-    return this.getTempleBySlug(slug, { stateSlug, locale, includeDrafts: true });
+  async getTempleBySlugWithState(
+    slug: string,
+    stateSlug: string = "andhra-pradesh",
+    locale: Locale = "en",
+  ): Promise<AdminTemple | null> {
+    return this.getTempleBySlug(slug, {
+      stateSlug,
+      locale,
+      includeDrafts: true,
+    });
   }
 
   /**
@@ -625,7 +759,7 @@ export class AdminCatalogService {
    */
   async createTemple(
     input: Partial<AdminTemple> & { slug: string; name: AdminTemple["name"] },
-    options: { role?: AdminRole; stateSlug?: string } = {}
+    options: { role?: AdminRole; stateSlug?: string } = {},
   ): Promise<AdminTemple> {
     assertCanMutate(options.role, "create temples");
     const db = getDb();
@@ -662,7 +796,9 @@ export class AdminCatalogService {
     const rawId = (input as any).id;
     const id =
       typeof rawId === "string" &&
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(rawId)
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        rawId,
+      )
         ? rawId
         : createUuidV7();
     const now = new Date().toISOString();
@@ -758,7 +894,10 @@ export class AdminCatalogService {
   }
 
   /** Alias for createTemple */
-  async create(input: Partial<AdminTemple> & { slug: string; name: AdminTemple["name"] }, options: { role?: AdminRole } = {}): Promise<AdminTemple> {
+  async create(
+    input: Partial<AdminTemple> & { slug: string; name: AdminTemple["name"] },
+    options: { role?: AdminRole } = {},
+  ): Promise<AdminTemple> {
     return this.createTemple(input, options);
   }
 
@@ -768,7 +907,7 @@ export class AdminCatalogService {
   async updateTemple(
     slugOrId: string,
     updates: Partial<AdminTemple>,
-    options: { role?: AdminRole } = {}
+    options: { role?: AdminRole } = {},
   ): Promise<AdminTemple | null> {
     assertCanMutate(options.role, "update temples");
     const db = getDb();
@@ -776,9 +915,14 @@ export class AdminCatalogService {
       .selectFrom("temples")
       .selectAll()
       .where((eb) =>
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slugOrId)
-          ? eb.or([eb("canonical_slug", "=", slugOrId), eb("id", "=", slugOrId)])
-          : eb("canonical_slug", "=", slugOrId)
+        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+          slugOrId,
+        )
+          ? eb.or([
+              eb("canonical_slug", "=", slugOrId),
+              eb("id", "=", slugOrId),
+            ])
+          : eb("canonical_slug", "=", slugOrId),
       )
       .executeTakeFirst();
 
@@ -807,7 +951,12 @@ export class AdminCatalogService {
       patch.summary_te = updates.overviewTe;
     }
     if (updates.status) {
-      patch.status = updates.status === "review" ? "under_review" : updates.status === "needs_sources" ? "needs_revision" : updates.status;
+      patch.status =
+        updates.status === "review"
+          ? "under_review"
+          : updates.status === "needs_sources"
+            ? "needs_revision"
+            : updates.status;
       if (updates.status === "published") {
         patch.published_at = now;
       }
@@ -816,8 +965,10 @@ export class AdminCatalogService {
       patch.prominence = updates.prominence;
     }
     if (updates.coordinates) {
-      if (updates.coordinates.lat !== undefined) patch.latitude = updates.coordinates.lat;
-      if (updates.coordinates.lng !== undefined) patch.longitude = updates.coordinates.lng;
+      if (updates.coordinates.lat !== undefined)
+        patch.latitude = updates.coordinates.lat;
+      if (updates.coordinates.lng !== undefined)
+        patch.longitude = updates.coordinates.lng;
     }
     if (updates.slug && updates.slug !== existing.canonical_slug) {
       patch.canonical_slug = updates.slug;
@@ -847,18 +998,34 @@ export class AdminCatalogService {
           .where("slug", "=", updates.primaryDeity.toLowerCase())
           .executeTakeFirst();
         if (trad) {
-          await db.deleteFrom("temple_traditions").where("temple_id", "=", existing.id).where("is_primary", "=", true as any).execute();
+          await db
+            .deleteFrom("temple_traditions")
+            .where("temple_id", "=", existing.id)
+            .where("is_primary", "=", true as any)
+            .execute();
           await db
             .insertInto("temple_traditions")
-            .values({ temple_id: existing.id, tradition_id: (trad as any).id, is_primary: true } as any)
-            .onConflict((oc) => oc.columns(["temple_id", "tradition_id"]).doUpdateSet({ is_primary: true } as any))
+            .values({
+              temple_id: existing.id,
+              tradition_id: (trad as any).id,
+              is_primary: true,
+            } as any)
+            .onConflict((oc) =>
+              oc
+                .columns(["temple_id", "tradition_id"])
+                .doUpdateSet({ is_primary: true } as any),
+            )
             .execute();
         }
       } catch {}
     }
 
     if (Object.keys(patch).length > 1) {
-      await db.updateTable("temples").set(patch as any).where("id", "=", existing.id).execute();
+      await db
+        .updateTable("temples")
+        .set(patch as any)
+        .where("id", "=", existing.id)
+        .execute();
     }
 
     // Record revision diff
@@ -904,13 +1071,20 @@ export class AdminCatalogService {
         .execute();
     } catch {}
 
-    const refreshed = await this.getTempleById(existing.id, { ...options, includeDrafts: true });
+    const refreshed = await this.getTempleById(existing.id, {
+      ...options,
+      includeDrafts: true,
+    });
     if (!refreshed) return null;
     return refreshed;
   }
 
   /** Alias for updateTemple */
-  async update(slugOrId: string, updates: Partial<AdminTemple>, options: { role?: AdminRole } = {}): Promise<AdminTemple | null> {
+  async update(
+    slugOrId: string,
+    updates: Partial<AdminTemple>,
+    options: { role?: AdminRole } = {},
+  ): Promise<AdminTemple | null> {
     return this.updateTemple(slugOrId, updates, options);
   }
 
@@ -919,7 +1093,11 @@ export class AdminCatalogService {
    */
   async listDistricts(
     stateSlugOrId: string = "andhra-pradesh",
-    options: { includeDrafts?: boolean; role?: AdminRole; includeGeometry?: boolean } = {}
+    options: {
+      includeDrafts?: boolean;
+      role?: AdminRole;
+      includeGeometry?: boolean;
+    } = {},
   ): Promise<AdminDistrict[]> {
     try {
       assertCanViewDrafts(options.role, options.includeDrafts);
@@ -929,7 +1107,11 @@ export class AdminCatalogService {
 
       let query = db
         .selectFrom("districts as d")
-        .leftJoin("temples as t", (join) => join.onRef("t.district_id", "=", "d.id").on("t.status", "=", "published"))
+        .leftJoin("temples as t", (join) =>
+          join
+            .onRef("t.district_id", "=", "d.id")
+            .on("t.status", "=", "published"),
+        )
         .select([
           "d.id",
           "d.code",
@@ -958,7 +1140,10 @@ export class AdminCatalogService {
   }
 
   /** Alias */
-  async getDistricts(stateSlugOrId: string = "andhra-pradesh", options: { includeDrafts?: boolean; role?: AdminRole } = {}): Promise<AdminDistrict[]> {
+  async getDistricts(
+    stateSlugOrId: string = "andhra-pradesh",
+    options: { includeDrafts?: boolean; role?: AdminRole } = {},
+  ): Promise<AdminDistrict[]> {
     return this.listDistricts(stateSlugOrId, options);
   }
 
@@ -967,7 +1152,11 @@ export class AdminCatalogService {
    */
   async listRoutes(
     stateSlugOrId: string = "andhra-pradesh",
-    options: { includeDrafts?: boolean; role?: AdminRole; locale?: Locale } = {}
+    options: {
+      includeDrafts?: boolean;
+      role?: AdminRole;
+      locale?: Locale;
+    } = {},
   ): Promise<AdminPilgrimageRoute[]> {
     try {
       assertCanViewDrafts(options.role, options.includeDrafts);
@@ -1032,20 +1221,25 @@ export class AdminCatalogService {
         stopsByRoute.set(s.route_id, arr);
       }
 
-      return routes.map((r: any) => mapRouteRowToAdmin(r, stopsByRoute.get(r.id) ?? []));
+      return routes.map((r: any) =>
+        mapRouteRowToAdmin(r, stopsByRoute.get(r.id) ?? []),
+      );
     } catch {
       return [];
     }
   }
 
-  async getRoutes(stateSlugOrId: string = "andhra-pradesh", options: { includeDrafts?: boolean; role?: AdminRole } = {}): Promise<AdminPilgrimageRoute[]> {
+  async getRoutes(
+    stateSlugOrId: string = "andhra-pradesh",
+    options: { includeDrafts?: boolean; role?: AdminRole } = {},
+  ): Promise<AdminPilgrimageRoute[]> {
     return this.listRoutes(stateSlugOrId, options);
   }
 
   async getRoute(
     stateSlugOrId: string = "andhra-pradesh",
     routeSlug: string,
-    options: { includeDrafts?: boolean; role?: AdminRole } = {}
+    options: { includeDrafts?: boolean; role?: AdminRole } = {},
   ): Promise<AdminPilgrimageRoute | null> {
     try {
       assertCanViewDrafts(options.role, options.includeDrafts);
@@ -1092,19 +1286,30 @@ export class AdminCatalogService {
     }
   }
 
-  async getRouteBySlug(slug: string, stateSlug: string = "andhra-pradesh", options: { includeDrafts?: boolean; role?: AdminRole } = {}): Promise<AdminPilgrimageRoute | null> {
+  async getRouteBySlug(
+    slug: string,
+    stateSlug: string = "andhra-pradesh",
+    options: { includeDrafts?: boolean; role?: AdminRole } = {},
+  ): Promise<AdminPilgrimageRoute | null> {
     return this.getRoute(stateSlug, slug, options);
   }
 
   /**
    * Admin listSources — sources + claim_sources.
    */
-  async listSources(options: { role?: AdminRole; limit?: number } = {}): Promise<AdminSourceCitation[]> {
+  async listSources(
+    options: { role?: AdminRole; limit?: number } = {},
+  ): Promise<AdminSourceCitation[]> {
     try {
       assertCanViewDrafts(options.role, false);
       const db = getDb();
       const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
-      const rows = await db.selectFrom("sources").selectAll().orderBy("created_at", "desc").limit(limit).execute();
+      const rows = await db
+        .selectFrom("sources")
+        .selectAll()
+        .orderBy("created_at", "desc")
+        .limit(limit)
+        .execute();
       if (rows.length === 0) return [];
       // Optionally enrich with claim counts
       const sourceIds = rows.map((r: any) => r.id);
@@ -1117,7 +1322,9 @@ export class AdminCatalogService {
           .groupBy("source_id")
           .execute();
       } catch {}
-      const countMap = new Map(claimCounts.map((c: any) => [c.source_id, Number(c.count)]));
+      const countMap = new Map(
+        claimCounts.map((c: any) => [c.source_id, Number(c.count)]),
+      );
       return rows.map((r: any) => {
         const mapped = mapSourceRowToAdmin(r);
         const cnt = countMap.get(r.id);
@@ -1132,7 +1339,9 @@ export class AdminCatalogService {
   /**
    * Admin listCorrections — correction_submissions with temple join.
    */
-  async listCorrections(options: { role?: AdminRole; status?: string; limit?: number } = {}): Promise<AdminCorrectionSubmission[]> {
+  async listCorrections(
+    options: { role?: AdminRole; status?: string; limit?: number } = {},
+  ): Promise<AdminCorrectionSubmission[]> {
     try {
       const db = getDb();
       const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
@@ -1150,7 +1359,12 @@ export class AdminCatalogService {
 
       const rows = await query.execute();
       return rows.map((r: any) =>
-        mapCorrectionRowToAdmin(r, r.templeSlug ? { canonical_slug: r.templeSlug, name_en: r.templeNameEn } : undefined)
+        mapCorrectionRowToAdmin(
+          r,
+          r.templeSlug
+            ? { canonical_slug: r.templeSlug, name_en: r.templeNameEn }
+            : undefined,
+        ),
       );
     } catch {
       return [];
@@ -1173,7 +1387,12 @@ export class AdminCatalogService {
       if (!r) return null;
       return mapCorrectionRowToAdmin(
         r,
-        (r as any).templeSlug ? { canonical_slug: (r as any).templeSlug, name_en: (r as any).templeNameEn } : undefined
+        (r as any).templeSlug
+          ? {
+              canonical_slug: (r as any).templeSlug,
+              name_en: (r as any).templeNameEn,
+            }
+          : undefined,
       );
     } catch {
       return null;
@@ -1194,11 +1413,16 @@ export class AdminCatalogService {
     id: string,
     status: string,
     notes?: string,
-    options: { role?: AdminRole; reviewedBy?: string } = {}
+    options: { role?: AdminRole; reviewedBy?: string } = {},
   ): Promise<AdminCorrectionSubmission> {
     const db = getDb();
     const now = new Date().toISOString();
-    const dbStatus = status === "approved" ? "accepted" : status === "rejected" ? "rejected" : "in_review";
+    const dbStatus =
+      status === "approved"
+        ? "accepted"
+        : status === "rejected"
+          ? "rejected"
+          : "in_review";
 
     await db
       .updateTable("correction_submissions" as any)
@@ -1232,7 +1456,7 @@ export class AdminCatalogService {
   private async applyApprovedCorrection(
     correctionId: string,
     notes?: string,
-    options: { role?: AdminRole; reviewedBy?: string } = {}
+    options: { role?: AdminRole; reviewedBy?: string } = {},
   ): Promise<void> {
     const db = getDb();
     const correction = await db
@@ -1251,7 +1475,9 @@ export class AdminCatalogService {
     if (!temple) return;
 
     const field = String((correction as any).field ?? "");
-    const suggested = String((correction as any).suggested_correction ?? "").trim();
+    const suggested = String(
+      (correction as any).suggested_correction ?? "",
+    ).trim();
     const actorId = "00000000-0000-0000-0000-000000000001";
 
     // Safe field mapping: an admin-verified correction may assert "verified"
@@ -1265,7 +1491,11 @@ export class AdminCatalogService {
     }
     if (Object.keys(appliedFields).length > 0) {
       appliedFields.updated_at = new Date().toISOString();
-      await db.updateTable("temples").set(appliedFields as any).where("id", "=", templeId).execute();
+      await db
+        .updateTable("temples")
+        .set(appliedFields as any)
+        .where("id", "=", templeId)
+        .execute();
     }
 
     // Human verification event (the admin accepted this correction).
@@ -1279,23 +1509,33 @@ export class AdminCatalogService {
       .orderBy("revision_number", "desc")
       .executeTakeFirst();
     const revisionId: string | undefined = latestRev?.id;
-    await db.insertInto("editorial_reviews").values({
-      id: uuid(),
-      record_id: templeId,
-      revision_id: revisionId ?? uuid(),
-      stage: "fact_check",
-      decision: "approved",
-      // reviewed_by is a UUID column (system actor); the human reviewer is
-      // recorded in the reason text.
-      reason: `Correction verified and applied by ${options.reviewedBy ?? "admin"}: ${notes ?? field}`.slice(0, 2000),
-      blocking_issues: [] as any,
-      reviewed_by: "00000000-0000-0000-0000-000000000001",
-      reviewed_at: new Date().toISOString(),
-    } as any).execute();
+    await db
+      .insertInto("editorial_reviews")
+      .values({
+        id: uuid(),
+        record_id: templeId,
+        revision_id: revisionId ?? uuid(),
+        stage: "fact_check",
+        decision: "approved",
+        // reviewed_by is a UUID column (system actor); the human reviewer is
+        // recorded in the reason text.
+        reason:
+          `Correction verified and applied by ${options.reviewedBy ?? "admin"}: ${notes ?? field}`.slice(
+            0,
+            2000,
+          ),
+        blocking_issues: [] as any,
+        reviewed_by: "00000000-0000-0000-0000-000000000001",
+        reviewed_at: new Date().toISOString(),
+      } as any)
+      .execute();
 
     await db
       .updateTable("temples")
-      .set({ status: "ready_to_publish", updated_at: new Date().toISOString() } as any)
+      .set({
+        status: "ready_to_publish",
+        updated_at: new Date().toISOString(),
+      } as any)
       .where("id", "=", templeId)
       .where("status", "=", "correction_required")
       .execute();
@@ -1319,36 +1559,51 @@ export class AdminCatalogService {
         reason: `Republished after verified correction ${correctionId}`,
         requestId: uuid(),
         autoAdmission:
-          evidenceTier === "source_attributed" || evidenceTier === "community_attributed"
+          evidenceTier === "source_attributed" ||
+          evidenceTier === "community_attributed"
             ? {
-                tier: evidenceTier as "source_attributed" | "community_attributed",
+                tier: evidenceTier as
+                  "source_attributed" | "community_attributed",
                 reason: "republished after manual correction verification",
               }
             : undefined,
       });
     } catch (e: any) {
-      await db.insertInto("audit_events").values({
-        id: uuid(),
-        actor_id: actorId,
-        action: "correction_republish_failed",
-        entity_type: "temple",
-        entity_id: templeId,
-        actor_role: options.role ?? "administrator",
-        diff: { correctionId, error: String(e?.message || e).slice(0, 500), blockingIssues: e?.blockingIssues ?? [] } as any,
-        request_id: uuid(),
-        success: false,
-      } as any).execute();
+      await db
+        .insertInto("audit_events")
+        .values({
+          id: uuid(),
+          actor_id: actorId,
+          action: "correction_republish_failed",
+          entity_type: "temple",
+          entity_id: templeId,
+          actor_role: options.role ?? "administrator",
+          diff: {
+            correctionId,
+            error: String(e?.message || e).slice(0, 500),
+            blockingIssues: e?.blockingIssues ?? [],
+          } as any,
+          request_id: uuid(),
+          success: false,
+        } as any)
+        .execute();
     }
   }
 
   /**
    * Admin listAuditEvents — audit_events + record_revisions for diffBefore/diffAfter.
    */
-  async listAuditEvents(options: { role?: AdminRole; entityType?: string; limit?: number } = {}): Promise<AdminAuditEvent[]> {
+  async listAuditEvents(
+    options: { role?: AdminRole; entityType?: string; limit?: number } = {},
+  ): Promise<AdminAuditEvent[]> {
     try {
       const db = getDb();
       const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
-      let query = db.selectFrom("audit_events").selectAll().orderBy("created_at", "desc").limit(limit);
+      let query = db
+        .selectFrom("audit_events")
+        .selectAll()
+        .orderBy("created_at", "desc")
+        .limit(limit);
 
       if (options.entityType) {
         query = query.where("entity_type", "=", options.entityType as any);
@@ -1359,7 +1614,9 @@ export class AdminCatalogService {
       // Optionally join record_revisions for diff enrichment
       let revisions: any[] = [];
       try {
-        const entityIds = [...new Set(rows.map((r: any) => r.entity_id).filter(Boolean))];
+        const entityIds = [
+          ...new Set(rows.map((r: any) => r.entity_id).filter(Boolean)),
+        ];
         if (entityIds.length > 0) {
           revisions = await db
             .selectFrom("record_revisions")
@@ -1373,7 +1630,8 @@ export class AdminCatalogService {
 
       const revByEntity = new Map<string, any>();
       for (const rev of revisions) {
-        if (!revByEntity.has(rev.entity_id)) revByEntity.set(rev.entity_id, rev);
+        if (!revByEntity.has(rev.entity_id))
+          revByEntity.set(rev.entity_id, rev);
       }
 
       return rows.map((r: any) => {
@@ -1392,14 +1650,28 @@ export class AdminCatalogService {
   /**
    * Admin listMedia — media_assets with temple_media join.
    */
-  async listMedia(options: { role?: AdminRole; limit?: number; moderationStatus?: string } = {}): Promise<AdminMediaItem[]> {
+  async listMedia(
+    options: {
+      role?: AdminRole;
+      limit?: number;
+      moderationStatus?: string;
+    } = {},
+  ): Promise<AdminMediaItem[]> {
     try {
       const db = getDb();
       const limit = Math.min(Math.max(options.limit ?? 50, 1), 100);
-      let query = db.selectFrom("media_assets").selectAll().orderBy("created_at", "desc").limit(limit);
+      let query = db
+        .selectFrom("media_assets")
+        .selectAll()
+        .orderBy("created_at", "desc")
+        .limit(limit);
 
       if (options.moderationStatus) {
-        query = query.where("moderation_status", "=", options.moderationStatus as any);
+        query = query.where(
+          "moderation_status",
+          "=",
+          options.moderationStatus as any,
+        );
       }
 
       const rows = await query.execute();
@@ -1413,7 +1685,7 @@ export class AdminCatalogService {
   async fetchAdditionalTemples(): Promise<AdminTemple[]> {
     try {
       const res = await this.listTemples({}, { includeDrafts: true });
-      const items = Array.isArray(res) ? res : res.items ?? [];
+      const items = Array.isArray(res) ? res : (res.items ?? []);
       // Return only non-flagship or extra items? For now return all with fallback to []
       return items;
     } catch {
