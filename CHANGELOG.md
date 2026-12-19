@@ -1,3 +1,10 @@
+# [1.2.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.1.0...v1.2.0) (2026-12-19)
+
+
+### Features
+
+* **atlas,search:** consolidate Atlas, Map, MVT filter parity, and Search PRs ([#64](https://github.com/noumenallabs/BharatKshetra/issues/64)) ([70390d4](https://github.com/noumenallabs/BharatKshetra/commit/70390d4941a55d2acbcbe812b501aa3fcf6adb2f))
+
 # [1.1.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.0.0...v1.1.0) (2026-12-19)
 
 
