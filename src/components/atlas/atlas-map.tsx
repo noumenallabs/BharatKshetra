@@ -590,6 +590,9 @@ export function AtlasMap({
   // Selection camera + fat-finger pin coordinates
   const templeCoordsRef = useRef<Map<string, [number, number]>>(new Map());
   const prevSelectedTempleRef = useRef<string | null>(null);
+  // A temple selected by the page address on load keeps the overview framing; one the reader picks
+  // later is flown to even when it is already somewhere in view.
+  const initialSelectedTempleRef = useRef<string | null>(selectedTemple ?? null);
   // A pin click already sets its district; skip the district fly so the temple stays in frame.
   const skipDistrictFlyRef = useRef<string | null>(null);
   const [webglSupported, setWebglSupported] = useState<boolean>(true);
@@ -2279,7 +2282,12 @@ export function AtlasMap({
     const pt = map.project(coords);
     // Only skip when the reader is already looking at the temple up close. At state or India zoom
     // every temple is "in view", and picking one from the list must still take the map there.
-    if (isPointInSafeViewport(pt, w, h, p) && map.getZoom() >= 11) return;
+    const pickedByReader = selectedTemple !== initialSelectedTempleRef.current;
+    if (
+      isPointInSafeViewport(pt, w, h, p) &&
+      (!pickedByReader || map.getZoom() >= 11)
+    )
+      return;
 
     try {
       map.flyTo({
