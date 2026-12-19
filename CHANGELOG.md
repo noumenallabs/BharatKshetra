@@ -1,3 +1,10 @@
+## [1.2.1](https://github.com/noumenallabs/BharatKshetra/compare/v1.2.0...v1.2.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **atlas:** drop the state scope from the explore list once the user is located ([#68](https://github.com/noumenallabs/BharatKshetra/issues/68)) ([de24e75](https://github.com/noumenallabs/BharatKshetra/commit/de24e75783ddb8e3595efa3d70ba78a149bd7aa0))
+
 # [1.2.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.1.0...v1.2.0) (2026-12-19)
 
 
