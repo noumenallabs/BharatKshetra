@@ -93,5 +93,43 @@
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kohima_Ao_Baptist_Church",
     "official_url": null
+  },
+  {
+    "slug": "shree-shree-durga-mandir-dimapur",
+    "name_en": "Shree Shree Durga Mandir, Dimapur",
+    "name_local": "श्री श्री दुर्गा मंदिर, दीमापुर",
+    "state_slug": "nagaland",
+    "district_slug": "dimapur",
+    "locality_en": "Kalibari Road, Dimapur",
+    "presiding_deity": "Goddess Durga",
+    "tradition": "shakta",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 25.9066,
+    "longitude": 93.7262,
+    "summary_en": "Located on Kalibari Road in central Dimapur, Shree Shree Durga Mandir is a prominent Shakta temple serving Nagaland's commercial hub. The temple draws large congregations during Sharadiya Durga Puja, Navaratri, and daily evening aarti.",
+    "historical_claim": "Situated near Dimapur's historic Kalibari area, the temple reflects the established Bengali, Assamese, and North Indian Hindu community presence in Nagaland's largest town.",
+    "evidence_level": "C",
+    "source_url": "https://en.wikipedia.org/wiki/Dimapur",
+    "official_url": null
+  },
+  {
+    "slug": "shiv-nepali-mandir-kohima",
+    "name_en": "Shiv Nepali Mandir, Kohima",
+    "name_local": "शिव नेपाली मन्दिर, कोहिमा",
+    "state_slug": "nagaland",
+    "district_slug": "kohima",
+    "locality_en": "Upper Chandmari, Kohima",
+    "presiding_deity": "Lord Shiva",
+    "tradition": "shaiva",
+    "setting": "hill",
+    "prominence": "standard",
+    "latitude": 25.6591,
+    "longitude": 94.1045,
+    "summary_en": "Situated in Upper Chandmari in Nagaland's hilltop capital Kohima, Shiv Nepali Mandir is a key Shaiva shrine for the local Gorkha and Hindu communities. It is an active center for Maha Shivaratri, Teej, and Shravana observances.",
+    "historical_claim": "Established by the Nepali-speaking Hindu community in Kohima, the temple has served as a focal point of Himalayan Shaiva worship in Nagaland's capital.",
+    "evidence_level": "C",
+    "source_url": "https://en.wikipedia.org/wiki/Kohima",
+    "official_url": null
   }
 ]
