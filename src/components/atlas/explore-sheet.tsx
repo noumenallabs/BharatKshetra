@@ -345,7 +345,9 @@ export function ExploreSheet({
           limit: LIST_LIMIT,
           locale,
           near: nearParam,
-          stateSlug,
+          // "Nearest to you" crosses state lines: once located, the camera can sit outside
+          // the page's state, and a state-scoped query would list nothing there.
+          stateSlug: nearParam ? undefined : stateSlug,
           tradition: filters.tradition,
           setting: filters.setting,
           facility: filters.facility,
