@@ -30,7 +30,23 @@ const eslintConfig = defineConfig([
   {
     files: ["src/lib/ingest/connectors/**"],
     rules: {
-      "no-restricted-imports": ["error", { paths: [{ name: "kysely", message: "Connectors must not import kysely — delegate to repositories via normalize()." }, { name: "@/lib/db", message: "Connectors must not import @/lib/db directly — use repositories." }] }],
+      "no-restricted-imports": [
+        "error",
+        {
+          paths: [
+            {
+              name: "kysely",
+              message:
+                "Connectors must not import kysely — delegate to repositories via normalize().",
+            },
+            {
+              name: "@/lib/db",
+              message:
+                "Connectors must not import @/lib/db directly — use repositories.",
+            },
+          ],
+        },
+      ],
     },
   },
   {

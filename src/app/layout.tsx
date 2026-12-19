@@ -1,5 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Hind_Guntur, Tiro_Devanagari_Hindi, Tiro_Tamil, Tiro_Telugu } from "next/font/google";
+import {
+  Hind_Guntur,
+  Tiro_Devanagari_Hindi,
+  Tiro_Tamil,
+  Tiro_Telugu,
+} from "next/font/google";
 import * as ReactDOM from "react-dom";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
@@ -52,7 +57,7 @@ export const metadata: Metadata = {
   description:
     "Explore sacred places through geography, history, living ritual, and practical visit information. Pan-India living temple atlas.",
   metadataBase: new URL(
-    process.env.NEXT_PUBLIC_SITE_URL ?? "https://bharatkshetra.org"
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://bharatkshetra.org",
   ),
   openGraph: {
     title: "Bharat Kshetra — The Living Temple Atlas",
@@ -71,7 +76,9 @@ export default function RootLayout({
 }) {
   // Static-compatible root layout (no cookies() call so ISR revalidate works across public routes).
   // Fonts are self-hosted via next/font/google; preconnect to vector basemap tiles instead.
-  ReactDOM.preconnect("https://tiles.openfreemap.org", { crossOrigin: "" } as any);
+  ReactDOM.preconnect("https://tiles.openfreemap.org", {
+    crossOrigin: "",
+  } as any);
   if (process.env.NEXT_PUBLIC_BASEMAP_STYLE) {
     ReactDOM.preload(process.env.NEXT_PUBLIC_BASEMAP_STYLE, {
       as: "fetch",
@@ -88,9 +95,7 @@ export default function RootLayout({
           Skip to main content
         </a>
         <Providers>
-          <PublicLayoutWrapper>
-            {children}
-          </PublicLayoutWrapper>
+          <PublicLayoutWrapper>{children}</PublicLayoutWrapper>
         </Providers>
       </body>
     </html>

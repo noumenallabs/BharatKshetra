@@ -168,6 +168,21 @@ export function CanonicalTempleView({
   );
 
   const populatedVisitRows = buildPopulatedVisitRows(visit);
+  const populatedVisitMap = new Map(
+    populatedVisitRows.map((row) => [row.label, row.value]),
+  );
+  const coreVisitLabels: ReadonlyArray<{
+    label: string;
+    labelKey: TranslationKey;
+  }> = [
+    { label: "Morning hours", labelKey: "temple_visit_morning" },
+    { label: "Evening hours", labelKey: "temple_visit_evening" },
+    { label: "Getting there", labelKey: "temple_visit_getting_there" },
+  ];
+  const coreLabelSet = new Set(coreVisitLabels.map((row) => row.label));
+  const extraVisitRows = populatedVisitRows.filter(
+    (row) => !coreLabelSet.has(row.label),
+  );
 
   return (
     <div className={styles.tp}>
@@ -373,21 +388,35 @@ export function CanonicalTempleView({
               <h2 id="tp-visit" className={styles.h2}>
                 {t("temple.visit")}
               </h2>
-              {populatedVisitRows.length > 0 ? (
-                <dl className={styles.dl}>
-                  {populatedVisitRows.map((row) => (
-                    <div key={row.label}>
-                      <dt>{row.label}</dt>
-                      <dd>{row.value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              ) : (
+              {populatedVisitRows.length === 0 && (
                 <p className={styles.unverified} role="status">
                   Visit hours and practical details are not yet verified.
                   Confirm timings locally before travelling.
                 </p>
               )}
+              <dl className={styles.dl}>
+                {coreVisitLabels.map(({ label, labelKey }) => {
+                  const value = populatedVisitMap.get(label);
+                  return (
+                    <div key={label}>
+                      <dt>{t(labelKey)}</dt>
+                      {value ? (
+                        <dd>{value}</dd>
+                      ) : (
+                        <dd className={styles.missing}>
+                          {t("common.notYetVerified")}
+                        </dd>
+                      )}
+                    </div>
+                  );
+                })}
+                {extraVisitRows.map((row) => (
+                  <div key={row.label}>
+                    <dt>{row.label}</dt>
+                    <dd>{row.value}</dd>
+                  </div>
+                ))}
+              </dl>
             </section>
 
             <section className={styles.sec} aria-labelledby="tp-sources">

@@ -37,7 +37,9 @@ export type GlyphName =
   | "filter"
   | "check";
 
-const dot = (cx: number, cy: number, r: number) => <circle cx={cx} cy={cy} r={r} fill="currentColor" stroke="none" />;
+const dot = (cx: number, cy: number, r: number) => (
+  <circle cx={cx} cy={cy} r={r} fill="currentColor" stroke="none" />
+);
 
 const PATHS: Record<GlyphName, ReactElement> = {
   // Linga on its pitha, spout to the right, light above.
@@ -164,8 +166,17 @@ const PATHS: Record<GlyphName, ReactElement> = {
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
 };
 
-export const NETWORK_GLYPHS = ["jyotirlinga", "divyadesam", "shakti", "temple"] as const;
-export const EVIDENCE_GLYPHS = ["inscription", "scholarship", "tradition"] as const;
+export const NETWORK_GLYPHS = [
+  "jyotirlinga",
+  "divyadesam",
+  "shakti",
+  "temple",
+] as const;
+export const EVIDENCE_GLYPHS = [
+  "inscription",
+  "scholarship",
+  "tradition",
+] as const;
 
 export interface GlyphProps {
   name: GlyphName;
@@ -177,8 +188,17 @@ export interface GlyphProps {
   style?: CSSProperties;
 }
 
-export function Glyph({ name, size = 20, strokeWidth = 1.6, title, className, style }: GlyphProps) {
-  const a11y = title ? { role: "img" as const, "aria-label": title } : { "aria-hidden": true as const };
+export function Glyph({
+  name,
+  size = 20,
+  strokeWidth = 1.6,
+  title,
+  className,
+  style,
+}: GlyphProps) {
+  const a11y = title
+    ? { role: "img" as const, "aria-label": title }
+    : { "aria-hidden": true as const };
   return (
     <svg
       width={size}

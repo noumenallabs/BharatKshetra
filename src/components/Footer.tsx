@@ -75,10 +75,7 @@ export function Footer() {
           </div>
 
           {/* Sacred Geography & Exploration */}
-          <nav
-            aria-labelledby="footer-sacred-geography"
-            className="space-y-3"
-          >
+          <nav aria-labelledby="footer-sacred-geography" className="space-y-3">
             <p
               id="footer-sacred-geography"
               lang={te ? "te" : undefined}
@@ -136,10 +133,7 @@ export function Footer() {
           </nav>
 
           {/* Research & Methodology */}
-          <nav
-            aria-labelledby="footer-research-evidence"
-            className="space-y-3"
-          >
+          <nav aria-labelledby="footer-research-evidence" className="space-y-3">
             <p
               id="footer-research-evidence"
               lang={te ? "te" : undefined}
@@ -197,10 +191,7 @@ export function Footer() {
           </nav>
 
           {/* Contribute & Legal */}
-          <nav
-            aria-labelledby="footer-contribute-legal"
-            className="space-y-3"
-          >
+          <nav aria-labelledby="footer-contribute-legal" className="space-y-3">
             <p
               id="footer-contribute-legal"
               lang={te ? "te" : undefined}
@@ -220,7 +211,11 @@ export function Footer() {
               </li>
               <li>
                 <Link href="/privacy" className={linkClass}>
-                  {te ? <TeluguText>గోప్యతా విధానం</TeluguText> : "Privacy Policy"}
+                  {te ? (
+                    <TeluguText>గోప్యతా విధానం</TeluguText>
+                  ) : (
+                    "Privacy Policy"
+                  )}
                 </Link>
               </li>
               <li>
@@ -242,10 +237,7 @@ export function Footer() {
             © {new Date().getFullYear()} Bharat Kshetra Living Temple Atlas.
             Published under open cultural research principles.
           </p>
-          <p
-            lang={te ? "te" : undefined}
-            className="max-w-xl md:text-right"
-          >
+          <p lang={te ? "te" : undefined} className="max-w-xl md:text-right">
             {te
               ? "భారత క్షేత్ర ఒక పరిశోధనాత్మక డిజిటల్ పటం. ఇక్కడ నమోదైన గణాంకాలు భారత క్షేత్ర పరిశోధనలో ధృవీకరించిన రికార్డులను మాత్రమే సూచిస్తాయి."
               : "Bharat Kshetra is an academic living atlas. Published counts represent catalogued and evidence-reviewed records in Bharat Kshetra, not the absolute total number of temples."}

@@ -539,11 +539,11 @@ function AdminTemplesContent() {
               size={36}
               className="text-[var(--color-border-strong)] mx-auto mb-3"
             />
-            <h3 className="m-0 mb-1.5 text-base font-semibold text-text-primary">
+            <h2 className="m-0 mb-1.5 text-base font-semibold text-text-primary">
               {templesLoading
                 ? "Loading temples…"
                 : "No temples match your filter"}
-            </h3>
+            </h2>
             <p className="m-0 mb-4 text-[13px] text-text-muted">
               {templesError
                 ? "Fix the connection issue above and click Retry."

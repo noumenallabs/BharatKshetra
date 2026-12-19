@@ -29,7 +29,9 @@ export async function generateMetadata({
     const local = district.name.te ? ` (${district.name.te})` : "";
     const view = describeView(urlState, `${name} district`);
     return {
-      title: view ? `${view} — Bharat Kshetra` : `${name}${local} — Bharat Kshetra`,
+      title: view
+        ? `${view} — Bharat Kshetra`
+        : `${name}${local} — Bharat Kshetra`,
       description: `Explore ${name} district — ${district.publishedTempleCount} published temples mapped in Bharat Kshetra.`,
     };
   } catch {

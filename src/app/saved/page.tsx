@@ -48,45 +48,73 @@ export interface TempleDetail {
   specialities?: string[];
   features?: string[];
   history?: any[];
-  visit?: { morning?: string; evening?: string; accessibility?: string; transport?: string };
+  visit?: {
+    morning?: string;
+    evening?: string;
+    accessibility?: string;
+    transport?: string;
+  };
   sourceStatus?: string;
 }
 
-function haversineKm(lat1: number, lng1: number, lat2: number, lng2: number): number {
+function haversineKm(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number,
+): number {
   const R = 6371;
   const toRad = (d: number) => (d * Math.PI) / 180;
   const dLat = toRad(lat2 - lat1);
   const dLng = toRad(lng2 - lng1);
   const a =
     Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    Math.cos(toRad(lat1)) *
+      Math.cos(toRad(lat2)) *
+      Math.sin(dLng / 2) *
+      Math.sin(dLng / 2);
   return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
 }
 
 function normalizeTemple(raw: any): TempleDetail {
-  const name = raw?.name?.primary ?? raw?.name_en ?? raw?.name ?? raw?.title ?? raw?.slug ?? "Unknown Temple";
+  const name =
+    raw?.name?.primary ??
+    raw?.name_en ??
+    raw?.name ??
+    raw?.title ??
+    raw?.slug ??
+    "Unknown Temple";
   const nameTe = raw?.name?.local ?? raw?.name_te ?? raw?.nameTe ?? null;
-  const districtName = raw?.district?.name ?? raw?.districtName ?? raw?.district_name ?? "India";
-  const districtSlug = raw?.district?.slug ?? raw?.districtSlug ?? raw?.district_slug ?? "unknown";
-  const stateSlug = raw?.state?.slug ?? raw?.stateSlug ?? raw?.state_slug ?? "andhra-pradesh";
-  const locality = raw?.locality?.en ?? raw?.locality_en ?? raw?.locality ?? districtName;
+  const districtName =
+    raw?.district?.name ?? raw?.districtName ?? raw?.district_name ?? "India";
+  const districtSlug =
+    raw?.district?.slug ?? raw?.districtSlug ?? raw?.district_slug ?? "unknown";
+  const stateSlug =
+    raw?.state?.slug ?? raw?.stateSlug ?? raw?.state_slug ?? "andhra-pradesh";
+  const locality =
+    raw?.locality?.en ?? raw?.locality_en ?? raw?.locality ?? districtName;
   const lat =
     typeof raw?.location?.latitude === "number"
       ? raw.location.latitude
       : typeof raw?.latitude === "number"
-      ? raw.latitude
-      : typeof raw?.lat === "number"
-      ? raw.lat
-      : null;
+        ? raw.latitude
+        : typeof raw?.lat === "number"
+          ? raw.lat
+          : null;
   const lng =
     typeof raw?.location?.longitude === "number"
       ? raw.location.longitude
       : typeof raw?.longitude === "number"
-      ? raw.longitude
-      : typeof raw?.lng === "number"
-      ? raw.lng
-      : null;
-  const overview = raw?.overview?.summary ?? raw?.summary_en ?? raw?.overview ?? raw?.description ?? "";
+        ? raw.longitude
+        : typeof raw?.lng === "number"
+          ? raw.lng
+          : null;
+  const overview =
+    raw?.overview?.summary ??
+    raw?.summary_en ??
+    raw?.overview ??
+    raw?.description ??
+    "";
   return {
     id: raw?.id ?? raw?.slug,
     slug: raw?.slug ?? raw?.canonical_slug ?? raw?.id,
@@ -98,12 +126,19 @@ function normalizeTemple(raw: any): TempleDetail {
     districtName,
     districtSlug,
     districtNameTe: raw?.district?.localName ?? raw?.districtNameTe ?? null,
-    deity: raw?.traditions?.[0]?.name ?? raw?.deity ?? raw?.primaryDeity ?? "Sacred Kshetram",
+    deity:
+      raw?.traditions?.[0]?.name ??
+      raw?.deity ??
+      raw?.primaryDeity ??
+      "Sacred Kshetram",
     setting: raw?.settings?.[0]?.name ?? raw?.setting ?? "Town",
     lat,
     lng,
-    overview: overview || "Architectural and historical overview is currently being compiled.",
-    overviewTe: raw?.overview?.summaryTe ?? raw?.summary_te ?? raw?.overviewTe ?? null,
+    overview:
+      overview ||
+      "Architectural and historical overview is currently being compiled.",
+    overviewTe:
+      raw?.overview?.summaryTe ?? raw?.summary_te ?? raw?.overviewTe ?? null,
     specialities: (raw?.specialities ?? raw?.temple_specialities ?? [])
       .map((s: any) => (typeof s === "string" ? s : s.text))
       .filter(Boolean),
@@ -125,14 +160,18 @@ function SavedPlacesContent() {
             .map((s) => s.trim())
             .filter(Boolean)
         : [],
-    [sharedIdsParam]
+    [sharedIdsParam],
   );
 
-  const [liveTemples, setLiveTemples] = useState<Record<string, TempleDetail> | null>(null);
+  const [liveTemples, setLiveTemples] = useState<Record<
+    string,
+    TempleDetail
+  > | null>(null);
   const [missingIds, setMissingIds] = useState<string[]>([]);
   const [failedIds, setFailedIds] = useState<string[]>([]);
   const [retryCount, setRetryCount] = useState(0);
-  const { savedTempleIds, removeSave, clearAllSaved, addSave } = useSavedPlaces();
+  const { savedTempleIds, removeSave, clearAllSaved, addSave } =
+    useSavedPlaces();
   const { language: locale, t } = useLanguage();
   const [copied, setCopied] = useState(false);
   const [confirmClearOpen, setConfirmClearOpen] = useState(false);
@@ -152,39 +191,52 @@ function SavedPlacesContent() {
     setFailedIds([]);
 
     Promise.all(
-      activeIds.map(async (id): Promise<SavedFetchOutcome<{ id: string; detail: TempleDetail }> | null> => {
-        try {
-          const r = await fetch(`/api/v1/temples/${encodeURIComponent(id)}`, {
-            signal: ctrl.signal,
-            headers: { accept: "application/json" },
-          });
-          if (r.status === 404) return { status: "missing", id };
-          if (!r.ok) return { status: "transient", id };
-          const json = await r.json();
-          const raw = (json as any)?.data ?? json;
-          if (raw?.slug || raw?.id || raw?.canonical_slug) {
-            let detail: TempleDetail;
-            try {
-              detail = normalizeTemple(raw);
-            } catch {
-              detail = raw as TempleDetail;
+      activeIds.map(
+        async (
+          id,
+        ): Promise<SavedFetchOutcome<{
+          id: string;
+          detail: TempleDetail;
+        }> | null> => {
+          try {
+            const r = await fetch(`/api/v1/temples/${encodeURIComponent(id)}`, {
+              signal: ctrl.signal,
+              headers: { accept: "application/json" },
+            });
+            if (r.status === 404) return { status: "missing", id };
+            if (!r.ok) return { status: "transient", id };
+            const json = await r.json();
+            const raw = (json as any)?.data ?? json;
+            if (raw?.slug || raw?.id || raw?.canonical_slug) {
+              let detail: TempleDetail;
+              try {
+                detail = normalizeTemple(raw);
+              } catch {
+                detail = raw as TempleDetail;
+              }
+              return { status: "ok", id, item: { id, detail } };
             }
-            return { status: "ok", id, item: { id, detail } };
+            return { status: "missing", id };
+          } catch (err) {
+            if (isAbortError(err)) return null;
+            return { status: "transient", id };
           }
-          return { status: "missing", id };
-        } catch (err) {
-          if (isAbortError(err)) return null;
-          return { status: "transient", id };
-        }
-      })
+        },
+      ),
     ).then((rawOutcomes) => {
       if (cancelled) return;
       const outcomes = rawOutcomes.filter(
         (o): o is SavedFetchOutcome<{ id: string; detail: TempleDetail }> =>
-          o !== null
+          o !== null,
       );
-      const { items: loaded, missingIds: miss, failedIds: failed } =
-        partitionSavedFetchOutcomes(outcomes, (entry) => entry.detail.slug || entry.id);
+      const {
+        items: loaded,
+        missingIds: miss,
+        failedIds: failed,
+      } = partitionSavedFetchOutcomes(
+        outcomes,
+        (entry) => entry.detail.slug || entry.id,
+      );
       const map: Record<string, TempleDetail> = {};
       for (const entry of loaded) {
         map[entry.id] = entry.detail;
@@ -247,12 +299,17 @@ function SavedPlacesContent() {
   const estimatedKm = useMemo(() => {
     const withCoords = savedTemples.filter(
       (t): t is TempleDetail & { lat: number; lng: number } =>
-        typeof t.lat === "number" && typeof t.lng === "number"
+        typeof t.lat === "number" && typeof t.lng === "number",
     );
     if (withCoords.length < 2) return null;
     let total = 0;
     for (let i = 1; i < withCoords.length; i++) {
-      total += haversineKm(withCoords[i - 1].lat, withCoords[i - 1].lng, withCoords[i].lat, withCoords[i].lng);
+      total += haversineKm(
+        withCoords[i - 1].lat,
+        withCoords[i - 1].lng,
+        withCoords[i].lat,
+        withCoords[i].lng,
+      );
     }
     return Math.round(total);
   }, [savedTemples]);

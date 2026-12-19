@@ -13,7 +13,9 @@ export default function TermsOfUsePage() {
         cultural atlas.
       </p>
 
-      <h2 className="text-xl font-semibold mt-9 mb-2">1. Purpose &amp; Scope</h2>
+      <h2 className="text-xl font-semibold mt-9 mb-2">
+        1. Purpose &amp; Scope
+      </h2>
       <p className="text-text-muted leading-relaxed">
         Bharat Kshetra is a cultural and historical research atlas intended for
         educational, scholarly, and respectful pilgrimage planning. The catalog

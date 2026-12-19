@@ -69,14 +69,22 @@
   --color-text-muted: var(--bk-ink-muted);
   --color-accent: var(--bk-kumkum);
   --color-accent-strong: var(--bk-kumkum-deep);
-  --color-accent-soft: color-mix(in srgb, var(--bk-kumkum) 12%, var(--bk-paper-raised));
+  --color-accent-soft: color-mix(
+    in srgb,
+    var(--bk-kumkum) 12%,
+    var(--bk-paper-raised)
+  );
   --color-accent-brass: var(--bk-brass);
   --color-border: var(--bk-hairline);
   --color-border-hover: var(--bk-rule-strong);
   --color-border-strong: var(--bk-ink);
   --color-focus: var(--bk-kumkum);
   --color-status-verified: var(--bk-water-label);
-  --color-status-verified-wash: color-mix(in srgb, var(--bk-water-label) 12%, var(--bk-paper-raised));
+  --color-status-verified-wash: color-mix(
+    in srgb,
+    var(--bk-water-label) 12%,
+    var(--bk-paper-raised)
+  );
   --color-status-unverified: var(--bk-turmeric);
   --color-status-unverified-wash: var(--bk-turmeric-wash);
   --color-map-sea: var(--bk-sea);
@@ -94,8 +102,11 @@
    * fall through Telugu, Devanagari and Tamil Tiro faces.
    */
   --font-display: var(--bk-font-display);
-  --font-native: var(--font-telugu), var(--font-devanagari), var(--font-tamil), "Tiro Telugu", serif;
-  --font-sans: var(--font-ui), "Hind Guntur", ui-sans-serif, system-ui, sans-serif;
+  --font-native:
+    var(--font-telugu), var(--font-devanagari), var(--font-tamil),
+    "Tiro Telugu", serif;
+  --font-sans:
+    var(--font-ui), "Hind Guntur", ui-sans-serif, system-ui, sans-serif;
   --font-brand: var(--bk-font-display);
   --font-sacred: var(--bk-font-display);
   --font-tabular: var(--font-sans);
@@ -290,7 +301,10 @@ body:has(.atlas-root) {
 .font-tabular,
 [data-tabular="true"] {
   font-family: var(--font-tabular);
-  font-feature-settings: "tnum" 1, "cv04" 1, "zero" 1;
+  font-feature-settings:
+    "tnum" 1,
+    "cv04" 1,
+    "zero" 1;
   font-variant-numeric: tabular-nums lining-nums;
 }
 

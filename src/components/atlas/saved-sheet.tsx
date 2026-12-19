@@ -80,8 +80,12 @@ export function SavedSheet({
             locality: String(
               data.locality?.en || data.locality_en || data.locality || "",
             ),
-            districtName: String(data.district?.name || data.districtName || ""),
-            districtSlug: String(data.district?.slug || data.districtSlug || ""),
+            districtName: String(
+              data.district?.name || data.districtName || "",
+            ),
+            districtSlug: String(
+              data.district?.slug || data.districtSlug || "",
+            ),
             districtNameTe:
               data.district?.localName || data.districtNameTe || null,
           } as SavedTemple;

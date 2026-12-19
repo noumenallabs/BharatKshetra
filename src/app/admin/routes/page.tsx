@@ -26,8 +26,11 @@ export default function AdminRoutesPage() {
   const { routes, temples, addRoute, updateRoute, deleteRoute } = useAdmin();
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingRoute, setEditingRoute] = useState<AdminPilgrimageRoute | null>(null);
-  const [deletingRoute, setDeletingRoute] = useState<AdminPilgrimageRoute | null>(null);
+  const [editingRoute, setEditingRoute] = useState<AdminPilgrimageRoute | null>(
+    null,
+  );
+  const [deletingRoute, setDeletingRoute] =
+    useState<AdminPilgrimageRoute | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<Partial<AdminPilgrimageRoute>>({
@@ -136,10 +139,15 @@ export default function AdminRoutesPage() {
     const payload: AdminPilgrimageRoute = {
       id: editingRoute ? editingRoute.id : `route-${Date.now()}`,
       slug: generatedSlug,
-      title: { en: formData.title.en, te: formData.title.te || formData.title.en },
+      title: {
+        en: formData.title.en,
+        te: formData.title.te || formData.title.en,
+      },
       theme: formData.theme || "Pilgrimage",
       geographicSpan: formData.geographicSpan || "Andhra Pradesh",
-      description: formData.description || "Curated spiritual journey connecting key sacred spots.",
+      description:
+        formData.description ||
+        "Curated spiritual journey connecting key sacred spots.",
       descriptionTe: formData.descriptionTe,
       waypoints: formData.waypoints || [],
       totalDistanceKm: Number(formData.totalDistanceKm) || 250,
@@ -168,9 +176,13 @@ export default function AdminRoutesPage() {
             Pilgrimage Circuits & Routes
           </h1>
           <p className="text-text-muted text-[13px] m-0">
-            Construct and sequence sacred pilgrimage circuits, waypoint stopovers, and travel itineraries.
+            Construct and sequence sacred pilgrimage circuits, waypoint
+            stopovers, and travel itineraries.
           </p>
-          <NotSavedNotice>Circuit edits aren't saved to the server yet. They stay in this tab and are lost when you reload.</NotSavedNotice>
+          <NotSavedNotice>
+            Circuit edits aren't saved to the server yet. They stay in this tab
+            and are lost when you reload.
+          </NotSavedNotice>
         </div>
 
         <button
@@ -205,7 +217,10 @@ export default function AdminRoutesPage() {
                     {route.status}
                   </span>
                 </div>
-                <div lang="te" className="font-telugu text-text-muted text-[13px]">
+                <div
+                  lang="te"
+                  className="font-telugu text-text-muted text-[13px]"
+                >
                   {route.title.te}
                 </div>
               </div>
@@ -250,7 +265,8 @@ export default function AdminRoutesPage() {
             {/* Waypoints Sequence Display */}
             <div className="px-4 py-3 bg-surface-alt rounded-sm border border-border">
               <div className="text-[11px] font-bold uppercase tracking-wider text-accent-brass mb-2">
-                Circuit Waypoint Sequence ({route.waypoints.length} Sacred Stops)
+                Circuit Waypoint Sequence ({route.waypoints.length} Sacred
+                Stops)
               </div>
 
               <div className="flex flex-wrap gap-2 items-center">
@@ -260,8 +276,12 @@ export default function AdminRoutesPage() {
                       <span className="w-5 h-5 rounded-full bg-accent text-surface flex items-center justify-center text-[10px] font-bold">
                         {wp.order}
                       </span>
-                      <strong className="text-text-primary">{wp.templeName.en}</strong>
-                      <span className="text-text-muted text-[11px]">({wp.recommendedStay})</span>
+                      <strong className="text-text-primary">
+                        {wp.templeName.en}
+                      </strong>
+                      <span className="text-text-muted text-[11px]">
+                        ({wp.recommendedStay})
+                      </span>
                     </div>
 
                     {idx < route.waypoints.length - 1 && (
@@ -288,7 +308,11 @@ export default function AdminRoutesPage() {
         description="Configure waypoint sequence, recommended duration, and route metadata"
         maxWidth={880}
       >
-        <form onSubmit={handleSave} noValidate className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+        <form
+          onSubmit={handleSave}
+          noValidate
+          className="flex-1 overflow-y-auto p-6 flex flex-col gap-4"
+        >
           {formError && (
             <InlineFeedbackBanner
               variant="error"
@@ -296,216 +320,253 @@ export default function AdminRoutesPage() {
               onDismiss={() => setFormError(null)}
             />
           )}
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Circuit Title (English) *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.title?.en || ""}
-                    onChange={(e) => setFormData({ ...formData, title: { ...formData.title!, en: e.target.value } })}
-                    placeholder="e.g. Pancharama Kshetras Circuit"
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  />
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Circuit Title (English) *
+              </label>
+              <input
+                type="text"
+                required
+                value={formData.title?.en || ""}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    title: { ...formData.title!, en: e.target.value },
+                  })
+                }
+                placeholder="e.g. Pancharama Kshetras Circuit"
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Circuit Title (Telugu)
-                  </label>
-                  <input
-                    type="text"
-                    lang="te"
-                    value={formData.title?.te || ""}
-                    onChange={(e) => setFormData({ ...formData, title: { ...formData.title!, te: e.target.value } })}
-                    placeholder="ఉదా: పంచారామ క్షేత్రాల యాత్ర"
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary font-telugu text-[13px]"
-                  />
-                </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Circuit Title (Telugu)
+              </label>
+              <input
+                type="text"
+                lang="te"
+                value={formData.title?.te || ""}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    title: { ...formData.title!, te: e.target.value },
+                  })
+                }
+                placeholder="ఉదా: పంచారామ క్షేత్రాల యాత్ర"
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary font-telugu text-[13px]"
+              />
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Theme & Tradition
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.theme || ""}
-                    onChange={(e) => setFormData({ ...formData, theme: e.target.value })}
-                    placeholder="e.g. Shaiva / Pancharama / Narasimha Yatra"
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  />
-                </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Theme & Tradition
+              </label>
+              <input
+                type="text"
+                value={formData.theme || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, theme: e.target.value })
+                }
+                placeholder="e.g. Shaiva / Pancharama / Narasimha Yatra"
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Geographic Span
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.geographicSpan || ""}
-                    onChange={(e) => setFormData({ ...formData, geographicSpan: e.target.value })}
-                    placeholder="e.g. East & West Godavari, Palnadu"
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  />
-                </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Geographic Span
+              </label>
+              <input
+                type="text"
+                value={formData.geographicSpan || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, geographicSpan: e.target.value })
+                }
+                placeholder="e.g. East & West Godavari, Palnadu"
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Total Distance (km)
-                  </label>
-                  <input
-                    type="number"
-                    value={formData.totalDistanceKm || 300}
-                    onChange={(e) => setFormData({ ...formData, totalDistanceKm: parseInt(e.target.value) || 0 })}
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  />
-                </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Total Distance (km)
+              </label>
+              <input
+                type="number"
+                value={formData.totalDistanceKm || 300}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    totalDistanceKm: parseInt(e.target.value) || 0,
+                  })
+                }
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Estimated Days
-                  </label>
-                  <input
-                    type="number"
-                    value={formData.estimatedDays || 2}
-                    onChange={(e) => setFormData({ ...formData, estimatedDays: parseInt(e.target.value) || 1 })}
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  />
-                </div>
-              </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Estimated Days
+              </label>
+              <input
+                type="number"
+                value={formData.estimatedDays || 2}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    estimatedDays: parseInt(e.target.value) || 1,
+                  })
+                }
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
+          </div>
 
+          <div>
+            <label className="block text-xs font-bold mb-1.5 text-text-primary">
+              Circuit Description (English)
+            </label>
+            <textarea
+              rows={3}
+              value={formData.description || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, description: e.target.value })
+              }
+              placeholder="Overview of the spiritual narrative, sequence of temples, and significance..."
+              className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+            />
+          </div>
+
+          {/* Waypoints Sequence Builder */}
+          <div className="bg-surface-alt p-4 rounded-md border border-border">
+            <div className="flex justify-between items-center mb-3">
               <div>
-                <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                  Circuit Description (English)
-                </label>
-                <textarea
-                  rows={3}
-                  value={formData.description || ""}
-                  onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                  placeholder="Overview of the spiritual narrative, sequence of temples, and significance..."
-                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                />
+                <strong className="text-[13px] text-text-primary">
+                  Waypoints Sequence Builder
+                </strong>
+                <div className="text-[11px] text-text-muted">
+                  Add temples from the registry and arrange stop order
+                </div>
               </div>
 
-              {/* Waypoints Sequence Builder */}
-              <div className="bg-surface-alt p-4 rounded-md border border-border">
-                <div className="flex justify-between items-center mb-3">
-                  <div>
-                    <strong className="text-[13px] text-text-primary">Waypoints Sequence Builder</strong>
-                    <div className="text-[11px] text-text-muted">
-                      Add temples from the registry and arrange stop order
+              {/* Add Temple Selector */}
+              <select
+                onChange={(e) => {
+                  if (e.target.value) {
+                    handleAddWaypoint(e.target.value);
+                    e.target.value = "";
+                  }
+                }}
+                className="px-3 py-1.5 bg-accent text-surface rounded-sm border-0 text-xs font-semibold cursor-pointer"
+              >
+                <option value="">+ Add Temple Stop...</option>
+                {temples.map((t) => (
+                  <option key={t.slug} value={t.slug}>
+                    {t.name.en} ({t.districtName})
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {formData.waypoints?.length === 0 ? (
+              <div className="p-4 text-center text-text-muted text-xs">
+                No temples added to this circuit yet. Use the dropdown above to
+                add waypoints.
+              </div>
+            ) : (
+              <div className="flex flex-col gap-2">
+                {formData.waypoints?.map((wp, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center justify-between px-3.5 py-2.5 bg-surface rounded-sm border border-border gap-3"
+                  >
+                    <div className="flex items-center gap-2.5 flex-1">
+                      <span className="w-5.5 h-5.5 rounded-full bg-accent-brass text-surface flex items-center justify-center text-[11px] font-bold">
+                        {wp.order}
+                      </span>
+                      <div>
+                        <strong className="text-[13px] block text-text-primary">
+                          {wp.templeName.en}
+                        </strong>
+                        <small className="text-text-muted">
+                          {wp.districtName}
+                        </small>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-2">
+                      <input
+                        type="text"
+                        placeholder="Stay duration (e.g. 3 Hours)"
+                        value={wp.recommendedStay}
+                        onChange={(e) => {
+                          const items = [...(formData.waypoints || [])];
+                          items[idx].recommendedStay = e.target.value;
+                          setFormData({ ...formData, waypoints: items });
+                        }}
+                        className="w-[140px] px-2 py-1 rounded-sm border border-border bg-canvas text-text-primary text-xs"
+                      />
+
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() => handleMoveWaypoint(idx, "up")}
+                        className={`p-1 bg-surface-alt border border-border rounded-sm text-text-primary ${
+                          idx === 0
+                            ? "cursor-not-allowed opacity-40"
+                            : "cursor-pointer"
+                        }`}
+                      >
+                        <ArrowUp size={14} />
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={idx === (formData.waypoints?.length || 0) - 1}
+                        onClick={() => handleMoveWaypoint(idx, "down")}
+                        className={`p-1 bg-surface-alt border border-border rounded-sm text-text-primary ${
+                          idx === (formData.waypoints?.length || 0) - 1
+                            ? "cursor-not-allowed opacity-40"
+                            : "cursor-pointer"
+                        }`}
+                      >
+                        <ArrowDown size={14} />
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={() => handleRemoveWaypoint(idx)}
+                        className="p-1 bg-transparent border border-border rounded-sm text-accent cursor-pointer hover:bg-accent-soft"
+                      >
+                        <Trash2 size={14} />
+                      </button>
                     </div>
                   </div>
-
-                  {/* Add Temple Selector */}
-                  <select
-                    onChange={(e) => {
-                      if (e.target.value) {
-                        handleAddWaypoint(e.target.value);
-                        e.target.value = "";
-                      }
-                    }}
-                    className="px-3 py-1.5 bg-accent text-surface rounded-sm border-0 text-xs font-semibold cursor-pointer"
-                  >
-                    <option value="">+ Add Temple Stop...</option>
-                    {temples.map((t) => (
-                      <option key={t.slug} value={t.slug}>
-                        {t.name.en} ({t.districtName})
-                      </option>
-                    ))}
-                  </select>
-                </div>
-
-                {formData.waypoints?.length === 0 ? (
-                  <div className="p-4 text-center text-text-muted text-xs">
-                    No temples added to this circuit yet. Use the dropdown above to add waypoints.
-                  </div>
-                ) : (
-                  <div className="flex flex-col gap-2">
-                    {formData.waypoints?.map((wp, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-center justify-between px-3.5 py-2.5 bg-surface rounded-sm border border-border gap-3"
-                      >
-                        <div className="flex items-center gap-2.5 flex-1">
-                          <span className="w-5.5 h-5.5 rounded-full bg-accent-brass text-surface flex items-center justify-center text-[11px] font-bold">
-                            {wp.order}
-                          </span>
-                          <div>
-                            <strong className="text-[13px] block text-text-primary">{wp.templeName.en}</strong>
-                            <small className="text-text-muted">{wp.districtName}</small>
-                          </div>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <input
-                            type="text"
-                            placeholder="Stay duration (e.g. 3 Hours)"
-                            value={wp.recommendedStay}
-                            onChange={(e) => {
-                              const items = [...(formData.waypoints || [])];
-                              items[idx].recommendedStay = e.target.value;
-                              setFormData({ ...formData, waypoints: items });
-                            }}
-                            className="w-[140px] px-2 py-1 rounded-sm border border-border bg-canvas text-text-primary text-xs"
-                          />
-
-                          <button
-                            type="button"
-                            disabled={idx === 0}
-                            onClick={() => handleMoveWaypoint(idx, "up")}
-                            className={`p-1 bg-surface-alt border border-border rounded-sm text-text-primary ${
-                              idx === 0 ? "cursor-not-allowed opacity-40" : "cursor-pointer"
-                            }`}
-                          >
-                            <ArrowUp size={14} />
-                          </button>
-
-                          <button
-                            type="button"
-                            disabled={idx === (formData.waypoints?.length || 0) - 1}
-                            onClick={() => handleMoveWaypoint(idx, "down")}
-                            className={`p-1 bg-surface-alt border border-border rounded-sm text-text-primary ${
-                              idx === (formData.waypoints?.length || 0) - 1 ? "cursor-not-allowed opacity-40" : "cursor-pointer"
-                            }`}
-                          >
-                            <ArrowDown size={14} />
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() => handleRemoveWaypoint(idx)}
-                            className="p-1 bg-transparent border border-border rounded-sm text-accent cursor-pointer hover:bg-accent-soft"
-                          >
-                            <Trash2 size={14} />
-                          </button>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
+                ))}
               </div>
+            )}
+          </div>
 
-              <div className="mt-4 pt-4 border-t border-border flex justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-                >
-                  Cancel
-                </button>
+          <div className="mt-4 pt-4 border-t border-border flex justify-end gap-2.5">
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(false)}
+              className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
+            >
+              Cancel
+            </button>
 
-                <button
-                  type="submit"
-                  className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5"
-                >
-                  <Save size={15} />
-                  <span>Save Circuit</span>
-                </button>
-              </div>
-            </form>
+            <button
+              type="submit"
+              className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5"
+            >
+              <Save size={15} />
+              <span>Save Circuit</span>
+            </button>
+          </div>
+        </form>
       </AdminModal>
 
       {/* Delete Modal */}

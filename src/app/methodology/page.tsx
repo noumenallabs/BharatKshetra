@@ -19,7 +19,9 @@ function MethodologyPage() {
     {
       level: "Level A",
       label: "Primary Epigraphical & Inscription Records",
-      labelTe: <TeluguText>స్థాయి A: ప్రాథమిక శిలా &amp; తామ్ర శాసనాలు</TeluguText>,
+      labelTe: (
+        <TeluguText>స్థాయి A: ప్రాథమిక శిలా &amp; తామ్ర శాసనాలు</TeluguText>
+      ),
       badgeClass: "bg-accent text-surface",
       description:
         "Directly inscribed lithic or copper-plate records deciphered by ASI or state archaeology departments (e.g. South Indian Inscriptions, TTD Epigraphy Series). Carries maximum confidence.",
@@ -27,7 +29,11 @@ function MethodologyPage() {
     {
       level: "Level B",
       label: "Peer-Reviewed Scholarship & Gazetteers",
-      labelTe: <TeluguText>స్థాయి B: పరిశోధనా గ్రంథాలు &amp; బ్రిటిష్ గెజిటీర్లు</TeluguText>,
+      labelTe: (
+        <TeluguText>
+          స్థాయి B: పరిశోధనా గ్రంథాలు &amp; బ్రిటిష్ గెజిటీర్లు
+        </TeluguText>
+      ),
       badgeClass: "bg-accent-brass text-surface",
       description:
         "Academic monographs, architectural surveys by recognized art historians (e.g. C. Sivaramamurti, Percy Brown), and colonial district gazetteers (Madras District Gazetteers).",
@@ -35,7 +41,11 @@ function MethodologyPage() {
     {
       level: "Level C",
       label: "Institutional Devasthanam Publications & Puranas",
-      labelTe: <TeluguText>స్థాయి C: దేవస్థాన ప్రచురణలు &amp; స్థల పురాణాలు</TeluguText>,
+      labelTe: (
+        <TeluguText>
+          స్థాయి C: దేవస్థాన ప్రచురణలు &amp; స్థల పురాణాలు
+        </TeluguText>
+      ),
       badgeClass: "bg-text-muted text-surface",
       description:
         "Official temple administration sthala mahatmyams, Skanda/Padma Purana references, and classical Telugu prabandha texts (e.g. Srinatha's Bhimeswara Puranamu).",
@@ -43,7 +53,9 @@ function MethodologyPage() {
     {
       level: "Level D",
       label: "Field Interviews & Unverified Oral Lore",
-      labelTe: <TeluguText>స్థాయి D: క్షేత్ర స్థాయి మౌఖిక సంప్రదాయాలు</TeluguText>,
+      labelTe: (
+        <TeluguText>స్థాయి D: క్షేత్ర స్థాయి మౌఖిక సంప్రదాయాలు</TeluguText>
+      ),
       badgeClass: "bg-surface-alt border border-border-hover text-text-primary",
       description:
         "Priestly oral accounts, folk legends, and visitor reports. Must be clearly flagged as 'Oral Tradition' and never presented as historical inscription.",

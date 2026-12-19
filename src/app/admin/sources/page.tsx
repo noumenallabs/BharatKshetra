@@ -28,8 +28,10 @@ export default function AdminSourcesPage() {
   const [selectedQuality, setSelectedQuality] = useState<string>("all");
 
   const [isModalOpen, setIsModalOpen] = useState(false);
-  const [editingSource, setEditingSource] = useState<AdminSourceCitation | null>(null);
-  const [deletingSource, setDeletingSource] = useState<AdminSourceCitation | null>(null);
+  const [editingSource, setEditingSource] =
+    useState<AdminSourceCitation | null>(null);
+  const [deletingSource, setDeletingSource] =
+    useState<AdminSourceCitation | null>(null);
   const [formError, setFormError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<Partial<AdminSourceCitation>>({
@@ -77,11 +79,15 @@ export default function AdminSourcesPage() {
     const payload: AdminSourceCitation = {
       id: editingSource ? editingSource.id : `src-${Date.now()}`,
       title: formData.title,
-      authorOrInscriber: formData.authorOrInscriber || "Archaeological Survey / Scholarly Authors",
+      authorOrInscriber:
+        formData.authorOrInscriber ||
+        "Archaeological Survey / Scholarly Authors",
       type: (formData.type as any) || "epigraphical",
       yearOrPeriod: formData.yearOrPeriod || "Historical Era",
       referenceNumber: formData.referenceNumber,
-      excerpt: formData.excerpt || "Scholarly citation excerpt documenting temple antiquity.",
+      excerpt:
+        formData.excerpt ||
+        "Scholarly citation excerpt documenting temple antiquity.",
       url: formData.url,
       qualityLevel: (formData.qualityLevel as any) || "A",
       templeCount: formData.templeCount || 0,
@@ -107,17 +113,32 @@ export default function AdminSourcesPage() {
         s.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
 
       const matchesType = selectedType === "all" || s.type === selectedType;
-      const matchesQuality = selectedQuality === "all" || s.qualityLevel === selectedQuality;
+      const matchesQuality =
+        selectedQuality === "all" || s.qualityLevel === selectedQuality;
 
       return matchesSearch && matchesType && matchesQuality;
     });
   }, [sources, searchQuery, selectedType, selectedQuality]);
 
   const qualityBadges: Record<string, { label: string; className: string }> = {
-    A: { label: "Level A: Primary / Epigraphic", className: "bg-status-verified-wash text-status-verified border-status-verified/30" },
-    B: { label: "Level B: Scholarly Secondary", className: "bg-surface-alt text-map-water border-map-water/30" },
-    C: { label: "Level C: Field / Survey", className: "bg-status-unverified-wash text-accent-brass border-accent-brass/30" },
-    D: { label: "Level D: Unverified Local", className: "bg-surface-alt text-text-muted border-border-strong" },
+    A: {
+      label: "Level A: Primary / Epigraphic",
+      className:
+        "bg-status-verified-wash text-status-verified border-status-verified/30",
+    },
+    B: {
+      label: "Level B: Scholarly Secondary",
+      className: "bg-surface-alt text-map-water border-map-water/30",
+    },
+    C: {
+      label: "Level C: Field / Survey",
+      className:
+        "bg-status-unverified-wash text-accent-brass border-accent-brass/30",
+    },
+    D: {
+      label: "Level D: Unverified Local",
+      className: "bg-surface-alt text-text-muted border-border-strong",
+    },
   };
 
   return (
@@ -129,9 +150,14 @@ export default function AdminSourcesPage() {
             Sources & Inscription Registry
           </h1>
           <p className="text-text-muted text-[13px] m-0">
-            Master bibliography of epigraphical volumes (Epigraphia Indica, South Indian Inscriptions), Mackenzie Kaifiyats, gazetteers, and puranic manuscripts.
+            Master bibliography of epigraphical volumes (Epigraphia Indica,
+            South Indian Inscriptions), Mackenzie Kaifiyats, gazetteers, and
+            puranic manuscripts.
           </p>
-          <NotSavedNotice>Source edits aren't saved to the server yet. They stay in this tab and are lost when you reload.</NotSavedNotice>
+          <NotSavedNotice>
+            Source edits aren't saved to the server yet. They stay in this tab
+            and are lost when you reload.
+          </NotSavedNotice>
         </div>
 
         <button
@@ -260,12 +286,18 @@ export default function AdminSourcesPage() {
       <AdminModal
         open={isModalOpen}
         onOpenChange={setIsModalOpen}
-        title={editingSource ? "Edit Source Citation" : "Add New Source Citation"}
+        title={
+          editingSource ? "Edit Source Citation" : "Add New Source Citation"
+        }
         titleIcon={<BookOpen size={20} className="text-accent" />}
         description="Register authoritative primary corpus records and historical references"
         maxWidth={680}
       >
-        <form onSubmit={handleSave} noValidate className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+        <form
+          onSubmit={handleSave}
+          noValidate
+          className="flex-1 overflow-y-auto p-6 flex flex-col gap-4"
+        >
           {formError && (
             <InlineFeedbackBanner
               variant="error"
@@ -273,141 +305,165 @@ export default function AdminSourcesPage() {
               onDismiss={() => setFormError(null)}
             />
           )}
-              <div>
-                <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                  Source Title *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.title || ""}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  placeholder="e.g. Epigraphia Indica Vol. XXVI"
-                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                />
-              </div>
+          <div>
+            <label className="block text-xs font-bold mb-1.5 text-text-primary">
+              Source Title *
+            </label>
+            <input
+              type="text"
+              required
+              value={formData.title || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, title: e.target.value })
+              }
+              placeholder="e.g. Epigraphia Indica Vol. XXVI"
+              className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+            />
+          </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Author / Inscriber / Institution
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.authorOrInscriber || ""}
-                    onChange={(e) => setFormData({ ...formData, authorOrInscriber: e.target.value })}
-                    placeholder="e.g. Archaeological Survey of India"
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  />
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Author / Inscriber / Institution
+              </label>
+              <input
+                type="text"
+                value={formData.authorOrInscriber || ""}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    authorOrInscriber: e.target.value,
+                  })
+                }
+                placeholder="e.g. Archaeological Survey of India"
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Year / Period of Record
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.yearOrPeriod || ""}
-                    onChange={(e) => setFormData({ ...formData, yearOrPeriod: e.target.value })}
-                    placeholder="e.g. 1098 CE / 1941 CE"
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  />
-                </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Year / Period of Record
+              </label>
+              <input
+                type="text"
+                value={formData.yearOrPeriod || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, yearOrPeriod: e.target.value })
+                }
+                placeholder="e.g. 1098 CE / 1941 CE"
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Source Type
-                  </label>
-                  <select
-                    value={formData.type}
-                    onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  >
-                    <option value="epigraphical">Epigraphical</option>
-                    <option value="literary">Literary</option>
-                    <option value="gazetteer">Gazetteer</option>
-                    <option value="field_survey">Field Survey</option>
-                    <option value="scholarly_work">Scholarly Work</option>
-                  </select>
-                </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Source Type
+              </label>
+              <select
+                value={formData.type}
+                onChange={(e) =>
+                  setFormData({ ...formData, type: e.target.value as any })
+                }
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              >
+                <option value="epigraphical">Epigraphical</option>
+                <option value="literary">Literary</option>
+                <option value="gazetteer">Gazetteer</option>
+                <option value="field_survey">Field Survey</option>
+                <option value="scholarly_work">Scholarly Work</option>
+              </select>
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Evidence Quality Level
-                  </label>
-                  <select
-                    value={formData.qualityLevel}
-                    onChange={(e) => setFormData({ ...formData, qualityLevel: e.target.value as any })}
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  >
-                    <option value="A">Level A (Primary / Epigraphic Edition)</option>
-                    <option value="B">Level B (Scholarly Secondary Source)</option>
-                    <option value="C">Level C (Field Survey / Journalistic)</option>
-                    <option value="D">Level D (Unverified Local Lore)</option>
-                  </select>
-                </div>
-              </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Evidence Quality Level
+              </label>
+              <select
+                value={formData.qualityLevel}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    qualityLevel: e.target.value as any,
+                  })
+                }
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              >
+                <option value="A">
+                  Level A (Primary / Epigraphic Edition)
+                </option>
+                <option value="B">Level B (Scholarly Secondary Source)</option>
+                <option value="C">Level C (Field Survey / Journalistic)</option>
+                <option value="D">Level D (Unverified Local Lore)</option>
+              </select>
+            </div>
+          </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Reference Number / Code *
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.referenceNumber || ""}
-                    onChange={(e) => setFormData({ ...formData, referenceNumber: e.target.value })}
-                    placeholder="e.g. ASI-EI-VOL-XXVI-P62"
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  />
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Reference Number / Code *
+              </label>
+              <input
+                type="text"
+                required
+                value={formData.referenceNumber || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, referenceNumber: e.target.value })
+                }
+                placeholder="e.g. ASI-EI-VOL-XXVI-P62"
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Archive URL
-                  </label>
-                  <input
-                    type="url"
-                    value={formData.url || ""}
-                    onChange={(e) => setFormData({ ...formData, url: e.target.value })}
-                    placeholder="https://..."
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  />
-                </div>
-              </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Archive URL
+              </label>
+              <input
+                type="url"
+                value={formData.url || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, url: e.target.value })
+                }
+                placeholder="https://..."
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
+          </div>
 
-              <div>
-                <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                  Source Excerpt / Abstract
-                </label>
-                <textarea
-                  rows={3}
-                  value={formData.excerpt || ""}
-                  onChange={(e) => setFormData({ ...formData, excerpt: e.target.value })}
-                  placeholder="Key quotation, inscription translation summary, or critical findings..."
-                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                />
-              </div>
+          <div>
+            <label className="block text-xs font-bold mb-1.5 text-text-primary">
+              Source Excerpt / Abstract
+            </label>
+            <textarea
+              rows={3}
+              value={formData.excerpt || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, excerpt: e.target.value })
+              }
+              placeholder="Key quotation, inscription translation summary, or critical findings..."
+              className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+            />
+          </div>
 
-              <div className="mt-4 pt-4 border-t border-border flex justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-                >
-                  Cancel
-                </button>
+          <div className="mt-4 pt-4 border-t border-border flex justify-end gap-2.5">
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(false)}
+              className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
+            >
+              Cancel
+            </button>
 
-                <button
-                  type="submit"
-                  className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5"
-                >
-                  <Save size={15} />
-                  <span>Save Source Citation</span>
-                </button>
-              </div>
-            </form>
+            <button
+              type="submit"
+              className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5"
+            >
+              <Save size={15} />
+              <span>Save Source Citation</span>
+            </button>
+          </div>
+        </form>
       </AdminModal>
 
       {/* Delete Modal */}

@@ -59,12 +59,21 @@ const INDIA_MAX_BOUNDS: [[number, number], [number, number]] = [
   [40, -10],
   [120, 48],
 ];
-const USER_LOCATION_EMPTY: GeoCollection = { type: "FeatureCollection", features: [] };
+const USER_LOCATION_EMPTY: GeoCollection = {
+  type: "FeatureCollection",
+  features: [],
+};
 const LOCATE_DENIED_MESSAGE =
   "Location permission denied — enable it in your browser settings to see temples near you.";
-const LOCATE_UNAVAILABLE_MESSAGE = "Your location is unavailable right now. Try again in a moment.";
-const LOCATE_INSECURE_MESSAGE = "Location needs a secure (https) connection on this device.";
-const PIN_LAYERS = ["temples-mvt-dots", "temples-unclustered", "temples-cluster"];
+const LOCATE_UNAVAILABLE_MESSAGE =
+  "Your location is unavailable right now. Try again in a moment.";
+const LOCATE_INSECURE_MESSAGE =
+  "Location needs a secure (https) connection on this device.";
+const PIN_LAYERS = [
+  "temples-mvt-dots",
+  "temples-unclustered",
+  "temples-cluster",
+];
 const PIN_PICK_RADIUS = 14;
 
 function defaultMapPadding(): MapPadding {
@@ -76,14 +85,22 @@ function defaultMapPadding(): MapPadding {
 
 /** Animation duration, forced to 0 when the user prefers reduced motion. */
 function motionMs(ms: number): number {
-  if (typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
+  if (
+    typeof window !== "undefined" &&
+    window.matchMedia?.("(prefers-reduced-motion: reduce)").matches
+  ) {
     return 0;
   }
   return ms;
 }
 
 /** Polygon ring approximating a radius in metres around a lng/lat point. */
-function circleRing(lng: number, lat: number, radiusM: number, steps = 64): [number, number][] {
+function circleRing(
+  lng: number,
+  lat: number,
+  radiusM: number,
+  steps = 64,
+): [number, number][] {
   const dLat = radiusM / 111320;
   const dLng = radiusM / (111320 * Math.cos((lat * Math.PI) / 180));
   const ring: [number, number][] = [];
@@ -95,7 +112,12 @@ function circleRing(lng: number, lat: number, radiusM: number, steps = 64): [num
 }
 
 /** 60-degree sector pointing along `headingDeg` (0 = north, clockwise). */
-function headingWedge(lng: number, lat: number, headingDeg: number, radiusM: number): [number, number][] {
+function headingWedge(
+  lng: number,
+  lat: number,
+  headingDeg: number,
+  radiusM: number,
+): [number, number][] {
   const dLat = radiusM / 111320;
   const dLng = radiusM / (111320 * Math.cos((lat * Math.PI) / 180));
   const ring: [number, number][] = [[lng, lat]];
@@ -113,7 +135,10 @@ function userLocationFeatures(loc: UserLocation): GeoCollection {
     {
       type: "Feature",
       properties: { kind: "accuracy" },
-      geometry: { type: "Polygon", coordinates: [circleRing(loc.lng, loc.lat, radius)] },
+      geometry: {
+        type: "Polygon",
+        coordinates: [circleRing(loc.lng, loc.lat, radius)],
+      },
     },
     {
       type: "Feature",
@@ -127,7 +152,14 @@ function userLocationFeatures(loc: UserLocation): GeoCollection {
       properties: { kind: "heading" },
       geometry: {
         type: "Polygon",
-        coordinates: [headingWedge(loc.lng, loc.lat, loc.heading, Math.max(loc.accuracy * 1.2, 30))],
+        coordinates: [
+          headingWedge(
+            loc.lng,
+            loc.lat,
+            loc.heading,
+            Math.max(loc.accuracy * 1.2, 30),
+          ),
+        ],
       },
     });
   }
@@ -142,7 +174,7 @@ function pickNearestPin(map: any, point: { x: number; y: number }): any | null {
       [x - PIN_PICK_RADIUS, y - PIN_PICK_RADIUS],
       [x + PIN_PICK_RADIUS, y + PIN_PICK_RADIUS],
     ],
-    { layers: PIN_LAYERS }
+    { layers: PIN_LAYERS },
   );
   let best: any = null;
   let bestD = Infinity;
@@ -179,7 +211,7 @@ const LOCATE_MIN_ZOOM = 9;
 
 const fetcher = (url: string) =>
   fetch(url, { headers: { accept: "application/json" } }).then((r) =>
-    r.ok ? r.json() : null
+    r.ok ? r.json() : null,
   );
 // P0 bundle-dynamic-imports: maplibre-gl + pmtiles are code-split via dynamic import() (see load effect below)
 // Static import removed to keep ~300KB out of initial bundle; loaded lazily on AtlasMap mount
@@ -207,44 +239,119 @@ function getChoroplethColor(count: number, maxCount: number): string {
 }
 
 function buildCountMap(
-  districts: DistrictWithCount[]
+  districts: DistrictWithCount[],
 ): Record<string, { count: number; nameEn: string; nameTe: string | null }> {
-  const result: Record<string, { count: number; nameEn: string; nameTe: string | null }> = {};
+  const result: Record<
+    string,
+    { count: number; nameEn: string; nameTe: string | null }
+  > = {};
   for (const d of districts) {
-    result[d.slug] = { count: d.templeCount, nameEn: d.nameEn, nameTe: d.nameTe };
+    result[d.slug] = {
+      count: d.templeCount,
+      nameEn: d.nameEn,
+      nameTe: d.nameTe,
+    };
   }
   return result;
 }
 
-function matchesTraditionFilter(t: { deity: string; traditionSlug?: string | null }, filterTraditions: string[]): boolean {
+function matchesTraditionFilter(
+  t: { deity: string; traditionSlug?: string | null },
+  filterTraditions: string[],
+): boolean {
   if (filterTraditions.length === 0) return true;
   const deityLow = t.deity.toLowerCase();
   const slugLow = (t.traditionSlug || "").toLowerCase();
   return filterTraditions.some((f) => {
     const filterVal = f.toLowerCase();
     if (slugLow === filterVal || deityLow === filterVal) return true;
-    if (filterVal === "shiva" && (deityLow.includes("shaiv") || deityLow.includes("shiva") || slugLow.includes("shiva"))) return true;
-    if (filterVal === "vishnu" && (deityLow.includes("vaish") || deityLow.includes("vishnu") || slugLow.includes("vishnu"))) return true;
-    if (filterVal === "shakti" && (deityLow.includes("shakt") || deityLow.includes("devi") || slugLow.includes("shakti"))) return true;
-    if (filterVal === "narasimha" && (deityLow.includes("narasimha") || slugLow.includes("narasimha"))) return true;
-    if (filterVal === "rama" && (deityLow.includes("rama") || slugLow.includes("rama"))) return true;
-    if (filterVal === "sun" && (deityLow.includes("saur") || deityLow.includes("sun") || slugLow.includes("sun"))) return true;
+    if (
+      filterVal === "shiva" &&
+      (deityLow.includes("shaiv") ||
+        deityLow.includes("shiva") ||
+        slugLow.includes("shiva"))
+    )
+      return true;
+    if (
+      filterVal === "vishnu" &&
+      (deityLow.includes("vaish") ||
+        deityLow.includes("vishnu") ||
+        slugLow.includes("vishnu"))
+    )
+      return true;
+    if (
+      filterVal === "shakti" &&
+      (deityLow.includes("shakt") ||
+        deityLow.includes("devi") ||
+        slugLow.includes("shakti"))
+    )
+      return true;
+    if (
+      filterVal === "narasimha" &&
+      (deityLow.includes("narasimha") || slugLow.includes("narasimha"))
+    )
+      return true;
+    if (
+      filterVal === "rama" &&
+      (deityLow.includes("rama") || slugLow.includes("rama"))
+    )
+      return true;
+    if (
+      filterVal === "sun" &&
+      (deityLow.includes("saur") ||
+        deityLow.includes("sun") ||
+        slugLow.includes("sun"))
+    )
+      return true;
     return deityLow.includes(filterVal) || slugLow.includes(filterVal);
   });
 }
 
-function matchesSettingFilter(t: { setting: string; settingSlugs?: string[] }, filterSettings: string[]): boolean {
+function matchesSettingFilter(
+  t: { setting: string; settingSlugs?: string[] },
+  filterSettings: string[],
+): boolean {
   if (filterSettings.length === 0) return true;
   const settingLow = t.setting.toLowerCase();
   const slugs = (t.settingSlugs || []).map((s) => s.toLowerCase());
   return filterSettings.some((f) => {
     const filterVal = f.toLowerCase();
     if (slugs.includes(filterVal) || settingLow === filterVal) return true;
-    if (filterVal === "hill" && (settingLow.includes("hill") || settingLow.includes("mountain") || slugs.includes("hill"))) return true;
-    if (filterVal === "river" && (settingLow.includes("river") || settingLow.includes("water") || slugs.includes("river"))) return true;
-    if (filterVal === "coast" && (settingLow.includes("coast") || settingLow.includes("beach") || slugs.includes("coast"))) return true;
-    if (filterVal === "town" && (settingLow.includes("town") || settingLow.includes("city") || slugs.includes("town"))) return true;
-    if (filterVal === "forest" && (settingLow.includes("forest") || settingLow.includes("tree") || slugs.includes("forest"))) return true;
+    if (
+      filterVal === "hill" &&
+      (settingLow.includes("hill") ||
+        settingLow.includes("mountain") ||
+        slugs.includes("hill"))
+    )
+      return true;
+    if (
+      filterVal === "river" &&
+      (settingLow.includes("river") ||
+        settingLow.includes("water") ||
+        slugs.includes("river"))
+    )
+      return true;
+    if (
+      filterVal === "coast" &&
+      (settingLow.includes("coast") ||
+        settingLow.includes("beach") ||
+        slugs.includes("coast"))
+    )
+      return true;
+    if (
+      filterVal === "town" &&
+      (settingLow.includes("town") ||
+        settingLow.includes("city") ||
+        slugs.includes("town"))
+    )
+      return true;
+    if (
+      filterVal === "forest" &&
+      (settingLow.includes("forest") ||
+        settingLow.includes("tree") ||
+        slugs.includes("forest"))
+    )
+      return true;
     return settingLow.includes(filterVal);
   });
 }
@@ -295,7 +402,12 @@ function DistrictList({
         lng: d.centroidLng,
         label: `${d.nameEn} — ${d.templeCount} temples`,
         token: String(d.templeCount),
-        href: (() => { const st = d.stateSlug ?? stateSlug; return st && st !== "all" && st !== "pan-india" ? `/${st}/districts/${d.slug}` : undefined; })(),
+        href: (() => {
+          const st = d.stateSlug ?? stateSlug;
+          return st && st !== "all" && st !== "pan-india"
+            ? `/${st}/districts/${d.slug}`
+            : undefined;
+        })(),
         selected: selectedDistrict ? d.slug === selectedDistrict : undefined,
       },
     ];
@@ -303,11 +415,21 @@ function DistrictList({
 
   return (
     <div className={`district-fallback ${layoutStyles.districtFallback}`}>
-      <p role="status" aria-live="polite" className={layoutStyles.districtFallbackStatus}>
+      <p
+        role="status"
+        aria-live="polite"
+        className={layoutStyles.districtFallbackStatus}
+      >
         Interactive map unavailable — showing the survey map and district list.
       </p>
       <div className={layoutStyles.districtFallbackMapCard}>
-        <IndiaSurveyMap variant="full" title="Districts with published temples" cluster={30} labels pins={pins} />
+        <IndiaSurveyMap
+          variant="full"
+          title="Districts with published temples"
+          cluster={30}
+          labels
+          pins={pins}
+        />
       </div>
       <div
         role="list"
@@ -320,7 +442,11 @@ function DistrictList({
           </p>
         ) : (
           districts.map((d) => (
-            <div key={d.id} role="listitem" className={layoutStyles.districtFallbackRowWrap}>
+            <div
+              key={d.id}
+              role="listitem"
+              className={layoutStyles.districtFallbackRowWrap}
+            >
               <button
                 type="button"
                 tabIndex={0}
@@ -337,9 +463,13 @@ function DistrictList({
                 aria-label={`${d.nameEn}${d.nameTe ? ` (${d.nameTe})` : ""} district with ${d.templeCount} published temples`}
               >
                 <span className={layoutStyles.districtFallbackItemText}>
-                  <span className={layoutStyles.districtFallbackItemName}>{d.nameEn}</span>
+                  <span className={layoutStyles.districtFallbackItemName}>
+                    {d.nameEn}
+                  </span>
                   {d.nameTe && (
-                    <span className={layoutStyles.districtFallbackItemNative}>{d.nameTe}</span>
+                    <span className={layoutStyles.districtFallbackItemNative}>
+                      {d.nameTe}
+                    </span>
                   )}
                 </span>
                 <span className={layoutStyles.districtFallbackItemCount}>
@@ -351,7 +481,10 @@ function DistrictList({
         )}
       </div>
       <noscript>
-        <p>JavaScript is disabled — district list is available from public-catalog-service without the interactive map.</p>
+        <p>
+          JavaScript is disabled — district list is available from
+          public-catalog-service without the interactive map.
+        </p>
       </noscript>
     </div>
   );
@@ -389,7 +522,12 @@ export function AtlasMap({
   const padRight = resolvedPadding.right;
   const padBottom = resolvedPadding.bottom;
   const padLeft = resolvedPadding.left;
-  const paddingRef = useRef<MapPadding>({ top: padTop, right: padRight, bottom: padBottom, left: padLeft });
+  const paddingRef = useRef<MapPadding>({
+    top: padTop,
+    right: padRight,
+    bottom: padBottom,
+    left: padLeft,
+  });
   const viewportTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   // Locate-me state. Refs mirror state for use inside map and geolocation listeners.
@@ -397,7 +535,9 @@ export function AtlasMap({
   // Overview framing: the state/country bounds the map opened on, and whether the
   // user has moved the camera by hand since. While untouched, padding changes
   // (sheet snaps, panel, bottom strips) refit those bounds into the visible area.
-  const overviewBoundsRef = useRef<[[number, number], [number, number]] | null>(null);
+  const overviewBoundsRef = useRef<[[number, number], [number, number]] | null>(
+    null,
+  );
   const userMovedRef = useRef(false);
   const locateModeRef = useRef<LocateMode>("idle");
   const selectedDistrictRef = useRef(selectedDistrict);
@@ -431,15 +571,16 @@ export function AtlasMap({
     ? `/api/v1/temples?district=${encodeURIComponent(selectedDistrict)}&limit=100`
     : null;
 
-  const { data: districtTemplesData } = useSWR(
-    templeApiUrl,
-    fetcher,
-    { dedupingInterval: 30000, keepPreviousData: true, revalidateOnFocus: false }
-  );
+  const { data: districtTemplesData } = useSWR(templeApiUrl, fetcher, {
+    dedupingInterval: 30000,
+    keepPreviousData: true,
+    revalidateOnFocus: false,
+  });
 
   const districtTemples = useMemo(() => {
     if (!districtTemplesData) return [];
-    const raw: any[] = districtTemplesData.items || districtTemplesData.data || [];
+    const raw: any[] =
+      districtTemplesData.items || districtTemplesData.data || [];
     // single-pass map + filter + dedupe (js-combine-iterations)
     const seen = new Set<string>();
     const deduped: Array<{
@@ -457,8 +598,12 @@ export function AtlasMap({
       districtSlug?: string;
     }> = [];
     for (const t of raw) {
-      const lat = (t as any).location?.latitude ?? (t as any).lat ?? (t as any).latitude;
-      const lng = (t as any).location?.longitude ?? (t as any).lng ?? (t as any).longitude;
+      const lat =
+        (t as any).location?.latitude ?? (t as any).lat ?? (t as any).latitude;
+      const lng =
+        (t as any).location?.longitude ??
+        (t as any).lng ??
+        (t as any).longitude;
       if (typeof lat !== "number" || typeof lng !== "number") continue;
       const settings: string[] = Array.isArray((t as any).settings)
         ? (t as any).settings
@@ -469,11 +614,20 @@ export function AtlasMap({
       let icon: "mountain" | "waves" | "building-2" | "trees" = "building-2";
       const low = String(firstSetting).toLowerCase();
       if (low.includes("hill") || low.includes("mountain")) icon = "mountain";
-      else if (low.includes("river") || low.includes("coast") || low.includes("water"))
+      else if (
+        low.includes("river") ||
+        low.includes("coast") ||
+        low.includes("water")
+      )
         icon = "waves";
       else if (low.includes("forest") || low.includes("tree")) icon = "trees";
       const mapped = {
-        id: String((t as any).slug || (t as any).canonicalSlug || (t as any).canonical_slug || (t as any).id),
+        id: String(
+          (t as any).slug ||
+            (t as any).canonicalSlug ||
+            (t as any).canonical_slug ||
+            (t as any).id,
+        ),
         name:
           (t as any).name?.primary ||
           (t as any).name_en ||
@@ -485,11 +639,14 @@ export function AtlasMap({
         deity: String((t as any).tradition || (t as any).deity || "Unknown"),
         traditionSlug: (t as any).traditionSlug || null,
         setting: String(firstSetting),
-        settingSlugs: Array.isArray((t as any).settingSlugs) ? (t as any).settingSlugs : [],
+        settingSlugs: Array.isArray((t as any).settingSlugs)
+          ? (t as any).settingSlugs
+          : [],
         settingIcon: icon,
         features: Array.isArray((t as any).features) ? (t as any).features : [],
         locality: String((t as any).locality || (t as any).locality_en || ""),
-        districtSlug: (t as any).districtSlug || (t as any).district?.slug || undefined,
+        districtSlug:
+          (t as any).districtSlug || (t as any).district?.slug || undefined,
       };
       if (seen.has(mapped.id)) continue;
       seen.add(mapped.id);
@@ -606,16 +763,27 @@ export function AtlasMap({
 
   // Padding changes ease the camera so content re-centres in the visible area
   useEffect(() => {
-    paddingRef.current = { top: padTop, right: padRight, bottom: padBottom, left: padLeft };
+    paddingRef.current = {
+      top: padTop,
+      right: padRight,
+      bottom: padBottom,
+      left: padLeft,
+    };
     const map = mapRef.current;
     if (!map || !mapReady) return;
     try {
       const bounds = overviewBoundsRef.current;
       const untouchedOverview =
-        bounds && !userMovedRef.current && !selectedDistrictRef.current && !selectedTempleRef.current &&
+        bounds &&
+        !userMovedRef.current &&
+        !selectedDistrictRef.current &&
+        !selectedTempleRef.current &&
         locateModeRef.current === "idle";
       if (untouchedOverview) {
-        map.fitBounds(bounds, { padding: paddingRef.current, duration: motionMs(250) });
+        map.fitBounds(bounds, {
+          padding: paddingRef.current,
+          duration: motionMs(250),
+        });
       } else {
         map.easeTo({ padding: paddingRef.current, duration: motionMs(250) });
       }
@@ -634,7 +802,11 @@ export function AtlasMap({
   }, [locateMessage]);
 
   const stopLocate = useCallback(() => {
-    if (watchIdRef.current != null && typeof navigator !== "undefined" && navigator.geolocation) {
+    if (
+      watchIdRef.current != null &&
+      typeof navigator !== "undefined" &&
+      navigator.geolocation
+    ) {
       navigator.geolocation.clearWatch(watchIdRef.current);
     }
     watchIdRef.current = null;
@@ -646,18 +818,25 @@ export function AtlasMap({
     onUserLocationRef.current?.(null);
   }, [setLocate]);
 
-  const flyToFix = useCallback((map: any, loc: UserLocation, minZoom: number) => {
-    const p = paddingRef.current;
-    map.flyTo({
-      center: [loc.lng, loc.lat],
-      zoom: Math.max(map.getZoom(), minZoom),
-      duration: motionMs(600),
-      padding: p,
-    });
-  }, []);
+  const flyToFix = useCallback(
+    (map: any, loc: UserLocation, minZoom: number) => {
+      const p = paddingRef.current;
+      map.flyTo({
+        center: [loc.lng, loc.lat],
+        zoom: Math.max(map.getZoom(), minZoom),
+        duration: motionMs(600),
+        padding: p,
+      });
+    },
+    [],
+  );
 
   const startLocate = useCallback(() => {
-    if (typeof window === "undefined" || typeof navigator === "undefined" || !navigator.geolocation) {
+    if (
+      typeof window === "undefined" ||
+      typeof navigator === "undefined" ||
+      !navigator.geolocation
+    ) {
       showLocateMessage(LOCATE_UNAVAILABLE_MESSAGE);
       return;
     }
@@ -674,7 +853,10 @@ export function AtlasMap({
         lat: latitude,
         lng: longitude,
         accuracy: Number.isFinite(accuracy) ? accuracy : 0,
-        heading: typeof heading === "number" && Number.isFinite(heading) ? heading : null,
+        heading:
+          typeof heading === "number" && Number.isFinite(heading)
+            ? heading
+            : null,
         timestamp: pos.timestamp,
       };
       lastFixRef.current = loc;
@@ -744,7 +926,11 @@ export function AtlasMap({
   // Stop watching on unmount
   useEffect(() => {
     return () => {
-      if (watchIdRef.current != null && typeof navigator !== "undefined" && navigator.geolocation) {
+      if (
+        watchIdRef.current != null &&
+        typeof navigator !== "undefined" &&
+        navigator.geolocation
+      ) {
         navigator.geolocation.clearWatch(watchIdRef.current);
       }
       watchIdRef.current = null;
@@ -756,13 +942,16 @@ export function AtlasMap({
     if (!maplibregl) return;
     try {
       const supported =
-        typeof (maplibregl as unknown as { supported?: () => boolean }).supported === "function"
+        typeof (maplibregl as unknown as { supported?: () => boolean })
+          .supported === "function"
           ? (maplibregl as unknown as { supported: () => boolean }).supported()
           : true;
       if (!supported) {
         setWebglSupported(false);
         setFallbackMode(true);
-        setMapError("WebGL not supported — falling back to DistrictList from public-catalog-service");
+        setMapError(
+          "WebGL not supported — falling back to DistrictList from public-catalog-service",
+        );
       }
     } catch {
       setWebglSupported(false);
@@ -776,7 +965,9 @@ export function AtlasMap({
     if (!districts || districts.length === 0) {
       // Empty districts is a failure branch; we keep map but also ensure DistrictList can render empty state
       // Log for observability; don't force fallback if map can still render base geometry
-      console.warn("AtlasMap: empty districts — rendering fallback DistrictList context");
+      console.warn(
+        "AtlasMap: empty districts — rendering fallback DistrictList context",
+      );
     }
   }, [districts]);
 
@@ -798,7 +989,8 @@ export function AtlasMap({
 
     // Additional WebGL guard before construction — ensures maplibregl.supported() before mount
     if (
-      typeof (maplibregl as unknown as { supported?: () => boolean }).supported === "function" &&
+      typeof (maplibregl as unknown as { supported?: () => boolean })
+        .supported === "function" &&
       !(maplibregl as unknown as { supported: () => boolean }).supported()
     ) {
       setWebglSupported(false);
@@ -810,12 +1002,16 @@ export function AtlasMap({
 
     try {
       // Positron is OpenFreeMap's raster-free vector basemap (eliminates ~1.2 MB of ne2sr PNGs + 119 KB sprite sheet)
-      const defaultVectorStyle = "https://tiles.openfreemap.org/styles/positron";
+      const defaultVectorStyle =
+        "https://tiles.openfreemap.org/styles/positron";
       const basemapStyle: any = process.env.NEXT_PUBLIC_BASEMAP_STYLE
         ? process.env.NEXT_PUBLIC_BASEMAP_STYLE
         : defaultVectorStyle;
-      const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
-      const defaultCenter: [number, number] = isAllIndia ? [78.96, 22.5] : [80.5, 15.8];
+      const isAllIndia =
+        !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
+      const defaultCenter: [number, number] = isAllIndia
+        ? [78.96, 22.5]
+        : [80.5, 15.8];
       const defaultZoom = isAllIndia ? 4.6 : 5.5;
       const initialPadding = { ...paddingRef.current };
 
@@ -824,7 +1020,10 @@ export function AtlasMap({
         if (isAllIndia) {
           initialBounds = ALL_INDIA_BOUNDS;
         } else if (stateSlug === "andhra-pradesh") {
-          initialBounds = [[76.7, 12.6], [84.8, 19.2]];
+          initialBounds = [
+            [76.7, 12.6],
+            [84.8, 19.2],
+          ];
         } else if (districts && districts.length > 0) {
           const lngs = districts.map((d) => d.centroidLng).filter(Boolean);
           const lats = districts.map((d) => d.centroidLat).filter(Boolean);
@@ -853,12 +1052,18 @@ export function AtlasMap({
         style: basemapStyle,
         ...(initialCamera
           ? {
-              center: [initialCamera.lng, initialCamera.lat] as [number, number],
+              center: [initialCamera.lng, initialCamera.lat] as [
+                number,
+                number,
+              ],
               zoom: initialCamera.zoom,
               bearing: initialCamera.bearing ?? 0,
             }
           : initialBounds
-            ? { bounds: initialBounds, fitBoundsOptions: { padding: initialPadding } }
+            ? {
+                bounds: initialBounds,
+                fitBoundsOptions: { padding: initialPadding },
+              }
             : { center: defaultCenter, zoom: defaultZoom }),
         minZoom: 3.5,
         maxZoom: 16,
@@ -878,30 +1083,90 @@ export function AtlasMap({
 
       // Branch 3: map.on(error) — style/pmtile fetch must NOT hide map; only fatal canvas/worker falls back
       const onError = (e: unknown) => {
-        const err = e as { error?: { message?: string; status?: number }; status?: number; message?: string };
-        const msg = err?.error?.message || err?.message || String(e) || "Map error";
+        const err = e as {
+          error?: { message?: string; status?: number };
+          status?: number;
+          message?: string;
+        };
+        const msg =
+          err?.error?.message || err?.message || String(e) || "Map error";
         const status = err?.error?.status || err?.status;
         // Non-fatal: style tiles or PMTiles 404/429/range — keep warm style + DistrictList available via toast, don't hide map
-        if (msg.includes("Failed to fetch") && (msg.includes("carto") || msg.includes("openstreetmap") || msg.includes("openfreemap") || msg.includes("liberty") || msg.includes("pmtiles") || msg.includes("PMTiles") || msg.includes("Range") || msg.includes("404") || msg.includes("429") || msg.toLowerCase().includes("rate limit"))) {
-          console.warn("AtlasMap style/tiles/pmtile fetch failed — keeping local warm style, not DistrictList", msg);
+        if (
+          msg.includes("Failed to fetch") &&
+          (msg.includes("carto") ||
+            msg.includes("openstreetmap") ||
+            msg.includes("openfreemap") ||
+            msg.includes("liberty") ||
+            msg.includes("pmtiles") ||
+            msg.includes("PMTiles") ||
+            msg.includes("Range") ||
+            msg.includes("404") ||
+            msg.includes("429") ||
+            msg.toLowerCase().includes("rate limit"))
+        ) {
+          console.warn(
+            "AtlasMap style/tiles/pmtile fetch failed — keeping local warm style, not DistrictList",
+            msg,
+          );
           if (msg.includes("openfreemap") || msg.includes("liberty")) {
-            try { map.setStyle({ version: 8, name: "Bharat Kshetra", sources: {}, layers: [{ id: "background", type: "background", paint: { "background-color": mapPalette.land } }] } as any); } catch {}
+            try {
+              map.setStyle({
+                version: 8,
+                name: "Bharat Kshetra",
+                sources: {},
+                layers: [
+                  {
+                    id: "background",
+                    type: "background",
+                    paint: { "background-color": mapPalette.land },
+                  },
+                ],
+              } as any);
+            } catch {}
           }
           if (msg.includes("pmtiles") || msg.includes("PMTiles")) {
-            console.warn("PMTiles tile fetch failed (likely 404 or CORS) — GeoJSON districts remain visible");
+            console.warn(
+              "PMTiles tile fetch failed (likely 404 or CORS) — GeoJSON districts remain visible",
+            );
           }
-          if (msg.includes("429") || msg.toLowerCase().includes("rate limit")) showToast("Map data rate limited (429). Retrying — showing cached view.");
-          if (status === 404 || msg.includes("404")) showToast("Map tiles unavailable (404) — showing cached districts.");
+          if (msg.includes("429") || msg.toLowerCase().includes("rate limit"))
+            showToast(
+              "Map data rate limited (429). Retrying — showing cached view.",
+            );
+          if (status === 404 || msg.includes("404"))
+            showToast(
+              "Map tiles unavailable (404) — showing cached districts.",
+            );
           return;
         }
-        if (status === 429 || status === 404 || msg.includes("429") || msg.includes("404") || msg.toLowerCase().includes("rate limit") || msg.toLowerCase().includes("too many requests")) {
+        if (
+          status === 429 ||
+          status === 404 ||
+          msg.includes("429") ||
+          msg.includes("404") ||
+          msg.toLowerCase().includes("rate limit") ||
+          msg.toLowerCase().includes("too many requests")
+        ) {
           const is404 = status === 404 || msg.includes("404");
-          showToast(is404 ? "Map tiles unavailable — district list remains available." : "Too many requests — map tiles rate limited (429). Please wait a moment and try again.");
-          console.warn(is404 ? "AtlasMap 404 tile not found:" : "AtlasMap 429 rate limit:", msg);
+          showToast(
+            is404
+              ? "Map tiles unavailable — district list remains available."
+              : "Too many requests — map tiles rate limited (429). Please wait a moment and try again.",
+          );
+          console.warn(
+            is404 ? "AtlasMap 404 tile not found:" : "AtlasMap 429 rate limit:",
+            msg,
+          );
           // 404/429 on tiles is non-fatal — keep map, don't fallback to list-only mode
-          if (msg.toLowerCase().includes("pmtiles") || msg.includes("404")) return;
+          if (msg.toLowerCase().includes("pmtiles") || msg.includes("404"))
+            return;
         }
-        console.error("AtlasMap map.on(error) — falling back to DistrictList:", msg, e);
+        console.error(
+          "AtlasMap map.on(error) — falling back to DistrictList:",
+          msg,
+          e,
+        );
         setMapError(msg);
         setFallbackMode(true);
         showToast("Map failed to load — showing district list fallback.");
@@ -971,7 +1236,8 @@ export function AtlasMap({
         });
 
         // Live PostGIS Mapbox Vector Tile (MVT) source serving all 33,000+ published temples pan-India
-        const tileOrigin = typeof window !== "undefined" ? window.location.origin : "";
+        const tileOrigin =
+          typeof window !== "undefined" ? window.location.origin : "";
         const mvtStateParam =
           stateSlug && stateSlug !== "all" && stateSlug !== "pan-india"
             ? `?state=${encodeURIComponent(stateSlug)}`
@@ -1033,7 +1299,8 @@ export function AtlasMap({
           },
         });
 
-        const apOverlayVisibility = stateSlug === "andhra-pradesh" ? "visible" : "none";
+        const apOverlayVisibility =
+          stateSlug === "andhra-pradesh" ? "visible" : "none";
 
         map.addLayer({
           id: "district-fill",
@@ -1042,7 +1309,12 @@ export function AtlasMap({
           layout: { visibility: apOverlayVisibility },
           paint: {
             "fill-color": ["get", "color"],
-            "fill-opacity": ["case", ["boolean", ["feature-state", "hover"], false], 0.72, 0.55],
+            "fill-opacity": [
+              "case",
+              ["boolean", ["feature-state", "hover"], false],
+              0.72,
+              0.55,
+            ],
           },
         });
 
@@ -1090,7 +1362,7 @@ export function AtlasMap({
                 " · ",
                 { "font-scale": 0.85, "text-color": palette.inkMuted },
                 ["to-string", ["get", "templeCount"]],
-                { "font-scale": 0.95, "text-color": mapPalette.selected }
+                { "font-scale": 0.95, "text-color": mapPalette.selected },
               ],
               "text-size": 10.5,
               "text-allow-overlap": false,
@@ -1125,11 +1397,35 @@ export function AtlasMap({
               ["linear"],
               ["zoom"],
               4,
-              ["match", ["get", "prominence"], "flagship", 3.5, "standard", 2.2, 1.6],
+              [
+                "match",
+                ["get", "prominence"],
+                "flagship",
+                3.5,
+                "standard",
+                2.2,
+                1.6,
+              ],
               8,
-              ["match", ["get", "prominence"], "flagship", 5.5, "standard", 3.8, 2.6],
+              [
+                "match",
+                ["get", "prominence"],
+                "flagship",
+                5.5,
+                "standard",
+                3.8,
+                2.6,
+              ],
               12,
-              ["match", ["get", "prominence"], "flagship", 7.5, "standard", 5.5, 4.2],
+              [
+                "match",
+                ["get", "prominence"],
+                "flagship",
+                7.5,
+                "standard",
+                5.5,
+                4.2,
+              ],
             ],
             "circle-opacity": [
               "interpolate",
@@ -1141,7 +1437,13 @@ export function AtlasMap({
               0.92,
             ],
             "circle-stroke-color": palette.ink,
-            "circle-stroke-width": ["match", ["get", "prominence"], "flagship", 2.2, 1.2],
+            "circle-stroke-width": [
+              "match",
+              ["get", "prominence"],
+              "flagship",
+              2.2,
+              1.2,
+            ],
           },
         });
 
@@ -1155,7 +1457,17 @@ export function AtlasMap({
           filter: ["boolean", false],
           paint: {
             "circle-color": palette.paperRaised,
-            "circle-radius": ["interpolate", ["linear"], ["zoom"], 4, 5.5, 8, 7.5, 12, 10],
+            "circle-radius": [
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              4,
+              5.5,
+              8,
+              7.5,
+              12,
+              10,
+            ],
             "circle-stroke-color": palette.ink,
             "circle-stroke-width": 2,
           },
@@ -1194,7 +1506,15 @@ export function AtlasMap({
           filter: ["has", "point_count"],
           paint: {
             "circle-color": palette.ink,
-            "circle-radius": ["step", ["get", "point_count"], 14, 10, 18, 30, 22],
+            "circle-radius": [
+              "step",
+              ["get", "point_count"],
+              14,
+              10,
+              18,
+              30,
+              22,
+            ],
             "circle-stroke-color": palette.ink,
             "circle-stroke-width": 1,
           },
@@ -1230,7 +1550,12 @@ export function AtlasMap({
               palette.paperRaised,
               mapPalette.pinApproximate,
             ],
-            "circle-radius": ["case", ["boolean", ["get", "selected"], false], 7, 6],
+            "circle-radius": [
+              "case",
+              ["boolean", ["get", "selected"], false],
+              7,
+              6,
+            ],
             "circle-stroke-color": [
               "case",
               ["boolean", ["get", "selected"], false],
@@ -1251,20 +1576,26 @@ export function AtlasMap({
           const distSlug = isMvt ? props?.district_slug : undefined;
           const coords = feat?.geometry?.coordinates;
           if (slug && Array.isArray(coords)) {
-            templeCoordsRef.current.set(String(slug), [Number(coords[0]), Number(coords[1])]);
+            templeCoordsRef.current.set(String(slug), [
+              Number(coords[0]),
+              Number(coords[1]),
+            ]);
           }
           if (distSlug) {
             // The district fly would pull the temple out of frame; the temple camera handles framing.
             skipDistrictFlyRef.current = String(distSlug);
             setTimeout(() => {
-              if (skipDistrictFlyRef.current === String(distSlug)) skipDistrictFlyRef.current = null;
+              if (skipDistrictFlyRef.current === String(distSlug))
+                skipDistrictFlyRef.current = null;
             }, 500);
             onDistrictSelectRef.current(String(distSlug));
           }
           if (slug) onTempleSelectRef.current(String(slug));
         };
 
-        const canHover = typeof window !== "undefined" && !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
+        const canHover =
+          typeof window !== "undefined" &&
+          !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches;
         const pinPopup = new maplibregl.Popup({
           closeButton: false,
           closeOnClick: false,
@@ -1301,16 +1632,23 @@ export function AtlasMap({
           hoveredPinKey = key;
           map.setFilter("temples-mvt-hover", [
             "==",
-            ["to-string", ["coalesce", ["get", "canonical_slug"], ["get", "id"]]],
+            [
+              "to-string",
+              ["coalesce", ["get", "canonical_slug"], ["get", "id"]],
+            ],
             key,
           ]);
           const nameEn = props?.name_en;
           const coords = hit.geometry?.coordinates;
           if (nameEn && Array.isArray(coords)) {
             const el = document.createElement("div");
-            el.style.cssText = "font-size:12px;font-weight:600;color:var(--color-text-primary);padding:2px 4px;";
+            el.style.cssText =
+              "font-size:12px;font-weight:600;color:var(--color-text-primary);padding:2px 4px;";
             el.textContent = String(nameEn);
-            pinPopup.setLngLat(coords as [number, number]).setDOMContent(el).addTo(map);
+            pinPopup
+              .setLngLat(coords as [number, number])
+              .setDOMContent(el)
+              .addTo(map);
           }
         });
         map.getCanvasContainer().addEventListener("mouseleave", clearPinHover);
@@ -1321,7 +1659,8 @@ export function AtlasMap({
           if (hit) {
             if (hit.layer?.id === "temples-cluster") {
               // Cluster tap: expand, keeping the padded framing
-              const clusterId = hit.properties?.cluster_id as number | undefined;
+              const clusterId = hit.properties?.cluster_id as
+                number | undefined;
               const coords = (hit.geometry as any).coordinates;
               const source = map.getSource("temples") as any;
               if (clusterId != null && source?.getClusterExpansionZoom) {
@@ -1329,14 +1668,27 @@ export function AtlasMap({
                 if (maybePromise && typeof maybePromise.then === "function") {
                   maybePromise
                     .then((zoom: number) => {
-                      map.easeTo({ center: coords, zoom, duration: motionMs(400), padding: paddingRef.current });
+                      map.easeTo({
+                        center: coords,
+                        zoom,
+                        duration: motionMs(400),
+                        padding: paddingRef.current,
+                      });
                     })
                     .catch(() => {});
                 } else {
-                  source.getClusterExpansionZoom(clusterId, (err: any, zoom: number) => {
-                    if (err) return;
-                    map.easeTo({ center: coords, zoom, duration: motionMs(400), padding: paddingRef.current });
-                  });
+                  source.getClusterExpansionZoom(
+                    clusterId,
+                    (err: any, zoom: number) => {
+                      if (err) return;
+                      map.easeTo({
+                        center: coords,
+                        zoom,
+                        duration: motionMs(400),
+                        padding: paddingRef.current,
+                      });
+                    },
+                  );
                 }
               }
               return;
@@ -1348,7 +1700,9 @@ export function AtlasMap({
             layers: ["district-fill"],
           });
           if (clickedFeatures.length > 0) {
-            const slug = (clickedFeatures[0].properties?.id as string) || (clickedFeatures[0].properties?.slug as string);
+            const slug =
+              (clickedFeatures[0].properties?.id as string) ||
+              (clickedFeatures[0].properties?.slug as string);
             if (slug) {
               onDistrictSelectRef.current(slug);
             }
@@ -1389,13 +1743,19 @@ export function AtlasMap({
             // Clear previous hover feature-state
             if (hoveredId) {
               try {
-                map.setFeatureState({ source: "districts", id: hoveredId }, { hover: false });
+                map.setFeatureState(
+                  { source: "districts", id: hoveredId },
+                  { hover: false },
+                );
               } catch {}
             }
             hoveredId = featureId;
             // Resilience: hover fill-opacity 0.85 via feature-state, outline via line-opacity
             try {
-              map.setFeatureState({ source: "districts", id: hoveredId }, { hover: true });
+              map.setFeatureState(
+                { source: "districts", id: hoveredId },
+                { hover: true },
+              );
             } catch {}
             map.setFilter("district-hover", ["==", ["get", "id"], hoveredId]);
             map.setPaintProperty("district-hover", "line-opacity", 1);
@@ -1407,7 +1767,10 @@ export function AtlasMap({
           map.setPaintProperty("district-hover", "line-opacity", 0);
           if (hoveredId) {
             try {
-              map.setFeatureState({ source: "districts", id: hoveredId }, { hover: false });
+              map.setFeatureState(
+                { source: "districts", id: hoveredId },
+                { hover: false },
+              );
             } catch {}
           }
           hoveredId = null;
@@ -1418,7 +1781,11 @@ export function AtlasMap({
 
         // If page loaded with ?district= already (deep link), fly to that district and show its temples after tiles ready
         if (initialSelectedDistrict) {
-          const d = districts.find((x) => x.slug === initialSelectedDistrict || x.id === initialSelectedDistrict);
+          const d = districts.find(
+            (x) =>
+              x.slug === initialSelectedDistrict ||
+              x.id === initialSelectedDistrict,
+          );
           if (d) {
             setTimeout(() => {
               try {
@@ -1453,7 +1820,10 @@ export function AtlasMap({
         }
 
         // User location (locate me): accuracy disc, heading wedge, dot. Added last so it sits on top.
-        map.addSource("user-location", { type: "geojson", data: USER_LOCATION_EMPTY });
+        map.addSource("user-location", {
+          type: "geojson",
+          data: USER_LOCATION_EMPTY,
+        });
         map.addLayer({
           id: "user-accuracy-fill",
           type: "fill",
@@ -1466,7 +1836,11 @@ export function AtlasMap({
           type: "line",
           source: "user-location",
           filter: ["==", ["get", "kind"], "accuracy"],
-          paint: { "line-color": palette.waterLabel, "line-opacity": 0.35, "line-width": 1 },
+          paint: {
+            "line-color": palette.waterLabel,
+            "line-opacity": 0.35,
+            "line-width": 1,
+          },
         });
         map.addLayer({
           id: "user-heading",
@@ -1489,7 +1863,9 @@ export function AtlasMap({
         });
         const lastFix = lastFixRef.current;
         if (lastFix) {
-          map.getSource("user-location")?.setData?.(userLocationFeatures(lastFix));
+          map
+            .getSource("user-location")
+            ?.setData?.(userLocationFeatures(lastFix));
         }
 
         // Sanitize vector basemap for India (works on both Positron and Liberty styles)
@@ -1497,11 +1873,23 @@ export function AtlasMap({
           const styleLayers = map.getStyle()?.layers || [];
           for (const layer of styleLayers) {
             const id = layer.id;
-            if (id.startsWith("soi-") || id.startsWith("district-") || id.startsWith("temples-") || id.startsWith("user-")) continue;
+            if (
+              id.startsWith("soi-") ||
+              id.startsWith("district-") ||
+              id.startsWith("temples-") ||
+              id.startsWith("user-")
+            )
+              continue;
             if (layer.type === "background") {
-              try { map.setPaintProperty(id, "background-color", mapPalette.land); } catch {}
+              try {
+                map.setPaintProperty(id, "background-color", mapPalette.land);
+              } catch {}
             }
-            if (id.includes("boundary") || id.includes("disputed") || id.includes("admin")) {
+            if (
+              id.includes("boundary") ||
+              id.includes("disputed") ||
+              id.includes("admin")
+            ) {
               map.setLayoutProperty(id, "visibility", "none");
               continue;
             }
@@ -1509,7 +1897,10 @@ export function AtlasMap({
               map.setLayoutProperty(id, "visibility", "none");
               continue;
             }
-            if (layer.type === "symbol" && (id.includes("label") || id.includes("place"))) {
+            if (
+              layer.type === "symbol" &&
+              (id.includes("label") || id.includes("place"))
+            ) {
               map.setLayoutProperty(id, "text-field", [
                 "coalesce",
                 ["get", "name_en"],
@@ -1534,27 +1925,45 @@ export function AtlasMap({
       let ro: ResizeObserver | null = null;
       try {
         if (typeof ResizeObserver !== "undefined" && mapContainer.current) {
-          ro = new ResizeObserver(() => { try { map.resize(); } catch {} });
+          ro = new ResizeObserver(() => {
+            try {
+              map.resize();
+            } catch {}
+          });
           ro.observe(mapContainer.current);
           // also observe map-area parent for grid dvh changes
           const parent = mapContainer.current.parentElement;
           if (parent) ro.observe(parent);
         }
         // window resize/orientation fallback
-        const onWinResize = () => { try { map.resize(); } catch {} };
+        const onWinResize = () => {
+          try {
+            map.resize();
+          } catch {}
+        };
         window.addEventListener("resize", onWinResize);
-        (map as unknown as { _dvaraWinResize?: () => void })._dvaraWinResize = onWinResize;
+        (map as unknown as { _dvaraWinResize?: () => void })._dvaraWinResize =
+          onWinResize;
       } catch {}
 
       return () => {
-        try { ro?.disconnect(); } catch {}
         try {
-          const w = (map as unknown as { _dvaraWinResize?: () => void })._dvaraWinResize;
+          ro?.disconnect();
+        } catch {}
+        try {
+          const w = (map as unknown as { _dvaraWinResize?: () => void })
+            ._dvaraWinResize;
           if (w) window.removeEventListener("resize", w);
         } catch {}
-        try { map.off("error", onError); } catch {}
-        try { map.off("styledata", onStyleData); } catch {}
-        try { map.remove(); } catch {}
+        try {
+          map.off("error", onError);
+        } catch {}
+        try {
+          map.off("styledata", onStyleData);
+        } catch {}
+        try {
+          map.remove();
+        } catch {}
         mapRef.current = null;
         initializedRef.current = false;
         setMapReady(false);
@@ -1564,7 +1973,9 @@ export function AtlasMap({
       const msg = err instanceof Error ? err.message : String(err);
       console.error("MapLibre initialization failed:", err);
       if (msg.includes("429") || msg.toLowerCase().includes("rate limit")) {
-        showToast("Map initialization rate limited (429). Showing district list fallback.");
+        showToast(
+          "Map initialization rate limited (429). Showing district list fallback.",
+        );
       } else {
         showToast("Map failed to initialize — showing district list fallback.");
       }
@@ -1573,7 +1984,14 @@ export function AtlasMap({
       initializedRef.current = false;
       setMapReady(false);
     }
-  }, [maplibregl, webglSupported, fallbackMode, districts.length, mapError, showToast]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [
+    maplibregl,
+    webglSupported,
+    fallbackMode,
+    districts.length,
+    mapError,
+    showToast,
+  ]);  
 
   // Update district visuals and markers when selection or filters change — vector districts: no setData, use feature-state + paint case
   useEffect(() => {
@@ -1612,10 +2030,11 @@ export function AtlasMap({
       ]);
 
       const district = districts.find(
-        (d) => d.slug === selectedDistrict || d.id === selectedDistrict
+        (d) => d.slug === selectedDistrict || d.id === selectedDistrict,
       );
       // Fly only when the district itself changes (not on every temple, filter or data update)
-      const districtChanged = prevSelectedDistrictRef.current !== selectedDistrict;
+      const districtChanged =
+        prevSelectedDistrictRef.current !== selectedDistrict;
       const skipDistrictFly = skipDistrictFlyRef.current === selectedDistrict;
       if (districtChanged && skipDistrictFly) skipDistrictFlyRef.current = null;
       if (district && districtChanged && !skipDistrictFly) {
@@ -1671,7 +2090,10 @@ export function AtlasMap({
           onTempleSelectRef.current(t.id);
         });
         try {
-          const marker = new maplibregl.Marker({ element: el, anchor: "bottom" })
+          const marker = new maplibregl.Marker({
+            element: el,
+            anchor: "bottom",
+          })
             .setLngLat([t.lng, t.lat])
             .addTo(map);
           markersRef.current.push(marker);
@@ -1682,7 +2104,11 @@ export function AtlasMap({
       const pinnedIds = activeTemplesToRender.map((t) => t.id);
       const notPinned = [
         "!",
-        ["in", ["coalesce", ["get", "canonical_slug"], ["to-string", ["get", "id"]]], ["literal", pinnedIds]],
+        [
+          "in",
+          ["coalesce", ["get", "canonical_slug"], ["to-string", ["get", "id"]]],
+          ["literal", pinnedIds],
+        ],
       ];
       ["temples-mvt-dots", "temples-mvt-labels"].forEach((layerId) => {
         try {
@@ -1704,18 +2130,17 @@ export function AtlasMap({
       // Initial mount bounds are already set synchronously in map.on("load") with duration: 0,
       // avoiding a double zoom/tile fetch wave (z=4 -> z=5) during initial page load.
       const shouldRefit =
-        prevSelectedDistrictRef.current !== null || prevStateSlugRef.current !== stateSlug;
+        prevSelectedDistrictRef.current !== null ||
+        prevStateSlugRef.current !== stateSlug;
       if (shouldRefit) {
-        const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
+        const isAllIndia =
+          !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
         try {
           if (isAllIndia) {
-            map.fitBounds(
-              ALL_INDIA_BOUNDS,
-              {
-                padding: paddingRef.current,
-                duration: motionMs(400),
-              }
-            );
+            map.fitBounds(ALL_INDIA_BOUNDS, {
+              padding: paddingRef.current,
+              duration: motionMs(400),
+            });
           } else if (stateSlug === "andhra-pradesh") {
             map.fitBounds(
               [
@@ -1725,11 +2150,15 @@ export function AtlasMap({
               {
                 padding: paddingRef.current,
                 duration: motionMs(400),
-              }
+              },
             );
           } else if (districts.length > 0) {
-            const lngs = districts.map((d) => d.centroidLng).filter((n) => typeof n === "number");
-            const lats = districts.map((d) => d.centroidLat).filter((n) => typeof n === "number");
+            const lngs = districts
+              .map((d) => d.centroidLng)
+              .filter((n) => typeof n === "number");
+            const lats = districts
+              .map((d) => d.centroidLat)
+              .filter((n) => typeof n === "number");
             if (lngs.length > 0 && lats.length > 0) {
               const minLng = Math.min(...lngs) - 0.5;
               const maxLng = Math.max(...lngs) + 0.5;
@@ -1743,7 +2172,7 @@ export function AtlasMap({
                 {
                   padding: paddingRef.current,
                   duration: motionMs(400),
-                }
+                },
               );
             }
           }
@@ -1752,7 +2181,20 @@ export function AtlasMap({
     }
     prevSelectedDistrictRef.current = selectedDistrict;
     prevStateSlugRef.current = stateSlug;
-  }, [selectedDistrict, selectedTemple, districts, filters, fallbackMode, webglSupported, mapError, showToast, districtTemples, maplibregl, mapReady, stateSlug]);
+  }, [
+    selectedDistrict,
+    selectedTemple,
+    districts,
+    filters,
+    fallbackMode,
+    webglSupported,
+    mapError,
+    showToast,
+    districtTemples,
+    maplibregl,
+    mapReady,
+    stateSlug,
+  ]);
 
   // Selection camera: fly to a newly selected temple at >= z12.5, padded. Skip the fly when the
   // temple is already in the middle 60% of the visible area; the selected ring is paint-driven either way.
@@ -1797,7 +2239,14 @@ export function AtlasMap({
     } catch {
       // map destroyed mid-flight — nothing to frame
     }
-  }, [selectedTemple, districtTemples, mapReady, fallbackMode, webglSupported, mapError]);
+  }, [
+    selectedTemple,
+    districtTemples,
+    mapReady,
+    fallbackMode,
+    webglSupported,
+    mapError,
+  ]);
 
   // Keep live PostGIS MVT vector tiles & AP district polygon visibility synchronized only when stateSlug changes
   useEffect(() => {
@@ -1808,7 +2257,8 @@ export function AtlasMap({
     if (!map) return;
     const mvtSource = map.getSource("temples-mvt") as any;
     if (mvtSource && typeof mvtSource.setTiles === "function") {
-      const origin = typeof window !== "undefined" ? window.location.origin : "";
+      const origin =
+        typeof window !== "undefined" ? window.location.origin : "";
       const param =
         stateSlug && stateSlug !== "all" && stateSlug !== "pan-india"
           ? `?state=${encodeURIComponent(stateSlug)}`
@@ -1818,7 +2268,12 @@ export function AtlasMap({
       } catch {}
     }
     const apVis = stateSlug === "andhra-pradesh" ? "visible" : "none";
-    ["district-fill", "district-stroke", "district-hover", "district-label"].forEach((layerId) => {
+    [
+      "district-fill",
+      "district-stroke",
+      "district-hover",
+      "district-label",
+    ].forEach((layerId) => {
       try {
         if (map.getLayer(layerId)) {
           map.setLayoutProperty(layerId, "visibility", apVis);
@@ -1844,12 +2299,21 @@ export function AtlasMap({
     if (onResetView) {
       onResetView();
     } else {
-      const isAllIndia = !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
+      const isAllIndia =
+        !stateSlug || stateSlug === "all" || stateSlug === "pan-india";
       try {
         if (isAllIndia) {
-          mapRef.current?.fitBounds(ALL_INDIA_BOUNDS, { duration: motionMs(400), padding: paddingRef.current });
+          mapRef.current?.fitBounds(ALL_INDIA_BOUNDS, {
+            duration: motionMs(400),
+            padding: paddingRef.current,
+          });
         } else {
-          mapRef.current?.easeTo({ center: [80.5, 15.8], zoom: 6.0, duration: motionMs(400), padding: paddingRef.current });
+          mapRef.current?.easeTo({
+            center: [80.5, 15.8],
+            zoom: 6.0,
+            duration: motionMs(400),
+            padding: paddingRef.current,
+          });
         }
       } catch {}
     }
@@ -1857,15 +2321,24 @@ export function AtlasMap({
 
   // Compass: reset bearing and pitch to north-up
   const handleCompass = useCallback(() => {
-    mapRef.current?.easeTo({ bearing: 0, pitch: 0, duration: motionMs(300), padding: paddingRef.current });
+    mapRef.current?.easeTo({
+      bearing: 0,
+      pitch: 0,
+      duration: motionMs(300),
+      padding: paddingRef.current,
+    });
   }, []);
 
   // Keyboard handler for districts — Enter/Space selects focused district (a11y)
   const handleMapKeyDown = useCallback(
     (e: React.KeyboardEvent) => {
       // Branch: keyboard Enter/Space select districts when map container focused
-      const targetSlug = focusedDistrict || selectedDistrict || districts[0]?.slug;
-      if ((e.key === "Enter" || e.key === " " || e.key === "Spacebar") && targetSlug) {
+      const targetSlug =
+        focusedDistrict || selectedDistrict || districts[0]?.slug;
+      if (
+        (e.key === "Enter" || e.key === " " || e.key === "Spacebar") &&
+        targetSlug
+      ) {
         e.preventDefault();
         onDistrictSelect(targetSlug);
       }
@@ -1873,7 +2346,8 @@ export function AtlasMap({
       if (e.key === "ArrowRight" || e.key === "ArrowDown") {
         e.preventDefault();
         const idx = districts.findIndex((d) => d.slug === focusedDistrict);
-        const next = districts[Math.min(idx + 1, districts.length - 1)] || districts[0];
+        const next =
+          districts[Math.min(idx + 1, districts.length - 1)] || districts[0];
         if (next) setFocusedDistrict(next.slug);
       }
       if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
@@ -1883,7 +2357,7 @@ export function AtlasMap({
         if (prev) setFocusedDistrict(prev.slug);
       }
     },
-    [focusedDistrict, selectedDistrict, districts, onDistrictSelect]
+    [focusedDistrict, selectedDistrict, districts, onDistrictSelect],
   );
 
   const locateLabel =
@@ -1906,9 +2380,7 @@ export function AtlasMap({
   // Show loading while maplibre chunk loads (bundle-dynamic-imports)
   if (!maplibregl && !fallbackMode && !mapError && webglSupported) {
     return (
-      <div className={layoutStyles.mapEngineLoading}>
-        Loading map engine…
-      </div>
+      <div className={layoutStyles.mapEngineLoading}>Loading map engine…</div>
     );
   }
 
@@ -1945,7 +2417,10 @@ export function AtlasMap({
             {toastMessage}
           </div>
         )}
-        <div className={overlayStyles.mapTools} aria-label="Map controls fallback">
+        <div
+          className={overlayStyles.mapTools}
+          aria-label="Map controls fallback"
+        >
           <button
             className={overlayStyles.mapTool}
             type="button"
@@ -1976,14 +2451,23 @@ export function AtlasMap({
       tabIndex={0}
       onKeyDown={handleMapKeyDown}
       onFocus={() => {
-        if (!focusedDistrict && districts.length > 0) setFocusedDistrict(districts[0].slug);
+        if (!focusedDistrict && districts.length > 0)
+          setFocusedDistrict(districts[0].slug);
       }}
       aria-describedby="atlas-map-instructions"
     >
-      <p id="atlas-map-instructions" className={`sr-only ${layoutStyles.srOnlyHidden}`}>
+      <p
+        id="atlas-map-instructions"
+        className={`sr-only ${layoutStyles.srOnlyHidden}`}
+      >
         {`Interactive map of ${stateLabel} districts. Use Tab to focus districts, Enter or Space to select a district, arrow keys to navigate. If map fails, a district list fallback from public-catalog-service is available.`}
       </p>
-      <div ref={mapContainer} className={layoutStyles.mapSvg} role="presentation" aria-hidden="true" />
+      <div
+        ref={mapContainer}
+        className={layoutStyles.mapSvg}
+        role="presentation"
+        aria-hidden="true"
+      />
 
       {/* Keyboard-accessible district list for screen readers, hidden visually but reachable via roving focus */}
       <div
@@ -1999,7 +2483,11 @@ export function AtlasMap({
               tabIndex={-1}
               onClick={() => onDistrictSelect(d.slug)}
               onKeyDown={(e) => {
-                if (e.key === "Enter" || e.key === " " || e.key === "Spacebar") {
+                if (
+                  e.key === "Enter" ||
+                  e.key === " " ||
+                  e.key === "Spacebar"
+                ) {
                   e.preventDefault();
                   onDistrictSelect(d.slug);
                 }
@@ -2022,7 +2510,11 @@ export function AtlasMap({
         </div>
       )}
 
-      <div className={`${overlayStyles.mapTools} ${styles.root}`} role="group" aria-label="Map controls">
+      <div
+        className={`${overlayStyles.mapTools} ${styles.root}`}
+        role="group"
+        aria-label="Map controls"
+      >
         {compassVisible && (
           <button
             type="button"
@@ -2031,8 +2523,20 @@ export function AtlasMap({
             aria-label="Reset map to north"
             onClick={handleCompass}
           >
-            <span ref={compassIconRef} className={styles.compassIcon} aria-hidden="true">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinejoin="round">
+            <span
+              ref={compassIconRef}
+              className={styles.compassIcon}
+              aria-hidden="true"
+            >
+              <svg
+                width="20"
+                height="20"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.6"
+                strokeLinejoin="round"
+              >
                 <path d="M12 3 17 14H7z" fill="currentColor" />
                 <path d="M12 21 7 10h10z" />
               </svg>
@@ -2085,7 +2589,10 @@ export function AtlasMap({
 
       {/* Hidden table fallback for choropleth a11y when map present but JS-off or screen reader */}
       <table className={layoutStyles.srOnlyHidden} aria-hidden="true">
-        <caption>Sacred geography by district — from public-catalog-service DistrictList</caption>
+        <caption>
+          Sacred geography by district — from public-catalog-service
+          DistrictList
+        </caption>
         <thead>
           <tr>
             <th>District</th>
@@ -2104,7 +2611,9 @@ export function AtlasMap({
 
       <noscript>
         <div className={layoutStyles.noscriptNotice}>
-          JavaScript is disabled — showing district list from public-catalog-service. Districts: {districts.map((d) => d.nameEn).join(", ")}.
+          JavaScript is disabled — showing district list from
+          public-catalog-service. Districts:{" "}
+          {districts.map((d) => d.nameEn).join(", ")}.
         </div>
       </noscript>
     </div>

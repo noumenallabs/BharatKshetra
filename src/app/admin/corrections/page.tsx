@@ -229,6 +229,7 @@ export default function AdminCorrectionsPage() {
           </div>
 
           <select
+            aria-label="Filter by Status"
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
             style={{
@@ -249,6 +250,7 @@ export default function AdminCorrectionsPage() {
           </select>
 
           <select
+            aria-label="Filter by Category"
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
             style={{
@@ -291,9 +293,9 @@ export default function AdminCorrectionsPage() {
             color="var(--color-status-verified)"
             style={{ margin: "0 auto 12px" }}
           />
-          <h3 style={{ fontSize: 16, margin: "0 0 6px 0" }}>
+          <h2 style={{ fontSize: 16, margin: "0 0 6px 0" }}>
             Moderation queue is clean
-          </h3>
+          </h2>
           <p
             style={{
               color: "var(--color-text-muted)",

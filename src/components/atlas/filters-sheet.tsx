@@ -50,9 +50,7 @@ export function FiltersSheet({
   const te = locale === "te";
   const [stateQuery, setStateQuery] = useState("");
   const active =
-    filters.tradition.length +
-    filters.setting.length +
-    filters.facility.length;
+    filters.tradition.length + filters.setting.length + filters.facility.length;
 
   const visibleStates = useMemo(() => {
     const q = stateQuery.trim().toLowerCase();

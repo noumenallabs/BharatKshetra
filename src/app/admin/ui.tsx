@@ -11,7 +11,8 @@ function cn(...classes: Array<string | false | null | undefined>) {
 // ---------------------------------------------------------------------------
 
 type CardPadding = "none" | "sm" | "md" | "lg";
-type CardBorder = "lightSandalwood" | "sandalwood" | "paleSandalwood" | "default";
+type CardBorder =
+  "lightSandalwood" | "sandalwood" | "paleSandalwood" | "default";
 type CardAccent = "kumkum" | "agedBrass" | "sandalwood" | "none";
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -56,7 +57,7 @@ export function Card({
         borderMap[borderColor],
         leftAccent !== "none" ? accentMap[leftAccent] : "",
         paddingMap[padding],
-        className
+        className,
       )}
       {...props}
     >
@@ -125,7 +126,8 @@ export const fieldTextareaClass = cn(fieldInputClass, "min-h-[80px] resize-y");
 // Variants map to globals.css palette; keeps 300+ inline pill styles unified.
 // ---------------------------------------------------------------------------
 
-type PillVariant = "default" | "muted" | "accent" | "alert" | "success" | "warning" | "outline";
+type PillVariant =
+  "default" | "muted" | "accent" | "alert" | "success" | "warning" | "outline";
 type PillSize = "sm" | "md";
 
 export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -134,17 +136,13 @@ export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const pillVariantMap: Record<PillVariant, string> = {
-  default:
-    "bg-surface-alt text-text-muted border border-border",
-  muted:
-    "bg-surface text-text-muted border border-border",
+  default: "bg-surface-alt text-text-muted border border-border",
+  muted: "bg-surface text-text-muted border border-border",
   accent: "bg-accent text-surface border border-transparent",
   alert: "bg-accent text-surface border border-transparent",
   success: "bg-status-verified text-surface border border-transparent",
-  warning:
-    "bg-accent-brass text-surface border border-transparent",
-  outline:
-    "bg-transparent text-text-muted border border-border",
+  warning: "bg-accent-brass text-surface border border-transparent",
+  outline: "bg-transparent text-text-muted border border-border",
 };
 
 const pillSizeMap: Record<PillSize, string> = {
@@ -165,7 +163,7 @@ export function Pill({
         "inline-flex items-center justify-center rounded-full leading-none whitespace-nowrap",
         pillVariantMap[variant],
         pillSizeMap[size],
-        className
+        className,
       )}
       {...props}
     >
@@ -179,7 +177,13 @@ export function Pill({
 // Usage: <NotSavedNotice>District edits aren't saved to the server yet.</NotSavedNotice>
 // ---------------------------------------------------------------------------
 
-export function NotSavedNotice({ children, className }: { children: React.ReactNode; className?: string }) {
+export function NotSavedNotice({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <p
       role="note"

@@ -4,13 +4,7 @@ import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminModal } from "@/app/admin/ui";
 import { AdminAuditEvent } from "@/lib/admin/admin-data";
-import {
-  History,
-  Search,
-  Download,
-  Eye,
-  FileCode,
-} from "lucide-react";
+import { History, Search, Download, Eye, FileCode } from "lucide-react";
 
 export default function AdminAuditPage() {
   const { auditLogs } = useAdmin();
@@ -19,7 +13,9 @@ export default function AdminAuditPage() {
   const [selectedAction, setSelectedAction] = useState<string>("all");
   const [selectedEntityType, setSelectedEntityType] = useState<string>("all");
 
-  const [inspectingLog, setInspectingLog] = useState<AdminAuditEvent | null>(null);
+  const [inspectingLog, setInspectingLog] = useState<AdminAuditEvent | null>(
+    null,
+  );
 
   const filteredLogs = useMemo(() => {
     return auditLogs.filter((log) => {
@@ -30,32 +26,43 @@ export default function AdminAuditPage() {
         log.actor.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
         log.actor.email.toLowerCase().includes(searchQuery.toLowerCase());
 
-      const matchesAction = selectedAction === "all" || log.action === selectedAction;
-      const matchesEntity = selectedEntityType === "all" || log.entityType === selectedEntityType;
+      const matchesAction =
+        selectedAction === "all" || log.action === selectedAction;
+      const matchesEntity =
+        selectedEntityType === "all" || log.entityType === selectedEntityType;
 
       return matchesSearch && matchesAction && matchesEntity;
     });
   }, [auditLogs, searchQuery, selectedAction, selectedEntityType]);
 
   const handleExportJSON = () => {
-    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(auditLogs, null, 2));
+    const dataStr =
+      "data:text/json;charset=utf-8," +
+      encodeURIComponent(JSON.stringify(auditLogs, null, 2));
     const downloadAnchor = document.createElement("a");
     downloadAnchor.setAttribute("href", dataStr);
-    downloadAnchor.setAttribute("download", `dvara-audit-log-${new Date().toISOString().slice(0, 10)}.json`);
+    downloadAnchor.setAttribute(
+      "download",
+      `dvara-audit-log-${new Date().toISOString().slice(0, 10)}.json`,
+    );
     document.body.appendChild(downloadAnchor);
     downloadAnchor.click();
     downloadAnchor.remove();
   };
 
   const actionPillClasses: Record<string, string> = {
-    CREATE: "bg-status-verified-wash text-status-verified border-status-verified/30",
-    UPDATE: "bg-status-unverified-wash text-accent-brass border-accent-brass/30",
+    CREATE:
+      "bg-status-verified-wash text-status-verified border-status-verified/30",
+    UPDATE:
+      "bg-status-unverified-wash text-accent-brass border-accent-brass/30",
     DELETE: "bg-accent-soft text-accent border-accent/30",
-    PUBLISH: "bg-status-verified-wash text-status-verified border-status-verified/40",
+    PUBLISH:
+      "bg-status-verified-wash text-status-verified border-status-verified/40",
     UNPUBLISH: "bg-surface-alt text-text-muted border-border-strong",
     APPROVE_CORRECTION: "bg-surface-alt text-map-water border-map-water/30",
     REJECT_CORRECTION: "bg-accent-soft text-accent border-accent/30",
-    STATUS_CHANGE: "bg-surface-alt text-ev-scholarship border-ev-scholarship/30",
+    STATUS_CHANGE:
+      "bg-surface-alt text-ev-scholarship border-ev-scholarship/30",
   };
 
   return (
@@ -67,7 +74,8 @@ export default function AdminAuditPage() {
             Administrative Audit & Changelog
           </h1>
           <p className="text-text-muted text-[13px] m-0">
-            Immutable chronological trace of all curation events, editorial reviews, publications, and schema changes.
+            Immutable chronological trace of all curation events, editorial
+            reviews, publications, and schema changes.
           </p>
         </div>
 
@@ -145,7 +153,8 @@ export default function AdminAuditPage() {
             </thead>
             <tbody>
               {filteredLogs.map((log) => {
-                const actionClass = actionPillClasses[log.action] || actionPillClasses.UPDATE;
+                const actionClass =
+                  actionPillClasses[log.action] || actionPillClasses.UPDATE;
 
                 return (
                   <tr
@@ -153,17 +162,29 @@ export default function AdminAuditPage() {
                     className="border-b border-surface-alt transition-colors hover:bg-surface-alt/50"
                   >
                     {/* Timestamp */}
-                    <td suppressHydrationWarning className="py-3 px-4 text-text-muted text-xs">
+                    <td
+                      suppressHydrationWarning
+                      className="py-3 px-4 text-text-muted text-xs"
+                    >
                       <div className="font-semibold text-text-primary">
                         {new Date(log.timestamp).toLocaleDateString()}
                       </div>
-                      <div>{new Date(log.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</div>
+                      <div>
+                        {new Date(log.timestamp).toLocaleTimeString([], {
+                          hour: "2-digit",
+                          minute: "2-digit",
+                        })}
+                      </div>
                     </td>
 
                     {/* Actor */}
                     <td className="py-3 px-4">
-                      <div className="font-semibold text-text-primary">{log.actor.name}</div>
-                      <small className="text-text-muted text-[11px]">{log.actor.email}</small>
+                      <div className="font-semibold text-text-primary">
+                        {log.actor.name}
+                      </div>
+                      <small className="text-text-muted text-[11px]">
+                        {log.actor.email}
+                      </small>
                     </td>
 
                     {/* Action Pill */}
@@ -177,16 +198,16 @@ export default function AdminAuditPage() {
 
                     {/* Entity */}
                     <td className="py-3 px-4">
-                      <strong className="text-text-primary">{log.entityName}</strong>
+                      <strong className="text-text-primary">
+                        {log.entityName}
+                      </strong>
                       <div className="text-[11px] text-text-muted capitalize">
                         Type: {log.entityType}
                       </div>
                     </td>
 
                     {/* Summary */}
-                    <td className="py-3 px-4 text-text-muted">
-                      {log.summary}
-                    </td>
+                    <td className="py-3 px-4 text-text-muted">{log.summary}</td>
 
                     {/* Details button */}
                     <td className="py-3 px-4 text-right">
@@ -234,10 +255,12 @@ export default function AdminAuditPage() {
                   <strong>Summary:</strong> {inspectingLog.summary}
                 </div>
                 <div>
-                  <strong>Actor:</strong> {inspectingLog.actor.name} ({inspectingLog.actor.email})
+                  <strong>Actor:</strong> {inspectingLog.actor.name} (
+                  {inspectingLog.actor.email})
                 </div>
                 <div>
-                  <strong>Timestamp:</strong> {new Date(inspectingLog.timestamp).toISOString()}
+                  <strong>Timestamp:</strong>{" "}
+                  {new Date(inspectingLog.timestamp).toISOString()}
                 </div>
               </div>
 

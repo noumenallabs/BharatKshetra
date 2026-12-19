@@ -25,7 +25,8 @@ interface TempleSuggestion {
 
 function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   const resolvedParams = searchParams ? use(searchParams) : undefined;
-  const initialTempleId = resolvedParams?.templeId || resolvedParams?.temple || "";
+  const initialTempleId =
+    resolvedParams?.templeId || resolvedParams?.temple || "";
 
   const { language } = useLanguage();
   const [templeId, setTempleId] = useState(initialTempleId);
@@ -37,7 +38,12 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   const [submittedBy, setSubmittedBy] = useState("");
   const [email, setEmail] = useState("");
   const [category, setCategory] = useState<
-    "sthala_purana" | "epigraphy" | "logistics" | "architecture" | "coordinates" | "other"
+    | "sthala_purana"
+    | "epigraphy"
+    | "logistics"
+    | "architecture"
+    | "coordinates"
+    | "other"
   >("sthala_purana");
   const [proposedChanges, setProposedChanges] = useState("");
   const [sourceReferences, setSourceReferences] = useState("");
@@ -58,7 +64,8 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       .then((j) => {
         const raw = j?.data || j;
         if (raw) {
-          const name = raw.name?.primary || raw.name_en || raw.name?.en || initialTempleId;
+          const name =
+            raw.name?.primary || raw.name_en || raw.name?.en || initialTempleId;
           setTempleName(name);
           setTempleId(raw.id || raw.slug || initialTempleId);
         }
@@ -79,14 +86,20 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
     const ctrl = new AbortController();
     const timer = setTimeout(() => {
       setSearchingTemples(true);
-      fetch(`/api/v1/search?q=${encodeURIComponent(q)}&limit=8&locale=${language}`, {
-        signal: ctrl.signal,
-      })
+      fetch(
+        `/api/v1/search?q=${encodeURIComponent(q)}&limit=8&locale=${language}`,
+        {
+          signal: ctrl.signal,
+        },
+      )
         .then((r) => (r.ok ? r.json() : null))
         .then((j) => {
           const items = (j?.data || j?.results || []) as any[];
           const mapped: TempleSuggestion[] = items
-            .filter((it) => String(it.kind || it.type || "").toLowerCase() !== "district")
+            .filter(
+              (it) =>
+                String(it.kind || it.type || "").toLowerCase() !== "district",
+            )
             .slice(0, 8)
             .map((t) => ({
               id: String(t.id || t.slug),
@@ -110,7 +123,10 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
     setStatusMessage(null);
 
     if (!templeName.trim()) {
-      setStatusMessage({ type: "error", text: "Please enter or select a temple name." });
+      setStatusMessage({
+        type: "error",
+        text: "Please enter or select a temple name.",
+      });
       return;
     }
     if (!submittedBy.trim()) {
@@ -118,7 +134,10 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       return;
     }
     if (!email.trim() || !email.includes("@")) {
-      setStatusMessage({ type: "error", text: "Please enter a valid email address." });
+      setStatusMessage({
+        type: "error",
+        text: "Please enter a valid email address.",
+      });
       return;
     }
     if (proposedChanges.trim().length < 10) {
@@ -136,7 +155,9 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
         templeId: templeId || undefined,
         templeSlug: templeId || undefined,
         consentGiven,
-        captchaToken: new FormData(e.currentTarget).get("cf-turnstile-response") || undefined,
+        captchaToken:
+          new FormData(e.currentTarget).get("cf-turnstile-response") ||
+          undefined,
         templeName: templeName.trim(),
         submittedBy: submittedBy.trim(),
         email: email.trim(),
@@ -163,7 +184,9 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       } else {
         setStatusMessage({
           type: "error",
-          text: data.error?.message || "Failed to submit correction. Please try again.",
+          text:
+            data.error?.message ||
+            "Failed to submit correction. Please try again.",
         });
       }
     } catch {

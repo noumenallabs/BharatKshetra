@@ -57,7 +57,7 @@ function useRouteSearchItems(): SearchResult[] {
             titleTe: r.title.te,
             subtitle: `${r.theme} · ${r.geographicSpan} (${r.stopCount} shrines)`,
             url: `/circuits/${r.slug}`,
-          }))
+          })),
         );
       })
       .catch(() => {});
@@ -73,12 +73,17 @@ function SearchContent() {
   const searchParams = useSearchParams();
   const { language: locale } = useLanguage();
   const initialQuery = searchParams.get("q") || "";
-  const initialType = (searchParams.get("type") as "all" | "temple" | "district" | "route") || "all";
+  const initialType =
+    (searchParams.get("type") as "all" | "temple" | "district" | "route") ||
+    "all";
   const initialSetting = searchParams.get("setting") || "all";
 
   const [query, setQuery] = useState(initialQuery);
-  const [selectedType, setSelectedType] = useState<"all" | "temple" | "district" | "route">(initialType);
-  const [selectedSetting, setSelectedSetting] = useState<string>(initialSetting);
+  const [selectedType, setSelectedType] = useState<
+    "all" | "temple" | "district" | "route"
+  >(initialType);
+  const [selectedSetting, setSelectedSetting] =
+    useState<string>(initialSetting);
   const [liveResults, setLiveResults] = useState<SearchResult[] | null>(null);
   const [liveError, setLiveError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
@@ -93,31 +98,46 @@ function SearchContent() {
     }
     const ctrl = new AbortController();
     const timer = setTimeout(() => {
-      fetch(`/api/v1/search?q=${encodeURIComponent(q)}&limit=20&locale=${locale}`, {
-        signal: ctrl.signal,
-        headers: { "x-request-id": crypto.randomUUID() },
-      })
-        .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`search ${r.status}`))))
+      fetch(
+        `/api/v1/search?q=${encodeURIComponent(q)}&limit=20&locale=${locale}`,
+        {
+          signal: ctrl.signal,
+          headers: { "x-request-id": crypto.randomUUID() },
+        },
+      )
+        .then((r) =>
+          r.ok ? r.json() : Promise.reject(new Error(`search ${r.status}`)),
+        )
         .then((j) => {
           const items = (j?.data ?? j?.results ?? []) as any[];
           // Every result opens its own page (spec 8.7); a hit with no page is left out.
           const mapped: SearchResult[] = items.flatMap((it: any) => {
             const kind = normaliseKind(it.kind);
-            const url = searchResultHref({ kind, slug: it.slug, stateSlug: it.stateSlug });
+            const url = searchResultHref({
+              kind,
+              slug: it.slug,
+              stateSlug: it.stateSlug,
+            });
             if (!url) return [];
-            return [{
-            type: (kind === "circuit" ? "route" : kind === "temple" ? "temple" : "district") as SearchResult["type"],
-            id: it.id,
-            slug: it.slug,
-            titleEn: it.title ?? it.titleEn ?? it.slug,
-            titleTe: it.titleTe ?? null,
-            subtitle: it.subtitle ?? it.districtName ?? "",
-            districtName: it.districtName,
-            deity: it.deity,
-            setting: it.setting,
-            evidenceTier: it.evidenceTier,
-            url,
-            }];
+            return [
+              {
+                type: (kind === "circuit"
+                  ? "route"
+                  : kind === "temple"
+                    ? "temple"
+                    : "district") as SearchResult["type"],
+                id: it.id,
+                slug: it.slug,
+                titleEn: it.title ?? it.titleEn ?? it.slug,
+                titleTe: it.titleTe ?? null,
+                subtitle: it.subtitle ?? it.districtName ?? "",
+                districtName: it.districtName,
+                deity: it.deity,
+                setting: it.setting,
+                evidenceTier: it.evidenceTier,
+                url,
+              },
+            ];
           });
           setLiveResults(mapped);
           setLiveError(null);
@@ -140,8 +160,13 @@ function SearchContent() {
     if (q !== null && q !== query) {
       setQuery(q);
     }
-    const t = searchParams.get("type") as "all" | "temple" | "district" | "route" | null;
-    if (t && t !== selectedType && ["all", "temple", "district", "route"].includes(t)) {
+    const t = searchParams.get("type") as
+      "all" | "temple" | "district" | "route" | null;
+    if (
+      t &&
+      t !== selectedType &&
+      ["all", "temple", "district", "route"].includes(t)
+    ) {
       setSelectedType(t);
     }
     const s = searchParams.get("setting");
@@ -162,7 +187,9 @@ function SearchContent() {
       params.sort();
       const queryString = params.toString();
       if (queryString !== current) {
-        router.replace(queryString ? `?${queryString}` : "?", { scroll: false });
+        router.replace(queryString ? `?${queryString}` : "?", {
+          scroll: false,
+        });
       }
     }, 300);
     return () => clearTimeout(timeout);
@@ -207,7 +234,9 @@ function SearchContent() {
 
     // Include curated pilgrimage routes when searching or when Routes filter is active
     if (selectedType === "route" || q.length > 0) {
-      const existingRouteSlugs = new Set(combined.filter((i) => i.type === "route").map((i) => i.slug));
+      const existingRouteSlugs = new Set(
+        combined.filter((i) => i.type === "route").map((i) => i.slug),
+      );
       for (const r of routeSearchItems) {
         if (!existingRouteSlugs.has(r.slug)) {
           combined.push(r);
@@ -233,7 +262,8 @@ function SearchContent() {
       const matchEn = item.titleEn.toLowerCase().includes(q);
       const matchTe = item.titleTe?.toLowerCase().includes(q) ?? false;
       const matchSub = item.subtitle.toLowerCase().includes(q);
-      const matchDistrict = item.districtName?.toLowerCase().includes(q) ?? false;
+      const matchDistrict =
+        item.districtName?.toLowerCase().includes(q) ?? false;
       const matchDeity = item.deity?.toLowerCase().includes(q) ?? false;
 
       return matchEn || matchTe || matchSub || matchDistrict || matchDeity;

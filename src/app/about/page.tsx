@@ -32,7 +32,9 @@ function AboutPage() {
     },
     {
       title: "5. Cultural seriousness without devotional hype",
-      titleTe: <TeluguText>5. శాస్త్రీయ దృక్పథం &amp; గౌరవప్రదమైన అన్వేషణ</TeluguText>,
+      titleTe: (
+        <TeluguText>5. శాస్త్రీయ దృక్పథం &amp; గౌరవప్రదమైన అన్వేషణ</TeluguText>
+      ),
       desc: "The product avoids commercial tourism ratings, advertisements, and superficial gamification, focusing on sacred dignity.",
     },
   ];

@@ -23,7 +23,15 @@ import {
 } from "lucide-react";
 
 export default function AdminMediaPage() {
-  const { mediaAssets, temples, districts, addMedia, updateMedia, deleteMedia, showToast } = useAdmin();
+  const {
+    mediaAssets,
+    temples,
+    districts,
+    addMedia,
+    updateMedia,
+    deleteMedia,
+    showToast,
+  } = useAdmin();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedType, setSelectedType] = useState<string>("all");
@@ -32,8 +40,12 @@ export default function AdminMediaPage() {
 
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingMedia, setEditingMedia] = useState<AdminMediaItem | null>(null);
-  const [previewingMedia, setPreviewingMedia] = useState<AdminMediaItem | null>(null);
-  const [deletingMedia, setDeletingMedia] = useState<AdminMediaItem | null>(null);
+  const [previewingMedia, setPreviewingMedia] = useState<AdminMediaItem | null>(
+    null,
+  );
+  const [deletingMedia, setDeletingMedia] = useState<AdminMediaItem | null>(
+    null,
+  );
   const [formError, setFormError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<Partial<AdminMediaItem>>({
@@ -95,7 +107,9 @@ export default function AdminMediaPage() {
       .map((t) => t.trim())
       .filter(Boolean);
 
-    const selectedTempleObj = temples.find((t) => t.id === formData.templeId || t.slug === formData.templeId);
+    const selectedTempleObj = temples.find(
+      (t) => t.id === formData.templeId || t.slug === formData.templeId,
+    );
 
     const payload: AdminMediaItem = {
       id: editingMedia ? editingMedia.id : `med-${Date.now()}`,
@@ -103,7 +117,9 @@ export default function AdminMediaPage() {
       url: formData.url,
       type: (formData.type as any) || "photo",
       templeId: formData.templeId,
-      templeName: selectedTempleObj ? selectedTempleObj.name.en : formData.templeName,
+      templeName: selectedTempleObj
+        ? selectedTempleObj.name.en
+        : formData.templeName,
       districtSlug: formData.districtSlug || selectedTempleObj?.districtSlug,
       license: formData.license || "CC BY-SA 4.0",
       credit: formData.credit || "Public Archives",
@@ -138,11 +154,15 @@ export default function AdminMediaPage() {
         searchQuery.trim() === "" ||
         m.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
         m.credit.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        (m.templeName && m.templeName.toLowerCase().includes(searchQuery.toLowerCase())) ||
-        m.tags.some((tag) => tag.toLowerCase().includes(searchQuery.toLowerCase()));
+        (m.templeName &&
+          m.templeName.toLowerCase().includes(searchQuery.toLowerCase())) ||
+        m.tags.some((tag) =>
+          tag.toLowerCase().includes(searchQuery.toLowerCase()),
+        );
 
       const matchesType = selectedType === "all" || m.type === selectedType;
-      const matchesDistrict = selectedDistrict === "all" || m.districtSlug === selectedDistrict;
+      const matchesDistrict =
+        selectedDistrict === "all" || m.districtSlug === selectedDistrict;
 
       return matchesSearch && matchesType && matchesDistrict;
     });
@@ -157,9 +177,13 @@ export default function AdminMediaPage() {
             Media Asset Library
           </h1>
           <p className="text-text-muted text-[13px] m-0">
-            Curate temple photography, lithic inscription rubbings, and architectural floor plan diagrams.
+            Curate temple photography, lithic inscription rubbings, and
+            architectural floor plan diagrams.
           </p>
-          <NotSavedNotice>Media changes aren't saved to the server yet, and nothing is uploaded. They stay in this tab and are lost when you reload.</NotSavedNotice>
+          <NotSavedNotice>
+            Media changes aren't saved to the server yet, and nothing is
+            uploaded. They stay in this tab and are lost when you reload.
+          </NotSavedNotice>
         </div>
 
         <button
@@ -216,7 +240,9 @@ export default function AdminMediaPage() {
             <button
               onClick={() => setViewMode("grid")}
               className={`px-2.5 py-1.5 border-0 cursor-pointer ${
-                viewMode === "grid" ? "bg-accent text-surface" : "bg-surface-alt text-text-muted"
+                viewMode === "grid"
+                  ? "bg-accent text-surface"
+                  : "bg-surface-alt text-text-muted"
               }`}
               title="Grid View"
             >
@@ -225,7 +251,9 @@ export default function AdminMediaPage() {
             <button
               onClick={() => setViewMode("list")}
               className={`px-2.5 py-1.5 border-0 cursor-pointer ${
-                viewMode === "list" ? "bg-accent text-surface" : "bg-surface-alt text-text-muted"
+                viewMode === "list"
+                  ? "bg-accent text-surface"
+                  : "bg-surface-alt text-text-muted"
               }`}
               title="List View"
             >
@@ -269,7 +297,9 @@ export default function AdminMediaPage() {
                     {item.title}
                   </h3>
                   <small className="text-accent-brass text-[11px]">
-                    {item.templeName || item.districtSlug || "Unassociated Asset"}
+                    {item.templeName ||
+                      item.districtSlug ||
+                      "Unassociated Asset"}
                   </small>
                 </div>
 
@@ -342,10 +372,14 @@ export default function AdminMediaPage() {
                     />
                   </td>
                   <td className="py-3 px-4">
-                    <strong className="block text-text-primary">{item.title}</strong>
+                    <strong className="block text-text-primary">
+                      {item.title}
+                    </strong>
                     <small className="text-text-muted">{item.templeName}</small>
                   </td>
-                  <td className="py-3 px-4 capitalize text-text-primary">{item.type.replace(/_/g, " ")}</td>
+                  <td className="py-3 px-4 capitalize text-text-primary">
+                    {item.type.replace(/_/g, " ")}
+                  </td>
                   <td className="py-3 px-4 text-xs text-text-primary">
                     <div>{item.credit}</div>
                     <small className="text-text-muted">{item.license}</small>
@@ -353,7 +387,10 @@ export default function AdminMediaPage() {
                   <td className="py-3 px-4">
                     <div className="flex gap-1 flex-wrap">
                       {item.tags.map((t) => (
-                        <span key={t} className="text-[10px] px-1.5 py-0.5 bg-surface-alt text-text-muted rounded-sm">
+                        <span
+                          key={t}
+                          className="text-[10px] px-1.5 py-0.5 bg-surface-alt text-text-muted rounded-sm"
+                        >
                           {t}
                         </span>
                       ))}
@@ -361,13 +398,22 @@ export default function AdminMediaPage() {
                   </td>
                   <td className="py-3 px-4 text-right">
                     <div className="inline-flex gap-1.5">
-                      <button onClick={() => handleCopyUrl(item.url)} className="p-1 bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary">
+                      <button
+                        onClick={() => handleCopyUrl(item.url)}
+                        className="p-1 bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary"
+                      >
                         <Copy size={14} />
                       </button>
-                      <button onClick={() => openEditModal(item)} className="p-1 bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary">
+                      <button
+                        onClick={() => openEditModal(item)}
+                        className="p-1 bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary"
+                      >
                         <Edit2 size={14} />
                       </button>
-                      <button onClick={() => setDeletingMedia(item)} className="p-1 bg-transparent border-0 cursor-pointer text-accent hover:text-accent-strong">
+                      <button
+                        onClick={() => setDeletingMedia(item)}
+                        className="p-1 bg-transparent border-0 cursor-pointer text-accent hover:text-accent-strong"
+                      >
                         <Trash2 size={14} />
                       </button>
                     </div>
@@ -387,7 +433,11 @@ export default function AdminMediaPage() {
         titleIcon={<ImageIcon size={20} className="text-accent" />}
         maxWidth={680}
       >
-        <form onSubmit={handleSave} noValidate className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+        <form
+          onSubmit={handleSave}
+          noValidate
+          className="flex-1 overflow-y-auto p-6 flex flex-col gap-4"
+        >
           {formError && (
             <InlineFeedbackBanner
               variant="error"
@@ -395,138 +445,154 @@ export default function AdminMediaPage() {
               onDismiss={() => setFormError(null)}
             />
           )}
-              <div>
-                <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                  Asset Title *
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={formData.title || ""}
-                  onChange={(e) => setFormData({ ...formData, title: e.target.value })}
-                  placeholder="e.g. Draksharamam Vimana and Prakara"
-                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                />
-              </div>
+          <div>
+            <label className="block text-xs font-bold mb-1.5 text-text-primary">
+              Asset Title *
+            </label>
+            <input
+              type="text"
+              required
+              value={formData.title || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, title: e.target.value })
+              }
+              placeholder="e.g. Draksharamam Vimana and Prakara"
+              className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+            />
+          </div>
 
-              <div>
-                <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                  Image URL *
-                </label>
-                <input
-                  type="url"
-                  required
-                  value={formData.url || ""}
-                  onChange={(e) => setFormData({ ...formData, url: e.target.value })}
-                  placeholder="/images/temple-placeholder.svg"
-                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                />
-              </div>
+          <div>
+            <label className="block text-xs font-bold mb-1.5 text-text-primary">
+              Image URL *
+            </label>
+            <input
+              type="url"
+              required
+              value={formData.url || ""}
+              onChange={(e) =>
+                setFormData({ ...formData, url: e.target.value })
+              }
+              placeholder="/images/temple-placeholder.svg"
+              className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+            />
+          </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Media Type
-                  </label>
-                  <select
-                    value={formData.type}
-                    onChange={(e) => setFormData({ ...formData, type: e.target.value as any })}
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  >
-                    <option value="photo">Photograph</option>
-                    <option value="floor_plan">Floor Plan Diagram</option>
-                    <option value="inscription_photo">Inscription Rubbing</option>
-                    <option value="diagram">Architectural Diagram</option>
-                  </select>
-                </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Media Type
+              </label>
+              <select
+                value={formData.type}
+                onChange={(e) =>
+                  setFormData({ ...formData, type: e.target.value as any })
+                }
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              >
+                <option value="photo">Photograph</option>
+                <option value="floor_plan">Floor Plan Diagram</option>
+                <option value="inscription_photo">Inscription Rubbing</option>
+                <option value="diagram">Architectural Diagram</option>
+              </select>
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Temple Association
-                  </label>
-                  <select
-                    value={formData.templeId}
-                    onChange={(e) => {
-                      const t = temples.find((item) => item.id === e.target.value || item.slug === e.target.value);
-                      setFormData({
-                        ...formData,
-                        templeId: e.target.value,
-                        templeName: t?.name.en,
-                        districtSlug: t?.districtSlug,
-                      });
-                    }}
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  >
-                    <option value="">(No specific temple)</option>
-                    {temples.map((t) => (
-                      <option key={t.slug} value={t.slug}>
-                        {t.name.en} ({t.districtName})
-                      </option>
-                    ))}
-                  </select>
-                </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Temple Association
+              </label>
+              <select
+                value={formData.templeId}
+                onChange={(e) => {
+                  const t = temples.find(
+                    (item) =>
+                      item.id === e.target.value ||
+                      item.slug === e.target.value,
+                  );
+                  setFormData({
+                    ...formData,
+                    templeId: e.target.value,
+                    templeName: t?.name.en,
+                    districtSlug: t?.districtSlug,
+                  });
+                }}
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              >
+                <option value="">(No specific temple)</option>
+                {temples.map((t) => (
+                  <option key={t.slug} value={t.slug}>
+                    {t.name.en} ({t.districtName})
+                  </option>
+                ))}
+              </select>
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    License Rights
-                  </label>
-                  <select
-                    value={formData.license}
-                    onChange={(e) => setFormData({ ...formData, license: e.target.value })}
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  >
-                    <option value="CC BY-SA 4.0">CC BY-SA 4.0</option>
-                    <option value="CC BY 4.0">CC BY 4.0</option>
-                    <option value="Public Domain">Public Domain</option>
-                    <option value="Devasthanam Official Rights">Devasthanam Official Rights</option>
-                    <option value="ASI Copyright">ASI Copyright</option>
-                  </select>
-                </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                License Rights
+              </label>
+              <select
+                value={formData.license}
+                onChange={(e) =>
+                  setFormData({ ...formData, license: e.target.value })
+                }
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              >
+                <option value="CC BY-SA 4.0">CC BY-SA 4.0</option>
+                <option value="CC BY 4.0">CC BY 4.0</option>
+                <option value="Public Domain">Public Domain</option>
+                <option value="Devasthanam Official Rights">
+                  Devasthanam Official Rights
+                </option>
+                <option value="ASI Copyright">ASI Copyright</option>
+              </select>
+            </div>
 
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Credit / Source
-                  </label>
-                  <input
-                    type="text"
-                    value={formData.credit || ""}
-                    onChange={(e) => setFormData({ ...formData, credit: e.target.value })}
-                    placeholder="e.g. Archaeological Survey of India"
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  />
-                </div>
-              </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Credit / Source
+              </label>
+              <input
+                type="text"
+                value={formData.credit || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, credit: e.target.value })
+                }
+                placeholder="e.g. Archaeological Survey of India"
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
+          </div>
 
-              <div>
-                <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                  Tags (comma separated)
-                </label>
-                <input
-                  type="text"
-                  value={tagsInput}
-                  onChange={(e) => setTagsInput(e.target.value)}
-                  placeholder="Vimana, Dravidian, Prakara, Inscription"
-                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                />
-              </div>
+          <div>
+            <label className="block text-xs font-bold mb-1.5 text-text-primary">
+              Tags (comma separated)
+            </label>
+            <input
+              type="text"
+              value={tagsInput}
+              onChange={(e) => setTagsInput(e.target.value)}
+              placeholder="Vimana, Dravidian, Prakara, Inscription"
+              className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+            />
+          </div>
 
-              <div className="flex justify-end gap-2.5 mt-3">
-                <button
-                  type="button"
-                  onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold flex items-center gap-1.5 cursor-pointer"
-                >
-                  <Save size={15} />
-                  <span>Save Media Asset</span>
-                </button>
-              </div>
-            </form>
+          <div className="flex justify-end gap-2.5 mt-3">
+            <button
+              type="button"
+              onClick={() => setIsModalOpen(false)}
+              className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
+            >
+              Cancel
+            </button>
+            <button
+              type="submit"
+              className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold flex items-center gap-1.5 cursor-pointer"
+            >
+              <Save size={15} />
+              <span>Save Media Asset</span>
+            </button>
+          </div>
+        </form>
       </AdminModal>
 
       {/* Preview Modal */}

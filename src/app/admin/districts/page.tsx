@@ -26,7 +26,9 @@ export default function AdminDistrictsPage() {
   const [selectedRegion, setSelectedRegion] = useState<string>("all");
 
   // Edit Modal State
-  const [editingDistrict, setEditingDistrict] = useState<AdminDistrict | null>(null);
+  const [editingDistrict, setEditingDistrict] = useState<AdminDistrict | null>(
+    null,
+  );
   const [formData, setFormData] = useState<Partial<AdminDistrict>>({});
   const [riversInput, setRiversInput] = useState("");
 
@@ -74,7 +76,8 @@ export default function AdminDistrictsPage() {
         d.headquarters.toLowerCase().includes(searchQuery.toLowerCase()) ||
         d.code.toLowerCase().includes(searchQuery.toLowerCase());
 
-      const matchesRegion = selectedRegion === "all" || d.geographicalRegion === selectedRegion;
+      const matchesRegion =
+        selectedRegion === "all" || d.geographicalRegion === selectedRegion;
 
       return matchesSearch && matchesRegion;
     });
@@ -82,7 +85,8 @@ export default function AdminDistrictsPage() {
 
   const regionBadgeClasses: Record<string, string> = {
     "Coastal Andhra": "bg-accent-soft text-accent border-accent/30",
-    Rayalaseema: "bg-status-unverified-wash text-accent-brass border-accent-brass/30",
+    Rayalaseema:
+      "bg-status-unverified-wash text-accent-brass border-accent-brass/30",
     Uttarandhra: "bg-surface-alt text-map-water border-map-water/30",
   };
 
@@ -95,9 +99,13 @@ export default function AdminDistrictsPage() {
             Andhra Pradesh Districts (26)
           </h1>
           <p className="text-text-muted text-[13px] m-0">
-            Manage regional boundaries, river networks, cultural summaries, and heritage temple density.
+            Manage regional boundaries, river networks, cultural summaries, and
+            heritage temple density.
           </p>
-          <NotSavedNotice>District edits aren't saved to the server yet. They stay in this tab and are lost when you reload.</NotSavedNotice>
+          <NotSavedNotice>
+            District edits aren't saved to the server yet. They stay in this tab
+            and are lost when you reload.
+          </NotSavedNotice>
         </div>
       </div>
 
@@ -114,7 +122,10 @@ export default function AdminDistrictsPage() {
               className="w-full py-2 bg-transparent border-0 outline-none text-[13px] text-text-primary"
             />
             {searchQuery && (
-              <button onClick={() => setSearchQuery("")} className="bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary">
+              <button
+                onClick={() => setSearchQuery("")}
+                className="bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary"
+              >
                 <X size={14} />
               </button>
             )}
@@ -154,7 +165,9 @@ export default function AdminDistrictsPage() {
             </thead>
             <tbody>
               {filteredDistricts.map((district) => {
-                const regClass = regionBadgeClasses[district.geographicalRegion] || regionBadgeClasses["Coastal Andhra"];
+                const regClass =
+                  regionBadgeClasses[district.geographicalRegion] ||
+                  regionBadgeClasses["Coastal Andhra"];
 
                 return (
                   <tr
@@ -171,7 +184,10 @@ export default function AdminDistrictsPage() {
                       <div className="font-semibold text-text-primary text-sm">
                         {district.name.en}
                       </div>
-                      <div lang="te" className="font-telugu text-text-muted text-xs">
+                      <div
+                        lang="te"
+                        className="font-telugu text-text-muted text-xs"
+                      >
                         {district.name.te}
                       </div>
                     </td>
@@ -259,106 +275,128 @@ export default function AdminDistrictsPage() {
         maxWidth={720}
       >
         {editingDistrict && (
-          <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Headquarters City
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.headquarters || ""}
-                    onChange={(e) => setFormData({ ...formData, headquarters: e.target.value })}
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                    Geographical Region
-                  </label>
-                  <select
-                    value={formData.geographicalRegion}
-                    onChange={(e) => setFormData({ ...formData, geographicalRegion: e.target.value as any })}
-                    className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                  >
-                    <option value="Coastal Andhra">Coastal Andhra</option>
-                    <option value="Rayalaseema">Rayalaseema</option>
-                    <option value="Uttarandhra">Uttarandhra</option>
-                  </select>
-                </div>
-              </div>
-
+          <form
+            onSubmit={handleSave}
+            className="flex-1 overflow-y-auto p-6 flex flex-col gap-4"
+          >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
                 <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                  Major River Networks (comma separated)
+                  Headquarters City
                 </label>
                 <input
                   type="text"
-                  value={riversInput}
-                  onChange={(e) => setRiversInput(e.target.value)}
-                  placeholder="e.g. Godavari, Vasishta, Vainateya, Gautami"
-                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                  Cultural & Heritage Summary (English) *
-                </label>
-                <textarea
-                  rows={4}
                   required
-                  value={formData.culturalSummary || ""}
-                  onChange={(e) => setFormData({ ...formData, culturalSummary: e.target.value })}
-                  className="w-full px-3 py-2.5 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                  Cultural & Heritage Summary (Telugu)
-                </label>
-                <textarea
-                  rows={3}
-                  lang="te"
-                  value={formData.culturalSummaryTe || ""}
-                  onChange={(e) => setFormData({ ...formData, culturalSummaryTe: e.target.value })}
-                  className="w-full px-3 py-2.5 rounded-sm border border-border bg-surface text-text-primary font-telugu text-[13px]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                  Historical Significance & Dynasty Associations
-                </label>
-                <input
-                  type="text"
-                  value={formData.historicalSignificance || ""}
-                  onChange={(e) => setFormData({ ...formData, historicalSignificance: e.target.value })}
+                  value={formData.headquarters || ""}
+                  onChange={(e) =>
+                    setFormData({ ...formData, headquarters: e.target.value })
+                  }
                   className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
                 />
               </div>
 
-              <div className="mt-4 pt-4 border-t border-border flex justify-end gap-2.5">
-                <button
-                  type="button"
-                  onClick={() => setEditingDistrict(null)}
-                  className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:border-border-strong"
+              <div>
+                <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                  Geographical Region
+                </label>
+                <select
+                  value={formData.geographicalRegion}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      geographicalRegion: e.target.value as any,
+                    })
+                  }
+                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
                 >
-                  Cancel
-                </button>
-
-                <button
-                  type="submit"
-                  className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5"
-                >
-                  <Save size={15} />
-                  <span>Save District</span>
-                </button>
+                  <option value="Coastal Andhra">Coastal Andhra</option>
+                  <option value="Rayalaseema">Rayalaseema</option>
+                  <option value="Uttarandhra">Uttarandhra</option>
+                </select>
               </div>
-            </form>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Major River Networks (comma separated)
+              </label>
+              <input
+                type="text"
+                value={riversInput}
+                onChange={(e) => setRiversInput(e.target.value)}
+                placeholder="e.g. Godavari, Vasishta, Vainateya, Gautami"
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Cultural & Heritage Summary (English) *
+              </label>
+              <textarea
+                rows={4}
+                required
+                value={formData.culturalSummary || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, culturalSummary: e.target.value })
+                }
+                className="w-full px-3 py-2.5 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Cultural & Heritage Summary (Telugu)
+              </label>
+              <textarea
+                rows={3}
+                lang="te"
+                value={formData.culturalSummaryTe || ""}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    culturalSummaryTe: e.target.value,
+                  })
+                }
+                className="w-full px-3 py-2.5 rounded-sm border border-border bg-surface text-text-primary font-telugu text-[13px]"
+              />
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Historical Significance & Dynasty Associations
+              </label>
+              <input
+                type="text"
+                value={formData.historicalSignificance || ""}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    historicalSignificance: e.target.value,
+                  })
+                }
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
+
+            <div className="mt-4 pt-4 border-t border-border flex justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setEditingDistrict(null)}
+                className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:border-border-strong"
+              >
+                Cancel
+              </button>
+
+              <button
+                type="submit"
+                className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5"
+              >
+                <Save size={15} />
+                <span>Save District</span>
+              </button>
+            </div>
+          </form>
         )}
       </AdminModal>
     </div>

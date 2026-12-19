@@ -4,7 +4,17 @@
 // Mobile (<900px): bottom sheet with peek / half / full snap points, dragged with pointer events.
 // Desktop (>=900px): fixed 380px left panel. Layout is CSS-driven (see "/* Explore sheet */" in atlas.css).
 
-import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MouseEvent,
+  type PointerEvent,
+  type ReactNode,
+} from "react";
 import useSWR from "swr";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 import { TeluguText } from "@/components/ui/telugu-text";
@@ -39,7 +49,8 @@ export interface ExploreTemple {
   evidenceTier: EvidenceTier | null;
 }
 
-export type EvidenceTier = "source_attributed" | "community_attributed" | "governed";
+export type EvidenceTier =
+  "source_attributed" | "community_attributed" | "governed";
 
 export interface ExploreFilters {
   tradition: string[];
@@ -142,12 +153,41 @@ function matchesTradition(t: ExploreTemple, wanted: string[]): boolean {
   return wanted.some((f) => {
     const v = f.toLowerCase();
     if (slugLow === v || deityLow === v) return true;
-    if (v === "shiva" && (deityLow.includes("shaiv") || deityLow.includes("shiva") || slugLow.includes("shiva"))) return true;
-    if (v === "vishnu" && (deityLow.includes("vaish") || deityLow.includes("vishnu") || slugLow.includes("vishnu"))) return true;
-    if (v === "shakti" && (deityLow.includes("shakt") || deityLow.includes("devi") || slugLow.includes("shakti"))) return true;
-    if (v === "narasimha" && (deityLow.includes("narasimha") || slugLow.includes("narasimha"))) return true;
-    if (v === "rama" && (deityLow.includes("rama") || slugLow.includes("rama"))) return true;
-    if (v === "sun" && (deityLow.includes("saur") || deityLow.includes("sun") || slugLow.includes("sun"))) return true;
+    if (
+      v === "shiva" &&
+      (deityLow.includes("shaiv") ||
+        deityLow.includes("shiva") ||
+        slugLow.includes("shiva"))
+    )
+      return true;
+    if (
+      v === "vishnu" &&
+      (deityLow.includes("vaish") ||
+        deityLow.includes("vishnu") ||
+        slugLow.includes("vishnu"))
+    )
+      return true;
+    if (
+      v === "shakti" &&
+      (deityLow.includes("shakt") ||
+        deityLow.includes("devi") ||
+        slugLow.includes("shakti"))
+    )
+      return true;
+    if (
+      v === "narasimha" &&
+      (deityLow.includes("narasimha") || slugLow.includes("narasimha"))
+    )
+      return true;
+    if (v === "rama" && (deityLow.includes("rama") || slugLow.includes("rama")))
+      return true;
+    if (
+      v === "sun" &&
+      (deityLow.includes("saur") ||
+        deityLow.includes("sun") ||
+        slugLow.includes("sun"))
+    )
+      return true;
     return deityLow.includes(v) || slugLow.includes(v);
   });
 }
@@ -159,11 +199,41 @@ function matchesSetting(t: ExploreTemple, wanted: string[]): boolean {
   return wanted.some((f) => {
     const v = f.toLowerCase();
     if (slugs.includes(v) || settingLow === v) return true;
-    if (v === "hill" && (settingLow.includes("hill") || settingLow.includes("mountain") || slugs.includes("hill"))) return true;
-    if (v === "river" && (settingLow.includes("river") || settingLow.includes("water") || slugs.includes("river"))) return true;
-    if (v === "coast" && (settingLow.includes("coast") || settingLow.includes("beach") || slugs.includes("coast"))) return true;
-    if (v === "town" && (settingLow.includes("town") || settingLow.includes("city") || slugs.includes("town"))) return true;
-    if (v === "forest" && (settingLow.includes("forest") || settingLow.includes("tree") || slugs.includes("forest"))) return true;
+    if (
+      v === "hill" &&
+      (settingLow.includes("hill") ||
+        settingLow.includes("mountain") ||
+        slugs.includes("hill"))
+    )
+      return true;
+    if (
+      v === "river" &&
+      (settingLow.includes("river") ||
+        settingLow.includes("water") ||
+        slugs.includes("river"))
+    )
+      return true;
+    if (
+      v === "coast" &&
+      (settingLow.includes("coast") ||
+        settingLow.includes("beach") ||
+        slugs.includes("coast"))
+    )
+      return true;
+    if (
+      v === "town" &&
+      (settingLow.includes("town") ||
+        settingLow.includes("city") ||
+        slugs.includes("town"))
+    )
+      return true;
+    if (
+      v === "forest" &&
+      (settingLow.includes("forest") ||
+        settingLow.includes("tree") ||
+        slugs.includes("forest"))
+    )
+      return true;
     return settingLow.includes(v);
   });
 }
@@ -192,20 +262,36 @@ function toCoord(v: unknown): number | null {
   return Number.isFinite(n) ? n : null;
 }
 
-function normalizeTemple(raw: RawTemple | null | undefined): ExploreTemple | null {
+function normalizeTemple(
+  raw: RawTemple | null | undefined,
+): ExploreTemple | null {
   if (!raw || raw.id === undefined || raw.id === null) return null;
   const loc: RawTemple = raw.location ?? {};
-  const traditions: RawTemple[] = Array.isArray(raw.traditions) ? raw.traditions : [];
+  const traditions: RawTemple[] = Array.isArray(raw.traditions)
+    ? raw.traditions
+    : [];
   const primaryTrad = traditions.find((x) => x.primary) ?? traditions[0];
   const tradition =
-    typeof raw.tradition === "string" && raw.tradition.trim() ? raw.tradition.trim() : String(primaryTrad?.name ?? "Unknown");
-  const settingsArr: unknown[] = Array.isArray(raw.settings) ? raw.settings : [];
-  const settingNames = settingsArr.map((s) => (typeof s === "string" ? s : String((s as RawTemple)?.name ?? "")));
+    typeof raw.tradition === "string" && raw.tradition.trim()
+      ? raw.tradition.trim()
+      : String(primaryTrad?.name ?? "Unknown");
+  const settingsArr: unknown[] = Array.isArray(raw.settings)
+    ? raw.settings
+    : [];
+  const settingNames = settingsArr.map((s) =>
+    typeof s === "string" ? s : String((s as RawTemple)?.name ?? ""),
+  );
   const settingSlugs: string[] = Array.isArray(raw.settingSlugs)
     ? raw.settingSlugs.map(String)
-    : settingsArr.map((s) => (typeof s === "string" ? s : String((s as RawTemple)?.slug ?? ""))).filter(Boolean);
+    : settingsArr
+        .map((s) =>
+          typeof s === "string" ? s : String((s as RawTemple)?.slug ?? ""),
+        )
+        .filter(Boolean);
   const features: string[] = Array.isArray(raw.features)
-    ? raw.features.map((f: unknown) => (typeof f === "string" ? f : String((f as RawTemple)?.slug ?? "")))
+    ? raw.features.map((f: unknown) =>
+        typeof f === "string" ? f : String((f as RawTemple)?.slug ?? ""),
+      )
     : [];
   const name = String(raw.name?.primary ?? raw.name_en ?? raw.slug ?? raw.id);
   return {
@@ -224,13 +310,20 @@ function normalizeTemple(raw: RawTemple | null | undefined): ExploreTemple | nul
     districtNameTe: raw.district?.localName ?? raw.district?.name_te ?? null,
     lat: toCoord(loc.latitude ?? raw.latitude ?? raw.lat),
     lng: toCoord(loc.longitude ?? raw.longitude ?? raw.lng),
-    stateSlug: typeof (raw.state?.slug ?? raw.stateSlug) === "string" ? String(raw.state?.slug ?? raw.stateSlug) : null,
+    stateSlug:
+      typeof (raw.state?.slug ?? raw.stateSlug) === "string"
+        ? String(raw.state?.slug ?? raw.stateSlug)
+        : null,
     evidenceTier: normalizeTier(raw.evidenceTier ?? raw.evidence_tier),
   };
 }
 
 function normalizeTier(v: unknown): EvidenceTier | null {
-  return v === "source_attributed" || v === "community_attributed" || v === "governed" ? v : null;
+  return v === "source_attributed" ||
+    v === "community_attributed" ||
+    v === "governed"
+    ? v
+    : null;
 }
 
 const fetcher = (url: string) =>
@@ -312,7 +405,9 @@ export function ExploreSheet({
   // Query key: bbox (3 decimals), zoom gate, locale. Near is sent only once the user has located
   // themselves; otherwise the list is ordered by editorial prominence. Filters are applied client-side.
   const bboxParam = viewport ? viewport.bbox.map(r3).join(",") : null;
-  const nearParam = userLocation ? `${r3(userLocation.lat)},${r3(userLocation.lng)}` : null;
+  const nearParam = userLocation
+    ? `${r3(userLocation.lat)},${r3(userLocation.lng)}`
+    : null;
   const listEnabled = Boolean(viewport && viewport.zoom >= ZOOM_LIST_MIN);
   const listKey =
     listEnabled && bboxParam
@@ -327,19 +422,29 @@ export function ExploreSheet({
     isLoading: listLoading,
     isValidating: listValidating,
     mutate: mutateList,
-  } = useSWR(listKey, fetcher, { keepPreviousData: true, revalidateOnFocus: false, dedupingInterval: 2000 });
+  } = useSWR(listKey, fetcher, {
+    keepPreviousData: true,
+    revalidateOnFocus: false,
+    dedupingInterval: 2000,
+  });
 
   const listAll = useMemo<ExploreTemple[]>(() => {
-    const items: RawTemple[] = Array.isArray(listRaw?.items) ? listRaw.items : [];
+    const items: RawTemple[] = Array.isArray(listRaw?.items)
+      ? listRaw.items
+      : [];
     return items
       .map((it) => normalizeTemple(it))
-      .filter((t): t is ExploreTemple => t !== null && t.lat !== null && t.lng !== null);
+      .filter(
+        (t): t is ExploreTemple =>
+          t !== null && t.lat !== null && t.lng !== null,
+      );
   }, [listRaw]);
 
   // Distance is only meaningful once the user has located themselves; the map centre is not an origin.
   const origin = useMemo<{ lat: number; lng: number } | null>(
-    () => (userLocation ? { lat: userLocation.lat, lng: userLocation.lng } : null),
-    [userLocation]
+    () =>
+      userLocation ? { lat: userLocation.lat, lng: userLocation.lng } : null,
+    [userLocation],
   );
 
   const distanceOf = useCallback(
@@ -347,7 +452,7 @@ export function ExploreSheet({
       if (!origin || t.lat === null || t.lng === null) return null;
       return haversineKm(origin, { lat: t.lat, lng: t.lng });
     },
-    [origin]
+    [origin],
   );
 
   // Located: nearest first. Not located: keep the server's prominence order (flagship first, then name).
@@ -356,7 +461,7 @@ export function ExploreSheet({
       (t) =>
         matchesTradition(t, filters.tradition) &&
         matchesSetting(t, filters.setting) &&
-        matchesFacility(t, filters.facility)
+        matchesFacility(t, filters.facility),
     );
     if (!origin) return filtered;
     return filtered
@@ -365,14 +470,23 @@ export function ExploreSheet({
       .map((x) => x.t);
   }, [listAll, filters, distanceOf, origin]);
 
-  const hasFilters = filters.tradition.length + filters.setting.length + filters.facility.length > 0;
+  const hasFilters =
+    filters.tradition.length +
+      filters.setting.length +
+      filters.facility.length >
+    0;
 
   // Selected temple: from the list if present, otherwise fetched by id (e.g. deep link or after panning away).
   // The detail is always fetched for the selected temple: it supplies the state (for the canonical link)
   // and the evidence tier, which list items do not carry.
   const selectedFromList = useMemo(
-    () => (selectedTempleId ? listAll.find((t) => t.id === selectedTempleId || t.slug === selectedTempleId) ?? null : null),
-    [listAll, selectedTempleId]
+    () =>
+      selectedTempleId
+        ? (listAll.find(
+            (t) => t.id === selectedTempleId || t.slug === selectedTempleId,
+          ) ?? null)
+        : null,
+    [listAll, selectedTempleId],
   );
   const detailKey = selectedTempleId
     ? `/api/v1/temples/${encodeURIComponent(selectedTempleId)}?locale=${locale}`
@@ -392,7 +506,11 @@ export function ExploreSheet({
     if (!selectedTempleId || !detailRaw) return null;
     const payload: RawTemple = detailRaw.data ?? detailRaw;
     const temple: RawTemple = payload.temple ?? payload;
-    if (String(temple.id) !== selectedTempleId && String(temple.slug) !== selectedTempleId) return null;
+    if (
+      String(temple.id) !== selectedTempleId &&
+      String(temple.slug) !== selectedTempleId
+    )
+      return null;
     return normalizeTemple(temple);
   }, [selectedTempleId, detailRaw]);
 
@@ -409,7 +527,10 @@ export function ExploreSheet({
 
   const selectedDistance =
     selected && userLocation && selected.lat !== null && selected.lng !== null
-      ? haversineKm({ lat: userLocation.lat, lng: userLocation.lng }, { lat: selected.lat, lng: selected.lng })
+      ? haversineKm(
+          { lat: userLocation.lat, lng: userLocation.lng },
+          { lat: selected.lat, lng: selected.lng },
+        )
       : null;
 
   // Mobile: selecting a temple from peek opens the sheet to half so the card is readable.
@@ -421,7 +542,9 @@ export function ExploreSheet({
   // Report layout to the shell so the map keeps the sheet's area clear.
   const visibleHeight = desktop ? 0 : snapHeight(snap, vh || 0);
   useEffect(() => {
-    onHeightChange?.(desktop ? 0 : visibleHeight + (tabBarVisible ? TAB_BAR_PX : 0));
+    onHeightChange?.(
+      desktop ? 0 : visibleHeight + (tabBarVisible ? TAB_BAR_PX : 0),
+    );
   }, [desktop, visibleHeight, tabBarVisible, onHeightChange]);
   useEffect(() => {
     onWidthChange?.(desktop ? DESKTOP_WIDTH_PX : 0);
@@ -433,7 +556,8 @@ export function ExploreSheet({
   // ── Mobile drag ───────────────────────────────────────────────────────────
 
   const fullPx = snapHeight("full", vh || 0);
-  const translateFor = (s: SheetSnap) => `translateY(${fullPx - snapHeight(s, vh || 0)}px)`;
+  const translateFor = (s: SheetSnap) =>
+    `translateY(${fullPx - snapHeight(s, vh || 0)}px)`;
 
   const onPointerDown = (e: PointerEvent<HTMLElement>) => {
     if (desktop || vh === 0) return;
@@ -443,7 +567,13 @@ export function ExploreSheet({
     const onHandle = Boolean(el.closest("[data-handle]"));
     const inHeader = Boolean(el.closest("[data-grabber]"));
     // At full, the list scrolls natively; only the header or handle drags the sheet.
-    if (snap === "full" && !onHandle && !inHeader && (listRef.current?.scrollTop ?? 0) > 0) return;
+    if (
+      snap === "full" &&
+      !onHandle &&
+      !inHeader &&
+      (listRef.current?.scrollTop ?? 0) > 0
+    )
+      return;
     drag.current = {
       id: e.pointerId,
       startY: e.clientY,
@@ -476,7 +606,8 @@ export function ExploreSheet({
     d.lastY = e.clientY;
     d.lastT = e.timeStamp;
     d.height = Math.min(fullPx, Math.max(PEEK_PX * 0.5, d.startH - dy));
-    if (sheetRef.current) sheetRef.current.style.transform = `translateY(${fullPx - d.height}px)`;
+    if (sheetRef.current)
+      sheetRef.current.style.transform = `translateY(${fullPx - d.height}px)`;
   };
 
   const endDrag = (e: PointerEvent<HTMLElement>) => {
@@ -488,12 +619,16 @@ export function ExploreSheet({
     const startIdx = SNAP_ORDER.indexOf(d.startSnap);
     let target: SheetSnap;
     if (Math.abs(d.velocity) > FLICK_VELOCITY) {
-      const next = d.velocity < 0 ? Math.min(startIdx + 1, SNAP_ORDER.length - 1) : Math.max(startIdx - 1, 0);
+      const next =
+        d.velocity < 0
+          ? Math.min(startIdx + 1, SNAP_ORDER.length - 1)
+          : Math.max(startIdx - 1, 0);
       target = SNAP_ORDER[next];
     } else {
       target = nearestSnap(d.height, vh);
     }
-    if (sheetRef.current) sheetRef.current.style.transform = translateFor(target);
+    if (sheetRef.current)
+      sheetRef.current.style.transform = translateFor(target);
     setSnap(target);
   };
 
@@ -545,13 +680,17 @@ export function ExploreSheet({
     listEnabled && listKey
       ? `${list.length}${listRaw?.hasMore ? "+" : ""}`
       : null;
-  const sortLabel = userLocation
-    ? te
-      ? <TeluguText>మీకు సమీపంలో</TeluguText>
-      : "Nearest to you"
-    : te
-      ? <TeluguText>ముఖ్యత క్రమంలో</TeluguText>
-      : "Most significant first";
+  const sortLabel = userLocation ? (
+    te ? (
+      <TeluguText>మీకు సమీపంలో</TeluguText>
+    ) : (
+      "Nearest to you"
+    )
+  ) : te ? (
+    <TeluguText>ముఖ్యత క్రమంలో</TeluguText>
+  ) : (
+    "Most significant first"
+  );
   const evidenceLine = selected?.evidenceTier
     ? EVIDENCE_LINES[selected.evidenceTier]
     : null;
@@ -1021,7 +1160,11 @@ export function ExploreSheet({
       <div
         ref={listRef}
         className={listClass}
-        style={desktop ? undefined : { touchAction: snap === "full" ? "pan-y" : "none" }}
+        style={
+          desktop
+            ? undefined
+            : { touchAction: snap === "full" ? "pan-y" : "none" }
+        }
       >
         {body}
       </div>

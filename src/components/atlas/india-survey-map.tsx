@@ -184,7 +184,12 @@ function PinLabel({ pin, x, y, flip }: PlacedPin & { flip: boolean }) {
   );
 }
 
-interface Box { x0: number; y0: number; x1: number; y1: number }
+interface Box {
+  x0: number;
+  y0: number;
+  x1: number;
+  y1: number;
+}
 const MARK_R = 16;
 // Approximate advance of 12px Anek Latin; good enough for collision tests.
 const CHAR_W = 6.4;
@@ -210,7 +215,10 @@ function placeLabels(
   markers: Array<{ x: number; y: number }>,
 ): boolean[] {
   const obstacles: Box[] = markers.map((m) => ({
-    x0: m.x - MARK_R, y0: m.y - MARK_R, x1: m.x + MARK_R, y1: m.y + MARK_R,
+    x0: m.x - MARK_R,
+    y0: m.y - MARK_R,
+    x1: m.x + MARK_R,
+    y1: m.y + MARK_R,
   }));
   const placed: Box[] = [];
   return singles.map((p) => {
@@ -218,7 +226,9 @@ function placeLabels(
     const fits = (flip: boolean) => {
       const b = labelBox(p.x, p.y, p.pin.label, flip);
       if (b.x0 < 0 || b.x1 > MAP_W) return null;
-      const own = (o: Box) => Math.abs((o.x0 + o.x1) / 2 - p.x) < 0.5 && Math.abs((o.y0 + o.y1) / 2 - p.y) < 0.5;
+      const own = (o: Box) =>
+        Math.abs((o.x0 + o.x1) / 2 - p.x) < 0.5 &&
+        Math.abs((o.y0 + o.y1) / 2 - p.y) < 0.5;
       if (obstacles.some((o) => !own(o) && hits(b, o))) return null;
       if (placed.some((o) => hits(b, o))) return null;
       return b;
@@ -283,8 +293,12 @@ export function IndiaSurveyMap({
     .join(" ");
 
   // Keep degree labels off the frame edges so their text is not clipped.
-  const lonLabels = gl.lon.filter(([, x, y]) => x >= 24 && x <= MAP_W - 36 && y <= MAP_H - 8);
-  const latLabels = gl.lat.filter(([, x, y]) => x >= 0 && x <= MAP_W - 48 && y >= 24 && y <= MAP_H);
+  const lonLabels = gl.lon.filter(
+    ([, x, y]) => x >= 24 && x <= MAP_W - 36 && y <= MAP_H - 8,
+  );
+  const latLabels = gl.lat.filter(
+    ([, x, y]) => x >= 0 && x <= MAP_W - 48 && y >= 24 && y <= MAP_H,
+  );
 
   // The generated Arabian Sea anchor sits off the frame (x < 0); use an
   // in-frame point over the open sea instead.
@@ -293,8 +307,13 @@ export function IndiaSurveyMap({
     : ARABIAN_LABEL_FALLBACK;
 
   // Clustering (radius 0 means one cluster per pin, i.e. no merging).
-  const clusters = cluster > 0 ? clusterPoints(placed, cluster) : placed.map((p) => ({ x: p.x, y: p.y, members: [p] }));
-  const singles = clusters.filter((c) => c.members.length === 1).map((c) => c.members[0]);
+  const clusters =
+    cluster > 0
+      ? clusterPoints(placed, cluster)
+      : placed.map((p) => ({ x: p.x, y: p.y, members: [p] }));
+  const singles = clusters
+    .filter((c) => c.members.length === 1)
+    .map((c) => c.members[0]);
   const groups = clusters.filter((c) => c.members.length > 1);
 
   const pinMarks = singles.map((p) => <SurveyPinMark key={p.id} {...p} />);
@@ -302,10 +321,15 @@ export function IndiaSurveyMap({
     <ClusterMark key={`cluster-${i}`} members={c.members} x={c.x} y={c.y} />
   ));
   const labelSides = labels
-    ? placeLabels(singles, [...singles, ...groups.map((g) => ({ x: g.x, y: g.y }))])
+    ? placeLabels(singles, [
+        ...singles,
+        ...groups.map((g) => ({ x: g.x, y: g.y })),
+      ])
     : [];
   const labelMarks = labels
-    ? singles.map((p, i) => <PinLabel key={`label-${p.id}`} {...p} flip={labelSides[i]} />)
+    ? singles.map((p, i) => (
+        <PinLabel key={`label-${p.id}`} {...p} flip={labelSides[i]} />
+      ))
     : null;
 
   return (
@@ -313,7 +337,9 @@ export function IndiaSurveyMap({
       viewBox={`0 0 ${MAP_W} ${MAP_H}`}
       role="img"
       aria-label={title ?? "Map of India"}
-      className={className ? `block h-auto w-full ${className}` : "block h-auto w-full"}
+      className={
+        className ? `block h-auto w-full ${className}` : "block h-auto w-full"
+      }
     >
       <defs>
         <path id={landId} d={survey.land} />
