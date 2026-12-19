@@ -1,0 +1,73 @@
+# Screenshots of the public pages for checking design changes by eye (scripts/visual-snapshots.mjs).
+# Runs on pushes to design/* branches, seeds the full temple set so the map looks like production,
+# and uploads the PNGs as the "visual-snapshots" artifact. It checks nothing and never fails a PR.
+name: visual-snapshots
+
+on:
+  push:
+    branches: ["design/**"]
+  workflow_dispatch:
+
+concurrency:
+  group: visual-snapshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  snapshots:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
+      NEXTAUTH_SECRET: ci-secret-32-chars-minimum-length!!
+      ALLOW_DEV_BYPASS: "false"
+    services:
+      postgres:
+        image: postgis/postgis:17-3.5
+        env:
+          POSTGRES_USER: dvara_user
+          POSTGRES_PASSWORD: dvara_password
+          POSTGRES_DB: dvara_db
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U dvara_user"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with: { version: 9.15.3 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm }
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+      - name: DB migrate and seed (launch set, swarm and pass 1)
+        run: |
+          pnpm db:migrate
+          pnpm db:seed
+          pnpm db:seed:swarm
+          pnpm db:seed:pass1
+          psql "$DATABASE_URL" -c "UPDATE temples SET status = 'published', published_at = now() WHERE status = 'draft' AND location IS NOT NULL"
+      - name: Build
+        run: pnpm build
+      - name: Start app
+        run: |
+          nohup pnpm start > "$RUNNER_TEMP/next-start.log" 2>&1 &
+          for i in $(seq 60); do
+            curl -sf -o /dev/null http://localhost:3000/ && exit 0
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/next-start.log"
+          exit 1
+      - name: Capture
+        run: node scripts/visual-snapshots.mjs
+        env:
+          PLAYWRIGHT_BASE_URL: http://localhost:3000
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: visual-snapshots
+          path: visual-snapshots/
+          retention-days: 14
