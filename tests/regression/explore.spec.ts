@@ -97,6 +97,38 @@ test.describe("interactive map", () => {
     await expect(directions).toBeVisible();
     await expect(directions).not.toHaveClass(/explore-primary/);
   });
+
+  test("district temple pin tooltips render HTML characters as literal text (innerHTML once enabled XSS)", async ({
+    page,
+  }) => {
+    const errors = collectPageErrors(page);
+    const xssName = 'Sri Shiva Temple <b data-xss-marker="bharatkshetra-pin">Test</b>';
+    await page.route("**/api/v1/temples?district=*", async (route) => {
+      await route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          items: [
+            {
+              id: "xss-regression-pin",
+              slug: "xss-regression-pin",
+              name: { primary: xssName },
+              location: { latitude: 13.6288, longitude: 79.4192 },
+              settings: ["Hill"],
+              districtSlug: "tirupati",
+            },
+          ],
+        }),
+      });
+    });
+
+    await page.goto("/?district=tirupati", { waitUntil: "domcontentloaded" });
+    const tooltip = page.locator(".dvara-temple-pin .pin-tooltip").first();
+    await expect(tooltip).toBeAttached();
+    await expect(tooltip.locator('b[data-xss-marker="bharatkshetra-pin"]')).toHaveCount(0);
+    await expect(tooltip).toHaveText(xssName);
+    expect(errors, "no uncaught page errors").toEqual([]);
+  });
 });
 
 test.describe("locate me", () => {

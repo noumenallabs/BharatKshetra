@@ -5,6 +5,13 @@ import { templeFilterQuerySchema, correctionSubmissionSchema } from "@/lib/valid
 import { createUuidV7 } from "@/lib/db";
 import { parseBBox } from "@/lib/db/spatial";
 import { parseNear } from "@/lib/repositories/temple-repository";
+import {
+  SEARCH_MAX_LIMIT,
+  decodeSearchCursor,
+  parseSearchLimit,
+  parseSearchSetting,
+  parseSearchType,
+} from "@/lib/search/search-cursor";
 import crypto from "crypto";
 import { createModuleLogger } from "@/lib/logger";
 
@@ -358,10 +365,49 @@ export async function GET_search(request: Request) {
   const start = Date.now();
   try {
     const { searchParams } = new URL(request.url);
-    const q = searchParams.get("q") || searchParams.get("query");
+    const rawQuery = searchParams.get("q") ?? searchParams.get("query") ?? "";
+    const q = rawQuery.trim();
     const ifNoneMatch = request.headers.get("if-none-match");
 
-    if (!q || q.trim().length === 0) {
+    const fieldErrors: Record<string, string> = {};
+
+    if (rawQuery.length > 100) {
+      fieldErrors.q = "Exceeds maximum length of 100 characters.";
+    }
+
+    const typeParam = parseSearchType(searchParams.get("type"));
+    if (typeParam === null) {
+      fieldErrors.type = "type must be one of: all, temple, district, circuit, route, state.";
+    }
+
+    const settingParam = parseSearchSetting(searchParams.get("setting"));
+    if (settingParam === null) {
+      fieldErrors.setting = "setting must be a valid landscape setting slug.";
+    }
+
+    const limitParam = parseSearchLimit(searchParams.get("limit"));
+    if (limitParam === null) {
+      fieldErrors.limit = `limit must be an integer between 1 and ${SEARCH_MAX_LIMIT}.`;
+    }
+
+    const cursorParam = searchParams.get("cursor") || undefined;
+    if (cursorParam !== undefined) {
+      try {
+        decodeSearchCursor(cursorParam);
+      } catch (err) {
+        fieldErrors.cursor = err instanceof Error ? err.message : "Invalid cursor.";
+      }
+    }
+
+    if (Object.keys(fieldErrors).length > 0) {
+      log.warn({ route: "GET /api/v1/search", statusCode: 400, durationMs: Date.now() - start, fieldErrors }, "validation failed");
+      const message = fieldErrors.q
+        ? "Search query must be between 1 and 100 characters."
+        : "The request query parameters could not be validated.";
+      return errorResponse("VALIDATION_ERROR", message, 400, requestId, fieldErrors, traceHeaders);
+    }
+
+    if (q.length === 0 && !settingParam) {
       log.info({ route: "GET /api/v1/search", statusCode: 200, durationMs: Date.now() - start }, "empty query");
       return jsonOk({ query: "", results: [], nextCursor: null }, requestId, {
         ifNoneMatch,
@@ -370,18 +416,16 @@ export async function GET_search(request: Request) {
       });
     }
 
-    if (q.length > 100) {
-      log.warn({ route: "GET /api/v1/search", statusCode: 400, durationMs: Date.now() - start }, "query too long");
-      return errorResponse("VALIDATION_ERROR", "Search query must be between 1 and 100 characters.", 400, requestId, {
-        q: "Exceeds maximum length of 100 characters.",
-      }, traceHeaders);
-    }
-
     const locale = searchParams.get("locale") === "te" ? "te" : "en";
-    const limit = Math.min(Number(searchParams.get("limit") ?? "10"), 20);
     const stateParam = searchParams.get("state") || searchParams.get("stateSlug") || undefined;
 
-    const searchResult = await publicCatalogService.search(q, locale, { limit, stateSlug: stateParam });
+    const searchResult = await publicCatalogService.search(q, locale, {
+      limit: limitParam!,
+      stateSlug: stateParam,
+      type: typeParam!,
+      setting: settingParam ?? undefined,
+      cursor: cursorParam,
+    });
 
     log.info({ route: "GET /api/v1/search", statusCode: 200, durationMs: Date.now() - start, qLength: q.length }, "request ok");
     return jsonOk(searchResult, requestId, {
@@ -390,6 +434,12 @@ export async function GET_search(request: Request) {
       traceHeaders,
     });
   } catch (err) {
+    const status = (err as { status?: unknown })?.status;
+    if (status === 400) {
+      const message = err instanceof Error ? err.message : "Invalid request.";
+      log.warn({ route: "GET /api/v1/search", statusCode: 400, durationMs: Date.now() - start }, "validation failed");
+      return errorResponse("VALIDATION_ERROR", "The request query parameters could not be validated.", 400, requestId, { request: message }, traceHeaders);
+    }
     log.error({ err, route: "GET /api/v1/search", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
     captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
