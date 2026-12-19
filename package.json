@@ -1,8 +1,8 @@
 {
   "name": "bharatkshetra",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Bharat Kshetra \u2014 The Living Temple Atlas",
+  "description": "Bharat Kshetra — The Living Temple Atlas",
   "scripts": {
     "dev": "next dev",
     "dev:worker": "tsx src/worker/index.ts",
