@@ -67,10 +67,7 @@ describe("Gazetteer spec alignment across public UI components", () => {
       css,
       /\.directions\s*\{[^}]*background:\s*var\(--color-text-primary\)/,
     );
-    assert.match(
-      css,
-      /\.directions\s*\{[^}]*color:\s*var\(--color-canvas\)/,
-    );
+    assert.match(css, /\.directions\s*\{[^}]*color:\s*var\(--color-canvas\)/);
     assert.doesNotMatch(
       css,
       /\.directions\s*\{[^}]*background:\s*var\(--color-accent\)/,

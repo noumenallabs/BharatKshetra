@@ -40,7 +40,10 @@ describe("centralized kumkum focus ring and 44px touch target tokens", () => {
 
     const atlasLayout = read("src/components/atlas/atlas-layout.module.css");
     const pinBlock = atlasLayout.match(/\.dvara-temple-pin\)\s*\{[^}]*\}/);
-    assert.ok(pinBlock, "expected .dvara-temple-pin rule in atlas-layout.module.css");
+    assert.ok(
+      pinBlock,
+      "expected .dvara-temple-pin rule in atlas-layout.module.css",
+    );
     assert.doesNotMatch(pinBlock[0], /outline:\s*(none|0)/);
   });
 
@@ -105,7 +108,9 @@ describe("centralized kumkum focus ring and 44px touch target tokens", () => {
       /\.filtersStateRow\s*\{[^}]*min-height:\s*var\(--touch-target-min\);/,
     );
 
-    const atlasOverlaysCss = read("src/components/atlas/atlas-overlays.module.css");
+    const atlasOverlaysCss = read(
+      "src/components/atlas/atlas-overlays.module.css",
+    );
     assert.match(
       atlasOverlaysCss,
       /\.mapTool\s*\{[^}]*width:\s*var\(--touch-target-min\);/,
