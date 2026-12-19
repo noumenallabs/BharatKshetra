@@ -41,7 +41,11 @@ function extractAndValidateSlugs(
     const parts = entry.split(",");
     for (const part of parts) {
       const trimmed = part.trim().toLowerCase();
-      if (!trimmed || !TILE_FILTER_SLUG_RE.test(trimmed) || !allowed.has(trimmed)) {
+      if (
+        !trimmed ||
+        !TILE_FILTER_SLUG_RE.test(trimmed) ||
+        !allowed.has(trimmed)
+      ) {
         return { ok: false, error: `Invalid ${key} filter value` };
       }
       tokens.push(trimmed);
