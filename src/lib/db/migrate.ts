@@ -14,6 +14,8 @@ import * as v012 from "./migrations/v012_corrections";
 import * as v014 from "./migrations/v014_place_sync";
 import * as v015 from "./migrations/v015_scoring_indexes";
 import * as v016 from "./migrations/v016_correction_submitted_by";
+import * as v017 from "./migrations/v017_filter_junction_indexes";
+import * as v018 from "./migrations/v018_search_trgm_indexes";
 
 // ── Migration Definition Interface ───────────────────────────────────────────
 
@@ -117,6 +119,18 @@ export const MIGRATIONS: MigrationDefinition[] = [
     up: v016.up,
     down: v016.down,
     checksum: "sha256:v016_correction_submitted_by",
+  },
+  {
+    name: "v017_filter_junction_indexes",
+    up: v017.up,
+    down: v017.down,
+    checksum: "sha256:v017_filter_junction_indexes",
+  },
+  {
+    name: "v018_search_trgm_indexes",
+    up: v018.up,
+    down: v018.down,
+    checksum: "sha256:v018_search_trgm_indexes",
   },
 ];
 

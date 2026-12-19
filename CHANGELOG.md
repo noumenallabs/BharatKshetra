@@ -1,3 +1,10 @@
+# [1.1.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.0.0...v1.1.0) (2026-12-19)
+
+
+### Features
+
+* **public:** consolidate temple detail, circuits, saved itinerary, and corrections features ([#65](https://github.com/noumenallabs/BharatKshetra/issues/65)) ([d6fe9e7](https://github.com/noumenallabs/BharatKshetra/commit/d6fe9e7263aa4a95b4f2562858b059149f08c4d1))
+
 # 1.0.0 (2026-12-19)
 
 

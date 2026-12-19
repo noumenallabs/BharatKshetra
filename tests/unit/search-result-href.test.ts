@@ -4,6 +4,7 @@ import {
   groupHits,
   normaliseKind,
   searchResultHref,
+  searchResultMapHref,
 } from "../../src/lib/search/result-href";
 
 describe("searchResultHref", () => {
@@ -79,6 +80,50 @@ describe("groupHits", () => {
         ["circuit", 1],
         ["state", 1],
       ],
+    );
+  });
+});
+
+describe("searchResultMapHref", () => {
+  it("focuses the atlas map on temples via /?p=<slug>", () => {
+    assert.equal(
+      searchResultMapHref({
+        kind: "temple",
+        slug: "srisailam-temple",
+        stateSlug: "andhra-pradesh",
+      }),
+      "/?p=srisailam-temple",
+    );
+  });
+
+  it("focuses the atlas map on districts, circuits, and states", () => {
+    assert.equal(
+      searchResultMapHref({
+        kind: "district",
+        slug: "nandyal",
+        stateSlug: "andhra-pradesh",
+      }),
+      "/andhra-pradesh/districts/nandyal",
+    );
+    assert.equal(
+      searchResultMapHref({
+        kind: "circuit",
+        slug: "pancharama",
+        stateSlug: "andhra-pradesh",
+      }),
+      "/?c=pancharama",
+    );
+    assert.equal(
+      searchResultMapHref({ kind: "state", slug: "andhra-pradesh" }),
+      "/andhra-pradesh",
+    );
+  });
+
+  it("returns null for unsafe slugs or districts without stateSlug", () => {
+    assert.equal(searchResultMapHref({ kind: "temple", slug: "../etc" }), null);
+    assert.equal(
+      searchResultMapHref({ kind: "district", slug: "nandyal" }),
+      null,
     );
   });
 });

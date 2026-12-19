@@ -154,7 +154,8 @@
   z-index: 5;
 }
 
-.mapArea :global(.dvara-temple-pin:hover) {
+.mapArea :global(.dvara-temple-pin:hover),
+.mapArea :global(.dvara-temple-pin.is-hovered) {
   transform: translateY(-4px) scale(1.15);
   z-index: 15 !important;
 }
@@ -183,6 +184,7 @@
 }
 
 .mapArea :global(.dvara-temple-pin:hover .pin-body),
+.mapArea :global(.dvara-temple-pin.is-hovered .pin-body),
 .mapArea :global(.dvara-temple-pin.is-selected .pin-body) {
   background: var(--color-accent);
   border-color: var(--color-accent);
@@ -190,6 +192,7 @@
 }
 
 .mapArea :global(.dvara-temple-pin:hover .pin-icon),
+.mapArea :global(.dvara-temple-pin.is-hovered .pin-icon),
 .mapArea :global(.dvara-temple-pin.is-selected .pin-icon) {
   color: var(--color-surface);
 }
@@ -212,7 +215,8 @@
   box-shadow: none;
 }
 
-.mapArea :global(.dvara-temple-pin:hover .pin-tooltip) {
+.mapArea :global(.dvara-temple-pin:hover .pin-tooltip),
+.mapArea :global(.dvara-temple-pin.is-hovered .pin-tooltip) {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }

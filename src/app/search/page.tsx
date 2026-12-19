@@ -1,22 +1,30 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, Suspense } from "react";
+import React, { useState, useEffect, useMemo, useCallback, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
   Search as SearchIcon,
   MapPin,
+  Map as MapIcon,
   Landmark,
   Route as RouteIcon,
   ArrowRight,
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
-import { normaliseKind, searchResultHref } from "@/lib/search/result-href";
+import {
+  normaliseKind,
+  searchResultHref,
+  searchResultMapHref,
+} from "@/lib/search/result-href";
 import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 
+type ResultType = "temple" | "district" | "route" | "state";
+type TypeFilter = "all" | "temple" | "district" | "route";
+
 interface SearchResult {
-  type: "temple" | "district" | "route";
+  type: ResultType;
   id: string;
   slug: string;
   titleEn: string;
@@ -25,8 +33,10 @@ interface SearchResult {
   districtName?: string;
   deity?: string;
   setting?: string;
+  settings?: string[];
   evidenceTier?: string;
   url: string;
+  mapUrl: string | null;
 }
 
 interface ApiRouteSummary {
@@ -36,6 +46,100 @@ interface ApiRouteSummary {
   theme: string;
   geographicSpan: string;
   stopCount: number;
+}
+
+interface ApiSearchItem {
+  id: string;
+  kind?: string;
+  slug: string;
+  title?: string;
+  titleEn?: string;
+  titleTe?: string | null;
+  subtitle?: string;
+  districtName?: string;
+  districtSlug?: string;
+  stateSlug?: string;
+  deity?: string;
+  setting?: string;
+  settings?: string[];
+  evidenceTier?: string;
+}
+
+const SETTING_OPTIONS = [
+  { value: "all", label: "All Settings" },
+  { value: "hill", label: "Hill Setting" },
+  { value: "river", label: "River Setting" },
+  { value: "coast", label: "Coast Setting" },
+  { value: "town", label: "Town Setting" },
+  { value: "forest", label: "Forest Setting" },
+] as const;
+
+const SETTING_LABELS: Record<string, string> = {
+  hill: "Hill Setting",
+  river: "River Setting",
+  coast: "Coast Setting",
+  town: "Town Setting",
+  forest: "Forest Setting",
+  cave: "Cave Setting",
+  island: "Island Setting",
+  rural: "Rural Setting",
+};
+
+function formatSettingBadge(raw: string): string {
+  const key = raw.trim().toLowerCase();
+  if (SETTING_LABELS[key]) return SETTING_LABELS[key];
+  if (!key) return "";
+  return `${key.charAt(0).toUpperCase()}${key.slice(1)} Setting`;
+}
+
+function normalizeSettingParam(raw: string | null): string {
+  if (!raw) return "all";
+  const normalized = raw.trim().toLowerCase();
+  return normalized || "all";
+}
+
+function normalizeTypeParam(raw: string | null): TypeFilter {
+  const normalized = (raw || "").trim().toLowerCase();
+  if (normalized === "temple" || normalized === "district" || normalized === "route") {
+    return normalized;
+  }
+  if (normalized === "circuit") return "route";
+  return "all";
+}
+
+function mapApiItems(items: ApiSearchItem[]): SearchResult[] {
+  // Every result opens its own page (spec 8.7); a hit with no page is left out.
+  return items.flatMap((it) => {
+    const kind = normaliseKind(it.kind);
+    const url = searchResultHref({ kind, slug: it.slug, stateSlug: it.stateSlug });
+    if (!url) return [];
+    const mapUrl = searchResultMapHref({ kind, slug: it.slug, stateSlug: it.stateSlug });
+    const type: ResultType =
+      kind === "circuit"
+        ? "route"
+        : kind === "temple"
+          ? "temple"
+          : kind === "state"
+            ? "state"
+            : "district";
+    return [
+      {
+        type,
+        id: it.id,
+        slug: it.slug,
+        titleEn: it.title ?? it.titleEn ?? it.slug,
+        titleTe: it.titleTe ?? null,
+        subtitle: it.subtitle ?? it.districtName ?? "",
+        districtName: it.districtName,
+        deity: it.deity,
+        setting: it.setting,
+        settings: Array.isArray(it.settings) ? it.settings : undefined,
+        evidenceTier: it.evidenceTier,
+        url,
+        mapUrl,
+      },
+    ];
+  });
 }
 
 // Published circuits from the public routes API (its default scope is Andhra Pradesh,
@@ -57,6 +161,7 @@ function useRouteSearchItems(): SearchResult[] {
             titleTe: r.title.te,
             subtitle: `${r.theme} · ${r.geographicSpan} (${r.stopCount} shrines)`,
             url: `/circuits/${r.slug}`,
+            mapUrl: `/?c=${r.slug}`,
           })),
         );
       })
@@ -68,84 +173,86 @@ function useRouteSearchItems(): SearchResult[] {
   return items;
 }
 
+function buildSearchApiUrl(params: {
+  q: string;
+  locale: string;
+  type: TypeFilter;
+  setting: string;
+  cursor?: string | null;
+}): string {
+  const sp = new URLSearchParams();
+  if (params.q) sp.set("q", params.q);
+  sp.set("limit", "20");
+  sp.set("locale", params.locale);
+  if (params.type !== "all") sp.set("type", params.type);
+  if (params.setting !== "all") sp.set("setting", params.setting.toLowerCase());
+  if (params.cursor) sp.set("cursor", params.cursor);
+  return `/api/v1/search?${sp.toString()}`;
+}
+
 function SearchContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const { language: locale } = useLanguage();
   const initialQuery = searchParams.get("q") || "";
-  const initialType =
-    (searchParams.get("type") as "all" | "temple" | "district" | "route") ||
-    "all";
-  const initialSetting = searchParams.get("setting") || "all";
+  const initialType = normalizeTypeParam(searchParams.get("type"));
+  const initialSetting = normalizeSettingParam(searchParams.get("setting"));
 
   const [query, setQuery] = useState(initialQuery);
-  const [selectedType, setSelectedType] = useState<
-    "all" | "temple" | "district" | "route"
-  >(initialType);
+  const [selectedType, setSelectedType] = useState<TypeFilter>(initialType);
   const [selectedSetting, setSelectedSetting] =
     useState<string>(initialSetting);
   const [liveResults, setLiveResults] = useState<SearchResult[] | null>(null);
+  const [nextCursor, setNextCursor] = useState<string | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [liveError, setLiveError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const routeSearchItems = useRouteSearchItems();
 
   useEffect(() => {
     const q = query.trim();
-    if (q.length < 1) {
+    const hasSetting = selectedSetting !== "all";
+    if (q.length < 1 && !hasSetting) {
       setLiveResults(null);
+      setNextCursor(null);
+      setIsLoading(false);
       setLiveError(null);
       return;
     }
     const ctrl = new AbortController();
     const timer = setTimeout(() => {
-      fetch(
-        `/api/v1/search?q=${encodeURIComponent(q)}&limit=20&locale=${locale}`,
-        {
-          signal: ctrl.signal,
-          headers: { "x-request-id": crypto.randomUUID() },
-        },
-      )
+      setIsLoading(true);
+      const url = buildSearchApiUrl({
+        q,
+        locale,
+        type: selectedType,
+        setting: selectedSetting,
+      });
+      fetch(url, {
+        signal: ctrl.signal,
+        headers: { "x-request-id": crypto.randomUUID() },
+      })
         .then((r) =>
           r.ok ? r.json() : Promise.reject(new Error(`search ${r.status}`)),
         )
         .then((j) => {
-          const items = (j?.data ?? j?.results ?? []) as any[];
-          // Every result opens its own page (spec 8.7); a hit with no page is left out.
-          const mapped: SearchResult[] = items.flatMap((it: any) => {
-            const kind = normaliseKind(it.kind);
-            const url = searchResultHref({
-              kind,
-              slug: it.slug,
-              stateSlug: it.stateSlug,
-            });
-            if (!url) return [];
-            return [
-              {
-                type: (kind === "circuit"
-                  ? "route"
-                  : kind === "temple"
-                    ? "temple"
-                    : "district") as SearchResult["type"],
-                id: it.id,
-                slug: it.slug,
-                titleEn: it.title ?? it.titleEn ?? it.slug,
-                titleTe: it.titleTe ?? null,
-                subtitle: it.subtitle ?? it.districtName ?? "",
-                districtName: it.districtName,
-                deity: it.deity,
-                setting: it.setting,
-                evidenceTier: it.evidenceTier,
-                url,
-              },
-            ];
-          });
-          setLiveResults(mapped);
+          const items = (j?.data ?? j?.results ?? []) as ApiSearchItem[];
+          setLiveResults(mapApiItems(items));
+          setNextCursor(
+            typeof j?.nextCursor === "string" && j.nextCursor.length > 0
+              ? j.nextCursor
+              : null,
+          );
           setLiveError(null);
+          setIsLoading(false);
         })
         .catch((e) => {
           if (e.name !== "AbortError") {
             setLiveResults([]);
+            setNextCursor(null);
             setLiveError("Live catalog unavailable — please try again.");
+            setIsLoading(false);
           }
         });
     }, 250);
@@ -153,26 +260,65 @@ function SearchContent() {
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [query, locale, retryCount]);
+  }, [query, locale, selectedType, selectedSetting, retryCount]);
+
+  const handleLoadMore = useCallback(() => {
+    if (!nextCursor || isLoadingMore) return;
+    const q = query.trim();
+    setIsLoadingMore(true);
+    const url = buildSearchApiUrl({
+      q,
+      locale,
+      type: selectedType,
+      setting: selectedSetting,
+      cursor: nextCursor,
+    });
+    fetch(url, {
+      headers: { "x-request-id": crypto.randomUUID() },
+    })
+      .then((r) =>
+        r.ok ? r.json() : Promise.reject(new Error(`search ${r.status}`)),
+      )
+      .then((j) => {
+        const items = (j?.data ?? j?.results ?? []) as ApiSearchItem[];
+        const mapped = mapApiItems(items);
+        setLiveResults((prev) => {
+          const existing = prev ?? [];
+          const seen = new Set(existing.map((item) => `${item.type}-${item.id}`));
+          const appended = mapped.filter(
+            (item) => !seen.has(`${item.type}-${item.id}`),
+          );
+          return [...existing, ...appended];
+        });
+        setNextCursor(
+          typeof j?.nextCursor === "string" && j.nextCursor.length > 0
+            ? j.nextCursor
+            : null,
+        );
+        setLiveError(null);
+      })
+      .catch(() => {
+        setLiveError("Could not load more results — please try again.");
+      })
+      .finally(() => {
+        setIsLoadingMore(false);
+      });
+  }, [nextCursor, isLoadingMore, query, locale, selectedType, selectedSetting]);
 
   useEffect(() => {
     const q = searchParams.get("q");
     if (q !== null && q !== query) {
       setQuery(q);
     }
-    const t = searchParams.get("type") as
-      "all" | "temple" | "district" | "route" | null;
-    if (
-      t &&
-      t !== selectedType &&
-      ["all", "temple", "district", "route"].includes(t)
-    ) {
+    const t = normalizeTypeParam(searchParams.get("type"));
+    if (searchParams.has("type") && t !== selectedType) {
       setSelectedType(t);
     }
-    const s = searchParams.get("setting");
-    if (s !== null && s !== selectedSetting) {
+    const s = normalizeSettingParam(searchParams.get("setting"));
+    if (searchParams.has("setting") && s !== selectedSetting) {
       setSelectedSetting(s);
     }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [searchParams]);
 
   useEffect(() => {
@@ -211,63 +357,55 @@ function SearchContent() {
     router.push(qs ? `?${qs}` : "?", { scroll: false });
   };
 
-  const handleTypeChange = (t: "all" | "temple" | "district" | "route") => {
+  const handleTypeChange = (t: TypeFilter) => {
     setSelectedType(t);
     buildAndPushParams({ type: t });
   };
 
   const handleSettingChange = (s: string) => {
-    setSelectedSetting(s);
-    buildAndPushParams({ setting: s });
+    const normalized = s.toLowerCase();
+    setSelectedSetting(normalized);
+    buildAndPushParams({ setting: normalized });
   };
 
   const clearAllFilters = () => {
     setQuery("");
     setSelectedType("all");
     setSelectedSetting("all");
+    setNextCursor(null);
     router.push("?", { scroll: false });
   };
 
-  const filteredResults = useMemo(() => {
+  const displayedResults = useMemo(() => {
     const q = query.trim().toLowerCase();
+    // Preserve backend-ranked results as-is (no client-side substring or setting re-filtering).
     const combined: SearchResult[] = [...(liveResults ?? [])];
 
-    // Include curated pilgrimage routes when searching or when Routes filter is active
-    if (selectedType === "route" || q.length > 0) {
+    // Append client-fetched curated pilgrimage routes only when no landscape setting filter is active
+    // and routes are eligible for the current type filter.
+    if (
+      selectedSetting === "all" &&
+      (selectedType === "route" || (selectedType === "all" && q.length > 0))
+    ) {
       const existingRouteSlugs = new Set(
         combined.filter((i) => i.type === "route").map((i) => i.slug),
       );
       for (const r of routeSearchItems) {
-        if (!existingRouteSlugs.has(r.slug)) {
+        if (existingRouteSlugs.has(r.slug)) continue;
+        if (!q) {
+          combined.push(r);
+          continue;
+        }
+        const matchEn = r.titleEn.toLowerCase().includes(q);
+        const matchTe = r.titleTe?.toLowerCase().includes(q) ?? false;
+        const matchSub = r.subtitle.toLowerCase().includes(q);
+        if (matchEn || matchTe || matchSub) {
           combined.push(r);
         }
       }
     }
 
-    return combined.filter((item) => {
-      if (selectedType !== "all" && item.type !== selectedType) {
-        return false;
-      }
-
-      if (selectedSetting !== "all") {
-        if (item.type !== "temple") return false;
-        const itemSetting = (item.setting || "").toLowerCase();
-        if (!itemSetting.includes(selectedSetting.toLowerCase())) {
-          return false;
-        }
-      }
-
-      if (!q) return true;
-
-      const matchEn = item.titleEn.toLowerCase().includes(q);
-      const matchTe = item.titleTe?.toLowerCase().includes(q) ?? false;
-      const matchSub = item.subtitle.toLowerCase().includes(q);
-      const matchDistrict =
-        item.districtName?.toLowerCase().includes(q) ?? false;
-      const matchDeity = item.deity?.toLowerCase().includes(q) ?? false;
-
-      return matchEn || matchTe || matchSub || matchDistrict || matchDeity;
-    });
+    return combined;
   }, [liveResults, routeSearchItems, query, selectedType, selectedSetting]);
 
   return (
@@ -291,7 +429,7 @@ function SearchContent() {
         </div>
 
         {/* Pan-India Popular Suggestion Chips */}
-        {!query && (
+        {!query && selectedSetting === "all" && (
           <div className="mb-5 flex flex-wrap items-center gap-2">
             <span
               lang={locale === "te" ? "te" : undefined}
@@ -380,26 +518,26 @@ function SearchContent() {
             </button>
           ))}
 
-          <span className="text-border-hover">|</span>
+          <span className="text-border-hover" aria-hidden="true">
+            |
+          </span>
 
-          {(["all", "Hill", "River", "Coast", "Town", "Forest"] as const).map(
-            (s) => (
-              <button
-                key={s}
-                type="button"
-                onClick={() => handleSettingChange(s)}
-                aria-pressed={selectedSetting === s}
-                className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors ${
-                  selectedSetting === s
-                    ? "border border-accent-brass bg-accent-brass text-surface"
-                    : "border border-border bg-surface hover:border-border-hover text-text-muted"
-                }`}
-              >
-                {selectedSetting === s ? "✓ " : ""}
-                {s === "all" ? "All Settings" : `${s} Setting`}
-              </button>
-            ),
-          )}
+          {SETTING_OPTIONS.map((opt) => (
+            <button
+              key={opt.value}
+              type="button"
+              onClick={() => handleSettingChange(opt.value)}
+              aria-pressed={selectedSetting === opt.value}
+              className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors ${
+                selectedSetting === opt.value
+                  ? "border border-accent-brass bg-accent-brass text-surface"
+                  : "border border-border bg-surface hover:border-border-hover text-text-muted"
+              }`}
+            >
+              {selectedSetting === opt.value ? "✓ " : ""}
+              {opt.label}
+            </button>
+          ))}
         </div>
 
         {liveError && (
@@ -417,16 +555,42 @@ function SearchContent() {
           aria-atomic="true"
           className="flex justify-between items-center mb-4"
         >
-          <span className="text-[13px] font-semibold text-text-muted">
-            Found <strong>{filteredResults.length}</strong> matching{" "}
-            {filteredResults.length === 1 ? "result" : "results"}
+          <span
+            lang={locale === "te" ? "te" : undefined}
+            className="text-[13px] font-semibold text-text-muted"
+          >
+            {isLoading && displayedResults.length === 0 ? (
+              locale === "en" ? (
+                "Searching catalog…"
+              ) : (
+                "శోధిస్తోంది…"
+              )
+            ) : (
+              <>
+                Showing{" "}
+                <strong className="text-text-primary">
+                  {displayedResults.length}
+                </strong>{" "}
+                matching {displayedResults.length === 1 ? "result" : "results"}
+                {nextCursor ? "+" : ""}
+              </>
+            )}
           </span>
         </div>
 
-        {filteredResults.length === 0 ? (
-          query.trim() === "" &&
-          selectedType === "all" &&
-          selectedSetting === "all" ? (
+        {displayedResults.length === 0 ? (
+          isLoading ? (
+            <div
+              lang={locale === "te" ? "te" : undefined}
+              className="py-12 px-6 text-center bg-surface border border-border rounded-none text-text-muted"
+            >
+              {locale === "en"
+                ? "Searching sacred places…"
+                : "పవిత్ర క్షేత్రాల కోసం శోధిస్తోంది…"}
+            </div>
+          ) : query.trim() === "" &&
+            selectedType === "all" &&
+            selectedSetting === "all" ? (
             <div className="py-12 px-6 text-center bg-surface border border-border rounded-none">
               <Landmark size={32} className="text-accent-brass mx-auto mb-3" />
               <h2 className="text-lg font-semibold mb-2 text-text-primary">
@@ -474,41 +638,70 @@ function SearchContent() {
             </div>
           )
         ) : (
-          <div role="list" className="flex flex-col gap-3">
-            {filteredResults.map((item) => {
-              const Icon =
-                item.type === "temple"
-                  ? Landmark
-                  : item.type === "district"
-                    ? MapPin
-                    : RouteIcon;
-              const typeBadgeClass =
-                item.type === "temple"
-                  ? "text-accent"
-                  : item.type === "district"
-                    ? "text-accent-brass"
-                    : "text-map-water";
+          <>
+            <div role="list" className="flex flex-col gap-3">
+              {displayedResults.map((item) => {
+                const Icon =
+                  item.type === "temple"
+                    ? Landmark
+                    : item.type === "state"
+                      ? MapIcon
+                      : item.type === "district"
+                        ? MapPin
+                        : RouteIcon;
+                const typeBadgeClass =
+                  item.type === "temple"
+                    ? "text-accent"
+                    : item.type === "district"
+                      ? "text-accent-brass"
+                      : "text-map-water";
 
-              return (
-                <div key={`${item.type}-${item.id}`} role="listitem">
-                  <Link
-                    href={item.url}
-                    className="flex items-center justify-between gap-4 px-5 py-4 bg-surface border border-border hover:border-border-hover rounded-none text-inherit transition-colors"
+                const settingLabel =
+                  item.type === "temple" && item.setting
+                    ? formatSettingBadge(item.setting)
+                    : "";
+
+                const subtitleParts = [item.subtitle];
+                if (
+                  item.type === "temple" &&
+                  item.deity &&
+                  !item.subtitle
+                    .toLowerCase()
+                    .includes(item.deity.toLowerCase())
+                ) {
+                  subtitleParts.push(item.deity);
+                }
+                const fullSubtitle = subtitleParts.filter(Boolean).join(" • ");
+
+                return (
+                  <article
+                    key={`${item.type}-${item.id}`}
+                    role="listitem"
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 px-5 py-4 bg-surface border border-border hover:border-border-hover rounded-none transition-colors"
                   >
-                    <div className="flex items-start gap-3.5">
+                    <Link
+                      href={item.url}
+                      className="flex items-start gap-3.5 text-inherit no-underline flex-1 min-w-0"
+                    >
                       <div
-                        className={`w-9 h-9 rounded-[4px] bg-surface-alt flex items-center justify-center shrink-0 mt-0.5 ${typeBadgeClass}`}
+                        className={`w-10 h-10 rounded-[4px] bg-surface-alt border border-border flex items-center justify-center shrink-0 mt-0.5 ${typeBadgeClass}`}
                       >
                         <Icon size={18} />
                       </div>
 
-                      <div>
-                        <div className="flex items-center gap-2 mb-0.5 flex-wrap">
+                      <div className="min-w-0">
+                        <div className="flex items-center gap-2 mb-1 flex-wrap">
                           <span
                             className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[4px] bg-surface-alt ${typeBadgeClass}`}
                           >
                             {item.type}
                           </span>
+
+                          {settingLabel && (
+                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-status-unverified-wash text-accent-brass">
+                              {settingLabel}
+                            </span>
+                          )}
 
                           {item.type === "temple" &&
                             item.evidenceTier === "community_attributed" && (
@@ -519,35 +712,70 @@ function SearchContent() {
                                 {locale === "en" ? "Community" : "సంఘ-ఆధారిత"}
                               </span>
                             )}
+                        </div>
 
-                          <strong className="text-base text-text-primary">
-                            {item.titleEn}
-                          </strong>
-
+                        <h2 className="font-display text-lg font-normal text-text-primary m-0 leading-snug">
+                          {item.titleEn}
                           {item.titleTe && (
                             <span
                               lang="te"
-                              className="font-sacred text-[13px] text-accent"
+                              className="font-sacred text-[13.5px] font-normal text-accent ml-1.5"
                             >
                               ({item.titleTe})
                             </span>
                           )}
-                        </div>
+                        </h2>
 
-                        <p className="text-[13px] text-text-muted m-0 leading-snug">
-                          {item.subtitle}
-                        </p>
+                        {fullSubtitle && (
+                          <p className="text-[13px] text-text-muted mt-1 mb-0 leading-snug">
+                            {fullSubtitle}
+                          </p>
+                        )}
                       </div>
-                    </div>
+                    </Link>
 
-                    <div className="text-text-muted flex items-center shrink-0">
-                      <ArrowRight size={16} />
-                    </div>
-                  </Link>
-                </div>
-              );
-            })}
-          </div>
+                    {item.mapUrl && (
+                      <div className="shrink-0">
+                        <Link
+                          href={item.mapUrl}
+                          lang={locale === "te" ? "te" : undefined}
+                          className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-[4px] border border-border hover:border-border-hover bg-surface text-text-primary text-[12.5px] font-semibold no-underline whitespace-nowrap transition-colors"
+                        >
+                          <MapPin size={15} className="text-accent-brass" />
+                          <span>
+                            {locale === "en"
+                              ? "Show on map"
+                              : "మ్యాప్‌లో చూడండి"}
+                          </span>
+                          <ArrowRight size={14} className="text-text-muted" />
+                        </Link>
+                      </div>
+                    )}
+                  </article>
+                );
+              })}
+            </div>
+
+            {nextCursor && (
+              <div className="mt-6 flex justify-center">
+                <button
+                  type="button"
+                  lang={locale === "te" ? "te" : undefined}
+                  onClick={handleLoadMore}
+                  disabled={isLoadingMore}
+                  className="min-h-[44px] px-6 py-2.5 rounded-[4px] border border-border hover:border-border-hover bg-surface text-text-primary text-sm font-semibold transition-colors disabled:opacity-70 disabled:cursor-wait"
+                >
+                  {isLoadingMore
+                    ? locale === "en"
+                      ? "Loading more results…"
+                      : "మరిన్ని ఫలితాలు లోడ్ అవుతున్నాయి…"
+                    : locale === "en"
+                      ? "Load more results"
+                      : "మరిన్ని ఫలితాలు చూపించు"}
+                </button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>

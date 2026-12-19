@@ -30,6 +30,7 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import {
   ExploreSheet,
+  type ExploreSummary,
   type ExploreTemple,
   type SheetSnap,
 } from "./explore-sheet";
@@ -43,6 +44,7 @@ import {
   FALLBACK_INDIA_STATES,
   type StateOption as IndiaStateOption,
 } from "@/lib/atlas/india-states";
+import { extractTempleCoords, getExploreTempleKey } from "@/lib/atlas/map-sync";
 
 const FiltersSheet = dynamic(
   () => import("./filters-sheet").then((m) => m.FiltersSheet),
@@ -130,8 +132,19 @@ function loadIndiaStatesOnce(): Promise<StateOption[] | null> {
 }
 
 // Desktop (>=900px) layout: the explore panel is a 380px left column, and the dock and routes band sit
-// in the map area to its right. Below 900px, CSS hides .map-bottom-desktop (offsetHeight === 0).
+// in the map area to its right. Mobile renders neither; the explore sheet owns the bottom there.
 const DESKTOP_QUERY = "(min-width: 900px)";
+function useIsDesktop(): boolean {
+  const [desktop, setDesktop] = useState(false);
+  useEffect(() => {
+    const mql = window.matchMedia(DESKTOP_QUERY);
+    const update = () => setDesktop(mql.matches);
+    update();
+    mql.addEventListener("change", update);
+    return () => mql.removeEventListener("change", update);
+  }, []);
+  return desktop;
+}
 
 interface AtlasShellProps {
   stateName: string;
@@ -188,6 +201,10 @@ export function AtlasShell({
   const [selectedTemple, setSelectedTemple] = useState<string | null>(
     initialUrlState.place,
   );
+  const [selectedTempleCoords, setSelectedTempleCoords] = useState<
+    [number, number] | null
+  >(null);
+  const [hoveredTemple, setHoveredTemple] = useState<string | null>(null);
   const [urlHydrated, setUrlHydrated] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [showSaved, setShowSaved] = useState(false);
@@ -199,6 +216,9 @@ export function AtlasShell({
   const [sheetHeight, setSheetHeight] = useState(0);
   const [sheetWidth, setSheetWidth] = useState(0);
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>("peek");
+  const [exploreSummary, setExploreSummary] = useState<ExploreSummary | null>(
+    null,
+  );
   const { savedTempleIds: savedIds, toggleSave, removeSave } = useSavedPlaces();
   const savedTempleIds = useMemo(() => new Set(savedIds), [savedIds]);
   const [filters, setFilters] = useState<AtlasFilters>(() =>
@@ -242,6 +262,8 @@ export function AtlasShell({
           null,
       );
       setSelectedTemple(state.place);
+      setSelectedTempleCoords(null);
+      setHoveredTemple(null);
       setFilters(filtersFromUrl(state));
       setDetailsOpen(false);
     };
@@ -324,6 +346,8 @@ export function AtlasShell({
     startTransition(() => {
       setSelectedDistrict(districtSlug);
       setSelectedTemple(null);
+      setSelectedTempleCoords(null);
+      setHoveredTemple(null);
       setDetailsOpen(false);
     });
   }, []);
@@ -332,6 +356,8 @@ export function AtlasShell({
   const handleTempleSelect = useCallback((templeId: string) => {
     startTransition(() => {
       setSelectedTemple(templeId);
+      setSelectedTempleCoords(null);
+      setHoveredTemple(null);
       setDetailsOpen(false);
     });
   }, []);
@@ -339,14 +365,30 @@ export function AtlasShell({
   // Sheet rows and back: selection only.
   const handleSheetSelect = useCallback((temple: ExploreTemple | null) => {
     startTransition(() => {
-      setSelectedTemple(temple ? temple.slug || temple.id : null);
+      setSelectedTemple(temple ? getExploreTempleKey(temple) : null);
+      setSelectedTempleCoords(extractTempleCoords(temple));
+      setHoveredTemple(null);
       setDetailsOpen(false);
     });
   }, []);
 
+  const handleSelectedCoords = useCallback(
+    (coords: [number, number] | null) => {
+      setSelectedTempleCoords((prev) => {
+        if (prev === coords) return prev;
+        if (prev && coords && prev[0] === coords[0] && prev[1] === coords[1])
+          return prev;
+        return coords;
+      });
+    },
+    [],
+  );
+
   const handleOpenDetails = useCallback((templeId: string) => {
     startTransition(() => {
       setSelectedTemple(templeId);
+      setSelectedTempleCoords(null);
+      setHoveredTemple(null);
       setDetailsOpen(true);
     });
   }, []);
@@ -357,6 +399,8 @@ export function AtlasShell({
       startTransition(() => {
         setSelectedDistrict(districtSlug || null);
         setSelectedTemple(templeId);
+        setSelectedTempleCoords(null);
+        setHoveredTemple(null);
         setDetailsOpen(true);
       });
     },
@@ -367,6 +411,8 @@ export function AtlasShell({
     startTransition(() => {
       setSelectedDistrict(null);
       setSelectedTemple(null);
+      setSelectedTempleCoords(null);
+      setHoveredTemple(null);
       setDetailsOpen(false);
     });
   }, []);
@@ -415,6 +461,8 @@ export function AtlasShell({
       startTransition(() => {
         if (hit.districtSlug) setSelectedDistrict(hit.districtSlug);
         setSelectedTemple(hit.slug);
+        setSelectedTempleCoords(null);
+        setHoveredTemple(null);
         setDetailsOpen(false);
       });
     },
@@ -438,10 +486,11 @@ export function AtlasShell({
     filters.tradition.length + filters.setting.length + filters.facility.length;
   // The tabs give way to the explore sheet at full height and while a temple is selected.
   const tabBarHidden = selectedTemple !== null || sheetSnap === "full";
-  const showTokens = activeFilterCount > 0 && !showFilters;
+  const isDesktop = useIsDesktop();
+  const showTokens = activeFilterCount > 0 && !showFilters && !isDesktop;
   // Desktop state overview: the dock and routes band stack at the bottom of the map area. Measure the
-  // stack so the camera centres above it; below 900px CSS hides it (offsetHeight === 0).
-  const showDesktopBottom = !selectedDistrict;
+  // stack so the camera centres above it; mobile has no such stack (the sheet's height covers it).
+  const showDesktopBottom = isDesktop && !selectedDistrict;
   const bottomStackRef = useRef<HTMLDivElement | null>(null);
   const [bottomStackPx, setBottomStackPx] = useState(0);
   useEffect(() => {
@@ -463,8 +512,9 @@ export function AtlasShell({
   }, [showDesktopBottom]);
   const mapPadding = useMemo<MapPadding>(
     // On phones the search bar (and the filter tokens under it) float over the map's top edge.
+    // On desktop the filter tokens live inside the left ExploreSheet header.
     () => ({
-      top: sheetWidth > 0 ? (showTokens ? 52 : 0) : showTokens ? 112 : 72,
+      top: sheetWidth > 0 ? 0 : showTokens ? 112 : 72,
       right: 0,
       bottom: sheetHeight + bottomStackPx,
       left: sheetWidth,
@@ -662,6 +712,8 @@ export function AtlasShell({
           districts={districts}
           selectedDistrict={selectedDistrict}
           selectedTemple={selectedTemple}
+          selectedTempleCoords={selectedTempleCoords}
+          hoveredTemple={hoveredTemple}
           onDistrictSelect={handleDistrictSelect}
           onTempleSelect={handleTempleSelect}
           onResetView={handleBackToState}
@@ -680,6 +732,7 @@ export function AtlasShell({
           filters={filters}
           locale={locale}
           stateName={locale === "te" ? stateNameTe || stateName : stateName}
+          stateSlug={stateSlug}
           district={
             selectedDistrictData
               ? {
@@ -692,8 +745,12 @@ export function AtlasShell({
           onBackToState={handleBackToState}
           selectedTempleId={selectedTemple}
           onSelect={handleSheetSelect}
+          onSelectedCoords={handleSelectedCoords}
+          onHover={setHoveredTemple}
           onOpenDetails={handleOpenDetails}
+          onRemoveFilter={handleFilterChange}
           onClearFilters={handleClearFilters}
+          onSummaryChange={setExploreSummary}
           onHeightChange={setSheetHeight}
           onWidthChange={setSheetWidth}
           onSnapChange={setSheetSnap}
@@ -705,8 +762,22 @@ export function AtlasShell({
         {showDesktopBottom && (
           <div className={styles.mapBottomDesktop} ref={bottomStackRef}>
             <MapDock
-              districtCount={districtCount}
-              templeCount={templeCount}
+              districtCount={
+                activeFilterCount > 0 && exploreSummary !== null
+                  ? exploreSummary.districtCount
+                  : districtCount
+              }
+              templeCount={
+                activeFilterCount > 0 && exploreSummary !== null
+                  ? exploreSummary.count
+                  : templeCount
+              }
+              templeCountHasMore={
+                activeFilterCount > 0 && exploreSummary !== null
+                  ? exploreSummary.hasMore
+                  : false
+              }
+              filtered={activeFilterCount > 0 && exploreSummary !== null}
               locale={locale}
               stateName={stateName}
               stateNameTe={stateNameTe}

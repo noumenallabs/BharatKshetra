@@ -116,6 +116,10 @@
   color: var(--color-text-muted);
 }
 
+.filterTokens {
+  margin-top: 10px;
+}
+
 .sub {
   margin: 2px 0 0;
   font-size: 13px;

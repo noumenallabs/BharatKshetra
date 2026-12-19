@@ -8,6 +8,8 @@ import styles from "./atlas-overlays.module.css";
 interface MapDockProps {
   districtCount: number;
   templeCount: number;
+  templeCountHasMore?: boolean;
+  filtered?: boolean;
   locale: "en" | "te";
   stateName: string;
   stateNameTe: string | null;
@@ -22,6 +24,8 @@ const CHORO_COLORS = mapPalette.choropleth;
 export function MapDock({
   districtCount,
   templeCount,
+  templeCountHasMore = false,
+  filtered = false,
   locale,
   showChoropleth = false,
   desktopStacked = false,
@@ -37,14 +41,31 @@ export function MapDock({
           <Map size={17} />
           <span>
             <strong>{districtCount.toLocaleString()}</strong>{" "}
-            {te ? <TeluguText>జిల్లాలు</TeluguText> : "districts"}
+            {te ? (
+              <TeluguText>జిల్లాలు</TeluguText>
+            ) : districtCount === 1 ? (
+              "district"
+            ) : (
+              "districts"
+            )}
           </span>
         </div>
         <div className={styles.summaryItem}>
           <Landmark size={17} />
           <span>
-            <strong>{templeCount.toLocaleString()}</strong>{" "}
-            {te ? (
+            <strong>
+              {templeCount.toLocaleString()}
+              {templeCountHasMore ? "+" : ""}
+            </strong>{" "}
+            {filtered ? (
+              te ? (
+                <TeluguText>సరిపోలే ఆలయాలు</TeluguText>
+              ) : templeCount === 1 && !templeCountHasMore ? (
+                "matching temple"
+              ) : (
+                "matching temples"
+              )
+            ) : te ? (
               <TeluguText>మ్యాప్ చేయబడిన ఆలయాలు</TeluguText>
             ) : (
               "mapped temples"

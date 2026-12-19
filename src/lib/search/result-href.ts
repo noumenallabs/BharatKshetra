@@ -35,6 +35,25 @@ export function searchResultHref(hit: SearchHit): string | null {
   }
 }
 
+/** Atlas map URL focused on the temple (`/?p=<slug>`) or corresponding geography. */
+export function searchResultMapHref(hit: SearchHit): string | null {
+  const slug = seg(hit.slug);
+  const state = seg(hit.stateSlug);
+  if (!slug) return null;
+  switch (hit.kind) {
+    case "temple":
+      return `/?p=${slug}`;
+    case "district":
+      return state ? `/${state}/districts/${slug}` : null;
+    case "circuit":
+      return `/?c=${slug}`;
+    case "state":
+      return `/${slug}`;
+    default:
+      return null;
+  }
+}
+
 /** Group labels in the order the omnibox shows them. */
 export const SEARCH_GROUPS: Array<{
   kind: SearchKind;
