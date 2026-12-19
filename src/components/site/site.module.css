@@ -588,12 +588,12 @@
   .headerAtlas {
     position: fixed;
     top: calc(env(safe-area-inset-top, 0px) + 12px);
-    left: 12px;
-    right: 12px;
+    left: 8px;
+    right: 8px;
     height: auto;
     display: flex;
     align-items: center;
-    gap: 8px;
+    gap: 6px;
     padding: 0;
     background: transparent;
     border: 0;
@@ -618,7 +618,7 @@
   }
 
   .headerAtlas .right {
-    gap: 8px;
+    gap: 6px;
     height: auto;
   }
 
@@ -637,11 +637,23 @@
 
   .headerAtlas .field {
     height: 48px;
+    padding: 0 2px 0 8px;
+    gap: 6px;
     background: var(--bk-paper-raised);
   }
 
   .headerAtlas .input {
     font-size: 16px;
+  }
+
+  .headerAtlas .filtersButton {
+    min-width: 36px;
+    padding: 0 8px;
+    justify-content: center;
+  }
+
+  .headerAtlas .filtersLabel {
+    display: none;
   }
 
   .tabs {

@@ -448,7 +448,13 @@
   white-space: nowrap;
 }
 
-/* ── Mobile Layout (< 768px) ─────────────────────────────────────────────── */
+/* ── Mobile Layout (< 900px / < 768px) ───────────────────────────────────── */
+
+@media (max-width: 899px) {
+  .mapBottomDesktop {
+    display: none;
+  }
+}
 
 @media (max-width: 767px) {
   .app {

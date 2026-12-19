@@ -36,7 +36,11 @@ export function FiltersControl({
       onClick={onToggle}
     >
       <Glyph name="filter" size={18} />
-      <span lang={te ? "te" : undefined} aria-hidden="true">
+      <span
+        className={styles.filtersLabel}
+        lang={te ? "te" : undefined}
+        aria-hidden="true"
+      >
         {te ? "వడపోత" : "Filters"}
       </span>
       {count > 0 ? (

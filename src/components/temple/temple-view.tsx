@@ -240,7 +240,7 @@ export function CanonicalTempleView({
         )}
 
         <div className={styles.grid}>
-          <main className={styles.main}>
+          <div className={styles.main}>
             <section className={styles.sec} aria-labelledby="tp-glance">
               <h2 id="tp-glance" className={styles.h2}>
                 At a glance
@@ -639,7 +639,7 @@ export function CanonicalTempleView({
                 </Link>
               </div>
             </section>
-          </main>
+          </div>
 
           <aside className={styles.aside} aria-label="Location">
             <div className={`${styles.card} ${styles.asideMap}`}>
