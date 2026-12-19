@@ -590,6 +590,9 @@ export function AtlasMap({
   // Selection camera + fat-finger pin coordinates
   const templeCoordsRef = useRef<Map<string, [number, number]>>(new Map());
   const prevSelectedTempleRef = useRef<string | null>(null);
+  // A temple selected by the page address on load keeps the overview framing; one the reader picks
+  // later is flown to even when it is already somewhere in view.
+  const initialSelectedTempleRef = useRef<string | null>(selectedTemple ?? null);
   // A pin click already sets its district; skip the district fly so the temple stays in frame.
   const skipDistrictFlyRef = useRef<string | null>(null);
   const [webglSupported, setWebglSupported] = useState<boolean>(true);
@@ -1113,7 +1116,8 @@ export function AtlasMap({
                 fitBoundsOptions: { padding: initialPadding },
               }
             : { center: defaultCenter, zoom: defaultZoom }),
-        minZoom: 3.5,
+        // Low enough for all of India to fit a phone's width (the old 3.5 cut off Gujarat).
+        minZoom: 2.8,
         maxZoom: 16,
         maxPitch: 0,
         touchPitch: false,
@@ -1443,7 +1447,14 @@ export function AtlasMap({
           source: "temples-mvt",
           "source-layer": "temples",
           paint: {
-            "circle-color": palette.paperRaised,
+            // Solid ink for a checked location; hollow only where the legend says so (unverified).
+            "circle-color": [
+              "match",
+              ["get", "point_accuracy"],
+              "verified",
+              palette.ink,
+              palette.paperRaised,
+            ],
             "circle-radius": [
               "interpolate",
               ["linear"],
@@ -2269,7 +2280,14 @@ export function AtlasMap({
     const w = container.clientWidth;
     const h = container.clientHeight;
     const pt = map.project(coords);
-    if (isPointInSafeViewport(pt, w, h, p)) return;
+    // Only skip when the reader is already looking at the temple up close. At state or India zoom
+    // every temple is "in view", and picking one from the list must still take the map there.
+    const pickedByReader = selectedTemple !== initialSelectedTempleRef.current;
+    if (
+      isPointInSafeViewport(pt, w, h, p) &&
+      (!pickedByReader || map.getZoom() >= 11)
+    )
+      return;
 
     try {
       map.flyTo({

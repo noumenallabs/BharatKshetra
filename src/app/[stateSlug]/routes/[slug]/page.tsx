@@ -21,14 +21,14 @@ export async function generateMetadata({ params }: StateRoutePageProps): Promise
   const { stateSlug, slug } = await params;
   try {
     const route = await getRouteCached(stateSlug, slug);
-    if (!route) return { title: "Route Not Found — Bharat Kshetra" };
+    if (!route) return { title: "Route Not Found" };
     const title = route.title?.en
-      ? `${route.title.en}${route.title.te ? ` (${route.title.te})` : ""} — Bharat Kshetra Curated Sacred Routes`
-      : "Sacred Route — Bharat Kshetra";
+      ? `${route.title.en}${route.title.te ? ` (${route.title.te})` : ""} — Curated sacred route`
+      : "Sacred Route";
     const desc = route.summary?.en || route.summary?.te || "";
     return { title, description: desc.slice(0, 160) };
   } catch {
-    return { title: "Route Not Found — Bharat Kshetra" };
+    return { title: "Route Not Found" };
   }
 }
 

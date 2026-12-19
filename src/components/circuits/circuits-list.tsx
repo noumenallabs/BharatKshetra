@@ -59,7 +59,7 @@ export function CircuitsList({
             return (
               <li
                 key={route.id}
-                className="rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5"
+                className="relative rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 transition-colors hover:border-[var(--color-text-primary)]"
               >
                 <h2
                   className="font-[family-name:var(--font-display)] text-2xl leading-snug"
@@ -67,7 +67,7 @@ export function CircuitsList({
                 >
                   <Link
                     href={`/circuits/${route.slug}`}
-                    className="hover:text-[var(--color-accent)] hover:underline"
+                    className="after:absolute after:inset-0 after:content-[''] hover:text-[var(--color-accent)] hover:underline"
                   >
                     {heading.primary}
                   </Link>

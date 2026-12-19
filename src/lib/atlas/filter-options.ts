@@ -42,6 +42,9 @@ export const FILTER_GROUPS: FilterGroup[] = [
     en: "Deity",
     te: "దైవం",
     options: [
+      { value: "ganapati", en: "Ganesha", te: "గణపతి" },
+      { value: "hanuman", en: "Hanuman", te: "హనుమాన్" },
+      { value: "subrahmanya", en: "Murugan", te: "సుబ్రహ్మణ్య" },
       { value: "narasimha", en: "Narasimha", te: "నరసింహ" },
       { value: "rama", en: "Rama", te: "రామ" },
     ],

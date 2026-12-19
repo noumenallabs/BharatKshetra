@@ -304,7 +304,20 @@ export class TempleRepository {
         .orderBy("t.last_reviewed_at", "desc")
         .orderBy("t.id", "asc");
     } else if (sort === "prominence") {
-      query = query.orderBy("t.prominence", "asc").orderBy("t.name_en", "asc");
+      // Significance, not the alphabet: prominence by rank (a plain text sort puts "local" before
+      // "standard"), then governed records, then names that start with a letter ("1 No. ..." last).
+      query = query
+        .orderBy(
+          sql`CASE t.prominence WHEN 'flagship' THEN 0 WHEN 'standard' THEN 1 ELSE 2 END`,
+          "asc",
+        )
+        .orderBy(
+          sql`CASE t.evidence_tier WHEN 'governed' THEN 0 WHEN 'source_attributed' THEN 1 ELSE 2 END`,
+          "asc",
+        )
+        .orderBy(sql`(t.name_en ~ '^[^A-Za-z]')`, "asc")
+        .orderBy("t.name_en", "asc")
+        .orderBy("t.id", "asc");
     } else {
       query = query.orderBy("t.name_en", "asc").orderBy("t.id", "asc");
     }

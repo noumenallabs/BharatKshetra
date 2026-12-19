@@ -20,8 +20,8 @@ export async function generateMetadata({ params, searchParams }: StatePageProps)
   const state = await getStateCached(stateSlug).catch(() => null);
   const name = state?.name?.en ?? null;
   const title = describeView(parseAtlasState(await searchParams), name);
-  if (title) return { title: `${title} — Bharat Kshetra` };
-  return name ? { title: `${name} — Bharat Kshetra` } : {};
+  if (title) return { title: `${title}` };
+  return name ? { title: `${name}` } : {};
 }
 
 export default async function DynamicStateAtlasPage({ params, searchParams }: StatePageProps) {

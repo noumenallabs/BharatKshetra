@@ -24,18 +24,16 @@ export async function generateMetadata({
   const urlState = parseAtlasState(await searchParams);
   try {
     const district = await getDistrictCached(stateSlug, slug);
-    if (!district) return { title: "District Not Found — Bharat Kshetra" };
+    if (!district) return { title: "District Not Found" };
     const name = district.name.en;
     const local = district.name.te ? ` (${district.name.te})` : "";
     const view = describeView(urlState, `${name} district`);
     return {
-      title: view
-        ? `${view} — Bharat Kshetra`
-        : `${name}${local} — Bharat Kshetra`,
+      title: view ? `${view}` : `${name}${local}`,
       description: `Explore ${name} district — ${district.publishedTempleCount} published temples mapped in Bharat Kshetra.`,
     };
   } catch {
-    return { title: "District Not Found — Bharat Kshetra" };
+    return { title: "District Not Found" };
   }
 }
 

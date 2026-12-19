@@ -127,6 +127,11 @@ export function CanonicalTempleView({
   const lat = temple.lat as number;
   const lng = temple.lng as number;
   const locality = clean(temple.locality);
+  // The record's "deity" is its tradition today (Shaiva, Vaishnava); the placeholder is not shown.
+  const tradition =
+    clean(temple.deity) === "Hindu Sacred Kshetram"
+      ? null
+      : clean(temple.deity);
   const visit = temple.visit ?? {};
   const isCommunity = temple.evidenceTier === "community_attributed";
   const history = temple.history ?? [];
@@ -247,8 +252,8 @@ export function CanonicalTempleView({
               </h2>
               <dl className={styles.dl}>
                 <div>
-                  <dt>Deity</dt>
-                  <dd>{clean(temple.deity) ?? NOT_VERIFIED}</dd>
+                  <dt>Tradition</dt>
+                  <dd>{tradition ?? NOT_VERIFIED}</dd>
                 </div>
                 <div>
                   <dt>District</dt>
@@ -406,7 +411,8 @@ export function CanonicalTempleView({
                 </>
               ) : (
                 <p className={styles.note}>
-                  No historical claims recorded yet.
+                  The sources behind this temple&rsquo;s history are not listed
+                  here yet.
                 </p>
               )}
             </section>

@@ -455,7 +455,11 @@ export async function GET_routes(request: Request) {
   tagSentry(requestId);
   const start = Date.now();
   try {
-    const routes = await publicCatalogService.listRoutes("andhra-pradesh");
+    // The atlas filters routes by state; without the state on each item, Andhra Pradesh's own
+    // routes band said its circuits were "being compiled" while five were published.
+    const routes = (await publicCatalogService.listRoutes("andhra-pradesh")).map(
+      (route) => ({ ...route, stateSlug: "andhra-pradesh" }),
+    );
 
     const ifNoneMatch = request?.headers.get("if-none-match");
     log.info({ route: "GET /api/v1/routes", statusCode: 200, durationMs: Date.now() - start, count: routes.length }, "request ok");

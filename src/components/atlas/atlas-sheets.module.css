@@ -125,19 +125,52 @@
   color: var(--color-text-primary);
 }
 
+/* Options are chips: the checkbox stays for keyboards and screen readers, the label is the target. */
 .check {
-  display: flex;
-  gap: 8px;
+  position: relative;
+  display: inline-flex;
+  gap: 6px;
   align-items: center;
-  padding: 5px 0;
+  margin: 0 6px 8px 0;
+  padding: 0 14px;
+  min-height: var(--touch-target-min);
   color: var(--color-text-primary);
   font-size: 14px;
-  min-height: var(--touch-target-min);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border-strong);
+  border-radius: 999px;
   cursor: pointer;
 }
 
-.check input {
-  accent-color: var(--color-accent);
+.check:hover {
+  border-color: var(--color-text-primary);
+}
+
+.check:has(.checkInput:checked) {
+  background: var(--color-text-primary);
+  border-color: var(--color-text-primary);
+  color: var(--color-surface);
+}
+
+.check:has(.checkInput:checked) .filtersNative {
+  color: inherit;
+  opacity: 0.8;
+}
+
+.check:has(.checkInput:focus-visible) {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+.checkInput {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  border: 0;
 }
 
 .clear {
@@ -176,8 +209,6 @@
   list-style: none;
   margin: 8px 0 0;
   padding: 0;
-  max-height: 220px;
-  overflow-y: auto;
 }
 
 .filtersStateRow {

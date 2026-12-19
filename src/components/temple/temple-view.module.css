@@ -109,6 +109,12 @@
   background: var(--color-text-secondary);
 }
 
+/* ".tp a { color: inherit }" outranks .directions and painted the label ink on ink. */
+.tp .directions,
+.tp .directions:hover {
+  color: var(--color-canvas);
+}
+
 .grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 340px;

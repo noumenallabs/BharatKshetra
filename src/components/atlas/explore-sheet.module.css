@@ -418,7 +418,8 @@
 }
 
 @media (min-width: 900px) {
-  .isDesktop {
+  .isDesktop,
+  .isPending {
     top: 0;
     right: auto;
     bottom: 0;
@@ -432,12 +433,20 @@
     box-shadow: none;
   }
 
-  .isDesktop .list {
+  .isDesktop .list,
+  .isPending .list {
     overflow-y: auto;
   }
 
-  .isDesktop .head {
+  .isDesktop .head,
+  .isPending .head {
     padding-top: 20px;
+  }
+
+  /* Phone-only parts while the layout is still unknown. */
+  .isPending .handle,
+  .isPending .routes {
+    display: none;
   }
 }
 
