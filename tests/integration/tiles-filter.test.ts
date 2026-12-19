@@ -79,17 +79,17 @@ describe("GET /api/v1/tiles/[z]/[x]/[y] server-side filter parity (database)", (
     assert.equal(bySetting.status, 200);
     assert.ok(bySetting.byteLength > 0);
 
-    const noMatchTradition = await fetchTile(
+    const unknownTradition = await fetchTile(
       AP_LOW_ZOOM,
       "?tradition=no-such-tradition",
     );
-    assert.equal(noMatchTradition.status, 204);
+    assert.equal(unknownTradition.status, 400);
 
-    const noMatchFacility = await fetchTile(
+    const unknownFacility = await fetchTile(
       AP_LOW_ZOOM,
       "?facility=no-such-facility",
     );
-    assert.equal(noMatchFacility.status, 204);
+    assert.equal(unknownFacility.status, 400);
   });
 
   it("filters by combined tradition, setting, and state at both low zoom (z <= 7) and high zoom (z >= 8)", async (t) => {
