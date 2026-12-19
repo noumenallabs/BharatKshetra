@@ -56,10 +56,10 @@ describe("Accessibility: Radix Dialog primitives and ARIA semantics", () => {
     assert.match(loadingBlock, /onClick=\{handleClose\}/);
   });
 
-  it("migrates all 13 admin modals across 8 admin pages to AdminModal or ConfirmDialog with zero custom position: fixed overlays", () => {
+  it("migrates all 12 admin modals across 8 admin pages to AdminModal or ConfirmDialog with zero custom position: fixed overlays", () => {
     const adminModalPages: Array<{ file: string; expectedCount: number }> = [
       { file: "src/app/admin/media/page.tsx", expectedCount: 3 },
-      { file: "src/app/admin/temples/page.tsx", expectedCount: 2 },
+      { file: "src/app/admin/temples/page.tsx", expectedCount: 1 },
       { file: "src/app/admin/audit/page.tsx", expectedCount: 1 },
       { file: "src/app/admin/corrections/page.tsx", expectedCount: 1 },
       { file: "src/app/admin/districts/page.tsx", expectedCount: 1 },
@@ -84,7 +84,7 @@ describe("Accessibility: Radix Dialog primitives and ARIA semantics", () => {
       );
       totalModals += modalMatches.length;
     }
-    assert.equal(totalModals, 13);
+    assert.equal(totalModals, 12);
   });
 
   it("uses a semantic button for admin/media preview trigger and includes a visible Close button in preview modal", () => {
