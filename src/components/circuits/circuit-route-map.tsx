@@ -180,7 +180,7 @@ function FallbackSvgMap({
                 strokeWidth="2"
               />
               <text
-                fill="#ffffff"
+                fill="var(--color-surface)"
                 fontSize="11.5"
                 fontWeight="700"
                 textAnchor="middle"
@@ -373,7 +373,7 @@ export function CircuitRouteMap({
           badge.style.justifyContent = "center";
           badge.style.borderRadius = "9999px";
           badge.style.background = palette.kumkum;
-          badge.style.color = "#ffffff";
+          badge.style.color = "var(--color-surface)";
           badge.style.border = `2px solid ${palette.paperRaised}`;
           badge.style.fontSize = "12px";
           badge.style.fontWeight = "700";
@@ -460,8 +460,8 @@ export function CircuitRouteMap({
     <section
       aria-label="Circuit Route Map"
       style={{
-        background: "var(--color-jasmine-raised)",
-        border: "1px solid var(--color-light-sandalwood)",
+        background: "var(--color-surface)",
+        border: "1px solid var(--color-border)",
         borderRadius: 8,
         overflow: "hidden",
         marginBottom: 32,
@@ -471,8 +471,8 @@ export function CircuitRouteMap({
       <div
         style={{
           padding: "14px 24px",
-          borderBottom: "1px solid var(--color-light-sandalwood)",
-          background: "var(--color-jasmine-canvas)",
+          borderBottom: "1px solid var(--color-border)",
+          background: "var(--color-canvas)",
           display: "flex",
           alignItems: "center",
           justifyContent: "space-between",
@@ -481,14 +481,14 @@ export function CircuitRouteMap({
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <MapIcon size={18} color="var(--color-kumkum)" aria-hidden="true" />
+          <MapIcon size={18} color="var(--color-accent)" aria-hidden="true" />
           <h2
             style={{
-              fontFamily: "var(--font-telugu), serif",
+              fontFamily: "var(--font-display), serif",
               fontSize: 19,
-              fontWeight: 600,
+              fontWeight: 400,
               margin: 0,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
             }}
           >
             Circuit Route Map
@@ -498,7 +498,7 @@ export function CircuitRouteMap({
           style={{
             fontSize: 12.5,
             fontWeight: 600,
-            color: "var(--color-soft-stone)",
+            color: "var(--color-text-muted)",
             fontVariantNumeric: "tabular-nums",
           }}
         >
@@ -512,7 +512,7 @@ export function CircuitRouteMap({
             padding: "40px 24px",
             textAlign: "center",
             background: palette.paperSunk,
-            color: "var(--color-soft-stone)",
+            color: "var(--color-text-muted)",
             fontSize: 13.5,
           }}
         >
@@ -548,8 +548,8 @@ export function CircuitRouteMap({
               right: 14,
               display: "flex",
               flexDirection: "column",
-              background: "var(--color-jasmine-raised)",
-              border: "1px solid var(--color-light-sandalwood)",
+              background: "var(--color-surface)",
+              border: "1px solid var(--color-border)",
               borderRadius: 6,
               overflow: "hidden",
               boxShadow: "0 2px 8px rgba(36, 32, 27, 0.12)",
@@ -567,9 +567,9 @@ export function CircuitRouteMap({
                 alignItems: "center",
                 justifyContent: "center",
                 border: "none",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
+                borderBottom: "1px solid var(--color-border)",
                 background: "transparent",
-                color: "var(--color-black-stone)",
+                color: "var(--color-text-primary)",
                 cursor: "pointer",
               }}
             >
@@ -587,7 +587,7 @@ export function CircuitRouteMap({
                 justifyContent: "center",
                 border: "none",
                 background: "transparent",
-                color: "var(--color-black-stone)",
+                color: "var(--color-text-primary)",
                 cursor: "pointer",
               }}
             >

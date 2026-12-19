@@ -11,7 +11,7 @@ import {
   startTransition,
 } from "react";
 import { useRouter } from "next/navigation";
-import "@/app/atlas.css";
+import styles from "./atlas-layout.module.css";
 import dynamic from "next/dynamic";
 import { SiteHeader, SiteTabs } from "@/components/site/site-header";
 import { districtFromPath } from "@/components/site/atlas-paths";
@@ -40,6 +40,10 @@ import type { DistrictWithCount } from "@/lib/queries/public";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import type { MapPadding, MapViewport, UserLocation } from "./atlas-map";
+import {
+  FALLBACK_INDIA_STATES,
+  type StateOption as IndiaStateOption,
+} from "@/lib/atlas/india-states";
 import { extractTempleCoords, getExploreTempleKey } from "@/lib/atlas/map-sync";
 
 const FiltersSheet = dynamic(
@@ -58,7 +62,7 @@ const TempleDrawer = dynamic(
 // P0 bundle-dynamic-imports: maplibre-gl (~300KB + pmtiles) split to separate chunk, ssr:false keeps it off initial JS
 const AtlasMap = dynamic(() => import("./atlas-map").then((m) => m.AtlasMap), {
   ssr: false,
-  loading: () => <div className="atlas-map-loading">Loading map…</div>,
+  loading: () => <div className={styles.mapLoading}>Loading map…</div>,
 });
 
 // Districts carry no state slug, so only state-scoped shells can link to them.
@@ -92,51 +96,7 @@ function districtSurveyPins(
   });
 }
 
-// Fallback 36 states & UTs — wired to /api/v1/states when available; AP is live pilot
-const FALLBACK_INDIA_STATES: { slug: string; en: string; te?: string }[] = [
-  { slug: "all", en: "All India", te: "అఖిల భారత" },
-  { slug: "andhra-pradesh", en: "Andhra Pradesh", te: "ఆంధ్ర ప్రదేశ్" },
-  { slug: "arunachal-pradesh", en: "Arunachal Pradesh" },
-  { slug: "assam", en: "Assam" },
-  { slug: "bihar", en: "Bihar" },
-  { slug: "chhattisgarh", en: "Chhattisgarh" },
-  { slug: "goa", en: "Goa" },
-  { slug: "gujarat", en: "Gujarat" },
-  { slug: "haryana", en: "Haryana" },
-  { slug: "himachal-pradesh", en: "Himachal Pradesh" },
-  { slug: "jharkhand", en: "Jharkhand" },
-  { slug: "karnataka", en: "Karnataka", te: "కర్ణాటక" },
-  { slug: "kerala", en: "Kerala" },
-  { slug: "madhya-pradesh", en: "Madhya Pradesh" },
-  { slug: "maharashtra", en: "Maharashtra" },
-  { slug: "manipur", en: "Manipur" },
-  { slug: "meghalaya", en: "Meghalaya" },
-  { slug: "mizoram", en: "Mizoram" },
-  { slug: "nagaland", en: "Nagaland" },
-  { slug: "odisha", en: "Odisha", te: "ఒడిశా" },
-  { slug: "punjab", en: "Punjab" },
-  { slug: "rajasthan", en: "Rajasthan" },
-  { slug: "sikkim", en: "Sikkim" },
-  { slug: "tamil-nadu", en: "Tamil Nadu", te: "తమిళనాడు" },
-  { slug: "telangana", en: "Telangana", te: "తెలంగాణ" },
-  { slug: "tripura", en: "Tripura" },
-  { slug: "uttar-pradesh", en: "Uttar Pradesh" },
-  { slug: "uttarakhand", en: "Uttarakhand" },
-  { slug: "west-bengal", en: "West Bengal" },
-  { slug: "andaman-and-nicobar-islands", en: "Andaman & Nicobar Islands" },
-  { slug: "chandigarh", en: "Chandigarh" },
-  {
-    slug: "dadra-and-nagar-haveli-and-daman-and-diu",
-    en: "Dadra & Nagar Haveli & Daman & Diu",
-  },
-  { slug: "delhi", en: "Delhi" },
-  { slug: "jammu-and-kashmir", en: "Jammu & Kashmir", te: "జమ్మూ & కాశ్మీర్" },
-  { slug: "ladakh", en: "Ladakh" },
-  { slug: "lakshadweep", en: "Lakshadweep" },
-  { slug: "puducherry", en: "Puducherry" },
-];
-
-type StateOption = { slug: string; en: string; te?: string };
+type StateOption = IndiaStateOption;
 let cachedStatesPromise: Promise<StateOption[] | null> | null = null;
 
 function loadIndiaStatesOnce(): Promise<StateOption[] | null> {
@@ -162,7 +122,7 @@ function loadIndiaStatesOnce(): Promise<StateOption[] | null> {
       );
       const seen = new Set(["all", ...apiStates.map((x) => x.slug)]);
       return [
-        { slug: "all", en: "All India", te: "అఖిల భారత" },
+        FALLBACK_INDIA_STATES[0],
         ...apiStates.filter((s) => s.slug !== "all"),
         ...FALLBACK_INDIA_STATES.filter((f) => !seen.has(f.slug)),
       ];
@@ -524,7 +484,6 @@ export function AtlasShell({
 
   const activeFilterCount =
     filters.tradition.length + filters.setting.length + filters.facility.length;
-  const hasOpenMobileSheet = showFilters || showSaved || detailsOpen;
   // The tabs give way to the explore sheet at full height and while a temple is selected.
   const tabBarHidden = selectedTemple !== null || sheetSnap === "full";
   const isDesktop = useIsDesktop();
@@ -544,7 +503,12 @@ export function AtlasShell({
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
-    return () => ro.disconnect();
+    const mql = window.matchMedia(DESKTOP_QUERY);
+    mql.addEventListener("change", update);
+    return () => {
+      ro.disconnect();
+      mql.removeEventListener("change", update);
+    };
   }, [showDesktopBottom]);
   const mapPadding = useMemo<MapPadding>(
     // On phones the search bar (and the filter tokens under it) float over the map's top edge.
@@ -560,10 +524,14 @@ export function AtlasShell({
 
   const handleRouteSelect = useCallback(
     (route: SacredRoute) => {
-      handleDistrictSelect(route.districtSlug);
-      handleTempleSelect(route.firstTempleId);
+      if (route.districtSlug && route.firstTempleId) {
+        handleDistrictSelect(route.districtSlug);
+        handleTempleSelect(route.firstTempleId);
+      } else if (route.slug) {
+        router.push(`/circuits/${route.slug}`);
+      }
     },
-    [handleDistrictSelect, handleTempleSelect],
+    [handleDistrictSelect, handleTempleSelect, router],
   );
 
   const handleFilterChange = useCallback(
@@ -619,7 +587,7 @@ export function AtlasShell({
   }, []);
 
   return (
-    <div className={`atlas-root app ${selectedDistrict ? "is-district" : ""}`}>
+    <div className={`atlas-root ${styles.app}`}>
       <SiteHeader
         variant="atlas"
         omnibox={{
@@ -638,10 +606,10 @@ export function AtlasShell({
         savedOpen={showSaved}
       />
 
-      <div className="map-area">
+      <div className={styles.mapArea}>
         {showTokens && (
           <FilterTokens
-            className="atlas-tokens"
+            className={styles.atlasTokens}
             filters={filters}
             onRemove={handleFilterChange}
             onClear={handleClearFilters}
@@ -677,8 +645,8 @@ export function AtlasShell({
         {/* No-JS fallback: the survey map and district links are server-rendered. */}
         {!selectedDistrict && (
           <noscript>
-            <div className="atlas-noscript">
-              <div className="atlas-noscript-map">
+            <div className={styles.atlasNoscript}>
+              <div className={styles.atlasNoscriptMap}>
                 <IndiaSurveyMap
                   variant="full"
                   title="Districts with published temples"
@@ -688,10 +656,10 @@ export function AtlasShell({
                 />
               </div>
               <section
-                className="atlas-noscript-list"
+                className={styles.atlasNoscriptList}
                 aria-labelledby="atlas-noscript-title"
               >
-                <span className="eyebrow">
+                <span className={styles.atlasNoscriptEyebrow}>
                   {stateSlug === "all"
                     ? "Bharat Kshetra · Living Sacred Atlas of India"
                     : `Bharat Kshetra · ${stateName} Sacred Geography`}
@@ -704,20 +672,20 @@ export function AtlasShell({
                 <p>
                   {`${templeCount.toLocaleString()} documented sacred shrines across ${districtCount.toLocaleString()} districts. Pins mark districts with published temples. The list below links to each district.`}
                 </p>
-                <ul className="atlas-noscript-districts">
+                <ul className={styles.atlasNoscriptDistricts}>
                   {districts.map((d) => {
                     const href = districtHref(d.stateSlug ?? stateSlug, d.slug);
                     const inner = (
                       <>
-                        <span className="atlas-noscript-name">
+                        <span className={styles.atlasNoscriptName}>
                           {d.nameEn}
                           {d.nameTe ? (
-                            <span className="atlas-noscript-native">
+                            <span className={styles.atlasNoscriptNative}>
                               {d.nameTe}
                             </span>
                           ) : null}
                         </span>
-                        <span className="atlas-noscript-count">
+                        <span className={styles.atlasNoscriptCount}>
                           {`${d.templeCount.toLocaleString()} ${d.templeCount === 1 ? "temple" : "temples"}`}
                         </span>
                       </>
@@ -727,7 +695,9 @@ export function AtlasShell({
                         {href ? (
                           <a href={href}>{inner}</a>
                         ) : (
-                          <span className="atlas-noscript-row">{inner}</span>
+                          <span className={styles.atlasNoscriptRow}>
+                            {inner}
+                          </span>
                         )}
                       </li>
                     );
@@ -790,7 +760,7 @@ export function AtlasShell({
         />
 
         {showDesktopBottom && (
-          <div className="map-bottom-desktop" ref={bottomStackRef}>
+          <div className={styles.mapBottomDesktop} ref={bottomStackRef}>
             <MapDock
               districtCount={
                 activeFilterCount > 0 && exploreSummary !== null
@@ -812,6 +782,7 @@ export function AtlasShell({
               stateName={stateName}
               stateNameTe={stateNameTe}
               showChoropleth={stateSlug === "andhra-pradesh"}
+              desktopStacked
             />
             <RouteBand
               stateSlug={stateSlug}
@@ -821,19 +792,11 @@ export function AtlasShell({
               templeCount={templeCount}
               districtCount={districtCount}
               locale={locale}
+              desktopStacked
               onDistrictSelect={handleDistrictSelect}
               onTempleSelect={handleTempleSelect}
             />
           </div>
-        )}
-
-        {/* Mobile dimmed backdrop behind active bottom sheet */}
-        {hasOpenMobileSheet && (
-          <div
-            className="mobile-scrim"
-            onClick={closeAllSheets}
-            aria-hidden="true"
-          />
         )}
 
         {detailsOpen && selectedTemple !== null && (

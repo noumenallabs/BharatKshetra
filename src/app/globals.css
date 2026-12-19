@@ -24,6 +24,39 @@
 
   /* Display face: Tiro Telugu, loaded with next/font in src/app/layout.tsx. */
   --bk-font-display: var(--font-telugu), "Tiro Telugu", Georgia, serif;
+
+  /*
+   * Gazetteer fluid type scale tokens (docs/design/gazetteer-for-pilgrims.md §3.4).
+   * Single-weight Tiro display faces always render at weight 400.
+   */
+  --bk-text-caption: 0.75rem;
+  --bk-leading-caption: 1.4;
+  --bk-text-small: 0.8125rem;
+  --bk-leading-small: 1.45;
+  --bk-text-body: 0.9375rem;
+  --bk-leading-body: 1.5;
+  --bk-text-body-lg: 1rem;
+  --bk-leading-body-lg: 1.5;
+  --bk-text-lead: 1.125rem;
+  --bk-leading-lead: 1.4;
+  --bk-text-h3: clamp(1.25rem, 1.15rem + 0.5vw, 1.375rem);
+  --bk-leading-h3: 1.25;
+  --bk-text-h2: clamp(1.5rem, 1.35rem + 0.75vw, 1.75rem);
+  --bk-leading-h2: 1.15;
+  --bk-text-h1: clamp(1.75rem, 1.5rem + 1.25vw, 2rem);
+  --bk-leading-h1: 1.1;
+  --bk-text-display: clamp(1.75rem, 1.4rem + 1.75vw, 2.5rem);
+  --bk-leading-display: 1.08;
+  --bk-leading-te: 1.55;
+
+  /*
+   * Shared interaction tokens.
+   * Spec: docs/design/gazetteer-for-pilgrims.md (sections 3.2, 3.5, 8).
+   */
+  --color-focus: var(--bk-kumkum);
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 3px;
+  --touch-target-min: 44px;
 }
 
 @theme inline {
@@ -35,55 +68,29 @@
   --color-text-secondary: var(--bk-ink-muted);
   --color-text-muted: var(--bk-ink-muted);
   --color-accent: var(--bk-kumkum);
-  --color-border: var(--bk-hairline);
-  --color-border-strong: var(--bk-ink);
-  --color-focus: var(--bk-kumkum);
-  --color-status-unverified: var(--bk-turmeric);
-  --color-status-unverified-wash: var(--bk-turmeric-wash);
-
-  /*
-   * Legacy names, kept as aliases so every existing component moves to the
-   * new palette at once. Migrate components to the semantic tokens above,
-   * then delete these (rollout phase 5).
-   */
-  --color-jasmine-canvas: var(--bk-paper);
-  --color-jasmine-raised: var(--bk-paper-raised);
-  --color-pale-sandalwood: var(--bk-paper-sunk);
-  --color-light-sandalwood: var(--bk-hairline);
-  --color-sandalwood: var(--bk-rule-strong);
-  --color-deep-sandalwood: var(--bk-rule-strong);
-  --color-dark-sandalwood: var(--bk-brass);
-  --color-black-stone: var(--bk-ink);
-  --color-soft-stone: var(--bk-ink-muted);
-  --color-kumkum: var(--bk-kumkum);
-  --color-aged-brass: var(--bk-brass);
-  --sand-500: var(--bk-ink-muted);
-  --sand-700: var(--bk-ink-muted);
-  --sand-900: var(--bk-ink);
-  --kumkum-vivid: var(--bk-kumkum);
-  --kumkum-deep: var(--bk-kumkum-deep);
-
-  /*
-   * Survey-atlas names used by the atlas, explore sheet and temple page,
-   * pointed at the Gazetteer primitives so both read one palette.
-   */
-  --color-bk-paper: var(--bk-paper);
-  --color-bk-sheet: var(--bk-paper-raised);
-  --color-bk-sea: var(--bk-sea);
-  --color-bk-neighbour: var(--bk-paper-sunk);
-  --color-bk-rule: var(--bk-hairline);
-  --color-bk-rule-strong: var(--bk-rule-strong);
-  --color-bk-ink: var(--bk-ink);
-  --color-bk-ink-2: var(--bk-ink-muted);
-  --color-bk-ink-3: var(--bk-ink-muted);
-  --color-bk-verm: var(--bk-kumkum);
-  --color-bk-verm-soft: color-mix(
+  --color-accent-strong: var(--bk-kumkum-deep);
+  --color-accent-soft: color-mix(
     in srgb,
     var(--bk-kumkum) 12%,
     var(--bk-paper-raised)
   );
-  --color-bk-water: var(--bk-water-label);
-  --color-bk-state-line: var(--bk-rule-strong);
+  --color-accent-brass: var(--bk-brass);
+  --color-border: var(--bk-hairline);
+  --color-border-hover: var(--bk-rule-strong);
+  --color-border-strong: var(--bk-ink);
+  --color-focus: var(--bk-kumkum);
+  --color-status-verified: var(--bk-water-label);
+  --color-status-verified-wash: color-mix(
+    in srgb,
+    var(--bk-water-label) 12%,
+    var(--bk-paper-raised)
+  );
+  --color-status-unverified: var(--bk-turmeric);
+  --color-status-unverified-wash: var(--bk-turmeric-wash);
+  --color-map-sea: var(--bk-sea);
+  --color-map-water: var(--bk-water-label);
+  --color-map-river: var(--bk-river);
+
   /* One colour per kind of evidence (inscription, scholarship, tradition). */
   --color-ev-inscription: #475262;
   --color-ev-scholarship: #2c5d58;
@@ -153,9 +160,31 @@ body {
 }
 
 /* Focus visible */
-:focus-visible {
-  outline: 2px solid var(--color-kumkum);
-  outline-offset: 3px;
+:focus-visible,
+.bk-focus-ring:focus-visible {
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
+}
+
+/* Shared interactive target utilities (44px minimum touch target floor) */
+.bk-target {
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+}
+
+.bk-icon-button {
+  display: inline-grid;
+  place-items: center;
+  min-width: var(--touch-target-min);
+  min-height: var(--touch-target-min);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.bk-field {
+  min-height: var(--touch-target-min);
 }
 
 /* Skip link */
@@ -168,9 +197,9 @@ body {
   overflow: hidden;
   z-index: 100;
   padding: 8px 12px;
-  background: var(--color-jasmine-raised);
-  color: var(--color-black-stone);
-  border: 1px solid var(--color-light-sandalwood);
+  background: var(--color-surface);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
   text-decoration: none;
   font-size: 13px;
   font-weight: 600;
@@ -183,8 +212,8 @@ body {
   width: auto;
   height: auto;
   overflow: visible;
-  outline: 2px solid var(--color-kumkum);
-  outline-offset: 3px;
+  outline: var(--focus-ring-width) solid var(--color-focus);
+  outline-offset: var(--focus-ring-offset);
 }
 
 /* Reduced motion */
@@ -198,26 +227,36 @@ body {
   }
 }
 
+/* Atlas viewport lock when interactive map shell is mounted */
+html:has(.atlas-root),
+body:has(.atlas-root) {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
 /* Minimal base reset */
-button {
-  font: inherit;
-  cursor: pointer;
-}
+@layer base {
+  button {
+    font: inherit;
+    cursor: pointer;
+  }
 
-input,
-select,
-textarea {
-  font: inherit;
-}
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
 
-a {
-  color: inherit;
-  text-decoration: none;
-}
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-img {
-  max-width: 100%;
-  display: block;
+  img {
+    max-width: 100%;
+    display: block;
+  }
 }
 
 /* Indic Typography & Diacritic Protection */
@@ -225,9 +264,37 @@ img {
 .font-telugu,
 .font-sacred {
   font-family: var(--font-sacred);
-  line-height: 1.55;
+  font-synthesis: none;
+  line-height: 1.55 !important;
+  line-height: max(1.4, var(--bk-te-leading, 1.55)) !important;
   letter-spacing: normal !important;
   text-transform: none !important;
+}
+
+/* Single-weight Tiro display & native faces: lock native weight 400 and disable faux bold */
+.font-display,
+.font-brand,
+.font-native,
+.font-telugu,
+.font-sacred {
+  font-weight: 400;
+  font-synthesis: none;
+}
+
+/* Balanced headings & pretty paragraphs with graceful degradation */
+@supports (text-wrap: balance) {
+  h1,
+  h2,
+  h3,
+  .font-display {
+    text-wrap: balance;
+  }
+}
+
+@supports (text-wrap: pretty) {
+  p {
+    text-wrap: pretty;
+  }
 }
 
 /* Cartographic Tabular Numerals */
@@ -247,6 +314,15 @@ img {
   letter-spacing: -0.015em;
 }
 
+/* Shared modal sheet/drawer overlay rendered via Radix Dialog Portal */
+.sheet-dialog-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: color-mix(in srgb, var(--bk-ink) 40%, transparent);
+  backdrop-filter: blur(1px);
+}
+
 /* Admin records table: scrollable body, sticky header, stable alignment */
 .admin-records-scroll {
   overflow: auto;
@@ -264,7 +340,7 @@ img {
   position: sticky;
   top: 0;
   z-index: 2;
-  background: var(--color-pale-sandalwood);
+  background: var(--color-surface-alt);
   white-space: nowrap;
   vertical-align: middle;
 }
@@ -284,15 +360,14 @@ img {
     position: sticky;
     left: 0;
     z-index: 3;
-    background: var(--color-jasmine-raised);
-    box-shadow: 1px 0 0 var(--color-light-sandalwood);
+    background: var(--color-surface);
+    box-shadow: 1px 0 0 var(--color-border);
     min-width: 180px;
   }
   .admin-records-table thead .col-identity {
     z-index: 4;
   }
 }
-
 /* Warm parchment shimmer for /saved loading skeletons */
 @keyframes savedSkeletonShimmer {
   0% {

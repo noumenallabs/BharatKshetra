@@ -1,10 +1,19 @@
 "use client";
 
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useLanguage } from "@/context/LanguageContext";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { Glyph } from "@/components/glyphs/glyph";
+import { TeluguText } from "@/components/ui/telugu-text";
 import { Omnibox, type OmniboxProps } from "./omnibox";
 import { isAtlasPath } from "./atlas-paths";
 import styles from "./site.module.css";
@@ -76,43 +85,195 @@ export function SiteHeader({
   const te = language === "te";
   const section = sectionFor(pathname);
   const savedCount = savedTempleIds.length;
+  const isAtlas = variant === "atlas";
+
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [infoOpen, setInfoOpen] = useState(false);
+
+  const headerRef = useRef<HTMLElement>(null);
+  const searchButtonRef = useRef<HTMLButtonElement>(null);
+  const searchInputRef = useRef<HTMLInputElement>(null);
+  const infoWrapRef = useRef<HTMLDivElement>(null);
+  const infoButtonRef = useRef<HTMLButtonElement>(null);
+  const infoMenuRef = useRef<HTMLDivElement>(null);
+
+  const mobileSearchId = useId();
+  const infoMenuId = useId();
+
+  const closeSearch = useCallback((returnFocus = false) => {
+    setSearchOpen(false);
+    if (returnFocus) {
+      requestAnimationFrame(() => searchButtonRef.current?.focus());
+    }
+  }, []);
+
+  const closeInfo = useCallback((returnFocus = false) => {
+    setInfoOpen(false);
+    if (returnFocus) {
+      requestAnimationFrame(() => infoButtonRef.current?.focus());
+    }
+  }, []);
+
+  // Close overlays when the route changes.
+  useEffect(() => {
+    setSearchOpen(false);
+    setInfoOpen(false);
+  }, [pathname]);
+
+  // Focus the search input as soon as the mobile search overlay opens.
+  useEffect(() => {
+    if (!searchOpen || isAtlas) return;
+    const frame = requestAnimationFrame(() => {
+      searchInputRef.current?.focus();
+    });
+    return () => cancelAnimationFrame(frame);
+  }, [searchOpen, isAtlas]);
+
+  // Dismiss mobile search or Info menu on outside tap/click or Escape.
+  useEffect(() => {
+    if (!searchOpen && !infoOpen) return;
+
+    const onPointerDown = (e: PointerEvent) => {
+      const target = e.target as Node | null;
+      if (!target) return;
+      if (
+        infoOpen &&
+        infoWrapRef.current &&
+        !infoWrapRef.current.contains(target)
+      ) {
+        setInfoOpen(false);
+      }
+      if (
+        searchOpen &&
+        headerRef.current &&
+        !headerRef.current.contains(target)
+      ) {
+        setSearchOpen(false);
+      }
+    };
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== "Escape") return;
+      if (infoOpen) {
+        e.preventDefault();
+        closeInfo(true);
+      } else if (searchOpen) {
+        e.preventDefault();
+        closeSearch(true);
+      }
+    };
+
+    document.addEventListener("pointerdown", onPointerDown);
+    document.addEventListener("keydown", onKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", onPointerDown);
+      document.removeEventListener("keydown", onKeyDown);
+    };
+  }, [searchOpen, infoOpen, closeInfo, closeSearch]);
+
+  const onInfoMenuKeyDown = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const items = Array.from(
+      infoMenuRef.current?.querySelectorAll<HTMLAnchorElement>(
+        '[role="menuitem"]',
+      ) ?? [],
+    );
+    if (items.length === 0) return;
+    const currentIndex = items.indexOf(
+      document.activeElement as HTMLAnchorElement,
+    );
+
+    if (e.key === "ArrowDown") {
+      e.preventDefault();
+      items[(currentIndex + 1 + items.length) % items.length]?.focus();
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      items[(currentIndex - 1 + items.length) % items.length]?.focus();
+    } else if (e.key === "Home") {
+      e.preventDefault();
+      items[0]?.focus();
+    } else if (e.key === "End") {
+      e.preventDefault();
+      items[items.length - 1]?.focus();
+    }
+  };
 
   const label = {
-    atlas: te ? "పటం" : "Atlas",
-    circuits: te ? "యాత్రలు" : "Circuits",
-    saved: te ? "దాచినవి" : "Saved",
+    atlas: te ? <TeluguText>పటం</TeluguText> : "Atlas",
+    circuits: te ? <TeluguText>యాత్రలు</TeluguText> : "Circuits",
+    saved: te ? <TeluguText>దాచినవి</TeluguText> : "Saved",
+    methodology: te ? (
+      <TeluguText>సాక్ష్యాల వర్గీకరణ పద్ధతి</TeluguText>
+    ) : (
+      "Evidence Methodology"
+    ),
+    about: te ? (
+      <TeluguText>భారత క్షేత్ర గురించి</TeluguText>
+    ) : (
+      "About Bharat Kshetra"
+    ),
+    corrections: te ? (
+      <TeluguText>సవరణను సమర్పించండి</TeluguText>
+    ) : (
+      "Submit a Correction"
+    ),
   };
+
+  const infoLinks = [
+    { href: "/methodology", text: label.methodology, accent: false },
+    { href: "/about", text: label.about, accent: false },
+    { href: "/corrections", text: label.corrections, accent: true },
+  ];
 
   return (
     <header
-      className={`${styles.header} ${variant === "atlas" ? styles.headerAtlas : ""}`}
+      ref={headerRef}
+      className={`${styles.header} ${isAtlas ? styles.headerAtlas : ""} ${!isAtlas && searchOpen ? styles.headerSearchOpen : ""}`}
     >
-      <Link
-        href="/"
-        className={styles.wordmark}
-        aria-label="Bharat Kshetra, home"
-      >
+      <Link href="/" className={styles.wordmark}>
         {te ? (
-          <span lang="te" className={styles.wordmarkName}>
-            భారత క్షేత్ర
-          </span>
+          <TeluguText className={styles.wordmarkName}>భారత క్షేత్ర</TeluguText>
         ) : (
           <>
             <span className={styles.wordmarkName}>Bharat Kshetra</span>
-            <span lang="te" className={styles.wordmarkLocal} aria-hidden="true">
+            <TeluguText className={styles.wordmarkLocal}>
               భారత క్షేత్ర
-            </span>
+            </TeluguText>
           </>
         )}
+        <span className="sr-only">, home</span>
       </Link>
 
-      <Omnibox {...omnibox} />
+      <div id={mobileSearchId} className={styles.searchWrap}>
+        <Omnibox
+          {...omnibox}
+          inputRef={omnibox?.inputRef ?? searchInputRef}
+          onEscape={
+            !isAtlas && searchOpen ? () => closeSearch(true) : omnibox?.onEscape
+          }
+          onNavigate={() => {
+            omnibox?.onNavigate?.();
+            setSearchOpen(false);
+          }}
+        />
+        {!isAtlas && (
+          <button
+            type="button"
+            lang={te ? "te" : undefined}
+            className={styles.searchClose}
+            aria-label={te ? "శోధన మూసివేయండి" : "Close search"}
+            onClick={() => closeSearch(true)}
+          >
+            <Glyph name="close" size={18} />
+          </button>
+        )}
+      </div>
 
       <span className={styles.spacer} aria-hidden="true" />
 
       <div className={styles.right}>
         <nav
           className={styles.nav}
+          lang={te ? "te" : undefined}
           aria-label={te ? "ప్రధాన విభాగాలు" : "Main"}
         >
           <Link
@@ -154,6 +315,71 @@ export function SiteHeader({
             </Link>
           )}
         </nav>
+
+        {!isAtlas && (
+          <button
+            ref={searchButtonRef}
+            type="button"
+            lang={te ? "te" : undefined}
+            className={styles.searchToggle}
+            aria-label={te ? "వెతకండి" : "Search"}
+            aria-expanded={searchOpen}
+            aria-controls={mobileSearchId}
+            onClick={() => {
+              setInfoOpen(false);
+              setSearchOpen(true);
+            }}
+          >
+            <Glyph name="search" size={19} />
+          </button>
+        )}
+
+        <div className={styles.infoWrap} ref={infoWrapRef}>
+          <button
+            ref={infoButtonRef}
+            type="button"
+            lang={te ? "te" : undefined}
+            className={styles.infoButton}
+            aria-label={te ? "మరిన్ని వివరాలు" : "More options"}
+            aria-expanded={infoOpen}
+            aria-controls={infoMenuId}
+            aria-haspopup="menu"
+            onClick={() => {
+              setSearchOpen(false);
+              setInfoOpen((open) => !open);
+            }}
+          >
+            <Glyph name="more-vertical" size={19} />
+          </button>
+          {infoOpen && (
+            <div
+              ref={infoMenuRef}
+              id={infoMenuId}
+              className={styles.infoMenu}
+              role="menu"
+              lang={te ? "te" : undefined}
+              aria-label={te ? "మరిన్ని వివరాలు" : "More options"}
+              onKeyDown={onInfoMenuKeyDown}
+            >
+              {infoLinks.map((item, idx) => (
+                <div key={item.href}>
+                  {idx > 0 && (
+                    <div className={styles.infoDivider} role="separator" />
+                  )}
+                  <Link
+                    href={item.href}
+                    role="menuitem"
+                    className={`${styles.infoItem} ${item.accent ? styles.infoItemAccent : ""}`}
+                    onClick={() => setInfoOpen(false)}
+                  >
+                    {item.text}
+                  </Link>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
         <LanguageSwitch />
       </div>
     </header>
@@ -186,6 +412,7 @@ export function SiteTabs({
   return (
     <nav
       className={`${styles.tabs} ${hidden ? styles.tabsHidden : ""}`}
+      lang={te ? "te" : undefined}
       aria-label={te ? "విభాగాలు" : "Sections"}
     >
       <Link
@@ -194,17 +421,17 @@ export function SiteTabs({
         aria-current={onAtlas && !savedOpen ? "page" : undefined}
       >
         <Glyph name="map" size={22} />
-        <span>{te ? "పటం" : "Map"}</span>
+        {te ? <TeluguText>పటం</TeluguText> : <span>Map</span>}
       </Link>
       {onNearMe ? (
         <button type="button" className={styles.tab} onClick={onNearMe}>
           <Glyph name="locate" size={22} />
-          <span>{te ? "సమీపంలో" : "Near me"}</span>
+          {te ? <TeluguText>సమీపంలో</TeluguText> : <span>Near me</span>}
         </button>
       ) : (
         <Link href="/#near-me" className={styles.tab}>
           <Glyph name="locate" size={22} />
-          <span>{te ? "సమీపంలో" : "Near me"}</span>
+          {te ? <TeluguText>సమీపంలో</TeluguText> : <span>Near me</span>}
         </Link>
       )}
       <Link
@@ -213,7 +440,7 @@ export function SiteTabs({
         aria-current={section === "circuits" ? "page" : undefined}
       >
         <Glyph name="route" size={22} />
-        <span>{te ? "యాత్రలు" : "Circuits"}</span>
+        {te ? <TeluguText>యాత్రలు</TeluguText> : <span>Circuits</span>}
       </Link>
       {onSavedClick ? (
         <button
@@ -226,7 +453,7 @@ export function SiteTabs({
           {savedCount > 0 ? (
             <i className={styles.tabBadge}>{savedCount}</i>
           ) : null}
-          <span>{te ? "దాచినవి" : "Saved"}</span>
+          {te ? <TeluguText>దాచినవి</TeluguText> : <span>Saved</span>}
         </button>
       ) : (
         <Link
@@ -238,7 +465,7 @@ export function SiteTabs({
           {savedCount > 0 ? (
             <i className={styles.tabBadge}>{savedCount}</i>
           ) : null}
-          <span>{te ? "దాచినవి" : "Saved"}</span>
+          {te ? <TeluguText>దాచినవి</TeluguText> : <span>Saved</span>}
         </Link>
       )}
     </nav>

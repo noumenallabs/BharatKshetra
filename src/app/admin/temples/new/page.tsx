@@ -16,7 +16,7 @@ export default function NewTemplePage() {
       <div className="flex items-center gap-3">
         <Link
           href="/admin/temples"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[var(--color-jasmine-raised)] border border-[var(--color-light-sandalwood)] text-[13px] font-medium text-[var(--color-black-stone)] no-underline hover:bg-[var(--color-pale-sandalwood)] transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-surface border border-border text-[13px] font-medium text-text-primary no-underline hover:bg-surface-alt transition-colors"
         >
           <ArrowLeft size={15} />
           <span>Back to Temples</span>

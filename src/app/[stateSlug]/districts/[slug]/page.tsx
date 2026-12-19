@@ -29,7 +29,9 @@ export async function generateMetadata({
     const local = district.name.te ? ` (${district.name.te})` : "";
     const view = describeView(urlState, `${name} district`);
     return {
-      title: view ? `${view} — Bharat Kshetra` : `${name}${local} — Bharat Kshetra`,
+      title: view
+        ? `${view} — Bharat Kshetra`
+        : `${name}${local} — Bharat Kshetra`,
       description: `Explore ${name} district — ${district.publishedTempleCount} published temples mapped in Bharat Kshetra.`,
     };
   } catch {
@@ -60,7 +62,11 @@ export default async function StateDistrictDetailPage({
   if (!district) notFound();
 
   return (
-    <Suspense fallback={<div style={{ padding: 40, textAlign: "center", color: "var(--color-soft-stone)" }}>Loading atlas…</div>}>
+    <Suspense
+      fallback={
+        <div className="p-10 text-center text-text-muted">Loading atlas…</div>
+      }
+    >
       <AtlasShell
         stateName={state?.name.en || stateSlug}
         stateNameTe={state?.name.te || ""}

@@ -11,7 +11,8 @@ function cn(...classes: Array<string | false | null | undefined>) {
 // ---------------------------------------------------------------------------
 
 type CardPadding = "none" | "sm" | "md" | "lg";
-type CardBorder = "lightSandalwood" | "sandalwood" | "paleSandalwood" | "default";
+type CardBorder =
+  "lightSandalwood" | "sandalwood" | "paleSandalwood" | "default";
 type CardAccent = "kumkum" | "agedBrass" | "sandalwood" | "none";
 
 export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -28,16 +29,16 @@ const paddingMap: Record<CardPadding, string> = {
 };
 
 const borderMap: Record<CardBorder, string> = {
-  lightSandalwood: "border-[var(--color-light-sandalwood)]",
-  sandalwood: "border-[var(--color-sandalwood)]",
-  paleSandalwood: "border-[var(--color-pale-sandalwood)]",
-  default: "border-[var(--color-light-sandalwood)]",
+  lightSandalwood: "border-border",
+  sandalwood: "border-border-strong",
+  paleSandalwood: "border-border",
+  default: "border-border",
 };
 
 const accentMap: Record<CardAccent, string> = {
-  kumkum: "border-l-4 border-l-[var(--color-kumkum)]",
-  agedBrass: "border-l-4 border-l-[var(--color-aged-brass)]",
-  sandalwood: "border-l-4 border-l-[var(--color-sandalwood)]",
+  kumkum: "border-l-4 border-l-accent",
+  agedBrass: "border-l-4 border-l-accent-brass",
+  sandalwood: "border-l-4 border-l-border-strong",
   none: "",
 };
 
@@ -52,11 +53,11 @@ export function Card({
   return (
     <div
       className={cn(
-        "rounded-sm border bg-[var(--color-jasmine-raised)] shadow-[0_1px_3px_rgba(51,40,32,0.05)]",
+        "rounded-[4px] border bg-surface",
         borderMap[borderColor],
         leftAccent !== "none" ? accentMap[leftAccent] : "",
         paddingMap[padding],
-        className
+        className,
       )}
       {...props}
     >
@@ -96,18 +97,18 @@ export function Field({
     <div className={cn("space-y-1.5", className)}>
       <label
         htmlFor={labelId}
-        className="block text-xs font-bold tracking-tight text-[var(--color-black-stone)]"
+        className="block text-xs font-bold tracking-tight text-text-primary"
       >
         {label}
-        {required ? <span className="ml-1 text-[var(--color-kumkum)]">*</span> : null}
+        {required ? <span className="ml-1 text-accent">*</span> : null}
       </label>
       {children}
       {error ? (
-        <p className="text-[11px] font-medium text-[var(--color-kumkum)]" role="alert">
+        <p className="text-[11px] font-medium text-accent" role="alert">
           {error}
         </p>
       ) : hint ? (
-        <p className="text-[11px] leading-snug text-[var(--color-soft-stone)]">{hint}</p>
+        <p className="text-[11px] leading-snug text-text-muted">{hint}</p>
       ) : null}
     </div>
   );
@@ -115,7 +116,7 @@ export function Field({
 
 // Shared input class for admin forms — use inside <Field>
 export const fieldInputClass =
-  "w-full rounded-sm border border-[var(--color-light-sandalwood)] bg-[var(--color-jasmine-raised)] px-3 py-2 text-sm text-[var(--color-black-stone)] placeholder:text-[var(--color-soft-stone)] focus:outline-none focus:ring-1 focus:ring-[var(--color-kumkum)] focus:border-[var(--color-kumkum)] transition-colors";
+  "w-full rounded-[4px] border border-border bg-surface px-3 py-2 text-sm text-text-primary placeholder:text-text-muted focus:border-accent transition-colors";
 
 export const fieldSelectClass = fieldInputClass;
 export const fieldTextareaClass = cn(fieldInputClass, "min-h-[80px] resize-y");
@@ -125,7 +126,8 @@ export const fieldTextareaClass = cn(fieldInputClass, "min-h-[80px] resize-y");
 // Variants map to globals.css palette; keeps 300+ inline pill styles unified.
 // ---------------------------------------------------------------------------
 
-type PillVariant = "default" | "muted" | "accent" | "alert" | "success" | "warning" | "outline";
+type PillVariant =
+  "default" | "muted" | "accent" | "alert" | "success" | "warning" | "outline";
 type PillSize = "sm" | "md";
 
 export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> {
@@ -134,17 +136,13 @@ export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> {
 }
 
 const pillVariantMap: Record<PillVariant, string> = {
-  default:
-    "bg-[var(--color-pale-sandalwood)] text-[var(--color-soft-stone)] border border-[var(--color-light-sandalwood)]",
-  muted:
-    "bg-[var(--color-jasmine-raised)] text-[var(--color-soft-stone)] border border-[var(--color-light-sandalwood)]",
-  accent: "bg-[var(--color-kumkum)] text-white border border-transparent",
-  alert: "bg-[var(--color-kumkum)] text-white border border-transparent",
-  success: "bg-emerald-600 text-white border border-transparent",
-  warning:
-    "bg-[var(--color-aged-brass)] text-white border border-transparent",
-  outline:
-    "bg-transparent text-[var(--color-soft-stone)] border border-[var(--color-light-sandalwood)]",
+  default: "bg-surface-alt text-text-muted border border-border",
+  muted: "bg-surface text-text-muted border border-border",
+  accent: "bg-accent text-surface border border-transparent",
+  alert: "bg-accent text-surface border border-transparent",
+  success: "bg-status-verified text-surface border border-transparent",
+  warning: "bg-accent-brass text-surface border border-transparent",
+  outline: "bg-transparent text-text-muted border border-border",
 };
 
 const pillSizeMap: Record<PillSize, string> = {
@@ -165,7 +163,7 @@ export function Pill({
         "inline-flex items-center justify-center rounded-full leading-none whitespace-nowrap",
         pillVariantMap[variant],
         pillSizeMap[size],
-        className
+        className,
       )}
       {...props}
     >
@@ -179,12 +177,18 @@ export function Pill({
 // Usage: <NotSavedNotice>District edits aren't saved to the server yet.</NotSavedNotice>
 // ---------------------------------------------------------------------------
 
-export function NotSavedNotice({ children, className }: { children: React.ReactNode; className?: string }) {
+export function NotSavedNotice({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
   return (
     <p
       role="note"
       className={cn(
-        "mt-2.5 mb-0 max-w-xl rounded-xs border border-l-4 border-[var(--color-light-sandalwood)] border-l-[var(--color-aged-brass)] bg-[var(--color-pale-sandalwood)] px-3 py-2 text-xs leading-relaxed text-[var(--color-black-stone)]",
+        "mt-2.5 mb-0 max-w-xl rounded-[4px] border border-l-4 border-border border-l-accent-brass bg-surface-alt px-3 py-2 text-xs leading-relaxed text-text-primary",
         className,
       )}
     >
@@ -192,3 +196,11 @@ export function NotSavedNotice({ children, className }: { children: React.ReactN
     </p>
   );
 }
+
+export {
+  AdminModal,
+  AdminModalClose,
+  AdminModalDescription,
+  AdminModalTitle,
+  type AdminModalProps,
+} from "@/components/ui/dialog";

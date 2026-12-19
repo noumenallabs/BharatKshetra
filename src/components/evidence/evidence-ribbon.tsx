@@ -1,4 +1,6 @@
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import { translate } from "@/lib/i18n/dictionary";
+import type { Language } from "@/types";
 import {
   buildRibbon,
   claimsWord,
@@ -64,13 +66,23 @@ export function EvidenceRibbon({
   className,
   caption = true,
   idPrefix,
+  locale = "en",
 }: {
   history: readonly RibbonHistoryItem[];
   width?: number;
   className?: string;
   caption?: boolean;
   idPrefix?: string;
+  locale?: Language;
 }) {
+  const laneLabels: Record<
+    "inscription" | "scholarship" | "tradition",
+    string
+  > = {
+    inscription: translate("temple_ribbon_inscription", locale),
+    scholarship: translate("temple_ribbon_scholarship", locale),
+    tradition: translate("temple_ribbon_tradition", locale),
+  };
   const model = buildRibbon(history);
   const summary = describeRibbon(model);
   const prefix = idPrefix ?? `bk-ev-${hashId(summary)}`;
@@ -157,7 +169,7 @@ export function EvidenceRibbon({
             y1={4}
             y2={AXIS_Y}
             strokeWidth={0.6}
-            style={{ stroke: "var(--color-bk-rule)" }}
+            style={{ stroke: "var(--color-border)" }}
           />
         ))}
         <line
@@ -166,7 +178,7 @@ export function EvidenceRibbon({
           y1={AXIS_Y}
           y2={AXIS_Y}
           strokeWidth={1}
-          style={{ stroke: "var(--color-bk-rule-strong)" }}
+          style={{ stroke: "var(--color-border-hover)" }}
         />
         {ticks.map((t, i) => (
           <text
@@ -176,7 +188,7 @@ export function EvidenceRibbon({
             fontSize={11}
             textAnchor={i === 0 ? "start" : i === lastTick ? "end" : "middle"}
             style={{
-              fill: "var(--color-bk-ink-3)",
+              fill: "var(--color-text-muted)",
               fontVariantNumeric: "tabular-nums",
             }}
           >
@@ -203,9 +215,9 @@ export function EvidenceRibbon({
                   x={22}
                   y={y + 4.5}
                   fontSize={13}
-                  style={{ fill: "var(--color-bk-ink-3)" }}
+                  style={{ fill: "var(--color-text-muted)" }}
                 >
-                  {meta.label}
+                  {laneLabels[key]}
                 </text>
               </g>
             );
@@ -223,7 +235,7 @@ export function EvidenceRibbon({
               y2={LANE_Y[key]}
               strokeWidth={1}
               strokeDasharray="3 4"
-              style={{ stroke: "var(--color-bk-rule-strong)" }}
+              style={{ stroke: "var(--color-border-hover)" }}
             />
           ))}
 
@@ -256,7 +268,7 @@ export function EvidenceRibbon({
                     textAnchor="end"
                     style={{
                       fill: color,
-                      stroke: "var(--color-bk-sheet)",
+                      stroke: "var(--color-surface)",
                       strokeWidth: 3,
                       paintOrder: "stroke",
                     }}
@@ -290,7 +302,7 @@ export function EvidenceRibbon({
                       y={y + 4}
                       fontSize={11}
                       fontWeight={600}
-                      style={{ fill: "var(--color-bk-sheet)" }}
+                      style={{ fill: "var(--color-surface)" }}
                     >
                       {span.label}
                     </text>
@@ -322,12 +334,12 @@ export function EvidenceRibbon({
               textAnchor="end"
               style={{
                 fill: "var(--color-ev-tradition)",
-                stroke: "var(--color-bk-sheet)",
+                stroke: "var(--color-surface)",
                 strokeWidth: 3,
                 paintOrder: "stroke",
               }}
             >
-              Undated
+              {translate("temple_ribbon_undated", locale)}
             </text>
           </g>
         )}
@@ -340,48 +352,68 @@ export function EvidenceRibbon({
             fontSize={13}
             fontWeight={600}
             style={{
-              fill: "var(--color-bk-ink-3)",
-              stroke: "var(--color-bk-sheet)",
+              fill: "var(--color-text-muted)",
+              stroke: "var(--color-surface)",
               strokeWidth: 4,
               paintOrder: "stroke",
             }}
           >
-            {model.isEmpty
-              ? "No dated evidence yet"
-              : "Undated claims recorded"}
+            {model.isEmpty ? (
+              translate("temple_evidence_none", locale)
+            ) : locale === "te" ? (
+              <tspan lang="te">తేదీ లేని ఆధారాలు నమోదయ్యాయి</tspan>
+            ) : (
+              "Undated claims recorded"
+            )}
           </text>
         )}
       </svg>
 
       <ul className="sr-only">
         {model.lanes.inscription.map((s) => (
-          <li
-            key={`sr-i-${s.label}`}
-          >{`Inscription: ${s.label}, ${spanRange(s)}, ${claimsWord(s.count)}`}</li>
+          <li key={`sr-i-${s.label}`}>
+            {locale === "te"
+              ? `${laneLabels.inscription}: ${s.label}, ${spanRange(s)} (${s.count})`
+              : `Inscription: ${s.label}, ${spanRange(s)}, ${claimsWord(s.count)}`}
+          </li>
         ))}
         {model.undatedCounts.inscription > 0 && (
           <li>{`Inscription: undated, ${claimsWord(model.undatedCounts.inscription)}`}</li>
         )}
         {model.lanes.scholarship.map((s) => (
-          <li
-            key={`sr-s-${s.label}`}
-          >{`Scholarship: ${s.label}, ${spanRange(s)}, ${claimsWord(s.count)}`}</li>
+          <li key={`sr-s-${s.label}`}>
+            {locale === "te"
+              ? `${laneLabels.scholarship}: ${s.label}, ${spanRange(s)} (${s.count})`
+              : `Scholarship: ${s.label}, ${spanRange(s)}, ${claimsWord(s.count)}`}
+          </li>
         ))}
         {model.undatedCounts.scholarship > 0 && (
           <li>{`Scholarship: undated, ${claimsWord(model.undatedCounts.scholarship)}`}</li>
         )}
         {model.lanes.tradition.present && (
-          <li>{`Tradition: undated, ${claimsWord(model.lanes.tradition.count)}`}</li>
+          <li>
+            {locale === "te"
+              ? `${laneLabels.tradition}: ${translate("temple_ribbon_undated", locale)} (${model.lanes.tradition.count})`
+              : `Tradition: undated, ${claimsWord(model.lanes.tradition.count)}`}
+          </li>
         )}
-        {model.isEmpty && <li>No dated evidence yet</li>}
+        {model.isEmpty && (
+          <li>
+            {locale === "te"
+              ? translate("temple_evidence_none", locale)
+              : "No dated evidence yet"}
+          </li>
+        )}
       </ul>
 
       {caption && (
         <p
-          className="mt-1.5 text-[13px] text-bk-ink-3"
+          className="mt-1.5 text-[13px] text-text-muted"
           style={{ fontVariantNumeric: "tabular-nums" }}
         >
-          {`${model.counts.inscription} inscription · ${model.counts.scholarship} scholarly · ${model.counts.tradition} tradition`}
+          {locale === "te"
+            ? `${model.counts.inscription} ${laneLabels.inscription} · ${model.counts.scholarship} ${laneLabels.scholarship} · ${model.counts.tradition} ${laneLabels.tradition}`
+            : `${model.counts.inscription} inscription · ${model.counts.scholarship} scholarly · ${model.counts.tradition} tradition`}
         </p>
       )}
     </div>
@@ -446,7 +478,7 @@ export function EvidenceSparkline({
           y2={SPARK_H / 2}
           strokeWidth={1}
           strokeDasharray="1.5 2.5"
-          style={{ stroke: "var(--color-bk-rule-strong)" }}
+          style={{ stroke: "var(--color-border-hover)" }}
         />
       ) : (
         SPARK_ROWS.map((row) => {

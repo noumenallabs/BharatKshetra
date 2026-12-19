@@ -125,16 +125,16 @@ export function CanonicalRouteView({
     <div
       style={{
         minHeight: "100vh",
-        background: "var(--color-jasmine-canvas)",
+        background: "var(--color-canvas)",
         fontFamily: "var(--font-sans)",
-        color: "var(--color-black-stone)",
+        color: "var(--color-text-primary)",
       }}
     >
-      {/* Sub-navigation bar (non-header so it never clashes with global Navbar/atlas.css) */}
+      {/* Sub-navigation bar (non-header so it never clashes with global Navbar) */}
       <div
         style={{
-          borderBottom: "1px solid var(--color-light-sandalwood)",
-          background: "var(--color-jasmine-raised)",
+          borderBottom: "1px solid var(--color-border)",
+          background: "var(--color-surface)",
           padding: "10px 20px",
           display: "flex",
           alignItems: "center",
@@ -152,23 +152,23 @@ export function CanonicalRouteView({
               gap: 6,
               fontSize: 13,
               fontWeight: 600,
-              color: "var(--color-black-stone)",
+              color: "var(--color-text-primary)",
               textDecoration: "none",
               padding: "6px 12px",
               borderRadius: 4,
-              border: "1px solid var(--color-light-sandalwood)",
-              background: "var(--color-jasmine-canvas)",
+              border: "1px solid var(--color-border)",
+              background: "var(--color-canvas)",
             }}
           >
             <ArrowLeft size={14} />
             <span>State Atlas</span>
           </Link>
-          <span style={{ color: "var(--color-sandalwood)" }}>/</span>
+          <span style={{ color: "var(--color-border-hover)" }}>/</span>
           <Link
             href="/circuits"
             style={{
               fontSize: 13,
-              color: "var(--color-soft-stone)",
+              color: "var(--color-text-muted)",
               fontWeight: 500,
               textDecoration: "none",
             }}
@@ -185,8 +185,8 @@ export function CanonicalRouteView({
             alignItems: "center",
             gap: 6,
             padding: "6px 12px",
-            border: "1px solid var(--color-light-sandalwood)",
-            background: "var(--color-jasmine-canvas)",
+            border: "1px solid var(--color-border)",
+            background: "var(--color-canvas)",
             borderRadius: 4,
             fontSize: 12,
             fontWeight: 600,
@@ -209,8 +209,8 @@ export function CanonicalRouteView({
         {/* Route Hero Card */}
         <div
           style={{
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border)",
             borderRadius: 8,
             marginBottom: 32,
             boxShadow: "0 4px 16px rgba(51, 40, 32, 0.05)",
@@ -220,8 +220,8 @@ export function CanonicalRouteView({
             style={{
               padding: "32px 32px 24px",
               background:
-                "linear-gradient(135deg, #F8EDDA 0%, #EED8B8 50%, #DFC092 100%)",
-              borderBottom: "1px solid var(--color-light-sandalwood)",
+                "linear-gradient(135deg, var(--color-canvas) 0%, var(--color-surface-sunk) 100%)",
+              borderBottom: "1px solid var(--color-border)",
               borderTopLeftRadius: 7,
               borderTopRightRadius: 7,
               borderBottomLeftRadius: route.transportAdvice ? 0 : 7,
@@ -248,8 +248,8 @@ export function CanonicalRouteView({
                 >
                   <span
                     style={{
-                      background: "var(--color-kumkum)",
-                      color: "#fff",
+                      background: "var(--color-accent)",
+                      color: "var(--color-surface)",
                       fontSize: 11,
                       fontWeight: 700,
                       padding: "3px 8px",
@@ -263,7 +263,7 @@ export function CanonicalRouteView({
                   <span
                     style={{
                       background: "rgba(51, 40, 32, 0.08)",
-                      color: "var(--color-black-stone)",
+                      color: "var(--color-text-primary)",
                       fontSize: 11,
                       fontWeight: 600,
                       padding: "3px 8px",
@@ -275,13 +275,17 @@ export function CanonicalRouteView({
                 </div>
 
                 <h1
+                  lang={locale === "te" ? "te" : undefined}
                   style={{
-                    fontFamily: "var(--font-telugu), serif",
+                    fontFamily:
+                      locale === "te"
+                        ? "var(--font-telugu), serif"
+                        : "var(--font-display), serif",
                     fontSize: "clamp(22px, 4vw, 32px)",
-                    lineHeight: 1.2,
-                    fontWeight: 600,
+                    lineHeight: locale === "te" ? 1.4 : 1.2,
+                    fontWeight: 400,
                     margin: "0 0 6px",
-                    color: "var(--color-black-stone)",
+                    color: "var(--color-text-primary)",
                   }}
                 >
                   {locale === "en" ? route.title.en : route.title.te}
@@ -289,10 +293,12 @@ export function CanonicalRouteView({
 
                 {route.title.te && (
                   <p
+                    lang="te"
                     style={{
                       fontFamily: "var(--font-telugu), serif",
                       fontSize: 18,
-                      color: "var(--color-kumkum)",
+                      lineHeight: 1.4,
+                      color: "var(--color-accent)",
                       margin: "0 0 12px",
                     }}
                   >
@@ -301,10 +307,11 @@ export function CanonicalRouteView({
                 )}
 
                 <p
+                  lang={locale === "te" ? "te" : undefined}
                   style={{
                     fontSize: 15,
                     lineHeight: 1.6,
-                    color: "var(--color-black-stone)",
+                    color: "var(--color-text-primary)",
                     maxWidth: 720,
                     margin: 0,
                   }}
@@ -343,12 +350,14 @@ export function CanonicalRouteView({
                       padding: "8px 14px",
                       borderRadius: 6,
                       border: savedAll
-                        ? "1px solid #16a34a"
-                        : "1px solid var(--color-light-sandalwood)",
+                        ? "1px solid var(--color-status-verified)"
+                        : "1px solid var(--color-border)",
                       background: savedAll
-                        ? "#16a34a"
-                        : "var(--color-jasmine-raised)",
-                      color: savedAll ? "#fff" : "var(--color-black-stone)",
+                        ? "var(--color-status-verified)"
+                        : "var(--color-surface)",
+                      color: savedAll
+                        ? "var(--color-surface)"
+                        : "var(--color-text-primary)",
                       fontSize: 13,
                       fontWeight: 600,
                       cursor: "pointer",
@@ -376,9 +385,9 @@ export function CanonicalRouteView({
                       gap: 6,
                       padding: "8px 14px",
                       borderRadius: 6,
-                      border: "1px solid var(--color-light-sandalwood)",
-                      background: "var(--color-jasmine-raised)",
-                      color: "var(--color-black-stone)",
+                      border: "1px solid var(--color-border)",
+                      background: "var(--color-surface)",
+                      color: "var(--color-text-primary)",
                       fontSize: 13,
                       fontWeight: 600,
                       cursor: "pointer",
@@ -386,7 +395,10 @@ export function CanonicalRouteView({
                     }}
                   >
                     {copied ? (
-                      <CheckCircle2 size={14} color="#16a34a" />
+                      <CheckCircle2
+                        size={14}
+                        color="var(--color-status-verified)"
+                      />
                     ) : (
                       <Share2 size={14} />
                     )}
@@ -404,17 +416,17 @@ export function CanonicalRouteView({
                 gap: 16,
                 marginTop: 24,
                 paddingTop: 20,
-                borderTop: "1px solid rgba(223, 192, 146, 0.6)",
+                borderTop: "1px solid var(--color-border)",
               }}
             >
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <Compass size={20} color="var(--color-kumkum)" />
+                <Compass size={20} color="var(--color-accent)" />
                 <div>
                   <small
                     style={{
                       display: "block",
                       fontSize: 11,
-                      color: "var(--color-soft-stone)",
+                      color: "var(--color-text-muted)",
                       textTransform: "uppercase",
                       fontWeight: 700,
                     }}
@@ -428,13 +440,13 @@ export function CanonicalRouteView({
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <RouteIcon size={20} color="var(--color-aged-brass)" />
+                <RouteIcon size={20} color="var(--color-ev-tradition)" />
                 <div>
                   <small
                     style={{
                       display: "block",
                       fontSize: 11,
-                      color: "var(--color-soft-stone)",
+                      color: "var(--color-text-muted)",
                       textTransform: "uppercase",
                       fontWeight: 700,
                     }}
@@ -460,13 +472,13 @@ export function CanonicalRouteView({
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <Calendar size={20} color="#0284c7" />
+                <Calendar size={20} color="var(--color-ev-inscription)" />
                 <div>
                   <small
                     style={{
                       display: "block",
                       fontSize: 11,
-                      color: "var(--color-soft-stone)",
+                      color: "var(--color-text-muted)",
                       textTransform: "uppercase",
                       fontWeight: 700,
                     }}
@@ -484,13 +496,13 @@ export function CanonicalRouteView({
               </div>
 
               <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                <MapPin size={20} color="#059669" />
+                <MapPin size={20} color="var(--color-status-verified)" />
                 <div>
                   <small
                     style={{
                       display: "block",
                       fontSize: 11,
-                      color: "var(--color-soft-stone)",
+                      color: "var(--color-text-muted)",
                       textTransform: "uppercase",
                       fontWeight: 700,
                     }}
@@ -510,7 +522,7 @@ export function CanonicalRouteView({
             <div
               style={{
                 padding: "16px 32px",
-                background: "var(--color-pale-sandalwood)",
+                background: "var(--color-surface-sunk)",
                 borderBottomLeftRadius: 7,
                 borderBottomRightRadius: 7,
                 display: "flex",
@@ -520,7 +532,7 @@ export function CanonicalRouteView({
             >
               <Car
                 size={18}
-                color="var(--color-aged-brass)"
+                color="var(--color-ev-tradition)"
                 style={{ marginTop: 2, flexShrink: 0 }}
               />
               <div>
@@ -528,7 +540,7 @@ export function CanonicalRouteView({
                   style={{
                     display: "block",
                     fontSize: 13,
-                    color: "var(--color-black-stone)",
+                    color: "var(--color-text-primary)",
                     marginBottom: 2,
                   }}
                 >
@@ -538,7 +550,7 @@ export function CanonicalRouteView({
                   style={{
                     fontSize: 13,
                     lineHeight: 1.5,
-                    color: "var(--color-soft-stone)",
+                    color: "var(--color-text-muted)",
                     margin: 0,
                   }}
                 >
@@ -569,14 +581,15 @@ export function CanonicalRouteView({
           >
             <h2
               style={{
-                fontFamily: "var(--font-telugu), serif",
+                fontFamily: "var(--font-display), serif",
                 fontSize: 24,
+                fontWeight: 400,
                 margin: 0,
               }}
             >
               Sequential Pilgrimage Itinerary
             </h2>
-            <span style={{ fontSize: 13, color: "var(--color-soft-stone)" }}>
+            <span style={{ fontSize: 13, color: "var(--color-text-muted)" }}>
               {route.waypoints.length} Ordered Shrines
             </span>
           </div>
@@ -601,11 +614,11 @@ export function CanonicalRouteView({
                   data-selected={isSelected ? "true" : "false"}
                   onClick={() => setSelectedStopOrder(wp.order)}
                   style={{
-                    background: "var(--color-jasmine-raised)",
-                    border: "1px solid var(--color-light-sandalwood)",
+                    background: "var(--color-surface)",
+                    border: "1px solid var(--color-border)",
                     borderLeft: isSelected
-                      ? "4px solid var(--color-kumkum)"
-                      : "1px solid var(--color-light-sandalwood)",
+                      ? "4px solid var(--color-accent)"
+                      : "1px solid var(--color-border)",
                     borderRadius: 8,
                     padding: "24px",
                     display: "flex",
@@ -624,8 +637,8 @@ export function CanonicalRouteView({
                       width: 38,
                       height: 38,
                       borderRadius: "50%",
-                      background: "var(--color-kumkum)",
-                      color: "#fff",
+                      background: "var(--color-accent)",
+                      color: "var(--color-surface)",
                       display: "flex",
                       alignItems: "center",
                       justifyContent: "center",
@@ -652,11 +665,12 @@ export function CanonicalRouteView({
                     >
                       <div>
                         <h3
+                          lang={locale === "te" ? "te" : undefined}
                           style={{
                             fontSize: 18,
                             fontWeight: 700,
                             margin: "0 0 4px",
-                            color: "var(--color-black-stone)",
+                            color: "var(--color-text-primary)",
                           }}
                         >
                           {locale === "en"
@@ -665,10 +679,12 @@ export function CanonicalRouteView({
                         </h3>
                         {wp.templeName.te && (
                           <p
+                            lang="te"
                             style={{
                               fontFamily: "var(--font-telugu), serif",
                               fontSize: 14,
-                              color: "var(--color-kumkum)",
+                              lineHeight: 1.4,
+                              color: "var(--color-accent)",
                               margin: "0 0 8px",
                             }}
                           >
@@ -694,9 +710,9 @@ export function CanonicalRouteView({
                               fontWeight: 600,
                               padding: "4px 10px",
                               borderRadius: 20,
-                              background: "var(--color-pale-sandalwood)",
-                              color: "var(--color-aged-brass)",
-                              border: "1px solid var(--color-light-sandalwood)",
+                              background: "var(--color-surface-sunk)",
+                              color: "var(--color-ev-tradition)",
+                              border: "1px solid var(--color-border)",
                             }}
                           >
                             <Clock size={12} />
@@ -711,7 +727,7 @@ export function CanonicalRouteView({
                         style={{
                           fontSize: 14,
                           lineHeight: 1.6,
-                          color: "var(--color-soft-stone)",
+                          color: "var(--color-text-muted)",
                           margin: "10px 0 16px",
                         }}
                       >
@@ -727,7 +743,7 @@ export function CanonicalRouteView({
                         flexWrap: "wrap",
                         gap: 16,
                         paddingTop: 12,
-                        borderTop: "1px solid var(--color-pale-sandalwood)",
+                        borderTop: "1px solid var(--color-surface-sunk)",
                       }}
                     >
                       <Link
@@ -738,7 +754,7 @@ export function CanonicalRouteView({
                           gap: 4,
                           fontSize: 13,
                           fontWeight: 600,
-                          color: "var(--color-kumkum)",
+                          color: "var(--color-accent)",
                           textDecoration: "none",
                         }}
                       >
@@ -757,7 +773,7 @@ export function CanonicalRouteView({
                             gap: 5,
                             fontSize: 12.5,
                             fontWeight: 600,
-                            color: "var(--color-soft-stone)",
+                            color: "var(--color-text-muted)",
                             textDecoration: "none",
                           }}
                         >

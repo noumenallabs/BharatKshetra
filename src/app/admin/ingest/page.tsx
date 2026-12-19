@@ -2,13 +2,8 @@
 
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import {
-  AlertCircle,
-  AlertTriangle,
-  CheckCircle2,
-  RefreshCw,
-  X,
-} from "lucide-react";
+import { AlertTriangle, RefreshCw } from "lucide-react";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 
 type ConnectorState = {
   stateSlug: string | null;
@@ -150,10 +145,10 @@ export default function IngestPage() {
     <div className="max-w-[980px] space-y-6">
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <h1 className="m-0 mb-1.5 text-[26px] font-semibold text-[var(--color-black-stone)] [font-family:var(--font-telugu),serif]">
+          <h1 className="m-0 mb-1.5 text-[26px] font-normal text-text-primary font-telugu">
             Catalog Ingest &amp; Data Sources
           </h1>
-          <p className="m-0 text-[13px] text-[var(--color-soft-stone)]">
+          <p className="m-0 text-[13px] text-text-muted">
             External heritage data sources propose draft temple records.
             Publishing remains human-reviewed, and repeat runs safely skip
             unchanged records.
@@ -164,7 +159,7 @@ export default function IngestPage() {
           type="button"
           onClick={() => void loadData()}
           disabled={loading}
-          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-[var(--color-jasmine-raised)] border border-[var(--color-light-sandalwood)] text-xs font-semibold text-[var(--color-black-stone)] cursor-pointer hover:bg-[var(--color-pale-sandalwood)] disabled:opacity-50"
+          className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-surface border border-border text-xs font-semibold text-text-primary cursor-pointer hover:bg-surface-alt disabled:opacity-50"
         >
           <RefreshCw size={13} />
           <span>{loading ? "Refreshing…" : "Refresh Status"}</span>
@@ -173,68 +168,27 @@ export default function IngestPage() {
 
       {/* Inline Load Error Banner */}
       {loadError && (
-        <div
-          role="alert"
-          className="p-3.5 rounded-md bg-[rgba(164,35,58,0.08)] border border-[rgba(164,35,58,0.35)] flex items-center justify-between gap-3 flex-wrap"
-        >
-          <div className="flex items-start gap-2.5 text-[13px] text-[#7e1a2c]">
-            <AlertCircle
-              size={18}
-              className="text-[var(--color-kumkum)] shrink-0 mt-0.5"
-            />
-            <span>
-              <strong>Failed to load ingest status:</strong> {loadError}
-            </span>
-          </div>
-          <button
-            type="button"
-            onClick={() => void loadData()}
-            className="px-3 py-1.5 rounded-sm bg-[var(--color-kumkum)] text-white border-0 text-xs font-semibold cursor-pointer"
-          >
-            Retry
-          </button>
-        </div>
+        <InlineFeedbackBanner
+          variant="error"
+          message={`Failed to load ingest status: ${loadError}`}
+          actionLabel="Retry"
+          onAction={() => void loadData()}
+        />
       )}
 
       {/* Inline Action Feedback Banner */}
       {feedback && (
-        <div
-          role={feedback.type === "error" ? "alert" : "status"}
-          className={`p-3.5 rounded-md border flex items-start justify-between gap-3 ${
-            feedback.type === "error"
-              ? "bg-[rgba(164,35,58,0.08)] border-[rgba(164,35,58,0.35)] text-[#7e1a2c]"
-              : "bg-[rgba(22,163,74,0.08)] border-[rgba(22,163,74,0.35)] text-[#166534]"
-          }`}
-        >
-          <div className="flex items-start gap-2.5 text-[13px]">
-            {feedback.type === "error" ? (
-              <AlertCircle
-                size={18}
-                className="text-[var(--color-kumkum)] shrink-0 mt-0.5"
-              />
-            ) : (
-              <CheckCircle2
-                size={18}
-                className="text-emerald-700 shrink-0 mt-0.5"
-              />
-            )}
-            <span>{feedback.message}</span>
-          </div>
-          <button
-            type="button"
-            onClick={() => setFeedback(null)}
-            aria-label="Dismiss message"
-            className="bg-transparent border-0 p-0 text-current opacity-70 hover:opacity-100 cursor-pointer"
-          >
-            <X size={15} />
-          </button>
-        </div>
+        <InlineFeedbackBanner
+          variant={feedback.type === "error" ? "error" : "status"}
+          message={feedback.message}
+          onDismiss={() => setFeedback(null)}
+        />
       )}
 
       {/* Connectors List */}
       <div className="grid gap-3">
         {connectors.length === 0 && !loading && !loadError && (
-          <div className="p-8 text-center rounded-lg border border-[var(--color-light-sandalwood)] bg-[var(--color-jasmine-raised)] text-[13px] text-[var(--color-soft-stone)]">
+          <div className="p-8 text-center rounded-md border border-border bg-surface text-[13px] text-text-muted">
             No external data sources are configured.
           </div>
         )}
@@ -245,27 +199,25 @@ export default function IngestPage() {
           return (
             <div
               key={c.id}
-              className="rounded-lg border border-[var(--color-light-sandalwood)] bg-[var(--color-jasmine-raised)] p-4 flex justify-between items-start gap-4 flex-wrap"
+              className="rounded-md border border-border bg-surface p-4 flex justify-between items-start gap-4 flex-wrap"
             >
               <div className="flex-1 min-w-[240px]">
                 <div className="flex items-center gap-2 flex-wrap">
-                  <strong className="text-sm text-[var(--color-black-stone)]">
-                    {c.id}
-                  </strong>
+                  <strong className="text-sm text-text-primary">{c.id}</strong>
                   <span
                     className={`text-[11px] font-semibold px-2 py-0.5 rounded-sm ${
                       isRejected
-                        ? "bg-red-100 text-red-800"
-                        : "bg-[var(--color-pale-sandalwood)] text-[var(--color-black-stone)]"
+                        ? "bg-accent-soft text-accent"
+                        : "bg-surface-alt text-text-primary"
                     }`}
                   >
                     {isRejected ? "Disabled (License Rejected)" : c.status}
                   </span>
                 </div>
 
-                <div className="text-xs text-[var(--color-soft-stone)] mt-1.5">
+                <div className="text-xs text-text-muted mt-1.5">
                   Source tier:{" "}
-                  <strong className="text-[var(--color-black-stone)]">
+                  <strong className="text-text-primary">
                     {c.sourceQuality}
                   </strong>{" "}
                   · Schedule: {formatScheduleLabel(c.schedule?.cron)} ·
@@ -280,7 +232,7 @@ export default function IngestPage() {
                   <div className="overflow-x-auto mt-3">
                     <table className="w-full text-xs border-collapse">
                       <thead>
-                        <tr className="text-left text-[var(--color-soft-stone)] border-b border-[var(--color-light-sandalwood)]">
+                        <tr className="text-left text-text-muted border-b border-border">
                           <th className="py-1.5 pr-3 font-semibold">State</th>
                           <th className="py-1.5 px-3 font-semibold">
                             Records Processed
@@ -297,22 +249,22 @@ export default function IngestPage() {
                         {c.states!.map((s) => (
                           <tr
                             key={s.stateSlug || "national"}
-                            className="border-t border-[var(--color-pale-sandalwood)]"
+                            className="border-t border-border"
                           >
-                            <td className="py-1.5 pr-3 font-semibold capitalize">
+                            <td className="py-1.5 pr-3 font-semibold capitalize text-text-primary">
                               {s.stateSlug
                                 ? s.stateSlug.replace(/-/g, " ")
                                 : "All India"}
                             </td>
-                            <td className="py-1.5 px-3">
+                            <td className="py-1.5 px-3 text-text-primary">
                               {s.processed == null
                                 ? "—"
                                 : `${s.processed} imported${s.failed ? `, ${s.failed} skipped` : ""}`}
                             </td>
-                            <td className="py-1.5 px-3 text-[var(--color-soft-stone)]">
+                            <td className="py-1.5 px-3 text-text-muted">
                               {s.cursor || "—"}
                             </td>
-                            <td className="py-1.5 pl-3 text-[var(--color-soft-stone)]">
+                            <td className="py-1.5 pl-3 text-text-muted">
                               {s.updatedAt
                                 ? new Date(s.updatedAt).toLocaleString()
                                 : "—"}
@@ -329,10 +281,10 @@ export default function IngestPage() {
                 type="button"
                 onClick={() => void triggerSync(c.id)}
                 disabled={isRejected || runningConnector !== null}
-                className={`px-3.5 py-2 rounded-md text-xs font-semibold border whitespace-nowrap transition-colors ${
+                className={`px-3.5 py-2 rounded-sm text-xs font-semibold border whitespace-nowrap transition-colors ${
                   isRejected
-                    ? "bg-stone-100 text-stone-400 border-stone-200 cursor-not-allowed"
-                    : "bg-[var(--color-kumkum)] text-white border-transparent cursor-pointer hover:bg-[#7e1a2c] disabled:opacity-50"
+                    ? "bg-surface-alt text-text-muted border-border cursor-not-allowed"
+                    : "bg-accent hover:bg-accent-strong text-surface border-transparent cursor-pointer disabled:opacity-50"
                 }`}
               >
                 {isRejected
@@ -348,13 +300,13 @@ export default function IngestPage() {
 
       {/* Recent Import Runs */}
       <section className="space-y-2.5">
-        <h2 className="m-0 text-base font-bold text-[var(--color-black-stone)]">
+        <h2 className="m-0 text-base font-bold text-text-primary">
           Recent Import Runs
         </h2>
-        <div className="rounded-lg border border-[var(--color-light-sandalwood)] bg-[var(--color-jasmine-raised)] overflow-x-auto">
+        <div className="rounded-md border border-border bg-surface overflow-x-auto">
           <table className="w-full text-xs border-collapse text-left">
             <thead>
-              <tr className="bg-[var(--color-pale-sandalwood)] border-b border-[var(--color-light-sandalwood)] text-[var(--color-aged-brass)] uppercase tracking-wider text-[11px]">
+              <tr className="bg-surface-alt border-b border-border text-accent-brass uppercase tracking-wider text-[11px]">
                 <th className="py-2.5 px-3.5">Data Source</th>
                 <th className="py-2.5 px-3.5">Record / Batch</th>
                 <th className="py-2.5 px-3.5">Status</th>
@@ -363,26 +315,24 @@ export default function IngestPage() {
             </thead>
             <tbody>
               {jobs.slice(0, 20).map((j) => (
-                <tr
-                  key={j.id}
-                  className="border-t border-[var(--color-pale-sandalwood)]"
-                >
-                  <td className="py-2.5 px-3.5 font-medium">{j.connector}</td>
-                  <td className="py-2.5 px-3.5 max-w-[240px] truncate text-[var(--color-soft-stone)]">
+                <tr key={j.id} className="border-t border-border">
+                  <td className="py-2.5 px-3.5 font-medium text-text-primary">
+                    {j.connector}
+                  </td>
+                  <td className="py-2.5 px-3.5 max-w-[240px] truncate text-text-muted">
                     {j.external_id || j.watermark || "—"}
                   </td>
-                  <td className="py-2.5 px-3.5 capitalize">{j.status}</td>
-                  <td className="py-2.5 px-3.5 text-[var(--color-soft-stone)]">
+                  <td className="py-2.5 px-3.5 capitalize text-text-primary">
+                    {j.status}
+                  </td>
+                  <td className="py-2.5 px-3.5 text-text-muted">
                     {j.watermark || "—"}
                   </td>
                 </tr>
               ))}
               {jobs.length === 0 && (
                 <tr>
-                  <td
-                    colSpan={4}
-                    className="py-4 px-3.5 text-[var(--color-soft-stone)]"
-                  >
+                  <td colSpan={4} className="py-4 px-3.5 text-text-muted">
                     No import runs recorded yet — start a source import above or
                     wait for the next scheduled run.
                   </td>
@@ -399,21 +349,21 @@ export default function IngestPage() {
           <div
             role="alertdialog"
             aria-labelledby="confirm-sweep-title"
-            className="p-4 rounded-lg border border-[rgba(164,35,58,0.35)] bg-[rgba(164,35,58,0.06)] space-y-3"
+            className="p-4 rounded-md border border-accent/35 bg-accent-soft space-y-3"
           >
             <div className="flex items-start gap-2.5">
               <AlertTriangle
                 size={18}
-                className="text-[var(--color-kumkum)] shrink-0 mt-0.5"
+                className="text-accent shrink-0 mt-0.5"
               />
               <div className="space-y-1">
                 <h3
                   id="confirm-sweep-title"
-                  className="m-0 text-sm font-bold text-[var(--color-black-stone)]"
+                  className="m-0 text-sm font-bold text-text-primary"
                 >
                   Run full weekly sweep across all active data sources?
                 </h3>
-                <p className="m-0 text-xs text-[var(--color-soft-stone)] leading-relaxed">
+                <p className="m-0 text-xs text-text-muted leading-relaxed">
                   This queues background import runs for every approved
                   connector at once. Imported records enter as unpublished
                   drafts and will not alter published pages automatically.
@@ -425,7 +375,7 @@ export default function IngestPage() {
                 type="button"
                 disabled={runningConnector !== null}
                 onClick={() => void triggerSync()}
-                className="px-4 py-2 rounded-md bg-[var(--color-kumkum)] text-white border-0 text-xs font-semibold cursor-pointer hover:bg-[#7e1a2c] disabled:opacity-50"
+                className="px-4 py-2 rounded-sm bg-accent hover:bg-accent-strong text-surface border-0 text-xs font-semibold cursor-pointer disabled:opacity-50"
               >
                 {runningConnector === "__all__"
                   ? "Queuing Sweep…"
@@ -435,7 +385,7 @@ export default function IngestPage() {
                 type="button"
                 disabled={runningConnector !== null}
                 onClick={() => setConfirmSweepOpen(false)}
-                className="px-3.5 py-2 rounded-md bg-[var(--color-jasmine-raised)] border border-[var(--color-light-sandalwood)] text-xs font-semibold text-[var(--color-black-stone)] cursor-pointer disabled:opacity-50"
+                className="px-3.5 py-2 rounded-sm bg-surface border border-border text-xs font-semibold text-text-primary cursor-pointer hover:bg-surface-alt disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -447,13 +397,13 @@ export default function IngestPage() {
               type="button"
               disabled={runningConnector !== null}
               onClick={() => setConfirmSweepOpen(true)}
-              className="px-4 py-2 rounded-md border border-[var(--color-light-sandalwood)] bg-[var(--color-jasmine-raised)] text-[13px] font-semibold text-[var(--color-black-stone)] cursor-pointer hover:bg-[var(--color-pale-sandalwood)] disabled:opacity-50"
+              className="px-4 py-2 rounded-sm border border-border bg-surface text-[13px] font-semibold text-text-primary cursor-pointer hover:bg-surface-alt disabled:opacity-50"
             >
               Run Weekly Sweep (All Sources)
             </button>
             <Link
               href="/admin"
-              className="px-3 py-2 text-[13px] font-semibold text-[var(--color-kumkum)] no-underline hover:underline"
+              className="px-3 py-2 text-[13px] font-semibold text-accent no-underline hover:underline"
             >
               Back to Dashboard
             </Link>

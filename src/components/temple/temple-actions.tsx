@@ -3,20 +3,10 @@
 import { useState } from "react";
 import { Glyph } from "@/components/glyphs/glyph";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
+import { useOptionalLanguage } from "@/context/LanguageContext";
 
-const BUTTON_STYLE = {
-  width: 44,
-  height: 44,
-  display: "inline-flex",
-  alignItems: "center",
-  justifyContent: "center",
-  borderRadius: 3,
-  border: "1px solid var(--color-bk-rule-strong)",
-  background: "var(--color-bk-sheet)",
-  color: "var(--color-bk-ink)",
-  cursor: "pointer",
-  padding: 0,
-} as const;
+const BUTTON_BASE =
+  "w-11 h-11 inline-flex items-center justify-center rounded-[4px] border cursor-pointer p-0 transition-colors";
 
 /** Save and Share for the temple page. The only client code on the canonical page. */
 export function TempleActions({
@@ -27,6 +17,7 @@ export function TempleActions({
   templeSlug: string;
 }) {
   const { isSaved, toggleSave } = useSavedPlaces();
+  const { t } = useOptionalLanguage();
   const key = templeSlug || templeId;
   const saved = isSaved(key);
   const [copied, setCopied] = useState(false);
@@ -39,39 +30,36 @@ export function TempleActions({
   };
 
   return (
-    <div style={{ display: "inline-flex", gap: 10, alignItems: "center" }}>
+    <div className="inline-flex gap-2.5 items-center">
       <button
         type="button"
         onClick={() => toggleSave(key)}
-        aria-label={saved ? "Remove from saved places" : "Save this temple"}
+        aria-label={
+          saved ? t("actions_remove_saved") : t("actions_save_temple")
+        }
         aria-pressed={saved}
-        style={{
-          ...BUTTON_STYLE,
-          ...(saved
-            ? {
-                background: "var(--color-bk-verm-soft)",
-                borderColor: "var(--color-bk-verm)",
-                color: "var(--color-bk-verm)",
-              }
-            : {}),
-        }}
+        className={`${BUTTON_BASE} ${
+          saved
+            ? "bg-accent-soft border-accent text-accent"
+            : "bg-surface border-border-hover text-text-primary hover:bg-canvas"
+        }`}
       >
         <Glyph name="save" size={20} />
       </button>
       <button
         type="button"
         onClick={handleShare}
-        aria-label="Copy link to this temple"
-        style={BUTTON_STYLE}
+        aria-label={t("actions_copy_link")}
+        className={`${BUTTON_BASE} bg-surface border-border-hover text-text-primary hover:bg-canvas`}
       >
         <Glyph name="share" size={20} />
       </button>
       <span
         role="status"
         aria-live="polite"
-        style={{ fontSize: 13, color: "var(--color-bk-ink-3)" }}
+        className="text-[13px] text-text-muted"
       >
-        {copied ? "Link copied" : ""}
+        {copied ? t("actions_link_copied") : ""}
       </span>
     </div>
   );

@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { NotSavedNotice } from "@/app/admin/ui";
+import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
 import { AdminDistrict } from "@/lib/admin/admin-data";
 import {
   MapPin,
@@ -26,7 +26,9 @@ export default function AdminDistrictsPage() {
   const [selectedRegion, setSelectedRegion] = useState<string>("all");
 
   // Edit Modal State
-  const [editingDistrict, setEditingDistrict] = useState<AdminDistrict | null>(null);
+  const [editingDistrict, setEditingDistrict] = useState<AdminDistrict | null>(
+    null,
+  );
   const [formData, setFormData] = useState<Partial<AdminDistrict>>({});
   const [riversInput, setRiversInput] = useState("");
 
@@ -74,97 +76,57 @@ export default function AdminDistrictsPage() {
         d.headquarters.toLowerCase().includes(searchQuery.toLowerCase()) ||
         d.code.toLowerCase().includes(searchQuery.toLowerCase());
 
-      const matchesRegion = selectedRegion === "all" || d.geographicalRegion === selectedRegion;
+      const matchesRegion =
+        selectedRegion === "all" || d.geographicalRegion === selectedRegion;
 
       return matchesSearch && matchesRegion;
     });
   }, [districtsWithCounts, searchQuery, selectedRegion]);
 
-  const regionBadges: Record<string, { bg: string; text: string; border: string }> = {
-    "Coastal Andhra": { bg: "rgba(197, 40, 61, 0.1)", text: "var(--color-kumkum)", border: "rgba(197, 40, 61, 0.3)" },
-    Rayalaseema: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-aged-brass)", border: "rgba(183, 123, 54, 0.3)" },
-    Uttarandhra: { bg: "rgba(2, 132, 199, 0.1)", text: "#0284c7", border: "rgba(2, 132, 199, 0.3)" },
+  const regionBadgeClasses: Record<string, string> = {
+    "Coastal Andhra": "bg-accent-soft text-accent border-accent/30",
+    Rayalaseema:
+      "bg-status-unverified-wash text-accent-brass border-accent-brass/30",
+    Uttarandhra: "bg-surface-alt text-map-water border-map-water/30",
   };
 
   return (
-    <div style={{ maxWidth: 1200 }}>
+    <div className="max-w-[1200px]">
       {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 24,
-          flexWrap: "wrap",
-          gap: 16,
-        }}
-      >
+      <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
-          <h1
-            style={{
-              fontFamily: "var(--font-telugu), serif",
-              fontSize: 28,
-              fontWeight: 600,
-              margin: "0 0 4px 0",
-              color: "var(--color-black-stone)",
-            }}
-          >
+          <h1 className="font-telugu text-[28px] font-normal mb-1 text-text-primary">
             Andhra Pradesh Districts (26)
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
-            Manage regional boundaries, river networks, cultural summaries, and heritage temple density.
+          <p className="text-text-muted text-[13px] m-0">
+            Manage regional boundaries, river networks, cultural summaries, and
+            heritage temple density.
           </p>
-          <NotSavedNotice>District edits aren't saved to the server yet. They stay in this tab and are lost when you reload.</NotSavedNotice>
+          <NotSavedNotice>
+            District edits aren't saved to the server yet. They stay in this tab
+            and are lost when you reload.
+          </NotSavedNotice>
         </div>
       </div>
 
       {/* Filter Row */}
-      <div
-        style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
-          borderRadius: 8,
-          padding: "14px 18px",
-          marginBottom: 24,
-          display: "flex",
-          gap: 12,
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
-      >
-        <div style={{ display: "flex", gap: 12, flex: "1 1 320px" }}>
-          <div
-            style={{
-              flex: 1,
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              padding: "0 12px",
-            }}
-          >
-            <Search size={16} color="var(--color-soft-stone)" />
+      <div className="bg-surface border border-border rounded-md px-4.5 py-3.5 mb-6 flex gap-3 flex-wrap items-center justify-between">
+        <div className="flex gap-3 flex-[1_1_320px]">
+          <div className="flex-1 flex items-center gap-2 bg-surface-alt border border-border rounded-sm px-3">
+            <Search size={16} className="text-text-muted shrink-0" />
             <input
               type="text"
               placeholder="Search district, Telugu name, headquarters, code..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "8px 0",
-                background: "transparent",
-                border: "none",
-                outline: "none",
-                fontSize: 13,
-                color: "var(--color-black-stone)",
-              }}
+              className="w-full py-2 bg-transparent border-0 outline-none text-[13px] text-text-primary"
             />
             {searchQuery && (
-              <button onClick={() => setSearchQuery("")} style={{ background: "none", border: "none", cursor: "pointer" }}>
-                <X size={14} color="var(--color-soft-stone)" />
+              <button
+                onClick={() => setSearchQuery("")}
+                className="bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary"
+              >
+                <X size={14} />
               </button>
             )}
           </div>
@@ -172,15 +134,7 @@ export default function AdminDistrictsPage() {
           <select
             value={selectedRegion}
             onChange={(e) => setSelectedRegion(e.target.value)}
-            style={{
-              padding: "8px 12px",
-              background: "var(--color-pale-sandalwood)",
-              border: "1px solid var(--color-light-sandalwood)",
-              borderRadius: 6,
-              fontSize: 13,
-              color: "var(--color-black-stone)",
-              cursor: "pointer",
-            }}
+            className="px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
           >
             <option value="all">All Regions (3)</option>
             <option value="Coastal Andhra">Coastal Andhra (12)</option>
@@ -189,118 +143,85 @@ export default function AdminDistrictsPage() {
           </select>
         </div>
 
-        <div style={{ fontSize: 12, color: "var(--color-soft-stone)" }}>
+        <div className="text-xs text-text-muted">
           Showing <strong>{filteredDistricts.length}</strong> of 26 districts
         </div>
       </div>
 
       {/* Districts Table */}
-      <div
-        style={{
-          background: "var(--color-jasmine-raised)",
-          border: "1px solid var(--color-light-sandalwood)",
-          borderRadius: 8,
-          overflow: "hidden",
-          boxShadow: "0 1px 4px rgba(51, 40, 32, 0.05)",
-        }}
-      >
-        <div style={{ overflowX: "auto" }}>
-          <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: 13 }}>
+      <div className="bg-surface border border-border rounded-md overflow-hidden shadow-2xs">
+        <div className="overflow-x-auto">
+          <table className="w-full border-collapse text-left text-[13px]">
             <thead>
-              <tr
-                style={{
-                  background: "var(--color-pale-sandalwood)",
-                  borderBottom: "1px solid var(--color-light-sandalwood)",
-                  fontSize: 11,
-                  fontWeight: 700,
-                  textTransform: "uppercase",
-                  letterSpacing: "0.06em",
-                  color: "var(--color-aged-brass)",
-                }}
-              >
-                <th style={{ padding: "12px 16px", width: 70 }}>Code</th>
-                <th style={{ padding: "12px 16px" }}>District Name</th>
-                <th style={{ padding: "12px 16px" }}>Headquarters</th>
-                <th style={{ padding: "12px 16px" }}>Region</th>
-                <th style={{ padding: "12px 16px" }}>Major Rivers</th>
-                <th style={{ padding: "12px 16px", textAlign: "center" }}>Temples</th>
-                <th style={{ padding: "12px 16px", textAlign: "right" }}>Action</th>
+              <tr className="bg-surface-alt border-b border-border text-[11px] font-bold uppercase tracking-wider text-accent-brass">
+                <th className="py-3 px-4 w-[70px]">Code</th>
+                <th className="py-3 px-4">District Name</th>
+                <th className="py-3 px-4">Headquarters</th>
+                <th className="py-3 px-4">Region</th>
+                <th className="py-3 px-4">Major Rivers</th>
+                <th className="py-3 px-4 text-center">Temples</th>
+                <th className="py-3 px-4 text-right">Action</th>
               </tr>
             </thead>
             <tbody>
               {filteredDistricts.map((district) => {
-                const regStyle = regionBadges[district.geographicalRegion] || regionBadges["Coastal Andhra"];
+                const regClass =
+                  regionBadgeClasses[district.geographicalRegion] ||
+                  regionBadgeClasses["Coastal Andhra"];
 
                 return (
                   <tr
                     key={district.slug}
-                    style={{
-                      borderBottom: "1px solid var(--color-pale-sandalwood)",
-                      transition: "background 0.1s ease",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(238, 216, 184, 0.2)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                    className="border-b border-surface-alt transition-colors hover:bg-surface-alt/50"
                   >
                     {/* Code */}
-                    <td style={{ padding: "12px 16px", fontWeight: 700, color: "var(--color-aged-brass)" }}>
+                    <td className="py-3 px-4 font-bold text-accent-brass">
                       {district.code}
                     </td>
 
                     {/* Name */}
-                    <td style={{ padding: "12px 16px" }}>
-                      <div style={{ fontWeight: 600, color: "var(--color-black-stone)", fontSize: 14 }}>
+                    <td className="py-3 px-4">
+                      <div className="font-semibold text-text-primary text-sm">
                         {district.name.en}
                       </div>
-                      <div style={{ fontFamily: "var(--font-telugu), serif", color: "var(--color-soft-stone)", fontSize: 12 }}>
+                      <div
+                        lang="te"
+                        className="font-telugu text-text-muted text-xs"
+                      >
                         {district.name.te}
                       </div>
                     </td>
 
                     {/* Headquarters */}
-                    <td style={{ padding: "12px 16px" }}>
-                      <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-                        <Building size={14} color="var(--color-soft-stone)" />
+                    <td className="py-3 px-4">
+                      <div className="flex items-center gap-1.5 text-text-primary">
+                        <Building size={14} className="text-text-muted" />
                         <span>{district.headquarters}</span>
                       </div>
                     </td>
 
                     {/* Region */}
-                    <td style={{ padding: "12px 16px" }}>
+                    <td className="py-3 px-4">
                       <span
-                        style={{
-                          display: "inline-block",
-                          padding: "2px 8px",
-                          borderRadius: 12,
-                          fontSize: 11,
-                          fontWeight: 600,
-                          background: regStyle.bg,
-                          color: regStyle.text,
-                          border: `1px solid ${regStyle.border}`,
-                        }}
+                        className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold border ${regClass}`}
                       >
                         {district.geographicalRegion}
                       </span>
                     </td>
 
                     {/* Rivers */}
-                    <td style={{ padding: "12px 16px" }}>
-                      <div style={{ display: "flex", flexWrap: "wrap", gap: 4 }}>
+                    <td className="py-3 px-4">
+                      <div className="flex flex-wrap gap-1">
                         {district.rivers.slice(0, 3).map((r) => (
                           <span
                             key={r}
-                            style={{
-                              padding: "1px 6px",
-                              borderRadius: 4,
-                              background: "var(--color-pale-sandalwood)",
-                              fontSize: 11,
-                              color: "var(--color-soft-stone)",
-                            }}
+                            className="px-1.5 py-0.5 rounded-sm bg-surface-alt text-[11px] text-text-muted"
                           >
                             {r}
                           </span>
                         ))}
                         {district.rivers.length > 3 && (
-                          <span style={{ fontSize: 10, color: "var(--color-soft-stone)", alignSelf: "center" }}>
+                          <span className="text-[10px] text-text-muted self-center">
                             +{district.rivers.length - 3}
                           </span>
                         )}
@@ -308,41 +229,25 @@ export default function AdminDistrictsPage() {
                     </td>
 
                     {/* Temple Count */}
-                    <td style={{ padding: "12px 16px", textAlign: "center" }}>
+                    <td className="py-3 px-4 text-center">
                       <span
-                        style={{
-                          display: "inline-block",
-                          padding: "2px 8px",
-                          borderRadius: 12,
-                          background: district.templeCount > 0 ? "rgba(22, 163, 74, 0.1)" : "var(--color-pale-sandalwood)",
-                          color: district.templeCount > 0 ? "#16a34a" : "var(--color-soft-stone)",
-                          fontSize: 12,
-                          fontWeight: 700,
-                        }}
+                        className={`inline-block px-2 py-0.5 rounded-full text-xs font-bold ${
+                          district.templeCount > 0
+                            ? "bg-status-verified-wash text-status-verified"
+                            : "bg-surface-alt text-text-muted"
+                        }`}
                       >
                         {district.templeCount}
                       </span>
                     </td>
 
                     {/* Edit Action */}
-                    <td style={{ padding: "12px 16px", textAlign: "right" }}>
+                    <td className="py-3 px-4 text-right">
                       <button
                         onClick={() => openEditModal(district)}
-                        style={{
-                          padding: "6px 12px",
-                          background: "var(--color-pale-sandalwood)",
-                          border: "1px solid var(--color-light-sandalwood)",
-                          borderRadius: 4,
-                          color: "var(--color-black-stone)",
-                          cursor: "pointer",
-                          display: "inline-flex",
-                          alignItems: "center",
-                          gap: 4,
-                          fontSize: 12,
-                          fontWeight: 600,
-                        }}
+                        className="px-3 py-1.5 bg-surface-alt border border-border rounded-sm text-text-primary cursor-pointer inline-flex items-center gap-1 text-xs font-semibold hover:border-border-strong transition-colors"
                       >
-                        <Edit2 size={13} color="var(--color-kumkum)" />
+                        <Edit2 size={13} className="text-accent" />
                         <span>Edit</span>
                       </button>
                     </td>
@@ -355,235 +260,145 @@ export default function AdminDistrictsPage() {
       </div>
 
       {/* Edit District Modal */}
-      {editingDistrict && (
-        <div
-          style={{
-            position: "fixed",
-            inset: 0,
-            background: "rgba(51, 40, 32, 0.6)",
-            backdropFilter: "blur(4px)",
-            zIndex: 1000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            padding: 16,
-          }}
-        >
-          <div
-            style={{
-              width: "100%",
-              maxWidth: 720,
-              maxHeight: "90vh",
-              background: "var(--color-jasmine-canvas)",
-              borderRadius: 10,
-              border: "1px solid var(--color-light-sandalwood)",
-              boxShadow: "0 20px 50px rgba(0, 0, 0, 0.3)",
-              display: "flex",
-              flexDirection: "column",
-              overflow: "hidden",
-            }}
+      <AdminModal
+        open={Boolean(editingDistrict)}
+        onOpenChange={(open) => {
+          if (!open) setEditingDistrict(null);
+        }}
+        title={
+          editingDistrict
+            ? `Edit District: ${editingDistrict.name.en} (${editingDistrict.name.te})`
+            : "Edit District"
+        }
+        titleIcon={<MapPin size={20} className="text-accent" />}
+        description="Update cultural summary, headquarters, and river networks"
+        maxWidth={720}
+      >
+        {editingDistrict && (
+          <form
+            onSubmit={handleSave}
+            className="flex-1 overflow-y-auto p-6 flex flex-col gap-4"
           >
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-jasmine-raised)",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-              }}
-            >
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
-                  <MapPin size={20} color="var(--color-kumkum)" />
-                  <span>Edit District: {editingDistrict.name.en} ({editingDistrict.name.te})</span>
-                </h2>
-                <small style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
-                  Update cultural summary, headquarters, and river networks
-                </small>
+                <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                  Headquarters City
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={formData.headquarters || ""}
+                  onChange={(e) =>
+                    setFormData({ ...formData, headquarters: e.target.value })
+                  }
+                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                />
               </div>
 
-              <button
-                onClick={() => setEditingDistrict(null)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
-              >
-                <X size={20} />
-              </button>
+              <div>
+                <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                  Geographical Region
+                </label>
+                <select
+                  value={formData.geographicalRegion}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      geographicalRegion: e.target.value as any,
+                    })
+                  }
+                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                >
+                  <option value="Coastal Andhra">Coastal Andhra</option>
+                  <option value="Rayalaseema">Rayalaseema</option>
+                  <option value="Uttarandhra">Uttarandhra</option>
+                </select>
+              </div>
             </div>
 
-            <form onSubmit={handleSave} style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 16 }}>
-              <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
-                <div>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                    Headquarters City
-                  </label>
-                  <input
-                    type="text"
-                    required
-                    value={formData.headquarters || ""}
-                    onChange={(e) => setFormData({ ...formData, headquarters: e.target.value })}
-                    style={{
-                      width: "100%",
-                      padding: "8px 12px",
-                      borderRadius: 6,
-                      border: "1px solid var(--color-light-sandalwood)",
-                      background: "var(--color-jasmine-raised)",
-                      fontSize: 13,
-                    }}
-                  />
-                </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Major River Networks (comma separated)
+              </label>
+              <input
+                type="text"
+                value={riversInput}
+                onChange={(e) => setRiversInput(e.target.value)}
+                placeholder="e.g. Godavari, Vasishta, Vainateya, Gautami"
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
 
-                <div>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                    Geographical Region
-                  </label>
-                  <select
-                    value={formData.geographicalRegion}
-                    onChange={(e) => setFormData({ ...formData, geographicalRegion: e.target.value as any })}
-                    style={{
-                      width: "100%",
-                      padding: "8px 12px",
-                      borderRadius: 6,
-                      border: "1px solid var(--color-light-sandalwood)",
-                      background: "var(--color-jasmine-raised)",
-                      fontSize: 13,
-                    }}
-                  >
-                    <option value="Coastal Andhra">Coastal Andhra</option>
-                    <option value="Rayalaseema">Rayalaseema</option>
-                    <option value="Uttarandhra">Uttarandhra</option>
-                  </select>
-                </div>
-              </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Cultural & Heritage Summary (English) *
+              </label>
+              <textarea
+                rows={4}
+                required
+                value={formData.culturalSummary || ""}
+                onChange={(e) =>
+                  setFormData({ ...formData, culturalSummary: e.target.value })
+                }
+                className="w-full px-3 py-2.5 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
 
-              <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Major River Networks (comma separated)
-                </label>
-                <input
-                  type="text"
-                  value={riversInput}
-                  onChange={(e) => setRiversInput(e.target.value)}
-                  placeholder="e.g. Godavari, Vasishta, Vainateya, Gautami"
-                  style={{
-                    width: "100%",
-                    padding: "8px 12px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
-                    fontSize: 13,
-                  }}
-                />
-              </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Cultural & Heritage Summary (Telugu)
+              </label>
+              <textarea
+                rows={3}
+                lang="te"
+                value={formData.culturalSummaryTe || ""}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    culturalSummaryTe: e.target.value,
+                  })
+                }
+                className="w-full px-3 py-2.5 rounded-sm border border-border bg-surface text-text-primary font-telugu text-[13px]"
+              />
+            </div>
 
-              <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Cultural & Heritage Summary (English) *
-                </label>
-                <textarea
-                  rows={4}
-                  required
-                  value={formData.culturalSummary || ""}
-                  onChange={(e) => setFormData({ ...formData, culturalSummary: e.target.value })}
-                  style={{
-                    width: "100%",
-                    padding: "10px 12px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
-                    fontSize: 13,
-                  }}
-                />
-              </div>
+            <div>
+              <label className="block text-xs font-bold mb-1.5 text-text-primary">
+                Historical Significance & Dynasty Associations
+              </label>
+              <input
+                type="text"
+                value={formData.historicalSignificance || ""}
+                onChange={(e) =>
+                  setFormData({
+                    ...formData,
+                    historicalSignificance: e.target.value,
+                  })
+                }
+                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              />
+            </div>
 
-              <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Cultural & Heritage Summary (Telugu)
-                </label>
-                <textarea
-                  rows={3}
-                  value={formData.culturalSummaryTe || ""}
-                  onChange={(e) => setFormData({ ...formData, culturalSummaryTe: e.target.value })}
-                  style={{
-                    width: "100%",
-                    padding: "10px 12px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
-                    fontFamily: "var(--font-telugu), serif",
-                    fontSize: 13,
-                  }}
-                />
-              </div>
-
-              <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
-                  Historical Significance & Dynasty Associations
-                </label>
-                <input
-                  type="text"
-                  value={formData.historicalSignificance || ""}
-                  onChange={(e) => setFormData({ ...formData, historicalSignificance: e.target.value })}
-                  style={{
-                    width: "100%",
-                    padding: "8px 12px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-light-sandalwood)",
-                    background: "var(--color-jasmine-raised)",
-                    fontSize: 13,
-                  }}
-                />
-              </div>
-
-              <div
-                style={{
-                  marginTop: 16,
-                  paddingTop: 16,
-                  borderTop: "1px solid var(--color-light-sandalwood)",
-                  display: "flex",
-                  justifyContent: "flex-end",
-                  gap: 10,
-                }}
+            <div className="mt-4 pt-4 border-t border-border flex justify-end gap-2.5">
+              <button
+                type="button"
+                onClick={() => setEditingDistrict(null)}
+                className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:border-border-strong"
               >
-                <button
-                  type="button"
-                  onClick={() => setEditingDistrict(null)}
-                  style={{
-                    padding: "8px 16px",
-                    background: "var(--color-pale-sandalwood)",
-                    border: "1px solid var(--color-light-sandalwood)",
-                    borderRadius: 6,
-                    fontSize: 13,
-                    cursor: "pointer",
-                  }}
-                >
-                  Cancel
-                </button>
+                Cancel
+              </button>
 
-                <button
-                  type="submit"
-                  style={{
-                    padding: "8px 20px",
-                    background: "var(--color-kumkum)",
-                    color: "#fff",
-                    border: "none",
-                    borderRadius: 6,
-                    fontSize: 13,
-                    fontWeight: 600,
-                    cursor: "pointer",
-                    display: "flex",
-                    alignItems: "center",
-                    gap: 6,
-                  }}
-                >
-                  <Save size={15} />
-                  <span>Save District</span>
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
+              <button
+                type="submit"
+                className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5"
+              >
+                <Save size={15} />
+                <span>Save District</span>
+              </button>
+            </div>
+          </form>
+        )}
+      </AdminModal>
     </div>
   );
 }

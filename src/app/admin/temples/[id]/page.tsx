@@ -6,6 +6,8 @@ import { useRouter } from "next/navigation";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminTemple } from "@/lib/admin/admin-data";
 import { TempleEditorForm } from "@/components/admin/TempleEditorForm";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
+import { AdminModal } from "../../ui";
 import { AlertTriangle, ArrowLeft } from "lucide-react";
 
 export default function EditTemplePage({
@@ -226,7 +228,7 @@ export default function EditTemplePage({
 
   if (!temple && (templesLoading || fetchingFallback)) {
     return (
-      <div className="p-12 text-center text-sm text-[var(--color-soft-stone)]">
+      <div className="p-12 text-center text-sm text-text-muted">
         Loading temple record…
       </div>
     );
@@ -235,16 +237,16 @@ export default function EditTemplePage({
   if (!temple) {
     return (
       <div className="p-12 text-center max-w-lg mx-auto">
-        <h2 className="text-lg font-semibold text-[var(--color-black-stone)] mb-2">
+        <h2 className="text-lg font-semibold text-text-primary mb-2">
           Temple Record Not Found
         </h2>
-        <p className="text-[13px] text-[var(--color-soft-stone)] mb-5">
+        <p className="text-[13px] text-text-muted mb-5">
           Could not find temple record for identifier{" "}
           <code>{resolvedParams.id}</code>.
         </p>
         <Link
           href="/admin/temples"
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md bg-[var(--color-kumkum)] !text-white text-[13px] font-semibold no-underline"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-accent hover:bg-accent-strong text-surface text-[13px] font-semibold no-underline transition-colors"
         >
           <ArrowLeft size={15} />
           <span>Return to Temple Catalog</span>
@@ -258,7 +260,7 @@ export default function EditTemplePage({
       <div className="flex items-center gap-3">
         <Link
           href="/admin/temples"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-[var(--color-jasmine-raised)] border border-[var(--color-light-sandalwood)] text-[13px] font-medium text-[var(--color-black-stone)] no-underline hover:bg-[var(--color-pale-sandalwood)] transition-colors"
+          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-surface border border-border text-[13px] font-medium text-text-primary no-underline hover:bg-surface-alt transition-colors"
         >
           <ArrowLeft size={15} />
           <span>Back to Temples</span>
@@ -277,65 +279,51 @@ export default function EditTemplePage({
         }}
       />
 
-      {showArchiveModal && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="archive-temple-page-title"
-          className="fixed inset-0 bg-[rgba(36,32,27,0.55)] backdrop-blur-[2px] z-[1000] flex items-center justify-center p-4"
-        >
-          <div className="w-full max-w-[440px] bg-[var(--color-jasmine-raised)] rounded-lg border border-[var(--color-light-sandalwood)] p-6 shadow-2xl space-y-4">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-full bg-[rgba(164,35,58,0.1)] flex items-center justify-center shrink-0">
-                <AlertTriangle
-                  size={20}
-                  className="text-[var(--color-kumkum)]"
-                />
-              </div>
-              <h3
-                id="archive-temple-page-title"
-                className="m-0 text-base font-bold text-[var(--color-black-stone)]"
-              >
-                Archive this temple?
-              </h3>
-            </div>
+      <AdminModal
+        open={showArchiveModal}
+        onOpenChange={(open) => {
+          if (!isArchiving) setShowArchiveModal(open);
+        }}
+        title="Archive this temple?"
+        titleIcon={<AlertTriangle size={20} className="text-accent shrink-0" />}
+        maxWidth={440}
+        showCloseButton={!isArchiving}
+      >
+        <div className="p-6 space-y-4">
+          <p className="m-0 text-[13px] leading-relaxed text-text-primary">
+            <strong>&ldquo;{temple.name.en}&rdquo;</strong> will be archived and
+            removed from the public atlas. You can restore it later by changing
+            its status.
+          </p>
 
-            <p className="m-0 text-[13px] leading-relaxed text-[var(--color-black-stone)]">
-              <strong>&ldquo;{temple.name.en}&rdquo;</strong> will be archived
-              and removed from the public atlas. You can restore it later by
-              changing its status.
-            </p>
+          {archiveError && (
+            <InlineFeedbackBanner
+              variant="error"
+              message={`Archive failed: ${archiveError}`}
+              onDismiss={() => setArchiveError(null)}
+            />
+          )}
 
-            {archiveError && (
-              <div
-                role="alert"
-                className="p-3 rounded-sm bg-[rgba(164,35,58,0.09)] border border-[rgba(164,35,58,0.4)] text-xs text-[#7e1a2c]"
-              >
-                <strong>Archive failed:</strong> {archiveError}
-              </div>
-            )}
-
-            <div className="flex justify-end gap-2.5 pt-2">
-              <button
-                type="button"
-                disabled={isArchiving}
-                onClick={() => setShowArchiveModal(false)}
-                className="px-3.5 py-2 rounded-sm bg-[var(--color-pale-sandalwood)] border border-[var(--color-light-sandalwood)] text-[13px] text-[var(--color-black-stone)] cursor-pointer disabled:opacity-50"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                disabled={isArchiving}
-                onClick={() => void handleConfirmArchive()}
-                className="px-4 py-2 rounded-sm bg-[var(--color-kumkum)] text-white border-0 text-[13px] font-semibold cursor-pointer hover:bg-[#7e1a2c] disabled:opacity-50"
-              >
-                {isArchiving ? "Archiving…" : "Archive record"}
-              </button>
-            </div>
+          <div className="flex justify-end gap-2.5 pt-2">
+            <button
+              type="button"
+              disabled={isArchiving}
+              onClick={() => setShowArchiveModal(false)}
+              className="px-3.5 py-2 rounded-sm bg-surface-alt border border-border text-[13px] text-text-primary cursor-pointer hover:bg-surface disabled:opacity-50"
+            >
+              Cancel
+            </button>
+            <button
+              type="button"
+              disabled={isArchiving}
+              onClick={() => void handleConfirmArchive()}
+              className="px-4 py-2 rounded-sm bg-accent hover:bg-accent-strong text-surface border-0 text-[13px] font-semibold cursor-pointer disabled:opacity-50"
+            >
+              {isArchiving ? "Archiving…" : "Archive record"}
+            </button>
           </div>
         </div>
-      )}
+      </AdminModal>
     </div>
   );
 }

@@ -45,6 +45,7 @@ import { calculateRouteDistanceKm } from "@/lib/saved-places/store";
 import { mapFacilitiesToLabels } from "@/lib/domain/public-display";
 import { buildMultiStopDirectionsLegs } from "@/lib/geo/google-maps";
 import { GoogleMapsExportButton } from "@/components/circuits/google-maps-export-button";
+import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
 
 export interface TempleDetail {
   id: string;
@@ -234,6 +235,9 @@ function SavedPlacesContent() {
   const [newListName, setNewListName] = useState("");
   const [isRenamingList, setIsRenamingList] = useState(false);
   const [renameValue, setRenameValue] = useState("");
+  const [confirmAction, setConfirmAction] = useState<"clear" | "delete" | null>(
+    null,
+  );
 
   const isSharedView = sharedIds.length > 0;
   const isAllSavedTab = !isSharedView && viewingAllSaved && lists.length > 1;
@@ -417,13 +421,7 @@ function SavedPlacesContent() {
   };
 
   const handleClearAll = () => {
-    if (
-      window.confirm(
-        `Are you sure you want to remove all temples from "${activeList.name}"?`,
-      )
-    ) {
-      clearAllSaved();
-    }
+    setConfirmAction("clear");
   };
 
   const handleSaveSharedToDevice = () => {
@@ -515,16 +513,7 @@ function SavedPlacesContent() {
 
   const handleDeleteActiveList = () => {
     if (lists.length <= 1) return;
-    if (
-      window.confirm(
-        `Delete the trip list "${activeList.name}"? Stops saved only in this list will be removed.`,
-      )
-    ) {
-      const deletedName = activeList.name;
-      deleteList(activeListId);
-      setViewingAllSaved(false);
-      showToast(`Deleted list "${deletedName}".`);
-    }
+    setConfirmAction("delete");
   };
 
   // Ensure customNotes reference stays reactive for inline inputs
@@ -548,14 +537,14 @@ function SavedPlacesContent() {
             className="mb-4 flex items-center justify-between gap-3 rounded border px-4 py-2.5 text-sm print:hidden"
             style={{
               background: "var(--color-surface)",
-              borderColor: "var(--color-kumkum)",
+              borderColor: "var(--color-accent)",
               color: "var(--color-text-primary)",
             }}
           >
             <span className="flex items-center gap-2 font-medium">
               <CheckCircle2
                 size={16}
-                style={{ color: "var(--color-kumkum)", flexShrink: 0 }}
+                style={{ color: "var(--color-accent)", flexShrink: 0 }}
               />
               {statusMessage}
             </span>
@@ -589,11 +578,15 @@ function SavedPlacesContent() {
         <section className="flex flex-col justify-between gap-5 pb-6 lg:flex-row lg:items-end">
           <div className="space-y-1.5">
             <h1
-              className="m-0 font-semibold tracking-tight"
+              lang={locale === "te" ? "te" : undefined}
+              className="m-0 font-normal tracking-tight"
               style={{
-                fontFamily: "var(--font-display)",
+                fontFamily:
+                  locale === "te"
+                    ? "var(--font-telugu)"
+                    : "var(--font-display)",
                 fontSize: "clamp(28px, 4vw, 36px)",
-                lineHeight: 1.2,
+                lineHeight: locale === "te" ? 1.4 : 1.2,
                 color: "var(--color-text-primary)",
               }}
             >
@@ -623,9 +616,9 @@ function SavedPlacesContent() {
                 onClick={handleSaveSharedToDevice}
                 className="inline-flex items-center gap-1.5 rounded border px-3.5 py-2 text-xs font-semibold transition-colors"
                 style={{
-                  borderColor: "var(--color-kumkum)",
-                  background: "var(--color-kumkum)",
-                  color: "#ffffff",
+                  borderColor: "var(--color-accent)",
+                  background: "var(--color-accent)",
+                  color: "var(--color-surface)",
                 }}
               >
                 <Bookmark size={14} />
@@ -648,7 +641,7 @@ function SavedPlacesContent() {
                   {copiedShare ? (
                     <CheckCircle2
                       size={14}
-                      style={{ color: "var(--color-kumkum)" }}
+                      style={{ color: "var(--color-accent)" }}
                     />
                   ) : (
                     <Share2
@@ -676,7 +669,7 @@ function SavedPlacesContent() {
                   {exportedMd ? (
                     <CheckCircle2
                       size={14}
-                      style={{ color: "var(--color-kumkum)" }}
+                      style={{ color: "var(--color-accent)" }}
                     />
                   ) : (
                     <FileText
@@ -730,9 +723,9 @@ function SavedPlacesContent() {
                     className="inline-flex items-center gap-1.5 rounded border px-3 py-2 text-xs font-semibold transition-colors"
                     style={{
                       borderColor:
-                        "color-mix(in srgb, var(--color-kumkum) 35%, var(--color-border))",
-                      background: "var(--color-bk-verm-soft)",
-                      color: "var(--color-kumkum)",
+                        "color-mix(in srgb, var(--color-accent) 35%, var(--color-border))",
+                      background: "var(--color-accent-soft)",
+                      color: "var(--color-accent)",
                     }}
                   >
                     <Trash2 size={14} />
@@ -772,10 +765,10 @@ function SavedPlacesContent() {
                       className="font-tabular whitespace-nowrap pb-3 text-sm font-semibold transition-colors"
                       style={{
                         borderBottom: selected
-                          ? "2px solid var(--color-kumkum)"
+                          ? "2px solid var(--color-accent)"
                           : "2px solid transparent",
                         color: selected
-                          ? "var(--color-kumkum)"
+                          ? "var(--color-accent)"
                           : "var(--color-text-secondary)",
                         background: "transparent",
                         borderTop: "none",
@@ -800,10 +793,10 @@ function SavedPlacesContent() {
                     className="font-tabular whitespace-nowrap pb-3 text-sm font-semibold transition-colors"
                     style={{
                       borderBottom: isAllSavedTab
-                        ? "2px solid var(--color-kumkum)"
+                        ? "2px solid var(--color-accent)"
                         : "2px solid transparent",
                       color: isAllSavedTab
-                        ? "var(--color-kumkum)"
+                        ? "var(--color-accent)"
                         : "var(--color-text-secondary)",
                       background: "transparent",
                       borderTop: "none",
@@ -848,7 +841,7 @@ function SavedPlacesContent() {
                         style={{
                           borderColor: "var(--color-border)",
                           background: "var(--color-surface)",
-                          color: "var(--color-kumkum)",
+                          color: "var(--color-accent)",
                         }}
                       >
                         <Trash2 size={13} />
@@ -871,7 +864,7 @@ function SavedPlacesContent() {
                     color: "var(--color-text-primary)",
                   }}
                 >
-                  <Plus size={14} style={{ color: "var(--color-kumkum)" }} />
+                  <Plus size={14} style={{ color: "var(--color-accent)" }} />
                   <span>New Trip List</span>
                 </button>
               </div>
@@ -905,9 +898,9 @@ function SavedPlacesContent() {
                   type="submit"
                   className="rounded border px-3.5 py-1.5 text-xs font-semibold"
                   style={{
-                    borderColor: "var(--color-kumkum)",
-                    background: "var(--color-kumkum)",
-                    color: "#ffffff",
+                    borderColor: "var(--color-accent)",
+                    background: "var(--color-accent)",
+                    color: "var(--color-surface)",
                   }}
                 >
                   Create List
@@ -957,9 +950,9 @@ function SavedPlacesContent() {
                   type="submit"
                   className="rounded border px-3.5 py-1.5 text-xs font-semibold"
                   style={{
-                    borderColor: "var(--color-kumkum)",
-                    background: "var(--color-kumkum)",
-                    color: "#ffffff",
+                    borderColor: "var(--color-accent)",
+                    background: "var(--color-accent)",
+                    color: "var(--color-surface)",
                   }}
                 >
                   Save Name
@@ -1016,12 +1009,12 @@ function SavedPlacesContent() {
             <Bookmark
               size={40}
               style={{
-                color: "var(--color-aged-brass)",
+                color: "var(--color-ev-tradition)",
                 margin: "0 auto 16px",
               }}
             />
             <h2
-              className="m-0 mb-2 text-xl font-semibold"
+              className="m-0 mb-2 text-xl font-normal"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {isSharedView
@@ -1040,8 +1033,8 @@ function SavedPlacesContent() {
               href="/"
               className="inline-flex items-center gap-2 rounded px-5 py-2.5 text-sm font-semibold no-underline"
               style={{
-                background: "var(--color-kumkum)",
-                color: "#ffffff",
+                background: "var(--color-accent)",
+                color: "var(--color-surface)",
               }}
             >
               <Compass size={16} />
@@ -1054,7 +1047,7 @@ function SavedPlacesContent() {
             <section
               className="mt-6 flex flex-col justify-between gap-4 rounded border px-5 py-3.5 sm:flex-row sm:items-center"
               style={{
-                background: "var(--color-surface-alt)",
+                background: "var(--color-surface-sunk)",
                 borderColor: "var(--color-border)",
               }}
             >
@@ -1062,7 +1055,7 @@ function SavedPlacesContent() {
                 <div className="flex items-center gap-2">
                   <Landmark
                     size={16}
-                    style={{ color: "var(--color-aged-brass)" }}
+                    style={{ color: "var(--color-ev-tradition)" }}
                   />
                   <span>
                     {savedTemples.length}{" "}
@@ -1082,7 +1075,7 @@ function SavedPlacesContent() {
                     <div className="flex items-center gap-2">
                       <CheckCircle2
                         size={16}
-                        style={{ color: "var(--color-kumkum)" }}
+                        style={{ color: "var(--color-accent)" }}
                       />
                       <span data-testid="visited-counter">
                         {visitedCount} of {savedTemples.length} Visited
@@ -1101,7 +1094,7 @@ function SavedPlacesContent() {
                 <div className="flex items-center gap-2">
                   <Clock
                     size={16}
-                    style={{ color: "var(--color-aged-brass)" }}
+                    style={{ color: "var(--color-ev-tradition)" }}
                   />
                   <span>
                     ~{estimatedDays} {estimatedDays === 1 ? "Day" : "Days"}
@@ -1120,7 +1113,7 @@ function SavedPlacesContent() {
                     <div className="flex items-center gap-2">
                       <RouteIcon
                         size={16}
-                        style={{ color: "var(--color-aged-brass)" }}
+                        style={{ color: "var(--color-ev-tradition)" }}
                       />
                       <span data-testid="distance-summary">
                         ~{estimatedKm.toLocaleString()} km
@@ -1158,10 +1151,10 @@ function SavedPlacesContent() {
                         className="rounded px-3 py-1 text-xs font-semibold transition-colors"
                         style={{
                           background: active
-                            ? "var(--color-kumkum)"
+                            ? "var(--color-accent)"
                             : "transparent",
                           color: active
-                            ? "#ffffff"
+                            ? "var(--color-surface)"
                             : "var(--color-text-secondary)",
                           border: "none",
                         }}
@@ -1236,8 +1229,8 @@ function SavedPlacesContent() {
                           <div
                             className="font-tabular flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold"
                             style={{
-                              background: "var(--color-kumkum)",
-                              color: "#ffffff",
+                              background: "var(--color-accent)",
+                              color: "var(--color-surface)",
                             }}
                           >
                             {listIndex + 1}
@@ -1301,9 +1294,13 @@ function SavedPlacesContent() {
                             <div className="space-y-1">
                               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                                 <h2
-                                  className="m-0 text-xl font-semibold sm:text-[22px]"
+                                  lang={locale === "te" ? "te" : undefined}
+                                  className="m-0 text-xl font-normal sm:text-[22px]"
                                   style={{
-                                    fontFamily: "var(--font-display)",
+                                    fontFamily:
+                                      locale === "te"
+                                        ? "var(--font-telugu)"
+                                        : "var(--font-display)",
                                     color: "var(--color-text-primary)",
                                   }}
                                 >
@@ -1333,7 +1330,9 @@ function SavedPlacesContent() {
                                 >
                                   <MapPin
                                     size={14}
-                                    style={{ color: "var(--color-aged-brass)" }}
+                                    style={{
+                                      color: "var(--color-ev-tradition)",
+                                    }}
                                   />
                                   <span>
                                     {temple.locality}, {temple.districtName}{" "}
@@ -1344,8 +1343,8 @@ function SavedPlacesContent() {
                                 <span
                                   className="rounded px-2 py-0.5 text-[11px] font-semibold"
                                   style={{
-                                    background: "var(--color-surface-alt)",
-                                    color: "var(--color-aged-brass)",
+                                    background: "var(--color-surface-sunk)",
+                                    color: "var(--color-ev-tradition)",
                                   }}
                                 >
                                   {temple.deity}
@@ -1353,8 +1352,8 @@ function SavedPlacesContent() {
                                 <span
                                   className="rounded px-2 py-0.5 text-[11px] font-semibold"
                                   style={{
-                                    background: "var(--color-surface-alt)",
-                                    color: "var(--color-aged-brass)",
+                                    background: "var(--color-surface-sunk)",
+                                    color: "var(--color-ev-tradition)",
                                   }}
                                 >
                                   {temple.setting}
@@ -1373,9 +1372,9 @@ function SavedPlacesContent() {
                                   style={
                                     visited
                                       ? {
-                                          borderColor: "var(--color-kumkum)",
-                                          background: "var(--color-kumkum)",
-                                          color: "#ffffff",
+                                          borderColor: "var(--color-accent)",
+                                          background: "var(--color-accent)",
+                                          color: "var(--color-surface)",
                                         }
                                       : {
                                           borderColor: "var(--color-border)",
@@ -1432,7 +1431,7 @@ function SavedPlacesContent() {
                                           );
                                         }
                                       }}
-                                      className="max-w-[115px] cursor-pointer border-0 bg-transparent text-xs font-medium focus:outline-none"
+                                      className="max-w-[115px] cursor-pointer border-0 bg-transparent text-xs font-medium"
                                       style={{
                                         color: "var(--color-text-primary)",
                                       }}
@@ -1473,7 +1472,7 @@ function SavedPlacesContent() {
                                           );
                                         }
                                       }}
-                                      className="max-w-[115px] cursor-pointer border-0 bg-transparent text-xs font-medium focus:outline-none"
+                                      className="max-w-[115px] cursor-pointer border-0 bg-transparent text-xs font-medium"
                                       style={{
                                         color: "var(--color-text-primary)",
                                       }}
@@ -1529,7 +1528,7 @@ function SavedPlacesContent() {
                                 size={16}
                                 style={{
                                   color: noteValue
-                                    ? "var(--color-aged-brass)"
+                                    ? "var(--color-ev-tradition)"
                                     : "var(--color-text-muted)",
                                   flexShrink: 0,
                                 }}
@@ -1543,7 +1542,7 @@ function SavedPlacesContent() {
                                 }
                                 placeholder="Add darshan timings or travel notes..."
                                 aria-label={`Pilgrimage note for ${temple.name}`}
-                                className="w-full border-0 bg-transparent p-0 text-sm focus:outline-none"
+                                className="w-full border-0 bg-transparent p-0 text-sm"
                                 style={{ color: "var(--color-text-primary)" }}
                               />
                             </div>
@@ -1559,7 +1558,7 @@ function SavedPlacesContent() {
                             <Link
                               href={`/${temple.stateSlug}/temples/${temple.slug}`}
                               className="inline-flex items-center gap-1.5 text-xs font-semibold no-underline hover:underline"
-                              style={{ color: "var(--color-kumkum)" }}
+                              style={{ color: "var(--color-accent)" }}
                             >
                               <BookOpen size={14} />
                               <span>View Full Story &amp; History</span>
@@ -1586,6 +1585,37 @@ function SavedPlacesContent() {
           </>
         )}
       </div>
+
+      <ConfirmDialog
+        open={confirmAction !== null}
+        onOpenChange={(open) => {
+          if (!open) setConfirmAction(null);
+        }}
+        title={
+          confirmAction === "delete"
+            ? `Delete "${activeList.name}"?`
+            : `Clear "${activeList.name}"?`
+        }
+        description={
+          confirmAction === "delete"
+            ? `Delete the trip list "${activeList.name}"? Stops saved only in this list will be removed.`
+            : `Are you sure you want to remove all temples from "${activeList.name}"?`
+        }
+        confirmLabel={confirmAction === "delete" ? "Delete list" : "Clear all"}
+        cancelLabel="Cancel"
+        variant="destructive"
+        onConfirm={() => {
+          if (confirmAction === "delete") {
+            const deletedName = activeList.name;
+            deleteList(activeListId);
+            setViewingAllSaved(false);
+            showToast(`Deleted list "${deletedName}".`);
+          } else if (confirmAction === "clear") {
+            clearAllSaved();
+          }
+          setConfirmAction(null);
+        }}
+      />
     </div>
   );
 }

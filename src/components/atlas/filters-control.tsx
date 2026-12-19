@@ -21,6 +21,7 @@ export function FiltersControl({
   return (
     <button
       type="button"
+      lang={te ? "te" : undefined}
       className={styles.filtersButton}
       aria-expanded={open}
       aria-label={
@@ -35,7 +36,13 @@ export function FiltersControl({
       onClick={onToggle}
     >
       <Glyph name="filter" size={18} />
-      <span aria-hidden="true">{te ? "వడపోత" : "Filters"}</span>
+      <span
+        className={styles.filtersLabel}
+        lang={te ? "te" : undefined}
+        aria-hidden="true"
+      >
+        {te ? "వడపోత" : "Filters"}
+      </span>
       {count > 0 ? (
         <span className={styles.filtersCount} aria-hidden="true">
           {count}
@@ -79,6 +86,7 @@ export function FilterTokens({
     <div
       className={`${styles.tokens} ${className ?? ""}`}
       role="group"
+      lang={te ? "te" : undefined}
       aria-label={te ? "ఎంచుకున్న వడపోతలు" : "Active filters"}
     >
       {items.map(({ category, value }) => {
@@ -96,7 +104,12 @@ export function FilterTokens({
           </button>
         );
       })}
-      <button type="button" className={styles.clearAll} onClick={onClear}>
+      <button
+        type="button"
+        lang={te ? "te" : undefined}
+        className={styles.clearAll}
+        onClick={onClear}
+      >
         {te ? "అన్నీ తొలగించు" : "Clear all"}
       </button>
     </div>

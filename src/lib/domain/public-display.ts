@@ -178,6 +178,7 @@ export class TempleFetchError extends Error {
     super(message);
     this.name = "TempleFetchError";
     this.status = status;
+    Object.setPrototypeOf(this, new.target.prototype);
   }
 }
 
@@ -206,7 +207,13 @@ export function getTempleDrawerErrorCopy(
   error: unknown,
   locale: PublicLocale,
 ): TempleDrawerErrorCopy {
-  const isNotFound = error instanceof TempleFetchError && error.status === 404;
+  const status =
+    typeof error === "object" && error !== null && "status" in error
+      ? (error as { status?: unknown }).status
+      : undefined;
+  const isNotFound =
+    (error instanceof TempleFetchError && error.status === 404) ||
+    status === 404;
 
   if (isNotFound) {
     return locale === "te"

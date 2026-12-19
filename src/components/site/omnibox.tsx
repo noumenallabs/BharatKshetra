@@ -9,6 +9,7 @@ import {
   useState,
   type KeyboardEvent,
   type ReactNode,
+  type RefObject,
 } from "react";
 import { useRouter } from "next/navigation";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
@@ -41,6 +42,12 @@ export interface OmniboxProps {
   onFrameDistrict?: (hit: OmniboxHit) => boolean;
   /** Rendered inside the field's right edge (the Filters control on the atlas). */
   trailing?: ReactNode;
+  /** Optional ref to the search input element (used by mobile header search toggle to focus). */
+  inputRef?: RefObject<HTMLInputElement | null>;
+  /** Called when Escape is pressed inside the search input. */
+  onEscape?: () => void;
+  /** Called after choosing a result or navigating to all results. */
+  onNavigate?: () => void;
 }
 
 const KIND_GLYPH: Record<SearchKind, GlyphName> = {
@@ -86,12 +93,16 @@ export function Omnibox({
   onShowOnMap,
   onFrameDistrict,
   trailing,
+  inputRef: externalInputRef,
+  onEscape,
+  onNavigate,
 }: OmniboxProps) {
   const router = useRouter();
   const { language } = useLanguage();
   const te = language === "te";
   const listboxId = useId();
-  const inputRef = useRef<HTMLInputElement>(null);
+  const internalInputRef = useRef<HTMLInputElement>(null);
+  const inputRef = externalInputRef ?? internalInputRef;
   const wrapRef = useRef<HTMLDivElement>(null);
 
   const [query, setQuery] = useState("");
@@ -206,13 +217,19 @@ export function Omnibox({
         return;
       }
       reset();
+      onNavigate?.();
       router.push(hit.href);
     },
-    [onFrameDistrict, onShowOnMap, reset, router],
+    [onFrameDistrict, onNavigate, onShowOnMap, reset, router],
   );
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Escape") {
+      if (onEscape) {
+        setOpen(false);
+        onEscape();
+        return;
+      }
       if (open) {
         setOpen(false);
       } else {
@@ -240,6 +257,7 @@ export function Omnibox({
         choose(hit, e.altKey ? "map" : "open");
       } else {
         reset();
+        onNavigate?.();
         router.push(`/search?q=${encodeURIComponent(q)}`);
       }
     }
@@ -266,6 +284,7 @@ export function Omnibox({
           className={styles.input}
           type="search"
           role="combobox"
+          lang={te ? "te" : undefined}
           aria-expanded={showPanel}
           aria-controls={listboxId}
           aria-activedescendant={activeId}
@@ -276,7 +295,7 @@ export function Omnibox({
               : "Search temples, towns, circuits and states"
           }
           placeholder={
-            te ? "ఆలయం, పట్టణం లేదా యాత్ర" : "Search temples, towns, circuits"
+            te ? "ఆలయం, పట్టణం లేదా యాత్ర" : "Search temples or towns"
           }
           autoComplete="off"
           spellCheck={false}
@@ -292,6 +311,7 @@ export function Omnibox({
           <button
             type="button"
             className={styles.clearButton}
+            lang={te ? "te" : undefined}
             aria-label={te ? "శోధన తుడిచివేయండి" : "Clear search"}
             onClick={() => {
               setQuery("");
@@ -309,6 +329,7 @@ export function Omnibox({
           <div
             id={listboxId}
             role="listbox"
+            lang={te ? "te" : undefined}
             aria-label={te ? "శోధన ఫలితాలు" : "Search results"}
           >
             {groups.map((group, groupIndex) => {
@@ -321,7 +342,11 @@ export function Omnibox({
                   aria-labelledby={labelId}
                   className={styles.group}
                 >
-                  <p id={labelId} className={styles.groupLabel}>
+                  <p
+                    id={labelId}
+                    lang={te ? "te" : undefined}
+                    className={styles.groupLabel}
+                  >
                     {te ? label?.te : label?.en}
                   </p>
                   {group.items.map((hit, itemIndex) => {
@@ -359,6 +384,7 @@ export function Omnibox({
                           <button
                             type="button"
                             tabIndex={-1}
+                            lang={te ? "te" : undefined}
                             className={styles.showOnMap}
                             onClick={(e) => {
                               e.stopPropagation();
@@ -376,25 +402,38 @@ export function Omnibox({
             })}
           </div>
           {status === "loading" && flat.length === 0 ? (
-            <p className={styles.status} role="status">
+            <p
+              lang={te ? "te" : undefined}
+              className={styles.status}
+              role="status"
+            >
               {te ? "వెతుకుతోంది…" : "Searching…"}
             </p>
           ) : null}
           {status === "done" && flat.length === 0 ? (
-            <p className={styles.status} role="status">
+            <p
+              lang={te ? "te" : undefined}
+              className={styles.status}
+              role="status"
+            >
               {te
                 ? "ఏమీ దొరకలేదు. మరో పేరు ప్రయత్నించండి."
                 : "Nothing found. Try another name or spelling."}
             </p>
           ) : null}
           {status === "error" ? (
-            <p className={styles.status} role="status">
+            <p
+              lang={te ? "te" : undefined}
+              className={styles.status}
+              role="status"
+            >
               {te
                 ? "శోధన ఇప్పుడు అందుబాటులో లేదు."
                 : "Search is unavailable right now. Try again shortly."}
             </p>
           ) : null}
           <a
+            lang={te ? "te" : undefined}
             className={styles.allResults}
             href={`/search?q=${encodeURIComponent(query.trim())}`}
             onMouseDown={(e) => e.preventDefault()}
@@ -402,6 +441,7 @@ export function Omnibox({
               e.preventDefault();
               const q = query.trim();
               reset();
+              onNavigate?.();
               router.push(`/search?q=${encodeURIComponent(q)}`);
             }}
           >

@@ -67,9 +67,9 @@ export function GoogleMapsExportButton({
         title={disabledReason}
         style={{
           ...baseButtonStyle,
-          border: "1px solid var(--color-light-sandalwood)",
-          background: "var(--color-pale-sandalwood)",
-          color: "var(--color-soft-stone)",
+          border: "1px solid var(--color-border)",
+          background: "var(--color-surface-sunk)",
+          color: "var(--color-text-muted)",
           cursor: "not-allowed",
           opacity: 0.75,
         }}
@@ -88,9 +88,9 @@ export function GoogleMapsExportButton({
         rel="noopener noreferrer"
         style={{
           ...baseButtonStyle,
-          border: "1px solid var(--color-kumkum)",
-          background: "var(--color-kumkum)",
-          color: "#ffffff",
+          border: "1px solid var(--color-accent)",
+          background: "var(--color-accent)",
+          color: "var(--color-surface)",
           cursor: "pointer",
         }}
       >
@@ -116,9 +116,9 @@ export function GoogleMapsExportButton({
         aria-controls={menuId}
         style={{
           ...baseButtonStyle,
-          border: "1px solid var(--color-kumkum)",
-          background: "var(--color-kumkum)",
-          color: "#ffffff",
+          border: "1px solid var(--color-accent)",
+          background: "var(--color-accent)",
+          color: "var(--color-surface)",
           cursor: "pointer",
         }}
       >
@@ -144,8 +144,8 @@ export function GoogleMapsExportButton({
             right: 0,
             top: "calc(100% + 6px)",
             minWidth: 260,
-            background: "var(--color-jasmine-raised)",
-            border: "1px solid var(--color-light-sandalwood)",
+            background: "var(--color-surface)",
+            border: "1px solid var(--color-border)",
             borderRadius: 8,
             boxShadow: "0 10px 28px rgba(36, 32, 27, 0.14)",
             padding: 8,
@@ -156,7 +156,7 @@ export function GoogleMapsExportButton({
             style={{
               fontSize: 11.5,
               lineHeight: 1.4,
-              color: "var(--color-soft-stone)",
+              color: "var(--color-text-muted)",
               margin: "2px 8px 8px",
             }}
           >
@@ -180,11 +180,11 @@ export function GoogleMapsExportButton({
                   padding: "8px 10px",
                   borderRadius: 6,
                   textDecoration: "none",
-                  color: "var(--color-black-stone)",
+                  color: "var(--color-text-primary)",
                   fontSize: 13,
                   fontWeight: 600,
-                  background: "var(--color-jasmine-canvas)",
-                  border: "1px solid var(--color-light-sandalwood)",
+                  background: "var(--color-canvas)",
+                  border: "1px solid var(--color-border)",
                 }}
               >
                 <span>
@@ -193,7 +193,7 @@ export function GoogleMapsExportButton({
                 </span>
                 <ExternalLink
                   size={13}
-                  color="var(--color-kumkum)"
+                  color="var(--color-accent)"
                   aria-hidden="true"
                   style={{ flexShrink: 0 }}
                 />

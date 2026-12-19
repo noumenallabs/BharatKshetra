@@ -384,17 +384,17 @@ export function TempleEditorForm({
     <div
       className={
         isDrawer
-          ? "flex flex-col h-full bg-[var(--color-jasmine-raised)] text-[var(--color-black-stone)]"
-          : "flex flex-col rounded-md border border-[var(--color-light-sandalwood)] bg-[var(--color-jasmine-raised)] text-[var(--color-black-stone)] shadow-[0_1px_4px_rgba(51,40,32,0.06)] overflow-hidden"
+          ? "flex flex-col h-full bg-surface text-text-primary"
+          : "flex flex-col rounded-md border border-border bg-surface text-text-primary shadow-[0_1px_4px_rgba(51,40,32,0.06)] overflow-hidden"
       }
     >
       {/* Header */}
-      <div className="px-6 py-4 border-b border-[var(--color-light-sandalwood)] flex items-start justify-between gap-4 shrink-0 bg-[var(--color-jasmine-raised)]">
+      <div className="px-6 py-4 border-b border-border flex items-start justify-between gap-4 shrink-0 bg-surface">
         <div className="min-w-0">
-          <h2 className="m-0 text-lg font-semibold tracking-tight text-[var(--color-black-stone)] truncate">
+          <h2 className="m-0 text-lg font-semibold tracking-tight text-text-primary truncate">
             {mode === "edit" ? "Edit Temple Record" : "New Temple Record"}
           </h2>
-          <p className="m-0 mt-0.5 text-xs text-[var(--color-soft-stone)] truncate">
+          <p className="m-0 mt-0.5 text-xs text-text-muted truncate">
             {mode === "edit" && initialTemple
               ? `Record ID: ${initialTemple.slug || initialTemple.id}`
               : "Starts as Draft — publish after citations and facts are verified"}
@@ -407,7 +407,7 @@ export function TempleEditorForm({
               href={publicHref}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-[var(--color-light-sandalwood)] bg-[var(--color-jasmine-canvas)] text-xs font-semibold text-[var(--color-aged-brass)] no-underline hover:bg-[var(--color-pale-sandalwood)] transition-colors"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-sm border border-border bg-canvas text-xs font-semibold text-accent-brass no-underline hover:bg-surface-alt transition-colors"
             >
               <ExternalLink size={13} />
               <span>Public Page</span>
@@ -418,7 +418,7 @@ export function TempleEditorForm({
               type="button"
               onClick={onCancel}
               aria-label="Close editor"
-              className="p-1.5 rounded-sm text-[var(--color-soft-stone)] hover:bg-[var(--color-pale-sandalwood)] hover:text-[var(--color-black-stone)] transition-colors"
+              className="p-1.5 rounded-sm text-text-muted hover:bg-surface-alt hover:text-text-primary transition-colors"
             >
               <X size={18} />
             </button>
@@ -432,11 +432,8 @@ export function TempleEditorForm({
           role="alert"
           className="mx-6 mt-4 p-3.5 rounded-sm bg-[rgba(164,35,58,0.09)] border border-[rgba(164,35,58,0.4)] flex items-start gap-2.5 shrink-0"
         >
-          <AlertCircle
-            size={18}
-            className="text-[var(--color-kumkum)] shrink-0 mt-0.5"
-          />
-          <p className="m-0 text-xs leading-relaxed text-[#7e1a2c]">
+          <AlertCircle size={18} className="text-accent shrink-0 mt-0.5" />
+          <p className="m-0 text-xs leading-relaxed text-accent-strong">
             <span className="font-bold">{errorBanner.title}:</span>{" "}
             {errorBanner.message}
           </p>
@@ -446,7 +443,7 @@ export function TempleEditorForm({
       {/* Tabs */}
       <div
         role="tablist"
-        className="px-6 mt-3 border-b border-[var(--color-light-sandalwood)] flex items-center gap-5 shrink-0 overflow-x-auto"
+        className="px-6 mt-3 border-b border-border flex items-center gap-5 shrink-0 overflow-x-auto"
       >
         {tabs.map((tab) => {
           const isActive = activeTab === tab.id;
@@ -459,8 +456,8 @@ export function TempleEditorForm({
               onClick={() => setActiveTab(tab.id)}
               className={`pb-2.5 pt-1 text-[13px] whitespace-nowrap border-b-2 transition-colors bg-transparent cursor-pointer ${
                 isActive
-                  ? "border-[var(--color-kumkum)] text-[var(--color-black-stone)] font-semibold"
-                  : "border-transparent text-[var(--color-soft-stone)] font-medium hover:text-[var(--color-black-stone)]"
+                  ? "border-accent text-text-primary font-semibold"
+                  : "border-transparent text-text-muted font-medium hover:text-text-primary"
               }`}
             >
               {tab.label}
@@ -828,7 +825,7 @@ export function TempleEditorForm({
                     }));
                     setHighlightInput("");
                   }}
-                  className="px-3.5 py-2 rounded-sm bg-[var(--color-kumkum)] text-white text-xs font-semibold border-0 cursor-pointer shrink-0 hover:bg-[#8c1d31] transition-colors"
+                  className="px-3.5 py-2 rounded-sm bg-accent text-surface text-xs font-semibold border-0 cursor-pointer shrink-0 hover:bg-accent-strong transition-colors"
                 >
                   Add
                 </button>
@@ -840,7 +837,7 @@ export function TempleEditorForm({
                 {formData.architecturalHighlights?.map((hl, idx) => (
                   <li
                     key={`${hl}-${idx}`}
-                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-[var(--color-pale-sandalwood)] border border-[var(--color-light-sandalwood)] text-xs"
+                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-surface-alt border border-border text-xs"
                   >
                     <span>{hl}</span>
                     <button
@@ -855,7 +852,7 @@ export function TempleEditorForm({
                         }))
                       }
                       aria-label="Remove highlight"
-                      className="bg-transparent border-0 text-[var(--color-kumkum)] cursor-pointer p-0.5"
+                      className="bg-transparent border-0 text-accent cursor-pointer p-0.5"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -870,10 +867,10 @@ export function TempleEditorForm({
           <div className="space-y-4">
             <div className="flex items-center justify-between gap-2">
               <div>
-                <h3 className="m-0 text-sm font-semibold text-[var(--color-black-stone)]">
+                <h3 className="m-0 text-sm font-semibold text-text-primary">
                   Epigraphical Records &amp; Citations
                 </h3>
-                <p className="m-0 text-xs text-[var(--color-soft-stone)]">
+                <p className="m-0 text-xs text-text-muted">
                   Verified stone or copper-plate inscriptions and gazetteer
                   sources.
                 </p>
@@ -898,7 +895,7 @@ export function TempleEditorForm({
                     ],
                   }));
                 }}
-                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-[var(--color-kumkum)] text-white text-xs font-semibold border-0 cursor-pointer hover:bg-[#8c1d31] transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 rounded-sm bg-accent text-surface text-xs font-semibold border-0 cursor-pointer hover:bg-accent-strong transition-colors"
               >
                 <Plus size={14} />
                 <span>Add Inscription</span>
@@ -906,7 +903,7 @@ export function TempleEditorForm({
             </div>
 
             {(formData.epigraphicalRecords || []).length === 0 ? (
-              <div className="p-5 text-center rounded-sm bg-[var(--color-pale-sandalwood)] border border-[var(--color-light-sandalwood)] text-xs text-[var(--color-soft-stone)]">
+              <div className="p-5 text-center rounded-sm bg-surface-alt border border-border text-xs text-text-muted">
                 No inscriptions recorded yet. Add an inscription or gazetteer
                 citation below.
               </div>
@@ -915,10 +912,10 @@ export function TempleEditorForm({
                 {formData.epigraphicalRecords?.map((ins, idx) => (
                   <div
                     key={`${ins.inscriptionId}-${idx}`}
-                    className="p-3.5 rounded-sm bg-[var(--color-pale-sandalwood)] border border-[var(--color-light-sandalwood)] space-y-2.5"
+                    className="p-3.5 rounded-sm bg-surface-alt border border-border space-y-2.5"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-bold text-[var(--color-black-stone)]">
+                      <span className="text-xs font-bold text-text-primary">
                         {ins.inscriptionId || `Inscription #${idx + 1}`}
                       </span>
                       <button
@@ -933,7 +930,7 @@ export function TempleEditorForm({
                           }))
                         }
                         aria-label="Remove inscription"
-                        className="bg-transparent border-0 text-[var(--color-kumkum)] cursor-pointer p-0.5"
+                        className="bg-transparent border-0 text-accent cursor-pointer p-0.5"
                       >
                         <Trash2 size={14} />
                       </button>
@@ -1044,7 +1041,7 @@ export function TempleEditorForm({
                     }));
                     setSourceInput("");
                   }}
-                  className="px-3.5 py-2 rounded-sm bg-[var(--color-kumkum)] text-white text-xs font-semibold border-0 cursor-pointer shrink-0 hover:bg-[#8c1d31] transition-colors"
+                  className="px-3.5 py-2 rounded-sm bg-accent text-surface text-xs font-semibold border-0 cursor-pointer shrink-0 hover:bg-accent-strong transition-colors"
                 >
                   Add
                 </button>
@@ -1056,7 +1053,7 @@ export function TempleEditorForm({
                 {formData.sources?.map((src, idx) => (
                   <li
                     key={`${src}-${idx}`}
-                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-[var(--color-pale-sandalwood)] border border-[var(--color-light-sandalwood)] text-xs"
+                    className="flex items-center justify-between gap-2 px-3 py-2 rounded-sm bg-surface-alt border border-border text-xs"
                   >
                     <span>{src}</span>
                     <button
@@ -1068,7 +1065,7 @@ export function TempleEditorForm({
                         }))
                       }
                       aria-label="Remove citation"
-                      className="bg-transparent border-0 text-[var(--color-kumkum)] cursor-pointer p-0.5"
+                      className="bg-transparent border-0 text-accent cursor-pointer p-0.5"
                     >
                       <Trash2 size={14} />
                     </button>
@@ -1260,7 +1257,7 @@ export function TempleEditorForm({
                     }));
                     setTagInput("");
                   }}
-                  className="px-3.5 py-2 rounded-sm bg-[var(--color-kumkum)] text-white text-xs font-semibold border-0 cursor-pointer shrink-0 hover:bg-[#8c1d31] transition-colors"
+                  className="px-3.5 py-2 rounded-sm bg-accent text-surface text-xs font-semibold border-0 cursor-pointer shrink-0 hover:bg-accent-strong transition-colors"
                 >
                   Add
                 </button>
@@ -1272,7 +1269,7 @@ export function TempleEditorForm({
                 {formData.tags?.map((tag, idx) => (
                   <span
                     key={`${tag}-${idx}`}
-                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--color-pale-sandalwood)] border border-[var(--color-light-sandalwood)] text-xs"
+                    className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-surface-alt border border-border text-xs"
                   >
                     <span>{tag}</span>
                     <button
@@ -1284,7 +1281,7 @@ export function TempleEditorForm({
                         }))
                       }
                       aria-label={`Remove tag ${tag}`}
-                      className="bg-transparent border-0 text-[var(--color-soft-stone)] hover:text-[var(--color-kumkum)] cursor-pointer p-0 leading-none"
+                      className="bg-transparent border-0 text-text-muted hover:text-accent cursor-pointer p-0 leading-none"
                     >
                       <X size={12} />
                     </button>
@@ -1297,14 +1294,14 @@ export function TempleEditorForm({
       </form>
 
       {/* Sticky Bottom Action Bar */}
-      <div className="px-6 py-4 border-t border-[var(--color-light-sandalwood)] bg-[var(--color-pale-sandalwood)] flex items-center justify-between gap-3 shrink-0 flex-wrap">
+      <div className="px-6 py-4 border-t border-border bg-surface-alt flex items-center justify-between gap-3 shrink-0 flex-wrap">
         <div className="flex items-center gap-2">
           {onCancel && (
             <button
               type="button"
               onClick={onCancel}
               disabled={isSubmitting}
-              className="px-3.5 py-2 rounded-sm bg-transparent border-0 text-[13px] font-medium text-[var(--color-soft-stone)] hover:text-[var(--color-black-stone)] hover:bg-[var(--color-jasmine-canvas)] cursor-pointer disabled:opacity-50 transition-colors"
+              className="px-3.5 py-2 rounded-sm bg-transparent border-0 text-[13px] font-medium text-text-muted hover:text-text-primary hover:bg-canvas cursor-pointer disabled:opacity-50 transition-colors"
             >
               Cancel
             </button>
@@ -1314,7 +1311,7 @@ export function TempleEditorForm({
               type="button"
               onClick={onArchive}
               disabled={isSubmitting}
-              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-[rgba(164,35,58,0.08)] border border-[rgba(164,35,58,0.28)] text-xs font-semibold text-[var(--color-kumkum)] cursor-pointer hover:bg-[rgba(164,35,58,0.14)] disabled:opacity-50 transition-colors"
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-[rgba(164,35,58,0.08)] border border-[rgba(164,35,58,0.28)] text-xs font-semibold text-accent cursor-pointer hover:bg-[rgba(164,35,58,0.14)] disabled:opacity-50 transition-colors"
             >
               <Trash2 size={14} />
               <span>Archive</span>
@@ -1327,7 +1324,7 @@ export function TempleEditorForm({
             type="submit"
             form="temple-editor-form"
             disabled={isSubmitting}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-[var(--color-jasmine-raised)] border border-[var(--color-light-sandalwood)] text-[13px] font-semibold text-[var(--color-black-stone)] cursor-pointer hover:bg-[var(--color-jasmine-canvas)] disabled:opacity-50 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-sm bg-surface border border-border text-[13px] font-semibold text-text-primary cursor-pointer hover:bg-canvas disabled:opacity-50 transition-colors"
           >
             <Save size={14} />
             <span>
@@ -1343,7 +1340,7 @@ export function TempleEditorForm({
             type="button"
             disabled={isSubmitting}
             onClick={() => void handleSaveAction("publish")}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-[var(--color-kumkum)] text-white border-0 text-[13px] font-semibold cursor-pointer hover:bg-[#7e1a2c] disabled:opacity-50 transition-colors shadow-[0_2px_6px_rgba(164,35,58,0.2)]"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm bg-accent text-surface border-0 text-[13px] font-semibold cursor-pointer hover:bg-accent-strong disabled:opacity-50 transition-colors shadow-[0_2px_6px_rgba(164,35,58,0.2)]"
           >
             <Send size={14} />
             <span>

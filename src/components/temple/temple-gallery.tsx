@@ -6,56 +6,12 @@ import {
   formatMediaLicense,
   type TempleMediaItem,
 } from "@/lib/domain/temple-detail";
+import "./temple-gallery.css";
 
 interface TempleGalleryProps {
   media: TempleMediaItem[];
   templeName: string;
 }
-
-const GALLERY_CSS = `
-.tp-gallery { margin: 0 0 36px; }
-.tp-gallery-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.tp-gallery-grid.has-thumbs { grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); }
-.tp-gallery-primary-btn { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--color-bk-rule); background: var(--color-bk-sheet); overflow: hidden; cursor: pointer; text-align: left; }
-.tp-gallery-primary-btn:hover { border-color: var(--color-bk-verm); }
-.tp-gallery-primary-img { width: 100%; height: 360px; object-fit: cover; display: block; }
-.tp-gallery-thumbs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
-.tp-gallery-thumb-btn { position: relative; display: block; width: 100%; padding: 0; border: 1px solid var(--color-bk-rule); background: var(--color-bk-sheet); overflow: hidden; cursor: pointer; text-align: left; }
-.tp-gallery-thumb-btn:hover { border-color: var(--color-bk-verm); }
-.tp-gallery-thumb-img { width: 100%; height: 112px; object-fit: cover; display: block; }
-.tp-gallery-count { position: absolute; bottom: 8px; right: 8px; background: color-mix(in srgb, var(--color-bk-sheet) 94%, transparent); border: 1px solid var(--color-bk-rule); color: var(--color-bk-ink); padding: 4px 10px; font-size: 12px; font-weight: 500; font-variant-numeric: tabular-nums; pointer-events: none; }
-.tp-gallery-caption { margin: 10px 0 0; font-size: 13px; line-height: 1.5; color: var(--color-bk-ink-3); }
-.tp-gallery-license { font-variant-numeric: tabular-nums; }
-.tp-lightbox { position: fixed; inset: 0; z-index: var(--z-modal-announcer, 400); background: color-mix(in srgb, var(--color-bk-ink) 90%, transparent); display: flex; align-items: center; justify-content: center; padding: 20px; }
-.tp-lightbox-panel { position: relative; width: 100%; max-width: 980px; max-height: 92vh; background: var(--color-bk-paper); border: 1px solid var(--color-bk-rule-strong); display: flex; flex-direction: column; overflow: hidden; }
-.tp-lightbox-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--color-bk-rule); background: var(--color-bk-sheet); }
-.tp-lightbox-counter { font-size: 13px; font-weight: 600; color: var(--color-bk-ink); font-variant-numeric: tabular-nums; }
-.tp-lightbox-close { width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-bk-rule); background: var(--color-bk-sheet); color: var(--color-bk-ink); border-radius: var(--radius-sm, 4px); cursor: pointer; }
-.tp-lightbox-close:hover { border-color: var(--color-bk-verm); color: var(--color-bk-verm); }
-.tp-lightbox-stage { position: relative; flex: 1 1 auto; min-height: 240px; display: flex; align-items: center; justify-content: center; background: var(--color-bk-paper); padding: 16px; overflow: hidden; }
-.tp-lightbox-img { max-width: 100%; max-height: 62vh; width: auto; height: auto; object-fit: contain; border: 1px solid var(--color-bk-rule); background: var(--color-bk-sheet); }
-.tp-lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 44px; height: 44px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid var(--color-bk-rule-strong); background: var(--color-bk-sheet); color: var(--color-bk-ink); border-radius: var(--radius-sm, 4px); cursor: pointer; }
-.tp-lightbox-nav:hover { border-color: var(--color-bk-verm); color: var(--color-bk-verm); }
-.tp-lightbox-nav.prev { left: 16px; }
-.tp-lightbox-nav.next { right: 16px; }
-.tp-lightbox-meta { padding: 14px 18px; border-top: 1px solid var(--color-bk-rule); background: var(--color-bk-sheet); display: flex; flex-direction: column; gap: 4px; }
-.tp-lightbox-caption { margin: 0; font-size: 14px; line-height: 1.5; color: var(--color-bk-ink); }
-.tp-lightbox-attr { margin: 0; font-size: 12px; color: var(--color-bk-ink-3); font-variant-numeric: tabular-nums; }
-.tp-lightbox-strip { display: flex; gap: 8px; padding: 10px 16px; border-top: 1px solid var(--color-bk-rule); background: var(--color-bk-paper); overflow-x: auto; }
-.tp-lightbox-mini { padding: 0; border: 2px solid transparent; background: var(--color-bk-sheet); flex: 0 0 auto; width: 64px; height: 44px; overflow: hidden; cursor: pointer; opacity: 0.72; }
-.tp-lightbox-mini.active { border-color: var(--color-bk-verm); opacity: 1; }
-.tp-lightbox-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
-@media (max-width: 767px) {
-  .tp-gallery-grid.has-thumbs { grid-template-columns: minmax(0, 1fr); }
-  .tp-gallery-primary-img { height: 240px; }
-  .tp-gallery-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tp-gallery-thumb-img { height: 84px; }
-  .tp-gallery-count { bottom: 6px; right: 6px; padding: 2px 6px; font-size: 11px; white-space: nowrap; }
-  .tp-lightbox { padding: 10px; }
-  .tp-lightbox-nav.prev { left: 8px; }
-  .tp-lightbox-nav.next { right: 8px; }
-}
-`;
 
 export function TempleGallery({ media, templeName }: TempleGalleryProps) {
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
@@ -150,7 +106,6 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
       className="tp-gallery"
       aria-label={`Photographic survey of ${templeName}`}
     >
-      <style dangerouslySetInnerHTML={{ __html: GALLERY_CSS }} />
       <div
         className={`tp-gallery-grid${thumbs.length > 0 ? " has-thumbs" : ""}`}
       >

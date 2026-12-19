@@ -275,13 +275,17 @@ describe("Atlas component wiring verification", () => {
     );
     assert.match(
       mapSource,
-      /resolveOverviewBounds\(overviewBoundsRef\.current, stateSlug, districts\)/,
+      /resolveOverviewBounds\(\s*overviewBoundsRef\.current,\s*stateSlug,\s*districts,?\s*\)/,
     );
 
-    const liveToolbarStart = mapSource.indexOf(
-      'role="group" aria-label="Map controls"',
+    const liveToolbarMatch = mapSource.match(
+      /role="group"\s+aria-label="Map controls"/,
     );
-    assert.ok(liveToolbarStart > -1, "live toolbar should exist");
+    assert.ok(
+      liveToolbarMatch?.index !== undefined,
+      "live toolbar should exist",
+    );
+    const liveToolbarStart = liveToolbarMatch.index;
     const liveToolbarSlice = mapSource.slice(
       liveToolbarStart,
       liveToolbarStart + 2000,

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { TeluguText } from "@/components/ui/telugu-text";
 import { usePathname } from "next/navigation";
 import { AdminProvider, useAdmin } from "@/lib/admin/admin-context";
 import { Card, Pill } from "./ui";
@@ -59,14 +60,16 @@ function AdminShell({ children }: { children: React.ReactNode }) {
   };
 
   return (
-    <div className="min-h-screen bg-[var(--color-jasmine-canvas)] text-[var(--color-black-stone)] flex flex-col [font-family:var(--font-sans)]">
+    <div className="min-h-screen bg-canvas text-text-primary flex flex-col font-sans">
       {/* Header */}
-      <header className="min-h-16 py-2 bg-[var(--color-jasmine-raised)] border-b border-[var(--color-light-sandalwood)] flex items-center justify-between gap-4 px-6 sticky top-0 z-40">
+      <header className="min-h-16 py-2 bg-surface border-b border-border flex items-center justify-between gap-4 px-6 sticky top-0 z-40">
         <div className="flex items-center gap-4">
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden bg-transparent border border-[var(--color-light-sandalwood)] rounded-sm p-1.5 flex items-center text-[var(--color-black-stone)] hover:bg-[var(--color-pale-sandalwood)] transition-colors"
+            className="md:hidden bg-transparent border border-border rounded-[4px] p-1.5 flex items-center text-text-primary hover:bg-surface-alt transition-colors"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
@@ -75,19 +78,22 @@ function AdminShell({ children }: { children: React.ReactNode }) {
             href="/admin"
             className="flex items-center gap-2.5 no-underline shrink-0"
           >
-            <div className="w-[34px] h-[34px] bg-[var(--color-kumkum)] rounded-md flex items-center justify-center text-white font-bold text-[18px] shadow-[0_2px_8px_rgba(197,40,61,0.25)]">
+            <TeluguText
+              as="div"
+              className="w-[34px] h-[34px] bg-accent rounded-[4px] flex items-center justify-center text-surface font-bold text-[18px]"
+            >
               ద్వా
-            </div>
+            </TeluguText>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-bold text-[18px] tracking-[0.02em] text-[var(--color-black-stone)] [font-family:var(--font-telugu)]">
-                  ద్వార Dvara
+                <span className="font-bold text-[18px] text-text-primary">
+                  <TeluguText>ద్వార</TeluguText> Dvara
                 </span>
-                <span className="bg-[rgba(197,40,61,0.1)] text-[var(--color-kumkum)] text-[10px] font-bold px-1.5 py-0.5 rounded uppercase tracking-widest">
+                <span className="bg-accent-soft text-accent text-[10px] font-bold px-1.5 py-0.5 rounded-[4px] uppercase tracking-widest">
                   Workbench
                 </span>
               </div>
-              <small className="block leading-tight text-[var(--color-soft-stone)] text-[11px] whitespace-nowrap">
+              <small className="block leading-tight text-text-muted text-[11px] whitespace-nowrap">
                 Bharat Kshetra Temple &amp; Epigraphy Registry
               </small>
             </div>
@@ -95,12 +101,12 @@ function AdminShell({ children }: { children: React.ReactNode }) {
         </div>
 
         <div className="flex items-center gap-4">
-          <div className="hidden lg:flex items-center gap-4 px-3.5 py-1.5 bg-[var(--color-pale-sandalwood)] rounded-full text-xs border border-[var(--color-light-sandalwood)]">
+          <div className="hidden lg:flex items-center gap-4 px-3.5 py-1.5 bg-surface-alt rounded-full text-xs border border-border">
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-600 inline-block" />
+              <span className="w-2 h-2 rounded-full bg-status-verified inline-block" />
               <span className="font-semibold">System Live</span>
             </div>
-            <span className="text-[var(--color-sandalwood)]">|</span>
+            <span className="text-border-strong">|</span>
             <span suppressHydrationWarning>
               <strong>{stats.publishedTemples.toLocaleString("en-IN")}</strong>{" "}
               / {stats.totalTemples.toLocaleString("en-IN")} Published
@@ -110,7 +116,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
           <Link
             href="/"
             target="_blank"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[var(--color-kumkum)] !text-white rounded-md text-[13px] font-semibold no-underline shadow-[0_2px_6px_rgba(197,40,61,0.2)] hover:bg-[#b02335] transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-accent text-surface rounded-[4px] text-[13px] font-semibold no-underline hover:bg-accent-strong transition-colors"
           >
             <span>View Public Atlas</span>
             <ExternalLink size={14} />
@@ -122,15 +128,15 @@ function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="flex flex-1 relative">
         {/* Sidebar Navigation */}
         <aside
-          className={`w-[260px] bg-[var(--color-jasmine-raised)] border-r border-[var(--color-light-sandalwood)] shrink-0 flex flex-col justify-between ${
+          className={`w-[260px] bg-surface border-r border-border shrink-0 flex flex-col justify-between ${
             mobileMenuOpen
-              ? "fixed inset-y-0 left-0 z-50 shadow-2xl flex"
+              ? "fixed inset-y-0 left-0 z-50 flex"
               : "hidden md:flex"
           }`}
         >
           <div className="py-4">
-            <div className="px-4 pb-3 border-b border-[var(--color-pale-sandalwood)] mb-2">
-              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-[var(--color-aged-brass)]">
+            <div className="px-4 pb-3 border-b border-border mb-2">
+              <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-accent-brass">
                 Editorial Workspace
               </span>
             </div>
@@ -147,20 +153,16 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-md text-[13.5px] no-underline transition-all border-l-[3px] ${
+                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-[4px] text-[13.5px] no-underline transition-all border-l-[3px] ${
                       isActive
-                        ? "font-semibold text-[var(--color-kumkum)] bg-[rgba(197,40,61,0.08)] border-l-[var(--color-kumkum)]"
-                        : "font-medium text-[var(--color-black-stone)] bg-transparent border-l-transparent hover:bg-[var(--color-pale-sandalwood)]"
+                        ? "font-semibold text-accent bg-accent-soft border-l-accent"
+                        : "font-medium text-text-primary bg-transparent border-l-transparent hover:bg-surface-alt"
                     }`}
                   >
                     <span className="flex items-center gap-2.5">
                       <Icon
                         size={18}
-                        className={
-                          isActive
-                            ? "text-[var(--color-kumkum)]"
-                            : "text-[var(--color-soft-stone)]"
-                        }
+                        className={isActive ? "text-accent" : "text-text-muted"}
                       />
                       <span>{item.label}</span>
                     </span>
@@ -180,34 +182,35 @@ function AdminShell({ children }: { children: React.ReactNode }) {
           </div>
 
           {/* Sidebar Footer User Profile */}
-          <div className="p-4 border-t border-[var(--color-light-sandalwood)] bg-[var(--color-pale-sandalwood)]">
+          <div className="p-4 border-t border-border bg-surface-alt">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-full bg-[var(--color-aged-brass)] text-white flex items-center justify-center font-bold text-[13px]">
+              <div className="w-8 h-8 rounded-full bg-accent-brass text-surface flex items-center justify-center font-bold text-[13px]">
                 EA
               </div>
               <div className="flex-1 min-w-0">
                 <strong className="block text-[13px] truncate">
                   Editorial Admin
                 </strong>
-                <span className="text-[11px] text-[var(--color-soft-stone)]">
+                <span className="text-[11px] text-text-muted">
                   Heritage Lead Curator
                 </span>
               </div>
-              <Shield
-                size={16}
-                className="text-[var(--color-aged-brass)] shrink-0"
-              />
+              <Shield size={16} className="text-accent-brass shrink-0" />
             </div>
           </div>
         </aside>
 
         {/* Content Area with Breadcrumbs */}
-        <main className="flex-1 px-6 sm:px-8 py-6 pb-12 overflow-y-auto min-w-0">
+        <main
+          id="main"
+          tabIndex={-1}
+          className="outline-none flex-1 px-6 sm:px-8 py-6 pb-12 overflow-y-auto min-w-0"
+        >
           {/* Breadcrumbs Row */}
-          <div className="flex items-center gap-2 text-xs text-[var(--color-soft-stone)] mb-5 flex-wrap">
+          <div className="flex items-center gap-2 text-xs text-text-muted mb-5 flex-wrap">
             <Link
               href="/admin"
-              className="text-inherit no-underline hover:text-[var(--color-kumkum)] hover:underline"
+              className="text-inherit no-underline hover:text-accent hover:underline"
             >
               Admin
             </Link>
@@ -220,16 +223,14 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                 <React.Fragment key={href}>
                   <ChevronRight
                     size={14}
-                    className="text-[var(--color-sandalwood)] shrink-0"
+                    className="text-border-strong shrink-0"
                   />
                   {isLast ? (
-                    <span className="text-[var(--color-kumkum)] font-semibold">
-                      {name}
-                    </span>
+                    <span className="text-accent font-semibold">{name}</span>
                   ) : (
                     <Link
                       href={href}
-                      className="text-inherit no-underline hover:text-[var(--color-kumkum)] hover:underline"
+                      className="text-inherit no-underline hover:text-accent hover:underline"
                     >
                       {name}
                     </Link>
@@ -244,7 +245,12 @@ function AdminShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Global Action Toasts Notification Container */}
-      <div className="fixed bottom-6 right-6 z-[9999] flex flex-col gap-2.5 max-w-[380px] w-[calc(100vw-32px)] sm:w-auto">
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="false"
+        className="fixed bottom-6 right-6 z-[9999] flex flex-col gap-2.5 max-w-[380px] w-[calc(100vw-32px)] sm:w-auto"
+      >
         {toasts.map((toast) => {
           const accent: "kumkum" | "agedBrass" | "sandalwood" =
             toast.type === "success"
@@ -252,11 +258,12 @@ function AdminShell({ children }: { children: React.ReactNode }) {
               : toast.type === "error"
                 ? "kumkum"
                 : "agedBrass";
-          // Map success to green left border via override class — use Card then tweak via className
           const isSuccess = toast.type === "success";
+          const isError = toast.type === "error";
           return (
             <Card
               key={toast.id}
+              role={isError ? "alert" : undefined}
               padding="sm"
               borderColor="lightSandalwood"
               leftAccent={
@@ -266,25 +273,22 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                     ? "kumkum"
                     : "agedBrass"
               }
-              className={`flex items-start gap-3 px-4 py-3 shadow-[0_8px_24px_rgba(51,40,32,0.15)] rounded-lg animate-[slideIn_0.2s_ease-out] ${
-                isSuccess ? "!border-l-emerald-600" : ""
+              className={`flex items-start gap-3 px-4 py-3 rounded-[4px] ${
+                isSuccess ? "!border-l-status-verified" : ""
               }`}
             >
               {toast.type === "success" ? (
                 <CheckCircle2
                   size={18}
-                  className="text-emerald-600 mt-0.5 shrink-0"
+                  className="text-status-verified mt-0.5 shrink-0"
                 />
               ) : toast.type === "error" ? (
                 <AlertCircle
                   size={18}
-                  className="text-[var(--color-kumkum)] mt-0.5 shrink-0"
+                  className="text-accent mt-0.5 shrink-0"
                 />
               ) : (
-                <Info
-                  size={18}
-                  className="text-[var(--color-aged-brass)] mt-0.5 shrink-0"
-                />
+                <Info size={18} className="text-accent-brass mt-0.5 shrink-0" />
               )}
 
               <div className="flex-1 text-[13px] leading-[1.4]">
@@ -292,8 +296,9 @@ function AdminShell({ children }: { children: React.ReactNode }) {
               </div>
 
               <button
+                type="button"
                 onClick={() => removeToast(toast.id)}
-                className="bg-transparent border-0 text-[var(--color-soft-stone)] p-0 hover:text-[var(--color-black-stone)] transition-colors"
+                className="bg-transparent border-0 text-text-muted p-0 hover:text-text-primary transition-colors"
                 aria-label="Dismiss toast"
               >
                 <X size={14} />

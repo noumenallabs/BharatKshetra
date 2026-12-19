@@ -3,7 +3,11 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { X, ArrowUpRight, CalendarRange } from "lucide-react";
+import { SheetDialog, SheetDialogTitle } from "@/components/ui/sheet-dialog";
+import { TeluguText } from "@/components/ui/telugu-text";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
+import styles from "./atlas-sheets.module.css";
 
 interface SavedSheetProps {
   open: boolean;
@@ -33,32 +37,42 @@ export function SavedSheet({
   onRemoveSave,
   locale,
 }: SavedSheetProps) {
+  const te = locale === "te";
   const { registerTempleIdentity } = useSavedPlaces();
   const [savedTemples, setSavedTemples] = useState<SavedTemple[]>([]);
   const [loading, setLoading] = useState(false);
+  const [loadError, setLoadError] = useState(false);
+  const [retryTick, setRetryTick] = useState(0);
 
   useEffect(() => {
     if (!open) return;
     const ids = Array.from(savedTempleIds);
     if (ids.length === 0) {
       setSavedTemples([]);
+      setLoadError(false);
       return;
     }
     let cancelled = false;
     setLoading(true);
-    // DB-backed: fetch each saved temple via /api/v1/temples/{id} (honest — unpublished returns 404 and is skipped)
+    setLoadError(false);
+
+    let failedCount = 0;
     Promise.all(
       ids.map(async (id) => {
         try {
           const r = await fetch(`/api/v1/temples/${encodeURIComponent(id)}`, {
             headers: { accept: "application/json" },
           });
-          if (!r.ok) return null;
+          if (r.status === 404) return null;
+          if (!r.ok) {
+            failedCount += 1;
+            return null;
+          }
           const j = await r.json();
+          // eslint-disable-next-line @typescript-eslint/no-explicit-any
           const t: any = j.data || j;
           const data = t.temple || t;
           if (!data || !data.id) return null;
-          // defensive shape handling — supports multiple API response shapes
           return {
             id: String(data.id),
             slug: String(data.slug || data.canonical_slug || data.id),
@@ -79,6 +93,7 @@ export function SavedSheet({
               data.district?.localName || data.districtNameTe || null,
           } as SavedTemple;
         } catch {
+          failedCount += 1;
           return null;
         }
       }),
@@ -86,7 +101,6 @@ export function SavedSheet({
       .then((results) => {
         if (cancelled) return;
         const filtered = results.filter(Boolean) as SavedTemple[];
-        // defensive dedupe by id (ALIAS_IDS semantics preserved via id dedupe)
         const seen = new Set<string>();
         const deduped: SavedTemple[] = [];
         for (const s of filtered) {
@@ -98,159 +112,120 @@ export function SavedSheet({
           deduped.push(s);
         }
         setSavedTemples(deduped);
+        setLoadError(failedCount > 0 && deduped.length === 0);
         setLoading(false);
       })
       .catch(() => {
         if (!cancelled) {
           setSavedTemples([]);
+          setLoadError(true);
           setLoading(false);
         }
       });
     return () => {
       cancelled = true;
     };
-  }, [open, savedTempleIds, registerTempleIdentity]);
+  }, [open, savedTempleIds, retryTick, registerTempleIdentity]);
 
   return (
-    <aside
-      className={`sheet saved-sheet ${open ? "open" : ""}`}
-      aria-label="Saved places"
+    <SheetDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      visuallyHiddenTitle={false}
+      contentClassName={`${styles.sheet} ${styles.savedSheet}${open ? ` ${styles.open}` : ""}`}
     >
-      <div className="sheet-handle" aria-hidden="true" />
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-        }}
-      >
-        <h2>{locale === "en" ? "Saved places" : "దాచిన ప్రదేశాలు"}</h2>
+      <div className={styles.sheetHandle} aria-hidden="true" />
+      <div className={styles.savedHeader}>
+        <SheetDialogTitle asChild>
+          <h2 lang={te ? "te" : undefined}>
+            {te ? "దాచిన ప్రదేశాలు" : "Saved places"}
+          </h2>
+        </SheetDialogTitle>
         <button
           type="button"
+          lang={te ? "te" : undefined}
           onClick={onClose}
-          aria-label={locale === "en" ? "Close saved places" : "మూసివేయి"}
-          style={{
-            background: "transparent",
-            border: "0",
-            color: "var(--color-black-stone)",
-            padding: 4,
-            cursor: "pointer",
-          }}
+          aria-label={te ? "మూసివేయి" : "Close saved places"}
+          className={`${styles.savedClose} bk-icon-button`}
         >
           <X size={20} />
         </button>
       </div>
 
       {loading ? (
-        <p
-          style={{
-            marginTop: "12px",
-            color: "var(--color-soft-stone)",
-            fontSize: 13,
-          }}
-        >
-          {locale === "en"
-            ? "Loading saved places…"
-            : "దాచిన ప్రదేశాలు లోడ్ అవుతున్నాయి…"}
+        <p lang={te ? "te" : undefined} className={styles.savedMessage}>
+          {te ? "దాచిన ప్రదేశాలు లోడ్ అవుతున్నాయి…" : "Loading saved places…"}
         </p>
+      ) : loadError ? (
+        <div className="p-2" lang={te ? "te" : undefined}>
+          <InlineFeedbackBanner
+            variant="error"
+            title={
+              te
+                ? "దాచిన ప్రదేశాలను లోడ్ చేయలేకపోయాము"
+                : "Could not load saved places"
+            }
+            message={
+              te
+                ? "దయచేసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి."
+                : "A temporary issue prevented loading your saved temples."
+            }
+            actionLabel={te ? "మళ్లీ ప్రయత్నించండి" : "Try again"}
+            onAction={() => setRetryTick((n) => n + 1)}
+          />
+        </div>
       ) : savedTemples.length === 0 ? (
-        <p style={{ marginTop: "12px", color: "var(--color-soft-stone)" }}>
+        <p lang={te ? "te" : undefined} className={styles.savedMessage}>
           {Array.from(savedTempleIds).length === 0
-            ? locale === "en"
-              ? "No temples saved yet. Use the bookmark icon on any temple record to save it."
-              : "ఇంకా ఏ ఆలయాలు దాచబడలేదు."
-            : locale === "en"
-              ? "Saved records not yet published or no longer available. They will appear when published."
-              : "దాచిన రికార్డులు ఇంకా ప్రచురించబడలేదు."}
+            ? te
+              ? "ఇంకా ఏ ఆలయాలు దాచబడలేదు."
+              : "No temples saved yet. Use the bookmark icon on any temple record to save it."
+            : te
+              ? "దాచిన రికార్డులు ఇంకా ప్రచురించబడలేదు."
+              : "Saved records not yet published or no longer available. They will appear when published."}
         </p>
       ) : (
-        <div className="saved-list" style={{ marginTop: "12px" }}>
+        <div className={styles.savedList}>
           {savedTemples.map((t) => (
-            <div
-              key={t.id}
-              style={{
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "space-between",
-                borderBottom: "1px solid var(--color-light-sandalwood)",
-                padding: "8px 0",
-              }}
-            >
+            <div key={t.id} className={styles.savedItem}>
               <button
                 type="button"
-                className="saved-row"
-                style={{
-                  flex: 1,
-                  minWidth: 0,
-                  background: "transparent",
-                  border: "0",
-                  textAlign: "left",
-                  cursor: "pointer",
-                  padding: 0,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "space-between",
-                  gap: "8px",
-                }}
+                className={styles.savedRow}
                 onClick={() => {
                   onSelectTemple(t.districtSlug, t.slug || t.id);
                   onClose();
                 }}
               >
-                <span style={{ minWidth: 0, flex: 1 }}>
-                  <strong
-                    style={{
-                      fontSize: "13px",
-                      color: "var(--color-black-stone)",
-                      display: "block",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
-                    {locale === "en" ? t.name : (t.nameTe ?? t.name)}
+                <span className={styles.savedRowBody}>
+                  <strong className={styles.savedRowTitle}>
+                    {te && t.nameTe ? (
+                      <TeluguText>{t.nameTe}</TeluguText>
+                    ) : (
+                      t.name
+                    )}
                   </strong>
-                  <small
-                    style={{
-                      color: "var(--color-soft-stone)",
-                      fontSize: "11px",
-                      display: "block",
-                      overflow: "hidden",
-                      textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
-                    }}
-                  >
+                  <small className={styles.savedRowMeta}>
                     {t.locality} ·{" "}
-                    {locale === "en"
-                      ? t.districtName
-                      : (t.districtNameTe ?? t.districtName)}
+                    {te && t.districtNameTe ? (
+                      <TeluguText>{t.districtNameTe}</TeluguText>
+                    ) : (
+                      t.districtName
+                    )}
                   </small>
                 </span>
-                <ArrowUpRight
-                  size={16}
-                  style={{
-                    color: "var(--color-black-stone)",
-                    flexShrink: 0,
-                    marginRight: "4px",
-                  }}
-                />
+                <ArrowUpRight size={16} className={styles.savedRowArrow} />
               </button>
               <button
                 type="button"
+                lang={te ? "te" : undefined}
                 onClick={() => onRemoveSave(t.slug || t.id)}
                 aria-label={
-                  locale === "en"
-                    ? "Remove saved temple"
-                    : "దాచిన ఆలయాన్ని తీసివేయి"
+                  te ? "దాచిన ఆలయాన్ని తొలగించు" : "Remove saved temple"
                 }
-                title={locale === "en" ? "Remove" : "తీసివేయి"}
-                style={{
-                  background: "transparent",
-                  border: "0",
-                  color: "var(--color-soft-stone)",
-                  cursor: "pointer",
-                  padding: "4px",
-                }}
+                title={te ? "తొలగించు" : "Remove"}
+                className={styles.savedRemove}
               >
                 <X size={14} />
               </button>
@@ -262,12 +237,13 @@ export function SavedSheet({
         style={{
           marginTop: "14px",
           paddingTop: "12px",
-          borderTop: "1px solid var(--color-light-sandalwood)",
+          borderTop: "1px solid var(--color-border)",
         }}
       >
         <Link
           href="/saved"
           onClick={onClose}
+          lang={te ? "te" : undefined}
           style={{
             display: "flex",
             alignItems: "center",
@@ -275,9 +251,9 @@ export function SavedSheet({
             gap: "8px",
             width: "100%",
             padding: "10px 14px",
-            borderRadius: "4px",
-            background: "var(--color-kumkum)",
-            color: "#ffffff",
+            borderRadius: "var(--radius-sm)",
+            background: "var(--color-accent)",
+            color: "var(--color-surface)",
             fontSize: "13px",
             fontWeight: 600,
             textDecoration: "none",
@@ -285,13 +261,11 @@ export function SavedSheet({
         >
           <CalendarRange size={15} />
           <span>
-            {locale === "en"
-              ? "Open full planner"
-              : "పూర్తి యాత్రా ప్రణాళిక తెరవండి"}
+            {te ? "పూర్తి యాత్రా ప్రణాళిక తెరవండి" : "Open full planner"}
           </span>
           <ArrowUpRight size={14} />
         </Link>
       </div>
-    </aside>
+    </SheetDialog>
   );
 }
