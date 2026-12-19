@@ -12,7 +12,8 @@ import * as v009 from "./migrations/v009_place_dossier";
 import * as v011 from "./migrations/v011_place_candidates";
 import * as v012 from "./migrations/v012_corrections";
 import * as v014 from "./migrations/v014_place_sync";
-import * as v015 from "./migrations/v015_correction_submitted_by";
+import * as v015 from "./migrations/v015_scoring_indexes";
+import * as v016 from "./migrations/v016_correction_submitted_by";
 
 // ── Migration Definition Interface ───────────────────────────────────────────
 
@@ -106,10 +107,16 @@ export const MIGRATIONS: MigrationDefinition[] = [
     checksum: "sha256:v014_place_sync",
   },
   {
-    name: "v015_correction_submitted_by",
+    name: "v015_scoring_indexes",
     up: v015.up,
     down: v015.down,
-    checksum: "sha256:v015_correction_submitted_by",
+    checksum: "sha256:v015_scoring_indexes",
+  },
+  {
+    name: "v016_correction_submitted_by",
+    up: v016.up,
+    down: v016.down,
+    checksum: "sha256:v016_correction_submitted_by",
   },
 ];
 

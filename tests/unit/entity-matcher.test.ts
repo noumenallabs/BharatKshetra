@@ -6,6 +6,11 @@ import {
   hasSubShrineMarker,
   normalizeTempleNameForMatch,
   findCoarseDuplicate,
+  buildCoarseDistrictIndex,
+  addToCoarseDistrictIndex,
+  findCoarseDuplicateInIndex,
+  type ExistingEntity,
+  type MatchCandidate,
 } from "../../src/lib/ingest/entity-matcher";
 
 describe("Bharat Kshetra Hierarchical Spatial-Phonetic Entity Matcher Tests", () => {
@@ -161,5 +166,139 @@ describe("Bharat Kshetra Hierarchical Spatial-Phonetic Entity Matcher Tests", ()
     const sub: any = { id: "e1", name: "Trikoteswara Temple", latitude: 16.1, longitude: 80.1, shrineType: "sub_shrine" };
     assert.equal(findCoarseDuplicate({ name: "Trikoteswara Temple", latitude: 16.1, longitude: 80.1 }, [sub]), null);
     assert.equal(findCoarseDuplicate({ name: "Temple", latitude: 16.1, longitude: 80.1 }, [sub]), null);
+  });
+
+  it("findCoarseDuplicateInIndex matches findCoarseDuplicate identically across single-token, two-token, three-plus-token subset, sub-shrine, and equal-distance cases", () => {
+    const entities: ExistingEntity[] = [
+      { id: "e-single-near", name: "Sri Hanuman Temple", latitude: 16.101, longitude: 80.101, shrineType: "standalone" },
+      { id: "e-single-far", name: "Hanuman Mandir", latitude: 16.5, longitude: 80.5, shrineType: "standalone" },
+      { id: "e-two-tok", name: "Sai Baba Temple", latitude: 16.2, longitude: 80.2, shrineType: "standalone" },
+      { id: "e-three-tok-sup", name: "Palnadu Kotappakonda Trikoteswara Temple", latitude: 16.3, longitude: 80.3, shrineType: "standalone" },
+      { id: "e-two-tok-sub", name: "Dwaraka Tirumala Temple", latitude: 16.4, longitude: 80.4, shrineType: "standalone" },
+      { id: "e-sub-type", name: "Ranganatha Swamy Temple", latitude: 16.5, longitude: 80.5, shrineType: "sub_shrine" },
+      { id: "e-sub-marker", name: "Ranganatha Thayar Sannidhi", latitude: 16.5, longitude: 80.5, shrineType: "standalone" },
+      { id: "e-tie-first", name: "Kalahasti Dakshinamurthy Shiva Temple", latitude: 16.6, longitude: 80.6, shrineType: "standalone" },
+      { id: "e-tie-second", name: "Kalahasti Dakshinamurthy Shiva Mandir", latitude: 16.6, longitude: 80.6, shrineType: "standalone" },
+      { id: "e-dup-tok", name: "Rama Rama Temple", latitude: 16.7, longitude: 80.7, shrineType: "standalone" },
+      { id: "e-empty", name: "Sri Temple", latitude: 16.8, longitude: 80.8, shrineType: "standalone" },
+    ];
+
+    const index = buildCoarseDistrictIndex(entities);
+
+    const candidates: Array<{ label: string; candidate: MatchCandidate; expectedTier: string | null; expectedId?: string }> = [
+      {
+        label: "single-token within 2km (review)",
+        candidate: { name: "Hanuman Temple", latitude: 16.102, longitude: 80.102 },
+        expectedTier: "review",
+        expectedId: "e-single-near",
+      },
+      {
+        label: "single-token beyond 2km (null)",
+        candidate: { name: "Hanuman Temple", latitude: 16.9, longitude: 81.9 },
+        expectedTier: null,
+      },
+      {
+        label: "two-token within 250m (merge)",
+        candidate: { name: "Sri Sai Baba Mandir", latitude: 16.2005, longitude: 80.2005 },
+        expectedTier: "merge",
+        expectedId: "e-two-tok",
+      },
+      {
+        label: "two-token 400m apart (review)",
+        candidate: { name: "Shirdi Sai Baba Temple", latitude: 16.203, longitude: 80.203 },
+        expectedTier: "review",
+        expectedId: "e-two-tok",
+      },
+      {
+        label: "three-plus-token candidate subset of entity within 500m (merge)",
+        candidate: { name: "Palnadu Kotappakonda Trikoteswara Swamy Temple", latitude: 16.3025, longitude: 80.3025 },
+        expectedTier: "merge",
+        expectedId: "e-three-tok-sup",
+      },
+      {
+        label: "three-plus-token candidate matching shorter two-token entity (review at 350m)",
+        candidate: { name: "Venkateswara Dwaraka Tirumala Temple", latitude: 16.4025, longitude: 80.4025 },
+        expectedTier: "review",
+        expectedId: "e-two-tok-sub",
+      },
+      {
+        label: "three-plus-token conflict (>2km)",
+        candidate: { name: "Palnadu Kotappakonda Trikoteswara Temple", latitude: 16.35, longitude: 80.35 },
+        expectedTier: "conflict",
+        expectedId: "e-three-tok-sup",
+      },
+      {
+        label: "candidate with coarse sub-shrine marker (null)",
+        candidate: { name: "Palnadu Kotappakonda Trikoteswara Sannidhi", latitude: 16.3, longitude: 80.3 },
+        expectedTier: null,
+      },
+      {
+        label: "only matching entities are sub_shrine or marker-flagged (null)",
+        candidate: { name: "Ranganatha Temple", latitude: 16.5, longitude: 80.5 },
+        expectedTier: null,
+      },
+      {
+        label: "equal-distance tie breaks to earlier entity in input order",
+        candidate: { name: "Kalahasti Dakshinamurthy Shiva Alayam", latitude: 16.6, longitude: 80.6 },
+        expectedTier: "merge",
+        expectedId: "e-tie-first",
+      },
+      {
+        label: "duplicate tokens in candidate and entity",
+        candidate: { name: "Sri Rama Rama Temple", latitude: 16.7005, longitude: 80.7005 },
+        expectedTier: "merge",
+        expectedId: "e-dup-tok",
+      },
+      {
+        label: "empty normalized candidate name",
+        candidate: { name: "Sri Mandir", latitude: 16.1, longitude: 80.1 },
+        expectedTier: null,
+      },
+    ];
+
+    for (const tc of candidates) {
+      const expected = findCoarseDuplicate(tc.candidate, entities);
+      const actual = findCoarseDuplicateInIndex(tc.candidate, index);
+      assert.deepEqual(actual, expected, `mismatch for case: ${tc.label}`);
+      assert.equal(actual?.tier ?? null, tc.expectedTier, `unexpected tier for case: ${tc.label}`);
+      if (tc.expectedId) {
+        assert.equal(actual?.matchedEntityId, tc.expectedId, `unexpected matchedEntityId for case: ${tc.label}`);
+      }
+    }
+  });
+
+  it("addToCoarseDistrictIndex makes newly inserted entities visible to subsequent lookups", () => {
+    const index = buildCoarseDistrictIndex([]);
+    const candidate: MatchCandidate = {
+      name: "Ahobilam Lakshmi Narasimha Temple",
+      latitude: 15.128,
+      longitude: 78.712,
+    };
+    assert.equal(findCoarseDuplicateInIndex(candidate, index), null);
+
+    // Sub-shrines and marker-flagged entities are ignored on append
+    addToCoarseDistrictIndex(index, {
+      id: "sub-1",
+      name: "Ahobilam Lakshmi Narasimha Temple",
+      latitude: 15.128,
+      longitude: 78.712,
+      shrineType: "sub_shrine",
+    });
+    assert.equal(findCoarseDuplicateInIndex(candidate, index), null);
+
+    const inserted: ExistingEntity = {
+      id: "draft-1",
+      name: "Sri Ahobilam Lakshmi Narasimha Swamy Temple",
+      latitude: 15.125,
+      longitude: 78.712,
+      shrineType: "standalone",
+    };
+    addToCoarseDistrictIndex(index, inserted);
+
+    const actual = findCoarseDuplicateInIndex(candidate, index);
+    const expected = findCoarseDuplicate(candidate, [inserted]);
+    assert.deepEqual(actual, expected);
+    assert.equal(actual?.matchedEntityId, "draft-1");
+    assert.equal(actual?.tier, "merge");
   });
 });

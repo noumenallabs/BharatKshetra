@@ -176,10 +176,10 @@ test("formatWaitDuration formats seconds and minutes in plain language", () => {
   assert.equal(formatWaitDuration(135), "2 minutes 15 seconds");
 });
 
-test("v015_correction_submitted_by migration is registered and submitCorrection persists reported_name and submitted_by", () => {
+test("v016_correction_submitted_by migration is registered and submitCorrection persists reported_name and submitted_by", () => {
   assert.ok(
-    MIGRATIONS.some((m) => m.name === "v015_correction_submitted_by"),
-    "v015_correction_submitted_by must be registered in MIGRATIONS",
+    MIGRATIONS.some((m) => m.name === "v016_correction_submitted_by"),
+    "v016_correction_submitted_by must be registered in MIGRATIONS",
   );
   const serviceSrc = readFileSync(
     "src/lib/services/public-catalog-service.ts",

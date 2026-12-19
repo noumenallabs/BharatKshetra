@@ -8,12 +8,8 @@ import { Card, Pill } from "./ui";
 import {
   LayoutDashboard,
   Landmark,
-  MapPin,
-  Route,
-  BookOpen,
   CheckSquare,
   History,
-  Image as ImageIcon,
   ExternalLink,
   Shield,
   Menu,
@@ -32,18 +28,22 @@ function AdminShell({ children }: { children: React.ReactNode }) {
 
   const navItems = [
     { label: "Dashboard", href: "/admin", icon: LayoutDashboard, badge: null },
-    { label: "Temples", href: "/admin/temples", icon: Landmark, badge: stats.totalTemples },
-    { label: "Districts", href: "/admin/districts", icon: MapPin, badge: stats.totalDistricts },
-    { label: "Routes & Circuits", href: "/admin/routes", icon: Route, badge: stats.totalRoutes },
-    { label: "Sources & Inscriptions", href: "/admin/sources", icon: BookOpen, badge: stats.totalSources },
+    {
+      label: "Temples",
+      href: "/admin/temples",
+      icon: Landmark,
+      badge: stats.totalTemples > 0 ? stats.totalTemples : null,
+    },
     {
       label: "Corrections Queue",
       href: "/admin/corrections",
       icon: CheckSquare,
-      badge: stats.pendingCorrections > 0 ? `${stats.pendingCorrections} pending` : null,
+      badge:
+        stats.pendingCorrections > 0
+          ? `${stats.pendingCorrections} pending`
+          : null,
       alert: stats.pendingCorrections > 0,
     },
-    { label: "Media Library", href: "/admin/media", icon: ImageIcon, badge: stats.totalMedia },
     { label: "Ingest", href: "/admin/ingest", icon: Database, badge: null },
     { label: "Audit Logs", href: "/admin/audit", icon: History, badge: null },
   ];
@@ -53,11 +53,8 @@ function AdminShell({ children }: { children: React.ReactNode }) {
     admin: "Admin",
     temples: "Temples",
     new: "New Record",
-    districts: "Districts",
-    routes: "Pilgrimage Circuits",
-    sources: "Sources & Epigraphy",
-    corrections: "Corrections Triage",
-    media: "Media Asset Library",
+    corrections: "Corrections Queue",
+    ingest: "Ingest",
     audit: "Audit Logs",
   };
 
@@ -74,7 +71,10 @@ function AdminShell({ children }: { children: React.ReactNode }) {
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 
-          <Link href="/admin" className="flex items-center gap-2.5 no-underline shrink-0">
+          <Link
+            href="/admin"
+            className="flex items-center gap-2.5 no-underline shrink-0"
+          >
             <div className="w-[34px] h-[34px] bg-[var(--color-kumkum)] rounded-md flex items-center justify-center text-white font-bold text-[18px] shadow-[0_2px_8px_rgba(197,40,61,0.25)]">
               ద్వా
             </div>
@@ -87,7 +87,9 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                   Workbench
                 </span>
               </div>
-              <small className="block leading-tight text-[var(--color-soft-stone)] text-[11px] whitespace-nowrap">Andhra Pradesh Temple &amp; Epigraphy Registry</small>
+              <small className="block leading-tight text-[var(--color-soft-stone)] text-[11px] whitespace-nowrap">
+                Bharat Kshetra Temple &amp; Epigraphy Registry
+              </small>
             </div>
           </Link>
         </div>
@@ -100,19 +102,15 @@ function AdminShell({ children }: { children: React.ReactNode }) {
             </div>
             <span className="text-[var(--color-sandalwood)]">|</span>
             <span suppressHydrationWarning>
-              <strong>{stats.publishedTemples}</strong> / {stats.totalTemples} Published
-            </span>
-            <span className="text-[var(--color-sandalwood)]">|</span>
-            <span suppressHydrationWarning>
-              <strong>{stats.totalDistricts}</strong> Districts
+              <strong>{stats.publishedTemples.toLocaleString("en-IN")}</strong>{" "}
+              / {stats.totalTemples.toLocaleString("en-IN")} Published
             </span>
           </div>
-
 
           <Link
             href="/"
             target="_blank"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[var(--color-kumkum)] text-white rounded-md text-[13px] font-semibold no-underline shadow-[0_2px_6px_rgba(197,40,61,0.2)] hover:bg-[#b02335] transition-colors"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-[var(--color-kumkum)] !text-white rounded-md text-[13px] font-semibold no-underline shadow-[0_2px_6px_rgba(197,40,61,0.2)] hover:bg-[#b02335] transition-colors"
           >
             <span>View Public Atlas</span>
             <ExternalLink size={14} />
@@ -125,7 +123,9 @@ function AdminShell({ children }: { children: React.ReactNode }) {
         {/* Sidebar Navigation */}
         <aside
           className={`w-[260px] bg-[var(--color-jasmine-raised)] border-r border-[var(--color-light-sandalwood)] shrink-0 flex flex-col justify-between ${
-            mobileMenuOpen ? "fixed inset-y-0 left-0 z-50 shadow-2xl flex" : "hidden md:flex"
+            mobileMenuOpen
+              ? "fixed inset-y-0 left-0 z-50 shadow-2xl flex"
+              : "hidden md:flex"
           }`}
         >
           <div className="py-4">
@@ -137,7 +137,9 @@ function AdminShell({ children }: { children: React.ReactNode }) {
 
             <nav className="flex flex-col gap-0.5 px-2">
               {navItems.map((item) => {
-                const isActive = pathname === item.href || (item.href !== "/admin" && pathname.startsWith(item.href));
+                const isActive =
+                  pathname === item.href ||
+                  (item.href !== "/admin" && pathname.startsWith(item.href));
                 const Icon = item.icon;
 
                 return (
@@ -154,13 +156,20 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                     <span className="flex items-center gap-2.5">
                       <Icon
                         size={18}
-                        className={isActive ? "text-[var(--color-kumkum)]" : "text-[var(--color-soft-stone)]"}
+                        className={
+                          isActive
+                            ? "text-[var(--color-kumkum)]"
+                            : "text-[var(--color-soft-stone)]"
+                        }
                       />
                       <span>{item.label}</span>
                     </span>
 
                     {item.badge !== null && item.badge !== undefined && (
-                      <Pill variant={item.alert ? "alert" : "default"} size="sm">
+                      <Pill
+                        variant={item.alert ? "alert" : "default"}
+                        size="sm"
+                      >
                         {item.badge}
                       </Pill>
                     )}
@@ -177,10 +186,17 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                 EA
               </div>
               <div className="flex-1 min-w-0">
-                <strong className="block text-[13px] truncate">Editorial Admin</strong>
-                <span className="text-[11px] text-[var(--color-soft-stone)]">Heritage Lead Curator</span>
+                <strong className="block text-[13px] truncate">
+                  Editorial Admin
+                </strong>
+                <span className="text-[11px] text-[var(--color-soft-stone)]">
+                  Heritage Lead Curator
+                </span>
               </div>
-              <Shield size={16} className="text-[var(--color-aged-brass)] shrink-0" />
+              <Shield
+                size={16}
+                className="text-[var(--color-aged-brass)] shrink-0"
+              />
             </div>
           </div>
         </aside>
@@ -189,7 +205,10 @@ function AdminShell({ children }: { children: React.ReactNode }) {
         <main className="flex-1 px-6 sm:px-8 py-6 pb-12 overflow-y-auto min-w-0">
           {/* Breadcrumbs Row */}
           <div className="flex items-center gap-2 text-xs text-[var(--color-soft-stone)] mb-5 flex-wrap">
-            <Link href="/admin" className="text-inherit no-underline hover:text-[var(--color-kumkum)] hover:underline">
+            <Link
+              href="/admin"
+              className="text-inherit no-underline hover:text-[var(--color-kumkum)] hover:underline"
+            >
               Admin
             </Link>
             {pathSegments.slice(1).map((seg, idx) => {
@@ -199,11 +218,19 @@ function AdminShell({ children }: { children: React.ReactNode }) {
 
               return (
                 <React.Fragment key={href}>
-                  <ChevronRight size={14} className="text-[var(--color-sandalwood)] shrink-0" />
+                  <ChevronRight
+                    size={14}
+                    className="text-[var(--color-sandalwood)] shrink-0"
+                  />
                   {isLast ? (
-                    <span className="text-[var(--color-kumkum)] font-semibold">{name}</span>
+                    <span className="text-[var(--color-kumkum)] font-semibold">
+                      {name}
+                    </span>
                   ) : (
-                    <Link href={href} className="text-inherit no-underline hover:text-[var(--color-kumkum)] hover:underline">
+                    <Link
+                      href={href}
+                      className="text-inherit no-underline hover:text-[var(--color-kumkum)] hover:underline"
+                    >
                       {name}
                     </Link>
                   )}
@@ -220,7 +247,11 @@ function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="fixed bottom-6 right-6 z-[9999] flex flex-col gap-2.5 max-w-[380px] w-[calc(100vw-32px)] sm:w-auto">
         {toasts.map((toast) => {
           const accent: "kumkum" | "agedBrass" | "sandalwood" =
-            toast.type === "success" ? "sandalwood" : toast.type === "error" ? "kumkum" : "agedBrass";
+            toast.type === "success"
+              ? "sandalwood"
+              : toast.type === "error"
+                ? "kumkum"
+                : "agedBrass";
           // Map success to green left border via override class — use Card then tweak via className
           const isSuccess = toast.type === "success";
           return (
@@ -228,20 +259,37 @@ function AdminShell({ children }: { children: React.ReactNode }) {
               key={toast.id}
               padding="sm"
               borderColor="lightSandalwood"
-              leftAccent={isSuccess ? "sandalwood" : accent === "kumkum" ? "kumkum" : "agedBrass"}
+              leftAccent={
+                isSuccess
+                  ? "sandalwood"
+                  : accent === "kumkum"
+                    ? "kumkum"
+                    : "agedBrass"
+              }
               className={`flex items-start gap-3 px-4 py-3 shadow-[0_8px_24px_rgba(51,40,32,0.15)] rounded-lg animate-[slideIn_0.2s_ease-out] ${
                 isSuccess ? "!border-l-emerald-600" : ""
               }`}
             >
               {toast.type === "success" ? (
-                <CheckCircle2 size={18} className="text-emerald-600 mt-0.5 shrink-0" />
+                <CheckCircle2
+                  size={18}
+                  className="text-emerald-600 mt-0.5 shrink-0"
+                />
               ) : toast.type === "error" ? (
-                <AlertCircle size={18} className="text-[var(--color-kumkum)] mt-0.5 shrink-0" />
+                <AlertCircle
+                  size={18}
+                  className="text-[var(--color-kumkum)] mt-0.5 shrink-0"
+                />
               ) : (
-                <Info size={18} className="text-[var(--color-aged-brass)] mt-0.5 shrink-0" />
+                <Info
+                  size={18}
+                  className="text-[var(--color-aged-brass)] mt-0.5 shrink-0"
+                />
               )}
 
-              <div className="flex-1 text-[13px] leading-[1.4]">{toast.message}</div>
+              <div className="flex-1 text-[13px] leading-[1.4]">
+                {toast.message}
+              </div>
 
               <button
                 onClick={() => removeToast(toast.id)}
@@ -258,7 +306,11 @@ function AdminShell({ children }: { children: React.ReactNode }) {
   );
 }
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default function AdminLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <AdminProvider>
       <AdminShell>{children}</AdminShell>
