@@ -1,10 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { X, ArrowUpRight, CalendarRange } from "lucide-react";
 import { SheetDialog, SheetDialogTitle } from "@/components/ui/sheet-dialog";
 import { TeluguText } from "@/components/ui/telugu-text";
 import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
+import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import styles from "./atlas-sheets.module.css";
 
 interface SavedSheetProps {
@@ -36,6 +38,7 @@ export function SavedSheet({
   locale,
 }: SavedSheetProps) {
   const te = locale === "te";
+  const { registerTempleIdentity } = useSavedPlaces();
   const [savedTemples, setSavedTemples] = useState<SavedTemple[]>([]);
   const [loading, setLoading] = useState(false);
   const [loadError, setLoadError] = useState(false);
@@ -101,6 +104,9 @@ export function SavedSheet({
         const seen = new Set<string>();
         const deduped: SavedTemple[] = [];
         for (const s of filtered) {
+          if (s.id && s.slug && s.id !== s.slug) {
+            registerTempleIdentity(s.id, s.slug);
+          }
           if (seen.has(s.id)) continue;
           seen.add(s.id);
           deduped.push(s);
@@ -119,7 +125,7 @@ export function SavedSheet({
     return () => {
       cancelled = true;
     };
-  }, [open, savedTempleIds, retryTick]);
+  }, [open, savedTempleIds, retryTick, registerTempleIdentity]);
 
   return (
     <SheetDialog
@@ -214,7 +220,7 @@ export function SavedSheet({
               <button
                 type="button"
                 lang={te ? "te" : undefined}
-                onClick={() => onRemoveSave(t.id)}
+                onClick={() => onRemoveSave(t.slug || t.id)}
                 aria-label={
                   te ? "దాచిన ఆలయాన్ని తొలగించు" : "Remove saved temple"
                 }
@@ -227,6 +233,39 @@ export function SavedSheet({
           ))}
         </div>
       )}
+      <div
+        style={{
+          marginTop: "14px",
+          paddingTop: "12px",
+          borderTop: "1px solid var(--color-border)",
+        }}
+      >
+        <Link
+          href="/saved"
+          onClick={onClose}
+          lang={te ? "te" : undefined}
+          style={{
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: "8px",
+            width: "100%",
+            padding: "10px 14px",
+            borderRadius: "var(--radius-sm)",
+            background: "var(--color-accent)",
+            color: "var(--color-surface)",
+            fontSize: "13px",
+            fontWeight: 600,
+            textDecoration: "none",
+          }}
+        >
+          <CalendarRange size={15} />
+          <span>
+            {te ? "పూర్తి యాత్రా ప్రణాళిక తెరవండి" : "Open full planner"}
+          </span>
+          <ArrowUpRight size={14} />
+        </Link>
+      </div>
     </SheetDialog>
   );
 }

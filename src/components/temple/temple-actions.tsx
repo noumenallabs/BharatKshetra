@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { Glyph } from "@/components/glyphs/glyph";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
-import { useLanguage } from "@/context/LanguageContext";
+import { useOptionalLanguage } from "@/context/LanguageContext";
 
 const BUTTON_BASE =
   "w-11 h-11 inline-flex items-center justify-center rounded-[4px] border cursor-pointer p-0 transition-colors";
@@ -17,9 +17,9 @@ export function TempleActions({
   templeSlug: string;
 }) {
   const { isSaved, toggleSave } = useSavedPlaces();
-  const { t } = useLanguage();
-  const key = templeId || templeSlug;
-  const saved = isSaved(templeId) || isSaved(templeSlug);
+  const { t } = useOptionalLanguage();
+  const key = templeSlug || templeId;
+  const saved = isSaved(key);
   const [copied, setCopied] = useState(false);
 
   const handleShare = () => {

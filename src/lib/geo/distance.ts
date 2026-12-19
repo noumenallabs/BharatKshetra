@@ -16,7 +16,8 @@ export function haversineKm(a: LatLng, b: LatLng): number {
   const lat1 = toRad(a.lat);
   const lat2 = toRad(b.lat);
   const h =
-    Math.sin(dLat / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(lat1) * Math.cos(lat2) * Math.sin(dLng / 2) ** 2;
   return 2 * EARTH_RADIUS_KM * Math.asin(Math.min(1, Math.sqrt(h)));
 }
 
@@ -44,7 +45,33 @@ export function formatDistance(km: number): string {
   return `${groupIndian(km)} km`;
 }
 
+/**
+ * Cumulative straight-line distance in kilometres along an ordered list of points.
+ * Skips entries without finite coordinates and returns 0 when fewer than two valid points exist.
+ */
+export function totalPathDistanceKm(
+  points: ReadonlyArray<LatLng | null | undefined>,
+): number {
+  const valid = points.filter(
+    (p): p is LatLng =>
+      p != null &&
+      typeof p.lat === "number" &&
+      Number.isFinite(p.lat) &&
+      typeof p.lng === "number" &&
+      Number.isFinite(p.lng),
+  );
+  if (valid.length < 2) return 0;
+  let total = 0;
+  for (let i = 1; i < valid.length; i++) {
+    total += haversineKm(valid[i - 1], valid[i]);
+  }
+  return total;
+}
+
 /** Google Maps directions to a destination. Label is accepted for call-site clarity but not sent. */
-export function directionsUrl({ lat, lng }: LatLng & { label?: string }): string {
+export function directionsUrl({
+  lat,
+  lng,
+}: LatLng & { label?: string }): string {
   return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
 }

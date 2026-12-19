@@ -61,12 +61,12 @@ export function Footer() {
                 <>
                   Records are drawn from published inscriptions, historical
                   gazetteers, and verified field sources across 36 states and
-                  union territories.{" "}
+                  union territories. Read our{" "}
                   <Link
                     href="/methodology"
                     className="underline underline-offset-4 hover:text-text-primary"
                   >
-                    Read our methodology
+                    Methodology
                   </Link>
                   .
                 </>

@@ -368,3 +368,23 @@ body:has(.atlas-root) {
     z-index: 4;
   }
 }
+/* Warm parchment shimmer for /saved loading skeletons */
+@keyframes savedSkeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.saved-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bk-paper-sunk) 0%,
+    var(--bk-paper-raised) 50%,
+    var(--bk-paper-sunk) 100%
+  );
+  background-size: 200% 100%;
+  animation: savedSkeletonShimmer 2.4s ease-in-out infinite;
+}

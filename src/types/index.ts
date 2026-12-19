@@ -1,4 +1,4 @@
-export type Language = 'en' | 'te';
+export type Language = "en" | "te";
 
 export interface BilingualText {
   en: string;
@@ -16,11 +16,14 @@ export interface DistrictCoordinates {
   zoom?: number;
 }
 
-export type GeographicalRegion = 'Coastal Andhra' | 'Rayalaseema' | 'Uttarandhra';
+export type GeographicalRegion =
+  "Coastal Andhra" | "Rayalaseema" | "Uttarandhra";
 
-export type TempleSetting = 'Hill' | 'River' | 'Coast' | 'Town' | 'Forest' | 'Cave' | 'Island' | 'Rural';
+export type TempleSetting =
+  "Hill" | "River" | "Coast" | "Town" | "Forest" | "Cave" | "Island" | "Rural";
 
-export type SettingIcon = 'mountain' | 'waves' | 'building-2' | 'trees' | 'landmark' | 'compass';
+export type SettingIcon =
+  "mountain" | "waves" | "building-2" | "trees" | "landmark" | "compass";
 
 export interface EpigraphicalRecord {
   inscriptionId: string;
@@ -42,12 +45,12 @@ export interface Festival {
 }
 
 export interface Logistics {
-  dressCode: string;
-  timings: string;
+  dressCode?: string;
+  timings?: string;
   morning?: string;
   evening?: string;
-  nearestRail: string;
-  nearestAirport: string;
+  nearestRail?: string;
+  nearestAirport?: string;
   accommodationAvailable: boolean;
   annadanamAvailable?: boolean;
   stepFreeApproach?: boolean;
@@ -63,30 +66,30 @@ export interface TempleImage {
   isPrimary?: boolean;
 }
 
-export type TempleStatus = 'published' | 'draft' | 'review' | 'archived';
-export type TempleProminence = 'flagship' | 'standard';
+export type TempleStatus = "published" | "draft" | "review" | "archived";
+export type TempleProminence = "flagship" | "standard";
 
 export interface Temple {
   id: string;
   slug: string;
   name: BilingualText;
   locality: BilingualText;
-  primaryDeity: string;
+  primaryDeity?: string;
   deityTe?: string;
   complexType: string;
-  tradition: string;
+  tradition?: string;
   traditionTe?: string;
-  dynasty: string;
-  architectureStyle: string;
-  century: string;
-  centuryCe: number;
-  districtSlug: string;
-  districtName: string;
+  dynasty?: string;
+  architectureStyle?: string;
+  century?: string;
+  centuryCe?: number;
+  districtSlug?: string;
+  districtName?: string;
   districtNameTe?: string;
-  stateSlug: string;
-  setting: TempleSetting;
+  stateSlug?: string;
+  setting?: TempleSetting;
   settingIcon: SettingIcon;
-  coordinates: Coordinates;
+  coordinates?: Coordinates;
   sthalaPurana: string;
   sthalaPuranaTe?: string;
   overview: string;
@@ -130,7 +133,7 @@ export interface RouteWaypoint {
   templeSlug: string;
   templeName: BilingualText;
   order: number;
-  recommendedStay: string;
+  recommendedStay?: string;
   coordinates?: Coordinates;
   notes?: string;
 }
@@ -138,20 +141,23 @@ export interface RouteWaypoint {
 export interface PilgrimageRoute {
   id: string;
   slug: string;
+  stateSlug?: string;
   title: BilingualText;
   description: string;
   descriptionTe?: string;
   theme: string;
   geographicSpan: string;
   waypoints: RouteWaypoint[];
-  totalDistanceKm: number;
-  estimatedDays: number;
+  totalDistanceKm?: number;
+  estimatedDays?: number;
+  suggestedDuration?: string;
   transportAdvice?: string;
-  status: 'published' | 'draft';
+  status: "published" | "draft";
   isFeatured?: boolean;
 }
 
-export type SourceCitationType = 'epigraphical' | 'literary' | 'gazetteer' | 'field_survey' | 'scholarly_work';
+export type SourceCitationType =
+  "epigraphical" | "literary" | "gazetteer" | "field_survey" | "scholarly_work";
 
 export interface SourceCitation {
   id: string;
@@ -162,11 +168,18 @@ export interface SourceCitation {
   referenceNumber: string;
   excerpt: string;
   url?: string;
-  qualityLevel?: 'A' | 'B' | 'C' | 'D';
+  qualityLevel?: "A" | "B" | "C" | "D";
 }
 
-export type CorrectionCategory = 'sthala_purana' | 'epigraphy' | 'logistics' | 'architecture' | 'coordinates' | 'other';
-export type CorrectionStatus = 'pending' | 'approved' | 'rejected' | 'in_review';
+export type CorrectionCategory =
+  | "sthala_purana"
+  | "epigraphy"
+  | "logistics"
+  | "architecture"
+  | "coordinates"
+  | "other";
+export type CorrectionStatus =
+  "pending" | "approved" | "rejected" | "in_review";
 
 export interface CorrectionSubmission {
   id: string;
@@ -184,8 +197,15 @@ export interface CorrectionSubmission {
   notes?: string;
 }
 
-export type AuditAction = 'CREATE' | 'UPDATE' | 'DELETE' | 'PUBLISH' | 'APPROVE_CORRECTION' | 'REJECT_CORRECTION';
-export type AuditEntityType = 'temple' | 'district' | 'route' | 'source' | 'correction' | 'media';
+export type AuditAction =
+  | "CREATE"
+  | "UPDATE"
+  | "DELETE"
+  | "PUBLISH"
+  | "APPROVE_CORRECTION"
+  | "REJECT_CORRECTION";
+export type AuditEntityType =
+  "temple" | "district" | "route" | "source" | "correction" | "media";
 
 export interface AuditLog {
   id: string;
@@ -199,7 +219,8 @@ export interface AuditLog {
   changes?: Record<string, { old: unknown; new: unknown }>;
 }
 
-export type MediaType = 'photo' | 'floor_plan' | 'inscription_photo' | 'diagram';
+export type MediaType =
+  "photo" | "floor_plan" | "inscription_photo" | "diagram";
 
 export interface MediaItem {
   id: string;
@@ -243,15 +264,15 @@ export interface TempleFilterParams {
   status?: TempleStatus;
   prominence?: TempleProminence;
   isFeatured?: boolean;
-  sort?: 'name' | 'centuryCe' | 'district' | 'recent';
-  order?: 'asc' | 'desc';
+  sort?: "name" | "centuryCe" | "district" | "recent";
+  order?: "asc" | "desc";
   page?: number;
   limit?: number;
 }
 
 export interface SearchResultItem {
   id: string;
-  type: 'temple' | 'district' | 'route';
+  type: "temple" | "district" | "route";
   slug: string;
   title: BilingualText;
   subtitle: string;

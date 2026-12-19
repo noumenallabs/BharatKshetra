@@ -1,8 +1,8 @@
 {
   "name": "bharatkshetra",
-  "version": "0.1.0",
+  "version": "1.0.0",
   "private": true,
-  "description": "Bharat Kshetra \u2014 The Living Temple Atlas",
+  "description": "Bharat Kshetra — The Living Temple Atlas",
   "scripts": {
     "dev": "next dev",
     "dev:worker": "tsx src/worker/index.ts",
@@ -17,7 +17,7 @@
     "db:seed:swarm": "tsx scripts/seed-swarm-temples.ts",
     "db:validate:pass1": "tsx scripts/validate-seed-pass.ts",
     "db:seed:pass1": "tsx scripts/seed-pass1-urban.ts",
-    "test:unit": "tsx --test 'tests/unit/**/*.test.ts'",
+    "test:unit": "tsx --import ./tests/helpers/css-register.mjs --test 'tests/unit/**/*.test.ts'",
     "test:integration": "tsx --test --test-concurrency=1 'tests/integration/**/*.test.ts'",
     "test:contract": "tsx --test 'tests/contract/**/*.test.ts'",
     "test:e2e": "tsx --test 'tests/e2e/**/*.test.ts'",
@@ -35,7 +35,7 @@
     "terraform:validate": "cd infrastructure/terraform && terraform init -backend=false -input=false >/dev/null && terraform validate",
     "quality:check": "pnpm lint && pnpm typecheck && pnpm tokens:check && pnpm test:unit && pnpm test:contract && pnpm openapi:check && pnpm ingest:check",
     "quality:gate": "pnpm lint && pnpm typecheck && pnpm tokens:check && pnpm build && pnpm test:unit && pnpm test:contract && pnpm openapi:check && pnpm ingest:check && pnpm security:scan",
-    "test:coverage": "c8 --check-coverage --lines 80 --functions 80 --branches 70 --statements 80 node --import tsx --test 'tests/unit/**/*.test.ts' 'tests/contract/**/*.test.ts'",
+    "test:coverage": "c8 --check-coverage --lines 80 --functions 80 --branches 70 --statements 80 node --import tsx --import ./tests/helpers/css-register.mjs --test 'tests/unit/**/*.test.ts' 'tests/contract/**/*.test.ts'",
     "prepare": "husky",
     "prepare:release": "semantic-release --dry-run"
   },

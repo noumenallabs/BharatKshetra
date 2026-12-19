@@ -199,7 +199,7 @@ export function AtlasShell({
   const [sheetHeight, setSheetHeight] = useState(0);
   const [sheetWidth, setSheetWidth] = useState(0);
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>("peek");
-  const { savedTempleIds: savedIds, toggleSave } = useSavedPlaces();
+  const { savedTempleIds: savedIds, toggleSave, removeSave } = useSavedPlaces();
   const savedTempleIds = useMemo(() => new Set(savedIds), [savedIds]);
   const [filters, setFilters] = useState<AtlasFilters>(() =>
     filtersFromUrl(initialUrlState),
@@ -215,10 +215,17 @@ export function AtlasShell({
   const firstWriteRef = useRef(true);
 
   const handleToggleSave = useCallback(
-    (templeId: string) => {
-      toggleSave(templeId);
+    (templeSlug: string) => {
+      toggleSave(templeSlug);
     },
     [toggleSave],
+  );
+
+  const handleRemoveSave = useCallback(
+    (templeSlug: string) => {
+      removeSave(templeSlug);
+    },
+    [removeSave],
   );
 
   // Read the address on mount and on back/forward. The server already parsed the same params, so
@@ -580,7 +587,7 @@ export function AtlasShell({
             onClose={() => setShowSaved(false)}
             savedTempleIds={savedTempleIds}
             onSelectTemple={handleSelectDistrictAndTemple}
-            onRemoveSave={handleToggleSave}
+            onRemoveSave={handleRemoveSave}
             locale={locale}
           />
         )}

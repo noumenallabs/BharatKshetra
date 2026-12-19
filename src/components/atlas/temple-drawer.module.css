@@ -449,6 +449,61 @@
   line-height: 1.6;
 }
 
+.drawerHeroPhoto {
+  margin: 12px 20px 0;
+  border: 1px solid var(--color-border);
+  background: var(--color-canvas);
+  height: 164px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.drawerHeroPhoto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.drawerScheduleNotice {
+  margin: 12px 0 0;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+.drawerScheduleNoticeWarn {
+  background: var(--color-status-unverified-wash);
+  border-left: 3px solid var(--color-status-unverified);
+  padding: 6px 10px;
+  color: var(--color-text-primary);
+}
+
+.drawerFacilities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.drawerFacilityBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-text-secondary);
+}
+
+.drawerFacilityBadgeLimited {
+  border-left: 2px solid var(--color-ev-tradition);
+  color: var(--color-ev-tradition);
+}
+
 .errorDetail {
   display: block;
   margin-top: 8px;

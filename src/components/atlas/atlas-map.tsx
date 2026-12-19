@@ -1991,7 +1991,7 @@ export function AtlasMap({
     districts.length,
     mapError,
     showToast,
-  ]);  
+  ]);
 
   // Update district visuals and markers when selection or filters change — vector districts: no setData, use feature-state + paint case
   useEffect(() => {

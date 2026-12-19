@@ -1,97 +1,36 @@
-"use client";
-
 import Link from "next/link";
-import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import { Glyph } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap } from "@/components/atlas/india-survey-map";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
-import { useLanguage } from "@/context/LanguageContext";
+import { EVIDENCE_LANES } from "@/lib/domain/public-display";
 import {
-  resolveBilingualHeading,
-  translateSetting,
-  translateStateName,
-  type TranslationKey,
-} from "@/lib/i18n/dictionary";
+  formatFacilityStatus,
+  type TempleClaimSource,
+  type TempleDetail,
+  type TempleHistoryClaim,
+} from "@/lib/domain/temple-detail";
 import { TempleActions } from "./temple-actions";
+import { TempleGallery } from "./temple-gallery";
 import { buildPopulatedVisitRows } from "./visit-rows";
 import styles from "./temple-view.module.css";
 
-export interface TempleDetail {
-  id: string;
-  slug: string;
-  stateSlug?: string;
-  stateName?: string;
-  name: string;
-  nameTe: string | null;
-  locality: string;
-  localityTe?: string | null;
-  districtName: string;
-  districtSlug: string;
-  districtNameTe: string | null;
-  deity: string;
-  deityTe?: string;
-  setting: string;
-  settingIcon: string;
-  lat: number | null;
-  lng: number | null;
-  overview: string;
-  overviewTe?: string | null;
-  specialities: string[];
-  features: string[];
-  history: Array<{
-    kind: string;
-    label: string;
-    text: string;
-    periodLabel?: string | null;
-    confidence: string;
-  }>;
-  visit: {
-    morning?: string;
-    evening?: string;
-    bestWindow?: string;
-    etiquette?: string;
-    accessibility?: string;
-    transport?: string;
-  };
-  sourceStatus: string;
-  evidenceTier: "source_attributed" | "community_attributed" | "governed";
-}
+export type { TempleDetail };
 
-/** Evidence lanes, kept distinct. Claim kinds map to exactly one lane; nothing is blended. */
-const EVIDENCE_LANES: ReadonlyArray<{
-  key: string;
-  labelKey: TranslationKey;
-  glyph: GlyphName;
-  iconClass: string;
-  kinds: readonly string[];
-}> = [
-  {
-    key: "inscription",
-    labelKey: "temple_lane_inscription",
-    glyph: "inscription",
-    iconClass: styles.laneInscription,
-    kinds: ["official_record", "inscription"],
-  },
-  {
-    key: "scholarship",
-    labelKey: "temple_lane_scholarship",
-    glyph: "scholarship",
-    iconClass: styles.laneScholarship,
-    kinds: ["scholarly_interpretation"],
-  },
-  {
-    key: "tradition",
-    labelKey: "temple_lane_tradition",
-    glyph: "tradition",
-    iconClass: styles.laneTradition,
-    kinds: ["oral_tradition"],
-  },
-];
-
-const TIER_KEY: Record<TempleDetail["evidenceTier"], TranslationKey> = {
-  governed: "temple_tier_governed",
-  source_attributed: "temple_tier_source_attributed",
-  community_attributed: "temple_tier_community_attributed",
+const TIER_TEXT: Record<TempleDetail["evidenceTier"], string> = {
+  governed: "Editorially reviewed",
+  source_attributed: "Source attributed",
+  community_attributed: "Community pin, not yet reviewed",
 };
+
+const TIER_DETAIL: Record<TempleDetail["evidenceTier"], string> = {
+  governed: "Reviewed against epigraphical and archival sources",
+  source_attributed:
+    "Machine-collected historical citations; editorial verification ongoing",
+  community_attributed:
+    "Crowd-sourced map location only; history and timings unverified",
+};
+
+const NOT_VERIFIED = <span className={styles.missing}>Not yet verified</span>;
 
 function clean(value: string | null | undefined): string | null {
   return value && value.trim() ? value.trim() : null;
@@ -99,6 +38,64 @@ function clean(value: string | null | undefined): string | null {
 
 function capitalise(value: string): string {
   return value.charAt(0).toUpperCase() + value.slice(1);
+}
+
+function safeHttpUrl(raw: string | null | undefined): string | null {
+  const value = clean(raw);
+  if (!value) return null;
+  try {
+    const parsed = new URL(value);
+    return parsed.protocol === "http:" || parsed.protocol === "https:"
+      ? parsed.toString()
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+function formatClaimHeading(
+  label: string | null | undefined,
+  periodLabel: string | null | undefined,
+): string {
+  const cleanLabel = clean(label);
+  const cleanPeriod = clean(periodLabel);
+  if (
+    cleanLabel &&
+    cleanPeriod &&
+    cleanLabel.toLowerCase() !== cleanPeriod.toLowerCase()
+  ) {
+    return `${cleanLabel} · ${cleanPeriod}`;
+  }
+  return cleanLabel || cleanPeriod || "Historical record";
+}
+
+function collectBibliography(
+  history: readonly TempleHistoryClaim[],
+): TempleClaimSource[] {
+  const seen = new Set<string>();
+  const out: TempleClaimSource[] = [];
+  for (const claim of history) {
+    for (const src of claim.sources ?? []) {
+      const title = clean(src.title);
+      if (!title) continue;
+      const author = clean(src.author);
+      const url = safeHttpUrl(src.url);
+      const key =
+        src.id && src.id !== src.title
+          ? `id:${src.id}`
+          : `ref:${title.toLowerCase()}|${(author ?? "").toLowerCase()}|${(url ?? "").toLowerCase()}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      out.push({
+        id: src.id || key,
+        title,
+        author,
+        qualityLevel: src.qualityLevel ?? null,
+        url,
+      });
+    }
+  }
+  return out;
 }
 
 function formatCoordinates(lat: number, lng: number): string {
@@ -116,84 +113,84 @@ export function CanonicalTempleView({
   stateSlug?: string;
   stateName?: string;
 }) {
-  const { language, t, isTelugu } = useLanguage();
-  const notVerified = (
-    <span className={styles.missing}>{t("common.notYetVerified")}</span>
-  );
-
   const stateSlug = propStateSlug || temple.stateSlug || "andhra-pradesh";
-  const stateNameEn =
+  const stateName =
     propStateName ||
     temple.stateName ||
     stateSlug
       .split("-")
       .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
       .join(" ");
-  const stateName = translateStateName(stateSlug, stateNameEn, language);
-
-  const heading = resolveBilingualHeading(temple.name, temple.nameTe, language);
-  const districtName =
-    isTelugu && clean(temple.districtNameTe)
-      ? clean(temple.districtNameTe)!
-      : temple.districtName;
-  const deityName =
-    isTelugu && clean(temple.deityTe) ? clean(temple.deityTe)! : temple.deity;
-  const settingLabel = clean(temple.setting)
-    ? translateSetting(temple.setting, language)
-    : null;
-  const locality = isTelugu
-    ? (clean(temple.localityTe) ?? clean(temple.locality))
-    : clean(temple.locality);
-  const overviewText = isTelugu
-    ? (clean(temple.overviewTe) ?? clean(temple.overview))
-    : clean(temple.overview);
 
   const hasCoords =
     typeof temple.lat === "number" && typeof temple.lng === "number";
   const lat = temple.lat as number;
   const lng = temple.lng as number;
+  const locality = clean(temple.locality);
   const visit = temple.visit ?? {};
   const isCommunity = temple.evidenceTier === "community_attributed";
   const history = temple.history ?? [];
+  const bibliography = collectBibliography(history);
+  const formattedSourceStatus = clean(temple.sourceStatus);
   const specialities = temple.specialities ?? [];
-  const features = temple.features ?? [];
+  const facilities = temple.facilities ?? [];
+  const media = temple.media ?? [];
+  const festivals = temple.festivals ?? [];
+  const relatedRoutes = temple.relatedRoutes ?? [];
+  const features =
+    facilities.length > 0
+      ? facilities.map(
+          (f) => `${f.name} · ${formatFacilityStatus(f.status, "en")}`,
+        )
+      : (temple.features ?? []);
 
   const lanes = EVIDENCE_LANES.map((lane) => ({
     ...lane,
-    label: t(lane.labelKey),
-    claims: history.filter((h) => lane.kinds.includes(h.kind)),
+    claims: history.filter((h) =>
+      (lane.kinds as readonly string[]).includes(h.kind),
+    ),
   })).filter((lane) => lane.claims.length > 0);
   const laneStarts = lanes.map((_, i) =>
     lanes.slice(0, i).reduce((sum, l) => sum + l.claims.length, 0),
   );
 
+  const isScheduleWarn =
+    visit.scheduleStatus === "stale" || visit.scheduleStatus === "disputed";
   const populatedVisitRows = buildPopulatedVisitRows(visit);
-  const populatedVisitMap = new Map(
-    populatedVisitRows.map((row) => [row.label, row.value]),
-  );
-  const coreVisitLabels: ReadonlyArray<{
+
+  const visitRows: Array<{
     label: string;
-    labelKey: TranslationKey;
+    value: string | undefined;
+    tabular?: boolean;
+    warn?: boolean;
+    optional?: boolean;
   }> = [
-    { label: "Morning hours", labelKey: "temple_visit_morning" },
-    { label: "Evening hours", labelKey: "temple_visit_evening" },
-    { label: "Getting there", labelKey: "temple_visit_getting_there" },
-  ];
-  const coreLabelSet = new Set(coreVisitLabels.map((row) => row.label));
-  const extraVisitRows = populatedVisitRows.filter(
-    (row) => !coreLabelSet.has(row.label),
-  );
+    { label: "Morning hours", value: visit.morning, tabular: true },
+    { label: "Evening hours", value: visit.evening, tabular: true },
+    {
+      label: "Schedule status",
+      value: visit.scheduleNotice,
+      tabular: true,
+      warn: isScheduleWarn,
+      optional: true,
+    },
+    { label: "Schedule notes", value: visit.notes, optional: true },
+    { label: "Best window", value: visit.bestWindow },
+    { label: "Etiquette", value: visit.etiquette },
+    { label: "Accessibility", value: visit.accessibility },
+    { label: "Getting there", value: visit.transport },
+  ].filter((row) => !row.optional || Boolean(clean(row.value)));
 
   return (
     <div className={styles.tp}>
       <div className={styles.wrap}>
-        <nav aria-label={t("common.breadcrumb")} className={styles.crumbs}>
-          <Link href="/">{t("nav.atlas")}</Link>
+        <nav aria-label="Breadcrumb" className={styles.crumbs}>
+          <Link href="/">Atlas</Link>
           <span aria-hidden="true">/</span>
           <Link href={`/${stateSlug}`}>{stateName}</Link>
           <span aria-hidden="true">/</span>
           <Link href={`/${stateSlug}/districts/${temple.districtSlug}`}>
-            {districtName} {t("temple.districtSuffix")}
+            {temple.districtName} District
           </Link>
         </nav>
 
@@ -202,18 +199,13 @@ export function CanonicalTempleView({
             <p className={styles.kicker}>
               <Glyph name="temple" size={16} />
               <span>
-                {deityName} · {districtName}, {stateName}
+                {temple.deity} · {temple.districtName}, {stateName}
               </span>
             </p>
-            <h1 className={styles.h1} lang={heading.primaryLang}>
-              {heading.primary}
-            </h1>
-            {heading.secondary && (
-              <p
-                className={styles.native}
-                lang={heading.secondaryLang ?? undefined}
-              >
-                {heading.secondary}
+            <h1 className={styles.h1}>{temple.name}</h1>
+            {clean(temple.nameTe) && (
+              <p className={styles.native} lang="te">
+                {temple.nameTe}
               </p>
             )}
             <p className={styles.meta}>
@@ -236,42 +228,51 @@ export function CanonicalTempleView({
                 rel="noopener noreferrer"
               >
                 <Glyph name="route" size={18} />
-                <span>{t("common.directions")}</span>
+                <span>Directions</span>
               </a>
             )}
             <TempleActions templeId={temple.id} templeSlug={temple.slug} />
           </div>
         </header>
 
+        {media.length > 0 && (
+          <TempleGallery media={media} templeName={temple.name} />
+        )}
+
         <div className={styles.grid}>
-          <div className={styles.main}>
+          <main className={styles.main}>
             <section className={styles.sec} aria-labelledby="tp-glance">
               <h2 id="tp-glance" className={styles.h2}>
-                {t("temple.atAGlance")}
+                At a glance
               </h2>
               <dl className={styles.dl}>
                 <div>
-                  <dt>{t("temple.deity")}</dt>
-                  <dd>{clean(deityName) ?? notVerified}</dd>
+                  <dt>Deity</dt>
+                  <dd>{clean(temple.deity) ?? NOT_VERIFIED}</dd>
                 </div>
                 <div>
-                  <dt>{t("temple.district")}</dt>
-                  <dd>{districtName}</dd>
+                  <dt>District</dt>
+                  <dd>{temple.districtName}</dd>
                 </div>
                 <div>
-                  <dt>{t("temple.setting")}</dt>
-                  <dd>{settingLabel ?? notVerified}</dd>
+                  <dt>Setting</dt>
+                  <dd>{clean(temple.setting) ?? NOT_VERIFIED}</dd>
                 </div>
                 <div>
-                  <dt>{t("temple.locality")}</dt>
-                  <dd>{locality ?? notVerified}</dd>
+                  <dt>Locality</dt>
+                  <dd>{locality ?? NOT_VERIFIED}</dd>
                 </div>
                 <div>
-                  <dt>{t("temple.evidenceTier")}</dt>
+                  <dt>Evidence tier</dt>
                   <dd>
-                    {TIER_KEY[temple.evidenceTier]
-                      ? t(TIER_KEY[temple.evidenceTier])
-                      : notVerified}
+                    <span>
+                      {TIER_TEXT[temple.evidenceTier] ?? NOT_VERIFIED}
+                    </span>
+                    {TIER_DETAIL[temple.evidenceTier] && (
+                      <span className={styles.tierSub}>
+                        {TIER_DETAIL[temple.evidenceTier]}
+                      </span>
+                    )}
                   </dd>
                 </div>
               </dl>
@@ -279,30 +280,33 @@ export function CanonicalTempleView({
 
             <section className={styles.sec} aria-labelledby="tp-overview">
               <h2 id="tp-overview" className={styles.h2}>
-                {t("temple.overview")}
+                Overview
               </h2>
               {isCommunity ? (
-                <p className={styles.note}>{t("temple.communityNote")}</p>
-              ) : overviewText ? (
-                <p className={styles.overview}>{overviewText}</p>
+                <p className={styles.note}>
+                  The history of this temple has not been reviewed yet. This
+                  page currently shows the map location and name only, from a
+                  community-sourced record.
+                </p>
+              ) : clean(temple.overview) ? (
+                <p className={styles.overview}>{temple.overview}</p>
               ) : (
-                <p className={styles.note}>{t("temple.overviewMissing")}</p>
+                <p className={styles.note}>Overview not yet written.</p>
               )}
             </section>
 
             <section className={styles.sec} aria-labelledby="tp-evidence">
               <h2 id="tp-evidence" className={styles.h2}>
-                {t("temple.evidence")}
+                Evidence
               </h2>
-              <p className={styles.lede}>{t("temple.evidenceLede")}</p>
+              <p className={styles.lede}>
+                Historical records, scholarly studies, and oral traditions are
+                listed separately so you can trace each claim.
+              </p>
               {history.length > 0 ? (
                 <>
                   <div className={styles.ribbon}>
-                    <EvidenceRibbon
-                      history={history}
-                      caption
-                      locale={language}
-                    />
+                    <EvidenceRibbon history={history} caption />
                   </div>
                   {lanes.map((lane, laneIndex) => {
                     const start = laneStarts[laneIndex];
@@ -310,47 +314,112 @@ export function CanonicalTempleView({
                       <div key={lane.key} className={styles.lane}>
                         <h3 className={`${styles.h3} ${styles.laneHead}`}>
                           <span
-                            className={`${styles.laneIcon} ${lane.iconClass}`}
+                            className={styles.laneIcon}
+                            style={{ color: lane.color }}
                           >
                             <Glyph name={lane.glyph} size={18} />
                           </span>
                           <span>{lane.label}</span>
                         </h3>
                         <ol className={styles.claims} start={start + 1}>
-                          {lane.claims.map((claim, i) => (
-                            <li key={`${claim.kind}-${claim.label}-${i}`}>
-                              <p className={styles.claimLabel}>{claim.label}</p>
-                              {clean(claim.periodLabel) && (
-                                <p className={styles.claimPeriod}>
-                                  {claim.periodLabel}
+                          {lane.claims.map((claim, i) => {
+                            const heading = formatClaimHeading(
+                              claim.label,
+                              claim.periodLabel,
+                            );
+                            const claimSources = (claim.sources ?? []).filter(
+                              (s) => clean(s.title),
+                            );
+                            const disputeNote = clean(claim.disputeNote);
+                            const claimNum = String(start + i + 1).padStart(
+                              2,
+                              "0",
+                            );
+                            return (
+                              <li key={`${claim.id ?? claim.kind}-${i}`}>
+                                <div className={styles.claimHead}>
+                                  <span
+                                    className={styles.claimNum}
+                                    aria-hidden="true"
+                                  >
+                                    {claimNum}
+                                  </span>
+                                  <h4 className={styles.claimHeading}>
+                                    {heading}
+                                  </h4>
+                                </div>
+                                <p className={styles.claimText}>{claim.text}</p>
+                                {claim.disputed && (
+                                  <div
+                                    className={styles.dispute}
+                                    role="note"
+                                    aria-label="Disputed note"
+                                  >
+                                    <p className={styles.disputeTitle}>
+                                      Disputed note
+                                    </p>
+                                    <p className={styles.disputeText}>
+                                      {disputeNote ??
+                                        "Scholars or historical records differ on this claim."}
+                                    </p>
+                                  </div>
+                                )}
+                                {claimSources.length > 0 && (
+                                  <div className={styles.claimSources}>
+                                    {claimSources.map((src, srcIdx) => {
+                                      const href = safeHttpUrl(src.url);
+                                      const author = clean(src.author);
+                                      return (
+                                        <p
+                                          key={`${src.id}-${srcIdx}`}
+                                          className={styles.claimSource}
+                                        >
+                                          <span>Source: </span>
+                                          {href ? (
+                                            <a
+                                              href={href}
+                                              target="_blank"
+                                              rel="noopener noreferrer"
+                                              className={styles.sourceLink}
+                                            >
+                                              {src.title}
+                                            </a>
+                                          ) : (
+                                            <span>{src.title}</span>
+                                          )}
+                                          {author && <span> — {author}</span>}
+                                        </p>
+                                      );
+                                    })}
+                                  </div>
+                                )}
+                                <p className={styles.claimConf}>
+                                  {capitalise(claim.confidence)} confidence
                                 </p>
-                              )}
-                              <p className={styles.claimText}>{claim.text}</p>
-                              <p className={styles.claimConf}>
-                                {capitalise(claim.confidence)}{" "}
-                                {t("temple.confidenceSuffix")}
-                              </p>
-                            </li>
-                          ))}
+                              </li>
+                            );
+                          })}
                         </ol>
                       </div>
                     );
                   })}
                 </>
               ) : (
-                <p className={styles.note}>{t("temple.noDatedEvidence")}</p>
+                <p className={styles.note}>
+                  No historical claims recorded yet.
+                </p>
               )}
             </section>
 
             {(specialities.length > 0 || features.length > 0) && (
               <section className={styles.sec} aria-labelledby="tp-distinctions">
                 <h2 id="tp-distinctions" className={styles.h2}>
-                  {t("temple.specialitiesAndFeatures")}
+                  Specialities and features
                 </h2>
                 <div className={styles.subgrid}>
                   <div>
                     <h3 className={`${styles.h3} ${styles.h3Spaced}`}>
-                      {t("temple.specialities")}
+                      Specialities
                     </h3>
                     {specialities.length > 0 ? (
                       <ul className={styles.list}>
@@ -360,13 +429,13 @@ export function CanonicalTempleView({
                       </ul>
                     ) : (
                       <p className={`${styles.missing} ${styles.missingBlock}`}>
-                        {t("common.notYetVerified")}
+                        Not yet verified
                       </p>
                     )}
                   </div>
                   <div>
                     <h3 className={`${styles.h3} ${styles.h3Spaced}`}>
-                      {t("temple.features")}
+                      Features
                     </h3>
                     {features.length > 0 ? (
                       <ul className={styles.list}>
@@ -376,7 +445,7 @@ export function CanonicalTempleView({
                       </ul>
                     ) : (
                       <p className={`${styles.missing} ${styles.missingBlock}`}>
-                        {t("common.notYetVerified")}
+                        Not yet verified
                       </p>
                     )}
                   </div>
@@ -386,58 +455,193 @@ export function CanonicalTempleView({
 
             <section className={styles.sec} aria-labelledby="tp-visit">
               <h2 id="tp-visit" className={styles.h2}>
-                {t("temple.visit")}
+                Visit
               </h2>
               {populatedVisitRows.length === 0 && (
-                <p className={styles.unverified} role="status">
-                  Visit hours and practical details are not yet verified.
-                  Confirm timings locally before travelling.
+                <p className={styles.unverified} style={{ marginBottom: 16 }}>
+                  Visit timings and access details have not yet been verified
+                  for this shrine.
                 </p>
               )}
               <dl className={styles.dl}>
-                {coreVisitLabels.map(({ label, labelKey }) => {
-                  const value = populatedVisitMap.get(label);
+                {visitRows.map((row) => {
+                  const val = clean(row.value);
                   return (
-                    <div key={label}>
-                      <dt>{t(labelKey)}</dt>
-                      {value ? (
-                        <dd>{value}</dd>
-                      ) : (
-                        <dd className={styles.missing}>
-                          {t("common.notYetVerified")}
-                        </dd>
-                      )}
+                    <div key={row.label}>
+                      <dt>{row.label}</dt>
+                      <dd className={row.tabular ? styles.num : undefined}>
+                        {val ? (
+                          row.warn ? (
+                            <span className={styles.scheduleWarn}>{val}</span>
+                          ) : (
+                            val
+                          )
+                        ) : (
+                          NOT_VERIFIED
+                        )}
+                      </dd>
                     </div>
                   );
                 })}
-                {extraVisitRows.map((row) => (
-                  <div key={row.label}>
-                    <dt>{row.label}</dt>
-                    <dd>{row.value}</dd>
-                  </div>
-                ))}
               </dl>
+
+              {facilities.length > 0 && (
+                <div
+                  className={styles.facilities}
+                  aria-label="Temple facilities and accessibility"
+                >
+                  {facilities.map((facility, idx) => {
+                    const statusKey = String(facility.status || "unknown")
+                      .trim()
+                      .toLowerCase();
+                    const statusLabel = formatFacilityStatus(
+                      facility.status,
+                      "en",
+                    );
+                    const badgeClass =
+                      statusKey === "limited"
+                        ? `${styles.facilityBadge} ${styles.facilityBadgeLimited}`
+                        : statusKey === "unavailable"
+                          ? `${styles.facilityBadge} ${styles.facilityBadgeUnavailable}`
+                          : styles.facilityBadge;
+                    return (
+                      <span
+                        key={facility.id || `${facility.slug}-${idx}`}
+                        className={badgeClass}
+                        title={facility.note || undefined}
+                      >
+                        <span>{facility.name}</span>
+                        <span aria-hidden="true">·</span>
+                        <span>{statusLabel}</span>
+                      </span>
+                    );
+                  })}
+                </div>
+              )}
             </section>
+
+            {festivals.length > 0 && (
+              <section className={styles.sec} aria-labelledby="tp-festivals">
+                <h2 id="tp-festivals" className={styles.h2}>
+                  Festivals
+                </h2>
+                <ul className={styles.festivals}>
+                  {festivals.map((festival) => {
+                    const dateLabel = [
+                      clean(festival.lunarDate),
+                      clean(festival.annualDate),
+                    ]
+                      .filter(Boolean)
+                      .join(" · ");
+                    return (
+                      <li key={festival.id} className={styles.festivalItem}>
+                        <div className={styles.festivalMain}>
+                          <p className={styles.festivalName}>{festival.name}</p>
+                          {clean(festival.description) && (
+                            <p className={styles.festivalDesc}>
+                              {festival.description}
+                            </p>
+                          )}
+                        </div>
+                        {dateLabel && (
+                          <span className={styles.festivalDate}>
+                            {dateLabel}
+                          </span>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+
+            {relatedRoutes.length > 0 && (
+              <section className={styles.sec} aria-labelledby="tp-circuits">
+                <h2 id="tp-circuits" className={styles.h2}>
+                  Related pilgrimage circuits
+                </h2>
+                <div className={styles.circuits}>
+                  {relatedRoutes.map((route) => (
+                    <Link
+                      key={route.id}
+                      href={`/${stateSlug}/routes/${route.slug}`}
+                      className={styles.circuitCard}
+                    >
+                      <div>
+                        <p className={styles.circuitKicker}>
+                          Pilgrimage Circuit
+                        </p>
+                        <p className={styles.circuitTitle}>{route.title}</p>
+                        {route.stopOrder > 0 && (
+                          <p className={styles.circuitStop}>
+                            Stop {route.stopOrder}
+                          </p>
+                        )}
+                      </div>
+                      <span className={styles.circuitArrow}>
+                        <Glyph name="arrow" size={18} />
+                      </span>
+                    </Link>
+                  ))}
+                </div>
+              </section>
+            )}
 
             <section className={styles.sec} aria-labelledby="tp-sources">
               <h2 id="tp-sources" className={styles.h2}>
-                {t("temple.sources")}
+                Sources
               </h2>
-              <p className={`${styles.overview} ${styles.overviewCompact}`}>
-                {t("temple.sourceStatus")}: {temple.sourceStatus}.
-              </p>
+              {bibliography.length > 0 && (
+                <ol className={styles.sourcesList}>
+                  {bibliography.map((src, idx) => {
+                    const href = safeHttpUrl(src.url);
+                    const author = clean(src.author);
+                    return (
+                      <li key={`${src.id}-${idx}`}>
+                        <span className={styles.sourcesNum}>{idx + 1}.</span>
+                        <div>
+                          <span className={styles.sourcesTitle}>
+                            {src.title}
+                          </span>
+                          {author && <span>. {author}</span>}
+                          {href && (
+                            <>
+                              {" "}
+                              <a
+                                href={href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.sourceLink}
+                              >
+                                View source
+                              </a>
+                            </>
+                          )}
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ol>
+              )}
+              {formattedSourceStatus && (
+                <p className={`${styles.overview} ${styles.overviewCompact}`}>
+                  {formattedSourceStatus.endsWith(".")
+                    ? formattedSourceStatus
+                    : `${formattedSourceStatus}.`}
+                </p>
+              )}
               <div className={styles.linkRow}>
                 <Link
                   className={styles.link}
                   href={`/corrections?templeId=${temple.id}&temple=${temple.slug}`}
                 >
-                  {t("temple.suggestCorrection")}
+                  Suggest a correction
                 </Link>
               </div>
             </section>
-          </div>
+          </main>
 
-          <aside className={styles.aside} aria-label={t("temple.location")}>
+          <aside className={styles.aside} aria-label="Location">
             <div className={`${styles.card} ${styles.asideMap}`}>
               {hasCoords ? (
                 <IndiaSurveyMap
@@ -447,15 +651,16 @@ export function CanonicalTempleView({
                       id: temple.id,
                       lat,
                       lng,
-                      label: heading.primary,
+                      label: temple.name,
                       selected: true,
                     },
                   ]}
-                  title={`${t("temple.locationOf")} ${heading.primary}`}
+                  title={`Location of ${temple.name}`}
                 />
               ) : (
                 <p className={styles.caption}>
-                  {t("temple.coordsNotSurveyed")}
+                  Exact coordinates not yet surveyed. Location is at district
+                  level.
                 </p>
               )}
             </div>
@@ -466,7 +671,7 @@ export function CanonicalTempleView({
               className={styles.link}
               href={`/${stateSlug}/districts/${temple.districtSlug}`}
             >
-              {t("temple.moreTemplesIn")} {districtName}
+              More temples in {temple.districtName}
             </Link>
           </aside>
         </div>

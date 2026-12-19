@@ -23,6 +23,7 @@ import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import type { MapViewport, UserLocation } from "./atlas-map";
 import { directionsUrl, formatDistance, haversineKm } from "@/lib/geo/distance";
 import { useLiveRoutes, type SacredRoute } from "./route-band";
+import { fetchTempleRecord } from "@/lib/domain/public-display";
 import styles from "./explore-sheet.module.css";
 
 export type SheetSnap = "peek" | "half" | "full";
@@ -400,7 +401,10 @@ export function ExploreSheet({
   const listRef = useRef<HTMLDivElement | null>(null);
   const drag = useRef<DragState | null>(null);
   const suppressClickUntil = useRef(0);
-  const { savedTempleIds, toggleSave } = useSavedPlaces();
+  const { isSaved: isTempleSaved, toggleSave } = useSavedPlaces();
+  const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "error">(
+    "idle",
+  );
 
   // Query key: bbox (3 decimals), zoom gate, locale. Near is sent only once the user has located
   // themselves; otherwise the list is ordered by editorial prominence. Filters are applied client-side.
@@ -496,10 +500,14 @@ export function ExploreSheet({
     error: detailError,
     isLoading: detailLoading,
     mutate: mutateDetail,
-  } = useSWR(detailKey, fetcher, {
-    dedupingInterval: 30000,
-    keepPreviousData: true,
-  });
+  } = useSWR(
+    detailKey,
+    (url: string) => fetchTempleRecord(url) as Promise<any>,
+    {
+      dedupingInterval: 30000,
+      keepPreviousData: true,
+    },
+  );
   // keepPreviousData can hand back the previous temple's detail; only use it when it is this temple.
   // The URL may carry a slug, so match on either id or slug.
   const selectedDetail = useMemo<ExploreTemple | null>(() => {
@@ -657,18 +665,27 @@ export function ExploreSheet({
 
   // ── Actions ───────────────────────────────────────────────────────────────
 
-  const isSaved = selected ? savedTempleIds.includes(selected.id) : false;
+  const isSaved = selected
+    ? isTempleSaved(selected.id) || isTempleSaved(selected.slug)
+    : false;
 
   const handleShare = async (temple: ExploreTemple) => {
     const url = window.location.href;
     try {
       if (typeof navigator.share === "function") {
         await navigator.share({ title: temple.name, url });
+      } else if (navigator.clipboard?.writeText) {
+        await navigator.clipboard.writeText(url);
+        setShareStatus("copied");
+        window.setTimeout(() => setShareStatus("idle"), 2600);
       } else {
-        await navigator.clipboard?.writeText(url);
+        setShareStatus("error");
+        window.setTimeout(() => setShareStatus("idle"), 2600);
       }
-    } catch {
-      // Share sheet dismissed or clipboard blocked: nothing to report.
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      setShareStatus("error");
+      window.setTimeout(() => setShareStatus("idle"), 2600);
     }
   };
 
@@ -845,7 +862,7 @@ export function ExploreSheet({
           type="button"
           lang={te ? "te" : undefined}
           className={`${styles.iconBtn}${isSaved ? ` ${styles.iconBtnSaved}` : ""}`}
-          onClick={() => toggleSave(selected.id)}
+          onClick={() => toggleSave(selected.slug || selected.id)}
           aria-label={
             isSaved
               ? te
@@ -868,11 +885,46 @@ export function ExploreSheet({
           lang={te ? "te" : undefined}
           className={styles.iconBtn}
           onClick={() => handleShare(selected)}
-          aria-label={te ? "పంచుకోండి" : "Share"}
+          aria-label={
+            shareStatus === "copied"
+              ? te
+                ? "లింక్ కాపీ చేయబడింది"
+                : "Link copied"
+              : te
+                ? "పంచుకోండి"
+                : "Share"
+          }
         >
-          <Glyph name="share" size={18} />
+          <Glyph
+            name={shareStatus === "copied" ? "check" : "share"}
+            size={18}
+          />
         </button>
       </div>
+      {shareStatus !== "idle" && (
+        <p
+          role="status"
+          aria-live="polite"
+          lang={te ? "te" : undefined}
+          style={{
+            margin: "8px 0 0",
+            fontSize: 12,
+            fontWeight: 600,
+            color:
+              shareStatus === "copied"
+                ? "var(--color-status-verified)"
+                : "var(--color-accent)",
+          }}
+        >
+          {shareStatus === "copied"
+            ? te
+              ? "లింక్ క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది"
+              : "Link copied to clipboard"
+            : te
+              ? "లింక్ కాపీ కాలేదు"
+              : "Could not copy link"}
+        </p>
+      )}
       <button
         type="button"
         lang={te ? "te" : undefined}

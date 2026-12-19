@@ -119,6 +119,18 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
   );
 }
 
+const DEFAULT_LANGUAGE_CONTEXT: LanguageContextType = {
+  language: "en",
+  setLanguage: () => {},
+  toggleLanguage: () => {},
+  t: (key, fallback) => translate(key, "en", fallback),
+  isTelugu: false,
+};
+
+export function useOptionalLanguage(): LanguageContextType {
+  return useContext(LanguageContext) ?? DEFAULT_LANGUAGE_CONTEXT;
+}
+
 export function useLanguage() {
   const context = useContext(LanguageContext);
   if (!context) {

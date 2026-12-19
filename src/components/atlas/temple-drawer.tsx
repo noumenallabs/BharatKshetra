@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo } from "react";
 import useSWR from "swr";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
 import { SheetDialog, SheetDialogTitle } from "@/components/ui/sheet-dialog";
@@ -21,16 +21,44 @@ import {
   Navigation,
 } from "lucide-react";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import {
+  fetchTempleRecord,
+  getEvidenceLane,
+  getEvidenceLaneLabel,
+  getHistoryProvenanceCopy,
+  getTempleDrawerErrorCopy,
+  mapFacilitiesToLabels,
+} from "@/lib/domain/public-display";
+import {
+  buildCorrectionHref,
+  type CorrectionCategory,
+} from "@/lib/corrections-helpers";
+import {
+  formatFacilityStatus,
+  normalizeTempleFacilities,
+  normalizeTempleFestivals,
+  normalizeTempleMedia,
+  normalizeTempleRelatedRoutes,
+  normalizeTempleVisit,
+  type TempleFacility,
+  type TempleFestival,
+  type TempleMediaItem,
+  type TempleRelatedRoute,
+  type TempleVisit,
+} from "@/lib/domain/temple-detail";
 import styles from "./temple-drawer.module.css";
 
-const fetcher = (url: string) =>
-  fetch(url, { headers: { accept: "application/json" } }).then(async (r) => {
-    if (!r.ok) {
-      const txt = await r.text().catch(() => "");
-      throw new Error(txt || `HTTP ${r.status}`);
-    }
-    return r.json();
-  });
+const TAB_CORRECTION_CATEGORY: Record<
+  "overview" | "history" | "speciality" | "visit",
+  CorrectionCategory
+> = {
+  overview: "sthala_purana",
+  history: "epigraphy",
+  speciality: "architecture",
+  visit: "logistics",
+};
+
+const fetcher = (url: string) => fetchTempleRecord(url);
 
 const ICON_MAP: Record<string, typeof Mountain> = {
   mountain: Mountain,
@@ -56,11 +84,8 @@ const NETWORK_LABEL: Partial<Record<GlyphName, string>> = {
 
 /** Evidence kind -> glyph and colour token (record / interpretation / tradition lanes). */
 function claimEvidence(kind: string): { glyph: GlyphName; color: string } {
-  if (kind === "scholarly_interpretation")
-    return { glyph: "scholarship", color: "var(--color-ev-scholarship)" };
-  if (kind === "oral_tradition")
-    return { glyph: "tradition", color: "var(--color-ev-tradition)" };
-  return { glyph: "inscription", color: "var(--color-ev-inscription)" };
+  const lane = getEvidenceLane(kind);
+  return { glyph: lane.glyph, color: lane.color };
 }
 
 interface TempleDrawerProps {
@@ -98,14 +123,11 @@ interface DrawerTemple {
   }>;
   specialities: string[];
   features: string[];
-  visit: {
-    morning?: string;
-    evening?: string;
-    bestWindow?: string;
-    etiquette?: string;
-    accessibility?: string;
-    transport?: string;
-  };
+  facilities: TempleFacility[];
+  media: TempleMediaItem[];
+  festivals: TempleFestival[];
+  relatedRoutes: TempleRelatedRoute[];
+  visit: TempleVisit;
   sourceStatus: string;
   /** How the record's public content is backed; absent on legacy fixtures = governed. */
   evidenceTier?: "source_attributed" | "community_attributed" | "governed";
@@ -121,12 +143,17 @@ export function TempleDrawer({
   savedTempleIds,
   onToggleSave,
 }: TempleDrawerProps) {
+  const te = locale === "te";
   const [activeTab, setActiveTab] = useState<
     "overview" | "history" | "speciality" | "visit"
   >("overview");
-  const te = locale === "te";
+  const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "error">(
+    "idle",
+  );
 
-  const isSaved = templeId ? savedTempleIds.has(templeId) : false;
+  useEffect(() => {
+    setShareStatus("idle");
+  }, [templeId]);
 
   const {
     data: rawData,
@@ -141,18 +168,14 @@ export function TempleDrawer({
     { dedupingInterval: 30000, keepPreviousData: true },
   );
 
-  const fetchError = error
-    ? error instanceof Error
-      ? error.message
-      : String(error)
-    : null;
   const loading = isLoading;
 
   const temple = useMemo<DrawerTemple | null>(() => {
     if (!open || !templeId) return null;
     let data: any = null;
     if (rawData) {
-      const t: any = rawData.data || rawData;
+      const payload = rawData as Record<string, any>;
+      const t: any = payload.data || payload;
       data = t.temple || t;
     }
     if (!data || !data.id) return null;
@@ -238,62 +261,41 @@ export function TempleDrawer({
     const claims: any[] = Array.isArray(data.claims) ? data.claims : [];
     const history =
       claims.length > 0
-        ? claims.map((c: any) => ({
-            kind: String(c.kind || "oral_tradition"),
-            label: String(c.kind || "record").replace(/_/g, " "),
-            text: String(c.text || ""),
-            periodLabel: c.periodLabel ?? c.period_label ?? null,
-            confidence: String(c.confidence || "low"),
-          }))
+        ? claims.map((c: any) => {
+            const kind = String(c.kind || "oral_tradition");
+            return {
+              kind,
+              label: getEvidenceLaneLabel(kind, locale),
+              text: String(c.text || ""),
+              periodLabel: c.periodLabel ?? c.period_label ?? null,
+              confidence: String(c.confidence || "low"),
+            };
+          })
         : [];
 
     const specsRaw: any[] = Array.isArray(data.specialities)
       ? data.specialities
-      : Array.isArray(data.specialities)
-        ? data.specialities
-        : [];
+      : [];
     const specialities: string[] =
       specsRaw.length > 0
         ? specsRaw
             .map((s: any) => String(s.text_en || s.text || s.description || ""))
             .filter(Boolean)
-        : Array.isArray(data.specialities)
-          ? data.specialities.map((s: any) => String(s))
-          : [];
+        : [];
 
-    const facilities: any[] = Array.isArray(data.facilities)
-      ? data.facilities
-      : [];
-    const features: string[] = facilities
-      .map((f: any) => String(f.slug || f.name_en || f.name || ""))
-      .filter(Boolean);
-
-    let morning: string | undefined;
-    let evening: string | undefined;
-    let bestWindow: string | undefined;
-    let etiquette: string | undefined;
-    let accessibility: string | undefined;
-    let transport: string | undefined;
-    if (data.schedule) {
-      const wins: any[] = Array.isArray(data.scheduleWindows)
-        ? data.scheduleWindows
-        : Array.isArray(data.schedule?.windows)
-          ? data.schedule.windows
-          : [];
-      if (wins.length > 0) {
-        const m = wins[0];
-        if (m.opens_at && m.closes_at) {
-          morning = `${m.opens_at} – ${m.closes_at}`;
-        }
-      }
-      bestWindow = data.schedule.best_window || data.schedule.bestWindow;
-      etiquette = data.schedule.etiquette || data.practices?.[0]?.description;
-      accessibility = data.schedule.accessibility;
-      transport = data.schedule.transport;
-    }
-    if (!etiquette && Array.isArray(data.practices)) {
-      etiquette = data.practices[0]?.description || data.practices[0]?.text;
-    }
+    const primaryName = String(
+      data.name?.primary || data.name_en || data.slug || data.id,
+    );
+    const rawFacilities = data.facilities || data.temple_facilities || [];
+    const facilities = normalizeTempleFacilities(rawFacilities, locale);
+    const features: string[] = mapFacilitiesToLabels(rawFacilities, locale);
+    const media = normalizeTempleMedia(data.media || [], primaryName, locale);
+    const festivals = normalizeTempleFestivals(data.festivals || []);
+    const relatedRoutes = normalizeTempleRelatedRoutes(
+      data.relatedRoutes || [],
+      locale,
+    );
+    const visit = normalizeTempleVisit(data, facilities, locale);
 
     const latVal = data.location?.latitude ?? data.latitude ?? data.lat;
     const lngVal = data.location?.longitude ?? data.longitude ?? data.lng;
@@ -308,7 +310,7 @@ export function TempleDrawer({
       ),
       lat: typeof latVal === "number" ? latVal : null,
       lng: typeof lngVal === "number" ? lngVal : null,
-      name: String(data.name?.primary || data.name_en || data.slug || data.id),
+      name: primaryName,
       nameTe: data.name?.local || data.name_te || null,
       locality: String(
         data.locality?.en || data.locality_en || data.locality || "",
@@ -324,14 +326,11 @@ export function TempleDrawer({
       history,
       specialities: specialities.length > 0 ? specialities : [],
       features,
-      visit: {
-        morning,
-        evening,
-        bestWindow,
-        etiquette,
-        accessibility,
-        transport,
-      },
+      facilities,
+      media,
+      festivals,
+      relatedRoutes,
+      visit,
       sourceStatus: sourceStatusText,
       evidenceTier: data.evidenceTier || data.evidence_tier || undefined,
       locationAccuracy:
@@ -342,7 +341,7 @@ export function TempleDrawer({
             : "unverified",
     };
     return mapped;
-  }, [rawData, open, templeId]);
+  }, [rawData, open, templeId, locale]);
 
   const handleClose = useCallback(() => {
     setActiveTab("overview");
@@ -351,7 +350,18 @@ export function TempleDrawer({
 
   if (!open) return null;
 
-  const isNotFound = Boolean(fetchError && fetchError.includes("404"));
+  const fetchError = error;
+  const errorCopy = getTempleDrawerErrorCopy(fetchError, locale);
+  const isNotFound = Boolean(
+    fetchError &&
+    String((fetchError as Error)?.message ?? fetchError).includes("404"),
+  );
+  const isSaved = Boolean(
+    (templeId && savedTempleIds.has(templeId)) ||
+    (temple?.id && savedTempleIds.has(temple.id)) ||
+    (temple?.slug && savedTempleIds.has(temple.slug)),
+  );
+
   const SettingIcon = temple
     ? ICON_MAP[temple.settingIcon] || Landmark
     : Landmark;
@@ -359,19 +369,30 @@ export function TempleDrawer({
   const networkLabel = temple
     ? (NETWORK_LABEL[networkGlyph] ?? temple.setting)
     : "";
+
   const handleShare = async () => {
     if (!temple) return;
     const url = window.location.href;
     try {
       if (typeof navigator.share === "function") {
         await navigator.share({ title: temple.name, url });
-      } else {
-        await navigator.clipboard?.writeText(url);
+        return;
       }
-    } catch {
-      // Share sheet dismissed or clipboard blocked: nothing to report.
+      if (!navigator.clipboard?.writeText) {
+        throw new Error("Clipboard unavailable");
+      }
+      await navigator.clipboard.writeText(url);
+      setShareStatus("copied");
+      setTimeout(() => setShareStatus("idle"), 3000);
+    } catch (err) {
+      if (err instanceof DOMException && err.name === "AbortError") {
+        return;
+      }
+      setShareStatus("error");
+      setTimeout(() => setShareStatus("idle"), 3500);
     }
   };
+
   const hasKnownDeity = Boolean(
     temple?.deity && temple.deity.toLowerCase() !== "unknown",
   );
@@ -446,7 +467,7 @@ export function TempleDrawer({
                 lang={te ? "te" : undefined}
                 className={styles.closeBtn}
                 onClick={handleClose}
-                aria-label={te ? "మూసివేయి" : "Close"}
+                aria-label={errorCopy.closeLabel}
               >
                 <Glyph name="close" size={18} />
               </button>
@@ -455,31 +476,19 @@ export function TempleDrawer({
           <div lang={te ? "te" : undefined} className={styles.errorBox}>
             <SheetDialogTitle asChild>
               <h2 lang={te ? "te" : undefined} className={styles.errorTitle}>
-                {te
-                  ? "ఆలయ రికార్డు అందుబాటులో లేదు"
-                  : "Temple record not available"}
+                {errorCopy.title}
               </h2>
             </SheetDialogTitle>
             {isNotFound ? (
               <p lang={te ? "te" : undefined} className={styles.errorText}>
-                {te
-                  ? "ఈ ఆలయం ఇంకా ప్రచురించబడలేదు."
-                  : "This temple record is not published in the atlas yet. Try searching for another temple or district."}
+                {errorCopy.body}
               </p>
             ) : (
               <InlineFeedbackBanner
                 variant="error"
-                title={
-                  te
-                    ? "ఆలయ రికార్డు లోడ్ కాలేదు"
-                    : "Could not load this temple record"
-                }
-                message={
-                  te
-                    ? "దయచేసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి."
-                    : "A temporary issue interrupted loading this dossier. Please try again."
-                }
-                actionLabel={te ? "మళ్లీ ప్రయత్నించండి" : "Try again"}
+                title={errorCopy.title}
+                message={errorCopy.body}
+                actionLabel={errorCopy.retryLabel}
                 onAction={() => {
                   void mutate();
                 }}
@@ -491,7 +500,7 @@ export function TempleDrawer({
               onClick={handleClose}
               className={styles.errorClose}
             >
-              {te ? "మూసివేయి" : "Close"}
+              {errorCopy.closeLabel}
             </button>
           </div>
         </>
@@ -529,7 +538,7 @@ export function TempleDrawer({
               <button
                 type="button"
                 className={`${styles.saveBtn}${isSaved ? ` ${styles.saveBtnSaved}` : ""}`}
-                onClick={() => onToggleSave(temple.id)}
+                onClick={() => onToggleSave(temple.slug || temple.id)}
                 aria-pressed={isSaved}
                 aria-label={
                   isSaved
@@ -560,10 +569,29 @@ export function TempleDrawer({
                 type="button"
                 className={styles.saveBtn}
                 onClick={handleShare}
-                aria-label={locale === "en" ? "Share" : "పంచుకోండి"}
-                title={locale === "en" ? "Share" : "పంచుకోండి"}
+                aria-label={
+                  shareStatus === "copied"
+                    ? locale === "en"
+                      ? "Link copied"
+                      : "లింక్ కాపీ చేయబడింది"
+                    : locale === "en"
+                      ? "Share"
+                      : "పంచుకోండి"
+                }
+                title={
+                  shareStatus === "copied"
+                    ? locale === "en"
+                      ? "Link copied"
+                      : "లింక్ కాపీ చేయబడింది"
+                    : locale === "en"
+                      ? "Share"
+                      : "పంచుకోండి"
+                }
               >
-                <Glyph name="share" size={18} />
+                <Glyph
+                  name={shareStatus === "copied" ? "check" : "share"}
+                  size={18}
+                />
               </button>
               <button
                 type="button"
@@ -576,6 +604,46 @@ export function TempleDrawer({
               </button>
             </div>
           </div>
+
+          {shareStatus !== "idle" && (
+            <div
+              role="status"
+              aria-live="polite"
+              lang={te ? "te" : undefined}
+              style={{
+                padding: "6px 20px",
+                fontSize: 12,
+                fontWeight: 600,
+                color:
+                  shareStatus === "copied"
+                    ? "var(--color-status-verified)"
+                    : "var(--color-accent)",
+                background:
+                  shareStatus === "copied"
+                    ? "var(--color-canvas)"
+                    : "var(--color-accent-soft)",
+                borderBottom: "1px solid var(--color-border)",
+              }}
+            >
+              {shareStatus === "copied"
+                ? locale === "en"
+                  ? "Link copied to clipboard"
+                  : "లింక్ క్లిప్‌బోర్డ్‌కు కాపీ చేయబడింది"
+                : locale === "en"
+                  ? "Could not copy link"
+                  : "లింక్ కాపీ కాలేదు"}
+            </div>
+          )}
+
+          {temple.media.length > 0 && (
+            <div className={styles.drawerHeroPhoto}>
+              <img
+                src={temple.media[0].url}
+                alt={temple.media[0].alt}
+                loading="lazy"
+              />
+            </div>
+          )}
 
           <div className={styles.head}>
             {locationLabel && <small>{locationLabel}</small>}
@@ -643,7 +711,23 @@ export function TempleDrawer({
             <p lang={te ? "te" : undefined} className={styles.accuracyNote}>
               {locale === "en"
                 ? "Map pin is indicative — exact location pending field verification."
-                : "మ్యాప్ గుర్తు సూచనాత్మకమైనది — ఖచ్చితమైన స్థానం ధృవీకరణలో ఉంది."}
+                : "మ్యాప్ గుర్తు సూచనాత్మకమైనది — ఖచ్చితమైన స్థానం ధృవీకరణలో ఉంది."}{" "}
+              <a
+                href={buildCorrectionHref({
+                  templeId: temple.id,
+                  templeSlug: temple.slug,
+                  category: "coordinates",
+                })}
+                style={{
+                  color: "var(--color-accent)",
+                  fontWeight: 600,
+                  fontStyle: "normal",
+                  textDecoration: "underline",
+                  textUnderlineOffset: "2px",
+                }}
+              >
+                {locale === "en" ? "Suggest an edit" : "సవరణ సూచించండి"}
+              </a>
             </p>
           )}
 
@@ -754,7 +838,22 @@ export function TempleDrawer({
                   <p className={styles.emptyNote}>
                     {locale === "en"
                       ? "No overview published yet."
-                      : "అవలోకనం ఇంకా ప్రచురించబడలేదు."}
+                      : "అవలోకనం ఇంకా ప్రచురించబడలేదు."}{" "}
+                    <a
+                      href={buildCorrectionHref({
+                        templeId: temple.id,
+                        templeSlug: temple.slug,
+                        category: "sthala_purana",
+                      })}
+                      style={{
+                        color: "var(--color-accent)",
+                        fontWeight: 600,
+                        textDecoration: "underline",
+                        textUnderlineOffset: "2px",
+                      }}
+                    >
+                      {locale === "en" ? "Suggest an edit" : "సవరణ సూచించండి"}
+                    </a>
                   </p>
                 )}
 
@@ -804,7 +903,7 @@ export function TempleDrawer({
                 <p>
                   {locale === "en"
                     ? "Published historical claims are organized to separate official record, scholarly interpretation, and oral tradition."
-                    : "ఈ వివరాలు శాసనాలు, విద్వాంసుల వివరణలు మరియు స్థానిక కథనాల మధ్య స్పష్టమైన భేదాన్ని చూపుతాయి."}
+                    : getHistoryProvenanceCopy(locale)}
                 </p>
 
                 <div>
@@ -812,7 +911,22 @@ export function TempleDrawer({
                     <p className={styles.emptyNote}>
                       {locale === "en"
                         ? "No history claims published for this temple yet."
-                        : "ఈ ఆలయానికి చరిత్ర వివరాలు ఇంకా ప్రచురించబడలేదు."}
+                        : "ఈ ఆలయానికి చరిత్ర వివరాలు ఇంకా ప్రచురించబడలేదు."}{" "}
+                      <a
+                        href={buildCorrectionHref({
+                          templeId: temple.id,
+                          templeSlug: temple.slug,
+                          category: "epigraphy",
+                        })}
+                        style={{
+                          color: "var(--color-accent)",
+                          fontWeight: 600,
+                          textDecoration: "underline",
+                          textUnderlineOffset: "2px",
+                        }}
+                      >
+                        {locale === "en" ? "Suggest an edit" : "సవరణ సూచించండి"}
+                      </a>
                     </p>
                   ) : (
                     temple.history.map((h, i) => (
@@ -861,7 +975,22 @@ export function TempleDrawer({
                     <p className={styles.emptyNote}>
                       {locale === "en"
                         ? "No specialities published yet."
-                        : "విశిష్టతలు ఇంకా ప్రచురించబడలేదు."}
+                        : "విశిష్టతలు ఇంకా ప్రచురించబడలేదు."}{" "}
+                      <a
+                        href={buildCorrectionHref({
+                          templeId: temple.id,
+                          templeSlug: temple.slug,
+                          category: "architecture",
+                        })}
+                        style={{
+                          color: "var(--color-accent)",
+                          fontWeight: 600,
+                          textDecoration: "underline",
+                          textUnderlineOffset: "2px",
+                        }}
+                      >
+                        {locale === "en" ? "Suggest an edit" : "సవరణ సూచించండి"}
+                      </a>
                     </p>
                   ) : (
                     temple.specialities.map((item, i) => (
@@ -902,14 +1031,24 @@ export function TempleDrawer({
                     <Clock3 size={16} />
                     <div className={styles.factContent}>
                       <small>{locale === "en" ? "Morning" : "ఉదయం"}</small>
-                      <strong>{temple.visit.morning ?? "—"}</strong>
+                      <strong className="font-tabular">
+                        {temple.visit.morning ??
+                          (locale === "en"
+                            ? "Not yet verified"
+                            : "ఇంకా ధృవీకరించబడలేదు")}
+                      </strong>
                     </div>
                   </div>
                   <div className={styles.fact}>
                     <Clock3 size={16} />
                     <div className={styles.factContent}>
                       <small>{locale === "en" ? "Evening" : "సాయంత్రం"}</small>
-                      <strong>{temple.visit.evening ?? "—"}</strong>
+                      <strong className="font-tabular">
+                        {temple.visit.evening ??
+                          (locale === "en"
+                            ? "Not yet verified"
+                            : "ఇంకా ధృవీకరించబడలేదు")}
+                      </strong>
                     </div>
                   </div>
                   <div className={styles.fact}>
@@ -942,7 +1081,58 @@ export function TempleDrawer({
                   </div>
                 </div>
 
+                {temple.visit.scheduleNotice && (
+                  <p
+                    className={`${styles.drawerScheduleNotice} font-tabular${
+                      temple.visit.scheduleStatus === "stale" ||
+                      temple.visit.scheduleStatus === "disputed"
+                        ? ` ${styles.drawerScheduleNoticeWarn}`
+                        : ""
+                    }`}
+                  >
+                    {temple.visit.scheduleNotice}
+                  </p>
+                )}
+
+                {temple.facilities.length > 0 && (
+                  <div
+                    className={styles.drawerFacilities}
+                    aria-label={locale === "en" ? "Facilities" : "సౌకర్యాలు"}
+                  >
+                    {temple.facilities.map((facility, idx) => {
+                      const statusKey = String(facility.status || "unknown")
+                        .trim()
+                        .toLowerCase();
+                      return (
+                        <span
+                          key={facility.id || `${facility.slug}-${idx}`}
+                          className={`${styles.drawerFacilityBadge}${
+                            statusKey === "limited"
+                              ? ` ${styles.drawerFacilityBadgeLimited}`
+                              : ""
+                          }`}
+                          title={facility.note || undefined}
+                        >
+                          <span>{facility.name}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>
+                            {formatFacilityStatus(facility.status, locale)}
+                          </span>
+                        </span>
+                      );
+                    })}
+                  </div>
+                )}
+
                 <div className={styles.ruledSpaced}>
+                  {temple.visit.notes && (
+                    <div className={styles.ruledRow}>
+                      <strong>
+                        {locale === "en" ? "Schedule notes" : "సమయ గమనికలు"}
+                      </strong>
+                      <span>{temple.visit.notes}</span>
+                    </div>
+                  )}
                   {temple.visit.etiquette && (
                     <div className={styles.ruledRow}>
                       <strong>
@@ -961,13 +1151,32 @@ export function TempleDrawer({
                       <span>{temple.visit.transport}</span>
                     </div>
                   )}
-                  {!temple.visit.etiquette && !temple.visit.transport && (
-                    <p className={styles.emptyNote}>
-                      {locale === "en"
-                        ? "No visit guidance published yet."
-                        : "సందర్శన మార్గదర్శి ఇంకా ప్రచురించబడలేదు."}
-                    </p>
-                  )}
+                  {!temple.visit.notes &&
+                    !temple.visit.etiquette &&
+                    !temple.visit.transport && (
+                      <p className={styles.emptyNote}>
+                        {locale === "en"
+                          ? "No visit guidance published yet."
+                          : "సందర్శన మార్గదర్శి ఇంకా ప్రచురించబడలేదు."}{" "}
+                        <a
+                          href={buildCorrectionHref({
+                            templeId: temple.id,
+                            templeSlug: temple.slug,
+                            category: "logistics",
+                          })}
+                          style={{
+                            color: "var(--color-accent)",
+                            fontWeight: 600,
+                            textDecoration: "underline",
+                            textUnderlineOffset: "2px",
+                          }}
+                        >
+                          {locale === "en"
+                            ? "Suggest an edit"
+                            : "సవరణ సూచించండి"}
+                        </a>
+                      </p>
+                    )}
                 </div>
 
                 <a
@@ -1023,12 +1232,36 @@ export function TempleDrawer({
                   : `స్థితి: ${temple.sourceStatus}`}
               </span>
             </div>
-            <a
-              href={`/${temple.stateSlug}/temples/${temple.slug}`}
-              className={styles.fullDocLink}
+            <div
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: 14,
+                flexWrap: "wrap",
+              }}
             >
-              {locale === "en" ? "Full Documentation →" : "పూర్తి వివరాలు →"}
-            </a>
+              <a
+                href={buildCorrectionHref({
+                  templeId: temple.id,
+                  templeSlug: temple.slug,
+                  category: TAB_CORRECTION_CATEGORY[activeTab],
+                })}
+                style={{
+                  color: "var(--color-text-secondary)",
+                  fontWeight: 600,
+                  textDecoration: "underline",
+                  textUnderlineOffset: "2px",
+                }}
+              >
+                {locale === "en" ? "Suggest an edit" : "సవరణ సూచించండి"}
+              </a>
+              <a
+                href={`/${temple.stateSlug}/temples/${temple.slug}`}
+                className={styles.fullDocLink}
+              >
+                {locale === "en" ? "Full Documentation →" : "పూర్తి వివరాలు →"}
+              </a>
+            </div>
           </footer>
         </>
       )}
