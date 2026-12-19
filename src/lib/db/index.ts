@@ -1,9 +1,4 @@
-import {
-  Kysely,
-  PostgresDialect,
-  sql,
-  type ColumnType,
-} from "kysely";
+import { Kysely, PostgresDialect, sql, type ColumnType } from "kysely";
 import pg from "pg";
 import { v7 as uuidv7 } from "uuid";
 
@@ -137,7 +132,17 @@ export interface TempleTable {
   state_id: string;
   district_id: string;
   canonical_slug: string;
-  status: "draft" | "needs_sources" | "ready_for_editorial_review" | "in_editorial_review" | "ready_for_fact_check" | "in_fact_check" | "ready_to_publish" | "correction_required" | "published" | "archived";
+  status:
+    | "draft"
+    | "needs_sources"
+    | "ready_for_editorial_review"
+    | "in_editorial_review"
+    | "ready_for_fact_check"
+    | "in_fact_check"
+    | "ready_to_publish"
+    | "correction_required"
+    | "published"
+    | "archived";
   prominence: "flagship" | "standard";
   name_en: string;
   name_en_status: string;
@@ -164,7 +169,8 @@ export interface TempleTable {
   published_at: string | null;
   last_reviewed_at: string | null;
   parent_temple_id: string | null;
-  shrine_type: "standalone" | "complex_root" | "sub_shrine" | "sacred_compound_feature";
+  shrine_type:
+    "standalone" | "complex_root" | "sub_shrine" | "sacred_compound_feature";
   era_category: "ancient" | "medieval" | "pre_modern" | "contemporary_landmark";
   admission_track: "heritage_track_a" | "contemporary_track_b" | "undecided";
   quarantine_reason: string | null;
@@ -174,7 +180,14 @@ export interface TempleTable {
   admission_confidence: number | string | null;
   auto_admission_reason: string | null;
   altitude_meters: number | null;
-  spatial_environment: "plains" | "coastal_island" | "river_island" | "cave_subterranean" | "rock_cut" | "mountain_summit" | "dense_forest";
+  spatial_environment:
+    | "plains"
+    | "coastal_island"
+    | "river_island"
+    | "cave_subterranean"
+    | "rock_cut"
+    | "mountain_summit"
+    | "dense_forest";
   cultural_regions: string[];
   linguistic_contexts: string[];
   location: unknown;
@@ -195,7 +208,12 @@ export interface TempleNameTable {
 export interface VerificationMetricTable {
   temple_id: string;
   verification_score: number;
-  verification_status: "needs_verification" | "in_progress" | "well_sourced" | "verified" | "disputed";
+  verification_status:
+    | "needs_verification"
+    | "in_progress"
+    | "well_sourced"
+    | "verified"
+    | "disputed";
   content_score: number;
   authoritative_count: number;
   citation_count: number;
@@ -364,7 +382,8 @@ export interface MediaAssetTable {
   creator: string | null;
   source_url: string | null;
   rights_holder: string | null;
-  license: "owned" | "cc_by" | "cc_by_sa" | "public_domain" | "permission_granted";
+  license:
+    "owned" | "cc_by" | "cc_by_sa" | "public_domain" | "permission_granted";
   permission_evidence_key: string | null;
   expires_at: string | null;
   focal_point_x: number;
@@ -441,12 +460,22 @@ export interface RouteTranslationTable {
 export interface CorrectionSubmissionTable {
   id: string;
   temple_id: string | null;
+  reported_name: string | null;
+  submitted_by: string | null;
   field: string;
   suggested_correction: string;
   source_url: string | null;
   contact_email: string | null;
   consent_given: boolean;
-  status: "new" | "triaged" | "needs_source" | "accepted" | "rejected" | "duplicate" | "applied" | "closed";
+  status:
+    | "new"
+    | "triaged"
+    | "needs_source"
+    | "accepted"
+    | "rejected"
+    | "duplicate"
+    | "applied"
+    | "closed";
   created_at: ColumnType<string, never, never>;
 }
 
@@ -596,7 +625,8 @@ export interface RawRecordTable {
   claim_check_url: string | null;
   raw_payload: unknown;
   payload_checksum: string;
-  admission_status: "pending" | "admitted" | "rejected" | "quarantined" | string;
+  admission_status:
+    "pending" | "admitted" | "rejected" | "quarantined" | string;
   admission_track: "heritage_track_a" | "contemporary_track_b" | null | string;
   admission_reasons: unknown | null;
   fetched_at: ColumnType<string, string | undefined, string>;
@@ -605,7 +635,8 @@ export interface RawRecordTable {
 
 export interface RawRecordEvaluationTable {
   raw_record_id: string;
-  admission_status: "pending" | "admitted" | "rejected" | "quarantined" | string;
+  admission_status:
+    "pending" | "admitted" | "rejected" | "quarantined" | string;
   admission_track: string | null;
   admission_reasons: unknown | null;
   evaluated_at: ColumnType<string, string | undefined, string>;
@@ -774,7 +805,9 @@ export class DatabaseError extends Error {
 }
 
 export class DatabaseConfigurationError extends DatabaseError {
-  constructor(message: string = "DATABASE_URL environment variable is missing or invalid") {
+  constructor(
+    message: string = "DATABASE_URL environment variable is missing or invalid",
+  ) {
     super(message);
     this.name = "DatabaseConfigurationError";
   }
@@ -807,8 +840,8 @@ export function getPool(): pg.Pool {
     const poolMax = process.env.DB_POOL_MAX
       ? parseInt(process.env.DB_POOL_MAX, 10)
       : isBuildPhase
-      ? 3
-      : 20;
+        ? 3
+        : 20;
     const isLocalDb =
       connectionString.includes("localhost") ||
       connectionString.includes("127.0.0.1") ||
@@ -819,7 +852,8 @@ export function getPool(): pg.Pool {
         process.env.NODE_ENV === "production" &&
         !isLocalDb);
     const allowInsecureSsl =
-      process.env.NODE_ENV !== "production" && process.env.DATABASE_SSL_INSECURE === "true";
+      process.env.NODE_ENV !== "production" &&
+      process.env.DATABASE_SSL_INSECURE === "true";
 
     globalForDb.__dvara_pg_pool__ = new pg.Pool({
       connectionString,
@@ -829,7 +863,9 @@ export function getPool(): pg.Pool {
       ssl: sslEnabled
         ? {
             rejectUnauthorized: !allowInsecureSsl,
-            ...(process.env.DATABASE_SSL_CA ? { ca: process.env.DATABASE_SSL_CA } : {}),
+            ...(process.env.DATABASE_SSL_CA
+              ? { ca: process.env.DATABASE_SSL_CA }
+              : {}),
           }
         : false,
     });
@@ -912,7 +948,10 @@ export async function checkDatabaseHealth(): Promise<DatabaseHealthResult> {
     return {
       healthy: false,
       latencyMs,
-      error: error instanceof Error ? error.message : "Unknown database connection error",
+      error:
+        error instanceof Error
+          ? error.message
+          : "Unknown database connection error",
     };
   }
 }

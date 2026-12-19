@@ -2,7 +2,14 @@
 // Grid shell: .app{display:grid; grid-template-rows:64px 1fr; min-height:100dvh}. On phones the
 // header floats over the map (spec 4.3) and the shared bottom tabs replace the old tab bar.
 
-import { useState, useCallback, useMemo, useEffect, useRef, startTransition } from "react";
+import {
+  useState,
+  useCallback,
+  useMemo,
+  useEffect,
+  useRef,
+  startTransition,
+} from "react";
 import { useRouter } from "next/navigation";
 import "@/app/atlas.css";
 import dynamic from "next/dynamic";
@@ -21,7 +28,12 @@ import {
   type MapCamera,
 } from "@/lib/atlas/url-state";
 import { useLanguage } from "@/context/LanguageContext";
-import { ExploreSheet, type ExploreSummary, type ExploreTemple, type SheetSnap } from "./explore-sheet";
+import {
+  ExploreSheet,
+  type ExploreSummary,
+  type ExploreTemple,
+  type SheetSnap,
+} from "./explore-sheet";
 import { MapDock } from "./map-dock";
 import { RouteBand, type SacredRoute } from "./route-band";
 import type { DistrictWithCount } from "@/lib/queries/public";
@@ -30,9 +42,18 @@ import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import type { MapPadding, MapViewport, UserLocation } from "./atlas-map";
 import { extractTempleCoords, getExploreTempleKey } from "@/lib/atlas/map-sync";
 
-const FiltersSheet = dynamic(() => import("./filters-sheet").then((m) => m.FiltersSheet), { ssr: false });
-const SavedSheet = dynamic(() => import("./saved-sheet").then((m) => m.SavedSheet), { ssr: false });
-const TempleDrawer = dynamic(() => import("./temple-drawer").then((m) => m.TempleDrawer), { ssr: false });
+const FiltersSheet = dynamic(
+  () => import("./filters-sheet").then((m) => m.FiltersSheet),
+  { ssr: false },
+);
+const SavedSheet = dynamic(
+  () => import("./saved-sheet").then((m) => m.SavedSheet),
+  { ssr: false },
+);
+const TempleDrawer = dynamic(
+  () => import("./temple-drawer").then((m) => m.TempleDrawer),
+  { ssr: false },
+);
 
 // P0 bundle-dynamic-imports: maplibre-gl (~300KB + pmtiles) split to separate chunk, ssr:false keeps it off initial JS
 const AtlasMap = dynamic(() => import("./atlas-map").then((m) => m.AtlasMap), {
@@ -41,7 +62,10 @@ const AtlasMap = dynamic(() => import("./atlas-map").then((m) => m.AtlasMap), {
 });
 
 // Districts carry no state slug, so only state-scoped shells can link to them.
-function districtHref(stateSlug: string, districtSlug: string): string | undefined {
+function districtHref(
+  stateSlug: string,
+  districtSlug: string,
+): string | undefined {
   return stateSlug && stateSlug !== "all" && stateSlug !== "pan-india"
     ? `/${stateSlug}/districts/${districtSlug}`
     : undefined;
@@ -49,7 +73,10 @@ function districtHref(stateSlug: string, districtSlug: string): string | undefin
 
 // Survey-map pins for districts that have published temples and a usable centroid.
 // Mirrors the mapping in atlas-map.tsx DistrictList.
-function districtSurveyPins(districts: DistrictWithCount[], stateSlug: string): SurveyPin[] {
+function districtSurveyPins(
+  districts: DistrictWithCount[],
+  stateSlug: string,
+): SurveyPin[] {
   return districts.flatMap((d) => {
     if (d.templeCount <= 0 || !d.centroidLat || !d.centroidLng) return [];
     return [
@@ -98,7 +125,10 @@ const FALLBACK_INDIA_STATES: { slug: string; en: string; te?: string }[] = [
   { slug: "west-bengal", en: "West Bengal" },
   { slug: "andaman-and-nicobar-islands", en: "Andaman & Nicobar Islands" },
   { slug: "chandigarh", en: "Chandigarh" },
-  { slug: "dadra-and-nagar-haveli-and-daman-and-diu", en: "Dadra & Nagar Haveli & Daman & Diu" },
+  {
+    slug: "dadra-and-nagar-haveli-and-daman-and-diu",
+    en: "Dadra & Nagar Haveli & Daman & Diu",
+  },
   { slug: "delhi", en: "Delhi" },
   { slug: "jammu-and-kashmir", en: "Jammu & Kashmir", te: "జమ్మూ & కాశ్మీర్" },
   { slug: "ladakh", en: "Ladakh" },
@@ -111,16 +141,24 @@ let cachedStatesPromise: Promise<StateOption[] | null> | null = null;
 
 function loadIndiaStatesOnce(): Promise<StateOption[] | null> {
   if (cachedStatesPromise) return cachedStatesPromise;
-  cachedStatesPromise = fetch("/api/v1/states", { headers: { accept: "application/json" } })
+  cachedStatesPromise = fetch("/api/v1/states", {
+    headers: { accept: "application/json" },
+  })
     .then((r) => (r.ok ? r.json() : null))
     .then((j) => {
-      if (!j?.data || !Array.isArray(j.data) || j.data.length === 0) return null;
+      if (!j?.data || !Array.isArray(j.data) || j.data.length === 0)
+        return null;
       const apiStates: StateOption[] = j.data.map(
-        (s: { slug: string; name?: { en?: string }; name_en?: string; name_te?: string }) => ({
+        (s: {
+          slug: string;
+          name?: { en?: string };
+          name_en?: string;
+          name_te?: string;
+        }) => ({
           slug: s.slug,
           en: s.name?.en ?? s.name_en ?? s.slug,
           te: s.name_te,
-        })
+        }),
       );
       const seen = new Set(["all", ...apiStates.map((x) => x.slug)]);
       return [
@@ -163,7 +201,11 @@ interface AtlasShellProps {
 const CAMERA_WRITE_DELAY_MS = 400;
 
 function filtersFromUrl(state: AtlasUrlState): AtlasFilters {
-  return { tradition: state.traditions, setting: state.settings, facility: state.facilities };
+  return {
+    tradition: state.traditions,
+    setting: state.settings,
+    facility: state.facilities,
+  };
 }
 
 function isRealState(slug: string): boolean {
@@ -172,7 +214,12 @@ function isRealState(slug: string): boolean {
 
 function cameraFromViewport(v: MapViewport | null): MapCamera | null {
   if (!v || !v.userMoved) return null;
-  return { lng: v.center[0], lat: v.center[1], zoom: v.zoom, bearing: v.bearing };
+  return {
+    lng: v.center[0],
+    lat: v.center[1],
+    zoom: v.zoom,
+    bearing: v.bearing,
+  };
 }
 
 export function AtlasShell({
@@ -187,10 +234,16 @@ export function AtlasShell({
 }: AtlasShellProps) {
   const router = useRouter();
   const { language: locale } = useLanguage();
-  const [selectedDistrict, setSelectedDistrict] = useState<string | null>(initialDistrictSlug);
+  const [selectedDistrict, setSelectedDistrict] = useState<string | null>(
+    initialDistrictSlug,
+  );
   // Selection is by temple slug, which is also the map's feature id and the `p` param.
-  const [selectedTemple, setSelectedTemple] = useState<string | null>(initialUrlState.place);
-  const [selectedTempleCoords, setSelectedTempleCoords] = useState<[number, number] | null>(null);
+  const [selectedTemple, setSelectedTemple] = useState<string | null>(
+    initialUrlState.place,
+  );
+  const [selectedTempleCoords, setSelectedTempleCoords] = useState<
+    [number, number] | null
+  >(null);
   const [hoveredTemple, setHoveredTemple] = useState<string | null>(null);
   const [urlHydrated, setUrlHydrated] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
@@ -203,21 +256,37 @@ export function AtlasShell({
   const [sheetHeight, setSheetHeight] = useState(0);
   const [sheetWidth, setSheetWidth] = useState(0);
   const [sheetSnap, setSheetSnap] = useState<SheetSnap>("peek");
-  const [exploreSummary, setExploreSummary] = useState<ExploreSummary | null>(null);
-  const { savedTempleIds: savedIds, toggleSave } = useSavedPlaces();
+  const [exploreSummary, setExploreSummary] = useState<ExploreSummary | null>(
+    null,
+  );
+  const { savedTempleIds: savedIds, toggleSave, removeSave } = useSavedPlaces();
   const savedTempleIds = useMemo(() => new Set(savedIds), [savedIds]);
-  const [filters, setFilters] = useState<AtlasFilters>(() => filtersFromUrl(initialUrlState));
+  const [filters, setFilters] = useState<AtlasFilters>(() =>
+    filtersFromUrl(initialUrlState),
+  );
   // Params this phase reads and writes back unchanged (architecture, era, layers, circuit, view).
   const passThroughRef = useRef(initialUrlState);
   const [initialCamera] = useState<MapCamera | null>(initialUrlState.camera);
   // What the shell last wrote to the address; null means "whatever the address says now".
-  const lastWrittenRef = useRef<{ path: string; state: AtlasUrlState } | null>(null);
+  const lastWrittenRef = useRef<{ path: string; state: AtlasUrlState } | null>(
+    null,
+  );
   // The first write tidies the address the page opened on (e.g. ?district=), so it replaces.
   const firstWriteRef = useRef(true);
 
-  const handleToggleSave = useCallback((templeId: string) => {
-    toggleSave(templeId);
-  }, [toggleSave]);
+  const handleToggleSave = useCallback(
+    (templeSlug: string) => {
+      toggleSave(templeSlug);
+    },
+    [toggleSave],
+  );
+
+  const handleRemoveSave = useCallback(
+    (templeSlug: string) => {
+      removeSave(templeSlug);
+    },
+    [removeSave],
+  );
 
   // Read the address on mount and on back/forward. The server already parsed the same params, so
   // this only matters for history steps and for links from before the revamp (?district=).
@@ -227,7 +296,11 @@ export function AtlasShell({
       const state = parseAtlasState(params);
       passThroughRef.current = state;
       lastWrittenRef.current = null;
-      setSelectedDistrict(districtFromPath(window.location.pathname) || params.get("district") || null);
+      setSelectedDistrict(
+        districtFromPath(window.location.pathname) ||
+          params.get("district") ||
+          null,
+      );
       setSelectedTemple(state.place);
       setSelectedTempleCoords(null);
       setHoveredTemple(null);
@@ -237,7 +310,11 @@ export function AtlasShell({
     syncFromLocation();
     if (window.location.hash === "#near-me") {
       setLocateRequest((n) => n + 1);
-      window.history.replaceState(window.history.state, "", `${window.location.pathname}${window.location.search}`);
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${window.location.pathname}${window.location.search}`,
+      );
     }
     setUrlHydrated(true);
     window.addEventListener("popstate", syncFromLocation);
@@ -247,17 +324,21 @@ export function AtlasShell({
   // Keep the address in step with the view (spec 4.2). A new place, filter or district is a history
   // step; panning only replaces the entry, 400 ms after the camera settles.
   const camera = cameraFromViewport(viewport);
-  const cameraKey = camera ? serializeAtlasState({ ...EMPTY_ATLAS_STATE, camera }) : "";
+  const cameraKey = camera
+    ? serializeAtlasState({ ...EMPTY_ATLAS_STATE, camera })
+    : "";
   useEffect(() => {
     if (!urlHydrated) return;
     const districtState = selectedDistrict
-      ? districts.find((d) => d.slug === selectedDistrict)?.stateSlug ?? stateSlug
+      ? (districts.find((d) => d.slug === selectedDistrict)?.stateSlug ??
+        stateSlug)
       : stateSlug;
-    const path = selectedDistrict && isRealState(districtState)
-      ? `/${districtState}/districts/${selectedDistrict}`
-      : isRealState(stateSlug)
-        ? `/${stateSlug}`
-        : "/";
+    const path =
+      selectedDistrict && isRealState(districtState)
+        ? `/${districtState}/districts/${selectedDistrict}`
+        : isRealState(stateSlug)
+          ? `/${stateSlug}`
+          : "/";
     const next: AtlasUrlState = {
       ...passThroughRef.current,
       camera: camera,
@@ -269,14 +350,18 @@ export function AtlasShell({
     const query = serializeAtlasState(next);
     const url = `${path}${query ? `?${query}` : ""}`;
     const here = `${window.location.pathname}${window.location.search}`;
-    const last = lastWrittenRef.current ?? { path: window.location.pathname, state: parseAtlasState(new URLSearchParams(window.location.search)) };
+    const last = lastWrittenRef.current ?? {
+      path: window.location.pathname,
+      state: parseAtlasState(new URLSearchParams(window.location.search)),
+    };
     const step = last.path !== path || isHistoryStep(last.state, next);
     const write = () => {
       lastWrittenRef.current = { path, state: next };
       const first = firstWriteRef.current;
       firstWriteRef.current = false;
       if (url === here) return;
-      if (step && !first) window.history.pushState(window.history.state, "", url);
+      if (step && !first)
+        window.history.pushState(window.history.state, "", url);
       else window.history.replaceState(window.history.state, "", url);
     };
     if (step) {
@@ -287,20 +372,25 @@ export function AtlasShell({
     return () => window.clearTimeout(timer);
     // camera is read through cameraKey so a new viewport object with the same camera writes nothing
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [urlHydrated, selectedDistrict, selectedTemple, filters, cameraKey, stateSlug, districts]);
+  }, [
+    urlHydrated,
+    selectedDistrict,
+    selectedTemple,
+    filters,
+    cameraKey,
+    stateSlug,
+    districts,
+  ]);
 
-  const handleDistrictSelect = useCallback(
-    (districtSlug: string) => {
-      startTransition(() => {
-        setSelectedDistrict(districtSlug);
-        setSelectedTemple(null);
-        setSelectedTempleCoords(null);
-        setHoveredTemple(null);
-        setDetailsOpen(false);
-      });
-    },
-    []
-  );
+  const handleDistrictSelect = useCallback((districtSlug: string) => {
+    startTransition(() => {
+      setSelectedDistrict(districtSlug);
+      setSelectedTemple(null);
+      setSelectedTempleCoords(null);
+      setHoveredTemple(null);
+      setDetailsOpen(false);
+    });
+  }, []);
 
   // Map pins: select (the sheet shows the card); Details opens the drawer.
   const handleTempleSelect = useCallback((templeId: string) => {
@@ -322,13 +412,17 @@ export function AtlasShell({
     });
   }, []);
 
-  const handleSelectedCoords = useCallback((coords: [number, number] | null) => {
-    setSelectedTempleCoords((prev) => {
-      if (prev === coords) return prev;
-      if (prev && coords && prev[0] === coords[0] && prev[1] === coords[1]) return prev;
-      return coords;
-    });
-  }, []);
+  const handleSelectedCoords = useCallback(
+    (coords: [number, number] | null) => {
+      setSelectedTempleCoords((prev) => {
+        if (prev === coords) return prev;
+        if (prev && coords && prev[0] === coords[0] && prev[1] === coords[1])
+          return prev;
+        return coords;
+      });
+    },
+    [],
+  );
 
   const handleOpenDetails = useCallback((templeId: string) => {
     startTransition(() => {
@@ -350,7 +444,7 @@ export function AtlasShell({
         setDetailsOpen(true);
       });
     },
-    []
+    [],
   );
 
   const handleBackToState = useCallback(() => {
@@ -392,14 +486,16 @@ export function AtlasShell({
 
   // A temple or district in this atlas stays here; anything in another state opens that atlas.
   const inThisAtlas = useCallback(
-    (hitState: string | null) => !isRealState(stateSlug) || hitState === stateSlug,
-    [stateSlug]
+    (hitState: string | null) =>
+      !isRealState(stateSlug) || hitState === stateSlug,
+    [stateSlug],
   );
 
   const handleShowOnMap = useCallback(
     (hit: OmniboxHit) => {
       if (!inThisAtlas(hit.stateSlug)) {
-        if (hit.stateSlug) router.push(`/${hit.stateSlug}?p=${encodeURIComponent(hit.slug)}`);
+        if (hit.stateSlug)
+          router.push(`/${hit.stateSlug}?p=${encodeURIComponent(hit.slug)}`);
         return;
       }
       startTransition(() => {
@@ -410,19 +506,24 @@ export function AtlasShell({
         setDetailsOpen(false);
       });
     },
-    [inThisAtlas, router]
+    [inThisAtlas, router],
   );
 
   const handleFrameDistrict = useCallback(
     (hit: OmniboxHit) => {
-      if (!inThisAtlas(hit.stateSlug) || !districts.some((d) => d.slug === hit.slug)) return false;
+      if (
+        !inThisAtlas(hit.stateSlug) ||
+        !districts.some((d) => d.slug === hit.slug)
+      )
+        return false;
       handleDistrictSelect(hit.slug);
       return true;
     },
-    [inThisAtlas, districts, handleDistrictSelect]
+    [inThisAtlas, districts, handleDistrictSelect],
   );
 
-  const activeFilterCount = filters.tradition.length + filters.setting.length + filters.facility.length;
+  const activeFilterCount =
+    filters.tradition.length + filters.setting.length + filters.facility.length;
   const hasOpenMobileSheet = showFilters || showSaved || detailsOpen;
   // The tabs give way to the explore sheet at full height and while a temple is selected.
   const tabBarHidden = selectedTemple !== null || sheetSnap === "full";
@@ -454,7 +555,7 @@ export function AtlasShell({
       bottom: sheetHeight + bottomStackPx,
       left: sheetWidth,
     }),
-    [sheetHeight, sheetWidth, bottomStackPx, showTokens]
+    [sheetHeight, sheetWidth, bottomStackPx, showTokens],
   );
 
   const handleRouteSelect = useCallback(
@@ -462,16 +563,21 @@ export function AtlasShell({
       handleDistrictSelect(route.districtSlug);
       handleTempleSelect(route.firstTempleId);
     },
-    [handleDistrictSelect, handleTempleSelect]
+    [handleDistrictSelect, handleTempleSelect],
   );
 
-  const handleFilterChange = useCallback((category: FilterCategory, value: string) => {
-    setFilters((prev) => {
-      const current = prev[category];
-      const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
-      return { ...prev, [category]: next };
-    });
-  }, []);
+  const handleFilterChange = useCallback(
+    (category: FilterCategory, value: string) => {
+      setFilters((prev) => {
+        const current = prev[category];
+        const next = current.includes(value)
+          ? current.filter((v) => v !== value)
+          : [...current, value];
+        return { ...prev, [category]: next };
+      });
+    },
+    [],
+  );
 
   const handleClearFilters = useCallback(() => {
     setFilters({ tradition: [], setting: [], facility: [] });
@@ -490,14 +596,14 @@ export function AtlasShell({
       const path = slug === "all" ? "/" : `/${slug}`;
       router.push(`${path}${query ? `?${query}` : ""}`);
     },
-    [filters, router]
+    [filters, router],
   );
 
   // Correctly match by slug or ID
   const selectedDistrictData = selectedDistrict
-    ? districts.find(
-        (d) => d.slug === selectedDistrict || d.id === selectedDistrict
-      ) ?? null
+    ? (districts.find(
+        (d) => d.slug === selectedDistrict || d.id === selectedDistrict,
+      ) ?? null)
     : null;
 
   // 36-state wiring: deduplicated once per browser session via module-level promise
@@ -507,7 +613,9 @@ export function AtlasShell({
     loadIndiaStatesOnce().then((merged) => {
       if (!cancelled && merged) setIndiaStates(merged);
     });
-    return () => { cancelled = true; };
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
@@ -561,7 +669,7 @@ export function AtlasShell({
             onClose={() => setShowSaved(false)}
             savedTempleIds={savedTempleIds}
             onSelectTemple={handleSelectDistrictAndTemple}
-            onRemoveSave={handleToggleSave}
+            onRemoveSave={handleRemoveSave}
             locale={locale}
           />
         )}
@@ -579,12 +687,19 @@ export function AtlasShell({
                   pins={districtSurveyPins(districts, stateSlug)}
                 />
               </div>
-              <section className="atlas-noscript-list" aria-labelledby="atlas-noscript-title">
+              <section
+                className="atlas-noscript-list"
+                aria-labelledby="atlas-noscript-title"
+              >
                 <span className="eyebrow">
-                  {stateSlug === "all" ? "Bharat Kshetra · Living Sacred Atlas of India" : `Bharat Kshetra · ${stateName} Sacred Geography`}
+                  {stateSlug === "all"
+                    ? "Bharat Kshetra · Living Sacred Atlas of India"
+                    : `Bharat Kshetra · ${stateName} Sacred Geography`}
                 </span>
                 <h1 id="atlas-noscript-title">
-                  {stateSlug === "all" ? "Explore National Sacred Geography" : `Explore ${stateName}`}
+                  {stateSlug === "all"
+                    ? "Explore National Sacred Geography"
+                    : `Explore ${stateName}`}
                 </h1>
                 <p>
                   {`${templeCount.toLocaleString()} documented sacred shrines across ${districtCount.toLocaleString()} districts. Pins mark districts with published temples. The list below links to each district.`}
@@ -596,7 +711,11 @@ export function AtlasShell({
                       <>
                         <span className="atlas-noscript-name">
                           {d.nameEn}
-                          {d.nameTe ? <span className="atlas-noscript-native">{d.nameTe}</span> : null}
+                          {d.nameTe ? (
+                            <span className="atlas-noscript-native">
+                              {d.nameTe}
+                            </span>
+                          ) : null}
                         </span>
                         <span className="atlas-noscript-count">
                           {`${d.templeCount.toLocaleString()} ${d.templeCount === 1 ? "temple" : "temples"}`}
@@ -605,7 +724,11 @@ export function AtlasShell({
                     );
                     return (
                       <li key={d.id}>
-                        {href ? <a href={href}>{inner}</a> : <span className="atlas-noscript-row">{inner}</span>}
+                        {href ? (
+                          <a href={href}>{inner}</a>
+                        ) : (
+                          <span className="atlas-noscript-row">{inner}</span>
+                        )}
                       </li>
                     );
                   })}
@@ -642,7 +765,11 @@ export function AtlasShell({
           stateSlug={stateSlug}
           district={
             selectedDistrictData
-              ? { slug: selectedDistrictData.slug, nameEn: selectedDistrictData.nameEn, nameTe: selectedDistrictData.nameTe }
+              ? {
+                  slug: selectedDistrictData.slug,
+                  nameEn: selectedDistrictData.nameEn,
+                  nameTe: selectedDistrictData.nameTe,
+                }
               : null
           }
           onBackToState={handleBackToState}
@@ -665,9 +792,21 @@ export function AtlasShell({
         {showDesktopBottom && (
           <div className="map-bottom-desktop" ref={bottomStackRef}>
             <MapDock
-              districtCount={activeFilterCount > 0 && exploreSummary !== null ? exploreSummary.districtCount : districtCount}
-              templeCount={activeFilterCount > 0 && exploreSummary !== null ? exploreSummary.count : templeCount}
-              templeCountHasMore={activeFilterCount > 0 && exploreSummary !== null ? exploreSummary.hasMore : false}
+              districtCount={
+                activeFilterCount > 0 && exploreSummary !== null
+                  ? exploreSummary.districtCount
+                  : districtCount
+              }
+              templeCount={
+                activeFilterCount > 0 && exploreSummary !== null
+                  ? exploreSummary.count
+                  : templeCount
+              }
+              templeCountHasMore={
+                activeFilterCount > 0 && exploreSummary !== null
+                  ? exploreSummary.hasMore
+                  : false
+              }
               filtered={activeFilterCount > 0 && exploreSummary !== null}
               locale={locale}
               stateName={stateName}
@@ -676,7 +815,9 @@ export function AtlasShell({
             />
             <RouteBand
               stateSlug={stateSlug}
-              stateName={locale === "te" && stateNameTe ? stateNameTe : stateName}
+              stateName={
+                locale === "te" && stateNameTe ? stateNameTe : stateName
+              }
               templeCount={templeCount}
               districtCount={districtCount}
               locale={locale}

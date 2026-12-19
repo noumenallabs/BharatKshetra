@@ -13,8 +13,9 @@ import * as v011 from "./migrations/v011_place_candidates";
 import * as v012 from "./migrations/v012_corrections";
 import * as v014 from "./migrations/v014_place_sync";
 import * as v015 from "./migrations/v015_scoring_indexes";
-import * as v016 from "./migrations/v016_filter_junction_indexes";
-import * as v017 from "./migrations/v017_search_trgm_indexes";
+import * as v016 from "./migrations/v016_correction_submitted_by";
+import * as v017 from "./migrations/v017_filter_junction_indexes";
+import * as v018 from "./migrations/v018_search_trgm_indexes";
 
 // ── Migration Definition Interface ───────────────────────────────────────────
 
@@ -82,11 +83,31 @@ export const MIGRATIONS: MigrationDefinition[] = [
   },
   // Place/dossier model (additive; the public site does not read it yet).
   // v010 (admin identity) and v013 (worker queue) land with the steps that use them.
-  { name: "v009_place_dossier", up: v009.up, down: v009.down, checksum: "sha256:v009_place_dossier" },
-  { name: "v011_place_candidates", up: v011.up, down: v011.down, checksum: "sha256:v011_place_candidates" },
-  { name: "v012_corrections", up: v012.up, down: v012.down, checksum: "sha256:v012_corrections" },
+  {
+    name: "v009_place_dossier",
+    up: v009.up,
+    down: v009.down,
+    checksum: "sha256:v009_place_dossier",
+  },
+  {
+    name: "v011_place_candidates",
+    up: v011.up,
+    down: v011.down,
+    checksum: "sha256:v011_place_candidates",
+  },
+  {
+    name: "v012_corrections",
+    up: v012.up,
+    down: v012.down,
+    checksum: "sha256:v012_corrections",
+  },
   // Step 2: carry legacy temples into places and keep them in sync.
-  { name: "v014_place_sync", up: v014.up, down: v014.down, checksum: "sha256:v014_place_sync" },
+  {
+    name: "v014_place_sync",
+    up: v014.up,
+    down: v014.down,
+    checksum: "sha256:v014_place_sync",
+  },
   {
     name: "v015_scoring_indexes",
     up: v015.up,
@@ -94,16 +115,22 @@ export const MIGRATIONS: MigrationDefinition[] = [
     checksum: "sha256:v015_scoring_indexes",
   },
   {
-    name: "v016_filter_junction_indexes",
+    name: "v016_correction_submitted_by",
     up: v016.up,
     down: v016.down,
-    checksum: "sha256:v016_filter_junction_indexes",
+    checksum: "sha256:v016_correction_submitted_by",
   },
   {
-    name: "v017_search_trgm_indexes",
+    name: "v017_filter_junction_indexes",
     up: v017.up,
     down: v017.down,
-    checksum: "sha256:v017_search_trgm_indexes",
+    checksum: "sha256:v017_filter_junction_indexes",
+  },
+  {
+    name: "v018_search_trgm_indexes",
+    up: v018.up,
+    down: v018.down,
+    checksum: "sha256:v018_search_trgm_indexes",
   },
 ];
 
@@ -127,18 +154,37 @@ async function ensureMigrationsTable(db: Kysely<DB>): Promise<void> {
 // ── Advisory Lock Helpers ────────────────────────────────────────────────────
 
 async function acquireAdvisoryLock(db: Kysely<DB>): Promise<void> {
-  const result = await sql<{ locked: boolean }>`SELECT pg_try_advisory_lock(hashtext(${ADVISORY_LOCK_KEY})) as locked`.execute(db);
-  const locked = (result.rows[0] as unknown as { locked?: boolean; pg_try_advisory_lock?: boolean })?.locked ?? (result.rows[0] as unknown as { pg_try_advisory_lock?: boolean })?.pg_try_advisory_lock;
+  const result = await sql<{
+    locked: boolean;
+  }>`SELECT pg_try_advisory_lock(hashtext(${ADVISORY_LOCK_KEY})) as locked`.execute(
+    db,
+  );
+  const locked =
+    (
+      result.rows[0] as unknown as {
+        locked?: boolean;
+        pg_try_advisory_lock?: boolean;
+      }
+    )?.locked ??
+    (result.rows[0] as unknown as { pg_try_advisory_lock?: boolean })
+      ?.pg_try_advisory_lock;
   if (!locked) {
-    throw new Error("[Dvara DB Migrate] Could not acquire advisory lock - another migration is running");
+    throw new Error(
+      "[Dvara DB Migrate] Could not acquire advisory lock - another migration is running",
+    );
   }
 }
 
 async function releaseAdvisoryLock(db: Kysely<DB>): Promise<void> {
   try {
-    await sql`SELECT pg_advisory_unlock(hashtext(${ADVISORY_LOCK_KEY}))`.execute(db);
+    await sql`SELECT pg_advisory_unlock(hashtext(${ADVISORY_LOCK_KEY}))`.execute(
+      db,
+    );
   } catch (err) {
-    console.warn("[Dvara DB Migrate] Warning: failed to release advisory lock:", err);
+    console.warn(
+      "[Dvara DB Migrate] Warning: failed to release advisory lock:",
+      err,
+    );
   }
 }
 
@@ -152,7 +198,9 @@ export interface AppliedMigrationRecord {
   execution_time_ms: number;
 }
 
-async function getAppliedMigrations(db: Kysely<DB>): Promise<AppliedMigrationRecord[]> {
+async function getAppliedMigrations(
+  db: Kysely<DB>,
+): Promise<AppliedMigrationRecord[]> {
   await ensureMigrationsTable(db);
   const result = await db
     .selectFrom("_migrations")
@@ -202,13 +250,17 @@ export interface MigrateResult {
 /**
  * Runs all pending migrations in order with strict idempotency and lock safety.
  */
-export async function migrateUp(options: { dryRun?: boolean } = {}): Promise<MigrateResult> {
+export async function migrateUp(
+  options: { dryRun?: boolean } = {},
+): Promise<MigrateResult> {
   const db = getDb();
   const startTime = performance.now();
   const appliedNames: string[] = [];
   const alreadyAppliedNames: string[] = [];
 
-  console.log(`[Dvara DB Migrate] Initiating migration sequence (dryRun: ${!!options.dryRun})...`);
+  console.log(
+    `[Dvara DB Migrate] Initiating migration sequence (dryRun: ${!!options.dryRun})...`,
+  );
 
   await acquireAdvisoryLock(db);
 
@@ -222,7 +274,9 @@ export async function migrateUp(options: { dryRun?: boolean } = {}): Promise<Mig
         continue;
       }
 
-      console.log(`[Dvara DB Migrate] Applying migration: ${migration.name}...`);
+      console.log(
+        `[Dvara DB Migrate] Applying migration: ${migration.name}...`,
+      );
       const stepStart = performance.now();
 
       if (!options.dryRun) {
@@ -238,9 +292,13 @@ export async function migrateUp(options: { dryRun?: boolean } = {}): Promise<Mig
           })
           .execute();
 
-        console.log(`[Dvara DB Migrate] Successfully applied ${migration.name} in ${executionTimeMs}ms.`);
+        console.log(
+          `[Dvara DB Migrate] Successfully applied ${migration.name} in ${executionTimeMs}ms.`,
+        );
       } else {
-        console.log(`[Dvara DB Migrate] [DRY-RUN] Would apply ${migration.name}.`);
+        console.log(
+          `[Dvara DB Migrate] [DRY-RUN] Would apply ${migration.name}.`,
+        );
       }
 
       appliedNames.push(migration.name);
@@ -248,7 +306,7 @@ export async function migrateUp(options: { dryRun?: boolean } = {}): Promise<Mig
 
     const totalDurationMs = Math.round(performance.now() - startTime);
     console.log(
-      `[Dvara DB Migrate] Migration complete. Applied: ${appliedNames.length}, Already Applied: ${alreadyAppliedNames.length}, Total Time: ${totalDurationMs}ms.`
+      `[Dvara DB Migrate] Migration complete. Applied: ${appliedNames.length}, Already Applied: ${alreadyAppliedNames.length}, Total Time: ${totalDurationMs}ms.`,
     );
 
     return {
@@ -265,7 +323,9 @@ export async function migrateUp(options: { dryRun?: boolean } = {}): Promise<Mig
 /**
  * Rolls back the latest applied migration.
  */
-export async function migrateDown(): Promise<{ rolledBackName: string | null }> {
+export async function migrateDown(): Promise<{
+  rolledBackName: string | null;
+}> {
   const db = getDb();
   await acquireAdvisoryLock(db);
 
@@ -280,14 +340,20 @@ export async function migrateDown(): Promise<{ rolledBackName: string | null }> 
     const migrationDef = MIGRATIONS.find((m) => m.name === latestApplied.name);
 
     if (!migrationDef) {
-      throw new Error(`Cannot rollback unknown migration: ${latestApplied.name}`);
+      throw new Error(
+        `Cannot rollback unknown migration: ${latestApplied.name}`,
+      );
     }
 
     if (!migrationDef.down) {
-      throw new Error(`Migration ${latestApplied.name} does not provide a down() rollback handler.`);
+      throw new Error(
+        `Migration ${latestApplied.name} does not provide a down() rollback handler.`,
+      );
     }
 
-    console.log(`[Dvara DB Migrate] Rolling back migration: ${latestApplied.name}...`);
+    console.log(
+      `[Dvara DB Migrate] Rolling back migration: ${latestApplied.name}...`,
+    );
     await migrationDef.down(db);
 
     await db
@@ -295,7 +361,9 @@ export async function migrateDown(): Promise<{ rolledBackName: string | null }> 
       .where("name", "=", latestApplied.name)
       .execute();
 
-    console.log(`[Dvara DB Migrate] Rolled back migration: ${latestApplied.name}.`);
+    console.log(
+      `[Dvara DB Migrate] Rolled back migration: ${latestApplied.name}.`,
+    );
     return { rolledBackName: latestApplied.name };
   } finally {
     await releaseAdvisoryLock(db);
@@ -312,8 +380,12 @@ async function main() {
   const isDryRun = args.includes("--dry-run");
 
   if (!process.env.DATABASE_URL) {
-    console.error("[Dvara DB Migrate] FATAL: DATABASE_URL environment variable is missing.");
-    console.error("[Dvara DB Migrate] Database migrations fail-closed when DATABASE_URL is not configured.");
+    console.error(
+      "[Dvara DB Migrate] FATAL: DATABASE_URL environment variable is missing.",
+    );
+    console.error(
+      "[Dvara DB Migrate] Database migrations fail-closed when DATABASE_URL is not configured.",
+    );
     process.exit(1);
   }
 
@@ -324,12 +396,14 @@ async function main() {
     } else if (isDown) {
       await migrateDown();
     } else if (isTest) {
-      console.log("[Dvara DB Migrate] Running idempotency verification test...");
+      console.log(
+        "[Dvara DB Migrate] Running idempotency verification test...",
+      );
       await migrateUp({ dryRun: false });
       const result2 = await migrateUp({ dryRun: false });
       if (result2.appliedCount !== 0) {
         throw new Error(
-          `Idempotency test failed: second run applied ${result2.appliedCount} migrations (expected 0).`
+          `Idempotency test failed: second run applied ${result2.appliedCount} migrations (expected 0).`,
         );
       }
       console.log("[Dvara DB Migrate] Idempotency verification test passed!");

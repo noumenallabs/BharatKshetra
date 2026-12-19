@@ -27,8 +27,8 @@ export function TempleActions({
   templeSlug: string;
 }) {
   const { isSaved, toggleSave } = useSavedPlaces();
-  const key = templeId || templeSlug;
-  const saved = isSaved(templeId) || isSaved(templeSlug);
+  const key = templeSlug || templeId;
+  const saved = isSaved(key);
   const [copied, setCopied] = useState(false);
 
   const handleShare = () => {

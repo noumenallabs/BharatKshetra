@@ -77,7 +77,11 @@
   --color-bk-ink-2: var(--bk-ink-muted);
   --color-bk-ink-3: var(--bk-ink-muted);
   --color-bk-verm: var(--bk-kumkum);
-  --color-bk-verm-soft: color-mix(in srgb, var(--bk-kumkum) 12%, var(--bk-paper-raised));
+  --color-bk-verm-soft: color-mix(
+    in srgb,
+    var(--bk-kumkum) 12%,
+    var(--bk-paper-raised)
+  );
   --color-bk-water: var(--bk-water-label);
   --color-bk-state-line: var(--bk-rule-strong);
   /* One colour per kind of evidence (inscription, scholarship, tradition). */
@@ -91,8 +95,11 @@
    * fall through Telugu, Devanagari and Tamil Tiro faces.
    */
   --font-display: var(--bk-font-display);
-  --font-native: var(--font-telugu), var(--font-devanagari), var(--font-tamil), "Tiro Telugu", serif;
-  --font-sans: var(--font-ui), "Hind Guntur", ui-sans-serif, system-ui, sans-serif;
+  --font-native:
+    var(--font-telugu), var(--font-devanagari), var(--font-tamil),
+    "Tiro Telugu", serif;
+  --font-sans:
+    var(--font-ui), "Hind Guntur", ui-sans-serif, system-ui, sans-serif;
   --font-brand: var(--bk-font-display);
   --font-sacred: var(--bk-font-display);
   --font-tabular: var(--font-sans);
@@ -227,7 +234,10 @@ img {
 .font-tabular,
 [data-tabular="true"] {
   font-family: var(--font-tabular);
-  font-feature-settings: "tnum" 1, "cv04" 1, "zero" 1;
+  font-feature-settings:
+    "tnum" 1,
+    "cv04" 1,
+    "zero" 1;
   font-variant-numeric: tabular-nums lining-nums;
 }
 
@@ -281,4 +291,25 @@ img {
   .admin-records-table thead .col-identity {
     z-index: 4;
   }
+}
+
+/* Warm parchment shimmer for /saved loading skeletons */
+@keyframes savedSkeletonShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.saved-skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bk-paper-sunk) 0%,
+    var(--bk-paper-raised) 50%,
+    var(--bk-paper-sunk) 100%
+  );
+  background-size: 200% 100%;
+  animation: savedSkeletonShimmer 2.4s ease-in-out infinite;
 }

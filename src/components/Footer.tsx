@@ -21,10 +21,15 @@ export function Footer() {
             <p
               className="text-xl leading-tight text-bk-ink"
               style={{
-                fontFamily: language === "te" ? "var(--font-telugu)" : "var(--font-display)",
+                fontFamily:
+                  language === "te"
+                    ? "var(--font-telugu)"
+                    : "var(--font-display)",
               }}
             >
-              {language === "te" ? "భారత క్షేత్ర · జీవించే ఆలయ పటం" : "Bharat Kshetra · Living Temple Atlas"}
+              {language === "te"
+                ? "భారత క్షేత్ర · జీవించే ఆలయ పటం"
+                : "Bharat Kshetra · Living Temple Atlas"}
             </p>
 
             <p className="text-sm leading-relaxed text-bk-ink-2 max-w-md">
@@ -34,7 +39,31 @@ export function Footer() {
             </p>
 
             <p className="text-[13px] text-bk-ink-3">
-              Drawn from a Level A epigraphy corpus, with 36 states and union territories mapped.
+              {language === "te" ? (
+                <>
+                  36 రాష్ట్రాలు మరియు కేంద్రపాలిత ప్రాంతాల విస్తీర్ణంతో, ప్రతి
+                  రికార్డు దాని మూల స్థాయితో గుర్తించబడింది. మా{" "}
+                  <Link
+                    href="/methodology"
+                    className="!text-bk-verm !underline underline-offset-4 hover:!text-bk-ink transition-colors"
+                  >
+                    పరిశోధనా పద్ధతిని
+                  </Link>{" "}
+                  చదవండి.
+                </>
+              ) : (
+                <>
+                  Coverage spans 36 states and union territories, with each
+                  record labeled by source tier. Read our{" "}
+                  <Link
+                    href="/methodology"
+                    className="!text-bk-verm !underline underline-offset-4 hover:!text-bk-ink transition-colors"
+                  >
+                    Methodology
+                  </Link>
+                  .
+                </>
+              )}
             </p>
           </div>
 
@@ -46,27 +75,37 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link href="/" className={linkClass}>
-                  {language === "te" ? "అఖిల భారత ఆలయ పటం" : "Pan-India Living Atlas"}
+                  {language === "te"
+                    ? "అఖిల భారత ఆలయ పటం"
+                    : "Pan-India Living Atlas"}
                 </Link>
               </li>
               <li>
                 <Link href="/circuits" className={linkClass}>
-                  {language === "te" ? "ప్రసిద్ధ యాత్రా పథాలు" : "Curated Pilgrimage Circuits"}
+                  {language === "te"
+                    ? "ప్రసిద్ధ యాత్రా పథాలు"
+                    : "Curated Pilgrimage Circuits"}
                 </Link>
               </li>
               <li>
                 <Link href="/search" className={linkClass}>
-                  {language === "te" ? "ఆలయాల శోధన" : "Search Temples & Districts"}
+                  {language === "te"
+                    ? "ఆలయాల శోధన"
+                    : "Search Temples & Districts"}
                 </Link>
               </li>
               <li>
                 <Link href="/saved" className={linkClass}>
-                  {language === "te" ? "భద్రపరిచిన యాత్రా ప్రణాళిక" : "Saved Pilgrimage Itinerary"}
+                  {language === "te"
+                    ? "భద్రపరిచిన యాత్రా ప్రణాళిక"
+                    : "Saved Pilgrimage Itinerary"}
                 </Link>
               </li>
               <li>
                 <Link href="/andhra-pradesh" className={linkClass}>
-                  {language === "te" ? "ఆంధ్రప్రదేశ్ క్షేత్ర పటం" : "Andhra Pradesh Atlas"}
+                  {language === "te"
+                    ? "ఆంధ్రప్రదేశ్ క్షేత్ర పటం"
+                    : "Andhra Pradesh Atlas"}
                 </Link>
               </li>
             </ul>
@@ -75,32 +114,44 @@ export function Footer() {
           {/* Research & Methodology */}
           <div className="space-y-3">
             <h4 className={headingClass}>
-              {language === "te" ? "పరిశోధన & ప్రమాణాలు" : "Research and evidence"}
+              {language === "te"
+                ? "పరిశోధన & ప్రమాణాలు"
+                : "Research and evidence"}
             </h4>
             <ul className="space-y-2">
               <li>
                 <Link href="/methodology" className={linkClass}>
-                  {language === "te" ? "సాక్ష్యాల వర్గీకరణ పద్ధతి" : "Evidence Classification"}
+                  {language === "te"
+                    ? "సాక్ష్యాల వర్గీకరణ పద్ధతి"
+                    : "Evidence Classification"}
                 </Link>
               </li>
               <li>
                 <Link href="/methodology#sources" className={linkClass}>
-                  {language === "te" ? "శిలా శాసనాల మూలాలు" : "Epigraphical Sources (ASI/TTD)"}
+                  {language === "te"
+                    ? "శిలా శాసనాల మూలాలు"
+                    : "Epigraphical Sources (ASI/TTD)"}
                 </Link>
               </li>
               <li>
                 <Link href="/methodology#freshness" className={linkClass}>
-                  {language === "te" ? "సమయాల తాజా నిబంధనలు" : "Timings Freshness Policy"}
+                  {language === "te"
+                    ? "సమయాల తాజా నిబంధనలు"
+                    : "Timings Freshness Policy"}
                 </Link>
               </li>
               <li>
                 <Link href="/about" className={linkClass}>
-                  {language === "te" ? "సంస్థ లక్ష్యం & సిద్ధాంతం" : "About Bharat Kshetra"}
+                  {language === "te"
+                    ? "సంస్థ లక్ష్యం & సిద్ధాంతం"
+                    : "About Bharat Kshetra"}
                 </Link>
               </li>
               <li>
                 <Link href="/corrections" className={linkClass}>
-                  {language === "te" ? "సవరణల సమర్పణ వేదిక" : "Public Correction Policy"}
+                  {language === "te"
+                    ? "సవరణల సమర్పణ వేదిక"
+                    : "Public Correction Policy"}
                 </Link>
               </li>
             </ul>
@@ -114,7 +165,9 @@ export function Footer() {
             <ul className="space-y-2">
               <li>
                 <Link href="/corrections" className={linkClass}>
-                  {language === "te" ? "క్షేత్ర సమాచారం అందించండి" : "Submit Field Observation"}
+                  {language === "te"
+                    ? "క్షేత్ర సమాచారం అందించండి"
+                    : "Submit Field Observation"}
                 </Link>
               </li>
               <li>
@@ -134,7 +187,8 @@ export function Footer() {
         {/* Bottom line with disclaimer and copyright */}
         <div className="border-t border-bk-rule mt-10 pt-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4 text-[13px] text-bk-ink-3">
           <p>
-            © {new Date().getFullYear()} Bharat Kshetra Living Temple Atlas. Published under open cultural research principles.
+            © {new Date().getFullYear()} Bharat Kshetra Living Temple Atlas.
+            Published under open cultural research principles.
           </p>
           <p className="max-w-xl md:text-right">
             {language === "te"
