@@ -1,6 +1,7 @@
 # Screenshots of the public pages for checking design changes by eye (scripts/visual-snapshots.mjs).
 # Runs on pushes to design/* branches, seeds the full temple set so the map looks like production,
-# and uploads the PNGs as the "visual-snapshots" artifact. It checks nothing and never fails a PR.
+# uploads the PNGs as the "visual-snapshots" artifact and also commits them to the branch
+# snapshots/<branch>, so they can be fetched with git. It checks nothing and never fails a PR.
 name: visual-snapshots
 
 on:
@@ -11,6 +12,9 @@ on:
 concurrency:
   group: visual-snapshots-${{ github.ref }}
   cancel-in-progress: true
+
+permissions:
+  contents: write
 
 jobs:
   snapshots:
@@ -71,3 +75,18 @@ jobs:
           name: visual-snapshots
           path: visual-snapshots/
           retention-days: 14
+      - name: Publish to the snapshots branch
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          [ -d visual-snapshots ] || exit 0
+          cd visual-snapshots
+          # Keep Vercel from deploying the pictures-only branch.
+          echo '{ "git": { "deploymentEnabled": false } }' > vercel.json
+          git init -q -b snapshots
+          git add -A
+          git -c user.name="visual-snapshots" -c user.email="actions@github.com" \
+            commit -q -m "Snapshots of ${GITHUB_SHA}"
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" \
+            "HEAD:refs/heads/snapshots/${GITHUB_REF_NAME}"
