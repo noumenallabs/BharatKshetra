@@ -5,10 +5,9 @@ name: Release
 # - Gate on workflow_run.conclusion == 'success' && workflow_run.event == 'push'
 # - Checkout workflow_run.head_sha / head_branch
 # - Skip chore(release): commits (release-commit feedback loop guard)
-# - Run semantic-release only here, never in CI
-# - Sign release commits via GPG, push release/<version>, open/update PR, approve+auto-merge with GITHUB_TOKEN
-# - Use separate PAT only for gh pr create when GITHUB_TOKEN is blocked
-# - Tag-seeded asset publication kept separate (publish job below)
+# - Run locked semantic-release only here, never in CI
+# - .releaserc.json owns release commits, tags, and GitHub Release creation
+# - Tag-seeded asset publication kept separate (publish-tagged-assets job below)
 
 on:
   workflow_run:
@@ -21,8 +20,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
-  pull-requests: write
+  contents: read
 
 concurrency:
   group: release-main
@@ -30,26 +28,36 @@ concurrency:
 
 jobs:
   release:
-    # Gate: only run after successful CI on push to main
+    # Gate: only run after successful CI on push to main (never on tag pushes)
     if: >-
       github.event_name == 'workflow_dispatch' ||
-      (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')) ||
-      (github.event.workflow_run.conclusion == 'success' &&
+      (github.event_name == 'workflow_run' &&
+       github.event.workflow_run.conclusion == 'success' &&
        github.event.workflow_run.event == 'push')
     runs-on: ubuntu-latest
     timeout-minutes: 20
+    permissions:
+      contents: write
     steps:
       - name: Resolve workflow_run context
         id: ctx
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          WORKFLOW_RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          WORKFLOW_RUN_HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          FALLBACK_SHA: ${{ github.sha }}
+          FALLBACK_BRANCH: ${{ github.ref_name }}
         run: |
-          if [ "${{ github.event_name }}" = "workflow_run" ]; then
-            echo "sha=${{ github.event.workflow_run.head_sha }}" >> "$GITHUB_OUTPUT"
-            echo "branch=${{ github.event.workflow_run.head_branch }}" >> "$GITHUB_OUTPUT"
+          if [ "$EVENT_NAME" = "workflow_run" ]; then
+            SHA="$WORKFLOW_RUN_HEAD_SHA"
+            BRANCH="$WORKFLOW_RUN_HEAD_BRANCH"
           else
-            echo "sha=${{ github.sha }}" >> "$GITHUB_OUTPUT"
-            echo "branch=${{ github.ref_name }}" >> "$GITHUB_OUTPUT"
+            SHA="$FALLBACK_SHA"
+            BRANCH="$FALLBACK_BRANCH"
           fi
-          echo "Resolved sha=${{ steps.ctx.outputs.sha }} branch=${{ steps.ctx.outputs.branch }}"
+          printf 'sha=%s\n' "$SHA" >> "$GITHUB_OUTPUT"
+          printf 'branch=%s\n' "$BRANCH" >> "$GITHUB_OUTPUT"
+          printf 'Resolved sha=%s branch=%s\n' "$SHA" "$BRANCH"
 
       - name: Checkout release SHA
         uses: actions/checkout@v4
@@ -90,14 +98,16 @@ jobs:
         env:
           GPG_PRIVATE_KEY: ${{ secrets.GPG_PRIVATE_KEY }}
           GPG_PASSPHRASE: ${{ secrets.GPG_PASSPHRASE }}
+          GPG_GIT_USER_NAME: ${{ secrets.GPG_GIT_USER_NAME }}
+          GPG_GIT_USER_EMAIL: ${{ secrets.GPG_GIT_USER_EMAIL }}
         run: |
-          echo "$GPG_PRIVATE_KEY" | gpg --batch --import
+          printf '%s\n' "$GPG_PRIVATE_KEY" | gpg --batch --import
           # Configure git to sign commits if GPG user is provided
-          if [ -n "${{ secrets.GPG_GIT_USER_NAME }}" ]; then
-            git config user.name "${{ secrets.GPG_GIT_USER_NAME }}"
+          if [ -n "$GPG_GIT_USER_NAME" ]; then
+            git config user.name "$GPG_GIT_USER_NAME"
           fi
-          if [ -n "${{ secrets.GPG_GIT_USER_EMAIL }}" ]; then
-            git config user.email "${{ secrets.GPG_GIT_USER_EMAIL }}"
+          if [ -n "$GPG_GIT_USER_EMAIL" ]; then
+            git config user.email "$GPG_GIT_USER_EMAIL"
           fi
           # Use gpg signing if key imported
           KEY_ID="$(gpg --list-secret-keys --keyid-format LONG | grep -oP 'sec.*\/\K[A-F0-9]+' | head -n1 || true)"
@@ -112,73 +122,7 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
-        run: npx semantic-release
-
-      - name: Create signed release PR (release/<version>)
-        if: steps.skip.outputs.skip == 'false'
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          # Fallback PAT only for `gh pr create` when GITHUB_TOKEN is blocked
-          AUTO_APPROVE_TOKEN: ${{ secrets.AUTO_APPROVE_TOKEN }}
-          BASE_BRANCH: ${{ steps.ctx.outputs.branch }}
-        run: |
-          # semantic-release writes next version to .next-release-version when configured;
-          # fall back to package.json version if file absent.
-          VERSION=""
-          if [ -f .next-release-version ]; then
-            VERSION="$(cat .next-release-version | tr -d ' \n')"
-          else
-            VERSION="$(node -p "require('./package.json').version")"
-          fi
-          echo "Detected version: $VERSION"
-          # Guard: do not create release branch from unreleased placeholder
-          if [ -z "$VERSION" ] || [ "$VERSION" = "0.0.0" ]; then
-            echo "No release version detected – skipping PR creation."
-            exit 0
-          fi
-          BRANCH="release/$VERSION"
-          # Check if release branch already has this version committed
-          if git rev-parse --verify "$BRANCH" >/dev/null 2>&1; then
-            echo "Branch $BRANCH already exists – updating."
-            git checkout "$BRANCH"
-          else
-            git checkout -b "$BRANCH"
-          fi
-          # If no diff, nothing to commit (semantic-release already committed changelog/version bump)
-          if git diff --quiet && git diff --cached --quiet; then
-            echo "No changes to commit on $BRANCH"
-          else
-            git add -A
-            git commit -m "chore(release): $VERSION [skip ci]" || echo "Nothing to commit"
-          fi
-          git push origin "$BRANCH" --force-with-lease || git push origin "$BRANCH"
-
-          # Choose token for PR creation: GITHUB_TOKEN first, PAT fallback
-          if [ -n "$AUTO_APPROVE_TOKEN" ]; then
-            # Use PAT only for creation if GITHUB_TOKEN creation is blocked; GitHub blocks self-approval anyway
-            echo "AUTO_APPROVE_TOKEN present – will use for gh pr create fallback if needed."
-          fi
-
-          # Open or update PR from release/<version> to base branch
-          if gh pr view "$BRANCH" --json number >/dev/null 2>&1; then
-            echo "PR for $BRANCH already exists."
-          else
-            echo "$GITHUB_TOKEN" | gh auth login --with-token || true
-            if ! gh pr create --title "chore(release): $VERSION" --body "Automated release $VERSION (semantic-release). Merge to publish." --base "$BASE_BRANCH" --head "$BRANCH"; then
-              echo "GITHUB_TOKEN pr create failed – retrying with AUTO_APPROVE_TOKEN"
-              if [ -n "$AUTO_APPROVE_TOKEN" ]; then
-                echo "$AUTO_APPROVE_TOKEN" | gh auth login --with-token
-                gh pr create --title "chore(release): $VERSION" --body "Automated release $VERSION (semantic-release). Merge to publish." --base "$BASE_BRANCH" --head "$BRANCH"
-              else
-                exit 1
-              fi
-            fi
-          fi
-
-          # Approve and auto-merge with GITHUB_TOKEN (never same identity as PAT creation)
-          echo "$GITHUB_TOKEN" | gh auth login --with-token
-          gh pr review "$BRANCH" --approve --body "Auto-approving release $VERSION" || echo "Approve skipped (may need separate approver)."
-          gh pr merge "$BRANCH" --auto --squash || gh pr merge "$BRANCH" --auto --merge || echo "Auto-merge enable failed – check branch protection."
+        run: pnpm exec semantic-release
 
   # Tag-seeded asset publication – separate from semantic-release version bump
   publish-tagged-assets:
@@ -187,6 +131,8 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     services:
       postgres:
         image: postgis/postgis:17-3.5
@@ -213,11 +159,34 @@ jobs:
           DATABASE_URL: postgresql://dvara_user:dvara_password@localhost:5432/dvara_db
           NEXTAUTH_SECRET: ci-secret-32-chars-minimum-length!!
           ALLOW_DEV_BYPASS: "false"
+      - name: Package release artifacts and checksums
+        id: package
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          mkdir -p release-assets
+          SAFE_TAG="${TAG_NAME//\//-}"
+          ARCHIVE="bharatkshetra-${SAFE_TAG}.tar.gz"
+          tar -czf "release-assets/${ARCHIVE}" .next public package.json pnpm-lock.yaml next.config.ts
+          (cd release-assets && sha256sum "$ARCHIVE" > SHA256SUMS.txt)
+          printf 'archive_path=%s\n' "release-assets/${ARCHIVE}" >> "$GITHUB_OUTPUT"
+          printf 'checksums_path=%s\n' "release-assets/SHA256SUMS.txt" >> "$GITHUB_OUTPUT"
+      - name: Attest build provenance
+        uses: actions/attest-build-provenance@v2
+        with:
+          subject-path: |
+            ${{ steps.package.outputs.archive_path }}
+            ${{ steps.package.outputs.checksums_path }}
       - name: Publish tagged release assets
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG_NAME: ${{ github.ref_name }}
+          ARCHIVE_PATH: ${{ steps.package.outputs.archive_path }}
+          CHECKSUMS_PATH: ${{ steps.package.outputs.checksums_path }}
         run: |
-          echo "Tag push detected: $GITHUB_REF – publishing assets without extra version bump."
-          # Placeholder: build artifacts and attach to GitHub Release for the tag
-          # Example: gh release create "$GITHUB_REF_NAME" --generate-notes ./out/**  (adapt to repo)
-          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --generate-notes --title "$GITHUB_REF_NAME"
+          printf 'Tag push detected: %s – publishing assets without extra version bump.\n' "$TAG_NAME"
+          if gh release view "$TAG_NAME" >/dev/null 2>&1; then
+            gh release upload "$TAG_NAME" "$ARCHIVE_PATH" "$CHECKSUMS_PATH" --clobber
+          else
+            gh release create "$TAG_NAME" "$ARCHIVE_PATH" "$CHECKSUMS_PATH" --generate-notes --title "$TAG_NAME"
+          fi

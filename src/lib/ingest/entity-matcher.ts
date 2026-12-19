@@ -84,6 +84,239 @@ export interface CoarseDuplicateResult {
   reasons: string[];
 }
 
+// Narrower than the local-tier marker list: "amman"/"alayam"/"kovil" are
+// ordinary standalone name parts, not sub-shrine evidence at district scale.
+const COARSE_SUB_SHRINE_MARKERS = [
+  "sannidhi",
+  "sannidhanam",
+  "thayar",
+  "gopuram",
+  "pushkarini",
+  "kalyana mandapam",
+  "parivara",
+  "upalaya",
+  "sub-shrine",
+  "sub shrine",
+  "sanctum",
+] as const;
+
+function hasCoarseSubMarker(name: string): boolean {
+  const lower = name.toLowerCase();
+  return COARSE_SUB_SHRINE_MARKERS.some((marker) => lower.includes(marker));
+}
+
+interface IndexedCoarseEntity {
+  entity: ExistingEntity;
+  tokens: string[];
+  tokenSet: Set<string>;
+  order: number;
+}
+
+export interface CoarseDistrictIndex {
+  singleTokenBuckets: Map<string, IndexedCoarseEntity[]>;
+  multiTokenBuckets: Map<string, IndexedCoarseEntity[]>;
+  nextOrder: number;
+}
+
+// Subset rule: the smaller token set must be fully contained in the larger
+// ("Palnadu Kotappakonda Trikoteswara" matches "Kotappakonda Trikoteswara"),
+// with at least 2 shared distinctive tokens so pairs sharing one common
+// word cannot match. Single-token names require exact equality.
+function isTokenSubset(
+  candTokens: string[],
+  candTokenSet: Set<string> | null,
+  entTokens: string[],
+  entTokenSet: Set<string>
+): boolean {
+  if (candTokens.length <= entTokens.length) {
+    if (candTokens.length < 2) {
+      return candTokens.length === 1 && entTokens.length === 1 && candTokens[0] === entTokens[0];
+    }
+    return candTokens.every((t) => entTokenSet.has(t));
+  }
+  if (entTokens.length < 2) return false;
+  const set = candTokenSet ?? new Set(candTokens);
+  return entTokens.every((t) => set.has(t));
+}
+
+function buildCoarseDuplicateResult(
+  candTokens: string[],
+  candKey: string,
+  bestEntity: ExistingEntity,
+  bestEntityTokenCount: number,
+  bestDistance: number
+): CoarseDuplicateResult {
+  const candSingle = candTokens.length === 1;
+  const name = bestEntity.name;
+  // Single-token generic names never auto-merge: two neighboring villages can
+  // each have a "Ramalayam" 400m apart. They cap at human review.
+  // Two-token pairs (e.g. "sai baba") merge only within the tight local-style
+  // radius: such pairings are common enough to occur twice in one neighborhood.
+  const sharedCount = Math.min(candTokens.length, bestEntityTokenCount);
+  const mergeRadius = sharedCount >= 3 ? COARSE_MERGE_DISTANCE_METERS : CLUSTER_DISTANCE_THRESHOLD_METERS;
+  if (bestDistance <= mergeRadius && !candSingle) {
+    return {
+      matchedEntityId: bestEntity.id,
+      distanceMeters: bestDistance,
+      confidence: 0.8,
+      tier: "merge",
+      reasons: [
+        `Name-identical ("${candKey}") same-district pair ${bestDistance}m apart (${name}); auto-merge safe`,
+      ],
+    };
+  }
+  if (bestDistance <= COARSE_CONFLICT_DISTANCE_METERS) {
+    return {
+      matchedEntityId: bestEntity.id,
+      distanceMeters: bestDistance,
+      confidence: 0.6,
+      tier: "review",
+      reasons: [
+        `Name-identical ("${candKey}") same-district pair ${bestDistance}m apart (${name}); needs human merge review`,
+      ],
+    };
+  }
+  return {
+    matchedEntityId: bestEntity.id,
+    distanceMeters: bestDistance,
+    confidence: 0.5,
+    tier: "conflict",
+    reasons: [
+      `Name-identical ("${candKey}") but ${(bestDistance / 1000).toFixed(1)}km apart (${name}); coordinate conflict, not a merge`,
+    ],
+  };
+}
+
+/**
+ * Appends an existing or newly inserted temple into a prebuilt coarse district
+ * token index, skipping sub-shrines, marker-flagged shrines, and empty names.
+ */
+export function addToCoarseDistrictIndex(index: CoarseDistrictIndex, entity: ExistingEntity): void {
+  if (entity.shrineType === "sub_shrine") return;
+  if (hasCoarseSubMarker(entity.name)) return;
+  const tokens = normalizeTempleNameForMatch(entity.name);
+  if (tokens.length === 0) return;
+
+  const tokenSet = new Set(tokens);
+  const entry: IndexedCoarseEntity = {
+    entity,
+    tokens,
+    tokenSet,
+    order: index.nextOrder++,
+  };
+
+  if (tokens.length === 1) {
+    const token = tokens[0];
+    let bucket = index.singleTokenBuckets.get(token);
+    if (!bucket) {
+      bucket = [];
+      index.singleTokenBuckets.set(token, bucket);
+    }
+    bucket.push(entry);
+    return;
+  }
+
+  for (const token of tokenSet) {
+    let bucket = index.multiTokenBuckets.get(token);
+    if (!bucket) {
+      bucket = [];
+      index.multiTokenBuckets.set(token, bucket);
+    }
+    bucket.push(entry);
+  }
+}
+
+/**
+ * Builds a per-district token index for fast coarse duplicate lookups across
+ * many candidates in the same district.
+ */
+export function buildCoarseDistrictIndex(entities: ExistingEntity[]): CoarseDistrictIndex {
+  const index: CoarseDistrictIndex = {
+    singleTokenBuckets: new Map(),
+    multiTokenBuckets: new Map(),
+    nextOrder: 0,
+  };
+  for (const entity of entities) {
+    addToCoarseDistrictIndex(index, entity);
+  }
+  return index;
+}
+
+/**
+ * Indexed district-wide coarse duplicate detection. Produces results identical
+ * to `findCoarseDuplicate` while avoiding O(D) per-candidate tokenization.
+ */
+export function findCoarseDuplicateInIndex(
+  candidate: MatchCandidate,
+  index: CoarseDistrictIndex
+): CoarseDuplicateResult | null {
+  const candTokens = normalizeTempleNameForMatch(candidate.name);
+  if (candTokens.length === 0) return null;
+  if (hasCoarseSubMarker(candidate.name)) return null;
+
+  const candKey = candTokens.join(" ");
+  let best: { entry: IndexedCoarseEntity; distance: number } | null = null;
+
+  const consider = (entry: IndexedCoarseEntity, isSingle: boolean) => {
+    const distance = calculateGeodesicDistanceMeters(
+      candidate.latitude,
+      candidate.longitude,
+      entry.entity.latitude,
+      entry.entity.longitude
+    );
+    // Single-token generic names pair only when close: statewide there are
+    // hundreds of genuinely distinct "Hanuman Temple" shrines.
+    if (isSingle && distance > GENERIC_NAME_PAIR_DISTANCE_METERS) return;
+    if (
+      !best ||
+      distance < best.distance ||
+      (distance === best.distance && entry.order < best.entry.order)
+    ) {
+      best = { entry, distance };
+    }
+  };
+
+  if (candTokens.length === 1) {
+    const bucket = index.singleTokenBuckets.get(candTokens[0]);
+    if (!bucket) return null;
+    for (const entry of bucket) {
+      consider(entry, true);
+    }
+  } else if (candTokens.length === 2) {
+    const b0 = index.multiTokenBuckets.get(candTokens[0]);
+    const b1 = index.multiTokenBuckets.get(candTokens[1]);
+    if (!b0 || !b1) return null;
+    const [smaller, otherToken] = b0.length <= b1.length ? [b0, candTokens[1]] : [b1, candTokens[0]];
+    for (const entry of smaller) {
+      if (!entry.tokenSet.has(otherToken)) continue;
+      consider(entry, false);
+    }
+  } else {
+    const candTokenSet = new Set(candTokens);
+    const seen = new Set<number>();
+    for (const token of candTokenSet) {
+      const bucket = index.multiTokenBuckets.get(token);
+      if (!bucket) continue;
+      for (const entry of bucket) {
+        if (seen.has(entry.order)) continue;
+        seen.add(entry.order);
+        if (!isTokenSubset(candTokens, candTokenSet, entry.tokens, entry.tokenSet)) continue;
+        consider(entry, false);
+      }
+    }
+  }
+
+  if (!best) return null;
+  const matched = best as { entry: IndexedCoarseEntity; distance: number };
+  return buildCoarseDuplicateResult(
+    candTokens,
+    candKey,
+    matched.entry.entity,
+    matched.entry.tokens.length,
+    matched.distance
+  );
+}
+
 /**
  * District-wide second-chance duplicate detection for coarse geotags
  * (article-level or village-centroid coordinates that miss the 250m local
@@ -96,33 +329,20 @@ export function findCoarseDuplicate(
 ): CoarseDuplicateResult | null {
   const candTokens = normalizeTempleNameForMatch(candidate.name);
   if (candTokens.length === 0) return null;
+  if (hasCoarseSubMarker(candidate.name)) return null;
+
   const candKey = candTokens.join(" ");
   const candSingle = candTokens.length === 1;
+  const candTokenSet = candSingle ? null : new Set(candTokens);
 
-  // Subset rule: the smaller token set must be fully contained in the larger
-  // ("Palnadu Kotappakonda Trikoteswara" matches "Kotappakonda Trikoteswara"),
-  // with at least 2 shared distinctive tokens so pairs sharing one common
-  // word cannot match. Single-token names require exact equality.
-  const tokenSubset = (a: string[], b: string[]): boolean => {
-    const [small, large] = a.length <= b.length ? [a, b] : [b, a];
-    if (small.length < 2) return small.length === 1 && large.length === 1 && small[0] === large[0];
-    const largeSet = new Set(large);
-    return small.every((t) => largeSet.has(t));
-  };
-
-  // Narrower than the local-tier marker list: "amman"/"alayam"/"kovil" are
-  // ordinary standalone name parts, not sub-shrine evidence at district scale.
-  const coarseSubMarker = (n: string) => {
-    const lower = n.toLowerCase();
-    return ["sannidhi", "sannidhanam", "thayar", "gopuram", "pushkarini", "kalyana mandapam", "parivara", "upalaya", "sub-shrine", "sub shrine", "sanctum"].some((m) => lower.includes(m));
-  };
-
-  let best: { entity: ExistingEntity; distance: number } | null = null;
+  let best: { entity: ExistingEntity; entTokenCount: number; distance: number } | null = null;
   for (const entity of districtEntities) {
     if (entity.shrineType === "sub_shrine") continue;
-    if (coarseSubMarker(candidate.name) || coarseSubMarker(entity.name)) continue;
+    if (hasCoarseSubMarker(entity.name)) continue;
     const entTokens = normalizeTempleNameForMatch(entity.name);
-    if (entTokens.length === 0 || !tokenSubset(candTokens, entTokens)) continue;
+    if (entTokens.length === 0) continue;
+    const entTokenSet = new Set(entTokens);
+    if (!isTokenSubset(candTokens, candTokenSet, entTokens, entTokenSet)) continue;
     const distance = calculateGeodesicDistanceMeters(
       candidate.latitude,
       candidate.longitude,
@@ -132,48 +352,13 @@ export function findCoarseDuplicate(
     // Single-token generic names pair only when close: statewide there are
     // hundreds of genuinely distinct "Hanuman Temple" shrines.
     if (candSingle && distance > GENERIC_NAME_PAIR_DISTANCE_METERS) continue;
-    if (!best || distance < best.distance) best = { entity, distance };
+    if (!best || distance < best.distance) {
+      best = { entity, entTokenCount: entTokens.length, distance };
+    }
   }
   if (!best) return null;
 
-  const name = best.entity.name;
-  // Single-token generic names never auto-merge: two neighboring villages can
-  // each have a "Ramalayam" 400m apart. They cap at human review.
-  // Two-token pairs (e.g. "sai baba") merge only within the tight local-style
-  // radius: such pairings are common enough to occur twice in one neighborhood.
-  const sharedCount = Math.min(candTokens.length, normalizeTempleNameForMatch(name).length);
-  const mergeRadius = sharedCount >= 3 ? COARSE_MERGE_DISTANCE_METERS : CLUSTER_DISTANCE_THRESHOLD_METERS;
-  if (best.distance <= mergeRadius && !candSingle) {
-    return {
-      matchedEntityId: best.entity.id,
-      distanceMeters: best.distance,
-      confidence: 0.8,
-      tier: "merge",
-      reasons: [
-        `Name-identical ("${candKey}") same-district pair ${best.distance}m apart (${name}); auto-merge safe`,
-      ],
-    };
-  }
-  if (best.distance <= COARSE_CONFLICT_DISTANCE_METERS) {
-    return {
-      matchedEntityId: best.entity.id,
-      distanceMeters: best.distance,
-      confidence: 0.6,
-      tier: "review",
-      reasons: [
-        `Name-identical ("${candKey}") same-district pair ${best.distance}m apart (${name}); needs human merge review`,
-      ],
-    };
-  }
-  return {
-    matchedEntityId: best.entity.id,
-    distanceMeters: best.distance,
-    confidence: 0.5,
-    tier: "conflict",
-    reasons: [
-      `Name-identical ("${candKey}") but ${(best.distance / 1000).toFixed(1)}km apart (${name}); coordinate conflict, not a merge`,
-    ],
-  };
+  return buildCoarseDuplicateResult(candTokens, candKey, best.entity, best.entTokenCount, best.distance);
 }
 
 // Earth's mean radius in meters (WGS84 spherical approximation)
