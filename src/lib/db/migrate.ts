@@ -12,6 +12,8 @@ import * as v009 from "./migrations/v009_place_dossier";
 import * as v011 from "./migrations/v011_place_candidates";
 import * as v012 from "./migrations/v012_corrections";
 import * as v014 from "./migrations/v014_place_sync";
+import * as v015 from "./migrations/v015_filter_junction_indexes";
+import * as v016 from "./migrations/v016_search_trgm_indexes";
 
 // ── Migration Definition Interface ───────────────────────────────────────────
 
@@ -84,6 +86,18 @@ export const MIGRATIONS: MigrationDefinition[] = [
   { name: "v012_corrections", up: v012.up, down: v012.down, checksum: "sha256:v012_corrections" },
   // Step 2: carry legacy temples into places and keep them in sync.
   { name: "v014_place_sync", up: v014.up, down: v014.down, checksum: "sha256:v014_place_sync" },
+  {
+    name: "v015_filter_junction_indexes",
+    up: v015.up,
+    down: v015.down,
+    checksum: "sha256:v015_filter_junction_indexes",
+  },
+  {
+    name: "v016_search_trgm_indexes",
+    up: v016.up,
+    down: v016.down,
+    checksum: "sha256:v016_search_trgm_indexes",
+  },
 ];
 
 // ── Migration Table Initialization ───────────────────────────────────────────

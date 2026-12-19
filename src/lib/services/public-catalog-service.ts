@@ -3,6 +3,15 @@ import { geographyRepository } from "@/lib/repositories/geography-repository";
 import { templeRepository, type TempleFilterParams } from "@/lib/repositories/temple-repository";
 import type { Filters, Locale, TempleSummary } from "@/lib/domain/schemas";
 import { inPublicProjection } from "@/lib/repositories/public-gate";
+import {
+  SEARCH_DEFAULT_LIMIT,
+  SEARCH_MAX_LIMIT,
+  decodeSearchCursor,
+  encodeSearchCursor,
+  parseSearchSetting,
+  parseSearchType,
+  type SearchTypeParam,
+} from "@/lib/search/search-cursor";
 
 export interface PublicState {
   id: string;
@@ -68,6 +77,12 @@ export interface PublicSearchResult {
     /** The owning state; for a state result, its own slug. */
     stateSlug?: string;
     districtName?: string;
+    /** Primary landscape setting slug from `temple_settings` + `settings` (temples only, omitted when absent). */
+    setting?: string;
+    /** All landscape setting slugs for the temple (omitted when empty). */
+    settings?: string[];
+    /** Primary tradition or deity label from `temple_traditions` + `traditions` (temples only, omitted when absent). */
+    deity?: string;
     evidenceTier?: string;
     rankScore?: number;
   }>;
@@ -420,13 +435,38 @@ export class PublicCatalogService {
   async search(
     query: string,
     locale: Locale = "en",
-    options: { limit?: number; cursor?: string; stateSlug?: string } = {}
+    options: {
+      limit?: number;
+      cursor?: string;
+      stateSlug?: string;
+      type?: SearchTypeParam | string;
+      setting?: string;
+    } = {}
   ): Promise<PublicSearchResult> {
     const db = getDb();
     const q = query.trim();
-    if (!q) return { query: "", results: [], nextCursor: null };
 
-    const limit = Math.min(Math.max(options.limit ?? 10, 1), 20);
+    const normalizedType = parseSearchType(options.type);
+    if (normalizedType === null) {
+      throw Object.assign(new Error("type must be one of: all, temple, district, circuit, route, state."), {
+        status: 400,
+      });
+    }
+
+    const normalizedSetting = parseSearchSetting(options.setting);
+    if (normalizedSetting === null) {
+      throw Object.assign(new Error("setting must be a valid landscape setting slug."), {
+        status: 400,
+      });
+    }
+
+    const offset = options.cursor ? decodeSearchCursor(options.cursor) : 0;
+
+    if (!q && !normalizedSetting) {
+      return { query: "", results: [], nextCursor: null };
+    }
+
+    const limit = Math.min(Math.max(options.limit ?? SEARCH_DEFAULT_LIMIT, 1), SEARCH_MAX_LIMIT);
     const isStateFiltered = Boolean(options.stateSlug && options.stateSlug !== "all" && options.stateSlug !== "pan-india");
     let stateId: string | null = null;
     if (isStateFiltered) {
@@ -435,174 +475,348 @@ export class PublicCatalogService {
       stateId = state.id;
     }
 
-    // 1. Search Published Temples
-    let templeQuery = db
-      .selectFrom("temples as t")
-      .innerJoin("districts as d", "d.id", "t.district_id")
-      .innerJoin("states as s", "s.id", "t.state_id")
-      .select([
-        "t.id",
-        "t.canonical_slug as slug",
-        "t.name_en as nameEn",
-        "t.name_te as nameTe",
-        "t.locality_en as localityEn",
-        "t.locality_te as localityTe",
-        "d.name_en as districtName",
-        "d.slug as districtSlug",
-        "s.name_en as stateName",
-        "s.slug as stateSlug",
-        "t.prominence",
-        "t.evidence_tier as evidenceTier",
-      ])
-      .select(
-        sql<number>`(
-          -- FTS English rank (weight: 5.0)
-          coalesce(ts_rank_cd(t.search_document_en, plainto_tsquery('english', unaccent(${q}))), 0) * 5.0
-          -- Trigram similarity on English name (weight: 4.0)
-          + (similarity(unaccent(t.name_en), unaccent(${q})) * 4.0)
-          -- Trigram similarity on Telugu name (weight: 4.0)
-          + (similarity(coalesce(t.name_te, ''), ${q}) * 4.0)
-          -- Exact name match boost (weight: 8.0)
-          + (CASE WHEN lower(unaccent(t.name_en)) = lower(unaccent(${q})) OR t.name_te = ${q} THEN 8.0 ELSE 0.0 END)
-          -- Name prefix match boost (weight: 4.0)
-          + (CASE WHEN lower(unaccent(t.name_en)) LIKE lower(unaccent(${q})) || '%' OR t.name_te LIKE ${q} || '%' THEN 4.0 ELSE 0.0 END)
-          -- Editorial prominence boost (weight: 1.0)
-          + (CASE WHEN t.prominence = 'flagship' THEN 1.0 ELSE 0.0 END)
-          -- Evidence tier ordering: governed above source-attributed above community
-          + (CASE t.evidence_tier WHEN 'governed' THEN 1.0 WHEN 'source_attributed' THEN 0.5 ELSE 0.0 END)
-        )`.as("rankScore")
-      )
-      .where("t.status", "=", "published")
-      .where(inPublicProjection("t.id"))
-      .where((eb) =>
-        eb.or([
-          sql<boolean>`t.search_document_en @@ plainto_tsquery('english', unaccent(${q}))`,
-          sql<boolean>`similarity(unaccent(t.name_en), unaccent(${q})) > 0.2`,
-          sql<boolean>`similarity(coalesce(t.name_te, ''), ${q}) > 0.2`,
-          sql<boolean>`unaccent(t.name_en) ILIKE '%' || unaccent(${q}) || '%'`,
-          sql<boolean>`t.name_te ILIKE '%' || ${q} || '%'`,
-          sql<boolean>`unaccent(t.locality_en) ILIKE '%' || unaccent(${q}) || '%'`,
-          eb.exists(
-            eb
-              .selectFrom("temple_names as tn")
-              .whereRef("tn.temple_id", "=", "t.id")
-              .where((ebTn) =>
-                ebTn.or([
-                  sql<boolean>`similarity(unaccent(tn.text), unaccent(${q})) > 0.25`,
-                  sql<boolean>`unaccent(tn.text) ILIKE '%' || unaccent(${q}) || '%'`,
-                ])
-              )
-          ),
-        ])
-      );
-
-    if (stateId) {
-      templeQuery = templeQuery.where("t.state_id", "=", stateId);
+    // Only temples carry landscape settings. If a setting filter is active with a non-temple type, return empty.
+    if (normalizedSetting && normalizedType !== "all" && normalizedType !== "temple") {
+      return { query: q, results: [], nextCursor: null };
     }
 
-    const templeResults = await templeQuery
-      .orderBy(sql`"rankScore"`, "desc")
-      .orderBy("t.name_en", "asc")
-      .limit(limit)
-      .execute();
+    const includeTemples = normalizedType === "all" || normalizedType === "temple";
+    const includeDistricts = !normalizedSetting && Boolean(q) && (normalizedType === "all" || normalizedType === "district");
+    const includeCircuits = !normalizedSetting && Boolean(q) && (normalizedType === "all" || normalizedType === "circuit");
+    const includeStates = !normalizedSetting && Boolean(q) && !stateId && (normalizedType === "all" || normalizedType === "state");
+
+    const isSingleSource =
+      Number(includeTemples) + Number(includeDistricts) + Number(includeCircuits) + Number(includeStates) === 1;
+    const singleFetchLimit = limit + 1;
+    const mergedFetchLimit = offset + limit + 1;
+
+    // 1. Search Published Temples using indexed immutable_unaccent() trigram & FTS predicates
+    // inside a read-only transaction when `q` is present so SET LOCAL pg_trgm.similarity_threshold
+    // never leaks to pooled connections.
+    type TempleSearchRow = {
+      id: string;
+      slug: string;
+      nameEn: string;
+      nameTe: string | null;
+      localityEn: string;
+      localityTe: string | null;
+      districtName: string;
+      districtSlug: string;
+      stateName: string;
+      stateSlug: string;
+      prominence: string;
+      evidenceTier: string;
+      rankScore: number;
+    };
+
+    const templePromise: Promise<TempleSearchRow[]> = !includeTemples
+      ? Promise.resolve([])
+      : q
+        ? db
+            .transaction()
+            .setAccessMode("read only")
+            .execute(async (trx) => {
+              await sql`SET LOCAL pg_trgm.similarity_threshold = 0.2`.execute(trx);
+
+              let directMatches = trx
+                .selectFrom("temples as t")
+                .select("t.id as id")
+                .where("t.status", "=", "published")
+                .where((eb) =>
+                  eb.or([
+                    sql<boolean>`t.search_document_en @@ plainto_tsquery('english', immutable_unaccent(${q}))`,
+                    sql<boolean>`immutable_unaccent(t.name_en) % immutable_unaccent(${q})`,
+                    sql<boolean>`t.name_te % ${q}`,
+                    sql<boolean>`immutable_unaccent(t.name_en) ILIKE '%' || immutable_unaccent(${q}) || '%'`,
+                    sql<boolean>`t.name_te ILIKE '%' || ${q} || '%'`,
+                    sql<boolean>`immutable_unaccent(t.locality_en) ILIKE '%' || immutable_unaccent(${q}) || '%'`,
+                  ])
+                );
+
+              if (stateId) {
+                directMatches = directMatches.where("t.state_id", "=", stateId);
+              }
+
+              const altNameMatches = trx
+                .selectFrom("temple_names as tn")
+                .select("tn.temple_id as id")
+                .where((ebTn) =>
+                  ebTn.or([
+                    sql<boolean>`(immutable_unaccent(tn.text) % immutable_unaccent(${q}) AND similarity(immutable_unaccent(tn.text), immutable_unaccent(${q})) > 0.25)`,
+                    sql<boolean>`immutable_unaccent(tn.text) ILIKE '%' || immutable_unaccent(${q}) || '%'`,
+                  ])
+                );
+
+              let templeQuery = trx
+                .with("candidate_ids", () => directMatches.union(altNameMatches))
+                .selectFrom("candidate_ids as c")
+                .innerJoin("temples as t", "t.id", "c.id")
+                .innerJoin("districts as d", "d.id", "t.district_id")
+                .innerJoin("states as s", "s.id", "t.state_id")
+                .select([
+                  "t.id",
+                  "t.canonical_slug as slug",
+                  "t.name_en as nameEn",
+                  "t.name_te as nameTe",
+                  "t.locality_en as localityEn",
+                  "t.locality_te as localityTe",
+                  "d.name_en as districtName",
+                  "d.slug as districtSlug",
+                  "s.name_en as stateName",
+                  "s.slug as stateSlug",
+                  "t.prominence",
+                  "t.evidence_tier as evidenceTier",
+                ])
+                .select(
+                  sql<number>`(
+                    -- FTS English rank (weight: 5.0)
+                    coalesce(ts_rank_cd(t.search_document_en, plainto_tsquery('english', unaccent(${q}))), 0) * 5.0
+                    -- Trigram similarity on English name (weight: 4.0)
+                    + (similarity(unaccent(t.name_en), unaccent(${q})) * 4.0)
+                    -- Trigram similarity on Telugu name (weight: 4.0)
+                    + (similarity(coalesce(t.name_te, ''), ${q}) * 4.0)
+                    -- Exact name match boost (weight: 8.0)
+                    + (CASE WHEN lower(unaccent(t.name_en)) = lower(unaccent(${q})) OR t.name_te = ${q} THEN 8.0 ELSE 0.0 END)
+                    -- Name prefix match boost (weight: 4.0)
+                    + (CASE WHEN lower(unaccent(t.name_en)) LIKE lower(unaccent(${q})) || '%' OR t.name_te LIKE ${q} || '%' THEN 4.0 ELSE 0.0 END)
+                    -- Editorial prominence boost (weight: 1.0)
+                    + (CASE WHEN t.prominence = 'flagship' THEN 1.0 ELSE 0.0 END)
+                    -- Evidence tier ordering: governed above source-attributed above community
+                    + (CASE t.evidence_tier WHEN 'governed' THEN 1.0 WHEN 'source_attributed' THEN 0.5 ELSE 0.0 END)
+                  )`.as("rankScore")
+                )
+                .where("t.status", "=", "published")
+                .where(inPublicProjection("t.id"));
+
+              if (normalizedSetting) {
+                templeQuery = templeQuery.where((eb) =>
+                  eb.exists(
+                    eb
+                      .selectFrom("temple_settings as ts")
+                      .innerJoin("settings as stg", "stg.id", "ts.setting_id")
+                      .whereRef("ts.temple_id", "=", "t.id")
+                      .where("stg.slug", "=", normalizedSetting)
+                  )
+                );
+              }
+
+              if (stateId) {
+                templeQuery = templeQuery.where("t.state_id", "=", stateId);
+              }
+
+              templeQuery = templeQuery
+                .orderBy(sql`"rankScore"`, "desc")
+                .orderBy("t.name_en", "asc")
+                .orderBy("t.id", "asc");
+
+              if (isSingleSource) {
+                templeQuery = templeQuery.limit(singleFetchLimit).offset(offset);
+              } else {
+                templeQuery = templeQuery.limit(mergedFetchLimit);
+              }
+
+              return templeQuery.execute();
+            })
+        : (() => {
+            let templeQuery = db
+              .selectFrom("temples as t")
+              .innerJoin("districts as d", "d.id", "t.district_id")
+              .innerJoin("states as s", "s.id", "t.state_id")
+              .select([
+                "t.id",
+                "t.canonical_slug as slug",
+                "t.name_en as nameEn",
+                "t.name_te as nameTe",
+                "t.locality_en as localityEn",
+                "t.locality_te as localityTe",
+                "d.name_en as districtName",
+                "d.slug as districtSlug",
+                "s.name_en as stateName",
+                "s.slug as stateSlug",
+                "t.prominence",
+                "t.evidence_tier as evidenceTier",
+              ])
+              .select(
+                sql<number>`(
+                  (CASE WHEN t.prominence = 'flagship' THEN 1.0 ELSE 0.0 END)
+                  + (CASE t.evidence_tier WHEN 'governed' THEN 1.0 WHEN 'source_attributed' THEN 0.5 ELSE 0.0 END)
+                )`.as("rankScore")
+              )
+              .where("t.status", "=", "published")
+              .where(inPublicProjection("t.id"));
+
+            if (normalizedSetting) {
+              templeQuery = templeQuery.where((eb) =>
+                eb.exists(
+                  eb
+                    .selectFrom("temple_settings as ts")
+                    .innerJoin("settings as stg", "stg.id", "ts.setting_id")
+                    .whereRef("ts.temple_id", "=", "t.id")
+                    .where("stg.slug", "=", normalizedSetting)
+                )
+              );
+            }
+
+            if (stateId) {
+              templeQuery = templeQuery.where("t.state_id", "=", stateId);
+            }
+
+            templeQuery = templeQuery
+              .orderBy(sql`"rankScore"`, "desc")
+              .orderBy("t.name_en", "asc")
+              .orderBy("t.id", "asc");
+
+            if (isSingleSource) {
+              templeQuery = templeQuery.limit(singleFetchLimit).offset(offset);
+            } else {
+              templeQuery = templeQuery.limit(mergedFetchLimit);
+            }
+
+            return templeQuery.execute();
+          })();
 
     // 2. Search Active Districts
-    let districtQuery = db
-      .selectFrom("districts as d")
-      .innerJoin("states as s", "s.id", "d.state_id")
-      .select([
-        "d.id",
-        "d.slug",
-        "d.name_en as nameEn",
-        "d.name_te as nameTe",
-        "d.code",
-        "s.name_en as stateName",
-        "s.slug as stateSlug",
-      ])
-      .select(
-        sql<number>`(
-          (similarity(unaccent(d.name_en), unaccent(${q})) * 5.0)
-          + (similarity(coalesce(d.name_te, ''), ${q}) * 5.0)
-          + (CASE WHEN lower(unaccent(d.name_en)) = lower(unaccent(${q})) OR d.name_te = ${q} THEN 8.0 ELSE 0.0 END)
-          + (CASE WHEN lower(unaccent(d.name_en)) LIKE lower(unaccent(${q})) || '%' THEN 4.0 ELSE 0.0 END)
-        )`.as("rankScore")
-      )
-      .where("d.status", "=", "active")
-      .where((eb) =>
-        eb.or([
-          sql<boolean>`similarity(unaccent(d.name_en), unaccent(${q})) > 0.2`,
-          sql<boolean>`similarity(coalesce(d.name_te, ''), ${q}) > 0.2`,
-          sql<boolean>`unaccent(d.name_en) ILIKE '%' || unaccent(${q}) || '%'`,
-          sql<boolean>`d.name_te ILIKE '%' || ${q} || '%'`,
-          sql<boolean>`d.code ILIKE ${q}`,
-        ])
-      );
+    const districtPromise = !includeDistricts
+      ? Promise.resolve([])
+      : (() => {
+          let districtQuery = db
+            .selectFrom("districts as d")
+            .innerJoin("states as s", "s.id", "d.state_id")
+            .select([
+              "d.id",
+              "d.slug",
+              "d.name_en as nameEn",
+              "d.name_te as nameTe",
+              "d.code",
+              "s.name_en as stateName",
+              "s.slug as stateSlug",
+            ])
+            .select(
+              sql<number>`(
+                (similarity(unaccent(d.name_en), unaccent(${q})) * 5.0)
+                + (similarity(coalesce(d.name_te, ''), ${q}) * 5.0)
+                + (CASE WHEN lower(unaccent(d.name_en)) = lower(unaccent(${q})) OR d.name_te = ${q} THEN 8.0 ELSE 0.0 END)
+                + (CASE WHEN lower(unaccent(d.name_en)) LIKE lower(unaccent(${q})) || '%' THEN 4.0 ELSE 0.0 END)
+              )`.as("rankScore")
+            )
+            .where("d.status", "=", "active")
+            .where((eb) =>
+              eb.or([
+                sql<boolean>`similarity(unaccent(d.name_en), unaccent(${q})) > 0.2`,
+                sql<boolean>`similarity(coalesce(d.name_te, ''), ${q}) > 0.2`,
+                sql<boolean>`unaccent(d.name_en) ILIKE '%' || unaccent(${q}) || '%'`,
+                sql<boolean>`d.name_te ILIKE '%' || ${q} || '%'`,
+                sql<boolean>`d.code ILIKE ${q}`,
+              ])
+            );
 
-    if (stateId) {
-      districtQuery = districtQuery.where("d.state_id", "=", stateId);
-    }
+          if (stateId) {
+            districtQuery = districtQuery.where("d.state_id", "=", stateId);
+          }
 
-    const districtResults = await districtQuery
-      .orderBy(sql`"rankScore"`, "desc")
-      .limit(5)
-      .execute();
+          districtQuery = districtQuery
+            .orderBy(sql`"rankScore"`, "desc")
+            .orderBy("d.name_en", "asc")
+            .orderBy("d.id", "asc");
+
+          if (isSingleSource) {
+            districtQuery = districtQuery.limit(singleFetchLimit).offset(offset);
+          } else {
+            districtQuery = districtQuery.limit(Math.min(mergedFetchLimit, 50));
+          }
+
+          return districtQuery.execute();
+        })();
 
     // 3. Search published circuits (sacred routes) by title.
-    let circuitQuery = db
-      .selectFrom("sacred_routes as r")
-      .innerJoin("states as s", "s.id", "r.state_id")
-      .select([
-        "r.id",
-        "r.slug",
-        "r.title_en as titleEn",
-        "r.title_te as titleTe",
-        "r.geographic_span as geographicSpan",
-        "s.slug as stateSlug",
-        "s.name_en as stateName",
-      ])
-      .select(
-        sql<number>`(
-          (similarity(unaccent(r.title_en), unaccent(${q})) * 4.0)
-          + (similarity(coalesce(r.title_te, ''), ${q}) * 4.0)
-          + (CASE WHEN lower(unaccent(r.title_en)) LIKE lower(unaccent(${q})) || '%' THEN 4.0 ELSE 0.0 END)
-        )`.as("rankScore")
-      )
-      .where("r.status", "=", "published")
-      .where((eb) =>
-        eb.or([
-          sql<boolean>`similarity(unaccent(r.title_en), unaccent(${q})) > 0.2`,
-          sql<boolean>`unaccent(r.title_en) ILIKE '%' || unaccent(${q}) || '%'`,
-          sql<boolean>`r.title_te ILIKE '%' || ${q} || '%'`,
-        ])
-      );
-    if (stateId) {
-      circuitQuery = circuitQuery.where("r.state_id", "=", stateId);
-    }
-    const circuitResults = await circuitQuery.orderBy(sql`"rankScore"`, "desc").limit(5).execute();
+    const circuitPromise = !includeCircuits
+      ? Promise.resolve([])
+      : (() => {
+          let circuitQuery = db
+            .selectFrom("sacred_routes as r")
+            .innerJoin("states as s", "s.id", "r.state_id")
+            .select([
+              "r.id",
+              "r.slug",
+              "r.title_en as titleEn",
+              "r.title_te as titleTe",
+              "r.geographic_span as geographicSpan",
+              "s.slug as stateSlug",
+              "s.name_en as stateName",
+            ])
+            .select(
+              sql<number>`(
+                (similarity(unaccent(r.title_en), unaccent(${q})) * 4.0)
+                + (similarity(coalesce(r.title_te, ''), ${q}) * 4.0)
+                + (CASE WHEN lower(unaccent(r.title_en)) LIKE lower(unaccent(${q})) || '%' THEN 4.0 ELSE 0.0 END)
+              )`.as("rankScore")
+            )
+            .where("r.status", "=", "published")
+            .where((eb) =>
+              eb.or([
+                sql<boolean>`similarity(unaccent(r.title_en), unaccent(${q})) > 0.2`,
+                sql<boolean>`unaccent(r.title_en) ILIKE '%' || unaccent(${q}) || '%'`,
+                sql<boolean>`r.title_te ILIKE '%' || ${q} || '%'`,
+              ])
+            );
+          if (stateId) {
+            circuitQuery = circuitQuery.where("r.state_id", "=", stateId);
+          }
+
+          circuitQuery = circuitQuery
+            .orderBy(sql`"rankScore"`, "desc")
+            .orderBy("r.title_en", "asc")
+            .orderBy("r.id", "asc");
+
+          if (isSingleSource) {
+            circuitQuery = circuitQuery.limit(singleFetchLimit).offset(offset);
+          } else {
+            circuitQuery = circuitQuery.limit(Math.min(mergedFetchLimit, 50));
+          }
+
+          return circuitQuery.execute();
+        })();
 
     // 4. States and union territories by name (only when not already scoped to one state).
-    const stateResults = stateId
-      ? []
-      : await db
-          .selectFrom("states as s")
-          .select(["s.id", "s.slug", "s.name_en as nameEn", "s.name_te as nameTe"])
-          .select(
-            sql<number>`(
-              (similarity(unaccent(s.name_en), unaccent(${q})) * 5.0)
-              + (CASE WHEN lower(unaccent(s.name_en)) LIKE lower(unaccent(${q})) || '%' THEN 4.0 ELSE 0.0 END)
-            )`.as("rankScore")
-          )
-          .where("s.status", "!=", "archived")
-          .where((eb) =>
-            eb.or([
-              sql<boolean>`similarity(unaccent(s.name_en), unaccent(${q})) > 0.3`,
-              sql<boolean>`unaccent(s.name_en) ILIKE unaccent(${q}) || '%'`,
-              sql<boolean>`s.name_te ILIKE ${q} || '%'`,
-            ])
-          )
-          .orderBy(sql`"rankScore"`, "desc")
-          .limit(3)
-          .execute();
+    const statePromise = !includeStates
+      ? Promise.resolve([])
+      : (() => {
+          let stateQuery = db
+            .selectFrom("states as s")
+            .select(["s.id", "s.slug", "s.name_en as nameEn", "s.name_te as nameTe"])
+            .select(
+              sql<number>`(
+                (similarity(unaccent(s.name_en), unaccent(${q})) * 5.0)
+                + (CASE WHEN lower(unaccent(s.name_en)) LIKE lower(unaccent(${q})) || '%' THEN 4.0 ELSE 0.0 END)
+              )`.as("rankScore")
+            )
+            .where("s.status", "!=", "archived")
+            .where((eb) =>
+              eb.or([
+                sql<boolean>`similarity(unaccent(s.name_en), unaccent(${q})) > 0.3`,
+                sql<boolean>`unaccent(s.name_en) ILIKE unaccent(${q}) || '%'`,
+                sql<boolean>`s.name_te ILIKE ${q} || '%'`,
+              ])
+            )
+            .orderBy(sql`"rankScore"`, "desc")
+            .orderBy("s.name_en", "asc")
+            .orderBy("s.id", "asc");
+
+          if (isSingleSource) {
+            stateQuery = stateQuery.limit(singleFetchLimit).offset(offset);
+          } else {
+            stateQuery = stateQuery.limit(Math.min(mergedFetchLimit, 36));
+          }
+
+          return stateQuery.execute();
+        })();
+
+    const [templeResults, districtResults, circuitResults, stateResults] = await Promise.all([
+      templePromise,
+      districtPromise,
+      circuitPromise,
+      statePromise,
+    ]);
 
     const results: PublicSearchResult["results"] = [];
 
@@ -667,12 +881,84 @@ export class PublicCatalogService {
       });
     }
 
-    results.sort((a, b) => (b.rankScore ?? 0) - (a.rankScore ?? 0));
+    let pageItems: PublicSearchResult["results"];
+    let hasMore: boolean;
+
+    if (isSingleSource) {
+      hasMore = results.length > limit;
+      pageItems = hasMore ? results.slice(0, limit) : results;
+    } else {
+      results.sort((a, b) => {
+        const scoreDiff = (b.rankScore ?? 0) - (a.rankScore ?? 0);
+        if (scoreDiff !== 0) return scoreDiff;
+        const titleDiff = a.title.localeCompare(b.title);
+        if (titleDiff !== 0) return titleDiff;
+        return a.id.localeCompare(b.id);
+      });
+      hasMore = results.length > offset + limit;
+      pageItems = results.slice(offset, offset + limit);
+    }
+
+    // Batch-enrich only the temples in the returned page with settings and primary tradition/deity.
+    const pageTempleIds = pageItems.filter((item) => item.kind === "temple").map((item) => item.id);
+    if (pageTempleIds.length > 0) {
+      const [traditions, settings] = await Promise.all([
+        db
+          .selectFrom("temple_traditions as tt")
+          .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
+          .select([
+            "tt.temple_id as templeId",
+            "tr.name_en as nameEn",
+            "tr.name_te as nameTe",
+            "tt.is_primary as isPrimary",
+          ])
+          .where("tt.temple_id", "in", pageTempleIds)
+          .execute(),
+        db
+          .selectFrom("temple_settings as ts")
+          .innerJoin("settings as stg", "stg.id", "ts.setting_id")
+          .select([
+            "ts.temple_id as templeId",
+            "stg.slug as slug",
+            "stg.name_en as nameEn",
+          ])
+          .where("ts.temple_id", "in", pageTempleIds)
+          .execute(),
+      ]);
+
+      for (const item of pageItems) {
+        if (item.kind !== "temple") continue;
+        const primaryTrad =
+          traditions.find((tr) => tr.templeId === item.id && tr.isPrimary) ||
+          traditions.find((tr) => tr.templeId === item.id);
+        if (primaryTrad) {
+          const deityLabel = locale === "te" && primaryTrad.nameTe ? primaryTrad.nameTe : primaryTrad.nameEn;
+          if (deityLabel) {
+            item.deity = deityLabel;
+          }
+        }
+
+        const templeSettingSlugs = settings
+          .filter((stg) => stg.templeId === item.id)
+          .map((stg) => stg.slug)
+          .filter(Boolean);
+        if (templeSettingSlugs.length > 0) {
+          item.settings = templeSettingSlugs;
+          item.setting =
+            normalizedSetting && templeSettingSlugs.includes(normalizedSetting)
+              ? normalizedSetting
+              : templeSettingSlugs[0];
+        }
+      }
+    }
+
+    const nextOffset = offset + pageItems.length;
+    const nextCursor = hasMore && nextOffset <= 5000 ? encodeSearchCursor(nextOffset) : null;
 
     return {
       query: q,
-      results: results.slice(0, limit),
-      nextCursor: null,
+      results: pageItems,
+      nextCursor,
     };
   }
 

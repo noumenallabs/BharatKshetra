@@ -10,6 +10,10 @@ import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import type { MapViewport, UserLocation } from "./atlas-map";
 import { directionsUrl, formatDistance, haversineKm } from "@/lib/geo/distance";
+import { extractTempleCoords, getExploreTempleKey } from "@/lib/atlas/map-sync";
+import { buildTemplesListUrl } from "@/lib/atlas/tile-filters";
+import type { FilterCategory } from "@/lib/atlas/filter-options";
+import { FilterTokens } from "./filters-control";
 import { SACRED_ROUTES, type SacredRoute } from "./route-band";
 
 export type SheetSnap = "peek" | "half" | "full";
@@ -44,21 +48,34 @@ export interface ExploreFilters {
   facility: string[];
 }
 
+export interface ExploreSummary {
+  count: number;
+  hasMore: boolean;
+  districtCount: number;
+}
+
 export interface ExploreSheetProps {
   viewport: MapViewport | null;
   userLocation: UserLocation | null;
   filters: ExploreFilters;
   locale: "en" | "te";
   stateName: string;
+  /** Current state slug ("all" or "pan-india" when unscoped). */
+  stateSlug?: string;
   /** Selected district, if any: shown as context in the sheet header with a way back to the state. */
   district: { slug: string; nameEn: string; nameTe: string | null } | null;
   onBackToState: () => void;
   selectedTempleId: string | null;
   /** Row tap (or back, with null). Selection only; the shell decides whether details open. */
   onSelect: (temple: ExploreTemple | null) => void;
+  /** Reports resolved `[lng, lat]` for the active `selectedTempleId` (e.g. `?p=<slug>` deep links). */
+  onSelectedCoords?: (coords: [number, number] | null) => void;
   onHover?: (templeId: string | null) => void;
   onOpenDetails: (templeId: string) => void;
+  onRemoveFilter?: (category: FilterCategory, value: string) => void;
   onClearFilters?: () => void;
+  /** Reports the current list count & distinct district count for the map status dock. */
+  onSummaryChange?: (summary: ExploreSummary | null) => void;
   /** Visible height in px the map should keep clear at the bottom (0 on desktop). */
   onHeightChange?: (px: number) => void;
   /** Width in px the map should keep clear at the left (380 on desktop, 0 on mobile). */
@@ -110,47 +127,6 @@ function nearestSnap(h: number, vh: number): SheetSnap {
     }
   }
   return best;
-}
-
-// ── Filters (same fuzzy rules the map pins use, atlas-map.tsx) ──────────────
-
-function matchesTradition(t: ExploreTemple, wanted: string[]): boolean {
-  if (wanted.length === 0) return true;
-  const deityLow = t.tradition.toLowerCase();
-  const slugLow = (t.traditionSlug || "").toLowerCase();
-  return wanted.some((f) => {
-    const v = f.toLowerCase();
-    if (slugLow === v || deityLow === v) return true;
-    if (v === "shiva" && (deityLow.includes("shaiv") || deityLow.includes("shiva") || slugLow.includes("shiva"))) return true;
-    if (v === "vishnu" && (deityLow.includes("vaish") || deityLow.includes("vishnu") || slugLow.includes("vishnu"))) return true;
-    if (v === "shakti" && (deityLow.includes("shakt") || deityLow.includes("devi") || slugLow.includes("shakti"))) return true;
-    if (v === "narasimha" && (deityLow.includes("narasimha") || slugLow.includes("narasimha"))) return true;
-    if (v === "rama" && (deityLow.includes("rama") || slugLow.includes("rama"))) return true;
-    if (v === "sun" && (deityLow.includes("saur") || deityLow.includes("sun") || slugLow.includes("sun"))) return true;
-    return deityLow.includes(v) || slugLow.includes(v);
-  });
-}
-
-function matchesSetting(t: ExploreTemple, wanted: string[]): boolean {
-  if (wanted.length === 0) return true;
-  const settingLow = (t.setting ?? "").toLowerCase();
-  const slugs = t.settingSlugs.map((s) => s.toLowerCase());
-  return wanted.some((f) => {
-    const v = f.toLowerCase();
-    if (slugs.includes(v) || settingLow === v) return true;
-    if (v === "hill" && (settingLow.includes("hill") || settingLow.includes("mountain") || slugs.includes("hill"))) return true;
-    if (v === "river" && (settingLow.includes("river") || settingLow.includes("water") || slugs.includes("river"))) return true;
-    if (v === "coast" && (settingLow.includes("coast") || settingLow.includes("beach") || slugs.includes("coast"))) return true;
-    if (v === "town" && (settingLow.includes("town") || settingLow.includes("city") || slugs.includes("town"))) return true;
-    if (v === "forest" && (settingLow.includes("forest") || settingLow.includes("tree") || slugs.includes("forest"))) return true;
-    return settingLow.includes(v);
-  });
-}
-
-function matchesFacility(t: ExploreTemple, wanted: string[]): boolean {
-  // Honest: a temple with no facility data is kept, never hidden by a facility filter.
-  if (wanted.length === 0 || t.features.length === 0) return true;
-  return wanted.some((f) => t.features.includes(f));
 }
 
 // ── Data normalisation (list item and detail share the same core fields) ────
@@ -265,13 +241,17 @@ export function ExploreSheet({
   filters,
   locale,
   stateName,
+  stateSlug,
   district,
   onBackToState,
   selectedTempleId,
   onSelect,
+  onSelectedCoords,
   onHover,
   onOpenDetails,
+  onRemoveFilter,
   onClearFilters,
+  onSummaryChange,
   onHeightChange,
   onWidthChange,
   onSnapChange,
@@ -288,16 +268,23 @@ export function ExploreSheet({
   const suppressClickUntil = useRef(0);
   const { savedTempleIds, toggleSave } = useSavedPlaces();
 
-  // Query key: bbox (3 decimals), zoom gate, locale. Near is sent only once the user has located
-  // themselves; otherwise the list is ordered by editorial prominence. Filters are applied client-side.
+  // Query key: bbox (3 decimals), zoom gate, locale, state scope, and canonical server-side filters.
+  // Near is sent only once the user has located themselves; otherwise the list is ordered by prominence.
   const bboxParam = viewport ? viewport.bbox.map(r3).join(",") : null;
   const nearParam = userLocation ? `${r3(userLocation.lat)},${r3(userLocation.lng)}` : null;
   const listEnabled = Boolean(viewport && viewport.zoom >= ZOOM_LIST_MIN);
   const listKey =
     listEnabled && bboxParam
-      ? nearParam
-        ? `/api/v1/temples?bbox=${bboxParam}&limit=${LIST_LIMIT}&near=${nearParam}&sort=distance&locale=${locale}`
-        : `/api/v1/temples?bbox=${bboxParam}&limit=${LIST_LIMIT}&sort=prominence&locale=${locale}`
+      ? buildTemplesListUrl({
+          bbox: bboxParam,
+          limit: LIST_LIMIT,
+          locale,
+          near: nearParam,
+          stateSlug,
+          tradition: filters.tradition,
+          setting: filters.setting,
+          facility: filters.facility,
+        })
       : null;
 
   const {
@@ -329,21 +316,30 @@ export function ExploreSheet({
   );
 
   // Located: nearest first. Not located: keep the server's prominence order (flagship first, then name).
+  // Tradition, setting, and facility filters are applied authoritatively on /api/v1/temples.
   const list = useMemo(() => {
-    const filtered = listAll.filter(
-      (t) =>
-        matchesTradition(t, filters.tradition) &&
-        matchesSetting(t, filters.setting) &&
-        matchesFacility(t, filters.facility)
-    );
-    if (!origin) return filtered;
-    return filtered
+    if (!origin) return listAll;
+    return listAll
       .map((t) => ({ t, d: distanceOf(t) ?? Number.POSITIVE_INFINITY }))
       .sort((a, b) => a.d - b.d)
       .map((x) => x.t);
-  }, [listAll, filters, distanceOf, origin]);
+  }, [listAll, distanceOf, origin]);
 
   const hasFilters = filters.tradition.length + filters.setting.length + filters.facility.length > 0;
+
+  useEffect(() => {
+    if (!onSummaryChange) return;
+    if (!listEnabled || !listRaw) {
+      onSummaryChange(null);
+      return;
+    }
+    const distinctDistricts = new Set(list.map((t) => t.districtSlug).filter(Boolean));
+    onSummaryChange({
+      count: list.length,
+      hasMore: Boolean(listRaw?.nextCursor),
+      districtCount: distinctDistricts.size,
+    });
+  }, [listEnabled, listRaw, list, onSummaryChange]);
 
   // Selected temple: from the list if present, otherwise fetched by id (e.g. deep link or after panning away).
   // The detail is always fetched for the selected temple: it supplies the state (for the canonical link)
@@ -384,6 +380,24 @@ export function ExploreSheet({
     selected && userLocation && selected.lat !== null && selected.lng !== null
       ? haversineKm({ lat: userLocation.lat, lng: userLocation.lng }, { lat: selected.lat, lng: selected.lng })
       : null;
+
+  // Report resolved coordinates for the selected temple so `?p=<slug>` deep links and omnibox hits pan the map.
+  useEffect(() => {
+    if (!selectedTempleId) return;
+    const coords = extractTempleCoords(selected);
+    if (coords) onSelectedCoords?.(coords);
+  }, [selectedTempleId, selected, onSelectedCoords]);
+
+  // Clear hover highlight when a temple is selected (list unmounts) or when the sheet unmounts.
+  useEffect(() => {
+    if (selectedTempleId) onHover?.(null);
+  }, [selectedTempleId, onHover]);
+
+  useEffect(() => {
+    return () => {
+      onHover?.(null);
+    };
+  }, [onHover]);
 
   // Mobile: selecting a temple from peek opens the sheet to half so the card is readable.
   useEffect(() => {
@@ -556,6 +570,15 @@ export function ExploreSheet({
         {listValidating && listAll.length > 0 && <span className="explore-updating">Updating…</span>}
       </div>
       <p className="explore-sub">{sortLabel}</p>
+      {hasFilters && onRemoveFilter && onClearFilters && (
+        <FilterTokens
+          className="explore-filter-tokens"
+          filters={filters}
+          onRemove={onRemoveFilter}
+          onClear={onClearFilters}
+          locale={locale}
+        />
+      )}
     </div>
   );
 
@@ -670,27 +693,29 @@ export function ExploreSheet({
     );
   } else if (!listRaw && listLoading) {
     body = <p className="explore-empty">Loading temples…</p>;
-  } else if (listAll.length === 0) {
-    body = (
-      <div className="explore-empty">
-        <p>No published temples in this area.</p>
-        <p className="explore-empty-sub">Pan or zoom out to see more.</p>
-      </div>
-    );
   } else if (list.length === 0) {
-    body = (
+    body = hasFilters ? (
       <div className="explore-empty">
         <p>No temples match these filters.</p>
-        {hasFilters && onClearFilters && (
+        {onClearFilters && (
           <button type="button" className="explore-back" onClick={onClearFilters}>
             Clear filters
           </button>
         )}
       </div>
+    ) : (
+      <div className="explore-empty">
+        <p>No published temples in this area.</p>
+        <p className="explore-empty-sub">Pan or zoom out to see more.</p>
+      </div>
     );
   } else {
     body = (
-      <ul className="explore-list-items" aria-label="Temples in view">
+      <ul
+        className="explore-list-items"
+        aria-label="Temples in view"
+        onPointerLeave={() => onHover?.(null)}
+      >
         {list.map((t) => {
           const d = distanceOf(t);
           const selectedRow = t.id === selectedTempleId || t.slug === selectedTempleId;
@@ -700,9 +725,12 @@ export function ExploreSheet({
                 type="button"
                 className={`explore-row${selectedRow ? " is-selected" : ""}`}
                 aria-current={selectedRow ? "true" : undefined}
-                onClick={() => onSelect(t)}
+                onClick={() => {
+                  onHover?.(null);
+                  onSelect(t);
+                }}
                 onPointerEnter={(e) => {
-                  if (e.pointerType === "mouse") onHover?.(t.id);
+                  if (e.pointerType === "mouse") onHover?.(getExploreTempleKey(t));
                 }}
                 onPointerLeave={(e) => {
                   if (e.pointerType === "mouse") onHover?.(null);

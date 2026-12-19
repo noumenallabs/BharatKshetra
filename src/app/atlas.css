@@ -83,7 +83,8 @@ body {
   z-index: 5;
 }
 
-.dvara-temple-pin:hover {
+.dvara-temple-pin:hover,
+.dvara-temple-pin.is-hovered {
   transform: translateY(-4px) scale(1.15);
   z-index: 15 !important;
 }
@@ -112,6 +113,7 @@ body {
 }
 
 .dvara-temple-pin:hover .pin-body,
+.dvara-temple-pin.is-hovered .pin-body,
 .dvara-temple-pin.is-selected .pin-body {
   background: var(--color-bk-verm);
   border-color: var(--color-bk-verm);
@@ -119,6 +121,7 @@ body {
 }
 
 .dvara-temple-pin:hover .pin-icon,
+.dvara-temple-pin.is-hovered .pin-icon,
 .dvara-temple-pin.is-selected .pin-icon {
   color: var(--color-bk-sheet);
 }
@@ -141,7 +144,8 @@ body {
   box-shadow: none;
 }
 
-.dvara-temple-pin:hover .pin-tooltip {
+.dvara-temple-pin:hover .pin-tooltip,
+.dvara-temple-pin.is-hovered .pin-tooltip {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
 }
@@ -2212,6 +2216,10 @@ flex: 1;
 .explore-updating {
   font-size: 13px;
   color: var(--color-bk-ink-3);
+}
+
+.explore-filter-tokens {
+  margin-top: 10px;
 }
 
 .explore-sub {
