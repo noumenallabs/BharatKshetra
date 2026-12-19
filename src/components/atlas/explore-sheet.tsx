@@ -111,8 +111,9 @@ const HEADER_OFFSET_PX = 72; // floating mobile header above the sheet's full he
 const TAB_BAR_PX = 56;
 const DESKTOP_WIDTH_PX = 380;
 const DESKTOP_QUERY = "(min-width: 900px)";
-// The whole-country view fits at about z3.7 on desktop: list there too (the API caps it at LIST_LIMIT).
-const ZOOM_LIST_MIN = 3.5;
+// The whole-country view fits at about z3.7 on desktop and z3.2 on a phone: list there too (the API
+// caps it at LIST_LIMIT). Keep this at the map's minimum zoom, or the phone overview loses its list.
+const ZOOM_LIST_MIN = 2.8;
 const LIST_LIMIT = 60;
 const DRAG_THRESHOLD_PX = 6;
 const FLICK_VELOCITY = 0.5; // px per ms
