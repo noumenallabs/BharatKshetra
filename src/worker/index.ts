@@ -1,7 +1,24 @@
 import { logStructured } from "../lib/observability/telemetry";
 import { getDb, createUuidV7 } from "../lib/db";
+import {
+  backoffMs,
+  createWorkerController,
+  parseWorkerConfig,
+  type JobHandler,
+  type WorkerController,
+  type WorkerJob,
+  type WorkerStore,
+} from "./controller";
 
-type JobHandler = (payload: any, job: { id: string; job_type: string; attempts: number; traceId?: string }) => Promise<void>;
+export {
+  backoffMs,
+  createWorkerController,
+  parseWorkerConfig,
+  type JobHandler,
+  type WorkerController,
+  type WorkerJob,
+  type WorkerStore,
+};
 
 const registry: Record<string, JobHandler> = {
   "media:derivatives": async (payload, job) => {
@@ -90,134 +107,116 @@ const registry: Record<string, JobHandler> = {
   "import:watermark": async (_payload, job) => { logStructured("INFO", "import:watermark tick", { traceId: job.id }); },
 };
 
-function backoffMs(attempt: number): number {
-  return Math.min(1000 * Math.pow(2, attempt), 60 * 60 * 1000);
+export async function reapStaleLocks(): Promise<void> {
+  let db: any;
+  try {
+    db = getDb();
+  } catch (e: any) {
+    logStructured("ERROR", "Worker reaper: DB unavailable", { error: String(e?.message || e) });
+    return;
+  }
+
+  // Reap stale processing locks (>15 min) so crashed workers never strand jobs permanently
+  const { sql } = await import("kysely");
+  await sql`
+    UPDATE background_jobs
+    SET status = 'queued', updated_at = now()
+    WHERE status = 'processing'
+      AND updated_at < now() - interval '15 minutes'
+  `.execute(db);
 }
 
-async function tick(): Promise<void> {
+export async function claimNextJob(): Promise<WorkerJob | null> {
   let db: any;
   try {
     db = getDb();
   } catch (e: any) {
     logStructured("ERROR", "Worker tick: DB unavailable", { error: String(e?.message || e) });
-    return;
-  }
-
-  // Reap stale processing locks (>15 min) so crashed workers never strand jobs permanently
-  try {
-    const { sql } = await import("kysely");
-    await sql`
-      UPDATE background_jobs
-      SET status = 'queued', updated_at = now()
-      WHERE status = 'processing'
-        AND updated_at < now() - interval '15 minutes'
-    `.execute(db);
-  } catch (e: any) {
-    logStructured("WARN", "Worker tick: stale-lock reaper failed", { error: String(e?.message || e) });
+    return null;
   }
 
   // Atomic queue claiming with Postgres FOR UPDATE SKIP LOCKED:
   // Eliminates race conditions across concurrent workers completely
-  let claimedRow: any = null;
-  try {
-    const { sql } = await import("kysely");
-    const result: any = await sql`
-      UPDATE background_jobs
-      SET status = 'processing', attempts = attempts + 1, updated_at = now()
-      WHERE id = (
-        SELECT id FROM background_jobs
-        WHERE status = 'queued' AND scheduled_at <= now()
-        ORDER BY scheduled_at ASC
-        FOR UPDATE SKIP LOCKED
-        LIMIT 1
-      )
-      RETURNING *
-    `.execute(db);
+  const { sql } = await import("kysely");
+  const result: any = await sql`
+    UPDATE background_jobs
+    SET status = 'processing', attempts = attempts + 1, updated_at = now()
+    WHERE id = (
+      SELECT id FROM background_jobs
+      WHERE status = 'queued' AND scheduled_at <= now()
+      ORDER BY scheduled_at ASC
+      FOR UPDATE SKIP LOCKED
+      LIMIT 1
+    )
+    RETURNING *
+  `.execute(db);
 
-    if (result.rows && result.rows.length > 0) {
-      claimedRow = result.rows[0];
-    }
-  } catch (e: any) {
-    // Fallback if raw SQL execution encounters table state issues
-    logStructured("ERROR", "Worker tick: queue claim failed", { error: String(e?.message || e) });
-    return;
+  if (result.rows && result.rows.length > 0) {
+    return result.rows[0] as WorkerJob;
   }
-
-  if (!claimedRow) {
-    return; // Queue is empty or all jobs are currently claimed by peer workers
-  }
-
-  const job = claimedRow;
-  const handler = registry[job.job_type];
-  if (!handler) {
-    logStructured("WARN", `Unknown job_type ${job.job_type}`, { jobId: job.id, traceId: job.id });
-    try {
-      await db
-        .updateTable("background_jobs")
-        .set({ status: "failed", error_details: `Unknown job_type ${job.job_type}` } as any)
-        .where("id", "=", job.id)
-        .execute();
-    } catch {}
-    return;
-  }
-
-    try {
-      await handler((job as any).payload, job as any);
-      try {
-        await db
-          .updateTable("background_jobs")
-          .set({ status: "succeeded", error_details: null } as any)
-          .where("id", "=", job.id)
-          .execute();
-      } catch (e:any) { logStructured("ERROR", "Failed to mark job succeeded (will retry visibility)", { error: String(e?.message||e), jobId: job.id, traceId: job.id }); }
-      logStructured("INFO", `Job ${job.job_type} succeeded`, { jobId: job.id, traceId: job.id });
-    } catch (err: any) {
-      // attempts was already incremented atomically in the RETURNING UPDATE above
-      const attempt = job.attempts ?? 1;
-      const max = (job as any).max_attempts ?? 5;
-      const errMsg = String(err?.message || err);
-      if (attempt >= max) {
-        try {
-          await db
-            .updateTable("background_jobs")
-            .set({ status: "failed", error_details: errMsg } as any)
-            .where("id", "=", job.id)
-            .execute();
-        } catch (e:any) { logStructured("ERROR", "Failed to dead-letter job", { error: String(e?.message||e), jobId: job.id }); }
-        logStructured("ERROR", `Job ${job.id} dead-lettered after ${attempt} attempts`, { error: errMsg, traceId: job.id, job_type: job.job_type });
-      } else {
-        const delay = backoffMs(attempt);
-        const scheduledAt = new Date(Date.now() + delay).toISOString();
-        try {
-          await db
-            .updateTable("background_jobs")
-            .set({ status: "queued", scheduled_at: scheduledAt as any, error_details: errMsg } as any)
-            .where("id", "=", job.id)
-            .execute();
-        } catch (e:any) { logStructured("ERROR", "Failed to requeue job", { error: String(e?.message||e), jobId: job.id }); }
-        logStructured("WARN", `Job ${job.id} will retry`, { attempt, max, delayMs: delay, error: errMsg, traceId: job.id, job_type: job.job_type });
-      }
-    }
+  return null;
 }
 
-export async function runWorker(): Promise<void> {
-  logStructured("INFO", "Bharat Kshetra Background Worker started (queue poll, stale-lock reaper, graceful shutdown)");
-  const pollInterval = Number(process.env.GRAPHILE_WORKER_POLL_INTERVAL || 5000);
-  const timer = setInterval(() => {
-    tick().catch((err) => logStructured("ERROR", "Worker tick failed", { error: String(err) }));
-  }, pollInterval);
-
-  const shutdown = async (signal: string) => {
-    logStructured("INFO", `Worker received ${signal}, shutting down gracefully`);
-    clearInterval(timer);
-    try {
+export function createDbWorkerStore(): WorkerStore {
+  return {
+    reapStaleLocks,
+    claimNextJob,
+    markSucceeded: async (jobId: string) => {
+      const db = getDb();
+      await db
+        .updateTable("background_jobs")
+        .set({ status: "succeeded", error_details: null } as any)
+        .where("id", "=", jobId)
+        .execute();
+    },
+    markFailed: async (jobId: string, errorDetails: string) => {
+      const db = getDb();
+      await db
+        .updateTable("background_jobs")
+        .set({ status: "failed", error_details: errorDetails } as any)
+        .where("id", "=", jobId)
+        .execute();
+    },
+    requeueJob: async (jobId: string, scheduledAt: string, errorDetails: string) => {
+      const db = getDb();
+      await db
+        .updateTable("background_jobs")
+        .set({ status: "queued", scheduled_at: scheduledAt as any, error_details: errorDetails } as any)
+        .where("id", "=", jobId)
+        .execute();
+    },
+    closeDb: async () => {
       const { closeDb } = await import("../lib/db");
       await closeDb();
-    } catch {}
-    process.exit(0);
+    },
   };
-  process.once("SIGTERM", () => void shutdown("SIGTERM"));
-  process.once("SIGINT", () => void shutdown("SIGINT"));
+}
+
+export async function runWorker(): Promise<WorkerController> {
+  const config = parseWorkerConfig();
+  const controller = createWorkerController({
+    store: createDbWorkerStore(),
+    registry,
+    ...config,
+    onExit: (code) => process.exit(code),
+  });
+
+  logStructured("INFO", "Bharat Kshetra Background Worker started (bounded queue poll, decoupled stale-lock reaper, graceful drain)", {
+    pollIntervalMs: config.pollIntervalMs,
+    maxConcurrency: config.maxConcurrency,
+    reaperIntervalMs: config.reaperIntervalMs,
+    shutdownTimeoutMs: config.shutdownTimeoutMs,
+  });
+
+  controller.start();
+
+  const handleSignal = (signal: string) => {
+    void controller.shutdown(signal);
+  };
+  process.on("SIGTERM", () => handleSignal("SIGTERM"));
+  process.on("SIGINT", () => handleSignal("SIGINT"));
+
+  return controller;
 }
 
 export async function enqueueJob(jobType: string, payload: any, opts?: { scheduledAt?: string; maxAttempts?: number }): Promise<string> {
@@ -239,7 +238,11 @@ export async function enqueueJob(jobType: string, payload: any, opts?: { schedul
   return id;
 }
 
-if (require.main === module || process.argv[1]?.includes("worker")) {
+const isDirectWorkerEntrypoint =
+  (typeof require !== "undefined" && require.main === module) ||
+  /(?:^|[/\\])src[/\\]worker[/\\]index\.(?:ts|js|mjs|cjs)$/.test(process.argv[1] ?? "");
+
+if (isDirectWorkerEntrypoint) {
   runWorker().catch((err) => {
     logStructured("ERROR", "Worker startup failed", { error: err instanceof Error ? err.message : String(err) });
     process.exit(1);

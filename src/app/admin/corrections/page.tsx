@@ -3,54 +3,93 @@
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminCorrectionSubmission } from "@/lib/admin/admin-data";
-import {
-  Search,
-  CheckCircle2,
-  Eye,
-  X,
-  FileDiff,
-} from "lucide-react";
+import { AlertCircle, Search, CheckCircle2, X, FileDiff } from "lucide-react";
 
 export default function AdminCorrectionsPage() {
-  const { corrections, temples, approveCorrection, rejectCorrection, markCorrectionInReview } = useAdmin();
+  const {
+    corrections,
+    approveCorrection,
+    rejectCorrection,
+    markCorrectionInReview,
+  } = useAdmin();
 
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedStatus, setSelectedStatus] = useState<string>("all");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
   // Modal Triage States
-  const [triagingItem, setTriagingItem] = useState<AdminCorrectionSubmission | null>(null);
+  const [triagingItem, setTriagingItem] =
+    useState<AdminCorrectionSubmission | null>(null);
   const [adminNotes, setAdminNotes] = useState("");
   const [rejectionReason, setRejectionReason] = useState("");
   const [rejectingMode, setRejectingMode] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [triageError, setTriageError] = useState<string | null>(null);
 
   const openTriageModal = (item: AdminCorrectionSubmission) => {
     setTriagingItem(item);
     setAdminNotes(item.adminNotes || "");
     setRejectionReason(item.rejectionReason || "");
     setRejectingMode(false);
+    setTriageError(null);
   };
 
-  const handleApprove = () => {
-    if (!triagingItem) return;
-    approveCorrection(triagingItem.id, adminNotes);
-    setTriagingItem(null);
+  const handleApprove = async () => {
+    if (!triagingItem || isSubmitting) return;
+    setIsSubmitting(true);
+    setTriageError(null);
+    try {
+      const res = await approveCorrection(triagingItem.id, adminNotes);
+      if (!res.ok) {
+        setTriageError(res.error || "Could not approve correction.");
+        return;
+      }
+      setTriagingItem(null);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleReject = () => {
-    if (!triagingItem) return;
+  const handleReject = async () => {
+    if (!triagingItem || isSubmitting) return;
     if (!rejectionReason.trim()) {
-      alert("Please provide a reason for rejecting this correction submission.");
+      setTriageError(
+        "Please provide a reason for rejecting this correction submission.",
+      );
       return;
     }
-    rejectCorrection(triagingItem.id, rejectionReason, adminNotes);
-    setTriagingItem(null);
+    setIsSubmitting(true);
+    setTriageError(null);
+    try {
+      const res = await rejectCorrection(
+        triagingItem.id,
+        rejectionReason,
+        adminNotes,
+      );
+      if (!res.ok) {
+        setTriageError(res.error || "Could not reject correction.");
+        return;
+      }
+      setTriagingItem(null);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
-  const handleMarkReview = () => {
-    if (!triagingItem) return;
-    markCorrectionInReview(triagingItem.id, adminNotes);
-    setTriagingItem(null);
+  const handleMarkReview = async () => {
+    if (!triagingItem || isSubmitting) return;
+    setIsSubmitting(true);
+    setTriageError(null);
+    try {
+      const res = await markCorrectionInReview(triagingItem.id, adminNotes);
+      if (!res.ok) {
+        setTriageError(res.error || "Could not update correction status.");
+        return;
+      }
+      setTriagingItem(null);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const filteredCorrections = useMemo(() => {
@@ -62,18 +101,39 @@ export default function AdminCorrectionsPage() {
         c.email.toLowerCase().includes(searchQuery.toLowerCase()) ||
         c.proposedChanges.toLowerCase().includes(searchQuery.toLowerCase());
 
-      const matchesStatus = selectedStatus === "all" || c.status === selectedStatus;
-      const matchesCategory = selectedCategory === "all" || c.category === selectedCategory;
+      const matchesStatus =
+        selectedStatus === "all" || c.status === selectedStatus;
+      const matchesCategory =
+        selectedCategory === "all" || c.category === selectedCategory;
 
       return matchesSearch && matchesStatus && matchesCategory;
     });
   }, [corrections, searchQuery, selectedStatus, selectedCategory]);
 
-  const statusPills: Record<string, { bg: string; text: string; border: string }> = {
-    pending: { bg: "rgba(197, 40, 61, 0.1)", text: "var(--color-kumkum)", border: "rgba(197, 40, 61, 0.3)" },
-    in_review: { bg: "rgba(183, 123, 54, 0.1)", text: "var(--color-aged-brass)", border: "rgba(183, 123, 54, 0.3)" },
-    approved: { bg: "rgba(22, 163, 74, 0.1)", text: "#16a34a", border: "rgba(22, 163, 74, 0.3)" },
-    rejected: { bg: "rgba(116, 95, 75, 0.1)", text: "var(--color-soft-stone)", border: "rgba(116, 95, 75, 0.3)" },
+  const statusPills: Record<
+    string,
+    { bg: string; text: string; border: string }
+  > = {
+    pending: {
+      bg: "rgba(197, 40, 61, 0.1)",
+      text: "var(--color-kumkum)",
+      border: "rgba(197, 40, 61, 0.3)",
+    },
+    in_review: {
+      bg: "rgba(183, 123, 54, 0.1)",
+      text: "var(--color-aged-brass)",
+      border: "rgba(183, 123, 54, 0.3)",
+    },
+    approved: {
+      bg: "rgba(22, 163, 74, 0.1)",
+      text: "#16a34a",
+      border: "rgba(22, 163, 74, 0.3)",
+    },
+    rejected: {
+      bg: "rgba(116, 95, 75, 0.1)",
+      text: "var(--color-soft-stone)",
+      border: "rgba(116, 95, 75, 0.3)",
+    },
   };
 
   return (
@@ -101,8 +161,15 @@ export default function AdminCorrectionsPage() {
           >
             Community Corrections Workbench
           </h1>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
-            Triage, diff-inspect, and moderate public community submissions for temple lore, epigraphy, and logistics.
+          <p
+            style={{
+              color: "var(--color-soft-stone)",
+              fontSize: 13,
+              margin: 0,
+            }}
+          >
+            Triage, diff-inspect, and moderate public community submissions for
+            temple lore, epigraphy, and logistics.
           </p>
         </div>
       </div>
@@ -122,7 +189,14 @@ export default function AdminCorrectionsPage() {
           justifyContent: "space-between",
         }}
       >
-        <div style={{ display: "flex", gap: 12, flex: "1 1 320px", flexWrap: "wrap" }}>
+        <div
+          style={{
+            display: "flex",
+            gap: 12,
+            flex: "1 1 320px",
+            flexWrap: "wrap",
+          }}
+        >
           <div
             style={{
               flex: "1 1 240px",
@@ -211,9 +285,21 @@ export default function AdminCorrectionsPage() {
             borderRadius: 8,
           }}
         >
-          <CheckCircle2 size={36} color="#16a34a" style={{ margin: "0 auto 12px" }} />
-          <h3 style={{ fontSize: 16, margin: "0 0 6px 0" }}>Moderation queue is clean</h3>
-          <p style={{ color: "var(--color-soft-stone)", fontSize: 13, margin: 0 }}>
+          <CheckCircle2
+            size={36}
+            color="#16a34a"
+            style={{ margin: "0 auto 12px" }}
+          />
+          <h3 style={{ fontSize: 16, margin: "0 0 6px 0" }}>
+            Moderation queue is clean
+          </h3>
+          <p
+            style={{
+              color: "var(--color-soft-stone)",
+              fontSize: 13,
+              margin: 0,
+            }}
+          >
             No community suggestions match the active filters.
           </p>
         </div>
@@ -228,7 +314,14 @@ export default function AdminCorrectionsPage() {
           }}
         >
           <div style={{ overflowX: "auto" }}>
-            <table style={{ width: "100%", borderCollapse: "collapse", textAlign: "left", fontSize: 13 }}>
+            <table
+              style={{
+                width: "100%",
+                borderCollapse: "collapse",
+                textAlign: "left",
+                fontSize: 13,
+              }}
+            >
               <thead>
                 <tr
                   style={{
@@ -244,15 +337,20 @@ export default function AdminCorrectionsPage() {
                   <th style={{ padding: "12px 16px" }}>Temple</th>
                   <th style={{ padding: "12px 16px" }}>Category</th>
                   <th style={{ padding: "12px 16px" }}>Submitter Info</th>
-                  <th style={{ padding: "12px 16px" }}>Proposed Change Preview</th>
+                  <th style={{ padding: "12px 16px" }}>
+                    Proposed Change Preview
+                  </th>
                   <th style={{ padding: "12px 16px" }}>Submitted Date</th>
                   <th style={{ padding: "12px 16px" }}>Status</th>
-                  <th style={{ padding: "12px 16px", textAlign: "right" }}>Action</th>
+                  <th style={{ padding: "12px 16px", textAlign: "right" }}>
+                    Action
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 {filteredCorrections.map((item) => {
-                  const statusStyle = statusPills[item.status] || statusPills.pending;
+                  const statusStyle =
+                    statusPills[item.status] || statusPills.pending;
 
                   return (
                     <tr
@@ -261,11 +359,23 @@ export default function AdminCorrectionsPage() {
                         borderBottom: "1px solid var(--color-pale-sandalwood)",
                         transition: "background 0.1s ease",
                       }}
-                      onMouseEnter={(e) => (e.currentTarget.style.background = "rgba(238, 216, 184, 0.2)")}
-                      onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
+                      onMouseEnter={(e) =>
+                        (e.currentTarget.style.background =
+                          "rgba(238, 216, 184, 0.2)")
+                      }
+                      onMouseLeave={(e) =>
+                        (e.currentTarget.style.background = "transparent")
+                      }
                     >
                       <td style={{ padding: "12px 16px" }}>
-                        <strong style={{ color: "var(--color-black-stone)", fontSize: 13 }}>{item.templeName}</strong>
+                        <strong
+                          style={{
+                            color: "var(--color-black-stone)",
+                            fontSize: 13,
+                          }}
+                        >
+                          {item.templeName}
+                        </strong>
                       </td>
 
                       <td style={{ padding: "12px 16px" }}>
@@ -286,8 +396,17 @@ export default function AdminCorrectionsPage() {
                       </td>
 
                       <td style={{ padding: "12px 16px" }}>
-                        <div style={{ fontWeight: 600 }}>{item.submittedBy}</div>
-                        <small style={{ color: "var(--color-soft-stone)", fontSize: 11 }}>{item.email}</small>
+                        <div style={{ fontWeight: 600 }}>
+                          {item.submittedBy}
+                        </div>
+                        <small
+                          style={{
+                            color: "var(--color-soft-stone)",
+                            fontSize: 11,
+                          }}
+                        >
+                          {item.email}
+                        </small>
                       </td>
 
                       <td style={{ padding: "12px 16px", maxWidth: 280 }}>
@@ -304,7 +423,14 @@ export default function AdminCorrectionsPage() {
                         </div>
                       </td>
 
-                      <td suppressHydrationWarning style={{ padding: "12px 16px", fontSize: 12, color: "var(--color-soft-stone)" }}>
+                      <td
+                        suppressHydrationWarning
+                        style={{
+                          padding: "12px 16px",
+                          fontSize: 12,
+                          color: "var(--color-soft-stone)",
+                        }}
+                      >
                         {new Date(item.createdAt).toLocaleDateString()}
                       </td>
 
@@ -397,24 +523,75 @@ export default function AdminCorrectionsPage() {
               }}
             >
               <div>
-                <h2 style={{ margin: 0, fontSize: 18, fontWeight: 700, display: "flex", alignItems: "center", gap: 8 }}>
+                <h2
+                  style={{
+                    margin: 0,
+                    fontSize: 18,
+                    fontWeight: 700,
+                    display: "flex",
+                    alignItems: "center",
+                    gap: 8,
+                  }}
+                >
                   <FileDiff size={20} color="var(--color-kumkum)" />
                   <span>Correction Triage: {triagingItem.templeName}</span>
                 </h2>
-                <small suppressHydrationWarning style={{ color: "var(--color-soft-stone)", fontSize: 12 }}>
-                  Category: {triagingItem.category.replace(/_/g, " ")} • Submitted {new Date(triagingItem.createdAt).toLocaleString()}
+                <small
+                  suppressHydrationWarning
+                  style={{ color: "var(--color-soft-stone)", fontSize: 12 }}
+                >
+                  Category: {triagingItem.category.replace(/_/g, " ")} •
+                  Submitted {new Date(triagingItem.createdAt).toLocaleString()}
                 </small>
               </div>
 
               <button
                 onClick={() => setTriagingItem(null)}
-                style={{ background: "none", border: "none", cursor: "pointer", padding: 4, color: "var(--color-soft-stone)" }}
+                style={{
+                  background: "none",
+                  border: "none",
+                  cursor: "pointer",
+                  padding: 4,
+                  color: "var(--color-soft-stone)",
+                }}
               >
                 <X size={20} />
               </button>
             </div>
 
-            <div style={{ flex: 1, overflowY: "auto", padding: 24, display: "flex", flexDirection: "column", gap: 20 }}>
+            <div
+              style={{
+                flex: 1,
+                overflowY: "auto",
+                padding: 24,
+                display: "flex",
+                flexDirection: "column",
+                gap: 20,
+              }}
+            >
+              {triageError && (
+                <div
+                  role="alert"
+                  style={{
+                    padding: "12px 14px",
+                    background: "rgba(164, 35, 58, 0.09)",
+                    border: "1px solid rgba(164, 35, 58, 0.4)",
+                    borderRadius: 6,
+                    color: "#7e1a2c",
+                    fontSize: 13,
+                    display: "flex",
+                    alignItems: "flex-start",
+                    gap: 8,
+                  }}
+                >
+                  <AlertCircle
+                    size={17}
+                    style={{ flexShrink: 0, marginTop: 1 }}
+                  />
+                  <span>{triageError}</span>
+                </div>
+              )}
+
               {/* Submitter & Citation Metadata */}
               <div
                 style={{
@@ -429,20 +606,37 @@ export default function AdminCorrectionsPage() {
                 }}
               >
                 <div>
-                  <strong>Submitter:</strong> {triagingItem.submittedBy} ({triagingItem.email})
+                  <strong>Submitter:</strong> {triagingItem.submittedBy} (
+                  {triagingItem.email})
                 </div>
                 <div>
-                  <strong>Source Provided:</strong> {triagingItem.sourceReferences || "None cited"}
+                  <strong>Source Provided:</strong>{" "}
+                  {triagingItem.sourceReferences || "None cited"}
                 </div>
               </div>
 
               {/* Side-by-Side Diff View */}
               <div>
-                <div style={{ fontSize: 12, fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.05em", color: "var(--color-aged-brass)", marginBottom: 8 }}>
+                <div
+                  style={{
+                    fontSize: 12,
+                    fontWeight: 700,
+                    textTransform: "uppercase",
+                    letterSpacing: "0.05em",
+                    color: "var(--color-aged-brass)",
+                    marginBottom: 8,
+                  }}
+                >
                   Side-by-Side Record Diff
                 </div>
 
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                <div
+                  style={{
+                    display: "grid",
+                    gridTemplateColumns: "1fr 1fr",
+                    gap: 16,
+                  }}
+                >
                   {/* Current Record Data */}
                   <div
                     style={{
@@ -454,11 +648,27 @@ export default function AdminCorrectionsPage() {
                       flexDirection: "column",
                     }}
                   >
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "var(--color-soft-stone)", marginBottom: 6, textTransform: "uppercase" }}>
+                    <div
+                      style={{
+                        fontSize: 11,
+                        fontWeight: 700,
+                        color: "var(--color-soft-stone)",
+                        marginBottom: 6,
+                        textTransform: "uppercase",
+                      }}
+                    >
                       Current Temple Record
                     </div>
-                    <div style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-soft-stone)", flex: 1 }}>
-                      {triagingItem.currentValue || "(No prior value recorded or general suggestion)"}
+                    <div
+                      style={{
+                        fontSize: 13,
+                        lineHeight: 1.5,
+                        color: "var(--color-soft-stone)",
+                        flex: 1,
+                      }}
+                    >
+                      {triagingItem.currentValue ||
+                        "(No prior value recorded or general suggestion)"}
                     </div>
                   </div>
 
@@ -473,10 +683,25 @@ export default function AdminCorrectionsPage() {
                       flexDirection: "column",
                     }}
                   >
-                    <div style={{ fontSize: 11, fontWeight: 700, color: "#16a34a", marginBottom: 6, textTransform: "uppercase" }}>
+                    <div
+                      style={{
+                        fontSize: 11,
+                        fontWeight: 700,
+                        color: "#16a34a",
+                        marginBottom: 6,
+                        textTransform: "uppercase",
+                      }}
+                    >
                       Proposed Community Amendment
                     </div>
-                    <div style={{ fontSize: 13, lineHeight: 1.5, color: "var(--color-black-stone)", flex: 1 }}>
+                    <div
+                      style={{
+                        fontSize: 13,
+                        lineHeight: 1.5,
+                        color: "var(--color-black-stone)",
+                        flex: 1,
+                      }}
+                    >
                       {triagingItem.proposedChanges}
                     </div>
                   </div>
@@ -485,7 +710,14 @@ export default function AdminCorrectionsPage() {
 
               {/* Admin Notes */}
               <div>
-                <label style={{ display: "block", fontSize: 12, fontWeight: 700, marginBottom: 6 }}>
+                <label
+                  style={{
+                    display: "block",
+                    fontSize: 12,
+                    fontWeight: 700,
+                    marginBottom: 6,
+                  }}
+                >
                   Editorial Review Notes (Internal)
                 </label>
                 <textarea
@@ -506,8 +738,23 @@ export default function AdminCorrectionsPage() {
 
               {/* Rejection Prompt Box (if triggered) */}
               {rejectingMode && (
-                <div style={{ padding: 14, background: "rgba(197, 40, 61, 0.08)", border: "1px solid rgba(197, 40, 61, 0.3)", borderRadius: 6 }}>
-                  <label style={{ display: "block", fontSize: 12, fontWeight: 700, color: "var(--color-kumkum)", marginBottom: 6 }}>
+                <div
+                  style={{
+                    padding: 14,
+                    background: "rgba(197, 40, 61, 0.08)",
+                    border: "1px solid rgba(197, 40, 61, 0.3)",
+                    borderRadius: 6,
+                  }}
+                >
+                  <label
+                    style={{
+                      display: "block",
+                      fontSize: 12,
+                      fontWeight: 700,
+                      color: "var(--color-kumkum)",
+                      marginBottom: 6,
+                    }}
+                  >
                     Rejection Reason (Will be logged to audit) *
                   </label>
                   <input
@@ -576,7 +823,8 @@ export default function AdminCorrectionsPage() {
                     </button>
                     <button
                       type="button"
-                      onClick={handleReject}
+                      disabled={isSubmitting}
+                      onClick={() => void handleReject()}
                       style={{
                         padding: "8px 18px",
                         background: "var(--color-kumkum)",
@@ -585,16 +833,18 @@ export default function AdminCorrectionsPage() {
                         borderRadius: 6,
                         fontSize: 13,
                         fontWeight: 600,
-                        cursor: "pointer",
+                        cursor: isSubmitting ? "not-allowed" : "pointer",
+                        opacity: isSubmitting ? 0.6 : 1,
                       }}
                     >
-                      Confirm Rejection
+                      {isSubmitting ? "Saving…" : "Confirm Rejection"}
                     </button>
                   </>
                 ) : (
                   <>
                     <button
                       type="button"
+                      disabled={isSubmitting}
                       onClick={() => setRejectingMode(true)}
                       style={{
                         padding: "8px 14px",
@@ -604,7 +854,8 @@ export default function AdminCorrectionsPage() {
                         borderRadius: 6,
                         fontSize: 13,
                         fontWeight: 600,
-                        cursor: "pointer",
+                        cursor: isSubmitting ? "not-allowed" : "pointer",
+                        opacity: isSubmitting ? 0.6 : 1,
                       }}
                     >
                       Reject Submission
@@ -612,7 +863,8 @@ export default function AdminCorrectionsPage() {
 
                     <button
                       type="button"
-                      onClick={handleMarkReview}
+                      disabled={isSubmitting}
+                      onClick={() => void handleMarkReview()}
                       style={{
                         padding: "8px 14px",
                         background: "rgba(183, 123, 54, 0.1)",
@@ -621,15 +873,17 @@ export default function AdminCorrectionsPage() {
                         borderRadius: 6,
                         fontSize: 13,
                         fontWeight: 600,
-                        cursor: "pointer",
+                        cursor: isSubmitting ? "not-allowed" : "pointer",
+                        opacity: isSubmitting ? 0.6 : 1,
                       }}
                     >
-                      Mark In Review
+                      {isSubmitting ? "Saving…" : "Mark In Review"}
                     </button>
 
                     <button
                       type="button"
-                      onClick={handleApprove}
+                      disabled={isSubmitting}
+                      onClick={() => void handleApprove()}
                       style={{
                         padding: "8px 20px",
                         background: "#16a34a",
@@ -638,7 +892,8 @@ export default function AdminCorrectionsPage() {
                         borderRadius: 6,
                         fontSize: 13,
                         fontWeight: 600,
-                        cursor: "pointer",
+                        cursor: isSubmitting ? "not-allowed" : "pointer",
+                        opacity: isSubmitting ? 0.6 : 1,
                         display: "flex",
                         alignItems: "center",
                         gap: 6,
@@ -646,7 +901,9 @@ export default function AdminCorrectionsPage() {
                       }}
                     >
                       <CheckCircle2 size={16} />
-                      <span>Approve & Apply to Temple</span>
+                      <span>
+                        {isSubmitting ? "Saving…" : "Approve & Apply to Temple"}
+                      </span>
                     </button>
                   </>
                 )}

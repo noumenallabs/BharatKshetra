@@ -2,7 +2,7 @@ import { sql, type Kysely } from "kysely";
 import type { DB } from "../index";
 
 /**
- * Migration v016: Immutable unaccent wrapper and GIN trigram indexes for search.
+ * Migration v017: Immutable unaccent wrapper and GIN trigram indexes for search.
  *
  * PostgreSQL's built-in `unaccent(text)` is marked STABLE because it depends on
  * `search_path` to resolve the dictionary, which prevents it from being used in

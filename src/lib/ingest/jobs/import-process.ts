@@ -10,7 +10,15 @@ import { evaluateAdmission, type AdmissionCandidate } from "../admission-evaluat
 import { deriveEvidenceTier } from "../evidence-tier";
 import { nonHinduFaith } from "../faith-scope";
 import { nonShrineKind } from "../shrine-scope";
-import { matchEntity, findCoarseDuplicate, type MatchCandidate, type ExistingEntity } from "../entity-matcher";
+import {
+  matchEntity,
+  buildCoarseDistrictIndex,
+  addToCoarseDistrictIndex,
+  findCoarseDuplicateInIndex,
+  type CoarseDistrictIndex,
+  type MatchCandidate,
+  type ExistingEntity,
+} from "../entity-matcher";
 import { logStructured } from "@/lib/observability/telemetry";
 
 // ── Distributed India Ingest Processor ──────────────────────────────────────
@@ -42,6 +50,7 @@ export async function handleImportProcess(payload: {
     }
 
     const watermark = await getWatermark(connector.id, stateSlug);
+    const districtIndexCache = new Map<string, CoarseDistrictIndex>();
     let processedInState = 0;
     let failedInState = 0;
     const max = connector.shard?.maxPerTick ?? 50;
@@ -78,7 +87,7 @@ export async function handleImportProcess(payload: {
         }
 
         try {
-          await processSingleRawRecord(connector, raw, stateSlug, checksum, traceId);
+          await processSingleRawRecord(connector, raw, stateSlug, checksum, traceId, districtIndexCache);
           await markProcessed(connector.id, raw.externalId, checksum, raw);
           processedInState++;
           total++;
@@ -163,7 +172,8 @@ async function processSingleRawRecord(
   raw: RawRecord,
   stateSlug: string | null | undefined,
   checksum: string,
-  traceId?: string
+  traceId?: string,
+  districtIndexCache?: Map<string, CoarseDistrictIndex>
 ): Promise<void> {
   const db = getDb();
   const rawRecordId = createUuidV7();
@@ -321,21 +331,26 @@ async function processSingleRawRecord(
   let coarseConflictNote: string | null = null;
   if (matchRes.action === "create_new_entity" && patch.pointAccuracy !== "precise" && districtId) {
     try {
-      const districtRows: any = await sql`
-        SELECT id, name_en AS name, latitude, longitude, shrine_type
-        FROM temples
-        WHERE district_id = ${districtId}
-          AND status != 'archived'
-        LIMIT 5000
-      `.execute(db);
-      const districtEntities: ExistingEntity[] = (districtRows.rows || []).map((r: any) => ({
-        id: r.id,
-        name: r.name,
-        latitude: parseFloat(r.latitude),
-        longitude: parseFloat(r.longitude),
-        shrineType: r.shrine_type || "standalone",
-      }));
-      const coarse = findCoarseDuplicate(matchCandidate, districtEntities);
+      let districtIndex = districtIndexCache?.get(districtId);
+      if (!districtIndex) {
+        const districtRows: any = await sql`
+          SELECT id, name_en AS name, latitude, longitude, shrine_type
+          FROM temples
+          WHERE district_id = ${districtId}
+            AND status != 'archived'
+          LIMIT 5000
+        `.execute(db);
+        const districtEntities: ExistingEntity[] = (districtRows.rows || []).map((r: any) => ({
+          id: r.id,
+          name: r.name,
+          latitude: parseFloat(r.latitude),
+          longitude: parseFloat(r.longitude),
+          shrineType: r.shrine_type || "standalone",
+        }));
+        districtIndex = buildCoarseDistrictIndex(districtEntities);
+        districtIndexCache?.set(districtId, districtIndex);
+      }
+      const coarse = findCoarseDuplicateInIndex(matchCandidate, districtIndex);
       if (coarse && coarse.tier === "merge") {
         await registerClusterMember(coarse.matchedEntityId, actualRawRecordId, connector.id, raw.externalId, {
           action: "merge_cluster",
@@ -460,6 +475,17 @@ async function processSingleRawRecord(
       location_source_id: sourceId,
     })
     .execute();
+
+  const cachedDistrictIndex = districtId ? districtIndexCache?.get(districtId) : undefined;
+  if (cachedDistrictIndex) {
+    addToCoarseDistrictIndex(cachedDistrictIndex, {
+      id: templeId,
+      name: patch.nameEn,
+      latitude: patch.latitude || 0,
+      longitude: patch.longitude || 0,
+      shrineType: matchRes.shrineType,
+    });
+  }
 
   // Create new entity cluster entry. Machine-resolved clusters are provisional
   // until human review — "verified" is earned, not defaulted.

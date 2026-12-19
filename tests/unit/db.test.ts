@@ -45,14 +45,20 @@ describe("Database Fail-Closed & Connection Configuration", () => {
     assert.ok(MIGRATIONS[1].checksum.length > 0);
     assert.strictEqual(typeof MIGRATIONS[1].up, "function");
 
-    const filterIdxMigration = MIGRATIONS.find((m) => m.name === "v015_filter_junction_indexes");
-    assert.ok(filterIdxMigration, "v015_filter_junction_indexes migration should be registered");
+    const scoringIdxMigration = MIGRATIONS.find((m) => m.name === "v015_scoring_indexes");
+    assert.ok(scoringIdxMigration, "v015_scoring_indexes migration should be registered");
+    assert.ok(scoringIdxMigration.checksum.length > 0);
+    assert.strictEqual(typeof scoringIdxMigration.up, "function");
+    assert.strictEqual(typeof scoringIdxMigration.down, "function");
+
+    const filterIdxMigration = MIGRATIONS.find((m) => m.name === "v016_filter_junction_indexes");
+    assert.ok(filterIdxMigration, "v016_filter_junction_indexes migration should be registered");
     assert.ok(filterIdxMigration.checksum.length > 0);
     assert.strictEqual(typeof filterIdxMigration.up, "function");
     assert.strictEqual(typeof filterIdxMigration.down, "function");
 
-    const searchIdxMigration = MIGRATIONS.find((m) => m.name === "v016_search_trgm_indexes");
-    assert.ok(searchIdxMigration, "v016_search_trgm_indexes migration should be registered");
+    const searchIdxMigration = MIGRATIONS.find((m) => m.name === "v017_search_trgm_indexes");
+    assert.ok(searchIdxMigration, "v017_search_trgm_indexes migration should be registered");
     assert.ok(searchIdxMigration.checksum.length > 0);
     assert.strictEqual(typeof searchIdxMigration.up, "function");
     assert.strictEqual(typeof searchIdxMigration.down, "function");
