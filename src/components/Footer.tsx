@@ -3,6 +3,7 @@
 import React from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
+import { TeluguText } from "@/components/ui/telugu-text";
 
 const linkClass =
   "text-sm text-text-secondary hover:text-text-primary hover:underline underline-offset-4 transition-colors";
@@ -11,6 +12,7 @@ const headingClass = "text-[13px] font-normal text-text-muted";
 
 export function Footer() {
   const { language } = useLanguage();
+  const te = language === "te";
 
   return (
     <footer className="w-full mt-auto bg-surface border-t border-border text-text-primary">
@@ -19,148 +21,219 @@ export function Footer() {
           {/* Brand & Cultural Mission */}
           <div className="lg:col-span-2 space-y-4">
             <p
-              lang={language === "te" ? "te" : undefined}
+              lang={te ? "te" : undefined}
               className={`text-xl leading-tight text-text-primary ${
-                language === "te" ? "font-sacred" : "font-display"
+                te ? "font-sacred" : "font-display"
               }`}
             >
-              {language === "te"
+              {te
                 ? "భారత క్షేత్ర · జీవించే ఆలయ పటం"
                 : "Bharat Kshetra · Living Temple Atlas"}
             </p>
 
             <p
-              lang={language === "te" ? "te" : undefined}
+              lang={te ? "te" : undefined}
               className="text-sm leading-relaxed text-text-secondary max-w-md"
             >
-              {language === "te"
+              {te
                 ? "ఆంధ్రప్రదేశ్ మరియు భారతదేశంలోని పవిత్ర భౌగోళికం, శాసనాలు, శిల్పకళ మరియు జీవించే ఆచారాల పరిశోధనా భాండాగారం. పర్యాటక ప్రచారం కాకుండా ప్రాచీన రికార్డులు మరియు సాక్ష్యాల ఆధారంగా నిర్మించబడిన విశ్వసనీయ సమాచార వేదిక."
                 : "A map-first cultural atlas for discovering Hindu temples through geography, recorded epigraphy, living traditions, and practical visit information. Built on scholarly evidence and honest coverage."}
             </p>
 
-            <p className="text-[13px] text-text-muted">
-              Drawn from a Level A epigraphy corpus, with 36 states and union
-              territories mapped.
+            <p
+              lang={te ? "te" : undefined}
+              className="text-[13px] text-text-muted"
+            >
+              {te ? (
+                <>
+                  భారతదేశంలోని 36 రాష్ట్రాలు మరియు కేంద్రపాలిత ప్రాంతాలలో
+                  ప్రచురిత శాసనాలు, చారిత్రక గెజిటీర్లు మరియు ధృవీకరించిన
+                  క్షేత్ర ఆధారాల నుండి రికార్డులు సేకరించబడ్డాయి.{" "}
+                  <Link
+                    href="/methodology"
+                    className="underline underline-offset-4 hover:text-text-primary"
+                  >
+                    మా పరిశోధనా విధానాన్ని చదవండి
+                  </Link>
+                  .
+                </>
+              ) : (
+                <>
+                  Records are drawn from published inscriptions, historical
+                  gazetteers, and verified field sources across 36 states and
+                  union territories.{" "}
+                  <Link
+                    href="/methodology"
+                    className="underline underline-offset-4 hover:text-text-primary"
+                  >
+                    Read our methodology
+                  </Link>
+                  .
+                </>
+              )}
             </p>
           </div>
 
           {/* Sacred Geography & Exploration */}
-          <div className="space-y-3">
-            <h4 className={headingClass}>
-              {language === "te" ? "పవిత్ర భౌగోళికం" : "Sacred geography"}
-            </h4>
+          <nav
+            aria-labelledby="footer-sacred-geography"
+            className="space-y-3"
+          >
+            <p
+              id="footer-sacred-geography"
+              lang={te ? "te" : undefined}
+              className={headingClass}
+            >
+              {te ? "పవిత్ర భౌగోళికం" : "Sacred geography"}
+            </p>
             <ul className="space-y-2">
               <li>
                 <Link href="/" className={linkClass}>
-                  {language === "te"
-                    ? "అఖిల భారత ఆలయ పటం"
-                    : "Pan-India Living Atlas"}
+                  {te ? (
+                    <TeluguText>అఖిల భారత ఆలయ పటం</TeluguText>
+                  ) : (
+                    "Pan-India Living Atlas"
+                  )}
                 </Link>
               </li>
               <li>
                 <Link href="/circuits" className={linkClass}>
-                  {language === "te"
-                    ? "ప్రసిద్ధ యాత్రా పథాలు"
-                    : "Curated Pilgrimage Circuits"}
+                  {te ? (
+                    <TeluguText>ప్రసిద్ధ యాత్రా పథాలు</TeluguText>
+                  ) : (
+                    "Curated Pilgrimage Circuits"
+                  )}
                 </Link>
               </li>
               <li>
                 <Link href="/search" className={linkClass}>
-                  {language === "te"
-                    ? "ఆలయాల శోధన"
-                    : "Search Temples & Districts"}
+                  {te ? (
+                    <TeluguText>ఆలయాల శోధన</TeluguText>
+                  ) : (
+                    "Search Temples & Districts"
+                  )}
                 </Link>
               </li>
               <li>
                 <Link href="/saved" className={linkClass}>
-                  {language === "te"
-                    ? "భద్రపరిచిన యాత్రా ప్రణాళిక"
-                    : "Saved Pilgrimage Itinerary"}
+                  {te ? (
+                    <TeluguText>భద్రపరిచిన యాత్రా ప్రణాళిక</TeluguText>
+                  ) : (
+                    "Saved Pilgrimage Itinerary"
+                  )}
                 </Link>
               </li>
               <li>
                 <Link href="/andhra-pradesh" className={linkClass}>
-                  {language === "te"
-                    ? "ఆంధ్రప్రదేశ్ క్షేత్ర పటం"
-                    : "Andhra Pradesh Atlas"}
+                  {te ? (
+                    <TeluguText>ఆంధ్రప్రదేశ్ క్షేత్ర పటం</TeluguText>
+                  ) : (
+                    "Andhra Pradesh Atlas"
+                  )}
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Research & Methodology */}
-          <div className="space-y-3">
-            <h4 className={headingClass}>
-              {language === "te"
-                ? "పరిశోధన & ప్రమాణాలు"
-                : "Research and evidence"}
-            </h4>
+          <nav
+            aria-labelledby="footer-research-evidence"
+            className="space-y-3"
+          >
+            <p
+              id="footer-research-evidence"
+              lang={te ? "te" : undefined}
+              className={headingClass}
+            >
+              {te ? "పరిశోధన & ప్రమాణాలు" : "Research and evidence"}
+            </p>
             <ul className="space-y-2">
               <li>
                 <Link href="/methodology" className={linkClass}>
-                  {language === "te"
-                    ? "సాక్ష్యాల వర్గీకరణ పద్ధతి"
-                    : "Evidence Classification"}
+                  {te ? (
+                    <TeluguText>సాక్ష్యాల వర్గీకరణ పద్ధతి</TeluguText>
+                  ) : (
+                    "Evidence Classification"
+                  )}
                 </Link>
               </li>
               <li>
                 <Link href="/methodology#sources" className={linkClass}>
-                  {language === "te"
-                    ? "శిలా శాసనాల మూలాలు"
-                    : "Epigraphical Sources (ASI/TTD)"}
+                  {te ? (
+                    <TeluguText>శిలా శాసనాల మూలాలు</TeluguText>
+                  ) : (
+                    "Epigraphical Sources (ASI/TTD)"
+                  )}
                 </Link>
               </li>
               <li>
                 <Link href="/methodology#freshness" className={linkClass}>
-                  {language === "te"
-                    ? "సమయాల తాజా నిబంధనలు"
-                    : "Timings Freshness Policy"}
+                  {te ? (
+                    <TeluguText>సమయాల తాజా నిబంధనలు</TeluguText>
+                  ) : (
+                    "Timings Freshness Policy"
+                  )}
                 </Link>
               </li>
               <li>
                 <Link href="/about" className={linkClass}>
-                  {language === "te"
-                    ? "సంస్థ లక్ష్యం & సిద్ధాంతం"
-                    : "About Bharat Kshetra"}
+                  {te ? (
+                    <TeluguText>సంస్థ లక్ష్యం & సిద్ధాంతం</TeluguText>
+                  ) : (
+                    "About Bharat Kshetra"
+                  )}
                 </Link>
               </li>
               <li>
                 <Link href="/corrections" className={linkClass}>
-                  {language === "te"
-                    ? "సవరణల సమర్పణ వేదిక"
-                    : "Public Correction Policy"}
+                  {te ? (
+                    <TeluguText>సవరణల సమర్పణ వేదిక</TeluguText>
+                  ) : (
+                    "Public Correction Policy"
+                  )}
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
 
           {/* Contribute & Legal */}
-          <div className="space-y-3">
-            <h4 className={headingClass}>
-              {language === "te"
-                ? "సహకారం & నిబంధనలు"
-                : "Contribute and legal"}
-            </h4>
+          <nav
+            aria-labelledby="footer-contribute-legal"
+            className="space-y-3"
+          >
+            <p
+              id="footer-contribute-legal"
+              lang={te ? "te" : undefined}
+              className={headingClass}
+            >
+              {te ? "సహకారం & నిబంధనలు" : "Contribute and legal"}
+            </p>
             <ul className="space-y-2">
               <li>
                 <Link href="/corrections" className={linkClass}>
-                  {language === "te"
-                    ? "క్షేత్ర సమాచారం అందించండి"
-                    : "Submit Field Observation"}
+                  {te ? (
+                    <TeluguText>క్షేత్ర సమాచారం అందించండి</TeluguText>
+                  ) : (
+                    "Submit Field Observation"
+                  )}
                 </Link>
               </li>
               <li>
                 <Link href="/privacy" className={linkClass}>
-                  {language === "te" ? "గోప్యతా విధానం" : "Privacy Policy"}
+                  {te ? <TeluguText>గోప్యతా విధానం</TeluguText> : "Privacy Policy"}
                 </Link>
               </li>
               <li>
                 <Link href="/terms" className={linkClass}>
-                  {language === "te" ? "వినియోగ నిబంధనలు" : "Terms of Use"}
+                  {te ? (
+                    <TeluguText>వినియోగ నిబంధనలు</TeluguText>
+                  ) : (
+                    "Terms of Use"
+                  )}
                 </Link>
               </li>
             </ul>
-          </div>
+          </nav>
         </div>
 
         {/* Bottom line with disclaimer and copyright */}
@@ -170,10 +243,10 @@ export function Footer() {
             Published under open cultural research principles.
           </p>
           <p
-            lang={language === "te" ? "te" : undefined}
+            lang={te ? "te" : undefined}
             className="max-w-xl md:text-right"
           >
-            {language === "te"
+            {te
               ? "భారత క్షేత్ర ఒక పరిశోధనాత్మక డిజిటల్ పటం. ఇక్కడ నమోదైన గణాంకాలు భారత క్షేత్ర పరిశోధనలో ధృవీకరించిన రికార్డులను మాత్రమే సూచిస్తాయి."
               : "Bharat Kshetra is an academic living atlas. Published counts represent catalogued and evidence-reviewed records in Bharat Kshetra, not the absolute total number of temples."}
           </p>

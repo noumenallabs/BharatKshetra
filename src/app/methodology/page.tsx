@@ -10,6 +10,7 @@ import {
   Clock3,
   HelpCircle,
 } from "lucide-react";
+import { TeluguText } from "@/components/ui/telugu-text";
 
 function MethodologyPage() {
   const { language } = useLanguage();
@@ -18,7 +19,7 @@ function MethodologyPage() {
     {
       level: "Level A",
       label: "Primary Epigraphical & Inscription Records",
-      labelTe: "స్థాయి A: ప్రాథమిక శిలా & తామ్ర శాసనాలు",
+      labelTe: <TeluguText>స్థాయి A: ప్రాథమిక శిలా &amp; తామ్ర శాసనాలు</TeluguText>,
       badgeClass: "bg-accent text-surface",
       description:
         "Directly inscribed lithic or copper-plate records deciphered by ASI or state archaeology departments (e.g. South Indian Inscriptions, TTD Epigraphy Series). Carries maximum confidence.",
@@ -26,7 +27,7 @@ function MethodologyPage() {
     {
       level: "Level B",
       label: "Peer-Reviewed Scholarship & Gazetteers",
-      labelTe: "స్థాయి B: పరిశోధనా గ్రంథాలు & బ్రిటిష్ గెజిటీర్లు",
+      labelTe: <TeluguText>స్థాయి B: పరిశోధనా గ్రంథాలు &amp; బ్రిటిష్ గెజిటీర్లు</TeluguText>,
       badgeClass: "bg-accent-brass text-surface",
       description:
         "Academic monographs, architectural surveys by recognized art historians (e.g. C. Sivaramamurti, Percy Brown), and colonial district gazetteers (Madras District Gazetteers).",
@@ -34,7 +35,7 @@ function MethodologyPage() {
     {
       level: "Level C",
       label: "Institutional Devasthanam Publications & Puranas",
-      labelTe: "స్థాయి C: దేవస్థాన ప్రచురణలు & స్థల పురాణాలు",
+      labelTe: <TeluguText>స్థాయి C: దేవస్థాన ప్రచురణలు &amp; స్థల పురాణాలు</TeluguText>,
       badgeClass: "bg-text-muted text-surface",
       description:
         "Official temple administration sthala mahatmyams, Skanda/Padma Purana references, and classical Telugu prabandha texts (e.g. Srinatha's Bhimeswara Puranamu).",
@@ -42,7 +43,7 @@ function MethodologyPage() {
     {
       level: "Level D",
       label: "Field Interviews & Unverified Oral Lore",
-      labelTe: "స్థాయి D: క్షేత్ర స్థాయి మౌఖిక సంప్రదాయాలు",
+      labelTe: <TeluguText>స్థాయి D: క్షేత్ర స్థాయి మౌఖిక సంప్రదాయాలు</TeluguText>,
       badgeClass: "bg-surface-alt border border-border-hover text-text-primary",
       description:
         "Priestly oral accounts, folk legends, and visitor reports. Must be clearly flagged as 'Oral Tradition' and never presented as historical inscription.",
@@ -201,9 +202,9 @@ function MethodologyPage() {
                 <span className="text-[11px] font-mono font-bold uppercase text-accent-brass">
                   {f.validity}
                 </span>
-                <h4 className="font-bold text-xs text-text-primary">
+                <h3 className="font-bold text-xs text-text-primary">
                   {f.type}
-                </h4>
+                </h3>
                 <p className="text-xs leading-relaxed">{f.rule}</p>
               </div>
             ))}

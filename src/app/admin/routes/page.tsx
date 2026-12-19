@@ -2,8 +2,10 @@
 
 import React, { useState } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { NotSavedNotice } from "@/app/admin/ui";
+import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
 import { AdminPilgrimageRoute, RouteWaypoint } from "@/lib/admin/admin-data";
+import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Route,
   Plus,
@@ -13,7 +15,6 @@ import {
   Clock,
   ArrowUp,
   ArrowDown,
-  X,
   Save,
   Compass,
   AlertTriangle,
@@ -27,6 +28,7 @@ export default function AdminRoutesPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingRoute, setEditingRoute] = useState<AdminPilgrimageRoute | null>(null);
   const [deletingRoute, setDeletingRoute] = useState<AdminPilgrimageRoute | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<Partial<AdminPilgrimageRoute>>({
     title: { en: "", te: "" },
@@ -44,6 +46,7 @@ export default function AdminRoutesPage() {
 
   const openCreateModal = () => {
     setEditingRoute(null);
+    setFormError(null);
     setFormData({
       title: { en: "", te: "" },
       slug: "",
@@ -62,6 +65,7 @@ export default function AdminRoutesPage() {
 
   const openEditModal = (route: AdminPilgrimageRoute) => {
     setEditingRoute(route);
+    setFormError(null);
     setFormData(JSON.parse(JSON.stringify(route)));
     setIsModalOpen(true);
   };
@@ -116,10 +120,11 @@ export default function AdminRoutesPage() {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.title?.en) {
-      alert("Please provide the route title.");
+    if (!formData.title?.en?.trim()) {
+      setFormError("Please provide the route title.");
       return;
     }
+    setFormError(null);
 
     const generatedSlug =
       formData.slug ||
@@ -159,7 +164,7 @@ export default function AdminRoutesPage() {
       {/* Header */}
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
-          <h1 className="font-telugu text-[28px] font-semibold mb-1 text-text-primary">
+          <h1 className="font-telugu text-[28px] font-normal mb-1 text-text-primary">
             Pilgrimage Circuits & Routes
           </h1>
           <p className="text-text-muted text-[13px] m-0">
@@ -271,29 +276,26 @@ export default function AdminRoutesPage() {
       </div>
 
       {/* Create / Edit Circuit Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
-          <div className="w-full max-w-[880px] max-h-[90vh] bg-canvas rounded-lg border border-border shadow-xl flex flex-col overflow-hidden">
-            <div className="px-6 py-4 bg-surface border-b border-border flex items-center justify-between">
-              <div>
-                <h2 className="m-0 text-lg font-bold flex items-center gap-2 text-text-primary">
-                  <Route size={20} className="text-accent" />
-                  <span>{editingRoute ? `Edit Circuit: ${editingRoute.title.en}` : "Create Pilgrimage Circuit"}</span>
-                </h2>
-                <small className="text-text-muted text-xs">
-                  Configure waypoint sequence, recommended duration, and route metadata
-                </small>
-              </div>
-
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="bg-transparent border-0 cursor-pointer p-1 text-text-muted hover:text-text-primary"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+      <AdminModal
+        open={isModalOpen}
+        onOpenChange={setIsModalOpen}
+        title={
+          editingRoute
+            ? `Edit Circuit: ${editingRoute.title.en}`
+            : "Create Pilgrimage Circuit"
+        }
+        titleIcon={<Route size={20} className="text-accent" />}
+        description="Configure waypoint sequence, recommended duration, and route metadata"
+        maxWidth={880}
+      >
+        <form onSubmit={handleSave} noValidate className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+          {formError && (
+            <InlineFeedbackBanner
+              variant="error"
+              message={formError}
+              onDismiss={() => setFormError(null)}
+            />
+          )}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold mb-1.5 text-text-primary">
@@ -504,38 +506,29 @@ export default function AdminRoutesPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </AdminModal>
 
       {/* Delete Modal */}
-      {deletingRoute && (
-        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
-          <div className="w-full max-w-[420px] bg-surface rounded-md border border-border p-6">
-            <h3 className="mb-3 text-base font-bold text-text-primary">Delete Pilgrimage Circuit</h3>
-            <p className="text-[13px] text-text-primary mb-5">
-              Are you sure you want to delete the circuit <strong>"{deletingRoute.title.en}"</strong>?
-            </p>
-            <div className="flex justify-end gap-2.5">
-              <button
-                onClick={() => setDeletingRoute(null)}
-                className="px-3.5 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={() => {
-                  deleteRoute(deletingRoute.slug);
-                  setDeletingRoute(null);
-                }}
-                className="px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer"
-              >
-                Delete Circuit
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={Boolean(deletingRoute)}
+        onOpenChange={(open) => {
+          if (!open) setDeletingRoute(null);
+        }}
+        title="Delete Pilgrimage Circuit"
+        description={
+          deletingRoute
+            ? `Are you sure you want to delete the circuit "${deletingRoute.title.en}"?`
+            : ""
+        }
+        confirmLabel="Delete Circuit"
+        cancelLabel="Cancel"
+        onConfirm={() => {
+          if (deletingRoute) {
+            deleteRoute(deletingRoute.slug);
+            setDeletingRoute(null);
+          }
+        }}
+      />
     </div>
   );
 }

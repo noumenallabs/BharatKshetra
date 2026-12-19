@@ -2,13 +2,13 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
+import { AdminModal } from "@/app/admin/ui";
 import { AdminAuditEvent } from "@/lib/admin/admin-data";
 import {
   History,
   Search,
   Download,
   Eye,
-  X,
   FileCode,
 } from "lucide-react";
 
@@ -63,7 +63,7 @@ export default function AdminAuditPage() {
       {/* Header */}
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
-          <h1 className="font-telugu text-[28px] font-semibold mb-1 text-text-primary">
+          <h1 className="font-telugu text-[28px] font-normal mb-1 text-text-primary">
             Administrative Audit & Changelog
           </h1>
           <p className="text-text-muted text-[13px] m-0">
@@ -207,28 +207,27 @@ export default function AdminAuditPage() {
       </div>
 
       {/* JSON Payload Diff Modal */}
-      {inspectingLog && (
-        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
-          <div className="w-full max-w-[700px] max-h-[85vh] bg-canvas rounded-lg border border-border shadow-xl flex flex-col overflow-hidden">
-            <div className="px-6 py-4 bg-surface border-b border-border flex items-center justify-between">
-              <div>
-                <h2 className="m-0 text-base font-bold flex items-center gap-2 text-text-primary">
-                  <FileCode size={18} className="text-accent" />
-                  <span>Audit Event Payload: {inspectingLog.id}</span>
-                </h2>
-                <small className="text-text-muted text-xs">
-                  {inspectingLog.action} on {inspectingLog.entityType}: {inspectingLog.entityName}
-                </small>
-              </div>
-
-              <button
-                onClick={() => setInspectingLog(null)}
-                className="bg-transparent border-0 cursor-pointer p-1 text-text-muted hover:text-text-primary"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+      <AdminModal
+        open={Boolean(inspectingLog)}
+        onOpenChange={(open) => {
+          if (!open) setInspectingLog(null);
+        }}
+        title={
+          inspectingLog
+            ? `Audit Event Payload: ${inspectingLog.id}`
+            : "Audit Event Payload"
+        }
+        titleIcon={<FileCode size={18} className="text-accent" />}
+        description={
+          inspectingLog
+            ? `${inspectingLog.action} on ${inspectingLog.entityType}: ${inspectingLog.entityName}`
+            : undefined
+        }
+        maxWidth={700}
+        contentStyle={{ maxHeight: "85vh" }}
+      >
+        {inspectingLog && (
+          <>
             <div className="flex-1 overflow-y-auto p-5">
               <div className="mb-4 text-[13px] leading-relaxed text-text-primary">
                 <div>
@@ -253,15 +252,16 @@ export default function AdminAuditPage() {
 
             <div className="px-6 py-3 bg-surface border-t border-border flex justify-end">
               <button
+                type="button"
                 onClick={() => setInspectingLog(null)}
                 className="px-4 py-1.5 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:border-border-strong"
               >
                 Close
               </button>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AdminModal>
     </div>
   );
 }

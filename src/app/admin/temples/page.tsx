@@ -2,7 +2,11 @@
 
 import React, { useState, useMemo, useRef, useEffect } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
+import { AdminModal } from "@/app/admin/ui";
 import { AdminTemple } from "@/lib/admin/admin-data";
+import { DEFAULT_TELUGU_TEMPLE_FIELDS } from "@/lib/admin/temple-form-defaults";
+import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Landmark,
   Search,
@@ -48,6 +52,7 @@ export default function AdminTemplesPage() {
   const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [editingTemple, setEditingTemple] = useState<AdminTemple | null>(null);
   const [activeTab, setActiveTab] = useState<"general" | "purana" | "architecture" | "epigraphy" | "logistics" | "geo_media">("general");
+  const [formError, setFormError] = useState<string | null>(null);
 
   // Delete Modal State
   const [deletingTemple, setDeletingTemple] = useState<AdminTemple | null>(null);
@@ -61,7 +66,7 @@ export default function AdminTemplesPage() {
     deityTe: "",
     complexType: "Standalone Temple Complex",
     tradition: "Shaiva",
-    traditionTe: "శైవ",
+    traditionTe: DEFAULT_TELUGU_TEMPLE_FIELDS.traditionTe,
     dynasty: "Eastern Chalukya",
     architectureStyle: "Dravidian Style",
     century: "10th Century CE",
@@ -111,10 +116,10 @@ export default function AdminTemplesPage() {
       locality: { en: "", te: "" },
       slug: "",
       primaryDeity: "Shiva",
-      deityTe: "శివ",
+      deityTe: DEFAULT_TELUGU_TEMPLE_FIELDS.deityTe,
       complexType: "Pancharama / Heritage Complex",
       tradition: "Shaiva",
-      traditionTe: "శైవ",
+      traditionTe: DEFAULT_TELUGU_TEMPLE_FIELDS.traditionTe,
       dynasty: "Eastern Chalukya",
       architectureStyle: "Dravidian Temple Style",
       century: "10th Century CE",
@@ -136,7 +141,7 @@ export default function AdminTemplesPage() {
       festivals: [
         {
           name: "Annual Brahmotsavam",
-          nameTe: "వార్షిక బ్రహ్మోత్సవాలు",
+          nameTe: DEFAULT_TELUGU_TEMPLE_FIELDS.festivalNameTe,
           tithiOrMonth: "Magha Masam",
           description: "Seven day celestial festival and rathotsavam car procession.",
         },
@@ -167,6 +172,7 @@ export default function AdminTemplesPage() {
       tags: ["Heritage Temple", "Andhra Pradesh", "Sculpture"],
     });
     setActiveTab("general");
+    setFormError(null);
     setIsEditorOpen(true);
   };
 
@@ -175,6 +181,7 @@ export default function AdminTemplesPage() {
     setEditingTemple(temple);
     setFormData(JSON.parse(JSON.stringify(temple)));
     setActiveTab("general");
+    setFormError(null);
     setIsEditorOpen(true);
   };
 
@@ -182,10 +189,12 @@ export default function AdminTemplesPage() {
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name?.en || !formData.districtSlug) {
-      alert("Please provide at least the English temple name and district.");
+    if (!formData.name?.en?.trim() || !formData.districtSlug) {
+      setFormError("Please provide at least the English temple name and district.");
+      setActiveTab("general");
       return;
     }
+    setFormError(null);
 
     const generatedSlug =
       formData.slug ||
@@ -328,7 +337,7 @@ export default function AdminTemplesPage() {
       {/* Header Row */}
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
-          <h1 className="font-display text-[28px] font-semibold m-0 mb-1 text-text-primary">
+          <h1 className="font-display text-[28px] font-normal m-0 mb-1 text-text-primary">
             Temple Records Manager
           </h1>
           <p className="text-text-muted text-[13px] m-0">
@@ -370,6 +379,7 @@ export default function AdminTemplesPage() {
 
           {/* District Dropdown */}
           <select
+            aria-label="Filter by district"
             value={selectedDistrict}
             onChange={(e) => setSelectedDistrict(e.target.value)}
             className={selectFilterCls}
@@ -384,6 +394,7 @@ export default function AdminTemplesPage() {
 
           {/* Deity Dropdown */}
           <select
+            aria-label="Filter by deity"
             value={selectedDeity}
             onChange={(e) => setSelectedDeity(e.target.value)}
             className={selectFilterCls}
@@ -398,6 +409,7 @@ export default function AdminTemplesPage() {
 
           {/* State Dropdown (server-driven: loads that state's review queue) */}
           <select
+            aria-label="Filter by state"
             value={selectedState}
             onChange={(e) => { setSelectedState(e.target.value); refreshTemples(e.target.value, searchQuery); }}
             className={selectFilterCls}
@@ -412,6 +424,7 @@ export default function AdminTemplesPage() {
 
           {/* Status Dropdown */}
           <select
+            aria-label="Filter by status"
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
             className={selectFilterCls}
@@ -601,6 +614,7 @@ export default function AdminTemplesPage() {
                       {/* Quick Status Toggle */}
                       <td className="px-4 py-3">
                         <select
+                          aria-label={`Publication status for ${temple.name.en}`}
                           value={temple.status}
                           onChange={(e) => toggleTempleStatus(temple.slug, e.target.value as AdminTemple["status"])}
                           className={`px-2 py-0.5 rounded-full text-[11px] font-bold uppercase cursor-pointer outline-none ${statusCls}`}
@@ -644,29 +658,18 @@ export default function AdminTemplesPage() {
       )}
 
       {/* Rich Multi-Tab Temple Editor Modal */}
-      {isEditorOpen && (
-        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
-          <div className="w-full max-w-[960px] max-h-[90vh] bg-canvas rounded-lg border border-border shadow-xl flex flex-col overflow-hidden">
-            {/* Modal Header */}
-            <div className="px-6 py-4 bg-surface border-b border-border flex items-center justify-between">
-              <div>
-                <h2 className="m-0 text-lg font-bold text-text-primary flex items-center gap-2">
-                  <Landmark size={20} className="text-accent" />
-                  <span>{editingTemple ? `Edit Record: ${editingTemple.name.en}` : "Add New Temple Record"}</span>
-                </h2>
-                <small className="text-text-muted text-xs">
-                  Comprehensive cultural, epigraphical, and logistics curation
-                </small>
-              </div>
-
-              <button
-                onClick={() => setIsEditorOpen(false)}
-                className="bg-transparent border-0 cursor-pointer p-1 text-text-muted hover:text-text-primary"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+      <AdminModal
+        open={isEditorOpen}
+        onOpenChange={setIsEditorOpen}
+        title={
+          editingTemple
+            ? `Edit Record: ${editingTemple.name.en}`
+            : "Add New Temple Record"
+        }
+        titleIcon={<Landmark size={20} className="text-accent" />}
+        description="Comprehensive cultural, epigraphical, and logistics curation"
+        maxWidth={960}
+      >
             {/* Editor Tabs Navigation */}
             <div className="flex bg-surface-alt border-b border-border overflow-x-auto px-4">
               {[
@@ -682,6 +685,7 @@ export default function AdminTemplesPage() {
                 return (
                   <button
                     key={tab.id}
+                    type="button"
                     onClick={() => setActiveTab(tab.id as typeof activeTab)}
                     className={`px-4 py-3 bg-transparent border-0 border-b-[3px] text-[13px] cursor-pointer flex items-center gap-1.5 whitespace-nowrap ${
                       isActive
@@ -697,7 +701,15 @@ export default function AdminTemplesPage() {
             </div>
 
             {/* Modal Form Body */}
-            <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-6">
+            <form onSubmit={handleSave} noValidate className="flex-1 overflow-y-auto p-6">
+              {formError && (
+                <InlineFeedbackBanner
+                  variant="error"
+                  message={formError}
+                  onDismiss={() => setFormError(null)}
+                  className="mb-4"
+                />
+              )}
               {/* TAB 1: GENERAL INFO */}
               {activeTab === "general" && (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -1303,46 +1315,29 @@ export default function AdminTemplesPage() {
                 </div>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </AdminModal>
 
       {/* Delete Confirmation Modal */}
-      {deletingTemple && (
-        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
-          <div className="w-full max-w-[440px] bg-surface rounded-lg border border-border p-6 shadow-xl">
-            <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-full bg-accent-soft flex items-center justify-center shrink-0">
-                <AlertTriangle size={22} className="text-accent" />
-              </div>
-              <h3 className="m-0 text-base font-bold text-text-primary">Archive this temple?</h3>
-            </div>
-
-            <p className="text-[13px] leading-relaxed text-text-primary mb-5">
-              <strong>&ldquo;{deletingTemple.name.en}&rdquo;</strong> will be archived and taken off the public atlas. Its inscriptions, timings and sthala purana stay on file, and you can restore it by changing its status.
-            </p>
-
-            <div className="flex justify-end gap-2.5">
-              <button
-                onClick={() => setDeletingTemple(null)}
-                className="px-3.5 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:bg-surface"
-              >
-                Cancel
-              </button>
-
-              <button
-                onClick={() => {
-                  deleteTemple(deletingTemple.slug);
-                  setDeletingTemple(null);
-                }}
-                className="px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer"
-              >
-                Archive record
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={Boolean(deletingTemple)}
+        onOpenChange={(open) => {
+          if (!open) setDeletingTemple(null);
+        }}
+        title="Archive this temple?"
+        description={
+          deletingTemple
+            ? `"${deletingTemple.name.en}" will be archived and taken off the public atlas. Its inscriptions, timings and sthala purana stay on file, and you can restore it by changing its status.`
+            : ""
+        }
+        confirmLabel="Archive record"
+        cancelLabel="Cancel"
+        onConfirm={() => {
+          if (deletingTemple) {
+            deleteTemple(deletingTemple.slug);
+            setDeletingTemple(null);
+          }
+        }}
+      />
     </div>
   );
 }

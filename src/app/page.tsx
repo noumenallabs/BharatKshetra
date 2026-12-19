@@ -1,4 +1,5 @@
 import { AtlasShell } from "@/components/atlas/atlas-shell";
+import { ALL_INDIA_NAME_TE } from "@/lib/atlas/india-states";
 import { getStateCached, listDistrictsCached } from "@/lib/services/public-catalog-service.cached";
 import type { DistrictWithCount } from "@/lib/queries/public";
 import type { Metadata } from "next";
@@ -41,7 +42,7 @@ export default async function HomePage({ searchParams }: { searchParams: SearchP
   return (
     <AtlasShell
       stateName="All India"
-      stateNameTe="అఖిల భారత"
+      stateNameTe={ALL_INDIA_NAME_TE}
       stateSlug="all"
       districtCount={districtCount}
       templeCount={templeCount}

@@ -1,4 +1,6 @@
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import { translate } from "@/lib/i18n/dictionary";
+import type { Language } from "@/types";
 import {
   buildRibbon,
   claimsWord,
@@ -21,37 +23,37 @@ const LANE_Y = { inscription: 14, scholarship: 40, tradition: 66 } as const;
 const BAR_H = 10;
 const LANE_META: Record<
   "inscription" | "scholarship" | "tradition",
-  { label: string; glyph: GlyphName; color: string; textClass: string }
+  { label: string; glyph: GlyphName; color: string }
 > = {
   inscription: {
     label: "Inscription",
     glyph: "inscription",
     color: "var(--color-ev-inscription)",
-    textClass: "text-ev-inscription",
   },
   scholarship: {
     label: "Scholarship",
     glyph: "scholarship",
     color: "var(--color-ev-scholarship)",
-    textClass: "text-ev-scholarship",
   },
   tradition: {
     label: "Tradition",
     glyph: "tradition",
     color: "var(--color-ev-tradition)",
-    textClass: "text-ev-tradition",
   },
 };
 
 /** Deterministic short hash so server and client markup ids agree. */
 function hashId(text: string): string {
   let h = 5381;
-  for (let i = 0; i < text.length; i++) h = ((h << 5) + h + text.charCodeAt(i)) | 0;
+  for (let i = 0; i < text.length; i++)
+    h = ((h << 5) + h + text.charCodeAt(i)) | 0;
   return (h >>> 0).toString(36);
 }
 
 function overlapsAny(span: Span, others: Span[]): boolean {
-  return others.some((o) => o !== span && o.start < span.end && span.start < o.end);
+  return others.some(
+    (o) => o !== span && o.start < span.end && span.start < o.end,
+  );
 }
 
 function tickStep(model: RibbonModel): number {
@@ -64,13 +66,23 @@ export function EvidenceRibbon({
   className,
   caption = true,
   idPrefix,
+  locale = "en",
 }: {
   history: readonly RibbonHistoryItem[];
   width?: number;
   className?: string;
   caption?: boolean;
   idPrefix?: string;
+  locale?: Language;
 }) {
+  const laneLabels: Record<
+    "inscription" | "scholarship" | "tradition",
+    string
+  > = {
+    inscription: translate("temple_ribbon_inscription", locale),
+    scholarship: translate("temple_ribbon_scholarship", locale),
+    tradition: translate("temple_ribbon_tradition", locale),
+  };
   const model = buildRibbon(history);
   const summary = describeRibbon(model);
   const prefix = idPrefix ?? `bk-ev-${hashId(summary)}`;
@@ -81,13 +93,20 @@ export function EvidenceRibbon({
   const plotRight = width - PLOT_RIGHT_PAD;
   const plotW = plotRight - PLOT_LEFT;
   const { from, to } = model.axis;
-  const px = (year: number) => PLOT_LEFT + ((year - from) / (to - from)) * plotW;
+  const px = (year: number) =>
+    PLOT_LEFT + ((year - from) / (to - from)) * plotW;
   const step = tickStep(model);
   const ticks = model.axis.ticks.filter((_, i) => i % step === 0);
   const lastTick = ticks.length - 1;
 
-  const lanes: Array<"inscription" | "scholarship"> = ["inscription", "scholarship"];
-  const lanesWithSpans = { inscription: model.lanes.inscription, scholarship: model.lanes.scholarship };
+  const lanes: Array<"inscription" | "scholarship"> = [
+    "inscription",
+    "scholarship",
+  ];
+  const lanesWithSpans = {
+    inscription: model.lanes.inscription,
+    scholarship: model.lanes.scholarship,
+  };
 
   return (
     <div className={className}>
@@ -95,18 +114,49 @@ export function EvidenceRibbon({
         viewBox={`0 0 ${width} ${HEIGHT}`}
         role="img"
         aria-label={summary}
-        className="block h-auto w-full font-sans"
+        style={{
+          display: "block",
+          width: "100%",
+          height: "auto",
+          fontFamily: "var(--font-sans)",
+        }}
       >
         <defs>
-          <pattern id={hatchId} width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <line x1="0" y1="0" x2="0" y2="4" strokeWidth={1.3} stroke="var(--color-ev-tradition)" />
+          <pattern
+            id={hatchId}
+            width="4"
+            height="4"
+            patternUnits="userSpaceOnUse"
+            patternTransform="rotate(45)"
+          >
+            <line
+              x1="0"
+              y1="0"
+              x2="0"
+              y2="4"
+              strokeWidth={1.3}
+              style={{ stroke: "var(--color-ev-tradition)" }}
+            />
           </pattern>
           <linearGradient id={fadeId} x1="0" x2="1" y1="0" y2="0">
             <stop offset="0" stopColor="white" stopOpacity={0} />
             <stop offset="0.35" stopColor="white" stopOpacity={1} />
           </linearGradient>
-          <mask id={maskId} maskUnits="userSpaceOnUse" x={0} y={0} width={width} height={HEIGHT}>
-            <rect x={PLOT_LEFT} y={0} width={plotW} height={HEIGHT} fill={`url(#${fadeId})`} />
+          <mask
+            id={maskId}
+            maskUnits="userSpaceOnUse"
+            x={0}
+            y={0}
+            width={width}
+            height={HEIGHT}
+          >
+            <rect
+              x={PLOT_LEFT}
+              y={0}
+              width={plotW}
+              height={HEIGHT}
+              fill={`url(#${fadeId})`}
+            />
           </mask>
         </defs>
 
@@ -119,7 +169,7 @@ export function EvidenceRibbon({
             y1={4}
             y2={AXIS_Y}
             strokeWidth={0.6}
-            stroke="var(--color-border)"
+            style={{ stroke: "var(--color-border)" }}
           />
         ))}
         <line
@@ -128,7 +178,7 @@ export function EvidenceRibbon({
           y1={AXIS_Y}
           y2={AXIS_Y}
           strokeWidth={1}
-          stroke="var(--color-border-strong)"
+          style={{ stroke: "var(--color-border-hover)" }}
         />
         {ticks.map((t, i) => (
           <text
@@ -137,28 +187,42 @@ export function EvidenceRibbon({
             y={HEIGHT - 4}
             fontSize={11}
             textAnchor={i === 0 ? "start" : i === lastTick ? "end" : "middle"}
-            fill="var(--color-text-muted)"
-            className="tabular-nums"
+            style={{
+              fill: "var(--color-text-muted)",
+              fontVariantNumeric: "tabular-nums",
+            }}
           >
             {formatYear(t)}
           </text>
         ))}
 
         {/* Lane labels */}
-        {(Object.keys(LANE_META) as Array<keyof typeof LANE_META>).map((key) => {
-          const meta = LANE_META[key];
-          const y = LANE_Y[key];
-          return (
-            <g key={`label-${key}`}>
-              <g transform={`translate(0 ${y - 8})`}>
-                <Glyph name={meta.glyph} size={16} strokeWidth={1.6} className={meta.textClass} />
+        {(Object.keys(LANE_META) as Array<keyof typeof LANE_META>).map(
+          (key) => {
+            const meta = LANE_META[key];
+            const y = LANE_Y[key];
+            return (
+              <g key={`label-${key}`}>
+                <g transform={`translate(0 ${y - 8})`}>
+                  <Glyph
+                    name={meta.glyph}
+                    size={16}
+                    strokeWidth={1.6}
+                    style={{ color: meta.color }}
+                  />
+                </g>
+                <text
+                  x={22}
+                  y={y + 4.5}
+                  fontSize={13}
+                  style={{ fill: "var(--color-text-muted)" }}
+                >
+                  {laneLabels[key]}
+                </text>
               </g>
-              <text x={22} y={y + 4.5} fontSize={13} fill="var(--color-text-muted)">
-                {meta.label}
-              </text>
-            </g>
-          );
-        })}
+            );
+          },
+        )}
 
         {/* Empty state: dashed hairlines */}
         {model.isEmpty &&
@@ -171,7 +235,7 @@ export function EvidenceRibbon({
               y2={LANE_Y[key]}
               strokeWidth={1}
               strokeDasharray="3 4"
-              stroke="var(--color-border-strong)"
+              style={{ stroke: "var(--color-border-hover)" }}
             />
           ))}
 
@@ -195,7 +259,7 @@ export function EvidenceRibbon({
                     height={BAR_H}
                     rx={1}
                     opacity={overlap ? 0.85 : 1}
-                    fill={color}
+                    style={{ fill: color }}
                   >
                     <title>{spanTitle(span)}</title>
                   </rect>
@@ -205,7 +269,7 @@ export function EvidenceRibbon({
                       y={y + 4}
                       fontSize={11}
                       fontWeight={600}
-                      fill="var(--color-surface)"
+                      style={{ fill: "var(--color-surface)" }}
                     >
                       {span.label}
                     </text>
@@ -235,12 +299,14 @@ export function EvidenceRibbon({
               fontSize={11}
               fontStyle="italic"
               textAnchor="end"
-              fill="var(--color-ev-tradition)"
-              stroke="var(--color-surface)"
-              strokeWidth={3}
-              paintOrder="stroke"
+              style={{
+                fill: "var(--color-ev-tradition)",
+                stroke: "var(--color-surface)",
+                strokeWidth: 3,
+                paintOrder: "stroke",
+              }}
             >
-              Undated
+              {translate("temple_ribbon_undated", locale)}
             </text>
           </g>
         )}
@@ -252,32 +318,57 @@ export function EvidenceRibbon({
             textAnchor="middle"
             fontSize={13}
             fontWeight={600}
-            fill="var(--color-text-muted)"
-            stroke="var(--color-surface)"
-            strokeWidth={4}
-            paintOrder="stroke"
+            style={{
+              fill: "var(--color-text-muted)",
+              stroke: "var(--color-surface)",
+              strokeWidth: 4,
+              paintOrder: "stroke",
+            }}
           >
-            No dated evidence yet
+            {translate("temple_evidence_none", locale)}
           </text>
         )}
       </svg>
 
       <ul className="sr-only">
         {model.lanes.inscription.map((s) => (
-          <li key={`sr-i-${s.label}`}>{`Inscription: ${s.label}, ${spanRange(s)}, ${claimsWord(s.count)}`}</li>
+          <li key={`sr-i-${s.label}`}>
+            {locale === "te"
+              ? `${laneLabels.inscription}: ${s.label}, ${spanRange(s)} (${s.count})`
+              : `Inscription: ${s.label}, ${spanRange(s)}, ${claimsWord(s.count)}`}
+          </li>
         ))}
         {model.lanes.scholarship.map((s) => (
-          <li key={`sr-s-${s.label}`}>{`Scholarship: ${s.label}, ${spanRange(s)}, ${claimsWord(s.count)}`}</li>
+          <li key={`sr-s-${s.label}`}>
+            {locale === "te"
+              ? `${laneLabels.scholarship}: ${s.label}, ${spanRange(s)} (${s.count})`
+              : `Scholarship: ${s.label}, ${spanRange(s)}, ${claimsWord(s.count)}`}
+          </li>
         ))}
         {model.lanes.tradition.present && (
-          <li>{`Tradition: undated, ${claimsWord(model.lanes.tradition.count)}`}</li>
+          <li>
+            {locale === "te"
+              ? `${laneLabels.tradition}: ${translate("temple_ribbon_undated", locale)} (${model.lanes.tradition.count})`
+              : `Tradition: undated, ${claimsWord(model.lanes.tradition.count)}`}
+          </li>
         )}
-        {model.isEmpty && <li>No dated evidence yet</li>}
+        {model.isEmpty && (
+          <li>
+            {locale === "te"
+              ? translate("temple_evidence_none", locale)
+              : "No dated evidence yet"}
+          </li>
+        )}
       </ul>
 
       {caption && (
-        <p className="mt-1.5 text-[13px] text-text-muted tabular-nums">
-          {`${model.counts.inscription} inscription · ${model.counts.scholarship} scholarly · ${model.counts.tradition} tradition`}
+        <p
+          className="mt-1.5 text-[13px] text-text-muted"
+          style={{ fontVariantNumeric: "tabular-nums" }}
+        >
+          {locale === "te"
+            ? `${model.counts.inscription} ${laneLabels.inscription} · ${model.counts.scholarship} ${laneLabels.scholarship} · ${model.counts.tradition} ${laneLabels.tradition}`
+            : `${model.counts.inscription} inscription · ${model.counts.scholarship} scholarly · ${model.counts.tradition} tradition`}
         </p>
       )}
     </div>
@@ -287,9 +378,24 @@ export function EvidenceRibbon({
 const SPARK_W = 56;
 const SPARK_H = 18;
 const SPARK_ROWS = [
-  { key: "inscription", y: 0, color: "var(--color-ev-inscription)", opacity: 1 },
-  { key: "scholarship", y: 7.5, color: "var(--color-ev-scholarship)", opacity: 1 },
-  { key: "tradition", y: 15, color: "var(--color-ev-tradition)", opacity: 0.28 },
+  {
+    key: "inscription",
+    y: 0,
+    color: "var(--color-ev-inscription)",
+    opacity: 1,
+  },
+  {
+    key: "scholarship",
+    y: 7.5,
+    color: "var(--color-ev-scholarship)",
+    opacity: 1,
+  },
+  {
+    key: "tradition",
+    y: 15,
+    color: "var(--color-ev-tradition)",
+    opacity: 0.28,
+  },
 ] as const;
 const SPARK_ROW_H = 3;
 
@@ -305,7 +411,8 @@ export function EvidenceSparkline({
   const { from, to } = model.axis;
   const px = (year: number) => ((year - from) / (to - from)) * SPARK_W;
 
-  const rowSpans = (key: "inscription" | "scholarship"): Span[] => model.lanes[key];
+  const rowSpans = (key: "inscription" | "scholarship"): Span[] =>
+    model.lanes[key];
 
   return (
     <svg
@@ -314,7 +421,8 @@ export function EvidenceSparkline({
       viewBox={`0 0 ${SPARK_W} ${SPARK_H}`}
       role="img"
       aria-label={summary}
-      className={className ? `block ${className}` : "block"}
+      className={className}
+      style={{ display: "block" }}
     >
       <title>{summary}</title>
       {model.isEmpty ? (
@@ -325,7 +433,7 @@ export function EvidenceSparkline({
           y2={SPARK_H / 2}
           strokeWidth={1}
           strokeDasharray="1.5 2.5"
-          stroke="var(--color-border-strong)"
+          style={{ stroke: "var(--color-border-hover)" }}
         />
       ) : (
         SPARK_ROWS.map((row) => {
@@ -340,7 +448,7 @@ export function EvidenceSparkline({
                 height={SPARK_ROW_H}
                 rx={1}
                 opacity={row.opacity}
-                fill={row.color}
+                style={{ fill: row.color }}
               />
             );
           }
@@ -354,7 +462,7 @@ export function EvidenceSparkline({
                 width={Math.max(px(span.end) - x, 1)}
                 height={SPARK_ROW_H}
                 rx={1}
-                fill={row.color}
+                style={{ fill: row.color }}
               />
             );
           });

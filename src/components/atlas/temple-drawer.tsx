@@ -1,8 +1,12 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo, useRef } from "react";
+import { useState, useCallback, useMemo } from "react";
 import useSWR from "swr";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
+import { SheetDialog, SheetDialogTitle } from "@/components/ui/sheet-dialog";
+import { TeluguText } from "@/components/ui/telugu-text";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
+import { TEMPLE_DRAWER_LOADING_TITLE_TE } from "@/lib/feedback/ingest-messages";
 import {
   Clock3,
   Accessibility,
@@ -112,8 +116,7 @@ export function TempleDrawer({
   const [activeTab, setActiveTab] = useState<
     "overview" | "history" | "speciality" | "visit"
   >("overview");
-  const drawerRef = useRef<HTMLElement | null>(null);
-  const previousFocusRef = useRef<HTMLElement | null>(null);
+  const te = locale === "te";
 
   const isSaved = templeId ? savedTempleIds.has(templeId) : false;
 
@@ -121,6 +124,7 @@ export function TempleDrawer({
     data: rawData,
     error,
     isLoading,
+    mutate,
   } = useSWR(
     open && templeId
       ? `/api/v1/temples/${encodeURIComponent(templeId)}?locale=${locale}`
@@ -283,116 +287,19 @@ export function TempleDrawer({
     return mapped;
   }, [rawData, open, templeId]);
 
-  useEffect(() => {
-    if (open) {
-      previousFocusRef.current = document.activeElement as HTMLElement | null;
-      document.body.style.overflow = "hidden";
-      requestAnimationFrame(() => {
-        drawerRef.current?.focus();
-      });
-    } else {
-      document.body.style.overflow = "";
-      previousFocusRef.current?.focus?.();
-    }
-    return () => {
-      document.body.style.overflow = "";
-    };
-  }, [open]);
-
   const handleClose = useCallback(() => {
     setActiveTab("overview");
     onClose();
   }, [onClose]);
 
-  const handleKeyDown = useCallback(
-    (e: React.KeyboardEvent) => {
-      if (e.key === "Escape") {
-        handleClose();
-        return;
-      }
-      if (e.key === "Tab" && drawerRef.current) {
-        const focusables = drawerRef.current.querySelectorAll<HTMLElement>(
-          'a[href], button:not([disabled]), textarea:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])'
-        );
-        if (focusables.length === 0) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
-    },
-    [handleClose]
-  );
+  if (!open) return null;
 
-  const [mounted, setMounted] = useState(open);
-
-  useEffect(() => {
-    if (open) {
-      setMounted(true);
-    } else if (mounted) {
-      const timer = setTimeout(() => {
-        setMounted(false);
-      }, 260);
-      return () => clearTimeout(timer);
-    }
-  }, [open, mounted]);
-
-  if (!mounted && !open) return null;
-
-  if (loading) {
-    return (
-      <aside className={`${styles.drawer} ${styles.open}`} role="dialog" aria-label="Loading temple details" onKeyDown={handleKeyDown}>
-        <div className={styles.loadingBox}>
-          {locale === "en" ? "Loading temple record…" : "ఆలయ రికార్డు లోడ్ అవుతోంది…"}
-        </div>
-      </aside>
-    );
-  }
-
-  if (fetchError || !temple) {
-    return (
-      <aside className={`${styles.drawer} ${styles.open}`} role="dialog" aria-label="Temple not found" onKeyDown={handleKeyDown}>
-        <div className={styles.photo}>
-          <span className={styles.kicker}>
-            <Glyph name="temple" size={18} />
-          </span>
-          <div className={styles.actions}>
-            <button type="button" className={styles.closeBtn} onClick={handleClose} aria-label={locale === "en" ? "Close" : "మూసివేయి"}>
-              <Glyph name="close" size={18} />
-            </button>
-          </div>
-        </div>
-        <div className={styles.errorBox}>
-          <h2 className={styles.errorTitle}>
-            {locale === "en" ? "Temple record not available" : "ఆలయ రికార్డు అందుబాటులో లేదు"}
-          </h2>
-          <p className={styles.errorText}>
-            {fetchError && fetchError.includes("404")
-              ? locale === "en"
-                ? "This temple is not yet published or was not found. Publish via Admin → Temples workflow."
-                : "ఈ ఆలయం ఇంకా ప్రచురించబడలేదు."
-              : locale === "en"
-              ? "Could not load this temple record. Please try again."
-              : "ఆలయ రికార్డు లోడ్ కాలేదు. మళ్లీ ప్రయత్నించండి."}
-          </p>
-          {fetchError && <small className={styles.errorDetail}>{fetchError}</small>}
-          <button type="button" onClick={handleClose} className={styles.errorClose}>
-            {locale === "en" ? "Close" : "మూసివేయి"}
-          </button>
-        </div>
-      </aside>
-    );
-  }
-
-  const SettingIcon = ICON_MAP[temple.settingIcon] || Landmark;
-  const networkGlyph = networkGlyphFor(temple.slug);
-  const networkLabel = NETWORK_LABEL[networkGlyph] ?? temple.setting;
+  const isNotFound = Boolean(fetchError && fetchError.includes("404"));
+  const SettingIcon = temple ? ICON_MAP[temple.settingIcon] || Landmark : Landmark;
+  const networkGlyph = temple ? networkGlyphFor(temple.slug) : "temple";
+  const networkLabel = temple ? NETWORK_LABEL[networkGlyph] ?? temple.setting : "";
   const handleShare = async () => {
+    if (!temple) return;
     const url = window.location.href;
     try {
       if (typeof navigator.share === "function") {
@@ -404,37 +311,130 @@ export function TempleDrawer({
       // Share sheet dismissed or clipboard blocked: nothing to report.
     }
   };
-  const hasKnownDeity = Boolean(temple.deity && temple.deity.toLowerCase() !== "unknown");
-  const districtLabel = locale === "en" ? temple.districtName : temple.districtNameTe ?? temple.districtName;
-  const locationLabel =
-    temple.locality && districtLabel && temple.locality.trim().toLowerCase() === districtLabel.trim().toLowerCase()
+  const hasKnownDeity = Boolean(temple?.deity && temple.deity.toLowerCase() !== "unknown");
+  const districtLabel = temple
+    ? locale === "en"
+      ? temple.districtName
+      : temple.districtNameTe ?? temple.districtName
+    : "";
+  const locationLabel = temple
+    ? temple.locality &&
+      districtLabel &&
+      temple.locality.trim().toLowerCase() === districtLabel.trim().toLowerCase()
       ? districtLabel
-      : [temple.locality, districtLabel].filter(Boolean).join(" · ");
+      : [temple.locality, districtLabel].filter(Boolean).join(" · ")
+    : "";
 
-  const mapsUrl =
-    temple.lat != null && temple.lng != null
+  const mapsUrl = temple
+    ? temple.lat != null && temple.lng != null
       ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${temple.lat},${temple.lng}`)}`
-      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${temple.name} ${temple.locality}`)}`;
+      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${temple.name} ${temple.locality}`)}`
+    : "";
 
   return (
-    <aside
-      ref={drawerRef}
-      tabIndex={-1}
-      className={`${styles.drawer}${open ? ` ${styles.open}` : ""}`}
-      role="dialog"
-      aria-modal="true"
-      aria-label={`${temple.name} details`}
-      onKeyDown={handleKeyDown}
+    <SheetDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) handleClose();
+      }}
+      title={loading ? (te ? TEMPLE_DRAWER_LOADING_TITLE_TE : "Loading temple details") : undefined}
+      visuallyHiddenTitle={loading}
+      contentClassName={`${styles.drawer}${open ? ` ${styles.open}` : ""}`}
       onPointerDown={(e) => e.stopPropagation()}
     >
-      <div className={styles.handle} aria-hidden="true" />
+      {loading ? (
+        <>
+          <div className={styles.photo}>
+            <span className={styles.kicker}>
+              <Glyph name="temple" size={18} />
+            </span>
+            <div className={styles.actions}>
+              <button
+                type="button"
+                lang={te ? "te" : undefined}
+                className={styles.closeBtn}
+                onClick={handleClose}
+                aria-label={te ? "మూసివేయి" : "Close"}
+              >
+                <Glyph name="close" size={18} />
+              </button>
+            </div>
+          </div>
+          <div lang={te ? "te" : undefined} className={styles.loadingBox}>
+            {te ? "ఆలయ రికార్డు లోడ్ అవుతోంది…" : "Loading temple record…"}
+          </div>
+        </>
+      ) : fetchError || !temple ? (
+        <>
+          <div className={styles.photo}>
+            <span className={styles.kicker}>
+              <Glyph name="temple" size={18} />
+            </span>
+            <div className={styles.actions}>
+              <button
+                type="button"
+                lang={te ? "te" : undefined}
+                className={styles.closeBtn}
+                onClick={handleClose}
+                aria-label={te ? "మూసివేయి" : "Close"}
+              >
+                <Glyph name="close" size={18} />
+              </button>
+            </div>
+          </div>
+          <div lang={te ? "te" : undefined} className={styles.errorBox}>
+            <SheetDialogTitle asChild>
+              <h2 lang={te ? "te" : undefined} className={styles.errorTitle}>
+                {te
+                  ? "ఆలయ రికార్డు అందుబాటులో లేదు"
+                  : "Temple record not available"}
+              </h2>
+            </SheetDialogTitle>
+            {isNotFound ? (
+              <p lang={te ? "te" : undefined} className={styles.errorText}>
+                {te
+                  ? "ఈ ఆలయం ఇంకా ప్రచురించబడలేదు."
+                  : "This temple record is not published in the atlas yet. Try searching for another temple or district."}
+              </p>
+            ) : (
+              <InlineFeedbackBanner
+                variant="error"
+                title={
+                  te
+                    ? "ఆలయ రికార్డు లోడ్ కాలేదు"
+                    : "Could not load this temple record"
+                }
+                message={
+                  te
+                    ? "దయచేసి కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి."
+                    : "A temporary issue interrupted loading this dossier. Please try again."
+                }
+                actionLabel={te ? "మళ్లీ ప్రయత్నించండి" : "Try again"}
+                onAction={() => {
+                  void mutate();
+                }}
+              />
+            )}
+            <button
+              type="button"
+              lang={te ? "te" : undefined}
+              onClick={handleClose}
+              className={styles.errorClose}
+            >
+              {te ? "మూసివేయి" : "Close"}
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <div className={styles.handle} aria-hidden="true" />
       <div className={styles.photo}>
         <span className={styles.kicker}>
           <Glyph name={networkGlyph} size={18} className={styles.kickerIcon} />
           <span>{networkLabel}</span>
         </span>
 
-        <div className={styles.actions}>
+        <div lang={te ? "te" : undefined} className={styles.actions}>
           <button
             type="button"
             className={styles.backBtn}
@@ -448,6 +448,7 @@ export function TempleDrawer({
             type="button"
             className={`${styles.saveBtn}${isSaved ? ` ${styles.saveBtnSaved}` : ""}`}
             onClick={() => onToggleSave(temple.id)}
+            aria-pressed={isSaved}
             aria-label={
               isSaved
                 ? locale === "en"
@@ -492,13 +493,21 @@ export function TempleDrawer({
 
       <div className={styles.head}>
         {locationLabel && <small>{locationLabel}</small>}
-        <h2>
-          {locale === "en" ? temple.name : temple.nameTe ?? temple.name}
-        </h2>
+        <SheetDialogTitle asChild>
+          <h2>
+            {locale === "en" ? (
+              temple.name
+            ) : temple.nameTe ? (
+              <TeluguText>{temple.nameTe}</TeluguText>
+            ) : (
+              temple.name
+            )}
+          </h2>
+        </SheetDialogTitle>
         {locale === "en" && temple.nameTe && (
           <span className={styles.nameNative} lang="te">{temple.nameTe}</span>
         )}
-        <p>
+        <p lang={te ? "te" : undefined}>
           {hasKnownDeity
             ? `${locale === "en" ? temple.deity : temple.deityTe ?? temple.deity} · ${temple.setting}`
             : `${temple.setting} ${locale === "en" ? "shrine" : "క్షేత్రం"}`}
@@ -507,6 +516,7 @@ export function TempleDrawer({
           <EvidenceRibbon history={temple.history} width={400} caption={false} />
         </div>
         <a
+          lang={te ? "te" : undefined}
           href={`/${temple.stateSlug}/temples/${temple.slug}`}
           className={styles.primary}
         >
@@ -534,7 +544,7 @@ export function TempleDrawer({
         </span>
       </div>
       {temple.locationAccuracy !== "precise" && (
-        <p className={styles.accuracyNote}>
+        <p lang={te ? "te" : undefined} className={styles.accuracyNote}>
           {locale === "en"
             ? "Map pin is indicative — exact location pending field verification."
             : "మ్యాప్ గుర్తు సూచనాత్మకమైనది — ఖచ్చితమైన స్థానం ధృవీకరణలో ఉంది."}
@@ -543,6 +553,7 @@ export function TempleDrawer({
 
       <div
         className={styles.tabs}
+        lang={te ? "te" : undefined}
         role="tablist"
         aria-label="Temple information"
         onKeyDown={(e) => {
@@ -619,7 +630,7 @@ export function TempleDrawer({
         </button>
       </div>
 
-      <article className={styles.body}>
+      <article lang={te ? "te" : undefined} className={styles.body}>
         {activeTab === "overview" && (
           <div id="drawer-panel-overview" role="tabpanel" aria-labelledby="drawer-tab-overview">
             <span className={styles.sectionLabel}>
@@ -665,7 +676,7 @@ export function TempleDrawer({
             </h3>
             <p>
               {locale === "en"
-                ? "These statements are illustrative and intentionally separate record, interpretation, and oral tradition."
+                ? "Published historical claims are organized to separate official record, scholarly interpretation, and oral tradition."
                 : "ఈ వివరాలు శాసనాలు, విద్వాంసుల వివరణలు మరియు స్థానిక కథనాల మధ్య స్పష్టమైన భేదాన్ని చూపుతాయి."}
             </p>
 
@@ -798,7 +809,7 @@ export function TempleDrawer({
         )}
       </article>
 
-      <footer className={styles.source}>
+      <footer lang={te ? "te" : undefined} className={styles.source}>
         <div className={styles.tier}>
           {temple.evidenceTier && temple.evidenceTier !== "governed" ? (
             <>
@@ -828,6 +839,8 @@ export function TempleDrawer({
           {locale === "en" ? "Full Documentation →" : "పూర్తి వివరాలు →"}
         </a>
       </footer>
-    </aside>
+        </>
+      )}
+    </SheetDialog>
   );
 }

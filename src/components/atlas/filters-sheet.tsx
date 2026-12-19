@@ -1,7 +1,9 @@
 "use client";
 
-import { useId, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
 import { Glyph } from "@/components/glyphs/glyph";
+import { SheetDialog, SheetDialogTitle } from "@/components/ui/sheet-dialog";
+import { TeluguText } from "@/components/ui/telugu-text";
 import { FILTER_GROUPS, type FilterCategory } from "@/lib/atlas/filter-options";
 import styles from "./atlas-sheets.module.css";
 
@@ -46,26 +48,39 @@ export function FiltersSheet({
   onSelectState,
 }: FiltersSheetProps) {
   const te = locale === "te";
-  const titleId = useId();
   const [stateQuery, setStateQuery] = useState("");
-  const active = filters.tradition.length + filters.setting.length + filters.facility.length;
+  const active =
+    filters.tradition.length +
+    filters.setting.length +
+    filters.facility.length;
 
   const visibleStates = useMemo(() => {
     const q = stateQuery.trim().toLowerCase();
     if (!q) return states;
-    return states.filter((s) => s.en.toLowerCase().includes(q) || (s.te ?? "").includes(stateQuery.trim()));
+    return states.filter(
+      (s) =>
+        s.en.toLowerCase().includes(q) ||
+        (s.te ?? "").includes(stateQuery.trim()),
+    );
   }, [stateQuery, states]);
 
   return (
-    <aside
-      className={`${styles.sheet} ${styles.filtersSheet}${open ? ` ${styles.open}` : ""}`}
-      aria-labelledby={titleId}
+    <SheetDialog
+      open={open}
+      onOpenChange={(next) => {
+        if (!next) onClose();
+      }}
+      visuallyHiddenTitle={false}
+      contentClassName={`${styles.sheet} ${styles.filtersSheet}${open ? ` ${styles.open}` : ""}`}
     >
       <div className={styles.sheetHandle} aria-hidden="true" />
       <div className={styles.filtersSheetHead}>
-        <h2 id={titleId}>{te ? "వడపోతలు" : "Filters"}</h2>
+        <SheetDialogTitle asChild>
+          <h2 lang={te ? "te" : undefined}>{te ? "వడపోతలు" : "Filters"}</h2>
+        </SheetDialogTitle>
         <button
           type="button"
+          lang={te ? "te" : undefined}
           className={styles.filtersSheetClose}
           onClick={onClose}
           aria-label={te ? "మూసివేయండి" : "Close filters"}
@@ -78,17 +93,20 @@ export function FiltersSheet({
         <fieldset className={styles.filterGroup}>
           <legend>
             State
-            <span lang="te" className={styles.filtersNative}>
-              రాష్ట్రం
-            </span>
+            <TeluguText className={styles.filtersNative}>రాష్ట్రం</TeluguText>
           </legend>
           <input
             type="search"
+            lang={te ? "te" : undefined}
             className={styles.filtersStateSearch}
             value={stateQuery}
             onChange={(e) => setStateQuery(e.target.value)}
-            placeholder={te ? "రాష్ట్రాన్ని వెతకండి" : "Find a state or union territory"}
-            aria-label={te ? "రాష్ట్రాన్ని వెతకండి" : "Find a state or union territory"}
+            placeholder={
+              te ? "రాష్ట్రాన్ని వెతకండి" : "Find a state or union territory"
+            }
+            aria-label={
+              te ? "రాష్ట్రాన్ని వెతకండి" : "Find a state or union territory"
+            }
           />
           <ul className={styles.filtersStateList}>
             {visibleStates.map((st) => {
@@ -103,9 +121,9 @@ export function FiltersSheet({
                   >
                     <span>{st.en}</span>
                     {st.te ? (
-                      <span lang="te" className={styles.filtersNative}>
+                      <TeluguText className={styles.filtersNative}>
                         {st.te}
-                      </span>
+                      </TeluguText>
                     ) : null}
                     {current ? <Glyph name="check" size={16} /> : null}
                   </button>
@@ -119,9 +137,9 @@ export function FiltersSheet({
           <fieldset key={group.id} className={styles.filterGroup}>
             <legend>
               {group.en}
-              <span lang="te" className={styles.filtersNative}>
+              <TeluguText className={styles.filtersNative}>
                 {group.te}
-              </span>
+              </TeluguText>
             </legend>
             {group.options.map((opt) => (
               <label key={opt.value} className={styles.check}>
@@ -131,9 +149,9 @@ export function FiltersSheet({
                   onChange={() => onFilterChange(group.category, opt.value)}
                 />
                 <span>{opt.en}</span>
-                <span lang="te" className={styles.filtersNative}>
+                <TeluguText className={styles.filtersNative}>
                   {opt.te}
-                </span>
+                </TeluguText>
               </label>
             ))}
           </fieldset>
@@ -142,16 +160,26 @@ export function FiltersSheet({
 
       <div className={styles.filtersSheetFoot}>
         {active > 0 ? (
-          <button type="button" className={styles.clear} onClick={onClear}>
+          <button
+            type="button"
+            lang={te ? "te" : undefined}
+            className={styles.clear}
+            onClick={onClear}
+          >
             {te ? "అన్నీ తొలగించు" : "Clear all"}
           </button>
         ) : (
           <span />
         )}
-        <button type="button" className={styles.filtersDone} onClick={onClose}>
+        <button
+          type="button"
+          lang={te ? "te" : undefined}
+          className={styles.filtersDone}
+          onClick={onClose}
+        >
           {te ? "ఆలయాలు చూపు" : "Show temples"}
         </button>
       </div>
-    </aside>
+    </SheetDialog>
   );
 }

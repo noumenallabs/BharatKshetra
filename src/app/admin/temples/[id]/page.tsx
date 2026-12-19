@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminTemple } from "@/lib/admin/admin-data";
+import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Landmark,
   ArrowLeft,
@@ -34,6 +36,7 @@ export default function EditTemplePage({
   const [activeTab, setActiveTab] = useState<"general" | "purana" | "architecture" | "epigraphy" | "logistics" | "media">("general");
   const [formData, setFormData] = useState<AdminTemple | null>(null);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [highlightInput, setHighlightInput] = useState("");
   const [sourceInput, setSourceInput] = useState("");
@@ -242,10 +245,12 @@ export default function EditTemplePage({
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name?.en || !formData.districtSlug) {
-      alert("Please provide at least the English temple name and district.");
+    if (!formData.name?.en?.trim() || !formData.districtSlug) {
+      setFormError("Please provide at least the English temple name and district.");
+      setActiveTab("general");
       return;
     }
+    setFormError(null);
 
     const payload: AdminTemple = {
       ...formData,
@@ -362,8 +367,16 @@ export default function EditTemplePage({
       {/* Tab Content Container */}
       <form
         onSubmit={handleSubmit}
+        noValidate
         className="bg-surface border border-border rounded-b-md p-6 flex flex-col gap-5"
       >
+        {formError && (
+          <InlineFeedbackBanner
+            variant="error"
+            message={formError}
+            onDismiss={() => setFormError(null)}
+          />
+        )}
         {/* Tab 1: General */}
         {activeTab === "general" && (
           <div className="flex flex-col gap-4">
@@ -880,34 +893,15 @@ export default function EditTemplePage({
       </form>
 
       {/* Delete Confirmation Modal */}
-      {isDeleting && (
-        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
-          <div className="w-full max-w-[420px] bg-surface rounded-lg border border-border p-6">
-            <h3 className="m-0 mb-3 text-base font-bold text-text-primary">
-              Delete Temple Record
-            </h3>
-            <p className="text-[13px] text-text-primary mb-5">
-              Are you sure you want to permanently delete <strong>"{formData.name.en}"</strong>? This will also log an audit event.
-            </p>
-            <div className="flex justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setIsDeleting(false)}
-                className="px-3.5 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:bg-surface"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={handleDelete}
-                className="px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer"
-              >
-                Confirm Delete
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={isDeleting}
+        onOpenChange={setIsDeleting}
+        title="Delete Temple Record"
+        description={`Are you sure you want to permanently delete "${formData.name.en}"? This will also log an audit event.`}
+        confirmLabel="Confirm Delete"
+        cancelLabel="Cancel"
+        onConfirm={handleDelete}
+      />
     </div>
   );
 }

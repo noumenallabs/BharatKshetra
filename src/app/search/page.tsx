@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
 import { normaliseKind, searchResultHref } from "@/lib/search/result-href";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 
 interface SearchResult {
   type: "temple" | "district" | "route";
@@ -80,6 +81,7 @@ function SearchContent() {
   const [selectedSetting, setSelectedSetting] = useState<string>(initialSetting);
   const [liveResults, setLiveResults] = useState<SearchResult[] | null>(null);
   const [liveError, setLiveError] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
   const routeSearchItems = useRouteSearchItems();
 
   useEffect(() => {
@@ -131,7 +133,7 @@ function SearchContent() {
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [query, locale]);
+  }, [query, locale, retryCount]);
 
   useEffect(() => {
     const q = searchParams.get("q");
@@ -248,7 +250,10 @@ function SearchContent() {
           >
             {locale === "en" ? "Universal Sacred Search" : "సమగ్ర ఆలయ శోధన"}
           </h1>
-          <p className="mt-1 text-[13.5px] text-text-muted">
+          <p
+            lang={locale === "te" ? "te" : undefined}
+            className="mt-1 text-[13.5px] text-text-muted"
+          >
             {locale === "en"
               ? "Search the pan-India living temple atlas — documented kshetras, districts, and curated pilgrimage routes."
               : "పవిత్ర క్షేత్రాలు, జిల్లాలు మరియు యాత్రా పథాలను శోధించండి."}
@@ -258,7 +263,10 @@ function SearchContent() {
         {/* Pan-India Popular Suggestion Chips */}
         {!query && (
           <div className="mb-5 flex flex-wrap items-center gap-2">
-            <span className="text-xs text-text-muted font-medium">
+            <span
+              lang={locale === "te" ? "te" : undefined}
+              className="text-xs text-text-muted font-medium"
+            >
               {locale === "en" ? "Popular Searches:" : "ప్రముఖ శోధనలు:"}
             </span>
             {[
@@ -290,12 +298,13 @@ function SearchContent() {
           />
           <input
             type="text"
+            lang={locale === "te" ? "te" : undefined}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={
               locale === "en"
-                ? "Search temples, deities, districts, or pilgrimage routes (e.g. Shiva, Tirupati, Pancharama)..."
-                : "ఆలయాలు, దేవుళ్లు, జిల్లాలు లేదా యాత్రా పథాల కోసం వెతకండి..."
+                ? "Search temples, deities, or circuits"
+                : "ఆలయాలు, దేవుళ్లు లేదా యాత్రా పథాలు వెతకండి"
             }
             autoFocus
             className="w-full py-3.5 pl-12 pr-12 text-base bg-surface border-[1.5px] border-border-strong rounded-[4px] text-text-primary placeholder:text-text-muted box-border"
@@ -364,9 +373,12 @@ function SearchContent() {
         </div>
 
         {liveError && (
-          <div className="mb-3 px-3 py-2 bg-status-unverified-wash border border-status-unverified rounded-none text-xs text-text-primary">
-            {liveError}
-          </div>
+          <InlineFeedbackBanner
+            variant="warning"
+            message={liveError}
+            onRetry={() => setRetryCount((c) => c + 1)}
+            className="mb-4"
+          />
         )}
 
         <div
@@ -387,9 +399,9 @@ function SearchContent() {
           selectedSetting === "all" ? (
             <div className="py-12 px-6 text-center bg-surface border border-border rounded-none">
               <Landmark size={32} className="text-accent-brass mx-auto mb-3" />
-              <h3 className="text-lg font-semibold mb-2 text-text-primary">
+              <h2 className="text-lg font-semibold mb-2 text-text-primary">
                 Start typing to explore
-              </h3>
+              </h2>
               <p className="text-sm text-text-muted m-0">
                 Search across 33,000+ documented temples, districts, and curated
                 pilgrimage routes.
@@ -398,9 +410,9 @@ function SearchContent() {
           ) : query.trim() === "" ? (
             <div className="py-12 px-6 text-center bg-surface border border-border rounded-none">
               <Landmark size={32} className="text-accent-brass mx-auto mb-3" />
-              <h3 className="text-lg font-semibold mb-2 text-text-primary">
+              <h2 className="text-lg font-semibold mb-2 text-text-primary">
                 No results with these filters
-              </h3>
+              </h2>
               <p className="text-sm text-text-muted m-0">
                 Try entering a search term or clearing the active type and
                 landscape filters.
@@ -416,9 +428,9 @@ function SearchContent() {
           ) : (
             <div className="py-12 px-6 text-center bg-surface border border-border rounded-none">
               <Landmark size={32} className="text-accent-brass mx-auto mb-3" />
-              <h3 className="text-lg font-semibold mb-2 text-text-primary">
+              <h2 className="text-lg font-semibold mb-2 text-text-primary">
                 No matches for &quot;{query}&quot;
-              </h3>
+              </h2>
               <p className="text-sm text-text-muted m-0">
                 Try another spelling, locality, deity, or district name.
               </p>
@@ -470,7 +482,10 @@ function SearchContent() {
 
                           {item.type === "temple" &&
                             item.evidenceTier === "community_attributed" && (
-                              <span className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-status-unverified-wash border border-status-unverified text-text-primary">
+                              <span
+                                lang={locale === "te" ? "te" : undefined}
+                                className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-status-unverified-wash border border-status-unverified text-text-primary"
+                              >
                                 {locale === "en" ? "Community" : "సంఘ-ఆధారిత"}
                               </span>
                             )}

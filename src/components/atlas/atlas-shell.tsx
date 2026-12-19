@@ -28,6 +28,7 @@ import type { DistrictWithCount } from "@/lib/queries/public";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import type { MapPadding, MapViewport, UserLocation } from "./atlas-map";
+import { FALLBACK_INDIA_STATES, type StateOption as IndiaStateOption } from "@/lib/atlas/india-states";
 
 const FiltersSheet = dynamic(() => import("./filters-sheet").then((m) => m.FiltersSheet), { ssr: false });
 const SavedSheet = dynamic(() => import("./saved-sheet").then((m) => m.SavedSheet), { ssr: false });
@@ -64,48 +65,7 @@ function districtSurveyPins(districts: DistrictWithCount[], stateSlug: string): 
   });
 }
 
-// Fallback 36 states & UTs — wired to /api/v1/states when available; AP is live pilot
-const FALLBACK_INDIA_STATES: { slug: string; en: string; te?: string }[] = [
-  { slug: "all", en: "All India", te: "అఖిల భారత" },
-  { slug: "andhra-pradesh", en: "Andhra Pradesh", te: "ఆంధ్ర ప్రదేశ్" },
-  { slug: "arunachal-pradesh", en: "Arunachal Pradesh" },
-  { slug: "assam", en: "Assam" },
-  { slug: "bihar", en: "Bihar" },
-  { slug: "chhattisgarh", en: "Chhattisgarh" },
-  { slug: "goa", en: "Goa" },
-  { slug: "gujarat", en: "Gujarat" },
-  { slug: "haryana", en: "Haryana" },
-  { slug: "himachal-pradesh", en: "Himachal Pradesh" },
-  { slug: "jharkhand", en: "Jharkhand" },
-  { slug: "karnataka", en: "Karnataka", te: "కర్ణాటక" },
-  { slug: "kerala", en: "Kerala" },
-  { slug: "madhya-pradesh", en: "Madhya Pradesh" },
-  { slug: "maharashtra", en: "Maharashtra" },
-  { slug: "manipur", en: "Manipur" },
-  { slug: "meghalaya", en: "Meghalaya" },
-  { slug: "mizoram", en: "Mizoram" },
-  { slug: "nagaland", en: "Nagaland" },
-  { slug: "odisha", en: "Odisha", te: "ఒడిశా" },
-  { slug: "punjab", en: "Punjab" },
-  { slug: "rajasthan", en: "Rajasthan" },
-  { slug: "sikkim", en: "Sikkim" },
-  { slug: "tamil-nadu", en: "Tamil Nadu", te: "తమిళనాడు" },
-  { slug: "telangana", en: "Telangana", te: "తెలంగాణ" },
-  { slug: "tripura", en: "Tripura" },
-  { slug: "uttar-pradesh", en: "Uttar Pradesh" },
-  { slug: "uttarakhand", en: "Uttarakhand" },
-  { slug: "west-bengal", en: "West Bengal" },
-  { slug: "andaman-and-nicobar-islands", en: "Andaman & Nicobar Islands" },
-  { slug: "chandigarh", en: "Chandigarh" },
-  { slug: "dadra-and-nagar-haveli-and-daman-and-diu", en: "Dadra & Nagar Haveli & Daman & Diu" },
-  { slug: "delhi", en: "Delhi" },
-  { slug: "jammu-and-kashmir", en: "Jammu & Kashmir", te: "జమ్మూ & కాశ్మీర్" },
-  { slug: "ladakh", en: "Ladakh" },
-  { slug: "lakshadweep", en: "Lakshadweep" },
-  { slug: "puducherry", en: "Puducherry" },
-];
-
-type StateOption = { slug: string; en: string; te?: string };
+type StateOption = IndiaStateOption;
 let cachedStatesPromise: Promise<StateOption[] | null> | null = null;
 
 function loadIndiaStatesOnce(): Promise<StateOption[] | null> {
@@ -123,7 +83,7 @@ function loadIndiaStatesOnce(): Promise<StateOption[] | null> {
       );
       const seen = new Set(["all", ...apiStates.map((x) => x.slug)]);
       return [
-        { slug: "all", en: "All India", te: "అఖిల భారత" },
+        FALLBACK_INDIA_STATES[0],
         ...apiStates.filter((s) => s.slug !== "all"),
         ...FALLBACK_INDIA_STATES.filter((f) => !seen.has(f.slug)),
       ];
@@ -133,19 +93,8 @@ function loadIndiaStatesOnce(): Promise<StateOption[] | null> {
 }
 
 // Desktop (>=900px) layout: the explore panel is a 380px left column, and the dock and routes band sit
-// in the map area to its right. Mobile renders neither; the explore sheet owns the bottom there.
+// in the map area to its right. Below 900px, CSS hides .map-bottom-desktop (offsetHeight === 0).
 const DESKTOP_QUERY = "(min-width: 900px)";
-function useIsDesktop(): boolean {
-  const [desktop, setDesktop] = useState(false);
-  useEffect(() => {
-    const mql = window.matchMedia(DESKTOP_QUERY);
-    const update = () => setDesktop(mql.matches);
-    update();
-    mql.addEventListener("change", update);
-    return () => mql.removeEventListener("change", update);
-  }, []);
-  return desktop;
-}
 
 interface AtlasShellProps {
   stateName: string;
@@ -395,14 +344,12 @@ export function AtlasShell({
   );
 
   const activeFilterCount = filters.tradition.length + filters.setting.length + filters.facility.length;
-  const hasOpenMobileSheet = showFilters || showSaved || detailsOpen;
   // The tabs give way to the explore sheet at full height and while a temple is selected.
   const tabBarHidden = selectedTemple !== null || sheetSnap === "full";
   const showTokens = activeFilterCount > 0 && !showFilters;
   // Desktop state overview: the dock and routes band stack at the bottom of the map area. Measure the
-  // stack so the camera centres above it; mobile has no such stack (the sheet's height covers it).
-  const isDesktop = useIsDesktop();
-  const showDesktopBottom = isDesktop && !selectedDistrict;
+  // stack so the camera centres above it; below 900px CSS hides it (offsetHeight === 0).
+  const showDesktopBottom = !selectedDistrict;
   const bottomStackRef = useRef<HTMLDivElement | null>(null);
   const [bottomStackPx, setBottomStackPx] = useState(0);
   useEffect(() => {
@@ -415,7 +362,12 @@ export function AtlasShell({
     update();
     const ro = new ResizeObserver(update);
     ro.observe(el);
-    return () => ro.disconnect();
+    const mql = window.matchMedia(DESKTOP_QUERY);
+    mql.addEventListener("change", update);
+    return () => {
+      ro.disconnect();
+      mql.removeEventListener("change", update);
+    };
   }, [showDesktopBottom]);
   const mapPadding = useMemo<MapPadding>(
     // On phones the search bar (and the filter tokens under it) float over the map's top edge.
@@ -430,10 +382,14 @@ export function AtlasShell({
 
   const handleRouteSelect = useCallback(
     (route: SacredRoute) => {
-      handleDistrictSelect(route.districtSlug);
-      handleTempleSelect(route.firstTempleId);
+      if (route.districtSlug && route.firstTempleId) {
+        handleDistrictSelect(route.districtSlug);
+        handleTempleSelect(route.firstTempleId);
+      } else if (route.slug) {
+        router.push(`/circuits/${route.slug}`);
+      }
     },
-    [handleDistrictSelect, handleTempleSelect]
+    [handleDistrictSelect, handleTempleSelect, router]
   );
 
   const handleFilterChange = useCallback((category: FilterCategory, value: string) => {
@@ -648,15 +604,6 @@ export function AtlasShell({
               onTempleSelect={handleTempleSelect}
             />
           </div>
-        )}
-
-        {/* Mobile dimmed backdrop behind active bottom sheet */}
-        {hasOpenMobileSheet && (
-          <div
-            className={styles.mobileScrim}
-            onClick={closeAllSheets}
-            aria-hidden="true"
-          />
         )}
 
         {detailsOpen && selectedTemple !== null && (

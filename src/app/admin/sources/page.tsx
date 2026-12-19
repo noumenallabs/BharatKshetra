@@ -2,8 +2,10 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { NotSavedNotice } from "@/app/admin/ui";
+import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
 import { AdminSourceCitation } from "@/lib/admin/admin-data";
+import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   BookOpen,
   Plus,
@@ -11,7 +13,6 @@ import {
   Trash2,
   Search,
   ExternalLink,
-  X,
   Save,
   ShieldCheck,
   FileText,
@@ -29,6 +30,7 @@ export default function AdminSourcesPage() {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [editingSource, setEditingSource] = useState<AdminSourceCitation | null>(null);
   const [deletingSource, setDeletingSource] = useState<AdminSourceCitation | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<Partial<AdminSourceCitation>>({
     title: "",
@@ -43,6 +45,7 @@ export default function AdminSourcesPage() {
 
   const openCreateModal = () => {
     setEditingSource(null);
+    setFormError(null);
     setFormData({
       title: "",
       authorOrInscriber: "",
@@ -58,16 +61,18 @@ export default function AdminSourcesPage() {
 
   const openEditModal = (source: AdminSourceCitation) => {
     setEditingSource(source);
+    setFormError(null);
     setFormData(JSON.parse(JSON.stringify(source)));
     setIsModalOpen(true);
   };
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.title || !formData.referenceNumber) {
-      alert("Please provide the source title and reference number.");
+    if (!formData.title?.trim() || !formData.referenceNumber?.trim()) {
+      setFormError("Please provide the source title and reference number.");
       return;
     }
+    setFormError(null);
 
     const payload: AdminSourceCitation = {
       id: editingSource ? editingSource.id : `src-${Date.now()}`,
@@ -120,7 +125,7 @@ export default function AdminSourcesPage() {
       {/* Header */}
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
-          <h1 className="font-telugu text-[28px] font-semibold mb-1 text-text-primary">
+          <h1 className="font-telugu text-[28px] font-normal mb-1 text-text-primary">
             Sources & Inscription Registry
           </h1>
           <p className="text-text-muted text-[13px] m-0">
@@ -252,29 +257,22 @@ export default function AdminSourcesPage() {
       </div>
 
       {/* Add / Edit Source Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
-          <div className="w-full max-w-[680px] max-h-[90vh] bg-canvas rounded-lg border border-border shadow-xl flex flex-col overflow-hidden">
-            <div className="px-6 py-4 bg-surface border-b border-border flex items-center justify-between">
-              <div>
-                <h2 className="m-0 text-lg font-bold flex items-center gap-2 text-text-primary">
-                  <BookOpen size={20} className="text-accent" />
-                  <span>{editingSource ? "Edit Source Citation" : "Add New Source Citation"}</span>
-                </h2>
-                <small className="text-text-muted text-xs">
-                  Register authoritative primary corpus records and historical references
-                </small>
-              </div>
-
-              <button
-                onClick={() => setIsModalOpen(false)}
-                className="bg-transparent border-0 cursor-pointer p-1 text-text-muted hover:text-text-primary"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+      <AdminModal
+        open={isModalOpen}
+        onOpenChange={setIsModalOpen}
+        title={editingSource ? "Edit Source Citation" : "Add New Source Citation"}
+        titleIcon={<BookOpen size={20} className="text-accent" />}
+        description="Register authoritative primary corpus records and historical references"
+        maxWidth={680}
+      >
+        <form onSubmit={handleSave} noValidate className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+          {formError && (
+            <InlineFeedbackBanner
+              variant="error"
+              message={formError}
+              onDismiss={() => setFormError(null)}
+            />
+          )}
               <div>
                 <label className="block text-xs font-bold mb-1.5 text-text-primary">
                   Source Title *
@@ -410,38 +408,29 @@ export default function AdminSourcesPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </AdminModal>
 
       {/* Delete Modal */}
-      {deletingSource && (
-        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
-          <div className="w-full max-w-[420px] bg-surface rounded-md border border-border p-6">
-            <h3 className="mb-3 text-base font-bold text-text-primary">Delete Source Citation</h3>
-            <p className="text-[13px] text-text-primary mb-5">
-              Are you sure you want to delete the source <strong>"{deletingSource.title}"</strong>?
-            </p>
-            <div className="flex justify-end gap-2.5">
-              <button
-                onClick={() => setDeletingSource(null)}
-                className="px-3.5 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-              >
-                Cancel
-              </button>
-              <button
-                onClick={() => {
-                  deleteSource(deletingSource.id);
-                  setDeletingSource(null);
-                }}
-                className="px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer"
-              >
-                Delete Source
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={Boolean(deletingSource)}
+        onOpenChange={(open) => {
+          if (!open) setDeletingSource(null);
+        }}
+        title="Delete Source Citation"
+        description={
+          deletingSource
+            ? `Are you sure you want to delete the source "${deletingSource.title}"?`
+            : ""
+        }
+        confirmLabel="Delete Source"
+        cancelLabel="Cancel"
+        onConfirm={() => {
+          if (deletingSource) {
+            deleteSource(deletingSource.id);
+            setDeletingSource(null);
+          }
+        }}
+      />
     </div>
   );
 }

@@ -41,6 +41,7 @@ export default function AdminSettingsPage() {
               <input
                 type="text"
                 disabled
+                lang="te"
                 value="Andhra Pradesh (ఆంధ్రప్రదేశ్)"
                 className="w-full px-3 py-2 bg-surface-alt border border-border rounded-sm font-medium text-text-muted"
               />
@@ -54,7 +55,9 @@ export default function AdminSettingsPage() {
                 className="w-full px-3 py-2 bg-surface border border-border rounded-sm font-medium text-text-primary"
               >
                 <option value="en">English (Primary Catalog)</option>
-                <option value="te">Telugu (తెలుగు)</option>
+                <option value="te" lang="te">
+                  Telugu (తెలుగు)
+                </option>
               </select>
             </div>
           </div>

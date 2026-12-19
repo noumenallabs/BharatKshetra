@@ -118,7 +118,7 @@ export default function AdminDashboardPage() {
       {/* Page Title & Welcome */}
       <div className="flex justify-between items-start mb-7 flex-wrap gap-4">
         <div>
-          <h1 className="font-telugu text-[30px] font-semibold text-text-primary mb-1.5 tracking-tight">
+          <h1 className="font-telugu text-[30px] font-normal text-text-primary mb-1.5 tracking-tight">
             Editorial Command Center
           </h1>
           <p className="text-text-muted text-sm m-0">

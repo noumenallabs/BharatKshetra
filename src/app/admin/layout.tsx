@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { TeluguText } from "@/components/ui/telugu-text";
 import { usePathname } from "next/navigation";
 import { AdminProvider, useAdmin } from "@/lib/admin/admin-context";
 import { Card, Pill } from "./ui";
@@ -67,21 +68,26 @@ function AdminShell({ children }: { children: React.ReactNode }) {
       <header className="min-h-16 py-2 bg-surface border-b border-border flex items-center justify-between gap-4 px-6 sticky top-0 z-40">
         <div className="flex items-center gap-4">
           <button
+            type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden bg-transparent border border-border rounded-[4px] p-1.5 flex items-center text-text-primary hover:bg-surface-alt transition-colors"
             aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
           >
             {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
 
           <Link href="/admin" className="flex items-center gap-2.5 no-underline shrink-0">
-            <div className="w-[34px] h-[34px] bg-accent rounded-[4px] flex items-center justify-center text-surface font-bold text-[18px]">
+            <TeluguText
+              as="div"
+              className="w-[34px] h-[34px] bg-accent rounded-[4px] flex items-center justify-center text-surface font-bold text-[18px]"
+            >
               ద్వా
-            </div>
+            </TeluguText>
             <div>
               <div className="flex items-center gap-2">
-                <span className="font-bold text-[18px] text-text-primary font-telugu" lang="te">
-                  ద్వార Dvara
+                <span className="font-bold text-[18px] text-text-primary">
+                  <TeluguText>ద్వార</TeluguText> Dvara
                 </span>
                 <span className="bg-accent-soft text-accent text-[10px] font-bold px-1.5 py-0.5 rounded-[4px] uppercase tracking-widest">
                   Workbench
@@ -185,7 +191,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
         </aside>
 
         {/* Content Area with Breadcrumbs */}
-        <main className="flex-1 px-6 sm:px-8 py-6 pb-12 overflow-y-auto min-w-0">
+        <main id="main" tabIndex={-1} className="outline-none flex-1 px-6 sm:px-8 py-6 pb-12 overflow-y-auto min-w-0">
           {/* Breadcrumbs Row */}
           <div className="flex items-center gap-2 text-xs text-text-muted mb-5 flex-wrap">
             <Link href="/admin" className="text-inherit no-underline hover:text-accent hover:underline">
@@ -216,14 +222,21 @@ function AdminShell({ children }: { children: React.ReactNode }) {
       </div>
 
       {/* Global Action Toasts Notification Container */}
-      <div className="fixed bottom-6 right-6 z-[9999] flex flex-col gap-2.5 max-w-[380px] w-[calc(100vw-32px)] sm:w-auto">
+      <div
+        role="status"
+        aria-live="polite"
+        aria-atomic="false"
+        className="fixed bottom-6 right-6 z-[9999] flex flex-col gap-2.5 max-w-[380px] w-[calc(100vw-32px)] sm:w-auto"
+      >
         {toasts.map((toast) => {
           const accent: "kumkum" | "agedBrass" | "sandalwood" =
             toast.type === "success" ? "sandalwood" : toast.type === "error" ? "kumkum" : "agedBrass";
           const isSuccess = toast.type === "success";
+          const isError = toast.type === "error";
           return (
             <Card
               key={toast.id}
+              role={isError ? "alert" : undefined}
               padding="sm"
               borderColor="lightSandalwood"
               leftAccent={isSuccess ? "sandalwood" : accent === "kumkum" ? "kumkum" : "agedBrass"}
@@ -242,6 +255,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
               <div className="flex-1 text-[13px] leading-[1.4]">{toast.message}</div>
 
               <button
+                type="button"
                 onClick={() => removeToast(toast.id)}
                 className="bg-transparent border-0 text-text-muted p-0 hover:text-text-primary transition-colors"
                 aria-label="Dismiss toast"

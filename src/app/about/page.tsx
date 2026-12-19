@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import { Landmark, ScrollText, HeartHandshake } from "lucide-react";
+import { TeluguText } from "@/components/ui/telugu-text";
 
 function AboutPage() {
   const { language, t } = useLanguage();
@@ -11,27 +12,27 @@ function AboutPage() {
   const principles = [
     {
       title: "1. The map is the main character",
-      titleTe: "1. భౌగోళిక పటమే ప్రధాన ఆధారం",
+      titleTe: <TeluguText>1. భౌగోళిక పటమే ప్రధాన ఆధారం</TeluguText>,
       desc: "Geography leads discovery. Understanding temples in their river basins, hill valleys, and trade routes reveals living sacred geography.",
     },
     {
       title: "2. Evidence types remain strictly separate",
-      titleTe: "2. ఆధారాల వర్గీకరణలో స్పష్టత",
+      titleTe: <TeluguText>2. ఆధారాల వర్గీకరణలో స్పష్టత</TeluguText>,
       desc: "Primary inscriptions, scholarly interpretations, and oral traditions are never conflated into one generic narrative.",
     },
     {
       title: "3. Regional languages are first-class",
-      titleTe: "3. ప్రాంతీయ భాషలకు అగ్రతాంబూలం",
+      titleTe: <TeluguText>3. ప్రాంతీయ భాషలకు అగ్రతాంబూలం</TeluguText>,
       desc: "Authentic Indic names, sthala lore, and regional terminology are preserved alongside clear English transliterations.",
     },
     {
       title: "4. Coverage honesty",
-      titleTe: "4. గణాంకాలలో నిజాయితీ",
+      titleTe: <TeluguText>4. గణాంకాలలో నిజాయితీ</TeluguText>,
       desc: "We state records currently catalogued and verified in Bharat Kshetra, never claiming an exhaustive census until academic gates pass.",
     },
     {
       title: "5. Cultural seriousness without devotional hype",
-      titleTe: "5. శాస్త్రీయ దృక్పథం & గౌరవప్రదమైన అన్వేషణ",
+      titleTe: <TeluguText>5. శాస్త్రీయ దృక్పథం &amp; గౌరవప్రదమైన అన్వేషణ</TeluguText>,
       desc: "The product avoids commercial tourism ratings, advertisements, and superficial gamification, focusing on sacred dignity.",
     },
   ];
@@ -76,7 +77,10 @@ function AboutPage() {
       <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-sm leading-relaxed text-text-muted">
         {/* Mission Statement */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold text-text-primary">
+          <h2
+            lang={language === "te" ? "te" : undefined}
+            className="text-xl font-bold text-text-primary"
+          >
             {language === "te"
               ? "మా లక్ష్యం (Our Mission)"
               : "Our Cultural Mission"}
@@ -98,7 +102,10 @@ function AboutPage() {
 
         {/* Product Principles */}
         <div className="space-y-6">
-          <h2 className="text-xl font-bold text-text-primary">
+          <h2
+            lang={language === "te" ? "te" : undefined}
+            className="text-xl font-bold text-text-primary"
+          >
             {language === "te"
               ? "ప్రాథమిక సూత్రాలు (Core Principles)"
               : "Foundational Principles"}
@@ -155,7 +162,10 @@ function AboutPage() {
 
         {/* Non-Commercial & Community Contribution */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold text-text-primary">
+          <h2
+            lang={language === "te" ? "te" : undefined}
+            className="text-xl font-bold text-text-primary"
+          >
             {language === "te"
               ? "పరిశోధనలో పాల్గొనండి"
               : "Participate in Sacred Documentation"}

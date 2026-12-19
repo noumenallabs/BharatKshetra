@@ -20,7 +20,10 @@ export function mapPublishedRouteToView(
     waypoints: detail.stops.map((s: any) => ({
       templeId: s.templeId,
       templeSlug: s.templeSlug,
-      templeName: s.name,
+      templeName: {
+        en: s.name?.en ?? s.name?.primary ?? s.templeSlug,
+        te: s.name?.te ?? s.name?.local ?? "",
+      },
       order: s.stopOrder,
       recommendedStay:
         s.note?.en || s.note?.te || "Visit — timing not yet verified",

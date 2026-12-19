@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { NotSavedNotice } from "@/app/admin/ui";
+import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
 import { AdminDistrict } from "@/lib/admin/admin-data";
 import {
   MapPin,
@@ -91,7 +91,7 @@ export default function AdminDistrictsPage() {
       {/* Header */}
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
-          <h1 className="font-telugu text-[28px] font-semibold mb-1 text-text-primary">
+          <h1 className="font-telugu text-[28px] font-normal mb-1 text-text-primary">
             Andhra Pradesh Districts (26)
           </h1>
           <p className="text-text-muted text-[13px] m-0">
@@ -244,29 +244,22 @@ export default function AdminDistrictsPage() {
       </div>
 
       {/* Edit District Modal */}
-      {editingDistrict && (
-        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
-          <div className="w-full max-w-[720px] max-h-[90vh] bg-canvas rounded-lg border border-border shadow-xl flex flex-col overflow-hidden">
-            <div className="px-6 py-4 bg-surface border-b border-border flex items-center justify-between">
-              <div>
-                <h2 className="m-0 text-lg font-bold flex items-center gap-2 text-text-primary">
-                  <MapPin size={20} className="text-accent" />
-                  <span>Edit District: {editingDistrict.name.en} ({editingDistrict.name.te})</span>
-                </h2>
-                <small className="text-text-muted text-xs">
-                  Update cultural summary, headquarters, and river networks
-                </small>
-              </div>
-
-              <button
-                onClick={() => setEditingDistrict(null)}
-                className="bg-transparent border-0 cursor-pointer p-1 text-text-muted hover:text-text-primary"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
-            <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+      <AdminModal
+        open={Boolean(editingDistrict)}
+        onOpenChange={(open) => {
+          if (!open) setEditingDistrict(null);
+        }}
+        title={
+          editingDistrict
+            ? `Edit District: ${editingDistrict.name.en} (${editingDistrict.name.te})`
+            : "Edit District"
+        }
+        titleIcon={<MapPin size={20} className="text-accent" />}
+        description="Update cultural summary, headquarters, and river networks"
+        maxWidth={720}
+      >
+        {editingDistrict && (
+          <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
                   <label className="block text-xs font-bold mb-1.5 text-text-primary">
@@ -366,9 +359,8 @@ export default function AdminDistrictsPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+        )}
+      </AdminModal>
     </div>
   );
 }

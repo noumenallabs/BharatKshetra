@@ -7,10 +7,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type KeyboardEvent, type MouseEvent, type PointerEvent, type ReactNode } from "react";
 import useSWR from "swr";
 import { Glyph, type GlyphName } from "@/components/glyphs/glyph";
+import { TeluguText } from "@/components/ui/telugu-text";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import type { MapViewport, UserLocation } from "./atlas-map";
 import { directionsUrl, formatDistance, haversineKm } from "@/lib/geo/distance";
-import { SACRED_ROUTES, type SacredRoute } from "./route-band";
+import { useLiveRoutes, type SacredRoute } from "./route-band";
 import styles from "./explore-sheet.module.css";
 
 export type SheetSnap = "peek" | "half" | "full";
@@ -88,10 +90,28 @@ const FLICK_VELOCITY = 0.5; // px per ms
 const SNAP_ORDER: SheetSnap[] = ["peek", "half", "full"];
 
 // One-line evidence statement for the selected card. Colours are the evidence tokens.
-const EVIDENCE_LINES: Record<EvidenceTier, { glyph: GlyphName; color: string; text: string }> = {
-  governed: { glyph: "scholarship", color: "var(--color-ev-scholarship)", text: "Editorially reviewed" },
-  source_attributed: { glyph: "inscription", color: "var(--color-ev-inscription)", text: "Source attributed" },
-  community_attributed: { glyph: "tradition", color: "var(--color-ev-tradition)", text: "Community pin — not yet reviewed" },
+const EVIDENCE_LINES: Record<
+  EvidenceTier,
+  { glyph: GlyphName; color: string; textEn: string; textTe: ReactNode }
+> = {
+  governed: {
+    glyph: "scholarship",
+    color: "var(--color-ev-scholarship)",
+    textEn: "Editorially reviewed",
+    textTe: <TeluguText>సంపాదకీయ సమీక్షించబడింది</TeluguText>,
+  },
+  source_attributed: {
+    glyph: "inscription",
+    color: "var(--color-ev-inscription)",
+    textEn: "Source attributed",
+    textTe: <TeluguText>ఆధార సహితం</TeluguText>,
+  },
+  community_attributed: {
+    glyph: "tradition",
+    color: "var(--color-ev-tradition)",
+    textEn: "Community pin — not yet reviewed",
+    textTe: <TeluguText>సమాజ గుర్తు — ఇంకా సమీక్షించబడలేదు</TeluguText>,
+  },
 };
 
 function snapHeight(snap: SheetSnap, vh: number): number {
@@ -306,6 +326,7 @@ export function ExploreSheet({
     error: listError,
     isLoading: listLoading,
     isValidating: listValidating,
+    mutate: mutateList,
   } = useSWR(listKey, fetcher, { keepPreviousData: true, revalidateOnFocus: false, dedupingInterval: 2000 });
 
   const listAll = useMemo<ExploreTemple[]>(() => {
@@ -356,7 +377,12 @@ export function ExploreSheet({
   const detailKey = selectedTempleId
     ? `/api/v1/temples/${encodeURIComponent(selectedTempleId)}?locale=${locale}`
     : null;
-  const { data: detailRaw, error: detailError, isLoading: detailLoading } = useSWR(detailKey, fetcher, {
+  const {
+    data: detailRaw,
+    error: detailError,
+    isLoading: detailLoading,
+    mutate: mutateDetail,
+  } = useSWR(detailKey, fetcher, {
     dedupingInterval: 30000,
     keepPreviousData: true,
   });
@@ -513,23 +539,44 @@ export function ExploreSheet({
 
   // ── Render helpers ────────────────────────────────────────────────────────
 
-  const countLabel = listEnabled && listKey ? `${list.length}${listRaw?.hasMore ? "+" : ""}` : null;
+  const te = locale === "te";
+  const { routes: liveRoutes } = useLiveRoutes();
+  const countLabel =
+    listEnabled && listKey
+      ? `${list.length}${listRaw?.hasMore ? "+" : ""}`
+      : null;
   const sortLabel = userLocation
-    ? "Nearest to you"
-    : "Most significant first";
-  const evidenceLine = selected?.evidenceTier ? EVIDENCE_LINES[selected.evidenceTier] : null;
-  const displayName = (t: ExploreTemple) => (locale === "te" && t.nameTe ? t.nameTe : t.name);
+    ? te
+      ? <TeluguText>మీకు సమీపంలో</TeluguText>
+      : "Nearest to you"
+    : te
+      ? <TeluguText>ముఖ్యత క్రమంలో</TeluguText>
+      : "Most significant first";
+  const evidenceLine = selected?.evidenceTier
+    ? EVIDENCE_LINES[selected.evidenceTier]
+    : null;
+  const displayName = (t: ExploreTemple) =>
+    te && t.nameTe ? t.nameTe : t.name;
   const displayDistrict = (t: ExploreTemple) =>
-    locale === "te" && t.districtNameTe ? t.districtNameTe : t.districtName;
+    te && t.districtNameTe ? t.districtNameTe : t.districtName;
 
   const header = (
     <div className={`explore-head ${styles.head}`} data-grabber>
       {!desktop && (
         <button
           type="button"
+          lang={te ? "te" : undefined}
           className={styles.handle}
           data-handle
-          aria-label={snap === "full" ? "Collapse list" : "Expand list"}
+          aria-label={
+            snap === "full"
+              ? te
+                ? "జాబితాను కుదించు"
+                : "Collapse list"
+              : te
+                ? "జాబితాను విస్తరించు"
+                : "Expand list"
+          }
           aria-expanded={snap === "full"}
           onClick={cycleSnap}
         >
@@ -538,25 +585,43 @@ export function ExploreSheet({
       )}
       {district && (
         <div className={styles.context}>
-          <button type="button" className={styles.contextBack} onClick={onBackToState}>
+          <button
+            type="button"
+            className={styles.contextBack}
+            onClick={onBackToState}
+          >
             <Glyph name="back" size={16} />
             <span>{stateName}</span>
           </button>
           <span aria-hidden="true">·</span>
           <span className={styles.contextDistrict}>
-            {locale === "te" && district.nameTe ? district.nameTe : district.nameEn}
+            {te && district.nameTe ? (
+              <TeluguText>{district.nameTe}</TeluguText>
+            ) : (
+              district.nameEn
+            )}
           </span>
         </div>
       )}
       <div className={styles.titleRow}>
-        <h2 className={styles.title}>
+        <h2 lang={te ? "te" : undefined} className={styles.title}>
           {countLabel !== null
-            ? `${countLabel} ${countLabel === "1" ? "temple" : "temples"} in view`
-            : "Temples in view"}
+            ? te
+              ? `దృశ్యంలో ${countLabel} ఆలయాలు`
+              : `${countLabel} ${countLabel === "1" ? "temple" : "temples"} in view`
+            : te
+              ? "దృశ్యంలో ఆలయాలు"
+              : "Temples in view"}
         </h2>
-        {listValidating && listAll.length > 0 && <span className={styles.updating}>Updating…</span>}
+        {listValidating && listAll.length > 0 && (
+          <span lang={te ? "te" : undefined} className={styles.updating}>
+            {te ? "నవీకరిస్తోంది…" : "Updating…"}
+          </span>
+        )}
       </div>
-      <p className={styles.sub}>{sortLabel}</p>
+      <p lang={te ? "te" : undefined} className={styles.sub}>
+        {sortLabel}
+      </p>
     </div>
   );
 
@@ -565,7 +630,9 @@ export function ExploreSheet({
       <div className={styles.cardKicker}>
         <Glyph name={networkGlyphFor(selected.slug)} size={18} />
         <span>
-          {[selected.tradition, displayDistrict(selected)].filter(Boolean).join(" · ")}
+          {[selected.tradition, displayDistrict(selected)]
+            .filter(Boolean)
+            .join(" · ")}
         </span>
       </div>
       <h2 className={styles.cardName}>{displayName(selected)}</h2>
@@ -575,63 +642,106 @@ export function ExploreSheet({
         </p>
       )}
       {evidenceLine && (
-        <p className={styles.cardEvidence}>
-          <Glyph name={evidenceLine.glyph} size={16} style={{ color: evidenceLine.color }} />
-          <span>{evidenceLine.text}</span>
+        <p lang={te ? "te" : undefined} className={styles.cardEvidence}>
+          <Glyph
+            name={evidenceLine.glyph}
+            size={16}
+            style={{ color: evidenceLine.color }}
+          />
+          <span>{te ? evidenceLine.textTe : evidenceLine.textEn}</span>
         </p>
       )}
       {selectedDistance !== null && (
-        <p className={styles.cardDistance}>
-          {formatDistance(selectedDistance)} away · straight line
+        <p lang={te ? "te" : undefined} className={styles.cardDistance}>
+          {formatDistance(selectedDistance)}{" "}
+          {te ? "దూరంలో · సరళ రేఖ" : "away · straight line"}
         </p>
       )}
       <div className={styles.actions}>
         {selected.stateSlug ? (
-          <a className={`explore-primary ${styles.primary}`} href={`/${selected.stateSlug}/temples/${selected.slug}`}>
-            <span>View temple</span>
+          <a
+            lang={te ? "te" : undefined}
+            className={`explore-primary ${styles.primary}`}
+            href={`/${selected.stateSlug}/temples/${selected.slug}`}
+          >
+            <span>{te ? "ఆలయం చూడండి" : "View temple"}</span>
           </a>
         ) : (
-          <button type="button" className={`explore-primary ${styles.primary}`} onClick={() => onOpenDetails(selected.slug || selected.id)}>
-            Details
+          <button
+            type="button"
+            lang={te ? "te" : undefined}
+            className={`explore-primary ${styles.primary}`}
+            onClick={() => onOpenDetails(selected.slug || selected.id)}
+          >
+            {te ? "వివరాలు" : "Details"}
           </button>
         )}
         {selected.stateSlug && (
-          <button type="button" className={styles.secondary} onClick={() => onOpenDetails(selected.slug || selected.id)}>
-            Details
+          <button
+            type="button"
+            lang={te ? "te" : undefined}
+            className={styles.secondary}
+            onClick={() => onOpenDetails(selected.slug || selected.id)}
+          >
+            {te ? "వివరాలు" : "Details"}
           </button>
         )}
         {selected.lat !== null && selected.lng !== null && (
           <a
+            lang={te ? "te" : undefined}
             className={styles.secondary}
-            href={directionsUrl({ lat: selected.lat, lng: selected.lng, label: selected.name })}
+            href={directionsUrl({
+              lat: selected.lat,
+              lng: selected.lng,
+              label: selected.name,
+            })}
             target="_blank"
             rel="noopener noreferrer"
           >
             <Glyph name="route" size={18} />
-            <span>Directions</span>
+            <span>{te ? "మార్గం" : "Directions"}</span>
           </a>
         )}
         <button
           type="button"
+          lang={te ? "te" : undefined}
           className={`${styles.iconBtn}${isSaved ? ` ${styles.iconBtnSaved}` : ""}`}
           onClick={() => toggleSave(selected.id)}
-          aria-label={isSaved ? "Remove from saved" : "Save"}
+          aria-label={
+            isSaved
+              ? te
+                ? "దాచినవాటి నుండి తొలగించు"
+                : "Remove from saved"
+              : te
+                ? "దాచు"
+                : "Save"
+          }
           aria-pressed={isSaved}
         >
-          <Glyph name="save" size={18} className={isSaved ? styles.glyphFilled : undefined} />
+          <Glyph
+            name="save"
+            size={18}
+            className={isSaved ? styles.glyphFilled : undefined}
+          />
         </button>
         <button
           type="button"
+          lang={te ? "te" : undefined}
           className={styles.iconBtn}
           onClick={() => handleShare(selected)}
-          aria-label="Share"
+          aria-label={te ? "పంచుకోండి" : "Share"}
         >
           <Glyph name="share" size={18} />
         </button>
       </div>
-      <button type="button" className={`${styles.back} ${styles.cardBack}`} onClick={() => onSelect(null)}>
+      <button
+        type="button"
+        lang={te ? "te" : undefined}
+        className={`${styles.back} ${styles.cardBack}`}
+        onClick={() => onSelect(null)}
+      >
         <Glyph name="back" size={16} />
-        <span>All temples in view</span>
+        <span>{te ? "దృశ్యంలో అన్ని ఆలయాలు" : "All temples in view"}</span>
       </button>
     </div>
   );
@@ -642,59 +752,140 @@ export function ExploreSheet({
       body = selectedCard;
     } else if (detailError) {
       body = (
-        <div className={styles.empty}>
-          <p>Could not load this temple.</p>
-          <button type="button" className={styles.back} onClick={() => onSelect(null)}>
+        <div lang={te ? "te" : undefined} className={styles.empty}>
+          <InlineFeedbackBanner
+            variant="error"
+            title={
+              te ? "ఈ ఆలయాన్ని లోడ్ చేయలేకపోయాము" : "Could not load this temple"
+            }
+            message={
+              te
+                ? "మళ్లీ ప్రయత్నించండి లేదా జాబితాకు తిరిగి వెళ్లండి."
+                : "Please try again or return to the list of temples in view."
+            }
+            actionLabel={te ? "మళ్లీ ప్రయత్నించండి" : "Try again"}
+            onAction={() => {
+              void mutateDetail();
+            }}
+          />
+          <button
+            type="button"
+            lang={te ? "te" : undefined}
+            className={styles.back}
+            onClick={() => onSelect(null)}
+          >
             <Glyph name="back" size={16} />
-            <span>All temples in view</span>
+            <span>{te ? "దృశ్యంలో అన్ని ఆలయాలు" : "All temples in view"}</span>
           </button>
         </div>
       );
     } else {
-      body = <p className={styles.empty}>{detailLoading || !detailRaw ? "Loading temple…" : "Temple not found."}</p>;
+      body = (
+        <p lang={te ? "te" : undefined} className={styles.empty}>
+          {detailLoading || !detailRaw
+            ? te
+              ? "ఆలయం లోడ్ అవుతోంది…"
+              : "Loading temple…"
+            : te
+              ? "ఆలయం కనుగొనబడలేదు."
+              : "Temple not found."}
+        </p>
+      );
     }
   } else if (!viewport) {
-    body = <p className={styles.empty}>Loading map…</p>;
+    body = (
+      <p lang={te ? "te" : undefined} className={styles.empty}>
+        {te ? "పటం లోడ్ అవుతోంది…" : "Loading map…"}
+      </p>
+    );
   } else if (!listEnabled) {
     body = (
-      <div className={styles.empty}>
-        <p>Zoom in to list temples{stateName ? ` in ${stateName}` : ""}.</p>
-        <p className={styles.emptySub}>Temples are listed once the map is zoomed closer.</p>
+      <div lang={te ? "te" : undefined} className={styles.empty}>
+        <p>
+          {te
+            ? "ఆలయాలను చూడటానికి దగ్గరగా జూమ్ చేయండి."
+            : `Zoom in to list temples${stateName ? ` in ${stateName}` : ""}.`}
+        </p>
+        <p className={styles.emptySub}>
+          {te
+            ? "పటాన్ని దగ్గరగా జూమ్ చేసిన తర్వాత ఆలయాలు కనిపిస్తాయి."
+            : "Temples are listed once the map is zoomed closer."}
+        </p>
       </div>
     );
   } else if (listError && !listRaw) {
     body = (
-      <div className={styles.empty}>
-        <p>Could not load temples in this area.</p>
-        <p className={styles.emptySub}>Pan the map to try again.</p>
+      <div lang={te ? "te" : undefined} className={styles.empty}>
+        <InlineFeedbackBanner
+          variant="error"
+          title={
+            te
+              ? "ఈ ప్రాంతంలోని ఆలయాలను లోడ్ చేయలేకపోయాము"
+              : "Could not load temples in this area"
+          }
+          message={
+            te
+              ? "మళ్లీ ప్రయత్నించండి లేదా పటాన్ని కదిలించండి."
+              : "Try again or pan the map to refresh."
+          }
+          actionLabel={te ? "మళ్లీ ప్రయత్నించండి" : "Try again"}
+          onAction={() => {
+            void mutateList();
+          }}
+        />
       </div>
     );
   } else if (!listRaw && listLoading) {
-    body = <p className={styles.empty}>Loading temples…</p>;
+    body = (
+      <p lang={te ? "te" : undefined} className={styles.empty}>
+        {te ? "ఆలయాలు లోడ్ అవుతున్నాయి…" : "Loading temples…"}
+      </p>
+    );
   } else if (listAll.length === 0) {
     body = (
-      <div className={styles.empty}>
-        <p>No published temples in this area.</p>
-        <p className={styles.emptySub}>Pan or zoom out to see more.</p>
+      <div lang={te ? "te" : undefined} className={styles.empty}>
+        <p>
+          {te
+            ? "ఈ ప్రాంతంలో ప్రచురించబడిన ఆలయాలు లేవు."
+            : "No published temples in this area."}
+        </p>
+        <p className={styles.emptySub}>
+          {te
+            ? "మరిన్ని చూడటానికి పటాన్ని కదిలించండి లేదా జూమ్ అవుట్ చేయండి."
+            : "Pan or zoom out to see more."}
+        </p>
       </div>
     );
   } else if (list.length === 0) {
     body = (
-      <div className={styles.empty}>
-        <p>No temples match these filters.</p>
+      <div lang={te ? "te" : undefined} className={styles.empty}>
+        <p>
+          {te
+            ? "ఈ వడపోతలకు సరిపోయే ఆలయాలు లేవు."
+            : "No temples match these filters."}
+        </p>
         {hasFilters && onClearFilters && (
-          <button type="button" className={styles.back} onClick={onClearFilters}>
-            Clear filters
+          <button
+            type="button"
+            className={styles.back}
+            onClick={onClearFilters}
+          >
+            {te ? "వడపోతలు తొలగించు" : "Clear filters"}
           </button>
         )}
       </div>
     );
   } else {
     body = (
-      <ul className={styles.listItems} aria-label="Temples in view">
+      <ul
+        lang={te ? "te" : undefined}
+        className={styles.listItems}
+        aria-label={te ? "దృశ్యంలో ఆలయాలు" : "Temples in view"}
+      >
         {list.map((t) => {
           const d = distanceOf(t);
-          const selectedRow = t.id === selectedTempleId || t.slug === selectedTempleId;
+          const selectedRow =
+            t.id === selectedTempleId || t.slug === selectedTempleId;
           return (
             <li key={t.id}>
               <button
@@ -709,7 +900,11 @@ export function ExploreSheet({
                   if (e.pointerType === "mouse") onHover?.(null);
                 }}
               >
-                <Glyph name={networkGlyphFor(t.slug)} size={20} className={styles.rowGlyph} />
+                <Glyph
+                  name={networkGlyphFor(t.slug)}
+                  size={20}
+                  className={styles.rowGlyph}
+                />
                 <span className={styles.rowBody}>
                   <span className={styles.rowName}>{displayName(t)}</span>
                   {locale === "en" && t.nameTe && (
@@ -718,10 +913,14 @@ export function ExploreSheet({
                     </span>
                   )}
                   <span className={styles.rowMeta}>
-                    {[t.tradition, t.locality || displayDistrict(t)].filter(Boolean).join(" · ")}
+                    {[t.tradition, t.locality || displayDistrict(t)]
+                      .filter(Boolean)
+                      .join(" · ")}
                   </span>
                 </span>
-                {d !== null && Number.isFinite(d) && <span className={styles.rowDist}>{formatDistance(d)}</span>}
+                {d !== null && Number.isFinite(d) && (
+                  <span className={styles.rowDist}>{formatDistance(d)}</span>
+                )}
               </button>
             </li>
           );
@@ -743,13 +942,25 @@ export function ExploreSheet({
 
   // Mobile browse state: sacred routes sit above the temple list. Desktop shows them in the map's bottom band.
   const routesRow =
-    !desktop && showRoutes && onRouteSelect && !selectedTempleId && !district ? (
-      <section className={`explore-routes ${styles.routes}`} aria-labelledby="explore-routes-title">
-        <h3 id="explore-routes-title" className={styles.routesTitle}>
-          Sacred routes
+    !desktop &&
+    showRoutes &&
+    onRouteSelect &&
+    !selectedTempleId &&
+    !district &&
+    liveRoutes.length > 0 ? (
+      <section
+        className={`explore-routes ${styles.routes}`}
+        aria-labelledby="explore-routes-title"
+      >
+        <h3
+          id="explore-routes-title"
+          lang={te ? "te" : undefined}
+          className={styles.routesTitle}
+        >
+          {te ? "యాత్రా పథాలు" : "Sacred routes"}
         </h3>
         <div className={styles.routesRow}>
-          {SACRED_ROUTES.map((route) => (
+          {liveRoutes.map((route) => (
             <button
               key={route.id}
               type="button"
@@ -760,8 +971,16 @@ export function ExploreSheet({
                 <span>{route.number}</span>
                 <Glyph name={route.glyph} size={18} />
               </span>
-              <span className={styles.routeTitle}>{route.title}</span>
-              <span className={styles.routeStart}>{route.start}</span>
+              <span className={styles.routeTitle}>
+                {te && route.titleTe ? (
+                  <TeluguText>{route.titleTe}</TeluguText>
+                ) : (
+                  route.title
+                )}
+              </span>
+              {route.start ? (
+                <span className={styles.routeStart}>{route.start}</span>
+              ) : null}
             </button>
           ))}
         </div>

@@ -2,8 +2,10 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { NotSavedNotice } from "@/app/admin/ui";
+import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
 import { AdminMediaItem } from "@/lib/admin/admin-data";
+import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Image as ImageIcon,
   Plus,
@@ -12,7 +14,6 @@ import {
   Search,
   Copy,
   ExternalLink,
-  X,
   Save,
   Check,
   Tag,
@@ -33,6 +34,7 @@ export default function AdminMediaPage() {
   const [editingMedia, setEditingMedia] = useState<AdminMediaItem | null>(null);
   const [previewingMedia, setPreviewingMedia] = useState<AdminMediaItem | null>(null);
   const [deletingMedia, setDeletingMedia] = useState<AdminMediaItem | null>(null);
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<Partial<AdminMediaItem>>({
     title: "",
@@ -53,6 +55,7 @@ export default function AdminMediaPage() {
 
   const openCreateModal = () => {
     setEditingMedia(null);
+    setFormError(null);
     setFormData({
       title: "",
       url: "",
@@ -73,6 +76,7 @@ export default function AdminMediaPage() {
 
   const openEditModal = (media: AdminMediaItem) => {
     setEditingMedia(media);
+    setFormError(null);
     setFormData(JSON.parse(JSON.stringify(media)));
     setTagsInput(media.tags.join(", "));
     setIsModalOpen(true);
@@ -80,10 +84,11 @@ export default function AdminMediaPage() {
 
   const handleSave = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.title || !formData.url) {
-      alert("Please provide the media title and valid image URL.");
+    if (!formData.title?.trim() || !formData.url?.trim()) {
+      setFormError("Please provide the media title and valid image URL.");
       return;
     }
+    setFormError(null);
 
     const tagsArray = tagsInput
       .split(",")
@@ -148,7 +153,7 @@ export default function AdminMediaPage() {
       {/* Header */}
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
-          <h1 className="font-telugu text-[28px] font-semibold mb-1 text-text-primary">
+          <h1 className="font-telugu text-[28px] font-normal mb-1 text-text-primary">
             Media Asset Library
           </h1>
           <p className="text-text-muted text-[13px] m-0">
@@ -242,9 +247,11 @@ export default function AdminMediaPage() {
               key={item.id}
               className="bg-surface border border-border rounded-md overflow-hidden flex flex-col shadow-2xs"
             >
-              <div
-                className="relative h-[180px] cursor-pointer bg-text-primary"
+              <button
+                type="button"
+                className="relative h-[180px] w-full p-0 border-0 cursor-pointer bg-text-primary text-left"
                 onClick={() => setPreviewingMedia(item)}
+                aria-label={`Preview ${item.title}`}
               >
                 <img
                   src={item.url}
@@ -254,7 +261,7 @@ export default function AdminMediaPage() {
                 <span className="absolute top-2 left-2 px-1.5 py-0.5 rounded-sm bg-text-primary/75 text-surface text-[10px] font-bold uppercase">
                   {item.type.replace(/_/g, " ")}
                 </span>
-              </div>
+              </button>
 
               <div className="p-3.5 flex flex-col gap-2 flex-1">
                 <div>
@@ -373,21 +380,21 @@ export default function AdminMediaPage() {
       )}
 
       {/* Add / Edit Modal */}
-      {isModalOpen && (
-        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
-          <div className="w-full max-w-[680px] max-h-[90vh] bg-canvas rounded-lg border border-border shadow-xl flex flex-col overflow-hidden">
-            <div className="px-6 py-4 bg-surface border-b border-border flex items-center justify-between">
-              <h2 className="m-0 text-lg font-bold flex items-center gap-2 text-text-primary">
-                <ImageIcon size={20} className="text-accent" />
-                <span>{editingMedia ? "Edit Media Asset" : "Upload New Media Asset"}</span>
-              </h2>
-
-              <button onClick={() => setIsModalOpen(false)} className="bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary">
-                <X size={20} />
-              </button>
-            </div>
-
-            <form onSubmit={handleSave} className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+      <AdminModal
+        open={isModalOpen}
+        onOpenChange={setIsModalOpen}
+        title={editingMedia ? "Edit Media Asset" : "Upload New Media Asset"}
+        titleIcon={<ImageIcon size={20} className="text-accent" />}
+        maxWidth={680}
+      >
+        <form onSubmit={handleSave} noValidate className="flex-1 overflow-y-auto p-6 flex flex-col gap-4">
+          {formError && (
+            <InlineFeedbackBanner
+              variant="error"
+              message={formError}
+              onDismiss={() => setFormError(null)}
+            />
+          )}
               <div>
                 <label className="block text-xs font-bold mb-1.5 text-text-primary">
                   Asset Title *
@@ -520,29 +527,33 @@ export default function AdminMediaPage() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
-      )}
+      </AdminModal>
 
       {/* Preview Modal */}
-      {previewingMedia && (
-        <div
-          className="fixed inset-0 bg-text-primary/80 backdrop-blur-sm z-[1000] flex items-center justify-center p-4"
-          onClick={() => setPreviewingMedia(null)}
-        >
-          <div
-            className="max-w-[900px] w-full bg-surface rounded-md overflow-hidden border border-border"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img src={previewingMedia.url} alt={previewingMedia.altTextEn} className="w-full max-h-[65vh] object-contain bg-text-primary" />
-            <div className="p-4 flex justify-between items-center">
-              <div>
-                <strong className="text-[15px] block text-text-primary">{previewingMedia.title}</strong>
-                <small className="text-text-muted">
-                  {previewingMedia.credit} • {previewingMedia.license}
-                </small>
-              </div>
+      <AdminModal
+        open={Boolean(previewingMedia)}
+        onOpenChange={(open) => {
+          if (!open) setPreviewingMedia(null);
+        }}
+        title={previewingMedia?.title || "Media Preview"}
+        closeLabel="Close preview"
+        description={
+          previewingMedia
+            ? `${previewingMedia.credit} • ${previewingMedia.license}`
+            : undefined
+        }
+        maxWidth={900}
+      >
+        {previewingMedia && (
+          <div>
+            <img
+              src={previewingMedia.url}
+              alt={previewingMedia.altTextEn}
+              className="w-full max-h-[65vh] object-contain bg-text-primary"
+            />
+            <div className="p-4 flex justify-end items-center">
               <button
+                type="button"
                 onClick={() => handleCopyUrl(previewingMedia.url)}
                 className="px-3 py-1.5 bg-surface-alt border border-border rounded-sm text-xs text-text-primary cursor-pointer flex items-center gap-1.5"
               >
@@ -551,34 +562,30 @@ export default function AdminMediaPage() {
               </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </AdminModal>
 
       {/* Delete Modal */}
-      {deletingMedia && (
-        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
-          <div className="w-full max-w-[420px] bg-surface rounded-md border border-border p-6">
-            <h3 className="mb-3 text-base font-bold text-text-primary">Delete Media Asset</h3>
-            <p className="text-[13px] text-text-primary mb-5">
-              Are you sure you want to delete <strong>"{deletingMedia.title}"</strong>?
-            </p>
-            <div className="flex justify-end gap-2.5">
-              <button onClick={() => setDeletingMedia(null)} className="px-3.5 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer">
-                Cancel
-              </button>
-              <button
-                onClick={() => {
-                  deleteMedia(deletingMedia.id);
-                  setDeletingMedia(null);
-                }}
-                className="px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer"
-              >
-                Delete Asset
-              </button>
-            </div>
-          </div>
-        </div>
-      )}
+      <ConfirmDialog
+        open={Boolean(deletingMedia)}
+        onOpenChange={(open) => {
+          if (!open) setDeletingMedia(null);
+        }}
+        title="Delete Media Asset"
+        description={
+          deletingMedia
+            ? `Are you sure you want to delete "${deletingMedia.title}"?`
+            : ""
+        }
+        confirmLabel="Delete Asset"
+        cancelLabel="Cancel"
+        onConfirm={() => {
+          if (deletingMedia) {
+            deleteMedia(deletingMedia.id);
+            setDeletingMedia(null);
+          }
+        }}
+      />
     </div>
   );
 }

@@ -2,12 +2,13 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
+import { AdminModal } from "@/app/admin/ui";
 import { AdminCorrectionSubmission } from "@/lib/admin/admin-data";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Search,
   CheckCircle2,
   Eye,
-  X,
   FileDiff,
 } from "lucide-react";
 
@@ -23,12 +24,14 @@ export default function AdminCorrectionsPage() {
   const [adminNotes, setAdminNotes] = useState("");
   const [rejectionReason, setRejectionReason] = useState("");
   const [rejectingMode, setRejectingMode] = useState(false);
+  const [rejectionError, setRejectionError] = useState<string | null>(null);
 
   const openTriageModal = (item: AdminCorrectionSubmission) => {
     setTriagingItem(item);
     setAdminNotes(item.adminNotes || "");
     setRejectionReason(item.rejectionReason || "");
     setRejectingMode(false);
+    setRejectionError(null);
   };
 
   const handleApprove = () => {
@@ -40,9 +43,10 @@ export default function AdminCorrectionsPage() {
   const handleReject = () => {
     if (!triagingItem) return;
     if (!rejectionReason.trim()) {
-      alert("Please provide a reason for rejecting this correction submission.");
+      setRejectionError("Please provide a reason for rejecting this correction submission.");
       return;
     }
+    setRejectionError(null);
     rejectCorrection(triagingItem.id, rejectionReason, adminNotes);
     setTriagingItem(null);
   };
@@ -81,7 +85,7 @@ export default function AdminCorrectionsPage() {
       {/* Header */}
       <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
         <div>
-          <h1 className="font-telugu text-[28px] font-semibold mb-1 text-text-primary">
+          <h1 className="font-telugu text-[28px] font-normal mb-1 text-text-primary">
             Community Corrections Workbench
           </h1>
           <p className="text-text-muted text-[13px] m-0">
@@ -105,6 +109,7 @@ export default function AdminCorrectionsPage() {
           </div>
 
           <select
+            aria-label="Filter by status"
             value={selectedStatus}
             onChange={(e) => setSelectedStatus(e.target.value)}
             className="px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
@@ -117,6 +122,7 @@ export default function AdminCorrectionsPage() {
           </select>
 
           <select
+            aria-label="Filter by category"
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
             className="px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
@@ -220,29 +226,26 @@ export default function AdminCorrectionsPage() {
       )}
 
       {/* Deep Triage / Diff Inspection Modal */}
-      {triagingItem && (
-        <div className="fixed inset-0 bg-text-primary/60 backdrop-blur-xs z-[1000] flex items-center justify-center p-4">
-          <div className="w-full max-w-[820px] max-h-[90vh] bg-canvas rounded-lg border border-border shadow-xl flex flex-col overflow-hidden">
-            {/* Modal Header */}
-            <div className="px-6 py-4 bg-surface border-b border-border flex items-center justify-between">
-              <div>
-                <h2 className="m-0 text-lg font-bold flex items-center gap-2 text-text-primary">
-                  <FileDiff size={20} className="text-accent" />
-                  <span>Correction Triage: {triagingItem.templeName}</span>
-                </h2>
-                <small suppressHydrationWarning className="text-text-muted text-xs">
-                  Category: {triagingItem.category.replace(/_/g, " ")} • Submitted {new Date(triagingItem.createdAt).toLocaleString()}
-                </small>
-              </div>
-
-              <button
-                onClick={() => setTriagingItem(null)}
-                className="bg-transparent border-0 cursor-pointer p-1 text-text-muted hover:text-text-primary"
-              >
-                <X size={20} />
-              </button>
-            </div>
-
+      <AdminModal
+        open={Boolean(triagingItem)}
+        onOpenChange={(open) => {
+          if (!open) setTriagingItem(null);
+        }}
+        title={
+          triagingItem
+            ? `Correction Triage: ${triagingItem.templeName}`
+            : "Correction Triage"
+        }
+        titleIcon={<FileDiff size={20} className="text-accent" />}
+        description={
+          triagingItem
+            ? `Category: ${triagingItem.category.replace(/_/g, " ")} • Submitted ${new Date(triagingItem.createdAt).toLocaleString()}`
+            : undefined
+        }
+        maxWidth={820}
+      >
+        {triagingItem && (
+          <>
             <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5">
               {/* Submitter & Citation Metadata */}
               <div className="px-4 py-3 bg-surface-alt rounded-sm border border-border grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-text-primary">
@@ -299,15 +302,25 @@ export default function AdminCorrectionsPage() {
 
               {/* Rejection Prompt Box (if triggered) */}
               {rejectingMode && (
-                <div className="p-3.5 bg-accent-soft border border-accent/30 rounded-sm">
-                  <label className="block text-xs font-bold text-accent mb-1.5">
+                <div className="p-3.5 bg-accent-soft border border-accent/30 rounded-sm space-y-2.5">
+                  {rejectionError && (
+                    <InlineFeedbackBanner
+                      variant="error"
+                      message={rejectionError}
+                      onDismiss={() => setRejectionError(null)}
+                    />
+                  )}
+                  <label className="block text-xs font-bold text-accent">
                     Rejection Reason (Will be logged to audit) *
                   </label>
                   <input
                     type="text"
                     required
                     value={rejectionReason}
-                    onChange={(e) => setRejectionReason(e.target.value)}
+                    onChange={(e) => {
+                      setRejectionReason(e.target.value);
+                      if (rejectionError) setRejectionError(null);
+                    }}
                     placeholder="e.g. Inconsistent with ASI epigraphical record Vol VI; citation unverified."
                     className="w-full px-3 py-2 rounded-sm border border-accent/40 bg-surface text-text-primary text-[13px]"
                   />
@@ -373,9 +386,9 @@ export default function AdminCorrectionsPage() {
                 )}
               </div>
             </div>
-          </div>
-        </div>
-      )}
+          </>
+        )}
+      </AdminModal>
     </div>
   );
 }

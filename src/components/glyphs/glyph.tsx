@@ -32,6 +32,7 @@ export type GlyphName =
   | "minus"
   | "arrow"
   | "more"
+  | "more-vertical"
   | "map"
   | "filter"
   | "check";
@@ -144,6 +145,13 @@ const PATHS: Record<GlyphName, ReactElement> = {
       {dot(5, 12, 1.3)}
       {dot(12, 12, 1.3)}
       {dot(19, 12, 1.3)}
+    </>
+  ),
+  "more-vertical": (
+    <>
+      {dot(12, 5, 1.3)}
+      {dot(12, 12, 1.3)}
+      {dot(12, 19, 1.3)}
     </>
   ),
   map: (

@@ -1,9 +1,9 @@
 /* ── Side Sheets: Filters Sheet & Saved Sheet ────────────────────────────── */
 
 .sheet {
-  position: absolute;
-  z-index: 200;
-  top: 16px;
+  position: fixed;
+  z-index: 210;
+  top: 80px;
   bottom: 16px;
   left: 16px;
   width: 320px;
@@ -11,7 +11,7 @@
   background: var(--color-surface);
   border-radius: var(--radius-sm);
   border: 1px solid var(--color-border);
-  box-shadow: none;
+  box-shadow: 0 12px 32px color-mix(in srgb, var(--bk-ink) 18%, transparent);
   padding: 24px;
   transform: translate3d(calc(-100% - 32px), 0, 0);
   transition:
@@ -24,7 +24,8 @@
   will-change: transform;
 }
 
-.sheet.open {
+.sheet.open,
+.sheet[data-state="open"] {
   transform: translate3d(0, 0, 0);
   visibility: visible;
   pointer-events: auto;
@@ -38,7 +39,8 @@
   pointer-events: none;
 }
 
-.savedSheet.open {
+.savedSheet.open,
+.savedSheet[data-state="open"] {
   transform: translate3d(0, 0, 0);
   visibility: visible;
   pointer-events: auto;
@@ -89,8 +91,8 @@
 }
 
 .filtersSheetClose {
-  width: 36px;
-  height: 36px;
+  width: var(--touch-target-min);
+  height: var(--touch-target-min);
   display: grid;
   place-items: center;
   border: 0;
@@ -130,7 +132,7 @@
   padding: 5px 0;
   color: var(--color-text-primary);
   font-size: 14px;
-  min-height: 40px;
+  min-height: var(--touch-target-min);
   cursor: pointer;
 }
 
@@ -183,7 +185,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  min-height: 40px;
+  min-height: var(--touch-target-min);
   padding: 6px 4px;
   border: 0;
   border-bottom: 1px solid var(--color-border);

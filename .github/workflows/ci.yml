@@ -64,6 +64,9 @@ jobs:
       - name: Typecheck
         run: pnpm typecheck
 
+      - name: Design token check
+        run: pnpm tokens:check
+
       # --- build (blocks merge) ---
       - name: Build
         run: pnpm build
@@ -187,13 +190,19 @@ jobs:
         run: pnpm test:regression
         env:
           PLAYWRIGHT_BASE_URL: http://localhost:3000
+      - name: Accessibility suite
+        run: pnpm test:a11y
+        env:
+          PLAYWRIGHT_BASE_URL: http://localhost:3000
       - name: Server log
         if: failure()
         run: cat "$RUNNER_TEMP/next-start.log"
       - uses: actions/upload-artifact@v4
         if: failure()
         with:
-          name: regression-report
+          name: e2e-reports
           path: |
             playwright-report/regression/
             test-results/regression/
+            playwright-report/a11y/
+            test-results/a11y/

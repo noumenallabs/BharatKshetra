@@ -20,6 +20,7 @@ import {
 import { PilgrimageRoute } from "@/types";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { resolveBilingualHeading } from "@/lib/i18n/dictionary";
 
 export function CanonicalRouteView({
   route,
@@ -28,10 +29,17 @@ export function CanonicalRouteView({
   route: PilgrimageRoute;
   stateSlug?: string;
 }) {
-  const { language: locale } = useLanguage();
+  const { language: locale, t } = useLanguage();
+  const te = locale === "te";
   const { addSave } = useSavedPlaces();
   const [savedAll, setSavedAll] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const routeHeading = resolveBilingualHeading(
+    route.title.en,
+    route.title.te,
+    locale,
+  );
 
   const handleSaveAllWaypoints = () => {
     route.waypoints.forEach((w) => {
@@ -66,14 +74,16 @@ export function CanonicalRouteView({
             className="inline-flex items-center gap-1.5 text-[13px] font-semibold text-text-primary px-3 py-1.5 rounded-[4px] border border-border bg-canvas hover:border-border-hover transition-colors"
           >
             <ArrowLeft size={14} />
-            <span>State Atlas</span>
+            <span lang={te ? "te" : undefined}>{t("route_state_atlas")}</span>
           </Link>
           <span className="text-border-hover">/</span>
           <Link
             href="/circuits"
             className="text-[13px] text-text-muted hover:text-text-primary font-medium"
           >
-            Sacred Circuits
+            <span lang={te ? "te" : undefined}>
+              {t("route_sacred_circuits")}
+            </span>
           </Link>
         </div>
 
@@ -83,7 +93,7 @@ export function CanonicalRouteView({
           className="inline-flex items-center gap-1.5 px-3 py-1.5 border border-border bg-canvas hover:border-border-hover rounded-[4px] text-xs font-semibold text-text-primary transition-colors"
         >
           <Printer size={13} />
-          <span>Print Itinerary</span>
+          <span lang={te ? "te" : undefined}>{t("route_print_itinerary")}</span>
         </button>
       </div>
 
@@ -95,8 +105,11 @@ export function CanonicalRouteView({
             <div className="flex justify-between items-start gap-4 flex-wrap">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="bg-accent text-surface text-[11px] font-bold px-2 py-0.5 rounded-[4px] uppercase tracking-wider">
-                    Pilgrimage Circuit
+                  <span
+                    lang={te ? "te" : undefined}
+                    className="bg-accent text-surface text-[11px] font-bold px-2 py-0.5 rounded-[4px] uppercase tracking-wider"
+                  >
+                    {t("route_pilgrimage_circuit")}
                   </span>
                   <span className="bg-surface border border-border text-text-primary text-[11px] font-semibold px-2 py-0.5 rounded-[4px]">
                     {route.theme}
@@ -104,19 +117,29 @@ export function CanonicalRouteView({
                 </div>
 
                 <h1
-                  lang={locale === "te" ? "te" : undefined}
+                  lang={routeHeading.primaryLang === "te" ? "te" : undefined}
                   className="font-display text-2xl sm:text-3xl leading-tight font-normal mb-1.5 text-text-primary"
                 >
-                  {locale === "en" ? route.title.en : route.title.te}
+                  {routeHeading.primary}
                 </h1>
 
-                {route.title.te && (
-                  <p lang="te" className="font-sacred text-lg text-accent mb-3">
-                    {route.title.te}
+                {routeHeading.secondary && (
+                  <p
+                    lang={routeHeading.secondaryLang === "te" ? "te" : "en"}
+                    className={
+                      routeHeading.secondaryLang === "te"
+                        ? "font-sacred text-lg text-accent mb-3"
+                        : "text-[15px] text-text-muted mb-3"
+                    }
+                  >
+                    {routeHeading.secondary}
                   </p>
                 )}
 
-                <p className="text-[15px] leading-relaxed text-text-primary max-w-[720px] m-0">
+                <p
+                  lang={te && route.descriptionTe ? "te" : undefined}
+                  className="text-[15px] leading-relaxed text-text-primary max-w-[720px] m-0"
+                >
                   {locale === "en"
                     ? route.description
                     : route.descriptionTe || route.description}
@@ -295,7 +318,9 @@ export function CanonicalRouteView({
                       href={`/${stateSlug}/temples/${wp.templeSlug}`}
                       className="inline-flex items-center gap-1 text-[13px] font-semibold text-accent hover:text-accent-strong hover:underline"
                     >
-                      <span>Explore Temple Profile &amp; Story</span>
+                      <span lang={te ? "te" : undefined}>
+                        {t("route_explore_temple_profile")}
+                      </span>
                       <ChevronRight size={14} />
                     </Link>
 
@@ -307,7 +332,9 @@ export function CanonicalRouteView({
                         className="inline-flex items-center gap-1 text-xs text-text-muted hover:text-text-primary"
                       >
                         <MapPin size={12} />
-                        <span>View Map Coordinates</span>
+                        <span lang={te ? "te" : undefined}>
+                          {t("route_view_coordinates")}
+                        </span>
                         <ExternalLink size={10} />
                       </a>
                     )}

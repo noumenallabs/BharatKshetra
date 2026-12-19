@@ -1,6 +1,7 @@
 import { defineConfig, globalIgnores } from "eslint/config";
 import nextVitals from "eslint-config-next/core-web-vitals";
 import nextTs from "eslint-config-next/typescript";
+import { teluguLangGuardPlugin } from "./eslint/telugu-lang-guard.mjs";
 
 const eslintConfig = defineConfig([
   ...nextVitals,
@@ -16,6 +17,16 @@ const eslintConfig = defineConfig([
     "docs/**",
     "scripts/**",
   ]),
+  {
+    files: ["src/**/*.tsx"],
+    ignores: ["src/context/LanguageContext.tsx"],
+    plugins: {
+      bharatkshetra: teluguLangGuardPlugin,
+    },
+    rules: {
+      "bharatkshetra/require-telugu-lang": "error",
+    },
+  },
   {
     files: ["src/lib/ingest/connectors/**"],
     rules: {

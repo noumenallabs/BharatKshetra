@@ -1,6 +1,11 @@
 "use client";
 import Link from "next/link";
 import { useEffect, useState } from "react";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
+import {
+  formatIngestFeedback,
+  type IngestFeedbackMessage,
+} from "@/lib/feedback/ingest-messages";
 
 type ConnectorState = { stateSlug:string|null; updatedAt:string|null; processed:number|null; failed:number|null; cursor:string|null };
 type Connector = { id:string; schedule:{cron:string}; sourceQuality:string; licenseAllowlist:string[]; status:string; lastWatermark:string|null; states?:ConnectorState[] };
@@ -8,19 +13,34 @@ type Connector = { id:string; schedule:{cron:string}; sourceQuality:string; lice
 export default function IngestPage(){
   const [data,setData]=useState<Connector[]>([]);
   const [jobs,setJobs]=useState<any[]>([]);
+  const [feedback,setFeedback]=useState<IngestFeedbackMessage | null>(null);
   useEffect(()=>{
     fetch("/api/v1/admin/ingest").then(r=>r.json()).then(j=> setData(j.data||[])).catch(()=>{});
     fetch("/api/v1/admin/imports").then(r=>r.json()).then(j=> setJobs(j.data||[])).catch(()=>{});
   },[]);
   const trigger= async (id?:string)=>{
-    const res = await fetch("/api/v1/admin/ingest",{method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({connector:id})});
-    const j= await res.json().catch(()=>({}));
-    alert(res.ok? `Enqueued ${j.data?.jobId||''}` : `Failed ${res.status} ${j.error?.message||''}`);
+    setFeedback(null);
+    try {
+      const res = await fetch("/api/v1/admin/ingest",{method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({connector:id})});
+      const j = await res.json().catch(()=>({}));
+      const count = typeof j?.data?.count === "number" ? j.data.count : undefined;
+      setFeedback(formatIngestFeedback({ ok: res.ok, status: res.status, connector: id, count }));
+    } catch {
+      setFeedback(formatIngestFeedback({ ok: false, connector: id, networkError: true }));
+    }
   };
   return (
     <div className="max-w-[960px] mx-auto px-5 py-6">
       <h1 className="text-[22px] font-bold mb-1.5 text-text-primary">Auto-Maintenance — Ingest</h1>
       <p className="text-text-muted text-[13px] mb-4.5">Connectors propose drafts; publishing stays human-gated. All writes are idempotent and watermarked.</p>
+      {feedback && (
+        <InlineFeedbackBanner
+          variant={feedback.variant}
+          message={feedback.message}
+          onDismiss={() => setFeedback(null)}
+          className="mb-4"
+        />
+      )}
       <div className="grid gap-3">
         {data.map(c=> (
           <div key={c.id} className="border border-border bg-surface rounded-md px-4 py-3.5 flex justify-between items-start gap-3">

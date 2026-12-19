@@ -15,7 +15,11 @@ export function PublicLayoutWrapper({
   const pathname = usePathname() || "/";
   const isAdmin = pathname.startsWith("/admin");
 
-  if (isAtlasPath(pathname) || isAdmin) {
+  if (isAdmin) {
+    return <>{children}</>;
+  }
+
+  if (isAtlasPath(pathname)) {
     return (
       <main
         id="main"

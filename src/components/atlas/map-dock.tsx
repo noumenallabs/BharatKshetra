@@ -2,6 +2,7 @@
 
 import { Map, Landmark, Layers } from "lucide-react";
 import { mapPalette } from "@/lib/design/tokens";
+import { TeluguText } from "@/components/ui/telugu-text";
 import styles from "./atlas-overlays.module.css";
 
 interface MapDockProps {
@@ -25,51 +26,66 @@ export function MapDock({
   showChoropleth = false,
   desktopStacked = false,
 }: MapDockProps) {
+  const te = locale === "te";
+
   return (
-    <div className={`${styles.mapDock}${desktopStacked ? ` ${styles.mapDockStacked}` : ""}`}>
+    <div
+      className={`${styles.mapDock}${desktopStacked ? ` ${styles.mapDockStacked}` : ""}`}
+    >
       <div className={styles.summary}>
         <div className={styles.summaryItem}>
           <Map size={17} />
           <span>
             <strong>{districtCount.toLocaleString()}</strong>{" "}
-            {locale === "en" ? "districts" : "జిల్లాలు"}
+            {te ? <TeluguText>జిల్లాలు</TeluguText> : "districts"}
           </span>
         </div>
         <div className={styles.summaryItem}>
           <Landmark size={17} />
           <span>
             <strong>{templeCount.toLocaleString()}</strong>{" "}
-            {locale === "en" ? "mapped temples" : "మ్యాప్ చేయబడిన ఆలయాలు"}
+            {te ? (
+              <TeluguText>మ్యాప్ చేయబడిన ఆలయాలు</TeluguText>
+            ) : (
+              "mapped temples"
+            )}
           </span>
         </div>
       </div>
 
       {showChoropleth && (
         <div className={styles.mapAlt}>
-          <span className={styles.mapAltText}>
+          <span lang={te ? "te" : undefined} className={styles.mapAltText}>
             <strong>
-              {locale === "en" ? "Mapped in Bharat Kshetra" : "భారత క్షేత్ర లో మ్యాప్ చేయబడినవి"}
+              {te
+                ? "భారత క్షేత్ర లో మ్యాప్ చేయబడినవి"
+                : "Mapped in Bharat Kshetra"}
             </strong>{" "}
             —{" "}
-            {locale === "en"
-              ? "darker districts show more published temple records. Not a census of all temples."
-              : "ముదురు రంగు జిల్లాల్లో మరిన్ని ప్రచురిత ఆలయాలు ఉన్నాయి. ఇది అన్ని ఆలయాల సమగ్ర జాబితా కాదు."}
+            {te
+              ? "ముదురు రంగు జిల్లాల్లో మరిన్ని ప్రచురిత ఆలయాలు ఉన్నాయి. ఇది అన్ని ఆలయాల సమగ్ర జాబితా కాదు."
+              : "darker districts show more published temple records. Not a census of all temples."}
           </span>
-          <span className={styles.mapAltCompact} aria-hidden="true">
-            <strong>{locale === "en" ? "More mapped" : "మరిన్ని మ్యాప్"}</strong>
+          <span
+            lang={te ? "te" : undefined}
+            className={styles.mapAltCompact}
+            aria-hidden="true"
+          >
+            <strong>{te ? "మరిన్ని మ్యాప్" : "More mapped"}</strong>
           </span>
           <button
             type="button"
+            lang={te ? "te" : undefined}
             className={styles.mapAltInfo}
             aria-label={
-              locale === "en"
-                ? "What does shading mean? Darker districts show more published temple records. Not a census of all temples."
-                : "షేడింగ్ అర్థం ఏమిటి? ముదురు జిల్లాల్లో మరిన్ని ప్రచురిత ఆలయాలు ఉన్నాయి."
+              te
+                ? "షేడింగ్ అర్థం ఏమిటి? ముదురు జిల్లాల్లో మరిన్ని ప్రచురిత ఆలయాలు ఉన్నాయి."
+                : "What does shading mean? Darker districts show more published temple records. Not a census of all temples."
             }
             title={
-              locale === "en"
-                ? "Darker districts show more published temple records. Not a census of all temples."
-                : "ముదురు రంగు జిల్లాల్లో మరిన్ని ప్రచురిత ఆలయాలు ఉన్నాయి. ఇది అన్ని ఆలయాల సమగ్ర జాబితా కాదు."
+              te
+                ? "ముదురు రంగు జిల్లాల్లో మరిన్ని ప్రచురిత ఆలయాలు ఉన్నాయి. ఇది అన్ని ఆలయాల సమగ్ర జాబితా కాదు."
+                : "Darker districts show more published temple records. Not a census of all temples."
             }
           >
             ⓘ
@@ -80,11 +96,11 @@ export function MapDock({
       <div className={styles.legend}>
         {showChoropleth && (
           <>
-            <small>
+            <small lang={te ? "te" : undefined}>
               <Layers size={15} />{" "}
-              {locale === "en"
-                ? "Mapped records per district"
-                : "జిల్లాకు మ్యాప్ చేయబడిన రికార్డులు"}
+              {te
+                ? "జిల్లాకు మ్యాప్ చేయబడిన రికార్డులు"
+                : "Mapped records per district"}
             </small>
             <div className={styles.legendScale}>
               {CHORO_COLORS.map((color) => (
@@ -92,20 +108,25 @@ export function MapDock({
               ))}
             </div>
             <div className={styles.legendLabels}>
-              <span>{locale === "en" ? "Fewer" : "తక్కువ"}</span>
-              <span>{locale === "en" ? "More" : "ఎక్కువ"}</span>
+              <span lang={te ? "te" : undefined}>
+                {te ? "తక్కువ" : "Fewer"}
+              </span>
+              <span lang={te ? "te" : undefined}>{te ? "ఎక్కువ" : "More"}</span>
             </div>
           </>
         )}
         <small
+          lang={te ? "te" : undefined}
           title={
-            locale === "en"
-              ? "Hollow pins are indicative placements pending field verification."
-              : "బోలు గుర్తులు క్షేత్ర ధృవీకరణలో ఉన్న సూచనాత్మక స్థానాలు."
+            te
+              ? "బోలు గుర్తులు క్షేత్ర ధృవీకరణలో ఉన్న సూచనాత్మక స్థానాలు."
+              : "Hollow pins are indicative placements pending field verification."
           }
         >
           <i aria-hidden="true" className={styles.legendHollowPin} />
-          {locale === "en" ? "Hollow pin = location to verify" : "బోలు గుర్తు = ధృవీకరించాల్సిన స్థానం"}
+          {te
+            ? "బోలు గుర్తు = ధృవీకరించాల్సిన స్థానం"
+            : "Hollow pin = location to verify"}
         </small>
       </div>
     </div>

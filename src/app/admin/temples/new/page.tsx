@@ -5,6 +5,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminTemple } from "@/lib/admin/admin-data";
+import { DEFAULT_TELUGU_TEMPLE_FIELDS } from "@/lib/admin/temple-form-defaults";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Landmark,
   ArrowLeft,
@@ -27,23 +29,24 @@ export default function NewTemplePage() {
   const { districts, addTemple } = useAdmin();
 
   const [activeTab, setActiveTab] = useState<"general" | "purana" | "architecture" | "epigraphy" | "logistics" | "media">("general");
+  const [formError, setFormError] = useState<string | null>(null);
 
   const [formData, setFormData] = useState<Partial<AdminTemple>>({
     name: { en: "", te: "" },
     locality: { en: "", te: "" },
     slug: "",
     primaryDeity: "Shiva",
-    deityTe: "శివ",
+    deityTe: DEFAULT_TELUGU_TEMPLE_FIELDS.deityTe,
     complexType: "Standalone Temple Complex",
     tradition: "Shaiva",
-    traditionTe: "శైవ",
+    traditionTe: DEFAULT_TELUGU_TEMPLE_FIELDS.traditionTe,
     dynasty: "Eastern Chalukya",
     architectureStyle: "Dravidian Style",
     century: "10th Century CE",
     centuryCe: 950,
     districtSlug: districts[0]?.slug || "srikakulam",
     districtName: districts[0]?.name.en || "Srikakulam",
-    districtNameTe: districts[0]?.name.te || "శ్రీకాకుళం",
+    districtNameTe: districts[0]?.name.te || DEFAULT_TELUGU_TEMPLE_FIELDS.districtNameTe,
     stateSlug: "andhra-pradesh",
     setting: "Town",
     settingIcon: "building-2",
@@ -59,7 +62,7 @@ export default function NewTemplePage() {
     festivals: [
       {
         name: "Annual Brahmotsavam",
-        nameTe: "వార్షిక బ్రహ్మోత్సవాలు",
+        nameTe: DEFAULT_TELUGU_TEMPLE_FIELDS.festivalNameTe,
         tithiOrMonth: "Magha Masam",
         description: "Celestial wedding celebrations and grand rathotsavam procession.",
       },
@@ -178,10 +181,12 @@ export default function NewTemplePage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
 
-    if (!formData.name?.en || !formData.districtSlug) {
-      alert("Please provide at least the English temple name and district.");
+    if (!formData.name?.en?.trim() || !formData.districtSlug) {
+      setFormError("Please provide at least the English temple name and district.");
+      setActiveTab("general");
       return;
     }
+    setFormError(null);
 
     const generatedSlug =
       formData.slug ||
@@ -319,8 +324,16 @@ export default function NewTemplePage() {
       {/* Tab Content Container */}
       <form
         onSubmit={handleSubmit}
+        noValidate
         className="bg-surface border border-border rounded-b-md p-6 flex flex-col gap-5"
       >
+        {formError && (
+          <InlineFeedbackBanner
+            variant="error"
+            message={formError}
+            onDismiss={() => setFormError(null)}
+          />
+        )}
         {/* Tab 1: General */}
         {activeTab === "general" && (
           <div className="flex flex-col gap-4">

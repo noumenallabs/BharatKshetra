@@ -19,6 +19,14 @@ import {
 } from "lucide-react";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
+import { SAVED_CLEAR_TITLE_TE } from "@/lib/feedback/ingest-messages";
+import {
+  isAbortError,
+  partitionSavedFetchOutcomes,
+  type SavedFetchOutcome,
+} from "@/lib/http/fetch-error";
 
 export interface TempleDetail {
   id: string;
@@ -122,9 +130,12 @@ function SavedPlacesContent() {
 
   const [liveTemples, setLiveTemples] = useState<Record<string, TempleDetail> | null>(null);
   const [missingIds, setMissingIds] = useState<string[]>([]);
+  const [failedIds, setFailedIds] = useState<string[]>([]);
+  const [retryCount, setRetryCount] = useState(0);
   const { savedTempleIds, removeSave, clearAllSaved, addSave } = useSavedPlaces();
-  const { language: locale } = useLanguage();
+  const { language: locale, t } = useLanguage();
   const [copied, setCopied] = useState(false);
+  const [confirmClearOpen, setConfirmClearOpen] = useState(false);
 
   const isSharedView = sharedIds.length > 0;
   const activeIds = isSharedView ? sharedIds : savedTempleIds;
@@ -133,45 +144,60 @@ function SavedPlacesContent() {
     if (activeIds.length === 0) {
       setLiveTemples(null);
       setMissingIds([]);
+      setFailedIds([]);
       return;
     }
+    let cancelled = false;
     const ctrl = new AbortController();
-    Promise.allSettled(
-      activeIds.map((id) =>
-        fetch(`/api/v1/temples/${encodeURIComponent(id)}`, { signal: ctrl.signal }).then((r) =>
-          r.ok ? r.json() : Promise.reject(r.status)
-        )
-      )
-    )
-      .then((results) => {
-        const map: Record<string, TempleDetail> = {};
-        const miss: string[] = [];
-        results.forEach((res, idx) => {
-          const id = activeIds[idx];
-          if (res.status === "fulfilled") {
-            const raw = (res.value as any)?.data ?? res.value;
-            if (raw?.slug || raw?.id || raw?.canonical_slug) {
-              try {
-                map[id] = normalizeTemple(raw);
-              } catch {
-                map[id] = raw as TempleDetail;
-              }
-            } else {
-              miss.push(id);
+    setFailedIds([]);
+
+    Promise.all(
+      activeIds.map(async (id): Promise<SavedFetchOutcome<{ id: string; detail: TempleDetail }> | null> => {
+        try {
+          const r = await fetch(`/api/v1/temples/${encodeURIComponent(id)}`, {
+            signal: ctrl.signal,
+            headers: { accept: "application/json" },
+          });
+          if (r.status === 404) return { status: "missing", id };
+          if (!r.ok) return { status: "transient", id };
+          const json = await r.json();
+          const raw = (json as any)?.data ?? json;
+          if (raw?.slug || raw?.id || raw?.canonical_slug) {
+            let detail: TempleDetail;
+            try {
+              detail = normalizeTemple(raw);
+            } catch {
+              detail = raw as TempleDetail;
             }
-          } else {
-            miss.push(id);
+            return { status: "ok", id, item: { id, detail } };
           }
-        });
-        setLiveTemples(map);
-        setMissingIds(miss);
+          return { status: "missing", id };
+        } catch (err) {
+          if (isAbortError(err)) return null;
+          return { status: "transient", id };
+        }
       })
-      .catch(() => {
-        setLiveTemples({});
-        setMissingIds(activeIds.slice());
-      });
-    return () => ctrl.abort();
-  }, [activeIds]);
+    ).then((rawOutcomes) => {
+      if (cancelled) return;
+      const outcomes = rawOutcomes.filter(
+        (o): o is SavedFetchOutcome<{ id: string; detail: TempleDetail }> =>
+          o !== null
+      );
+      const { items: loaded, missingIds: miss, failedIds: failed } =
+        partitionSavedFetchOutcomes(outcomes, (entry) => entry.detail.slug || entry.id);
+      const map: Record<string, TempleDetail> = {};
+      for (const entry of loaded) {
+        map[entry.id] = entry.detail;
+      }
+      setLiveTemples(map);
+      setMissingIds(miss);
+      setFailedIds(failed);
+    });
+    return () => {
+      cancelled = true;
+      ctrl.abort();
+    };
+  }, [activeIds, retryCount]);
 
   const savedTemples: TempleDetail[] = useMemo(() => {
     const result: TempleDetail[] = [];
@@ -192,9 +218,7 @@ function SavedPlacesContent() {
   };
 
   const handleClearAll = () => {
-    if (window.confirm("Are you sure you want to remove all saved temples from this device?")) {
-      clearAllSaved();
-    }
+    setConfirmClearOpen(true);
   };
 
   const handleSaveSharedToDevice = () => {
@@ -235,10 +259,22 @@ function SavedPlacesContent() {
 
   return (
     <div className="min-h-screen bg-canvas font-sans text-text-primary">
+      {failedIds.length > 0 && (
+        <div className="max-w-[880px] mx-auto mt-4 px-5">
+          <InlineFeedbackBanner
+            variant="warning"
+            message={`${failedIds.length} saved place(s) could not be loaded right now.`}
+            onRetry={() => setRetryCount((c) => c + 1)}
+          />
+        </div>
+      )}
+
       {missingIds.length > 0 && (
-        <div className="max-w-[880px] mx-auto mt-4 px-4 py-2 bg-status-unverified-wash border border-status-unverified rounded-none text-xs text-text-primary text-center">
-          {missingIds.length} saved place(s) could not be resolved from the live
-          catalog.
+        <div className="max-w-[880px] mx-auto mt-4 px-5">
+          <InlineFeedbackBanner
+            variant="info"
+            message={`${missingIds.length} saved place(s) could not be resolved from the live catalog.`}
+          />
         </div>
       )}
 
@@ -249,18 +285,15 @@ function SavedPlacesContent() {
               lang={locale === "te" ? "te" : undefined}
               className="font-display text-2xl sm:text-3xl font-normal mb-1.5 text-text-primary"
             >
-              {isSharedView
-                ? locale === "en"
-                  ? "Shared Pilgrimage Itinerary"
-                  : "భాగస్వామ్య యాత్రా ప్రణాళిక"
-                : locale === "en"
-                  ? "Saved Sacred Places"
-                  : "భద్రపరచిన పుణ్యక్షేత్రాలు"}
+              {isSharedView ? t("saved_shared_title") : t("saved_my_title")}
             </h1>
-            <p className="text-sm text-text-muted m-0">
+            <p
+              lang={locale === "te" ? "te" : undefined}
+              className="text-sm text-text-muted m-0"
+            >
               {isSharedView
-                ? "Viewing a shared pilgrimage list. Save it to this device to customize your own sequence."
-                : "Your custom pilgrimage wishlist and visit sequence stored privately on this device."}
+                ? t("saved_shared_subtitle")
+                : t("saved_my_subtitle")}
             </p>
           </div>
 
@@ -474,6 +507,17 @@ function SavedPlacesContent() {
           </div>
         )}
       </div>
+
+      <ConfirmDialog
+        open={confirmClearOpen}
+        onOpenChange={setConfirmClearOpen}
+        title="Clear all saved temples?"
+        titleTe={SAVED_CLEAR_TITLE_TE}
+        description="This removes all saved temples from this device. You can save temples again from the atlas at any time."
+        confirmLabel="Clear all"
+        cancelLabel="Cancel"
+        onConfirm={clearAllSaved}
+      />
     </div>
   );
 }
