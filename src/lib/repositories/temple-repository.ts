@@ -1,7 +1,9 @@
 import { getDb, sql } from "../db";
 import { stDistanceMeters } from "../db/spatial";
 import type { PointAccuracy, TempleSummary } from "../domain/schemas";
+import { isUuid } from "../validations";
 import { inPublicProjection } from "./public-gate";
+import { hasFacility, hasSetting, hasTradition } from "./temple-filters";
 
 export interface NearPoint {
   lat: number;
@@ -126,12 +128,9 @@ export class TempleRepository {
 
     // District filter — guard uuid comparison to avoid invalid input syntax for type uuid
     if (params.districtSlug) {
-      const isUuid =
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-          params.districtSlug!,
-        );
+      const slugIsUuid = isUuid(params.districtSlug);
       query = query.where((eb) =>
-        isUuid
+        slugIsUuid
           ? eb.or([
               eb("d.slug", "=", params.districtSlug!),
               eb("d.id", "=", params.districtSlug!),
@@ -140,11 +139,7 @@ export class TempleRepository {
       );
     }
     if (params.districtId) {
-      const isUuidDistrictId =
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-          params.districtId,
-        );
-      if (!isUuidDistrictId) {
+      if (!isUuid(params.districtId)) {
         throw Object.assign(new Error("districtId must be a UUID"), {
           status: 400,
         });
@@ -163,15 +158,7 @@ export class TempleRepository {
         ? params.tradition
         : [params.tradition];
       if (trads.length > 0) {
-        query = query.where((eb) =>
-          eb.exists(
-            eb
-              .selectFrom("temple_traditions as tt")
-              .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
-              .whereRef("tt.temple_id", "=", "t.id")
-              .where("tr.slug", "in", trads),
-          ),
-        );
+        query = query.where(hasTradition("t.id", trads));
       }
     }
 
@@ -181,15 +168,7 @@ export class TempleRepository {
         ? params.setting
         : [params.setting];
       if (sets.length > 0) {
-        query = query.where((eb) =>
-          eb.exists(
-            eb
-              .selectFrom("temple_settings as ts")
-              .innerJoin("settings as s", "s.id", "ts.setting_id")
-              .whereRef("ts.temple_id", "=", "t.id")
-              .where("s.slug", "in", sets),
-          ),
-        );
+        query = query.where(hasSetting("t.id", sets));
       }
     }
 
@@ -199,16 +178,7 @@ export class TempleRepository {
         ? params.facility
         : [params.facility];
       if (facs.length > 0) {
-        query = query.where((eb) =>
-          eb.exists(
-            eb
-              .selectFrom("temple_facilities as tf")
-              .innerJoin("facility_types as ft", "ft.id", "tf.facility_id")
-              .whereRef("tf.temple_id", "=", "t.id")
-              .where("ft.slug", "in", facs)
-              .where("tf.status", "in", ["available", "limited"]),
-          ),
-        );
+        query = query.where(hasFacility("t.id", facs));
       }
     }
 
@@ -480,10 +450,7 @@ export class TempleRepository {
     const db = getDb();
 
     // 1. Fetch base temple record (Fail-closed: published only)
-    const isSlugUuid =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-        slug,
-      );
+    const isSlugUuid = isUuid(slug);
     const temple = await db
       .selectFrom("temples as t")
       .innerJoin("districts as d", "d.id", "t.district_id")
