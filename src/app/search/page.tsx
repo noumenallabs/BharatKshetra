@@ -474,7 +474,6 @@ function SearchContent() {
                 ? "Search temples, deities, or circuits"
                 : "ఆలయాలు, దేవుళ్లు లేదా యాత్రా పథాలు వెతకండి"
             }
-            autoFocus
             className="w-full py-3.5 pl-12 pr-12 text-base bg-surface border-[1.5px] border-border-strong rounded-[4px] text-text-primary placeholder:text-text-muted box-border"
           />
           {query && (
@@ -549,34 +548,49 @@ function SearchContent() {
           />
         )}
 
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="flex justify-between items-center mb-4"
-        >
-          <span
-            lang={locale === "te" ? "te" : undefined}
-            className="text-[13px] font-semibold text-text-muted"
-          >
-            {isLoading && displayedResults.length === 0 ? (
-              locale === "en" ? (
-                "Searching catalog…"
-              ) : (
-                "శోధిస్తోంది…"
-              )
-            ) : (
-              <>
-                Showing{" "}
-                <strong className="text-text-primary">
-                  {displayedResults.length}
-                </strong>{" "}
-                matching {displayedResults.length === 1 ? "result" : "results"}
-                {nextCursor ? "+" : ""}
-              </>
-            )}
-          </span>
-        </div>
+        {(() => {
+          const isIdleEmpty =
+            query.trim() === "" &&
+            selectedType === "all" &&
+            selectedSetting === "all" &&
+            !isLoading;
+
+          return (
+            <div
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              className={
+                isIdleEmpty ? "" : "flex justify-between items-center mb-4"
+              }
+            >
+              {!isIdleEmpty && (
+                <span
+                  lang={locale === "te" ? "te" : undefined}
+                  className="text-[13px] font-semibold text-text-muted"
+                >
+                  {isLoading && displayedResults.length === 0 ? (
+                    locale === "en" ? (
+                      "Searching catalog…"
+                    ) : (
+                      "శోధిస్తోంది…"
+                    )
+                  ) : (
+                    <>
+                      Showing{" "}
+                      <strong className="text-text-primary">
+                        {displayedResults.length}
+                      </strong>{" "}
+                      matching{" "}
+                      {displayedResults.length === 1 ? "result" : "results"}
+                      {nextCursor ? "+" : ""}
+                    </>
+                  )}
+                </span>
+              )}
+            </div>
+          );
+        })()}
 
         {displayedResults.length === 0 ? (
           isLoading ? (

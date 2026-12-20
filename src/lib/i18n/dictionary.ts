@@ -449,9 +449,21 @@ export const DICTIONARY = {
     en: "Circuits are unavailable right now. Please try again shortly.",
     te: "యాత్రా పథాలు ప్రస్తుతం అందుబాటులో లేవు. దయచేసి కొద్దిసేపటి తర్వాత మళ్ళీ ప్రయత్నించండి.",
   },
+  circuits_try_again: {
+    en: "Try again",
+    te: "మళ్ళీ ప్రయత్నించండి",
+  },
+  circuits_back_to_atlas: {
+    en: "Back to the atlas",
+    te: "పటానికి తిరిగి వెళ్ళండి",
+  },
   circuits_empty: {
     en: "No circuits are published yet.",
     te: "ఇంకా ఏ యాత్రా పథాలు ప్రచురించబడలేదు.",
+  },
+  circuits_empty_guidance: {
+    en: "Explore published temples across India on the atlas while new circuits are being compiled.",
+    te: "కొత్త యాత్రా పథాలు సిద్ధమవుతున్న సమయంలో పటంలో ప్రచురించబడిన ఆలయాలను అన్వేషించండి.",
   },
   circuits_state: { en: "State", te: "రాష్ట్రం" },
   circuits_shrines: { en: "Shrines", te: "ఆలయాలు" },

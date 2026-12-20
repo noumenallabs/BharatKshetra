@@ -139,4 +139,97 @@ describe("Gazetteer spec alignment across public UI components", () => {
       /fontFamily:\s*language === "te" \? "var\(--font-telugu\)" : "var\(--font-sans\)"/,
     );
   });
+
+  it("omits autoFocus and suppresses idle zero-result count on /search while keeping role='status' mounted", () => {
+    const search = readSource("src/app/search/page.tsx");
+    assert.doesNotMatch(
+      search,
+      /\bautoFocus\b/,
+      "/search input should not set autoFocus on load",
+    );
+    assert.match(search, /role="status"/);
+    assert.match(
+      search,
+      /query\.trim\(\)\s*===\s*""\s*&&\s*selectedType\s*===\s*"all"\s*&&\s*selectedSetting\s*===\s*"all"\s*&&\s*!isLoading/,
+      "idle empty guard should hide zero-result count when query and filters are default",
+    );
+  });
+
+  it("uses 1px hairline border on .mapDock, conditional .summary divider, and muted decorative Atlas icons", () => {
+    const css = readSource("src/components/atlas/atlas-overlays.module.css");
+    const dock = readSource("src/components/atlas/map-dock.tsx");
+
+    assert.match(
+      css,
+      /\.mapDock\s*\{[^}]*border-top:\s*1px solid var\(--color-border\);/,
+    );
+    assert.doesNotMatch(
+      css,
+      /\.mapDock\s*\{[^}]*border-top:\s*2px solid var\(--color-text-primary\);/,
+    );
+    assert.doesNotMatch(
+      css,
+      /\.summary\s*\{[^}]*border-right:/,
+      ".summary should not render an unconditional right divider",
+    );
+    assert.match(
+      css,
+      /\.summaryWithDivider\s*\{[^}]*border-right:\s*1px solid var\(--color-border\);/,
+    );
+    assert.match(
+      dock,
+      /showChoropleth\s*\?\s*` \$\{styles\.summaryWithDivider\}`/,
+    );
+
+    assert.match(
+      css,
+      /\.summaryItem svg\s*\{[^}]*color:\s*var\(--color-text-muted\);/,
+    );
+    assert.match(
+      css,
+      /\.legend small svg\s*\{[^}]*color:\s*var\(--color-text-muted\);/,
+    );
+    assert.match(
+      css,
+      /\.legendHollowPin\s*\{[^}]*border:\s*1\.5px solid var\(--color-text-muted\);/,
+    );
+    assert.match(
+      css,
+      /\.routeBand h2 svg\s*\{[^}]*color:\s*var\(--color-text-muted\);/,
+    );
+    assert.match(
+      css,
+      /\.routesEmptyLink\s*\{[^}]*color:\s*var\(--color-text-primary\);/,
+    );
+  });
+
+  it("styles the active header language toggle with ink fill and paper text without kumkum underline", () => {
+    const css = readSource("src/components/site/site.module.css");
+    const activeRule = css.match(
+      /\.langOption\[aria-pressed="true"\]\s*\{[^}]*\}/,
+    );
+    assert.ok(activeRule, 'expected .langOption[aria-pressed="true"] rule');
+    assert.match(activeRule[0], /background:\s*var\(--bk-ink\);/);
+    assert.match(activeRule[0], /color:\s*var\(--bk-paper\);/);
+    assert.doesNotMatch(activeRule[0], /var\(--bk-kumkum\)/);
+  });
+
+  it("frames Circuits error and empty states with InlineFeedbackBanner, router.refresh(), and atlas links", () => {
+    const circuits = readSource("src/components/circuits/circuits-list.tsx");
+    const dict = readSource("src/lib/i18n/dictionary.ts");
+
+    assert.match(circuits, /InlineFeedbackBanner/);
+    assert.match(circuits, /variant="error"/);
+    assert.match(circuits, /router\.refresh\(\)/);
+    assert.match(circuits, /href="\/"/);
+    assert.match(
+      circuits,
+      /border-border\s+bg-surface|bg-surface\s+border\s+border-border/,
+    );
+    assert.doesNotMatch(circuits, /<p role="alert" className="mt-8">/);
+
+    assert.match(dict, /circuits_try_again:/);
+    assert.match(dict, /circuits_back_to_atlas:/);
+    assert.match(dict, /circuits_empty_guidance:/);
+  });
 });

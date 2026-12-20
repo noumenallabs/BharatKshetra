@@ -217,10 +217,11 @@
 .lang {
   display: inline-flex;
   align-items: center;
-  height: 32px;
+  min-height: var(--touch-target-min);
   border: 1px solid var(--bk-hairline);
   border-radius: 4px;
   background: var(--bk-paper);
+  overflow: hidden;
 }
 
 .langOption {
@@ -246,8 +247,8 @@
 }
 
 .langOption[aria-pressed="true"] {
-  color: var(--bk-ink);
-  box-shadow: inset 0 -2px 0 var(--bk-kumkum);
+  background: var(--bk-ink);
+  color: var(--bk-paper);
 }
 
 .langOption:focus-visible {
