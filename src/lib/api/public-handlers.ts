@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { publicCatalogService } from "@/lib/services/public-catalog-service";
 import { filtersSchema, localeSchema } from "@/lib/domain/schemas";
 import { templeFilterQuerySchema, correctionSubmissionSchema } from "@/lib/validations";
-import { createUuidV7 } from "@/lib/db";
+import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
 import { parseBBox } from "@/lib/db/spatial";
 import { parseNear } from "@/lib/repositories/temple-repository";
 import {
@@ -16,19 +16,6 @@ import crypto from "crypto";
 import { createModuleLogger } from "@/lib/logger";
 
 // ── HTTP Transport Helpers ───────────────────────────────────────────────────
-
-function getRequestId(request?: Request): string {
-  return request?.headers.get("x-request-id") || createUuidV7();
-}
-
-function getTraceHeaders(request?: Request): Record<string, string> {
-  const h: Record<string, string> = {};
-  const tp = request?.headers.get("traceparent");
-  if (tp) h["traceparent"] = tp;
-  const bg = request?.headers.get("baggage");
-  if (bg) h["baggage"] = bg;
-  return h;
-}
 
 function tagSentry(_requestId: string): void {
   // Telemetry correlation is handled via structured Pino logs and x-request-id headers.

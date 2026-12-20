@@ -1,12 +1,9 @@
 import { NextResponse } from "next/server";
 import { getDb } from "@/lib/db";
-import { createUuidV7 } from "@/lib/db";
+import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
 import { createModuleLogger } from "@/lib/logger";
 function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); S.setContext?.("request",{id:requestId}); }catch{} }
 function captureSentry(err: unknown){ try{ const S=eval("require")("@sentry/nextjs") as any; S.captureException?.(err);}catch{} }
-function getTraceHeaders(req: Request): Record<string,string>{ const h: Record<string,string>={}; const tp=req.headers.get("traceparent"); if(tp) h["traceparent"]=tp; const bg=req.headers.get("baggage"); if(bg) h["baggage"]=bg; return h; }
-
-function getRequestId(request?: Request) { return request?.headers.get("x-request-id") || createUuidV7(); }
 
 export async function GET(request: Request) {
   const requestId = getRequestId(request);

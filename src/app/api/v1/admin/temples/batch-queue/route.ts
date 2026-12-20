@@ -2,8 +2,8 @@ import { NextResponse } from "next/server";
 import { createModuleLogger } from "@/lib/logger";
 function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); S.setContext?.("request",{id:requestId}); }catch{} }
 function captureSentry(err: unknown){ try{ const S=eval("require")("@sentry/nextjs") as any; S.captureException?.(err);}catch{} }
-function getTraceHeaders(req: Request): Record<string,string>{ const h: Record<string,string>={}; const tp=req.headers.get("traceparent"); if(tp) h["traceparent"]=tp; const bg=req.headers.get("baggage"); if(bg) h["baggage"]=bg; return h; }
-import { requireAdminSession, requirePermission, getRequestIdForGuard } from "@/lib/auth/guards";
+import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
+import { requireAdminSession, requirePermission } from "@/lib/auth/guards";
 import { buildBatchCertificate } from "@/lib/editorial/batch-queue";
 
 /**
@@ -16,7 +16,7 @@ export async function GET(request: Request) {
   const perm = requirePermission(auth.session, "temple:fact_check", request);
   if (perm) return perm.response;
 
-  const requestId = getRequestIdForGuard(request);
+  const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:admin:temples:batch-queue", { requestId });
   tagSentry(requestId);
