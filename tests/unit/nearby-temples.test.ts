@@ -252,6 +252,11 @@ describe("CanonicalTempleView Nearby temples section", () => {
     assert.ok(html.includes("w-11 h-11"));
     assert.ok(html.includes('aria-pressed="false"'));
     assert.ok(html.includes("and 3 nearby temples"));
+    assert.ok(
+      html.includes(
+        'role="group" aria-label="Location of Kanaka Durga Temple and 3 nearby temples"',
+      ),
+    );
     assert.ok(!html.toLowerCase().includes("drive time"));
   });
 
@@ -273,6 +278,9 @@ describe("CanonicalTempleView Nearby temples section", () => {
     assert.ok(html.includes("No other published temples were found"));
     assert.ok(html.includes("/andhra-pradesh/districts/ntr"));
     assert.ok(html.includes("More temples in NTR"));
+    assert.ok(
+      html.includes('role="img" aria-label="Location of Kanaka Durga Temple"'),
+    );
   });
 
   it("omits the Nearby temples section cleanly when coordinates are missing", () => {
