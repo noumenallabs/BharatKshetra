@@ -9,6 +9,7 @@ import {
   type TempleDetail,
   type TempleHistoryClaim,
 } from "@/lib/domain/temple-detail";
+import { buildSingleStopDirectionsUrl } from "@/lib/geo/google-maps";
 import { TempleActions } from "./temple-actions";
 import { TempleGallery } from "./temple-gallery";
 import { buildPopulatedVisitRows } from "./visit-rows";
@@ -126,6 +127,10 @@ export function CanonicalTempleView({
     typeof temple.lat === "number" && typeof temple.lng === "number";
   const lat = temple.lat as number;
   const lng = temple.lng as number;
+  const directionsHref = buildSingleStopDirectionsUrl({
+    lat: temple.lat,
+    lng: temple.lng,
+  });
   const locality = clean(temple.locality);
   const visit = temple.visit ?? {};
   const isCommunity = temple.evidenceTier === "community_attributed";
@@ -220,10 +225,10 @@ export function CanonicalTempleView({
           </div>
 
           <div className={styles.actions}>
-            {hasCoords && (
+            {directionsHref && (
               <a
                 className={styles.directions}
-                href={`https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`}
+                href={directionsHref}
                 target="_blank"
                 rel="noopener noreferrer"
               >
