@@ -1,5 +1,14 @@
 import { getDb, sql } from "../db";
-import { stDistanceMeters } from "../db/spatial";
+import {
+  stDistanceMeters,
+  stDWithinMeters,
+  validateCoordinates,
+} from "../db/spatial";
+import {
+  DEFAULT_NEARBY_LIMIT,
+  DEFAULT_NEARBY_RADIUS_METERS,
+  type NearbyTemple,
+} from "../domain/nearby-temples";
 import type { PointAccuracy, TempleSummary } from "../domain/schemas";
 import { inPublicProjection } from "./public-gate";
 
@@ -467,6 +476,120 @@ export class TempleRepository {
       hasMore,
       nextCursor,
     };
+  }
+
+  /**
+   * List up to `limit` published temples nearest to a reference coordinate across all states,
+   * excluding the current temple and capping results to `radiusMeters`.
+   */
+  async listNearbyTemples(params: {
+    excludeTempleId: string;
+    lat: number;
+    lng: number;
+    limit?: number;
+    radiusMeters?: number;
+    locale?: "en" | "te";
+  }): Promise<NearbyTemple[]> {
+    const { excludeTempleId, lat, lng } = params;
+    if (!validateCoordinates(lng, lat)) {
+      return [];
+    }
+
+    const limit = Math.min(
+      Math.max(params.limit ?? DEFAULT_NEARBY_LIMIT, 1),
+      20,
+    );
+    const radiusMeters =
+      typeof params.radiusMeters === "number" &&
+      Number.isFinite(params.radiusMeters) &&
+      params.radiusMeters > 0
+        ? params.radiusMeters
+        : DEFAULT_NEARBY_RADIUS_METERS;
+
+    const db = getDb();
+    const distanceExpr = stDistanceMeters("t.location", lng, lat);
+    const isUuidExclude =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        excludeTempleId,
+      );
+
+    let query = db
+      .selectFrom("temples as t")
+      .innerJoin("districts as d", "d.id", "t.district_id")
+      .innerJoin("states as st", "st.id", "t.state_id")
+      .select([
+        "t.id",
+        "t.canonical_slug as slug",
+        "st.slug as stateSlug",
+        "t.name_en as nameEn",
+        "t.name_te as nameTe",
+        "d.name_en as districtName",
+        "d.slug as districtSlug",
+        "d.name_te as districtNameTe",
+        "t.latitude",
+        "t.longitude",
+      ])
+      .select(sql<number>`${distanceExpr}`.as("distanceM"))
+      .where("t.status", "=", "published")
+      .where(inPublicProjection("t.id"))
+      .where(sql<boolean>`t.location IS NOT NULL`)
+      .where(stDWithinMeters("t.location", lng, lat, radiusMeters));
+
+    if (excludeTempleId) {
+      query = isUuidExclude
+        ? query.where("t.id", "!=", excludeTempleId)
+        : query.where("t.canonical_slug", "!=", excludeTempleId);
+    }
+
+    const rows = await query
+      .orderBy(distanceExpr, "asc")
+      .orderBy("t.id", "asc")
+      .limit(limit)
+      .execute();
+
+    if (rows.length === 0) {
+      return [];
+    }
+
+    const templeIds = rows.map((r) => r.id);
+    const traditions = await db
+      .selectFrom("temple_traditions as tt")
+      .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
+      .select([
+        "tt.temple_id as templeId",
+        "tr.name_en as nameEn",
+        "tt.is_primary as isPrimary",
+      ])
+      .where("tt.temple_id", "in", templeIds)
+      .execute();
+
+    return rows.map((r) => {
+      const primaryTradObj =
+        traditions.find((t) => t.templeId === r.id && t.isPrimary) ||
+        traditions.find((t) => t.templeId === r.id) ||
+        null;
+      const rawTrad = primaryTradObj?.nameEn?.trim() || null;
+      const tradition =
+        rawTrad && rawTrad.toLowerCase() !== "unknown" ? rawTrad : null;
+      const distanceM = typeof r.distanceM === "number" ? r.distanceM : 0;
+      const distanceKm = Math.max(0, Math.round(distanceM / 10) / 100);
+
+      return {
+        id: r.id,
+        slug: r.slug,
+        stateSlug: r.stateSlug,
+        name: params.locale === "te" && r.nameTe ? r.nameTe : r.nameEn,
+        nameTe: r.nameTe,
+        tradition,
+        districtName: r.districtName,
+        districtSlug: r.districtSlug,
+        districtNameTe: r.districtNameTe,
+        canonicalUrl: `/${r.stateSlug}/temples/${r.slug}`,
+        distanceKm,
+        lat: typeof r.latitude === "number" ? r.latitude : null,
+        lng: typeof r.longitude === "number" ? r.longitude : null,
+      };
+    });
   }
 
   /**

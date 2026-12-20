@@ -1,8 +1,15 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTempleCached } from "@/lib/services/public-catalog-service.cached";
+import {
+  getTempleCached,
+  listNearbyTemplesCached,
+} from "@/lib/services/public-catalog-service.cached";
 import { CanonicalTempleView } from "@/components/temple/temple-view";
 import { mapPublishedToDetail } from "@/lib/domain/temple-detail";
+import {
+  DEFAULT_NEARBY_LIMIT,
+  type NearbyTemple,
+} from "@/lib/domain/nearby-temples";
 
 export const revalidate = 300;
 
@@ -47,5 +54,30 @@ export default async function StateTempleCanonicalPage({
   }
 
   const detail = mapPublishedToDetail(published);
-  return <CanonicalTempleView temple={detail} stateSlug={stateSlug} />;
+  let nearbyTemples: NearbyTemple[] = [];
+  if (
+    typeof detail.lat === "number" &&
+    Number.isFinite(detail.lat) &&
+    typeof detail.lng === "number" &&
+    Number.isFinite(detail.lng)
+  ) {
+    try {
+      nearbyTemples = await listNearbyTemplesCached(
+        detail.id,
+        detail.lat,
+        detail.lng,
+        DEFAULT_NEARBY_LIMIT,
+      );
+    } catch {
+      nearbyTemples = [];
+    }
+  }
+
+  return (
+    <CanonicalTempleView
+      temple={detail}
+      stateSlug={stateSlug}
+      nearbyTemples={nearbyTemples}
+    />
+  );
 }

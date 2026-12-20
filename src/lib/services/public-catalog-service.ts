@@ -411,6 +411,21 @@ export class PublicCatalogService {
   }
 
   /**
+   * List up to `limit` published temples nearest to a reference coordinate across all states,
+   * excluding the current temple and capping results to a regional search radius.
+   */
+  async listNearbyTemples(params: {
+    excludeTempleId: string;
+    lat: number;
+    lng: number;
+    limit?: number;
+    radiusMeters?: number;
+    locale?: Locale;
+  }) {
+    return await templeRepository.listNearbyTemples(params);
+  }
+
+  /**
    * Fetch single published temple detail, projected from the relational tables.
    * Never returns the `record_revisions` snapshot: that is the internal audit copy
    * (full temple row, every claim including drafts, publisher and reason), not the
