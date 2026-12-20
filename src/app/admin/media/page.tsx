@@ -2,25 +2,99 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
+import {
+  AdminFilterBar,
+  AdminModal,
+  AdminModalForm,
+  AdminPageHeader,
+  adminPrimaryButtonClass,
+  Card,
+  Field,
+  fieldInputClass,
+  fieldSelectClass,
+  filterSelectClass,
+  NotSavedNotice,
+  Pill,
+} from "@/app/admin/ui";
 import { AdminMediaItem } from "@/lib/admin/admin-data";
 import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
-import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import {
   Image as ImageIcon,
   Plus,
   Edit2,
   Trash2,
-  Search,
   Copy,
-  ExternalLink,
-  Save,
-  Check,
-  Tag,
   Grid,
   List,
-  ShieldCheck,
 } from "lucide-react";
+
+function MediaTagList({
+  tags,
+  prefix = "",
+}: {
+  tags: string[];
+  prefix?: string;
+}) {
+  return (
+    <div className="flex flex-wrap gap-1">
+      {tags.map((t) => (
+        <Pill
+          key={t}
+          variant="default"
+          className="rounded-sm border-0 px-1.5 py-0.5 text-[10px] font-normal"
+        >
+          {prefix}
+          {t}
+        </Pill>
+      ))}
+    </div>
+  );
+}
+
+function MediaActionButtons({
+  item,
+  onCopyUrl,
+  onEdit,
+  onDelete,
+  inline = false,
+}: {
+  item: AdminMediaItem;
+  onCopyUrl: (url: string) => void;
+  onEdit: (item: AdminMediaItem) => void;
+  onDelete: (item: AdminMediaItem) => void;
+  inline?: boolean;
+}) {
+  return (
+    <div className={inline ? "inline-flex gap-1.5" : "flex gap-1.5"}>
+      <button
+        type="button"
+        onClick={() => onCopyUrl(item.url)}
+        className="p-1 bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary"
+        title="Copy URL"
+      >
+        <Copy size={14} />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onEdit(item)}
+        className="p-1 bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary"
+        title="Edit metadata"
+      >
+        <Edit2 size={14} />
+      </button>
+
+      <button
+        type="button"
+        onClick={() => onDelete(item)}
+        className="p-1 bg-transparent border-0 cursor-pointer text-accent hover:text-accent-strong"
+        title="Delete asset"
+      >
+        <Trash2 size={14} />
+      </button>
+    </div>
+  );
+}
 
 export default function AdminMediaPage() {
   const {
@@ -171,109 +245,97 @@ export default function AdminMediaPage() {
   return (
     <div className="max-w-[1200px]">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
-        <div>
-          <h1 className="font-telugu text-[28px] font-normal mb-1 text-text-primary">
-            Media Asset Library
-          </h1>
-          <p className="text-text-muted text-[13px] m-0">
-            Curate temple photography, lithic inscription rubbings, and
-            architectural floor plan diagrams.
-          </p>
+      <AdminPageHeader
+        title="Media Asset Library"
+        subtitle="Curate temple photography, lithic inscription rubbings, and architectural floor plan diagrams."
+        notice={
           <NotSavedNotice>
-            Media changes aren't saved to the server yet, and nothing is
+            Media changes aren&apos;t saved to the server yet, and nothing is
             uploaded. They stay in this tab and are lost when you reload.
           </NotSavedNotice>
-        </div>
-
-        <button
-          onClick={openCreateModal}
-          className="flex items-center gap-2 px-4.5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer shadow-sm transition-colors"
-        >
-          <Plus size={16} />
-          <span>Upload Media Asset</span>
-        </button>
-      </div>
+        }
+        action={
+          <button onClick={openCreateModal} className={adminPrimaryButtonClass}>
+            <Plus size={16} />
+            <span>Upload Media Asset</span>
+          </button>
+        }
+      />
 
       {/* Filter Row */}
-      <div className="bg-surface border border-border rounded-md px-4.5 py-3.5 mb-6 flex gap-3 flex-wrap items-center justify-between">
-        <div className="flex gap-3 flex-[1_1_320px] flex-wrap">
-          <div className="flex-[1_1_220px] flex items-center gap-2 bg-surface-alt border border-border rounded-sm px-3">
-            <Search size={16} className="text-text-muted shrink-0" />
-            <input
-              type="text"
-              placeholder="Search title, tag, photographer, temple..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full py-2 bg-transparent border-0 outline-none text-[13px] text-text-primary"
-            />
-          </div>
+      <AdminFilterBar
+        searchValue={searchQuery}
+        onSearchChange={setSearchQuery}
+        searchPlaceholder="Search title, tag, photographer, temple..."
+        trailing={
+          <>
+            <div className="flex border border-border rounded-sm overflow-hidden">
+              <button
+                type="button"
+                onClick={() => setViewMode("grid")}
+                className={`px-2.5 py-1.5 border-0 cursor-pointer ${
+                  viewMode === "grid"
+                    ? "bg-accent text-surface"
+                    : "bg-surface-alt text-text-muted"
+                }`}
+                title="Grid View"
+              >
+                <Grid size={15} />
+              </button>
+              <button
+                type="button"
+                onClick={() => setViewMode("list")}
+                className={`px-2.5 py-1.5 border-0 cursor-pointer ${
+                  viewMode === "list"
+                    ? "bg-accent text-surface"
+                    : "bg-surface-alt text-text-muted"
+                }`}
+                title="List View"
+              >
+                <List size={15} />
+              </button>
+            </div>
 
-          <select
-            value={selectedType}
-            onChange={(e) => setSelectedType(e.target.value)}
-            className="px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-          >
-            <option value="all">All Media Types</option>
-            <option value="photo">Photographs</option>
-            <option value="floor_plan">Floor Plans</option>
-            <option value="inscription_photo">Inscription Rubbings</option>
-            <option value="diagram">Diagrams</option>
-          </select>
+            <span>
+              <strong>{filteredMedia.length}</strong> items
+            </span>
+          </>
+        }
+      >
+        <select
+          value={selectedType}
+          onChange={(e) => setSelectedType(e.target.value)}
+          className={filterSelectClass}
+        >
+          <option value="all">All Media Types</option>
+          <option value="photo">Photographs</option>
+          <option value="floor_plan">Floor Plans</option>
+          <option value="inscription_photo">Inscription Rubbings</option>
+          <option value="diagram">Diagrams</option>
+        </select>
 
-          <select
-            value={selectedDistrict}
-            onChange={(e) => setSelectedDistrict(e.target.value)}
-            className="px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-          >
-            <option value="all">All Districts</option>
-            {districts.map((d) => (
-              <option key={d.slug} value={d.slug}>
-                {d.name.en}
-              </option>
-            ))}
-          </select>
-        </div>
-
-        <div className="flex items-center gap-3">
-          <div className="flex border border-border rounded-sm overflow-hidden">
-            <button
-              onClick={() => setViewMode("grid")}
-              className={`px-2.5 py-1.5 border-0 cursor-pointer ${
-                viewMode === "grid"
-                  ? "bg-accent text-surface"
-                  : "bg-surface-alt text-text-muted"
-              }`}
-              title="Grid View"
-            >
-              <Grid size={15} />
-            </button>
-            <button
-              onClick={() => setViewMode("list")}
-              className={`px-2.5 py-1.5 border-0 cursor-pointer ${
-                viewMode === "list"
-                  ? "bg-accent text-surface"
-                  : "bg-surface-alt text-text-muted"
-              }`}
-              title="List View"
-            >
-              <List size={15} />
-            </button>
-          </div>
-
-          <div className="text-xs text-text-muted">
-            <strong>{filteredMedia.length}</strong> items
-          </div>
-        </div>
-      </div>
+        <select
+          value={selectedDistrict}
+          onChange={(e) => setSelectedDistrict(e.target.value)}
+          className={filterSelectClass}
+        >
+          <option value="all">All Districts</option>
+          {districts.map((d) => (
+            <option key={d.slug} value={d.slug}>
+              {d.name.en}
+            </option>
+          ))}
+        </select>
+      </AdminFilterBar>
 
       {/* Grid View */}
       {viewMode === "grid" ? (
         <div className="grid grid-cols-[repeat(auto-fill,minmax(280px,1fr))] gap-4">
           {filteredMedia.map((item) => (
-            <div
+            <Card
               key={item.id}
-              className="bg-surface border border-border rounded-md overflow-hidden flex flex-col shadow-2xs"
+              padding="none"
+              className="rounded-md overflow-hidden flex flex-col shadow-2xs"
             >
               <button
                 type="button"
@@ -303,53 +365,25 @@ export default function AdminMediaPage() {
                   </small>
                 </div>
 
-                <div className="flex flex-wrap gap-1">
-                  {item.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="px-1.5 py-0.5 rounded-sm bg-surface-alt text-[10px] text-text-muted"
-                    >
-                      #{t}
-                    </span>
-                  ))}
-                </div>
+                <MediaTagList tags={item.tags} prefix="#" />
 
                 <div className="mt-auto pt-2 border-t border-surface-alt flex justify-between items-center text-[11px] text-text-muted">
                   <span>{item.license}</span>
 
-                  <div className="flex gap-1.5">
-                    <button
-                      onClick={() => handleCopyUrl(item.url)}
-                      className="p-1 bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary"
-                      title="Copy URL"
-                    >
-                      <Copy size={14} />
-                    </button>
-
-                    <button
-                      onClick={() => openEditModal(item)}
-                      className="p-1 bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary"
-                      title="Edit metadata"
-                    >
-                      <Edit2 size={14} />
-                    </button>
-
-                    <button
-                      onClick={() => setDeletingMedia(item)}
-                      className="p-1 bg-transparent border-0 cursor-pointer text-accent hover:text-accent-strong"
-                      title="Delete asset"
-                    >
-                      <Trash2 size={14} />
-                    </button>
-                  </div>
+                  <MediaActionButtons
+                    item={item}
+                    onCopyUrl={handleCopyUrl}
+                    onEdit={openEditModal}
+                    onDelete={setDeletingMedia}
+                  />
                 </div>
               </div>
-            </div>
+            </Card>
           ))}
         </div>
       ) : (
         /* List View */
-        <div className="bg-surface border border-border rounded-md overflow-hidden">
+        <Card padding="none" className="rounded-md overflow-hidden">
           <table className="w-full border-collapse text-left text-[13px]">
             <thead>
               <tr className="bg-surface-alt border-b border-border text-[11px] font-bold uppercase text-accent-brass">
@@ -385,44 +419,22 @@ export default function AdminMediaPage() {
                     <small className="text-text-muted">{item.license}</small>
                   </td>
                   <td className="py-3 px-4">
-                    <div className="flex gap-1 flex-wrap">
-                      {item.tags.map((t) => (
-                        <span
-                          key={t}
-                          className="text-[10px] px-1.5 py-0.5 bg-surface-alt text-text-muted rounded-sm"
-                        >
-                          {t}
-                        </span>
-                      ))}
-                    </div>
+                    <MediaTagList tags={item.tags} />
                   </td>
                   <td className="py-3 px-4 text-right">
-                    <div className="inline-flex gap-1.5">
-                      <button
-                        onClick={() => handleCopyUrl(item.url)}
-                        className="p-1 bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary"
-                      >
-                        <Copy size={14} />
-                      </button>
-                      <button
-                        onClick={() => openEditModal(item)}
-                        className="p-1 bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary"
-                      >
-                        <Edit2 size={14} />
-                      </button>
-                      <button
-                        onClick={() => setDeletingMedia(item)}
-                        className="p-1 bg-transparent border-0 cursor-pointer text-accent hover:text-accent-strong"
-                      >
-                        <Trash2 size={14} />
-                      </button>
-                    </div>
+                    <MediaActionButtons
+                      item={item}
+                      onCopyUrl={handleCopyUrl}
+                      onEdit={openEditModal}
+                      onDelete={setDeletingMedia}
+                      inline
+                    />
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
-        </div>
+        </Card>
       )}
 
       {/* Add / Edit Modal */}
@@ -433,22 +445,15 @@ export default function AdminMediaPage() {
         titleIcon={<ImageIcon size={20} className="text-accent" />}
         maxWidth={680}
       >
-        <form
+        <AdminModalForm
           onSubmit={handleSave}
           noValidate
-          className="flex-1 overflow-y-auto p-6 flex flex-col gap-4"
+          error={formError}
+          onDismissError={() => setFormError(null)}
+          onCancel={() => setIsModalOpen(false)}
+          submitLabel="Save Media Asset"
         >
-          {formError && (
-            <InlineFeedbackBanner
-              variant="error"
-              message={formError}
-              onDismiss={() => setFormError(null)}
-            />
-          )}
-          <div>
-            <label className="block text-xs font-bold mb-1.5 text-text-primary">
-              Asset Title *
-            </label>
+          <Field label="Asset Title" required>
             <input
               type="text"
               required
@@ -457,14 +462,11 @@ export default function AdminMediaPage() {
                 setFormData({ ...formData, title: e.target.value })
               }
               placeholder="e.g. Draksharamam Vimana and Prakara"
-              className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              className={fieldInputClass}
             />
-          </div>
+          </Field>
 
-          <div>
-            <label className="block text-xs font-bold mb-1.5 text-text-primary">
-              Image URL *
-            </label>
+          <Field label="Image URL" required>
             <input
               type="url"
               required
@@ -473,33 +475,27 @@ export default function AdminMediaPage() {
                 setFormData({ ...formData, url: e.target.value })
               }
               placeholder="/images/temple-placeholder.svg"
-              className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              className={fieldInputClass}
             />
-          </div>
+          </Field>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Media Type
-              </label>
+            <Field label="Media Type">
               <select
                 value={formData.type}
                 onChange={(e) =>
                   setFormData({ ...formData, type: e.target.value as any })
                 }
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldSelectClass}
               >
                 <option value="photo">Photograph</option>
                 <option value="floor_plan">Floor Plan Diagram</option>
                 <option value="inscription_photo">Inscription Rubbing</option>
                 <option value="diagram">Architectural Diagram</option>
               </select>
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Temple Association
-              </label>
+            <Field label="Temple Association">
               <select
                 value={formData.templeId}
                 onChange={(e) => {
@@ -515,7 +511,7 @@ export default function AdminMediaPage() {
                     districtSlug: t?.districtSlug,
                   });
                 }}
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldSelectClass}
               >
                 <option value="">(No specific temple)</option>
                 {temples.map((t) => (
@@ -524,18 +520,15 @@ export default function AdminMediaPage() {
                   </option>
                 ))}
               </select>
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                License Rights
-              </label>
+            <Field label="License Rights">
               <select
                 value={formData.license}
                 onChange={(e) =>
                   setFormData({ ...formData, license: e.target.value })
                 }
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldSelectClass}
               >
                 <option value="CC BY-SA 4.0">CC BY-SA 4.0</option>
                 <option value="CC BY 4.0">CC BY 4.0</option>
@@ -545,12 +538,9 @@ export default function AdminMediaPage() {
                 </option>
                 <option value="ASI Copyright">ASI Copyright</option>
               </select>
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Credit / Source
-              </label>
+            <Field label="Credit / Source">
               <input
                 type="text"
                 value={formData.credit || ""}
@@ -558,41 +548,21 @@ export default function AdminMediaPage() {
                   setFormData({ ...formData, credit: e.target.value })
                 }
                 placeholder="e.g. Archaeological Survey of India"
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldInputClass}
               />
-            </div>
+            </Field>
           </div>
 
-          <div>
-            <label className="block text-xs font-bold mb-1.5 text-text-primary">
-              Tags (comma separated)
-            </label>
+          <Field label="Tags (comma separated)">
             <input
               type="text"
               value={tagsInput}
               onChange={(e) => setTagsInput(e.target.value)}
               placeholder="Vimana, Dravidian, Prakara, Inscription"
-              className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              className={fieldInputClass}
             />
-          </div>
-
-          <div className="flex justify-end gap-2.5 mt-3">
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(false)}
-              className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-            >
-              Cancel
-            </button>
-            <button
-              type="submit"
-              className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold flex items-center gap-1.5 cursor-pointer"
-            >
-              <Save size={15} />
-              <span>Save Media Asset</span>
-            </button>
-          </div>
-        </form>
+          </Field>
+        </AdminModalForm>
       </AdminModal>
 
       {/* Preview Modal */}

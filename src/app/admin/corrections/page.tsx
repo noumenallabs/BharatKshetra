@@ -3,8 +3,31 @@
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminCorrectionSubmission } from "@/lib/admin/admin-data";
-import { AdminModal } from "../ui";
-import { AlertCircle, Search, CheckCircle2, FileDiff } from "lucide-react";
+import {
+  AdminFilterBar,
+  AdminModal,
+  AdminPageHeader,
+  Card,
+  Field,
+  fieldInputClass,
+  fieldTextareaClass,
+  filterSelectClass,
+  Pill,
+} from "../ui";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
+import { CheckCircle2, FileDiff } from "lucide-react";
+
+const statusPillClasses: Record<string, string> = {
+  pending: "bg-accent-soft text-accent border-accent/30",
+  in_review:
+    "bg-status-unverified-wash text-accent-brass border-accent-brass/30",
+  approved:
+    "bg-status-verified-wash text-status-verified border-status-verified/30",
+  rejected: "bg-surface-alt text-text-muted border-border-strong",
+};
+
+const triageActionBtnClass =
+  "rounded-sm text-[13px] font-semibold cursor-pointer disabled:cursor-not-allowed disabled:opacity-60 transition-colors";
 
 export default function AdminCorrectionsPage() {
   const {
@@ -35,14 +58,17 @@ export default function AdminCorrectionsPage() {
     setTriageError(null);
   };
 
-  const handleApprove = async () => {
+  const runTriageAction = async (
+    action: () => Promise<{ ok: boolean; error?: string | null }>,
+    fallbackError: string,
+  ) => {
     if (!triagingItem || isSubmitting) return;
     setIsSubmitting(true);
     setTriageError(null);
     try {
-      const res = await approveCorrection(triagingItem.id, adminNotes);
+      const res = await action();
       if (!res.ok) {
-        setTriageError(res.error || "Could not approve correction.");
+        setTriageError(res.error || fallbackError);
         return;
       }
       setTriagingItem(null);
@@ -50,6 +76,12 @@ export default function AdminCorrectionsPage() {
       setIsSubmitting(false);
     }
   };
+
+  const handleApprove = () =>
+    runTriageAction(
+      () => approveCorrection(triagingItem!.id, adminNotes),
+      "Could not approve correction.",
+    );
 
   const handleReject = async () => {
     if (!triagingItem || isSubmitting) return;
@@ -59,39 +91,17 @@ export default function AdminCorrectionsPage() {
       );
       return;
     }
-    setIsSubmitting(true);
-    setTriageError(null);
-    try {
-      const res = await rejectCorrection(
-        triagingItem.id,
-        rejectionReason,
-        adminNotes,
-      );
-      if (!res.ok) {
-        setTriageError(res.error || "Could not reject correction.");
-        return;
-      }
-      setTriagingItem(null);
-    } finally {
-      setIsSubmitting(false);
-    }
+    await runTriageAction(
+      () => rejectCorrection(triagingItem.id, rejectionReason, adminNotes),
+      "Could not reject correction.",
+    );
   };
 
-  const handleMarkReview = async () => {
-    if (!triagingItem || isSubmitting) return;
-    setIsSubmitting(true);
-    setTriageError(null);
-    try {
-      const res = await markCorrectionInReview(triagingItem.id, adminNotes);
-      if (!res.ok) {
-        setTriageError(res.error || "Could not update correction status.");
-        return;
-      }
-      setTriagingItem(null);
-    } finally {
-      setIsSubmitting(false);
-    }
-  };
+  const handleMarkReview = () =>
+    runTriageAction(
+      () => markCorrectionInReview(triagingItem!.id, adminNotes),
+      "Could not update correction status.",
+    );
 
   const filteredCorrections = useMemo(() => {
     return corrections.filter((c) => {
@@ -111,366 +121,143 @@ export default function AdminCorrectionsPage() {
     });
   }, [corrections, searchQuery, selectedStatus, selectedCategory]);
 
-  const statusPills: Record<
-    string,
-    { bg: string; text: string; border: string }
-  > = {
-    pending: {
-      bg: "rgba(197, 40, 61, 0.1)",
-      text: "var(--color-accent)",
-      border: "rgba(197, 40, 61, 0.3)",
-    },
-    in_review: {
-      bg: "rgba(183, 123, 54, 0.1)",
-      text: "var(--color-accent-brass)",
-      border: "rgba(183, 123, 54, 0.3)",
-    },
-    approved: {
-      bg: "rgba(22, 163, 74, 0.1)",
-      text: "var(--color-status-verified)",
-      border: "rgba(22, 163, 74, 0.3)",
-    },
-    rejected: {
-      bg: "rgba(116, 95, 75, 0.1)",
-      text: "var(--color-text-muted)",
-      border: "rgba(116, 95, 75, 0.3)",
-    },
-  };
-
   return (
-    <div style={{ maxWidth: 1200 }}>
+    <div className="max-w-[1200px]">
       {/* Header */}
-      <div
-        style={{
-          display: "flex",
-          justifyContent: "space-between",
-          alignItems: "center",
-          marginBottom: 24,
-          flexWrap: "wrap",
-          gap: 16,
-        }}
-      >
-        <div>
-          <h1
-            style={{
-              fontFamily: "var(--font-telugu), serif",
-              fontSize: 28,
-              fontWeight: 400,
-              margin: "0 0 4px 0",
-              color: "var(--color-text-primary)",
-            }}
-          >
-            Community Corrections Workbench
-          </h1>
-          <p
-            style={{
-              color: "var(--color-text-muted)",
-              fontSize: 13,
-              margin: 0,
-            }}
-          >
-            Triage, diff-inspect, and moderate public community submissions for
-            temple lore, epigraphy, and logistics.
-          </p>
-        </div>
-      </div>
+      <AdminPageHeader
+        title="Community Corrections Workbench"
+        subtitle="Triage, diff-inspect, and moderate public community submissions for temple lore, epigraphy, and logistics."
+      />
 
       {/* Filter Row */}
-      <div
-        style={{
-          background: "var(--color-surface)",
-          border: "1px solid var(--color-border)",
-          borderRadius: 8,
-          padding: "14px 18px",
-          marginBottom: 24,
-          display: "flex",
-          gap: 12,
-          flexWrap: "wrap",
-          alignItems: "center",
-          justifyContent: "space-between",
-        }}
+      <AdminFilterBar
+        searchValue={searchQuery}
+        onSearchChange={setSearchQuery}
+        searchPlaceholder="Search temple, submitter, email, or proposed text..."
+        trailing={
+          <span>
+            Showing <strong>{filteredCorrections.length}</strong> submissions
+          </span>
+        }
       >
-        <div
-          style={{
-            display: "flex",
-            gap: 12,
-            flex: "1 1 320px",
-            flexWrap: "wrap",
-          }}
+        <select
+          aria-label="Filter by Status"
+          value={selectedStatus}
+          onChange={(e) => setSelectedStatus(e.target.value)}
+          className={filterSelectClass}
         >
-          <div
-            style={{
-              flex: "1 1 240px",
-              display: "flex",
-              alignItems: "center",
-              gap: 8,
-              background: "var(--color-surface-alt)",
-              border: "1px solid var(--color-border)",
-              borderRadius: 6,
-              padding: "0 12px",
-            }}
-          >
-            <Search size={16} color="var(--color-text-muted)" />
-            <input
-              type="text"
-              placeholder="Search temple, submitter, email, or proposed text..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              style={{
-                width: "100%",
-                padding: "8px 0",
-                background: "transparent",
-                border: "none",
-                outline: "none",
-                fontSize: 13,
-                color: "var(--color-text-primary)",
-              }}
-            />
-          </div>
+          <option value="all">All Statuses</option>
+          <option value="pending">Pending Triage</option>
+          <option value="in_review">In Active Review</option>
+          <option value="approved">Approved & Applied</option>
+          <option value="rejected">Rejected</option>
+        </select>
 
-          <select
-            aria-label="Filter by Status"
-            value={selectedStatus}
-            onChange={(e) => setSelectedStatus(e.target.value)}
-            style={{
-              padding: "8px 12px",
-              background: "var(--color-surface-alt)",
-              border: "1px solid var(--color-border)",
-              borderRadius: 6,
-              fontSize: 13,
-              color: "var(--color-text-primary)",
-              cursor: "pointer",
-            }}
-          >
-            <option value="all">All Statuses</option>
-            <option value="pending">Pending Triage</option>
-            <option value="in_review">In Active Review</option>
-            <option value="approved">Approved & Applied</option>
-            <option value="rejected">Rejected</option>
-          </select>
-
-          <select
-            aria-label="Filter by Category"
-            value={selectedCategory}
-            onChange={(e) => setSelectedCategory(e.target.value)}
-            style={{
-              padding: "8px 12px",
-              background: "var(--color-surface-alt)",
-              border: "1px solid var(--color-border)",
-              borderRadius: 6,
-              fontSize: 13,
-              color: "var(--color-text-primary)",
-              cursor: "pointer",
-            }}
-          >
-            <option value="all">All Categories</option>
-            <option value="epigraphy">Epigraphy & Inscriptions</option>
-            <option value="sthala_purana">Sthala Purana & Lore</option>
-            <option value="logistics">Logistics & Timings</option>
-            <option value="architecture">Architecture & Style</option>
-            <option value="coordinates">Coordinates & Geo</option>
-          </select>
-        </div>
-
-        <div style={{ fontSize: 12, color: "var(--color-text-muted)" }}>
-          Showing <strong>{filteredCorrections.length}</strong> submissions
-        </div>
-      </div>
+        <select
+          aria-label="Filter by Category"
+          value={selectedCategory}
+          onChange={(e) => setSelectedCategory(e.target.value)}
+          className={filterSelectClass}
+        >
+          <option value="all">All Categories</option>
+          <option value="epigraphy">Epigraphy & Inscriptions</option>
+          <option value="sthala_purana">Sthala Purana & Lore</option>
+          <option value="logistics">Logistics & Timings</option>
+          <option value="architecture">Architecture & Style</option>
+          <option value="coordinates">Coordinates & Geo</option>
+        </select>
+      </AdminFilterBar>
 
       {/* Corrections Table */}
       {filteredCorrections.length === 0 ? (
-        <div
-          style={{
-            padding: 48,
-            textAlign: "center",
-            background: "var(--color-surface)",
-            border: "1px solid var(--color-border)",
-            borderRadius: 8,
-          }}
-        >
+        <Card padding="none" className="rounded-md p-12 text-center">
           <CheckCircle2
             size={36}
-            color="var(--color-status-verified)"
-            style={{ margin: "0 auto 12px" }}
+            className="mx-auto mb-3 text-status-verified"
           />
-          <h2 style={{ fontSize: 16, margin: "0 0 6px 0" }}>
+          <h2 className="m-0 mb-1.5 text-base font-semibold text-text-primary">
             Moderation queue is clean
           </h2>
-          <p
-            style={{
-              color: "var(--color-text-muted)",
-              fontSize: 13,
-              margin: 0,
-            }}
-          >
+          <p className="m-0 text-[13px] text-text-muted">
             No community suggestions match the active filters.
           </p>
-        </div>
+        </Card>
       ) : (
-        <div
-          style={{
-            background: "var(--color-surface)",
-            border: "1px solid var(--color-border)",
-            borderRadius: 8,
-            overflow: "hidden",
-            boxShadow: "0 1px 4px rgba(51, 40, 32, 0.05)",
-          }}
-        >
-          <div style={{ overflowX: "auto" }}>
-            <table
-              style={{
-                width: "100%",
-                borderCollapse: "collapse",
-                textAlign: "left",
-                fontSize: 13,
-              }}
-            >
+        <Card padding="none" className="rounded-md overflow-hidden shadow-2xs">
+          <div className="overflow-x-auto">
+            <table className="w-full border-collapse text-left text-[13px]">
               <thead>
-                <tr
-                  style={{
-                    background: "var(--color-surface-alt)",
-                    borderBottom: "1px solid var(--color-border)",
-                    fontSize: 11,
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.06em",
-                    color: "var(--color-accent-brass)",
-                  }}
-                >
-                  <th style={{ padding: "12px 16px" }}>Temple</th>
-                  <th style={{ padding: "12px 16px" }}>Category</th>
-                  <th style={{ padding: "12px 16px" }}>Submitter Info</th>
-                  <th style={{ padding: "12px 16px" }}>
-                    Proposed Change Preview
-                  </th>
-                  <th style={{ padding: "12px 16px" }}>Submitted Date</th>
-                  <th style={{ padding: "12px 16px" }}>Status</th>
-                  <th style={{ padding: "12px 16px", textAlign: "right" }}>
-                    Action
-                  </th>
+                <tr className="bg-surface-alt border-b border-border text-[11px] font-bold uppercase tracking-wider text-accent-brass">
+                  <th className="py-3 px-3">Temple</th>
+                  <th className="py-3 px-3">Category</th>
+                  <th className="py-3 px-3">Submitter Info</th>
+                  <th className="py-3 px-3">Proposed Change Preview</th>
+                  <th className="py-3 px-3">Submitted Date</th>
+                  <th className="py-3 px-3">Status</th>
+                  <th className="py-3 px-3 text-right">Action</th>
                 </tr>
               </thead>
               <tbody>
                 {filteredCorrections.map((item) => {
-                  const statusStyle =
-                    statusPills[item.status] || statusPills.pending;
+                  const statusClass =
+                    statusPillClasses[item.status] || statusPillClasses.pending;
 
                   return (
                     <tr
                       key={item.id}
-                      style={{
-                        borderBottom: "1px solid var(--color-surface-alt)",
-                        transition: "background 0.1s ease",
-                      }}
-                      onMouseEnter={(e) =>
-                        (e.currentTarget.style.background =
-                          "rgba(238, 216, 184, 0.2)")
-                      }
-                      onMouseLeave={(e) =>
-                        (e.currentTarget.style.background = "transparent")
-                      }
+                      className="border-b border-surface-alt transition-colors hover:bg-surface-alt/50"
                     >
-                      <td style={{ padding: "12px 16px" }}>
-                        <strong
-                          style={{
-                            color: "var(--color-text-primary)",
-                            fontSize: 13,
-                          }}
-                        >
+                      <td className="py-3 px-3">
+                        <strong className="text-[13px] text-text-primary">
                           {item.templeName}
                         </strong>
                       </td>
 
-                      <td style={{ padding: "12px 16px" }}>
-                        <span
-                          style={{
-                            display: "inline-block",
-                            padding: "2px 8px",
-                            borderRadius: 4,
-                            background: "var(--color-surface-alt)",
-                            fontSize: 11,
-                            fontWeight: 600,
-                            color: "var(--color-text-muted)",
-                            textTransform: "capitalize",
-                          }}
+                      <td className="py-3 px-3">
+                        <Pill
+                          variant="default"
+                          className="rounded-sm border-0 capitalize"
                         >
                           {item.category.replace(/_/g, " ")}
-                        </span>
+                        </Pill>
                       </td>
 
-                      <td style={{ padding: "12px 16px" }}>
-                        <div style={{ fontWeight: 600 }}>
+                      <td className="py-3 px-3">
+                        <div className="font-semibold text-text-primary">
                           {item.submittedBy}
                         </div>
-                        <small
-                          style={{
-                            color: "var(--color-text-muted)",
-                            fontSize: 11,
-                          }}
-                        >
+                        <small className="text-[11px] text-text-muted">
                           {item.email}
                         </small>
                       </td>
 
-                      <td style={{ padding: "12px 16px", maxWidth: 280 }}>
-                        <div
-                          style={{
-                            fontSize: 12,
-                            color: "var(--color-text-primary)",
-                            textOverflow: "ellipsis",
-                            overflow: "hidden",
-                            whiteSpace: "nowrap",
-                          }}
-                        >
+                      <td className="py-3 px-3 max-w-[200px]">
+                        <div className="truncate text-xs text-text-primary">
                           {item.proposedChanges}
                         </div>
                       </td>
 
                       <td
                         suppressHydrationWarning
-                        style={{
-                          padding: "12px 16px",
-                          fontSize: 12,
-                          color: "var(--color-text-muted)",
-                        }}
+                        className="py-3 px-3 text-xs text-text-muted whitespace-nowrap"
                       >
                         {new Date(item.createdAt).toLocaleDateString()}
                       </td>
 
-                      <td style={{ padding: "12px 16px" }}>
-                        <span
-                          style={{
-                            display: "inline-block",
-                            padding: "2px 8px",
-                            borderRadius: 12,
-                            fontSize: 11,
-                            fontWeight: 700,
-                            textTransform: "uppercase",
-                            background: statusStyle.bg,
-                            color: statusStyle.text,
-                            border: `1px solid ${statusStyle.border}`,
-                          }}
+                      <td className="py-3 px-3">
+                        <Pill
+                          variant="custom"
+                          className={`font-bold uppercase whitespace-nowrap ${statusClass}`}
                         >
                           {item.status.replace(/_/g, " ")}
-                        </span>
+                        </Pill>
                       </td>
 
-                      <td style={{ padding: "12px 16px", textAlign: "right" }}>
+                      <td className="py-3 px-3 text-right">
                         <button
+                          type="button"
                           onClick={() => openTriageModal(item)}
-                          style={{
-                            padding: "6px 12px",
-                            background: "var(--color-accent)",
-                            color: "var(--color-surface)",
-                            border: "none",
-                            borderRadius: 4,
-                            fontSize: 12,
-                            fontWeight: 600,
-                            cursor: "pointer",
-                            display: "inline-flex",
-                            alignItems: "center",
-                            gap: 4,
-                          }}
+                          className="inline-flex items-center gap-1 px-3 py-1.5 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-xs font-semibold cursor-pointer transition-colors whitespace-nowrap"
                         >
                           <FileDiff size={13} />
                           <span>Triage & Diff</span>
@@ -482,7 +269,7 @@ export default function AdminCorrectionsPage() {
               </tbody>
             </table>
           </div>
-        </div>
+        </Card>
       )}
 
       {/* Deep Triage / Diff Inspection Modal */}
@@ -494,7 +281,7 @@ export default function AdminCorrectionsPage() {
         title={
           triagingItem ? `Correction Triage: ${triagingItem.templeName}` : ""
         }
-        titleIcon={<FileDiff size={20} color="var(--color-accent)" />}
+        titleIcon={<FileDiff size={20} className="text-accent" />}
         description={
           triagingItem
             ? `Category: ${triagingItem.category.replace(/_/g, " ")} • Submitted ${new Date(triagingItem.createdAt).toLocaleString()}`
@@ -505,52 +292,17 @@ export default function AdminCorrectionsPage() {
       >
         {triagingItem && (
           <>
-            <div
-              style={{
-                flex: 1,
-                overflowY: "auto",
-                padding: 24,
-                display: "flex",
-                flexDirection: "column",
-                gap: 20,
-              }}
-            >
+            <div className="flex-1 overflow-y-auto p-6 flex flex-col gap-5">
               {triageError && (
-                <div
-                  role="alert"
-                  style={{
-                    padding: "12px 14px",
-                    background: "rgba(164, 35, 58, 0.09)",
-                    border: "1px solid rgba(164, 35, 58, 0.4)",
-                    borderRadius: 6,
-                    color: "var(--color-accent-strong)",
-                    fontSize: 13,
-                    display: "flex",
-                    alignItems: "flex-start",
-                    gap: 8,
-                  }}
-                >
-                  <AlertCircle
-                    size={17}
-                    style={{ flexShrink: 0, marginTop: 1 }}
-                  />
-                  <span>{triageError}</span>
-                </div>
+                <InlineFeedbackBanner
+                  variant="error"
+                  message={triageError}
+                  onDismiss={() => setTriageError(null)}
+                />
               )}
 
               {/* Submitter & Citation Metadata */}
-              <div
-                style={{
-                  padding: "12px 16px",
-                  background: "var(--color-surface-alt)",
-                  borderRadius: 6,
-                  border: "1px solid var(--color-border)",
-                  display: "grid",
-                  gridTemplateColumns: "1fr 1fr",
-                  gap: 12,
-                  fontSize: 12,
-                }}
-              >
+              <div className="px-4 py-3 bg-surface-alt rounded-sm border border-border grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs text-text-primary">
                 <div>
                   <strong>Submitter:</strong> {triagingItem.submittedBy} (
                   {triagingItem.email})
@@ -563,91 +315,31 @@ export default function AdminCorrectionsPage() {
 
               {/* Side-by-Side Diff View */}
               <div>
-                <div
-                  style={{
-                    fontSize: 12,
-                    fontWeight: 700,
-                    textTransform: "uppercase",
-                    letterSpacing: "0.05em",
-                    color: "var(--color-accent-brass)",
-                    marginBottom: 8,
-                  }}
-                >
+                <div className="text-xs font-bold uppercase tracking-wider text-accent-brass mb-2">
                   Side-by-Side Record Diff
                 </div>
 
-                <div
-                  style={{
-                    display: "grid",
-                    gridTemplateColumns: "1fr 1fr",
-                    gap: 16,
-                  }}
-                >
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {/* Current Record Data */}
-                  <div
-                    style={{
-                      background: "var(--color-surface)",
-                      border: "1px solid var(--color-border)",
-                      borderRadius: 6,
-                      padding: 14,
-                      display: "flex",
-                      flexDirection: "column",
-                    }}
+                  <Card
+                    padding="none"
+                    className="rounded-sm p-3.5 flex flex-col"
                   >
-                    <div
-                      style={{
-                        fontSize: 11,
-                        fontWeight: 700,
-                        color: "var(--color-text-muted)",
-                        marginBottom: 6,
-                        textTransform: "uppercase",
-                      }}
-                    >
+                    <div className="text-[11px] font-bold uppercase text-text-muted mb-1.5">
                       Current Temple Record
                     </div>
-                    <div
-                      style={{
-                        fontSize: 13,
-                        lineHeight: 1.5,
-                        color: "var(--color-text-muted)",
-                        flex: 1,
-                      }}
-                    >
+                    <div className="text-[13px] leading-normal text-text-muted flex-1">
                       {triagingItem.currentValue ||
                         "(No prior value recorded or general suggestion)"}
                     </div>
-                  </div>
+                  </Card>
 
                   {/* Proposed Changes */}
-                  <div
-                    style={{
-                      background: "rgba(22, 163, 74, 0.05)",
-                      border: "1px solid rgba(22, 163, 74, 0.3)",
-                      borderRadius: 6,
-                      padding: 14,
-                      display: "flex",
-                      flexDirection: "column",
-                    }}
-                  >
-                    <div
-                      style={{
-                        fontSize: 11,
-                        fontWeight: 700,
-                        color: "var(--color-status-verified)",
-                        marginBottom: 6,
-                        textTransform: "uppercase",
-                      }}
-                    >
+                  <div className="bg-status-verified-wash/50 border border-status-verified/30 rounded-sm p-3.5 flex flex-col">
+                    <div className="text-[11px] font-bold uppercase text-status-verified mb-1.5">
                       Proposed Community Amendment
                     </div>
-                    <div
-                      style={{
-                        fontSize: 13,
-                        lineHeight: 1.5,
-                        color: "var(--color-text-primary)",
-                        flex: 1,
-                      }}
-                    >
+                    <div className="text-[13px] leading-normal text-text-primary flex-1">
                       {triagingItem.proposedChanges}
                     </div>
                   </div>
@@ -655,115 +347,53 @@ export default function AdminCorrectionsPage() {
               </div>
 
               {/* Admin Notes */}
-              <div>
-                <label
-                  style={{
-                    display: "block",
-                    fontSize: 12,
-                    fontWeight: 700,
-                    marginBottom: 6,
-                  }}
-                >
-                  Editorial Review Notes (Internal)
-                </label>
+              <Field label="Editorial Review Notes (Internal)">
                 <textarea
                   rows={2}
                   value={adminNotes}
                   onChange={(e) => setAdminNotes(e.target.value)}
                   placeholder="Verification details, consulted references, or decision justification..."
-                  style={{
-                    width: "100%",
-                    padding: "8px 12px",
-                    borderRadius: 6,
-                    border: "1px solid var(--color-border)",
-                    background: "var(--color-surface)",
-                    fontSize: 13,
-                  }}
+                  className={fieldTextareaClass}
                 />
-              </div>
+              </Field>
 
               {/* Rejection Prompt Box (if triggered) */}
               {rejectingMode && (
-                <div
-                  style={{
-                    padding: 14,
-                    background: "rgba(197, 40, 61, 0.08)",
-                    border: "1px solid rgba(197, 40, 61, 0.3)",
-                    borderRadius: 6,
-                  }}
-                >
-                  <label
-                    style={{
-                      display: "block",
-                      fontSize: 12,
-                      fontWeight: 700,
-                      color: "var(--color-accent)",
-                      marginBottom: 6,
-                    }}
-                  >
-                    Rejection Reason (Will be logged to audit) *
-                  </label>
-                  <input
-                    type="text"
+                <div className="p-3.5 bg-accent-soft border border-accent/30 rounded-sm">
+                  <Field
+                    label="Rejection Reason (Will be logged to audit)"
                     required
-                    value={rejectionReason}
-                    onChange={(e) => setRejectionReason(e.target.value)}
-                    placeholder="e.g. Inconsistent with ASI epigraphical record Vol VI; citation unverified."
-                    style={{
-                      width: "100%",
-                      padding: "8px 12px",
-                      borderRadius: 6,
-                      border: "1px solid rgba(197, 40, 61, 0.4)",
-                      background: "var(--color-surface)",
-                      fontSize: 13,
-                    }}
-                  />
+                  >
+                    <input
+                      type="text"
+                      required
+                      value={rejectionReason}
+                      onChange={(e) => setRejectionReason(e.target.value)}
+                      placeholder="e.g. Inconsistent with ASI epigraphical record Vol VI; citation unverified."
+                      className={`${fieldInputClass} border-accent/40`}
+                    />
+                  </Field>
                 </div>
               )}
             </div>
 
             {/* Modal Actions Footer */}
-            <div
-              style={{
-                padding: "16px 24px",
-                background: "var(--color-surface)",
-                borderTop: "1px solid var(--color-border)",
-                display: "flex",
-                justifyContent: "space-between",
-                alignItems: "center",
-                flexWrap: "wrap",
-                gap: 12,
-              }}
-            >
+            <div className="px-6 py-4 bg-surface border-t border-border flex justify-between items-center flex-wrap gap-3">
               <button
                 type="button"
                 onClick={() => setTriagingItem(null)}
-                style={{
-                  padding: "8px 16px",
-                  background: "var(--color-surface-alt)",
-                  border: "1px solid var(--color-border)",
-                  borderRadius: 6,
-                  fontSize: 13,
-                  cursor: "pointer",
-                }}
+                className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:border-border-strong"
               >
                 Close
               </button>
 
-              <div style={{ display: "flex", gap: 10 }}>
+              <div className="flex gap-2.5">
                 {rejectingMode ? (
                   <>
                     <button
                       type="button"
                       onClick={() => setRejectingMode(false)}
-                      style={{
-                        padding: "8px 14px",
-                        background: "none",
-                        border: "1px solid var(--color-border)",
-                        borderRadius: 6,
-                        fontSize: 13,
-                        cursor: "pointer",
-                      }}
+                      className="px-3.5 py-2 bg-transparent border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:bg-surface-alt"
                     >
                       Cancel Rejection
                     </button>
@@ -771,17 +401,7 @@ export default function AdminCorrectionsPage() {
                       type="button"
                       disabled={isSubmitting}
                       onClick={() => void handleReject()}
-                      style={{
-                        padding: "8px 18px",
-                        background: "var(--color-accent)",
-                        color: "var(--color-surface)",
-                        border: "none",
-                        borderRadius: 6,
-                        fontSize: 13,
-                        fontWeight: 600,
-                        cursor: isSubmitting ? "not-allowed" : "pointer",
-                        opacity: isSubmitting ? 0.6 : 1,
-                      }}
+                      className={`px-4.5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 ${triageActionBtnClass}`}
                     >
                       {isSubmitting ? "Saving…" : "Confirm Rejection"}
                     </button>
@@ -792,17 +412,7 @@ export default function AdminCorrectionsPage() {
                       type="button"
                       disabled={isSubmitting}
                       onClick={() => setRejectingMode(true)}
-                      style={{
-                        padding: "8px 14px",
-                        background: "rgba(197, 40, 61, 0.1)",
-                        color: "var(--color-accent)",
-                        border: "1px solid rgba(197, 40, 61, 0.3)",
-                        borderRadius: 6,
-                        fontSize: 13,
-                        fontWeight: 600,
-                        cursor: isSubmitting ? "not-allowed" : "pointer",
-                        opacity: isSubmitting ? 0.6 : 1,
-                      }}
+                      className={`px-3.5 py-2 bg-accent-soft text-accent border border-accent/30 hover:bg-accent/15 ${triageActionBtnClass}`}
                     >
                       Reject Submission
                     </button>
@@ -811,17 +421,7 @@ export default function AdminCorrectionsPage() {
                       type="button"
                       disabled={isSubmitting}
                       onClick={() => void handleMarkReview()}
-                      style={{
-                        padding: "8px 14px",
-                        background: "rgba(183, 123, 54, 0.1)",
-                        color: "var(--color-accent-brass)",
-                        border: "1px solid rgba(183, 123, 54, 0.3)",
-                        borderRadius: 6,
-                        fontSize: 13,
-                        fontWeight: 600,
-                        cursor: isSubmitting ? "not-allowed" : "pointer",
-                        opacity: isSubmitting ? 0.6 : 1,
-                      }}
+                      className={`px-3.5 py-2 bg-status-unverified-wash text-accent-brass border border-accent-brass/30 hover:bg-accent-brass/15 ${triageActionBtnClass}`}
                     >
                       {isSubmitting ? "Saving…" : "Mark In Review"}
                     </button>
@@ -830,21 +430,7 @@ export default function AdminCorrectionsPage() {
                       type="button"
                       disabled={isSubmitting}
                       onClick={() => void handleApprove()}
-                      style={{
-                        padding: "8px 20px",
-                        background: "var(--color-status-verified)",
-                        color: "var(--color-surface)",
-                        border: "none",
-                        borderRadius: 6,
-                        fontSize: 13,
-                        fontWeight: 600,
-                        cursor: isSubmitting ? "not-allowed" : "pointer",
-                        opacity: isSubmitting ? 0.6 : 1,
-                        display: "flex",
-                        alignItems: "center",
-                        gap: 6,
-                        boxShadow: "0 2px 6px rgba(22, 163, 74, 0.2)",
-                      }}
+                      className={`px-5 py-2 bg-status-verified text-surface border-0 flex items-center gap-1.5 shadow-sm ${triageActionBtnClass}`}
                     >
                       <CheckCircle2 size={16} />
                       <span>

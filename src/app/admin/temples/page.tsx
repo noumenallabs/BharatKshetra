@@ -5,11 +5,9 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminTemple } from "@/lib/admin/admin-data";
 import { TempleEditorForm } from "@/components/admin/TempleEditorForm";
-import { AdminModal } from "../ui";
-import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
+import { ArchiveTempleModal } from "@/components/admin/ArchiveTempleModal";
 import {
   AlertCircle,
-  AlertTriangle,
   Edit2,
   Landmark,
   Plus,
@@ -711,55 +709,27 @@ function AdminTemplesContent() {
       )}
 
       {/* Archive Confirmation Modal */}
-      <AdminModal
+      <ArchiveTempleModal
         open={Boolean(deletingTemple)}
-        onOpenChange={(open) => {
-          if (!open && !isArchiving) setDeletingTemple(null);
-        }}
-        title="Archive this temple?"
-        titleIcon={<AlertTriangle size={20} className="text-accent shrink-0" />}
-        maxWidth={440}
-        showCloseButton={!isArchiving}
-      >
-        {deletingTemple && (
-          <div className="p-6 space-y-4">
-            <p className="m-0 text-[13px] leading-relaxed text-text-primary">
+        templeName={deletingTemple?.name.en}
+        description={
+          deletingTemple ? (
+            <>
               <strong>&ldquo;{deletingTemple.name.en}&rdquo;</strong> will be
               archived and removed from the public atlas. Its inscriptions,
               timings, and sthala purana stay on file, and you can restore it by
               changing its status.
-            </p>
-
-            {archiveError && (
-              <InlineFeedbackBanner
-                variant="error"
-                message={`Archive failed: ${archiveError}`}
-                onDismiss={() => setArchiveError(null)}
-              />
-            )}
-
-            <div className="flex justify-end gap-2.5 pt-2">
-              <button
-                type="button"
-                disabled={isArchiving}
-                onClick={() => setDeletingTemple(null)}
-                className="px-3.5 py-2 rounded-sm bg-surface-alt border border-border text-[13px] text-text-primary cursor-pointer hover:bg-surface disabled:opacity-50"
-              >
-                Cancel
-              </button>
-
-              <button
-                type="button"
-                disabled={isArchiving}
-                onClick={() => void handleConfirmArchive()}
-                className="px-4 py-2 rounded-sm bg-accent hover:bg-accent-strong text-surface border-0 text-[13px] font-semibold cursor-pointer disabled:opacity-50"
-              >
-                {isArchiving ? "Archiving…" : "Archive record"}
-              </button>
-            </div>
-          </div>
-        )}
-      </AdminModal>
+            </>
+          ) : undefined
+        }
+        isArchiving={isArchiving}
+        error={archiveError}
+        onDismissError={() => setArchiveError(null)}
+        onOpenChange={(open) => {
+          if (!open) setDeletingTemple(null);
+        }}
+        onConfirm={handleConfirmArchive}
+      />
     </div>
   );
 }
