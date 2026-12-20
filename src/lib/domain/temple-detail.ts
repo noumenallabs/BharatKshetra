@@ -3,12 +3,23 @@ import { mapFacilitiesToLabels } from "./public-display";
 
 const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 
-const CLAIM_KIND_LABELS: Record<string, string> = {
-  inscription: "Inscription",
-  official_record: "Official record",
-  scholarly_interpretation: "Scholarly interpretation",
-  oral_tradition: "Oral tradition",
+const CLAIM_KIND_LABELS: Record<string, { en: string; te: string }> = {
+  inscription: { en: "Inscription", te: "శాసనం" },
+  official_record: { en: "Official record", te: "అధికారిక రికార్డు" },
+  scholarly_interpretation: {
+    en: "Scholarly interpretation",
+    te: "విద్వాంసుల వివరణ",
+  },
+  oral_tradition: { en: "Oral tradition", te: "మౌఖిక సంప్రదాయం" },
 };
+
+function getClaimKindLabel(kind: string, locale: "en" | "te"): string {
+  const entry = CLAIM_KIND_LABELS[kind];
+  if (entry) {
+    return locale === "te" ? entry.te : entry.en;
+  }
+  return locale === "te" ? "చారిత్రక రికార్డు" : "Historical record";
+}
 
 export interface TempleClaimSource {
   id: string;
@@ -685,10 +696,14 @@ export function mapPublishedToDetail(
     options.locale ?? (published?.locale === "te" ? "te" : "en");
 
   const name =
-    published?.name?.primary || published?.name_en || "Unknown Temple";
+    published?.name?.primary ||
+    published?.name_en ||
+    (locale === "te" ? "తెలియని ఆలయం" : "Unknown Temple");
   const nameTe = published?.name?.local || published?.name_te || null;
   const districtName =
-    published?.district?.name || published?.districtName || "India";
+    published?.district?.name ||
+    published?.districtName ||
+    (locale === "te" ? "భారతదేశం" : "India");
   const districtSlug =
     published?.district?.slug || published?.districtSlug || "unknown";
   const districtNameTe =
@@ -703,13 +718,17 @@ export function mapPublishedToDetail(
       ? published.location.longitude
       : published?.longitude;
 
-  const overview =
-    published?.overview?.summary ||
-    published?.overview ||
-    published?.summary_en ||
-    "";
   const overviewTe =
     published?.overview?.summaryTe || published?.summary_te || null;
+  const overview =
+    (locale === "te"
+      ? overviewTe ||
+        published?.overview?.summary ||
+        published?.overview ||
+        published?.summary_en
+      : published?.overview?.summary ||
+        published?.overview ||
+        published?.summary_en) || "";
 
   const specialities: string[] = (
     published?.specialities ||
@@ -725,10 +744,7 @@ export function mapPublishedToDetail(
       const periodLabel = cleanString(c.periodLabel ?? c.period_label) ?? null;
       const explicitLabel = cleanString(c.label);
       const label =
-        explicitLabel ||
-        periodLabel ||
-        CLAIM_KIND_LABELS[kind] ||
-        "Historical record";
+        explicitLabel || periodLabel || getClaimKindLabel(kind, locale);
       return {
         id: cleanString(c.id),
         kind,
@@ -763,19 +779,33 @@ export function mapPublishedToDetail(
 
   const citedSourceCount = countUniqueSources(claims);
   const sourceStatus =
-    evidenceTier === "community_attributed"
-      ? "Community-submitted location — not yet editorially reviewed"
-      : evidenceTier === "source_attributed"
-        ? citedSourceCount > 0
-          ? `Based on ${citedSourceCount} cited ${citedSourceCount === 1 ? "source" : "sources"} — editorial review ongoing`
-          : claims.length > 0
-            ? `Based on ${claims.length} recorded ${claims.length === 1 ? "claim" : "claims"} — editorial review ongoing`
-            : "Initial record compiled — editorial review ongoing"
-        : citedSourceCount > 0
-          ? `Based on ${citedSourceCount} cited ${citedSourceCount === 1 ? "source" : "sources"}`
-          : claims.length > 0
-            ? `Based on ${claims.length} documented ${claims.length === 1 ? "record" : "records"}`
-            : "Historical documentation in progress";
+    locale === "te"
+      ? evidenceTier === "community_attributed"
+        ? "సంఘం సూచించిన స్థానం — ఇంకా సంపాదకీయ సమీక్ష జరగలేదు"
+        : evidenceTier === "source_attributed"
+          ? citedSourceCount > 0
+            ? `పేర్కొన్న ${citedSourceCount} ${citedSourceCount === 1 ? "ఆధారం" : "ఆధారాలు"} ఆధారంగా — సంపాదకీయ సమీక్ష కొనసాగుతోంది`
+            : claims.length > 0
+              ? `నమోదైన ${claims.length} ${claims.length === 1 ? "ఆధారం" : "ఆధారాలు"} ఆధారంగా — సంపాదకీయ సమీక్ష కొనసాగుతోంది`
+              : "ప్రాథమిక రికార్డు సంకలనం చేయబడింది — సంపాదకీయ సమీక్ష కొనసాగుతోంది"
+          : citedSourceCount > 0
+            ? `పేర్కొన్న ${citedSourceCount} ${citedSourceCount === 1 ? "ఆధారం" : "ఆధారాలు"} ఆధారంగా`
+            : claims.length > 0
+              ? `నమోదైన ${claims.length} చారిత్రక ${claims.length === 1 ? "రికార్డు" : "రికార్డులు"} ఆధారంగా`
+              : "చారిత్రక ఆధారాల సంకలనం కొనసాగుతోంది"
+      : evidenceTier === "community_attributed"
+        ? "Community-submitted location — not yet editorially reviewed"
+        : evidenceTier === "source_attributed"
+          ? citedSourceCount > 0
+            ? `Based on ${citedSourceCount} cited ${citedSourceCount === 1 ? "source" : "sources"} — editorial review ongoing`
+            : claims.length > 0
+              ? `Based on ${claims.length} recorded ${claims.length === 1 ? "claim" : "claims"} — editorial review ongoing`
+              : "Initial record compiled — editorial review ongoing"
+          : citedSourceCount > 0
+            ? `Based on ${citedSourceCount} cited ${citedSourceCount === 1 ? "source" : "sources"}`
+            : claims.length > 0
+              ? `Based on ${claims.length} documented ${claims.length === 1 ? "record" : "records"}`
+              : "Historical documentation in progress";
 
   const primaryTradition = Array.isArray(published?.traditions)
     ? (published.traditions.find((t: any) => t?.primary) ??
@@ -798,7 +828,7 @@ export function mapPublishedToDetail(
       published?.tradition ||
       (primaryTradition?.name as string) ||
       published?.primaryDeity ||
-      "Hindu Sacred Kshetram",
+      (locale === "te" ? "హిందూ పుణ్యక్షేత్రం" : "Hindu Sacred Kshetram"),
     deityTe:
       published?.traditionTe ||
       (primaryTradition?.nameTe as string) ||
@@ -813,7 +843,9 @@ export function mapPublishedToDetail(
     lng: typeof lng === "number" ? lng : null,
     overview:
       overview ||
-      "Sthala purana and architectural overview are actively being compiled from regional epigraphical gazetteers.",
+      (locale === "te"
+        ? "ప్రాంతీయ శాసన గెజిటీర్ల ఆధారంగా స్థల పురాణం మరియు శిల్పకళా సమగ్ర పరిచయం సంకలనం చేయబడుతోంది."
+        : "Sthala purana and architectural overview are actively being compiled from regional epigraphical gazetteers."),
     overviewTe,
     specialities,
     features,
