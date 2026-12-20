@@ -1,3 +1,10 @@
+# [1.4.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.3.0...v1.4.0) (2026-12-20)
+
+
+### Features
+
+* **data:** check sampled evidence quotes against live pages in CI; add Gemini worker brief ([#103](https://github.com/noumenallabs/BharatKshetra/issues/103)) ([f96ec0c](https://github.com/noumenallabs/BharatKshetra/commit/f96ec0cb7bb7e242ad1a6b2c70570e56fbb0fe51))
+
 # [1.3.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.2.1...v1.3.0) (2026-12-20)
 
 
