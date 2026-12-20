@@ -72,10 +72,34 @@
 .meta {
   display: flex;
   flex-wrap: wrap;
-  gap: 6px 14px;
+  align-items: center;
+  gap: 8px 14px;
   font-size: 14px;
   color: var(--color-text-muted);
   margin: 18px 0 0;
+}
+
+.visitHead {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.visitHead .h2 {
+  margin-bottom: 0;
+}
+
+.visitLiveStatus {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+
+.visitFreshnessNote {
+  font-size: 13px;
+  color: var(--color-text-muted);
 }
 
 .num {

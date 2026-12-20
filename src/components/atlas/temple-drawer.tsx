@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useMemo } from "react";
 import useSWR from "swr";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
+import { LiveStatusPill } from "@/components/visit/live-status-pill";
 import { SheetDialog, SheetDialogTitle } from "@/components/ui/sheet-dialog";
 import { TeluguText } from "@/components/ui/telugu-text";
 import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
@@ -1025,6 +1026,27 @@ export function TempleDrawer({
                     ? "Practical guidance"
                     : "సందర్శకుల మార్గదర్శి"}
                 </h3>
+
+                <div className={styles.drawerLiveStatusRow}>
+                  <LiveStatusPill
+                    verificationStatus={temple.visit.scheduleStatus}
+                    expiresAt={temple.visit.expiresAt}
+                    windows={temple.visit.weeklyWindows}
+                    exceptions={temple.visit.exceptions}
+                    evidenceTier={temple.evidenceTier}
+                    timezone={temple.visit.timezone}
+                    locale={locale}
+                    variant="full"
+                  />
+                  {temple.visit.scheduleStatus === "verified" &&
+                    temple.visit.scheduleNotice && (
+                      <span
+                        className={`${styles.drawerVerifiedMeta} font-tabular`}
+                      >
+                        {temple.visit.scheduleNotice}
+                      </span>
+                    )}
+                </div>
 
                 <div className={styles.facts}>
                   <div className={styles.fact}>

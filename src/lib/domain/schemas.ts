@@ -477,7 +477,31 @@ export const templeSummarySchema = z.object({
       alt: z.string(),
     })
     .nullable(),
-  scheduleStatus: z.enum(["verified", "stale", "unknown"]),
+  scheduleStatus: z.enum(["verified", "stale", "disputed", "unknown"]),
+  schedule: z
+    .object({
+      timezone: z.string(),
+      verificationStatus: z.enum(["verified", "stale", "disputed", "unknown"]),
+      verifiedAt: z.string().nullable(),
+      expiresAt: z.string().nullable(),
+      weekly: z.array(
+        z.object({
+          dayOfWeek: z.number().int().min(1).max(7),
+          opensAt: z.string(),
+          closesAt: z.string(),
+          label: z.string(),
+        }),
+      ),
+      exceptions: z.array(
+        z.object({
+          startsAt: z.string(),
+          endsAt: z.string(),
+          status: z.string(),
+        }),
+      ),
+    })
+    .nullable()
+    .optional(),
   sourceStatus: z.enum([
     "reviewed",
     "history_reviewed_visit_stale",

@@ -165,6 +165,7 @@ function filtersFromUrl(state: AtlasUrlState): AtlasFilters {
     tradition: state.traditions,
     setting: state.settings,
     facility: state.facilities,
+    openNow: Boolean(state.openNow),
   };
 }
 
@@ -305,6 +306,7 @@ export function AtlasShell({
       traditions: filters.tradition,
       settings: filters.setting,
       facilities: filters.facility,
+      openNow: Boolean(filters.openNow),
       place: selectedTemple,
     };
     const query = serializeAtlasState(next);
@@ -483,7 +485,10 @@ export function AtlasShell({
   );
 
   const activeFilterCount =
-    filters.tradition.length + filters.setting.length + filters.facility.length;
+    filters.tradition.length +
+    filters.setting.length +
+    filters.facility.length +
+    (filters.openNow ? 1 : 0);
   // The tabs give way to the explore sheet at full height and while a temple is selected.
   const tabBarHidden = selectedTemple !== null || sheetSnap === "full";
   const isDesktop = useIsDesktop();
@@ -547,8 +552,16 @@ export function AtlasShell({
     [],
   );
 
+  const handleOpenNowChange = useCallback((openNow: boolean) => {
+    setFilters((prev) => ({ ...prev, openNow }));
+  }, []);
+
+  const handleRemoveOpenNow = useCallback(() => {
+    setFilters((prev) => ({ ...prev, openNow: false }));
+  }, []);
+
   const handleClearFilters = useCallback(() => {
-    setFilters({ tradition: [], setting: [], facility: [] });
+    setFilters({ tradition: [], setting: [], facility: [], openNow: false });
   }, []);
 
   // A state switch keeps the filters (spec 8.3) and drops the place and camera.
@@ -560,6 +573,7 @@ export function AtlasShell({
         traditions: filters.tradition,
         settings: filters.setting,
         facilities: filters.facility,
+        openNow: Boolean(filters.openNow),
       });
       const path = slug === "all" ? "/" : `/${slug}`;
       router.push(`${path}${query ? `?${query}` : ""}`);
@@ -612,6 +626,7 @@ export function AtlasShell({
             className={styles.atlasTokens}
             filters={filters}
             onRemove={handleFilterChange}
+            onRemoveOpenNow={handleRemoveOpenNow}
             onClear={handleClearFilters}
             locale={locale}
           />
@@ -622,6 +637,7 @@ export function AtlasShell({
             open={showFilters}
             filters={filters}
             onFilterChange={handleFilterChange}
+            onOpenNowChange={handleOpenNowChange}
             onClear={handleClearFilters}
             onClose={() => setShowFilters(false)}
             locale={locale}
@@ -749,6 +765,7 @@ export function AtlasShell({
           onHover={setHoveredTemple}
           onOpenDetails={handleOpenDetails}
           onRemoveFilter={handleFilterChange}
+          onRemoveOpenNow={handleRemoveOpenNow}
           onClearFilters={handleClearFilters}
           onSummaryChange={setExploreSummary}
           onHeightChange={setSheetHeight}

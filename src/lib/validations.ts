@@ -270,6 +270,18 @@ export const templeFilterQuerySchema = z.object({
     z.array(z.string()).optional()
   ),
   bbox: z.string().optional(),
+  openNow: z
+    .preprocess(
+      (v) =>
+        v === undefined || v === null || v === ""
+          ? undefined
+          : v === true || v === "true"
+            ? true
+            : v === false || v === "false"
+              ? false
+              : v,
+      z.boolean().optional(),
+    ),
   cursor: z.string().optional(),
   status: templeStatusEnum.optional(),
   prominence: templeProminenceEnum.optional(),

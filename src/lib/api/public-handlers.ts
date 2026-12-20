@@ -254,6 +254,7 @@ export async function GET_temples(request: Request) {
       setting: searchParams.getAll("setting").length > 0 ? searchParams.getAll("setting") : (searchParams.get("setting") || undefined),
       facility: searchParams.getAll("facility").length > 0 ? searchParams.getAll("facility") : (searchParams.get("facility") || undefined),
       bbox: searchParams.get("bbox") || undefined,
+      openNow: searchParams.get("openNow") || undefined,
       locale: searchParams.get("locale") || "en",
       sort: effectiveSort,
       order: searchParams.get("order") || "asc",
@@ -284,9 +285,11 @@ export async function GET_temples(request: Request) {
 
     const bbox = rawParams.bbox ? (parseBBox(rawParams.bbox) ?? undefined) : undefined;
     const stateParam = rawParams.state || "all";
+    const openNow = parsedQuery.data.openNow === true;
 
     const result = await publicCatalogService.listTemples(stateParam, {
       ...rawParams,
+      openNow: openNow || undefined,
       limit: Math.min(rawParams.limit, 100),
       bbox,
       near: near ?? undefined,
@@ -299,7 +302,9 @@ export async function GET_temples(request: Request) {
     log.info({ route: "GET /api/v1/temples", statusCode: 200, durationMs: Date.now() - start }, "request ok");
     return jsonOk(result, requestId, {
       ifNoneMatch,
-      cacheControl: "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
+      cacheControl: openNow
+        ? "public, max-age=30, s-maxage=60, stale-while-revalidate=60"
+        : "public, max-age=60, s-maxage=300, stale-while-revalidate=600",
       traceHeaders,
     });
   } catch (err) {
