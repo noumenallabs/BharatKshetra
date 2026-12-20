@@ -57,6 +57,10 @@ src/app/api/v1/**  →  src/lib/api/public-handlers.ts  →  src/lib/services  �
 - **Ingest** (`src/lib/ingest`): connector registry with idempotent jobs — connectors for
   OSM, Wikidata, Wikimedia Commons, AP Endowments (ADRs 0004/0005). New sources must go
   through the registry; check `pnpm ingest:check`.
+- **Data gate**: any change to seed temples or circuits must pass `pnpm data:check`
+  (CI step "Data gate"). Read **`docs/data/pipeline.md`** before adding data: every source
+  must be about that temple, history and opening hours need a verbatim `evidence` quote,
+  and a PR may add at most 1,000 records. Leave a field blank rather than guess.
 - **Editorial workflow** (`src/lib/editorial`): revisions are immutable; publishing is a
   governed state transition.
 - **Evidence tiers (v007)**: `temples.evidence_tier` is `source_attributed` (machine

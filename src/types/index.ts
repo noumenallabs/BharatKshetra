@@ -154,6 +154,8 @@ export interface PilgrimageRoute {
   transportAdvice?: string;
   status: "published" | "draft";
   isFeatured?: boolean;
+  /** Pages showing this is a recognised route (temple board, tourism department, scholarship). */
+  sources?: Array<{ title: string; url: string }>;
 }
 
 export type SourceCitationType =

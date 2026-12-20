@@ -61,6 +61,13 @@ jobs:
         env:
           FORMAT_BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD^' }}
 
+      # Seed temples and circuits a change adds or edits must be sourced and
+      # grounded (docs/data/pipeline.md). The report lands in the job summary.
+      - name: Data gate
+        run: pnpm data:check
+        env:
+          DATA_BASE: ${{ github.event.pull_request.base.sha || github.event.before || 'HEAD^' }}
+
       - name: Typecheck
         run: pnpm typecheck
 
