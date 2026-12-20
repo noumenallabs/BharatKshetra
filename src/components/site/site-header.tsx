@@ -115,10 +115,12 @@ export function SiteHeader({
   }, []);
 
   // Close overlays when the route changes.
-  useEffect(() => {
+  const [prevPathname, setPrevPathname] = useState(pathname);
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
     setSearchOpen(false);
     setInfoOpen(false);
-  }, [pathname]);
+  }
 
   // Focus the search input as soon as the mobile search overlay opens.
   useEffect(() => {

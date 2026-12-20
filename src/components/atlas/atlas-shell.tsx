@@ -8,6 +8,7 @@ import {
   useMemo,
   useEffect,
   useRef,
+  useSyncExternalStore,
   startTransition,
 } from "react";
 import { useRouter } from "next/navigation";
@@ -159,6 +160,7 @@ interface AtlasShellProps {
 }
 
 const CAMERA_WRITE_DELAY_MS = 400;
+const emptySubscribe = () => () => {};
 
 function filtersFromUrl(state: AtlasUrlState): AtlasFilters {
   return {
@@ -205,7 +207,12 @@ export function AtlasShell({
     [number, number] | null
   >(null);
   const [hoveredTemple, setHoveredTemple] = useState<string | null>(null);
-  const [urlHydrated, setUrlHydrated] = useState(false);
+  const urlHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const [didSyncInitialUrl, setDidSyncInitialUrl] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [showSaved, setShowSaved] = useState(false);
   // Details drawer is separate from selection: selecting shows the sheet card, Details opens the drawer.
@@ -248,9 +255,40 @@ export function AtlasShell({
     [removeSave],
   );
 
-  // Read the address on mount and on back/forward. The server already parsed the same params, so
-  // this only matters for history steps and for links from before the revamp (?district=).
+  // Reconcile client-only URL state (legacy ?district= or #near-me) once hydrated,
+  // preserving identical SSR and initial client hydration output.
+  if (urlHydrated && !didSyncInitialUrl) {
+    setDidSyncInitialUrl(true);
+    const params = new URLSearchParams(window.location.search);
+    const state = parseAtlasState(params);
+    const locDistrict =
+      districtFromPath(window.location.pathname) ||
+      params.get("district") ||
+      null;
+    if (locDistrict !== selectedDistrict) {
+      setSelectedDistrict(locDistrict);
+    }
+    if (state.place !== selectedTemple) {
+      setSelectedTemple(state.place);
+    }
+    setFilters(filtersFromUrl(state));
+    if (window.location.hash === "#near-me") {
+      setLocateRequest((n) => n + 1);
+    }
+  }
+
+  // Sync refs, strip #near-me hash, and listen to browser back/forward navigation.
   useEffect(() => {
+    const initialParams = new URLSearchParams(window.location.search);
+    passThroughRef.current = parseAtlasState(initialParams);
+    lastWrittenRef.current = null;
+    if (window.location.hash === "#near-me") {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${window.location.pathname}${window.location.search}`,
+      );
+    }
     const syncFromLocation = () => {
       const params = new URLSearchParams(window.location.search);
       const state = parseAtlasState(params);
@@ -267,16 +305,6 @@ export function AtlasShell({
       setFilters(filtersFromUrl(state));
       setDetailsOpen(false);
     };
-    syncFromLocation();
-    if (window.location.hash === "#near-me") {
-      setLocateRequest((n) => n + 1);
-      window.history.replaceState(
-        window.history.state,
-        "",
-        `${window.location.pathname}${window.location.search}`,
-      );
-    }
-    setUrlHydrated(true);
     window.addEventListener("popstate", syncFromLocation);
     return () => window.removeEventListener("popstate", syncFromLocation);
   }, []);

@@ -7,6 +7,7 @@ import React, {
   useEffect,
   useCallback,
   useMemo,
+  useSyncExternalStore,
 } from "react";
 import {
   AdminTemple,
@@ -122,6 +123,59 @@ interface AdminContextValue {
 }
 
 const AdminContext = createContext<AdminContextValue | null>(null);
+const emptySubscribe = () => () => {};
+
+type TemplePagePayload =
+  | {
+      ok: true;
+      items: AdminTemple[];
+      total?: number;
+      nextCursor: string | null;
+      hasMore: boolean;
+    }
+  | {
+      ok: false;
+      error: string;
+    };
+
+async function fetchTemplePagePayload(
+  scope: string,
+  search: string,
+  cursor: string | null,
+): Promise<TemplePagePayload> {
+  try {
+    const params = new URLSearchParams({ limit: "500" });
+    if (scope !== "all") params.set("stateSlug", scope);
+    if (search.trim()) params.set("search", search.trim());
+    if (cursor) params.set("cursor", cursor);
+    const r = await fetch(`/api/v1/admin/temples?${params.toString()}`, {
+      credentials: "include",
+    });
+    const j = await r.json().catch(() => null);
+    if (!r.ok || !j?.data || !Array.isArray(j.data)) {
+      const parsed = parseAdminApiResponse(r.ok, r.status, j);
+      return {
+        ok: false,
+        error: parsed.error || "Failed to load temple records from the server.",
+      };
+    }
+    return {
+      ok: true,
+      items: j.data as AdminTemple[],
+      total: typeof j.meta?.total === "number" ? j.meta.total : undefined,
+      nextCursor: (j.meta?.nextCursor as string | null) ?? null,
+      hasMore: Boolean(j.meta?.hasMore),
+    };
+  } catch (err) {
+    return {
+      ok: false,
+      error:
+        err instanceof Error && err.message
+          ? `Could not load temple records: ${err.message}`
+          : "Could not load temple records from the server.",
+    };
+  }
+}
 
 export function AdminProvider({ children }: { children: React.ReactNode }) {
   const [temples, setTemples] = useState<AdminTemple[]>([]);
@@ -136,12 +190,12 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   const [mediaAssets, setMediaAssets] =
     useState<AdminMediaItem[]>(INITIAL_MEDIA);
   const [toasts, setToasts] = useState<ToastNotification[]>([]);
-  const [isHydrated, setIsHydrated] = useState(false);
-
   // Server-backed admin workbench: mark hydrated on client mount without localStorage.
-  useEffect(() => {
-    setIsHydrated(true);
-  }, []);
+  const isHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
 
   // Server-driven temple review paging (the catalog holds ~20k drafts; the
   // client only ever holds the loaded pages for the active state scope).
@@ -153,63 +207,49 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   const [templesScope, setTemplesScope] = useState<string>("all");
   const [templesCursor, setTemplesCursor] = useState<string | null>(null);
   const [templesHasMore, setTemplesHasMore] = useState(false);
-  const [templesLoading, setTemplesLoading] = useState(false);
+  const [templesLoading, setTemplesLoading] = useState(true);
   const [templesError, setTemplesError] = useState<string | null>(null);
   const templesScopeRef = React.useRef("all");
   const templesCursorRef = React.useRef<string | null>(null);
 
   const templesSearchRef = React.useRef("");
-  const fetchTemplePage = useCallback(
-    async (scope: string, cursor: string | null, append: boolean) => {
-      setTemplesLoading(true);
-      setTemplesError(null);
-      try {
-        const params = new URLSearchParams({ limit: "500" });
-        if (scope !== "all") params.set("stateSlug", scope);
-        if (templesSearchRef.current.trim())
-          params.set("search", templesSearchRef.current.trim());
-        if (cursor) params.set("cursor", cursor);
-        const r = await fetch(`/api/v1/admin/temples?${params.toString()}`, {
-          credentials: "include",
-        });
-        const j = await r.json().catch(() => null);
-        if (!r.ok || !j?.data || !Array.isArray(j.data)) {
-          const parsed = parseAdminApiResponse(r.ok, r.status, j);
-          setTemplesError(
-            parsed.error || "Failed to load temple records from the server.",
-          );
-          if (!append) {
-            setTemples([]);
-            setTemplesHasMore(false);
-          }
-          return;
-        }
-        const items = j.data as AdminTemple[];
-        if (typeof j.meta?.total === "number") setTemplesTotal(j.meta.total);
-        setTemples((prev) => {
-          if (!append) return items;
-          const existing = new Set(prev.map((t) => t.slug));
-          return [...prev, ...items.filter((t) => !existing.has(t.slug))];
-        });
-        const next = (j.meta?.nextCursor as string | null) ?? null;
-        templesCursorRef.current = next;
-        setTemplesCursor(next);
-        setTemplesHasMore(Boolean(j.meta?.hasMore));
-      } catch (err) {
-        setTemplesError(
-          err instanceof Error && err.message
-            ? `Could not load temple records: ${err.message}`
-            : "Could not load temple records from the server.",
-        );
+  const applyTemplePageResult = useCallback(
+    (result: TemplePagePayload, append: boolean) => {
+      if (!result.ok) {
+        setTemplesError(result.error);
         if (!append) {
           setTemples([]);
           setTemplesHasMore(false);
         }
-      } finally {
         setTemplesLoading(false);
+        return;
       }
+      if (typeof result.total === "number") setTemplesTotal(result.total);
+      setTemples((prev) => {
+        if (!append) return result.items;
+        const existing = new Set(prev.map((t) => t.slug));
+        return [...prev, ...result.items.filter((t) => !existing.has(t.slug))];
+      });
+      templesCursorRef.current = result.nextCursor;
+      setTemplesCursor(result.nextCursor);
+      setTemplesHasMore(result.hasMore);
+      setTemplesLoading(false);
     },
     [],
+  );
+
+  const fetchTemplePage = useCallback(
+    async (scope: string, cursor: string | null, append: boolean) => {
+      setTemplesLoading(true);
+      setTemplesError(null);
+      const result = await fetchTemplePagePayload(
+        scope,
+        templesSearchRef.current,
+        cursor,
+      );
+      applyTemplePageResult(result, append);
+    },
+    [applyTemplePageResult],
   );
 
   const refreshTemples = useCallback(
@@ -233,10 +273,12 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   // Rehydrate via admin API routes (client→API→service) safely without importing pg/node drivers in the browser
   useEffect(() => {
     let cancelled = false;
-    void cancelled;
 
     // 1. Temples from /api/v1/admin/temples (all states, first page for review)
-    void fetchTemplePage("all", null, false);
+    void fetchTemplePagePayload("all", "", null).then((result) => {
+      if (cancelled) return;
+      applyTemplePageResult(result, false);
+    });
 
     // 2. Districts from /api/v1/districts (shape: {items:[...]}, all states)
     fetch("/api/v1/districts")

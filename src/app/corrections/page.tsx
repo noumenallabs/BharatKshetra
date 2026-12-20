@@ -1,7 +1,7 @@
 "use client";
 
 import { Challenge } from "./challenge";
-import React, { useState, useEffect, use, useRef } from "react";
+import React, { useState, useEffect, use, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import {
@@ -68,6 +68,8 @@ type FieldErrors = Partial<
   >
 >;
 
+const emptySubscribe = () => () => {};
+
 function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   const resolvedParams = searchParams ? use(searchParams) : undefined;
   const initialTempleId =
@@ -96,8 +98,13 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   const [consentGiven, setConsentGiven] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
-  const [draftHydrated, setDraftHydrated] = useState(false);
-  const hadSavedDraftRef = useRef(false);
+  const isHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const [hydratedDraftKey, setHydratedDraftKey] = useState<string | null>(null);
+  const [hadSavedDraft, setHadSavedDraft] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -109,13 +116,12 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   const [receipt, setReceipt] = useState<SubmissionReceipt | null>(null);
   const [copiedRef, setCopiedRef] = useState(false);
 
-  // Restore draft from sessionStorage on mount
-  useEffect(() => {
-    const storage =
-      typeof window !== "undefined" ? window.sessionStorage : null;
-    const saved = loadCorrectionDraft(storage, draftKey);
+  // Restore draft from sessionStorage once hydrated (preserves SSR/client hydration parity)
+  if (isHydrated && hydratedDraftKey !== draftKey) {
+    setHydratedDraftKey(draftKey);
+    const saved = loadCorrectionDraft(window.sessionStorage, draftKey);
     if (saved) {
-      hadSavedDraftRef.current = true;
+      setHadSavedDraft(true);
       if (saved.templeId) setTempleId(saved.templeId);
       if (saved.templeName) setTempleName(saved.templeName);
       if (saved.templeSlug) setTempleSlug(saved.templeSlug);
@@ -126,8 +132,9 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       if (saved.proposedChanges) setProposedChanges(saved.proposedChanges);
       if (saved.sourceReferences) setSourceReferences(saved.sourceReferences);
     }
-    setDraftHydrated(true);
-  }, [draftKey]);
+  }
+
+  const draftHydrated = isHydrated && hydratedDraftKey === draftKey;
 
   // Auto-save form inputs to sessionStorage (excluding spam challenge tokens)
   useEffect(() => {
@@ -137,7 +144,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       email.trim() ||
       proposedChanges.trim() ||
       sourceReferences.trim() ||
-      hadSavedDraftRef.current ||
+      hadSavedDraft ||
       (!initialTempleId && templeName.trim()),
     );
     if (!hasUserInput) return;
@@ -156,6 +163,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
     });
   }, [
     draftHydrated,
+    hadSavedDraft,
     receipt,
     draftKey,
     initialTempleId,
@@ -201,20 +209,16 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   }, [initialTempleId]);
 
   // Debounced live search
+  const trimmedTempleName = templeName.trim();
   useEffect(() => {
-    const q = templeName.trim();
-    if (q.length < 2) {
-      setSuggestions([]);
-      return;
-    }
-    if (!showSuggestions) {
+    if (trimmedTempleName.length < 2 || !showSuggestions) {
       return;
     }
     const ctrl = new AbortController();
     const timer = setTimeout(() => {
       setSearchingTemples(true);
       fetch(
-        `/api/v1/search?q=${encodeURIComponent(q)}&limit=8&locale=${language}`,
+        `/api/v1/search?q=${encodeURIComponent(trimmedTempleName)}&limit=8&locale=${language}`,
         {
           signal: ctrl.signal,
         },
@@ -246,7 +250,9 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [templeName, showSuggestions, language]);
+  }, [trimmedTempleName, showSuggestions, language]);
+
+  const visibleSuggestions = trimmedTempleName.length >= 2 ? suggestions : [];
 
   const clearFieldError = (field: keyof FieldErrors) => {
     setFieldErrors((prev) => {
@@ -355,7 +361,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
         const storage =
           typeof window !== "undefined" ? window.sessionStorage : null;
         clearCorrectionDraft(storage, draftKey);
-        hadSavedDraftRef.current = false;
+        setHadSavedDraft(false);
 
         const returnedId = String(data.id || "");
         const returnedRequestId = String(
@@ -785,7 +791,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                       setTempleStateSlug("");
                       clearFieldError("templeName");
                     }}
-                    items={suggestions}
+                    items={visibleSuggestions}
                     getItemKey={(s) => s.id}
                     open={showSuggestions}
                     onOpenChange={setShowSuggestions}

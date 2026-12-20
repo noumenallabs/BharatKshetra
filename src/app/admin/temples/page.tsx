@@ -91,7 +91,11 @@ function AdminTemplesContent() {
   const [archiveError, setArchiveError] = useState<string | null>(null);
 
   // Sync URL query params (?status=... and ?action=new) on navigation
-  useEffect(() => {
+  const searchParamsKey = searchParams.toString();
+  const [prevSearchParamsKey, setPrevSearchParamsKey] =
+    useState(searchParamsKey);
+  if (prevSearchParamsKey !== searchParamsKey) {
+    setPrevSearchParamsKey(searchParamsKey);
     const paramStatus = searchParams.get("status");
     if (paramStatus && VALID_STATUSES.has(paramStatus)) {
       setSelectedStatus(paramStatus);
@@ -100,7 +104,7 @@ function AdminTemplesContent() {
       setEditingTemple(null);
       setEditorMode("create");
     }
-  }, [searchParams]);
+  }
 
   const openCreateEditor = () => {
     setEditingTemple(null);
@@ -692,6 +696,11 @@ function AdminTemplesContent() {
           className="w-full lg:w-[500px] xl:w-[520px] shrink-0 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] rounded-lg border border-border shadow-[0_8px_30px_rgba(36,32,27,0.1)] overflow-hidden flex flex-col"
         >
           <TempleEditorForm
+            key={
+              editorMode === "edit"
+                ? `edit-${editingTemple?.id ?? editingTemple?.slug ?? ""}`
+                : `create-${selectedState}`
+            }
             mode={editorMode}
             layout="drawer"
             initialTemple={editingTemple}

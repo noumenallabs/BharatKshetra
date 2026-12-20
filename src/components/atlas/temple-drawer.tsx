@@ -147,13 +147,13 @@ export function TempleDrawer({
   const [activeTab, setActiveTab] = useState<
     "overview" | "history" | "speciality" | "visit"
   >("overview");
-  const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "error">(
-    "idle",
-  );
+  const [shareState, setShareState] = useState<{
+    templeId: string | null;
+    status: "idle" | "copied" | "error";
+  }>({ templeId: null, status: "idle" });
 
-  useEffect(() => {
-    setShareStatus("idle");
-  }, [templeId]);
+  const shareStatus =
+    shareState.templeId === templeId ? shareState.status : "idle";
 
   const {
     data: rawData,
@@ -373,6 +373,7 @@ export function TempleDrawer({
   const handleShare = async () => {
     if (!temple) return;
     const url = window.location.href;
+    const targetId = templeId;
     try {
       if (typeof navigator.share === "function") {
         await navigator.share({ title: temple.name, url });
@@ -382,14 +383,30 @@ export function TempleDrawer({
         throw new Error("Clipboard unavailable");
       }
       await navigator.clipboard.writeText(url);
-      setShareStatus("copied");
-      setTimeout(() => setShareStatus("idle"), 3000);
+      setShareState({ templeId: targetId, status: "copied" });
+      setTimeout(
+        () =>
+          setShareState((prev) =>
+            prev.templeId === targetId
+              ? { templeId: targetId, status: "idle" }
+              : prev,
+          ),
+        3000,
+      );
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
         return;
       }
-      setShareStatus("error");
-      setTimeout(() => setShareStatus("idle"), 3500);
+      setShareState({ templeId: targetId, status: "error" });
+      setTimeout(
+        () =>
+          setShareState((prev) =>
+            prev.templeId === targetId
+              ? { templeId: targetId, status: "idle" }
+              : prev,
+          ),
+        3500,
+      );
     }
   };
 

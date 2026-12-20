@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { X, ArrowUpRight, CalendarRange } from "lucide-react";
 import { SheetDialog, SheetDialogTitle } from "@/components/ui/sheet-dialog";
@@ -39,22 +39,20 @@ export function SavedSheet({
 }: SavedSheetProps) {
   const te = locale === "te";
   const { registerTempleIdentity } = useSavedPlaces();
-  const [savedTemples, setSavedTemples] = useState<SavedTemple[]>([]);
-  const [loading, setLoading] = useState(false);
-  const [loadError, setLoadError] = useState(false);
+  const [fetchState, setFetchState] = useState<{
+    key: string;
+    temples: SavedTemple[];
+    error: boolean;
+  }>({ key: "", temples: [], error: false });
   const [retryTick, setRetryTick] = useState(0);
 
+  const ids = useMemo(() => Array.from(savedTempleIds), [savedTempleIds]);
+  const requestKey =
+    open && ids.length > 0 ? `${retryTick}:${ids.join(",")}` : "";
+
   useEffect(() => {
-    if (!open) return;
-    const ids = Array.from(savedTempleIds);
-    if (ids.length === 0) {
-      setSavedTemples([]);
-      setLoadError(false);
-      return;
-    }
+    if (!requestKey) return;
     let cancelled = false;
-    setLoading(true);
-    setLoadError(false);
 
     let failedCount = 0;
     Promise.all(
@@ -111,21 +109,27 @@ export function SavedSheet({
           seen.add(s.id);
           deduped.push(s);
         }
-        setSavedTemples(deduped);
-        setLoadError(failedCount > 0 && deduped.length === 0);
-        setLoading(false);
+        setFetchState({
+          key: requestKey,
+          temples: deduped,
+          error: failedCount > 0 && deduped.length === 0,
+        });
       })
       .catch(() => {
         if (!cancelled) {
-          setSavedTemples([]);
-          setLoadError(true);
-          setLoading(false);
+          setFetchState({ key: requestKey, temples: [], error: true });
         }
       });
     return () => {
       cancelled = true;
     };
-  }, [open, savedTempleIds, retryTick, registerTempleIdentity]);
+  }, [requestKey, ids, registerTempleIdentity]);
+
+  const savedTemples =
+    requestKey && fetchState.key === requestKey ? fetchState.temples : [];
+  const loadError =
+    requestKey && fetchState.key === requestKey ? fetchState.error : false;
+  const loading = Boolean(requestKey) && fetchState.key !== requestKey;
 
   return (
     <SheetDialog

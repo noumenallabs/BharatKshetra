@@ -317,19 +317,21 @@ export function ExploreSheet({
 }: ExploreSheetProps) {
   const desktop = useMediaMatch(DESKTOP_QUERY);
   const vh = useWindowHeight();
-  const [snap, setSnap] = useState<SheetSnap>("peek");
+  const [snap, setSnap] = useState<SheetSnap>(() =>
+    selectedTempleId ? "half" : "peek",
+  );
   const sheetRef = useRef<HTMLElement | null>(null);
   const listRef = useRef<HTMLDivElement | null>(null);
   const drag = useRef<DragState | null>(null);
   const suppressClickUntil = useRef(0);
   const { isSaved: isTempleSaved, toggleSave } = useSavedPlaces();
-  const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "error">(
-    "idle",
-  );
+  const [shareState, setShareState] = useState<{
+    templeId: string | null;
+    status: "idle" | "copied" | "error";
+  }>({ templeId: null, status: "idle" });
 
-  useEffect(() => {
-    setShareStatus("idle");
-  }, [selectedTempleId]);
+  const shareStatus =
+    shareState.templeId === selectedTempleId ? shareState.status : "idle";
 
   // Query key: bbox (3 decimals), zoom gate, locale, state scope, and canonical server-side filters.
   // Near is sent only once the user has located themselves; otherwise the list is ordered by prominence.
@@ -505,10 +507,20 @@ export function ExploreSheet({
   }, [onHover]);
 
   // Mobile: selecting a temple from peek opens the sheet to half so the card is readable.
-  useEffect(() => {
-    if (!selectedTempleId || desktop) return;
-    setSnap((s) => (s === "peek" ? "half" : s));
-  }, [selectedTempleId, desktop]);
+  const [prevSnapTrigger, setPrevSnapTrigger] = useState<{
+    selectedTempleId: string | null;
+    desktop: boolean;
+  }>({ selectedTempleId, desktop });
+
+  if (
+    prevSnapTrigger.selectedTempleId !== selectedTempleId ||
+    prevSnapTrigger.desktop !== desktop
+  ) {
+    setPrevSnapTrigger({ selectedTempleId, desktop });
+    if (selectedTempleId && !desktop && snap === "peek") {
+      setSnap("half");
+    }
+  }
 
   // Report layout to the shell so the map keeps the sheet's area clear.
   const visibleHeight = desktop ? 0 : snapHeight(snap, vh || 0);
@@ -634,21 +646,31 @@ export function ExploreSheet({
 
   const handleShare = async (temple: ExploreTemple) => {
     const url = window.location.href;
+    const targetId = selectedTempleId;
+    const updateShareStatus = (status: "copied" | "error") => {
+      setShareState({ templeId: targetId, status });
+      window.setTimeout(
+        () =>
+          setShareState((prev) =>
+            prev.templeId === targetId
+              ? { templeId: targetId, status: "idle" }
+              : prev,
+          ),
+        2600,
+      );
+    };
     try {
       if (typeof navigator.share === "function") {
         await navigator.share({ title: temple.name, url });
       } else if (navigator.clipboard?.writeText) {
         await navigator.clipboard.writeText(url);
-        setShareStatus("copied");
-        window.setTimeout(() => setShareStatus("idle"), 2600);
+        updateShareStatus("copied");
       } else {
-        setShareStatus("error");
-        window.setTimeout(() => setShareStatus("idle"), 2600);
+        updateShareStatus("error");
       }
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") return;
-      setShareStatus("error");
-      window.setTimeout(() => setShareStatus("idle"), 2600);
+      updateShareStatus("error");
     }
   };
 

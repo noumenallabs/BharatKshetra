@@ -7,7 +7,7 @@ import React, {
   useCallback,
   useMemo,
   useEffect,
-  useRef,
+  useSyncExternalStore,
 } from "react";
 import { Temple } from "@/types";
 import {
@@ -123,88 +123,129 @@ function templeToExportable(t: Temple): ExportableTemple {
   };
 }
 
-export function SavedPlacesProvider({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  // Init empty to match SSR, then hydrate post-mount. Reading localStorage during
-  // render mismatches server HTML for users with saves → hydration failure on
-  // every full page load (QA: save → reload → pageerror).
-  const [state, setState] = useState<SavedPlacesStateV2>(() =>
-    createEmptyState(""),
-  );
+const SERVER_SNAPSHOT: SavedPlacesStateV2 = createEmptyState("");
 
-  useEffect(() => {
-    setState(
-      loadAndMigrateState(
-        typeof window !== "undefined" ? window.localStorage : null,
-      ),
-    );
-  }, []);
+let cachedSavedPlacesState: SavedPlacesStateV2 | null = null;
+const savedPlacesListeners = new Set<() => void>();
+let savedPlacesChannel: BroadcastChannel | null = null;
+let storageListenerAttached = false;
 
-  const channelRef = useRef<BroadcastChannel | null>(null);
+function emitSavedPlacesChange() {
+  savedPlacesListeners.forEach((listener) => listener());
+}
 
-  const persist = useCallback((next: SavedPlacesStateV2) => {
+function getSavedPlacesServerSnapshot(): SavedPlacesStateV2 {
+  return SERVER_SNAPSHOT;
+}
+
+function getSavedPlacesSnapshot(): SavedPlacesStateV2 {
+  if (typeof window === "undefined") {
+    return SERVER_SNAPSHOT;
+  }
+  if (cachedSavedPlacesState === null) {
+    cachedSavedPlacesState = loadAndMigrateState(window.localStorage);
+  }
+  return cachedSavedPlacesState;
+}
+
+function handleStorageEvent(e: StorageEvent) {
+  if (e.key !== STORAGE_KEY_V2 && e.key !== STORAGE_KEY_V1) return;
+  if (!e.newValue) {
+    if (e.key === STORAGE_KEY_V2) {
+      cachedSavedPlacesState = createEmptyState(new Date().toISOString());
+      emitSavedPlacesChange();
+    }
+    return;
+  }
+  try {
+    const parsed = JSON.parse(e.newValue);
+    if (isValidV2State(parsed)) {
+      cachedSavedPlacesState = sanitizeV2State(parsed);
+      emitSavedPlacesChange();
+    } else if (e.key === STORAGE_KEY_V1) {
+      cachedSavedPlacesState = loadAndMigrateState(window.localStorage);
+      emitSavedPlacesChange();
+    }
+  } catch {}
+}
+
+function subscribeToSavedPlaces(listener: () => void): () => void {
+  savedPlacesListeners.add(listener);
+  if (typeof window !== "undefined" && !storageListenerAttached) {
+    storageListenerAttached = true;
+    window.addEventListener("storage", handleStorageEvent);
     try {
-      localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(next));
-    } catch {}
-    try {
-      if (!channelRef.current) {
-        try {
-          channelRef.current = new BroadcastChannel(CHANNEL_NAME);
-        } catch {}
-      }
-      channelRef.current?.postMessage(JSON.stringify(next));
-    } catch {}
-  }, []);
-
-  // storage + BroadcastChannel cross-tab sync
-  useEffect(() => {
-    const onStorage = (e: StorageEvent) => {
-      if (e.key !== STORAGE_KEY_V2 && e.key !== STORAGE_KEY_V1) return;
-      if (!e.newValue) {
-        if (e.key === STORAGE_KEY_V2) {
-          setState(createEmptyState(new Date().toISOString()));
-        }
-        return;
-      }
-      try {
-        const parsed = JSON.parse(e.newValue);
-        if (isValidV2State(parsed)) {
-          setState(sanitizeV2State(parsed));
-        } else if (e.key === STORAGE_KEY_V1) {
-          setState(loadAndMigrateState(window.localStorage));
-        }
-      } catch {}
-    };
-    window.addEventListener("storage", onStorage);
-
-    let channel: BroadcastChannel | null = null;
-    try {
-      channel = new BroadcastChannel(CHANNEL_NAME);
-      channelRef.current = channel;
+      const channel = new BroadcastChannel(CHANNEL_NAME);
+      savedPlacesChannel = channel;
       channel.onmessage = (ev) => {
         try {
           const data =
             typeof ev.data === "string" ? JSON.parse(ev.data) : ev.data;
           if (isValidV2State(data)) {
-            setState(sanitizeV2State(data));
+            cachedSavedPlacesState = sanitizeV2State(data);
+            emitSavedPlacesChange();
           }
         } catch {}
       };
     } catch {
       // BroadcastChannel not available
     }
+  }
 
-    return () => {
-      window.removeEventListener("storage", onStorage);
+  return () => {
+    savedPlacesListeners.delete(listener);
+    if (
+      savedPlacesListeners.size === 0 &&
+      typeof window !== "undefined" &&
+      storageListenerAttached
+    ) {
+      storageListenerAttached = false;
+      window.removeEventListener("storage", handleStorageEvent);
       try {
-        channel?.close();
+        savedPlacesChannel?.close();
       } catch {}
-      if (channelRef.current === channel) channelRef.current = null;
-    };
-  }, []);
+      savedPlacesChannel = null;
+    }
+  };
+}
+
+function persistSavedPlacesState(next: SavedPlacesStateV2) {
+  try {
+    localStorage.setItem(STORAGE_KEY_V2, JSON.stringify(next));
+  } catch {}
+  try {
+    if (!savedPlacesChannel) {
+      try {
+        savedPlacesChannel = new BroadcastChannel(CHANNEL_NAME);
+      } catch {}
+    }
+    savedPlacesChannel?.postMessage(JSON.stringify(next));
+  } catch {}
+}
+
+function updateSavedPlacesStore(
+  updater: (prev: SavedPlacesStateV2) => SavedPlacesStateV2,
+) {
+  const prev = getSavedPlacesSnapshot();
+  const next = updater(prev);
+  if (next === prev) return;
+  cachedSavedPlacesState = next;
+  persistSavedPlacesState(next);
+  emitSavedPlacesChange();
+}
+
+export function SavedPlacesProvider({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  // useSyncExternalStore returns SERVER_SNAPSHOT during SSR and initial hydration,
+  // then seamlessly reconciles with localStorage + BroadcastChannel on the client.
+  const state = useSyncExternalStore(
+    subscribeToSavedPlaces,
+    getSavedPlacesSnapshot,
+    getSavedPlacesServerSnapshot,
+  );
 
   const activeList = useMemo(() => getActiveList(state), [state]);
   const savedTempleIds = activeList.templeIds;
@@ -219,86 +260,39 @@ export function SavedPlacesProvider({
     [state],
   );
 
-  const addSave = useCallback(
-    (templeId: string) => {
-      setState((prev) => {
-        const next = addSaveInState(prev, templeId);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
-    },
-    [persist],
-  );
+  const addSave = useCallback((templeId: string) => {
+    updateSavedPlacesStore((prev) => addSaveInState(prev, templeId));
+  }, []);
 
-  const removeSave = useCallback(
-    (templeId: string) => {
-      setState((prev) => {
-        const next = removeSaveInState(prev, templeId);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
-    },
-    [persist],
-  );
+  const removeSave = useCallback((templeId: string) => {
+    updateSavedPlacesStore((prev) => removeSaveInState(prev, templeId));
+  }, []);
 
-  const removeSaveFromAllLists = useCallback(
-    (templeId: string) => {
-      setState((prev) => {
-        const next = removeSaveFromAllListsInState(prev, templeId);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
-    },
-    [persist],
-  );
+  const removeSaveFromAllLists = useCallback((templeId: string) => {
+    updateSavedPlacesStore((prev) =>
+      removeSaveFromAllListsInState(prev, templeId),
+    );
+  }, []);
 
-  const toggleSave = useCallback(
-    (templeId: string) => {
-      setState((prev) => {
-        const next = toggleSaveInState(prev, templeId);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
-    },
-    [persist],
-  );
+  const toggleSave = useCallback((templeId: string) => {
+    updateSavedPlacesStore((prev) => toggleSaveInState(prev, templeId));
+  }, []);
 
-  const reorderSaved = useCallback(
-    (fromIndex: number, toIndex: number) => {
-      setState((prev) => {
-        const next = reorderSavedInState(prev, fromIndex, toIndex);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
-    },
-    [persist],
-  );
+  const reorderSaved = useCallback((fromIndex: number, toIndex: number) => {
+    updateSavedPlacesStore((prev) =>
+      reorderSavedInState(prev, fromIndex, toIndex),
+    );
+  }, []);
 
   const clearAllSaved = useCallback(() => {
-    setState((prev) => {
-      const next = clearActiveListInState(prev);
-      if (next === prev) return prev;
-      persist(next);
-      return next;
-    });
-  }, [persist]);
+    updateSavedPlacesStore((prev) => clearActiveListInState(prev));
+  }, []);
 
-  const setCustomNote = useCallback(
-    (templeId: string, note: string) => {
-      setState((prev) => {
-        const next = setCustomNoteInState(prev, templeId, note);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
-    },
-    [persist],
-  );
+  const setCustomNote = useCallback((templeId: string, note: string) => {
+    updateSavedPlacesStore((prev) =>
+      setCustomNoteInState(prev, templeId, note),
+    );
+  }, []);
 
   const getCustomNote = useCallback(
     (templeId: string, aliasSlug?: string): string =>
@@ -306,84 +300,44 @@ export function SavedPlacesProvider({
     [state],
   );
 
-  const setActiveList = useCallback(
-    (listId: string) => {
-      setState((prev) => {
-        const next = setActiveListInState(prev, listId);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
-    },
-    [persist],
-  );
+  const setActiveList = useCallback((listId: string) => {
+    updateSavedPlacesStore((prev) => setActiveListInState(prev, listId));
+  }, []);
 
-  const createList = useCallback(
-    (name: string): SavedTripList | null => {
-      let createdList: SavedTripList | null = null;
-      setState((prev) => {
-        const { state: next, created } = createListInState(prev, name);
-        createdList = created;
-        if (!created) return prev;
-        persist(next);
-        return next;
-      });
-      return createdList;
-    },
-    [persist],
-  );
+  const createList = useCallback((name: string): SavedTripList | null => {
+    let createdList: SavedTripList | null = null;
+    updateSavedPlacesStore((prev) => {
+      const { state: next, created } = createListInState(prev, name);
+      createdList = created;
+      return created ? next : prev;
+    });
+    return createdList;
+  }, []);
 
-  const renameList = useCallback(
-    (listId: string, newName: string) => {
-      setState((prev) => {
-        const next = renameListInState(prev, listId, newName);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
-    },
-    [persist],
-  );
+  const renameList = useCallback((listId: string, newName: string) => {
+    updateSavedPlacesStore((prev) => renameListInState(prev, listId, newName));
+  }, []);
 
-  const deleteList = useCallback(
-    (listId: string) => {
-      setState((prev) => {
-        const next = deleteListInState(prev, listId);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
-    },
-    [persist],
-  );
+  const deleteList = useCallback((listId: string) => {
+    updateSavedPlacesStore((prev) => deleteListInState(prev, listId));
+  }, []);
 
   const addTempleToList = useCallback(
     (templeId: string, targetListId: string) => {
-      setState((prev) => {
-        const next = addSaveInState(prev, templeId, targetListId);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
+      updateSavedPlacesStore((prev) =>
+        addSaveInState(prev, templeId, targetListId),
+      );
     },
-    [persist],
+    [],
   );
 
   const moveTempleToList = useCallback(
     (templeId: string, targetListId: string, sourceListId?: string) => {
-      setState((prev) => {
-        const next = moveTempleToListInState(
-          prev,
-          templeId,
-          targetListId,
-          sourceListId,
-        );
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
+      updateSavedPlacesStore((prev) =>
+        moveTempleToListInState(prev, templeId, targetListId, sourceListId),
+      );
     },
-    [persist],
+    [],
   );
 
   const isVisited = useCallback(
@@ -394,38 +348,26 @@ export function SavedPlacesProvider({
 
   const setVisited = useCallback(
     (templeId: string, visited: boolean, listId?: string) => {
-      setState((prev) => {
-        const next = setVisitedInState(prev, templeId, visited, listId);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
+      updateSavedPlacesStore((prev) =>
+        setVisitedInState(prev, templeId, visited, listId),
+      );
     },
-    [persist],
+    [],
   );
 
-  const toggleVisited = useCallback(
-    (templeId: string, listId?: string) => {
-      setState((prev) => {
-        const next = toggleVisitedInState(prev, templeId, listId);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
-    },
-    [persist],
-  );
+  const toggleVisited = useCallback((templeId: string, listId?: string) => {
+    updateSavedPlacesStore((prev) =>
+      toggleVisitedInState(prev, templeId, listId),
+    );
+  }, []);
 
   const registerTempleIdentity = useCallback(
     (canonicalId: string, slug: string) => {
-      setState((prev) => {
-        const next = registerTempleIdentityInState(prev, canonicalId, slug);
-        if (next === prev) return prev;
-        persist(next);
-        return next;
-      });
+      updateSavedPlacesStore((prev) =>
+        registerTempleIdentityInState(prev, canonicalId, slug),
+      );
     },
-    [persist],
+    [],
   );
 
   const openDrawer = useCallback(() => setIsDrawerOpen(true), []);

@@ -24,6 +24,7 @@ export default function NewTemplePage() {
       </div>
 
       <TempleEditorForm
+        key={`create-${templesScope}`}
         mode="create"
         layout="page"
         defaultStateSlug={templesScope}

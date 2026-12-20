@@ -210,14 +210,12 @@ function SearchContent() {
   const [retryCount, setRetryCount] = useState(0);
   const routeSearchItems = useRouteSearchItems();
 
+  const hasSearchCriteria =
+    query.trim().length >= 1 || selectedSetting !== "all";
+
   useEffect(() => {
     const q = query.trim();
-    const hasSetting = selectedSetting !== "all";
-    if (q.length < 1 && !hasSetting) {
-      setLiveResults(null);
-      setNextCursor(null);
-      setIsLoading(false);
-      setLiveError(null);
+    if (!hasSearchCriteria) {
       return;
     }
     const ctrl = new AbortController();
@@ -260,10 +258,15 @@ function SearchContent() {
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [query, locale, selectedType, selectedSetting, retryCount]);
+  }, [hasSearchCriteria, query, locale, selectedType, selectedSetting, retryCount]);
+
+  const effectiveLiveResults = hasSearchCriteria ? liveResults : null;
+  const effectiveNextCursor = hasSearchCriteria ? nextCursor : null;
+  const effectiveIsLoading = hasSearchCriteria ? isLoading : false;
+  const effectiveLiveError = hasSearchCriteria ? liveError : null;
 
   const handleLoadMore = useCallback(() => {
-    if (!nextCursor || isLoadingMore) return;
+    if (!effectiveNextCursor || isLoadingMore) return;
     const q = query.trim();
     setIsLoadingMore(true);
     const url = buildSearchApiUrl({
@@ -271,7 +274,7 @@ function SearchContent() {
       locale,
       type: selectedType,
       setting: selectedSetting,
-      cursor: nextCursor,
+      cursor: effectiveNextCursor,
     });
     fetch(url, {
       headers: { "x-request-id": crypto.randomUUID() },
@@ -303,9 +306,20 @@ function SearchContent() {
       .finally(() => {
         setIsLoadingMore(false);
       });
-  }, [nextCursor, isLoadingMore, query, locale, selectedType, selectedSetting]);
+  }, [
+    effectiveNextCursor,
+    isLoadingMore,
+    query,
+    locale,
+    selectedType,
+    selectedSetting,
+  ]);
 
-  useEffect(() => {
+  const searchParamsKey = searchParams.toString();
+  const [prevSearchParamsKey, setPrevSearchParamsKey] =
+    useState(searchParamsKey);
+  if (prevSearchParamsKey !== searchParamsKey) {
+    setPrevSearchParamsKey(searchParamsKey);
     const q = searchParams.get("q");
     if (q !== null && q !== query) {
       setQuery(q);
@@ -318,8 +332,7 @@ function SearchContent() {
     if (searchParams.has("setting") && s !== selectedSetting) {
       setSelectedSetting(s);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  }
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -379,7 +392,7 @@ function SearchContent() {
   const displayedResults = useMemo(() => {
     const q = query.trim().toLowerCase();
     // Preserve backend-ranked results as-is (no client-side substring or setting re-filtering).
-    const combined: SearchResult[] = [...(liveResults ?? [])];
+    const combined: SearchResult[] = [...(effectiveLiveResults ?? [])];
 
     // Append client-fetched curated pilgrimage routes only when no landscape setting filter is active
     // and routes are eligible for the current type filter.
@@ -406,7 +419,13 @@ function SearchContent() {
     }
 
     return combined;
-  }, [liveResults, routeSearchItems, query, selectedType, selectedSetting]);
+  }, [
+    effectiveLiveResults,
+    routeSearchItems,
+    query,
+    selectedType,
+    selectedSetting,
+  ]);
 
   return (
     <div className="min-h-screen bg-canvas font-sans text-text-primary">
@@ -540,10 +559,10 @@ function SearchContent() {
           ))}
         </div>
 
-        {liveError && (
+        {effectiveLiveError && (
           <InlineFeedbackBanner
             variant="warning"
-            message={liveError}
+            message={effectiveLiveError}
             onRetry={() => setRetryCount((c) => c + 1)}
             className="mb-4"
           />
@@ -559,7 +578,7 @@ function SearchContent() {
             lang={locale === "te" ? "te" : undefined}
             className="text-[13px] font-semibold text-text-muted"
           >
-            {isLoading && displayedResults.length === 0 ? (
+            {effectiveIsLoading && displayedResults.length === 0 ? (
               locale === "en" ? (
                 "Searching catalog…"
               ) : (
@@ -572,14 +591,14 @@ function SearchContent() {
                   {displayedResults.length}
                 </strong>{" "}
                 matching {displayedResults.length === 1 ? "result" : "results"}
-                {nextCursor ? "+" : ""}
+                {effectiveNextCursor ? "+" : ""}
               </>
             )}
           </span>
         </div>
 
         {displayedResults.length === 0 ? (
-          isLoading ? (
+          effectiveIsLoading ? (
             <div
               lang={locale === "te" ? "te" : undefined}
               className="py-12 px-6 text-center bg-surface border border-border rounded-none text-text-muted"
@@ -756,7 +775,7 @@ function SearchContent() {
               })}
             </div>
 
-            {nextCursor && (
+            {effectiveNextCursor && (
               <div className="mt-6 flex justify-center">
                 <button
                   type="button"

@@ -113,19 +113,18 @@ export function Omnibox({
   );
   const [active, setActive] = useState(0);
 
+  const trimmedQuery = query.trim();
+
   // Fetch as the reader types. Stale responses are dropped by the abort.
   useEffect(() => {
-    const q = query.trim();
-    if (!q) {
-      setHits([]);
-      setStatus("idle");
+    if (!trimmedQuery) {
       return;
     }
     const ctrl = new AbortController();
-    setStatus("loading");
     const timer = setTimeout(() => {
+      setStatus("loading");
       fetch(
-        `/api/v1/search?q=${encodeURIComponent(q)}&limit=20&locale=${language}`,
+        `/api/v1/search?q=${encodeURIComponent(trimmedQuery)}&limit=20&locale=${language}`,
         {
           signal: ctrl.signal,
           headers: { accept: "application/json" },
@@ -161,7 +160,7 @@ export function Omnibox({
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [query, language]);
+  }, [trimmedQuery, language]);
 
   // Close when focus or a click leaves the box.
   useEffect(() => {
@@ -193,7 +192,15 @@ export function Omnibox({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const groups = useMemo(() => groupHits(hits, PER_GROUP), [hits]);
+  const effectiveHits = useMemo(
+    () => (trimmedQuery ? hits : []),
+    [trimmedQuery, hits],
+  );
+  const effectiveStatus = trimmedQuery ? status : "idle";
+  const groups = useMemo(
+    () => groupHits(effectiveHits, PER_GROUP),
+    [effectiveHits],
+  );
   const flat = useMemo(() => groups.flatMap((g) => g.items), [groups]);
 
   const reset = useCallback(() => {
@@ -401,7 +408,7 @@ export function Omnibox({
               );
             })}
           </div>
-          {status === "loading" && flat.length === 0 ? (
+          {effectiveStatus === "loading" && flat.length === 0 ? (
             <p
               lang={te ? "te" : undefined}
               className={styles.status}
@@ -410,7 +417,7 @@ export function Omnibox({
               {te ? "వెతుకుతోంది…" : "Searching…"}
             </p>
           ) : null}
-          {status === "done" && flat.length === 0 ? (
+          {effectiveStatus === "done" && flat.length === 0 ? (
             <p
               lang={te ? "te" : undefined}
               className={styles.status}
@@ -421,7 +428,7 @@ export function Omnibox({
                 : "Nothing found. Try another name or spelling."}
             </p>
           ) : null}
-          {status === "error" ? (
+          {effectiveStatus === "error" ? (
             <p
               lang={te ? "te" : undefined}
               className={styles.status}
