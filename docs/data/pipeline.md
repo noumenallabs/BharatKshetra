@@ -125,16 +125,29 @@ Code: `src/lib/ingest/quality/` and `scripts/data-check.ts`.
 | **W1** | A state gains more than 50 records and more than it already had. Compare with an independent count before merging. | `STATE_SURGE`        |
 | **W3** | More than 20 new summaries share one sentence pattern with only names and numbers swapped: generated boilerplate.  | `TEMPLATED_TEXT`     |
 
-### Online grounding
+### Online grounding (G4, in CI)
+
+The Data gate step runs
 
 ```bash
 pnpm data:check -- --fetch --sample 50
 ```
 
-fetches the source of 50 sampled evidence quotes (the same 50 for the same
-commit) and fails if any quote is not on its page. Run it before opening a
-large data PR; it is not in CI, because CI must not depend on other sites
-being up.
+It loads the source page of 50 sampled evidence quotes from the records the PR
+adds or edits, and checks each quote is really on its page. This catches a
+model that invents a claim and a matching quote: the offline rules above
+cannot tell an invented quote from a real one.
+
+- The sample is seeded by the evidence itself. Re-pushing the same data
+  re-checks the same quotes; pushing again does not draw a luckier sample.
+- A quote missing from a page that loaded is an error (`UNGROUNDED_CLAIM`).
+- A page that cannot be loaded (after one retry) leaves its quote unverified:
+  a warning (`SOURCE_UNREACHABLE`), or an error when over a fifth of the
+  sample is unreachable.
+- The page is read as served, without running scripts. Cite pages whose text
+  is in the HTML, or the check cannot find the quote.
+
+A PR that adds no evidence makes no requests.
 
 ### Evidence format in seed files
 
