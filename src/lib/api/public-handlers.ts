@@ -30,14 +30,6 @@ function getTraceHeaders(request?: Request): Record<string, string> {
   return h;
 }
 
-function tagSentry(_requestId: string): void {
-  // Telemetry correlation is handled via structured Pino logs and x-request-id headers.
-}
-
-function captureSentry(_err: unknown): void {
-  // Errors are captured via structured Pino logging.
-}
-
 function computeETag(data: unknown): string {
   const hash = crypto.createHash("sha256").update(JSON.stringify(data)).digest("hex").slice(0, 16);
   return `W/"${hash}"`;
@@ -115,7 +107,6 @@ export async function GET_state(
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:public:states", { requestId });
-  tagSentry(requestId);
   const start = Date.now();
   try {
     let slug = "andhra-pradesh";
@@ -139,7 +130,6 @@ export async function GET_state(
     });
   } catch (err) {
     log.error({ err, route: "GET /api/v1/states/:stateSlug", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
   }
 }
@@ -153,7 +143,6 @@ export async function GET_districts(
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:public:districts", { requestId });
-  tagSentry(requestId);
   const start = Date.now();
   try {
     const { searchParams } = new URL(request.url);
@@ -189,7 +178,6 @@ export async function GET_districts(
     });
   } catch (err) {
     log.error({ err, route: "GET /api/v1/districts", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
   }
 }
@@ -203,7 +191,6 @@ export async function GET_district(
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:public:district", { requestId });
-  tagSentry(requestId);
   const start = Date.now();
   try {
     const { districtSlug, stateSlug = "all" } = await context.params;
@@ -223,7 +210,6 @@ export async function GET_district(
     });
   } catch (err) {
     log.error({ err, route: "GET /api/v1/districts/:districtSlug", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
   }
 }
@@ -234,7 +220,6 @@ export async function GET_temples(request: Request) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:public:temples", { requestId });
-  tagSentry(requestId);
   const start = Date.now();
   try {
     const { searchParams } = new URL(request.url);
@@ -311,7 +296,6 @@ export async function GET_temples(request: Request) {
       return errorResponse("VALIDATION_ERROR", "The request query parameters could not be validated.", 400, requestId, { request: message }, traceHeaders);
     }
     log.error({ err, route: "GET /api/v1/temples", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
   }
 }
@@ -325,7 +309,6 @@ export async function GET_temple(
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:public:temple", { requestId });
-  tagSentry(requestId);
   const start = Date.now();
   try {
     const { templeSlug, stateSlug = "all" } = await context.params;
@@ -350,7 +333,6 @@ export async function GET_temple(
     });
   } catch (err) {
     log.error({ err, route: "GET /api/v1/temples/:templeSlug", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
   }
 }
@@ -361,7 +343,6 @@ export async function GET_search(request: Request) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:public:search", { requestId });
-  tagSentry(requestId);
   const start = Date.now();
   try {
     const { searchParams } = new URL(request.url);
@@ -441,7 +422,6 @@ export async function GET_search(request: Request) {
       return errorResponse("VALIDATION_ERROR", "The request query parameters could not be validated.", 400, requestId, { request: message }, traceHeaders);
     }
     log.error({ err, route: "GET /api/v1/search", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
   }
 }
@@ -452,7 +432,6 @@ export async function GET_routes(request: Request) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:public:routes", { requestId });
-  tagSentry(requestId);
   const start = Date.now();
   try {
     const routes = await publicCatalogService.listRoutes("andhra-pradesh");
@@ -466,7 +445,6 @@ export async function GET_routes(request: Request) {
     });
   } catch (err) {
     log.error({ err, route: "GET /api/v1/routes", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
   }
 }
@@ -480,7 +458,6 @@ export async function GET_route(
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:public:route", { requestId });
-  tagSentry(requestId);
   const start = Date.now();
   try {
     const { routeSlug, stateSlug = "andhra-pradesh" } = await context.params;
@@ -500,7 +477,6 @@ export async function GET_route(
     });
   } catch (err) {
     log.error({ err, route: "GET /api/v1/routes/:routeSlug", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
   }
 }
@@ -511,7 +487,6 @@ export async function POST_corrections(request: Request) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:public:corrections", { requestId });
-  tagSentry(requestId);
   const start = Date.now();
   try {
     const { checkRateLimitPersistent, clientIpFromRequest, LIMITS, rateLimitHeaders } = await import(
@@ -575,7 +550,6 @@ export async function POST_corrections(request: Request) {
     return jsonOk({ status: "accepted", id: created.id, requestId }, requestId, { status: 202, traceHeaders });
   } catch (err) {
     log.error({ err, route: "POST /api/v1/corrections", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
   }
 }

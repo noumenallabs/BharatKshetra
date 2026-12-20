@@ -2,14 +2,12 @@ import { NextResponse } from "next/server";
 import { checkDatabaseHealth } from "@/lib/db";
 import { createModuleLogger } from "@/lib/logger";
 import { createUuidV7 } from "@/lib/db";
-function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); }catch{} }
 function getTraceHeaders(req: Request): Record<string,string>{ const h: Record<string,string>={}; const tp=req.headers.get("traceparent"); if(tp) h["traceparent"]=tp; const bg=req.headers.get("baggage"); if(bg) h["baggage"]=bg; return h; }
 
 export async function GET(request: Request) {
   const requestId = request.headers.get("x-request-id") || createUuidV7();
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:ready", { requestId });
-  tagSentry(requestId);
   const start = Date.now();
   const dbHealth = await checkDatabaseHealth();
   const checks = {
