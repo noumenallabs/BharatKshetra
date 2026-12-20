@@ -209,23 +209,54 @@ export const correctionCategoryEnum = z.enum([
   "logistics",
   "architecture",
   "coordinates",
+  "missing_temple",
   "other",
 ]);
 
 export const correctionStatusEnum = z.enum(["pending", "approved", "rejected", "in_review"]);
 
-export const correctionSubmissionSchema = z.object({
-  consentGiven: z.boolean().optional(),
-  captchaToken: z.string().max(2048).optional(),
-  templeId: z.string().optional(),
-  templeSlug: z.string().optional(),
-  templeName: z.string().min(1, "Temple name is required"),
-  submittedBy: z.string().min(1, "Your name is required"),
-  email: z.string().email("Valid email address is required"),
-  category: correctionCategoryEnum,
-  proposedChanges: z.string().min(10, "Proposed changes must be at least 10 characters"),
-  sourceReferences: z.string().optional(),
+export const missingTemplePhotoReferenceSchema = z.object({
+  url: z.string().url("Photo reference must be a valid URL"),
+  license: z.string().min(1).default("CC BY-SA 4.0"),
+  credit: z.string().min(1, "Photo credit / attribution is required when attaching a photo URL"),
 });
+
+export const missingTempleDetailsSchema = z.object({
+  state: z.string().min(1, "State is required"),
+  district: z.string().min(1, "District is required"),
+  latitude: z.number().min(-90, "Latitude must be between -90 and 90").max(90, "Latitude must be between -90 and 90").optional(),
+  longitude: z.number().min(-180, "Longitude must be between -180 and 180").max(180, "Longitude must be between -180 and 180").optional(),
+  primaryDeity: z.string().max(200).optional(),
+  photoReference: missingTemplePhotoReferenceSchema.optional(),
+});
+
+export const correctionSubmissionSchema = z
+  .object({
+    consentGiven: z.boolean().optional(),
+    captchaToken: z.string().max(2048).optional(),
+    templeId: z.string().optional(),
+    templeSlug: z.string().optional(),
+    templeName: z.string().min(1, "Temple name is required"),
+    submittedBy: z.string().min(1, "Your name is required"),
+    email: z.string().email("Valid email address is required"),
+    category: correctionCategoryEnum,
+    proposedChanges: z.string().min(10, "Proposed changes must be at least 10 characters"),
+    sourceReferences: z.string().optional(),
+    missingTemple: missingTempleDetailsSchema.optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.missingTemple) {
+      const hasLat = data.missingTemple.latitude !== undefined;
+      const hasLng = data.missingTemple.longitude !== undefined;
+      if (hasLat !== hasLng) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["missingTemple", hasLat ? "longitude" : "latitude"],
+          message: "Provide both latitude and longitude together, or leave both blank.",
+        });
+      }
+    }
+  });
 
 export const updateCorrectionSchema = z.object({
   status: correctionStatusEnum,

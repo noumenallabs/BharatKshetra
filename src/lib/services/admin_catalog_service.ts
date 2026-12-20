@@ -1,3 +1,4 @@
+import { normalizeCorrectionStatus } from "@/lib/corrections-helpers";
 import { getDb, sql, createUuidV7 } from "@/lib/db";
 import { geographyRepository } from "@/lib/repositories/geography-repository";
 import {
@@ -260,21 +261,9 @@ function mapCorrectionRowToAdmin(
     logistics: "logistics",
     architecture: "architecture",
     coordinates: "coordinates",
+    missing_temple: "missing_temple",
     inscription: "epigraphy",
     other: "other",
-  };
-  const statusMap: Record<string, AdminCorrectionSubmission["status"]> = {
-    new: "pending",
-    triaged: "in_review",
-    needs_source: "pending",
-    accepted: "approved",
-    rejected: "rejected",
-    duplicate: "rejected",
-    applied: "approved",
-    closed: "approved",
-    pending: "pending",
-    approved: "approved",
-    in_review: "in_review",
   };
   return {
     id: row.id,
@@ -288,7 +277,7 @@ function mapCorrectionRowToAdmin(
     proposedChanges: row.suggested_correction ?? row.suggestedCorrection ?? "",
     currentValue: undefined,
     sourceReferences: row.source_url ?? row.sourceUrl ?? undefined,
-    status: statusMap[row.status ?? "pending"] ?? "pending",
+    status: normalizeCorrectionStatus(row.status),
     adminNotes: undefined,
     rejectionReason: undefined,
     createdAt: row.created_at ?? new Date().toISOString(),

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { publicCatalogService } from "@/lib/services/public-catalog-service";
 import { filtersSchema, localeSchema } from "@/lib/domain/schemas";
 import { templeFilterQuerySchema, correctionSubmissionSchema } from "@/lib/validations";
+import { isValidCorrectionId } from "@/lib/corrections-helpers";
 import { createUuidV7 } from "@/lib/db";
 import { parseBBox } from "@/lib/db/spatial";
 import { parseNear } from "@/lib/repositories/temple-repository";
@@ -575,6 +576,84 @@ export async function POST_corrections(request: Request) {
     return jsonOk({ status: "accepted", id: created.id, requestId }, requestId, { status: 202, traceHeaders });
   } catch (err) {
     log.error({ err, route: "POST /api/v1/corrections", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
+    captureSentry(err);
+    return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
+  }
+}
+
+// ── GET /api/v1/corrections/{id} ─────────────────────────────────────────────
+
+export async function GET_correctionById(
+  request: Request,
+  context: { params: Promise<{ id: string }> }
+) {
+  const requestId = getRequestId(request);
+  const traceHeaders = getTraceHeaders(request);
+  const log = createModuleLogger("api:public:correction-status", { requestId });
+  tagSentry(requestId);
+  const start = Date.now();
+  try {
+    const { checkRateLimitPersistent, clientIpFromRequest, LIMITS, rateLimitHeaders } = await import(
+      "@/lib/security/rate-limit"
+    );
+    const ip = clientIpFromRequest(request);
+    const rl = await checkRateLimitPersistent(`correction_status:${ip}`, LIMITS.public_read);
+    if (!rl.allowed) {
+      log.warn({ route: "GET /api/v1/corrections/:id", statusCode: 429, ip }, "rate limited");
+      return NextResponse.json(
+        {
+          error: {
+            code: "RATE_LIMITED",
+            message: "Too many status lookup requests. Please try again shortly.",
+            requestId,
+          },
+        },
+        {
+          status: 429,
+          headers: {
+            "x-request-id": requestId,
+            "Retry-After": String(rl.retryAfterSec ?? 60),
+            ...rateLimitHeaders(rl.remaining, LIMITS.public_read.limit, rl.resetAt),
+            ...traceHeaders,
+          },
+        }
+      );
+    }
+
+    const { id } = await context.params;
+    const trimmedId = (id ?? "").trim();
+    if (!isValidCorrectionId(trimmedId)) {
+      log.warn({ route: "GET /api/v1/corrections/:id", statusCode: 400, durationMs: Date.now() - start }, "invalid reference id");
+      return errorResponse(
+        "VALIDATION_ERROR",
+        "Invalid Archival Reference ID format. Expected a valid UUID.",
+        400,
+        requestId,
+        { id: "Archival Reference ID must be a valid UUID." },
+        traceHeaders
+      );
+    }
+
+    const record = await publicCatalogService.getCorrectionStatus(trimmedId);
+    if (!record) {
+      log.warn({ route: "GET /api/v1/corrections/:id", statusCode: 404, durationMs: Date.now() - start }, "correction not found");
+      return errorResponse(
+        "NOT_FOUND",
+        "No submission was found with that Archival Reference ID.",
+        404,
+        requestId,
+        undefined,
+        traceHeaders
+      );
+    }
+
+    log.info({ route: "GET /api/v1/corrections/:id", statusCode: 200, durationMs: Date.now() - start }, "request ok");
+    return jsonOk(record, requestId, {
+      cacheControl: "no-store",
+      traceHeaders,
+    });
+  } catch (err) {
+    log.error({ err, route: "GET /api/v1/corrections/:id", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
     captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
   }

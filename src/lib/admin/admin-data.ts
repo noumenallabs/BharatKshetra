@@ -178,7 +178,7 @@ export interface AdminCorrectionSubmission {
   templeName: string;
   submittedBy: string;
   email: string;
-  category: "sthala_purana" | "epigraphy" | "logistics" | "architecture" | "coordinates" | "other";
+  category: "sthala_purana" | "epigraphy" | "logistics" | "architecture" | "coordinates" | "missing_temple" | "other";
   proposedChanges: string;
   currentValue?: string;
   sourceReferences?: string;

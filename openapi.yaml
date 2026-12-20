@@ -228,6 +228,26 @@ paths:
           }
         "400": { $ref: "#/components/responses/ValidationError" }
         "429": { $ref: "#/components/responses/RateLimited" }
+  /api/v1/corrections/{id}:
+    get:
+      summary: Get public review status of a correction or missing-temple submission
+      parameters:
+        - {
+            name: id,
+            in: path,
+            required: true,
+            schema: { type: string, format: uuid },
+          }
+      responses:
+        "200":
+          description: Public submission status (no contributor or reviewer PII)
+          headers: { x-request-id: { schema: { type: string } } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CorrectionStatusResponse" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
   /api/v1/admin/temples:
     get:
       summary: List drafts (admin, audit:view)
@@ -402,11 +422,42 @@ components:
                 logistics,
                 architecture,
                 coordinates,
+                missing_temple,
                 other,
               ],
           }
         proposedChanges: { type: string, minLength: 10 }
         sourceReferences: { type: string }
+        missingTemple:
+          type: object
+          required: [state, district]
+          properties:
+            state: { type: string }
+            district: { type: string }
+            latitude: { type: number, minimum: -90, maximum: 90 }
+            longitude: { type: number, minimum: -180, maximum: 180 }
+            primaryDeity: { type: string }
+            photoReference:
+              type: object
+              required: [url, credit]
+              properties:
+                url: { type: string, format: uri }
+                license: { type: string, default: "CC BY-SA 4.0" }
+                credit: { type: string }
+    CorrectionStatusResponse:
+      type: object
+      required: [id, status, templeName, category, submittedAt, reviewedAt]
+      properties:
+        id: { type: string, format: uuid }
+        status:
+          type: string
+          enum: [pending, in_review, approved, rejected]
+        templeName: { type: string }
+        category: { type: string }
+        submittedAt: { type: string, format: date-time }
+        reviewedAt:
+          type: [string, "null"]
+          format: date-time
     PublishBody:
       type: object
       required: [reason]
