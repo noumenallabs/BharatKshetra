@@ -340,6 +340,54 @@
   font: 500 12px/1.2 var(--font-sans);
 }
 
+.groupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 4px;
+}
+
+.groupHeader .groupLabel {
+  padding: 0;
+}
+
+.groupClear {
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--bk-ink-muted);
+  font: 500 12px/1.2 var(--font-sans);
+  cursor: pointer;
+}
+
+.groupClear:hover,
+.groupClear:focus-visible {
+  color: var(--bk-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.optionRemove {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--bk-ink-muted);
+  cursor: pointer;
+}
+
+.optionRemove:hover,
+.optionRemove:focus-visible {
+  background: var(--bk-paper);
+  color: var(--bk-ink);
+}
+
 .option {
   display: flex;
   align-items: center;

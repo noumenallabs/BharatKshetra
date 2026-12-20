@@ -12,6 +12,7 @@ import {
   decodeSearchCursor,
   encodeSearchCursor,
   parseSearchSetting,
+  parseSearchTradition,
   parseSearchType,
   type SearchTypeParam,
 } from "@/lib/search/search-cursor";
@@ -492,6 +493,7 @@ export class PublicCatalogService {
       stateSlug?: string;
       type?: SearchTypeParam | string;
       setting?: string;
+      tradition?: string;
     } = {},
   ): Promise<PublicSearchResult> {
     const db = getDb();
@@ -519,20 +521,31 @@ export class PublicCatalogService {
       );
     }
 
+    const normalizedTradition = parseSearchTradition(options.tradition);
+    if (normalizedTradition === null) {
+      throw Object.assign(
+        new Error("tradition must be a valid tradition slug."),
+        {
+          status: 400,
+        },
+      );
+    }
+
     const offset = options.cursor ? decodeSearchCursor(options.cursor) : 0;
 
-    if (!q && !normalizedSetting) {
+    const isStateFiltered = Boolean(
+      options.stateSlug &&
+      options.stateSlug !== "all" &&
+      options.stateSlug !== "pan-india",
+    );
+
+    if (!q && !normalizedSetting && !normalizedTradition && !isStateFiltered) {
       return { query: "", results: [], nextCursor: null };
     }
 
     const limit = Math.min(
       Math.max(options.limit ?? SEARCH_DEFAULT_LIMIT, 1),
       SEARCH_MAX_LIMIT,
-    );
-    const isStateFiltered = Boolean(
-      options.stateSlug &&
-      options.stateSlug !== "all" &&
-      options.stateSlug !== "pan-india",
     );
     let stateId: string | null = null;
     if (isStateFiltered) {
@@ -541,9 +554,9 @@ export class PublicCatalogService {
       stateId = state.id;
     }
 
-    // Only temples carry landscape settings. If a setting filter is active with a non-temple type, return empty.
+    // Only temples carry landscape settings and traditions. If either filter is active with a non-temple type, return empty.
     if (
-      normalizedSetting &&
+      (normalizedSetting || normalizedTradition) &&
       normalizedType !== "all" &&
       normalizedType !== "temple"
     ) {
@@ -554,14 +567,17 @@ export class PublicCatalogService {
       normalizedType === "all" || normalizedType === "temple";
     const includeDistricts =
       !normalizedSetting &&
+      !normalizedTradition &&
       Boolean(q) &&
       (normalizedType === "all" || normalizedType === "district");
     const includeCircuits =
       !normalizedSetting &&
+      !normalizedTradition &&
       Boolean(q) &&
       (normalizedType === "all" || normalizedType === "circuit");
     const includeStates =
       !normalizedSetting &&
+      !normalizedTradition &&
       Boolean(q) &&
       !stateId &&
       (normalizedType === "all" || normalizedType === "state");
@@ -689,6 +705,18 @@ export class PublicCatalogService {
                 );
               }
 
+              if (normalizedTradition) {
+                templeQuery = templeQuery.where((eb) =>
+                  eb.exists(
+                    eb
+                      .selectFrom("temple_traditions as tt")
+                      .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
+                      .whereRef("tt.temple_id", "=", "t.id")
+                      .where("tr.slug", "=", normalizedTradition),
+                  ),
+                );
+              }
+
               if (stateId) {
                 templeQuery = templeQuery.where("t.state_id", "=", stateId);
               }
@@ -744,6 +772,18 @@ export class PublicCatalogService {
                     .innerJoin("settings as stg", "stg.id", "ts.setting_id")
                     .whereRef("ts.temple_id", "=", "t.id")
                     .where("stg.slug", "=", normalizedSetting),
+                ),
+              );
+            }
+
+            if (normalizedTradition) {
+              templeQuery = templeQuery.where((eb) =>
+                eb.exists(
+                  eb
+                    .selectFrom("temple_traditions as tt")
+                    .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
+                    .whereRef("tt.temple_id", "=", "t.id")
+                    .where("tr.slug", "=", normalizedTradition),
                 ),
               );
             }
