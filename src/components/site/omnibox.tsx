@@ -29,6 +29,7 @@ export interface OmniboxHit {
   slug: string;
   title: string;
   titleTe: string | null;
+  titleLocalLang: string | null;
   subtitle: string;
   stateSlug: string | null;
   districtSlug: string | null;
@@ -71,13 +72,25 @@ function toHit(raw: Record<string, unknown>): OmniboxHit | null {
       : null;
   const href = searchResultHref({ kind, slug, stateSlug, districtSlug });
   if (!href) return null;
+  const titleLocal =
+    typeof raw.titleLocal === "string" && raw.titleLocal
+      ? raw.titleLocal
+      : typeof raw.titleTe === "string" && raw.titleTe
+        ? raw.titleTe
+        : null;
+  const titleLocalLang =
+    typeof raw.titleLocalLang === "string" && raw.titleLocalLang
+      ? raw.titleLocalLang
+      : titleLocal && typeof raw.titleTe === "string" && raw.titleTe
+        ? "te"
+        : null;
   return {
     id: `${kind}:${String(raw.id ?? slug)}`,
     kind,
     slug,
     title: String(raw.title ?? raw.name ?? slug),
-    titleTe:
-      typeof raw.titleTe === "string" && raw.titleTe ? raw.titleTe : null,
+    titleTe: titleLocal,
+    titleLocalLang,
     subtitle: String(raw.subtitle ?? ""),
     stateSlug,
     districtSlug,
@@ -368,8 +381,11 @@ export function Omnibox({
                         <span className={styles.optionText}>
                           <span className={styles.optionTitle}>
                             {hit.title}
-                            {!te && hit.titleTe ? (
-                              <span lang="te" className={styles.optionLocal}>
+                            {hit.titleTe && hit.titleTe !== hit.title ? (
+                              <span
+                                lang={hit.titleLocalLang || undefined}
+                                className={styles.optionLocal}
+                              >
                                 {hit.titleTe}
                               </span>
                             ) : null}

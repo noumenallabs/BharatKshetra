@@ -91,6 +91,8 @@ export class TempleRepository {
         "st.slug as stateSlug",
         "t.name_en as nameEn",
         "t.name_te as nameTe",
+        "t.name_local as nameLocal",
+        "t.name_local_lang as nameLocalLang",
         "t.locality_en as localityEn",
         "t.locality_te as localityTe",
         "d.id as districtId",
@@ -396,13 +398,19 @@ export class TempleRepository {
             ? Math.round(r.distanceM / 10) / 100
             : undefined;
 
+        const localName = r.nameLocal ?? r.nameTe ?? null;
+        const localLang = localName
+          ? (r.nameLocalLang ?? (r.nameTe ? "te" : null))
+          : null;
+
         return {
           id: r.id,
           slug: r.slug,
           ...(distanceKm !== undefined ? { distanceKm } : {}),
           name: {
             primary: params.locale === "te" && r.nameTe ? r.nameTe : r.nameEn,
-            local: r.nameTe,
+            local: localName,
+            localLang,
           },
           district: {
             id: r.districtId,
@@ -678,6 +686,11 @@ export class TempleRepository {
         .execute();
     }
 
+    const detailLocalName = temple.name_local ?? temple.name_te ?? null;
+    const detailLocalLang = detailLocalName
+      ? (temple.name_local_lang ?? (temple.name_te ? "te" : null))
+      : null;
+
     return {
       id: temple.id,
       slug: temple.canonical_slug,
@@ -687,7 +700,8 @@ export class TempleRepository {
       name: {
         primary:
           locale === "te" && temple.name_te ? temple.name_te : temple.name_en,
-        local: temple.name_te,
+        local: detailLocalName,
+        localLang: detailLocalLang,
         alternates: alternateNames.map((an) => ({
           locale: an.locale,
           kind: an.kind,

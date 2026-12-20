@@ -187,4 +187,64 @@ describe("PublicCatalogService.search() indexed trigram & parallel queries (data
       );
     }
   });
+
+  it("installs idx_temples_name_local_trgm and matches native-script queries across Devanagari, Tamil, Malayalam, Kannada, and Bengali (v019)", async () => {
+    const pool = getPool();
+    const idxRes = await pool.query(
+      `SELECT indexname FROM pg_indexes
+        WHERE schemaname = 'public' AND indexname = 'idx_temples_name_local_trgm'`,
+    );
+    assert.strictEqual(
+      idxRes.rowCount,
+      1,
+      "idx_temples_name_local_trgm must exist",
+    );
+
+    const pubRes = await pool.query(
+      `SELECT t.id, t.name_local, t.name_local_lang
+         FROM temples t
+         JOIN public_places pp ON pp.id = t.id
+        WHERE t.status = 'published'
+        ORDER BY t.canonical_slug
+        LIMIT 1`,
+    );
+    const temple = pubRes.rows[0] as {
+      id: string;
+      name_local: string | null;
+      name_local_lang: string | null;
+    };
+    assert.ok(temple, "expected a published temple");
+
+    const scriptCases: Array<[string, string]> = [
+      ["श्री काशी विश्वनाथ", "hi"],
+      ["மீனாட்சி அம்மன்", "ta"],
+      ["ശ്രീ പത്മനാഭസ്വാമി", "ml"],
+      ["ಶ್ರೀ ಚಾಮುಂಡೇಶ್ವರಿ", "kn"],
+      ["কালীঘাট মন্দির", "bn"],
+    ];
+
+    try {
+      for (const [localName, localLang] of scriptCases) {
+        await pool.query(
+          "UPDATE temples SET name_local = $2, name_local_lang = $3 WHERE id = $1",
+          [temple.id, localName, localLang],
+        );
+        const res = await publicCatalogService.search(localName, "en");
+        const hit = res.results.find(
+          (r) => r.kind === "temple" && r.id === temple.id,
+        );
+        assert.ok(
+          hit,
+          `expected published temple to match native-script query "${localName}" (${localLang})`,
+        );
+        assert.strictEqual(hit.titleLocal, localName);
+        assert.strictEqual(hit.titleLocalLang, localLang);
+      }
+    } finally {
+      await pool.query(
+        "UPDATE temples SET name_local = $2, name_local_lang = $3 WHERE id = $1",
+        [temple.id, temple.name_local, temple.name_local_lang],
+      );
+    }
+  });
 });

@@ -451,6 +451,7 @@ export const templeSummarySchema = z.object({
   name: z.object({
     primary: z.string(),
     local: z.string().nullable(),
+    localLang: z.string().nullable().optional(),
   }),
   district: z.object({
     id: z.string().uuid(),
@@ -487,7 +488,9 @@ export const templeSummarySchema = z.object({
   ]),
   // How the record's public content is backed. Absent on legacy snapshots
   // (treated as "governed" — the human editorial track).
-  evidenceTier: z.enum(["source_attributed", "community_attributed", "governed"]).optional(),
+  evidenceTier: z
+    .enum(["source_attributed", "community_attributed", "governed"])
+    .optional(),
   saved: z.boolean(),
   canonicalUrl: z.string(),
 });

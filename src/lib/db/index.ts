@@ -148,6 +148,8 @@ export interface TempleTable {
   name_en_status: string;
   name_te: string | null;
   name_te_status: string | null;
+  name_local: string | null;
+  name_local_lang: string | null;
   locality_en: string;
   locality_en_status: string;
   locality_te: string | null;

@@ -204,7 +204,10 @@ export function CanonicalTempleView({
             </p>
             <h1 className={styles.h1}>{temple.name}</h1>
             {clean(temple.nameTe) && (
-              <p className={styles.native} lang="te">
+              <p
+                className={styles.native}
+                lang={temple.nameLocalLang || undefined}
+              >
                 {temple.nameTe}
               </p>
             )}

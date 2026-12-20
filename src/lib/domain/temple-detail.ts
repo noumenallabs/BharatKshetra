@@ -1,5 +1,6 @@
 // Local TempleDetail view-model (decoupled from mock fixtures — DB is authority)
 import { mapFacilitiesToLabels } from "./public-display";
+import { detectLocalLang } from "../i18n/local-script";
 
 const NINETY_DAYS_MS = 90 * 24 * 60 * 60 * 1000;
 
@@ -88,6 +89,7 @@ export interface TempleDetail {
   slug: string;
   name: string;
   nameTe: string | null;
+  nameLocalLang?: string | null;
   locality: string;
   localityTe?: string | null;
   stateSlug?: string;
@@ -686,7 +688,18 @@ export function mapPublishedToDetail(
 
   const name =
     published?.name?.primary || published?.name_en || "Unknown Temple";
-  const nameTe = published?.name?.local || published?.name_te || null;
+  const nameTe =
+    published?.name?.local ||
+    published?.name_local ||
+    published?.name_te ||
+    null;
+  const resolvedStateSlug =
+    published?.state?.slug || published?.stateSlug || undefined;
+  const nameLocalLang = nameTe
+    ? (published?.name?.localLang ??
+      published?.name_local_lang ??
+      detectLocalLang(nameTe, resolvedStateSlug))
+    : null;
   const districtName =
     published?.district?.name || published?.districtName || "India";
   const districtSlug =
@@ -789,6 +802,7 @@ export function mapPublishedToDetail(
     stateName: published?.state?.name || published?.stateName || undefined,
     name,
     nameTe,
+    nameLocalLang,
     locality: published?.locality?.en || published?.locality_en || districtName,
     localityTe: published?.locality?.te || published?.locality_te || null,
     districtName,

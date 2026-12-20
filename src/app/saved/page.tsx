@@ -43,6 +43,7 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import { calculateRouteDistanceKm } from "@/lib/saved-places/store";
 import { mapFacilitiesToLabels } from "@/lib/domain/public-display";
+import { detectLocalLang } from "@/lib/i18n/local-script";
 import { buildMultiStopDirectionsLegs } from "@/lib/geo/google-maps";
 import { GoogleMapsExportButton } from "@/components/circuits/google-maps-export-button";
 import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
@@ -53,6 +54,7 @@ export interface TempleDetail {
   stateSlug: string;
   name: string;
   nameTe: string | null;
+  nameLocalLang?: string | null;
   locality: string;
   localityTe?: string | null;
   districtName: string;
@@ -89,13 +91,20 @@ function normalizeTemple(
     raw?.title ??
     raw?.slug ??
     "Unknown Temple";
-  const nameTe = raw?.name?.local ?? raw?.name_te ?? raw?.nameTe ?? null;
+  const nameTe =
+    raw?.name?.local ?? raw?.name_local ?? raw?.name_te ?? raw?.nameTe ?? null;
   const districtName =
     raw?.district?.name ?? raw?.districtName ?? raw?.district_name ?? "India";
   const districtSlug =
     raw?.district?.slug ?? raw?.districtSlug ?? raw?.district_slug ?? "unknown";
   const stateSlug =
     raw?.state?.slug ?? raw?.stateSlug ?? raw?.state_slug ?? "andhra-pradesh";
+  const nameLocalLang = nameTe
+    ? (raw?.name?.localLang ??
+      raw?.name_local_lang ??
+      raw?.nameLocalLang ??
+      detectLocalLang(nameTe, stateSlug))
+    : null;
   const locality =
     raw?.locality?.en ?? raw?.locality_en ?? raw?.locality ?? districtName;
   const lat =
@@ -126,6 +135,7 @@ function normalizeTemple(
     stateSlug,
     name,
     nameTe,
+    nameLocalLang,
     locality,
     localityTe: raw?.locality?.te ?? raw?.locality_te ?? null,
     districtName,
@@ -1294,31 +1304,46 @@ function SavedPlacesContent() {
                             <div className="space-y-1">
                               <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                                 <h2
-                                  lang={locale === "te" ? "te" : undefined}
+                                  lang={
+                                    locale === "te" &&
+                                    temple.nameLocalLang === "te" &&
+                                    temple.nameTe
+                                      ? "te"
+                                      : undefined
+                                  }
                                   className="m-0 text-xl font-normal sm:text-[22px]"
                                   style={{
                                     fontFamily:
-                                      locale === "te"
+                                      locale === "te" &&
+                                      temple.nameLocalLang === "te" &&
+                                      temple.nameTe
                                         ? "var(--font-telugu)"
                                         : "var(--font-display)",
                                     color: "var(--color-text-primary)",
                                   }}
                                 >
-                                  {locale === "en"
-                                    ? temple.name
-                                    : temple.nameTe || temple.name}
+                                  {locale === "te" &&
+                                  temple.nameLocalLang === "te" &&
+                                  temple.nameTe
+                                    ? temple.nameTe
+                                    : temple.name}
                                 </h2>
-                                {temple.nameTe && (
-                                  <span
-                                    lang="te"
-                                    className="font-telugu text-base"
-                                    style={{
-                                      color: "var(--color-text-secondary)",
-                                    }}
-                                  >
-                                    {temple.nameTe}
-                                  </span>
-                                )}
+                                {temple.nameTe &&
+                                  !(
+                                    locale === "te" &&
+                                    temple.nameLocalLang === "te"
+                                  ) && (
+                                    <span
+                                      lang={temple.nameLocalLang || undefined}
+                                      className="text-base"
+                                      style={{
+                                        fontFamily: "var(--font-native)",
+                                        color: "var(--color-text-secondary)",
+                                      }}
+                                    >
+                                      {temple.nameTe}
+                                    </span>
+                                  )}
                               </div>
 
                               <div className="flex flex-wrap items-center gap-2 pt-0.5">

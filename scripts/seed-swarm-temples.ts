@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { v5 as uuidv5 } from "uuid";
 import { getDb, closeDb, SEED } from "../src/lib/db";
+import { detectLocalLang } from "../src/lib/i18n/local-script";
 
 const SEED_NS = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
 
@@ -69,20 +70,25 @@ function titleCaseSlug(slug: string): string {
 
 export async function seedSwarmTemples() {
   if (!process.env.DATABASE_URL) {
-    console.error("DATABASE_URL is not set. Cannot seed swarm-verified temples.");
+    console.error(
+      "DATABASE_URL is not set. Cannot seed swarm-verified temples.",
+    );
     process.exitCode = 1;
     return;
   }
 
   const filePath = path.resolve(
     process.cwd(),
-    "src/lib/db/seeds/swarm-verified-temples.json"
+    "src/lib/db/seeds/swarm-verified-temples.json",
   );
   const raw = fs.readFileSync(filePath, "utf8");
   const records = JSON.parse(raw) as SwarmTempleRecord[];
 
   const db = getDb();
-  const stateRows = await db.selectFrom("states").select(["id", "slug", "code"]).execute();
+  const stateRows = await db
+    .selectFrom("states")
+    .select(["id", "slug", "code"])
+    .execute();
   const stateBySlug = new Map(stateRows.map((s) => [s.slug, s]));
 
   const districtRows = await db
@@ -90,7 +96,7 @@ export async function seedSwarmTemples() {
     .select(["id", "state_id", "slug"])
     .execute();
   const districtByKey = new Map(
-    districtRows.map((d) => [`${d.state_id}:${d.slug}`, d.id])
+    districtRows.map((d) => [`${d.state_id}:${d.slug}`, d.id]),
   );
 
   let upsertedTemples = 0;
@@ -120,8 +126,12 @@ export async function seedSwarmTemples() {
     let districtId = districtByKey.get(districtKey);
 
     if (!districtId) {
-      districtId = deterministicUuid(`district:${t.state_slug}:${t.district_slug}`);
-      const bvId = deterministicUuid(`bv:district:${t.state_slug}:${t.district_slug}`);
+      districtId = deterministicUuid(
+        `district:${t.state_slug}:${t.district_slug}`,
+      );
+      const bvId = deterministicUuid(
+        `bv:district:${t.state_slug}:${t.district_slug}`,
+      );
       const districtCode = `${state.code}-${t.district_slug
         .replace(/[^a-z0-9]/gi, "")
         .slice(0, 3)
@@ -177,7 +187,9 @@ export async function seedSwarmTemples() {
     }
 
     if (!districtId) {
-      console.warn(`Skipping ${t.slug}: could not resolve district '${t.district_slug}'`);
+      console.warn(
+        `Skipping ${t.slug}: could not resolve district '${t.district_slug}'`,
+      );
       continue;
     }
 
@@ -198,10 +210,17 @@ export async function seedSwarmTemples() {
 
     // 2. Temple record
     const templeId = deterministicUuid(`temple:${t.state_slug}:${t.slug}`);
+    const nameLocal = t.name_local?.trim() || null;
+    const nameLocalLang = nameLocal
+      ? detectLocalLang(nameLocal, t.state_slug)
+      : null;
     const isTeluguState =
       t.state_slug === "andhra-pradesh" || t.state_slug === "telangana";
-    const nameTe = isTeluguState && t.name_local ? t.name_local : null;
-    const geohash = `u${t.latitude.toFixed(4)}${t.longitude.toFixed(4)}`.slice(0, 12);
+    const nameTe = isTeluguState && nameLocal ? nameLocal : null;
+    const geohash = `u${t.latitude.toFixed(4)}${t.longitude.toFixed(4)}`.slice(
+      0,
+      12,
+    );
 
     await db
       .insertInto("temples")
@@ -216,6 +235,8 @@ export async function seedSwarmTemples() {
         name_en_status: "verified",
         name_te: nameTe,
         name_te_status: nameTe ? "verified" : "draft",
+        name_local: nameLocal,
+        name_local_lang: nameLocalLang,
         locality_en: t.locality_en,
         locality_en_status: "verified",
         locality_te: null,
@@ -235,12 +256,14 @@ export async function seedSwarmTemples() {
           prominence: t.prominence || "standard",
           name_en: t.name_en,
           name_te: nameTe,
+          name_local: nameLocal,
+          name_local_lang: nameLocalLang,
           locality_en: t.locality_en,
           summary_en: t.summary_en.slice(0, 2000),
           latitude: t.latitude,
           longitude: t.longitude,
           status: "published",
-        })
+        }),
       )
       .execute();
 
@@ -263,22 +286,29 @@ export async function seedSwarmTemples() {
         tradition_id: traditionId,
         is_primary: true,
       } as any)
-      .onConflict((oc: any) => oc.columns(["temple_id", "tradition_id"]).doNothing())
+      .onConflict((oc: any) =>
+        oc.columns(["temple_id", "tradition_id"]).doNothing(),
+      )
       .execute();
 
-    const settingId = SETTING_TO_ID[t.setting.toLowerCase()] ?? SEED.settingTown;
+    const settingId =
+      SETTING_TO_ID[t.setting.toLowerCase()] ?? SEED.settingTown;
     await db
       .insertInto("temple_settings")
       .values({
         temple_id: resolvedTempleId,
         setting_id: settingId,
       } as any)
-      .onConflict((oc: any) => oc.columns(["temple_id", "setting_id"]).doNothing())
+      .onConflict((oc: any) =>
+        oc.columns(["temple_id", "setting_id"]).doNothing(),
+      )
       .execute();
 
     // 4. Verified historical claim + claim_sources
     if (t.historical_claim) {
-      const claimId = deterministicUuid(`claim:swarm:${t.state_slug}:${t.slug}:0`);
+      const claimId = deterministicUuid(
+        `claim:swarm:${t.state_slug}:${t.slug}:0`,
+      );
       const confidence =
         t.evidence_level === "A"
           ? "high"
@@ -318,7 +348,9 @@ export async function seedSwarmTemples() {
           claim_id: claimId,
           source_id: sourceId,
         } as any)
-        .onConflict((oc: any) => oc.columns(["claim_id", "source_id"]).doNothing())
+        .onConflict((oc: any) =>
+          oc.columns(["claim_id", "source_id"]).doNothing(),
+        )
         .execute();
     }
 
@@ -326,12 +358,15 @@ export async function seedSwarmTemples() {
   }
 
   console.log(
-    `Swarm seed complete: ${upsertedTemples} temples upserted, ${createdDistricts} districts created, ${activatedStates} states checked/activated.`
+    `Swarm seed complete: ${upsertedTemples} temples upserted, ${createdDistricts} districts created, ${activatedStates} states checked/activated.`,
   );
   await closeDb();
 }
 
-if (require.main === module || process.argv[1]?.includes("seed-swarm-temples")) {
+if (
+  require.main === module ||
+  process.argv[1]?.includes("seed-swarm-temples")
+) {
   seedSwarmTemples().catch((err) => {
     console.error("Swarm seed failed:", err);
     process.exit(1);

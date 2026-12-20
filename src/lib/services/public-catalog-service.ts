@@ -78,6 +78,8 @@ export interface PublicSearchResult {
     slug: string;
     title: string;
     titleTe?: string;
+    titleLocal?: string;
+    titleLocalLang?: string;
     subtitle: string;
     /** Empty for states and circuits. */
     districtSlug: string;
@@ -583,6 +585,8 @@ export class PublicCatalogService {
       slug: string;
       nameEn: string;
       nameTe: string | null;
+      nameLocal: string | null;
+      nameLocalLang: string | null;
       localityEn: string;
       localityTe: string | null;
       districtName: string;
@@ -614,8 +618,10 @@ export class PublicCatalogService {
                     sql<boolean>`t.search_document_en @@ plainto_tsquery('english', immutable_unaccent(${q}))`,
                     sql<boolean>`immutable_unaccent(t.name_en) % immutable_unaccent(${q})`,
                     sql<boolean>`t.name_te % ${q}`,
+                    sql<boolean>`t.name_local % ${q}`,
                     sql<boolean>`immutable_unaccent(t.name_en) ILIKE '%' || immutable_unaccent(${q}) || '%'`,
                     sql<boolean>`t.name_te ILIKE '%' || ${q} || '%'`,
+                    sql<boolean>`t.name_local ILIKE '%' || ${q} || '%'`,
                     sql<boolean>`immutable_unaccent(t.locality_en) ILIKE '%' || immutable_unaccent(${q}) || '%'`,
                   ]),
                 );
@@ -647,6 +653,8 @@ export class PublicCatalogService {
                   "t.canonical_slug as slug",
                   "t.name_en as nameEn",
                   "t.name_te as nameTe",
+                  "t.name_local as nameLocal",
+                  "t.name_local_lang as nameLocalLang",
                   "t.locality_en as localityEn",
                   "t.locality_te as localityTe",
                   "d.name_en as districtName",
@@ -662,12 +670,12 @@ export class PublicCatalogService {
                     coalesce(ts_rank_cd(t.search_document_en, plainto_tsquery('english', unaccent(${q}))), 0) * 5.0
                     -- Trigram similarity on English name (weight: 4.0)
                     + (similarity(unaccent(t.name_en), unaccent(${q})) * 4.0)
-                    -- Trigram similarity on Telugu name (weight: 4.0)
-                    + (similarity(coalesce(t.name_te, ''), ${q}) * 4.0)
+                    -- Trigram similarity on Telugu / local-script name (weight: 4.0)
+                    + (GREATEST(similarity(coalesce(t.name_te, ''), ${q}), similarity(coalesce(t.name_local, ''), ${q})) * 4.0)
                     -- Exact name match boost (weight: 8.0)
-                    + (CASE WHEN lower(unaccent(t.name_en)) = lower(unaccent(${q})) OR t.name_te = ${q} THEN 8.0 ELSE 0.0 END)
+                    + (CASE WHEN lower(unaccent(t.name_en)) = lower(unaccent(${q})) OR t.name_te = ${q} OR t.name_local = ${q} THEN 8.0 ELSE 0.0 END)
                     -- Name prefix match boost (weight: 4.0)
-                    + (CASE WHEN lower(unaccent(t.name_en)) LIKE lower(unaccent(${q})) || '%' OR t.name_te LIKE ${q} || '%' THEN 4.0 ELSE 0.0 END)
+                    + (CASE WHEN lower(unaccent(t.name_en)) LIKE lower(unaccent(${q})) || '%' OR t.name_te LIKE ${q} || '%' OR t.name_local LIKE ${q} || '%' THEN 4.0 ELSE 0.0 END)
                     -- Editorial prominence boost (weight: 1.0)
                     + (CASE WHEN t.prominence = 'flagship' THEN 1.0 ELSE 0.0 END)
                     -- Evidence tier ordering: governed above source-attributed above community
@@ -718,6 +726,8 @@ export class PublicCatalogService {
                 "t.canonical_slug as slug",
                 "t.name_en as nameEn",
                 "t.name_te as nameTe",
+                "t.name_local as nameLocal",
+                "t.name_local_lang as nameLocalLang",
                 "t.locality_en as localityEn",
                 "t.locality_te as localityTe",
                 "d.name_en as districtName",
@@ -967,12 +977,18 @@ export class PublicCatalogService {
       const subtitle = [loc, t.districtName, t.stateName]
         .filter(Boolean)
         .join(" • ");
+      const localName = t.nameLocal ?? t.nameTe ?? null;
+      const localLang = localName
+        ? (t.nameLocalLang ?? (t.nameTe ? "te" : null))
+        : null;
       results.push({
         id: t.id,
         kind: "temple",
         slug: t.slug,
         title: locale === "te" && t.nameTe ? t.nameTe : t.nameEn,
         titleTe: t.nameTe || undefined,
+        titleLocal: localName || undefined,
+        titleLocalLang: localLang || undefined,
         subtitle,
         districtSlug: t.districtSlug,
         districtName: t.districtName,

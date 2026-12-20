@@ -506,4 +506,47 @@ describe("CanonicalTempleView SSR output", () => {
     assert.strictEqual(detail.visit.scheduleStatus, "stale");
     assert.match(detail.visit.scheduleNotice ?? "", /confirm locally/i);
   });
+
+  it("renders non-Telugu local-script subtitles with dynamic BCP-47 lang attributes", () => {
+    const cases: Array<[string, string, string, string]> = [
+      ["maharashtra", "Siddhivinayak Temple", "श्री सिद्धिविनायक मंदिर", "mr"],
+      ["tamil-nadu", "Meenakshi Amman Temple", "மீனாட்சி அம்மன் கோவில்", "ta"],
+      ["kerala", "Padmanabhaswamy Temple", "ശ്രീ പത്മനാഭസ്വാമി ക്ഷേത്രം", "ml"],
+      [
+        "karnataka",
+        "Chamundeshwari Temple",
+        "ಶ್ರೀ ಚಾಮುಂಡೇಶ್ವರಿ ದೇವಸ್ಥಾನ",
+        "kn",
+      ],
+      ["west-bengal", "Kalighat Temple", "কালীঘাট মন্দির", "bn"],
+    ];
+
+    for (const [stateSlug, primary, local, localLang] of cases) {
+      const detail = mapPublishedToDetail(
+        buildPublishedFixture({
+          state: { slug: stateSlug, name: stateSlug },
+          name: { primary, local, localLang },
+        }),
+      );
+      assert.strictEqual(detail.nameTe, local);
+      assert.strictEqual(detail.nameLocalLang, localLang);
+
+      const html = renderToStaticMarkup(
+        React.createElement(
+          SavedPlacesProvider,
+          null,
+          React.createElement(CanonicalTempleView, {
+            temple: detail,
+            stateSlug,
+          }),
+        ),
+      );
+      assert.match(html, new RegExp(`lang="${localLang}"`));
+      assert.doesNotMatch(
+        html,
+        new RegExp(`lang="te"[^>]*>${local}`),
+        `non-Telugu subtitle must not carry hardcoded lang="te" (${localLang})`,
+      );
+    }
+  });
 });
