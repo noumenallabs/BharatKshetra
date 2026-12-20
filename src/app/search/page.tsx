@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback, Suspense } from "react";
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+  Suspense,
+} from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -19,6 +25,7 @@ import {
   searchResultMapHref,
 } from "@/lib/search/result-href";
 import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
+import { EmptyState, FilterChip, Input } from "@/components/ui";
 
 type ResultType = "temple" | "district" | "route" | "state";
 type TypeFilter = "all" | "temple" | "district" | "route";
@@ -100,7 +107,11 @@ function normalizeSettingParam(raw: string | null): string {
 
 function normalizeTypeParam(raw: string | null): TypeFilter {
   const normalized = (raw || "").trim().toLowerCase();
-  if (normalized === "temple" || normalized === "district" || normalized === "route") {
+  if (
+    normalized === "temple" ||
+    normalized === "district" ||
+    normalized === "route"
+  ) {
     return normalized;
   }
   if (normalized === "circuit") return "route";
@@ -111,9 +122,17 @@ function mapApiItems(items: ApiSearchItem[]): SearchResult[] {
   // Every result opens its own page (spec 8.7); a hit with no page is left out.
   return items.flatMap((it) => {
     const kind = normaliseKind(it.kind);
-    const url = searchResultHref({ kind, slug: it.slug, stateSlug: it.stateSlug });
+    const url = searchResultHref({
+      kind,
+      slug: it.slug,
+      stateSlug: it.stateSlug,
+    });
     if (!url) return [];
-    const mapUrl = searchResultMapHref({ kind, slug: it.slug, stateSlug: it.stateSlug });
+    const mapUrl = searchResultMapHref({
+      kind,
+      slug: it.slug,
+      stateSlug: it.stateSlug,
+    });
     const type: ResultType =
       kind === "circuit"
         ? "route"
@@ -284,7 +303,9 @@ function SearchContent() {
         const mapped = mapApiItems(items);
         setLiveResults((prev) => {
           const existing = prev ?? [];
-          const seen = new Set(existing.map((item) => `${item.type}-${item.id}`));
+          const seen = new Set(
+            existing.map((item) => `${item.type}-${item.id}`),
+          );
           const appended = mapped.filter(
             (item) => !seen.has(`${item.type}-${item.id}`),
           );
@@ -459,13 +480,10 @@ function SearchContent() {
         )}
 
         {/* Search Input Box */}
-        <div className="relative mb-6">
-          <SearchIcon
-            size={20}
-            className="text-accent-brass absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none"
-          />
-          <input
+        <div className="mb-6">
+          <Input
             type="text"
+            size="lg"
             lang={locale === "te" ? "te" : undefined}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -475,39 +493,34 @@ function SearchContent() {
                 : "ఆలయాలు, దేవుళ్లు లేదా యాత్రా పథాలు వెతకండి"
             }
             autoFocus
-            className="w-full py-3.5 pl-12 pr-12 text-base bg-surface border-[1.5px] border-border-strong rounded-[4px] text-text-primary placeholder:text-text-muted box-border"
+            leadingIcon={<SearchIcon size={18} />}
+            trailingSlot={
+              query ? (
+                <button
+                  type="button"
+                  onClick={() => setQuery("")}
+                  className="bk-icon-button text-text-muted hover:text-text-primary"
+                  aria-label="Clear search input"
+                >
+                  <X size={18} />
+                </button>
+              ) : undefined
+            }
           />
-          {query && (
-            <button
-              type="button"
-              onClick={() => setQuery("")}
-              className="absolute right-3 top-1/2 -translate-y-1/2 bg-transparent border-0 text-text-muted hover:text-text-primary p-1.5 min-w-[36px] min-h-[36px] inline-flex items-center justify-center"
-              aria-label="Clear search input"
-            >
-              <X size={18} />
-            </button>
-          )}
         </div>
 
         {/* Filter Pills */}
         <div className="flex items-center gap-2 flex-wrap mb-7 pb-4 border-b border-border">
-          <span className="text-xs font-bold text-accent-brass uppercase">
+          <span className="text-xs font-bold text-text-muted uppercase tracking-[0.08em]">
             Filter:
           </span>
 
           {(["all", "temple", "district", "route"] as const).map((t) => (
-            <button
+            <FilterChip
               key={t}
-              type="button"
+              selected={selectedType === t}
               onClick={() => handleTypeChange(t)}
-              aria-pressed={selectedType === t}
-              className={`px-3 py-1.5 rounded-[4px] text-[12.5px] font-semibold capitalize transition-colors ${
-                selectedType === t
-                  ? "border border-text-primary bg-text-primary text-surface"
-                  : "border border-border bg-surface hover:border-border-hover text-text-primary"
-              }`}
             >
-              {selectedType === t ? "✓ " : ""}
               {t === "all"
                 ? "All Results"
                 : t === "temple"
@@ -515,28 +528,21 @@ function SearchContent() {
                   : t === "district"
                     ? "Districts"
                     : "Routes"}
-            </button>
+            </FilterChip>
           ))}
 
-          <span className="text-border-hover" aria-hidden="true">
+          <span className="text-border-hover mx-1" aria-hidden="true">
             |
           </span>
 
           {SETTING_OPTIONS.map((opt) => (
-            <button
+            <FilterChip
               key={opt.value}
-              type="button"
+              selected={selectedSetting === opt.value}
               onClick={() => handleSettingChange(opt.value)}
-              aria-pressed={selectedSetting === opt.value}
-              className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors ${
-                selectedSetting === opt.value
-                  ? "border border-accent-brass bg-accent-brass text-surface"
-                  : "border border-border bg-surface hover:border-border-hover text-text-muted"
-              }`}
             >
-              {selectedSetting === opt.value ? "✓ " : ""}
               {opt.label}
-            </button>
+            </FilterChip>
           ))}
         </div>
 
@@ -602,40 +608,23 @@ function SearchContent() {
               </p>
             </div>
           ) : query.trim() === "" ? (
-            <div className="py-12 px-6 text-center bg-surface border border-border rounded-none">
-              <Landmark size={32} className="text-accent-brass mx-auto mb-3" />
-              <h2 className="text-lg font-semibold mb-2 text-text-primary">
-                No results with these filters
-              </h2>
-              <p className="text-sm text-text-muted m-0">
-                Try entering a search term or clearing the active type and
-                landscape filters.
-              </p>
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-[4px] text-[13px] font-semibold transition-colors"
-              >
-                Clear filters
-              </button>
-            </div>
+            <EmptyState
+              align="center"
+              icon={<Landmark size={32} className="text-accent-brass" />}
+              title="No results with these filters"
+              message="Try entering a search term or clearing the active type and landscape filters."
+              actionLabel="Clear filters"
+              onAction={clearAllFilters}
+            />
           ) : (
-            <div className="py-12 px-6 text-center bg-surface border border-border rounded-none">
-              <Landmark size={32} className="text-accent-brass mx-auto mb-3" />
-              <h2 className="text-lg font-semibold mb-2 text-text-primary">
-                No matches for &quot;{query}&quot;
-              </h2>
-              <p className="text-sm text-text-muted m-0">
-                Try another spelling, locality, deity, or district name.
-              </p>
-              <button
-                type="button"
-                onClick={clearAllFilters}
-                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-[4px] text-[13px] font-semibold transition-colors"
-              >
-                Clear search
-              </button>
-            </div>
+            <EmptyState
+              align="center"
+              icon={<Landmark size={32} className="text-accent-brass" />}
+              title={`No matches for "${query}"`}
+              message="Try another spelling, locality, deity, or district name."
+              actionLabel="Clear search"
+              onAction={clearAllFilters}
+            />
           )
         ) : (
           <>

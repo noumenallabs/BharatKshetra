@@ -15,6 +15,7 @@ import {
   Check,
   Clock,
 } from "lucide-react";
+import { Button, buttonClassName } from "@/components/ui/button";
 import { Combobox } from "@/components/ui/combobox";
 import {
   CORRECTION_CATEGORY_LABELS,
@@ -417,7 +418,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
           <div
             className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-xs border"
             style={{
-              backgroundColor: "var(--color-surface-sunk)",
+              backgroundColor: "var(--color-surface-alt)",
               borderColor: "var(--color-border-hover)",
               color: "var(--color-accent)",
             }}
@@ -479,7 +480,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                   <div
                     className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-0.5 border"
                     style={{
-                      backgroundColor: "var(--color-surface-sunk)",
+                      backgroundColor: "var(--color-surface-alt)",
                       borderColor: "var(--color-border)",
                     }}
                   >
@@ -513,7 +514,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                 <div
                   className="rounded-sm border px-5 py-4 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
                   style={{
-                    backgroundColor: "var(--color-surface-sunk)",
+                    backgroundColor: "var(--color-surface-alt)",
                     borderColor: "var(--color-border)",
                   }}
                 >
@@ -678,29 +679,22 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                 >
                   <Link
                     href={receipt.templeHref || "/"}
-                    className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-sm transition-opacity hover:opacity-90"
-                    style={{
-                      backgroundColor: "var(--color-accent)",
-                      color: "var(--color-surface)",
-                    }}
+                    className={buttonClassName({
+                      variant: "primary",
+                      className: "no-underline",
+                    })}
                   >
                     {receipt.templeHref ? "Back to temple" : "Back to atlas"}
                   </Link>
-                  <button
-                    type="button"
+                  <Button
+                    variant="secondary"
                     onClick={() => {
                       setReceipt(null);
                       setCopiedRef(false);
                     }}
-                    className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-sm border transition-colors hover:bg-[var(--color-surface-sunk)]"
-                    style={{
-                      borderColor: "var(--color-border-hover)",
-                      color: "var(--color-text-primary)",
-                      backgroundColor: "transparent",
-                    }}
                   >
                     Submit another correction
-                  </button>
+                  </Button>
                 </div>
               </div>
             ) : (
@@ -1099,16 +1093,14 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
 
                 {/* Submit Button */}
                 <div className="pt-2">
-                  <button
+                  <Button
                     type="submit"
+                    variant="primary"
+                    size="lg"
                     disabled={
                       isSubmitting || !consentGiven || retryAfterSec > 0
                     }
-                    className="w-full min-h-[46px] flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold rounded-sm shadow-xs transition-all hover:opacity-95 disabled:opacity-50"
-                    style={{
-                      backgroundColor: "var(--color-accent)",
-                      color: "var(--color-surface)",
-                    }}
+                    className="w-full"
                   >
                     <Send size={16} />
                     <span>
@@ -1118,7 +1110,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                           ? `Try again in ${formatWaitDuration(retryAfterSec)}`
                           : "Submit Correction for Review"}
                     </span>
-                  </button>
+                  </Button>
                 </div>
               </form>
             )}
@@ -1129,7 +1121,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
             <div
               className="p-6 rounded-sm border space-y-4 text-sm leading-relaxed"
               style={{
-                backgroundColor: "var(--color-surface-sunk)",
+                backgroundColor: "var(--color-surface-alt)",
                 borderColor: "var(--color-border-hover)",
               }}
             >

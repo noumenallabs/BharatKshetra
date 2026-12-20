@@ -68,7 +68,7 @@ export function GoogleMapsExportButton({
         style={{
           ...baseButtonStyle,
           border: "1px solid var(--color-border)",
-          background: "var(--color-surface-sunk)",
+          background: "var(--color-surface-alt)",
           color: "var(--color-text-muted)",
           cursor: "not-allowed",
           opacity: 0.75,

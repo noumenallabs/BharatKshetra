@@ -43,6 +43,7 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import { calculateRouteDistanceKm } from "@/lib/saved-places/store";
 import { mapFacilitiesToLabels } from "@/lib/domain/public-display";
+import { Button, buttonClassName } from "@/components/ui/button";
 import { buildMultiStopDirectionsLegs } from "@/lib/geo/google-maps";
 import { GoogleMapsExportButton } from "@/components/circuits/google-maps-export-button";
 import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
@@ -611,19 +612,14 @@ function SavedPlacesContent() {
           {/* Action Buttons */}
           <div className="flex flex-wrap items-center gap-2 print:hidden">
             {isSharedView && savedTemples.length > 0 && (
-              <button
-                type="button"
+              <Button
+                variant="primary"
                 onClick={handleSaveSharedToDevice}
-                className="inline-flex items-center gap-1.5 rounded border px-3.5 py-2 text-xs font-semibold transition-colors"
-                style={{
-                  borderColor: "var(--color-accent)",
-                  background: "var(--color-accent)",
-                  color: "var(--color-surface)",
-                }}
+                className="px-3.5 py-2 text-xs"
               >
                 <Bookmark size={14} />
                 <span>Save to My Device</span>
-              </button>
+              </Button>
             )}
 
             {savedTemples.length > 0 && (
@@ -894,32 +890,20 @@ function SavedPlacesContent() {
                     color: "var(--color-text-primary)",
                   }}
                 />
-                <button
-                  type="submit"
-                  className="rounded border px-3.5 py-1.5 text-xs font-semibold"
-                  style={{
-                    borderColor: "var(--color-accent)",
-                    background: "var(--color-accent)",
-                    color: "var(--color-surface)",
-                  }}
-                >
+                <Button type="submit" variant="primary" className="text-xs">
                   Create List
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
+                  variant="secondary"
                   onClick={() => {
                     setIsCreatingList(false);
                     setNewListName("");
                   }}
-                  className="rounded border px-3 py-1.5 text-xs font-semibold"
-                  style={{
-                    borderColor: "var(--color-border)",
-                    background: "var(--color-surface)",
-                    color: "var(--color-text-secondary)",
-                  }}
+                  className="text-xs"
                 >
                   Cancel
-                </button>
+                </Button>
               </form>
             )}
 
@@ -946,29 +930,17 @@ function SavedPlacesContent() {
                     color: "var(--color-text-primary)",
                   }}
                 />
-                <button
-                  type="submit"
-                  className="rounded border px-3.5 py-1.5 text-xs font-semibold"
-                  style={{
-                    borderColor: "var(--color-accent)",
-                    background: "var(--color-accent)",
-                    color: "var(--color-surface)",
-                  }}
-                >
+                <Button type="submit" variant="primary" className="text-xs">
                   Save Name
-                </button>
-                <button
+                </Button>
+                <Button
                   type="button"
+                  variant="secondary"
                   onClick={() => setIsRenamingList(false)}
-                  className="rounded border px-3 py-1.5 text-xs font-semibold"
-                  style={{
-                    borderColor: "var(--color-border)",
-                    background: "var(--color-surface)",
-                    color: "var(--color-text-secondary)",
-                  }}
+                  className="text-xs"
                 >
                   Cancel
-                </button>
+                </Button>
               </form>
             )}
           </section>
@@ -1031,11 +1003,10 @@ function SavedPlacesContent() {
             </p>
             <Link
               href="/"
-              className="inline-flex items-center gap-2 rounded px-5 py-2.5 text-sm font-semibold no-underline"
-              style={{
-                background: "var(--color-accent)",
-                color: "var(--color-surface)",
-              }}
+              className={buttonClassName({
+                variant: "primary",
+                className: "px-5 no-underline",
+              })}
             >
               <Compass size={16} />
               <span>Explore the Living Atlas</span>
@@ -1047,7 +1018,7 @@ function SavedPlacesContent() {
             <section
               className="mt-6 flex flex-col justify-between gap-4 rounded border px-5 py-3.5 sm:flex-row sm:items-center"
               style={{
-                background: "var(--color-surface-sunk)",
+                background: "var(--color-surface-alt)",
                 borderColor: "var(--color-border)",
               }}
             >
@@ -1343,7 +1314,7 @@ function SavedPlacesContent() {
                                 <span
                                   className="rounded px-2 py-0.5 text-[11px] font-semibold"
                                   style={{
-                                    background: "var(--color-surface-sunk)",
+                                    background: "var(--color-surface-alt)",
                                     color: "var(--color-ev-tradition)",
                                   }}
                                 >
@@ -1352,7 +1323,7 @@ function SavedPlacesContent() {
                                 <span
                                   className="rounded px-2 py-0.5 text-[11px] font-semibold"
                                   style={{
-                                    background: "var(--color-surface-sunk)",
+                                    background: "var(--color-surface-alt)",
                                     color: "var(--color-ev-tradition)",
                                   }}
                                 >
