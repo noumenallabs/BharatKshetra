@@ -57,10 +57,9 @@ export function htmlToText(html: string): string {
 
 /** Letters and digits only, footnote markers ("[1]", "[citation needed]") removed. */
 function squash(text: string): string {
-  return normalizeText(text.replace(/\[(\d+|[a-z ]+needed|note \d+)\]/gi, " ")).replace(
-    /[^\p{L}\p{N}]+/gu,
-    "",
-  );
+  return normalizeText(
+    text.replace(/\[(\d+|[a-z ]+needed|note \d+)\]/gi, " "),
+  ).replace(/[^\p{L}\p{N}]+/gu, "");
 }
 
 /**
@@ -80,8 +79,25 @@ const NUMBER = /\b\d+(?:[.,]\d+)?\b/g;
 // Capitalized words that are not sentence starts: names of people, dynasties, places, deities.
 const PROPER = /(?<![.!?]\s)(?<!^)\b[A-Z][a-z]{2,}(?:\s[A-Z][a-z]{2,})*/g;
 const STOP_PROPER = new Set([
-  "The", "This", "That", "Temple", "Mandir", "Sri", "Shri", "Shree", "Open", "Daily",
-  "Lord", "Goddess", "God", "Devi", "Swamy", "Swami", "Hindu", "Mondays", "Monday",
+  "The",
+  "This",
+  "That",
+  "Temple",
+  "Mandir",
+  "Sri",
+  "Shri",
+  "Shree",
+  "Open",
+  "Daily",
+  "Lord",
+  "Goddess",
+  "God",
+  "Devi",
+  "Swamy",
+  "Swami",
+  "Hindu",
+  "Mondays",
+  "Monday",
 ]);
 
 function canonicalTime(h: string, m: string, ampm?: string): string {
@@ -89,10 +105,18 @@ function canonicalTime(h: string, m: string, ampm?: string): string {
 }
 
 /** The parts of a claim a quote must contain for the claim to count as supported. */
-export function claimAtoms(claim: string): { times: string[]; numbers: string[]; names: string[] } {
-  const times = [...claim.matchAll(TIME)].map((m) => canonicalTime(m[1], m[2], m[3]));
+export function claimAtoms(claim: string): {
+  times: string[];
+  numbers: string[];
+  names: string[];
+} {
+  const times = [...claim.matchAll(TIME)].map((m) =>
+    canonicalTime(m[1], m[2], m[3]),
+  );
   const withoutTimes = claim.replace(TIME, " ");
-  const numbers = [...withoutTimes.matchAll(NUMBER)].map((m) => m[0].replace(/,/g, ""));
+  const numbers = [...withoutTimes.matchAll(NUMBER)].map((m) =>
+    m[0].replace(/,/g, ""),
+  );
   const names = [...claim.matchAll(PROPER)]
     .map((m) => m[0])
     .filter((n) => !STOP_PROPER.has(n.split(" ")[0]) || n.includes(" "));
@@ -112,20 +136,28 @@ export interface SupportResult {
 export function claimSupported(claim: string, quote: string): SupportResult {
   const atoms = claimAtoms(claim);
   const q = normalizeText(quote);
-  const qTimes = new Set([...quote.matchAll(TIME)].map((m) => canonicalTime(m[1], m[2], m[3])));
-  const qTimesNoMeridiem = new Set([...qTimes].map((t) => t.replace(/(am|pm)$/, "")));
+  const qTimes = new Set(
+    [...quote.matchAll(TIME)].map((m) => canonicalTime(m[1], m[2], m[3])),
+  );
+  const qTimesNoMeridiem = new Set(
+    [...qTimes].map((t) => t.replace(/(am|pm)$/, "")),
+  );
   const qNumbers = new Set(
-    [...quote.replace(TIME, " ").matchAll(NUMBER)].map((m) => m[0].replace(/,/g, "")),
+    [...quote.replace(TIME, " ").matchAll(NUMBER)].map((m) =>
+      m[0].replace(/,/g, ""),
+    ),
   );
 
   const missing: string[] = [];
   for (const t of atoms.times) {
-    if (!qTimes.has(t) && !qTimesNoMeridiem.has(t.replace(/(am|pm)$/, ""))) missing.push(t);
+    if (!qTimes.has(t) && !qTimesNoMeridiem.has(t.replace(/(am|pm)$/, "")))
+      missing.push(t);
   }
   for (const n of atoms.numbers) if (!qNumbers.has(n)) missing.push(n);
   const missingNames = atoms.names.filter((n) => !q.includes(normalizeText(n)));
   const nameOk =
-    atoms.names.length === 0 || missingNames.length <= Math.floor(atoms.names.length * 0.4);
+    atoms.names.length === 0 ||
+    missingNames.length <= Math.floor(atoms.names.length * 0.4);
   if (!nameOk) missing.push(...missingNames);
   return { supported: missing.length === 0, missing };
 }
@@ -133,6 +165,10 @@ export function claimSupported(claim: string, quote: string): SupportResult {
 /** Clock times in free text: how hours hide inside a summary. */
 export function mentionsOpeningHours(text: string | null | undefined): boolean {
   if (!text) return false;
-  return /\b\d{1,2}(?::|\.)\d{2}\s*(a\.?m\.?|p\.?m\.?)/i.test(text) ||
-    /\b(open|opens|timings?|darshan hours)\b[^.]{0,40}\b\d{1,2}\s*(a\.?m\.?|p\.?m\.?)/i.test(text);
+  return (
+    /\b\d{1,2}(?::|\.)\d{2}\s*(a\.?m\.?|p\.?m\.?)/i.test(text) ||
+    /\b(open|opens|timings?|darshan hours)\b[^.]{0,40}\b\d{1,2}\s*(a\.?m\.?|p\.?m\.?)/i.test(
+      text,
+    )
+  );
 }

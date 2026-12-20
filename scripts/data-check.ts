@@ -42,7 +42,9 @@ const git = (...a: string[]) =>
 
 function listAt(ref: string | null, dir: string): string[] {
   if (ref === null) {
-    return git("ls-files", "-z", "--", dir).split("\0").filter((p) => p.endsWith(".json"));
+    return git("ls-files", "-z", "--", dir)
+      .split("\0")
+      .filter((p) => p.endsWith(".json"));
   }
   try {
     return git("ls-tree", "-r", "--name-only", "-z", ref, "--", dir)
@@ -98,8 +100,13 @@ function sample<T>(items: T[], n: number, seed: string): T[] {
     .map((x) => x.item);
 }
 
-async function fetchGrounding(records: SeedTempleRecord[], seed: string): Promise<Finding[]> {
-  const evidence = records.flatMap((r) => (r.evidence ?? []).map((e) => ({ r, e })));
+async function fetchGrounding(
+  records: SeedTempleRecord[],
+  seed: string,
+): Promise<Finding[]> {
+  const evidence = records.flatMap((r) =>
+    (r.evidence ?? []).map((e) => ({ r, e })),
+  );
   const picked = sample(evidence, sampleSize, seed);
   const failures: string[] = [];
   const pages = new Map<string, string | null>();
@@ -116,10 +123,14 @@ async function fetchGrounding(records: SeedTempleRecord[], seed: string): Promis
       }
     }
     const page = pages.get(e.source_url);
-    if (page === null || page === undefined) failures.push(`${r.slug}: could not fetch ${e.source_url}`);
-    else if (!quoteInSource(e.quote, page)) failures.push(`${r.slug}: ${e.field} quote not found on ${e.source_url}`);
+    if (page === null || page === undefined)
+      failures.push(`${r.slug}: could not fetch ${e.source_url}`);
+    else if (!quoteInSource(e.quote, page))
+      failures.push(`${r.slug}: ${e.field} quote not found on ${e.source_url}`);
   }
-  console.log(`Online grounding: ${picked.length - failures.length}/${picked.length} sampled quotes found on their pages.`);
+  console.log(
+    `Online grounding: ${picked.length - failures.length}/${picked.length} sampled quotes found on their pages.`,
+  );
   return failures.length === 0
     ? []
     : [
@@ -132,7 +143,10 @@ async function fetchGrounding(records: SeedTempleRecord[], seed: string): Promis
       ];
 }
 
-function markdown(findings: Finding[], stats: ReturnType<typeof analyzeTempleBatch>["stats"]): string {
+function markdown(
+  findings: Finding[],
+  stats: ReturnType<typeof analyzeTempleBatch>["stats"],
+): string {
   const errors = findings.filter((f) => f.severity === "error");
   const warnings = findings.filter((f) => f.severity === "warning");
   const lines = [
@@ -160,7 +174,14 @@ function markdown(findings: Finding[], stats: ReturnType<typeof analyzeTempleBat
     for (const f of list) {
       lines.push(`- **${f.code}**: ${f.message}`);
       if (f.slugs?.length) {
-        lines.push(`  - e.g. ${f.slugs.slice(0, 8).map((s) => `\`${s}\``).join(", ")}${f.slugs.length > 8 ? ` … (+${f.slugs.length - 8})` : ""}`);
+        lines.push(
+          `  - e.g. ${f.slugs
+            .slice(0, 8)
+            .map((s) => `\`${s}\``)
+            .join(
+              ", ",
+            )}${f.slugs.length > 8 ? ` … (+${f.slugs.length - 8})` : ""}`,
+        );
       }
     }
     lines.push("");
@@ -182,7 +203,10 @@ async function main() {
   const { ROUTES_DATA } = await import("../src/data/routes");
   const { ALL_MOCK_TEMPLES } = await import("../src/lib/data/mock-temples");
   const known = new Set<string>(headRecords.map((r) => r.slug));
-  for (const t of Object.values(ALL_MOCK_TEMPLES) as Array<{ slug?: string; id?: string }>) {
+  for (const t of Object.values(ALL_MOCK_TEMPLES) as Array<{
+    slug?: string;
+    id?: string;
+  }>) {
     const s = String(t.slug || t.id || "");
     if (s) known.add(s.toLowerCase().replace(/[^a-z0-9-]/g, "-"));
   }
@@ -196,15 +220,22 @@ async function main() {
   );
 
   if (fetchMode) {
-    const baseKeys = new Set(baseRecords.map((r) => `${r.state_slug}:${r.slug}`));
-    const changed = headRecords.filter((r) => !baseKeys.has(`${r.state_slug}:${r.slug}`) || r.evidence?.length);
-    findings.push(...(await fetchGrounding(changed, git("rev-parse", "HEAD").trim())));
+    const baseKeys = new Set(
+      baseRecords.map((r) => `${r.state_slug}:${r.slug}`),
+    );
+    const changed = headRecords.filter(
+      (r) => !baseKeys.has(`${r.state_slug}:${r.slug}`) || r.evidence?.length,
+    );
+    findings.push(
+      ...(await fetchGrounding(changed, git("rev-parse", "HEAD").trim())),
+    );
   }
 
   const report = markdown(findings, result.stats);
   console.log(report);
   if (reportPath) writeFileSync(reportPath, report + "\n");
-  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + "\n");
+  if (process.env.GITHUB_STEP_SUMMARY)
+    appendFileSync(process.env.GITHUB_STEP_SUMMARY, report + "\n");
   if (findings.some((f) => f.severity === "error")) process.exitCode = 1;
 }
 

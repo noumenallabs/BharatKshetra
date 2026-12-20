@@ -27,31 +27,58 @@ const subject = {
 // ── Source specificity ──────────────────────────────────────────────────────
 
 test("an OpenStreetMap feature or Wikidata item identifies the temple", () => {
-  assert.equal(classifySource("https://www.openstreetmap.org/node/123456", subject).specific, true);
-  assert.equal(classifySource("https://www.openstreetmap.org/way/42", subject).specific, true);
-  assert.equal(classifySource("https://www.wikidata.org/wiki/Q12345", subject).specific, true);
-  assert.equal(classifySource("https://www.openstreetmap.org/search?query=temple", subject).specific, false);
-  assert.equal(classifySource("https://www.wikidata.org/wiki/Special:Search", subject).specific, false);
+  assert.equal(
+    classifySource("https://www.openstreetmap.org/node/123456", subject)
+      .specific,
+    true,
+  );
+  assert.equal(
+    classifySource("https://www.openstreetmap.org/way/42", subject).specific,
+    true,
+  );
+  assert.equal(
+    classifySource("https://www.wikidata.org/wiki/Q12345", subject).specific,
+    true,
+  );
+  assert.equal(
+    classifySource("https://www.openstreetmap.org/search?query=temple", subject)
+      .specific,
+    false,
+  );
+  assert.equal(
+    classifySource("https://www.wikidata.org/wiki/Special:Search", subject)
+      .specific,
+    false,
+  );
 });
 
 test("a Wikipedia article counts only when it is about the temple", () => {
   assert.equal(
-    classifySource("https://en.wikipedia.org/wiki/Kaitabheshwara_Temple", subject).specific,
+    classifySource(
+      "https://en.wikipedia.org/wiki/Kaitabheshwara_Temple",
+      subject,
+    ).specific,
     true,
   );
   // Same temple, another romanization.
   assert.equal(
-    classifySource("https://en.wikipedia.org/wiki/Kaitabheshvara_Temple", subject).specific,
+    classifySource(
+      "https://en.wikipedia.org/wiki/Kaitabheshvara_Temple",
+      subject,
+    ).specific,
     true,
   );
   const town = classifySource("https://en.wikipedia.org/wiki/Kubatur", subject);
   assert.equal(town.specific, false);
   assert.match(town.reason, /does not name this temple/);
-  const topic = classifySource("https://en.wikipedia.org/wiki/Religion_in_Mizoram", {
-    name_en: "Durga Mandir, Tuipang",
-    locality_en: "Tuipang",
-    state_slug: "mizoram",
-  });
+  const topic = classifySource(
+    "https://en.wikipedia.org/wiki/Religion_in_Mizoram",
+    {
+      name_en: "Durga Mandir, Tuipang",
+      locality_en: "Tuipang",
+      state_slug: "mizoram",
+    },
+  );
   assert.equal(topic.specific, false);
   assert.match(topic.reason, /topic article/);
 });
@@ -68,14 +95,21 @@ test("a portal's home page is not evidence, however official the host", () => {
   const home = classifySource("https://siaha.nic.in/", subject);
   assert.equal(home.specific, false);
   assert.equal(home.kind, "official_page");
-  assert.equal(classifySource("https://siaha.nic.in/tourist-place/durga-mandir/", subject).specific, true);
+  assert.equal(
+    classifySource("https://siaha.nic.in/tourist-place/durga-mandir/", subject)
+      .specific,
+    true,
+  );
   assert.equal(classifySource("not a url", subject).kind, "invalid");
   assert.equal(classifySource("ftp://example.org/x", subject).specific, false);
   assert.equal(classifySource(null, subject).specific, false);
 });
 
 test("transliteration folding joins common romanization variants", () => {
-  assert.equal(foldTransliteration("Kaitabheshwara"), foldTransliteration("Kaitabheshvara"));
+  assert.equal(
+    foldTransliteration("Kaitabheshwara"),
+    foldTransliteration("Kaitabheshvara"),
+  );
   assert.equal(foldTransliteration("Sree"), foldTransliteration("Sri"));
   assert.notEqual(foldTransliteration("Shiva"), foldTransliteration("Vishnu"));
 });
@@ -86,25 +120,51 @@ test("a quote is found despite markup, punctuation and footnote noise", () => {
   const page = htmlToText(
     "<p>The temple was built by the <b>Kadamba</b> kings in 1105&nbsp;CE.[3] It faces east.</p>",
   );
-  assert.equal(quoteInSource("built by the Kadamba kings in 1105 CE. It faces east", page), true);
-  assert.equal(quoteInSource("built by the Hoysala kings in 1105 CE", page), false);
-  assert.equal(quoteInSource("faces east", page), false, "too short to identify");
+  assert.equal(
+    quoteInSource("built by the Kadamba kings in 1105 CE. It faces east", page),
+    true,
+  );
+  assert.equal(
+    quoteInSource("built by the Hoysala kings in 1105 CE", page),
+    false,
+  );
+  assert.equal(
+    quoteInSource("faces east", page),
+    false,
+    "too short to identify",
+  );
 });
 
 test("a claim is supported only when its numbers, times and names are in the quote", () => {
-  const quote = "The temple was built by the Kadamba kings in 1105 CE and is open 6:00 AM to 12:00 PM.";
-  assert.equal(claimSupported("Built by the Kadamba kings in 1105 CE.", quote).supported, true);
+  const quote =
+    "The temple was built by the Kadamba kings in 1105 CE and is open 6:00 AM to 12:00 PM.";
+  assert.equal(
+    claimSupported("Built by the Kadamba kings in 1105 CE.", quote).supported,
+    true,
+  );
   const year = claimSupported("Built by the Kadamba kings in 1150 CE.", quote);
   assert.equal(year.supported, false);
   assert.deepEqual(year.missing, ["1150"]);
-  assert.equal(claimSupported("Open 6:00 AM to 12:00 PM.", quote).supported, true);
-  assert.equal(claimSupported("Open 6:30 AM to 11:00 AM.", quote).supported, false);
-  const names = claimSupported("Founded by Raja Krishnadevaraya of Vijayanagara.", quote);
+  assert.equal(
+    claimSupported("Open 6:00 AM to 12:00 PM.", quote).supported,
+    true,
+  );
+  assert.equal(
+    claimSupported("Open 6:30 AM to 11:00 AM.", quote).supported,
+    false,
+  );
+  const names = claimSupported(
+    "Founded by Raja Krishnadevaraya of Vijayanagara.",
+    quote,
+  );
   assert.equal(names.supported, false);
 });
 
 test("opening hours are recognized inside free text", () => {
-  assert.equal(mentionsOpeningHours("Open daily 6:30 AM–11:00 AM and 5 PM–7 PM."), true);
+  assert.equal(
+    mentionsOpeningHours("Open daily 6:30 AM–11:00 AM and 5 PM–7 PM."),
+    true,
+  );
   assert.equal(mentionsOpeningHours("Darshan hours: 7 am to noon"), true);
   assert.equal(mentionsOpeningHours("A hilltop shrine to Durga."), false);
   assert.equal(mentionsOpeningHours(null), false);
@@ -113,7 +173,9 @@ test("opening hours are recognized inside free text", () => {
 // ── Batch gate ──────────────────────────────────────────────────────────────
 
 let nodeId = 1000;
-function rec(overrides: Partial<SeedTempleRecord> & { slug: string }): SeedTempleRecord {
+function rec(
+  overrides: Partial<SeedTempleRecord> & { slug: string },
+): SeedTempleRecord {
   nodeId += 1;
   return {
     name_en: `Temple ${overrides.slug}`,
@@ -128,11 +190,19 @@ function rec(overrides: Partial<SeedTempleRecord> & { slug: string }): SeedTempl
 }
 
 const codes = (r: ReturnType<typeof analyzeTempleBatch>) =>
-  r.findings.filter((f) => f.severity === "error").map((f) => f.code).sort();
+  r.findings
+    .filter((f) => f.severity === "error")
+    .map((f) => f.code)
+    .sort();
 
 test("a pin with a feature-level source and no history passes", () => {
-  const base = [rec({ slug: "a", name_en: "Ganesha Temple, Alpha", latitude: 12 })];
-  const head = [...base, rec({ slug: "b", name_en: "Hanuman Mandir, Beta", latitude: 14 })];
+  const base = [
+    rec({ slug: "a", name_en: "Ganesha Temple, Alpha", latitude: 12 }),
+  ];
+  const head = [
+    ...base,
+    rec({ slug: "b", name_en: "Hanuman Mandir, Beta", latitude: 14 }),
+  ];
   const r = analyzeTempleBatch(base, head);
   assert.deepEqual(codes(r), []);
   assert.equal(r.stats.added, 1);
@@ -150,7 +220,11 @@ test("generic sources, concentration and ungrounded history fail", () => {
     }),
   );
   const r = analyzeTempleBatch([], head);
-  assert.deepEqual(codes(r), ["GENERIC_SOURCE", "SOURCE_CONCENTRATION", "UNGROUNDED_CLAIM"]);
+  assert.deepEqual(codes(r), [
+    "GENERIC_SOURCE",
+    "SOURCE_CONCENTRATION",
+    "UNGROUNDED_CLAIM",
+  ]);
 });
 
 test("history with a grounded quote from a specific source passes", () => {
@@ -199,11 +273,23 @@ test("a quote that lacks the claim's year does not ground it", () => {
 });
 
 test("non-Hindu sites and duplicates are rejected", () => {
-  const base = [rec({ slug: "v", name_en: "Venkateswara Temple, Hill", latitude: 13, longitude: 77 })];
+  const base = [
+    rec({
+      slug: "v",
+      name_en: "Venkateswara Temple, Hill",
+      latitude: 13,
+      longitude: 77,
+    }),
+  ];
   const head = [
     ...base,
     rec({ slug: "c", name_en: "St. Mary's Church", latitude: 15 }),
-    rec({ slug: "v2", name_en: "Sri Venkateswara Swamy Temple Hill", latitude: 13.001, longitude: 77 }),
+    rec({
+      slug: "v2",
+      name_en: "Sri Venkateswara Swamy Temple Hill",
+      latitude: 13.001,
+      longitude: 77,
+    }),
   ];
   const r = analyzeTempleBatch(base, head);
   assert.deepEqual(codes(r), ["DUPLICATE", "NOT_A_HINDU_SHRINE"]);
@@ -217,12 +303,20 @@ test("edits are judged only on the fields they change", () => {
   });
   const renamed = { ...before, name_en: "Renamed Temple" };
   assert.deepEqual(codes(analyzeTempleBatch([before], [renamed])), []);
-  const newHistory = { ...before, historical_claim: "Built in 1500 by a chieftain." };
-  assert.deepEqual(codes(analyzeTempleBatch([before], [newHistory])), ["UNGROUNDED_CLAIM"]);
+  const newHistory = {
+    ...before,
+    historical_claim: "Built in 1500 by a chieftain.",
+  };
+  assert.deepEqual(codes(analyzeTempleBatch([before], [newHistory])), [
+    "UNGROUNDED_CLAIM",
+  ]);
 });
 
 test("oversized batches fail and surges and boilerplate warn", () => {
-  const towns = Array.from({ length: 30 }, (_, i) => `Placename${String.fromCharCode(65 + (i % 26))}${i}`);
+  const towns = Array.from(
+    { length: 30 },
+    (_, i) => `Placename${String.fromCharCode(65 + (i % 26))}${i}`,
+  );
   const head = towns.map((t, i) =>
     rec({
       slug: `m${i}`,
@@ -239,7 +333,9 @@ test("oversized batches fail and surges and boilerplate warn", () => {
     templatedSkeletonMax: 20,
   });
   assert.ok(codes(r).includes("BATCH_TOO_LARGE"));
-  const warnings = r.findings.filter((f) => f.severity === "warning").map((f) => f.code);
+  const warnings = r.findings
+    .filter((f) => f.severity === "warning")
+    .map((f) => f.code);
   assert.ok(warnings.includes("STATE_SURGE"));
   assert.ok(warnings.includes("TEMPLATED_TEXT"));
 });
@@ -252,16 +348,25 @@ test("new circuits need a source, a state and stops that are known temples", () 
   const good = {
     slug: "new",
     stateSlug: "karnataka",
-    sources: [{ title: "Karnataka Tourism", url: "https://karnatakatourism.org/circuits/hampi" }],
+    sources: [
+      {
+        title: "Karnataka Tourism",
+        url: "https://karnatakatourism.org/circuits/hampi",
+      },
+    ],
     waypoints: [{ templeSlug: "hampi-virupaksha" }],
   };
   assert.deepEqual(analyzeRouteBatch(new Set(), [good], known, states), []);
   const bad = { slug: "bad", waypoints: [{ templeSlug: "missing-temple" }] };
   const findings = analyzeRouteBatch(new Set(), [good, bad], known, states);
-  assert.deepEqual(
-    findings.map((f) => f.code).sort(),
-    ["ROUTE_NO_STATE", "ROUTE_UNKNOWN_STOP", "ROUTE_UNSOURCED"],
-  );
+  assert.deepEqual(findings.map((f) => f.code).sort(), [
+    "ROUTE_NO_STATE",
+    "ROUTE_UNKNOWN_STOP",
+    "ROUTE_UNSOURCED",
+  ]);
   // Existing circuits are not re-judged.
-  assert.deepEqual(analyzeRouteBatch(new Set(["bad"]), [bad], known, states), []);
+  assert.deepEqual(
+    analyzeRouteBatch(new Set(["bad"]), [bad], known, states),
+    [],
+  );
 });

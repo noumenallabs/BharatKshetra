@@ -43,12 +43,12 @@ Not every temple has a Wikipedia article; most village and neighbourhood
 temples have none. They still belong on the map, with no more than their
 evidence supports.
 
-| The record claims | Enough evidence | Tier |
-|---|---|---|
-| A temple exists here (pin + name) | One of: its OpenStreetMap feature; its Wikidata item; an entry in an official temple register (AP Endowments, TN HR&CE); a community submission with coordinates and a photo | community pin |
-| Deity, tradition, setting | A register or OSM tag stating it, or a quote from a specific source | corroborated |
-| Opening hours, festivals | A temple-board or official page, a photo of the signboard, or a recent community report, **quoted** | corroborated |
-| History, founding, patronage | A source that states it (inscription, scholarship, official record), **quoted**, and classified by evidence type | governed / source-attributed |
+| The record claims                 | Enough evidence                                                                                                                                                              | Tier                         |
+| --------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
+| A temple exists here (pin + name) | One of: its OpenStreetMap feature; its Wikidata item; an entry in an official temple register (AP Endowments, TN HR&CE); a community submission with coordinates and a photo | community pin                |
+| Deity, tradition, setting         | A register or OSM tag stating it, or a quote from a specific source                                                                                                          | corroborated                 |
+| Opening hours, festivals          | A temple-board or official page, a photo of the signboard, or a recent community report, **quoted**                                                                          | corroborated                 |
+| History, founding, patronage      | A source that states it (inscription, scholarship, official record), **quoted**, and classified by evidence type                                                             | governed / source-attributed |
 
 Tiers are the existing ones (`src/lib/ingest/evidence-tier.ts`): a record rises
 only when better evidence arrives. A community pin publishes name and location
@@ -77,6 +77,7 @@ only.
 
    A field that fails is dropped. This is what removes invented hours and
    histories, at any volume, for almost no cost.
+
 4. **Verify (model, separate from the extractor).** A second model sees only
    the stored page and one claim and answers supported or not. It runs on a
    sample of every batch and on every history claim and flagship temple.
@@ -102,27 +103,27 @@ Code: `src/lib/ingest/quality/` and `scripts/data-check.ts`.
 
 ### Errors (block merge)
 
-| Rule | Check | Code |
-|---|---|---|
-| **P1** | Every new record, and every record whose `source_url` changes, cites a source about **that** temple: an OSM node/way/relation, a Wikidata item, a Wikipedia article whose title names the temple, or a page below a site's home page. Town articles, "Religion in …" articles and home pages fail, however official the host. | `GENERIC_SOURCE` |
-| **P2** | One URL backs at most **5** new records. | `SOURCE_CONCENTRATION` |
-| **P5** | At most **1,000** new records per PR. Split large work by state. | `BATCH_TOO_LARGE` |
-| **G1** | A new or changed `historical_claim` has an `evidence` entry for that field. | `UNGROUNDED_CLAIM` |
-| **G2** | New or changed opening hours (`opening_hours`, or clock times inside `summary_en`) have an `evidence` entry for `opening_hours`. | `UNGROUNDED_CLAIM` |
-| **G3** | Each such entry has a quote of at least 20 characters, from a source that passes P1, that contains the claim's numbers, times, years and most of its names. | `UNGROUNDED_CLAIM` |
-| **S1** | The name does not read as a non-Hindu site or a non-shrine (`faith-scope.ts`, `shrine-scope.ts`). | `NOT_A_HINDU_SHRINE` |
-| **D1** | No new record has the same distinctive name as a record in the same district within 500 m. | `DUPLICATE` |
-| **C1** | A new circuit cites at least one source page (not a home page) showing it is a recognised route. | `ROUTE_UNSOURCED` |
-| **C2** | A new circuit has a valid `stateSlug`. | `ROUTE_NO_STATE` |
-| **C3** | Every stop of a new circuit names a temple slug that exists in the seed data, exactly. | `ROUTE_UNKNOWN_STOP` |
+| Rule   | Check                                                                                                                                                                                                                                                                                                                         | Code                   |
+| ------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------- |
+| **P1** | Every new record, and every record whose `source_url` changes, cites a source about **that** temple: an OSM node/way/relation, a Wikidata item, a Wikipedia article whose title names the temple, or a page below a site's home page. Town articles, "Religion in …" articles and home pages fail, however official the host. | `GENERIC_SOURCE`       |
+| **P2** | One URL backs at most **5** new records.                                                                                                                                                                                                                                                                                      | `SOURCE_CONCENTRATION` |
+| **P5** | At most **1,000** new records per PR. Split large work by state.                                                                                                                                                                                                                                                              | `BATCH_TOO_LARGE`      |
+| **G1** | A new or changed `historical_claim` has an `evidence` entry for that field.                                                                                                                                                                                                                                                   | `UNGROUNDED_CLAIM`     |
+| **G2** | New or changed opening hours (`opening_hours`, or clock times inside `summary_en`) have an `evidence` entry for `opening_hours`.                                                                                                                                                                                              | `UNGROUNDED_CLAIM`     |
+| **G3** | Each such entry has a quote of at least 20 characters, from a source that passes P1, that contains the claim's numbers, times, years and most of its names.                                                                                                                                                                   | `UNGROUNDED_CLAIM`     |
+| **S1** | The name does not read as a non-Hindu site or a non-shrine (`faith-scope.ts`, `shrine-scope.ts`).                                                                                                                                                                                                                             | `NOT_A_HINDU_SHRINE`   |
+| **D1** | No new record has the same distinctive name as a record in the same district within 500 m.                                                                                                                                                                                                                                    | `DUPLICATE`            |
+| **C1** | A new circuit cites at least one source page (not a home page) showing it is a recognised route.                                                                                                                                                                                                                              | `ROUTE_UNSOURCED`      |
+| **C2** | A new circuit has a valid `stateSlug`.                                                                                                                                                                                                                                                                                        | `ROUTE_NO_STATE`       |
+| **C3** | Every stop of a new circuit names a temple slug that exists in the seed data, exactly.                                                                                                                                                                                                                                        | `ROUTE_UNKNOWN_STOP`   |
 
 ### Warnings (shown to the reviewer)
 
-| Rule | Check | Code |
-|---|---|---|
-| **D2** | Same name as a record in the same district, 500 m–2 km away. | `POSSIBLE_DUPLICATE` |
-| **W1** | A state gains more than 50 records and more than it already had. Compare with an independent count before merging. | `STATE_SURGE` |
-| **W3** | More than 20 new summaries share one sentence pattern with only names and numbers swapped: generated boilerplate. | `TEMPLATED_TEXT` |
+| Rule   | Check                                                                                                              | Code                 |
+| ------ | ------------------------------------------------------------------------------------------------------------------ | -------------------- |
+| **D2** | Same name as a record in the same district, 500 m–2 km away.                                                       | `POSSIBLE_DUPLICATE` |
+| **W1** | A state gains more than 50 records and more than it already had. Compare with an independent count before merging. | `STATE_SURGE`        |
+| **W3** | More than 20 new summaries share one sentence pattern with only names and numbers swapped: generated boilerplate.  | `TEMPLATED_TEXT`     |
 
 ### Online grounding
 

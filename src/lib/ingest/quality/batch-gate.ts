@@ -95,19 +95,25 @@ export interface GateResult {
   };
 }
 
-const key = (r: { state_slug: string; slug: string }) => `${r.state_slug}:${r.slug}`;
+const key = (r: { state_slug: string; slug: string }) =>
+  `${r.state_slug}:${r.slug}`;
 
 /** Factual fields that need evidence when a change sets or alters them. */
 const EVIDENCED_FIELDS = ["historical_claim", "opening_hours"] as const;
 
-function factualValue(r: SeedTempleRecord, field: (typeof EVIDENCED_FIELDS)[number]): string | null {
+function factualValue(
+  r: SeedTempleRecord,
+  field: (typeof EVIDENCED_FIELDS)[number],
+): string | null {
   if (field === "historical_claim") {
     const v = r.historical_claim?.trim();
     return v ? v : null;
   }
   if (r.opening_hours?.trim()) return r.opening_hours.trim();
   // Hours written into the summary count as an hours claim.
-  return mentionsOpeningHours(r.summary_en) ? (r.summary_en ?? "").trim() : null;
+  return mentionsOpeningHours(r.summary_en)
+    ? (r.summary_en ?? "").trim()
+    : null;
 }
 
 function checkEvidence(
@@ -127,7 +133,8 @@ function checkEvidence(
     return `${field} evidence quote is shorter than ${MIN_QUOTE_CHARS} characters`;
   }
   const spec = classifySource(first.source_url, r);
-  if (!spec.specific) return `${field} evidence source is not about this temple: ${spec.reason}`;
+  if (!spec.specific)
+    return `${field} evidence source is not about this temple: ${spec.reason}`;
   const missing = claimSupported(value, first.quote).missing;
   return `${field} says things its quote does not: ${missing.slice(0, 5).join(", ")}`;
 }
@@ -143,7 +150,10 @@ export function summarySkeleton(r: SeedTempleRecord): string | null {
     .slice(0, 160);
 }
 
-function changedFields(before: SeedTempleRecord, after: SeedTempleRecord): Set<string> {
+function changedFields(
+  before: SeedTempleRecord,
+  after: SeedTempleRecord,
+): Set<string> {
   const fields = new Set<string>();
   const keys = new Set([...Object.keys(before), ...Object.keys(after)]);
   for (const k of keys) {
@@ -169,7 +179,11 @@ export function analyzeTempleBatch(
   const findings: Finding[] = [];
   const baseByKey = new Map(base.map((r) => [key(r), r]));
   const added: SeedTempleRecord[] = [];
-  const modified: Array<{ before: SeedTempleRecord; after: SeedTempleRecord; fields: Set<string> }> = [];
+  const modified: Array<{
+    before: SeedTempleRecord;
+    after: SeedTempleRecord;
+    fields: Set<string>;
+  }> = [];
   for (const r of head) {
     const before = baseByKey.get(key(r));
     if (!before) added.push(r);
@@ -211,7 +225,10 @@ export function analyzeTempleBatch(
         .replace(/"[^"]*"/, "…");
       flag("GENERIC_SOURCE", reason, r.slug);
     }
-    sourceUse.set(r.source_url, [...(sourceUse.get(r.source_url) ?? []), r.slug]);
+    sourceUse.set(r.source_url, [
+      ...(sourceUse.get(r.source_url) ?? []),
+      r.slug,
+    ]);
   }
 
   // P2 — one page cannot vouch for many temples.
@@ -232,7 +249,10 @@ export function analyzeTempleBatch(
   }
 
   // G1–G3 — history and hours need a quote that contains them.
-  const evidenceTargets: Array<{ r: SeedTempleRecord; fields: Array<(typeof EVIDENCED_FIELDS)[number]> }> = [
+  const evidenceTargets: Array<{
+    r: SeedTempleRecord;
+    fields: Array<(typeof EVIDENCED_FIELDS)[number]>;
+  }> = [
     ...added.map((r) => ({ r, fields: [...EVIDENCED_FIELDS] })),
     ...modified.map((m) => ({
       r: m.after,
@@ -249,7 +269,8 @@ export function analyzeTempleBatch(
       const value = factualValue(r, f);
       if (!value) continue;
       const problem = checkEvidence(r, f, value);
-      if (problem) flag("UNGROUNDED_CLAIM", problem.replace(/: .*$/, ""), r.slug);
+      if (problem)
+        flag("UNGROUNDED_CLAIM", problem.replace(/: .*$/, ""), r.slug);
     }
   }
 
@@ -258,12 +279,21 @@ export function analyzeTempleBatch(
     const faith = nonHinduFaith(r.name_en, r.name_local);
     if (faith) flag("NOT_A_HINDU_SHRINE", `name reads as ${faith}`, r.slug);
     const kind = nonShrineKind(r.name_en);
-    if (kind) flag("NOT_A_HINDU_SHRINE", `name reads as a ${kind.replace("_", " ")}`, r.slug);
+    if (kind)
+      flag(
+        "NOT_A_HINDU_SHRINE",
+        `name reads as a ${kind.replace("_", " ")}`,
+        r.slug,
+      );
   }
 
   // D1 — no duplicates of what exists or of each other.
-  const byDistrict = new Map<string, ReturnType<typeof buildCoarseDistrictIndex>>();
-  const districtKey = (r: SeedTempleRecord) => `${r.state_slug}:${r.district_slug}`;
+  const byDistrict = new Map<
+    string,
+    ReturnType<typeof buildCoarseDistrictIndex>
+  >();
+  const districtKey = (r: SeedTempleRecord) =>
+    `${r.state_slug}:${r.district_slug}`;
   for (const r of head) {
     if (!baseByKey.has(key(r))) continue;
     const dk = districtKey(r);
@@ -279,9 +309,17 @@ export function analyzeTempleBatch(
       idx,
     );
     if (dup?.tier === "merge") {
-      flag("DUPLICATE", "same name as a record in the same district, within 500 m", `${r.slug} = ${dup.matchedEntityId}`);
+      flag(
+        "DUPLICATE",
+        "same name as a record in the same district, within 500 m",
+        `${r.slug} = ${dup.matchedEntityId}`,
+      );
     } else if (dup?.tier === "review") {
-      flag("POSSIBLE_DUPLICATE", "same name as a record in the same district, 500 m–2 km apart", `${r.slug} ≈ ${dup.matchedEntityId}`);
+      flag(
+        "POSSIBLE_DUPLICATE",
+        "same name as a record in the same district, 500 m–2 km apart",
+        `${r.slug} ≈ ${dup.matchedEntityId}`,
+      );
     }
     addToCoarseDistrictIndex(idx, entity(r));
     byDistrict.set(dk, idx);
@@ -289,13 +327,16 @@ export function analyzeTempleBatch(
 
   // W1 — growth far beyond what a state had.
   const baseByState: Record<string, number> = {};
-  for (const r of base) baseByState[r.state_slug] = (baseByState[r.state_slug] ?? 0) + 1;
+  for (const r of base)
+    baseByState[r.state_slug] = (baseByState[r.state_slug] ?? 0) + 1;
   const addedByState: Record<string, number> = {};
-  for (const r of added) addedByState[r.state_slug] = (addedByState[r.state_slug] ?? 0) + 1;
+  for (const r of added)
+    addedByState[r.state_slug] = (addedByState[r.state_slug] ?? 0) + 1;
   const surges = Object.entries(addedByState)
     .filter(
       ([s, n]) =>
-        n > config.stateSurgeMinAdded && n > (baseByState[s] ?? 0) * config.stateSurgeRatio,
+        n > config.stateSurgeMinAdded &&
+        n > (baseByState[s] ?? 0) * config.stateSurgeRatio,
     )
     .map(([s, n]) => `${s} +${n} (had ${baseByState[s] ?? 0})`);
   if (surges.length > 0) {
@@ -312,7 +353,9 @@ export function analyzeTempleBatch(
     const s = summarySkeleton(r);
     if (s) skeletons.set(s, [...(skeletons.get(s) ?? []), r.slug]);
   }
-  const templated = [...skeletons.values()].filter((v) => v.length > config.templatedSkeletonMax);
+  const templated = [...skeletons.values()].filter(
+    (v) => v.length > config.templatedSkeletonMax,
+  );
   if (templated.length > 0) {
     findings.push({
       severity: "warning",
@@ -322,9 +365,13 @@ export function analyzeTempleBatch(
     });
   }
 
-  const severityOf: Record<string, Finding["severity"]> = { POSSIBLE_DUPLICATE: "warning" };
+  const severityOf: Record<string, Finding["severity"]> = {
+    POSSIBLE_DUPLICATE: "warning",
+  };
   for (const [code, byReason] of perRecord) {
-    const total = new Set([...byReason.values()].flat().map((v) => v.split(" ")[0])).size;
+    const total = new Set(
+      [...byReason.values()].flat().map((v) => v.split(" ")[0]),
+    ).size;
     const reasons = [...byReason.entries()]
       .sort((a, b) => b[1].length - a[1].length)
       .slice(0, 5)
@@ -385,7 +432,8 @@ export function analyzeRouteBatch(
     if (!good) unsourced.push(r.slug);
     if (!r.stateSlug || !validStates.has(r.stateSlug)) noState.push(r.slug);
     for (const w of r.waypoints) {
-      if (!knownTempleSlugs.has(w.templeSlug)) unknownStops.push(`${r.slug} → ${w.templeSlug}`);
+      if (!knownTempleSlugs.has(w.templeSlug))
+        unknownStops.push(`${r.slug} → ${w.templeSlug}`);
     }
   }
   if (unsourced.length > 0) {

@@ -89,7 +89,9 @@ export function foldTransliteration(token: string): string {
 
 function sharesNameToken(title: string, subject: SourceSubject): boolean {
   const tokens = new Set([...titleTokens(title)].map(foldTransliteration));
-  return distinctiveNameTokens(subject).some((t) => tokens.has(foldTransliteration(t)));
+  return distinctiveNameTokens(subject).some((t) =>
+    tokens.has(foldTransliteration(t)),
+  );
 }
 
 function isBarePath(pathname: string): boolean {
@@ -109,7 +111,8 @@ export function classifySource(
   url: string | null | undefined,
   subject: SourceSubject,
 ): SourceSpecificity {
-  if (!url) return { kind: "invalid", specific: false, reason: "no source URL" };
+  if (!url)
+    return { kind: "invalid", specific: false, reason: "no source URL" };
   let parsed: URL;
   try {
     parsed = new URL(url);
