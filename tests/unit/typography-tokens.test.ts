@@ -177,4 +177,126 @@ describe("Gazetteer typography tokens and native weight guardrails", () => {
       );
     }
   });
+
+  it("wires all 9 Gazetteer fluid type and leading tokens into @theme inline and body, and fixes --bk-leading-te", () => {
+    const css = readFile("src/app/globals.css");
+    const themeMatch = css.match(/@theme\s+inline\s*\{([\s\S]*?)\n\}/);
+    assert.ok(
+      themeMatch,
+      "Expected @theme inline block in src/app/globals.css",
+    );
+    const themeBlock = themeMatch[1];
+
+    for (const step of [
+      "caption",
+      "small",
+      "body",
+      "body-lg",
+      "lead",
+      "h3",
+      "h2",
+      "h1",
+      "display",
+    ]) {
+      assert.match(
+        themeBlock,
+        new RegExp(`--text-${step}:\\s*var\\(--bk-text-${step}\\)`),
+        `Missing --text-${step} mapping in @theme inline`,
+      );
+      assert.match(
+        themeBlock,
+        new RegExp(
+          `--text-${step}--line-height:\\s*var\\(--bk-leading-${step}\\)`,
+        ),
+        `Missing --text-${step}--line-height mapping in @theme inline`,
+      );
+      assert.match(
+        themeBlock,
+        new RegExp(`--leading-${step}:\\s*var\\(--bk-leading-${step}\\)`),
+        `Missing --leading-${step} mapping in @theme inline`,
+      );
+    }
+
+    assert.match(
+      css,
+      /body\s*\{[^}]*font-size:\s*var\(--bk-text-body\)/,
+      "body must use var(--bk-text-body)",
+    );
+    assert.match(
+      css,
+      /body\s*\{[^}]*line-height:\s*var\(--bk-leading-body\)/,
+      "body must use var(--bk-leading-body)",
+    );
+    assert.match(
+      css,
+      /max\(\s*1\.4,\s*var\(--bk-leading-te,\s*1\.55\)\s*\)\s*!important/,
+      "Telugu diacritic protection must read --bk-leading-te",
+    );
+    assert.doesNotMatch(
+      css,
+      /--bk-te-leading/,
+      "Undefined --bk-te-leading must not appear in src/app/globals.css",
+    );
+  });
+
+  it("enforces 680px editorial measure, 16px body-lg prose, and no font-mono on methodology freshness labels", () => {
+    for (const rel of [
+      "src/app/about/page.tsx",
+      "src/app/methodology/page.tsx",
+      "src/app/privacy/page.tsx",
+      "src/app/terms/page.tsx",
+    ]) {
+      const content = readFile(rel);
+      assert.match(
+        content,
+        /max-w-\[680px\]/,
+        `${rel} must constrain editorial content to max-w-[680px]`,
+      );
+      assert.match(
+        content,
+        /\btext-body-lg\b/,
+        `${rel} must render editorial body copy with text-body-lg (16px)`,
+      );
+    }
+
+    const methodology = readFile("src/app/methodology/page.tsx");
+    assert.doesNotMatch(
+      methodology,
+      /\bfont-mono\b/,
+      "src/app/methodology/page.tsx must not use font-mono on non-code validity badges",
+    );
+  });
+
+  it("applies tabular-nums to search result counts and circuit stop/duration counters", () => {
+    const search = readFile("src/app/search/page.tsx");
+    assert.match(
+      search,
+      /tabular-nums[\s\S]*?displayedResults\.length/,
+      "src/app/search/page.tsx must apply tabular-nums to result counts",
+    );
+
+    const circuitsList = readFile("src/components/circuits/circuits-list.tsx");
+    assert.match(
+      circuitsList,
+      /<dd\s+className="[^"]*tabular-nums[^"]*">\{route\.stopCount\}<\/dd>/,
+      "circuits-list.tsx must apply tabular-nums to route.stopCount",
+    );
+    assert.match(
+      circuitsList,
+      /<dd\s+className="[^"]*tabular-nums[^"]*">[\s\S]*?\{route\.suggestedDuration\}[\s\S]*?<\/dd>/,
+      "circuits-list.tsx must apply tabular-nums to route.suggestedDuration",
+    );
+
+    const routeView = readFile("src/components/circuits/route-view.tsx");
+    assert.match(
+      routeView,
+      /Recommended Duration[\s\S]*?fontVariantNumeric:\s*"tabular-nums"/,
+      "route-view.tsx must apply tabular-nums to Recommended Duration",
+    );
+    assert.match(
+      routeView,
+      /Sacred Waypoints[\s\S]*?fontVariantNumeric:\s*"tabular-nums"/,
+      "route-view.tsx must apply tabular-nums to Sacred Waypoints",
+    );
+  });
 });

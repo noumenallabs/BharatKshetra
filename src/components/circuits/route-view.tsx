@@ -485,7 +485,12 @@ export function CanonicalRouteView({
                   >
                     Recommended Duration
                   </small>
-                  <strong style={{ fontSize: 13.5 }}>
+                  <strong
+                    style={{
+                      fontSize: 13.5,
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
                     {route.suggestedDuration?.trim()
                       ? route.suggestedDuration.trim()
                       : route.estimatedDays && route.estimatedDays > 0
@@ -509,7 +514,12 @@ export function CanonicalRouteView({
                   >
                     Sacred Waypoints
                   </small>
-                  <strong style={{ fontSize: 13.5 }}>
+                  <strong
+                    style={{
+                      fontSize: 13.5,
+                      fontVariantNumeric: "tabular-nums",
+                    }}
+                  >
                     {route.waypoints.length} Shrines
                   </strong>
                 </div>
