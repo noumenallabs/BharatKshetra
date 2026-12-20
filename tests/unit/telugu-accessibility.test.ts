@@ -5,6 +5,7 @@ import { resolve } from "node:path";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { ESLint } from "eslint";
+import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { TeluguText } from "../../src/components/ui/telugu-text";
 import {
   LanguageProvider,
@@ -152,6 +153,55 @@ describe("LanguageProvider document.documentElement.lang synchronization", () =>
     setLanguageFn("en");
     assert.equal(doc.documentElement.lang, "en");
     assert.equal(store.get("bharatkshetra.locale"), "en");
+  });
+
+  it("calls router.refresh() when setLanguage or toggleLanguage changes the locale cookie", () => {
+    const { doc } = setupBrowserEnv({});
+    let refreshCount = 0;
+    const mockRouter = {
+      back: () => {},
+      forward: () => {},
+      prefetch: () => {},
+      push: () => {},
+      replace: () => {},
+      refresh: () => {
+        refreshCount += 1;
+      },
+    } as unknown as React.ContextType<typeof AppRouterContext>;
+
+    let setLanguageFn: ((lang: "en" | "te") => void) | undefined;
+    let toggleLanguageFn: (() => void) | undefined;
+    function Probe() {
+      const { setLanguage, toggleLanguage } = useLanguage();
+      setLanguageFn = setLanguage;
+      toggleLanguageFn = toggleLanguage;
+      return null;
+    }
+
+    renderToStaticMarkup(
+      createElement(
+        AppRouterContext.Provider,
+        { value: mockRouter },
+        createElement(LanguageProvider, null, createElement(Probe)),
+      ),
+    );
+
+    assert.ok(setLanguageFn);
+    assert.ok(toggleLanguageFn);
+
+    // No-op when setting same language ("en")
+    setLanguageFn("en");
+    assert.equal(refreshCount, 0);
+
+    // Switching to "te" writes cookie and triggers router.refresh()
+    setLanguageFn("te");
+    assert.equal(refreshCount, 1);
+    assert.match(doc.cookie, /bharatkshetra\.locale=te/);
+
+    // Toggling back to "en" writes cookie and triggers router.refresh()
+    toggleLanguageFn();
+    assert.equal(refreshCount, 2);
+    assert.match(doc.cookie, /bharatkshetra\.locale=en/);
   });
 });
 

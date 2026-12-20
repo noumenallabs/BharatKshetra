@@ -7,7 +7,9 @@ import React, {
   useCallback,
   useMemo,
   useEffect,
+  useRef,
 } from "react";
+import { AppRouterContext } from "next/dist/shared/lib/app-router-context.shared-runtime";
 import { Language } from "@/types";
 import {
   DICTIONARY,
@@ -53,44 +55,44 @@ function readInitialClientLanguage(): Language {
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const router = useContext(AppRouterContext);
   const [language, setLanguageState] = useState<Language>(
     readInitialClientLanguage,
   );
+  const languageRef = useRef<Language>(language);
 
   useEffect(() => {
+    languageRef.current = language;
     if (typeof document !== "undefined") {
       document.documentElement.lang = language;
     }
   }, [language]);
 
-  const setLanguage = useCallback((lang: Language) => {
-    setLanguageState(lang);
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = lang;
-    }
-    try {
-      document.cookie = `bharatkshetra.locale=${lang}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
-      localStorage.setItem("bharatkshetra.locale", lang);
-    } catch {
-      // Ignore
-    }
-  }, []);
-
-  const toggleLanguage = useCallback(() => {
-    setLanguageState((prev) => {
-      const next: Language = prev === "en" ? "te" : "en";
+  const setLanguage = useCallback(
+    (lang: Language) => {
+      const changed = languageRef.current !== lang;
+      languageRef.current = lang;
+      setLanguageState(lang);
       if (typeof document !== "undefined") {
-        document.documentElement.lang = next;
+        document.documentElement.lang = lang;
       }
       try {
-        document.cookie = `bharatkshetra.locale=${next}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
-        localStorage.setItem("bharatkshetra.locale", next);
+        document.cookie = `bharatkshetra.locale=${lang}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
+        localStorage.setItem("bharatkshetra.locale", lang);
       } catch {
         // Ignore
       }
-      return next;
-    });
-  }, []);
+      if (changed) {
+        router?.refresh();
+      }
+    },
+    [router],
+  );
+
+  const toggleLanguage = useCallback(() => {
+    const next: Language = languageRef.current === "en" ? "te" : "en";
+    setLanguage(next);
+  }, [setLanguage]);
 
   const t = useCallback(
     (key: TranslationKey | (string & {}), fallback?: string): string => {

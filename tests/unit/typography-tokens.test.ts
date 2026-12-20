@@ -167,12 +167,12 @@ describe("Gazetteer typography tokens and native weight guardrails", () => {
       const content = readFile(rel);
       assert.match(
         content,
-        /lang=\{locale === "te" \? "te" : undefined\}/,
+        /lang=\{\s*(?:locale|[\w.]+Lang)\s*===\s*"te"\s*\?\s*"te"\s*:\s*undefined\s*\}/,
         `${rel} must set lang="te" on Telugu headings`,
       );
       assert.match(
         content,
-        /lang="te"/,
+        /lang="te"|secondaryLang\s*===\s*"te"\s*\?\s*"te"\s*:\s*undefined/,
         `${rel} must set lang="te" on Telugu native subtitles`,
       );
     }

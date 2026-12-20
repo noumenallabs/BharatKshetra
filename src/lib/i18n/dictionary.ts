@@ -201,6 +201,45 @@ export const DICTIONARY = {
     en: "Loading saved places…",
     te: "భద్రపరచిన స్థలాలు లోడ్ అవుతున్నాయి…",
   },
+  saved_all_saved_tab: { en: "All Saved", te: "అన్నీ దాచినవి" },
+  saved_new_trip_list: { en: "New Trip List", te: "కొత్త యాత్రా జాబితా" },
+  saved_rename: { en: "Rename", te: "పేరు మార్చు" },
+  saved_delete_list: { en: "Delete List", te: "జాబితా తొలగించు" },
+  saved_create_list: { en: "Create List", te: "జాబితా సృష్టించు" },
+  saved_save_name: { en: "Save Name", te: "పేరు దాచు" },
+  saved_cancel: { en: "Cancel", te: "రద్దు చేయి" },
+  saved_export_markdown: { en: "Export Markdown", te: "మార్క్‌డౌన్ డౌన్‌లోడ్" },
+  saved_markdown_exported: {
+    en: "Markdown Exported",
+    te: "మార్క్‌డౌన్ డౌన్‌లోడ్ అయింది",
+  },
+  saved_visited_of: { en: "Visited", te: "సందర్శించినవి" },
+  saved_filter_all: { en: "All", te: "అన్నీ" },
+  saved_filter_unvisited: { en: "Want to Visit", te: "సందర్శించాల్సినవి" },
+  saved_filter_visited: { en: "Visited", te: "సందర్శించినవి" },
+  saved_mark_visited: { en: "Mark Visited", te: "సందర్శించినట్లు గుర్తించు" },
+  saved_show_all_stops: {
+    en: "Show all stops",
+    te: "అన్ని క్షేత్రాలు చూపించు",
+  },
+  saved_note_placeholder: {
+    en: "Add darshan timings or travel notes...",
+    te: "దర్శన సమయాలు లేదా ప్రయాణ సూచనలు జోడించండి...",
+  },
+  saved_move_to: { en: "Move to…", te: "తరలించు…" },
+  saved_add_to_list: { en: "Add to list…", te: "జాబితాలో చేర్చు…" },
+  saved_empty_shared_heading: {
+    en: "No temples found in this shared link",
+    te: "ఈ భాగస్వామ్య లింక్‌లో ఆలయాలు కనుగొనబడలేదు",
+  },
+  saved_empty_filtered_visited: {
+    en: "You haven't marked any stops as visited in this list yet.",
+    te: "ఈ జాబితాలో మీరు ఇంకా ఏ ఆలయాలను సందర్శించినట్లు గుర్తించలేదు.",
+  },
+  saved_empty_filtered_unvisited: {
+    en: "All stops in this list have been visited!",
+    te: "ఈ జాబితాలోని అన్ని ఆలయాలను సందర్శించారు!",
+  },
 
   // General Actions & Feedback
   btn_back: { en: "Back", te: "వెనుకకు" },
@@ -238,10 +277,22 @@ export const DICTIONARY = {
   temple_label_locality: { en: "Locality", te: "ప్రాంతం" },
   temple_label_evidence_tier: { en: "Evidence tier", te: "ఆధార స్థాయి" },
   temple_tier_governed: { en: "Editorially reviewed", te: "సంపాదకీయ సమీక్ష" },
+  temple_tier_governed_detail: {
+    en: "Reviewed against epigraphical and archival sources",
+    te: "శిలా శాసనాలు మరియు చారిత్రక ఆధారాలతో సమీక్షించబడింది",
+  },
   temple_tier_source_attributed: { en: "Source attributed", te: "మూల ఆధారితం" },
+  temple_tier_source_attributed_detail: {
+    en: "Machine-collected historical citations; editorial verification ongoing",
+    te: "చారిత్రక మూలాల నుండి సేకరించబడింది; సంపాదకీయ ధృవీకరణ కొనసాగుతోంది",
+  },
   temple_tier_community_attributed: {
     en: "Community pin, not yet reviewed",
     te: "సంఘ సూచన — ఇంకా సమీక్షించబడలేదు",
+  },
+  temple_tier_community_attributed_detail: {
+    en: "Crowd-sourced map location only; history and timings unverified",
+    te: "సంఘ సూచిత పటం స్థానం మాత్రమే; చరిత్ర మరియు సమయాలు ఇంకా ధృవీకరించబడలేదు",
   },
   temple_not_verified: { en: "Not yet verified", te: "ఇంకా ధృవీకరించబడలేదు" },
   temple_overview_heading: { en: "Overview", te: "సమగ్ర పరిచయం" },
@@ -338,6 +389,39 @@ export const DICTIONARY = {
   temple_source_status_in_progress: {
     en: "Archival and epigraphical documentation in progress",
     te: "చారిత్రక మరియు శాసన ఆధారాల సంకలనం కొనసాగుతోంది",
+  },
+  temple_visit_schedule_status: {
+    en: "Schedule status",
+    te: "సమయాల స్థితి",
+  },
+  temple_visit_schedule_notes: {
+    en: "Schedule notes",
+    te: "సమయాల సూచనలు",
+  },
+  temple_visit_unverified_banner: {
+    en: "Visit timings and access details have not yet been verified for this shrine.",
+    te: "ఈ ఆలయ దర్శన సమయాలు మరియు ప్రవేశ వివరాలు ఇంకా ధృవీకరించబడలేదు.",
+  },
+  temple_facilities_aria: {
+    en: "Temple facilities and accessibility",
+    te: "ఆలయ సౌకర్యాలు మరియు ప్రవేశ సౌలభ్యం",
+  },
+  temple_festivals_heading: { en: "Festivals", te: "ఉత్సవాలు" },
+  temple_related_circuits_heading: {
+    en: "Related pilgrimage circuits",
+    te: "సంబంధిత యాత్రా పథాలు",
+  },
+  temple_stop_label: { en: "Stop", te: "మజిలీ" },
+  temple_disputed_note: { en: "Disputed note", te: "వివాదాస్పద అంశం" },
+  temple_disputed_default: {
+    en: "Scholars or historical records differ on this claim.",
+    te: "ఈ అంశంపై పరిశోధకులు లేదా చారిత్రక ఆధారాలలో భిన్నాభిప్రాయాలు ఉన్నాయి.",
+  },
+  temple_source_label: { en: "Source:", te: "మూలం:" },
+  temple_view_source: { en: "View source", te: "మూలం చూడండి" },
+  temple_not_found_title: {
+    en: "Temple Not Found — Bharat Kshetra",
+    te: "ఆలయం కనుగొనబడలేదు — భారత క్షేత్ర",
   },
 
   // Temple Actions
@@ -530,7 +614,7 @@ export const DICTIONARY = {
   },
   search_popular: { en: "Popular Searches:", te: "ప్రముఖ శోధనలు:" },
   search_placeholder: {
-    en: "Search temples, deities, districts, or pilgrimage routes (e.g. Shiva, Tirupati, Pancharama)...",
+    en: "Search temples, deities, or circuits",
     te: "ఆలయాలు, దేవతలు, జిల్లాలు లేదా యాత్రా పథాల కోసం వెతకండి...",
   },
   search_clear_input: { en: "Clear search input", te: "శోధనను తొలగించు" },
@@ -584,6 +668,28 @@ export const DICTIONARY = {
     te: "భారత క్షేత్ర శోధన లోడ్ అవుతోంది…",
   },
   search_shrines_suffix: { en: "shrines", te: "ఆలయాలు" },
+  search_badge_state: { en: "State", te: "రాష్ట్రం" },
+  search_show_on_map: { en: "Show on map", te: "పటంలో చూడండి" },
+  search_searching_catalog: {
+    en: "Searching catalog…",
+    te: "జాబితాలో శోధిస్తోంది…",
+  },
+  search_searching_places: {
+    en: "Searching sacred places…",
+    te: "పవిత్ర క్షేత్రాల కోసం శోధిస్తోంది…",
+  },
+  search_load_more: {
+    en: "Load more results",
+    te: "మరిన్ని ఫలితాలు చూపించు",
+  },
+  search_loading_more: {
+    en: "Loading more results…",
+    te: "మరిన్ని ఫలితాలు లోడ్ అవుతున్నాయి…",
+  },
+  search_error_load_more: {
+    en: "Could not load more results — please try again.",
+    te: "మరిన్ని ఫలితాలను లోడ్ చేయలేకపోయాము — దయచేసి మళ్ళీ ప్రయత్నించండి.",
+  },
 
   // Corrections Page
   corr_badge: {
@@ -847,6 +953,19 @@ const STATE_NAMES_TE: Record<string, string> = {
   assam: "అస్సాం",
   india: "భారతదేశం",
 };
+
+export function resolveLocaleCookie(
+  bharatkshetraLocale?: string | null,
+  dvaraLocale?: string | null,
+): Language {
+  if (bharatkshetraLocale === "te" || bharatkshetraLocale === "en") {
+    return bharatkshetraLocale;
+  }
+  if (dvaraLocale === "te" || dvaraLocale === "en") {
+    return dvaraLocale;
+  }
+  return "en";
+}
 
 export function translateStateName(
   stateSlug: string | undefined,

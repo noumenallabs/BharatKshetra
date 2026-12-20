@@ -5,6 +5,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import {
   DICTIONARY,
   resolveBilingualHeading,
+  resolveLocaleCookie,
   translate,
   translateSetting,
   translateStateName,
@@ -175,5 +176,17 @@ describe("EvidenceRibbon Telugu localization", () => {
       createElement(EvidenceRibbon, { history: [], locale: "te" }),
     );
     assert.ok(markup.includes(DICTIONARY.temple_evidence_none.te));
+  });
+});
+
+describe("resolveLocaleCookie", () => {
+  it("prefers bharatkshetra.locale over legacy dvara.locale and defaults to en", () => {
+    assert.equal(resolveLocaleCookie("te", "en"), "te");
+    assert.equal(resolveLocaleCookie("en", "te"), "en");
+    assert.equal(resolveLocaleCookie(undefined, "te"), "te");
+    assert.equal(resolveLocaleCookie(null, "te"), "te");
+    assert.equal(resolveLocaleCookie("fr", "te"), "te");
+    assert.equal(resolveLocaleCookie(undefined, undefined), "en");
+    assert.equal(resolveLocaleCookie("invalid", "also-invalid"), "en");
   });
 });

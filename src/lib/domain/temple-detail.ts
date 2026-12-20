@@ -685,7 +685,10 @@ export function mapPublishedToDetail(
     options.locale ?? (published?.locale === "te" ? "te" : "en");
 
   const name =
-    published?.name?.primary || published?.name_en || "Unknown Temple";
+    published?.name?.en ||
+    published?.name_en ||
+    published?.name?.primary ||
+    "Unknown Temple";
   const nameTe = published?.name?.local || published?.name_te || null;
   const districtName =
     published?.district?.name || published?.districtName || "India";
@@ -704,6 +707,7 @@ export function mapPublishedToDetail(
       : published?.longitude;
 
   const overview =
+    published?.overview?.summaryEn ||
     published?.overview?.summary ||
     published?.overview ||
     published?.summary_en ||

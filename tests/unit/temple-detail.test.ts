@@ -506,4 +506,118 @@ describe("CanonicalTempleView SSR output", () => {
     assert.strictEqual(detail.visit.scheduleStatus, "stale");
     assert.match(detail.visit.scheduleNotice ?? "", /confirm locally/i);
   });
+
+  it("renders Telugu canonical temple chrome, bilingual heading, facility statuses, and English-only notes when Telugu text is absent", () => {
+    const detail = mapPublishedToDetail(
+      buildPublishedFixture({
+        locale: "te",
+        name: {
+          primary: "శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+          en: "Sri Varaha Lakshmi Narasimha Temple",
+          local: "శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+        },
+        overview: {
+          summary: "Hilltop Narasimha kshetram in the Eastern Ghats.",
+          summaryEn: "Hilltop Narasimha kshetram in the Eastern Ghats.",
+          summaryTe: null,
+        },
+      }),
+    );
+
+    const html = renderToStaticMarkup(
+      React.createElement(
+        SavedPlacesProvider,
+        null,
+        React.createElement(CanonicalTempleView, {
+          temple: detail,
+          stateSlug: "andhra-pradesh",
+          locale: "te",
+        }),
+      ),
+    );
+
+    // Primary h1 in Telugu, secondary subtitle in English (no duplicate Telugu)
+    assert.match(
+      html,
+      /<h1[^>]*lang="te"[^>]*>శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం<\/h1>/,
+    );
+    assert.match(html, /Sri Varaha Lakshmi Narasimha Temple/);
+    const teTitleMatches = html.match(
+      /శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం/g,
+    );
+    assert.ok(teTitleMatches && teTitleMatches.length >= 1);
+
+    // Localized section headings & labels
+    assert.match(html, /సమగ్ర పరిచయం/);
+    assert.match(html, /ఆధారాలు/);
+    assert.match(html, /సందర్శన వివరాలు/);
+    assert.match(html, /విశేషాలు &amp; సౌకర్యాలు/);
+    assert.match(html, /మూలాలు/);
+    assert.match(html, /సంబంధిత యాత్రా పథాలు/);
+    assert.match(html, /ఆంధ్రప్రదేశ్/);
+
+    // Localized facility statuses from formatFacilityStatus(..., "te")
+    assert.match(html, /అందుబాటులో ఉంది/);
+    assert.match(html, /పరిమితంగా ఉంది/);
+
+    // English-only notes rendered when Telugu overview and visit text are absent
+    assert.match(
+      html,
+      /ఈ ఆలయ సమగ్ర పరిచయం ప్రస్తుతం ఆంగ్లంలో మాత్రమే అందుబాటులో ఉంది\./,
+    );
+    assert.match(html, /సందర్శన సూచనలు ప్రస్తుతం ఆంగ్లంలో నమోదు చేయబడ్డాయి\./);
+  });
+
+  it("omits English-only fallback notes in Telugu mode when Telugu overview and visit notes exist", () => {
+    const detail = mapPublishedToDetail(
+      buildPublishedFixture({
+        locale: "te",
+        name: {
+          primary: "శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+          en: "Sri Varaha Lakshmi Narasimha Temple",
+          local: "శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+        },
+        overview: {
+          summary: "తూర్పు కనుమలలో వెలసిన పురాతన నరసింహ క్షేత్రం.",
+          summaryEn: "Hilltop Narasimha kshetram in the Eastern Ghats.",
+          summaryTe: "తూర్పు కనుమలలో వెలసిన పురాతన నరసింహ క్షేత్రం.",
+        },
+        schedule: {
+          ...buildPublishedFixture().schedule,
+          notes: "అక్షయ తృతీయ రోజున అదనపు దర్శన సమయాలు.",
+        },
+        facilities: [
+          {
+            id: "fac-te-1",
+            slug: "step_free_approach",
+            name: "మెట్లలేని మార్గం",
+            status: "available",
+            note: "ప్రధాన ద్వారం వద్ద అందుబాటులో ఉంది",
+          },
+        ],
+      }),
+    );
+
+    const html = renderToStaticMarkup(
+      React.createElement(
+        SavedPlacesProvider,
+        null,
+        React.createElement(CanonicalTempleView, {
+          temple: detail,
+          stateSlug: "andhra-pradesh",
+          locale: "te",
+        }),
+      ),
+    );
+
+    assert.match(html, /తూర్పు కనుమలలో వెలసిన పురాతన నరసింహ క్షేత్రం\./);
+    assert.doesNotMatch(
+      html,
+      /ఈ ఆలయ సమగ్ర పరిచయం ప్రస్తుతం ఆంగ్లంలో మాత్రమే అందుబాటులో ఉంది\./,
+    );
+    assert.doesNotMatch(
+      html,
+      /సందర్శన సూచనలు ప్రస్తుతం ఆంగ్లంలో నమోదు చేయబడ్డాయి\./,
+    );
+  });
 });

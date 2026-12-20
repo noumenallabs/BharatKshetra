@@ -41,6 +41,10 @@ import {
   type ExportableTemple,
 } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  resolveBilingualHeading,
+  translateSetting,
+} from "@/lib/i18n/dictionary";
 import { calculateRouteDistanceKm } from "@/lib/saved-places/store";
 import { mapFacilitiesToLabels } from "@/lib/domain/public-display";
 import { buildMultiStopDirectionsLegs } from "@/lib/geo/google-maps";
@@ -216,7 +220,7 @@ function SavedPlacesContent() {
     exportItineraryMarkdown,
   } = useSavedPlaces();
 
-  const { language: locale } = useLanguage();
+  const { language: locale, t } = useLanguage();
 
   const [liveTemples, setLiveTemples] = useState<Record<
     string,
@@ -569,8 +573,7 @@ function SavedPlacesContent() {
               color: "var(--color-text-primary)",
             }}
           >
-            {missingIds.length} saved place(s) could not be resolved from the
-            live catalog.
+            {missingIds.length} {t("saved_missing_notice")}
           </div>
         )}
 
@@ -590,21 +593,16 @@ function SavedPlacesContent() {
                 color: "var(--color-text-primary)",
               }}
             >
-              {isSharedView
-                ? locale === "en"
-                  ? "Shared Pilgrimage Itinerary"
-                  : "భాగస్వామ్య యాత్రా ప్రణాళిక"
-                : locale === "en"
-                  ? "Saved Sacred Places"
-                  : "భద్రపరచిన పుణ్యక్షేత్రాలు"}
+              {isSharedView ? t("saved_shared_title") : t("saved_my_title")}
             </h1>
             <p
+              lang={locale === "te" ? "te" : undefined}
               className="m-0 text-sm sm:text-[15px]"
               style={{ color: "var(--color-text-secondary)" }}
             >
               {isSharedView
-                ? "Viewing a shared pilgrimage list. Save it to this device to customize stops, notes, and visited progress."
-                : "Organize multi-stop pilgrimage lists, notes, and visited shrines on this device."}
+                ? t("saved_shared_subtitle")
+                : t("saved_my_subtitle")}
             </p>
           </div>
 
@@ -622,7 +620,7 @@ function SavedPlacesContent() {
                 }}
               >
                 <Bookmark size={14} />
-                <span>Save to My Device</span>
+                <span>{t("saved_save_to_device")}</span>
               </button>
             )}
 
@@ -650,7 +648,9 @@ function SavedPlacesContent() {
                     />
                   )}
                   <span>
-                    {copiedShare ? "Share Link Copied" : "Share Itinerary"}
+                    {copiedShare
+                      ? t("saved_share_copied")
+                      : t("saved_share_itinerary")}
                   </span>
                 </button>
 
@@ -678,7 +678,9 @@ function SavedPlacesContent() {
                     />
                   )}
                   <span>
-                    {exportedMd ? "Markdown Exported" : "Export Markdown"}
+                    {exportedMd
+                      ? t("saved_markdown_exported")
+                      : t("saved_export_markdown")}
                   </span>
                 </button>
 
@@ -696,7 +698,7 @@ function SavedPlacesContent() {
                     size={14}
                     style={{ color: "var(--color-text-secondary)" }}
                   />
-                  <span>Export JSON</span>
+                  <span>{t("saved_export_json")}</span>
                 </button>
 
                 <button
@@ -713,7 +715,7 @@ function SavedPlacesContent() {
                     size={14}
                     style={{ color: "var(--color-text-secondary)" }}
                   />
-                  <span>Print</span>
+                  <span>{t("saved_print")}</span>
                 </button>
 
                 {!isSharedView && !isAllSavedTab && (
@@ -729,7 +731,7 @@ function SavedPlacesContent() {
                     }}
                   >
                     <Trash2 size={14} />
-                    <span>Clear All</span>
+                    <span>{t("saved_clear_all_short")}</span>
                   </button>
                 )}
               </>
@@ -804,7 +806,7 @@ function SavedPlacesContent() {
                       borderRight: "none",
                     }}
                   >
-                    All Saved ({allSavedTempleIds.length})
+                    {t("saved_all_saved_tab")} ({allSavedTempleIds.length})
                   </button>
                 )}
               </div>
@@ -819,8 +821,8 @@ function SavedPlacesContent() {
                         setIsRenamingList((v) => !v);
                         setIsCreatingList(false);
                       }}
-                      aria-label={`Rename ${activeList.name}`}
-                      title="Rename list"
+                      aria-label={`${t("saved_rename")} ${activeList.name}`}
+                      title={t("saved_rename")}
                       className="inline-flex items-center gap-1 rounded border px-2.5 py-1.5 text-xs font-semibold"
                       style={{
                         borderColor: "var(--color-border)",
@@ -829,14 +831,16 @@ function SavedPlacesContent() {
                       }}
                     >
                       <Pencil size={13} />
-                      <span className="hidden sm:inline">Rename</span>
+                      <span className="hidden sm:inline">
+                        {t("saved_rename")}
+                      </span>
                     </button>
                     {lists.length > 1 && (
                       <button
                         type="button"
                         onClick={handleDeleteActiveList}
-                        aria-label={`Delete ${activeList.name}`}
-                        title="Delete list"
+                        aria-label={`${t("saved_delete_list")} ${activeList.name}`}
+                        title={t("saved_delete_list")}
                         className="inline-flex items-center gap-1 rounded border px-2.5 py-1.5 text-xs font-semibold"
                         style={{
                           borderColor: "var(--color-border)",
@@ -845,7 +849,9 @@ function SavedPlacesContent() {
                         }}
                       >
                         <Trash2 size={13} />
-                        <span className="hidden sm:inline">Delete List</span>
+                        <span className="hidden sm:inline">
+                          {t("saved_delete_list")}
+                        </span>
                       </button>
                     )}
                   </>
@@ -865,7 +871,7 @@ function SavedPlacesContent() {
                   }}
                 >
                   <Plus size={14} style={{ color: "var(--color-accent)" }} />
-                  <span>New Trip List</span>
+                  <span>{t("saved_new_trip_list")}</span>
                 </button>
               </div>
             </div>
@@ -903,7 +909,7 @@ function SavedPlacesContent() {
                     color: "var(--color-surface)",
                   }}
                 >
-                  Create List
+                  {t("saved_create_list")}
                 </button>
                 <button
                   type="button"
@@ -918,7 +924,7 @@ function SavedPlacesContent() {
                     color: "var(--color-text-secondary)",
                   }}
                 >
-                  Cancel
+                  {t("saved_cancel")}
                 </button>
               </form>
             )}
@@ -955,7 +961,7 @@ function SavedPlacesContent() {
                     color: "var(--color-surface)",
                   }}
                 >
-                  Save Name
+                  {t("saved_save_name")}
                 </button>
                 <button
                   type="button"
@@ -967,7 +973,7 @@ function SavedPlacesContent() {
                     color: "var(--color-text-secondary)",
                   }}
                 >
-                  Cancel
+                  {t("saved_cancel")}
                 </button>
               </form>
             )}
@@ -1014,20 +1020,27 @@ function SavedPlacesContent() {
               }}
             />
             <h2
+              lang={locale === "te" ? "te" : undefined}
               className="m-0 mb-2 text-xl font-normal"
-              style={{ fontFamily: "var(--font-display)" }}
+              style={{
+                fontFamily:
+                  locale === "te"
+                    ? "var(--font-telugu)"
+                    : "var(--font-display)",
+              }}
             >
               {isSharedView
-                ? "No temples found in this shared link"
-                : `No temples in "${displayListName}" yet`}
+                ? t("saved_empty_shared_heading")
+                : locale === "te"
+                  ? t("saved_empty_heading")
+                  : `No temples in "${displayListName}" yet`}
             </h2>
             <p
+              lang={locale === "te" ? "te" : undefined}
               className="mx-auto mb-6 max-w-[460px] text-sm leading-relaxed"
               style={{ color: "var(--color-text-secondary)" }}
             >
-              Explore temples across India on the interactive living atlas and
-              tap &quot;Save Place&quot; on any shrine profile to add it to your
-              active pilgrimage list.
+              {t("saved_empty_body")}
             </p>
             <Link
               href="/"
@@ -1038,7 +1051,7 @@ function SavedPlacesContent() {
               }}
             >
               <Compass size={16} />
-              <span>Explore the Living Atlas</span>
+              <span>{t("saved_explore_atlas")}</span>
             </Link>
           </div>
         ) : (
@@ -1059,7 +1072,9 @@ function SavedPlacesContent() {
                   />
                   <span>
                     {savedTemples.length}{" "}
-                    {savedTemples.length === 1 ? "Temple" : "Temples"}
+                    {savedTemples.length === 1
+                      ? t("saved_temple_singular")
+                      : t("saved_temples_plural")}
                   </span>
                 </div>
 
@@ -1078,7 +1093,9 @@ function SavedPlacesContent() {
                         style={{ color: "var(--color-accent)" }}
                       />
                       <span data-testid="visited-counter">
-                        {visitedCount} of {savedTemples.length} Visited
+                        {locale === "te"
+                          ? `${visitedCount} / ${savedTemples.length} ${t("saved_visited_of")}`
+                          : `${visitedCount} of ${savedTemples.length} ${t("saved_visited_of")}`}
                       </span>
                     </div>
                   </>
@@ -1097,7 +1114,8 @@ function SavedPlacesContent() {
                     style={{ color: "var(--color-ev-tradition)" }}
                   />
                   <span>
-                    ~{estimatedDays} {estimatedDays === 1 ? "Day" : "Days"}
+                    ~{estimatedDays}{" "}
+                    {estimatedDays === 1 ? t("saved_day") : t("saved_days")}
                   </span>
                 </div>
 
@@ -1136,9 +1154,9 @@ function SavedPlacesContent() {
                 >
                   {(
                     [
-                      { key: "all", label: "All" },
-                      { key: "unvisited", label: "Want to Visit" },
-                      { key: "visited", label: "Visited" },
+                      { key: "all", label: t("saved_filter_all") },
+                      { key: "unvisited", label: t("saved_filter_unvisited") },
+                      { key: "visited", label: t("saved_filter_visited") },
                     ] as const
                   ).map(({ key, label }) => {
                     const active = visitedFilter === key;
@@ -1177,12 +1195,13 @@ function SavedPlacesContent() {
                 }}
               >
                 <p
+                  lang={locale === "te" ? "te" : undefined}
                   className="m-0 mb-3 text-sm"
                   style={{ color: "var(--color-text-secondary)" }}
                 >
                   {visitedFilter === "visited"
-                    ? "You haven't marked any stops as visited in this list yet."
-                    : "All stops in this list have been visited!"}
+                    ? t("saved_empty_filtered_visited")
+                    : t("saved_empty_filtered_unvisited")}
                 </p>
                 <button
                   type="button"
@@ -1194,7 +1213,7 @@ function SavedPlacesContent() {
                     color: "var(--color-text-primary)",
                   }}
                 >
-                  Show all stops
+                  {t("saved_show_all_stops")}
                 </button>
               </div>
             ) : (
@@ -1292,34 +1311,53 @@ function SavedPlacesContent() {
                           {/* Header & Right Actions */}
                           <div className="flex flex-col justify-between gap-3 md:flex-row md:items-start">
                             <div className="space-y-1">
-                              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                                <h2
-                                  lang={locale === "te" ? "te" : undefined}
-                                  className="m-0 text-xl font-normal sm:text-[22px]"
-                                  style={{
-                                    fontFamily:
-                                      locale === "te"
-                                        ? "var(--font-telugu)"
-                                        : "var(--font-display)",
-                                    color: "var(--color-text-primary)",
-                                  }}
-                                >
-                                  {locale === "en"
-                                    ? temple.name
-                                    : temple.nameTe || temple.name}
-                                </h2>
-                                {temple.nameTe && (
-                                  <span
-                                    lang="te"
-                                    className="font-telugu text-base"
-                                    style={{
-                                      color: "var(--color-text-secondary)",
-                                    }}
-                                  >
-                                    {temple.nameTe}
-                                  </span>
-                                )}
-                              </div>
+                              {(() => {
+                                const heading = resolveBilingualHeading(
+                                  temple.name,
+                                  temple.nameTe,
+                                  locale,
+                                );
+                                return (
+                                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                                    <h2
+                                      lang={
+                                        heading.primaryLang === "te"
+                                          ? "te"
+                                          : undefined
+                                      }
+                                      className="m-0 text-xl font-normal sm:text-[22px]"
+                                      style={{
+                                        fontFamily:
+                                          heading.primaryLang === "te"
+                                            ? "var(--font-telugu)"
+                                            : "var(--font-display)",
+                                        color: "var(--color-text-primary)",
+                                      }}
+                                    >
+                                      {heading.primary}
+                                    </h2>
+                                    {heading.secondary && (
+                                      <span
+                                        lang={
+                                          heading.secondaryLang === "te"
+                                            ? "te"
+                                            : undefined
+                                        }
+                                        className={
+                                          heading.secondaryLang === "te"
+                                            ? "font-telugu text-base"
+                                            : "text-sm font-medium"
+                                        }
+                                        style={{
+                                          color: "var(--color-text-secondary)",
+                                        }}
+                                      >
+                                        {heading.secondary}
+                                      </span>
+                                    )}
+                                  </div>
+                                );
+                              })()}
 
                               <div className="flex flex-wrap items-center gap-2 pt-0.5">
                                 <span
@@ -1335,8 +1373,14 @@ function SavedPlacesContent() {
                                     }}
                                   />
                                   <span>
-                                    {temple.locality}, {temple.districtName}{" "}
-                                    District
+                                    {locale === "te" && temple.localityTe
+                                      ? temple.localityTe
+                                      : temple.locality}
+                                    ,{" "}
+                                    {locale === "te" && temple.districtNameTe
+                                      ? temple.districtNameTe
+                                      : temple.districtName}{" "}
+                                    {t("saved_district_suffix")}
                                   </span>
                                 </span>
 
@@ -1356,7 +1400,7 @@ function SavedPlacesContent() {
                                     color: "var(--color-ev-tradition)",
                                   }}
                                 >
-                                  {temple.setting}
+                                  {translateSetting(temple.setting, locale)}
                                 </span>
                               </div>
                             </div>
@@ -1394,7 +1438,9 @@ function SavedPlacesContent() {
                                     />
                                   )}
                                   <span>
-                                    {visited ? "Visited" : "Mark Visited"}
+                                    {visited
+                                      ? t("saved_visited_of")
+                                      : t("saved_mark_visited")}
                                   </span>
                                 </button>
 
@@ -1436,7 +1482,9 @@ function SavedPlacesContent() {
                                         color: "var(--color-text-primary)",
                                       }}
                                     >
-                                      <option value="">Move to…</option>
+                                      <option value="">
+                                        {t("saved_move_to")}
+                                      </option>
                                       {otherLists.map((l) => (
                                         <option key={l.id} value={l.id}>
                                           {l.name}
@@ -1477,7 +1525,9 @@ function SavedPlacesContent() {
                                         color: "var(--color-text-primary)",
                                       }}
                                     >
-                                      <option value="">Add to list…</option>
+                                      <option value="">
+                                        {t("saved_add_to_list")}
+                                      </option>
                                       {lists.map((l) => (
                                         <option key={l.id} value={l.id}>
                                           {l.name}
@@ -1490,8 +1540,8 @@ function SavedPlacesContent() {
                                 <button
                                   type="button"
                                   onClick={() => handleRemove(temple)}
-                                  aria-label={`Remove ${temple.name}`}
-                                  title="Remove from list"
+                                  aria-label={`${t("saved_remove_from_saved")}: ${temple.name}`}
+                                  title={t("saved_remove_from_saved")}
                                   className="inline-flex h-8 w-8 items-center justify-center rounded border transition-colors"
                                   style={{
                                     borderColor: "var(--color-border)",
@@ -1540,7 +1590,7 @@ function SavedPlacesContent() {
                                 onChange={(e) =>
                                   setCustomNote(temple.id, e.target.value)
                                 }
-                                placeholder="Add darshan timings or travel notes..."
+                                placeholder={t("saved_note_placeholder")}
                                 aria-label={`Pilgrimage note for ${temple.name}`}
                                 className="w-full border-0 bg-transparent p-0 text-sm"
                                 style={{ color: "var(--color-text-primary)" }}
@@ -1561,7 +1611,7 @@ function SavedPlacesContent() {
                               style={{ color: "var(--color-accent)" }}
                             >
                               <BookOpen size={14} />
-                              <span>View Full Story &amp; History</span>
+                              <span>{t("saved_view_full_story")}</span>
                             </Link>
 
                             <a
@@ -1572,7 +1622,7 @@ function SavedPlacesContent() {
                               style={{ color: "var(--color-text-secondary)" }}
                             >
                               <Navigation size={13} />
-                              <span>Directions</span>
+                              <span>{t("saved_directions")}</span>
                             </a>
                           </div>
                         </div>
@@ -1601,8 +1651,12 @@ function SavedPlacesContent() {
             ? `Delete the trip list "${activeList.name}"? Stops saved only in this list will be removed.`
             : `Are you sure you want to remove all temples from "${activeList.name}"?`
         }
-        confirmLabel={confirmAction === "delete" ? "Delete list" : "Clear all"}
-        cancelLabel="Cancel"
+        confirmLabel={
+          confirmAction === "delete"
+            ? t("saved_delete_list")
+            : t("saved_clear_all_short")
+        }
+        cancelLabel={t("saved_cancel")}
         variant="destructive"
         onConfirm={() => {
           if (confirmAction === "delete") {
