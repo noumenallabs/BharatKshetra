@@ -2,7 +2,8 @@
 
 import React, { useEffect, useMemo, useState } from "react";
 import { AdminMutationResult, useAdmin } from "@/lib/admin/admin-context";
-import { AdminTemple } from "@/lib/admin/admin-data";
+import { AdminCorrectionSubmission, AdminTemple } from "@/lib/admin/admin-data";
+import { TempleEditorTab } from "@/lib/corrections-helpers";
 import {
   Field,
   fieldInputClass,
@@ -12,6 +13,7 @@ import {
 import {
   AlertCircle,
   ExternalLink,
+  FileDiff,
   Plus,
   Save,
   Send,
@@ -19,13 +21,14 @@ import {
   X,
 } from "lucide-react";
 
-type EditorTab =
-  "general" | "purana" | "architecture" | "epigraphy" | "logistics" | "media";
+type EditorTab = TempleEditorTab;
 
 export interface TempleEditorFormProps {
   mode: "create" | "edit";
   layout?: "drawer" | "page";
   initialTemple?: AdminTemple | null;
+  initialTab?: EditorTab;
+  activeCorrection?: AdminCorrectionSubmission | null;
   defaultStateSlug?: string;
   onCancel?: () => void;
   onSaved?: (temple: AdminTemple) => void;
@@ -100,6 +103,8 @@ export function TempleEditorForm({
   mode,
   layout = "drawer",
   initialTemple = null,
+  initialTab = "general",
+  activeCorrection = null,
   defaultStateSlug = "all",
   onCancel,
   onSaved,
@@ -108,7 +113,7 @@ export function TempleEditorForm({
   const { districts, allStates, addTemple, updateTemple, toggleTempleStatus } =
     useAdmin();
 
-  const [activeTab, setActiveTab] = useState<EditorTab>("general");
+  const [activeTab, setActiveTab] = useState<EditorTab>(initialTab);
   const [formData, setFormData] = useState<Partial<AdminTemple>>(() =>
     mode === "edit" && initialTemple
       ? JSON.parse(JSON.stringify(initialTemple))
@@ -133,14 +138,27 @@ export function TempleEditorForm({
   useEffect(() => {
     setErrorBanner(null);
     setFieldErrors({});
-    setActiveTab("general");
+    setActiveTab(initialTab);
     if (mode === "edit" && initialTemple) {
       setFormData(JSON.parse(JSON.stringify(initialTemple)));
     } else if (mode === "create") {
       setFormData(buildDefaultFormData(defaultStateSlug, districts));
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, initialTemple?.id, initialTemple?.slug, defaultStateSlug]);
+  }, [
+    mode,
+    initialTemple?.id,
+    initialTemple?.slug,
+    initialTemple?.updatedAt,
+    defaultStateSlug,
+  ]);
+
+  // Sync active tab when initialTab changes (e.g. async correction load)
+  useEffect(() => {
+    if (initialTab) {
+      setActiveTab(initialTab);
+    }
+  }, [initialTab]);
 
   const statesOptions = useMemo(() => {
     if (allStates.length > 0) return allStates;
@@ -319,7 +337,10 @@ export function TempleEditorForm({
 
       if (mode === "edit" && initialTemple) {
         const identifier = initialTemple.slug || initialTemple.id;
-        saveRes = await updateTemple(identifier, payload);
+        const updatePayload = activeCorrection?.id
+          ? { ...payload, correctionId: activeCorrection.id }
+          : payload;
+        saveRes = await updateTemple(identifier, updatePayload);
       } else {
         saveRes = await addTemple(payload);
       }
@@ -426,6 +447,40 @@ export function TempleEditorForm({
         </div>
       </div>
 
+      {/* Community Correction Handoff Banner */}
+      {activeCorrection && (
+        <div
+          role="region"
+          aria-label="Community correction handoff"
+          className="mx-6 mt-4 p-3.5 rounded-sm bg-[rgba(183,123,54,0.08)] border border-[rgba(183,123,54,0.4)] space-y-1.5 shrink-0"
+        >
+          <div className="flex items-center justify-between gap-2 flex-wrap">
+            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-accent-brass">
+              <FileDiff size={15} />
+              <span>
+                Applying Community Correction:{" "}
+                {activeCorrection.category.replace(/_/g, " ")}
+              </span>
+            </div>
+            <span className="text-[11px] text-text-muted">
+              Submitted by {activeCorrection.submittedBy}
+            </span>
+          </div>
+          <p className="m-0 text-xs leading-relaxed text-text-primary">
+            <strong>Proposed change:</strong> {activeCorrection.proposedChanges}
+          </p>
+          {activeCorrection.sourceReferences && (
+            <p className="m-0 text-[11px] text-text-muted">
+              <strong>Source cited:</strong> {activeCorrection.sourceReferences}
+            </p>
+          )}
+          <p className="m-0 text-[11px] text-accent-brass">
+            This correction stays open in review until you save your edits to
+            this temple record.
+          </p>
+        </div>
+      )}
+
       {/* Inline Crimson Error Banner */}
       {errorBanner && (
         <div
@@ -433,10 +488,22 @@ export function TempleEditorForm({
           className="mx-6 mt-4 p-3.5 rounded-sm bg-[rgba(164,35,58,0.09)] border border-[rgba(164,35,58,0.4)] flex items-start gap-2.5 shrink-0"
         >
           <AlertCircle size={18} className="text-accent shrink-0 mt-0.5" />
-          <p className="m-0 text-xs leading-relaxed text-accent-strong">
-            <span className="font-bold">{errorBanner.title}:</span>{" "}
-            {errorBanner.message}
-          </p>
+          <div className="space-y-1 text-xs leading-relaxed text-accent-strong">
+            <p className="m-0">
+              <span className="font-bold">{errorBanner.title}:</span>{" "}
+              {errorBanner.message}
+            </p>
+            {Object.keys(fieldErrors).length > 0 && (
+              <ul className="m-0 pl-4 space-y-0.5 list-disc">
+                {Object.entries(fieldErrors).map(([field, msg]) => (
+                  <li key={field}>
+                    <code className="font-mono text-[11px]">{field}</code>:{" "}
+                    {msg}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         </div>
       )}
 

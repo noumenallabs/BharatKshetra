@@ -18,6 +18,65 @@ export const CORRECTION_CATEGORY_LABELS: Record<CorrectionCategory, string> = {
   other: "Other Historical or Administrative Details",
 };
 
+export type TempleEditorTab =
+  "general" | "purana" | "architecture" | "epigraphy" | "logistics" | "media";
+
+export const VALID_TEMPLE_EDITOR_TABS = new Set<TempleEditorTab>([
+  "general",
+  "purana",
+  "architecture",
+  "epigraphy",
+  "logistics",
+  "media",
+]);
+
+export const CORRECTION_CATEGORY_TO_EDITOR_TAB: Record<
+  CorrectionCategory,
+  TempleEditorTab
+> = {
+  sthala_purana: "purana",
+  epigraphy: "epigraphy",
+  architecture: "architecture",
+  logistics: "logistics",
+  coordinates: "media",
+  other: "general",
+};
+
+export function getCorrectionEditorTab(
+  category: string | null | undefined,
+): TempleEditorTab {
+  const parsed = parseCorrectionCategory(category, "other");
+  return CORRECTION_CATEGORY_TO_EDITOR_TAB[parsed];
+}
+
+export function isAutoAppliedCorrectionCategory(
+  category: string | null | undefined,
+): boolean {
+  return category === "sthala_purana";
+}
+
+export function buildCorrectionEditorHref(params: {
+  templeId: string;
+  category: string | null | undefined;
+  correctionId: string;
+}): string {
+  const tab = getCorrectionEditorTab(params.category);
+  const search = new URLSearchParams();
+  search.set("tab", tab);
+  search.set("correctionId", params.correctionId);
+  return `/admin/temples/${encodeURIComponent(params.templeId)}?${search.toString()}`;
+}
+
+export function parseTempleEditorTab(
+  value?: string | null,
+  fallback: TempleEditorTab = "general",
+): TempleEditorTab {
+  if (value && VALID_TEMPLE_EDITOR_TABS.has(value as TempleEditorTab)) {
+    return value as TempleEditorTab;
+  }
+  return fallback;
+}
+
 export interface CorrectionDraft {
   templeId: string;
   templeName: string;

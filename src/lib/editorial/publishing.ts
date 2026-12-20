@@ -26,9 +26,14 @@ export interface PublishResult {
   publishedAt: string;
 }
 
-export async function publishTemple(input: PublishInput): Promise<PublishResult> {
+export async function publishTemple(
+  input: PublishInput,
+): Promise<PublishResult> {
   if (!input.reason || input.reason.trim().length < 10) {
-    throw Object.assign(new Error("Mandatory reason (≥10 chars) is required for publish"), { code: "VALIDATION_ERROR", field: "reason", status: 400 });
+    throw Object.assign(
+      new Error("Mandatory reason (≥10 chars) is required for publish"),
+      { code: "VALIDATION_ERROR", field: "reason", status: 400 },
+    );
   }
 
   const db = getDb();
@@ -43,7 +48,10 @@ export async function publishTemple(input: PublishInput): Promise<PublishResult>
       .executeTakeFirst();
 
     if (!temple) {
-      throw Object.assign(new Error(`Temple '${input.templeId}' not found`), { code: "NOT_FOUND", status: 404 });
+      throw Object.assign(new Error(`Temple '${input.templeId}' not found`), {
+        code: "NOT_FOUND",
+        status: 404,
+      });
     }
 
     // Optimistic concurrency via record_revisions max
@@ -54,18 +62,58 @@ export async function publishTemple(input: PublishInput): Promise<PublishResult>
       .where("entity_id", "=", temple.id)
       .executeTakeFirst();
     const maxRev = Number(latestRev?.maxRev ?? 0);
-    if (input.expectedRevisionNumber != null && input.expectedRevisionNumber !== maxRev) {
-      throw Object.assign(new Error(`Stale revision: expected ${input.expectedRevisionNumber}, current ${maxRev}`), { code: "CONFLICT", status: 412 });
+    if (
+      input.expectedRevisionNumber != null &&
+      input.expectedRevisionNumber !== maxRev
+    ) {
+      throw Object.assign(
+        new Error(
+          `Stale revision: expected ${input.expectedRevisionNumber}, current ${maxRev}`,
+        ),
+        { code: "CONFLICT", status: 412 },
+      );
     }
 
     // 2. Gather gate inputs (traditions/settings/sources/claims/media/corrections)
-    const [tradRows, settingRows, sourceRows, claims, primaryMedia, openCorrections, factCheckReview] = await Promise.all([
-      trx.selectFrom("temple_traditions").selectAll().where("temple_id", "=", temple.id).execute(),
-      trx.selectFrom("temple_settings").selectAll().where("temple_id", "=", temple.id).execute(),
+    const [
+      tradRows,
+      settingRows,
+      sourceRows,
+      claims,
+      primaryMedia,
+      openCorrections,
+      factCheckReview,
+    ] = await Promise.all([
+      trx
+        .selectFrom("temple_traditions")
+        .selectAll()
+        .where("temple_id", "=", temple.id)
+        .execute(),
+      trx
+        .selectFrom("temple_settings")
+        .selectAll()
+        .where("temple_id", "=", temple.id)
+        .execute(),
       // Explicit columns: selectAll() over a join yields empty rows in this
       // kysely version when both tables share column names (id).
-      trx.selectFrom("claim_sources").innerJoin("temple_claims", "temple_claims.id", "claim_sources.claim_id").select(["claim_sources.claim_id as claim_id", "claim_sources.source_id as source_id"]).where("temple_claims.temple_id", "=", temple.id).execute(),
-      trx.selectFrom("temple_claims").selectAll().where("temple_id", "=", temple.id).execute(),
+      trx
+        .selectFrom("claim_sources")
+        .innerJoin(
+          "temple_claims",
+          "temple_claims.id",
+          "claim_sources.claim_id",
+        )
+        .select([
+          "claim_sources.claim_id as claim_id",
+          "claim_sources.source_id as source_id",
+        ])
+        .where("temple_claims.temple_id", "=", temple.id)
+        .execute(),
+      trx
+        .selectFrom("temple_claims")
+        .selectAll()
+        .where("temple_id", "=", temple.id)
+        .execute(),
       trx
         .selectFrom("temple_media")
         .innerJoin("media_assets", "media_assets.id", "temple_media.media_id")
@@ -94,9 +142,17 @@ export async function publishTemple(input: PublishInput): Promise<PublishResult>
     if (sourceRows.length > 0) {
       const srcIds = [...new Set(sourceRows.map((r: any) => r.source_id))];
       if (srcIds.length > 0) {
-        const srcs = await trx.selectFrom("sources").select(["id", "quality_level"]).where("id", "in", srcIds).execute();
+        const srcs = await trx
+          .selectFrom("sources")
+          .select(["id", "quality_level"])
+          .where("id", "in", srcIds)
+          .execute();
         admissibleCount = srcs.filter((s) => s.quality_level !== "D").length;
-        if (acceptableFallbackClaimSource(srcs.length, claims.length) && admissibleCount === 0 && srcs.length > 0) {
+        if (
+          acceptableFallbackClaimSource(srcs.length, claims.length) &&
+          admissibleCount === 0 &&
+          srcs.length > 0
+        ) {
           // keep as 0 to fail gate per spec: D cannot independently support
         }
       }
@@ -134,11 +190,15 @@ export async function publishTemple(input: PublishInput): Promise<PublishResult>
         kind: c.kind,
         review_status: c.review_status,
         hasSource: sourceRows.some((sr: any) => sr.claim_id === c.id),
+        hasProvenance: sourceRows.some((sr: any) => sr.claim_id === c.id),
       })),
     };
 
     const gate = validatePublishingGates(gateInput, {
-      authorId: (temple as any).location_verified_by || (temple as any).created_by || undefined,
+      authorId:
+        (temple as any).location_verified_by ||
+        (temple as any).created_by ||
+        undefined,
       publisherId: input.publisherId || input.actorId,
       factCheckApproved: !!factCheckReview,
       autoAdmission: input.autoAdmission
@@ -147,7 +207,9 @@ export async function publishTemple(input: PublishInput): Promise<PublishResult>
     });
 
     if (!gate.passed) {
-      const err: any = new Error(`Publishing gates failed: ${gate.blockingIssues.join("; ")}`);
+      const err: any = new Error(
+        `Publishing gates failed: ${gate.blockingIssues.join("; ")}`,
+      );
       err.code = "PUBLISHING_GATE_FAILED";
       err.status = 422;
       err.blockingIssues = gate.blockingIssues;
@@ -247,7 +309,11 @@ export async function publishTemple(input: PublishInput): Promise<PublishResult>
           .values({
             id: createUuidV7(),
             job_type: jt,
-            payload: { templeId: temple.id, revisionId, slug: (temple as any).canonical_slug } as any,
+            payload: {
+              templeId: temple.id,
+              revisionId,
+              slug: (temple as any).canonical_slug,
+            } as any,
             status: "queued",
             attempts: 0,
             max_attempts: 5,
@@ -265,15 +331,37 @@ function acceptableFallbackClaimSource(_srcLen: number, _claimsLen: number) {
   return true;
 }
 
-export async function unpublishTemple(input: { templeId: string; actorId: string; actorRole: AdminRole; reason: string; requestId: string }): Promise<void> {
+export async function unpublishTemple(input: {
+  templeId: string;
+  actorId: string;
+  actorRole: AdminRole;
+  reason: string;
+  requestId: string;
+}): Promise<void> {
   if (!input.reason || input.reason.trim().length < 10) {
-    throw Object.assign(new Error("Mandatory reason (≥10 chars) is required for unpublish"), { code: "VALIDATION_ERROR", status: 400 });
+    throw Object.assign(
+      new Error("Mandatory reason (≥10 chars) is required for unpublish"),
+      { code: "VALIDATION_ERROR", status: 400 },
+    );
   }
   const db = getDb();
   await db.transaction().execute(async (trx) => {
-    const temple = await trx.selectFrom("temples").selectAll().where("id", "=", input.templeId).forUpdate().executeTakeFirst();
-    if (!temple) throw Object.assign(new Error(`Temple '${input.templeId}' not found`), { code: "NOT_FOUND", status: 404 });
-    if ((temple as any).status !== "published") throw Object.assign(new Error(`Temple is not published`), { code: "CONFLICT", status: 409 });
+    const temple = await trx
+      .selectFrom("temples")
+      .selectAll()
+      .where("id", "=", input.templeId)
+      .forUpdate()
+      .executeTakeFirst();
+    if (!temple)
+      throw Object.assign(new Error(`Temple '${input.templeId}' not found`), {
+        code: "NOT_FOUND",
+        status: 404,
+      });
+    if ((temple as any).status !== "published")
+      throw Object.assign(new Error(`Temple is not published`), {
+        code: "CONFLICT",
+        status: 409,
+      });
 
     await trx
       .updateTable("temples")
@@ -301,7 +389,10 @@ export async function unpublishTemple(input: { templeId: string; actorId: string
       .values({
         id: createUuidV7(),
         job_type: "cdn:invalidate",
-        payload: { templeId: input.templeId, slug: (temple as any).canonical_slug } as any,
+        payload: {
+          templeId: input.templeId,
+          slug: (temple as any).canonical_slug,
+        } as any,
         status: "queued",
       } as any)
       .execute();

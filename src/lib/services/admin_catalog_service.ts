@@ -1,9 +1,15 @@
-import { getDb, sql, createUuidV7 } from "@/lib/db";
+import { getDb, sql, createUuidV7, type DB } from "@/lib/db";
+import type { Kysely, Transaction } from "kysely";
 import { geographyRepository } from "@/lib/repositories/geography-repository";
 import {
   templeRepository,
   type TempleFilterParams,
 } from "@/lib/repositories/temple-repository";
+import {
+  buildCorrectionEditorHref,
+  getCorrectionEditorTab,
+  isAutoAppliedCorrectionCategory,
+} from "@/lib/corrections-helpers";
 import type {
   AdminTemple,
   AdminDistrict,
@@ -14,6 +20,939 @@ import type {
   AdminMediaItem,
 } from "@/lib/admin/admin-data";
 import type { Locale, Filters } from "@/lib/domain/schemas";
+
+type DbOrTrx = Kysely<DB> | Transaction<DB>;
+
+const UUID_REGEX =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+// Deterministic editorial fallback source (Level D) used to satisfy NOT NULL
+// source_id FKs on schedules/facilities/specialities/uncited draft claims
+// without bypassing Level A/B/C publishing gates.
+export const EDITORIAL_WORKBENCH_SOURCE_ID =
+  "0199e0d2-0000-7000-8999-000000000001";
+const EDITORIAL_WORKBENCH_SOURCE_TITLE = "Admin Workbench Editorial Entry";
+
+function slugifyValue(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+}
+
+function slugToTitle(slug: string): string {
+  return slug
+    .split(/[-_]+/)
+    .filter(Boolean)
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
+
+function parseDetailMeta(detail: unknown): Record<string, unknown> | null {
+  if (typeof detail !== "string" || !detail.startsWith("{")) return null;
+  try {
+    const parsed = JSON.parse(detail);
+    return parsed && typeof parsed === "object"
+      ? (parsed as Record<string, unknown>)
+      : null;
+  } catch {
+    return null;
+  }
+}
+
+interface HydratedTempleChildren {
+  traditions: Array<{
+    slug: string;
+    name_en: string;
+    name_te: string | null;
+    is_primary: boolean;
+  }>;
+  settings: Array<{
+    slug: string;
+    name_en: string;
+    icon: string;
+  }>;
+  claims: Array<{
+    id: string;
+    locale: string;
+    kind: string;
+    period_start: number | null;
+    period_end: number | null;
+    period_label: string | null;
+    text: string;
+    confidence: string;
+    display_order: number;
+    review_status: string;
+    detail: string | null;
+    source_id: string | null;
+    source_title: string | null;
+  }>;
+  specialities: Array<{
+    text: string;
+    display_order: number;
+  }>;
+  schedule: {
+    notes_en: string | null;
+    notes_te: string | null;
+  } | null;
+  facilities: Array<{
+    slug: string;
+    status: string;
+    note_en: string | null;
+  }>;
+}
+
+async function ensureEditorialSource(db: DbOrTrx): Promise<string> {
+  await db
+    .insertInto("sources")
+    .values({
+      id: EDITORIAL_WORKBENCH_SOURCE_ID,
+      title: EDITORIAL_WORKBENCH_SOURCE_TITLE,
+      author: "Bharat Kshetra Editorial Team",
+      publication: "Admin Workbench",
+      published_year: new Date().getUTCFullYear(),
+      url: null,
+      type: "editorial_note",
+      quality_level: "D",
+      note: "System editorial source for Admin Workbench entries without an external citation.",
+    } as any)
+    .onConflict((oc) => oc.column("id").doNothing())
+    .execute();
+  return EDITORIAL_WORKBENCH_SOURCE_ID;
+}
+
+async function upsertCitationSource(
+  db: DbOrTrx,
+  title: string,
+  kind: "epigraphical" | "bibliographic",
+): Promise<string> {
+  const cleanTitle = title.trim();
+  const existing = await db
+    .selectFrom("sources")
+    .select(["id"])
+    .where("title", "=", cleanTitle)
+    .executeTakeFirst();
+  if (existing) return existing.id;
+
+  const id = createUuidV7();
+  await db
+    .insertInto("sources")
+    .values({
+      id,
+      title: cleanTitle,
+      author: null,
+      publication: null,
+      published_year: null,
+      url: /^https?:\/\//i.test(cleanTitle) ? cleanTitle : null,
+      type: kind === "epigraphical" ? "inscription" : "scholarly_work",
+      quality_level: kind === "epigraphical" ? "A" : "B",
+      note: "Citation added via Admin Temple Editor",
+    } as any)
+    .execute();
+  return id;
+}
+
+async function upsertTradition(
+  db: DbOrTrx,
+  label: string,
+  nameTe?: string | null,
+): Promise<{ id: string; slug: string; name_en: string }> {
+  const clean = label.trim();
+  const slug = slugifyValue(clean);
+  const existing = await db
+    .selectFrom("traditions")
+    .select(["id", "slug", "name_en"])
+    .where((eb) =>
+      eb.or([
+        eb("slug", "=", slug),
+        sql<boolean>`lower(name_en) = ${clean.toLowerCase()}`,
+      ]),
+    )
+    .executeTakeFirst();
+  if (existing) return existing;
+
+  const id = createUuidV7();
+  await db
+    .insertInto("traditions")
+    .values({
+      id,
+      slug: slug || `tradition-${id.slice(0, 8)}`,
+      name_en: clean,
+      name_te: nameTe ?? null,
+    } as any)
+    .execute();
+  return { id, slug: slug || `tradition-${id.slice(0, 8)}`, name_en: clean };
+}
+
+async function upsertSetting(
+  db: DbOrTrx,
+  label: string,
+  icon?: string,
+): Promise<string> {
+  const clean = label.trim();
+  const slug = slugifyValue(clean);
+  const existing = await db
+    .selectFrom("settings")
+    .select(["id"])
+    .where((eb) =>
+      eb.or([
+        eb("slug", "=", slug),
+        sql<boolean>`lower(name_en) = ${clean.toLowerCase()}`,
+      ]),
+    )
+    .executeTakeFirst();
+  if (existing) return existing.id;
+
+  const id = createUuidV7();
+  await db
+    .insertInto("settings")
+    .values({
+      id,
+      slug: slug || `setting-${id.slice(0, 8)}`,
+      name_en: clean,
+      name_te: null,
+      icon: icon || "landmark",
+    } as any)
+    .execute();
+  return id;
+}
+
+async function upsertFacilityType(
+  db: DbOrTrx,
+  slug: string,
+  nameEn: string,
+): Promise<string> {
+  const existing = await db
+    .selectFrom("facility_types")
+    .select(["id"])
+    .where("slug", "=", slug)
+    .executeTakeFirst();
+  if (existing) return existing.id;
+
+  const id = createUuidV7();
+  await db
+    .insertInto("facility_types")
+    .values({
+      id,
+      slug,
+      name_en: nameEn,
+      name_te: null,
+    } as any)
+    .onConflict((oc) => oc.column("slug").doNothing())
+    .execute();
+
+  const resolved = await db
+    .selectFrom("facility_types")
+    .select(["id"])
+    .where("slug", "=", slug)
+    .executeTakeFirstOrThrow();
+  return resolved.id;
+}
+
+async function deleteEditorFieldClaims(
+  db: DbOrTrx,
+  templeId: string,
+  editorFields: Set<string>,
+  alsoDeleteRawInscriptions = false,
+): Promise<void> {
+  const existingRows = await db
+    .selectFrom("temple_claims as c")
+    .leftJoin("claim_sources as cs", "cs.claim_id", "c.id")
+    .select(["c.id", "c.kind", "c.review_status", "cs.detail"])
+    .where("c.temple_id", "=", templeId)
+    .execute();
+
+  const idsToDelete = new Set<string>();
+  for (const r of existingRows) {
+    const meta = parseDetailMeta(r.detail);
+    const ef = typeof meta?.editorField === "string" ? meta.editorField : null;
+    if (ef && editorFields.has(ef)) {
+      idsToDelete.add(r.id);
+    } else if (
+      alsoDeleteRawInscriptions &&
+      !ef &&
+      r.kind === "inscription" &&
+      r.review_status === "draft"
+    ) {
+      idsToDelete.add(r.id);
+    }
+  }
+
+  if (idsToDelete.size === 0) return;
+  const ids = [...idsToDelete];
+  await db.deleteFrom("claim_sources").where("claim_id", "in", ids).execute();
+  await db.deleteFrom("temple_claims").where("id", "in", ids).execute();
+}
+
+async function insertEditorClaim(
+  db: DbOrTrx,
+  params: {
+    templeId: string;
+    locale: "en" | "te";
+    kind: string;
+    text: string;
+    confidence: "high" | "medium" | "low";
+    displayOrder: number;
+    sourceId: string;
+    detail: Record<string, unknown>;
+    periodStart?: number | null;
+    periodEnd?: number | null;
+    periodLabel?: string | null;
+  },
+): Promise<string> {
+  const claimId = createUuidV7();
+  await db
+    .insertInto("temple_claims")
+    .values({
+      id: claimId,
+      temple_id: params.templeId,
+      locale: params.locale,
+      kind: params.kind,
+      period_start: params.periodStart ?? null,
+      period_end: params.periodEnd ?? null,
+      period_label: params.periodLabel ?? null,
+      text: params.text,
+      confidence: params.confidence,
+      disputed: false,
+      dispute_note: null,
+      display_order: params.displayOrder,
+      review_status: "draft",
+    } as any)
+    .execute();
+
+  await db
+    .insertInto("claim_sources")
+    .values({
+      claim_id: claimId,
+      source_id: params.sourceId,
+      detail: JSON.stringify(params.detail),
+    } as any)
+    .execute();
+
+  return claimId;
+}
+
+async function persistTempleChildRelations(
+  trx: Transaction<DB>,
+  templeId: string,
+  payload: Partial<AdminTemple>,
+  now: string,
+): Promise<void> {
+  const fallbackSourceId = await ensureEditorialSource(trx);
+
+  // 1. Traditions (primaryDeity + tradition)
+  if (payload.primaryDeity !== undefined || payload.tradition !== undefined) {
+    const cleanDeity = (payload.primaryDeity ?? "").trim();
+    const cleanTradition = (payload.tradition ?? "").trim();
+    await trx
+      .deleteFrom("temple_traditions")
+      .where("temple_id", "=", templeId)
+      .execute();
+
+    let primaryRow: { id: string; slug: string; name_en: string } | null = null;
+    if (cleanDeity) {
+      primaryRow = await upsertTradition(trx, cleanDeity, payload.deityTe);
+      await trx
+        .insertInto("temple_traditions")
+        .values({
+          temple_id: templeId,
+          tradition_id: primaryRow.id,
+          is_primary: true,
+        } as any)
+        .execute();
+    }
+
+    if (cleanTradition) {
+      const sameAsPrimary =
+        primaryRow &&
+        (primaryRow.name_en.toLowerCase() === cleanTradition.toLowerCase() ||
+          primaryRow.slug === slugifyValue(cleanTradition));
+      if (!sameAsPrimary) {
+        const secondaryRow = await upsertTradition(
+          trx,
+          cleanTradition,
+          payload.traditionTe,
+        );
+        if (!primaryRow || secondaryRow.id !== primaryRow.id) {
+          await trx
+            .insertInto("temple_traditions")
+            .values({
+              temple_id: templeId,
+              tradition_id: secondaryRow.id,
+              is_primary: !primaryRow,
+            } as any)
+            .onConflict((oc) =>
+              oc.columns(["temple_id", "tradition_id"]).doNothing(),
+            )
+            .execute();
+        }
+      }
+    }
+  }
+
+  // 2. Settings
+  if (payload.setting !== undefined) {
+    const cleanSetting = String(payload.setting ?? "").trim();
+    await trx
+      .deleteFrom("temple_settings")
+      .where("temple_id", "=", templeId)
+      .execute();
+    if (cleanSetting) {
+      const settingId = await upsertSetting(
+        trx,
+        cleanSetting,
+        payload.settingIcon,
+      );
+      await trx
+        .insertInto("temple_settings")
+        .values({
+          temple_id: templeId,
+          setting_id: settingId,
+        } as any)
+        .onConflict((oc) => oc.columns(["temple_id", "setting_id"]).doNothing())
+        .execute();
+    }
+  }
+
+  // 3. Upsert bibliographic sources first so claims can link to an admissible source
+  const resolvedBibSourceIds: Array<{ title: string; id: string }> = [];
+  if (payload.sources !== undefined) {
+    const seen = new Set<string>();
+    for (const rawTitle of payload.sources) {
+      const title = rawTitle.trim();
+      if (!title || seen.has(title)) continue;
+      seen.add(title);
+      const srcId = await upsertCitationSource(trx, title, "bibliographic");
+      resolvedBibSourceIds.push({ title, id: srcId });
+    }
+  }
+
+  // Resolve primary source for child rows (prefer admissible bibliographic/inscription source, else Level-D fallback)
+  let primarySourceId = resolvedBibSourceIds[0]?.id ?? fallbackSourceId;
+  if (
+    primarySourceId === fallbackSourceId &&
+    Array.isArray(payload.epigraphicalRecords)
+  ) {
+    const firstCited = payload.epigraphicalRecords.find(
+      (r) => r.sourceReference && r.sourceReference.trim().length > 0,
+    );
+    if (firstCited?.sourceReference) {
+      primarySourceId = await upsertCitationSource(
+        trx,
+        firstCited.sourceReference,
+        "epigraphical",
+      );
+    }
+  }
+
+  // 4. Sources -> temple_claims + claim_sources (editorField = "source_citation")
+  if (payload.sources !== undefined) {
+    await deleteEditorFieldClaims(trx, templeId, new Set(["source_citation"]));
+    for (let i = 0; i < resolvedBibSourceIds.length; i++) {
+      const s = resolvedBibSourceIds[i];
+      await insertEditorClaim(trx, {
+        templeId,
+        locale: "en",
+        kind: "institutional_publication",
+        text: s.title,
+        confidence: "high",
+        displayOrder: 500 + i,
+        sourceId: s.id,
+        detail: { editorField: "source_citation", title: s.title },
+      });
+    }
+  }
+
+  // 5. Epigraphical Records -> temple_claims (kind = "inscription", review_status = "draft")
+  if (payload.epigraphicalRecords !== undefined) {
+    await deleteEditorFieldClaims(trx, templeId, new Set(["epigraphy"]), true);
+    for (let i = 0; i < payload.epigraphicalRecords.length; i++) {
+      const rec = payload.epigraphicalRecords[i];
+      const recSourceId = rec.sourceReference?.trim()
+        ? await upsertCitationSource(trx, rec.sourceReference, "epigraphical")
+        : primarySourceId;
+      const claimText =
+        rec.summary?.trim() ||
+        rec.ruler?.trim() ||
+        rec.inscriptionId?.trim() ||
+        `Inscription #${i + 1}`;
+      await insertEditorClaim(trx, {
+        templeId,
+        locale: "en",
+        kind: "inscription",
+        text: claimText,
+        confidence: "high",
+        displayOrder: 100 + i,
+        sourceId: recSourceId,
+        periodStart: rec.centuryCe ?? null,
+        periodLabel: rec.year?.trim() || null,
+        detail: {
+          editorField: "epigraphy",
+          inscriptionId: rec.inscriptionId ?? "",
+          ruler: rec.ruler ?? "",
+          dynasty: rec.dynasty ?? undefined,
+          year: rec.year ?? "",
+          centuryCe: rec.centuryCe ?? undefined,
+          language: rec.language ?? undefined,
+          sourceReference: rec.sourceReference ?? undefined,
+        },
+      });
+    }
+  }
+
+  // 6. Sthala Purana tab fields -> temple_claims (kind = "oral_tradition", review_status = "draft")
+  const puranaFieldSpecs: Array<{
+    key: keyof AdminTemple;
+    editorField: string;
+    locale: "en" | "te";
+    order: number;
+  }> = [
+    {
+      key: "sthalaPurana",
+      editorField: "sthala_purana",
+      locale: "en",
+      order: 200,
+    },
+    {
+      key: "sthalaPuranaTe",
+      editorField: "sthala_purana_te",
+      locale: "te",
+      order: 201,
+    },
+    {
+      key: "sthalaVriksha",
+      editorField: "sthala_vriksha",
+      locale: "en",
+      order: 202,
+    },
+    {
+      key: "sacredTirtha",
+      editorField: "sacred_tirtha",
+      locale: "en",
+      order: 203,
+    },
+  ];
+  for (const spec of puranaFieldSpecs) {
+    if (payload[spec.key] !== undefined) {
+      await deleteEditorFieldClaims(trx, templeId, new Set([spec.editorField]));
+      const val = String(payload[spec.key] ?? "").trim();
+      if (val) {
+        await insertEditorClaim(trx, {
+          templeId,
+          locale: spec.locale,
+          kind: "oral_tradition",
+          text: val,
+          confidence: "medium",
+          displayOrder: spec.order,
+          sourceId: primarySourceId,
+          detail: { editorField: spec.editorField },
+        });
+      }
+    }
+  }
+
+  // 7. Scholarly metadata fields (dynasty, century, architectureStyle)
+  if (payload.dynasty !== undefined) {
+    await deleteEditorFieldClaims(trx, templeId, new Set(["dynasty"]));
+    const val = payload.dynasty.trim();
+    if (val) {
+      await insertEditorClaim(trx, {
+        templeId,
+        locale: "en",
+        kind: "scholarly_interpretation",
+        text: val,
+        confidence: "medium",
+        displayOrder: 300,
+        sourceId: primarySourceId,
+        detail: { editorField: "dynasty" },
+      });
+    }
+  }
+
+  if (payload.century !== undefined || payload.centuryCe !== undefined) {
+    await deleteEditorFieldClaims(trx, templeId, new Set(["century"]));
+    const val = (payload.century ?? "").trim();
+    const ce =
+      typeof payload.centuryCe === "number" &&
+      Number.isFinite(payload.centuryCe)
+        ? payload.centuryCe
+        : null;
+    if (val || ce !== null) {
+      await insertEditorClaim(trx, {
+        templeId,
+        locale: "en",
+        kind: "scholarly_interpretation",
+        text: val || `${ce} CE`,
+        confidence: "medium",
+        displayOrder: 301,
+        sourceId: primarySourceId,
+        periodStart: ce,
+        periodLabel: val || null,
+        detail: { editorField: "century", centuryCe: ce ?? undefined },
+      });
+    }
+  }
+
+  if (payload.architectureStyle !== undefined) {
+    await deleteEditorFieldClaims(
+      trx,
+      templeId,
+      new Set(["architecture_style"]),
+    );
+    const val = payload.architectureStyle.trim();
+    if (val) {
+      await insertEditorClaim(trx, {
+        templeId,
+        locale: "en",
+        kind: "scholarly_interpretation",
+        text: val,
+        confidence: "medium",
+        displayOrder: 302,
+        sourceId: primarySourceId,
+        detail: { editorField: "architecture_style" },
+      });
+    }
+  }
+
+  // 8. Tags -> temple_claims (editorField = "tag", review_status = "draft")
+  if (payload.tags !== undefined) {
+    await deleteEditorFieldClaims(trx, templeId, new Set(["tag"]));
+    const cleanTags = payload.tags.map((t) => t.trim()).filter(Boolean);
+    for (let i = 0; i < cleanTags.length; i++) {
+      await insertEditorClaim(trx, {
+        templeId,
+        locale: "en",
+        kind: "scholarly_interpretation",
+        text: cleanTags[i],
+        confidence: "medium",
+        displayOrder: 400 + i,
+        sourceId: primarySourceId,
+        detail: { editorField: "tag" },
+      });
+    }
+  }
+
+  // 9. Architectural Highlights -> temple_specialities
+  if (payload.architecturalHighlights !== undefined) {
+    await trx
+      .deleteFrom("temple_specialities")
+      .where("temple_id", "=", templeId)
+      .execute();
+    const highlights = payload.architecturalHighlights
+      .map((h) => h.trim())
+      .filter(Boolean);
+    for (let i = 0; i < highlights.length; i++) {
+      await trx
+        .insertInto("temple_specialities")
+        .values({
+          id: createUuidV7(),
+          temple_id: templeId,
+          locale: "en",
+          text: highlights[i],
+          display_order: i,
+          source_id: primarySourceId,
+        } as any)
+        .execute();
+    }
+  }
+
+  // 10. Logistics -> temple_schedules + temple_facilities
+  if (payload.logistics !== undefined) {
+    const log = payload.logistics;
+    const expiresAt = new Date(
+      Date.now() + 180 * 24 * 60 * 60 * 1000,
+    ).toISOString();
+
+    await trx
+      .insertInto("temple_schedules")
+      .values({
+        temple_id: templeId,
+        timezone: "Asia/Kolkata",
+        notes_en: log.timings?.trim() || null,
+        notes_te: null,
+        source_id: primarySourceId,
+        verification_status: "stale",
+        verified_at: now,
+        expires_at: expiresAt,
+        created_at: now,
+        updated_at: now,
+      } as any)
+      .onConflict((oc) =>
+        oc.column("temple_id").doUpdateSet({
+          notes_en: log.timings?.trim() || null,
+          source_id: primarySourceId,
+          verified_at: now,
+          expires_at: expiresAt,
+          updated_at: now,
+        } as any),
+      )
+      .execute();
+
+    // Replace temple_facilities with normalized logistics entries
+    await trx
+      .deleteFrom("temple_facilities")
+      .where("temple_id", "=", templeId)
+      .execute();
+
+    const facilityEntries: Array<{
+      slug: string;
+      nameEn: string;
+      status: string;
+      noteEn: string | null;
+    }> = [];
+
+    if (log.dressCode?.trim()) {
+      facilityEntries.push({
+        slug: "dress-code",
+        nameEn: "Dress Code",
+        status: "available",
+        noteEn: log.dressCode.trim(),
+      });
+    }
+    if (log.nearestRail?.trim()) {
+      facilityEntries.push({
+        slug: "nearest-rail",
+        nameEn: "Nearest Railway Station",
+        status: "available",
+        noteEn: log.nearestRail.trim(),
+      });
+    }
+    if (log.nearestAirport?.trim()) {
+      facilityEntries.push({
+        slug: "nearest-airport",
+        nameEn: "Nearest Airport",
+        status: "available",
+        noteEn: log.nearestAirport.trim(),
+      });
+    }
+    if (log.accommodationAvailable !== undefined) {
+      facilityEntries.push({
+        slug: "accommodation",
+        nameEn: "Accommodation",
+        status: log.accommodationAvailable ? "available" : "unavailable",
+        noteEn: null,
+      });
+    }
+    if (log.annadanamAvailable !== undefined) {
+      facilityEntries.push({
+        slug: "annadanam",
+        nameEn: "Annadanam",
+        status: log.annadanamAvailable ? "available" : "unavailable",
+        noteEn: null,
+      });
+    }
+    if (log.stepFreeApproach !== undefined) {
+      facilityEntries.push({
+        slug: "step-free-approach",
+        nameEn: "Step-Free Approach",
+        status: log.stepFreeApproach ? "available" : "unavailable",
+        noteEn: null,
+      });
+    }
+    if (log.photographyPolicy?.trim()) {
+      facilityEntries.push({
+        slug: "photography-policy",
+        nameEn: "Photography Policy",
+        status: "available",
+        noteEn: log.photographyPolicy.trim(),
+      });
+    }
+    if (log.morning?.trim()) {
+      facilityEntries.push({
+        slug: "morning-timings",
+        nameEn: "Morning Timings",
+        status: "available",
+        noteEn: log.morning.trim(),
+      });
+    }
+    if (log.evening?.trim()) {
+      facilityEntries.push({
+        slug: "evening-timings",
+        nameEn: "Evening Timings",
+        status: "available",
+        noteEn: log.evening.trim(),
+      });
+    }
+    if (log.contactPhone?.trim()) {
+      facilityEntries.push({
+        slug: "contact-phone",
+        nameEn: "Contact Phone",
+        status: "available",
+        noteEn: log.contactPhone.trim(),
+      });
+    }
+    if (log.website?.trim()) {
+      facilityEntries.push({
+        slug: "website",
+        nameEn: "Official Website",
+        status: "available",
+        noteEn: log.website.trim(),
+      });
+    }
+
+    for (const entry of facilityEntries) {
+      const facilityId = await upsertFacilityType(
+        trx,
+        entry.slug,
+        entry.nameEn,
+      );
+      await trx
+        .insertInto("temple_facilities")
+        .values({
+          temple_id: templeId,
+          facility_id: facilityId,
+          status: entry.status,
+          note_en: entry.noteEn,
+          note_te: null,
+          source_id: primarySourceId,
+          verified_at: null,
+        } as any)
+        .execute();
+    }
+  }
+}
+
+async function fetchHydratedChildrenByTempleIds(
+  db: DbOrTrx,
+  templeIds: string[],
+): Promise<Map<string, HydratedTempleChildren>> {
+  const result = new Map<string, HydratedTempleChildren>();
+  if (templeIds.length === 0) return result;
+
+  for (const tid of templeIds) {
+    result.set(tid, {
+      traditions: [],
+      settings: [],
+      claims: [],
+      specialities: [],
+      schedule: null,
+      facilities: [],
+    });
+  }
+
+  const [
+    traditionRows,
+    settingRows,
+    claimRows,
+    specialityRows,
+    scheduleRows,
+    facilityRows,
+  ] = await Promise.all([
+    db
+      .selectFrom("temple_traditions as tt")
+      .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
+      .select([
+        "tt.temple_id",
+        "tt.is_primary",
+        "tr.slug",
+        "tr.name_en",
+        "tr.name_te",
+      ])
+      .where("tt.temple_id", "in", templeIds)
+      .execute(),
+    db
+      .selectFrom("temple_settings as ts")
+      .innerJoin("settings as st", "st.id", "ts.setting_id")
+      .select(["ts.temple_id", "st.slug", "st.name_en", "st.icon"])
+      .where("ts.temple_id", "in", templeIds)
+      .execute(),
+    db
+      .selectFrom("temple_claims as c")
+      .leftJoin("claim_sources as cs", "cs.claim_id", "c.id")
+      .leftJoin("sources as s", "s.id", "cs.source_id")
+      .select([
+        "c.id",
+        "c.temple_id",
+        "c.locale",
+        "c.kind",
+        "c.period_start",
+        "c.period_end",
+        "c.period_label",
+        "c.text",
+        "c.confidence",
+        "c.display_order",
+        "c.review_status",
+        "cs.detail",
+        "s.id as source_id",
+        "s.title as source_title",
+      ])
+      .where("c.temple_id", "in", templeIds)
+      .orderBy("c.display_order", "asc")
+      .execute(),
+    db
+      .selectFrom("temple_specialities")
+      .select(["temple_id", "text", "display_order"])
+      .where("temple_id", "in", templeIds)
+      .orderBy("display_order", "asc")
+      .execute(),
+    db
+      .selectFrom("temple_schedules")
+      .select(["temple_id", "notes_en", "notes_te"])
+      .where("temple_id", "in", templeIds)
+      .execute(),
+    db
+      .selectFrom("temple_facilities as tf")
+      .innerJoin("facility_types as ft", "ft.id", "tf.facility_id")
+      .select(["tf.temple_id", "ft.slug", "tf.status", "tf.note_en"])
+      .where("tf.temple_id", "in", templeIds)
+      .execute(),
+  ]);
+
+  for (const r of traditionRows) {
+    result.get(r.temple_id)?.traditions.push({
+      slug: r.slug,
+      name_en: r.name_en,
+      name_te: r.name_te,
+      is_primary: r.is_primary,
+    });
+  }
+  for (const r of settingRows) {
+    result.get(r.temple_id)?.settings.push({
+      slug: r.slug,
+      name_en: r.name_en,
+      icon: r.icon,
+    });
+  }
+  for (const r of claimRows) {
+    result.get(r.temple_id)?.claims.push({
+      id: r.id,
+      locale: r.locale,
+      kind: r.kind,
+      period_start: r.period_start,
+      period_end: r.period_end,
+      period_label: r.period_label,
+      text: r.text,
+      confidence: r.confidence,
+      display_order: r.display_order,
+      review_status: r.review_status,
+      detail: r.detail,
+      source_id: r.source_id,
+      source_title: r.source_title,
+    });
+  }
+  for (const r of specialityRows) {
+    result.get(r.temple_id)?.specialities.push({
+      text: r.text,
+      display_order: r.display_order,
+    });
+  }
+  for (const r of scheduleRows) {
+    const entry = result.get(r.temple_id);
+    if (entry) {
+      entry.schedule = { notes_en: r.notes_en, notes_te: r.notes_te };
+    }
+  }
+  for (const r of facilityRows) {
+    result.get(r.temple_id)?.facilities.push({
+      slug: r.slug,
+      status: r.status,
+      note_en: r.note_en,
+    });
+  }
+
+  return result;
+}
 
 // ── Admin Role Helpers ───────────────────────────────────────────────────────
 
@@ -46,9 +985,13 @@ function assertCanMutate(role?: AdminRole, action = "mutate"): void {
   }
 }
 
-// ── Row mappers (DB -> Admin shape, with safe fallbacks) ────────────────────
+// ── Row mappers (DB -> Admin shape, hydrated without placeholder fallbacks) ─
 
-function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
+function mapTempleRowToAdmin(
+  row: any,
+  district?: any,
+  children?: HydratedTempleChildren,
+): AdminTemple {
   const statusMap: Record<string, AdminTemple["status"]> = {
     published: "published",
     draft: "draft",
@@ -71,74 +1014,199 @@ function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
   };
   const rawStatus = row.status ?? "draft";
   const mappedStatus = statusMap[rawStatus] ?? "draft";
+
+  // Traditions -> primaryDeity & tradition
+  const traditionsList = children?.traditions ?? [];
+  const primaryTrad =
+    traditionsList.find((t) => t.is_primary) ?? traditionsList[0];
+  const secondaryTrad = traditionsList.find((t) => !t.is_primary);
+  const primaryDeity = primaryTrad
+    ? primaryTrad.name_en || slugToTitle(primaryTrad.slug)
+    : row.primary_deity
+      ? slugToTitle(String(row.primary_deity))
+      : "";
+  const tradition = secondaryTrad?.name_en ?? primaryTrad?.name_en ?? "";
+  const traditionTe =
+    secondaryTrad?.name_te ?? primaryTrad?.name_te ?? undefined;
+
+  // Settings -> setting & settingIcon
+  const primarySetting = children?.settings?.[0];
+  const setting = (
+    primarySetting ? slugToTitle(primarySetting.slug) : ""
+  ) as AdminTemple["setting"];
+  const settingIcon = (primarySetting?.icon ??
+    "building-2") as AdminTemple["settingIcon"];
+
+  // Claims -> sthalaPurana, dynasty, century, architectureStyle, epigraphicalRecords, sources, tags
+  let sthalaPurana = "";
+  let sthalaPuranaTe: string | undefined = undefined;
+  let sthalaVriksha: string | undefined = undefined;
+  let sacredTirtha: string | undefined = undefined;
+  let dynasty = "";
+  let architectureStyle = "";
+  let century = "";
+  let centuryCe = 0;
+  const epigraphicalRecords: AdminTemple["epigraphicalRecords"] = [];
+  const explicitSources: string[] = [];
+  const fallbackSources: string[] = [];
+  const tags: string[] = [];
+  const seenClaimIds = new Set<string>();
+
+  for (const c of children?.claims ?? []) {
+    if (seenClaimIds.has(c.id)) continue;
+    seenClaimIds.add(c.id);
+
+    const meta = parseDetailMeta(c.detail);
+    const editorField =
+      typeof meta?.editorField === "string" ? meta.editorField : null;
+
+    if (
+      c.source_title &&
+      c.source_id !== EDITORIAL_WORKBENCH_SOURCE_ID &&
+      !fallbackSources.includes(c.source_title)
+    ) {
+      fallbackSources.push(c.source_title);
+    }
+
+    if (editorField === "sthala_purana") {
+      sthalaPurana = c.text;
+    } else if (editorField === "sthala_purana_te") {
+      sthalaPuranaTe = c.text;
+    } else if (editorField === "sthala_vriksha") {
+      sthalaVriksha = c.text;
+    } else if (editorField === "sacred_tirtha") {
+      sacredTirtha = c.text;
+    } else if (editorField === "dynasty") {
+      dynasty = c.text;
+    } else if (editorField === "architecture_style") {
+      architectureStyle = c.text;
+    } else if (editorField === "century") {
+      century = c.period_label ?? c.text;
+      centuryCe =
+        typeof meta?.centuryCe === "number"
+          ? meta.centuryCe
+          : (c.period_start ?? 0);
+    } else if (editorField === "tag") {
+      tags.push(c.text);
+    } else if (editorField === "source_citation") {
+      const title =
+        typeof meta?.title === "string"
+          ? meta.title
+          : (c.source_title ?? c.text);
+      if (title && !explicitSources.includes(title)) {
+        explicitSources.push(title);
+      }
+    } else if (
+      editorField === "epigraphy" ||
+      (!editorField && c.kind === "inscription")
+    ) {
+      epigraphicalRecords.push({
+        inscriptionId:
+          typeof meta?.inscriptionId === "string" ? meta.inscriptionId : c.id,
+        ruler: typeof meta?.ruler === "string" ? meta.ruler : "",
+        dynasty: typeof meta?.dynasty === "string" ? meta.dynasty : undefined,
+        year:
+          typeof meta?.year === "string" ? meta.year : (c.period_label ?? ""),
+        centuryCe:
+          typeof meta?.centuryCe === "number"
+            ? meta.centuryCe
+            : (c.period_start ?? undefined),
+        language:
+          typeof meta?.language === "string" ? meta.language : undefined,
+        summary: c.text,
+        sourceReference:
+          typeof meta?.sourceReference === "string"
+            ? meta.sourceReference
+            : c.source_id !== EDITORIAL_WORKBENCH_SOURCE_ID
+              ? (c.source_title ?? undefined)
+              : undefined,
+      });
+    }
+  }
+
+  const sources =
+    explicitSources.length > 0 ? explicitSources : fallbackSources;
+
+  // Architectural highlights from temple_specialities
+  const architecturalHighlights = (children?.specialities ?? []).map(
+    (s) => s.text,
+  );
+
+  // Logistics from temple_schedules + temple_facilities
+  const facilityBySlug = new Map(
+    (children?.facilities ?? []).map((f) => [f.slug, f]),
+  );
+  const accommodationRow = facilityBySlug.get("accommodation");
+  const annadanamRow = facilityBySlug.get("annadanam");
+  const stepFreeRow = facilityBySlug.get("step-free-approach");
+
   return {
     id: row.id,
     slug: row.canonical_slug ?? row.slug ?? row.id,
     name: {
-      en: row.name_en ?? row.nameEn ?? "Unknown Temple",
-      te: row.name_te ?? row.nameTe ?? row.name_en ?? "Unknown",
+      en: row.name_en ?? row.nameEn ?? "",
+      te: row.name_te ?? row.nameTe ?? "",
     },
     locality: {
-      en: row.locality_en ?? row.localityEn ?? district?.name_en ?? "Unknown",
-      te: row.locality_te ?? row.localityTe ?? row.locality_en ?? "Unknown",
+      en: row.locality_en ?? row.localityEn ?? "",
+      te: row.locality_te ?? row.localityTe ?? "",
     },
-    primaryDeity: row.primary_deity
-      ? String(row.primary_deity).charAt(0).toUpperCase() +
-        String(row.primary_deity).slice(1)
-      : "Unknown",
+    primaryDeity,
     deityTe: undefined,
     complexType: "Standalone Temple Complex",
-    tradition: "Unknown",
-    traditionTe: undefined,
-    dynasty: "Unknown",
-    architectureStyle: "Unknown",
-    century: "Unknown",
-    centuryCe: 0,
-    districtSlug:
-      district?.slug ?? row.district_slug ?? row.districtSlug ?? "unknown",
+    tradition,
+    traditionTe,
+    dynasty,
+    architectureStyle,
+    century,
+    centuryCe,
+    districtSlug: district?.slug ?? row.district_slug ?? row.districtSlug ?? "",
     districtName:
-      district?.name_en ?? district?.nameEn ?? row.district_name ?? "Unknown",
+      district?.name_en ?? district?.nameEn ?? row.district_name ?? "",
     districtNameTe: district?.name_te ?? district?.nameTe ?? undefined,
-    stateSlug: row.state_slug ?? row.stateSlug ?? "unknown",
-    setting: "Town",
-    settingIcon: "building-2",
+    stateSlug: row.state_slug ?? row.stateSlug ?? "",
+    setting,
+    settingIcon,
     coordinates: {
       lat: Number(row.latitude ?? row.lat ?? 0),
       lng: Number(row.longitude ?? row.lng ?? 0),
     },
-    sthalaPurana:
-      row.summary_en ??
-      row.summaryEn ??
-      row.sthala_purana ??
-      "Stala Purana not yet curated.",
-    sthalaPuranaTe: row.summary_te ?? row.summaryTe ?? undefined,
-    sthalaVriksha: undefined,
-    sacredTirtha: undefined,
-    overview: row.summary_en ?? row.summaryEn ?? row.name_en ?? "",
+    sthalaPurana,
+    sthalaPuranaTe,
+    sthalaVriksha,
+    sacredTirtha,
+    overview: row.summary_en ?? row.summaryEn ?? "",
     overviewTe: row.summary_te ?? row.summaryTe ?? undefined,
-    architecturalHighlights: [],
-    epigraphicalRecords: [],
+    architecturalHighlights,
+    epigraphicalRecords,
     festivals: [],
     logistics: {
-      dressCode: "Traditional attire recommended",
-      timings: "06:00 AM – 08:00 PM",
-      morning: undefined,
-      evening: undefined,
-      nearestRail: "Nearest railway station - TBC",
-      nearestAirport: "Nearest airport - TBC",
-      accommodationAvailable: false,
-      annadanamAvailable: undefined,
-      stepFreeApproach: undefined,
-      photographyPolicy: undefined,
+      dressCode: facilityBySlug.get("dress-code")?.note_en ?? "",
+      timings: children?.schedule?.notes_en ?? "",
+      morning: facilityBySlug.get("morning-timings")?.note_en ?? undefined,
+      evening: facilityBySlug.get("evening-timings")?.note_en ?? undefined,
+      nearestRail: facilityBySlug.get("nearest-rail")?.note_en ?? "",
+      nearestAirport: facilityBySlug.get("nearest-airport")?.note_en ?? "",
+      accommodationAvailable: accommodationRow?.status === "available",
+      annadanamAvailable: annadanamRow
+        ? annadanamRow.status === "available"
+        : undefined,
+      stepFreeApproach: stepFreeRow
+        ? stepFreeRow.status === "available"
+        : undefined,
+      photographyPolicy:
+        facilityBySlug.get("photography-policy")?.note_en ?? undefined,
+      contactPhone: facilityBySlug.get("contact-phone")?.note_en ?? undefined,
+      website: facilityBySlug.get("website")?.note_en ?? undefined,
     },
-    sources: [],
+    sources,
     status: mappedStatus,
     prominence: (row.prominence as AdminTemple["prominence"]) ?? "standard",
     evidenceTier:
       (row.evidence_tier as AdminTemple["evidenceTier"]) ?? "governed",
     autoAdmittedAt: row.auto_admitted_at ?? undefined,
     images: [],
-    tags: [],
+    tags,
     rating: undefined,
     isFeatured: row.prominence === "flagship",
     updatedAt:
@@ -267,7 +1335,7 @@ function mapCorrectionRowToAdmin(
     new: "pending",
     triaged: "in_review",
     needs_source: "pending",
-    accepted: "approved",
+    accepted: "in_review",
     rejected: "rejected",
     duplicate: "rejected",
     applied: "approved",
@@ -276,23 +1344,37 @@ function mapCorrectionRowToAdmin(
     approved: "approved",
     in_review: "in_review",
   };
+  const category = categoryMap[row.field ?? "other"] ?? "other";
+  const templeId = row.temple_id ?? row.templeId ?? "";
+  const requiresEditorHandoff =
+    Boolean(templeId) && !isAutoAppliedCorrectionCategory(category);
+  const editorTab = getCorrectionEditorTab(category);
+  const editorHref = templeId
+    ? buildCorrectionEditorHref({
+        templeId,
+        category,
+        correctionId: row.id,
+      })
+    : undefined;
   return {
     id: row.id,
-    templeId: row.temple_id ?? row.templeId ?? "",
-    templeSlug: temple?.canonical_slug ?? temple?.slug ?? row.temple_id ?? "",
-    templeName:
-      temple?.name_en ?? row.reported_name ?? row.temple_id ?? "Unknown Temple",
+    templeId,
+    templeSlug: temple?.canonical_slug ?? temple?.slug ?? templeId,
+    templeName: temple?.name_en ?? row.reported_name ?? templeId ?? "",
     submittedBy: row.submitted_by ?? "Community Contributor",
     email: row.contact_email ?? row.contactEmail ?? "",
-    category: categoryMap[row.field ?? "other"] ?? "other",
+    category,
     proposedChanges: row.suggested_correction ?? row.suggestedCorrection ?? "",
     currentValue: undefined,
     sourceReferences: row.source_url ?? row.sourceUrl ?? undefined,
     status: statusMap[row.status ?? "pending"] ?? "pending",
-    adminNotes: undefined,
+    adminNotes: row.notes ?? undefined,
     rejectionReason: undefined,
+    requiresEditorHandoff,
+    editorTab,
+    editorHref,
     createdAt: row.created_at ?? new Date().toISOString(),
-    updatedAt: row.created_at ?? new Date().toISOString(),
+    updatedAt: row.updated_at ?? row.created_at ?? new Date().toISOString(),
   };
 }
 
@@ -558,12 +1640,20 @@ export class AdminCatalogService {
       const hasMore = rows.length > limit;
       const page = hasMore ? rows.slice(0, limit) : rows;
 
+      const childrenMap = await fetchHydratedChildrenByTempleIds(
+        db,
+        page.map((r: any) => r.id),
+      );
       const items = page.map((r: any) =>
-        mapTempleRowToAdmin(r, {
-          slug: r.districtSlug,
-          name_en: r.districtName,
-          name_te: r.districtNameTe,
-        }),
+        mapTempleRowToAdmin(
+          r,
+          {
+            slug: r.districtSlug,
+            name_en: r.districtName,
+            name_te: r.districtNameTe,
+          },
+          childrenMap.get(r.id),
+        ),
       );
 
       let nextCursor: string | null = null;
@@ -582,7 +1672,7 @@ export class AdminCatalogService {
   }
 
   /**
-   * Admin getTempleById — without published filter, with record_revisions + sources joins.
+   * Admin getTempleById — without published filter, hydrating all normalized child tables.
    */
   async getTempleById(
     id: string,
@@ -590,14 +1680,14 @@ export class AdminCatalogService {
       includeDrafts?: boolean;
       role?: AdminRole;
       locale?: Locale;
+      db?: DbOrTrx;
     } = {},
   ): Promise<AdminTemple | null> {
     try {
       assertCanViewDrafts(options.role, options.includeDrafts);
-      const db = getDb();
+      const db = options.db ?? getDb();
       const row = await db
         .selectFrom("temples as t")
-        .leftJoin("record_revisions as rr", "rr.id", "t.published_revision_id")
         .leftJoin("districts as d", "d.id", "t.district_id")
         .leftJoin("states as s", "s.id", "t.state_id")
         .leftJoin("temple_traditions as tt", (join) =>
@@ -608,7 +1698,6 @@ export class AdminCatalogService {
         .leftJoin("traditions as tr", "tr.id", "tt.tradition_id")
         .selectAll("t")
         .select([
-          "rr.snapshot",
           "d.slug as districtSlug",
           "d.name_en as districtName",
           "d.name_te as districtNameTe",
@@ -620,40 +1709,23 @@ export class AdminCatalogService {
 
       if (!row) return null;
 
-      // If immutable snapshot exists, prefer it (admin can see published snapshot plus draft row)
-      if ((row as any).snapshot && typeof (row as any).snapshot === "object") {
-        const snap = (row as any).snapshot as Record<string, unknown>;
-        // Snapshot may already be AdminTemple-shaped; return mapped
-        if (snap.slug && snap.name) {
-          return snap as unknown as AdminTemple;
-        }
-      }
-
-      // Fetch sources for claims (admin-only join)
-      try {
-        const claims = await db
-          .selectFrom("temple_claims as c")
-          .leftJoin("claim_sources as cs", "cs.claim_id", "c.id")
-          .leftJoin("sources as s", "s.id", "cs.source_id")
-          .select(["c.id", "s.title as sourceTitle"])
-          .where("c.temple_id", "=", id)
-          .limit(10)
-          .execute();
-        void claims;
-      } catch {}
-
-      return mapTempleRowToAdmin(row, {
-        slug: (row as any).districtSlug,
-        name_en: (row as any).districtName,
-        name_te: (row as any).districtNameTe,
-      });
+      const childrenMap = await fetchHydratedChildrenByTempleIds(db, [row.id]);
+      return mapTempleRowToAdmin(
+        row,
+        {
+          slug: (row as any).districtSlug,
+          name_en: (row as any).districtName,
+          name_te: (row as any).districtNameTe,
+        },
+        childrenMap.get(row.id),
+      );
     } catch {
       return null;
     }
   }
 
   /**
-   * Admin getTempleBySlug — without published filter, with record_revisions + sources joins.
+   * Admin getTempleBySlug — without published filter, hydrating all normalized child tables.
    */
   async getTempleBySlug(
     slug: string,
@@ -667,11 +1739,9 @@ export class AdminCatalogService {
     try {
       assertCanViewDrafts(options.role, options.includeDrafts);
       const db = getDb();
-      const stateSlug = options.stateSlug ?? "andhra-pradesh";
-      // Optionally scope by state
+      const stateSlug = options.stateSlug;
       let query = db
         .selectFrom("temples as t")
-        .leftJoin("record_revisions as rr", "rr.id", "t.published_revision_id")
         .leftJoin("districts as d", "d.id", "t.district_id")
         .leftJoin("states as s", "s.id", "t.state_id")
         .leftJoin("temple_traditions as tt", (join) =>
@@ -682,7 +1752,6 @@ export class AdminCatalogService {
         .leftJoin("traditions as tr", "tr.id", "tt.tradition_id")
         .selectAll("t")
         .select([
-          "rr.snapshot",
           "d.slug as districtSlug",
           "d.name_en as districtName",
           "d.name_te as districtNameTe",
@@ -690,9 +1759,7 @@ export class AdminCatalogService {
           "tr.slug as primary_deity",
         ])
         .where((eb) =>
-          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-            slug,
-          )
+          UUID_REGEX.test(slug)
             ? eb.or([eb("t.canonical_slug", "=", slug), eb("t.id", "=", slug)])
             : eb("t.canonical_slug", "=", slug),
         );
@@ -709,18 +1776,16 @@ export class AdminCatalogService {
       const row = await query.executeTakeFirst();
       if (!row) return null;
 
-      if ((row as any).snapshot && typeof (row as any).snapshot === "object") {
-        const snap = (row as any).snapshot as Record<string, unknown>;
-        if (snap.slug && snap.name) {
-          return snap as unknown as AdminTemple;
-        }
-      }
-
-      return mapTempleRowToAdmin(row, {
-        slug: (row as any).districtSlug,
-        name_en: (row as any).districtName,
-        name_te: (row as any).districtNameTe,
-      });
+      const childrenMap = await fetchHydratedChildrenByTempleIds(db, [row.id]);
+      return mapTempleRowToAdmin(
+        row,
+        {
+          slug: (row as any).districtSlug,
+          name_en: (row as any).districtName,
+          name_te: (row as any).districtNameTe,
+        },
+        childrenMap.get(row.id),
+      );
     } catch {
       return null;
     }
@@ -755,114 +1820,148 @@ export class AdminCatalogService {
   }
 
   /**
-   * Create temple (admin-only). Reuses templeRepository pattern via direct Kysely.
+   * Create temple (admin-only) — persists core row and all six editor tabs inside
+   * a single PostgreSQL transaction and returns the freshly hydrated DB record.
    */
   async createTemple(
     input: Partial<AdminTemple> & { slug: string; name: AdminTemple["name"] },
-    options: { role?: AdminRole; stateSlug?: string } = {},
+    options: {
+      role?: AdminRole;
+      stateSlug?: string;
+      beforeCommitHook?: (
+        trx: Transaction<DB>,
+        templeId: string,
+      ) => Promise<void>;
+    } = {},
   ): Promise<AdminTemple> {
     assertCanMutate(options.role, "create temples");
     const db = getDb();
     const stateSlug = options.stateSlug ?? input.stateSlug ?? "andhra-pradesh";
-    const state = await geographyRepository.getStateBySlug(stateSlug);
-    if (!state) throw new Error(`State not found: ${stateSlug}`);
 
-    // Resolve district
-    let districtId: string | null = null;
-    if (input.districtSlug) {
-      const district = await db
-        .selectFrom("districts")
-        .select(["id"])
-        .where("slug", "=", input.districtSlug)
-        .where("state_id", "=", state.id)
+    return await db.transaction().execute(async (trx) => {
+      const state = await trx
+        .selectFrom("states")
+        .select(["id", "slug"])
+        .where("slug", "=", stateSlug)
         .executeTakeFirst();
-      districtId = district?.id ?? null;
-    }
-    if (!districtId) {
-      const fallbackDistrict = await db
-        .selectFrom("districts")
-        .select(["id"])
-        .where("state_id", "=", state.id)
-        .orderBy("display_order", "asc")
-        .limit(1)
-        .executeTakeFirst();
-      if (!fallbackDistrict) throw new Error("No district available for state");
-      districtId = fallbackDistrict.id;
-    }
+      if (!state) throw new Error(`State not found: ${stateSlug}`);
 
-    // Never trust a client-supplied id: only reuse it when it is a real UUID,
-    // otherwise generate one (the editor sends the slug as a placeholder id
-    // for new records, which is not a valid uuid PK).
-    const rawId = (input as any).id;
-    const id =
-      typeof rawId === "string" &&
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-        rawId,
-      )
-        ? rawId
-        : createUuidV7();
-    const now = new Date().toISOString();
-    const slug = input.slug;
+      // Resolve district
+      let districtId: string | null = null;
+      if (input.districtSlug && input.districtSlug.trim()) {
+        const district = await trx
+          .selectFrom("districts")
+          .select(["id"])
+          .where("slug", "=", input.districtSlug.trim())
+          .where("state_id", "=", state.id)
+          .executeTakeFirst();
+        if (!district) {
+          throw new Error(
+            `District '${input.districtSlug}' not found in state '${stateSlug}'`,
+          );
+        }
+        districtId = district.id;
+      } else {
+        const fallbackDistrict = await trx
+          .selectFrom("districts")
+          .select(["id"])
+          .where("state_id", "=", state.id)
+          .orderBy("display_order", "asc")
+          .limit(1)
+          .executeTakeFirst();
+        if (!fallbackDistrict)
+          throw new Error("No district available for state");
+        districtId = fallbackDistrict.id;
+      }
 
-    // Minimal temple row — other fields defaulted
-    await db
-      .insertInto("temples")
-      .values({
-        id,
-        state_id: state.id,
-        district_id: districtId,
-        canonical_slug: slug,
-        status: (input.status as any) ?? "draft",
-        prominence: (input.prominence as any) ?? "standard",
-        name_en: input.name.en,
-        name_en_status: "draft",
-        name_te: input.name.te ?? null,
-        name_te_status: input.name.te ? "draft" : null,
-        locality_en: input.locality?.en ?? input.districtName ?? "Unknown",
-        locality_en_status: "draft",
-        locality_te: input.locality?.te ?? null,
-        locality_te_status: input.locality?.te ? "draft" : null,
-        summary_en: input.overview ?? input.sthalaPurana ?? "",
-        summary_en_status: "draft",
-        summary_te: input.overviewTe ?? null,
-        summary_te_status: input.overviewTe ? "draft" : null,
-        latitude: input.coordinates?.lat ?? 0,
-        longitude: input.coordinates?.lng ?? 0,
-        point_accuracy: "unverified",
-        geohash: "",
-        address_line: null,
-        postal_code: null,
-        location_source_id: state.id,
-        location_verified_by: null,
-        location_verified_at: null,
-        published_revision_id: null,
-        published_at: null,
-        last_reviewed_at: null,
-        created_at: now,
-        updated_at: now,
-      } as any)
-      .execute();
+      // Never trust a non-UUID client-supplied id
+      const rawId = (input as any).id;
+      const id =
+        typeof rawId === "string" && UUID_REGEX.test(rawId)
+          ? rawId
+          : createUuidV7();
+      const now = new Date().toISOString();
+      const slug = input.slug.trim();
+      const lat = input.coordinates?.lat ?? 0;
+      const lng = input.coordinates?.lng ?? 0;
+      const geohash = `u${lat.toFixed(4)}${lng.toFixed(4)}`.slice(0, 12);
+      const locationSourceId = await ensureEditorialSource(trx);
 
-    // Record revision for audit
-    try {
-      await db
+      const dbStatus =
+        input.status === "review"
+          ? "under_review"
+          : input.status === "needs_sources"
+            ? "needs_revision"
+            : (input.status ?? "draft");
+
+      await trx
+        .insertInto("temples")
+        .values({
+          id,
+          state_id: state.id,
+          district_id: districtId,
+          canonical_slug: slug,
+          status: dbStatus as any,
+          prominence: (input.prominence as any) ?? "standard",
+          name_en: input.name.en.trim(),
+          name_en_status: "draft",
+          name_te: input.name.te?.trim() || null,
+          name_te_status: input.name.te?.trim() ? "draft" : null,
+          locality_en: input.locality?.en?.trim() ?? "",
+          locality_en_status: "draft",
+          locality_te: input.locality?.te?.trim() || null,
+          locality_te_status: input.locality?.te?.trim() ? "draft" : null,
+          summary_en: input.overview ?? "",
+          summary_en_status: "draft",
+          summary_te: input.overviewTe ?? null,
+          summary_te_status: input.overviewTe ? "draft" : null,
+          latitude: lat,
+          longitude: lng,
+          point_accuracy: "unverified",
+          geohash,
+          address_line: null,
+          postal_code: null,
+          location_source_id: locationSourceId,
+          location_verified_by: null,
+          location_verified_at: null,
+          published_revision_id: null,
+          published_at: null,
+          last_reviewed_at: null,
+          created_at: now,
+          updated_at: now,
+        } as any)
+        .execute();
+
+      // Persist all child relations inside the same transaction
+      await persistTempleChildRelations(trx, id, input, now);
+
+      if (options.beforeCommitHook) {
+        await options.beforeCommitHook(trx, id);
+      }
+
+      const hydrated = await this.getTempleById(id, {
+        role: options.role,
+        includeDrafts: true,
+        db: trx,
+      });
+      if (!hydrated) {
+        throw new Error(`Failed to hydrate newly created temple '${id}'`);
+      }
+
+      await trx
         .insertInto("record_revisions")
         .values({
           id: createUuidV7(),
           entity_type: "temple",
           entity_id: id,
           revision_number: 1,
-          snapshot: JSON.stringify(input) as any,
-          created_by: options.role ?? "system",
+          snapshot: JSON.stringify(hydrated) as any,
+          created_by: "00000000-0000-0000-0000-000000000001",
           created_at: now,
         } as any)
         .execute();
-    } catch {}
 
-    // Audit event (real schema: actor_id/request_id are NOT NULL uuids;
-    // roles are names, never uuids, so the actor uuid is fixed system).
-    try {
-      await db
+      await trx
         .insertInto("audit_events")
         .values({
           id: createUuidV7(),
@@ -874,23 +1973,13 @@ export class AdminCatalogService {
           request_id: createUuidV7(),
           success: true,
           reason: `Admin create temple ${slug}`,
-          diff: JSON.stringify({ after: input }) as any,
+          diff: JSON.stringify({ after: hydrated }) as any,
           created_at: now,
         } as any)
         .execute();
-    } catch {}
 
-    return {
-      ...input,
-      id,
-      slug,
-      districtSlug: input.districtSlug ?? "unknown",
-      districtName: input.districtName ?? "Unknown",
-      stateSlug,
-      status: (input.status as AdminTemple["status"]) ?? "draft",
-      prominence: (input.prominence as AdminTemple["prominence"]) ?? "standard",
-      updatedAt: now,
-    } as AdminTemple;
+      return hydrated;
+    });
   }
 
   /** Alias for createTemple */
@@ -902,158 +1991,238 @@ export class AdminCatalogService {
   }
 
   /**
-   * Update temple (admin-only).
+   * Update temple (admin-only) — persists core columns and all six editor tabs
+   * inside one PostgreSQL transaction, optionally closing a linked correction.
    */
   async updateTemple(
     slugOrId: string,
-    updates: Partial<AdminTemple>,
-    options: { role?: AdminRole } = {},
+    updates: Partial<AdminTemple> & { correctionId?: string },
+    options: {
+      role?: AdminRole;
+      reviewedBy?: string;
+      beforeCommitHook?: (
+        trx: Transaction<DB>,
+        templeId: string,
+      ) => Promise<void>;
+    } = {},
   ): Promise<AdminTemple | null> {
     assertCanMutate(options.role, "update temples");
     const db = getDb();
-    const existing = await db
-      .selectFrom("temples")
-      .selectAll()
-      .where((eb) =>
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-          slugOrId,
+
+    return await db.transaction().execute(async (trx) => {
+      const existing = await trx
+        .selectFrom("temples")
+        .selectAll()
+        .where((eb) =>
+          UUID_REGEX.test(slugOrId)
+            ? eb.or([
+                eb("canonical_slug", "=", slugOrId),
+                eb("id", "=", slugOrId),
+              ])
+            : eb("canonical_slug", "=", slugOrId),
         )
-          ? eb.or([
-              eb("canonical_slug", "=", slugOrId),
-              eb("id", "=", slugOrId),
-            ])
-          : eb("canonical_slug", "=", slugOrId),
-      )
-      .executeTakeFirst();
+        .executeTakeFirst();
 
-    if (!existing) return null;
+      if (!existing) return null;
 
-    const now = new Date().toISOString();
-    const patch: Record<string, unknown> = { updated_at: now };
-    if (updates.name?.en) {
-      patch.name_en = updates.name.en;
-      patch.name_en_status = "draft";
-    }
-    if (updates.name?.te !== undefined) {
-      patch.name_te = updates.name.te;
-      patch.name_te_status = updates.name.te ? "draft" : null;
-    }
-    if (updates.locality?.en) {
-      patch.locality_en = updates.locality.en;
-    }
-    if (updates.locality?.te !== undefined) {
-      patch.locality_te = updates.locality.te;
-    }
-    if (updates.overview !== undefined) {
-      patch.summary_en = updates.overview;
-    }
-    if (updates.overviewTe !== undefined) {
-      patch.summary_te = updates.overviewTe;
-    }
-    if (updates.status) {
-      patch.status =
-        updates.status === "review"
-          ? "under_review"
-          : updates.status === "needs_sources"
-            ? "needs_revision"
-            : updates.status;
-      if (updates.status === "published") {
-        patch.published_at = now;
+      const now = new Date().toISOString();
+      const patch: Record<string, unknown> = { updated_at: now };
+
+      // Resolve state_id & district_id when updated
+      let targetStateId = (existing as any).state_id as string;
+      if (updates.stateSlug && updates.stateSlug.trim()) {
+        const state = await trx
+          .selectFrom("states")
+          .select(["id"])
+          .where("slug", "=", updates.stateSlug.trim())
+          .executeTakeFirst();
+        if (!state) {
+          throw new Error(`State not found: ${updates.stateSlug}`);
+        }
+        targetStateId = state.id;
+        if (state.id !== (existing as any).state_id) {
+          patch.state_id = state.id;
+        }
       }
-    }
-    if (updates.prominence) {
-      patch.prominence = updates.prominence;
-    }
-    if (updates.coordinates) {
-      if (updates.coordinates.lat !== undefined)
-        patch.latitude = updates.coordinates.lat;
-      if (updates.coordinates.lng !== undefined)
-        patch.longitude = updates.coordinates.lng;
-    }
-    if (updates.slug && updates.slug !== existing.canonical_slug) {
-      patch.canonical_slug = updates.slug;
-      // keep redirect (real schema: entity_type/entity_id/old_slug/state_id)
-      try {
-        await db
+
+      if (updates.districtSlug && updates.districtSlug.trim()) {
+        const district = await trx
+          .selectFrom("districts")
+          .select(["id"])
+          .where("slug", "=", updates.districtSlug.trim())
+          .where("state_id", "=", targetStateId)
+          .executeTakeFirst();
+        if (!district) {
+          throw new Error(
+            `District '${updates.districtSlug}' not found for target state`,
+          );
+        }
+        if (district.id !== (existing as any).district_id) {
+          patch.district_id = district.id;
+        }
+      }
+
+      if (updates.name?.en !== undefined) {
+        patch.name_en = updates.name.en.trim();
+        patch.name_en_status = "draft";
+      }
+      if (updates.name?.te !== undefined) {
+        patch.name_te = updates.name.te.trim() || null;
+        patch.name_te_status = updates.name.te.trim() ? "draft" : null;
+      }
+      if (updates.locality?.en !== undefined) {
+        patch.locality_en = updates.locality.en.trim();
+      }
+      if (updates.locality?.te !== undefined) {
+        patch.locality_te = updates.locality.te.trim() || null;
+      }
+      if (updates.overview !== undefined) {
+        patch.summary_en = updates.overview;
+      }
+      if (updates.overviewTe !== undefined) {
+        patch.summary_te = updates.overviewTe || null;
+      }
+      if (updates.status) {
+        patch.status =
+          updates.status === "review"
+            ? "under_review"
+            : updates.status === "needs_sources"
+              ? "needs_revision"
+              : updates.status;
+        if (updates.status === "published") {
+          patch.published_at = now;
+        }
+      }
+      if (updates.prominence) {
+        patch.prominence = updates.prominence;
+      }
+      if (updates.coordinates) {
+        const nextLat =
+          updates.coordinates.lat ?? Number((existing as any).latitude ?? 0);
+        const nextLng =
+          updates.coordinates.lng ?? Number((existing as any).longitude ?? 0);
+        patch.latitude = nextLat;
+        patch.longitude = nextLng;
+        patch.geohash = `u${nextLat.toFixed(4)}${nextLng.toFixed(4)}`.slice(
+          0,
+          12,
+        );
+      }
+      if (updates.slug && updates.slug.trim() !== existing.canonical_slug) {
+        patch.canonical_slug = updates.slug.trim();
+        await trx
           .insertInto("slug_redirects")
           .values({
             id: createUuidV7(),
             entity_type: "temple",
             entity_id: existing.id,
             old_slug: existing.canonical_slug,
-            state_id: (existing as any).state_id,
+            state_id: targetStateId,
             created_at: now,
           } as any)
           .execute();
-      } catch {}
-    }
+      }
 
-    // Primary deity <-> temple_traditions (traditions.slug holds deity slugs
-    // like "shiva"). Replaces the primary link so drawer edits round-trip.
-    if (updates.primaryDeity) {
-      try {
-        const trad = await db
-          .selectFrom("traditions")
-          .select(["id"])
-          .where("slug", "=", updates.primaryDeity.toLowerCase())
-          .executeTakeFirst();
-        if (trad) {
-          await db
-            .deleteFrom("temple_traditions")
-            .where("temple_id", "=", existing.id)
-            .where("is_primary", "=", true as any)
-            .execute();
-          await db
-            .insertInto("temple_traditions")
-            .values({
-              temple_id: existing.id,
-              tradition_id: (trad as any).id,
-              is_primary: true,
-            } as any)
-            .onConflict((oc) =>
-              oc
-                .columns(["temple_id", "tradition_id"])
-                .doUpdateSet({ is_primary: true } as any),
-            )
-            .execute();
-        }
-      } catch {}
-    }
+      if (Object.keys(patch).length > 1) {
+        await trx
+          .updateTable("temples")
+          .set(patch as any)
+          .where("id", "=", existing.id)
+          .execute();
+      }
 
-    if (Object.keys(patch).length > 1) {
-      await db
-        .updateTable("temples")
-        .set(patch as any)
-        .where("id", "=", existing.id)
-        .execute();
-    }
+      // Persist all provided child relations atomically in the same transaction
+      await persistTempleChildRelations(trx, existing.id, updates, now);
 
-    // Record revision diff
-    try {
-      const latestRev = await db
+      if (options.beforeCommitHook) {
+        await options.beforeCommitHook(trx, existing.id);
+      }
+
+      // Record revision
+      const latestRev = await trx
         .selectFrom("record_revisions")
-        .select(["revision_number"])
+        .select(["id", "revision_number"])
         .where("entity_id", "=", existing.id)
         .orderBy("revision_number", "desc")
         .limit(1)
         .executeTakeFirst();
       const nextNum = (latestRev?.revision_number ?? 0) + 1;
-      await db
+      const newRevisionId = createUuidV7();
+
+      const refreshed = await this.getTempleById(existing.id, {
+        ...options,
+        includeDrafts: true,
+        db: trx,
+      });
+      if (!refreshed) return null;
+
+      await trx
         .insertInto("record_revisions")
         .values({
-          id: createUuidV7(),
+          id: newRevisionId,
           entity_type: "temple",
           entity_id: existing.id,
           revision_number: nextNum,
-          snapshot: JSON.stringify({ ...existing, ...patch }) as any,
-          created_by: options.role ?? "system",
+          snapshot: JSON.stringify(refreshed) as any,
+          created_by: "00000000-0000-0000-0000-000000000001",
           created_at: now,
         } as any)
         .execute();
-    } catch {}
 
-    try {
-      await db
+      // If this edit resolves an approved community correction handoff, close
+      // the correction and record human fact-check approval atomically.
+      if (updates.correctionId && UUID_REGEX.test(updates.correctionId)) {
+        const corr = await trx
+          .selectFrom("correction_submissions")
+          .select(["id", "temple_id", "field"])
+          .where("id", "=", updates.correctionId as any)
+          .where("temple_id", "=", existing.id)
+          .executeTakeFirst();
+
+        if (corr) {
+          await trx
+            .updateTable("correction_submissions")
+            .set({
+              status: "closed",
+              reviewed_by: options.reviewedBy ?? options.role ?? "admin",
+              reviewed_at: now,
+              updated_at: now,
+            } as any)
+            .where("id", "=", corr.id as any)
+            .execute();
+
+          await trx
+            .insertInto("editorial_reviews")
+            .values({
+              id: createUuidV7(),
+              record_id: existing.id,
+              revision_id: newRevisionId,
+              stage: "fact_check",
+              decision: "approved",
+              reason:
+                `Community correction (${corr.field}) applied via Temple Editor by ${options.reviewedBy ?? options.role ?? "admin"}`.slice(
+                  0,
+                  2000,
+                ),
+              blocking_issues: [] as any,
+              reviewed_by: "00000000-0000-0000-0000-000000000001",
+              reviewed_at: now,
+            } as any)
+            .execute();
+
+          await trx
+            .updateTable("temples")
+            .set({
+              status: "ready_to_publish",
+              updated_at: now,
+            } as any)
+            .where("id", "=", existing.id)
+            .where("status", "=", "correction_required")
+            .execute();
+        }
+      }
+
+      await trx
         .insertInto("audit_events")
         .values({
           id: createUuidV7(),
@@ -1064,19 +2233,14 @@ export class AdminCatalogService {
           actor_role: options.role ?? "system",
           request_id: createUuidV7(),
           success: true,
-          reason: `Admin update temple ${existing.canonical_slug}`,
+          reason: `Admin update temple ${refreshed.slug}`,
           diff: JSON.stringify({ before: existing, after: patch }) as any,
           created_at: now,
         } as any)
         .execute();
-    } catch {}
 
-    const refreshed = await this.getTempleById(existing.id, {
-      ...options,
-      includeDrafts: true,
+      return refreshed;
     });
-    if (!refreshed) return null;
-    return refreshed;
   }
 
   /** Alias for updateTemple */
@@ -1480,10 +2644,15 @@ export class AdminCatalogService {
     ).trim();
     const actorId = "00000000-0000-0000-0000-000000000001";
 
-    // Safe field mapping: an admin-verified correction may assert "verified"
-    // provenance on the field it fixes. Unmapped categories (logistics, other)
-    // are left to the admin temple editor — the delist/republish cycle still
-    // runs so the admin can fix them there.
+    // Non-lore categories (epigraphy, architecture, logistics, coordinates, other)
+    // require explicit editorial application in TempleEditorForm on the matching
+    // tab. Keep the correction open ("accepted") until the editor saves the edit.
+    if (!isAutoAppliedCorrectionCategory(field)) {
+      return;
+    }
+
+    // Safe field mapping for sthala_purana: an admin-verified correction may
+    // assert "verified" provenance on summary_en.
     const appliedFields: Record<string, unknown> = {};
     if (field === "sthala_purana" && suggested.length >= 10) {
       appliedFields.summary_en = suggested;

@@ -65,7 +65,7 @@ interface AdminContextValue {
   ) => Promise<AdminMutationResult<AdminTemple>>;
   updateTemple: (
     idOrSlug: string,
-    updates: Partial<AdminTemple>,
+    updates: Partial<AdminTemple> & { correctionId?: string },
   ) => Promise<AdminMutationResult<AdminTemple>>;
   deleteTemple: (idOrSlug: string) => Promise<AdminMutationResult<AdminTemple>>;
   toggleTempleStatus: (
@@ -438,7 +438,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         "/api/v1/admin/temples",
         templeData,
       );
-      if (!res.ok || !res.data) {
+      if (!res.ok || !res.data || !res.data.id) {
         const message =
           res.error ||
           `Failed to save "${templeData.name.en}" — server rejected the record`;
@@ -464,7 +464,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
   const updateTemple = useCallback(
     async (
       idOrSlug: string,
-      updates: Partial<AdminTemple>,
+      updates: Partial<AdminTemple> & { correctionId?: string },
     ): Promise<AdminMutationResult<AdminTemple>> => {
       const target = temples.find(
         (t) => t.slug === idOrSlug || t.id === idOrSlug,
@@ -480,7 +480,7 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         `/api/v1/admin/temples/${encodeURIComponent(apiIdentifier)}`,
         updates,
       );
-      if (!res.ok || !res.data) {
+      if (!res.ok || !res.data || !res.data.id) {
         const message =
           res.error || "Failed to save changes — server rejected the update";
         showToast(message, "error");
@@ -491,11 +491,24 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         const idx = prev.findIndex(
           (t) => t.id === saved.id || t.slug === idOrSlug || t.id === idOrSlug,
         );
-        if (idx === -1) return prev;
+        if (idx === -1) return [saved, ...prev];
         const next = prev.slice();
         next[idx] = { ...saved, slug: saved.slug || prev[idx].slug };
         return next;
       });
+      if (updates.correctionId) {
+        setCorrections((prev) =>
+          prev.map((c) =>
+            c.id === updates.correctionId
+              ? {
+                  ...c,
+                  status: "approved",
+                  updatedAt: new Date().toISOString(),
+                }
+              : c,
+          ),
+        );
+      }
       addAuditLog(
         "UPDATE",
         "temple",
@@ -813,14 +826,20 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         showToast(message, "error");
         return { ...res, ok: false, data: null, error: message };
       }
+      const updatedCorrection = res.data;
+      const nextStatus: AdminCorrectionSubmission["status"] =
+        updatedCorrection?.status ??
+        (updatedCorrection?.requiresEditorHandoff ? "in_review" : "approved");
       setCorrections((prev) =>
         prev.map((c) =>
           c.id === id
             ? {
                 ...c,
-                status: "approved",
+                ...(updatedCorrection ?? {}),
+                status: nextStatus,
                 adminNotes: adminNotes ?? c.adminNotes,
-                updatedAt: new Date().toISOString(),
+                updatedAt:
+                  updatedCorrection?.updatedAt ?? new Date().toISOString(),
               }
             : c,
         ),
@@ -830,13 +849,22 @@ export function AdminProvider({ children }: { children: React.ReactNode }) {
         "correction",
         id,
         target.templeName,
-        `Approved community correction for ${target.templeName} submitted by ${target.submittedBy}`,
+        updatedCorrection?.requiresEditorHandoff
+          ? `Approved community correction for ${target.templeName} — routed to Temple Editor`
+          : `Approved community correction for ${target.templeName} submitted by ${target.submittedBy}`,
       );
-      showToast(
-        `Approved and applied correction for ${target.templeName}`,
-        "success",
-      );
-      return { ok: true, data: res.data, error: null };
+      if (updatedCorrection?.requiresEditorHandoff) {
+        showToast(
+          `Opening ${target.templeName} in the editor to apply this correction`,
+          "info",
+        );
+      } else {
+        showToast(
+          `Approved and applied correction for ${target.templeName}`,
+          "success",
+        );
+      }
+      return { ok: true, data: updatedCorrection, error: null };
     },
     [corrections, addAuditLog, showToast],
   );

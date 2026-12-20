@@ -1,12 +1,18 @@
 "use client";
 
 import React, { useState, useMemo } from "react";
+import { useRouter } from "next/navigation";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminCorrectionSubmission } from "@/lib/admin/admin-data";
+import {
+  getCorrectionEditorTab,
+  isAutoAppliedCorrectionCategory,
+} from "@/lib/corrections-helpers";
 import { AdminModal } from "../ui";
 import { AlertCircle, Search, CheckCircle2, FileDiff } from "lucide-react";
 
 export default function AdminCorrectionsPage() {
+  const router = useRouter();
   const {
     corrections,
     approveCorrection,
@@ -46,6 +52,9 @@ export default function AdminCorrectionsPage() {
         return;
       }
       setTriagingItem(null);
+      if (res.data?.requiresEditorHandoff && res.data?.editorHref) {
+        router.push(res.data.editorHref);
+      }
     } finally {
       setIsSubmitting(false);
     }
@@ -269,6 +278,7 @@ export default function AdminCorrectionsPage() {
             <option value="logistics">Logistics & Timings</option>
             <option value="architecture">Architecture & Style</option>
             <option value="coordinates">Coordinates & Geo</option>
+            <option value="other">Other Details</option>
           </select>
         </div>
 
@@ -848,7 +858,13 @@ export default function AdminCorrectionsPage() {
                     >
                       <CheckCircle2 size={16} />
                       <span>
-                        {isSubmitting ? "Saving…" : "Approve & Apply to Temple"}
+                        {isSubmitting
+                          ? "Saving…"
+                          : isAutoAppliedCorrectionCategory(
+                                triagingItem.category,
+                              )
+                            ? "Approve & Apply to Temple"
+                            : `Approve & Open in Editor (${getCorrectionEditorTab(triagingItem.category)})`}
                       </span>
                     </button>
                   </>
