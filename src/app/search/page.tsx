@@ -503,8 +503,8 @@ function SearchContent() {
               aria-pressed={selectedType === t}
               className={`px-3 py-1.5 rounded-[4px] text-[12.5px] font-semibold capitalize transition-colors ${
                 selectedType === t
-                  ? "border border-text-primary bg-text-primary text-surface"
-                  : "border border-border bg-surface hover:border-border-hover text-text-primary"
+                  ? "border border-text-primary bg-text-primary text-surface forced-colors:border-[Highlight] forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:-outline-offset-2"
+                  : "border border-border bg-surface hover:border-border-hover text-text-primary forced-colors:border-[ButtonBorder]"
               }`}
             >
               {selectedType === t ? "✓ " : ""}
@@ -530,8 +530,8 @@ function SearchContent() {
               aria-pressed={selectedSetting === opt.value}
               className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors ${
                 selectedSetting === opt.value
-                  ? "border border-accent-brass bg-accent-brass text-surface"
-                  : "border border-border bg-surface hover:border-border-hover text-text-muted"
+                  ? "border border-accent-brass bg-accent-brass text-surface forced-colors:border-[Highlight] forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:-outline-offset-2"
+                  : "border border-border bg-surface hover:border-border-hover text-text-muted forced-colors:border-[ButtonBorder]"
               }`}
             >
               {selectedSetting === opt.value ? "✓ " : ""}
@@ -614,7 +614,7 @@ function SearchContent() {
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-[4px] text-[13px] font-semibold transition-colors"
+                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border border-transparent forced-colors:border-[ButtonBorder] rounded-[4px] text-[13px] font-semibold transition-colors"
               >
                 Clear filters
               </button>
@@ -631,7 +631,7 @@ function SearchContent() {
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-[4px] text-[13px] font-semibold transition-colors"
+                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border border-transparent forced-colors:border-[ButtonBorder] rounded-[4px] text-[13px] font-semibold transition-colors"
               >
                 Clear search
               </button>
@@ -692,13 +692,13 @@ function SearchContent() {
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 mb-1 flex-wrap">
                           <span
-                            className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[4px] bg-surface-alt ${typeBadgeClass}`}
+                            className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[4px] border border-transparent forced-colors:border-[CanvasText] bg-surface-alt ${typeBadgeClass}`}
                           >
                             {item.type}
                           </span>
 
                           {settingLabel && (
-                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-status-unverified-wash text-accent-brass">
+                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] border border-transparent forced-colors:border-[CanvasText] bg-status-unverified-wash text-accent-brass">
                               {settingLabel}
                             </span>
                           )}

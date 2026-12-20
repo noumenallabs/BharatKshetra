@@ -227,6 +227,61 @@ body {
   }
 }
 
+/* High contrast preference: strengthen borders, muted ink, and focus ring */
+@media (prefers-contrast: more) {
+  :root {
+    --bk-ink-muted: #2f2a24;
+    --bk-hairline: #6d6253;
+    --bk-rule-strong: #24201b;
+    --focus-ring-width: 3px;
+  }
+}
+
+/* Forced colors (Windows High Contrast) interactive-state contract */
+@media (forced-colors: active) {
+  :focus-visible,
+  .bk-focus-ring:focus-visible,
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    outline: var(--focus-ring-width) solid Highlight;
+    outline-offset: var(--focus-ring-offset);
+  }
+
+  .skip-link {
+    border-color: ButtonBorder;
+    background-color: Canvas;
+    color: CanvasText;
+  }
+
+  [aria-pressed="true"],
+  [aria-selected="true"] {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    color: CanvasText;
+  }
+
+  button[aria-expanded="true"],
+  [role="button"][aria-expanded="true"] {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+  }
+
+  [aria-current="page"] {
+    border-color: Highlight;
+    color: Highlight;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 3px;
+  }
+
+  button,
+  [role="button"] {
+    border-color: ButtonBorder;
+  }
+}
+
 /* Atlas viewport lock when interactive map shell is mounted */
 html:has(.atlas-root),
 body:has(.atlas-root) {

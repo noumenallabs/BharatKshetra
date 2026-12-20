@@ -62,8 +62,16 @@
   display: block;
   width: 36px;
   height: 4px;
+  border: 2px solid transparent;
   border-radius: 2px;
   background: var(--color-border-strong);
+}
+
+@media (forced-colors: active) {
+  .handle span {
+    border-color: ButtonBorder;
+    background-color: ButtonBorder;
+  }
 }
 
 .context {
