@@ -8,8 +8,6 @@
     "src/lib/ingest/watermark.ts",
     "src/lib/editorial/score-rows.ts",
     "src/lib/observability/**",
-    "src/lib/domain/schemas.ts",
-    "src/lib/validations.ts",
     "tests/**"
   ]
 }
