@@ -1,3 +1,10 @@
+# [1.3.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.2.1...v1.3.0) (2026-12-20)
+
+
+### Features
+
+* **data:** add a data gate that requires sourced, grounded seed data ([#102](https://github.com/noumenallabs/BharatKshetra/issues/102)) ([e37cef1](https://github.com/noumenallabs/BharatKshetra/commit/e37cef16b2a059443a2d2324f1404c71d881252f))
+
 ## [1.2.1](https://github.com/noumenallabs/BharatKshetra/compare/v1.2.0...v1.2.1) (2026-12-19)
 
 
