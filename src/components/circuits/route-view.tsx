@@ -361,7 +361,8 @@ export function CanonicalRouteView({
                       fontSize: 13,
                       fontWeight: 600,
                       cursor: "pointer",
-                      transition: "all 0.15s ease",
+                      transition:
+                        "background-color var(--duration-fast) var(--ease-atlas), border-color var(--duration-fast) var(--ease-atlas), color var(--duration-fast) var(--ease-atlas)",
                       whiteSpace: "nowrap",
                     }}
                   >
@@ -628,7 +629,7 @@ export function CanonicalRouteView({
                       : "0 2px 8px rgba(51, 40, 32, 0.03)",
                     position: "relative",
                     transition:
-                      "border-color 0.15s ease, box-shadow 0.15s ease",
+                      "border-color var(--duration-fast) var(--ease-atlas), box-shadow var(--duration-fast) var(--ease-atlas)",
                   }}
                 >
                   {/* Step Order Badge */}

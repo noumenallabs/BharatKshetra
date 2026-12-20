@@ -73,11 +73,55 @@ describe("Gazetteer design token guardrail (scripts/check-tokens.mjs)", () => {
     assert.equal(violations[0]?.rule, "no-inline-style-tag");
   });
 
-  it("accepts clean Gazetteer semantic tokens and Tailwind utilities", () => {
+  it("rejects unscoped transition: all and transition-all declarations", () => {
+    const cssViolations = scanFile(
+      "src/components/example.module.css",
+      `.pin { transition: all 180ms ease; }`,
+    );
+    assert.equal(cssViolations.length, 1);
+    assert.equal(cssViolations[0]?.rule, "no-transition-all");
+
+    const inlineViolations = scanFile(
+      "src/components/example.tsx",
+      `<button style={{ transition: "all 0.15s ease" }} />`,
+    );
+    assert.equal(inlineViolations.length, 1);
+    assert.equal(inlineViolations[0]?.rule, "no-transition-all");
+
+    const twViolations = scanFile(
+      "src/components/example.tsx",
+      `<button className="px-4 py-2 transition-all hover:opacity-90" />`,
+    );
+    assert.equal(twViolations.length, 1);
+    assert.equal(twViolations[0]?.rule, "no-transition-all");
+    assert.equal(twViolations[0]?.token, "transition-all");
+  });
+
+  it("rejects retired --ease-* motion tokens across CSS and TSX", () => {
+    const cssViolations = scanFile(
+      "src/components/example.module.css",
+      `.a { transition: transform 150ms var(--ease-sanctum-out); }
+.b { transition: opacity 150ms var(--ease-sanctum-in); }
+.c { transition: color 150ms var(--ease-consecration); }
+.d { transition: transform 150ms var(--ease-blossom); }`,
+    );
+    assert.deepEqual(
+      cssViolations.map((v) => v.token),
+      [
+        "--ease-sanctum-out",
+        "--ease-sanctum-in",
+        "--ease-consecration",
+        "--ease-blossom",
+      ],
+    );
+    assert.ok(cssViolations.every((v) => v.rule === "no-retired-ease-token"));
+  });
+
+  it("accepts clean Gazetteer semantic tokens, motion tokens, and Tailwind utilities", () => {
     const violations = scanFile(
       "src/components/clean.tsx",
       `<section className="bg-surface text-text-primary border border-border rounded-sm">
-        <a href="#content" className="text-accent hover:text-accent-strong">Skip</a>
+        <a href="#content" className="text-accent hover:text-accent-strong transition-colors" style={{ transition: "color var(--duration-fast) var(--ease-atlas)" }}>Skip</a>
       </section>`,
     );
     assert.deepEqual(violations, []);

@@ -1104,7 +1104,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                     disabled={
                       isSubmitting || !consentGiven || retryAfterSec > 0
                     }
-                    className="w-full min-h-[46px] flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold rounded-sm shadow-xs transition-all hover:opacity-95 disabled:opacity-50"
+                    className="w-full min-h-[46px] flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold rounded-sm shadow-xs transition-opacity hover:opacity-95 disabled:opacity-50"
                     style={{
                       backgroundColor: "var(--color-accent)",
                       color: "var(--color-surface)",

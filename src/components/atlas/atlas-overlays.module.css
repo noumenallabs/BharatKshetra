@@ -289,7 +289,7 @@
   background: var(--color-accent);
   transform: scaleX(0);
   transform-origin: left;
-  transition: transform 0.2s var(--ease-atlas);
+  transition: transform var(--duration-fast) var(--ease-atlas);
 }
 
 .route:hover,
@@ -312,8 +312,8 @@
   height: 18px;
   color: var(--color-text-muted);
   transition:
-    transform 0.2s,
-    color 0.2s;
+    transform var(--duration-fast) var(--ease-atlas),
+    color var(--duration-fast) var(--ease-atlas);
 }
 
 .route:hover > svg:first-child,
@@ -350,8 +350,8 @@
   height: 17px;
   color: var(--color-text-primary);
   transition:
-    transform 0.2s,
-    color 0.2s;
+    transform var(--duration-fast) var(--ease-atlas),
+    color var(--duration-fast) var(--ease-atlas);
 }
 
 .route:hover .routeArrow,
