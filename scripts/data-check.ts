@@ -6,7 +6,7 @@
  *   pnpm data:check -- --base <ref>
  *   pnpm data:check -- --report report.md   # markdown report (also written to
  *                                           # $GITHUB_STEP_SUMMARY when set)
- *   pnpm data:check -- --fetch --sample 50  # online grounding: fetch each
+ *   pnpm data:check -- --fetch --sample 50  # online grounding (CI runs this): fetch each
  *                                           # sampled evidence source and check
  *                                           # its quote is really on the page
  */
@@ -100,47 +100,75 @@ function sample<T>(items: T[], n: number, seed: string): T[] {
     .map((x) => x.item);
 }
 
-async function fetchGrounding(
-  records: SeedTempleRecord[],
-  seed: string,
-): Promise<Finding[]> {
+/** Share of sampled pages that may be unreachable before the check fails. */
+const MAX_UNREACHABLE_RATIO = 0.2;
+
+async function fetchPage(url: string): Promise<string | null> {
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      const res = await fetch(url, {
+        headers: { "user-agent": "bharat-kshetra-data-check/1.0" },
+        signal: AbortSignal.timeout(20000),
+      });
+      if (res.ok) return htmlToText(await res.text());
+      if (res.status < 500 && res.status !== 429) return null;
+    } catch {
+      // network error or timeout: retry once
+    }
+  }
+  return null;
+}
+
+/**
+ * Fetch a sample of the evidence a change adds and check each quote is on its
+ * page. The sample is seeded by the evidence itself, so re-pushing the same
+ * data re-checks the same quotes; changing the data is the only way to change
+ * the sample. A quote missing from a page that loaded is an error. Pages that
+ * cannot be loaded are a warning, unless they are over a fifth of the sample.
+ */
+async function fetchGrounding(records: SeedTempleRecord[]): Promise<Finding[]> {
   const evidence = records.flatMap((r) =>
     (r.evidence ?? []).map((e) => ({ r, e })),
   );
+  if (evidence.length === 0) return [];
+  const seed = createHash("sha256")
+    .update(JSON.stringify(evidence.map(({ r, e }) => [r.slug, e])))
+    .digest("hex");
   const picked = sample(evidence, sampleSize, seed);
-  const failures: string[] = [];
+  const missing: string[] = [];
+  const unreachable: string[] = [];
   const pages = new Map<string, string | null>();
   for (const { r, e } of picked) {
-    if (!pages.has(e.source_url)) {
-      try {
-        const res = await fetch(e.source_url, {
-          headers: { "user-agent": "bharat-kshetra-data-check/1.0" },
-          signal: AbortSignal.timeout(20000),
-        });
-        pages.set(e.source_url, res.ok ? htmlToText(await res.text()) : null);
-      } catch {
-        pages.set(e.source_url, null);
-      }
-    }
+    if (!pages.has(e.source_url))
+      pages.set(e.source_url, await fetchPage(e.source_url));
     const page = pages.get(e.source_url);
-    if (page === null || page === undefined)
-      failures.push(`${r.slug}: could not fetch ${e.source_url}`);
+    if (page == null)
+      unreachable.push(`${r.slug}: could not load ${e.source_url}`);
     else if (!quoteInSource(e.quote, page))
-      failures.push(`${r.slug}: ${e.field} quote not found on ${e.source_url}`);
+      missing.push(`${r.slug}: ${e.field} quote not found on ${e.source_url}`);
   }
   console.log(
-    `Online grounding: ${picked.length - failures.length}/${picked.length} sampled quotes found on their pages.`,
+    `Online grounding: ${picked.length - missing.length - unreachable.length}/${picked.length} sampled quotes found on their pages; ${unreachable.length} pages could not be loaded.`,
   );
-  return failures.length === 0
-    ? []
-    : [
-        {
-          severity: "error",
-          code: "UNGROUNDED_CLAIM",
-          message: `${failures.length} of ${picked.length} sampled evidence quotes are not on their source page.`,
-          slugs: failures,
-        },
-      ];
+  const findings: Finding[] = [];
+  if (missing.length > 0)
+    findings.push({
+      severity: "error",
+      code: "UNGROUNDED_CLAIM",
+      message: `${missing.length} of ${picked.length} sampled evidence quotes are not on their source page.`,
+      slugs: missing,
+    });
+  if (unreachable.length > 0)
+    findings.push({
+      severity:
+        unreachable.length > picked.length * MAX_UNREACHABLE_RATIO
+          ? "error"
+          : "warning",
+      code: "SOURCE_UNREACHABLE",
+      message: `${unreachable.length} of ${picked.length} sampled evidence pages could not be loaded, so their quotes are unverified.`,
+      slugs: unreachable,
+    });
+  return findings;
 }
 
 function markdown(
@@ -220,15 +248,14 @@ async function main() {
   );
 
   if (fetchMode) {
-    const baseKeys = new Set(
-      baseRecords.map((r) => `${r.state_slug}:${r.slug}`),
+    // Only what this change adds or edits: unchanged records were checked before.
+    const baseByKey = new Map(
+      baseRecords.map((r) => [`${r.state_slug}:${r.slug}`, JSON.stringify(r)]),
     );
     const changed = headRecords.filter(
-      (r) => !baseKeys.has(`${r.state_slug}:${r.slug}`) || r.evidence?.length,
+      (r) => baseByKey.get(`${r.state_slug}:${r.slug}`) !== JSON.stringify(r),
     );
-    findings.push(
-      ...(await fetchGrounding(changed, git("rev-parse", "HEAD").trim())),
-    );
+    findings.push(...(await fetchGrounding(changed)));
   }
 
   const report = markdown(findings, result.stats);
