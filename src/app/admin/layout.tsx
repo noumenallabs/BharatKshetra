@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { TeluguText } from "@/components/ui/telugu-text";
 import { usePathname } from "next/navigation";
@@ -26,6 +26,23 @@ function AdminShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { stats, toasts, removeToast } = useAdmin();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const menuToggleRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!mobileMenuOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMobileMenuOpen(false);
+        menuToggleRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileMenuOpen]);
 
   const navItems = [
     { label: "Dashboard", href: "/admin", icon: LayoutDashboard, badge: null },
@@ -65,6 +82,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
       <header className="min-h-16 py-2 bg-surface border-b border-border flex items-center justify-between gap-4 px-6 sticky top-0 z-40">
         <div className="flex items-center gap-4">
           <button
+            ref={menuToggleRef}
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
             className="md:hidden bg-transparent border border-border rounded-[4px] p-1.5 flex items-center text-text-primary hover:bg-surface-alt transition-colors"
@@ -126,19 +144,39 @@ function AdminShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Layout Area */}
       <div className="flex flex-1 relative">
+        {/* Mobile Drawer Backdrop */}
+        {mobileMenuOpen && (
+          <div
+            aria-hidden="true"
+            onClick={() => setMobileMenuOpen(false)}
+            className="fixed inset-0 z-[45] bg-text-primary/40 md:hidden"
+          />
+        )}
+
         {/* Sidebar Navigation */}
         <aside
           className={`w-[260px] bg-surface border-r border-border shrink-0 flex flex-col justify-between ${
             mobileMenuOpen
-              ? "fixed inset-y-0 left-0 z-50 flex"
+              ? "fixed inset-y-0 left-0 z-50 flex md:static md:inset-auto md:z-auto"
               : "hidden md:flex"
           }`}
         >
           <div className="py-4">
-            <div className="px-4 pb-3 border-b border-border mb-2">
+            <div className="px-4 pb-3 border-b border-border mb-2 flex items-center justify-between gap-2">
               <span className="text-[11px] font-bold uppercase tracking-[0.08em] text-accent-brass">
                 Editorial Workspace
               </span>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  menuToggleRef.current?.focus();
+                }}
+                className="md:hidden bg-transparent border border-border rounded-[4px] p-1 flex items-center justify-center text-text-primary hover:bg-surface-alt transition-colors"
+                aria-label="Close navigation menu"
+              >
+                <X size={18} />
+              </button>
             </div>
 
             <nav className="flex flex-col gap-0.5 px-2">
