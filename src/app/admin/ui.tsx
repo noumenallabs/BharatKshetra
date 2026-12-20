@@ -15,7 +15,7 @@ type CardBorder =
   "lightSandalwood" | "sandalwood" | "paleSandalwood" | "default";
 type CardAccent = "kumkum" | "agedBrass" | "sandalwood" | "none";
 
-export interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
+interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
   padding?: CardPadding;
   borderColor?: CardBorder;
   leftAccent?: CardAccent;
@@ -71,7 +71,7 @@ export function Card({
 // Replaces repeated <label style> + <input style borderColor> clusters
 // ---------------------------------------------------------------------------
 
-export interface FieldProps {
+interface FieldProps {
   label: string;
   htmlFor?: string;
   hint?: string;
@@ -130,7 +130,7 @@ type PillVariant =
   "default" | "muted" | "accent" | "alert" | "success" | "warning" | "outline";
 type PillSize = "sm" | "md";
 
-export interface PillProps extends React.HTMLAttributes<HTMLSpanElement> {
+interface PillProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: PillVariant;
   size?: PillSize;
 }
@@ -197,10 +197,4 @@ export function NotSavedNotice({
   );
 }
 
-export {
-  AdminModal,
-  AdminModalClose,
-  AdminModalDescription,
-  AdminModalTitle,
-  type AdminModalProps,
-} from "@/components/ui/dialog";
+export { AdminModal } from "@/components/ui/dialog";
