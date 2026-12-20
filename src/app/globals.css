@@ -159,6 +159,43 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+/* Print stylesheet: clean white paper, dark ink, intact cards */
+@page {
+  margin: 18mm 16mm;
+}
+
+@media print {
+  :root {
+    --bk-paper: #ffffff;
+    --bk-paper-raised: #ffffff;
+    --bk-paper-sunk: #faf9f7;
+    --bk-ink: #1a1a1a;
+    --bk-ink-muted: #4a4642;
+    --bk-hairline: #e2dfda;
+    --color-canvas: #ffffff;
+    --color-surface: #ffffff;
+    --color-surface-alt: #faf9f7;
+    --color-surface-sunk: #faf9f7;
+    --color-text-primary: #1a1a1a;
+    --color-text-secondary: #4a4642;
+    --color-text-muted: #6b6560;
+    --color-border: #e2dfda;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    color: #1a1a1a !important;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
 /* Focus visible */
 :focus-visible,
 .bk-focus-ring:focus-visible {

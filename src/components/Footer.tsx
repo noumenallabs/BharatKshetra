@@ -15,7 +15,7 @@ export function Footer() {
   const te = language === "te";
 
   return (
-    <footer className="w-full mt-auto bg-surface border-t border-border text-text-primary">
+    <footer className="w-full mt-auto bg-surface border-t border-border text-text-primary print:hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 lg:gap-10">
           {/* Brand & Cultural Mission */}
