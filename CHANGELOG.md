@@ -1,3 +1,10 @@
+# [1.5.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.4.0...v1.5.0) (2026-12-20)
+
+
+### Features
+
+* **data:** gate evidence relevance, shrine scope, India bounds and cross-district duplicates ([#120](https://github.com/noumenallabs/BharatKshetra/issues/120)) ([afc50a2](https://github.com/noumenallabs/BharatKshetra/commit/afc50a24223304db3cf7130acd3a66ee482af810)), closes [#119](https://github.com/noumenallabs/BharatKshetra/issues/119)
+
 # [1.4.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.3.0...v1.4.0) (2026-12-20)
 
 
