@@ -70,7 +70,8 @@ describe("validation schemas", () => {
       submittedBy: "Ananya Rao",
       email: "ananya@example.com",
       category: "epigraphy" as const,
-      proposedChanges: "Update inscription date to 1513 CE per TTD Epigraphical Series.",
+      proposedChanges:
+        "Update inscription date to 1513 CE per TTD Epigraphical Series.",
     };
 
     it("accepts minimal and full valid correction payloads", () => {
@@ -96,21 +97,30 @@ describe("validation schemas", () => {
         templeName: "",
       });
       assert.equal(missingName.success, false);
-      assert.equal(missingName.error.issues[0]?.message, "Temple name is required");
+      assert.equal(
+        missingName.error.issues[0]?.message,
+        "Temple name is required",
+      );
 
       const missingSubmitter = correctionSubmissionSchema.safeParse({
         ...validPayload,
         submittedBy: "",
       });
       assert.equal(missingSubmitter.success, false);
-      assert.equal(missingSubmitter.error.issues[0]?.message, "Your name is required");
+      assert.equal(
+        missingSubmitter.error.issues[0]?.message,
+        "Your name is required",
+      );
 
       const badEmail = correctionSubmissionSchema.safeParse({
         ...validPayload,
         email: "not-an-email",
       });
       assert.equal(badEmail.success, false);
-      assert.equal(badEmail.error.issues[0]?.message, "Valid email address is required");
+      assert.equal(
+        badEmail.error.issues[0]?.message,
+        "Valid email address is required",
+      );
 
       const shortChanges = correctionSubmissionSchema.safeParse({
         ...validPayload,
@@ -138,7 +148,12 @@ describe("validation schemas", () => {
 
   describe("updateCorrectionSchema", () => {
     it("accepts all valid statuses with or without notes and rejects invalid statuses", () => {
-      for (const status of ["pending", "approved", "rejected", "in_review"] as const) {
+      for (const status of [
+        "pending",
+        "approved",
+        "rejected",
+        "in_review",
+      ] as const) {
         const parsed = updateCorrectionSchema.parse({ status });
         assert.equal(parsed.status, status);
       }
