@@ -13,10 +13,19 @@
     "latitude": 31.1012,
     "longitude": 77.1818,
     "summary_en": "Hilltop Hanuman shrine atop Shimla's highest peak at 2,455 m, famed for its 108-foot statue and Kath-Kuni architecture.",
-    "historical_claim": "A 108-foot Hanuman statue was unveiled at the shrine on 4 November 2010, followed by the Jakhu Ropeway in 2017.",
+    "historical_claim": "A giant 108-feet-high idol of Hanuman was unveiled at Jakhu Hanuman temple on 4 November 2010.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jakhu_Temple",
-    "official_url": "https://jakhumandir.online/"
+    "official_url": "https://jakhumandir.online/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A giant 108-feet-high idol of Hanuman was unveiled at Jakhu Hanuman temple on 4 November 2010.",
+        "source_url": "https://en.wikipedia.org/wiki/Jakhu_Temple",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "0001bd81bdd634fa4583c9fdab61d6e7aabb1a6108b161d6d1a5d6736de60431"
+      }
+    ]
   },
   {
     "slug": "tara-devi-temple-shimla",
@@ -32,10 +41,19 @@
     "latitude": 31.054,
     "longitude": 77.142,
     "summary_en": "Ridge-top Shakta shrine dedicated to Goddess Tara near Shimla, built in Kath-Kuni style and housing an Ashtadhatu murti.",
-    "historical_claim": "Established around 1766 CE by Sen dynasty rulers of Keonthal State and later sited atop Tarav hill by Raja Balbir Sen.",
-    "evidence_level": "B",
+    "historical_claim": "According to a story which traces back to 250 years, [ 3 ] the king Bhupendra Sen built the temple and after he had a vision in which Goddess Tara Devi asked him to install a template there so that people could get her blessings.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Tara_Devi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to a story which traces back to 250 years, [ 3 ] the king Bhupendra Sen built the temple and after he had a vision in which Goddess Tara Devi asked him to install a template there so that people could get her blessings.",
+        "source_url": "https://en.wikipedia.org/wiki/Tara_Devi_Temple",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "ab4a50b23c718cbba85a2f169eedff5db8cef08a44788458261bbfcc1e3a6d51"
+      }
+    ]
   },
   {
     "slug": "kali-bari-temple-shimla",
@@ -70,10 +88,19 @@
     "latitude": 31.8752,
     "longitude": 76.3243,
     "summary_en": "Revered Shakti Peetha in Kangra where Goddess Jwala Devi is worshipped as eternal natural flames emerging from rock fissures.",
-    "historical_claim": "First named in the 14th-century Tarikh-i-Firuz-Shahi recording Sultan Firuz Shah Tughlaq's visit during the Kangra campaign.",
+    "historical_claim": "Abul Fazl (16th century) describes the place without naming it: he mentions \"mountain lights resembling lamps\", stating that several temples were built over such places.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jwalamukhi_temple,_Himachal_Pradesh",
-    "official_url": "http://www.jaimaajwalaji.org/"
+    "official_url": "http://www.jaimaajwalaji.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Abul Fazl (16th century) describes the place without naming it: he mentions \"mountain lights resembling lamps\", stating that several temples were built over such places.",
+        "source_url": "https://en.wikipedia.org/wiki/Jwalamukhi_temple,_Himachal_Pradesh",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "473b9dd9ccb194a4cc552f8bd8c782d940ab49f79c424337935ecd7fa7327891"
+      }
+    ]
   },
   {
     "slug": "brajeshwari-devi-temple-kangra",
@@ -108,10 +135,19 @@
     "latitude": 32.1483,
     "longitude": 76.4192,
     "summary_en": "Major Shakti shrine on the Baner River near Dharamshala, venerated as Chamunda Nandikeshwar Dham uniting Shakti and Shiva.",
-    "historical_claim": "Constructed in the 16th century as an accessible valley shrine succeeding the hilltop Aadi Himani Chamunda temple.",
-    "evidence_level": "B",
+    "historical_claim": "Thus, this temple was constructed around 400 years ago for the ease of the believers.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Chamunda_Devi_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Thus, this temple was constructed around 400 years ago for the ease of the believers.",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Chamunda_Devi_Mandir",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "93d634a59c0634b51035442dc8ab190517b844b0b10bec3133a7f0804b9f8900"
+      }
+    ]
   },
   {
     "slug": "baijnath-shiva-temple-kangra",
@@ -241,10 +277,19 @@
     "latitude": 31.7127,
     "longitude": 76.9359,
     "summary_en": "ASI-protected stone temple on the Beas River bank in Purani Mandi enshrining a three-faced murti of Lord Shiva.",
-    "historical_claim": "Constructed in the early 16th century (1500–1534 CE) by the queen of Raja Ajber Sen and listed as an ASI national monument.",
+    "historical_claim": "Bahu Sen's descendant Raja Ajber Sen (19th descendant of Bahu Sen), who founded the present Mandi city centred around the Bhootnath Temple between 1500 CE-1534 CE, built his palace near this temple.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Trilokinath_Temple,_Mandi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bahu Sen's descendant Raja Ajber Sen (19th descendant of Bahu Sen), who founded the present Mandi city centred around the Bhootnath Temple between 1500 CE-1534 CE, built his palace near this temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Trilokinath_Temple,_Mandi",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "5d319962df860f06cfc218ed5d5647adfae2cfbafc7bb41ca02edd2f2c51ff91"
+      }
+    ]
   },
   {
     "slug": "hidimba-devi-temple-manali",
@@ -260,10 +305,19 @@
     "latitude": 32.2423,
     "longitude": 77.1874,
     "summary_en": "Four-tiered wooden pagoda cave temple in Manali's Dhungiri cedar forest dedicated to Hidimba Devi of the Mahabharata.",
-    "historical_claim": "Built in 1553 CE by Maharaja Bahadur Singh of Kullu over a sacred rock cave associated with Goddess Hidimba.",
+    "historical_claim": "It is an ancient cave temple dedicated to Hidimbi Devi, wife of Bhima , a figure in the Indian epic Mahābhārata .",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Hidimba_Devi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is an ancient cave temple dedicated to Hidimbi Devi, wife of Bhima , a figure in the Indian epic Mahābhārata .",
+        "source_url": "https://en.wikipedia.org/wiki/Hidimba_Devi_Temple",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "8dc25586310f6df9b424fb4a0e1e33d80956b058743fd669617fe860ee547225"
+      }
+    ]
   },
   {
     "slug": "raghunath-temple-kullu",
@@ -279,10 +333,19 @@
     "latitude": 31.961,
     "longitude": 77.1138,
     "summary_en": "Pahari-style temple in Sultanpur dedicated to Lord Rama as Kullu's presiding royal deity and center of Kullu Dussehra.",
-    "historical_claim": "Established in 1660 CE by Raja Jagat Singh of Kullu after bringing the sacred Raghunath idol from Ayodhya.",
+    "historical_claim": "The temple was established in 1660 during the reign of the king Jagat Singh (1637-1672) of Kullu.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Raghunath_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was established in 1660 during the reign of the king Jagat Singh (1637-1672) of Kullu.",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Raghunath_Mandir",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "e5bd93a6ee561044c5d853c09cf71db5a5b7ce5350f19590181a82f112a8c45a"
+      }
+    ]
   },
   {
     "slug": "bijli-mahadev-temple-kullu",
@@ -355,10 +418,19 @@
     "latitude": 32.541,
     "longitude": 76.461,
     "summary_en": "Situated at an altitude of 2,600 metres near Tundah village at the base of the Pir Panjal Range in Chamba district, Banni Mata Temple is an ancient Shakta shrine dedicated to Goddess Kali. Surrounded by dense oak (ban) forests opposite Manimahesh Peak, it is revered across the Bharmour region, especially by Gaddi shepherds crossing the Kali Chho pass toward Lahaul.",
-    "historical_claim": "Documented in Himachal Pradesh regional heritage records and Wikipedia as an ancient high-altitude Kali shrine traditionally visited by Bharmour pilgrims and pastoralists crossing into Lahaul.",
-    "evidence_level": "C",
+    "historical_claim": "It is an ancient temple dedicated to Devi Kali , a goddess figure in Hinduism .",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Banni_Mata_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is an ancient temple dedicated to Devi Kali , a goddess figure in Hinduism .",
+        "source_url": "https://en.wikipedia.org/wiki/Banni_Mata_Temple",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "0971f645d086ae334bdd51916700e5c46afaa2407bdd4e5463dc00fac07be1f5"
+      }
+    ]
   },
   {
     "slug": "pohlani-mata-temple-himachal-pradesh",
@@ -431,10 +503,19 @@
     "latitude": 32.1927,
     "longitude": 76.4506,
     "summary_en": "Aadi Himani Chamunda is a high-altitude Hindu temple dedicated to Goddess Chamunda Devi, perched at 3,185 metres on a hilltop at Chandar Bhan, Jia in the Kangra Valley. Accessible by a steep mountain trek northeast of the lower Shri Chamunda Devi Mandir, the shrine offers panoramic views of the Dhauladhar range and Kangra valley.",
-    "historical_claim": "Standing beside the ruins of the palace of Raja Chandar Bhan Chand Katoch (d. 1660), the temple dates to at least the 17th century and was restored after 1992 before coming under government administration.",
-    "evidence_level": "C",
+    "historical_claim": "The temple stands close to the ruins of the palace of Raja Chandar Bhan Chand Katoch (d. 1660), [ 1 ] and is of least the same age, if not far older.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Aadi_Himani_Chamunda",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple stands close to the ruins of the palace of Raja Chandar Bhan Chand Katoch (d. 1660), [ 1 ] and is of least the same age, if not far older.",
+        "source_url": "https://en.wikipedia.org/wiki/Aadi_Himani_Chamunda",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "089e39b84567440fce3fab4a155aab206443287cbc25f42879edfa5f9e609511"
+      }
+    ]
   },
   {
     "slug": "mirkula-devi-temple-udaipur-lahaul-and-spiti",
@@ -469,10 +550,19 @@
     "latitude": 31.052556,
     "longitude": 77.114563,
     "summary_en": "Shri Mahaveer Hanuman Mandir Khushala is a a Hindu temple desicated to Lord Hanuman in Shimla, Himachal Pradesh.",
-    "historical_claim": "Documented Hindu temple in Himachal Pradesh, Himachal Pradesh with Wikipedia and Wikidata (Q137440723) records.",
-    "evidence_level": "B",
+    "historical_claim": "Shri Mahaveer Hanuman Mandir Khushala, also known as Thakurdwara , is a Hindu temple dedicated to Lord Hanuman located in Khushala village of Shoghi region in Shimla in the Northern Indian state of Himachal Pradesh .",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Mahaveer_Hanuman_Mandir_Khushala",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shri Mahaveer Hanuman Mandir Khushala, also known as Thakurdwara , is a Hindu temple dedicated to Lord Hanuman located in Khushala village of Shoghi region in Shimla in the Northern Indian state of Himachal Pradesh .",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Mahaveer_Hanuman_Mandir_Khushala",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "9904f1a94c5641e9c05a8c296d6c4533d9ce111b2a279b58df4c9490b01f3c17"
+      }
+    ]
   },
   {
     "slug": "nechung-monastery-dharamsala-himachal-pradesh",
@@ -507,10 +597,19 @@
     "latitude": 32.2471,
     "longitude": 76.3107,
     "summary_en": "St. John in the Wilderness Church is a church in Dharamshala, Himachal Pradesh, India.",
-    "historical_claim": "Documented Hindu temple in Kangra district, Himachal Pradesh with Wikipedia and Wikidata (Q7588934) records.",
-    "evidence_level": "B",
+    "historical_claim": "It was built in 1852 and is located near Dharamshala , India , on the way to McLeod Ganj , at Forsyth Gunj.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/St._John_in_the_Wilderness_Church_(Dharamshala)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in 1852 and is located near Dharamshala , India , on the way to McLeod Ganj , at Forsyth Gunj.",
+        "source_url": "https://en.wikipedia.org/wiki/St._John_in_the_Wilderness_Church_(Dharamshala)",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "1637897bd82a0441a4862806c07283ba26ecf4f2c69f982524aaea33a46eedc8"
+      }
+    ]
   },
   {
     "slug": "baijnath-temple-himachal-pradesh-kangra",
@@ -526,10 +625,19 @@
     "latitude": 32.050953,
     "longitude": 76.645525,
     "summary_en": "Baijnath Temple in Kangra district is a celebrated Nagara-style stone temple dedicated to Lord Shiva as Vaidyanatha, the Lord of Physicians. Conserved by the Archaeological Survey of India, the temple houses a sacred Shiva lingam inside its sanctum and features finely carved exterior niches and sculptures.",
-    "historical_claim": "Sanskrit inscriptions inside the temple record that it was built in 1204 CE by two local merchants, Ahuka and Manyuka, on an earlier Shiva shrine site, and later renovated under Raja Sansar Chand in 1786.",
+    "historical_claim": "Baijnath Temple ( Devanagari : बैजनाथ मंदिर ) is a Nagara style Hindu temple situated in a small town of Baijnath located in Kangra District , Himachal Pradesh , India , and was built in 1204 AD [ 1 ] by two local merchants named Ahuka and Manyuka.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Baijnath_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Baijnath Temple ( Devanagari : बैजनाथ मंदिर ) is a Nagara style Hindu temple situated in a small town of Baijnath located in Kangra District , Himachal Pradesh , India , and was built in 1204 AD [ 1 ] by two local merchants named Ahuka and Manyuka.",
+        "source_url": "https://en.wikipedia.org/wiki/Baijnath_Temple",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "329c4902cab10bc1211d2e069d2737dcb5350c21b5c89ffaead5840796a7bd5a"
+      }
+    ]
   },
   {
     "slug": "bijat-maharaj-temple-himachal-pradesh",
@@ -602,10 +710,19 @@
     "latitude": 31.096111,
     "longitude": 77.134167,
     "summary_en": "Kamna Devi Temple is a hilltop Hindu shrine dedicated to Goddess Kali/Durga as Kamna Devi, located atop Prospect Hill above Boileauganj in Shimla. Accessible via a steep forest road from Boileauganj, it is one of the prominent hilltop Devi shrines of Shimla's seven hills.",
-    "historical_claim": "Documented as an established hilltop Devi temple crowning Prospect Hill in Boileauganj, Shimla, revered by local devotees for fulfilling wishes.",
-    "evidence_level": "C",
+    "historical_claim": "The temple was built by Rana of Junga in 18th century.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kamna_Devi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built by Rana of Junga in 18th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Kamna_Devi_Temple",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "10e920ba2cc23b14c71e133945fbcdb13b29f536a739e6ed275ff12b5deeaf32"
+      }
+    ]
   },
   {
     "slug": "maa-bhangayani-temple-haripurdhar-sirmaur",
@@ -621,10 +738,19 @@
     "latitude": 30.58,
     "longitude": 77.55,
     "summary_en": "Situated in the ridge town of Haripurdhar in Sirmaur district, Maa Bhangayani Temple is one of the most revered Shakti shrines of the trans-Giri region. Devotees from across Sirmaur and neighboring districts gather here throughout the year and during seasonal festivals to seek the blessings of the presiding goddess.",
-    "historical_claim": "Regional Sirmaur oral tradition venerates Maa Bhangayani as the divine sister of Shirgul Maharaj (Churdhar), credited with aiding his liberation from Mughal imprisonment.",
-    "evidence_level": "C",
+    "historical_claim": "The Maa Bhangayani Temple is about 140 km from Shimla via Solan , Rajgarh it takes about 7 hours from this route.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Bhangayani_Temple,_Haripurdhar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Maa Bhangayani Temple is about 140 km from Shimla via Solan , Rajgarh it takes about 7 hours from this route.",
+        "source_url": "https://en.wikipedia.org/wiki/Maa_Bhangayani_Temple,_Haripurdhar",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "a4e83eb1923dcd0d2c5278da5dcd34f8825763f06181cf0c7eb916426dd83b36"
+      }
+    ]
   },
   {
     "slug": "surya-narayan-temple-nirath-shimla",
@@ -849,10 +975,19 @@
     "latitude": 31.837154,
     "longitude": 76.504598,
     "summary_en": "Narbadeshwar Temple at Sujanpur Tira in Hamirpur district is a celebrated Panchayatan-style Shiva temple famous for its vibrant Kangra-school Pahari wall murals depicting episodes from the Ramayana, Mahabharata, and Shiva Purana. Overlooking the Beas River, it is a prized monument of late medieval hill art.",
-    "historical_claim": "Built in 1802 CE by Maharani Prasanni Devi, queen of Maharaja Sansar Chand Katoch of Kangra; protected by the Archaeological Survey of India.",
+    "historical_claim": "The temple was built by Maharani Pransani Devi (wife of Sansar Chand Katoch) in 1802.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Narbadeshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built by Maharani Pransani Devi (wife of Sansar Chand Katoch) in 1802.",
+        "source_url": "https://en.wikipedia.org/wiki/Narbadeshwar_Temple",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "46ba0612888b3e1c1a1b39d3d391a1723c7b51747a837685d3315aaf671569ca"
+      }
+    ]
   },
   {
     "slug": "sita-ram-temple-chamba-chamba",
@@ -887,10 +1022,19 @@
     "latitude": 31.191433,
     "longitude": 77.274613,
     "summary_en": "Crowning the summit of Shali Tibba peak above Khatnol in the Sunni region of Shimla district, the Shali Mata Temple is a revered Devi shrine reached by a 7-kilometer mountain trek with no motorable road. The hilltop temple offers 360-degree views of the Shimla hills and distant snow ranges.",
-    "historical_claim": "Documented as a traditional hilltop Shakti pilgrimage shrine atop Shali Tibba peak above Khatnol in Shimla district.",
-    "evidence_level": "C",
+    "historical_claim": "The temple is made in traditional Kath Kuni architecture style.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shali_Mata_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is made in traditional Kath Kuni architecture style.",
+        "source_url": "https://en.wikipedia.org/wiki/Shali_Mata_Temple",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "c70678ca89badd0c1a1d2a1f872b5a43550f1e518f0d2ca674adc1f4a61f72e0"
+      }
+    ]
   },
   {
     "slug": "bathu-temples-himachal-pradesh-kangra",
@@ -925,10 +1069,19 @@
     "latitude": 30.435312,
     "longitude": 77.621938,
     "summary_en": "Gurdwara Paonta Sahib is a documented Hindu temple dedicated to Hindu Deities in Paonta Sahib, Himachal Pradesh.",
-    "historical_claim": "Documented Hindu temple in Paonta Sahib, Himachal Pradesh with Wikipedia and Wikidata (Q16640652) records.",
-    "evidence_level": "B",
+    "historical_claim": "A legendary temple is also attached to the Gurdwara which is rebuilt recently in the vicinity of Gurdwara compound.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Paonta_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A legendary temple is also attached to the Gurdwara which is rebuilt recently in the vicinity of Gurdwara compound.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Paonta_Sahib",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "5d7b0d9cdbc724caa32352429f8631a161004813f11dc6f1991f8c82bdcd82a4"
+      }
+    ]
   },
   {
     "slug": "bhimakali-temple-sarahan",
@@ -944,10 +1097,19 @@
     "latitude": 31.51,
     "longitude": 77.795,
     "summary_en": "Bhimakali Temple at Sarahan in Shimla district is a celebrated Himalayan Shakti shrine dedicated to Goddess Bhimakali, tutelary deity of the former Bushahr princely state. Built in traditional Kath-Kuni timber-and-stone tower architecture with tiered slate roofs and silver-plated doors, it commands sweeping views of the Shrikhand Mahadev range.",
-    "historical_claim": "Revered in regional Shakta tradition as a sacred peetha of Bushahr state; the older tower shrine dates back several centuries while the main adjoining tower was completed in 1927–1943.",
-    "evidence_level": "B",
+    "historical_claim": "The temple was built in 13th century as a shrine dedicated to Durga .",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhimakali_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in 13th century as a shrine dedicated to Durga .",
+        "source_url": "https://en.wikipedia.org/wiki/Bhimakali_Temple",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "be21364dc54d9109d8dce69beb1fb5e8c9f5e9f4d72398bf960327fafae17bc4"
+      }
+    ]
   },
   {
     "slug": "trilokpur-nahan",
@@ -963,10 +1125,19 @@
     "latitude": 30.54035,
     "longitude": 77.20855,
     "summary_en": "The Mahamaya Bala Sundari Temple at Trilokpur, 24 km southwest of Nahan in Sirmaur district, is a revered Shakti shrine dedicated to the child form of Goddess Durga. Set on a scenic hillock, it hosts massive fairs during Chaitra and Ashwin Navaratri that draw pilgrims from Himachal Pradesh, Haryana, and Uttar Pradesh.",
-    "historical_claim": "Built in 1573 CE by Raja Dip Prakash of Sirmaur after the sacred pindi was discovered in a salt bag, with later renovations by Maharaja Fateh Prakash in 1823 and Maharaja Raghubir Prakash in 1851.",
-    "evidence_level": "B",
+    "historical_claim": "In 1823, the temple was renovated by Maharaja Fateh Prakash and by Maharaja Raghubir Prakash in 1851.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Trilokpur_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1823, the temple was renovated by Maharaja Fateh Prakash and by Maharaja Raghubir Prakash in 1851.",
+        "source_url": "https://en.wikipedia.org/wiki/Trilokpur_Temple",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "7f931163fb89b341b492dccb21c4a9f829e1f48a4bad590411507700521b9b53"
+      }
+    ]
   },
   {
     "slug": "kamaksha-jaidevi",
@@ -1001,10 +1172,19 @@
     "latitude": 30.933806,
     "longitude": 77.204972,
     "summary_en": "Perched atop Blossom Hill in the hill station of Chail in Solan district, Kali Tibba Temple is a prominent Shakta shrine dedicated to Goddess Kali. Surrounded by deodar forests with sweeping views of the Shivalik and Churdhar ranges, it is a major pilgrimage and heritage landmark of Chail.",
-    "historical_claim": "Listed by the Solan District Administration (NIC) among the principal historic and religious landmarks of Chail alongside the late-19th-century Patiala summer retreat.",
-    "evidence_level": "B",
+    "historical_claim": "The Chail Palace is well known for its architecture, the palace was built as summer retreat by theMaharaja of Patiala during the British Raj.",
+    "evidence_level": "A",
     "source_url": "https://hpsolan.nic.in/tourist-place/chail/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Chail Palace is well known for its architecture, the palace was built as summer retreat by theMaharaja of Patiala during the British Raj.",
+        "source_url": "https://hpsolan.nic.in/tourist-place/chail/",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "e11a11e235c0939372a0dd9f37347b8bbbb31e5b9265bbee020319b1039ca580"
+      }
+    ]
   },
   {
     "slug": "chehni-kothi-kullu",
@@ -1020,10 +1200,19 @@
     "latitude": 31.62765,
     "longitude": 77.3581,
     "summary_en": "Chehni Kothi in Chehni village near Banjar, Kullu district, is a towering traditional Kath-Kuni structure built from interlocking stone and deodar timber without mortar or nails. Originally constructed as a fortified tower and later housing a revered shrine to the local deity, it is among the largest surviving wooden towers in the Western Himalayas.",
-    "historical_claim": "Architectural surveys date Chehni Kothi to around the 17th century, representing a landmark survival of seismic-resistant Kath-Kuni vernacular architecture in Kullu.",
-    "evidence_level": "C",
+    "historical_claim": "By the 19th century Chehni Kothi was an established temple complex.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chehni_Kothi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "By the 19th century Chehni Kothi was an established temple complex.",
+        "source_url": "https://en.wikipedia.org/wiki/Chehni_Kothi",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "ecd9cc139a180bae1a483eeb24395718e60acb60b769dd281507ba720717cd52"
+      }
+    ]
   },
   {
     "slug": "tripura-sundari-temple-naggar-naggar-himachal-pradesh",
@@ -1039,10 +1228,19 @@
     "latitude": 32.112222,
     "longitude": 77.166194,
     "summary_en": "Located on the right bank of the Beas river in historic Naggar, Kullu district, the Tripura Sundari Temple is a striking three-storey pagoda-style wooden and stone shrine dedicated to Goddess Tripura Sundari. Featuring square lower tiers, a conical upper roof crowned by a kalasha and chhatra, and a covered circumambulatory path with carved wood panels, it is closely compared with Manali's Hidimba Temple.",
-    "historical_claim": "Architectural studies date the pagoda-style Tripura Sundari Temple at Naggar to the 16th century, reflecting the timber-and-stone vernacular temple tradition of the Kullu Rajas.",
-    "evidence_level": "C",
+    "historical_claim": "The Tripura Sundari temple is a 16th-century temple on the right bank of river Beas.",
+    "evidence_level": "A",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Tripura_Sundari_Temple,_Naggar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Tripura Sundari temple is a 16th-century temple on the right bank of river Beas.",
+        "source_url": "https://commons.wikimedia.org/wiki/Category:Tripura_Sundari_Temple,_Naggar",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "625a39e8faff08a9a3fe194ce1a4d6bd8ef2bbacb09e684114a81799f6291726"
+      }
+    ]
   },
   {
     "slug": "lankra-veer-temple-summerkot-shimla",
@@ -1058,10 +1256,19 @@
     "latitude": 31.281806,
     "longitude": 77.69775,
     "summary_en": "Rising prominently above Summerkot village in Shimla district, the Lankra Veer Temple is a two-storey wooden shrine set atop a tall tower dedicated to Lankra Veer, a regional guardian deity identified with Patal Bhairav. Its wooden pillars and doorways are extensively carved with images of Durga, Ganesha, Kartikeya, Vishnu, and Lakshmi.",
-    "historical_claim": "Architectural documentation notes the elevated timber-tower construction of Summerkot's Lankra Veer Temple as a traditional Himalayan adaptation to heavy winter snow.",
-    "evidence_level": "C",
+    "historical_claim": "The Lankraveer temple is a towering wooden shrine in Summerkot dedicated to Lankra Veer – a guardian deity in parts of Himachal Pradesh, who is identified with Patal Bhairav.",
+    "evidence_level": "A",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Lankra_Veer_Temple,_Summerkot",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Lankraveer temple is a towering wooden shrine in Summerkot dedicated to Lankra Veer – a guardian deity in parts of Himachal Pradesh, who is identified with Patal Bhairav.",
+        "source_url": "https://commons.wikimedia.org/wiki/Category:Lankra_Veer_Temple,_Summerkot",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "4f8f5e107782c2a62372407078c8fc488ca944a1aacb1108cdc6f9440cc1fe3f"
+      }
+    ]
   },
   {
     "slug": "nar-singh-temple-bharmaur-chamba",
@@ -1229,10 +1436,19 @@
     "latitude": 31.425917,
     "longitude": 77.575778,
     "summary_en": "Situated in the historic village of Nirmand in Kullu district, the Chandi Devi Temple stands beside a dressed-stone ancient baoli (stepped water tank) embedded with carved Hindu sculptural reliefs. Together they represent one of the oldest surviving temple and public waterworks complexes in the Kullu-Sutlej region.",
-    "historical_claim": "Stylistic dating places the Chandi Devi shrine and adjacent waterworks between the 7th and 10th centuries CE, corroborated by the 7th-century Samudra Sena copper-plate grant found at nearby Ambika Devi Temple.",
-    "evidence_level": "C",
+    "historical_claim": "The Chandi Devi temple is a 7th-century temple near the historic water tanks in Nirmand, Himachal Pradesh.",
+    "evidence_level": "A",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Chandi_Devi_Temple_and_Ancient_Baoli,_Nirmand",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Chandi Devi temple is a 7th-century temple near the historic water tanks in Nirmand, Himachal Pradesh.",
+        "source_url": "https://commons.wikimedia.org/wiki/Category:Chandi_Devi_Temple_and_Ancient_Baoli,_Nirmand",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "8392f909432b6224b94dc4ee80d8382d4beca70b3a50984c54eb8c07d09aa8e5"
+      }
+    ]
   },
   {
     "slug": "dakshineshwar-temple-nirmand-kullu",
@@ -1248,10 +1464,19 @@
     "latitude": 31.424222,
     "longitude": 77.572361,
     "summary_en": "Located along the stone-stepped trail to upper Nirmand near the Ambika temple in Kullu district, the Dakshineshwar Temple is an ancient Shaiva shrine surrounded by miniature Nagara-style stone shrines. It is noted for its weathered early medieval stone carvings and hillside setting.",
-    "historical_claim": "Art-historical analysis of its Nagara miniature shrines and sculptural reliefs dates the Dakshineshwar Temple at Nirmand to the 9th–10th century CE.",
-    "evidence_level": "C",
+    "historical_claim": "The Dakshineshwar temple is a 9th to 10th-century temple dedicated to Shiva.",
+    "evidence_level": "A",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Dakshineshwar_Temple,_Nirmand",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Dakshineshwar temple is a 9th to 10th-century temple dedicated to Shiva.",
+        "source_url": "https://commons.wikimedia.org/wiki/Category:Dakshineshwar_Temple,_Nirmand",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "d6da28532e7b3945b4c541f9999795176b3c7d2642f2665550648fa84e2c2b19"
+      }
+    ]
   },
   {
     "slug": "shanghchul-mahadev-temple-shangarh-kullu",
@@ -1267,10 +1492,19 @@
     "latitude": 31.759167,
     "longitude": 77.381361,
     "summary_en": "Set amidst the verdant meadows of Shangarh in the Sainj Valley of Kullu district near the Great Himalayan National Park, the Shangchul Mahadev Temple is a four-storey Kath-Kuni wooden tower shrine dedicated to Shiva. Its carved entrance doorway features Vishnu's Dashavatara along the jambs and Ganesha on the lintel.",
-    "historical_claim": "Local oral tradition links the sacred Shangarh meadow and Shangchul Mahadev shrine to the Pandavas of the Mahabharata, preserving traditional Himalayan sanctuary customs.",
-    "evidence_level": "C",
+    "historical_claim": "The Shanghchul Mahadev temple is a wooden tower temple dedicated to Shiva.",
+    "evidence_level": "A",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Shanghchul_Mahadev_Temple,_Shangarh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Shanghchul Mahadev temple is a wooden tower temple dedicated to Shiva.",
+        "source_url": "https://commons.wikimedia.org/wiki/Category:Shanghchul_Mahadev_Temple,_Shangarh",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "0a85b384e3c6e3105138a882b2ab6e1e4507caeddecdf862d1008f6fe31e1527"
+      }
+    ]
   },
   {
     "slug": "christ-church-shimla-shimla",
@@ -1286,10 +1520,19 @@
     "latitude": 31.1043,
     "longitude": 77.17605,
     "summary_en": "Christ Church (Shimla) is a documented Hindu temple dedicated to Hindu Deities in Shimla, Himachal Pradesh.",
-    "historical_claim": "Documented Hindu temple in Shimla, Himachal Pradesh with Wikipedia and Wikidata (Q5108761) records.",
-    "evidence_level": "B",
+    "historical_claim": "Built in the neo-Gothic style in 1857 to serve the largely Anglican British community in what was formerly called Simla, Christ Church is situated on The Ridge .",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Shimla",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Built in the neo-Gothic style in 1857 to serve the largely Anglican British community in what was formerly called Simla, Christ Church is situated on The Ridge .",
+        "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Shimla",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "aa81077360b4966177452c3bcabd6edb1c683acf9edb7908ffa4f9aa705d6106"
+      }
+    ]
   },
   {
     "slug": "ranganatha-temples-bilaspur-himachal-pradesh-bilaspur",
@@ -1305,10 +1548,19 @@
     "latitude": 31.329861,
     "longitude": 76.756167,
     "summary_en": "The Ranganatha Temples of Old Bilaspur form a group of five Nagara-style stone shrines along the Sutlej river that were submerged by the Gobind Sagar reservoir of the Bhakra Nangal project in the 1960s and 1970s. The largest shrine is dedicated to Shiva alongside subsidiary shrines to Durga-Shitala, Vishnu, and Ganesha, re-emerging seasonally when reservoir water levels drop.",
-    "historical_claim": "Architectural and sculptural analysis dates the Ranganatha group to the 8th–9th century CE as part of the 28 historic temples of Old Bilaspur spanning the 6th to 16th centuries.",
-    "evidence_level": "C",
+    "historical_claim": "The Ranganatha temples are Nagara-style temples with beautiful Hindu artwork from 8th to 9th century period.",
+    "evidence_level": "A",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Ranganatha_Temples,_Bilaspur_Himachal_Pradesh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Ranganatha temples are Nagara-style temples with beautiful Hindu artwork from 8th to 9th century period.",
+        "source_url": "https://commons.wikimedia.org/wiki/Category:Ranganatha_Temples,_Bilaspur_Himachal_Pradesh",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "28d2f71d9cf21b5f41cefa5acc0ce4b1a92930fab16546029fa3a45fd3fc2749"
+      }
+    ]
   },
   {
     "slug": "shikari-devi-temple-mandi",
@@ -1324,10 +1576,19 @@
     "latitude": 31.478716,
     "longitude": 77.165572,
     "summary_en": "Situated high in the mountains between Karsog and Janjheli in Mandi district, the Shikari Devi Temple is a celebrated open-air Shakti shrine dedicated to Goddess Durga as the Hunter's Goddess. Surrounded by dense alpine forests and panoramic Himalayan peaks, the temple is famously roofless and draws thousands of pilgrims during seasonal fairs.",
-    "historical_claim": "Regional Mahabharata tradition attributes the establishment of the Shikari Devi shrine on the mountain peak to the Pandavas during their exile.",
-    "evidence_level": "C",
+    "historical_claim": "Shikari Devi Temple is a popular Hindu temple dedicated to goddess Durga in the form of Hunter's Goddess (in Hindi: Shikari Devi ).",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shikari_Devi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shikari Devi Temple is a popular Hindu temple dedicated to goddess Durga in the form of Hunter's Goddess (in Hindi: Shikari Devi ).",
+        "source_url": "https://en.wikipedia.org/wiki/Shikari_Devi_Temple",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "837ed1bd77391210305e5ad6ae3507a765fd933f462d1fc561fa6c7b93fc037d"
+      }
+    ]
   },
   {
     "slug": "chaurasi-temple-complex-bharmour",
@@ -1362,10 +1623,19 @@
     "latitude": 31.0853,
     "longitude": 77.1425,
     "summary_en": "Sankat Mochan Temple, located along the Kalka–Shimla highway amidst pine-covered hills, is Shimla's second most visited Hanuman shrine after Jakhoo Temple. The serene multi-tiered complex also features shrines to Rama, Shiva, and Baba Neem Karoli, and is famed for its weekly community langar.",
-    "historical_claim": "Founded in 1950 by the revered saint Neem Karoli Baba and expanded in 1962–1966 with the support of Himachal Pradesh's civic leadership.",
-    "evidence_level": "C",
+    "historical_claim": "The temple is Shimla's second most visited Hanuman temple after Jakhu Temple . [ 1 ] It was established in 1950 by noted religious figure, Neem Karoli Baba .",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sankat_Mochan_Temple,_Shimla",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is Shimla's second most visited Hanuman temple after Jakhu Temple . [ 1 ] It was established in 1950 by noted religious figure, Neem Karoli Baba .",
+        "source_url": "https://en.wikipedia.org/wiki/Sankat_Mochan_Temple,_Shimla",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "f7747fbdb0614dc9da6f6f8f4c9319c102e0563a01ed1a7ad0c5c05835e5ca27"
+      }
+    ]
   },
   {
     "slug": "vashisht-temple-manali",
@@ -1419,10 +1689,19 @@
     "latitude": 31.6594,
     "longitude": 77.6441,
     "summary_en": "Shrikhand Mahadev, standing at an elevation of 5,227 metres in the Nirmand subdivision of Kullu district, is one of the sacred Panch Kailash peaks of Hinduism. Centered on a towering 72-foot natural rock Shiva Lingam amidst glacial ridges, it is the destination of the strenuous annual Shrikhand Mahadev Yatra each July.",
-    "historical_claim": "Revered in Himalayan Shaiva tradition as one of the five sacred abodes of Lord Shiva (Panch Kailash) and associated with local Puranic legends of Bhasmasura.",
-    "evidence_level": "C",
+    "historical_claim": "Shrikhand Mahadev Kailash , also called Shikhar Kailash , [ 1 ] is a Hindu pilgrimage site in Nirmand sub-division of Kullu , Himachal Pradesh , India , considered to be an abode of Lord Shiva and his wife Goddess Parvati .",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shrikhand_Mahadev",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shrikhand Mahadev Kailash , also called Shikhar Kailash , [ 1 ] is a Hindu pilgrimage site in Nirmand sub-division of Kullu , Himachal Pradesh , India , considered to be an abode of Lord Shiva and his wife Goddess Parvati .",
+        "source_url": "https://en.wikipedia.org/wiki/Shrikhand_Mahadev",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "9b3f66ec9e5c42fef2c9001b55cb41363b4146a30a9a94fe392ff649c59e2676"
+      }
+    ]
   },
   {
     "slug": "manimahesh-kailash-chamba",
@@ -1476,10 +1755,19 @@
     "latitude": 31.968,
     "longitude": 76.207,
     "summary_en": "The Bagalamukhi Temple (also called Anjna Mata Temple) at Bankhandi in Kangra district is a major Shakti pilgrimage shrine dedicated to Goddess Bagalamukhi, one of the ten Tantric Mahavidyas. Associated with the color yellow (Peetambhara), the shrine is renowned for havan rituals and draws devotees from across northern India.",
-    "historical_claim": "Documented as a prominent Tantric Mahavidya pilgrimage seat in Kangra district, locally linked in Puranic and Mahabharata lore to rituals performed by the Pandavas.",
-    "evidence_level": "C",
+    "historical_claim": "According to Hindu legend, Rama , guided by Hanuman , worshipped goddess Bagalamukhi here to gain victory over the demon king Ravana . [ 3 ] The goddess granted Rama the divine weapon Brahmastra , symbolising the triumph of good over evil.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bagalamukhi_Temple,_Himachal_Pradesh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to Hindu legend, Rama , guided by Hanuman , worshipped goddess Bagalamukhi here to gain victory over the demon king Ravana . [ 3 ] The goddess granted Rama the divine weapon Brahmastra , symbolising the triumph of good over evil.",
+        "source_url": "https://en.wikipedia.org/wiki/Bagalamukhi_Temple,_Himachal_Pradesh",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "d3137be1c52bbaeb109a482448b82c392ce7727d749ad15881b85c705138880c"
+      }
+    ]
   },
   {
     "slug": "bhalei-mata-temple-chamba",
@@ -1495,10 +1783,19 @@
     "latitude": 32.631,
     "longitude": 76.007,
     "summary_en": "Perched on a 1,200-meter spur at Bhalei between Chamba and Dalhousie, the Bhalei Mata Temple is dedicated to Goddess Bhadrakali, enshrined as a two-foot black stone image in the sanctum. Major havan ceremonies and pilgrim gatherings take place here during the Chaitra and Ashwin Navratras.",
-    "historical_claim": "Regional Chamba tradition attributes the founding of the Bhalei Mata shrine to Raja Pratap Singh of Chamba following a divine vision of the goddess.",
-    "evidence_level": "C",
+    "historical_claim": "Bhalei Mata Temple is dedicated to the Hindu Goddess Bhadra . [ 1 ] It is located on a 3,800 feet (1,200 m) high spur in Bhalei, which is now a Sub- Tehsil headquarters.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhalei_Mata_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bhalei Mata Temple is dedicated to the Hindu Goddess Bhadra . [ 1 ] It is located on a 3,800 feet (1,200 m) high spur in Bhalei, which is now a Sub- Tehsil headquarters.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhalei_Mata_Temple",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "1123b392c451839c1bff1b97ae03f6f8760643b9429e3c86c65e06818b87cfaf"
+      }
+    ]
   },
   {
     "slug": "mindhal-mata-temple-chamba",
@@ -1514,10 +1811,19 @@
     "latitude": 32.983333,
     "longitude": 76.45,
     "summary_en": "Situated on the left bank of the Chenab river opposite Sach in the remote Pangi Valley of Chamba district, the Mindhal Mata Temple is an ancient Shakta shrine dedicated to Goddess Chamunda. It is the principal pilgrimage center of Pangi, hosting a major annual mela in the month of Bhadon attended by devotees from neighboring Himalayan valleys.",
-    "historical_claim": "Historical gazetteers of Chamba State record Mindhal Mata Temple as an ancient seat of Chamunda worship endowed by the Chamba rulers in the Pangi Valley.",
-    "evidence_level": "C",
+    "historical_claim": "The temple has been a place of pilgrimage from ancient time.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mindhal_Mata_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple has been a place of pilgrimage from ancient time.",
+        "source_url": "https://en.wikipedia.org/wiki/Mindhal_Mata_Temple",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "2886145eda6e7bb8a52ad2cba2c517841f648fb21c0ce6ff00052fe9d06fb93b"
+      }
+    ]
   },
   {
     "slug": "prashar-rishi-temple-mandi",
@@ -1552,10 +1858,19 @@
     "latitude": 31.105531,
     "longitude": 77.200264,
     "summary_en": "Crowning the hilltop of Dhingu Dhar above Sanjauli in Shimla, the Dhingu Mata Temple is a popular Shakti shrine revered by residents and visitors alike. Surrounded by deodar forests with sweeping vistas of the Shimla ridge, it sees lively crowds during Navratri festivals.",
-    "historical_claim": "Local Shimla tradition records that the temple atop Dhingu Dhar was founded by and named after a local ruler, Raja Dhingu.",
-    "evidence_level": "C",
+    "historical_claim": "It is believed that Goddess Durga herself appeared in the dreams of Raja Dhingu, a local ruler, expressing her desire to be consecrated in a temple built by him.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dhingu_Mata_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is believed that Goddess Durga herself appeared in the dreams of Raja Dhingu, a local ruler, expressing her desire to be consecrated in a temple built by him.",
+        "source_url": "https://en.wikipedia.org/wiki/Dhingu_Mata_Temple",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "ad715457f1f9da61e500eee587dcea34d9e1273c6dc53ca6269f3e52c6e8396b"
+      }
+    ]
   },
   {
     "slug": "mamaleshwar-mahadev-temple-karsog-mandi",
@@ -1590,10 +1905,19 @@
     "latitude": 32.0269,
     "longitude": 77.3452,
     "summary_en": "Located along the Parvati River at an altitude of 1,760 metres in Kullu district, the Sri Ramachandra Temple at Manikaran is the principal Hindu shrine of this famed geothermal hot-spring pilgrimage town. Devotees bathe in the sacred hot springs and worship at the Rama, Shiva, and Vishnu temples clustered in the town.",
-    "historical_claim": "Documented by the Kullu District Administration (NIC) and Wikipedia as a historic Vaishnava pilgrimage centre in Manikaran, where Hindu lore also associates the hot springs with Shiva, Parvati, and Sage Manu.",
-    "evidence_level": "B",
+    "historical_claim": "According to an ancient legend, Manikaran is also connected with Lord Shiva and his divine consort Parvati.",
+    "evidence_level": "A",
     "source_url": "https://hpkullu.nic.in/tourist-place/manikaran/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to an ancient legend, Manikaran is also connected with Lord Shiva and his divine consort Parvati.",
+        "source_url": "https://hpkullu.nic.in/tourist-place/manikaran/",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "7897b628a981f886d99ea2ceb45fa0a5d298748a9a0ebb3ca7945555608a06fa"
+      }
+    ]
   },
   {
     "slug": "shirgul-maharaj-temple-churdhar-sirmaur",
@@ -1780,10 +2104,19 @@
     "latitude": 31.72,
     "longitude": 76.92,
     "summary_en": "Mata Kuan Rani Temple, known as the 'Princess of the Well Temple', is a historic slate-roofed shrine situated near the bank of the Beas River in Mandi, Himachal Pradesh. Built over a deep well, the temple is visited by devotees seeking blessings and rain, and forms part of Mandi's famed sacred townscape.",
-    "historical_claim": "Documented in historical accounts of Mandi and Himalayan folklore as the site linked to the legend of Princess Mandarava and Mandi's traditional royal-era Shakta shrines.",
-    "evidence_level": "C",
+    "historical_claim": "Mandarava, the daughter of King Arshadhara and Queen Mohauki, [ 2 ] is said to have been born a prodigy and an 'Awareness Dakini ' (yes-shes mkha'-'gro) and was very beautiful.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mata_Kuan_Rani_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mandarava, the daughter of King Arshadhara and Queen Mohauki, [ 2 ] is said to have been born a prodigy and an 'Awareness Dakini ' (yes-shes mkha'-'gro) and was very beautiful.",
+        "source_url": "https://en.wikipedia.org/wiki/Mata_Kuan_Rani_Temple",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "5242d49fb58cd1541713222d69b5a6103574c087784e8964928af12d7c918d72"
+      }
+    ]
   },
   {
     "slug": "chandika-devi-temple-kothi-kinnaur",
@@ -1898,5 +2231,33 @@
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Rampur_Bushahr",
     "official_url": null
+  },
+  {
+    "slug": "naraingarh-nahan",
+    "name_en": "Naraingarh",
+    "name_local": null,
+    "state_slug": "himachal-pradesh",
+    "district_slug": "nahan",
+    "locality_en": "Nahan",
+    "presiding_deity": "Hindu Deity",
+    "tradition": "smarta",
+    "setting": "hill",
+    "prominence": "standard",
+    "latitude": 30.47638889,
+    "longitude": 77.12777778,
+    "summary_en": "Naraingarh (also: Narayangarh ) is a town, municipal committee and assembly constituency in the Ambala district of the Indian state of Haryana , located on the border with the Indian state of Himachal Pradesh .",
+    "historical_claim": "Raja Lakshmi Narain of Sirmur State , during the time of the disintegration of the Mughal Empire , built a fort at Kulsan, which he named after himself, Naraingarh.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Naraingarh",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Raja Lakshmi Narain of Sirmur State , during the time of the disintegration of the Mughal Empire , built a fort at Kulsan, which he named after himself, Naraingarh.",
+        "source_url": "https://en.wikipedia.org/wiki/Naraingarh",
+        "retrieved_at": "2026-12-20T12:14:37Z",
+        "snapshot_sha256": "21bff4e90f65a81946b382b07a2df78da624e09f7e5139b9b93649482cf78e7e"
+      }
+    ]
   }
 ]

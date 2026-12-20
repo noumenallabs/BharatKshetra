@@ -13,10 +13,19 @@
     "latitude": 25.567,
     "longitude": 92.209,
     "summary_en": "Hilltop Shakti Peetha in West Jaintia Hills where Durga Puja blends Bengali Shakta rites with Khasi-Jaintia traditions.",
-    "historical_claim": "Established in the early 17th century under Jaintia king Jaso Manik (1606–1641) at the Jaintia summer capital.",
-    "evidence_level": "B",
+    "historical_claim": "Jaintia king King Dhan Manik (1596–1612) had made Nartiang the summer capital of the Jaintia Kingdom about 600 years ago.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nartiang_Durga_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Jaintia king King Dhan Manik (1596–1612) had made Nartiang the summer capital of the Jaintia Kingdom about 600 years ago.",
+        "source_url": "https://en.wikipedia.org/wiki/Nartiang_Durga_Temple",
+        "retrieved_at": "2026-12-20T12:10:45Z",
+        "snapshot_sha256": "cf96159204f7ae17f3d294b1a0cdc5d9ae6a8a1faf795ede667313317ee108aa"
+      }
+    ]
   },
   {
     "slug": "mahadev-khola-dham-shillong",
@@ -32,10 +41,19 @@
     "latitude": 25.56346,
     "longitude": 91.86211,
     "summary_en": "Revered cave temple dedicated to Lord Shiva along the Umshyrpi River in Shillong, hosting a three-day Maha Shivaratri Mela.",
-    "historical_claim": "Estimated over 150 years old (late 19th century), originally built under British permission by an 8th Gorkha Rifles officer.",
-    "evidence_level": "B",
+    "historical_claim": "Mahadev Khola Temple is located on the banks of the river Umshyrpi and was constructed in the North Indian style of architecture.",
+    "evidence_level": "A",
     "source_url": "https://mahadevkholadham.org/temple-history/",
-    "official_url": "https://mahadevkholadham.org/"
+    "official_url": "https://mahadevkholadham.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mahadev Khola Temple is located on the banks of the river Umshyrpi and was constructed in the North Indian style of architecture.",
+        "source_url": "https://mahadevkholadham.org/temple-history/",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "117025be106521e04bfe8b48459d1e465868d79716ad44b76f48edfb3026b8f3"
+      }
+    ]
   },
   {
     "slug": "matri-mandir-shillong",

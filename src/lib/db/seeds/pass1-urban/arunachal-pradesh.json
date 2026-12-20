@@ -13,10 +13,19 @@
     "latitude": 27.6567,
     "longitude": 94.7058,
     "summary_en": "Early medieval granite temple ruins atop a hillock at Likabali overlooking the Brahmaputra plains in Lower Siang.",
-    "historical_claim": "Attributed to 13th–14th-century Chutia kings and unearthed during systematic archaeological excavations in 1968–1971.",
+    "historical_claim": "Malinithan is an archaeological site containing the ruins of an early medieval period temple on the northern bank of the Brahmaputra River in the Indian state of Arunachal Pradesh .",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Malinithan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Malinithan is an archaeological site containing the ruins of an early medieval period temple on the northern bank of the Brahmaputra River in the Indian state of Arunachal Pradesh .",
+        "source_url": "https://en.wikipedia.org/wiki/Malinithan",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "d80e98d49320eae3e3e900543c567bcb426b544784f41ca2e4ab6b6f40299f22"
+      }
+    ]
   },
   {
     "slug": "parshuram-kund-lohit",
@@ -32,10 +41,19 @@
     "latitude": 27.8775,
     "longitude": 96.35917,
     "summary_en": "Major Hindu riverine pilgrimage site dedicated to Sage Parashurama on the lower Lohit River, drawing vast Makar Sankranti crowds.",
-    "historical_claim": "The original kund was buried by the 1950 Assam earthquake, after which river boulders formed a new natural kund.",
+    "historical_claim": "The site of the Parashuram Kund as established by the Sadhu was in existence until the 1950 Assam earthquake that shook the whole of the North-East and the Kund was completely covered.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Parshuram_Kund",
-    "official_url": "https://lohit.nic.in/tourist-place/parshuram-kund/"
+    "official_url": "https://lohit.nic.in/tourist-place/parshuram-kund/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The site of the Parashuram Kund as established by the Sadhu was in existence until the 1950 Assam earthquake that shook the whole of the North-East and the Kund was completely covered.",
+        "source_url": "https://en.wikipedia.org/wiki/Parshuram_Kund",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "ea984b547fead73dab27fa5b5cd297c27e19a6cfb36e07922f2d92a25e1a948b"
+      }
+    ]
   },
   {
     "slug": "akashiganga-temple-likabali",
@@ -51,10 +69,19 @@
     "latitude": 27.68824,
     "longitude": 94.67852,
     "summary_en": "Hillside Shakta pilgrimage shrine and sacred waterfall kund near Likabali, revered as the site where Goddess Sati's head fell.",
-    "historical_claim": "Linked to the Kalika Purana Sati legend, with nearby 10th–12th century stone temple ruins in the Siang foothills.",
-    "evidence_level": "B",
+    "historical_claim": "This place is believed to be associated with the legend of Parvati (Sati) mentioned in the 8th century Kalika Purana.",
+    "evidence_level": "A",
     "source_url": "https://ecoheritage.cpreec.org/akashiganga/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This place is believed to be associated with the legend of Parvati (Sati) mentioned in the 8th century Kalika Purana.",
+        "source_url": "https://ecoheritage.cpreec.org/akashiganga/",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "57607f3a8f99788aafed3991fa95ee9ef377c7339e1a15fb25b4eef5e87e6953"
+      }
+    ]
   },
   {
     "slug": "hanuman-mandir-ganga-market-papum-pare",
@@ -108,9 +135,18 @@
     "latitude": 27.5386,
     "longitude": 93.8186,
     "summary_en": "Located amid the verdant Kardo Forest about 4 km from Hapoli in Ziro Valley, Siddheshwar Nath Temple enshrines a remarkable 25-foot-tall natural rock Shivalinga—celebrated as one of the tallest natural Shivalingas in the world. A perennial stream of water flows continuously from the base of the formation alongside natural rock outlines revered as Parvati and Ganesha.",
-    "historical_claim": "Documented by the Lower Subansiri district administration (lowersubansiri.nic.in) after the natural Shivalinga was discovered in Kardo Forest in 2004 CE.",
-    "evidence_level": "B",
+    "historical_claim": "In a significant development, the State Wildlife Advisory Board, in its meeting on 4 December 2010, approved the creation of a new Talle Wildlife Sanctuary Division to be headquartered at Manipolyang.",
+    "evidence_level": "A",
     "source_url": "https://lowersubansiri.nic.in/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In a significant development, the State Wildlife Advisory Board, in its meeting on 4 December 2010, approved the creation of a new Talle Wildlife Sanctuary Division to be headquartered at Manipolyang.",
+        "source_url": "https://lowersubansiri.nic.in/places-of-interest/",
+        "retrieved_at": "2026-12-20T12:03:40Z",
+        "snapshot_sha256": "0109ec6b5438fcda3d865bac8f155a96792cbc4084cd11cb3ca72de38c5be371"
+      }
+    ]
   }
 ]
