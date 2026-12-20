@@ -11,7 +11,7 @@
 export type NonShrineKind = "puja_committee" | "facility";
 
 const SHRINE_SIGNAL =
-  /\b(temple|mandir\w*|mondir|kovil|koil|gudi|devalay\w*|\w*alayam|kshetr\w*|kshethr\w*|devasth\w*|dham|math|mutt|peeth\w*|ashram\w*|sevashram\w*|sthal|shrine|kavu|ambalam|swamy|swami|devi|mata|maa|ma|kali|durga|shiv\w*|siva|hanuman|ganesh\w*|ganapati|vinayak\w*|ram|rama|krishna|vishnu|narayan\w*|lakshmi|laxmi|radha|sai|baba|thakur\w*|mahadev\w*|bhairav\w*|chandi|manasa|manasha|sitala|shitala|tara|jagannath|gopal|balaji|perumal|amman|ayyappa|murugan|sastha|bhagava\w*|bhagwat\w*|guru|madhav\w*|jiu|gouranga|gauranga|chaitanya|nitai|giriraj|girraj|namghar|naamghar|hari ?sabha|harisobha|hari sava|ghaa?t|samadhi)\b/;
+  /\b(temples?|shrines?|\w*mandir\w*|mondir|\w*kovil|\w*koil|\w*gudi|devalay\w*|\w*alayam|kshetr\w*|kshethr\w*|devasth\w*|devast\w*|dham|math|mutt|\w*peeth\w*|ashram\w*|sevashram\w*|sthal|shrine|\w*kavu|rathas?|\w*ambalam|\w*vinnagaram|mandapa|deul\w*|satra|xatra|than|\w*sthan\w*|\w*namghar|haveli|sannidhi|s[ae]u?nsthan|baithak\w*|bethak\w*|jagya|asthapan|kund\w*|matha|\w*brindavan\w*|\w+linga|lingam\w*|kuti|\w*dol|\w*kalibari|kalabari|tirtha|teerth\w*|muthappan|madappura|akhara|doul|devta|devata|swamy|swami|devi|mata|maa|ma|kali|durga|shiv\w*|siva|hanuman|ganesh\w*|ganapati|vinayak\w*|ram|rama|krishna|vishnu|narayan\w*|lakshmi|laxmi|radha|sai|baba|thakur\w*|mahadev\w*|bhairav\w*|chandi|manasa|manasha|sitala|shitala|tara|jagannath|gopal|balaji|perumal|\w*amman|ayyappa|murugan|sastha|bhagava\w*|bhagwat\w*|guru|madhav\w*|jiu|gouranga|gauranga|chaitanya|nitai|giriraj|girraj|namghar|naamghar|hari ?sabha|harisobha|hari sava|ghaa?t|samadhi)\b/;
 
 const PUJA_COMMITTEE =
   /\b(pally|palli|sarbojanin|sarbajanin|sarvajanik|sarvajinik|sarbojonin|sadharan|sangha|samiti|club|committee|pujo|durga puja|durgotsa[bv]|utsav|pandal|association|parishad|sporting|yuvak|yuba|mandal|forum|cha raja)\b/;
@@ -23,10 +23,17 @@ const FACILITY =
  * Returns why a record is not a shrine, judged from its name, or null when it
  * is (or may be) a shrine.
  */
-export function nonShrineKind(name: string | null | undefined): NonShrineKind | null {
+export function nonShrineKind(
+  name: string | null | undefined,
+): NonShrineKind | null {
   const text = (name ?? "").toLowerCase().trim();
   if (!text || SHRINE_SIGNAL.test(text)) return null;
   if (PUJA_COMMITTEE.test(text)) return "puja_committee";
   if (FACILITY.test(text)) return "facility";
   return null;
+}
+
+/** Does the name itself say it is a shrine (or name a deity)? */
+export function namesShrine(name: string | null | undefined): boolean {
+  return SHRINE_SIGNAL.test((name ?? "").toLowerCase());
 }

@@ -34,10 +34,12 @@ it passes.
 4. **Blank beats guessed.** If you have no quote, leave out `historical_claim`
    and opening hours. A pin with a name and a location source is a valid
    record. Do not put opening hours in `summary_en`.
-5. **Hindu shrines only.** No churches, mosques, gurdwaras, Jain or Buddhist
-   sites, and no mutts, ashrams, schools or halls.
-6. **No duplicates.** Search the existing seeds for the same temple (including
-   other spellings) in the same district before adding one.
+5. **Hindu shrines in India only.** No churches, mosques, gurdwaras, Jain or
+   Buddhist sites, no mutts, ashrams, schools or halls. Not towns, peaks,
+   trees, festivals or events, and nothing in Pakistan, Nepal, Bangladesh or
+   another country. Check the coordinates land in the right state.
+6. **No duplicates.** Search the existing seeds for the same temple, under
+   other spellings and other district slugs, before adding one.
 7. **Circuits** (`src/data/routes.ts`) need `sources` (a page showing it is a
    recognised route), a valid `stateSlug`, and stops that name existing temple
    slugs exactly.
@@ -53,8 +55,12 @@ it passes.
 }
 ```
 
-`field` is `historical_claim` or `opening_hours`. Cite pages whose text is in
-the HTML: the check does not run scripts.
+`field` is `historical_claim`, `opening_hours`, or `identity` (a quote that
+calls the place a temple or shrine, needed when its name does not say so, e.g.
+"Tungnath"). The quote must name the temple, or come from a page about it: a
+sentence from a district "places of interest" page about some other site, or
+from the Ayodhya Ram Mandir article for a Delhi Ram Mandir, fails. Cite pages
+whose text is in the HTML: the check does not run scripts.
 
 ## Never
 

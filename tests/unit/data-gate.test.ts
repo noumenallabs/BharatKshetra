@@ -370,3 +370,196 @@ test("new circuits need a source, a state and stops that are known temples", () 
     [],
   );
 });
+
+// ── Relevance, scope and location (G5, G6, S2, D1, L1) ─────────────────────
+
+test("evidence must name its temple, not another site on the same page", () => {
+  const base = [rec({ slug: "a", name_en: "Varasithi Vinayagar" })];
+  const quote = {
+    field: "historical_claim" as const,
+    quote:
+      "Our Lady of Angels church built in 1891 is the chief place of worship for Catholics in the town.",
+    source_url: "https://karaikal.gov.in/places-of-interest/",
+  };
+  const head = [
+    {
+      ...base[0],
+      historical_claim:
+        "Our Lady of Angels church built in 1891 is the chief place of worship for Catholics in the town.",
+      evidence: [quote],
+    },
+  ];
+  assert.deepEqual(codes(analyzeTempleBatch(base, head)), [
+    "EVIDENCE_OFF_TOPIC",
+  ]);
+  // The same claim quoted from a page that names the temple passes.
+  const named = [
+    {
+      ...base[0],
+      historical_claim: "Varasithi Vinayagar temple was rebuilt in 1891.",
+      evidence: [
+        {
+          ...quote,
+          quote:
+            "The Varasithi Vinayagar temple was rebuilt in 1891 by the town.",
+        },
+      ],
+    },
+  ];
+  assert.deepEqual(codes(analyzeTempleBatch(base, named)), []);
+});
+
+test("one page's quote cannot back temples in different places", () => {
+  const e = {
+    field: "historical_claim" as const,
+    quote:
+      "The temple of Hatkeshwar Mahadev was constructed in 1402 by Hajiraj Naik.",
+    source_url: "https://raipur.gov.in/en/history/",
+  };
+  const base = [
+    rec({ slug: "a", name_en: "Hatkeshwar Mahadev Temple", latitude: 21.2 }),
+    rec({ slug: "b", name_en: "Hatkeshwar Kankali Mandir", latitude: 21.25 }),
+  ];
+  const claim = "Constructed in 1402 by Hajiraj Naik.";
+  const head = base.map((r) => ({
+    ...r,
+    historical_claim: claim,
+    evidence: [e],
+  }));
+  const result = analyzeTempleBatch(base, head);
+  assert.deepEqual(codes(result), ["SHARED_QUOTE"]);
+  // The same temple filed twice (a duplicate already in the seeds) is not flagged.
+  const twice = [
+    rec({ slug: "c", name_en: "Vishnupad Temple", latitude: 24.77 }),
+    rec({ slug: "d", name_en: "Vishnupad Temple, Gaya", latitude: 24.61 }),
+  ];
+  const v = {
+    field: "historical_claim" as const,
+    quote:
+      "The present Vishnupad temple was rebuilt by Ahilya Bai Holkar in 1787.",
+    source_url: "https://en.wikipedia.org/wiki/Vishnupad_Temple",
+  };
+  const twiceHead = twice.map((r) => ({
+    ...r,
+    historical_claim: "Rebuilt by Ahilya Bai Holkar in 1787.",
+    evidence: [v],
+  }));
+  assert.deepEqual(codes(analyzeTempleBatch(twice, twiceHead)), []);
+});
+
+test("events, places and landforms are not shrines", () => {
+  const base = [rec({ slug: "a", name_en: "Ganesha Temple, Alpha" })];
+  const add = (r: Partial<SeedTempleRecord> & { slug: string }) =>
+    codes(analyzeTempleBatch(base, [...base, rec({ latitude: 20, ...r })]));
+  assert.deepEqual(add({ slug: "riots", name_en: "1986 Kashmir riots" }), [
+    "NOT_A_HINDU_SHRINE",
+  ]);
+  assert.deepEqual(add({ slug: "peak", name_en: "Karoh Peak" }), [
+    "NOT_A_HINDU_SHRINE",
+  ]);
+  assert.deepEqual(add({ slug: "town", name_en: "Bilaspur, Haryana" }), [
+    "NOT_A_HINDU_SHRINE",
+  ]);
+  assert.deepEqual(
+    add({ slug: "nepal", name_en: "Tripura Sundari Temple, Nepal" }),
+    ["NOT_A_HINDU_SHRINE"],
+  );
+  assert.deepEqual(
+    add({
+      slug: "fest",
+      name_en: "Dhamrai Jagannath Roth",
+      source_url: "https://en.wikipedia.org/wiki/Dhamrai_Rathayatra",
+    }),
+    ["NOT_A_HINDU_SHRINE"],
+  );
+  // A name that does not say "temple" needs a quote that does.
+  assert.deepEqual(add({ slug: "bare", name_en: "Naraingarh" }), [
+    "SHRINE_UNCONFIRMED",
+  ]);
+  assert.deepEqual(
+    add({
+      slug: "tungnath",
+      name_en: "Tungnath",
+      evidence: [
+        {
+          field: "identity",
+          quote: "Tungnath is the highest Shiva temple in the world.",
+          source_url: "https://en.wikipedia.org/wiki/Tungnath",
+        },
+      ],
+    }),
+    [],
+  );
+  // Regional shrine words count: satra, than, dol, -kovil, -amman, haveli.
+  for (const name of [
+    "Auniati Satra",
+    "Bura-Buri Than",
+    "Rudrasagar Sivadol",
+    "Pazhoor Perumthrikkovil",
+    "Velathamman",
+    "Shrinathji Haveli, Diu Town",
+  ]) {
+    assert.deepEqual(add({ slug: name, name_en: name }), [], name);
+  }
+});
+
+test("the same temple under another district slug or spelling is a duplicate", () => {
+  const base = [
+    rec({
+      slug: "ranak-devi-s-temple-wadhwan-taluka",
+      name_en: "Ranak Devi's Temple",
+      district_slug: "wadhwan-taluka",
+      latitude: 22.713611,
+      longitude: 71.676111,
+    }),
+    rec({
+      slug: "patalesvara-ii",
+      name_en: "Patalesvara Siva Temple – II",
+      latitude: 20.2406,
+      longitude: 85.8347,
+    }),
+  ];
+  const dup = rec({
+    slug: "ranakdevis-temple-wadhwan",
+    name_en: "Ranakdevi's Temple",
+    district_slug: "surendranagar",
+    latitude: 22.7136,
+    longitude: 71.6761,
+  });
+  assert.deepEqual(codes(analyzeTempleBatch(base, [...base, dup])), [
+    "DUPLICATE",
+  ]);
+  // Numbered siblings are different temples.
+  const sibling = rec({
+    slug: "patalesvara-iii",
+    name_en: "Patalesvara Siva Temple – III",
+    latitude: 20.2406,
+    longitude: 85.8347,
+  });
+  assert.deepEqual(codes(analyzeTempleBatch(base, [...base, sibling])), []);
+});
+
+test("new records must lie in India; the border is left to the reviewer", async () => {
+  const { loadIndiaBoundary } =
+    await import("../../src/lib/ingest/quality/geo-scope");
+  const place = loadIndiaBoundary();
+  assert.equal(place(31.62, 74.8765), "in"); // Golden Temple, Amritsar
+  assert.equal(place(31.5497, 74.3436), "out"); // Lahore
+  assert.equal(place(27.7104, 85.3488), "out"); // Pashupatinath, Kathmandu
+  assert.equal(place(9.2881, 79.3174), "in"); // Rameswaram (island)
+  assert.equal(place(10.5593, 72.6358), "in"); // Kavaratti (Lakshadweep)
+  assert.equal(place(19.0, 72.81), "in"); // Mumbai coast
+  assert.equal(place(26.5221, 86.9352), "border"); // Bhimnagar, on the Nepal border
+
+  const base = [rec({ slug: "a", name_en: "Golden Temple" })];
+  const lahore = rec({
+    slug: "krishna-mandir-lahore",
+    name_en: "Krishna Mandir",
+    latitude: 31.5497,
+    longitude: 74.3436,
+  });
+  const config = { ...DEFAULT_GATE_CONFIG, placeInIndia: place };
+  assert.deepEqual(codes(analyzeTempleBatch(base, [...base, lahore], config)), [
+    "OUTSIDE_INDIA",
+  ]);
+});

@@ -17,11 +17,14 @@ import { allIndiaStateSlugs } from "../src/lib/ingest/india-states";
 import {
   analyzeRouteBatch,
   analyzeTempleBatch,
+  DEFAULT_GATE_CONFIG,
   type Finding,
   type GateRoute,
   type SeedTempleRecord,
 } from "../src/lib/ingest/quality/batch-gate";
 import { htmlToText, quoteInSource } from "../src/lib/ingest/quality/grounding";
+import { loadIndiaBoundary } from "../src/lib/ingest/quality/geo-scope";
+import { calculateGeodesicDistanceMeters } from "../src/lib/ingest/entity-matcher";
 
 const SEED_DIR = "src/lib/db/seeds/pass1-urban";
 const SWARM = "src/lib/db/seeds/swarm-verified-temples.json";
@@ -103,14 +106,32 @@ function sample<T>(items: T[], n: number, seed: string): T[] {
 /** Share of sampled pages that may be unreachable before the check fails. */
 const MAX_UNREACHABLE_RATIO = 0.2;
 
-async function fetchPage(url: string): Promise<string | null> {
+interface Page {
+  text: string;
+  /** Wikipedia's own coordinates for the article's subject, when it has them. */
+  coords: { lat: number; lng: number } | null;
+}
+
+/** A Wikipedia article located further than this from the record is about another place. */
+const ELSEWHERE_KM = 30;
+
+async function fetchPage(url: string): Promise<Page | null> {
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       const res = await fetch(url, {
         headers: { "user-agent": "bharat-kshetra-data-check/1.0" },
         signal: AbortSignal.timeout(20000),
       });
-      if (res.ok) return htmlToText(await res.text());
+      if (res.ok) {
+        const html = await res.text();
+        const m = /"wgCoordinates":\{"lat":(-?[\d.]+),"lon":(-?[\d.]+)\}/.exec(
+          html,
+        );
+        return {
+          text: htmlToText(html),
+          coords: m ? { lat: Number(m[1]), lng: Number(m[2]) } : null,
+        };
+      }
       if (res.status < 500 && res.status !== 429) return null;
     } catch {
       // network error or timeout: retry once
@@ -137,20 +158,41 @@ async function fetchGrounding(records: SeedTempleRecord[]): Promise<Finding[]> {
   const picked = sample(evidence, sampleSize, seed);
   const missing: string[] = [];
   const unreachable: string[] = [];
-  const pages = new Map<string, string | null>();
+  const pages = new Map<string, Page | null>();
+  const elsewhere: string[] = [];
   for (const { r, e } of picked) {
     if (!pages.has(e.source_url))
       pages.set(e.source_url, await fetchPage(e.source_url));
     const page = pages.get(e.source_url);
     if (page == null)
       unreachable.push(`${r.slug}: could not load ${e.source_url}`);
-    else if (!quoteInSource(e.quote, page))
+    else if (!quoteInSource(e.quote, page.text))
       missing.push(`${r.slug}: ${e.field} quote not found on ${e.source_url}`);
+    else if (page.coords) {
+      const km =
+        calculateGeodesicDistanceMeters(
+          r.latitude,
+          r.longitude,
+          page.coords.lat,
+          page.coords.lng,
+        ) / 1000;
+      if (km > ELSEWHERE_KM)
+        elsewhere.push(
+          `${r.slug}: ${e.source_url} is about a place ${Math.round(km)} km away`,
+        );
+    }
   }
   console.log(
     `Online grounding: ${picked.length - missing.length - unreachable.length}/${picked.length} sampled quotes found on their pages; ${unreachable.length} pages could not be loaded.`,
   );
   const findings: Finding[] = [];
+  if (elsewhere.length > 0)
+    findings.push({
+      severity: "error",
+      code: "EVIDENCE_ELSEWHERE",
+      message: `${elsewhere.length} of ${picked.length} sampled evidence pages are Wikipedia articles located more than ${ELSEWHERE_KM} km from the temple they back: either the quote is about another place, or the record's coordinates are wrong. Fix whichever it is.`,
+      slugs: elsewhere,
+    });
   if (missing.length > 0)
     findings.push({
       severity: "error",
@@ -224,7 +266,10 @@ async function main() {
   git("rev-parse", "--verify", `${base}^{commit}`);
   const baseRecords = recordsAt(base);
   const headRecords = recordsAt(null);
-  const result = analyzeTempleBatch(baseRecords, headRecords);
+  const result = analyzeTempleBatch(baseRecords, headRecords, {
+    ...DEFAULT_GATE_CONFIG,
+    placeInIndia: loadIndiaBoundary(),
+  });
   const findings = [...result.findings];
 
   // Circuits added by this change.
