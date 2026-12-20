@@ -56,7 +56,7 @@ const eslintConfig = defineConfig([
     },
   },
   {
-    files: ["instrumentation.ts", "src/app/api/**", "src/lib/observability/**"],
+    files: ["instrumentation.ts", "src/app/api/**"],
     rules: {
       "@typescript-eslint/no-require-imports": "off",
     },

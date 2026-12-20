@@ -1,13 +1,15 @@
-import { logStructured } from "../observability/telemetry";
+import { createModuleLogger } from "../logger";
 import { readFileSync, existsSync } from "fs";
 import { join } from "path";
 
+const log = createModuleLogger("contracts:openapi");
+
 export async function checkOpenApi(): Promise<boolean> {
-  logStructured("INFO", "Validating OpenAPI 3.1 contract for Dvara REST v1");
+  log.info({}, "Validating OpenAPI 3.1 contract for Dvara REST v1");
 
   const specPath = join(process.cwd(), "openapi.yaml");
   if (!existsSync(specPath)) {
-    logStructured("ERROR", `OpenAPI spec not found at ${specPath}. Run pnpm openapi:generate`);
+    log.error({}, `OpenAPI spec not found at ${specPath}. Run pnpm openapi:generate`);
     return false;
   }
 
@@ -26,17 +28,17 @@ export async function checkOpenApi(): Promise<boolean> {
   ];
   const missing = required.filter((s) => !raw.includes(s));
   if (missing.length > 0) {
-    logStructured("ERROR", `OpenAPI spec missing sections: ${missing.join(", ")}`);
+    log.error({}, `OpenAPI spec missing sections: ${missing.join(", ")}`);
     return false;
   }
 
   // Check Zod schemas are referenced (heuristic)
   const hasSchemas = raw.includes("TempleSummary") || raw.includes("TempleFilter");
   if (!hasSchemas) {
-    logStructured("WARN", "OpenAPI spec does not appear to reference Zod-generated schemas");
+    log.warn({}, "OpenAPI spec does not appear to reference Zod-generated schemas");
   }
 
-  logStructured("INFO", `OpenAPI 3.1 validation passed (${raw.length} bytes)`);
+  log.info({}, `OpenAPI 3.1 validation passed (${raw.length} bytes)`);
   return true;
 }
 
