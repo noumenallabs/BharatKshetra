@@ -1,7 +1,7 @@
 import { cache } from "react";
 import { unstable_cache } from "next/cache";
 import { publicCatalogService } from "./public-catalog-service";
-import type { DistrictWithCount } from "@/lib/queries/public";
+import type { DistrictSummaryRow } from "@/lib/repositories/geography-repository";
 
 // React.cache dedupes per-request (generateMetadata + Page double-call)
 // unstable_cache cross-request LRU with revalidate 300 + tags
@@ -34,10 +34,10 @@ export const getStateCached = cache(
 
 export const listDistrictsCached = cache(
   unstable_cache(
-    // UI contract is DistrictWithCount (flat, repository shape) — map the
+    // UI contract is DistrictSummaryRow (flat, repository shape) — map the
     // nested API wire shape ({name:{en,te}, centroid:{...}}) to it so pages
     // can pass rows straight to AtlasShell without `as any` bridges.
-    async (state: string = "all"): Promise<DistrictWithCount[]> => {
+    async (state: string = "all"): Promise<DistrictSummaryRow[]> => {
       const rows = await publicCatalogService.listDistricts(state);
       return rows.map((r) => ({
         id: r.id,

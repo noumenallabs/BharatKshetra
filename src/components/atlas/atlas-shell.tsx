@@ -36,7 +36,7 @@ import {
 } from "./explore-sheet";
 import { MapDock } from "./map-dock";
 import { RouteBand, type SacredRoute } from "./route-band";
-import type { DistrictWithCount } from "@/lib/queries/public";
+import type { DistrictSummaryRow } from "@/lib/repositories/geography-repository";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import type { MapPadding, MapViewport, UserLocation } from "./atlas-map";
@@ -78,7 +78,7 @@ function districtHref(
 // Survey-map pins for districts that have published temples and a usable centroid.
 // Mirrors the mapping in atlas-map.tsx DistrictList.
 function districtSurveyPins(
-  districts: DistrictWithCount[],
+  districts: DistrictSummaryRow[],
   stateSlug: string,
 ): SurveyPin[] {
   return districts.flatMap((d) => {
@@ -152,7 +152,7 @@ interface AtlasShellProps {
   stateSlug?: string;
   districtCount: number;
   templeCount: number;
-  districts: DistrictWithCount[];
+  districts: DistrictSummaryRow[];
   initialDistrictSlug?: string | null;
   /** The view read from the page address on the server (spec 4.2). */
   initialUrlState?: AtlasUrlState;
