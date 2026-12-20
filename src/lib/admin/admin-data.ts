@@ -1557,57 +1557,6 @@ export const INITIAL_CORRECTIONS: AdminCorrectionSubmission[] = [
   }
 ];
 
-export const INITIAL_AUDIT_EVENTS: AdminAuditEvent[] = [
-  {
-    id: "aud-001",
-    timestamp: "2026-08-30T18:00:00Z",
-    actor: { name: "Suresh Sastri", email: "suresh@dvara.heritage.in", role: "Chief Editor" },
-    action: "PUBLISH",
-    entityType: "temple",
-    entityId: "srisailam-bhramaramba-mallikarjuna-temple",
-    entityName: "Srisailam Bhramaramba Mallikarjuna Swamy Temple",
-    summary: "Published flagship record with full epigraphical citations and festival calendar.",
-    diffAfter: { status: "published", version: "1.4" },
-    ipAddress: "14.139.128.4"
-  },
-  {
-    id: "aud-002",
-    timestamp: "2026-08-30T16:45:00Z",
-    actor: { name: "Lakshmi Prasanna", email: "lakshmi@dvara.heritage.in", role: "Epigraphy Specialist" },
-    action: "UPDATE",
-    entityType: "temple",
-    entityId: "simhachalam-varaha-lakshmi-narasimha-temple",
-    entityName: "Simhachalam Varaha Lakshmi Narasimha Temple",
-    summary: "Appended Krishnadevaraya 1516 CE victory inscription details.",
-    diffBefore: { epigraphsCount: 1 },
-    diffAfter: { epigraphsCount: 2 },
-    ipAddress: "14.139.128.12"
-  },
-  {
-    id: "aud-003",
-    timestamp: "2026-08-30T14:20:00Z",
-    actor: { name: "Suresh Sastri", email: "suresh@dvara.heritage.in", role: "Chief Editor" },
-    action: "CREATE",
-    entityType: "route",
-    entityId: "pancharama-kshetras",
-    entityName: "Sacred Pancharama Kshetras Circuit",
-    summary: "Curated 5-stop pilgrimage route across Godavari and Krishna delta.",
-    diffAfter: { waypointsCount: 5, totalDistanceKm: 340 },
-    ipAddress: "14.139.128.4"
-  },
-  {
-    id: "aud-004",
-    timestamp: "2026-08-30T12:00:00Z",
-    actor: { name: "Gautam V.", email: "gautam@dvara.heritage.in", role: "Data Curator" },
-    action: "UPDATE",
-    entityType: "district",
-    entityId: "konaseema",
-    entityName: "Konaseema",
-    summary: "Updated cultural summary and river network attributes.",
-    ipAddress: "115.114.88.22"
-  }
-];
-
 export const INITIAL_MEDIA: AdminMediaItem[] = [
   {
     id: "med-01",
