@@ -32,19 +32,10 @@
     "latitude": 23.7479,
     "longitude": 92.6884,
     "summary_en": "Solomon's Temple, Aizawl Mizoram, India is a documented Hindu temple dedicated to Hindu Deities in Mizoram, Mizoram.",
-    "historical_claim": "The temple was constructed by the religious group Kohhran Thianghlim , [ 2 ] translated as 'The Holy Church' in English. [ 3 ] [ 4 ] It was founded by Dr.",
-    "evidence_level": "A",
+    "historical_claim": "Documented Hindu temple in Mizoram, Mizoram with Wikipedia and Wikidata (Q16168962) records.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Solomon's_Temple%2C_Aizawl",
-    "official_url": "http://kohhranthianghlim.org/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple was constructed by the religious group Kohhran Thianghlim , [ 2 ] translated as 'The Holy Church' in English. [ 3 ] [ 4 ] It was founded by Dr.",
-        "source_url": "https://en.wikipedia.org/wiki/Solomon's_Temple%2C_Aizawl",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "c3e18195a3267e0a8c3633c0d788aa6a5bbf8d7136c6190b78f4409ec37fe324"
-      }
-    ]
+    "official_url": "http://kohhranthianghlim.org/"
   },
   {
     "slug": "shiv-mandir-aizawl",

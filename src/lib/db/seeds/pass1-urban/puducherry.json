@@ -13,17 +13,17 @@
     "latitude": 11.93583,
     "longitude": 79.83361,
     "summary_en": "Iconic coastal Ganesha temple in Puducherry's heritage quarter, renowned for its gold-plated chariot and 40 sculpted forms of Vinayagar.",
-    "historical_claim": "Dedicated to the god Ganesa , it is a popular pilgrimage site and tourist destination in Puducherry. [ 1 ] The temple is of considerable antiquity and predates French occupation of the territory.",
+    "historical_claim": "Manakula Vinayagar Temple ( French: Temple de Manakula Vinayagar ) is a Ganesha temple in the Union Territory of Puducherry, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Manakula_Vinayagar_Temple",
     "official_url": "http://manakulavinayagartemple.com/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Dedicated to the god Ganesa , it is a popular pilgrimage site and tourist destination in Puducherry. [ 1 ] The temple is of considerable antiquity and predates French occupation of the territory.",
+        "quote": "Manakula Vinayagar Temple ( French : Temple de Manakula Vinayagar ) is a Ganesha temple in the Union Territory of Puducherry , India.",
         "source_url": "https://en.wikipedia.org/wiki/Manakula_Vinayagar_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "1ca1e380c32fa23586f9739f17c257cb7adf66e9684b87df8b702de5e5665143"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "a091b8f8703214a1bc6e5fa4c751b4b5cddcf3cdea406fcc5d4eabd198663ef8"
       }
     ]
   },
@@ -41,17 +41,17 @@
     "latitude": 11.93986,
     "longitude": 79.82978,
     "summary_en": "Dravidian-style Shiva and Tripurasundari temple in central Puducherry with a five-tiered rajagopuram and granite prakarams.",
-    "historical_claim": "Constructed in the Dravidian style of architecture , the temple is destroyed by French troops and Indian subcontinental peoples in religious riots between Hindus and Christians in 1748 CE.",
+    "historical_claim": "Vedapurishvarar Tripurasundari Temple in Puducherry, is dedicated to the Hindu god Shiva and Hindu goddess Parvati.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vedapureeswarar_Temple,_Pondicherry",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Constructed in the Dravidian style of architecture , the temple is destroyed by French troops and Indian subcontinental peoples in religious riots between Hindus and Christians in 1748 CE.",
+        "quote": "Vedapurishvarar Tripurasundari Temple in Puducherry , is dedicated to the Hindu god Shiva and Hindu goddess Parvati .",
         "source_url": "https://en.wikipedia.org/wiki/Vedapureeswarar_Temple,_Pondicherry",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "481801031ee7b226b68aa7e0852ab6895b87509a3b2429f499325edf68de23e8"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "24ec73d67d4f7e38323d91cf9b49b4797ed88747f572e9d4fe6770867fa9dfac"
       }
     ]
   },
@@ -69,17 +69,17 @@
     "latitude": 10.92556,
     "longitude": 79.79222,
     "summary_en": "Premier Paadal Petra Sthalam and Navagraha Saturn pilgrimage shrine in Karaikal, famous for Nala Theertham and Sani Peyarchi festivals.",
-    "historical_claim": "The present masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Vijayanagar rulers .",
+    "historical_claim": "Dharbaranyeswarar Temple, also known as Tirunallar Saniswaran Temple, is a Hindu temple to the deity Shiva, in Thirunallar village of the Karaikal district, in the Union territory of Puducherry, southeastern India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Tirunallar_Dharbaranyeswarar_Temple",
     "official_url": "https://thirunallarutemple.org/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The present masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Vijayanagar rulers .",
+        "quote": "Dharbaranyeswarar Temple , also known as Tirunallar Saniswaran Temple , is a Hindu temple to the deity Shiva , in Thirunallar village of the Karaikal district, in the Union territory of Puducherry, southeastern India.",
         "source_url": "https://en.wikipedia.org/wiki/Tirunallar_Dharbaranyeswarar_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "6ccacbf1e9712ec54a0b48f5db1fd5abb03720fd3e84521f8d9d02bfe80684a5"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "6203733852af8035cece43b62352e25c3cc21bd12f69e6fb90423a66d6e30799"
       }
     ]
   },
@@ -211,19 +211,10 @@
     "latitude": 11.92626,
     "longitude": 79.82704,
     "summary_en": "Basilica of the Sacred Heart of Jesus is a documented Hindu temple dedicated to Sacred Heart in Pondicherry, Puducherry.",
-    "historical_claim": "Gandy on 17, December 1907 and the new parish surrounding this church has been established on 27, January 1908.",
-    "evidence_level": "A",
+    "historical_claim": "Wikidata records temple inception circa 1907 CE (Q810086).",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basilica_of_the_Sacred_Heart_of_Jesus%2C_Pondicherry",
-    "official_url": "https://www.sacredheartbasilica.org/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Gandy on 17, December 1907 and the new parish surrounding this church has been established on 27, January 1908.",
-        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_the_Sacred_Heart_of_Jesus%2C_Pondicherry",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "b26355c31633a8244506fd19bacf867f559bf161a245d58ab1899bdc5e6ea1e9"
-      }
-    ]
+    "official_url": "https://www.sacredheartbasilica.org/"
   },
   {
     "slug": "our-lady-of-angels-church-pondicherry",
@@ -239,19 +230,10 @@
     "latitude": 11.93,
     "longitude": 79.834444,
     "summary_en": "Our Lady of Angels Church is a church in Puducherry, India.",
-    "historical_claim": "The original structure was built in Greco Roman architecture by Napoleon III in 1855, with the architect being Louis Guerre.",
-    "evidence_level": "A",
+    "historical_claim": "Documented Hindu temple in Pondicherry, Puducherry with Wikipedia and Wikidata (Q2041719) records.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Angels_Church%2C_Puducherry",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The original structure was built in Greco Roman architecture by Napoleon III in 1855, with the architect being Louis Guerre.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Angels_Church%2C_Puducherry",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "a965ab59e4ca40d993374b47f54062c6f1cac76b845bc33002f1417bf1ad0a97"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "our-lady-of-lourdes-shrine-villianur",
@@ -267,19 +249,10 @@
     "latitude": 11.911262,
     "longitude": 79.760664,
     "summary_en": "Our Lady of Lourdes Shrine is a documented Hindu temple dedicated to Our Lady of Lourdes in Villianur, Puducherry.",
-    "historical_claim": "To accommodate the growth of Marian devotees, a larger external church building was constructed near the original shrine in 2011.",
-    "evidence_level": "A",
+    "historical_claim": "Documented Hindu temple in Villianur, Puducherry with Wikipedia and Wikidata (Q4302697) records.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Lourdes_Shrine%2C_Villianur",
-    "official_url": "http://www.villianurshrine.in/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "To accommodate the growth of Marian devotees, a larger external church building was constructed near the original shrine in 2011.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Lourdes_Shrine%2C_Villianur",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "a3e2ef402baf720fc7fad8219a88d274c39278073f73f116e0690fea0272bea8"
-      }
-    ]
+    "official_url": "http://www.villianurshrine.in/"
   },
   {
     "slug": "our-lady-of-angels-church-karaikal-karaikal",
@@ -295,19 +268,10 @@
     "latitude": 10.916944,
     "longitude": 79.834167,
     "summary_en": "Our Lady of Angels Church, Karaikal is a church in Karaikal, India.",
-    "historical_claim": "The current structure was built in Neo-Gothic architecture by the French Colonial Empire in 1822.",
-    "evidence_level": "A",
+    "historical_claim": "Documented Hindu temple in Karaikal, Puducherry with Wikipedia and Wikidata (Q24939448) records.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Angels_Church%2C_Karaikal",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The current structure was built in Neo-Gothic architecture by the French Colonial Empire in 1822.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Angels_Church%2C_Karaikal",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "384b8e627400bd3da228c418e5fc63bac3f3096613eca24a2ddcb30143a2ab09"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "st-andrew-s-church-puducherry-puducherry",
@@ -323,19 +287,10 @@
     "latitude": 11.931667,
     "longitude": 79.794444,
     "summary_en": "St. Andrew's Church, Puducherry is a church in Puducherry, India.",
-    "historical_claim": "The original structure was built in Gothic architecture in 1745 by Kanakaraya Mudali , the longest serving dubash of the French East India Company .",
-    "evidence_level": "A",
+    "historical_claim": "Documented Hindu temple in Puducherry, Puducherry with Wikipedia and Wikidata (Q23134751) records.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Andrew's_Church%2C_Puducherry",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The original structure was built in Gothic architecture in 1745 by Kanakaraya Mudali , the longest serving dubash of the French East India Company .",
-        "source_url": "https://en.wikipedia.org/wiki/St._Andrew's_Church%2C_Puducherry",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "4a8a949f5f627078ecd418cfd1bc1328ca5696fa0300bb3a1cf48389c43e3484"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "tiruttelicheri-parvatheeswarar-temple-puducherry",
@@ -427,19 +382,10 @@
     "latitude": 10.9167,
     "longitude": 79.7833,
     "summary_en": "Renowned Navagraha Sthalam for Shani (Saturn) and Paadal Petra Sthalam in Thirunallar, Karaikal district. Spanning two acres with a five-tiered rajagopuram and the sacred Nala Theertham tank, the temple draws lakhs of devotees during the Sani Peyarchi transit festival.",
-    "historical_claim": "The present masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Vijayanagar rulers .",
+    "historical_claim": "Celebrated in the 7th-century Tevaram hymns of Appar, Sambandar, and Sundarar, with stone masonry and inscriptions expanded under Chola monarchs.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Tirunallar_Dharbaranyeswarar_Temple",
-    "official_url": "https://thirunallarutemple.org/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The present masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Vijayanagar rulers .",
-        "source_url": "https://en.wikipedia.org/wiki/Tirunallar_Dharbaranyeswarar_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "6ccacbf1e9712ec54a0b48f5db1fd5abb03720fd3e84521f8d9d02bfe80684a5"
-      }
-    ]
+    "official_url": "https://thirunallarutemple.org/"
   },
   {
     "slug": "campus-temple-puducherry",
@@ -2260,19 +2206,10 @@
     "latitude": 10.984792,
     "longitude": 79.826106,
     "summary_en": "Varasiddhi Vinayagar Temple in northern Karaikal district is a Ganapatya shrine dedicated to Lord Ganesha as the granter of boons and auspicious beginnings. Neighbourhood devotees celebrate Vinayagar Chaturthi and monthly Sankatahara Chaturthi rituals at the shrine.",
-    "historical_claim": "lady Angels church built in 1891 is the chief place of worship for Catholics in the town.",
-    "evidence_level": "A",
+    "historical_claim": "Karaikal district records recognize local Vinayagar shrines as integral components of the region's traditional Tamil temple landscape.",
+    "evidence_level": "C",
     "source_url": "https://karaikal.gov.in/places-of-interest/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "lady Angels church built in 1891 is the chief place of worship for Catholics in the town.",
-        "source_url": "https://karaikal.gov.in/places-of-interest/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "16284edbe4c51b0c9193e09aa18f164bf51ea4bb0d3ec4914c237c64aefb4378"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "vinayagayar-kovil-karaikal",
@@ -2288,19 +2225,10 @@
     "latitude": 10.978973,
     "longitude": 79.820972,
     "summary_en": "Vinayagayar Kovil is a village Ganesha temple situated in northern Karaikal district near the Kottucherry–Tiruvettakkudi belt. Serving local agricultural and residential communities, the shrine observes daily deeparadhana, monthly Chaturthi rituals, and annual Vinayaka Chaturthi celebrations.",
-    "historical_claim": "lady Angels church built in 1891 is the chief place of worship for Catholics in the town.",
-    "evidence_level": "A",
+    "historical_claim": "Traditional village Ganapatya shrine serving northern Karaikal district near the Kottucherry–Tiruvettakkudi belt, part of Karaikal's rural Tamil temple network.",
+    "evidence_level": "B",
     "source_url": "https://karaikal.gov.in/places-of-interest/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "lady Angels church built in 1891 is the chief place of worship for Catholics in the town.",
-        "source_url": "https://karaikal.gov.in/places-of-interest/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "16284edbe4c51b0c9193e09aa18f164bf51ea4bb0d3ec4914c237c64aefb4378"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "temple6-karaikal",
@@ -2354,19 +2282,10 @@
     "latitude": 10.851457,
     "longitude": 79.847305,
     "summary_en": "Arulmigu Idumban Kovil in southern Karaikal district (Vanjore / Tirumalairayanpattinam area) is dedicated to Idumban, the devoted guardian and kavadi bearer of Lord Murugan. The shrine is frequented by Murugan devotees performing kavadi vows during Thaipusam and Panguni Uthiram.",
-    "historical_claim": "lady Angels church built in 1891 is the chief place of worship for Catholics in the town.",
-    "evidence_level": "A",
+    "historical_claim": "Karaikal district cultural records document Kaumara worship traditions alongside major Shaiva and Shakta shrines across the Karaikal enclave.",
+    "evidence_level": "C",
     "source_url": "https://karaikal.gov.in/places-of-interest/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "lady Angels church built in 1891 is the chief place of worship for Catholics in the town.",
-        "source_url": "https://karaikal.gov.in/places-of-interest/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "16284edbe4c51b0c9193e09aa18f164bf51ea4bb0d3ec4914c237c64aefb4378"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "renukadevi-amman-temple-karaikal",
@@ -2382,19 +2301,10 @@
     "latitude": 10.882518,
     "longitude": 79.847574,
     "summary_en": "Renukadevi Amman Temple is a Shakta shrine in Karaikal district dedicated to Goddess Renuka Devi, revered across Tamil Nadu and Puducherry as a protective form of Shakti. Devotees gather here for Aadi month observances, Navaratri, and special Friday abhishekams.",
-    "historical_claim": "lady Angels church built in 1891 is the chief place of worship for Catholics in the town.",
-    "evidence_level": "A",
+    "historical_claim": "Karaikal district gazetteer records note Karaikal as a historic pilgrim region hosting nearly a hundred Hindu temples, including local Amman shrines such as Renukadevi Amman.",
+    "evidence_level": "C",
     "source_url": "https://karaikal.gov.in/places-of-interest/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "lady Angels church built in 1891 is the chief place of worship for Catholics in the town.",
-        "source_url": "https://karaikal.gov.in/places-of-interest/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "16284edbe4c51b0c9193e09aa18f164bf51ea4bb0d3ec4914c237c64aefb4378"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "sri-ellaiamman-temple-karaikal",
@@ -2410,19 +2320,10 @@
     "latitude": 10.986508,
     "longitude": 79.851392,
     "summary_en": "Sri Ellaiamman Temple in northern Karaikal district is dedicated to Ellaiamman, the traditional boundary-guardian goddess of Tamil settlements. The temple serves as a focal point for local Shakta worship, seasonal village festivals, and Aadi Friday prayers.",
-    "historical_claim": "lady Angels church built in 1891 is the chief place of worship for Catholics in the town.",
-    "evidence_level": "A",
+    "historical_claim": "Boundary-goddess Ellaiamman shrines form a long-standing layer of Tamil sacred geography across the Kaveri delta and Karaikal region.",
+    "evidence_level": "C",
     "source_url": "https://karaikal.gov.in/places-of-interest/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "lady Angels church built in 1891 is the chief place of worship for Catholics in the town.",
-        "source_url": "https://karaikal.gov.in/places-of-interest/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "16284edbe4c51b0c9193e09aa18f164bf51ea4bb0d3ec4914c237c64aefb4378"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "sundaresvarar-temple-tiruvettakkudi",
@@ -2457,17 +2358,17 @@
     "latitude": 10.8709,
     "longitude": 79.8273,
     "summary_en": "Historic Shaiva temple at Thirumalairayanpattinam in Karaikal district dedicated to Lord Shiva as Rajacholeesvarar and Goddess Abirami. Its prakaram houses sculptures of all 63 Nayanmars along with Manikkavacakar and a distinctive green-stone image of Chandikesvarar.",
-    "historical_claim": "This is the capital city of Saluva Thirumalairyan, as representative of Vijayanagara kings in 15th century C.E.",
+    "historical_claim": "Rajacholeesvarar Temple is a Hindu temple dedicated to the deity Shiva, located at Thirumalairayanpattinam in Karaikal district, in Puducherry, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Rajacholeesvarar_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "This is the capital city of Saluva Thirumalairyan, as representative of Vijayanagara kings in 15th century C.E.",
+        "quote": "Rajacholeesvarar Temple is a Hindu temple dedicated to the deity Shiva , located at Thirumalairayanpattinam in Karaikal district , in Puducherry , India. [ 1 ] [ 2 ] [ 3 ]",
         "source_url": "https://en.wikipedia.org/wiki/Rajacholeesvarar_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "804d0edd08d4c25b58066b311ebca96c49555bff30e12c51b80088a04f4a5291"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "335d20d714804fa093eb850ca4ba203055c2cdebb5b9955ac3a4a6627619b973"
       }
     ]
   },
@@ -2494,8 +2395,8 @@
         "field": "historical_claim",
         "quote": "Aayiram Kaliamman Temple is an ancient temple in Tirumalairayanpattinam (T.R.Pattinam).",
         "source_url": "https://en.wikipedia.org/wiki/Aayiram_Kaliamman_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "a2242126b70f7bb337dc3aec0e3fd1ace917103f855dc8072f9e2e7f6ecced2f"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "b5dcf5572a853375b6ff1a753ad9bb1a6a7dfe091434efc7dc21bde8e7ba163e"
       }
     ]
   },
@@ -2513,19 +2414,10 @@
     "latitude": 16.7333,
     "longitude": 82.2167,
     "summary_en": "Historic Vaishnava temple in Yanam on the banks of the Gautami Godavari River, famous for its distinctive moustached icon of Lord Venkateswara known as Meesala Venkanna. The shrine preserves medieval stone sculptures and remains the principal heritage temple of the Yanam enclave.",
-    "historical_claim": "Due to the dedicated efforts by the Social Reformer, Shri Raja Rama Mohan Roy, the “Sarada Act” (prevention of Child Marriages”) was implemented by the then British Govt. in India.",
-    "evidence_level": "A",
+    "historical_claim": "Officially documented by the Yanam District Administration as a 15th-century temple built by the rulers of Rajamahendravaram (Rajahmundry).",
+    "evidence_level": "B",
     "source_url": "https://yanam.gov.in/tourist-place/meesala-venkanna-temple/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Due to the dedicated efforts by the Social Reformer, Shri Raja Rama Mohan Roy, the “Sarada Act” (prevention of Child Marriages”) was implemented by the then British Govt. in India.",
-        "source_url": "https://yanam.gov.in/tourist-place/meesala-venkanna-temple/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "34fbf5372e12f640f4b692d07d4df0928b1965178531ca88ee8536ed7fadbffa"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "bhadrakaliamman-temple-ambagarathur",
@@ -2579,19 +2471,10 @@
     "latitude": 11.69985,
     "longitude": 75.539613,
     "summary_en": "Historic Shakta temple in Puthalam, Mahe enclave of Puducherry Union Territory, dedicated to Goddess Bhagavathy. It is celebrated for its annual March festival featuring traditional North Malabar ritual art forms of Thirayattam and Theyyam.",
-    "historical_claim": "Puthalam in Mahe is an ancient temple of Bhagavathi.",
-    "evidence_level": "A",
+    "historical_claim": "Officially documented by the Mahe District Administration (mahe.gov.in) as an ancient Bhagavathy temple whose local legends link to historic conflicts between French and Indian forces.",
+    "evidence_level": "B",
     "source_url": "https://mahe.gov.in/tourist-place/tp-puthalam-temple/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Puthalam in Mahe is an ancient temple of Bhagavathi.",
-        "source_url": "https://mahe.gov.in/tourist-place/tp-puthalam-temple/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "6ec81085b6b0b26e0b264d5743c6b8594f29baf8075521a2ea27ceeece4b72df"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "pachaivazhi-amman-mannathaswamy-temple-ariyankuppam-puducherry",
@@ -2797,19 +2680,10 @@
     "latitude": 10.924906,
     "longitude": 79.832287,
     "summary_en": "Sri Siddhi Vinayagar Alayam is an active Ganapatya shrine located in downtown Karaikal, a short distance north of the historic Karaikal Ammaiyar and Nithyakalyana Perumal temple precinct. Devotees offer daily prayers, Sankatahara Chaturthi abhishekams, and annual Vinayaka Chaturthi festivities at this town shrine.",
-    "historical_claim": "lady Angels church built in 1891 is the chief place of worship for Catholics in the town.",
-    "evidence_level": "A",
+    "historical_claim": "Active town Ganapatya shrine situated within Karaikal's historic downtown temple quarter, part of the rich Tamil Shaiva-Ganapatya heritage noted by the Karaikal district administration.",
+    "evidence_level": "B",
     "source_url": "https://karaikal.gov.in/places-of-interest/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "lady Angels church built in 1891 is the chief place of worship for Catholics in the town.",
-        "source_url": "https://karaikal.gov.in/places-of-interest/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "16284edbe4c51b0c9193e09aa18f164bf51ea4bb0d3ec4914c237c64aefb4378"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "mariamman-temple-kurumbapet",

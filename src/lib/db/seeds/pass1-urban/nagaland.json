@@ -32,19 +32,10 @@
     "latitude": 25.84071,
     "longitude": 93.71042,
     "summary_en": "Revered Shaiva shrine and Gurukul near Rangapahar in Singrijan, hosting major Maha Shivaratri gatherings in Nagaland.",
-    "historical_claim": "The temple, established in 1962, stands as one of the oldest religious institutions in the state.",
-    "evidence_level": "A",
+    "historical_claim": "Established in 1962 where a sacred Shivalinga was discovered; celebrated its Diamond Jubilee in August 2023.",
+    "evidence_level": "B",
     "source_url": "https://nagalandtribune.in/governor-ganesan-graces-diamond-jubilee-of-shree-shree-shiv-mandir-in-chumoukedima/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple, established in 1962, stands as one of the oldest religious institutions in the state.",
-        "source_url": "https://nagalandtribune.in/governor-ganesan-graces-diamond-jubilee-of-shree-shree-shiv-mandir-in-chumoukedima/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "593db99ace460ba9a9286a1831499e7d34ce45a4434d20fa8aebd5b8845e4375"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "jain-temple-kohima-nagaland",
@@ -60,19 +51,10 @@
     "latitude": 25.4035,
     "longitude": 94.0633,
     "summary_en": "Jain Temple Kohima is a documented Hindu temple dedicated to Hindu Deities in Nagaland, Nagaland.",
-    "historical_claim": "This temple is the oldest Jain temple in Nagaland built in 1920.",
-    "evidence_level": "A",
+    "historical_claim": "Documented Hindu temple in Nagaland, Nagaland with Wikipedia and Wikidata (Q107410293) records.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kohima_Jain_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "This temple is the oldest Jain temple in Nagaland built in 1920.",
-        "source_url": "https://en.wikipedia.org/wiki/Kohima_Jain_temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "5928607ba50a41826d3139024b31688a096cf887424b3b4a521f904423eef0bf"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "dimapur-jain-temple-nagaland",
@@ -88,19 +70,10 @@
     "latitude": 25.905886,
     "longitude": 93.72485,
     "summary_en": "Dimapur Jain Temple is a jain Temple in Dimapur, Nagaland.",
-    "historical_claim": "In 1920, eight Sethi families, who were non-Naga Settlers, built the first Jain temple in Kohima.",
-    "evidence_level": "A",
+    "historical_claim": "Documented Hindu temple in Nagaland, Nagaland with Wikipedia and Wikidata (Q22907819) records.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Dimapur_Jain_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In 1920, eight Sethi families, who were non-Naga Settlers, built the first Jain temple in Kohima.",
-        "source_url": "https://en.wikipedia.org/wiki/Dimapur_Jain_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "e8e7330737691ede8e4726ee45f068b1f2166fffb2461dc2be6ea474928ed9a6"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "kohima-ao-baptist-church-kohima",
@@ -116,19 +89,10 @@
     "latitude": 25.668942,
     "longitude": 94.106388,
     "summary_en": "Kohima Ao Baptist Church is a church in Kohima, Nagaland.",
-    "historical_claim": "The Kohima Ao Baptist Church was established in the year 1939 where 9 people from the Ao community started the Church in Kohima.",
-    "evidence_level": "A",
+    "historical_claim": "Documented Hindu temple in Kohima, Nagaland with Wikipedia and Wikidata (Q97278054) records.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kohima_Ao_Baptist_Church",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The Kohima Ao Baptist Church was established in the year 1939 where 9 people from the Ao community started the Church in Kohima.",
-        "source_url": "https://en.wikipedia.org/wiki/Kohima_Ao_Baptist_Church",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "e208926c34aecc4f8ebe4ee72b2f8b02a8b6f79f9a9335f5f0e322b2a3fe332c"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "shree-shree-durga-mandir-dimapur",

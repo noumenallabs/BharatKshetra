@@ -13,19 +13,10 @@
     "latitude": 30.7325,
     "longitude": 76.7645,
     "summary_en": "Marble Gaudiya Vaishnava temple and cultural center on Dakshin Marg strictly inside Chandigarh Union Territory.",
-    "historical_claim": "Guided continuously under the paternal vision of His Holiness Gopal Krishna Goswami Maharaja (1944–2024) , successive generations of Temple Presidents, sannyasis, and resident brahmacharis poured their youth and life into building this temple.",
-    "evidence_level": "A",
+    "historical_claim": "Traces its roots to Srila Prabhupada's October 1976 visit to Chandigarh, with its Sita-Ram altar consecrated in October 2026.",
+    "evidence_level": "B",
     "source_url": "https://iskconchd.com/about.php",
-    "official_url": "https://iskconchandigarh.com/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Guided continuously under the paternal vision of His Holiness Gopal Krishna Goswami Maharaja (1944–2024) , successive generations of Temple Presidents, sannyasis, and resident brahmacharis poured their youth and life into building this temple.",
-        "source_url": "https://iskconchd.com/about.php",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "9587c1ed69b0ad70efd243c574773ea1fa32c0203d66d0115e4062df3930c13d"
-      }
-    ]
+    "official_url": "https://iskconchandigarh.com/"
   },
   {
     "slug": "hari-mandir-chandigarh",

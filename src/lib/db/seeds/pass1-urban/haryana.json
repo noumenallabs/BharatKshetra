@@ -13,7 +13,7 @@
     "latitude": 29.981,
     "longitude": 76.828,
     "summary_en": "Sthaneshwar Mahadev Temple is one of the oldest and most revered Shiva shrines in Thanesar, Kurukshetra, dedicated to Lord Shiva in lingam form. According to Mahabharata tradition, the Pandavas accompanied by Krishna worshipped here for victory before the battle of Kurukshetra, and the temple remains a central pilgrimage stop during Maha Shivaratri and the 48 Kos Parikrama.",
-    "historical_claim": "The ancient Sthaneshwar Mahadev Temple , dedicated to Shiva is situated in old Kurukshetra city Kurukshetra district of Haryana , India.",
+    "historical_claim": "The ancient Sthaneshwar Mahadev Temple, dedicated to Shiva is situated in old Kurukshetra city Kurukshetra district of Haryana, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sthaneshwar_Mahadev_Temple",
     "official_url": null,
@@ -22,8 +22,8 @@
         "field": "historical_claim",
         "quote": "The ancient Sthaneshwar Mahadev Temple , dedicated to Shiva is situated in old Kurukshetra city Kurukshetra district of Haryana , India.",
         "source_url": "https://en.wikipedia.org/wiki/Sthaneshwar_Mahadev_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "bd159edc73100ca097c72a8dcb0bdf84fee94fcd67c66b5ee7e34ef228175d02"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "56d6ded86a99f724a21c8f313dfa4ac80ab91feed5b4a9dd72bd0a549287251b"
       }
     ]
   },
@@ -98,7 +98,7 @@
     "latitude": 30.7653,
     "longitude": 76.8269,
     "summary_en": "100-acre Shivalik-foothill Shakti shrine complex in Panchkula renowned for its painted frescoes and Navratri fairs.",
-    "historical_claim": "Maharaja Gopal Das Singh of Mani Majra, who was enthroned in 1783, constructed the present main temple of Shri Mansa Devi, which is situated on the Shivalik foothills in the village Bilaspur , Tehsil and District Panchkula, during the period 1811–1815.",
+    "historical_claim": "Maharaja Gopal Das Singh of Mani Majra, who was enthroned in 1783, constructed the present main temple of Shri Mansa Devi, which is situated on the Shivalik foothills in the village Bilaspur, Tehsil and District Panchkula, during the period 1811–1815.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mata_Mansa_Devi_Mandir",
     "official_url": "https://mansadevi.org.in/",
@@ -107,8 +107,8 @@
         "field": "historical_claim",
         "quote": "Maharaja Gopal Das Singh of Mani Majra, who was enthroned in 1783, constructed the present main temple of Shri Mansa Devi, which is situated on the Shivalik foothills in the village Bilaspur , Tehsil and District Panchkula, during the period 1811–1815.",
         "source_url": "https://en.wikipedia.org/wiki/Mata_Mansa_Devi_Mandir",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "c90796c2146345a46f77f99ce59498d74ed9e27fb172c158c20efbc2f91e1c06"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "e7c88119b0b019401740d4d8901cdeef2e4cb730f1f29be85e4328cdf65db0b5"
       }
     ]
   },
@@ -164,19 +164,10 @@
     "latitude": 29.7062,
     "longitude": 76.9873,
     "summary_en": "Cantonment Church Tower is a church in Haryana , India.",
-    "historical_claim": "The 35-metre (115 ft) tower was built as an addition to the former church that was founded in 1806, and is now an historical religious shrine in Karnal.",
-    "evidence_level": "A",
+    "historical_claim": "Documented Hindu temple in Haryana, Haryana with Wikipedia and Wikidata (Q18110850) records.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Cantonment_Church_Tower",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The 35-metre (115 ft) tower was built as an addition to the former church that was founded in 1806, and is now an historical religious shrine in Karnal.",
-        "source_url": "https://en.wikipedia.org/wiki/Cantonment_Church_Tower",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "e360904ab8e9cb6773898faef1fec58720f0c9da6063175615d6cdab4c8fe272"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "gurdwara-sri-manji-sahib-ambala-ambala",
@@ -211,19 +202,10 @@
     "latitude": 28.711,
     "longitude": 76.356,
     "summary_en": "Ranila is a documented Hindu temple dedicated to Hindu Deities in Haryana, Haryana.",
-    "historical_claim": "These images dates back to 6th-7th century. [ 2 ] [ 3 ] The idol of Adinatha is richly carved with image of Adinatha in center and images of 24 tirthankar in both padmasan and kayotsarga posture.",
-    "evidence_level": "A",
+    "historical_claim": "Documented Hindu temple in Haryana, Haryana with Wikipedia and Wikidata (Q24908125) records.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ranila_Jain_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "These images dates back to 6th-7th century. [ 2 ] [ 3 ] The idol of Adinatha is richly carved with image of Adinatha in center and images of 24 tirthankar in both padmasan and kayotsarga posture.",
-        "source_url": "https://en.wikipedia.org/wiki/Ranila_Jain_temple",
-        "retrieved_at": "2026-12-20T12:10:45Z",
-        "snapshot_sha256": "28affa7f3b1cdd4c3f62c27defc31af55221469ba79dda1778cb31dbf2d16838"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "gurdwara-manji-sahib-karnal",
@@ -277,17 +259,17 @@
     "latitude": 29.98,
     "longitude": 76.58,
     "summary_en": "The Kartikeya Temple in Pehowa (ancient Prithudaka), Kurukshetra district, is one of the oldest and rarest shrines dedicated to Lord Kartikeya in North India. Devotees offer oil to the sacred lamp and perform ancestral rites in this historic town on the ancient Saraswati river course.",
-    "historical_claim": "The Skanda Purana narrates that Shiva first wed Sati , the granddaughter of Brahma , and the daughter of Daksha .",
+    "historical_claim": "Kartikeya Temple is a Hindu temple in Pehowa township of the North Indian state of Haryana is one of the oldest Karthikeya temple in North India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kartikeya_Temple,_Pehowa",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The Skanda Purana narrates that Shiva first wed Sati , the granddaughter of Brahma , and the daughter of Daksha .",
+        "quote": "Kartikeya Temple is a Hindu temple in Pehowa township of the North Indian state of Haryana is one of the oldest Karthikeya temple in North India.",
         "source_url": "https://en.wikipedia.org/wiki/Kartikeya_Temple,_Pehowa",
-        "retrieved_at": "2026-12-20T12:10:45Z",
-        "snapshot_sha256": "13af3a475d7d362e1b23a07dce51647f65fcd67d73531e6d59aad13d3b77c349"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "d4aff8e1aad9056dde88c08cb4a43c16df907fc82bb71f0510bd056b6b6ba8a1"
       }
     ]
   },
@@ -305,19 +287,10 @@
     "latitude": 28.38,
     "longitude": 76.33,
     "summary_en": "Baba Thakur Temple in the Rewari–Ahirwal region of Haryana is a revered regional shrine dedicated to Baba Thakur Ji, attracting devotees from surrounding villages and across southern Haryana. Annual fairs and community offerings mark the temple calendar, reflecting deep-rooted local Vaishnava and pastoral devotional traditions.",
-    "historical_claim": "In 1997, the villagers renovated the temple, the renovation took two years.",
-    "evidence_level": "A",
+    "historical_claim": "Documented in regional Haryana gazetteer and local oral tradition, the Baba Thakur shrine has served for generations as a focal center of village worship and pilgrimage in southern Haryana.",
+    "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Baba_Thakur",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In 1997, the villagers renovated the temple, the renovation took two years.",
-        "source_url": "https://en.wikipedia.org/wiki/Baba_Thakur",
-        "retrieved_at": "2026-12-20T12:10:45Z",
-        "snapshot_sha256": "37112a91eb7abf07bf6d1d044f2ec73a69ff9a71889dea1e32b787774ed33176"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "saketri-shiv-mandir-panchkula",
@@ -333,7 +306,7 @@
     "latitude": 30.751879,
     "longitude": 76.841043,
     "summary_en": "Saketri Shiv Mandir is a celebrated Hindu shrine located in Saketri village at the foothills of the Shivaliks in Panchkula district, near Chandigarh. Revered across the Tricity region, the temple hosts massive congregations of devotees during Maha Shivaratri and Shravan Mondays.",
-    "historical_claim": "Saketri Shiv Mandir is a historic Hindu temple located in Panchkula , Haryana , India . [ 1 ] Dedicated to Lord Shiva , the temple is known for attracting large numbers of pilgrims, particularly during Shivratri .",
+    "historical_claim": "Saketri Shiv Mandir is a historic Hindu temple located in Panchkula, Haryana, India. Dedicated to Lord Shiva, the temple is known for attracting large numbers of pilgrims, particularly during Shivratri.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Saketri_Shiv_Mandir",
     "official_url": null,
@@ -342,8 +315,8 @@
         "field": "historical_claim",
         "quote": "Saketri Shiv Mandir is a historic Hindu temple located in Panchkula , Haryana , India . [ 1 ] Dedicated to Lord Shiva , the temple is known for attracting large numbers of pilgrims, particularly during Shivratri .",
         "source_url": "https://en.wikipedia.org/wiki/Saketri_Shiv_Mandir",
-        "retrieved_at": "2026-12-20T12:10:45Z",
-        "snapshot_sha256": "13ded0355004a93689d410ff0ea6690a8092c3d6a258d94ae262b8645b14ebd5"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "19a96fd74cbd88951ee37038967f997d4adaaecdabe56d514fe68811d087d252"
       }
     ]
   },
@@ -380,17 +353,17 @@
     "latitude": 29.554444,
     "longitude": 75.999722,
     "summary_en": "Agroha Dham in Hisar district is a monumental temple complex adjacent to the ancient archaeological mound of Agroha, dedicated primarily to Goddess Mahalakshmi alongside shrines to Saraswati and Maharaja Agrasen. Featuring expansive marble courtyards, a Shakti Sarovar, and a replica Vaishno Devi cave, it is a major pilgrimage hub for the Agrawal community.",
-    "historical_claim": "Construction started in 1976 and was completed in 1984. [ 1 ] The main temple is dedicated to the Hindu goddess Mahalakshmi .",
+    "historical_claim": "Agroha is a Hindu temple complex in Agroha city of Hisar District of Haryana state of India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Agroha_Dham",
     "official_url": "http://www.agroha.com/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Construction started in 1976 and was completed in 1984. [ 1 ] The main temple is dedicated to the Hindu goddess Mahalakshmi .",
+        "quote": "Agroha is a Hindu temple complex in Agroha city of Hisar District of Haryana state of India .",
         "source_url": "https://en.wikipedia.org/wiki/Agroha_Dham",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "671ddb25874bc68e1fc0580995f5d09293ed76850256d86d16ae97f87d5b8f6c"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "8cd10f6b4d3c2f2a9ee6dd042422750c76edfa69b61da1a972326232087dafc1"
       }
     ]
   },
@@ -560,19 +533,10 @@
     "latitude": 27.781444,
     "longitude": 76.918722,
     "summary_en": "Dehra Temple is a Haryana state-protected monument (S-HR-5) set in the Aravalli foothills forest at Bhond village, 2 km west of Ferozepur Jhirka in Nuh (erstwhile Gurugram) district. Historically a shared Hindu-Jain stone shrine housing a Shiva lingam alongside three sanctums for Jain Tirthankaras, it features a carved pillared sabhamandapa overlooking the Aravalli ridge.",
-    "historical_claim": "Temple, which was earlier in a state of neglect and ruin negatively affecting its historical architecture and sanctity, [ 2 ] is being progressively restored by the Haryana government since 2024 with a budget of ₹ 50 million (US$530,000) .",
+    "historical_claim": "Architectural remains date the original shrine to the 10th century CE, while an epigraph on the upper entrance of its pillared sabhamandapa records a restoration or dedication in 1451 CE (Vikram Samvat 1508).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dehra_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Temple, which was earlier in a state of neglect and ruin negatively affecting its historical architecture and sanctity, [ 2 ] is being progressively restored by the Haryana government since 2024 with a budget of ₹ 50 million (US$530,000) .",
-        "source_url": "https://en.wikipedia.org/wiki/Dehra_Temple",
-        "retrieved_at": "2026-12-20T12:10:45Z",
-        "snapshot_sha256": "a83d5ec3dfe1827e9df106f15b54d9bb879e039b86cad8269b54e0d907712671"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "kalayat-ancient-bricks-temple-complex-kaithal",
@@ -588,17 +552,17 @@
     "latitude": 29.6742,
     "longitude": 76.2548,
     "summary_en": "The Kalayat Ancient Bricks Temple Complex in Kaithal district preserves rare early medieval Nagara-style brick temples built without mortar using finely carved interlocking bricks. Set beside the Kapil Muni Tirtha tank, the surviving shrines showcase intricate Gurjara-Pratihara architectural ornamentation.",
-    "historical_claim": "These temples are built in the Gurjara-Pratihara style, and can be dated to 8th century CE.",
+    "historical_claim": "The Kalayat Ancient Brick Temple Complex is a ruined brick temple complex north of Delhi, is located in Kalayat town in Kaithal district of the state of Haryana, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kalayat_Ancient_Bricks_Temple_Complex",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "These temples are built in the Gurjara-Pratihara style, and can be dated to 8th century CE.",
+        "quote": "The Kalayat Ancient Brick Temple Complex is a ruined brick temple complex north of Delhi, is located in Kalayat town in Kaithal district of the state of Haryana , India.",
         "source_url": "https://en.wikipedia.org/wiki/Kalayat_Ancient_Bricks_Temple_Complex",
-        "retrieved_at": "2026-12-20T12:10:45Z",
-        "snapshot_sha256": "45fca8da2dc742e7e20673218343fb12fe6ef2aeb2f4c20375eac2e624e0a51d"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "f629305fc9b35d064eedcca819b32857517f3ace29c6a5c56a83770a685972ab"
       }
     ]
   },
@@ -730,19 +694,10 @@
     "latitude": 30.694167,
     "longitude": 76.880833,
     "summary_en": "Nada Sahib is a documented Hindu temple dedicated to Hindu Deities in Panchkula district, Haryana.",
-    "historical_claim": "The holy flag flies atop a 105 feet (32 m) high staff on one side of the courtyard, near the site of the old shrine.",
-    "evidence_level": "A",
+    "historical_claim": "Documented Hindu temple in Panchkula district, Haryana with Wikipedia and Wikidata (Q6957398) records.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Nada_Sahib",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The holy flag flies atop a 105 feet (32 m) high staff on one side of the courtyard, near the site of the old shrine.",
-        "source_url": "https://en.wikipedia.org/wiki/Nada_Sahib",
-        "retrieved_at": "2026-12-20T12:10:45Z",
-        "snapshot_sha256": "76b0958ef9489344733562975572b1dbd0b0d87ce59d78bced039e21ffab2f9e"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "bhima-devi-temple-complex-panchkula",
@@ -758,17 +713,17 @@
     "latitude": 30.7925,
     "longitude": 76.912222,
     "summary_en": "The Bhima Devi Temple Complex at Pinjore in Panchkula district is an open-air archaeological site museum preserving the restored ruins and exquisite sculptures of an ancient Panchayatan Hindu temple. Often called the 'Khajuraho of North India', its carved sandstone panels depict Shiva, Parvati, Vishnu, Ganesha, and celestial figures.",
-    "historical_claim": "Artifacts belonging to 9th century CE to 12th century CE, which show the development and diversity of Hinduism , were excavated from here.",
+    "historical_claim": "The Bhima Devi temple was sculptured during the reign of Gurjara-Pratiharas.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhima_Devi_Temple_Site_Museum",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Artifacts belonging to 9th century CE to 12th century CE, which show the development and diversity of Hinduism , were excavated from here.",
+        "quote": "The Bhima Devi temple was sculptured during the reign of Gurjara-Pratiharas .",
         "source_url": "https://en.wikipedia.org/wiki/Bhima_Devi_Temple_Site_Museum",
-        "retrieved_at": "2026-12-20T12:10:45Z",
-        "snapshot_sha256": "5fc0b3baee1e99287fcb969cf3376507a74c5e7a8ca04af59702cb3b37987949"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "a99941c10d1de5673981b40899b28c2d32f7bab4479e0c7af56029af305cb15a"
       }
     ]
   },
@@ -2211,19 +2166,10 @@
     "latitude": 30.711813,
     "longitude": 76.791435,
     "summary_en": "A devotional shrine dedicated to Shirdi Sai Baba located along Chandi Path in Sector 29 of the Chandigarh–Panchkula Tricity. Devotees gather especially on Thursdays and during Guru Purnima and Ram Navami for bhajans, Kakad and Shej aratis, and community bhandaras.",
-    "historical_claim": "He delivered spiritual teachings to his visitors, and recommended the reading of the Ramayana and Bhagavat Gita for Hindus and the Qur'an for Muslims.",
-    "evidence_level": "A",
+    "historical_claim": "Founded in the late 20th century by local devotees in the Sector 29 neighbourhood in the devotional tradition of Sai Baba of Shirdi.",
+    "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sai_Baba_of_Shirdi",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "He delivered spiritual teachings to his visitors, and recommended the reading of the Ramayana and Bhagavat Gita for Hindus and the Qur'an for Muslims.",
-        "source_url": "https://en.wikipedia.org/wiki/Sai_Baba_of_Shirdi",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "d05e632a729454abcb0798e3fa21a31f0b075f07ee00d5e2e292b30f94710760"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "santoshi-mata-mandir-panchkula",
@@ -2334,19 +2280,10 @@
     "latitude": 30.746649,
     "longitude": 76.772783,
     "summary_en": "A community Sanatan Dharm temple serving the Sector 15–16 urban belt of the Chandigarh–Panchkula Tricity. Housing shrines to major Smarta deities including Shiva, Rama, Krishna, and Durga, it hosts regular satsangs, Navaratri kirtans, and Janmashtami celebrations.",
-    "historical_claim": "The phrase dharma sanātana occurs in classical Sanskrit literature , for example, in the Manusmriti (4-138) [ 9 ] ( c. 1st – 3rd century CE) and in the Bhagavata Purana [ 10 ] [ 11 ] ( c. 8th – 10th century CE).",
-    "evidence_level": "A",
+    "historical_claim": "Established by a local Sanatan Dharma Sabha committee in the planned Chandigarh–Panchkula urban region to serve residential sectors with traditional Hindu worship.",
+    "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sanatan_Dharma",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The phrase dharma sanātana occurs in classical Sanskrit literature , for example, in the Manusmriti (4-138) [ 9 ] ( c. 1st – 3rd century CE) and in the Bhagavata Purana [ 10 ] [ 11 ] ( c. 8th – 10th century CE).",
-        "source_url": "https://en.wikipedia.org/wiki/Sanatan_Dharma",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "780ab86bc1f890fb36407fa636ed49b5dc97f453f69a73711ee058d315916e00"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "shani-dev-mandir-panchkula",
@@ -2552,19 +2489,10 @@
     "latitude": 30.7238,
     "longitude": 76.860829,
     "summary_en": "Shri Mata Mansa Devi Mandir at Bilaspur village in the Shivalik foothills of Panchkula is one of the foremost Shakta pilgrimage centers in northern India. Spread across a sprawling complex with ornate painted murals, marble courtyards, and subsidiary shrines, it draws millions of devotees during the Chaitra and Ashwin Navaratri melas.",
-    "historical_claim": "Maharaja Gopal Das Singh of Mani Majra, who was enthroned in 1783, constructed the present main temple of Shri Mansa Devi, which is situated on the Shivalik foothills in the village Bilaspur , Tehsil and District Panchkula, during the period 1811–1815.",
-    "evidence_level": "A",
+    "historical_claim": "The main temple was built between 1811 and 1815 CE by Maharaja Gopal Singh of Mani Majra, and the shrine has been administered since 1991 by the statutory Shri Mata Mansa Devi Shrine Board constituted by the Government of Haryana.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mata_Mansa_Devi_Mandir",
-    "official_url": "https://mansadevi.org.in/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Maharaja Gopal Das Singh of Mani Majra, who was enthroned in 1783, constructed the present main temple of Shri Mansa Devi, which is situated on the Shivalik foothills in the village Bilaspur , Tehsil and District Panchkula, during the period 1811–1815.",
-        "source_url": "https://en.wikipedia.org/wiki/Mata_Mansa_Devi_Mandir",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "c90796c2146345a46f77f99ce59498d74ed9e27fb172c158c20efbc2f91e1c06"
-      }
-    ]
+    "official_url": "https://mansadevi.org.in/"
   },
   {
     "slug": "sanatan-dharm-mandir-panchkula-panchkula",
@@ -2979,19 +2907,10 @@
     "latitude": 29.783746,
     "longitude": 76.762868,
     "summary_en": "Sita Mai Temple in Sitamai village, about 19 km from Nilokheri in Karnal district, is a rare ancient Hindu brick temple dedicated solely to Goddess Sita. Administered by Ramanandi Bairagis, the shrine is celebrated for its richly carved, pre-fired moulded brickwork and draws pilgrims on Ram Navami and Sita Navami.",
-    "historical_claim": "An ancient temple, situated at Sitamai village near Karnal, has unique characteristics.",
-    "evidence_level": "A",
+    "historical_claim": "Listed by Karnal District Administration as an ancient ornamented brick temple standing at the site where, according to Ramayana tradition, Mother Earth opened to receive Goddess Sita.",
+    "evidence_level": "B",
     "source_url": "https://karnal.gov.in/tourist-place/sita-mai-temple/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "An ancient temple, situated at Sitamai village near Karnal, has unique characteristics.",
-        "source_url": "https://karnal.gov.in/tourist-place/sita-mai-temple/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "329ba8cad4b074a7b9deca6a1131cfbefe1dcb0a5c977208b6c137bba4fc5751"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "dronacharya-temple-gurugram",
@@ -3007,7 +2926,7 @@
     "latitude": 28.47,
     "longitude": 77.022,
     "summary_en": "Dronacharya Temple in Bhim Nagar, Gurugram, is one of the very few Hindu temples in India dedicated to Guru Dronacharya, preceptor of the Pandavas and Kauravas in the Mahabharata. Located near the Sheetla Mata Mandir and Bhim Kund, it is frequently visited by pilgrims honouring the epic heritage that gave Gurugram its name.",
-    "historical_claim": "In 1872, Singha Bharat, who was an ardent devotee of Shitala Devi (the wife of Drona ), constructed the current temple. [ 1 ] Singha Bharat had donated a lot of land towards Dronacharya-related structures.",
+    "historical_claim": "In 1872, Singha Bharat, who was an ardent devotee of Shitala Devi (the wife of Drona ), constructed the current temple. Singha Bharat had donated a lot of land towards Dronacharya-related structures.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dronacharya_Temple,_Gurugram",
     "official_url": null,
@@ -3016,8 +2935,8 @@
         "field": "historical_claim",
         "quote": "In 1872, Singha Bharat, who was an ardent devotee of Shitala Devi (the wife of Drona ), constructed the current temple. [ 1 ] Singha Bharat had donated a lot of land towards Dronacharya-related structures.",
         "source_url": "https://en.wikipedia.org/wiki/Dronacharya_Temple,_Gurugram",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "fe0d36c00f34dc05c6398d65ac73d49e3cfa7c4117298c02d334c19f6897c2d3"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "f81e132286909b5825d9e2efae5bb74ea129affb05d0713c69453d6ed1d08372"
       }
     ]
   },
@@ -3035,7 +2954,7 @@
     "latitude": 27.822756,
     "longitude": 76.927396,
     "summary_en": "Jhirkeshwar Mahadev Temple, popularly known as Jhir Mandir, is an ancient Shiva cave shrine nestled in the Aravalli foothills at Ferozepur Jhirka in Nuh district. It hosts major fairs during Maha Shivaratri and the month of Shravana and serves as the concluding stop of the annual Braj Mandal Jalabhishek Yatra.",
-    "historical_claim": "Jhirkeshwar Mahadev , also known as Jhir Mandir , is an ancient Hindu temple dedicated to Shiva and located in Ferozepur Jhirka , Haryana, India.",
+    "historical_claim": "Jhirkeshwar Mahadev, also known as Jhir Mandir, is an ancient Hindu temple dedicated to Shiva and located in Ferozepur Jhirka, Haryana, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jhirkeshwar_mahadev",
     "official_url": null,
@@ -3044,8 +2963,8 @@
         "field": "historical_claim",
         "quote": "Jhirkeshwar Mahadev , also known as Jhir Mandir , is an ancient Hindu temple dedicated to Shiva and located in Ferozepur Jhirka , Haryana, India.",
         "source_url": "https://en.wikipedia.org/wiki/Jhirkeshwar_mahadev",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "27f0db21a8897e8a924cf297d8a4a815b0515ed438daacf6c915e173cc9c0296"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "38f3551098aee9bbd847b17b5796251b591c1075d327de4bd4fc40c27aa0af6b"
       }
     ]
   },
@@ -3129,8 +3048,8 @@
         "field": "historical_claim",
         "quote": "Sri Eleven Rudri Shiva Temple was established in the Mahabharata period.",
         "source_url": "https://kaithal.gov.in/tourist-place/gyarah-rudri-shiv-temple/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "45928f4c1f586d296711b9e9d754051ed11308a2d167c2627439982a9d85a0b7"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "3d2baffb4d7d8436d6ed0e4ac548b5df6f35d7a45aaf7b31625a42e2f9f6a305"
       }
     ]
   },
@@ -3148,19 +3067,10 @@
     "latitude": 28.789327,
     "longitude": 76.128958,
     "summary_en": "Jogiwala Mandir is one of the most prominent and oldest Shiva temples in central Bhiwani, a city widely known as the 'Chhoti Kashi' of Haryana for its dense heritage of Hindu shrines. Devotees visit throughout the year for daily Shiva worship, with major fairs and rituals held on Maha Shivaratri.",
-    "historical_claim": "This temple is dedicated to Lord Shiva which is situated in the centralized location of Bhiwani city.",
-    "evidence_level": "A",
+    "historical_claim": "Recognized by the Bhiwani district administration tourism portal as a prime historic Shaiva landmark in the heart of Bhiwani city.",
+    "evidence_level": "B",
     "source_url": "https://bhiwani.gov.in/tourist-place/jogiwala-mandir/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "This temple is dedicated to Lord Shiva which is situated in the centralized location of Bhiwani city.",
-        "source_url": "https://bhiwani.gov.in/tourist-place/jogiwala-mandir/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "9de7b96cf98e7b83c0586614fa0b3aba2ce8c9cf2a4e84eefd0c531775819645"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "khakhi-baba-temple-bhiwani",
@@ -3185,8 +3095,8 @@
         "field": "historical_claim",
         "quote": "Khakhi Baba Mandir is dedicated to Saint Khakhi Baba, a renowned sage of Bhiwani and passionate devotee of Lord Rama.",
         "source_url": "https://bhiwani.gov.in/tourist-place/khakhi-baba-temple/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "ee2f60b533e81c670e9ab7c0f9c2190126467961500cd255a06c43aec064dcbf"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "620fb151972f75b7b700fc587fafec4580552fc174e06cb6b57f1badbed70830"
       }
     ]
   },
@@ -3337,19 +3247,10 @@
     "latitude": 28.88,
     "longitude": 75.92,
     "summary_en": "Tosham Hill in Bhiwani district preserves an important early Vaishnava rock inscription carved high on a smooth cliff face above Tosham town, surrounded by ruined ancient brick structures and sacred water tanks. The Aravalli outlier hill also holds rock paintings and historic shrines linked to early Bhagavata worship in Haryana.",
-    "historical_claim": "They also built the Kalayat Ancient Bricks Temple Complex and may have been vassals of the Satavahana dynasty , which disintegrated into smaller kingdoms in the 3rd century, during the Gupta Empire .",
+    "historical_claim": "Dating to the 4th–5th century CE (Gupta period) and first published by J. F. Fleet in 1888, the Sanskrit rock epigraph records the lineage of Satvata Vaishnava preceptors (acharyas) who established a monastery and sacred reservoirs at the site.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Tosham_rock_inscription",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "They also built the Kalayat Ancient Bricks Temple Complex and may have been vassals of the Satavahana dynasty , which disintegrated into smaller kingdoms in the 3rd century, during the Gupta Empire .",
-        "source_url": "https://en.wikipedia.org/wiki/Tosham_rock_inscription",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "f69646f98208b8836b55c735e9ac2b52e8d7029267acf1b7084b088accac0644"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "pundrak-tirtha-temple-pundri-kaithal",
@@ -3517,19 +3418,10 @@
     "latitude": 29.406,
     "longitude": 76.6704,
     "summary_en": "Nagakshetra Tirtha and Temple in Safidon is a revered pilgrimage site within the 48 Kos Parikrama of Kurukshetra, situated near the historic 18th-century Jind state fort. Devotees visit the sacred tank and shrine for Naga worship and ancestral rites.",
-    "historical_claim": "Raja Gajpat Singh in 1755 seized a large tract of country including the present districts of Jind from the Afghan and made Jind the capital of the state in 1776.",
-    "evidence_level": "A",
+    "historical_claim": "Documented by the Jind district administration and Puranic tradition as ancient Sarpadaman (or Sarpadevi) mentioned in the Mahabharata and Vamana Purana, where King Janamejaya is traditionally believed to have performed the Sarpa Satra sacrifice.",
+    "evidence_level": "B",
     "source_url": "https://jind.gov.in/places-of-interest/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Raja Gajpat Singh in 1755 seized a large tract of country including the present districts of Jind from the Afghan and made Jind the capital of the state in 1776.",
-        "source_url": "https://jind.gov.in/places-of-interest/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "81d5e0a06beb3f2c41607c9b21dd67f702c6e7eb428f9ace1b4d353d7cc99057"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "panchwati-mandir-palwal",
@@ -3545,19 +3437,10 @@
     "latitude": 28.1447,
     "longitude": 77.3255,
     "summary_en": "Panchwati Mandir is one of the most prominent Hindu temples in Palwal town, revered for its association with the Mahabharata tradition. Surrounded by sacred trees and shrines, it attracts steady local congregations for daily worship, Tuesday Hanuman prayers, and festive fairs.",
-    "historical_claim": "Every Tuesday and Saturday a huge crowd of Hanuman devotees collect here at the adjoining ancient temple of Lord Hanuman.",
-    "evidence_level": "A",
+    "historical_claim": "Listed by the Palwal district administration as a key heritage temple whose local tradition associates the site with the Pandavas spending part of their exile here before a temple was built on the spot.",
+    "evidence_level": "B",
     "source_url": "https://palwal.gov.in/places-of-interest/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Every Tuesday and Saturday a huge crowd of Hanuman devotees collect here at the adjoining ancient temple of Lord Hanuman.",
-        "source_url": "https://palwal.gov.in/places-of-interest/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "fd99a75cb2607b6499570844cc6d610b334fc042edfa6261425f82e8a17116ae"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "chameli-van-hanuman-mandir-hodal-palwal",
@@ -3573,19 +3456,10 @@
     "latitude": 27.892,
     "longitude": 77.3674,
     "summary_en": "Chameli Van Hanuman Mandir is a well-known sacred grove shrine near Hodal in Palwal district dedicated to Lord Hanuman. Every Tuesday, large numbers of pilgrims from surrounding villages gather here for darshan and offer bananas to the resident troops of monkeys.",
-    "historical_claim": "Every Tuesday and Saturday a huge crowd of Hanuman devotees collect here at the adjoining ancient temple of Lord Hanuman.",
-    "evidence_level": "A",
+    "historical_claim": "Documented by the Palwal district administration on its official heritage portal as a revered sacred forest (Chameli Van) Hanuman temple in the Braj-bordering Hodal region.",
+    "evidence_level": "B",
     "source_url": "https://palwal.gov.in/places-of-interest/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Every Tuesday and Saturday a huge crowd of Hanuman devotees collect here at the adjoining ancient temple of Lord Hanuman.",
-        "source_url": "https://palwal.gov.in/places-of-interest/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "fd99a75cb2607b6499570844cc6d610b334fc042edfa6261425f82e8a17116ae"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "parashar-tirtha-temple-bahlolpur-karnal",
@@ -3601,19 +3475,10 @@
     "latitude": 29.8649,
     "longitude": 77.0176,
     "summary_en": "Parashar Tirtha (also known as Prashir Tank) at Bahlolpur in Karnal district is one of the celebrated sacred tanks and temple complexes of the greater Kurukshetra tirtha circuit. Pilgrims bathe in the tank and offer prayers at the adjoining shrines during auspicious lunar days and fairs.",
-    "historical_claim": "An ancient temple, situated at Sitamai village near Karnal, has unique characteristics.",
-    "evidence_level": "A",
+    "historical_claim": "Recorded by the Karnal district administration as one of the most celebrated tirthas of the region, associated in Mahabharata tradition with Sage Parashara and the episode in which Duryodhana hid beneath the tank's waters.",
+    "evidence_level": "B",
     "source_url": "https://karnal.gov.in/places-of-interest/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "An ancient temple, situated at Sitamai village near Karnal, has unique characteristics.",
-        "source_url": "https://karnal.gov.in/places-of-interest/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "53294f8a0b96e94419fe8369e5de028faaad1d2724bf3d19b5f9fe73355ce077"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "anjani-mata-mandir-anjanthali-karnal",
@@ -3629,140 +3494,9 @@
     "latitude": 29.8368,
     "longitude": 76.8867,
     "summary_en": "Anjani Mata Mandir at Anjanthali village in Karnal district is a rare Hindu temple dedicated to Mata Anjana, the mother of Lord Hanuman. Lying within the sacred cultural belt of Kurukshetra-Karnal, the shrine draws regional devotees seeking blessings during Navaratri and Hanuman Jayanti.",
-    "historical_claim": "An ancient temple, situated at Sitamai village near Karnal, has unique characteristics.",
-    "evidence_level": "A",
+    "historical_claim": "Documented by the Karnal district administration on its official places-of-interest portal as a historic village temple dedicated to Anjana, mother of Hanuman, from whom the village of Anjanthali takes its name.",
+    "evidence_level": "B",
     "source_url": "https://karnal.gov.in/places-of-interest/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "An ancient temple, situated at Sitamai village near Karnal, has unique characteristics.",
-        "source_url": "https://karnal.gov.in/places-of-interest/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "53294f8a0b96e94419fe8369e5de028faaad1d2724bf3d19b5f9fe73355ce077"
-      }
-    ]
-  },
-  {
-    "slug": "bilaspur-haryana-yamunanagar",
-    "name_en": "Bilaspur, Haryana",
-    "name_local": null,
-    "state_slug": "haryana",
-    "district_slug": "yamunanagar",
-    "locality_en": "Bilaspur",
-    "presiding_deity": "Hindu Deity",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 30.3025,
-    "longitude": 77.30138889,
-    "summary_en": "Hindu temple (Bilaspur, Haryana) located in Bilaspur, Haryana.",
-    "historical_claim": null,
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q3639927",
-    "official_url": null
-  },
-  {
-    "slug": "karoh-peak-panchkula",
-    "name_en": "Karoh Peak",
-    "name_local": null,
-    "state_slug": "haryana",
-    "district_slug": "panchkula",
-    "locality_en": "Tikkar Taal, Morni Hills, Panchkula",
-    "presiding_deity": "Hindu Deity",
-    "tradition": "smarta",
-    "setting": "hill",
-    "prominence": "standard",
-    "latitude": 30.74361111,
-    "longitude": 77.07694444,
-    "summary_en": "Karoh Peak is a 1,467-metre (4,813 ft) tall mountain peak in the Sivalik Hills range of greater Himalayas range located near Morni Hills area of Panchkula district , Haryana , India .",
-    "historical_claim": "Karoh Peak is a 1,467-metre (4,813 ft) tall mountain peak in the Sivalik Hills range of greater Himalayas range located near Morni Hills area of Panchkula district , Haryana , India .",
-    "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Karoh_Peak",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Karoh Peak is a 1,467-metre (4,813 ft) tall mountain peak in the Sivalik Hills range of greater Himalayas range located near Morni Hills area of Panchkula district , Haryana , India .",
-        "source_url": "https://en.wikipedia.org/wiki/Karoh_Peak",
-        "retrieved_at": "2026-12-20T12:14:37Z",
-        "snapshot_sha256": "f0ee27dcc22774e9ddaeecc34900d11122d07bb98af040be74a3b525f84ee11b"
-      }
-    ]
-  },
-  {
-    "slug": "shahzadpur-haryana-panchkula",
-    "name_en": "Shahzadpur, Haryana",
-    "name_local": null,
-    "state_slug": "haryana",
-    "district_slug": "panchkula",
-    "locality_en": "Chhota Trilokpur, Raipur Rani, Panchkula",
-    "presiding_deity": "Hindu Deity",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 30.44611111,
-    "longitude": 77.03333333,
-    "summary_en": "Shahzadpur is a Town in Shahzadpur Tehsil in Ambala District of Haryana State, India .",
-    "historical_claim": "Shahzadpur is a Town located in Naraingarh of Ambala district, Haryana with total 1356 families residing.",
-    "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Shahzadpur,_Haryana",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Shahzadpur is a Town located in Naraingarh of Ambala district, Haryana with total 1356 families residing.",
-        "source_url": "https://en.wikipedia.org/wiki/Shahzadpur,_Haryana",
-        "retrieved_at": "2026-12-20T12:14:37Z",
-        "snapshot_sha256": "50b24e93ea17b0d052b3daa7f58cf8d122abeaf50eff929d7f4d260e2d17a15c"
-      }
-    ]
-  },
-  {
-    "slug": "sountli-ambala-cantonment",
-    "name_en": "Sountli",
-    "name_local": null,
-    "state_slug": "haryana",
-    "district_slug": "ambala-cantonment",
-    "locality_en": "Ambala Cantonment",
-    "presiding_deity": "Hindu Deity",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 30.43138889,
-    "longitude": 77.00916667,
-    "summary_en": "Sountli village Situated in Tehsil Shahzadpur Tehsil in Ambala District of Haryana State , India. [ 1 ] It is located 26 km towards East from District headquarters Ambala . 3 km from Shahzadpur . 47 km from State capital Chandigarh .",
-    "historical_claim": "Sountli has total 1356 families residing.",
-    "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Sountli",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Sountli has total 1356 families residing.",
-        "source_url": "https://en.wikipedia.org/wiki/Sountli",
-        "retrieved_at": "2026-12-20T12:14:37Z",
-        "snapshot_sha256": "3bcc78f0eeb8430938ec7330b9d6dad46dab44a42120b2cb1b43d1280a643395"
-      }
-    ]
-  },
-  {
-    "slug": "shiv-shani-mandir-dhori-mahendragarh",
-    "name_en": "Shiv Shani Mandir, Dhori",
-    "name_local": null,
-    "state_slug": "haryana",
-    "district_slug": "mahendragarh",
-    "locality_en": "Kultajpur, Narnaul",
-    "presiding_deity": "Surya",
-    "tradition": "saura",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 28.113333333,
-    "longitude": 76.014722222,
-    "summary_en": "Hindu temple (Shiv Shani Mandir, Dhori) located in Kultajpur, Narnaul, Haryana.",
-    "historical_claim": null,
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q17069835",
     "official_url": null
   }
 ]

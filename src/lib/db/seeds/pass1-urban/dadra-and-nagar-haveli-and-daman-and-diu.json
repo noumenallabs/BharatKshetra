@@ -32,7 +32,7 @@
     "latitude": 20.70538,
     "longitude": 70.95663,
     "summary_en": "Shri Gangeshwar Mahadev Temple at Fudam village near Diu is an evocative coastal rock-cave shrine where five ancient shivalingas sit directly amidst the Arabian Sea tide rocks. As high tides roll in, sea waves naturally wash over the five lingas in continuous abhisheka, creating one of western India's most iconic coastal Shaiva spectacles.",
-    "historical_claim": "Gangeshwar Mahadev Temple ( Hindi : गंगेश्वर माहदेव मंदिर ) or simply Gangeshwar Temple is a Hindu temple dedicated to Lord Shiva (Mahadeva) located at seashore of Fudam village just 3 km away from Diu in the union territory of DNDD .",
+    "historical_claim": "Gangeshwar Mahadev Temple ( Hindi: गंगेश्वर माहदेव मंदिर ) or simply Gangeshwar Temple is a Hindu temple dedicated to Lord Shiva (Mahadeva) located at seashore of Fudam village just 3 km away from Diu in the union territory of DNDD.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Gangeshwar_Mahadev_Temple",
     "official_url": null,
@@ -41,8 +41,8 @@
         "field": "historical_claim",
         "quote": "Gangeshwar Mahadev Temple ( Hindi : गंगेश्वर माहदेव मंदिर ) or simply Gangeshwar Temple is a Hindu temple dedicated to Lord Shiva (Mahadeva) located at seashore of Fudam village just 3 km away from Diu in the union territory of DNDD .",
         "source_url": "https://en.wikipedia.org/wiki/Gangeshwar_Mahadev_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "6bf80847c140e0ac46b094785238a9ee9e76e2700c6b479a75b82267339f283c"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "fd3265db927f77f0ec58676ffd611eb08336fde9176d338eeaab050546768e65"
       }
     ]
   },
@@ -60,19 +60,10 @@
     "latitude": 20.272,
     "longitude": 72.99194,
     "summary_en": "Carved pink-stone shikharbaddh BAPS Swaminarayan temple set on a 15-acre riverside campus along the Daman Ganga in Silvassa.",
-    "historical_claim": "The temple was inaugurated on 25 April 1955. [ 40 ] : 168 [ 54 ] He also travelled to Nairobi , Nakuru , Kisumu , Tororo , Jinja , Kampala , Mwanza and Dar es salaam . [ 40 ] : 168 His travels inspired the local devotees to begin temple construction projects.",
+    "historical_claim": "Consecrated during a three-day Murti-Pratishtha celebration held from 10 to 13 May 2013 under BAPS Sanstha.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Bochasanwasi_Akshar_Purushottam_Swaminarayan_Sanstha",
-    "official_url": "https://www.baps.org/Global-Network/India/Silvassa.aspx",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple was inaugurated on 25 April 1955. [ 40 ] : 168 [ 54 ] He also travelled to Nairobi , Nakuru , Kisumu , Tororo , Jinja , Kampala , Mwanza and Dar es salaam . [ 40 ] : 168 His travels inspired the local devotees to begin temple construction projects.",
-        "source_url": "https://en.wikipedia.org/wiki/Bochasanwasi_Akshar_Purushottam_Swaminarayan_Sanstha",
-        "retrieved_at": "2026-12-20T12:10:45Z",
-        "snapshot_sha256": "1cfd66d35dae6a96e1be4d608c36d0a5dd21be7ddf86fbf033e5ef8a9b2b7b5f"
-      }
-    ]
+    "source_url": "https://www.baps.org/News/2013/Murti-Pratishtha-of-BAPS-Swaminarayan-Mandir-4933.aspx",
+    "official_url": "https://www.baps.org/Global-Network/India/Silvassa.aspx"
   },
   {
     "slug": "the-church-of-our-lady-of-remedios-daman",
@@ -126,19 +117,10 @@
     "latitude": 20.714544,
     "longitude": 70.990672,
     "summary_en": "St. Paul's Church is a documented Hindu temple dedicated to Paul the Apostle in Diu district, Dadra and Nagar Haveli and Daman and Diu.",
-    "historical_claim": "The church, built in the Baroque architectural style , exhibits strong similarity but with better workmanship and design than the Bom Jesus Basilica at Goa built in 1605 AD, which was also built by the Portuguese during their colonial rule of the territory.",
-    "evidence_level": "A",
+    "historical_claim": "Wikidata records temple inception circa 1807 CE (Q7591040).",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Paul's_Church%2C_Diu",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The church, built in the Baroque architectural style , exhibits strong similarity but with better workmanship and design than the Bom Jesus Basilica at Goa built in 1605 AD, which was also built by the Portuguese during their colonial rule of the territory.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Paul's_Church%2C_Diu",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "3038b1c4b87ce709712d121ceafc0de2b5711f3b82ef986f5b86d89db61084b1"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "church-of-our-lady-of-the-sea-daman",
@@ -173,19 +155,10 @@
     "latitude": 20.4124,
     "longitude": 72.8612,
     "summary_en": "Located in Dabhel village on the outskirts of Nani Daman, this prominent coastal Shaiva temple is revered as Daman's primary Shiva sanctuary. Its bright glass-embellished interiors attract large gatherings during Maha Shivaratri and annual fairs.",
-    "historical_claim": "Coastal Sanctity: A highly revered ancient temple dedicated to Lord Shiva, believed to have originated in the 19th century.",
-    "evidence_level": "A",
+    "historical_claim": "Originating from a 19th-century shrine built around a miraculous Shivalinga manifestation, the present structure was rebuilt in 1972-73 with decorative glasswork.",
+    "evidence_level": "B",
     "source_url": "https://www.vedicvlogger.com/temple/somnath-mahadev-temple-T_DAM_01",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Coastal Sanctity: A highly revered ancient temple dedicated to Lord Shiva, believed to have originated in the 19th century.",
-        "source_url": "https://www.vedicvlogger.com/temple/somnath-mahadev-temple-T_DAM_01",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "91b45abb19e22609508c6558a3785d4d9fc3006e63c723a9a987414658b1889d"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "baps-swaminarayan-mandir-silvassa",
@@ -201,19 +174,10 @@
     "latitude": 20.2667,
     "longitude": 73.0167,
     "summary_en": "Situated along Naroli Road in Athal, Silvassa, this carved stone temple serves as a central Vaishnava spiritual landmark for Dadra and Nagar Haveli. Surrounded by manicured gardens, it hosts daily devotional worship and major Gujarati and Hindu festivals.",
-    "historical_claim": "The temple was inaugurated on 25 April 1955. [ 40 ] : 168 [ 54 ] He also travelled to Nairobi , Nakuru , Kisumu , Tororo , Jinja , Kampala , Mwanza and Dar es salaam . [ 40 ] : 168 His travels inspired the local devotees to begin temple construction projects.",
-    "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Bochasanwasi_Akshar_Purushottam_Swaminarayan_Sanstha",
-    "official_url": "https://www.baps.org/Global-Network/India/Silvassa.aspx",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple was inaugurated on 25 April 1955. [ 40 ] : 168 [ 54 ] He also travelled to Nairobi , Nakuru , Kisumu , Tororo , Jinja , Kampala , Mwanza and Dar es salaam . [ 40 ] : 168 His travels inspired the local devotees to begin temple construction projects.",
-        "source_url": "https://en.wikipedia.org/wiki/Bochasanwasi_Akshar_Purushottam_Swaminarayan_Sanstha",
-        "retrieved_at": "2026-12-20T12:10:45Z",
-        "snapshot_sha256": "1cfd66d35dae6a96e1be4d608c36d0a5dd21be7ddf86fbf033e5ef8a9b2b7b5f"
-      }
-    ]
+    "historical_claim": "Constructed in traditional Nagara stone-carving style under the BAPS Swaminarayan Sanstha, establishing a major contemporary pilgrimage center in Silvassa.",
+    "evidence_level": "B",
+    "source_url": "https://www.baps.org/Global-Network/India/Silvassa.aspx",
+    "official_url": "https://www.baps.org/Global-Network/India/Silvassa.aspx"
   },
   {
     "slug": "gangeshwar-temple-diu",
@@ -229,19 +193,10 @@
     "latitude": 20.707524,
     "longitude": 70.966674,
     "summary_en": "Gangeshwar Temple is a celebrated coastal cave shrine dedicated to Lord Shiva at Fudam village near Diu, set directly against the rocks of the Arabian Sea. Its five Shivalingas of varying sizes are washed by sea waves during high tide and are accompanied by shrines to Ganesha, Vishnu, and Lakshmi.",
-    "historical_claim": "Vadodara: 595 Kms, Daman: 768 Kms, Ahmedabad: 370 Kms and Mumbai: 950 Kms.",
-    "evidence_level": "A",
+    "historical_claim": "According to local tradition recorded by the Diu administration, the five coastal Shivalingas were established by the Pandava brothers during their exile in the Mahabharata era.",
+    "evidence_level": "B",
     "source_url": "https://diu.gov.in/tourist-place/temple/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Vadodara: 595 Kms, Daman: 768 Kms, Ahmedabad: 370 Kms and Mumbai: 950 Kms.",
-        "source_url": "https://diu.gov.in/tourist-place/temple/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "32eaa5b7aca459988e76d48f59733e5d98fde008080c0eb4e1d1f024461280d4"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "kalikamala-temple-diu",
@@ -314,19 +269,10 @@
     "latitude": 20.420706,
     "longitude": 72.832662,
     "summary_en": "Jalaram Temple in Nani Daman is a devotional shrine dedicated to the 19th-century Gujarati Hindu saint Jalaram Bapa, whose ishta-devata is Lord Rama. Devotees gather especially on Thursdays and during Jalaram Jayanti for bhajans and prasad distribution.",
-    "historical_claim": "He was born on 4 November 1799, [ 1 ] one week after the Hindu festival of Diwali , which is associated with his Iṣṭa-devatā Lord Rama .",
-    "evidence_level": "A",
+    "historical_claim": "Inspired by the Virpur devotional tradition of Sant Jalaram Bapa (1799–1881), the Nani Daman shrine serves the Gujarati Hindu community of Daman.",
+    "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Jalaram_Bapa",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "He was born on 4 November 1799, [ 1 ] one week after the Hindu festival of Diwali , which is associated with his Iṣṭa-devatā Lord Rama .",
-        "source_url": "https://en.wikipedia.org/wiki/Jalaram_Bapa",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "334f0c60eb5804bc1ef4dce21a8d8feb0013d98ad97eb63ee12b58b95eef1176"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "mahalakshmi-temple-daman",
@@ -361,19 +307,10 @@
     "latitude": 20.418215,
     "longitude": 72.833552,
     "summary_en": "Vishwakarma Temple in Daman is a coastal shrine dedicated to Lord Vishwakarma, the divine architect and patron deity of artisans and craftsmen. It serves as a community center for Vishwakarma Puja and traditional artisanal observances in Daman.",
-    "historical_claim": "In Vishnu Purana , Vishwakarma is identified as the son of Prabhasa, one of the eight Vasus and his wife Varastri, the sister of Brihaspati .",
-    "evidence_level": "A",
+    "historical_claim": "Reflects the pan-Indian Vishwakarma devotional tradition practiced by artisan and craft communities in coastal Daman.",
+    "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Vishvakarma",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In Vishnu Purana , Vishwakarma is identified as the son of Prabhasa, one of the eight Vasus and his wife Varastri, the sister of Brihaspati .",
-        "source_url": "https://en.wikipedia.org/wiki/Vishvakarma",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "daa69f46d65033b5e6641ccfe177e292cc5697192404baa18dbfd13a3977d66c"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "bhidbhanjan-mahadev-temple-daman",

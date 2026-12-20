@@ -13,17 +13,17 @@
     "latitude": 25.567,
     "longitude": 92.209,
     "summary_en": "Hilltop Shakti Peetha in West Jaintia Hills where Durga Puja blends Bengali Shakta rites with Khasi-Jaintia traditions.",
-    "historical_claim": "Jaintia king King Dhan Manik (1596–1612) had made Nartiang the summer capital of the Jaintia Kingdom about 600 years ago.",
+    "historical_claim": "Nartiang Durga Temple is a Hindu temple located in the West Jaintia Hills district of Meghalaya in northeastern India. It is one of the 51 Shakta pithas and is one of the holiest sites for devotees of the Shaktism sect of Hinduism.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nartiang_Durga_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Jaintia king King Dhan Manik (1596–1612) had made Nartiang the summer capital of the Jaintia Kingdom about 600 years ago.",
+        "quote": "Nartiang Durga Temple is a Hindu temple located in the West Jaintia Hills district of Meghalaya in northeastern India. [ 1 ] It is one of the 51 Shakta pithas and is one of the holiest sites for devotees of the Shaktism sect of Hinduism.",
         "source_url": "https://en.wikipedia.org/wiki/Nartiang_Durga_Temple",
-        "retrieved_at": "2026-12-20T12:10:45Z",
-        "snapshot_sha256": "cf96159204f7ae17f3d294b1a0cdc5d9ae6a8a1faf795ede667313317ee108aa"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "896cf5433143e1d3cadd14a74293f12bbf8b8f8169057b87eed8db023018f20b"
       }
     ]
   },
@@ -50,8 +50,8 @@
         "field": "historical_claim",
         "quote": "Mahadev Khola Temple is located on the banks of the river Umshyrpi and was constructed in the North Indian style of architecture.",
         "source_url": "https://mahadevkholadham.org/temple-history/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "117025be106521e04bfe8b48459d1e465868d79716ad44b76f48edfb3026b8f3"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "b88e727d8a76c07ccd297277141dbf04f5978134cf891d4f0bb07924b90137f5"
       }
     ]
   },

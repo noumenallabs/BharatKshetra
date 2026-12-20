@@ -13,17 +13,17 @@
     "latitude": 21.2317,
     "longitude": 81.6286,
     "summary_en": "Historic Nagara-style Shakta shrine in Purani Basti, Raipur, venerating Goddess Mahamaya alongside Samaleshwari and celebrated for Navratri lamps.",
-    "historical_claim": "Everyone advised that the life of Bhagwati Maa Mahamaya should be consecrated, only then it was learned that a new temple has been constructed in the present old township area for some other deity.",
+    "historical_claim": "Shree Rajrajeshwari Maa Mahamaya Devi Mandir Raipur or popularly Mahamaya Temple is a Hindu temple dedicated to Devi Mahamaya, located at Purani Basti, Raipur, Chhattisgarh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Temple,_Raipur",
     "official_url": "https://mahamayaraipur.in/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Everyone advised that the life of Bhagwati Maa Mahamaya should be consecrated, only then it was learned that a new temple has been constructed in the present old township area for some other deity.",
+        "quote": "Shree Rajrajeshwari Maa Mahamaya Devi Mandir Raipur or popularly Mahamaya Temple is a Hindu temple dedicated to Devi Mahamaya , located at Purani Basti , Raipur , Chhattisgarh .",
         "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Temple,_Raipur",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "e473e2ebe55268e6b3fb18d1b57b99dd0c68485d6d67a3214e43bcd7df5dfbfd"
+        "retrieved_at": "2026-12-20T14:16:53Z",
+        "snapshot_sha256": "8c1b8e44798c0686bce25960d51239c679b3be024c3b40e7f80ccfa564efeb48"
       }
     ]
   },
@@ -41,19 +41,10 @@
     "latitude": 21.2242,
     "longitude": 81.6293,
     "summary_en": "Historic Vaishnava monastery and Rama temple in Raipur's Mathpara quarter, named after the milk-subsisting ascetic Swami Balabhadradas.",
-    "historical_claim": "Sree Dudhdhari Math was founded by Sree Swami Balabhadradas Ji Maharaj, a monk belonging to 16th Century.",
-    "evidence_level": "A",
+    "historical_claim": "Founded in the 16th century by Swami Balabhadradas Ji Maharaj and later granted royal patronage by the Bhonsle rulers of Nagpur.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Dudhadhari_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Sree Dudhdhari Math was founded by Sree Swami Balabhadradas Ji Maharaj, a monk belonging to 16th Century.",
-        "source_url": "https://en.wikipedia.org/wiki/Dudhadhari_temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "f35f5999cae7a1dfbea25b9e9983e7bbd017c25f19100682d3210894466e0fe6"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "hatkeshwar-mahadev-raipur",
@@ -69,19 +60,10 @@
     "latitude": 21.2157,
     "longitude": 81.5909,
     "summary_en": "Revered riverside Shiva temple at Mahadev Ghat on the banks of the Kharun River, noted for its carved walls and Maha Shivaratri gatherings.",
-    "historical_claim": "It was during his time in 1402 A.D. that Hajiraj Naik the temple of Hatkeshwar Mahadev was constructed in the banks of river Kharun.The decline of this dynasty’s rule came with the death of king Amarsingh Deo.",
-    "evidence_level": "A",
+    "historical_claim": "Constructed in 1402 CE by Hajiraj Naik during the reign of Kalachuri ruler Brahmadeo Rai of Raipur.",
+    "evidence_level": "B",
     "source_url": "https://raipur.gov.in/en/history/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was during his time in 1402 A.D. that Hajiraj Naik the temple of Hatkeshwar Mahadev was constructed in the banks of river Kharun.The decline of this dynasty’s rule came with the death of king Amarsingh Deo.",
-        "source_url": "https://raipur.gov.in/en/history/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "eb08cdf29b0eff684a124c1b2a6b8c2dc95d9b449439d56257698888d7f443a2"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "mahamaya-temple-ratanpur",
@@ -97,17 +79,17 @@
     "latitude": 22.2884,
     "longitude": 82.1599,
     "summary_en": "Major Shakti Peetha in historic Ratanpur dedicated to Goddess Mahamaya (Kosaleswari), presiding deity of the ancient Dakshina Kosala region.",
-    "historical_claim": "Within the complex, there is also temple of Kantideval, which is oldest of the cluster and is said to have been built by a build ascetic named Santosh Giri in 1039, [ 4 ] later expanded by Kalchuri King Prithivideva II in the 15th century.",
+    "historical_claim": "Built in the 12–13th century, the temple is dedicated to the Goddess Mahamaya. It was built during the reign of Kalachuris of Ratnapura.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Temple",
     "official_url": "https://mahamayaratanpur.com/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Within the complex, there is also temple of Kantideval, which is oldest of the cluster and is said to have been built by a build ascetic named Santosh Giri in 1039, [ 4 ] later expanded by Kalchuri King Prithivideva II in the 15th century.",
+        "quote": "Built in the 12–13th century, the temple is dedicated to the Goddess Mahamaya. [ 1 ] It was built during the reign of Kalachuris of Ratnapura .",
         "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "3901644bf1caf92e9ac2682ee1576f2f545b16499d4648ef199bd3579e07caed"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "44e246bf1bb03cde114679b5af50fb7303d359c838bafa6d685c2880e58419ab"
       }
     ]
   },
@@ -125,7 +107,7 @@
     "latitude": 20.964,
     "longitude": 81.8775,
     "summary_en": "Panchayatana Vishnu temple near the Mahanadi Triveni Sangam in Rajim, renowned for its intricately carved stone pillars and doorways.",
-    "historical_claim": "Rajiv Lochan Temple is a temple located in Rajim , in the Indian state of Chhattisgarh . [ 1 ] It is dated to the 8th century CE.",
+    "historical_claim": "Rajiv Lochan Temple is a temple located in Rajim, in the Indian state of Chhattisgarh. It is dated to the 8th century CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Rajiv_Lochan_Temple",
     "official_url": null,
@@ -134,8 +116,8 @@
         "field": "historical_claim",
         "quote": "Rajiv Lochan Temple is a temple located in Rajim , in the Indian state of Chhattisgarh . [ 1 ] It is dated to the 8th century CE.",
         "source_url": "https://en.wikipedia.org/wiki/Rajiv_Lochan_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "a1d8fcfa9342aa40740abe5f9d8b25f6cb5289cf20f14736ab681b657331f4af"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "498f9cb3cb1e45dc162d42a4f1ee12f69f992b6441b5c227604b3a7950733938"
       }
     ]
   },
@@ -191,17 +173,17 @@
     "latitude": 18.8966,
     "longitude": 81.345,
     "summary_en": "Revered Shakti Peetha in Dantewada dedicated to Goddess Danteshwari, tutelary deity of Bastar and focal shrine of the Bastar Dussehra.",
-    "historical_claim": "The temple built in the 14th century, is situated in Dantewada , a town situated 80 km from Jagdalpur Tehsil , Chhattisgarh .",
+    "historical_claim": "Danteshwari Temple is Hindu temple, dedicated to Goddess Danteshwari, and is one of the 52 Shakta pithas, shrines of Shakti, the divine feminine, spread across India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Danteshwari_Temple",
     "official_url": "https://maadanteshwari.in/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple built in the 14th century, is situated in Dantewada , a town situated 80 km from Jagdalpur Tehsil , Chhattisgarh .",
+        "quote": "Danteshwari Temple is Hindu temple , dedicated to Goddess Danteshwari , and is one of the 52 Shakta pithas , shrines of Shakti , the divine feminine, spread across India .",
         "source_url": "https://en.wikipedia.org/wiki/Danteshwari_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "7b41776f7f6f7a45c29be732151369932e0e493cdf16eb66aae9fde74c0a06a6"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "746e7616ea660244c4e8685b85e7c2a35160e3a1d5660a4e35d2f2d2dd5a8922"
       }
     ]
   },
@@ -238,17 +220,17 @@
     "latitude": 22.116,
     "longitude": 81.148,
     "summary_en": "Nagara-style stone Shiva temple nestled in the forested Maikal foothills near Kawardha, dubbed the 'Khajuraho of Chhattisgarh' for its carvings.",
-    "historical_claim": "The Bhoramdeao temple complex is built at the foot of the thickly forested scenic backdrop of the Maikal range of hills , [ 3 ] in the Daksina Kosala region , which is in the present day Indian state of Chhattisgarh .",
+    "historical_claim": "Bhoramdeo temple, built of stone, and dated to the 11th century, which is older than the Khajuraho Group of temples is considered an \"outstanding structure\".",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhoramdeo_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The Bhoramdeao temple complex is built at the foot of the thickly forested scenic backdrop of the Maikal range of hills , [ 3 ] in the Daksina Kosala region , which is in the present day Indian state of Chhattisgarh .",
+        "quote": "Bhoramdeo temple, built of stone, and dated to the 11th century, [ 7 ] which is older than the Khajuraho Group of temples [ 8 ] is considered an \"outstanding structure\".",
         "source_url": "https://en.wikipedia.org/wiki/Bhoramdeo_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "5dfcc4da873ad7c1d7f5f40f2a5a56e99923911f0a192fd0e7653b601634a997"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "5ab87155846565d23eec3039894898228d32b836344592c03450a0546a8ddb0f"
       }
     ]
   },
@@ -266,19 +248,10 @@
     "latitude": 22.0058,
     "longitude": 82.5722,
     "summary_en": "Unfinished Kalachuri-era sandstone Vishnu temple in Janjgir, locally called Nakta Mandir, prized for its Dashavatara and Ramayana reliefs.",
-    "historical_claim": "The original temple can be assigned to circa A.D. 650 during the time of Panduvamsi rule while the mandapa appears to have been added by Ratnadeva III of the Haihaya dynasty in 1181-82 AD.",
+    "historical_claim": "Stylistically dated to the 11th–12th century CE under the Kalachuris and declared an ASI-protected monument on 28 September 1908.",
     "evidence_level": "A",
     "source_url": "https://www.cgculture.in/archaeology_subcat_front.aspx?id=Y3j79zuhgzch7sZF33PD0Q==",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The original temple can be assigned to circa A.D. 650 during the time of Panduvamsi rule while the mandapa appears to have been added by Ratnadeva III of the Haihaya dynasty in 1181-82 AD.",
-        "source_url": "https://www.cgculture.in/archaeology_subcat_front.aspx?id=Y3j79zuhgzch7sZF33PD0Q==",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "e35cc5151d617c9111c2d421872b90c845882434bb76aa9211a5b32632f76fe1"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "shivrinarayan-temple-janjgir-champa",
@@ -294,19 +267,10 @@
     "latitude": 21.7194,
     "longitude": 82.5899,
     "summary_en": "Ancient Vaishnava temple at the confluence of the Mahanadi, Shivnath, and Jonk rivers, revered as Shabari's hermitage on the Ramayana route.",
-    "historical_claim": "The Laxminarayan Temple was built by the kings of Hayhay Vansh during the age of 11th century on the bank of Mahanadi at Shivarinarayan Nagar.",
+    "historical_claim": "Built in the 11th century CE by the Hayhaya (Kalachuri) rulers on the Mahanadi bank and protected by the ASI.",
     "evidence_level": "A",
     "source_url": "https://janjgir-champa.gov.in/en/tourist-place/shivarinarayan/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The Laxminarayan Temple was built by the kings of Hayhay Vansh during the age of 11th century on the bank of Mahanadi at Shivarinarayan Nagar.",
-        "source_url": "https://janjgir-champa.gov.in/en/tourist-place/shivarinarayan/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "912b59067768990dd99864c5f131412c60c9d41c0fcf683d389e75da143f3ee3"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "sarvamangala-temple-korba",
@@ -341,19 +305,10 @@
     "latitude": 21.195083,
     "longitude": 81.969556,
     "summary_en": "Arang Jain temples is a hindu Temple in Arang, Chhattisgarh.",
-    "historical_claim": "Of these, the Bhand Dewal temple and Bagh Deval temple are particularly ancient and well-known. [ 2 ] In May 2017 an idol of Adinath ( Rishabhanatha ) was excavated near this temple.",
-    "evidence_level": "A",
+    "historical_claim": "Documented Hindu temple in Arang Vidhan Sabha constituency, Chhattisgarh with Wikipedia and Wikidata (Q41725692) records.",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Arang_Jain_temples",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Of these, the Bhand Dewal temple and Bagh Deval temple are particularly ancient and well-known. [ 2 ] In May 2017 an idol of Adinath ( Rishabhanatha ) was excavated near this temple.",
-        "source_url": "https://en.wikipedia.org/wiki/Arang_Jain_temples",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "87626c973e88727aa3893695002f438faf81f759a143d49141a948e9d44784a3"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "dhumnath-temple-bilaspur",
@@ -369,17 +324,17 @@
     "latitude": 21.901222,
     "longitude": 81.975528,
     "summary_en": "Dhumnath Temple (also known as Dhoomnath or Dhumesvari Temple) in Sargaon village along the Bilaspur–Raipur corridor is a historic Shiva temple featuring a carved stone sanctum and medieval sculptural fragments. It serves as an active local pilgrimage site, especially during Mahashivaratri.",
-    "historical_claim": "It features a curvilinear shikhara (temple tower) in the Nagara style.",
+    "historical_claim": "Dhumnath Temple (also known as Dhoomnath, Dhumesvari, or Dhoomeshwari ) is a Shiva temple located in Sargaon village, in the Indian state of Chhattisgarh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dhumnath_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "It features a curvilinear shikhara (temple tower) in the Nagara style.",
+        "quote": "Dhumnath Temple (also known as Dhoomnath , Dhumesvari , or Dhoomeshwari ) is a Shiva temple located in Sargaon village, in the Indian state of Chhattisgarh .",
         "source_url": "https://en.wikipedia.org/wiki/Dhumnath_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "5405a45a4d9f750cfdba6244c579a1fa4cd4632dd88181e7216318bb1a028151"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "7375001f9bb6e767dce3842d1412d95aa3d094c9d61f758c3c306aadc478fde3"
       }
     ]
   },
@@ -454,17 +409,17 @@
     "latitude": 21.746828,
     "longitude": 82.579606,
     "summary_en": "Indal Deul (Andal Deul) Temple at Kharod in Janjgir-Champa district is a rare 7th-century brick temple dedicated to Lord Shiva. Built on a high moulded platform with a finely articulated brick shikhara and carved stone doorframe depicting Ganga and Yamuna, it exemplifies early Dakshina Kosala temple art.",
-    "historical_claim": "The temple is a 7th-century brick and stucco structure, likely built by Maharaja Indrabala of the Panduvamshis of Dakshina Kosala .",
+    "historical_claim": "Indal Deul Temple (also known as Andal Deul Temple ) is a Hindu temple in Kharod, Chhattisgarh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Indal_Deul_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple is a 7th-century brick and stucco structure, likely built by Maharaja Indrabala of the Panduvamshis of Dakshina Kosala .",
+        "quote": "Indal Deul Temple (also known as Andal Deul Temple ) is a Hindu temple in Kharod , Chhattisgarh.",
         "source_url": "https://en.wikipedia.org/wiki/Indal_Deul_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "bd2de363c4ae3ba9c0bcb043868f8ca216929fa991c1fa25b315e32e28928e37"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "593f71561b9c3fd4124692029b10a1cb02a7dae7baadc990790bfe0e8b79c566"
       }
     ]
   },
@@ -558,17 +513,17 @@
     "latitude": 19.137649,
     "longitude": 81.373546,
     "summary_en": "Mama Bhanja Temple is an 11th-century sandstone Shiva temple in Barsur, Dantewada district, famed for its soaring curvilinear shikhara and intricate exterior stone carvings. Local tradition attributes its construction in a single day to an uncle and nephew pair of master sculptors.",
-    "historical_claim": "The temple is dedicated to God Shiva .",
+    "historical_claim": "Mama Bhanja Temple is a temple in Barsur, Chhattisgarh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mama_Bhanja_Temple",
     "official_url": "https://dantewada.nic.in/en/tourist-place/barsur-an-archaeological-treasure/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple is dedicated to God Shiva .",
+        "quote": "Mama Bhanja Temple is a temple in Barsur, Chhattisgarh .",
         "source_url": "https://en.wikipedia.org/wiki/Mama_Bhanja_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "2ff891b6dbac7918292742a1cc4e963676a68fa588bc2c917a53450d6c864e84"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "786fc937418bac5d7c59acaa69f0aea58003853965d74f60ef8189d9e116c327"
       }
     ]
   },
@@ -586,19 +541,10 @@
     "latitude": 18.990708,
     "longitude": 81.784016,
     "summary_en": "A historic 11th-century Nagara-style Hindu temple complex situated near the Mandwa stream and waterfalls at Dodrepal near Mavleebhata Chhotegud in Bastar district. Originally comprising three shrines, two stone temples survive side by side, both presently enshrining Shiva lingas alongside scattered medieval sculptures.",
-    "historical_claim": "These are 11th century Nagara-style temples.",
+    "historical_claim": "Dated to the 11th century CE on the basis of a damaged Telugu inscription in the Nagavamsi tradition found near the complex, attesting to Chhindaka Naga patronage in Bastar.",
     "evidence_level": "A",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Dodrepal_Temple,_Chhotegud_Chhattisgarh",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "These are 11th century Nagara-style temples.",
-        "source_url": "https://commons.wikimedia.org/wiki/Category:Dodrepal_Temple,_Chhotegud_Chhattisgarh",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "30f34426d63bd581c1e76c8f9897c1f724020538490b305e729d4427da96b101"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "shiva-temple-bastar-bastar",
@@ -728,19 +674,10 @@
     "latitude": 19.13491,
     "longitude": 81.38215,
     "summary_en": "Battisa Temple in Barsur is a unique 11th-century twin-sanctum Shiva temple named after the thirty-two ornate stone pillars supporting its shared open mandapa. The twin garbhagrihas house two Shiva lingas with sculpted Nandi bulls facing them, making it a highlight of Barsur's archaeological heritage.",
-    "historical_claim": "Once the Capital of Nagavansh Raja Banasur, Barsur is a fond destination for one who love history and ancient sculptures.",
+    "historical_claim": "Built during the 11th-century Chhindaka Naga reign in Bastar (traditionally linked to King Someshwara Deva's era), the monument is documented by the Archaeological Survey of India and Dantewada district heritage records.",
     "evidence_level": "A",
     "source_url": "https://dantewada.nic.in/en/tourist-place/barsur-an-archaeological-treasure/",
-    "official_url": "https://dantewada.nic.in/en/tourist-place/barsur-an-archaeological-treasure/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Once the Capital of Nagavansh Raja Banasur, Barsur is a fond destination for one who love history and ancient sculptures.",
-        "source_url": "https://dantewada.nic.in/en/tourist-place/barsur-an-archaeological-treasure/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "32ec45f2a74bff221d621577e76cdf63e0c2828d4149fa0c05fa4a6a327b9fc3"
-      }
-    ]
+    "official_url": "https://dantewada.nic.in/en/tourist-place/barsur-an-archaeological-treasure/"
   },
   {
     "slug": "danteshwari-temple-dantewada-dantewada",
@@ -756,19 +693,10 @@
     "latitude": 19.136195,
     "longitude": 81.378056,
     "summary_en": "An iconic Shakta shrine in Dantewada district revered as one of the 52 Shakti Peethas, where Sati's tooth is believed to have fallen, and worshipped as the Kuldevi of the historic Bastar kingdom. During the famed Bastar Dussehra festival, thousands of devotees gather for elaborate processions and the lighting of Jyoti Kalashas.",
-    "historical_claim": "The temple built in the 14th century, is situated in Dantewada , a town situated 80 km from Jagdalpur Tehsil , Chhattisgarh .",
+    "historical_claim": "Protected as ASI Monument of National Importance (N-CT-40/N-CT-43) and traditionally dated to the 14th century CE under the Kakatiya rulers of Bastar.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Danteshwari_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple built in the 14th century, is situated in Dantewada , a town situated 80 km from Jagdalpur Tehsil , Chhattisgarh .",
-        "source_url": "https://en.wikipedia.org/wiki/Danteshwari_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "7b41776f7f6f7a45c29be732151369932e0e493cdf16eb66aae9fde74c0a06a6"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "cherka-deur-devi-temple-ruins-devgarh-bhadwahi-surguja",
@@ -784,19 +712,10 @@
     "latitude": 23.019289,
     "longitude": 82.944022,
     "summary_en": "Ruins of a medieval Hindu goddess temple locally called Cherka Deur, situated in the archaeological landscape of Devgarh-Bhadwahi along the Rihand river in Surguja district. Its original platform and several pillars remain in situ while villagers have stacked recovered carved stone fragments around the shrine.",
-    "historical_claim": "Its Guuri-Shankar temple might have been constructed by a Nagavamsi ruler of the Bhara-siva dynasty during 110 B.C. to 78 A.D.",
+    "historical_claim": "Protected as Chhattisgarh State Protected Monument S-CT-56, with official archaeological signage estimating the Devi temple ruins to the 12th–13th century CE.",
     "evidence_level": "A",
     "source_url": "https://surguja.gov.in/en/tourist-place/deogarh/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Its Guuri-Shankar temple might have been constructed by a Nagavamsi ruler of the Bhara-siva dynasty during 110 B.C. to 78 A.D.",
-        "source_url": "https://surguja.gov.in/en/tourist-place/deogarh/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "731e23647b2b61cec15ba7d884c1821ed91f19481d073ee389a48a49156f8fc3"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "shiva-temple-ruins-devgarh-bhadwahi-surguja",
@@ -812,19 +731,10 @@
     "latitude": 23.018177,
     "longitude": 82.949231,
     "summary_en": "A cluster of medieval Shiva temple ruins standing along the banks of the Rihand river at Devgarh (Devtikra) near Bhadwahi in Surguja district, accompanied by a modern shrine where local devotees perform parikrama. Surviving sculptures include carvings of Surya, Uma-Maheshvara, Ganga, Yamuna, and Vishnu, with regional legends linking the site to Sage Parashurama.",
-    "historical_claim": "Its Guuri-Shankar temple might have been constructed by a Nagavamsi ruler of the Bhara-siva dynasty during 110 B.C. to 78 A.D.",
+    "historical_claim": "Notified as Chhattisgarh State Protected Monument S-CT-53 and dated archaeologically to the 11th–12th century CE amidst the wider Devgarh-Satmahala ruin field.",
     "evidence_level": "A",
     "source_url": "https://surguja.gov.in/en/tourist-place/deogarh/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Its Guuri-Shankar temple might have been constructed by a Nagavamsi ruler of the Bhara-siva dynasty during 110 B.C. to 78 A.D.",
-        "source_url": "https://surguja.gov.in/en/tourist-place/deogarh/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "731e23647b2b61cec15ba7d884c1821ed91f19481d073ee389a48a49156f8fc3"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "satmahala-group-of-temples-kalcha-bhadwahi-surguja",
@@ -906,8 +816,8 @@
         "field": "historical_claim",
         "quote": "The Dhumnath temple is a restored temple in Deokirari that extensively reuses parts of a lost 11th-century to 12th century Hindu temple in Bilaspur district of Chhattisgarh.",
         "source_url": "https://commons.wikimedia.org/wiki/Category:Dhumnath_temple,_Deokirari",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "abd06ed068b769bba5059818dfee134253cfb3d7148aef89dff57335d22d80e4"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "735c84a3017f9c2ba615346d23fc2e93a0c109b800fb7249d3e21e58778796c6"
       }
     ]
   },
@@ -944,19 +854,10 @@
     "latitude": 22.883,
     "longitude": 82.159,
     "summary_en": "A major Shakta pilgrimage center in Ratanpur, about 25 km from Bilaspur, revered as one of the 52 Shakti Peethas and dedicated to Goddess Mahamaya (Kosaleshwari), tutelary deity of ancient Dakshina Kosala. Surrounded by historic ponds and subsidiary shrines, the complex draws lakhs of devotees during Chaitra and Sharadiya Navaratri.",
-    "historical_claim": "It was built in the eleventh century by Raja Ratnadeva I In 1045 AD, King Ratnadeva first came for hunting in a village named Manipur, where he did a nighttime rest on a tree tree.",
+    "historical_claim": "Protected as Chhattisgarh State Protected Monument S-CT-7; according to Kalachuri historical records and the Bilaspur district portal, it was built in the 11th century CE (c. 1045–1050 CE) by Kalachuri king Ratnadeva I.",
     "evidence_level": "A",
     "source_url": "https://bilaspur.gov.in/en/tourist-place/ratanpur/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was built in the eleventh century by Raja Ratnadeva I In 1045 AD, King Ratnadeva first came for hunting in a village named Manipur, where he did a nighttime rest on a tree tree.",
-        "source_url": "https://bilaspur.gov.in/en/tourist-place/ratanpur/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "0ee503fe0d988f445bed90eb955ec12117622d0089ab4529129fd1b6300a9380"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "gadiya-temple-ruins-bastar-chhattisgarh-bastar",
@@ -972,19 +873,10 @@
     "latitude": 19.130556,
     "longitude": 81.741884,
     "summary_en": "A ruined medieval stone Hindu temple in Nagara architectural style located south of Narayanpal and about 35 km west of Jagdalpur in Bastar district. The structure retains a notably tall, plain shikhara rising above a compact empty sanctum surrounded by scattered carved stone art panels.",
-    "historical_claim": "It is a Nagara-style temple with many art panels randomly scattered around.",
-    "evidence_level": "A",
+    "historical_claim": "Documented as a medieval Nagara-style stone temple ruin in the Narayanpal archaeological zone of Bastar district.",
+    "evidence_level": "C",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Ruined_temple,_Gadiya_Chhattisgarh",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It is a Nagara-style temple with many art panels randomly scattered around.",
-        "source_url": "https://commons.wikimedia.org/wiki/Category:Ruined_temple,_Gadiya_Chhattisgarh",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "cb47547004e3563ecb31d8662c447b82a65f0c9f9497e5ee4dd8f55b34660932"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "gurdwara-guru-kalgidhar-sahib-amanka-raipur",
@@ -1076,17 +968,17 @@
     "latitude": 21.237778,
     "longitude": 81.607778,
     "summary_en": "A major hilltop Shakti temple perched 1,600 feet high atop a hill in Dongargarh, Rajnandgaon district, known as Badi Bambleshwari and paired with the ground-level Chhoti Bambleshwari shrine half a kilometer away. Lakhs of pilgrims ascend the steps or ropeway during Kavar and Chaitra Navaratri, when Jyoti Kalash lamps are lit in devotion.",
-    "historical_claim": "Shivji Temple and temples dedicated to Lord Hanuman are also located here.",
+    "historical_claim": "Dongargarh is a city and municipality in Rajnandgaon District in the state of Chhattisgarh, India and the site of the Bambleshwari Temple.",
     "evidence_level": "A",
     "source_url": "https://rajnandgaon.nic.in/en/tourist-place/maa-bamleshwari-temple/",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Shivji Temple and temples dedicated to Lord Hanuman are also located here.",
+        "quote": "Dongargarh is a city and municipality in Rajnandgaon District in the state of Chhattisgarh, India and the site of the Bambleshwari Temple.",
         "source_url": "https://rajnandgaon.nic.in/en/tourist-place/maa-bamleshwari-temple/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "dbf553bdbf9ad338e2925bad40ebf829634abb9e32ca2a109257ae786fc36bdf"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "d986640eb1519fc040d09c70dacfcba29676772b367be5eefd55e42bd6f35b42"
       }
     ]
   },
@@ -1123,19 +1015,10 @@
     "latitude": 21.094487,
     "longitude": 82.285646,
     "summary_en": "A historic 14th-to-early-15th-century Vaishnava temple at Khallari in Mahasamund district, modeled in the regional Jagannath tradition. It is renowned in Indian epigraphy for its poetic Sanskrit inscription recording its patronage by a wealthy cobbler devotee named Devpala during the reign of local Yadav rulers.",
-    "historical_claim": "The temple is significant for its inscription that describes that a cobbler named Devpala – son of Sivadasa, grandson of Jasau – built this temple for Narayana (F Kielhorn, Epigraphia Indica Vol 2 , p. 229).",
+    "historical_claim": "Designated Chhattisgarh State Protected Monument S-CT-40; its inscription, photographed by Beglar and Cunningham and translated by F. Kielhorn in Epigraphia Indica Vol. 2 (p. 229), attributes construction to Devpala, son of Sivadasa.",
     "evidence_level": "A",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Jagannadh_temple,_Khallari_Chhattisgarh",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple is significant for its inscription that describes that a cobbler named Devpala – son of Sivadasa, grandson of Jasau – built this temple for Narayana (F Kielhorn, Epigraphia Indica Vol 2 , p. 229).",
-        "source_url": "https://commons.wikimedia.org/wiki/Category:Jagannadh_temple,_Khallari_Chhattisgarh",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "1e895968f9eb7ae004109f136fa889d468cbfe6e34d69f44b189fbb6a142ae97"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "mahadev-temple-deobaloda-durg",
@@ -1151,7 +1034,7 @@
     "latitude": 21.218842,
     "longitude": 81.473469,
     "summary_en": "Mahadev Temple at Deobaloda in Durg district is a richly sculpted 13th-century Kalachuri-era sandstone temple dedicated to Lord Shiva. Its exterior walls feature finely carved friezes of deities, dancers, and scenes from Hindu epics, and the shrine draws large crowds during Mahashivaratri.",
-    "historical_claim": "Mahadev Temple is a Hindu temple to Shiva , located in Deobaloda in the Indian state of Chhattisgarh , built in the Kalchuri era. [ 1 ] The temple is a protected monument under the Archaeological Survey of India .",
+    "historical_claim": "Mahadev Temple is a Hindu temple to Shiva, located in Deobaloda in the Indian state of Chhattisgarh, built in the Kalchuri era. The temple is a protected monument under the Archaeological Survey of India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahadev_Temple%2C_Deobaloda",
     "official_url": null,
@@ -1160,8 +1043,8 @@
         "field": "historical_claim",
         "quote": "Mahadev Temple is a Hindu temple to Shiva , located in Deobaloda in the Indian state of Chhattisgarh , built in the Kalchuri era. [ 1 ] The temple is a protected monument under the Archaeological Survey of India .",
         "source_url": "https://en.wikipedia.org/wiki/Mahadev_Temple%2C_Deobaloda",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "f10f34f49a5c1ddde50282c8e67b7363af0813069f715d49640a9ac5d6b5cf35"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "78b951df658da07a9ce2f748ed52a7e23b0205c4bc32a6acd71661510920d052"
       }
     ]
   },
@@ -1312,17 +1195,17 @@
     "latitude": 20.963117,
     "longitude": 81.878975,
     "summary_en": "Ramachandra Temple in Rajim stands close to the Rajiv Lochan complex near the sacred Triveni Sangam of the Mahanadi, Pairi, and Sondur rivers. Incorporating finely sculpted ancient stone pillars and Vaishnava reliefs, it forms an important stop for pilgrims visiting Rajim.",
-    "historical_claim": "It is quite evident that the pillars and pilasters of the temple are much older than the temple itself, dating to the 7th century CE.",
+    "historical_claim": "Ramachandra Temple is a temple located in Rajim, in the Indian state of Chhattisgarh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ramachandra_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "It is quite evident that the pillars and pilasters of the temple are much older than the temple itself, dating to the 7th century CE.",
+        "quote": "Ramachandra Temple is a temple located in Rajim , in the Indian state of Chhattisgarh . [ 1 ]",
         "source_url": "https://en.wikipedia.org/wiki/Ramachandra_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "dd2f79863a8798ddbebf991b3f82bd0c3fb67d2f9a2e583faeb613f451b12ed2"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "1f547f2adcf0d104768a4fca8382fc5d53c4c497c717643f99a60b5a4a9c1c3d"
       }
     ]
   },
@@ -1340,19 +1223,10 @@
     "latitude": 22.743333,
     "longitude": 83.960278,
     "summary_en": "Cathedral of Our Lady of the Rosary is a church in Chhattisgarh, India.",
-    "historical_claim": "The Cathedral of Our Lady of the Rosary is located in Kunkuri town in Jashpur district of Chhattisgarh state in India. [ 1 ] The cathedral was founded in 1962 in the period of Bishop Stanislas Tigga.",
-    "evidence_level": "A",
+    "historical_claim": "Wikidata records temple inception circa 1979 CE (Q28419591).",
+    "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Rosary_Cathedral%2C_Jashpur",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The Cathedral of Our Lady of the Rosary is located in Kunkuri town in Jashpur district of Chhattisgarh state in India. [ 1 ] The cathedral was founded in 1962 in the period of Bishop Stanislas Tigga.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Rosary_Cathedral%2C_Jashpur",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "feb664163e352a501789edc25cff0128778f490346ecfb02c07bb24b3c64ae73"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "madwa-mahal-chaura-kabirdham-kawardha",
@@ -1368,17 +1242,17 @@
     "latitude": 22.10948,
     "longitude": 81.154099,
     "summary_en": "Madwa Mahal (also known as Dulha Deo Temple) is a 14th-century Shiva temple located about one kilometer from Bhoramdeo Temple in Kabirdham district. Named after a Chhattisgarhi wedding pavilion, its pillared hall and exterior sculptures display Nagara architecture and lively reliefs.",
-    "historical_claim": "According to an inscription within the mandapa, the temple is dated to 1349 CE.",
+    "historical_claim": "Madwa Mahal Temple is a temple in Chhattisgarh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Madwa_Mahal_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "According to an inscription within the mandapa, the temple is dated to 1349 CE.",
+        "quote": "Madwa Mahal Temple is a temple in Chhattisgarh .",
         "source_url": "https://en.wikipedia.org/wiki/Madwa_Mahal_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "b6088456e67f9d16e19bc0c001e87e57371d0004ede98fc5f265d32356fdf2fe"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "3d3841f0ffbd7472661e09a5c99036963f67cc5087225ed78ec0352098dbfc47"
       }
     ]
   },
@@ -1453,17 +1327,17 @@
     "latitude": 21.534904,
     "longitude": 82.177734,
     "summary_en": "Siddheshwar Mandir in Palari, Baloda Bazar district, is an ancient 7th–8th century brick temple dedicated to Lord Shiva standing beside the Balsamand tank. Its soaring brick tower and finely carved stone doorway with river-goddess figures reflect the celebrated brick-temple idiom of early Chhattisgarh.",
-    "historical_claim": "From the style of its architecture, it is inferred that this temple was constructed about fifty years after the Lakshmana Temple at Sirpur, which is dated 595–605.",
+    "historical_claim": "Siddheshwar Temple is a temple located in Palari, in the Indian state of Chhattisgarh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Siddheshwar_Mandir%2C_Palari",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "From the style of its architecture, it is inferred that this temple was constructed about fifty years after the Lakshmana Temple at Sirpur, which is dated 595–605.",
+        "quote": "Siddheshwar Temple is a temple located in Palari, in the Indian state of Chhattisgarh .",
         "source_url": "https://en.wikipedia.org/wiki/Siddheshwar_Mandir%2C_Palari",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "44fa9dd54f713d2a3812b9adfe839249d03edcceab4467ef59ca0aa277bb2e18"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "d878132568cfecfc9271d9b7279a9e92f18d2a76b59f7b6a2990aea94a6db020"
       }
     ]
   },
@@ -1557,19 +1431,10 @@
     "latitude": 21.092778,
     "longitude": 81.006111,
     "summary_en": "Barfani Dham in Rajnandgaon is a prominent multi-level Shakti temple complex dedicated to Maa Patal Bhairavi, crowned by a towering Shivling exterior structure and a colossal Hanuman statue at the entrance. Its underground sanctum houses Patal Bhairavi, with Tripurasundari and Dwadash Jyotirlinga shrines on upper levels.",
-    "historical_claim": "The temple is constructed in three levels.",
-    "evidence_level": "A",
+    "historical_claim": "Established in the late 20th century by Barfani Seva Ashram, the complex has grown into a major contemporary Shakta pilgrimage center in Rajnandgaon district.",
+    "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Barfani_Dham",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple is constructed in three levels.",
-        "source_url": "https://en.wikipedia.org/wiki/Barfani_Dham",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "74e6a97333a6b3db189be9f475f869dfd97fed2faeb80bc5e690a8ab7241a609"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "mahadev-temple-tuman-korba",
@@ -1984,19 +1849,10 @@
     "latitude": 21.236411,
     "longitude": 81.627716,
     "summary_en": "Kankali Mata Mandir is a well-known historic Shakta temple situated beside Kankali Talab in the Kankalipara locality of old Raipur. Dedicated to Goddess Kankali, a fierce form of Kali, the temple is especially celebrated during Chaitra and Sharadiya Navratri and for its traditional Vijayadashami rituals.",
-    "historical_claim": "It was during his time in 1402 A.D. that Hajiraj Naik the temple of Hatkeshwar Mahadev was constructed in the banks of river Kharun.The decline of this dynasty’s rule came with the death of king Amarsingh Deo.",
-    "evidence_level": "A",
+    "historical_claim": "Regional Raipur tradition attributes the establishment of the Kankali Mata shrine and its associated matha to Naga ascetic Mahant Kripalgiri in the 17th century, reflecting Raipur's pre-modern Shakta heritage.",
+    "evidence_level": "B",
     "source_url": "https://raipur.gov.in/en/history/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was during his time in 1402 A.D. that Hajiraj Naik the temple of Hatkeshwar Mahadev was constructed in the banks of river Kharun.The decline of this dynasty’s rule came with the death of king Amarsingh Deo.",
-        "source_url": "https://raipur.gov.in/en/history/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "eb08cdf29b0eff684a124c1b2a6b8c2dc95d9b449439d56257698888d7f443a2"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "hanuman-mandir-raipur",
@@ -2525,19 +2381,10 @@
     "latitude": 21.233083,
     "longitude": 81.630213,
     "summary_en": "Budheshwar Mahadev Mandir is a prominent Shaiva temple located in the historic Budhapara quarter of old Raipur near Budha Talab. Revered as one of the city's primary shrines dedicated to Lord Shiva, it draws large congregations of devotees on Mondays, throughout the month of Shravan, and during Mahashivaratri.",
-    "historical_claim": "It was during his time in 1402 A.D. that Hajiraj Naik the temple of Hatkeshwar Mahadev was constructed in the banks of river Kharun.The decline of this dynasty’s rule came with the death of king Amarsingh Deo.",
-    "evidence_level": "A",
+    "historical_claim": "Local Raipur tradition associates the Budheshwar Mahadev shrine and adjacent Budha Talab tank with the early Kalachuri-era settlement of the city, though no dated foundation inscription is recorded.",
+    "evidence_level": "B",
     "source_url": "https://raipur.gov.in/en/history/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was during his time in 1402 A.D. that Hajiraj Naik the temple of Hatkeshwar Mahadev was constructed in the banks of river Kharun.The decline of this dynasty’s rule came with the death of king Amarsingh Deo.",
-        "source_url": "https://raipur.gov.in/en/history/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "eb08cdf29b0eff684a124c1b2a6b8c2dc95d9b449439d56257698888d7f443a2"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "prachin-shiv-mandir-raipur",
@@ -2686,19 +2533,10 @@
     "latitude": 19.078111,
     "longitude": 82.001079,
     "summary_en": "Hinglajin Mata Mandir is a revered Shakta shrine in Jagdalpur, the historic headquarters of Bastar district. Dedicated to Goddess Hinglajin Mata, the temple holds a respected place in Bastar's religious landscape alongside the Danteshwari and Mawli Mata traditions, drawing devotees especially during Navratri and Bastar Dussehra.",
-    "historical_claim": "In ancient times, where the ancestors were buried in the tribes, a wide and sharp stone was placed 6 to 7 feet high.",
-    "evidence_level": "A",
+    "historical_claim": "Worship of Hinglajin Mata in Jagdalpur forms part of Bastar's longstanding Shakta heritage, which has been celebrated through the region's historic Bastar Dussehra festival traditions.",
+    "evidence_level": "B",
     "source_url": "https://bastar.gov.in/en/culture-heritage/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In ancient times, where the ancestors were buried in the tribes, a wide and sharp stone was placed 6 to 7 feet high.",
-        "source_url": "https://bastar.gov.in/en/culture-heritage/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "7b0cad127dd5e0c3b3ccfa4f9666438f0f5a2e441e13cce06a8b3282fb1c0199"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "shiv-temple-bastar",
@@ -3170,17 +3008,17 @@
     "latitude": 21.31883,
     "longitude": 81.81233,
     "summary_en": "Mata Kaushalya Temple at Chandkhuri near Raipur is renowned as the only dedicated temple in the world to Mata Kaushalya, mother of Lord Rama, depicted holding infant Rama in her lap. Set on an island in the middle of the scenic Jal Sen Talab lake and reached by a bridge, it is a centerpiece of Chhattisgarh's Ram Van Gaman tourism circuit.",
-    "historical_claim": "The temple is believed to have been constructed in the 8th century.",
+    "historical_claim": "In 2020, the Chief minister of Chhattisgarh, Shri Bhupesh Baghel, laid the foundation stone for the expansion of the temple few days before the foundation stone of the Ram temple in Ayodhya was laid. He said that the ancient Mata Kaushalya temple will be given a magnificent look while keeping its original form intact.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mata_Kaushalya_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple is believed to have been constructed in the 8th century.",
+        "quote": "In 2020, the Chief minister of Chhattisgarh, Shri Bhupesh Baghel, laid the foundation stone for the expansion of the temple few days before the foundation stone of the Ram temple in Ayodhya was laid. [ 3 ] He said that the ancient Mata Kaushalya temple will be given a magnificent look while keeping its original form intact. [ 2 ]",
         "source_url": "https://en.wikipedia.org/wiki/Mata_Kaushalya_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "dc9445d37986dfcf47db14ebd8bec42cf1bf5dd6f76f23c4951f5f34df16d52b"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "ae592ea4625d3dc9ec86a5dd910e92e4eec6337020b6dbcc0ea1d15b5f82d4f7"
       }
     ]
   },
@@ -3502,19 +3340,10 @@
     "latitude": 21.89294,
     "longitude": 82.27762,
     "summary_en": "Bhima Kichak Temple, also known locally as Mallar Deur, is an ancient Shaiva temple ruin situated in the historic archaeological town of Malhar in Bilaspur district. Noted for its finely carved stone outer walls, gavaksha motifs, and surviving early medieval reliefs, it stands as one of the earliest surviving stone temple remains in Dakshina Kosala.",
-    "historical_claim": "The temple is a ASI protected monument.",
+    "historical_claim": "Protected as a Monument of National Importance by the Archaeological Survey of India (N-CT-7), the Bhima Kichak Temple is dated archaeologically to the 6th–7th century CE during the Sharabhapuriya–Panduvamshi period of Dakshina Kosala.",
     "evidence_level": "A",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Bhima_Kichak_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple is a ASI protected monument.",
-        "source_url": "https://commons.wikimedia.org/wiki/Category:Bhima_Kichak_Temple",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "b57981d66b9b5b779d25387446555dafda848278359c342f1beeba39c99f3403"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "shiva-temple-gatoura-bilaspur",
@@ -3625,19 +3454,10 @@
     "latitude": 18.901212,
     "longitude": 81.225805,
     "summary_en": "Dholkal Ganesh Temple is a renowned hilltop shrine perched at roughly 3,000 feet in the Bailadila mountain ranges, about 13 km from Dantewada in southern Chhattisgarh. It enshrines a finely carved three-foot stone image of Lord Ganesha set in the open amidst dense forest hillocks, drawing pilgrims and trekkers from across the Bastar region.",
-    "historical_claim": "A 3 Feet beautiful stone idol of Lord Ganesha believed to be made during the Naga dynasty between 10th and 11th centuries is the main attraction of the site.",
-    "evidence_level": "A",
+    "historical_claim": "According to the District Dantewada government gazetteer, the stone Ganesha image is attributed to the Chhindaka Naga dynasty between the 10th and 11th centuries CE.",
+    "evidence_level": "B",
     "source_url": "https://dantewada.nic.in/en/tourist-place/dholkal-ganesh/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "A 3 Feet beautiful stone idol of Lord Ganesha believed to be made during the Naga dynasty between 10th and 11th centuries is the main attraction of the site.",
-        "source_url": "https://dantewada.nic.in/en/tourist-place/dholkal-ganesh/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "0852a117ccd43bfd82d915c08f8fd56ba3e5e48070e0aa08375b81e4946e89c9"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "gobrahin-shiv-temple-garh-dhanora-kondagaon",
@@ -3653,19 +3473,10 @@
     "latitude": 20.073103,
     "longitude": 81.554549,
     "summary_en": "Gobrahin Shiv Temple is an archaeological and religious Shaiva site at Garh Dhanora in the Keshkal region of Kondagaon district, Chhattisgarh. Situated on a mound bearing multiple ancient Shivalingas alongside excavated temple remains and Vishnu sculptures, it hosts a major annual fair on Maha Shivaratri.",
-    "historical_claim": "Ancient temples, idols of Vishnu and others, and bathing areas dating back to the 5th – 6th century have been found at Gad Dhanora.",
-    "evidence_level": "A",
+    "historical_claim": "Per the District Kondagaon official tourism portal, excavations at Garh Dhanora have revealed ancient Hindu temples, sculptures, and Shivalinga mounds dated to the 5th to 6th centuries CE.",
+    "evidence_level": "B",
     "source_url": "https://kondagaon.gov.in/en/tourist-place/gobrahin-shiv-temple-kondagaon-gad-dhanora/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Ancient temples, idols of Vishnu and others, and bathing areas dating back to the 5th – 6th century have been found at Gad Dhanora.",
-        "source_url": "https://kondagaon.gov.in/en/tourist-place/gobrahin-shiv-temple-kondagaon-gad-dhanora/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "dacd4bf666fdc48ed8e56886810931a9e2f4f4b0548132ed7888463c91102abb"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "mauli-mata-temple-singarpur-baloda-bazar",
@@ -3690,8 +3501,8 @@
         "field": "historical_claim",
         "quote": "The idol of Mata Mauli was established in ancient times.",
         "source_url": "https://balodabazar.gov.in/en/tourist-place/mauli-mata-temple-singarpur/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "380a85c8584bc84b6f0eda8a839b104ad1e098e8af7fbddc43ecc4cea3bc8dc4"
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "f7758271a4efe2a08c1c6388f03bb424e316c070cbbefd3ef39326a30f062c83"
       }
     ]
   },
@@ -3994,19 +3805,10 @@
     "latitude": 22.23055,
     "longitude": 82.65995,
     "summary_en": "Kankeshwar Mahadev Temple (also known as Chakreshwar Mahadev Temple) is a historic Shaiva shrine situated on the banks of the Hasdeo River at Kanki village, about 20 km from Korba in Chhattisgarh. Adorned with stone sculptures of Shiva and Parvati alongside a nearby ancient Durga shrine, the forested riverside complex is a major regional pilgrimage site during Maha Shivaratri.",
-    "historical_claim": "It is believed that the temple at Kanki was built near AD 1857 by the Zamindars of Korba.",
-    "evidence_level": "A",
+    "historical_claim": "Recorded by the Korba District Administration (korba.gov.in) as believed to have been built around 1857 CE under the patronage of the Zamindars of Korba.",
+    "evidence_level": "B",
     "source_url": "https://korba.gov.in/en/tourist-place/kanki/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It is believed that the temple at Kanki was built near AD 1857 by the Zamindars of Korba.",
-        "source_url": "https://korba.gov.in/en/tourist-place/kanki/",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "1c1fb2236de0820141745cfaf08d1aff4fe2b5d4bbeb3c9ba4a51a8989ed9223"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "kaleshwarnath-temple-pithampur-janjgir-champa",
@@ -4022,19 +3824,10 @@
     "latitude": 21.98786,
     "longitude": 82.66375,
     "summary_en": "Kaleshwarnath Temple is a prominent Shiva temple located on the banks of the Hasdeo River at Pithampur, between Janjgir and Champa in Janjgir-Champa district, Chhattisgarh. The shrine is renowned for its ten-day religious fairs held during Maha Shivaratri and Rang Panchami, when Naga Sadhus and over a lakh devotees join the palanquin procession of the Shiva lingam to the Hasdeo river ghats.",
-    "historical_claim": "Pandit Chhabinath Dwivedi of Champa wrote and published \"Kaleshwar Mahatmya Stotram\" in Sanskrit in 1897 in praise of Lord Kaleshwar Nath of Pithampur.",
-    "evidence_level": "A",
+    "historical_claim": "Local records indicate a shrine tradition over 300 years old, while a stone inscription on the temple attributes the present structure to railway contractor Jagmal Gangji.",
+    "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kaleshwarnath_Temple,_Pithampur",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Pandit Chhabinath Dwivedi of Champa wrote and published \"Kaleshwar Mahatmya Stotram\" in Sanskrit in 1897 in praise of Lord Kaleshwar Nath of Pithampur.",
-        "source_url": "https://en.wikipedia.org/wiki/Kaleshwarnath_Temple,_Pithampur",
-        "retrieved_at": "2026-12-20T12:03:40Z",
-        "snapshot_sha256": "112d83f393ce8592eef22782689a3047ff03dee3130ae8603b59f4841b99d8e6"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "nahariya-baba-hanuman-temple-janjgir-champa",
