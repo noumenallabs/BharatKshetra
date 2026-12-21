@@ -105,9 +105,21 @@ describe("Accessibility: Radix Dialog primitives and ARIA semantics", () => {
     assert.match(mediaSrc, /(?:closeLabel|aria-label)="Close preview"/);
   });
 
-  it("exposes aria-expanded on admin mobile menu toggle and live region semantics on admin toasts", () => {
+  it("exposes aria-expanded on admin mobile menu toggle, supports close button/backdrop/Escape dismissal, and live region semantics on admin toasts", () => {
     const layoutSrc = readSrc("src/app/admin/layout.tsx");
     assert.match(layoutSrc, /aria-expanded=\{mobileMenuOpen\}/);
+    assert.match(layoutSrc, /ref=\{menuToggleRef\}/);
+    assert.match(
+      layoutSrc,
+      /<button[\s\S]*?type="button"[\s\S]*?aria-label="Close navigation menu"[\s\S]*?<X\b/,
+    );
+    assert.match(
+      layoutSrc,
+      /aria-hidden="true"[\s\S]*?onClick=\{\(\) => setMobileMenuOpen\(false\)\}[\s\S]*?fixed inset-0 z-\[45\][\s\S]*?md:hidden/,
+    );
+    assert.match(layoutSrc, /addEventListener\("keydown",\s*handleKeyDown\)/);
+    assert.match(layoutSrc, /event\.key === "Escape"/);
+    assert.match(layoutSrc, /menuToggleRef\.current\?\.focus\(\)/);
     assert.match(layoutSrc, /role="status"/);
     assert.match(layoutSrc, /aria-live="polite"/);
     assert.match(layoutSrc, /role=\{isError \? "alert" : undefined\}/);
