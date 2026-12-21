@@ -121,6 +121,7 @@
   gap: 10px;
   height: 44px;
   padding: 0 18px;
+  border: 1px solid transparent;
   border-radius: 4px;
   background: var(--color-text-primary);
   color: var(--color-canvas);
@@ -131,6 +132,12 @@
 
 .directions:hover {
   background: var(--color-text-secondary);
+}
+
+@media (forced-colors: active) {
+  .directions {
+    border-color: ButtonBorder;
+  }
 }
 
 .grid {

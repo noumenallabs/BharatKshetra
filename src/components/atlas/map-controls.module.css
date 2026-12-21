@@ -49,6 +49,16 @@
   background: var(--color-text-secondary);
 }
 
+@media (forced-colors: active) {
+  .control.following,
+  .control.following:hover {
+    border-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    color: Highlight;
+  }
+}
+
 /* Tracking, but the user has panned or zoomed away: ink frame, tap to recentre */
 .control.detached::before {
   content: "";

@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback, Suspense } from "react";
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+  Suspense,
+} from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -121,7 +127,11 @@ function normalizeFilterParam(raw: string | null): string {
 
 function normalizeTypeParam(raw: string | null): TypeFilter {
   const normalized = (raw || "").trim().toLowerCase();
-  if (normalized === "temple" || normalized === "district" || normalized === "route") {
+  if (
+    normalized === "temple" ||
+    normalized === "district" ||
+    normalized === "route"
+  ) {
     return normalized;
   }
   if (normalized === "circuit") return "route";
@@ -132,9 +142,17 @@ function mapApiItems(items: ApiSearchItem[]): SearchResult[] {
   // Every result opens its own page (spec 8.7); a hit with no page is left out.
   return items.flatMap((it) => {
     const kind = normaliseKind(it.kind);
-    const url = searchResultHref({ kind, slug: it.slug, stateSlug: it.stateSlug });
+    const url = searchResultHref({
+      kind,
+      slug: it.slug,
+      stateSlug: it.stateSlug,
+    });
     if (!url) return [];
-    const mapUrl = searchResultMapHref({ kind, slug: it.slug, stateSlug: it.stateSlug });
+    const mapUrl = searchResultMapHref({
+      kind,
+      slug: it.slug,
+      stateSlug: it.stateSlug,
+    });
     const type: ResultType =
       kind === "circuit"
         ? "route"
@@ -379,7 +397,9 @@ function SearchContent() {
         const mapped = mapApiItems(items);
         setLiveResults((prev) => {
           const existing = prev ?? [];
-          const seen = new Set(existing.map((item) => `${item.type}-${item.id}`));
+          const seen = new Set(
+            existing.map((item) => `${item.type}-${item.id}`),
+          );
           const appended = mapped.filter(
             (item) => !seen.has(`${item.type}-${item.id}`),
           );
@@ -748,8 +768,8 @@ function SearchContent() {
                 aria-pressed={selectedType === t}
                 className={`px-3 py-1.5 rounded-[4px] text-[12.5px] font-semibold capitalize transition-colors ${
                   selectedType === t
-                    ? "border border-text-primary bg-text-primary text-surface"
-                    : "border border-border bg-surface hover:border-border-hover text-text-primary"
+                    ? "border border-text-primary bg-text-primary text-surface forced-colors:border-[Highlight] forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:-outline-offset-2"
+                    : "border border-border bg-surface hover:border-border-hover text-text-primary forced-colors:border-[ButtonBorder]"
                 }`}
               >
                 {selectedType === t ? "✓ " : ""}
@@ -775,8 +795,8 @@ function SearchContent() {
                 aria-pressed={selectedSetting === opt.value}
                 className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors ${
                   selectedSetting === opt.value
-                    ? "border border-accent-brass bg-accent-brass text-surface"
-                    : "border border-border bg-surface hover:border-border-hover text-text-muted"
+                    ? "border border-accent-brass bg-accent-brass text-surface forced-colors:border-[Highlight] forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:-outline-offset-2"
+                    : "border border-border bg-surface hover:border-border-hover text-text-muted forced-colors:border-[ButtonBorder]"
                 }`}
               >
                 {selectedSetting === opt.value ? "✓ " : ""}
@@ -800,8 +820,8 @@ function SearchContent() {
               aria-pressed={selectedTradition === "all"}
               className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors ${
                 selectedTradition === "all"
-                  ? "border border-accent-brass bg-accent-brass text-surface"
-                  : "border border-border bg-surface hover:border-border-hover text-text-muted"
+                  ? "border border-accent-brass bg-accent-brass text-surface forced-colors:border-[Highlight] forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:-outline-offset-2"
+                  : "border border-border bg-surface hover:border-border-hover text-text-muted forced-colors:border-[ButtonBorder]"
               }`}
             >
               {selectedTradition === "all" ? "✓ " : ""}
@@ -817,8 +837,8 @@ function SearchContent() {
                 aria-pressed={selectedTradition === opt.value}
                 className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors ${
                   selectedTradition === opt.value
-                    ? "border border-accent-brass bg-accent-brass text-surface"
-                    : "border border-border bg-surface hover:border-border-hover text-text-muted"
+                    ? "border border-accent-brass bg-accent-brass text-surface forced-colors:border-[Highlight] forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:-outline-offset-2"
+                    : "border border-border bg-surface hover:border-border-hover text-text-muted forced-colors:border-[ButtonBorder]"
                 }`}
               >
                 {selectedTradition === opt.value ? "✓ " : ""}
@@ -849,10 +869,7 @@ function SearchContent() {
                 }
                 className="px-2.5 py-1.5 rounded-[4px] text-xs font-medium border border-border hover:border-border-hover bg-surface text-text-primary transition-colors"
               >
-                <option
-                  value="all"
-                  lang={locale === "te" ? "te" : undefined}
-                >
+                <option value="all" lang={locale === "te" ? "te" : undefined}>
                   {locale === "en" ? "All States" : "అన్ని రాష్ట్రాలు"}
                 </option>
                 {stateOptions.map((st) => (
@@ -969,7 +986,7 @@ function SearchContent() {
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-[4px] text-[13px] font-semibold transition-colors"
+                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border border-transparent forced-colors:border-[ButtonBorder] rounded-[4px] text-[13px] font-semibold transition-colors"
               >
                 Clear filters
               </button>
@@ -986,7 +1003,7 @@ function SearchContent() {
               <button
                 type="button"
                 onClick={clearAllFilters}
-                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-[4px] text-[13px] font-semibold transition-colors"
+                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border border-transparent forced-colors:border-[ButtonBorder] rounded-[4px] text-[13px] font-semibold transition-colors"
               >
                 Clear search
               </button>
@@ -1040,8 +1057,7 @@ function SearchContent() {
                         setRecentSearches(
                           saveRecentSearch({
                             id: `${item.type === "route" ? "circuit" : item.type}:${item.id}`,
-                            kind:
-                              item.type === "route" ? "circuit" : item.type,
+                            kind: item.type === "route" ? "circuit" : item.type,
                             label: item.titleEn,
                             labelTe: item.titleTe,
                             subtitle: item.subtitle,
@@ -1060,13 +1076,13 @@ function SearchContent() {
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 mb-1 flex-wrap">
                           <span
-                            className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[4px] bg-surface-alt ${typeBadgeClass}`}
+                            className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[4px] border border-transparent forced-colors:border-[CanvasText] bg-surface-alt ${typeBadgeClass}`}
                           >
                             {item.type}
                           </span>
 
                           {settingLabel && (
-                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-status-unverified-wash text-accent-brass">
+                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] border border-transparent forced-colors:border-[CanvasText] bg-status-unverified-wash text-accent-brass">
                               {settingLabel}
                             </span>
                           )}
