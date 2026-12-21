@@ -17,7 +17,7 @@ export interface UrbanTempleRecord {
   latitude: number;
   longitude: number;
   summary_en: string;
-  historical_claim: string;
+  historical_claim?: string | null;
   evidence_level: "A" | "B" | "C" | "D";
   source_url: string;
   official_url?: string | null;
@@ -133,7 +133,9 @@ function main() {
       if (!r.summary_en || r.summary_en.trim().length < 20) {
         errors.push(`${tag}: summary_en too short`);
       }
-      if (!r.historical_claim || r.historical_claim.trim().length < 15) {
+      // History is optional: a pin (name + location) needs none, and an
+      // invented one is worse than a blank (docs/data/pipeline.md, rule G1).
+      if (r.historical_claim && r.historical_claim.trim().length < 15) {
         errors.push(`${tag}: historical_claim too short`);
       }
 
