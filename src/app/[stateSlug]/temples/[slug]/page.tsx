@@ -49,9 +49,11 @@ export async function generateMetadata({
         ? detail.districtNameTe || detail.districtName || ""
         : detail.districtName || "";
     const brand = translate("app_name", locale);
-    const fullTitle = districtName
-      ? `${primary}${secondary ? ` (${secondary})` : ""} — ${districtName} | ${brand}`
-      : `${primary} | ${brand}`;
+    // The layout's title template adds the brand; only the absolute Telugu title carries it here.
+    const baseTitle = districtName
+      ? `${primary}${secondary ? ` (${secondary})` : ""} — ${districtName}`
+      : primary;
+    const fullTitle = `${baseTitle} | ${brand}`;
     const publishedRecord = published as {
       summary?: { en?: string; te?: string };
     };
@@ -64,7 +66,7 @@ export async function generateMetadata({
         ? detail.overviewTe || detail.overview
         : detail.overview) || "";
     return {
-      title: locale === "te" ? { absolute: fullTitle } : fullTitle,
+      title: locale === "te" ? { absolute: fullTitle } : baseTitle,
       description: localizedSummary ?? overview.slice(0, 160),
     };
   } catch {

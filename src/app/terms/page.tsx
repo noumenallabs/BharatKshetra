@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Terms of Use — Bharat Kshetra",
+  title: "Terms of Use",
   description:
     "Terms and conditions for utilizing the Bharat Kshetra living temple atlas and datasets.",
 };

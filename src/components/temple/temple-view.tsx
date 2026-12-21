@@ -223,6 +223,9 @@ export function CanonicalTempleView({
         },
       ]
     : [];
+  // The record's "deity" is its tradition today (Shaiva, Vaishnava); the placeholder is not shown.
+  const tradition =
+    clean(temple.deity) === "Hindu Sacred Kshetram" ? null : deityName;
   const visit = temple.visit ?? {};
   const isCommunity = temple.evidenceTier === "community_attributed";
   const history = temple.history ?? [];
@@ -368,8 +371,8 @@ export function CanonicalTempleView({
               </h2>
               <dl className={styles.dl}>
                 <div>
-                  <dt>{t("temple_label_deity")}</dt>
-                  <dd>{deityName ?? notVerified}</dd>
+                  <dt>{t("temple_label_tradition")}</dt>
+                  <dd>{tradition ?? notVerified}</dd>
                 </div>
                 <div>
                   <dt>{t("temple_label_district")}</dt>

@@ -46,3 +46,4 @@ docs/release/evidence/
 # Terraform working files (terraform:validate runs init -backend=false)
 .terraform/
 .terraform.lock.hcl
+visual-snapshots/
