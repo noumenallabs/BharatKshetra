@@ -13,6 +13,7 @@ export default function NewTemplePage() {
   return (
     <AdminBackPageShell backHref="/admin/temples" backLabel="Back to Temples">
       <TempleEditorForm
+        key={`create-${templesScope}`}
         mode="create"
         layout="page"
         defaultStateSlug={templesScope}

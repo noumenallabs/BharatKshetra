@@ -764,6 +764,26 @@ export function AtlasMap({
           .then((mod: any) => {
             if (cancelled) return;
             const instance = mod.default ?? mod;
+            try {
+              const supported =
+                typeof (instance as { supported?: () => boolean })
+                  .supported === "function"
+                  ? (instance as { supported: () => boolean }).supported()
+                  : true;
+              if (!supported) {
+                setWebglSupported(false);
+                setFallbackMode(true);
+                setMapError(
+                  "WebGL not supported — falling back to DistrictList from public-catalog-service",
+                );
+                return;
+              }
+            } catch {
+              setWebglSupported(false);
+              setFallbackMode(true);
+              setMapError("WebGL probe failed — fallback to DistrictList");
+              return;
+            }
             setMaplibregl(instance);
             // register pmtiles protocol with the loaded instance
             import("@/lib/tiles/pmtiles-protocol")
@@ -1139,29 +1159,6 @@ export function AtlasMap({
     };
   }, []);
 
-  // Branch 1: WebGL probe before mount — maplibregl.supported() check (after dynamic load)
-  useEffect(() => {
-    if (!maplibregl) return;
-    try {
-      const supported =
-        typeof (maplibregl as unknown as { supported?: () => boolean })
-          .supported === "function"
-          ? (maplibregl as unknown as { supported: () => boolean }).supported()
-          : true;
-      if (!supported) {
-        setWebglSupported(false);
-        setFallbackMode(true);
-        setMapError(
-          "WebGL not supported — falling back to DistrictList from public-catalog-service",
-        );
-      }
-    } catch {
-      setWebglSupported(false);
-      setFallbackMode(true);
-      setMapError("WebGL probe failed — fallback to DistrictList");
-    }
-  }, [maplibregl]);
-
   // Branch 7: empty districts guard — fallback to list with message
   useEffect(() => {
     if (!districts || districts.length === 0) {
@@ -1188,19 +1185,7 @@ export function AtlasMap({
     }
     if (!mapContainer.current || initializedRef.current) return;
     initializedRef.current = true;
-
-    // Additional WebGL guard before construction — ensures maplibregl.supported() before mount
-    if (
-      typeof (maplibregl as unknown as { supported?: () => boolean })
-        .supported === "function" &&
-      !(maplibregl as unknown as { supported: () => boolean }).supported()
-    ) {
-      setWebglSupported(false);
-      setFallbackMode(true);
-      setMapError("WebGL not supported at mount time");
-      initializedRef.current = false;
-      return;
-    }
+    let initCancelled = false;
 
     try {
       // Positron is OpenFreeMap's raster-free vector basemap (eliminates ~1.2 MB of ne2sr PNGs + 119 KB sprite sheet)
@@ -2186,17 +2171,25 @@ export function AtlasMap({
       // Branch 5: initialization exception — catch worker crash / constructor failure -> fallback + toast, including 429 handling
       const msg = err instanceof Error ? err.message : String(err);
       console.error("MapLibre initialization failed:", err);
-      if (msg.includes("429") || msg.toLowerCase().includes("rate limit")) {
-        showToast(
-          "Map initialization rate limited (429). Showing district list fallback.",
-        );
-      } else {
-        showToast("Map failed to initialize — showing district list fallback.");
-      }
-      setMapError(msg);
-      setFallbackMode(true);
       initializedRef.current = false;
-      setMapReady(false);
+      queueMicrotask(() => {
+        if (initCancelled) return;
+        if (msg.includes("429") || msg.toLowerCase().includes("rate limit")) {
+          showToast(
+            "Map initialization rate limited (429). Showing district list fallback.",
+          );
+        } else {
+          showToast(
+            "Map failed to initialize — showing district list fallback.",
+          );
+        }
+        setMapError(msg);
+        setFallbackMode(true);
+        setMapReady(false);
+      });
+      return () => {
+        initCancelled = true;
+      };
     }
   }, [
     maplibregl,

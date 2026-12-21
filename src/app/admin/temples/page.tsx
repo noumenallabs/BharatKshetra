@@ -105,34 +105,30 @@ function AdminTemplesContent() {
   const [archiveError, setArchiveError] = useState<string | null>(null);
 
   // Sync URL query params (?status=..., ?state=..., ?action=new) on navigation
-  const prevUrlParamsRef = useRef(searchParams.toString());
-  useEffect(() => {
-    const currentParamsStr = searchParams.toString();
-    if (currentParamsStr !== prevUrlParamsRef.current) {
-      prevUrlParamsRef.current = currentParamsStr;
+  const currentParamsStr = searchParams.toString();
+  const [prevUrlParams, setPrevUrlParams] = useState(currentParamsStr);
+  if (currentParamsStr !== prevUrlParams) {
+    setPrevUrlParams(currentParamsStr);
 
-      const paramStatus = searchParams.get("status");
-      setSelectedStatus(
-        paramStatus && VALID_STATUSES.has(paramStatus) ? paramStatus : "all",
-      );
+    const paramStatus = searchParams.get("status");
+    setSelectedStatus(
+      paramStatus && VALID_STATUSES.has(paramStatus) ? paramStatus : "all",
+    );
 
-      const paramState =
-        searchParams.get("state") || searchParams.get("stateSlug");
-      const nextState =
-        paramState && paramState.trim() ? paramState.trim() : "all";
-      setSelectedState((prev) => {
-        if (prev !== nextState) {
-          setSelectedDistrict("all");
-        }
-        return nextState;
-      });
+    const paramState =
+      searchParams.get("state") || searchParams.get("stateSlug");
+    const nextState =
+      paramState && paramState.trim() ? paramState.trim() : "all";
+    if (selectedState !== nextState) {
+      setSelectedState(nextState);
+      setSelectedDistrict("all");
     }
 
     if (searchParams.get("action") === "new") {
       setEditingTemple(null);
       setEditorMode("create");
     }
-  }, [searchParams]);
+  }
 
   // Trigger server-side catalog query whenever any filter, sort, or debounced search changes
   useEffect(() => {
@@ -701,6 +697,11 @@ function AdminTemplesContent() {
           className="w-full lg:w-[500px] xl:w-[520px] shrink-0 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] rounded-lg border border-border shadow-[0_8px_30px_rgba(36,32,27,0.1)] overflow-hidden flex flex-col"
         >
           <TempleEditorForm
+            key={
+              editorMode === "edit" && editingTemple
+                ? `edit-${editingTemple.id}-${editingTemple.slug}`
+                : `create-${selectedState}`
+            }
             mode={editorMode}
             layout="drawer"
             initialTemple={editingTemple}

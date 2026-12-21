@@ -1,6 +1,6 @@
 "use client";
 
-import React, { use, useEffect, useState } from "react";
+import React, { use, useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useAdmin } from "@/lib/admin/admin-context";
@@ -19,23 +19,27 @@ export default function EditTemplePage({
   const resolvedParams = use(params);
   const { temples, templesLoading, deleteTemple } = useAdmin();
 
-  const [temple, setTemple] = useState<AdminTemple | null>(null);
-  const [fetchingFallback, setFetchingFallback] = useState(false);
+  const idOrSlug = resolvedParams.id;
+  const cachedTemple = useMemo<AdminTemple | null>(() => {
+    const found = temples.find((t) => t.id === idOrSlug || t.slug === idOrSlug);
+    return found ? JSON.parse(JSON.stringify(found)) : null;
+  }, [temples, idOrSlug]);
+
+  const [fallbackState, setFallbackState] = useState<{
+    id: string;
+    temple: AdminTemple | null;
+    done: boolean;
+  }>({ id: "", temple: null, done: false });
   const [showArchiveModal, setShowArchiveModal] = useState(false);
   const [isArchiving, setIsArchiving] = useState(false);
   const [archiveError, setArchiveError] = useState<string | null>(null);
 
   useEffect(() => {
-    const idOrSlug = resolvedParams.id;
-    const found = temples.find((t) => t.id === idOrSlug || t.slug === idOrSlug);
-    if (found) {
-      setTemple(JSON.parse(JSON.stringify(found)));
-      return;
-    }
+    if (cachedTemple) return;
 
     let cancelled = false;
-    setFetchingFallback(true);
     (async () => {
+      let resolved: AdminTemple | null = null;
       try {
         const res = await fetch(
           `/api/v1/temples/${encodeURIComponent(idOrSlug)}`,
@@ -196,18 +200,26 @@ export default function EditTemplePage({
           isFeatured: td.isFeatured ?? false,
           updatedAt: td.updatedAt ?? td.publishedAt ?? new Date().toISOString(),
         };
-        if (!cancelled) setTemple(mapped);
+        resolved = mapped;
       } catch {
         // remain not found
       } finally {
-        if (!cancelled) setFetchingFallback(false);
+        if (!cancelled) {
+          setFallbackState({ id: idOrSlug, temple: resolved, done: true });
+        }
       }
     })();
 
     return () => {
       cancelled = true;
     };
-  }, [resolvedParams.id, temples]);
+  }, [idOrSlug, cachedTemple]);
+
+  const temple =
+    cachedTemple ??
+    (fallbackState.id === idOrSlug ? fallbackState.temple : null);
+  const fetchingFallback =
+    !cachedTemple && !(fallbackState.id === idOrSlug && fallbackState.done);
 
   const handleConfirmArchive = async () => {
     if (!temple || isArchiving) return;
@@ -258,6 +270,7 @@ export default function EditTemplePage({
   return (
     <AdminBackPageShell backHref="/admin/temples" backLabel="Back to Temples">
       <TempleEditorForm
+        key={`edit-${temple.id}-${temple.slug}`}
         mode="edit"
         layout="page"
         initialTemple={temple}

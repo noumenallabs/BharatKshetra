@@ -157,17 +157,25 @@ export function TempleDrawer({
   onSelectTemple,
 }: TempleDrawerProps) {
   const te = locale === "te";
-  const [activeTab, setActiveTab] = useState<
-    "overview" | "history" | "speciality" | "visit"
-  >("overview");
-  const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "error">(
-    "idle",
-  );
+  const [tabState, setTabState] = useState<{
+    templeId: string | null;
+    tab: "overview" | "history" | "speciality" | "visit";
+  }>({ templeId, tab: "overview" });
+  const activeTab = tabState.templeId === templeId ? tabState.tab : "overview";
+  const setActiveTab = (
+    tab: "overview" | "history" | "speciality" | "visit",
+  ) => {
+    setTabState({ templeId, tab });
+  };
+  const [shareState, setShareState] = useState<{
+    templeId: string | null;
+    status: "idle" | "copied" | "error";
+  }>({ templeId, status: "idle" });
+  const shareStatus =
+    shareState.templeId === templeId ? shareState.status : "idle";
   const bodyRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
-    setShareStatus("idle");
-    setActiveTab("overview");
     if (bodyRef.current) {
       bodyRef.current.scrollTop = 0;
     }
@@ -429,6 +437,20 @@ export function TempleDrawer({
   const handleShare = async () => {
     if (!temple) return;
     const url = window.location.href;
+    const currentId = templeId;
+    const setStatusForCurrent = (
+      status: "copied" | "error",
+      delayMs: number,
+    ) => {
+      setShareState({ templeId: currentId, status });
+      setTimeout(() => {
+        setShareState((prev) =>
+          prev.templeId === currentId
+            ? { templeId: currentId, status: "idle" }
+            : prev,
+        );
+      }, delayMs);
+    };
     try {
       if (typeof navigator.share === "function") {
         await navigator.share({ title: temple.name, url });
@@ -438,14 +460,12 @@ export function TempleDrawer({
         throw new Error("Clipboard unavailable");
       }
       await navigator.clipboard.writeText(url);
-      setShareStatus("copied");
-      setTimeout(() => setShareStatus("idle"), 3000);
+      setStatusForCurrent("copied", 3000);
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
         return;
       }
-      setShareStatus("error");
-      setTimeout(() => setShareStatus("idle"), 3500);
+      setStatusForCurrent("error", 3500);
     }
   };
 

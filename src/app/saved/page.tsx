@@ -235,12 +235,11 @@ function SavedPlacesContent() {
 
   const { language: locale } = useLanguage();
 
-  const [liveTemples, setLiveTemples] = useState<Record<
-    string,
-    TempleDetail
-  > | null>(null);
-  const [isLoadingTemples, setIsLoadingTemples] = useState(false);
-  const [missingIds, setMissingIds] = useState<string[]>([]);
+  const [fetchState, setFetchState] = useState<{
+    key: string;
+    temples: Record<string, TempleDetail>;
+    missingIds: string[];
+  }>({ key: "", temples: {}, missingIds: [] });
   const [copiedShare, setCopiedShare] = useState(false);
   const [exportedMd, setExportedMd] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
@@ -290,16 +289,15 @@ function SavedPlacesContent() {
     }, 3500);
   }, []);
 
+  const activeKey =
+    activeIds.length > 0 ? `${locale}:${activeIds.join(",")}` : "";
+
   // Fetch published temple details for all IDs in view
   useEffect(() => {
-    if (activeIds.length === 0) {
-      setLiveTemples({});
-      setMissingIds([]);
-      setIsLoadingTemples(false);
+    if (!activeKey) {
       return;
     }
     const ctrl = new AbortController();
-    setIsLoadingTemples(true);
     Promise.allSettled(
       activeIds.map((id) =>
         fetch(`/api/v1/temples/${encodeURIComponent(id)}?locale=${locale}`, {
@@ -334,18 +332,30 @@ function SavedPlacesContent() {
             miss.push(id);
           }
         });
-        setLiveTemples(map);
-        setMissingIds(miss);
-        setIsLoadingTemples(false);
+        setFetchState({ key: activeKey, temples: map, missingIds: miss });
       })
       .catch(() => {
         if (ctrl.signal.aborted) return;
-        setLiveTemples({});
-        setMissingIds(activeIds.slice());
-        setIsLoadingTemples(false);
+        setFetchState({
+          key: activeKey,
+          temples: {},
+          missingIds: activeIds.slice(),
+        });
       });
     return () => ctrl.abort();
-  }, [activeIds, locale, registerTempleIdentity]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeKey, locale, registerTempleIdentity]);
+
+  const liveTemples = useMemo<Record<string, TempleDetail>>(
+    () => (activeKey && fetchState.key === activeKey ? fetchState.temples : {}),
+    [activeKey, fetchState],
+  );
+  const missingIds = useMemo<string[]>(
+    () =>
+      activeKey && fetchState.key === activeKey ? fetchState.missingIds : [],
+    [activeKey, fetchState],
+  );
+  const isLoadingTemples = Boolean(activeKey) && fetchState.key !== activeKey;
 
   // Ordered resolved temples with their true 0-based index in activeIds
   const resolvedEntries = useMemo(() => {
