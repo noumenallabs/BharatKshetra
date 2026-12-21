@@ -279,10 +279,18 @@
     "latitude": 15.527453,
     "longitude": 73.877886,
     "summary_en": "Chapel of St. Jerome is a documented Hindu temple dedicated to Jerome in North Goa district, Goa.",
-    "historical_claim": "Documented Hindu temple in North Goa district, Goa with Wikipedia and Wikidata (Q28179799) records.",
+    "historical_claim": "Jerome, which serves as a panel to the altar; there is above the altar the following inscription \"TO JESUS THE REDEEMER -YEAR 1901\".",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chapel_of_St._Jerome_(Chor%C3%A3o_Island)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Jerome, which serves as a panel to the altar; there is above the altar the following inscription \"TO JESUS THE REDEEMER -YEAR 1901\".",
+        "source_url": "https://en.wikipedia.org/wiki/Chapel_of_St._Jerome_(Chor%C3%A3o_Island)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-st-cajetan-north-goa",
@@ -298,10 +306,18 @@
     "latitude": 15.505669,
     "longitude": 73.915111,
     "summary_en": "Church of St. Cajetan is a church in Velha Goa, India.",
-    "historical_claim": "Wikidata records temple inception circa 1656 CE (Q20053751).",
+    "historical_claim": "Three Italian priests of the Theatine order arrived in India to preach Christianity in 1639.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Cajetan_Church",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Three Italian priests of the Theatine order arrived in India to preach Christianity in 1639.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Cajetan_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-st-francis-of-assisi-north-goa",
@@ -317,10 +333,18 @@
     "latitude": 15.503169,
     "longitude": 73.911379,
     "summary_en": "Church of St. Francis of Assisi is a church and cloister in Velha Goa, India.",
-    "historical_claim": "Wikidata records temple inception circa 1661 CE (Q5117224).",
+    "historical_claim": "Francis of Assisi was built in 1661 by the Portuguese in the Portuguese Viceroyalty of India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Church_and_Convent_of_St._Francis_of_Assisi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Francis of Assisi was built in 1661 by the Portuguese in the Portuguese Viceroyalty of India.",
+        "source_url": "https://en.wikipedia.org/wiki/Church_and_Convent_of_St._Francis_of_Assisi",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-our-lady-of-the-snows-north-goa",
@@ -355,10 +379,18 @@
     "latitude": 15.59,
     "longitude": 73.764,
     "summary_en": "St. Michael's Church, Anjuna is a documented Hindu temple dedicated to Hindu Deities in North Goa district, Goa.",
-    "historical_claim": "Wikidata records temple inception circa 1613 CE (Q7590657).",
+    "historical_claim": "It was built in 1613, to serve Goan Catholics in early colonial Portuguese India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Michael's_Church%2C_Anjuna",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in 1613, to serve Goan Catholics in early colonial Portuguese India.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Michael's_Church%2C_Anjuna",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "chapel-of-sacra-familia-north-goa",
@@ -374,10 +406,18 @@
     "latitude": 15.557,
     "longitude": 73.885,
     "summary_en": "Chapel of Sacra Familia is a documented Hindu temple dedicated to Holy Family in North Goa district, Goa.",
-    "historical_claim": "Documented Hindu temple in North Goa district, Goa with Wikipedia and Wikidata (Q30600531) records.",
+    "historical_claim": "The Capela da Sagrada Família, Pandavaddo, Chorão was built on a plot gifted by John Pereira and funded by Fr.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chapel_of_Sacra_Familia_(Chor%C3%A3o_Island)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Capela da Sagrada Família, Pandavaddo, Chorão was built on a plot gifted by John Pereira and funded by Fr.",
+        "source_url": "https://en.wikipedia.org/wiki/Chapel_of_Sacra_Familia_(Chor%C3%A3o_Island)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-our-lady-of-the-rosary-north-goa",
@@ -393,10 +433,18 @@
     "latitude": 15.501743,
     "longitude": 73.904946,
     "summary_en": "Church of Our Lady of the Rosary is a documented Hindu temple dedicated to Hindu Deities in North Goa district, Goa.",
-    "historical_claim": "Wikidata records temple inception circa 1543 CE (Q20047855).",
+    "historical_claim": "The main altar is dedicated to Our Lady of Rosary, with the influence of Gothic style seen in the rib vault of the Manueline style portico.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_the_Rosary%2C_Goa",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The main altar is dedicated to Our Lady of Rosary, with the influence of Gothic style seen in the rib vault of the Manueline style portico.",
+        "source_url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_the_Rosary%2C_Goa",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sharvani-devasthan-north-goa",
@@ -431,10 +479,18 @@
     "latitude": 15.523254,
     "longitude": 73.868947,
     "summary_en": "Our Lady of Grace Church is a documented Hindu temple dedicated to Hindu Deities in North Goa district, Goa.",
-    "historical_claim": "Documented Hindu temple in North Goa district, Goa with Wikipedia and Wikidata (Q28179369) records.",
+    "historical_claim": "Bernard Coutinho (1598–1648), who retained this position for 50 years.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Grace_Church_(Chor%C3%A3o_Island)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bernard Coutinho (1598–1648), who retained this position for 50 years.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Grace_Church_(Chor%C3%A3o_Island)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "capela-de-nossa-senhora-da-saude-north-goa",
@@ -507,10 +563,18 @@
     "latitude": 15.548,
     "longitude": 73.879,
     "summary_en": "St Bartholomew's Church is a documented Hindu temple dedicated to Bartholomew the Apostle in North Goa district, Goa.",
-    "historical_claim": "Documented Hindu temple in North Goa district, Goa with Wikipedia and Wikidata (Q28179735) records.",
+    "historical_claim": "Bartholomeu was built in the year 1569 by the religious of the Society of Jesus and handed over to the diocesan clergy in 1597.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_Bartholomew's_Church_(Chor%C3%A3o_Island)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bartholomeu was built in the year 1569 by the religious of the Society of Jesus and handed over to the diocesan clergy in 1597.",
+        "source_url": "https://en.wikipedia.org/wiki/St_Bartholomew's_Church_(Chor%C3%A3o_Island)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-the-saviour-of-the-world-loutulim",
@@ -545,10 +609,18 @@
     "latitude": 15.500868,
     "longitude": 73.911591,
     "summary_en": "Basilica of Bom Jesus is a church in Velha Goa, India.",
-    "historical_claim": "Wikidata records temple inception circa 1605 CE (Q391123).",
+    "historical_claim": "The next exposition is suppose to be held in the year 2024.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Bom_Jesus",
-    "official_url": "https://stfrancisxavierofficial.com/bom-jesus-goa/index.html"
+    "official_url": "https://stfrancisxavierofficial.com/bom-jesus-goa/index.html",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The next exposition is suppose to be held in the year 2024.",
+        "source_url": "https://stfrancisxavierofficial.com/bom-jesus-goa/index.html",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "three-kings-chapel-goa-goa",
@@ -564,10 +636,18 @@
     "latitude": 15.360411,
     "longitude": 73.900309,
     "summary_en": "Three Kings Chapel, Goa is a roman Catholic chapel in Goa, India.",
-    "historical_claim": "Documented Hindu temple in Goa, Goa with Wikipedia and Wikidata (Q139309114) records.",
+    "historical_claim": "However, consumed by guilt or facing the wrath of the local subjects, the third king subsequently committed suicide by consuming the remaining poison.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Three_Kings_Chapel",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "However, consumed by guilt or facing the wrath of the local subjects, the third king subsequently committed suicide by consuming the remaining poison.",
+        "source_url": "https://en.wikipedia.org/wiki/Three_Kings_Chapel",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "navdurga-temple-madkai-madkai",
@@ -602,10 +682,18 @@
     "latitude": 15.498333,
     "longitude": 73.829444,
     "summary_en": "Our Lady of the Immaculate Conception Church is a documented Hindu temple dedicated to Hindu Deities in Panaji, Goa.",
-    "historical_claim": "Wikidata records temple inception circa 1609 CE (Q7111015).",
+    "historical_claim": "The site was once the location of a colonial port landing where ships sailing from Lisbon made first call, and where sailors disembarked before proceeding further inland to Ela (now Old Goa) – the capital of Goa until the 19th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Immaculate_Conception_Church%2C_Goa",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The site was once the location of a colonial port landing where ships sailing from Lisbon made first call, and where sailors disembarked before proceeding further inland to Ela (now Old Goa) – the capital of Goa until the 19th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Immaculate_Conception_Church%2C_Goa",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "saint-sebastian-s-chapel-panaji",
@@ -678,10 +766,18 @@
     "latitude": 15.28164,
     "longitude": 73.95914,
     "summary_en": "Holy Spirit Church, Margao is a roman Catholic church in Margao, Goa, India.",
-    "historical_claim": "Wikidata records temple inception circa 1675 CE (Q55600252).",
+    "historical_claim": "The structure incorporates architectural and religious features such as bell towers, pulpits, a crucifix, a modern altar, and various other altars.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Holy_Spirit_Church%2C_Margao",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The structure incorporates architectural and religious features such as bell towers, pulpits, a crucifix, a modern altar, and various other altars.",
+        "source_url": "https://en.wikipedia.org/wiki/Holy_Spirit_Church%2C_Margao",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shantadurga-kalangutkarin-temple-goa",
@@ -716,10 +812,18 @@
     "latitude": 15.504363,
     "longitude": 73.923347,
     "summary_en": "Chapel of our Lady of the Mount is a documented Hindu temple dedicated to Hindu Deities in Tiswadi taluk, Goa.",
-    "historical_claim": "Documented Hindu temple in Tiswadi taluk, Goa with Wikipedia and Wikidata (Q28041245) records.",
+    "historical_claim": "It is one of the oldest churches in the city and was built between 1510 and 1519.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chapel_of_Our_Lady_of_the_Mount",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the oldest churches in the city and was built between 1510 and 1519.",
+        "source_url": "https://en.wikipedia.org/wiki/Chapel_of_Our_Lady_of_the_Mount",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-st-peter-tiswadi-taluk",
@@ -754,10 +858,18 @@
     "latitude": 15.4781,
     "longitude": 73.8914,
     "summary_en": "Church of St. Anne, Talaulim is a documented Hindu temple dedicated to Hindu Deities in Tiswadi taluk, Goa.",
-    "historical_claim": "Documented Hindu temple in Tiswadi taluk, Goa with Wikipedia and Wikidata (Q5117203) records.",
+    "historical_claim": "Anne began in 1577 by Monsignor Francisco de Rego (1681–1689).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Church_of_St._Anne%2C_Talaulim",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Anne began in 1577 by Monsignor Francisco de Rego (1681–1689).",
+        "source_url": "https://en.wikipedia.org/wiki/Church_of_St._Anne%2C_Talaulim",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "saint-francis-of-assisi-church-colvale-colvale",

@@ -260,10 +260,18 @@
     "latitude": 25.983856,
     "longitude": 86.795726,
     "summary_en": "Venerated Mithila Shaiva pilgrimage shrine north of Madhepura, linked to Rishi Shringi and famed for its annual Mahashivaratri fair.",
-    "historical_claim": "Referenced in the Varaha Purana; the present temple structure was built in the early 19th century by merchant Hari Charan Choudhury.",
+    "historical_claim": "According to the legend, Sringa Rishi established the Shiva lingam at the Singheshwar Asthan temple.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Singheshwar_(community_development_block)",
-    "official_url": "https://madhepura.nic.in/places-of-interest/"
+    "official_url": "https://madhepura.nic.in/places-of-interest/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the legend, Sringa Rishi established the Shiva lingam at the Singheshwar Asthan temple.",
+        "source_url": "https://madhepura.nic.in/places-of-interest/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sundernath-bihar",
@@ -298,10 +306,18 @@
     "latitude": 25.596583,
     "longitude": 85.203056,
     "summary_en": "Kamaldah Jain temple is a jain temple in the state of Bihar.",
-    "historical_claim": "Documented Hindu temple in Bihar, Bihar with Wikipedia and Wikidata (Q107556941) records.",
+    "historical_claim": "The temple houses an inscription dating back to 1792 CE.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kamaldah_Jain_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple houses an inscription dating back to 1792 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Kamaldah_Jain_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "jain-temple-kundalpur-bihar-bihar",
@@ -317,10 +333,18 @@
     "latitude": 25.148,
     "longitude": 85.444639,
     "summary_en": "Jain temple, Kundalpur (Bihar) is a jain temple in the state of Bihar.",
-    "historical_claim": "Documented Hindu temple in Bihar, Bihar with Wikipedia and Wikidata (Q108148410) records.",
+    "historical_claim": "Kundalpur was an ancient capital city ruled by the Licchavi.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Jain_temple%2C_Kundalpur_(Bihar)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kundalpur was an ancient capital city ruled by the Licchavi.",
+        "source_url": "https://en.wikipedia.org/wiki/Jain_temple%2C_Kundalpur_(Bihar)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kapileshwar-temple-bihar",
@@ -355,10 +379,18 @@
     "latitude": 19.082284,
     "longitude": 72.892886,
     "summary_en": "Our Lady of Fatima Church, Kirol is a christian Church in Kirol, Mumbai.",
-    "historical_claim": "Documented Hindu temple in Vidyavihar, Bihar with Wikipedia and Wikidata (Q38250896) records.",
+    "historical_claim": "It has a railway station with the same name on the Mumbai suburban railway on the Central Railway line.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Fatima_Church%2C_Kirol",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It has a railway station with the same name on the Mumbai suburban railway on the Central Railway line.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Fatima_Church%2C_Kirol",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "aranya-devi-temple-arrah-bihar",
@@ -393,10 +425,18 @@
     "latitude": 25.576437,
     "longitude": 85.248188,
     "summary_en": "Gurdwara Guru ka Bagh is a historic Gurdwara in Patna Sahib in memory of Guru Tegh Bahadur.",
-    "historical_claim": "Documented Hindu temple in Patna district, Bihar with Wikipedia and Wikidata (Q5619957) records.",
+    "historical_claim": "A shrine commemorative of the first meeting of Tegh Bahadur and Gobind Singh was established here.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Guru_ka_Bagh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A shrine commemorative of the first meeting of Tegh Bahadur and Gobind Singh was established here.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Guru_ka_Bagh",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-bal-lila-maini-sangat-patna",
@@ -412,10 +452,18 @@
     "latitude": 25.608,
     "longitude": 85.1675,
     "summary_en": "Gurdwara Bal Lila Maini Sangat is a documented Hindu temple dedicated to Hindu Deities in Patna district, Bihar.",
-    "historical_claim": "Wikidata records temple inception circa 1668 CE (Q5619949).",
+    "historical_claim": "A wood carving on the old front door is dated 28 August 1668, but the hall housing the sanctum and other blocks of rooms in the inner compound have been reconstructed during recent decades.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Bal_Lila_Maini_Sangat",
-    "official_url": "http://www.gurdwaraballeela.com/"
+    "official_url": "http://www.gurdwaraballeela.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A wood carving on the old front door is dated 28 August 1668, but the hall housing the sanctum and other blocks of rooms in the inner compound have been reconstructed during recent decades.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Bal_Lila_Maini_Sangat",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sahib-chacha-phagu-mal-ji-sasaram-rohtas",
@@ -583,10 +631,18 @@
     "latitude": 24.6964,
     "longitude": 84.9872,
     "summary_en": "Mahabodhi Chinese Temple is a documented Hindu temple dedicated to Hindu Deities in Gaya district, Bihar.",
-    "historical_claim": "Documented Hindu temple in Gaya district, Bihar catalogued in Wikidata (Q2267097).",
+    "historical_claim": "The railings around the Mahabodhi Temple at Bodh Gaya are ancient.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q2267097",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Mahabodhi_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The railings around the Mahabodhi Temple at Bodh Gaya are ancient.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahabodhi_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kanhaiya-ji-ka-mandir-kishanganj",

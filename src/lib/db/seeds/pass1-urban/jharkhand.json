@@ -754,10 +754,18 @@
     "latitude": 23.293333,
     "longitude": 85.440278,
     "summary_en": "Basilica of the Divine Motherhood of Our Lady is a documented Hindu temple dedicated to Mary in Jharkhand, Jharkhand.",
-    "historical_claim": "Documented Hindu temple in Jharkhand, Jharkhand with Wikipedia and Wikidata (Q4867405) records.",
+    "historical_claim": "Lievens died but his remains were sent to Ranchi in 1993, just a hundred years after this death.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basilica_of_the_Divine_Motherhood_of_Our_Lady",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Lievens died but his remains were sent to Ranchi in 1993, just a hundred years after this death.",
+        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_the_Divine_Motherhood_of_Our_Lady",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sri-sri-kalika-maharani-temple-bokaro",

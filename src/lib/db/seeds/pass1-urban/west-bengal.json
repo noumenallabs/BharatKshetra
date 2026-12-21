@@ -146,10 +146,18 @@
     "latitude": 24.1133,
     "longitude": 87.797,
     "summary_en": "Revered Shakta Siddhapith and Tantric center beside the Dwarka River in Birbhum, famed for Maa Tara and saint Bamakhepa.",
-    "historical_claim": "The present eight-roofed brick temple was built in 1818 CE (1225 BS) by Jagannath Ray of Mallarpur.",
+    "historical_claim": "তারাপীঠ মন্দির পশ্চিমবঙ্গের বীরভূম জেলার একটি মন্দির যেটি দশমহাবিদ্যার দ্বিতীয় মহাবিদ্যা তারা দেবীর প্রতি উৎসর্গীকৃত।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Tarapith_temple",
-    "official_url": null
+    "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AA%E0%A7%80%E0%A6%A0_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "তারাপীঠ মন্দির পশ্চিমবঙ্গের বীরভূম জেলার একটি মন্দির যেটি দশমহাবিদ্যার দ্বিতীয় মহাবিদ্যা তারা দেবীর প্রতি উৎসর্গীকৃত।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AA%E0%A7%80%E0%A6%A0_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "bakreshwar-temple-birbhum",
@@ -18842,10 +18850,18 @@
     "latitude": 22.4264,
     "longitude": 87.3102,
     "summary_en": "St. John's Church is a documented Hindu temple dedicated to Hindu Deities in Paschim Medinipur district, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1851 CE (Q58685657).",
+    "historical_claim": "There are several notable graves inside the St.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._John's_Church%2C_Midnapore",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There are several notable graves inside the St.",
+        "source_url": "https://en.wikipedia.org/wiki/St._John's_Church%2C_Midnapore",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ghanteshwar-temple-west-bengal",
@@ -19165,10 +19181,18 @@
     "latitude": 22.554275,
     "longitude": 88.371856,
     "summary_en": "Fatima Church is a documented Hindu temple dedicated to Hindu Deities in Kolkata, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1966 CE (Q28007387).",
+    "historical_claim": "On 4 August 1951, the Archbishop of Calcutta Ferdinand Perier gave permission to Jesuit Father Julian Henry (of St Teresa's parish) to acquire a piece of land for the construction of a place of worship in the area.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Fatima_Church%2C_Kolkata",
-    "official_url": "http://www.fatimaparish.in"
+    "official_url": "http://www.fatimaparish.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On 4 August 1951, the Archbishop of Calcutta Ferdinand Perier gave permission to Jesuit Father Julian Henry (of St Teresa's parish) to acquire a piece of land for the construction of a place of worship in the area.",
+        "source_url": "https://en.wikipedia.org/wiki/Fatima_Church%2C_Kolkata",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "osmond-memorial-church-kolkata",
@@ -19184,10 +19208,18 @@
     "latitude": 22.56027,
     "longitude": 88.36305,
     "summary_en": "Osmond Memorial Church is a documented Hindu temple dedicated to Hindu Deities in Kolkata, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1868 CE (Q7107209).",
+    "historical_claim": "Walter Marsh Osmond was an Englishman, arriving in Kolkata via Dacca (now Bangladesh) in about 1864, and worked his way up to senior partner at Mackintosh, Burn & Co, a local firm of contractor, surveyors, architects and builders, before dying in 1994.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Osmond_Memorial_Church",
-    "official_url": "http://www.osmondmemorial.com/"
+    "official_url": "http://www.osmondmemorial.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Walter Marsh Osmond was an Englishman, arriving in Kolkata via Dacca (now Bangladesh) in about 1864, and worked his way up to senior partner at Mackintosh, Burn & Co, a local firm of contractor, surveyors, architects and builders, before dying in 1994.",
+        "source_url": "https://en.wikipedia.org/wiki/Osmond_Memorial_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-the-lord-jesus-kolkata",
@@ -19203,10 +19235,18 @@
     "latitude": 22.558511,
     "longitude": 88.357743,
     "summary_en": "Church of the Lord Jesus is a documented Hindu temple dedicated to Holy Name of Jesus in Kolkata, West Bengal.",
-    "historical_claim": "Documented Hindu temple in Kolkata, West Bengal with Wikipedia and Wikidata (Q3585996) records.",
+    "historical_claim": "In Calcutta, from 1942 on, the two religious congregations joined in only one, choosing the St.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Church_of_the_Lord_Jesus%2C_Kolkata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In Calcutta, from 1942 on, the two religious congregations joined in only one, choosing the St.",
+        "source_url": "https://en.wikipedia.org/wiki/Church_of_the_Lord_Jesus%2C_Kolkata",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "begunia-temple-complex-asansol",
@@ -19412,10 +19452,18 @@
     "latitude": 22.857444,
     "longitude": 88.366,
     "summary_en": "Sacred Heart Church is a documented Hindu temple dedicated to Hindu Deities in Chandannagar, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1884 CE (Q58685549).",
+    "historical_claim": "The structure is an authentic expression of French architectural style in India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Sacred_Heart_Church%2C_Chandannagar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The structure is an authentic expression of French architectural style in India.",
+        "source_url": "https://en.wikipedia.org/wiki/Sacred_Heart_Church%2C_Chandannagar",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "henry-martyn-s-pagoda-serampore",
@@ -19450,10 +19498,18 @@
     "latitude": 22.7571,
     "longitude": 88.3427,
     "summary_en": "St. Olav's Church, Serampore is a documented Hindu temple dedicated to Olaf II of Norway in Serampore, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1800 CE (Q27685123).",
+    "historical_claim": "A major restoration project there was rewarded by the 2016 UNESCO Asia Pacific Heritage Awards.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Olav's_Church%2C_Serampore",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A major restoration project there was rewarded by the 2016 UNESCO Asia Pacific Heritage Awards.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Olav's_Church%2C_Serampore",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "26-shiva-temple-khardah",
@@ -19507,10 +19563,18 @@
     "latitude": 23.240937,
     "longitude": 87.86738,
     "summary_en": "Christ Church, Bardhaman is a documented Hindu temple dedicated to Hindu Deities in Bardhaman, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1816 CE (Q96743177).",
+    "historical_claim": "It was built with red brick in typical British Architecture.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Christ_Church_Bardhaman",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built with red brick in typical British Architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Christ_Church_Bardhaman",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-the-sister-of-cluney-and-french-cemetery-cathedral-chandannaga",
@@ -19602,10 +19666,18 @@
     "latitude": 24.122256,
     "longitude": 88.257712,
     "summary_en": "St. Mary Armenian Church is a documented Hindu temple dedicated to Hindu Deities in Berhampore community development block, West Bengal.",
-    "historical_claim": "Documented Hindu temple in Berhampore community development block, West Bengal with Wikipedia and Wikidata (Q60756189) records.",
+    "historical_claim": "It is dedicated to Mary, mother of Jesus.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary_Armenian_Church%2C_Saidabad",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is dedicated to Mary, mother of Jesus.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary_Armenian_Church%2C_Saidabad",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "baps-shri-swaminarayan-mandir-kolkata-bishnupur-i-community-development-",
@@ -19659,10 +19731,18 @@
     "latitude": 23.525567,
     "longitude": 88.551358,
     "summary_en": "Chapra Christ Church is a documented Hindu temple dedicated to Hindu Deities in Chapra community development block, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1840 CE (Q58684902).",
+    "historical_claim": "In the 19th century, Chapra, Nadia was the center of missionary works for the Meherpur subdivision of the undivided Bengal (now West Bengal, India).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chapra_Christ_Church",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In the 19th century, Chapra, Nadia was the center of missionary works for the Meherpur subdivision of the undivided Bengal (now West Bengal, India).",
+        "source_url": "https://en.wikipedia.org/wiki/Chapra_Christ_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sacred-heart-church-chapra-community-development-block",
@@ -19906,10 +19986,18 @@
     "latitude": 22.918951,
     "longitude": 88.395192,
     "summary_en": "Basilica of the Holy-Rosary is a church in West Bengal, India.",
-    "historical_claim": "Wikidata records temple inception circa 1660 CE (Q2887171).",
+    "historical_claim": "Founded in 1599, it is dedicated to Nossa Senhora do Rosário, Our Lady of the Rosary.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basilica_of_the_Holy_Rosary%2C_Bandel",
-    "official_url": "https://bandelchurch.com/"
+    "official_url": "https://bandelchurch.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Founded in 1599, it is dedicated to Nossa Senhora do Rosário, Our Lady of the Rosary.",
+        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_the_Holy_Rosary%2C_Bandel",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "armenian-church-of-st-john-the-baptist-hugli-chuchura",
@@ -19925,10 +20013,18 @@
     "latitude": 22.891503,
     "longitude": 88.401264,
     "summary_en": "Armenian Church of St. John the Baptist is a documented Hindu temple dedicated to John the Baptist in Hugli-Chuchura, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1695 CE (Q4505042).",
+    "historical_claim": "Armenians settled in Chinsura in 1645, after the Dutch, who formed their colony in 1625.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Armenian_Church_of_St._John_the_Baptist",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Armenians settled in Chinsura in 1645, after the Dutch, who formed their colony in 1625.",
+        "source_url": "https://en.wikipedia.org/wiki/Armenian_Church_of_St._John_the_Baptist",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-our-lady-of-dolours-ward-no-50-kolkata-municipal-corporation",
@@ -20039,10 +20135,18 @@
     "latitude": 22.5717,
     "longitude": 88.351466,
     "summary_en": "Old Mission Church is a documented Hindu temple dedicated to Hindu Deities in Ward No. 46, Kolkata Municipal Corporation, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1770 CE (Q19950963).",
+    "historical_claim": "N Mukherjee Road in Kolkata, in the Indian state of West Bengal.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Old_Mission_Church%2C_Kolkata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "N Mukherjee Road in Kolkata, in the Indian state of West Bengal.",
+        "source_url": "https://en.wikipedia.org/wiki/Old_Mission_Church%2C_Kolkata",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "calcutta-jain-temple-ward-no-15-kolkata-municipal-corporation",
@@ -20058,10 +20162,18 @@
     "latitude": 22.591621,
     "longitude": 88.377842,
     "summary_en": "Calcutta Jain Temple is a jain temple in Kolkata, India.",
-    "historical_claim": "Documented Hindu temple in Ward No. 15, Kolkata Municipal Corporation, West Bengal with Wikipedia and Wikidata (Q5018937) records.",
+    "historical_claim": "Footprints of famous Jain monks Acharya Jinadattasuri (1075-1154 CE) and Acharya Jinkushalsuri (born ca. 1280 CE) are installed here.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Calcutta_Jain_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Footprints of famous Jain monks Acharya Jinadattasuri (1075-1154 CE) and Acharya Jinkushalsuri (born ca. 1280 CE) are installed here.",
+        "source_url": "https://en.wikipedia.org/wiki/Calcutta_Jain_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-francis-xavier-s-church-ward-no-47-kolkata-municipal-corporation",
@@ -20115,10 +20227,18 @@
     "latitude": 22.55,
     "longitude": 88.352222,
     "summary_en": "St. Thomas Church is a documented Hindu temple dedicated to Hindu Deities in Ward No. 63, Kolkata Municipal Corporation, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1842 CE (Q3584578).",
+    "historical_claim": "It was Blessed on 5 May 1842, Ascension day, and officially opened to the public on 8 September 1842.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Church%2C_Kolkata",
-    "official_url": "http://www.archdioceseofcalcutta.in/"
+    "official_url": "http://www.archdioceseofcalcutta.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was Blessed on 5 May 1842, Ascension day, and officially opened to the public on 8 September 1842.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Church%2C_Kolkata",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-james-church-ward-no-60-kolkata-municipal-corporation",
@@ -20134,10 +20254,18 @@
     "latitude": 22.55505,
     "longitude": 88.36295,
     "summary_en": "St. James' Church is a documented Hindu temple dedicated to Hindu Deities in Ward No. 60, Kolkata Municipal Corporation, West Bengal.",
-    "historical_claim": "Documented Hindu temple in Ward No. 60, Kolkata Municipal Corporation, West Bengal with Wikipedia and Wikidata (Q17021121) records.",
+    "historical_claim": "This property was situated opposite the Female European Orphan Asylum, across the road, which had been founded during July 1815 by Mrs.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._James'_Church%2C_Kolkata",
-    "official_url": "http://www.st-jameschurch.in/"
+    "official_url": "http://www.st-jameschurch.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This property was situated opposite the Female European Orphan Asylum, across the road, which had been founded during July 1815 by Mrs.",
+        "source_url": "https://en.wikipedia.org/wiki/St._James'_Church%2C_Kolkata",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-stephen-s-church-ward-no-74-kolkata-municipal-corporation",
@@ -20210,10 +20338,18 @@
     "latitude": 22.569904,
     "longitude": 88.345947,
     "summary_en": "St. John's Church is a documented Hindu temple dedicated to Hindu Deities in Ward No. 45, Kolkata Municipal Corporation, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1784 CE (Q3051967).",
+    "historical_claim": "The foundation stone was laid by Warren Hastings, the Governor General of India on 6 April 1784.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._John's_Church%2C_Kolkata",
-    "official_url": "https://stjohnschurchcnikolkata.org/"
+    "official_url": "https://stjohnschurchcnikolkata.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The foundation stone was laid by Warren Hastings, the Governor General of India on 6 April 1784.",
+        "source_url": "https://en.wikipedia.org/wiki/St._John's_Church%2C_Kolkata",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-andrew-s-church-ward-no-45-kolkata-municipal-corporation",
@@ -20248,10 +20384,18 @@
     "latitude": 22.579,
     "longitude": 88.351,
     "summary_en": "Armenian Church of the Holy Nazareth is a documented Hindu temple dedicated to Hindu Deities in Ward No. 45, Kolkata Municipal Corporation, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1724 CE (Q3585462).",
+    "historical_claim": "It was first built in the year 1688 during the Mughal era and rebuilt in 1724 on the old cemetery of the Armenian community, through the efforts of Agha Nazar after the original wooden structure perished in a fire in 1707.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Armenian_Church_of_the_Holy_Nazareth",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was first built in the year 1688 during the Mughal era and rebuilt in 1724 on the old cemetery of the Armenian community, through the efforts of Agha Nazar after the original wooden structure perished in a fire in 1707.",
+        "source_url": "https://en.wikipedia.org/wiki/Armenian_Church_of_the_Holy_Nazareth",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "karunamoyee-kalibari-ward-no-115-kolkata-municipal-corporation",
@@ -22319,10 +22463,18 @@
     "latitude": 22.524509,
     "longitude": 88.341076,
     "summary_en": "Kalighat Milan Sangha is an urban Hindu temple dedicated to Hindu Deities in Kolkata, West Bengal.",
-    "historical_claim": "Mapped urban Hindu temple in Kolkata, West Bengal verified via OpenStreetMap (node/10082374501).",
+    "historical_claim": "Kalighat Kali Temple is a Hindu temple in Kalighat, Kolkata, West Bengal, India, dedicated to the Hindu goddess Kali, one of the 10 Mahavidyas in the Hindu tantric tradition and the supreme deity in the Kalikula worship tradition.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/10082374501",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Kalighat_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kalighat Kali Temple is a Hindu temple in Kalighat, Kolkata, West Bengal, India, dedicated to the Hindu goddess Kali, one of the 10 Mahavidyas in the Hindu tantric tradition and the supreme deity in the Kalikula worship tradition.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalighat_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "bhowanipore-76-pally-kolkata",
@@ -25758,10 +25910,18 @@
     "latitude": 22.631445,
     "longitude": 88.357469,
     "summary_en": "Swami Vivekananda Temple is a two-storeyed memorial shrine standing on the western bank of the Hooghly River within the Belur Math complex. The ground-floor sanctum houses a marble relief of Swami Vivekananda, while the upper shrine enshrines a marble emblem of Om in Bengali script.",
-    "historical_claim": "According to Belur Math records, the temple stands on the exact riverside spot selected by Swami Vivekananda himself where his mortal remains were cremated following his Mahasamadhi on 4 July 1902.",
+    "historical_claim": "The shrine floor is below the ground level because that part of the land was very low when the temple was built.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Belur_Math",
-    "official_url": "https://belurmath.org/swami-vivekananda-at-belur-math/"
+    "official_url": "https://belurmath.org/swami-vivekananda-at-belur-math/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The shrine floor is below the ground level because that part of the land was very low when the temple was built.",
+        "source_url": "https://belurmath.org/swami-vivekananda-at-belur-math/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kora-hari-temple-kolkata",
@@ -27601,10 +27761,18 @@
     "latitude": 22.631861,
     "longitude": 88.3675,
     "summary_en": "Baranagar Math (Ramakrishna Math, Baranagar) at 125/1 Pramanick Ghat Road in North Kolkata is revered as the very first monastery of the Ramakrishna Order. Its shrine commemorates the site where Swami Vivekananda and his brother disciples took monastic vows and lived in intense spiritual austerity.",
-    "historical_claim": "According to Belur Math and historical biographies of Swami Vivekananda, the monastic disciples of Sri Ramakrishna established their first monastery at Baranagar in September 1886 following their Master's Mahasamadhi.",
+    "historical_claim": "১৯৭৩ সালে সেই স্থানটি সংরক্ষণের জন্য বরানগর মঠ সংরক্ষণ সমিতি গঠিত হয়।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Baranagar_Math",
-    "official_url": "https://belurmath.org/ramakrishna-math-baranagar/"
+    "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0_%E0%A6%AE%E0%A6%A0",
+    "official_url": "https://belurmath.org/ramakrishna-math-baranagar/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১৯৭৩ সালে সেই স্থানটি সংরক্ষণের জন্য বরানগর মঠ সংরক্ষণ সমিতি গঠিত হয়।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%B0%E0%A6%BE%E0%A6%A8%E0%A6%97%E0%A6%B0_%E0%A6%AE%E0%A6%A0",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ramakrishna-mission-ashrama-narendrapur-kolkata",
@@ -29235,10 +29403,18 @@
     "latitude": 22.647352,
     "longitude": 88.364682,
     "summary_en": "Alambazar Math is a historic monastery and shrine of the Ramakrishna Order situated in Alambazar on the northern edge of Kolkata near Dakshineswar. Functioning as the second monastery of the order after Baranagar Math, it preserves the shrine room where direct monastic disciples of Sri Ramakrishna worshipped and welcomed Swami Vivekananda upon his 1897 return from the West.",
-    "historical_claim": "According to Wikipedia and Ramakrishna Order records, Alambazar Math was established in February 1892, served as the order's headquarters until February 1898, and formally merged with Ramakrishna Math and Mission, Belur on 7 November 2022.",
+    "historical_claim": "২০০৭ সালে পুরাতন আশ্রম ভবনটির অবশিষ্ট অংশ ক্রয় করা হয়েছিল তবে এটি তখনও সম্পূর্ণরূপে অকার্যকর ছিল না।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Alambazar_Math",
-    "official_url": null
+    "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%AE%E0%A6%A0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "২০০৭ সালে পুরাতন আশ্রম ভবনটির অবশিষ্ট অংশ ক্রয় করা হয়েছিল তবে এটি তখনও সম্পূর্ণরূপে অকার্যকর ছিল না।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%B2%E0%A6%AE%E0%A6%AC%E0%A6%BE%E0%A6%9C%E0%A6%BE%E0%A6%B0_%E0%A6%AE%E0%A6%A0",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sarvamangala-kali-temple-cossipore-kolkata",

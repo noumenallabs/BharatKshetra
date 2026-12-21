@@ -89,10 +89,18 @@
     "latitude": 32.7261,
     "longitude": 74.8803,
     "summary_en": "Revered Mahakali shrine inside historic Bahu Fort perched on a sandstone ridge overlooking the Tawi River in Jammu.",
-    "historical_claim": "Ancient hilltop fort-shrine attributed to Raja Bahu Lochan and renovated under 19th-century Dogra rulers.",
+    "historical_claim": "The present Bave Wali Mata mandir was built shortly after the coronation of Maharaja Gulab Singh in 1822.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bahu_Fort",
-    "official_url": "https://jammu.nic.in/tourist-place/bahu-fort-jammu/"
+    "official_url": "https://jammu.nic.in/tourist-place/bahu-fort-jammu/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present Bave Wali Mata mandir was built shortly after the coronation of Maharaja Gulab Singh in 1822.",
+        "source_url": "https://jammu.nic.in/tourist-place/bahu-fort-jammu/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "krimchi-temples-udhampur",
@@ -602,10 +610,18 @@
     "latitude": 34.0536,
     "longitude": 74.3898,
     "summary_en": "St Mary's Church is a church in Gulmarg, Baramulla district, India.",
-    "historical_claim": "Documented Hindu temple in Gulmarg, Jammu and Kashmir with Wikipedia and Wikidata (Q124166229) records.",
+    "historical_claim": "St Mary's was closed for years but was renovated and reopened in 2003, holding its first Christmas service for 14 years.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_Mary's_Church%2C_Gulmarg",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "St Mary's was closed for years but was renovated and reopened in 2003, holding its first Christmas service for 14 years.",
+        "source_url": "https://en.wikipedia.org/wiki/St_Mary's_Church%2C_Gulmarg",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ancient-temples-kala-dera-i-and-ii-thalora-udhampur",
@@ -830,10 +846,18 @@
     "latitude": 34.077863,
     "longitude": 74.830569,
     "summary_en": "St. Luke's Church, Srinagar is a church in Jammu and Kashmir, India.",
-    "historical_claim": "Documented Hindu temple in Srinagar, Jammu and Kashmir with Wikipedia and Wikidata (Q110281303) records.",
+    "historical_claim": "It was transferred to the Government of Jammu and Kashmir in the 1960s.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Luke's_Church%2C_Srinagar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was transferred to the Government of Jammu and Kashmir in the 1960s.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Luke's_Church%2C_Srinagar",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ishwar-ashram-srinagar",
@@ -1267,10 +1291,18 @@
     "latitude": 32.730397,
     "longitude": 74.890532,
     "summary_en": "Maha Maya Temple stands on a forested ridge facing Bahu Fort amidst the Mahamaya City Forest along the Jammu Bye-Pass Road. Enshrining a sacred pindi manifestation of the Mother Goddess, the hilltop shrine offers sweeping panoramic views of the surrounding forests and Jammu city.",
-    "historical_claim": "According to Jammu District Administration gazetteer records, the temple is attributed to Maharaja Ranbir Singh of Jammu (r. 1857–1885).",
+    "historical_claim": "Located on the ridge facing the Bahu Fort in the midst of the City Forest on the bye Pass road is the Mahamaya Temple.",
     "evidence_level": "B",
     "source_url": "https://jammu.nic.in/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Located on the ridge facing the Bahu Fort in the midst of the City Forest on the bye Pass road is the Mahamaya Temple.",
+        "source_url": "https://jammu.nic.in/places-of-interest/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "laxmi-narayan-temple-jammu",

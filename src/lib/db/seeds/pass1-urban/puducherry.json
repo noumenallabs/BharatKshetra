@@ -184,10 +184,18 @@
     "latitude": 11.92626,
     "longitude": 79.82704,
     "summary_en": "Basilica of the Sacred Heart of Jesus is a documented Hindu temple dedicated to Sacred Heart in Pondicherry, Puducherry.",
-    "historical_claim": "Wikidata records temple inception circa 1907 CE (Q810086).",
+    "historical_claim": "அதன் நினைவாக இக்கோவில் 1902ஆம் ஆண்டு துவங்கப்பட்டு, 1907-இல் கட்டி முடிக்கப்பட்டது.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Basilica_of_the_Sacred_Heart_of_Jesus%2C_Pondicherry",
-    "official_url": "https://www.sacredheartbasilica.org/"
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AF%82%E0%AE%AF_%E0%AE%87%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AE%AF_%E0%AE%86%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AE%B5%E0%AE%B0%E0%AF%8D_%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AF%81%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D_(%E0%AE%AA%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AF%87%E0%AE%B0%E0%AE%BF)",
+    "official_url": "https://www.sacredheartbasilica.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "அதன் நினைவாக இக்கோவில் 1902ஆம் ஆண்டு துவங்கப்பட்டு, 1907-இல் கட்டி முடிக்கப்பட்டது.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AF%82%E0%AE%AF_%E0%AE%87%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AE%AF_%E0%AE%86%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AE%B5%E0%AE%B0%E0%AF%8D_%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AF%81%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D_(%E0%AE%AA%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AF%87%E0%AE%B0%E0%AE%BF)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "our-lady-of-angels-church-pondicherry",
@@ -203,10 +211,18 @@
     "latitude": 11.93,
     "longitude": 79.834444,
     "summary_en": "Our Lady of Angels Church is a church in Puducherry, India.",
-    "historical_claim": "Documented Hindu temple in Pondicherry, Puducherry with Wikipedia and Wikidata (Q2041719) records.",
+    "historical_claim": "The original structure was built in Greco Roman architecture by Napoleon III in 1855, with the architect being Louis Guerre.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Angels_Church%2C_Puducherry",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The original structure was built in Greco Roman architecture by Napoleon III in 1855, with the architect being Louis Guerre.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Angels_Church%2C_Puducherry",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "our-lady-of-lourdes-shrine-villianur",
@@ -241,10 +257,18 @@
     "latitude": 10.916944,
     "longitude": 79.834167,
     "summary_en": "Our Lady of Angels Church, Karaikal is a church in Karaikal, India.",
-    "historical_claim": "Documented Hindu temple in Karaikal, Puducherry with Wikipedia and Wikidata (Q24939448) records.",
+    "historical_claim": "The current structure was built in Neo-Gothic architecture by the French Colonial Empire in 1822.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Angels_Church%2C_Karaikal",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The current structure was built in Neo-Gothic architecture by the French Colonial Empire in 1822.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Angels_Church%2C_Karaikal",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-andrew-s-church-puducherry-puducherry",
@@ -260,10 +284,18 @@
     "latitude": 11.931667,
     "longitude": 79.794444,
     "summary_en": "St. Andrew's Church, Puducherry is a church in Puducherry, India.",
-    "historical_claim": "Documented Hindu temple in Puducherry, Puducherry with Wikipedia and Wikidata (Q23134751) records.",
+    "historical_claim": "The original structure was built in Gothic architecture in 1745 by Kanakaraya Mudali, the longest serving dubash of the French East India Company.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Andrew's_Church%2C_Puducherry",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The original structure was built in Gothic architecture in 1745 by Kanakaraya Mudali, the longest serving dubash of the French East India Company.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Andrew's_Church%2C_Puducherry",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "tiruttelicheri-parvatheeswarar-temple-puducherry",

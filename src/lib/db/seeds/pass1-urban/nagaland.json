@@ -70,10 +70,18 @@
     "latitude": 25.905886,
     "longitude": 93.72485,
     "summary_en": "Dimapur Jain Temple is a jain Temple in Dimapur, Nagaland.",
-    "historical_claim": "Documented Hindu temple in Nagaland, Nagaland with Wikipedia and Wikidata (Q22907819) records.",
+    "historical_claim": "However, these families moved to Dimapur in 1944 due to the Japanese invasion during World War II.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Dimapur_Jain_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "However, these families moved to Dimapur in 1944 due to the Japanese invasion during World War II.",
+        "source_url": "https://en.wikipedia.org/wiki/Dimapur_Jain_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kohima-ao-baptist-church-kohima",
@@ -89,10 +97,18 @@
     "latitude": 25.668942,
     "longitude": 94.106388,
     "summary_en": "Kohima Ao Baptist Church is a church in Kohima, Nagaland.",
-    "historical_claim": "Documented Hindu temple in Kohima, Nagaland with Wikipedia and Wikidata (Q97278054) records.",
+    "historical_claim": "KABA was one of the first Ao churches established outside the Ao region.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kohima_Ao_Baptist_Church",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "KABA was one of the first Ao churches established outside the Ao region.",
+        "source_url": "https://en.wikipedia.org/wiki/Kohima_Ao_Baptist_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shree-shree-durga-mandir-dimapur",

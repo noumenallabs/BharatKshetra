@@ -89,10 +89,18 @@
     "latitude": 28.5019,
     "longitude": 77.1794,
     "summary_en": "Sprawling 70-acre white marble temple complex in South Delhi blending North and South Indian architecture around Goddess Katyayani.",
-    "historical_claim": "Established in 1974 by Baba Sant Nagpal, whose samadhi shrine stands inside the Shiv-Gauri Nageshwar complex.",
+    "historical_claim": "यह मंदिर गुंड़गांव- महरौली मार्ग के निकट छतरपुर में स्थित है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Chhatarpur_Temple",
-    "official_url": "https://www.chhattarpurmandir.org/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%86%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%95%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF%E0%A4%BF%E0%A4%A8%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%2C_%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80",
+    "official_url": "https://www.chhattarpurmandir.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "यह मंदिर गुंड़गांव- महरौली मार्ग के निकट छतरपुर में स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%86%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%95%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF%E0%A4%BF%E0%A4%A8%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0%2C_%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "yogmaya-temple-mehrauli",
@@ -203,10 +211,18 @@
     "latitude": 28.687543,
     "longitude": 77.315982,
     "summary_en": "St. Sebastian's Church, is a documented Hindu temple dedicated to Saint Sebastian in Delhi, Delhi.",
-    "historical_claim": "Documented Hindu temple in Delhi, Delhi with Wikipedia and Wikidata (Q19898481) records.",
+    "historical_claim": "The Evangelical Fellowship of India condemned the burning of St.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Sebastian's_Church_(Dilshad_Garden)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Evangelical Fellowship of India condemned the burning of St.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Sebastian's_Church_(Dilshad_Garden)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sri-guru-singh-sabha-rz-block-vishnu-garden-west-delhi",
@@ -317,10 +333,18 @@
     "latitude": 28.608089,
     "longitude": 77.334971,
     "summary_en": "St. James' Orthodox Church, Mayur Vihar Phase-3, Delhi is a documented Hindu temple dedicated to Hindu Deities in Delhi, Delhi.",
-    "historical_claim": "Documented Hindu temple in Delhi, Delhi with Wikipedia and Wikidata (Q29468049) records.",
+    "historical_claim": "By 1985, the Diocesan headquarters moved to its own building, the Delhi Orthodox Centre in Tughlaqabad in South Delhi.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._James'_Orthodox_Church%2C_Delhi",
-    "official_url": "https://stjameschurchmv3.in"
+    "official_url": "https://stjameschurchmv3.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "By 1985, the Diocesan headquarters moved to its own building, the Delhi Orthodox Centre in Tughlaqabad in South Delhi.",
+        "source_url": "https://en.wikipedia.org/wiki/St._James'_Orthodox_Church%2C_Delhi",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "central-baptist-church-delhi-delhi",
@@ -374,10 +398,18 @@
     "latitude": 28.665637,
     "longitude": 77.230784,
     "summary_en": "St. James' Church, Delhi is a documented Hindu temple dedicated to Hindu Deities in Delhi, Delhi.",
-    "historical_claim": "Wikidata records temple inception circa 1836 CE (Q2985087).",
+    "historical_claim": "The building, which was built in 1836 for James Skinner, is one of the oldest churches in the city.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._James'_Church%2C_Delhi",
-    "official_url": "https://www.stjameschurchdelhi.net/"
+    "official_url": "https://www.stjameschurchdelhi.net/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The building, which was built in 1836 for James Skinner, is one of the oldest churches in the city.",
+        "source_url": "https://en.wikipedia.org/wiki/St._James'_Church%2C_Delhi",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "lotus-temple-delhi",
@@ -431,10 +463,18 @@
     "latitude": 28.594746,
     "longitude": 77.252574,
     "summary_en": "Gurdwara Dam Dama Sahib is a gurdwara in New Delhi, India.",
-    "historical_claim": "Documented Hindu temple in Delhi, Delhi with Wikipedia and Wikidata (Q5619950) records.",
+    "historical_claim": "It commemorates his meeting with Prince Muazzam, later Emperor Bahadur Shah, in 1707.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Dam_Dama_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It commemorates his meeting with Prince Muazzam, later Emperor Bahadur Shah, in 1707.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Dam_Dama_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gauri-shanker-mandir-agcr-new-delhi",
@@ -2559,10 +2599,18 @@
     "latitude": 28.63326,
     "longitude": 77.206074,
     "summary_en": "Shri Hanuman Mandir is an active neighbourhood Hanuman shrine situated on Shaheed Bhagat Singh Marg in the historic Gole Market precinct of central New Delhi (PIN 110001). Devotees gather especially on Tuesdays and Saturdays for Hanuman Chalisa and Sundarkand recitations, as well as annual Hanuman Jayanti celebrations.",
-    "historical_claim": "Verified on Shaheed Bhagat Singh Marg in Gole Market (PIN 110001), a central Lutyens' Delhi market precinct designed in 1921; serves local residents and office commuters with no recorded epigraphic date.",
+    "historical_claim": "Hanuman Temple is an ancient Hindu temple in Connaught Place, New Delhi, India, and according to the local tradition, it is one of the five temples from the days of the Mahabharata in Delhi.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Gole_Market",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Hanuman_Temple%2C_Connaught_Place",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Hanuman Temple is an ancient Hindu temple in Connaught Place, New Delhi, India, and according to the local tradition, it is one of the five temples from the days of the Mahabharata in Delhi.",
+        "source_url": "https://en.wikipedia.org/wiki/Hanuman_Temple%2C_Connaught_Place",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "salasar-hanuman-mandir-new-delhi",
@@ -5732,10 +5780,18 @@
     "latitude": 28.636649,
     "longitude": 77.210762,
     "summary_en": "Iccha Poornee Pracheen Hanuman Mandir is an established Hanuman shrine situated along Bangla Sahib Road in the DIZ Area near Paharganj, New Delhi. Revered by local devotees as a wish-fulfilling shrine, it holds regular Hanuman Chalisa recitations and special worship on Tuesdays and Saturdays.",
-    "historical_claim": "Situated in Central Delhi's DIZ Area near Bangla Sahib Road, this older neighbourhood Hanuman shrine is locally referred to as a pracheen (traditional) temple.",
+    "historical_claim": "During his visit to Delhi, Tulsidas was summoned by the Mughal Emperor and asked to perform a miracle, which he did with the blessings of Lord Hanuman.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Paharganj",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Hanuman_Temple%2C_Connaught_Place",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "During his visit to Delhi, Tulsidas was summoned by the Mughal Emperor and asked to perform a miracle, which he did with the blessings of Lord Hanuman.",
+        "source_url": "https://en.wikipedia.org/wiki/Hanuman_Temple%2C_Connaught_Place",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shiv-om-mandir-new-delhi",

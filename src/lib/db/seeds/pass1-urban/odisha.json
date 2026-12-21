@@ -773,10 +773,18 @@
     "latitude": 20.270556,
     "longitude": 85.785556,
     "summary_en": "Parsvanath Jain Temple-I is a documented Hindu temple dedicated to Hindu Deities in Odisha, Odisha.",
-    "historical_claim": "Documented Hindu temple in Odisha, Odisha with Wikipedia and Wikidata (Q7140076) records.",
+    "historical_claim": "Architectural features (plan and elevation): On plan, the temple sanctum chamber measures 4.60 square metres with R.C.C. flat roof.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Parsvanath_Jain_Temple-I",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Architectural features (plan and elevation): On plan, the temple sanctum chamber measures 4.60 square metres with R.C.C. flat roof.",
+        "source_url": "https://en.wikipedia.org/wiki/Parsvanath_Jain_Temple-I",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "manikeshwari-temple-odisha",
@@ -3471,10 +3479,18 @@
     "latitude": 19.795153,
     "longitude": 85.815757,
     "summary_en": "Sri Saraswata Gaudiya Asan is a Gaudiya Vaishnava temple and monastic center located near Swargadwar in Puri. Dedicated to Radha-Krishna and Sri Chaitanya Mahaprabhu, it hosts daily kirtan, scriptural discourses, and festival observances such as Gaura Purnima, Janmashtami, and Ratha Yatra gatherings.",
-    "historical_claim": "Established in the 20th century as a Puri branch of the Sri Saraswata Gaudiya Ashram and Mission founded by disciples of Srila Bhaktisiddhanta Sarasvati Thakura.",
+    "historical_claim": "After Srila Prabhupadas disappearance, they jointly founded the Sri Sarasvata Gaudiya Ashram & Mission, which has three branches.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gaudiya_Math",
-    "official_url": "https://bvmlu.org/SBSSM/"
+    "official_url": "https://bvmlu.org/SBSSM/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "After Srila Prabhupadas disappearance, they jointly founded the Sri Sarasvata Gaudiya Ashram & Mission, which has three branches.",
+        "source_url": "https://bvmlu.org/SBSSM/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "bali-math-puri",
@@ -3775,10 +3791,18 @@
     "latitude": 20.243788,
     "longitude": 85.836326,
     "summary_en": "Bhimeswar Temple is a historic Shaiva shrine situated in Old Town Bhubaneswar near Bindusagar Lake and adjacent to the 10th-century Astasambhu Siva Temples complex in the Uttaresvara precinct. Dedicated to Lord Shiva as Bhimeswara, it forms part of the ancient Shaiva sacred geography of Ekamra Kshetra.",
-    "historical_claim": "Located within the medieval Uttaresvara-Astasambhu Shaiva cluster of Old Town Bhubaneswar, where the adjoining Astasambhu shrines are dated to the 10th century CE.",
+    "historical_claim": "ଉତ୍ତରେଶ୍ୱର ଶିବ ମନ୍ଦିର ପୁରୁଣା ଭୁବନେଶ୍ୱରର ବିନ୍ଦୁସାଗର ପୋଖରୀର ଉତ୍ତର ତଟ ନିକଟରେ ଅବସ୍ଥିତ।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Astasambhu_Siva_Temples",
-    "official_url": null
+    "source_url": "https://or.wikipedia.org/wiki/%E0%AC%89%E0%AC%A4%E0%AD%8D%E0%AC%A4%E0%AC%B0%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AC%B5%E0%AC%B0_%E0%AC%B6%E0%AC%BF%E0%AC%AC_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଉତ୍ତରେଶ୍ୱର ଶିବ ମନ୍ଦିର ପୁରୁଣା ଭୁବନେଶ୍ୱରର ବିନ୍ଦୁସାଗର ପୋଖରୀର ଉତ୍ତର ତଟ ନିକଟରେ ଅବସ୍ଥିତ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%89%E0%AC%A4%E0%AD%8D%E0%AC%A4%E0%AC%B0%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AC%B5%E0%AC%B0_%E0%AC%B6%E0%AC%BF%E0%AC%AC_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ganga-jamuna-temple-khordha",
@@ -3889,10 +3913,18 @@
     "latitude": 20.239772,
     "longitude": 85.834658,
     "summary_en": "Bhabanisankara Temple is a historic Kalinga-style Shaiva shrine situated in Old Town Bhubaneswar, Khordha district, about 50 metres east of the Suka Temple near the Lingaraj precinct. Dedicated to Lord Shiva and Goddess Parvati as Bhavani Shankar, it is part of the dense medieval temple heritage of Ekamra Kshetra.",
-    "historical_claim": "Protected by the Odisha State Archaeology Department as a State Protected Monument under designation S-OR-121.",
+    "historical_claim": "ପୁରୁଣା ସହର ଭୁବନେଶ୍ୱରର ବାହାର ଅଞ୍ଚଳରେ \"ଶିବତୀର୍ଥ ମଠ\" ଏକ ହିନ୍ଦୁ ମଠ, \"ଚନ୍ଦନ ଯାତ୍ରା\" ଏବଂ \"ଦୋଳ ପୂର୍ଣିମା\" ନାମରେ ଯଣାଯାଏ।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_State_Protected_Monuments_in_Odisha",
-    "official_url": null
+    "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B6%E0%AC%BF%E0%AC%AC%E0%AC%A4%E0%AD%80%E0%AC%B0%E0%AD%8D%E0%AC%A5_%E0%AC%AE%E0%AC%A0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ପୁରୁଣା ସହର ଭୁବନେଶ୍ୱରର ବାହାର ଅଞ୍ଚଳରେ \"ଶିବତୀର୍ଥ ମଠ\" ଏକ ହିନ୍ଦୁ ମଠ, \"ଚନ୍ଦନ ଯାତ୍ରା\" ଏବଂ \"ଦୋଳ ପୂର୍ଣିମା\" ନାମରେ ଯଣାଯାଏ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B6%E0%AC%BF%E0%AC%AC%E0%AC%A4%E0%AD%80%E0%AC%B0%E0%AD%8D%E0%AC%A5_%E0%AC%AE%E0%AC%A0",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "maa-bhagabati-temple-khordha",
@@ -4060,10 +4092,18 @@
     "latitude": 20.193542,
     "longitude": 85.835948,
     "summary_en": "Ganesh Ghat is a riverside Hindu shrine and ritual bathing ghat located in the Dhauli area on the outskirts of Bhubaneswar in Khordha district, Odisha. Dedicated to Lord Ganesha, the ghat serves local devotees for auspicious riverfront prayers, Ganesh Chaturthi observances, and seasonal immersion rituals along the Daya River corridor.",
-    "historical_claim": "Mapped in OpenStreetMap (way/459228230) as a Hindu place of worship situated in the Dhauli locality (PIN 752104) south of Bhubaneswar.",
+    "historical_claim": "ଏହି ମନ୍ଦିର ନିକଟରେ ଓଡ଼ିଶା ସରକାରଙ୍କ ରାଜ୍ୟ ପ୍ରତ୍ନତତ୍ତ୍ୱ ବିଭାଗଦ୍ୱାରା ନିମ୍ମରୁ ଉପର ଯାଏ ପୁନରୁଦ୍ଧାର କରାଯାଇଥିଲା।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Dhauli",
-    "official_url": null
+    "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AD%E0%AD%83%E0%AC%99%E0%AD%8D%E0%AC%97%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AD%B1%E0%AC%B0_%E0%AC%B6%E0%AC%BF%E0%AC%AC_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0_%2C%E0%AC%AD%E0%AD%81%E0%AC%AC%E0%AC%A8%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AD%B1%E0%AC%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଏହି ମନ୍ଦିର ନିକଟରେ ଓଡ଼ିଶା ସରକାରଙ୍କ ରାଜ୍ୟ ପ୍ରତ୍ନତତ୍ତ୍ୱ ବିଭାଗଦ୍ୱାରା ନିମ୍ମରୁ ଉପର ଯାଏ ପୁନରୁଦ୍ଧାର କରାଯାଇଥିଲା।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AD%E0%AD%83%E0%AC%99%E0%AD%8D%E0%AC%97%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AD%B1%E0%AC%B0_%E0%AC%B6%E0%AC%BF%E0%AC%AC_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0_%2C%E0%AC%AD%E0%AD%81%E0%AC%AC%E0%AC%A8%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AD%B1%E0%AC%B0",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "bhaskaraswar-temple-khordha",
@@ -5751,10 +5791,18 @@
     "latitude": 19.809575,
     "longitude": 85.824041,
     "summary_en": "Jagannath Ballav Math is a historic Vaishnava monastery and shrine situated along Bada Danda (Grand Road) in Puri, known for its gardens and close ritual ties to Shree Jagannath Temple. Revered in Gaudiya Vaishnava tradition as the site where Sri Chaitanya Mahaprabhu held spiritual discourses with Raya Ramananda, it remains an important Srikshetra heritage site.",
-    "historical_claim": "Associated in 16th-century Vaishnava biographies with Sri Chaitanya Mahaprabhu and Raya Ramananda, and historically endowed with ritual services linked to the Jagannath Temple of Puri.",
+    "historical_claim": "The Jagannath Temple is a Hindu temple dedicated to Jagannath, a form of Vishnu.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Puri",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple%2C_Puri",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Jagannath Temple is a Hindu temple dedicated to Jagannath, a form of Vishnu.",
+        "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple%2C_Puri",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sri-gopinath-gaudiya-math-puri",

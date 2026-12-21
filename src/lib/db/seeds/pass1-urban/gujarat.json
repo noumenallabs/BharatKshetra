@@ -640,10 +640,18 @@
     "latitude": 23.135611,
     "longitude": 68.93425,
     "summary_en": "Shantinath Jain temple, Kothara is a jain temple in Kothara, Kutch, Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Gujarat, Gujarat with Wikipedia and Wikidata (Q28173811) records.",
+    "historical_claim": "The temple is dedicated to the 16th Tirthankara Shantinatha and is an important place of pilgrimage for the followers of Jainism.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Shantinath_Jain_temple%2C_Kothara",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to the 16th Tirthankara Shantinatha and is an important place of pilgrimage for the followers of Jainism.",
+        "source_url": "https://en.wikipedia.org/wiki/Shantinath_Jain_temple%2C_Kothara",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "tapkeshwari-temple-gujarat",
@@ -1058,10 +1066,18 @@
     "latitude": 21.713333,
     "longitude": 71.884583,
     "summary_en": "Songadh Jain temple is a documented Hindu temple dedicated to Hindu Deities in Bhavnagar district, Gujarat.",
-    "historical_claim": "Documented Hindu temple in Bhavnagar district, Gujarat with Wikipedia and Wikidata (Q111942956) records.",
+    "historical_claim": "Kanji Swami, a mystical teacher of Jainism, was born into Śvētāmbara Sthānakavāsī and converted to a celibate Digambara lay scholar under influence of Kundakunda & Pandit Todarmal, at Songadh in 1934.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Songadh_Jain_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kanji Swami, a mystical teacher of Jainism, was born into Śvētāmbara Sthānakavāsī and converted to a celibate Digambara lay scholar under influence of Kundakunda & Pandit Todarmal, at Songadh in 1934.",
+        "source_url": "https://en.wikipedia.org/wiki/Songadh_Jain_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "lakhpat-gurdwara-sahib-kutch",
@@ -1077,10 +1093,18 @@
     "latitude": 23.826183,
     "longitude": 68.778087,
     "summary_en": "Lakhpat Gurdwara Sahib is a gurdwara in Kutch, Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Kutch district, Gujarat with Wikipedia and Wikidata (Q27074014) records.",
+    "historical_claim": "Guru Nanak on his way to Mecca stayed over in the town during his second (1506-1513) and fourth (1519-1521) missionary journey called Udasi s.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Lakhpat_Gurdwara_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Guru Nanak on his way to Mecca stayed over in the town during his second (1506-1513) and fourth (1519-1521) missionary journey called Udasi s.",
+        "source_url": "https://en.wikipedia.org/wiki/Lakhpat_Gurdwara_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-kera-kutch",
@@ -1419,10 +1443,18 @@
     "latitude": 22.462194,
     "longitude": 73.515944,
     "summary_en": "Suparshvanatha temple, Pavagad hill is a 14th-century Jain temple near Champaner, east Gujarat.",
-    "historical_claim": "Documented Hindu temple in Panchmahal district, Gujarat catalogued in Wikidata (Q126486937).",
+    "historical_claim": "Pavagadh was an ancient Jain pilgrimage centre.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q126486937",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Kalika_Mata_Temple%2C_Pavagadh",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Pavagadh was an ancient Jain pilgrimage centre.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalika_Mata_Temple%2C_Pavagadh",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "lakulisa-temple-pavagadh-panchmahal",
@@ -2046,10 +2078,18 @@
     "latitude": 21.526667,
     "longitude": 70.523056,
     "summary_en": "Neminath Jain Temple, Girnar is a jain temple on Girnar hill in Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Junagadh district, Gujarat with Wikipedia and Wikidata (Q117231222) records.",
+    "historical_claim": "According to Vividha Tirtha Kalpa written by Jinprabhasuri, there was an ancient wooden temple on the mountain with a clay idol of Neminatha in it.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Neminath_Jain_Temple%2C_Girnar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to Vividha Tirtha Kalpa written by Jinprabhasuri, there was an ancient wooden temple on the mountain with a clay idol of Neminatha in it.",
+        "source_url": "https://en.wikipedia.org/wiki/Neminath_Jain_Temple%2C_Girnar",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-and-shakti-kund-akhaj-mehsana",
@@ -2920,10 +2960,18 @@
     "latitude": 23.041088,
     "longitude": 72.589611,
     "summary_en": "Hutheesing Jain Temple is a temple in Ahmedabad, Gujarat, India.",
-    "historical_claim": "Wikidata records temple inception circa 1848 CE (Q2776493).",
+    "historical_claim": "It was constructed in 1848 by the Hutheesing family.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Hutheesing_Jain_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was constructed in 1848 by the Hutheesing family.",
+        "source_url": "https://en.wikipedia.org/wiki/Hutheesing_Jain_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shikar-madhi-mahisagar",
@@ -4003,10 +4051,18 @@
     "latitude": 22.911667,
     "longitude": 69.903889,
     "summary_en": "Bhadreshwar Jain Temple is a jain temple in Kutch, Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Bhadresar, Gujarat with Wikipedia and Wikidata (Q26936243) records.",
+    "historical_claim": "According to Bantvijaya Chronicles, a 19th-century Jain scripture composed by Acharya Bantvijaya, the temples date back to 516 BCE ( Vira Nirvana Samvat 12) during the reign of Raja Siddhasen.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bhadreshwar_Jain_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to Bantvijaya Chronicles, a 19th-century Jain scripture composed by Acharya Bantvijaya, the temples date back to 516 BCE ( Vira Nirvana Samvat 12) during the reign of Raja Siddhasen.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhadreshwar_Jain_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shankheshwar-jain-temple-shankheshwar",
@@ -4022,10 +4078,18 @@
     "latitude": 23.508139,
     "longitude": 71.787667,
     "summary_en": "Shankheshwar Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Shankheshwar, Gujarat.",
-    "historical_claim": "Documented Hindu temple in Shankheshwar, Gujarat with Wikipedia and Wikidata (Q2773775) records.",
+    "historical_claim": "The temple is dedicated to Parshwanath and is an important place of pilgrimage for the followers of Jainism.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Shankheshwar_Jain_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Parshwanath and is an important place of pilgrimage for the followers of Jainism.",
+        "source_url": "https://en.wikipedia.org/wiki/Shankheshwar_Jain_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "panchasara-parshwanath-temple-patan",
@@ -5238,10 +5302,18 @@
     "latitude": 23.012106,
     "longitude": 72.590956,
     "summary_en": "Gita Mandir is a well-known landmark temple in Ahmedabad dedicated to Lord Krishna and the teachings of the Bhagavad Gita, giving its name to the surrounding Gita Mandir neighborhood and central transit hub. Its walls feature inscribed verses of the Gita, and it draws steady crowds during Janmashtami and Gita Jayanti.",
-    "historical_claim": "Established in the mid-20th century in Ahmedabad as a community Vaishnava temple and landmark along Gita Mandir Road.",
+    "historical_claim": "Gita Mandir Road is an area located in Ahmedabad, India.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Ahmedabad",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Gita_Mandir_Road",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Gita Mandir Road is an area located in Ahmedabad, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Gita_Mandir_Road",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kashi-vishwanath-mandir-ahmedabad",
@@ -7613,10 +7685,18 @@
     "latitude": 22.244564,
     "longitude": 68.967794,
     "summary_en": "Dwarkadish temple is an urban Hindu temple dedicated to Hindu Deities in Dwarka, Gujarat.",
-    "historical_claim": "Mapped urban Hindu temple in Dwarka, Gujarat verified via OpenStreetMap (way/1486403332).",
+    "historical_claim": "The Dwarkadhish Temple, also known as the Jagat Mandir, is a five-story structure constructed primarily of limestone and sandstone.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/1486403332",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Dwarkadhish_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Dwarkadhish Temple, also known as the Jagat Mandir, is a five-story structure constructed primarily of limestone and sandstone.",
+        "source_url": "https://en.wikipedia.org/wiki/Dwarkadhish_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "dwarka-devbhoomi-dwarka",

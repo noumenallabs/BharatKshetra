@@ -887,10 +887,18 @@
     "latitude": 28.947937,
     "longitude": 79.810688,
     "summary_en": "Gurdwara Nanak Mata Sahib is a human settlement in India.",
-    "historical_claim": "Documented Hindu temple in Uttarakhand, Uttarakhand with Wikipedia and Wikidata (Q5619969) records.",
+    "historical_claim": "It is on the bank of Deoha stream, which is dammed into a reservoir named Nanak Sagar.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Nanakmatta_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is on the bank of Deoha stream, which is dammed into a reservoir named Nanak Sagar.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Nanakmatta_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kedarnath-temple-rudraprayag-rudraprayag",
@@ -1609,10 +1617,18 @@
     "latitude": 30.460833,
     "longitude": 78.095556,
     "summary_en": "St. Paul's Church, Landour is a church in Uttarakhand, India.",
-    "historical_claim": "Documented Hindu temple in Landour, Uttarakhand with Wikipedia and Wikidata (Q7591046) records.",
+    "historical_claim": "W.J.Jay was the chaplain during this period (1856—1857) and regular services were held uninterrupted.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Paul's_Church%2C_Landour",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "W.J.Jay was the chaplain during this period (1856—1857) and regular services were held uninterrupted.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Paul's_Church%2C_Landour",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "dhari-devi-srinagar",
@@ -1647,10 +1663,18 @@
     "latitude": 29.95583,
     "longitude": 78.170586,
     "summary_en": "Gurdwara Gyan Godri Sahib is a ancient religious site in Uttarakhand, India.",
-    "historical_claim": "Wikidata records temple inception circa 1935 CE (Q85764892).",
+    "historical_claim": "According to Municipal Corporation Haridwar records of 1935, it was on the site that became The Bharat Scouts and Guides office at the market in Subhash Ghat of Har Ki Pauri.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Gyan_Godri_Sahib",
-    "official_url": "https://gyangodrigurudwara.org/"
+    "official_url": "https://gyangodrigurudwara.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to Municipal Corporation Haridwar records of 1935, it was on the site that became The Bharat Scouts and Guides office at the market in Subhash Ghat of Har Ki Pauri.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Gyan_Godri_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shiv-temple-group-paithani-pauri-garhwal",
@@ -1799,10 +1823,18 @@
     "latitude": 30.401771,
     "longitude": 78.03046,
     "summary_en": "Santala Devi Temple is a popular hilltop Shakta shrine located above Jaitunwala and Punjabiwala on the outskirts of Dehradun, reached via a scenic forest trek. Devotees visit especially on Saturdays and during Navaratri to seek the blessings of Goddess Santala Devi, an embodiment of Shakti.",
-    "historical_claim": "Local Dehradun tradition venerates Santala Devi and her brother as devout figures who attained divine stone form at this hilltop sanctuary during the Mughal-era conflicts in the Doon Valley.",
+    "historical_claim": "When the Mughal forces found and attacked them, the siblings fought bravely but soon realized they could not win.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Dehradun",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Santala_devi_temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "When the Mughal forces found and attacked them, the siblings fought bravely but soon realized they could not win.",
+        "source_url": "https://en.wikipedia.org/wiki/Santala_devi_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shiv-mandir-dehradun-dehradun",
@@ -2730,10 +2762,18 @@
     "latitude": 30.125008,
     "longitude": 78.321311,
     "summary_en": "Abhiram Shri Baba Mast Ram Babaji Tapasthali is a Vaishnava shrine and meditation seat in the Swarg Ashram belt of Rishikesh along the eastern bank of the Ganges. Dedicated to Lord Rama and the ascetic lineage of Baba Mast Ram, it hosts daily Ramayana recitations, bhajans, and seasonal pilgrimage gatherings.",
-    "historical_claim": "Local monastic tradition in Rishikesh remembers the site as a tapasthali (seat of austerity) associated with the ascetic Baba Mast Ram within the historic Swarg Ashram sacred corridor.",
+    "historical_claim": "There are many Hindu ashrams and religious centers established on both sides of the Ganges.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Rishikesh",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Ram_Jhula",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There are many Hindu ashrams and religious centers established on both sides of the Ganges.",
+        "source_url": "https://en.wikipedia.org/wiki/Ram_Jhula",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sita-ram-dham-dehradun",

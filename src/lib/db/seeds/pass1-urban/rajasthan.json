@@ -507,10 +507,18 @@
     "latitude": 25.135,
     "longitude": 73.447,
     "summary_en": "Ranakpur Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Rajasthan, Rajasthan.",
-    "historical_claim": "Wikidata records temple inception circa 1437 CE (Q12448686).",
+    "historical_claim": "Seth Dhanna/Dharna Shah, a local Jain businessperson, started construction of the temple in the 15th century after a divine vision.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ranakpur_Jain_temple",
-    "official_url": "http://www.ranakpurtemple.com"
+    "official_url": "http://www.ranakpurtemple.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Seth Dhanna/Dharna Shah, a local Jain businessperson, started construction of the temple in the 15th century after a divine vision.",
+        "source_url": "https://en.wikipedia.org/wiki/Ranakpur_Jain_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "keshav-rai-temple-rajasthan",
@@ -602,10 +610,18 @@
     "latitude": 27.033815,
     "longitude": 75.19419,
     "summary_en": "Atishaya Kshetra Lunwa Jain Temple is a jain Temple in Lunwa, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Nagaur district, Rajasthan with Wikipedia and Wikidata (Q24947310) records.",
+    "historical_claim": "The temple, one of two Jain temples in Lunwa, was established in 1672.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Atishaya_Kshetra_Lunwa_Jain_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple, one of two Jain temples in Lunwa, was established in 1672.",
+        "source_url": "https://en.wikipedia.org/wiki/Atishaya_Kshetra_Lunwa_Jain_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "bhomiaji-maharaj-temple-sopra-bhopalgarh-rajasthan",
@@ -1191,10 +1207,18 @@
     "latitude": 27.641389,
     "longitude": 74.394,
     "summary_en": "Ladnu Jain temple is a jain pilgrimage center located Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Rajasthan, Rajasthan with Wikipedia and Wikidata (Q125314936) records.",
+    "historical_claim": "Ladnu, established as a significant Jain center in the 10th century, features a temple complex comprising five Digambara and two Śvetāmbara temples, with their superstructure added during later centuries.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ladnu_Jain_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ladnu, established as a significant Jain center in the 10th century, features a temple complex comprising five Digambara and two Śvetāmbara temples, with their superstructure added during later centuries.",
+        "source_url": "https://en.wikipedia.org/wiki/Ladnu_Jain_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "mirpur-jain-temple-mirpur-sirohi",
@@ -1210,10 +1234,18 @@
     "latitude": 24.8575,
     "longitude": 72.8064,
     "summary_en": "Mirpur Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Mirpur, Sirohi, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Mirpur, Sirohi, Rajasthan with Wikipedia and Wikidata (Q16895212) records.",
+    "historical_claim": "This temple is dedicated to the 23rd Tirthankara, Lord Parshvanath (Bhidbhanjan Parshvanath).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mirpur_Jain_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple is dedicated to the 23rd Tirthankara, Lord Parshvanath (Bhidbhanjan Parshvanath).",
+        "source_url": "https://en.wikipedia.org/wiki/Mirpur_Jain_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gopinathji-temple-ajmer",
@@ -2008,10 +2040,18 @@
     "latitude": 27.246222,
     "longitude": 76.348889,
     "summary_en": "Naugaza Digambar Jain temple is a jain temple in Rajasthan, India.",
-    "historical_claim": "Documented Hindu temple in Alwar district, Rajasthan with Wikipedia and Wikidata (Q60155046) records.",
+    "historical_claim": "The inscription therefore provides a comparatively precise date for the Jain establishment and places its construction within the period of Gurjara-Pratihara rule in northern India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Naugaza_Digambar_Jain_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The inscription therefore provides a comparatively precise date for the Jain establishment and places its construction within the period of Gurjara-Pratihara rule in northern India.",
+        "source_url": "https://en.wikipedia.org/wiki/Naugaza_Digambar_Jain_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kalyanrai-ji-s-temple-tonk",
@@ -2787,10 +2827,18 @@
     "latitude": 26.724556,
     "longitude": 72.891778,
     "summary_en": "Mahavira Jain temple is a temple in Osian, Rajasthan, India.",
-    "historical_claim": "Documented Hindu temple in Jodhpur district, Rajasthan with Wikipedia and Wikidata (Q60147993) records.",
+    "historical_claim": "According to Jain legends, Acharya Ratnaprabhasuri in ( c. 457 BCE) restored the life of son of a prominent brahman following this even the villagers converted to Jainism and this place for origination of Oswal community.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mahavira_Jain_temple%2C_Osian",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to Jain legends, Acharya Ratnaprabhasuri in ( c. 457 BCE) restored the life of son of a prominent brahman following this even the villagers converted to Jainism and this place for origination of Oswal community.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahavira_Jain_temple%2C_Osian",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "vishnu-shiv-mandir-bhuchkalla-jodhpur",
@@ -3034,10 +3082,18 @@
     "latitude": 26.000556,
     "longitude": 76.363889,
     "summary_en": "Chamatkarji Jain Temple is a jain temple in Rajasthan, India.",
-    "historical_claim": "Documented Hindu temple in Sawai Madhopur district, Rajasthan with Wikipedia and Wikidata (Q112912431) records.",
+    "historical_claim": "The temple is dedicated to Rishabhanatha, the first Tirthankara of Jainism.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chamatkarji",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Rishabhanatha, the first Tirthankara of Jainism.",
+        "source_url": "https://en.wikipedia.org/wiki/Chamatkarji",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "pala-ganesh-temple-udaipur",
@@ -3908,10 +3964,18 @@
     "latitude": 27.93,
     "longitude": 76.85,
     "summary_en": "Tijara Jain Temple is a jain temple in Tijara, India.",
-    "historical_claim": "Documented Hindu temple in Tijara, Rajasthan with Wikipedia and Wikidata (Q7801817) records.",
+    "historical_claim": "In September 2024, \"Mahanagar Times\" reported the discovery of five-inch-tall digambar Jain Tirthankara idol made of Ashtadhatu (an alloy of eight metals) during excavation at a house near the toll plaza in Tijara, Rajasthan.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Tijara_Jain_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In September 2024, \"Mahanagar Times\" reported the discovery of five-inch-tall digambar Jain Tirthankara idol made of Ashtadhatu (an alloy of eight metals) during excavation at a house near the toll plaza in Tijara, Rajasthan.",
+        "source_url": "https://en.wikipedia.org/wiki/Tijara_Jain_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "madan-mohan-temple-karauli",
@@ -3965,10 +4029,18 @@
     "latitude": 26.45,
     "longitude": 74.64,
     "summary_en": "Ajmer Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Ajmer, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Ajmer, Rajasthan with Wikipedia and Wikidata (Q4699905) records.",
+    "historical_claim": "Kurt Titze, in his book, \"Jainism: A Pictorial Guide to the Religion of Non-Violence\" (1998, p. 143), writes on Soniji Ki Nasiyan:",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ajmer_Jain_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kurt Titze, in his book, \"Jainism: A Pictorial Guide to the Religion of Non-Violence\" (1998, p. 143), writes on Soniji Ki Nasiyan:",
+        "source_url": "https://en.wikipedia.org/wiki/Ajmer_Jain_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sun-temple-jaipur-jaipur",
@@ -4003,10 +4075,18 @@
     "latitude": 28.0047,
     "longitude": 73.300656,
     "summary_en": "Bhandasar Jain Temple is a śvetāmbara Jain temple in Rajasthan, India.",
-    "historical_claim": "Wikidata records temple inception circa 1514 CE (Q38251122).",
+    "historical_claim": "The temple is dedicated to Sumatinatha, the fifth of the twenty-four Jain Tirthankaras.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bhandasar_Jain_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Sumatinatha, the fifth of the twenty-four Jain Tirthankaras.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhandasar_Jain_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "manibandh-shaktipeeth-pushkar",
@@ -6454,10 +6534,18 @@
     "latitude": 26.488069,
     "longitude": 74.552523,
     "summary_en": "Brahma Ghat is one of the principal sacred bathing ghats and shrines along the semi-circular shore of Pushkar Lake, revered as Tirtha Raj in Hindu tradition. Surrounded by temple pavilions, it is a focal point for ritual ablutions, evening aarti, and Kartik Purnima pilgrimage observances.",
-    "historical_claim": "According to the Padma Purana and Pushkar Lake pilgrimage records, Brahma Ghat marks the lakeside site associated with Lord Brahma's Vedic yagna among the 52 historic ghats of Pushkar.",
+    "historical_claim": "On Kartik Poornima, a festival dedicated to Brahma is held when large numbers of pilgrims visit the temple, after bathing in the sacred lake.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Pushkar_Lake",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Brahma_Temple%2C_Pushkar",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On Kartik Poornima, a festival dedicated to Brahma is held when large numbers of pilgrims visit the temple, after bathing in the sacred lake.",
+        "source_url": "https://en.wikipedia.org/wiki/Brahma_Temple%2C_Pushkar",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "siddhi-vinayak-mandir-ajmer",
