@@ -235,11 +235,38 @@ paths:
           }
         "400": { $ref: "#/components/responses/ValidationError" }
         "429": { $ref: "#/components/responses/RateLimited" }
+  /api/v1/admin/stats:
+    get:
+      summary: Catalog-wide editorial status counts and per-state coverage (admin, audit:view)
+      responses:
+        "200": { description: Catalog stats }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
   /api/v1/admin/temples:
     get:
-      summary: List drafts (admin, audit:view)
+      summary: List temples with server-side filters and cursor pagination (admin, audit:view)
+      parameters:
+        - { name: stateSlug, in: query, schema: { type: string } }
+        - { name: districtSlug, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: deity, in: query, schema: { type: string } }
+        - { name: tradition, in: query, schema: { type: string } }
+        - { name: search, in: query, schema: { type: string } }
+        - {
+            name: sortBy,
+            in: query,
+            schema: { type: string, enum: [name, district, century, updated] },
+          }
+        - {
+            name: sortOrder,
+            in: query,
+            schema: { type: string, enum: [asc, desc] },
+          }
+        - { name: cursor, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, maximum: 500 } }
       responses:
         {
+          "200": { description: Filtered temple page },
           "401": { $ref: "#/components/responses/Unauthorized" },
           "403": { $ref: "#/components/responses/Forbidden" },
         }

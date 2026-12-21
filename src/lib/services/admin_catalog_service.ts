@@ -15,6 +15,15 @@ import type {
 } from "@/lib/admin/admin-data";
 import type { Locale, Filters } from "@/lib/domain/schemas";
 import { isUuid } from "@/lib/validations";
+import {
+  normalizeEditorialStatus,
+  expandEditorialStatusToRawStatuses,
+  resolveTraditionFilter,
+  createEmptyCatalogStats,
+  type AdminCatalogStats,
+  type AdminTempleSortBy,
+  type AdminTempleSortOrder,
+} from "@/lib/admin/admin-catalog-filters";
 
 // ── Admin Role Helpers ───────────────────────────────────────────────────────
 
@@ -50,28 +59,7 @@ function assertCanMutate(role?: AdminRole, action = "mutate"): void {
 // ── Row mappers (DB -> Admin shape, with safe fallbacks) ────────────────────
 
 function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
-  const statusMap: Record<string, AdminTemple["status"]> = {
-    published: "published",
-    draft: "draft",
-    under_review: "review",
-    reviewed: "review",
-    fact_check_queued: "review",
-    fact_checked: "ready_to_publish",
-    publish_queued: "ready_to_publish",
-    unpublished: "draft",
-    needs_revision: "needs_sources",
-    archived: "archived",
-    review: "review",
-    needs_sources: "needs_sources",
-    ready_to_publish: "ready_to_publish",
-    ready_for_editorial_review: "review",
-    in_editorial_review: "review",
-    ready_for_fact_check: "review",
-    in_fact_check: "review",
-    correction_required: "needs_sources",
-  };
-  const rawStatus = row.status ?? "draft";
-  const mappedStatus = statusMap[rawStatus] ?? "draft";
+  const mappedStatus = normalizeEditorialStatus(row.status);
   return {
     id: row.id,
     slug: row.canonical_slug ?? row.slug ?? row.id,
@@ -89,7 +77,7 @@ function mapTempleRowToAdmin(row: any, district?: any): AdminTemple {
       : "Unknown",
     deityTe: undefined,
     complexType: "Standalone Temple Complex",
-    tradition: "Unknown",
+    tradition: row.tradition_name ?? row.tradition ?? "Unknown",
     traditionTe: undefined,
     dynasty: "Unknown",
     architectureStyle: "Unknown",
@@ -360,16 +348,76 @@ export interface AdminListTemplesOptions {
   search?: string;
   districtSlug?: string;
   status?: string;
+  deity?: string;
+  tradition?: string;
+  sortBy?: AdminTempleSortBy;
+  sortOrder?: AdminTempleSortOrder;
 }
 
 export class AdminCatalogService {
+  /**
+   * Catalog-wide editorial metrics grouped by normalized status and state.
+   */
+  async getCatalogStats(
+    options: { role?: AdminRole } = {},
+  ): Promise<AdminCatalogStats> {
+    assertCanViewDrafts(options.role, true);
+    const db = getDb();
+
+    const [statusRows, stateRows] = await Promise.all([
+      db
+        .selectFrom("temples as t")
+        .select(["t.status", (eb) => eb.fn.count<number>("t.id").as("count")])
+        .groupBy("t.status")
+        .execute(),
+      db
+        .selectFrom("temples as t")
+        .innerJoin("states as s", "s.id", "t.state_id")
+        .select([
+          "s.slug",
+          "s.name_en as name",
+          (eb) => eb.fn.count<number>("t.id").as("total"),
+          sql<number>`COUNT(*) FILTER (WHERE t.status = 'published')`.as(
+            "published",
+          ),
+        ])
+        .groupBy(["s.slug", "s.name_en"])
+        .orderBy(sql`COUNT(*)`, "desc")
+        .orderBy("s.name_en", "asc")
+        .execute(),
+    ]);
+
+    const result = createEmptyCatalogStats();
+    for (const row of statusRows) {
+      const count = Number(row.count ?? 0);
+      const normalized = normalizeEditorialStatus(row.status);
+      result.byStatus[normalized] += count;
+      result.totalTemples += count;
+    }
+
+    result.stateCoverage = stateRows.map((row) => ({
+      slug: row.slug,
+      name: row.name,
+      total: Number(row.total ?? 0),
+      published: Number(row.published ?? 0),
+    }));
+
+    return result;
+  }
+
   /**
    * Admin-scoped listTemples — status-aware, role-checked.
    * Mirrors public-catalog-service.ts:listTemples but without published-only filter when includeDrafts=true.
    * Reuses templeRepository for published-only fast path.
    */
   async listTemples(
-    filters: TempleFilterParams & { status?: string; search?: string } = {},
+    filters: TempleFilterParams & {
+      status?: string;
+      search?: string;
+      deity?: string;
+      sortBy?: AdminTempleSortBy;
+      sortOrder?: AdminTempleSortOrder;
+    } = {},
     options: AdminListTemplesOptions = {},
   ): Promise<{
     items: AdminTemple[];
@@ -389,9 +437,19 @@ export class AdminCatalogService {
     }
 
     // Fast path: published-only delegates to templeRepository (reuse per spec).
-    // Only when a single state is requested; otherwise fall through to the
-    // cross-state DB query below.
-    if (!includeDrafts && !filters.status && options.stateSlug) {
+    // Only when a single state is requested without extra admin filters;
+    // otherwise fall through to the cross-state DB query below.
+    if (
+      !includeDrafts &&
+      !filters.status &&
+      !options.status &&
+      !filters.deity &&
+      !options.deity &&
+      !options.tradition &&
+      !filters.sortBy &&
+      !options.sortBy &&
+      options.stateSlug
+    ) {
       try {
         const stateSlug = options.stateSlug;
         const state = await geographyRepository.getStateBySlug(stateSlug);
@@ -445,9 +503,10 @@ export class AdminCatalogService {
       const db = getDb();
       // No stateSlug means all states (never default to one state's scope —
       // that hid every other state's drafts from the review queue).
+      const requestedStateSlug = options.stateSlug ?? filters.stateSlug;
       let state: { id: string } | null = null;
-      if (options.stateSlug) {
-        state = await geographyRepository.getStateBySlug(options.stateSlug);
+      if (requestedStateSlug && requestedStateSlug !== "all") {
+        state = await geographyRepository.getStateBySlug(requestedStateSlug);
         if (!state)
           return { items: [], hasMore: false, nextCursor: null, total: 0 };
       }
@@ -474,6 +533,7 @@ export class AdminCatalogService {
           "t.longitude",
           "t.status",
           "t.prominence",
+          "t.era_category",
           "t.summary_en",
           "t.summary_te",
           "t.updated_at",
@@ -483,25 +543,73 @@ export class AdminCatalogService {
           "d.name_te as districtNameTe",
           "s.slug as state_slug",
           "tr.slug as primary_deity",
+          "tr.name_en as tradition_name",
         ]);
       if (state) {
         query = query.where("t.state_id", "=", (state as { id: string }).id);
       }
 
+      const requestedStatus = options.status ?? filters.status;
       if (!includeDrafts) {
         query = query.where("t.status", "=", "published");
-      } else if (filters.status) {
-        query = query.where("t.status", "=", filters.status as any);
+      } else if (requestedStatus && requestedStatus !== "all") {
+        const rawStatuses = expandEditorialStatusToRawStatuses(requestedStatus);
+        if (rawStatuses.length === 1) {
+          query = query.where("t.status", "=", rawStatuses[0] as any);
+        } else if (rawStatuses.length > 1) {
+          query = query.where("t.status", "in", rawStatuses as any);
+        }
       }
 
-      if (filters.districtSlug || options.districtSlug) {
-        const dSlug = (filters.districtSlug ?? options.districtSlug)!;
+      const dSlug = options.districtSlug ?? filters.districtSlug;
+      if (dSlug && dSlug !== "all") {
         // Guard the uuid comparison: a slug value would throw
         // "invalid input syntax for type uuid" and empty the whole list.
         query = query.where((eb) =>
           isUuid(dSlug)
             ? eb.or([eb("d.slug", "=", dSlug), eb("d.id", "=", dSlug)])
             : eb("d.slug", "=", dSlug),
+        );
+      }
+
+      const requestedDeity = options.deity ?? filters.deity;
+      if (requestedDeity && requestedDeity !== "all") {
+        const deityLower = requestedDeity.trim().toLowerCase();
+        query = query.where((eb) =>
+          eb.exists(
+            eb
+              .selectFrom("temple_traditions as tt_d")
+              .innerJoin("traditions as tr_d", "tr_d.id", "tt_d.tradition_id")
+              .whereRef("tt_d.temple_id", "=", "t.id")
+              .where((eb2) =>
+                eb2.or([
+                  sql<boolean>`LOWER(tr_d.slug) = ${deityLower}`,
+                  sql<boolean>`LOWER(tr_d.name_en) = ${deityLower}`,
+                ]),
+              ),
+          ),
+        );
+      }
+
+      const requestedTradition =
+        options.tradition ??
+        (typeof filters.tradition === "string" ? filters.tradition : undefined);
+      if (requestedTradition && requestedTradition !== "all") {
+        const { slugs, namePattern } =
+          resolveTraditionFilter(requestedTradition);
+        query = query.where((eb) =>
+          eb.exists(
+            eb
+              .selectFrom("temple_traditions as tt_t")
+              .innerJoin("traditions as tr_t", "tr_t.id", "tt_t.tradition_id")
+              .whereRef("tt_t.temple_id", "=", "t.id")
+              .where((eb2) =>
+                eb2.or([
+                  eb2("tr_t.slug", "in", slugs),
+                  sql<boolean>`LOWER(tr_t.name_en) LIKE '%' || ${namePattern} || '%'`,
+                ]),
+              ),
+          ),
         );
       }
 
@@ -517,31 +625,8 @@ export class AdminCatalogService {
         );
       }
 
-      if (options.cursor) {
-        try {
-          const decoded = JSON.parse(
-            Buffer.from(options.cursor, "base64").toString("utf8"),
-          );
-          if (decoded.name && decoded.id) {
-            query = query.where((eb) =>
-              eb.or([
-                eb("t.name_en", ">", decoded.name),
-                eb.and([
-                  eb("t.name_en", "=", decoded.name),
-                  eb("t.id", ">", decoded.id),
-                ]),
-              ]),
-            );
-          } else if (decoded.id) {
-            query = query.where("t.id", ">", decoded.id);
-          }
-        } catch {
-          query = query.where("t.id", ">", options.cursor);
-        }
-      }
-
-      // Real catalog total for the active filters (distinct: the primary-tradition
-      // left join can fan out). Powers "of N total" and the sidebar badges.
+      // Real catalog total for the active filters (computed before cursor so
+      // paginated requests still report the true filtered total).
       let total = 0;
       try {
         const countRow = await query
@@ -551,7 +636,86 @@ export class AdminCatalogService {
         total = Number(countRow?.total ?? 0);
       } catch {}
 
-      query = query.orderBy("t.name_en", "asc").orderBy("t.id", "asc");
+      const sortBy: AdminTempleSortBy =
+        options.sortBy ?? filters.sortBy ?? "name";
+      const sortOrder: AdminTempleSortOrder =
+        options.sortOrder ?? filters.sortOrder ?? "asc";
+      const op = sortOrder === "desc" ? "<" : ">";
+
+      if (options.cursor) {
+        try {
+          const decoded = JSON.parse(
+            Buffer.from(options.cursor, "base64").toString("utf8"),
+          );
+          const cursorVal = decoded.v ?? decoded.name;
+          const cursorId = decoded.id;
+          if (cursorVal !== undefined && cursorVal !== null && cursorId) {
+            if (sortBy === "district") {
+              query = query.where((eb) =>
+                eb.or([
+                  eb("d.name_en", op, cursorVal),
+                  eb.and([
+                    eb("d.name_en", "=", cursorVal),
+                    eb("t.id", op, cursorId),
+                  ]),
+                ]),
+              );
+            } else if (sortBy === "updated") {
+              query = query.where((eb) =>
+                eb.or([
+                  eb("t.updated_at", op, cursorVal),
+                  eb.and([
+                    eb("t.updated_at", "=", cursorVal),
+                    eb("t.id", op, cursorId),
+                  ]),
+                ]),
+              );
+            } else if (sortBy === "century") {
+              query = query.where((eb) =>
+                eb.or([
+                  eb("t.era_category", op, cursorVal),
+                  eb.and([
+                    eb("t.era_category", "=", cursorVal),
+                    eb("t.id", op, cursorId),
+                  ]),
+                ]),
+              );
+            } else {
+              query = query.where((eb) =>
+                eb.or([
+                  eb("t.name_en", op, cursorVal),
+                  eb.and([
+                    eb("t.name_en", "=", cursorVal),
+                    eb("t.id", op, cursorId),
+                  ]),
+                ]),
+              );
+            }
+          } else if (cursorId) {
+            query = query.where("t.id", op, cursorId);
+          }
+        } catch {
+          query = query.where("t.id", op, options.cursor);
+        }
+      }
+
+      if (sortBy === "district") {
+        query = query
+          .orderBy("d.name_en", sortOrder)
+          .orderBy("t.id", sortOrder);
+      } else if (sortBy === "updated") {
+        query = query
+          .orderBy("t.updated_at", sortOrder)
+          .orderBy("t.id", sortOrder);
+      } else if (sortBy === "century") {
+        query = query
+          .orderBy("t.era_category", sortOrder)
+          .orderBy("t.id", sortOrder);
+      } else {
+        query = query
+          .orderBy("t.name_en", sortOrder)
+          .orderBy("t.id", sortOrder);
+      }
 
       const rows = await query.limit(limit + 1).execute();
       const hasMore = rows.length > limit;
@@ -568,8 +732,16 @@ export class AdminCatalogService {
       let nextCursor: string | null = null;
       if (hasMore && page.length > 0) {
         const last = page[page.length - 1] as any;
+        const sortVal =
+          sortBy === "district"
+            ? last.districtName
+            : sortBy === "updated"
+              ? last.updated_at
+              : sortBy === "century"
+                ? last.era_category
+                : last.name_en;
         nextCursor = Buffer.from(
-          JSON.stringify({ name: last.name_en, id: last.id }),
+          JSON.stringify({ v: sortVal, name: last.name_en, id: last.id }),
         ).toString("base64");
       }
 
