@@ -29,9 +29,26 @@ import { extractTempleCoords, getExploreTempleKey } from "@/lib/atlas/map-sync";
 import { buildTemplesListUrl } from "@/lib/atlas/tile-filters";
 import type { FilterCategory } from "@/lib/atlas/filter-options";
 import { FilterTokens } from "./filters-control";
+import { LiveStatusPill } from "@/components/visit/live-status-pill";
+import { useMinuteClock } from "@/components/visit/use-minute-clock";
+import {
+  formatVerifiedShortDate,
+  isOpenNow,
+  type ScheduleExceptionInput,
+  type ScheduleWindowInput,
+} from "@/lib/visit/freshness";
 import styles from "./explore-sheet.module.css";
 
 export type SheetSnap = "peek" | "half" | "full";
+
+export interface ExploreSchedule {
+  timezone: string;
+  verificationStatus: "verified" | "stale" | "disputed" | "unknown";
+  verifiedAt: string | null;
+  expiresAt: string | null;
+  weekly: ScheduleWindowInput[];
+  exceptions: ScheduleExceptionInput[];
+}
 
 export interface ExploreTemple {
   id: string;
@@ -53,6 +70,10 @@ export interface ExploreTemple {
   stateSlug: string | null;
   /** Evidence tier from the detail payload; null until it has loaded. */
   evidenceTier: EvidenceTier | null;
+  /** Schedule verification status from list/detail payload. */
+  scheduleStatus: "verified" | "stale" | "disputed" | "unknown";
+  /** Compact schedule payload for live IST status evaluation. */
+  schedule: ExploreSchedule | null;
 }
 
 export type EvidenceTier =
@@ -62,6 +83,7 @@ export interface ExploreFilters {
   tradition: string[];
   setting: string[];
   facility: string[];
+  openNow?: boolean;
 }
 
 export interface ExploreSummary {
@@ -89,6 +111,7 @@ export interface ExploreSheetProps {
   onHover?: (templeId: string | null) => void;
   onOpenDetails: (templeId: string) => void;
   onRemoveFilter?: (category: FilterCategory, value: string) => void;
+  onRemoveOpenNow?: () => void;
   onClearFilters?: () => void;
   /** Reports the current list count & distinct district count for the map status dock. */
   onSummaryChange?: (summary: ExploreSummary | null) => void;
@@ -213,6 +236,57 @@ function normalizeTemple(
       )
     : [];
   const name = String(raw.name?.primary ?? raw.name_en ?? raw.slug ?? raw.id);
+  const evidenceTier = normalizeTier(raw.evidenceTier ?? raw.evidence_tier);
+  const rawSchedule = raw.schedule ?? null;
+  const rawSchedStatus = String(
+    rawSchedule?.verificationStatus ??
+      rawSchedule?.verification_status ??
+      raw.scheduleStatus ??
+      "unknown",
+  ).toLowerCase();
+  const scheduleStatus: ExploreTemple["scheduleStatus"] =
+    rawSchedStatus === "verified" ||
+    rawSchedStatus === "stale" ||
+    rawSchedStatus === "disputed"
+      ? rawSchedStatus
+      : "unknown";
+  const weeklyRaw: unknown[] = Array.isArray(rawSchedule?.weekly)
+    ? rawSchedule.weekly
+    : Array.isArray(rawSchedule?.windows)
+      ? rawSchedule.windows
+      : [];
+  const weekly: ScheduleWindowInput[] = weeklyRaw
+    .filter((w): w is RawTemple => Boolean(w && typeof w === "object"))
+    .map((w) => ({
+      dayOfWeek: Number(w.dayOfWeek ?? w.day_of_week ?? 1),
+      opensAt: String(w.opensAt ?? w.opens_at ?? ""),
+      closesAt: String(w.closesAt ?? w.closes_at ?? ""),
+      label: String(w.label ?? "general"),
+    }))
+    .filter((w) => Boolean(w.opensAt && w.closesAt));
+  const exceptionsRaw: unknown[] = Array.isArray(rawSchedule?.exceptions)
+    ? rawSchedule.exceptions
+    : [];
+  const exceptions: ScheduleExceptionInput[] = exceptionsRaw
+    .filter((ex): ex is RawTemple => Boolean(ex && typeof ex === "object"))
+    .map((ex) => ({
+      startsAt: String(ex.startsAt ?? ex.starts_at ?? ""),
+      endsAt: String(ex.endsAt ?? ex.ends_at ?? ""),
+      status: String(ex.status ?? "closed"),
+    }))
+    .filter((ex) => Boolean(ex.startsAt && ex.endsAt));
+  const schedule: ExploreSchedule | null =
+    evidenceTier !== "community_attributed" && rawSchedule
+      ? {
+          timezone: String(rawSchedule.timezone ?? "Asia/Kolkata"),
+          verificationStatus: scheduleStatus,
+          verifiedAt: rawSchedule.verifiedAt ?? rawSchedule.verified_at ?? null,
+          expiresAt: rawSchedule.expiresAt ?? rawSchedule.expires_at ?? null,
+          weekly,
+          exceptions,
+        }
+      : null;
+
   return {
     id: String(raw.id),
     slug: String(raw.slug ?? raw.id),
@@ -233,7 +307,9 @@ function normalizeTemple(
       typeof (raw.state?.slug ?? raw.stateSlug) === "string"
         ? String(raw.state?.slug ?? raw.stateSlug)
         : null,
-    evidenceTier: normalizeTier(raw.evidenceTier ?? raw.evidence_tier),
+    evidenceTier,
+    scheduleStatus,
+    schedule,
   };
 }
 
@@ -307,6 +383,7 @@ export function ExploreSheet({
   onHover,
   onOpenDetails,
   onRemoveFilter,
+  onRemoveOpenNow,
   onClearFilters,
   onSummaryChange,
   onHeightChange,
@@ -352,6 +429,7 @@ export function ExploreSheet({
           tradition: filters.tradition,
           setting: filters.setting,
           facility: filters.facility,
+          openNow: filters.openNow,
         })
       : null;
 
@@ -394,20 +472,41 @@ export function ExploreSheet({
     [origin],
   );
 
+  // Re-evaluate cached list items every minute so openNow stays accurate across IST window boundaries.
+  const minuteNow = useMinuteClock();
+
   // Located: nearest first. Not located: keep the server's prominence order (flagship first, then name).
-  // Tradition, setting, and facility filters are applied authoritatively on /api/v1/temples.
+  // Tradition, setting, facility, and openNow filters are applied authoritatively on /api/v1/temples,
+  // with client-side minute re-evaluation when openNow is active so cached entries stay accurate.
   const list = useMemo(() => {
-    if (!origin) return listAll;
-    return listAll
+    const filtered = filters.openNow
+      ? listAll.filter((t) => {
+          if (!t.schedule) return false;
+          return (
+            isOpenNow({
+              verificationStatus: t.schedule.verificationStatus,
+              expiresAt: t.schedule.expiresAt,
+              windows: t.schedule.weekly,
+              exceptions: t.schedule.exceptions,
+              evidenceTier: t.evidenceTier,
+              timezone: t.schedule.timezone,
+              now: minuteNow,
+            }).state === "open"
+          );
+        })
+      : listAll;
+    if (!origin) return filtered;
+    return filtered
       .map((t) => ({ t, d: distanceOf(t) ?? Number.POSITIVE_INFINITY }))
       .sort((a, b) => a.d - b.d)
       .map((x) => x.t);
-  }, [listAll, distanceOf, origin]);
+  }, [listAll, distanceOf, origin, filters.openNow, minuteNow]);
 
   const hasFilters =
     filters.tradition.length +
       filters.setting.length +
-      filters.facility.length >
+      filters.facility.length +
+      (filters.openNow ? 1 : 0) >
     0;
 
   useEffect(() => {
@@ -476,6 +575,11 @@ export function ExploreSheet({
       ...base,
       stateSlug: selectedDetail.stateSlug ?? base.stateSlug,
       evidenceTier: selectedDetail.evidenceTier ?? base.evidenceTier,
+      scheduleStatus:
+        selectedDetail.scheduleStatus !== "unknown"
+          ? selectedDetail.scheduleStatus
+          : base.scheduleStatus,
+      schedule: selectedDetail.schedule ?? base.schedule,
     };
   }, [selectedFromList, selectedDetail]);
 
@@ -747,6 +851,7 @@ export function ExploreSheet({
           className={styles.filterTokens}
           filters={filters}
           onRemove={onRemoveFilter}
+          onRemoveOpenNow={onRemoveOpenNow}
           onClear={onClearFilters}
           locale={locale}
         />
@@ -774,6 +879,26 @@ export function ExploreSheet({
           {selected.nameTe}
         </p>
       )}
+      <div className={styles.cardStatusRow}>
+        <LiveStatusPill
+          verificationStatus={
+            selected.schedule?.verificationStatus ?? selected.scheduleStatus
+          }
+          expiresAt={selected.schedule?.expiresAt}
+          windows={selected.schedule?.weekly}
+          exceptions={selected.schedule?.exceptions}
+          evidenceTier={selected.evidenceTier}
+          timezone={selected.schedule?.timezone}
+          locale={locale}
+          variant="full"
+        />
+        {selected.schedule?.verificationStatus === "verified" &&
+          selected.schedule.verifiedAt && (
+            <span className={styles.cardVerified} lang={te ? "te" : undefined}>
+              {formatVerifiedShortDate(selected.schedule.verifiedAt, locale)}
+            </span>
+          )}
+      </div>
       {evidenceLine && (
         <p lang={te ? "te" : undefined} className={styles.cardEvidence}>
           <Glyph
@@ -1085,9 +1210,24 @@ export function ExploreSheet({
                       .join(" · ")}
                   </span>
                 </span>
-                {d !== null && Number.isFinite(d) && (
-                  <span className={styles.rowDist}>{formatDistance(d)}</span>
-                )}
+                <span className={styles.rowRight}>
+                  <LiveStatusPill
+                    verificationStatus={
+                      t.schedule?.verificationStatus ?? t.scheduleStatus
+                    }
+                    expiresAt={t.schedule?.expiresAt}
+                    windows={t.schedule?.weekly}
+                    exceptions={t.schedule?.exceptions}
+                    evidenceTier={t.evidenceTier}
+                    timezone={t.schedule?.timezone}
+                    locale={locale}
+                    variant="compact"
+                    onlyCautionWhenUnknown
+                  />
+                  {d !== null && Number.isFinite(d) && (
+                    <span className={styles.rowDist}>{formatDistance(d)}</span>
+                  )}
+                </span>
               </button>
             </li>
           );

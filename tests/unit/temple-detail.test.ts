@@ -506,4 +506,37 @@ describe("CanonicalTempleView SSR output", () => {
     assert.strictEqual(detail.visit.scheduleStatus, "stale");
     assert.match(detail.visit.scheduleNotice ?? "", /confirm locally/i);
   });
+
+  it("preserves weeklyWindows, expiresAt, exceptions, and timezone on verified visits and omits them for community_attributed", () => {
+    const detail = mapPublishedToDetail(
+      buildPublishedFixture({
+        schedule: {
+          ...buildPublishedFixture().schedule,
+          exceptions: [
+            {
+              startsAt: "2026-11-20T06:00:00+05:30",
+              endsAt: "2026-11-20T12:00:00+05:30",
+              status: "closed",
+            },
+          ],
+        },
+      }),
+      { now: new Date("2026-11-15T06:00:00.000Z") },
+    );
+
+    assert.strictEqual(detail.visit.timezone, "Asia/Kolkata");
+    assert.strictEqual(detail.visit.expiresAt, "2027-02-12T06:00:00.000Z");
+    assert.strictEqual(detail.visit.weeklyWindows?.length, 5);
+    assert.strictEqual(detail.visit.exceptions?.length, 1);
+    assert.strictEqual(detail.visit.exceptions?.[0].status, "closed");
+
+    const community = mapPublishedToDetail(
+      buildPublishedFixture({ evidenceTier: "community_attributed" }),
+      { now: new Date("2026-11-15T06:00:00.000Z") },
+    );
+    assert.strictEqual(community.visit.scheduleStatus, "unknown");
+    assert.strictEqual(community.visit.weeklyWindows, undefined);
+    assert.strictEqual(community.visit.expiresAt, null);
+    assert.deepStrictEqual(community.visit.exceptions, []);
+  });
 });

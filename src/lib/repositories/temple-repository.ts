@@ -55,6 +55,8 @@ export interface TempleFilterParams {
   search?: string;
   /** Reference point for distance ordering. Required when sort === "distance". */
   near?: NearPoint;
+  /** When true, return only temples with verified, non-expired schedules currently open in Asia/Kolkata (IST). */
+  openNow?: boolean;
 }
 
 export class TempleRepository {
@@ -103,11 +105,15 @@ export class TempleRepository {
         "t.prominence",
         "t.evidence_tier as evidenceTier",
         "t.last_reviewed_at as lastReviewedAt",
+        "sch.timezone as scheduleTimezone",
+        "sch.verified_at as scheduleVerifiedAt",
+        "sch.expires_at as scheduleExpiresAt",
       ])
       .select(
         sql<string>`CASE 
           WHEN sch.verification_status = 'verified' THEN 'verified' 
           WHEN sch.verification_status = 'stale' THEN 'stale' 
+          WHEN sch.verification_status = 'disputed' THEN 'disputed'
           ELSE 'unknown' 
         END`.as("scheduleStatus"),
       )
@@ -239,6 +245,59 @@ export class TempleRepository {
       );
     }
 
+    // IST live open-now filter: only verified, non-expired, non-community schedules
+    // with an active Asia/Kolkata window and no active closed exception.
+    if (params.openNow) {
+      query = query
+        .where("t.evidence_tier", "!=", "community_attributed")
+        .where("sch.verification_status", "=", "verified")
+        .where(sql<boolean>`sch.expires_at > now()`)
+        .where(
+          sql<boolean>`EXISTS (
+            SELECT 1 FROM schedule_windows sw
+            WHERE sw.schedule_temple_id = t.id
+              AND sw.label != 'office'
+              AND sw.opens_at ~ '^[0-9]{1,2}:[0-9]{2}'
+              AND sw.closes_at ~ '^[0-9]{1,2}:[0-9]{2}'
+              AND (
+                CASE
+                  WHEN (split_part(sw.closes_at, ':', 1)::int * 60 + split_part(sw.closes_at, ':', 2)::int) = 0
+                       AND (split_part(sw.opens_at, ':', 1)::int * 60 + split_part(sw.opens_at, ':', 2)::int) > 0
+                    THEN sw.day_of_week = EXTRACT(ISODOW FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int
+                         AND (EXTRACT(HOUR FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int * 60 + EXTRACT(MINUTE FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int)
+                             >= (split_part(sw.opens_at, ':', 1)::int * 60 + split_part(sw.opens_at, ':', 2)::int)
+                  WHEN (split_part(sw.closes_at, ':', 1)::int * 60 + split_part(sw.closes_at, ':', 2)::int)
+                       < (split_part(sw.opens_at, ':', 1)::int * 60 + split_part(sw.opens_at, ':', 2)::int)
+                    THEN (
+                      sw.day_of_week = EXTRACT(ISODOW FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int
+                      AND (EXTRACT(HOUR FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int * 60 + EXTRACT(MINUTE FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int)
+                          >= (split_part(sw.opens_at, ':', 1)::int * 60 + split_part(sw.opens_at, ':', 2)::int)
+                    ) OR (
+                      sw.day_of_week = CASE WHEN EXTRACT(ISODOW FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int = 1 THEN 7 ELSE EXTRACT(ISODOW FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int - 1 END
+                      AND (EXTRACT(HOUR FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int * 60 + EXTRACT(MINUTE FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int)
+                          < (split_part(sw.closes_at, ':', 1)::int * 60 + split_part(sw.closes_at, ':', 2)::int)
+                    )
+                  ELSE
+                    sw.day_of_week = EXTRACT(ISODOW FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int
+                    AND (EXTRACT(HOUR FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int * 60 + EXTRACT(MINUTE FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int)
+                        >= (split_part(sw.opens_at, ':', 1)::int * 60 + split_part(sw.opens_at, ':', 2)::int)
+                    AND (EXTRACT(HOUR FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int * 60 + EXTRACT(MINUTE FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int)
+                        < (split_part(sw.closes_at, ':', 1)::int * 60 + split_part(sw.closes_at, ':', 2)::int)
+                END
+              )
+          )`,
+        )
+        .where(
+          sql<boolean>`NOT EXISTS (
+            SELECT 1 FROM schedule_exceptions se
+            WHERE se.schedule_temple_id = t.id
+              AND se.status = 'closed'
+              AND now() >= se.starts_at
+              AND now() <= se.ends_at
+          )`,
+        );
+    }
+
     // Cursor pagination.
     // Distance ordering uses a keyset cursor on (distance, id) rather than the name keyset,
     // so next pages stay stable and nextCursor is never null while hasMore is true.
@@ -314,8 +373,15 @@ export class TempleRepository {
     const itemsToReturn = hasMore ? rows.slice(0, limit) : rows;
     const templeIds = itemsToReturn.map((r) => r.id);
 
-    // Batch fetch traditions, settings, facilities, and primary media
-    const [traditions, settings, mediaList, facilities] = await Promise.all([
+    // Batch fetch traditions, settings, facilities, primary media, and schedule windows/exceptions
+    const [
+      traditions,
+      settings,
+      mediaList,
+      facilities,
+      scheduleWindowsList,
+      scheduleExceptionsList,
+    ] = await Promise.all([
       templeIds.length > 0
         ? db
             .selectFrom("temple_traditions as tt")
@@ -370,6 +436,33 @@ export class TempleRepository {
             .where("tf.status", "in", ["available", "limited"])
             .execute()
         : [],
+      templeIds.length > 0
+        ? db
+            .selectFrom("schedule_windows")
+            .select([
+              "schedule_temple_id as templeId",
+              "day_of_week as dayOfWeek",
+              "opens_at as opensAt",
+              "closes_at as closesAt",
+              "label",
+            ])
+            .where("schedule_temple_id", "in", templeIds)
+            .orderBy("day_of_week", "asc")
+            .execute()
+        : [],
+      templeIds.length > 0
+        ? db
+            .selectFrom("schedule_exceptions")
+            .select([
+              "schedule_temple_id as templeId",
+              "starts_at as startsAt",
+              "ends_at as endsAt",
+              "status",
+            ])
+            .where("schedule_temple_id", "in", templeIds)
+            .where(sql<boolean>`ends_at >= now()`)
+            .execute()
+        : [],
     ]);
 
     const items: Array<TempleSummary & { distanceKm?: number }> =
@@ -389,6 +482,43 @@ export class TempleRepository {
           .filter((f) => f.templeId === r.id)
           .map((f) => f.slug);
         const primaryMedia = mediaList.find((m) => m.templeId === r.id);
+        const templeWindows = scheduleWindowsList
+          .filter((w) => w.templeId === r.id)
+          .map((w) => ({
+            dayOfWeek: w.dayOfWeek,
+            opensAt: w.opensAt,
+            closesAt: w.closesAt,
+            label: w.label,
+          }));
+        const toIsoTimestamp = (v: unknown): string | null => {
+          if (!v) return null;
+          if (v instanceof Date) return v.toISOString();
+          return String(v);
+        };
+        const templeExceptions = scheduleExceptionsList
+          .filter((ex) => ex.templeId === r.id)
+          .map((ex) => ({
+            startsAt: toIsoTimestamp(ex.startsAt) ?? "",
+            endsAt: toIsoTimestamp(ex.endsAt) ?? "",
+            status: ex.status,
+          }))
+          .filter((ex) => Boolean(ex.startsAt && ex.endsAt));
+        const scheduleStatus =
+          (r.scheduleStatus as "verified" | "stale" | "disputed" | "unknown") ||
+          "unknown";
+        const hasSchedule =
+          r.evidenceTier !== "community_attributed" &&
+          (scheduleStatus !== "unknown" || templeWindows.length > 0);
+        const schedule = hasSchedule
+          ? {
+              timezone: r.scheduleTimezone || "Asia/Kolkata",
+              verificationStatus: scheduleStatus,
+              verifiedAt: toIsoTimestamp(r.scheduleVerifiedAt),
+              expiresAt: toIsoTimestamp(r.scheduleExpiresAt),
+              weekly: templeWindows,
+              exceptions: templeExceptions,
+            }
+          : null;
 
         // distanceKm only when `near` was supplied (rounded to 2 decimals, great-circle).
         const distanceKm =
@@ -436,8 +566,9 @@ export class TempleRepository {
                 alt: primaryMedia.altText,
               }
             : null,
-          scheduleStatus:
-            (r.scheduleStatus as "verified" | "stale" | "unknown") || "unknown",
+          scheduleStatus,
+          schedule,
+          evidenceTier: r.evidenceTier,
           sourceStatus:
             ((r as any).sourceStatus as
               | "reviewed"

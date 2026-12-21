@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Glyph } from "@/components/glyphs/glyph";
 import { IndiaSurveyMap } from "@/components/atlas/india-survey-map";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
+import { LiveStatusPill } from "@/components/visit/live-status-pill";
 import { EVIDENCE_LANES } from "@/lib/domain/public-display";
 import {
   formatFacilityStatus,
@@ -214,6 +215,15 @@ export function CanonicalTempleView({
               </p>
             )}
             <p className={styles.meta}>
+              <LiveStatusPill
+                verificationStatus={visit.scheduleStatus}
+                expiresAt={visit.expiresAt}
+                windows={visit.weeklyWindows}
+                exceptions={visit.exceptions}
+                evidenceTier={temple.evidenceTier}
+                timezone={visit.timezone}
+                variant="full"
+              />
               {hasCoords && (
                 <span className={styles.num}>
                   {formatCoordinates(lat, lng)}
@@ -459,9 +469,31 @@ export function CanonicalTempleView({
             )}
 
             <section className={styles.sec} aria-labelledby="tp-visit">
-              <h2 id="tp-visit" className={styles.h2}>
-                Visit
-              </h2>
+              <div className={styles.visitHead}>
+                <h2 id="tp-visit" className={styles.h2}>
+                  Visit
+                </h2>
+                <div className={styles.visitLiveStatus}>
+                  <LiveStatusPill
+                    verificationStatus={visit.scheduleStatus}
+                    expiresAt={visit.expiresAt}
+                    windows={visit.weeklyWindows}
+                    exceptions={visit.exceptions}
+                    evidenceTier={temple.evidenceTier}
+                    timezone={visit.timezone}
+                    variant="full"
+                  />
+                  {visit.scheduleNotice && (
+                    <span
+                      className={`${styles.visitFreshnessNote} ${styles.num}${
+                        isScheduleWarn ? ` ${styles.scheduleWarn}` : ""
+                      }`}
+                    >
+                      {visit.scheduleNotice}
+                    </span>
+                  )}
+                </div>
+              </div>
               {populatedVisitRows.length === 0 && (
                 <p className={styles.unverified} style={{ marginBottom: 16 }}>
                   Visit timings and access details have not yet been verified

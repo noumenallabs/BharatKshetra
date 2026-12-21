@@ -69,11 +69,29 @@ export interface TempleRelatedRoute {
   stopOrder: number;
 }
 
+export interface TempleVisitWindow {
+  dayOfWeek: number;
+  opensAt: string;
+  closesAt: string;
+  label: string;
+}
+
+export interface TempleVisitException {
+  startsAt: string;
+  endsAt: string;
+  status: string;
+  windows?: TempleVisitWindow[];
+}
+
 export interface TempleVisit {
   morning?: string;
   evening?: string;
   scheduleStatus?: "verified" | "stale" | "disputed" | "unknown" | null;
   verifiedAt?: string | null;
+  expiresAt?: string | null;
+  timezone?: string;
+  weeklyWindows?: TempleVisitWindow[];
+  exceptions?: TempleVisitException[];
   scheduleNotice?: string;
   notes?: string;
   scheduleNotes?: string;
@@ -569,10 +587,18 @@ export function normalizeTempleVisit(
   const hasValidVerifiedAt =
     parsedVerifiedAt !== null && !Number.isNaN(parsedVerifiedAt.getTime());
 
+  const expiresAt =
+    cleanString(schedule?.expiresAt ?? schedule?.expires_at) ?? null;
+  const parsedExpiresAt = expiresAt ? new Date(expiresAt) : null;
+  const hasValidExpiresAt =
+    parsedExpiresAt !== null && !Number.isNaN(parsedExpiresAt.getTime());
+
   const now = options?.now ?? new Date();
   const isExpiredByAge =
     hasValidVerifiedAt &&
     now.getTime() - parsedVerifiedAt.getTime() > NINETY_DAYS_MS;
+  const isExpiredByDate =
+    hasValidExpiresAt && parsedExpiresAt.getTime() <= now.getTime();
 
   const baseStatus: TempleVisit["scheduleStatus"] =
     rawStatus === "verified" ||
@@ -585,7 +611,9 @@ export function normalizeTempleVisit(
         : "unknown";
 
   const scheduleStatus: TempleVisit["scheduleStatus"] =
-    baseStatus === "verified" && isExpiredByAge ? "stale" : baseStatus;
+    baseStatus === "verified" && (isExpiredByAge || isExpiredByDate)
+      ? "stale"
+      : baseStatus;
 
   const isUnknown =
     !schedule ||
@@ -601,6 +629,10 @@ export function normalizeTempleVisit(
       evening: undefined,
       scheduleStatus: "unknown",
       verifiedAt: null,
+      expiresAt: null,
+      timezone: undefined,
+      weeklyWindows: undefined,
+      exceptions: [],
       scheduleNotice: undefined,
       notes: undefined,
       scheduleNotes: undefined,
@@ -613,6 +645,19 @@ export function normalizeTempleVisit(
 
   const weeklyWindows = extractWeeklyWindows(published, schedule);
   const { morning, evening } = deriveMorningAndEvening(weeklyWindows);
+  const timezone = cleanString(schedule?.timezone) ?? "Asia/Kolkata";
+  const exceptions: TempleVisitException[] = Array.isArray(schedule?.exceptions)
+    ? schedule.exceptions
+        .filter((ex: unknown): ex is Record<string, unknown> =>
+          Boolean(ex && typeof ex === "object"),
+        )
+        .map((ex: Record<string, unknown>) => ({
+          startsAt: cleanString(ex.startsAt ?? ex.starts_at) ?? "",
+          endsAt: cleanString(ex.endsAt ?? ex.ends_at) ?? "",
+          status: cleanString(ex.status) ?? "closed",
+        }))
+        .filter((ex: TempleVisitException) => Boolean(ex.startsAt && ex.endsAt))
+    : [];
 
   const notes =
     pickLocalizedValue(schedule?.notes, locale) ??
@@ -663,6 +708,10 @@ export function normalizeTempleVisit(
     evening,
     scheduleStatus,
     verifiedAt,
+    expiresAt,
+    timezone,
+    weeklyWindows,
+    exceptions,
     scheduleNotice,
     notes,
     scheduleNotes: notes,

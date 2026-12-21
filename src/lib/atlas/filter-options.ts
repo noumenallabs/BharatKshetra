@@ -77,6 +77,12 @@ export const FILTER_GROUPS: FilterGroup[] = [
   },
 ];
 
+export const OPEN_NOW_FILTER_OPTION: FilterOption = {
+  value: "openNow",
+  en: "Open now",
+  te: "ఇప్పుడు తెరిచి ఉన్నవి",
+};
+
 export function filterLabel(
   category: FilterCategory,
   value: string,
