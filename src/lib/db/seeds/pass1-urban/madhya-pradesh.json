@@ -224,18 +224,10 @@
     "latitude": 25.3501,
     "longitude": 78.6401,
     "summary_en": "Monumental 16th-century Bundela temple in Orchha renowned for its fortress-like multi-storied structure and towering 344-foot vimana.",
-    "historical_claim": "Constructed by the Bundela Rajputs of the kingdom of Orchha during the reign of Mughal emperor Akbar.",
+    "historical_claim": "Constructed in the 16th century by the Bundela rulers of Orchha during the Mughal era to enshrine Rama.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chaturbhuj_Temple_(Orchha)",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple was constructed by the Bundela Rajputs of the kingdom of Orchha during the reign of Mughal emperor Akbar.",
-        "source_url": "https://en.wikipedia.org/wiki/Chaturbhuj_Temple_(Orchha)",
-        "retrieved_at": "2026-12-20T09:17:28Z"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "annapurna-temple-indore",

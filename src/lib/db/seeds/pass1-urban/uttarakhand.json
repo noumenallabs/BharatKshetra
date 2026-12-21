@@ -1381,19 +1381,10 @@
     "latitude": 29.12,
     "longitude": 78.57,
     "summary_en": "Shree Moteshwar Mahadev, also known as Shree Bheem Shankar Mahadev, is a major ancient Shiva temple in Kashipur (historic Govishana) of Udham Singh Nagar district. Local Shaiva tradition venerates its prominent Shivling as the Bheem Shankar Jyotirlinga, attracting large congregations on Mahashivaratri and during Shravana.",
-    "historical_claim": "Shree Moteshwar Mahadev, also known as Shree Bheem Shankar Mahadev, is an abode of Lord Shiva in Kashipur of Uttarakhand state, India.",
-    "evidence_level": "A",
+    "historical_claim": "Associated with the ancient historic settlement of Govishana (Kashipur) and local tradition identifying the site with ancient Dakini and Ujjanak.",
+    "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Moteshwar_Mahadev",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Shree Moteshwar Mahadev , also known as Shree Bheem Shankar Mahadev, is an abode of Lord Shiva in Kashipur of Uttarakhand state, India .",
-        "source_url": "https://en.wikipedia.org/wiki/Moteshwar_Mahadev",
-        "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "475abb585e3f5649a22af403cb150a9a97fd8679275d98ea2bcc43e6bd8bd79f"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "mrityunjaya-temple-almora",

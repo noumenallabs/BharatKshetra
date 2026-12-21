@@ -3404,7 +3404,7 @@
   },
   {
     "slug": "ranak-devi-s-temple-wadhwan-taluka",
-    "name_en": "Ranak Devi's Temple",
+    "name_en": "Ranakdevi's Temple",
     "name_local": "રાણકદેવીનું મંદિર, વઢવાણ",
     "state_slug": "gujarat",
     "district_slug": "wadhwan-taluka",
@@ -3416,10 +3416,18 @@
     "latitude": 22.713611,
     "longitude": 71.676111,
     "summary_en": "Ranakdevi's Temple on the banks of the Bhogavo River in Wadhwan, Surendranagar district, is a finely preserved stone shrine built in the post-Maitraka and early Nagara Maru-Gurjara idiom. Standing on a moulded platform with a curvilinear Latina shikhara, it is locally venerated in memory of Queen Ranakdevi of Junagadh.",
-    "historical_claim": "Dated by architectural historians to the 9th–10th century CE under the Chapa rulers of Wadhwan and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "A 9th- or 10th-century Hindu temple in Wadhwan, Surendranagar district, built in the post-Maitraka and early Nagara phase of Māru-Gurjara architecture.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Ranakdevi's_Temple",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Ranakdevi%27s_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ranakdevi's Temple is a 9th- or 10th-century Hindu temple dedicated to Ranakdevi located in Wadhwan in Surendranagar district of Gujarat , India. [ 1 ] It is built in post- Maitraka and early Nagara phase of Māru-Gurjara architecture style.",
+        "source_url": "https://en.wikipedia.org/wiki/Ranakdevi%27s_Temple",
+        "retrieved_at": "2026-12-20T09:18:19Z"
+      }
+    ]
   },
   {
     "slug": "rudra-mahalaya-temple-desar-halol-taluka",
@@ -9285,32 +9293,5 @@
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kabirvad",
     "official_url": null
-  },
-  {
-    "slug": "ranakdevis-temple-wadhwan",
-    "name_en": "Ranakdevi's Temple",
-    "name_local": null,
-    "state_slug": "gujarat",
-    "district_slug": "surendranagar",
-    "locality_en": "Wadhwan",
-    "presiding_deity": "Ranakdevi and Mahakali",
-    "tradition": "shakta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 22.7136,
-    "longitude": 71.6761,
-    "summary_en": "Located in Wadhwan in Surendranagar district, this ASI-protected stone shrine of the post-Maitraka Maru-Gurjara style is locally known as Ranakdevi's Temple and houses images of Mahakali and Ranakdevi.",
-    "historical_claim": "A 9th- or 10th-century Hindu temple in Wadhwan, Surendranagar district, built in the post-Maitraka and early Nagara phase of Māru-Gurjara architecture.",
-    "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Ranakdevi%27s_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Ranakdevi's Temple is a 9th- or 10th-century Hindu temple dedicated to Ranakdevi located in Wadhwan in Surendranagar district of Gujarat , India. [ 1 ] It is built in post- Maitraka and early Nagara phase of Māru-Gurjara architecture style.",
-        "source_url": "https://en.wikipedia.org/wiki/Ranakdevi%27s_Temple",
-        "retrieved_at": "2026-12-20T09:18:19Z"
-      }
-    ]
   }
 ]
