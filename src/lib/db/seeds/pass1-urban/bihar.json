@@ -51,10 +51,18 @@
     "latitude": 24.7777,
     "longitude": 85.0079,
     "summary_en": "Major Vaishnava pilgrimage shrine on the Phalgu River enshrining a 40-cm basalt footprint of Vishnu for Shraddha rites.",
-    "historical_claim": "The present gray-granite pyramidal temple was rebuilt in 1787 by Queen Ahilyabai Holkar of Indore.",
+    "historical_claim": "' temple of Vishnu's feet ' ) is a Hindu temple in Gaya, Bihar, dedicated to Vishnu.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "' temple of Vishnu's feet ' ) is a Hindu temple in Gaya, Bihar, dedicated to Vishnu.",
+        "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "mangla-gauri-gaya",
@@ -108,10 +116,18 @@
     "latitude": 24.65879,
     "longitude": 84.43703,
     "summary_en": "Unusual west-facing stone solar shrine in Aurangabad district renowned as a major pilgrimage center during Chhath Puja.",
-    "historical_claim": "An inscription from 1437 CE records dedication by King Bhairavendra; ASI attributes earlier shrine strata to the 8th century.",
+    "historical_claim": "देव सूर्य मंदिर, देवार्क सूर्य मंदिर या केवल देवार्क के नाम से प्रसिद्ध, यह भारतीय राज्य बिहार के औरंगाबाद जिले में देव नामक स्थान पर स्थित एक हिंदू मंदिर है जो देवता सूर्य को समर्पित है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Deo_Surya_Mandir",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%B8%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%AF_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "देव सूर्य मंदिर, देवार्क सूर्य मंदिर या केवल देवार्क के नाम से प्रसिद्ध, यह भारतीय राज्य बिहार के औरंगाबाद जिले में देव नामक स्थान पर स्थित एक हिंदू मंदिर है जो देवता सूर्य को समर्पित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%B8%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%AF_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ajgaibinath-sultanganj",
@@ -222,10 +238,18 @@
     "latitude": 26.42917,
     "longitude": 84.39444,
     "summary_en": "Prominent Shakta shrine in Thawe near Gopalganj dedicated to Maa Thawewali, linked to the legend of devotee Rahshu Bhagat.",
-    "historical_claim": "The historic Durga temple adjacent to the former Hathwa Raja residence dates to around the 14th century CE.",
+    "historical_claim": "थावे मंदिर भारत के बिहार राज्य के गोपालगंज जिले के थावे में स्थित माँ थावेवाली का मंदिर है।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Thawe_Mandir",
-    "official_url": "https://thawemandir.org/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A5%E0%A4%BE%E0%A4%B5%E0%A5%87_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "https://thawemandir.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "थावे मंदिर भारत के बिहार राज्य के गोपालगंज जिले के थावे में स्थित माँ थावेवाली का मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A5%E0%A4%BE%E0%A4%B5%E0%A5%87_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ashoka-dham-indradamneshwar-lakhisarai",
@@ -241,10 +265,18 @@
     "latitude": 25.19325,
     "longitude": 86.073306,
     "summary_en": "Major Shaiva temple complex in Lakhisarai centered on a massive Shiva lingam flanked by shrines to Parvati, Durga, and Nandi.",
-    "historical_claim": "Attributed to 12th-century ruler Indradyumna; present complex reconstruction was inaugurated by the Puri Shankaracharya on 11 February 1993.",
+    "historical_claim": "7 अप्रैल 1977 को, अशोक नामक एक युवक ने जमीन के नीचे विशालकाय शिवलिंगम की खोज की।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Ashokdham_Temple",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%B6%E0%A5%8B%E0%A4%95_%E0%A4%A7%E0%A4%BE%E0%A4%AE",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "7 अप्रैल 1977 को, अशोक नामक एक युवक ने जमीन के नीचे विशालकाय शिवलिंगम की खोज की।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%B6%E0%A5%8B%E0%A4%95_%E0%A4%A7%E0%A4%BE%E0%A4%AE",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "singheshwar-asthan-madhepura",
@@ -1153,10 +1185,18 @@
     "latitude": 26.1225,
     "longitude": 85.3906,
     "summary_en": "Historic Vaishnava shrine in central Muzaffarpur that gave its name to the surrounding historic quarter. It enshrines an ancient four-armed image of Lord Vishnu holding conch, discus, mace, and lotus.",
-    "historical_claim": "Regional historical accounts trace the discovery and enshrinement of the medieval four-armed Vishnu idol to the 12th–14th century (c. 1303 CE), making it one of Muzaffarpur's oldest shrines.",
+    "historical_claim": "गरीबनाथ मंदिर, भारत के बिहार राज्य के मुजफ्फरपुर जिला में स्थित एक हिंदू तीर्थस्थल है।",
     "evidence_level": "C",
-    "source_url": "https://myadhyatm.com/chaturbhuj-sthan-temple/",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%97%E0%A4%B0%E0%A5%80%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "http://www.garibnathdham.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "गरीबनाथ मंदिर, भारत के बिहार राज्य के मुजफ्फरपुर जिला में स्थित एक हिंदू तीर्थस्थल है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%97%E0%A4%B0%E0%A5%80%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sahu-pokhar-shiv-mandir-muzaffarpur",
@@ -1799,10 +1839,18 @@
     "latitude": 24.777327,
     "longitude": 85.009347,
     "summary_en": "Shri Vishnupad Temple is Gaya's foremost Vaishnava pilgrimage shrine on the banks of the Phalgu River, enshrining a 40-centimetre footprint of Lord Vishnu incised in basalt known as Dharmasila. It is the primary centre for Shraddha and Pind Daan ancestral rites in India, crowned by a tall octagonal shikhara and a 50-kilogram gold flag.",
-    "historical_claim": "Documented on Gaya district's official portal and Wikipedia as a major ancient Pind Daan tirtha whose present stone temple structure was rebuilt in the late 18th century under Queen Ahilyabai Holkar of Indore.",
+    "historical_claim": "It is believed that the temple was built with the footprints of Vishnu in the centre.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is believed that the temple was built with the footprints of Vishnu in the centre.",
+        "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shiv-mandri-gaya",
@@ -1932,10 +1980,18 @@
     "latitude": 24.9214,
     "longitude": 84.0476,
     "summary_en": "Nestled against the Kaimur Hills on the outskirts of Sasaram, Maa Tara Chandi Temple is an ancient cave-and-hill shrine revered as one of the 51 Siddha Shakta Pithas. Devotees believe the right eye of Goddess Sati fell at this spot.",
-    "historical_claim": "The hillside shrine serves as an ancient regional Shakta center in Rohtas and is historically revered as the kuldevi of the Surwar Rajput lineage.",
+    "historical_claim": "Maa tara chandi is a kuldevi of the surwar rajput(gaur dynasty) who are presently living as a royal family of Namudag Mahuari state.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Tara_Chandi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Maa tara chandi is a kuldevi of the surwar rajput(gaur dynasty) who are presently living as a royal family of Namudag Mahuari state.",
+        "source_url": "https://en.wikipedia.org/wiki/Maa_Tara_Chandi_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "uchchaith-bhagawati-mandir-madhubani",

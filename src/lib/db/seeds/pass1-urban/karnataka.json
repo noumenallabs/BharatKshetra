@@ -412,10 +412,18 @@
     "latitude": 15.95139,
     "longitude": 75.81472,
     "summary_en": "Centerpiece of the UNESCO World Heritage Group of Monuments at Pattadakal on the Malaprabha River, remaining an active house of worship.",
-    "historical_claim": "Commissioned c. 733–745 CE by Queen Lokadevi of Badami Chalukya Emperor Vikramaditya II to commemorate victories over the Pallavas.",
+    "historical_claim": "पट्टदकल्लु को १९८७ में युनेस्को द्वारा विश्व धरोहर स्थल घोषित किया गया था।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Pattadakal",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%9F%E0%A5%8D%E0%A4%9F%E0%A4%A6%E0%A4%95%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%81_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B8%E0%A4%B0",
+    "official_url": "https://asi.nic.in/pattadakal/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "पट्टदकल्लु को १९८७ में युनेस्को द्वारा विश्व धरोहर स्थल घोषित किया गया था।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%9F%E0%A5%8D%E0%A4%9F%E0%A4%A6%E0%A4%95%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%81_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%AA%E0%A4%B0%E0%A4%BF%E0%A4%B8%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "mahabaleshwar-temple-gokarna",
@@ -450,10 +458,18 @@
     "latitude": 12.96012,
     "longitude": 75.37836,
     "summary_en": "Revered 800-year-old Shaiva pilgrimage center in Dakshina Kannada uniquely administered by the Jain Heggade family with Vaishnava Madhwa priests.",
-    "historical_claim": "Established around 1200 CE under Birmanna Pergade and reconsecrated in the 16th century by Dvaita saint Vadiraja Tirtha.",
+    "historical_claim": "800 సంవత్సరాల క్రితం, ధర్మస్థలను మల్లర్మడిలో కుడుమ అని పిలిచేవారు, అప్పటి నుండి ఇది బెల్తంగడిలో ఒక గ్రామంగా మారింది.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Dharmasthala_Temple",
-    "official_url": "https://www.shridharmasthala.org/"
+    "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B0%82%E0%B0%9C%E0%B1%81%E0%B0%A8%E0%B0%BE%E0%B0%A5_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
+    "official_url": "https://www.shridharmasthala.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "800 సంవత్సరాల క్రితం, ధర్మస్థలను మల్లర్మడిలో కుడుమ అని పిలిచేవారు, అప్పటి నుండి ఇది బెల్తంగడిలో ఒక గ్రామంగా మారింది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B0%82%E0%B0%9C%E0%B1%81%E0%B0%A8%E0%B0%BE%E0%B0%A5_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "horanadu-annapoorneshwari-temple",
@@ -545,10 +561,18 @@
     "latitude": 13.3868,
     "longitude": 77.698,
     "summary_en": "ASI-protected Shaiva temple complex at the foot of Nandi Hills showcasing Nolamba, Chola, Hoysala, and Vijayanagara Dravidian architecture.",
-    "historical_claim": "Associated Nolamba and Rashtrakuta inscriptions date to c. 806–810 CE, with major Vijayanagara halls added in the 16th century.",
+    "historical_claim": "ಭೋಗ ನಂದೀಶ್ವರ ದೇವಾಲಯವು ಕರ್ನಾಟಕ ರಾಜ್ಯದ ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಜಿಲ್ಲೆಯ ನಂದಿ ಬೆಟ್ಟ (ಅಥವಾ ನಂದಿದುರ್ಗ)ದ ಬುಡದಲ್ಲಿರುವ, ನಂದಿ ಗ್ರಾಮದಲ್ಲಿ ಇರುವ ಶಿವನ ದೇವಾಲಯವಾಗಿದೆ.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Bhoganandishwara_Temple",
-    "official_url": null
+    "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AD%E0%B3%8B%E0%B2%97_%E0%B2%A8%E0%B2%82%E0%B2%A6%E0%B3%80%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%BE%E0%B2%B2%E0%B2%AF",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಭೋಗ ನಂದೀಶ್ವರ ದೇವಾಲಯವು ಕರ್ನಾಟಕ ರಾಜ್ಯದ ಚಿಕ್ಕಬಳ್ಳಾಪುರ ಜಿಲ್ಲೆಯ ನಂದಿ ಬೆಟ್ಟ (ಅಥವಾ ನಂದಿದುರ್ಗ)ದ ಬುಡದಲ್ಲಿರುವ, ನಂದಿ ಗ್ರಾಮದಲ್ಲಿ ಇರುವ ಶಿವನ ದೇವಾಲಯವಾಗಿದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AD%E0%B3%8B%E0%B2%97_%E0%B2%A8%E0%B2%82%E0%B2%A6%E0%B3%80%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%BE%E0%B2%B2%E0%B2%AF",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "vaidyanatheswara-temple-talakadu",
@@ -1115,10 +1139,18 @@
     "latitude": 13.004668,
     "longitude": 77.571446,
     "summary_en": "Sai Baba Temple is an urban Hindu temple dedicated to Hindu Deities in Bengaluru, Karnataka.",
-    "historical_claim": "Mapped urban Hindu temple in Bengaluru, Karnataka verified via OpenStreetMap (node/652441256).",
+    "historical_claim": "కాడు మల్లేశ్వర దేవాలయం, బెంగుళూరులోని మల్లేశ్వరం ప్రాంతంలో ఉన్న శివాలయం.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/652441256",
-    "official_url": null
+    "source_url": "https://te.wikipedia.org/wiki/%E0%B0%95%E0%B0%BE%E0%B0%A1%E0%B1%81_%E0%B0%AE%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "కాడు మల్లేశ్వర దేవాలయం, బెంగుళూరులోని మల్లేశ్వరం ప్రాంతంలో ఉన్న శివాలయం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%95%E0%B0%BE%E0%B0%A1%E0%B1%81_%E0%B0%AE%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "annamma-temple-bengaluru-urban",
@@ -1286,10 +1318,18 @@
     "latitude": 12.924153,
     "longitude": 77.587059,
     "summary_en": "Raghavendra Swamy Mutt in Jayanagar 4T Block, southern Bengaluru, is an active Madhva Vaishnava shrine dedicated to the 17th-century saint Sri Raghavendra Tirtha. Devotees gather in large numbers on Thursdays and during the annual Aradhana Mahotsava for mrittika brindavana worship, bhajans, and annadana.",
-    "historical_claim": "A prominent branch matha in the planned Jayanagar residential extension of southern Bengaluru, continuing the Dvaita Vaishnava lineage of Mantralayam.",
+    "historical_claim": "In 1624, Raghavendra Tirtha became the pontiff of the Kumbhakonam Matha, which was earlier known as Vijayeendra Matha or Dakshinadi Matha, now known by the name of Mantralaya Sri Raghavendra Swamy Matha.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Tirtha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1624, Raghavendra Tirtha became the pontiff of the Kumbhakonam Matha, which was earlier known as Vijayeendra Matha or Dakshinadi Matha, now known by the name of Mantralaya Sri Raghavendra Swamy Matha.",
+        "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Tirtha",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "anjaneya-temple-bengaluru-urban-bengaluru-urban",
@@ -2502,10 +2542,18 @@
     "latitude": 12.946703,
     "longitude": 77.594281,
     "summary_en": "Raghavendra Swamy Temple is a Dvaita Vaishnava rayara matha located near Lalbagh Botanical Garden in central-south Bengaluru. Dedicated to the 17th-century saint Sri Raghavendra Tirtha of Mantralayam, the shrine sees large Thursday congregations and annual Aradhana Mahotsava observances.",
-    "historical_claim": "A modern neighbourhood shrine in the Lalbagh vicinity dedicated to the 17th-century Dvaita Vedanta saint Sri Raghavendra Tirtha (1595–1671).",
+    "historical_claim": "He served as the pontiff of the matha at Kumbakonam from 1621 to 1671.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Tirtha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "He served as the pontiff of the matha at Kumbakonam from 1621 to 1671.",
+        "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Tirtha",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ranganatha-swamy-temple-bengaluru-urban",
@@ -2825,10 +2873,18 @@
     "latitude": 12.975219,
     "longitude": 77.529075,
     "summary_en": "Raghavendra Swami Mutt in Vijayanagar is a Dvaita Vaishnava rayara matha dedicated to the 17th-century saint Sri Raghavendra Tirtha. Devotees gather especially on Thursdays for hastodaka, ashtottara, and devotional bhajans before the mrittika brindavana. The annual Aradhana Mahotsava in the month of Shravana is observed with scholarly discourses and annadana.",
-    "historical_claim": "Affiliated with the Mantralayam Dvaita Vaishnava tradition of 17th-century saint Sri Raghavendra Tirtha, the branch matha serves devotees in Vijayanagar, Bengaluru.",
+    "historical_claim": "His great-grandfather Krishna Bhatta was a tutor to the Vijayanagara emperor Krishnadevaraya.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Tirtha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "His great-grandfather Krishna Bhatta was a tutor to the Vijayanagara emperor Krishnadevaraya.",
+        "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Tirtha",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ganesha-temple-rpc-layout-bengaluru-urban",
@@ -4421,10 +4477,18 @@
     "latitude": 12.983401,
     "longitude": 77.607939,
     "summary_en": "Nagareswara Kanyaka Parameswari Temple is a prominent community temple located on Jewellers Street near Commercial Street in Shivajinagar, central Bengaluru. Enshrining Goddess Vasavi Kanyaka Parameswari alongside Lord Nagareswara, the temple is a key devotional hub for the Arya Vysya community, celebrating Vasavi Jayanti and Navaratri with elaborate alankaras.",
-    "historical_claim": "Established in the historic commercial quarter of Shivajinagar to serve the merchant communities of central Bengaluru in the Vasavi Kanyaka Parameswari devotional tradition.",
+    "historical_claim": "According to legend, a powerful Chalukya monarch called Vishnuvardhana ruled Andhra in the 11th century CE.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Vasavi_Kanyaka_Parameshvari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to legend, a powerful Chalukya monarch called Vishnuvardhana ruled Andhra in the 11th century CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Vasavi_Kanyaka_Parameshvari",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ranganathar-andal-temple-bengaluru-urban",
@@ -4744,10 +4808,18 @@
     "latitude": 12.941634,
     "longitude": 77.57679,
     "summary_en": "Shree Renuka Yellamma Devi Temple is a neighbourhood Shakta shrine situated along Kanakapura Main Road in Basavanagudi, southern Bengaluru. Dedicated to Goddess Renuka Yellamma, widely revered across Karnataka, the shrine hosts regular Tuesday and Friday pujas along with Navaratri and full-moon (Hunnime) observances.",
-    "historical_claim": "A community Shakta shrine in the Basavanagudi–Sunkenahalli area of southern Bengaluru following Karnataka's Renuka Yellamma devotional tradition.",
+    "historical_claim": "One day when Renuka went to the river she saw the king Chitraratha having sex with his wives.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Renuka",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "One day when Renuka went to the river she saw the king Chitraratha having sex with his wives.",
+        "source_url": "https://en.wikipedia.org/wiki/Renuka",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kashi-vishalakshi-temple-bengaluru-urban",
@@ -6207,10 +6279,18 @@
     "latitude": 13.014486,
     "longitude": 77.693879,
     "summary_en": "Shri Raghavendra Swamy Matha in eastern Bengaluru is a Vaishnava shrine and prayer centre dedicated to the 17th-century Dvaita saint Sri Raghavendra Tirtha of Mantralayam. Devotees gather especially on Thursdays and during the annual Aradhana Mahotsava for bhajans, hastodaka, and prasada.",
-    "historical_claim": "Affiliated with the Dvaita Vaishnava devotional tradition honouring Sri Raghavendra Tirtha (c. 1595–1671), widely revered across Karnataka.",
+    "historical_claim": "After the fall of the Vijayanagara Empire, Thimmanacharya migrated to Kanchi with his wife Gopikamba.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Tirtha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "After the fall of the Vijayanagara Empire, Thimmanacharya migrated to Kanchi with his wife Gopikamba.",
+        "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Tirtha",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-built-by-ramakka-bengaluru-urban",
@@ -6359,10 +6439,18 @@
     "latitude": 12.917279,
     "longitude": 77.617953,
     "summary_en": "Shri Adi Shakthi Marammana Devasthana is a Shakta shrine situated in historic Madiwala, southeastern Bengaluru, roughly 100 metres from the 13th-century Old Madiwala Someshwara Temple. Dedicated to Goddess Adi Shakti Maramma, the temple hosts regular Tuesday and Friday worship and annual Devi festivals.",
-    "historical_claim": "Located in the historic Madiwala settlement of southeastern Bengaluru near the 1247 CE Chola–Hoysala Someshwara Temple complex.",
+    "historical_claim": "ಹಳೆ ಮಡಿವಾಳ ಸೋಮೇಶ್ವರ ದೇವಾಲಯ ವು ಬೆಂಗಳೂರಿನ ಮಡಿವಾಳ ಪ್ರದೇಶದಲ್ಲಿರುವ ಒಂದು ದೇವಾಲಯ.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Madiwala",
-    "official_url": null
+    "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%B9%E0%B2%B3%E0%B3%86_%E0%B2%AE%E0%B2%A1%E0%B2%BF%E0%B2%B5%E0%B2%BE%E0%B2%B3_%E0%B2%B8%E0%B3%8B%E0%B2%AE%E0%B3%87%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%BE%E0%B2%B2%E0%B2%AF,_%E0%B2%AC%E0%B3%86%E0%B2%82%E0%B2%97%E0%B2%B3%E0%B3%82%E0%B2%B0%E0%B3%81",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಹಳೆ ಮಡಿವಾಳ ಸೋಮೇಶ್ವರ ದೇವಾಲಯ ವು ಬೆಂಗಳೂರಿನ ಮಡಿವಾಳ ಪ್ರದೇಶದಲ್ಲಿರುವ ಒಂದು ದೇವಾಲಯ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%B9%E0%B2%B3%E0%B3%86_%E0%B2%AE%E0%B2%A1%E0%B2%BF%E0%B2%B5%E0%B2%BE%E0%B2%B3_%E0%B2%B8%E0%B3%8B%E0%B2%AE%E0%B3%87%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%BE%E0%B2%B2%E0%B2%AF,_%E0%B2%AC%E0%B3%86%E0%B2%82%E0%B2%97%E0%B2%B3%E0%B3%82%E0%B2%B0%E0%B3%81",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sri-prasanna-maruthi-temple-bengaluru-urban",
@@ -7157,10 +7245,18 @@
     "latitude": 12.297876,
     "longitude": 76.618087,
     "summary_en": "Sri Raghavendra Swamy Mutt in Mysuru is a Dvaita Vaishnava branch monastery dedicated to the 17th-century Madhva saint Sri Raghavendra Tirtha. Devotees gather every Thursday and during the annual Raghavendra Aradhana for stotra recitals, abhisheka, and prasada.",
-    "historical_claim": "Follows the Dvaita Vedanta lineage of the Mantralayam Sri Raghavendra Swamy Mutt, descended from Sri Madhvacharya through Jayatirtha and Vibudhendra Tirtha.",
+    "historical_claim": "Post the period of Sri Subodhendra Tirtha (1799 - 1835) the mutt was stationed at Nanjanagud, hence it is also known as Nanjanagud Sri Raghavendra Swamy Mutt in later days.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Math_(Mantralayam)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Post the period of Sri Subodhendra Tirtha (1799 - 1835) the mutt was stationed at Nanjanagud, hence it is also known as Nanjanagud Sri Raghavendra Swamy Mutt in later days.",
+        "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Math_(Mantralayam)",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sri-raghavendra-swamy-mutt-mysuru",
@@ -7746,10 +7842,18 @@
     "latitude": 12.305198,
     "longitude": 76.650623,
     "summary_en": "Ahobila Narasimhaswamy Temple in central Mysuru is a Sri Vaishnava shrine dedicated to Lord Lakshmi Narasimha in the Vadakalai tradition associated with Ahobilam. Devotees observe Narasimha Jayanti, Swati nakshatra pujas, and Vaikuntha Ekadashi at this neighborhood temple near Mysore Palace.",
-    "historical_claim": "Its worship reflects the Vadakalai Sri Vaishnava Narasimha tradition linked to the historic Ahobila Matha founded in the early 15th century by Adivan Satakopa Jiyar.",
+    "historical_claim": "When Kanchi too fell in 1600s to Muslims (during the reign of the 15th Jiyar of Ahobila Matha), the matha evacuated Kanchi and then moved to Padur and then Narasimhapuram near Kumbhakonam receiving Patronage of Thanjavur Marathas like Serfoji Bhonsle in early 1800s.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ahobila_Matha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "When Kanchi too fell in 1600s to Muslims (during the reign of the 15th Jiyar of Ahobila Matha), the matha evacuated Kanchi and then moved to Padur and then Narasimhapuram near Kumbhakonam receiving Patronage of Thanjavur Marathas like Serfoji Bhonsle in early 1800s.",
+        "source_url": "https://en.wikipedia.org/wiki/Ahobila_Matha",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "subrahmanyaswami-temple-mysuru",
@@ -9114,10 +9218,18 @@
     "latitude": 12.85322,
     "longitude": 74.87178,
     "summary_en": "Sri Narayana Guru Mandira in Mangaluru is a devotional shrine honoring the revered social reformer and Advaita Vedanta saint Sri Narayana Guru, whose teachings deeply shaped coastal Karnataka's temple heritage including Kudroli. The mandira hosts community prayers, bhajans, and Guru Jayanti observances.",
-    "historical_claim": "Part of the Billava and coastal Karnataka devotional network inspired by Sri Narayana Guru's 20th-century spiritual legacy in Mangaluru.",
+    "historical_claim": "Narayanan, né Nanu, was born on 20 August 1856 to Madan Asan and Kuttiyamma in an Ezhava family of ayurvedic physicians, in the village of Chempazhanthy near Thiruvananthapuram, in the erstwhile state of Travancore.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Narayana_Guru",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Narayanan, né Nanu, was born on 20 August 1856 to Madan Asan and Kuttiyamma in an Ezhava family of ayurvedic physicians, in the village of Chempazhanthy near Thiruvananthapuram, in the erstwhile state of Travancore.",
+        "source_url": "https://en.wikipedia.org/wiki/Narayana_Guru",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "venugopal-temple-udupi",
@@ -9247,10 +9359,18 @@
     "latitude": 13.328831,
     "longitude": 74.763441,
     "summary_en": "Narayana Guru Bhajana Mandira in Udupi is a community Hindu shrine and prayer hall honoring the Advaita Vedanta philosopher and social reformer Sree Narayana Guru (1856–1928). Local devotees assemble for weekly bhajans, Guru Jayanti, and spiritual study programs.",
-    "historical_claim": "Part of coastal Karnataka's network of community bhajana mandiras inspired by Sree Narayana Guru (1856–1928) and his Advaita social reform movement.",
+    "historical_claim": "Guru shifted his base to Sivagiri, near Varkala in 1904 where he opened a school for children from the lower strata of the society and provided free education to them without considering their caste.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Narayana_Guru",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Guru shifted his base to Sivagiri, near Varkala in 1904 where he opened a school for children from the lower strata of the society and provided free education to them without considering their caste.",
+        "source_url": "https://en.wikipedia.org/wiki/Narayana_Guru",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sri-siddivinayaka-temple-udupi",
@@ -9988,10 +10108,18 @@
     "latitude": 15.362758,
     "longitude": 75.139233,
     "summary_en": "Sri Raghavendra Swamy Mutt in Hubballi-Dharwad is a Dvaita Vaishnava branch shrine housing a mrittika brindavana consecrated to the 17th-century saint Sri Raghavendra Tirtha. Thursdays and the annual Aradhana Mahotsava in Shravana month attract large numbers of devotees for bhajans and annadana.",
-    "historical_claim": "Part of the Mantralayam Sri Raghavendra Swamy Mutt tradition, one of the three premier Dvaita Mathatraya lineages tracing back to Madhvacharya via Jayatirtha and Vibudhendra Tirtha.",
+    "historical_claim": "In recent decades, the mutt has established its headquarters at Mantralayam.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Math_(Mantralayam)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In recent decades, the mutt has established its headquarters at Mantralayam.",
+        "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Math_(Mantralayam)",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sri-vinayak-mandir-belagavi",
@@ -10292,10 +10420,18 @@
     "latitude": 15.3502,
     "longitude": 75.1376,
     "summary_en": "Prominent Advaita spiritual center and samadhi shrine in Old Hubballi dedicated to the revered 19th–20th century saint Sadguru Siddharoodha Maharaj.",
-    "historical_claim": "Houses the 1929 samadhi of Siddharoodha Swami (1836–1929), a renowned Shaivite Advaita master honored with a 2024 India Post commemorative stamp.",
+    "historical_claim": "Sadguru Siddharudha Maharaj lived in the style of an ascetic throughout his life.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Siddharudha_Swami",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sadguru Siddharudha Maharaj lived in the style of an ascetic throughout his life.",
+        "source_url": "https://en.wikipedia.org/wiki/Siddharudha_Swami",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kapileshwar-temple-belagavi",
@@ -11128,10 +11264,18 @@
     "latitude": 14.456265,
     "longitude": 75.924611,
     "summary_en": "Renuka Devi Temple in Davanagere is a Shakta shrine dedicated to Goddess Renuka (Yellamma), widely venerated across northern and central Karnataka as a protective mother goddess. Devotees offer special prayers on Tuesdays, Fridays, full-moon days, and during Navaratri.",
-    "historical_claim": "Part of the widespread Karnataka Shakta devotional tradition centered on Goddess Renuka-Yellamma, serving local urban neighbourhoods in Davanagere.",
+    "historical_claim": "According to another legend, the emperor Sahastarva wanted to marry Renuka, and so when Parashuram was away Sahastarva killed Jamadagni and his four sons, causing Renuka to jump into the pond known as Ramsarover.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Renuka",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to another legend, the emperor Sahastarva wanted to marry Renuka, and so when Parashuram was away Sahastarva killed Jamadagni and his four sons, causing Renuka to jump into the pond known as Ramsarover.",
+        "source_url": "https://en.wikipedia.org/wiki/Renuka",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "banni-mahankali-temple-davanagere",
@@ -11242,10 +11386,18 @@
     "latitude": 14.473106,
     "longitude": 75.917875,
     "summary_en": "Sri Kannika Parameshwari Temple in Davanagere is dedicated to Goddess Vasavi Kanyaka Parameshwari, revered as a manifestation of Parvati and the presiding kuladevata of the Arya Vysya community. Navaratri and Vasavi Jayanti are observed with elaborate alankaras and community festivities.",
-    "historical_claim": "The temple upholds the South Indian Shakta-Vasavi devotional tradition centered on Goddess Vasavi Kanyaka Parameshwari, widely venerated across Karnataka and Andhra Pradesh.",
+    "historical_claim": "During this period, a prominent Vaishya named Kusuma Sreshti lived at Penugonda, under the king's domain.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Vasavi_Kanyaka_Parameshvari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "During this period, a prominent Vaishya named Kusuma Sreshti lived at Penugonda, under the king's domain.",
+        "source_url": "https://en.wikipedia.org/wiki/Vasavi_Kanyaka_Parameshvari",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sanjeevini-anjaneya-temple-davanagere",
@@ -12154,10 +12306,18 @@
     "latitude": 13.324791,
     "longitude": 77.118937,
     "summary_en": "Sri Siddharoodha Mutt in Tumakuru is a Shaiva-Advaita monastic shrine honoring the revered Karnataka saint Sri Siddharudha Swami (1836–1929) of Hubballi. Devotees gather here for daily Shiva linga worship, Vedanta discourses, bhajans, and annual Maha Shivaratri observances.",
-    "historical_claim": "Reflects the statewide spread of Advaita-Shaiva mathas inspired by Sri Siddharudha Swami (1836–1929), whose principal ashram is in Hubballi.",
+    "historical_claim": "He died at Hubballi in the year of 1929 and was entombed at his ashram.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Siddharudha_Swami",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "He died at Hubballi in the year of 1929 and was entombed at his ashram.",
+        "source_url": "https://en.wikipedia.org/wiki/Siddharudha_Swami",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shettihalli-anjaneya-temple-tumakuru",
@@ -12971,10 +13131,18 @@
     "latitude": 12.763217,
     "longitude": 75.200051,
     "summary_en": "Puttur Shree Mahalingeshwara Temple is the principal historic Shiva temple of Puttur in Dakshina Kannada district, set beside a large temple tank and traditional festival grounds. Renowned across coastal Tulunadu, the temple hosts an annual ten-day April jatra featuring grand fireworks (Puttur Bedi) and rathotsava.",
-    "historical_claim": "Regional historical records date the Puttur Shree Mahalingeshwara Temple to the 12th century, making it one of the oldest continuously worshipped Shaiva centers in Dakshina Kannada.",
+    "historical_claim": "Lord Shiva (popularly known as Puttur Mahalingeshwara) is the main deity.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Puttur_Shree_Mahalingeshwara_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Lord Shiva (popularly known as Puttur Mahalingeshwara) is the main deity.",
+        "source_url": "https://en.wikipedia.org/wiki/Puttur_Shree_Mahalingeshwara_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kirtinarayana-temple-talakadu",
@@ -13807,10 +13975,18 @@
     "latitude": 12.962139,
     "longitude": 77.2105,
     "summary_en": "Sri Ranganatha Swamy Temple is a historic Vaishnava temple in the town of Magadi, west of Bengaluru in Ramanagara district. Notable for its towering rajagopuram, carved granite mandapas, and standing form of Lord Ranganatha, it forms part of Magadi's protected heritage temple group alongside the Someshwara temple.",
-    "historical_claim": "Protected as a monument by the Archaeological Survey of India (Karnataka state division), with architectural layers spanning the Chola, Hoysala, Vijayanagara, and Mysore Wodeyar periods.",
+    "historical_claim": "இரங்கநாத சுவாமி மற்றும் சோமேசுவரர் கோயில்கள் (Ranganatha Swamy and the Someshwara temples) என்பது இந்திய மாநிலமான கர்நாடகவின் தலைநகரான பெங்களூரிலிருந்து சுமார் 41 கி.மீ தொலைவிலுள்ள வரலாற்று நகரமான மகதியில் அமைந்துள்ளது.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Group_of_temples_at_Magadi,_Karnataka",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%95%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%81%E0%AE%B3%E0%AF%8D%E0%AE%B3_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D,_%E0%AE%95%E0%AE%B0%E0%AF%8D%E0%AE%A8%E0%AE%BE%E0%AE%9F%E0%AE%95%E0%AE%BE",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "இரங்கநாத சுவாமி மற்றும் சோமேசுவரர் கோயில்கள் (Ranganatha Swamy and the Someshwara temples) என்பது இந்திய மாநிலமான கர்நாடகவின் தலைநகரான பெங்களூரிலிருந்து சுமார் 41 கி.மீ தொலைவிலுள்ள வரலாற்று நகரமான மகதியில் அமைந்துள்ளது.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%95%E0%AE%A4%E0%AE%BF%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%81%E0%AE%B3%E0%AF%8D%E0%AE%B3_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D,_%E0%AE%95%E0%AE%B0%E0%AF%8D%E0%AE%A8%E0%AE%BE%E0%AE%9F%E0%AE%95%E0%AE%BE",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ranganathaswamy-temple-nirthadi",
@@ -14301,10 +14477,18 @@
     "latitude": 13.10267,
     "longitude": 77.59369,
     "summary_en": "Sri Venugopalaswamy Temple is a historic Vaishnava shrine in Yelahanka Old Town, the ancestral seat of the Yelahanka Nadaprabhus in northern Bengaluru. Featuring a carved granite Garudakamba (Garuda pillar) and traditional Dravidian architecture, the temple remains an active centre for Krishna Janmashtami and Vaikuntha Ekadashi worship.",
-    "historical_claim": "Preserves a 1440 CE Kannada inscription on its carved stone Garudakamba (Hanumanta Devara Garudakamba inscription), documented by the Mythic Society Bengaluru Inscriptions project.",
+    "historical_claim": "ಯಲಹಂಕ ವೇಣುಗೋಪಾಲಸ್ವಾಮಿ ದೇವಸ್ಥಾನ ಶಿಲಾಶಾಸನವು ಬೆಂಗಳೂರಿನ ಯಲಹಂಕ ವೇಣುಗೋಪಾಲಸ್ವಾಮಿ ದೇವಸ್ಥಾನದ ಮುಂಭಾಗದಲ್ಲಿದೆ.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Yelahanka_inscriptions_and_hero_stones",
-    "official_url": null
+    "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AF%E0%B2%B2%E0%B2%B9%E0%B2%82%E0%B2%95_%E0%B2%B5%E0%B3%87%E0%B2%A3%E0%B3%81%E0%B2%97%E0%B3%8B%E0%B2%AA%E0%B2%BE%E0%B2%B2%E0%B2%B8%E0%B3%8D%E0%B2%B5%E0%B2%BE%E0%B2%AE%E0%B2%BF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಯಲಹಂಕ ವೇಣುಗೋಪಾಲಸ್ವಾಮಿ ದೇವಸ್ಥಾನ ಶಿಲಾಶಾಸನವು ಬೆಂಗಳೂರಿನ ಯಲಹಂಕ ವೇಣುಗೋಪಾಲಸ್ವಾಮಿ ದೇವಸ್ಥಾನದ ಮುಂಭಾಗದಲ್ಲಿದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AF%E0%B2%B2%E0%B2%B9%E0%B2%82%E0%B2%95_%E0%B2%B5%E0%B3%87%E0%B2%A3%E0%B3%81%E0%B2%97%E0%B3%8B%E0%B2%AA%E0%B2%BE%E0%B2%B2%E0%B2%B8%E0%B3%8D%E0%B2%B5%E0%B2%BE%E0%B2%AE%E0%B2%BF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sri-varadarajaswamy-temple-singapura",

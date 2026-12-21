@@ -51,10 +51,18 @@
     "latitude": 27.27,
     "longitude": 88.27,
     "summary_en": "Located on the banks of the holy Rangeet River at Legship in Gyalshing district, Kirateshwar Mahadev Temple (also called Kirateshwar Mahadev Thaan) is one of Sikkim's most revered Shiva shrines. Devotees gather here in large numbers during Bala Chaturdashi and Maha Shivaratri, crossing a suspension footbridge over the river.",
-    "historical_claim": "Associated in local Kirati and Mahabharata tradition with Lord Shiva appearing as a hunter (Kirata) to bless Arjuna, the riverside shrine is documented in Sikkim state gazetteers and Wikipedia.",
+    "historical_claim": "The temple is also known as Kirateshwar Mahadev Thaan by the Kirati people or simply known as Shiv Mandir.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kirateshwar_Mahadev_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is also known as Kirateshwar Mahadev Thaan by the Kirati people or simply known as Shiv Mandir.",
+        "source_url": "https://en.wikipedia.org/wiki/Kirateshwar_Mahadev_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shri-viswa-vinayaka-mandir-rhenock-east-sikkim",

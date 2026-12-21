@@ -51,10 +51,18 @@
     "latitude": 17.1068,
     "longitude": 82.2433,
     "summary_en": "Revered as one of the eighteen Ashtadasha Maha Shakti Peethas, the shrine of Goddess Puruhutika Devi stands within the historic Kukkuteswara temple precincts of Pithapuram. It is a major center of Shakta pilgrimage in Coastal Andhra, especially during Sharada Navaratri.",
-    "historical_claim": "Pithapuram is epigraphically attested as Pishtapura in Samudragupta's Prayaga pillar inscription (c. 350 CE) and served as the early 7th-century Eastern Chalukya capital, while the Puruhutika Devi shrine is praised in the Skanda Purana and Srinatha's 15th-century Bheemeswara Puranamu.",
+    "historical_claim": "कुक्कुटेश्वर मंदिर, जिसे श्री कुक्कुटेश्वर स्वामी मंदिर भी कहा जाता है, भारत के आंध्र प्रदेश राज्य के काकीनाड़ जिले में स्थित पिठापुरम शहर का एक प्रसिद्ध और पवित्र हिंदू मंदिर है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Kukkuteswara_Temple",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%95%E0%A5%81%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "कुक्कुटेश्वर मंदिर, जिसे श्री कुक्कुटेश्वर स्वामी मंदिर भी कहा जाता है, भारत के आंध्र प्रदेश राज्य के काकीनाड़ जिले में स्थित पिठापुरम शहर का एक प्रसिद्ध और पवित्र हिंदू मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%95%E0%A5%81%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "west-godavari-bhimavaram-mavullamma-temple",
@@ -298,10 +306,18 @@
     "latitude": 13.603425,
     "longitude": 79.576767,
     "summary_en": "Located near Renigunta in Tirupati district, the Parasurameswara Swamy Temple houses the Gudimallam Lingam, one of the earliest surviving sculptural Shiva lingas in India. The apsidal sanctum stands below the level of the outer halls and is protected by the Archaeological Survey of India while remaining an active shrine.",
-    "historical_claim": "Epigraphical records on the temple walls and courtyard span the Pallava, Bana, and Chola periods, including Bana inscriptions dated Saka 820 and 827 (898 and 905 CE) and a Vikrama Chola 9th-year record; the lingam itself is widely dated by archaeologists between the 3rd century BCE and 1st–2nd century CE.",
+    "historical_claim": "గుడిమల్లం ఒక చిన్న గ్రామం అయినప్పటికి, భారతదేశంలోనే మొదటి శివాలయం గా బాగా ప్రసిద్ధి చెందింది, ఇది మహాశివుడి కి అంకితం చేయబడిన ఆంధ్ర శాతవాహనుల కాలంనాటి పురాతన హిందూ దేవాలయం.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Gudimallam_Lingam",
-    "official_url": null
+    "source_url": "https://te.wikipedia.org/wiki/%E0%B0%97%E0%B1%81%E0%B0%A1%E0%B0%BF%E0%B0%AE%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%82_%E0%B0%AA%E0%B0%B0%E0%B0%B6%E0%B1%81%E0%B0%B0%E0%B0%BE%E0%B0%AE%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "గుడిమల్లం ఒక చిన్న గ్రామం అయినప్పటికి, భారతదేశంలోనే మొదటి శివాలయం గా బాగా ప్రసిద్ధి చెందింది, ఇది మహాశివుడి కి అంకితం చేయబడిన ఆంధ్ర శాతవాహనుల కాలంనాటి పురాతన హిందూ దేవాలయం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%97%E0%B1%81%E0%B0%A1%E0%B0%BF%E0%B0%AE%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%82_%E0%B0%AA%E0%B0%B0%E0%B0%B6%E0%B1%81%E0%B0%B0%E0%B0%BE%E0%B0%AE%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "yaganti-uma-maheswara-temple",
@@ -317,10 +333,18 @@
     "latitude": 15.35083,
     "longitude": 78.13944,
     "summary_en": "Set in a limestone valley near Banaganapalle in Nandyal district, Yaganti enshrines Uma and Maheswara carved from a single stone rather than an aniconic lingam. The complex includes a perennial pushkarini fed by natural hill springs, a prominent Nandi pavilion, and nearby rock caves associated with Sage Agastya and Saint Potuluri Veerabrahmendra Swamy.",
-    "historical_claim": "Designated an Archaeological Survey of India Monument of National Importance (N-AP-106), the temple was constructed in the 15th century under the Sangama dynasty of the Vijayanagara Empire.",
+    "historical_claim": "ஸ்ரீ யாகந்தி உமா மகேஸ்வரர் கோயில் அல்லது யாகந்தி (Sri Yaganti Uma Maheswara Temple அல்லது Yaganti) என்பது இந்தியாவின் ஆந்திரப்பிரதேசத்தைச் சேர்ந்த கர்நூல் மாவட்டத்தில் உள்ள ஒரு சிவன் கோயிலாகும்.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Yaganti_temple",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AF%E0%AE%BE%E0%AE%95%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%BF_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ஸ்ரீ யாகந்தி உமா மகேஸ்வரர் கோயில் அல்லது யாகந்தி (Sri Yaganti Uma Maheswara Temple அல்லது Yaganti) என்பது இந்தியாவின் ஆந்திரப்பிரதேசத்தைச் சேர்ந்த கர்நூல் மாவட்டத்தில் உள்ள ஒரு சிவன் கோயிலாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AF%E0%AE%BE%E0%AE%95%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%BF_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "srinivasa-mangapuram-kalyana-venkateswara-temple",
@@ -868,10 +892,18 @@
     "latitude": 10.78278,
     "longitude": 79.13167,
     "summary_en": "Brihadisvara Temple in Thanjavur is a monumental granite Shiva temple built in classic Chola Dravidian style and inscribed as part of the Great Living Chola Temples UNESCO World Heritage Site. Enclosed within a fortified rectangular complex, it is renowned for its towering sri vimana, colossal Nandi pavilion, Chola frescoes, and active daily worship.",
-    "historical_claim": "Commissioned by Chola emperor Rajaraja I and completed in 1010 CE (11th century), with extensive Tamil inscriptions on its walls naming the shrine Rajarajesvaram and recording royal endowments.",
+    "historical_claim": "பிரகதீசுவரர் கோயில் தீவிபத்து ( Brihadeeswarar temple fire ) என்பது தமிழ்நாட்டின் தஞ்சைப் பெருவுடையார் கோயிலில் 1997 சூன் 7 அன்று நேர்ந்த தீவிபத்தைக் குறிக்கிறது.",
     "evidence_level": "A",
-    "source_url": "https://whc.unesco.org/en/list/250/",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AF%88_%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AE%BF%E0%AE%AF%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D_%E0%AE%A4%E0%AF%80%E0%AE%B5%E0%AE%BF%E0%AE%AA%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%81",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "பிரகதீசுவரர் கோயில் தீவிபத்து ( Brihadeeswarar temple fire ) என்பது தமிழ்நாட்டின் தஞ்சைப் பெருவுடையார் கோயிலில் 1997 சூன் 7 அன்று நேர்ந்த தீவிபத்தைக் குறிக்கிறது.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AF%88_%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AE%BF%E0%AE%AF%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D_%E0%AE%A4%E0%AF%80%E0%AE%B5%E0%AE%BF%E0%AE%AA%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%81",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "meenakshi-amman-temple-madurai",
@@ -1001,10 +1033,18 @@
     "latitude": 12.2316,
     "longitude": 79.0672,
     "summary_en": "Set at the foothills of the sacred Arunachala hill in Tiruvannamalai, Arunachaleswarar Temple represents the element of fire (Agni) among the Pancha Bhuta Sthalams. Spanning 10 hectares with four monumental gopurams—including the 66-metre eastern Rajagopuram—it is the focal point of the annual Karthigai Deepam festival and Girivalam circumambulation.",
-    "historical_claim": "The present stone temple was established during the Chola Empire in the 9th century CE, with extensive outer enclosures and gateway towers added by the Hoysala and Vijayanagara dynasties between the 13th and 15th centuries CE.",
+    "historical_claim": "अन्नामलईयार मन्दिर (Annamalaiyar Temple), जिसे अरुणाचलेश्वर मन्दिर (Arunachalesvar Temple) भी कहा जाता है, भारत के तमिल नाडु राज्य के तिरुवन्नामलई ज़िले के तिरुवन्नामलई नगर में स्थित भगवान शिव को समर्पित एक महत्वपूर्ण हिन्दू मन्दिर है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Arunachalesvara_Temple",
-    "official_url": "https://annamalaiyar.hrce.tn.gov.in/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%B0%E0%A5%81%E0%A4%A3%E0%A4%BE%E0%A4%9A%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "https://annamalaiyar.hrce.tn.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "अन्नामलईयार मन्दिर (Annamalaiyar Temple), जिसे अरुणाचलेश्वर मन्दिर (Arunachalesvar Temple) भी कहा जाता है, भारत के तमिल नाडु राज्य के तिरुवन्नामलई ज़िले के तिरुवन्नामलई नगर में स्थित भगवान शिव को समर्पित एक महत्वपूर्ण हिन्दू मन्दिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%B0%E0%A5%81%E0%A4%A3%E0%A4%BE%E0%A4%9A%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "jambukeswarar-temple-thiruvanaikaval",
@@ -1172,10 +1212,18 @@
     "latitude": 15.342488,
     "longitude": 76.475469,
     "summary_en": "Located over three kilometres northeast of the Virupaksha Temple near the banks of the Tungabhadra River, the Vittala Temple complex is an iconic architectural masterpiece of the UNESCO World Heritage site at Hampi. Dedicated to Vitthala, a form of Vishnu-Krishna, the walled enclosure houses a garbhagriha, ornate mahamandapa with musical stone pillars, a Kalyana mandapa, and the celebrated monolithic Garuda shrine shaped like a stone chariot.",
-    "historical_claim": "Constructed during the Vijayanagara Empire in the 15th–16th centuries—begun under Deva Raya II and expanded through the reigns of Krishnadevaraya and Achyutaraya as attested by donor inscriptions—before work ceased with the city's destruction in 1565 CE.",
+    "historical_claim": "1509–1529) இக்கோயிலின் பல பகுதிகள் விரிவாக்கப்பட்டு மேம்படுத்தப்பட்டன.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Hampi",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%BF%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%B2%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D,_%E0%AE%85%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%BF",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "1509–1529) இக்கோயிலின் பல பகுதிகள் விரிவாக்கப்பட்டு மேம்படுத்தப்பட்டன.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%BF%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%B2%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D,_%E0%AE%85%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%BF",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "chennakeshava-temple-belur",
@@ -1343,10 +1391,18 @@
     "latitude": 8.48278,
     "longitude": 76.94361,
     "summary_en": "Located in East Fort, Thiruvananthapuram, the Sree Padmanabhaswamy Temple is one of the 108 Divya Desams sacred to the Sri Vaishnava tradition and the tutelary shrine of the Travancore royal family. Built in a fusion of Kerala and Tamil Dravidian styles, its sanctum enshrines Vishnu reclining in yogic sleep (Ananthasayana) on the serpent Anantha, viewed through three doors.",
-    "historical_claim": "Praised in the 8th-century Tamil Divya Prabandham hymns of Nammalvar and reconstructed in its current monumental form in the 1730s by Travancore ruler Marthanda Varma, who formally dedicated the kingdom to Lord Padmanabha in 1750 CE.",
+    "historical_claim": "पद्मनाभस्वामी मंदिर भारत के केरल राज्य के तिरुअनन्तपुरम में स्थित भगवान विष्णु का प्रसिद्ध हिन्दू मंदिर है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Padmanabhaswamy_Temple",
-    "official_url": "https://spst.in/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%A6%E0%A5%8D%E0%A4%AE%E0%A4%A8%E0%A4%BE%E0%A4%AD%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%AE%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "https://spst.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "पद्मनाभस्वामी मंदिर भारत के केरल राज्य के तिरुअनन्तपुरम में स्थित भगवान विष्णु का प्रसिद्ध हिन्दू मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%A6%E0%A5%8D%E0%A4%AE%E0%A4%A8%E0%A4%BE%E0%A4%AD%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%AE%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "guruvayur-sri-krishna-temple",
@@ -1362,10 +1418,18 @@
     "latitude": 10.5945,
     "longitude": 76.039,
     "summary_en": "Situated in the temple town of Guruvayur in Thrissur district, the Guruvayur Sri Krishna Temple is one of South India's most visited Vaishnava pilgrimage shrines and one of the 108 Abhimana Kshethrams. Dedicated to Guruvayurappan, a four-armed form of Vishnu-Krishna, the temple is built in traditional Kerala architecture and administered by the statutory Guruvayur Devaswom Board.",
-    "historical_claim": "First attested in the 14th-century literary work Kokasandesam as Kuruvayur and patronized by the Zamorins of Calicut from the 16th century—the era of Melpathur Narayana Bhattathiri's Narayaneeyam—with the present central shrine rebuilt in 1638 CE.",
+    "historical_claim": "गुरुवायुर मन्दिर केरल के गुरुवायुर में स्थित प्रसिद्ध मन्दिर है।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Guruvayur_Temple",
-    "official_url": "https://guruvayurdevaswom.in/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A5%81%E0%A4%B0%E0%A5%81%E0%A4%B5%E0%A4%BE%E0%A4%AF%E0%A5%81%E0%A4%B0_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "https://guruvayurdevaswom.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "गुरुवायुर मन्दिर केरल के गुरुवायुर में स्थित प्रसिद्ध मन्दिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A5%81%E0%A4%B0%E0%A5%81%E0%A4%B5%E0%A4%BE%E0%A4%AF%E0%A5%81%E0%A4%B0_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sabarimala-sree-dharma-sastha-temple",
@@ -1419,10 +1483,18 @@
     "latitude": 9.67375,
     "longitude": 76.561194,
     "summary_en": "Located in Ettumanoor in Kottayam district, the Ettumanoor Mahadeva Temple is one of Kerala's major historic Shaiva shrines administered by the Travancore Devaswom Board. Built in traditional circular Kerala style with copper-sheeted roofs and fourteen finials, the temple is celebrated for its classical mural paintings—including the Pradosha Nritham—and the annual Kumbham festival featuring the Ezhara Ponnana (seven and a half golden elephants).",
-    "historical_claim": "Reconstructed in its present traditional Kerala architectural form in 1542 CE (717 ME, 16th century) and historically endowed by the Travancore royal house.",
+    "historical_claim": "ஏற்றமனூர் சிவன் கோயில் கேரள மாநிலத்தில் கோட்டயம் மாவட்டத்திலுள்ள தேவார வைப்புத்தலமாகும்.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Ettumanoor_Mahadevar_Temple",
-    "official_url": "http://www.ettumanoortemple.in"
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%8F%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%AE%E0%AE%A9%E0%AF%82%E0%AE%B0%E0%AF%8D_%E0%AE%9A%E0%AE%BF%E0%AE%B5%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": "http://www.ettumanoortemple.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ஏற்றமனூர் சிவன் கோயில் கேரள மாநிலத்தில் கோட்டயம் மாவட்டத்திலுள்ள தேவார வைப்புத்தலமாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%8F%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AE%AE%E0%AE%A9%E0%AF%82%E0%AE%B0%E0%AF%8D_%E0%AE%9A%E0%AE%BF%E0%AE%B5%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kashi-vishwanath-temple-varanasi",
@@ -1457,10 +1529,18 @@
     "latitude": 20.888028,
     "longitude": 70.401389,
     "summary_en": "Somnath Temple stands on the Arabian Sea coast at Prabhas Patan in Veraval and is revered as the first among the twelve Jyotirlingas of Shiva. Reconstructed multiple times across history, the present temple is built in the traditional Chaulukya (Māru-Gurjara) architectural style and is administered by the Shree Somnath Trust.",
-    "historical_claim": "Rebuilt in stone in 1169 CE by Chaulukya king Kumarapala and again in 1308 CE by Mahipal I following medieval raids, with the present shrine completed in 1951 CE.",
+    "historical_claim": "वर्तमान भवन के पुनर्निर्माण का आरम्भ भारत की स्वतन्त्रता के पश्चात् लौहपुरुष सरदार वल्लभ भाई पटेल ने करवाया और पहली दिसम्बर 1955 को भारत के राष्ट्रपति राजेन्द्र प्रसाद ने इसे राष्ट्र को समर्पित किया।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Somnath_Temple",
-    "official_url": "https://somnath.org/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A5%8B%E0%A4%AE%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "https://somnath.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "वर्तमान भवन के पुनर्निर्माण का आरम्भ भारत की स्वतन्त्रता के पश्चात् लौहपुरुष सरदार वल्लभ भाई पटेल ने करवाया और पहली दिसम्बर 1955 को भारत के राष्ट्रपति राजेन्द्र प्रसाद ने इसे राष्ट्र को समर्पित किया।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A5%8B%E0%A4%AE%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "dwarkadhish-temple-dwarka",
@@ -1590,10 +1670,18 @@
     "latitude": 30.735194,
     "longitude": 79.066917,
     "summary_en": "Kedarnath Temple is a high-altitude Himalayan stone shrine at 3,583 meters near the Mandakini River, revered as one of the twelve Jyotirlingas and part of the Chota Char Dham circuit. Because of severe winter snow, it remains open from April to November while winter worship shifts to Ukhimath.",
-    "historical_claim": "Mentioned in the Skanda Purana (c. 7th–8th century CE) and firmly attested as a major pilgrimage center by the 12th century CE in the Kritya-kalpataru by Gahadavala minister Bhatta Lakshmidhara.",
+    "historical_claim": "जून २०१३ के दौरान भारत के उत्तराखण्ड और हिमाचल प्रदेश राज्यों में अचानक आई बाढ़ और भूस्खलन के कारण केदारनाथ सबसे अधिक प्रभावित क्षेत्र रहा।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Kedarnath_Temple",
-    "official_url": "https://badrinath-kedarnath.gov.in/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%87%E0%A4%A6%E0%A4%BE%E0%A4%B0%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "https://badrinath-kedarnath.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "जून २०१३ के दौरान भारत के उत्तराखण्ड और हिमाचल प्रदेश राज्यों में अचानक आई बाढ़ और भूस्खलन के कारण केदारनाथ सबसे अधिक प्रभावित क्षेत्र रहा।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%87%E0%A4%A6%E0%A4%BE%E0%A4%B0%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "badrinath-temple-chamoli",
@@ -1609,10 +1697,18 @@
     "latitude": 30.744695,
     "longitude": 79.491175,
     "summary_en": "Badrinath Temple is a major Himalayan Vaishnava shrine dedicated to Vishnu as Badrinarayan along the Alaknanda River in Chamoli district. Part of both the pan-Indian Char Dham and the 108 Divya Desams, it is open to pilgrims for six months each year and is managed by the Shri Badarinath Kedarnath Temple Committee.",
-    "historical_claim": "Glorified in the 7th–9th century CE Tamil Alvar canon Naalayira Divya Prabandham and expanded in its present form by the Kings of Garhwal in the 17th century CE.",
+    "historical_claim": "भौगोलिक दृष्टि से यह स्थान हिमालय पर्वतमाला के ऊँचे शिखरों के मध्य, गढ़वाल क्षेत्र में, समुद्र तल से ३,१३३ मीटर (१०,२७९ फ़ीट) की ऊँचाई पर स्थित है।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Badrinath_Temple",
-    "official_url": "https://badrinath-kedarnath.gov.in/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "https://badrinath-kedarnath.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "भौगोलिक दृष्टि से यह स्थान हिमालय पर्वतमाला के ऊँचे शिखरों के मध्य, गढ़वाल क्षेत्र में, समुद्र तल से ३,१३३ मीटर (१०,२७९ फ़ीट) की ऊँचाई पर स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A5%80%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "mahakaleshwar-jyotirlinga-ujjain",

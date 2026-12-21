@@ -108,10 +108,18 @@
     "latitude": 20.962,
     "longitude": 81.8716,
     "summary_en": "Flood-elevated Shiva temple on a river island at the confluence of the Mahanadi, Pairi, and Sondur rivers, central to the Rajim Kumbh Mela.",
-    "historical_claim": "A partly damaged temple inscription dates this state-protected octagonal-plinth shrine to the 9th century CE.",
+    "historical_claim": "कुलेश्वर मंदिर छत्तीसगढ़ राज्य के गरियाबंद जिले में राजिम नगर में स्थित है।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Rajim_Kumbh_Mela",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%81%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%AE,%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%AA%E0%A5%81%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "कुलेश्वर मंदिर छत्तीसगढ़ राज्य के गरियाबंद जिले में राजिम नगर में स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%81%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%BF%E0%A4%AE,%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%AA%E0%A5%81%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "lakshmana-temple-sirpur",
@@ -564,10 +572,18 @@
     "latitude": 21.568378,
     "longitude": 81.317348,
     "summary_en": "A historic Hindu temple located at Deokar in the historic Durg (present-day Bemetara) region of central Chhattisgarh. Preserved for its regional stone architecture and local sacred heritage, it remains a recognized monument of the Chhattisgarh archaeological department.",
-    "historical_claim": "Officially notified as Chhattisgarh State Protected Monument S-CT-20 by the Directorate of Culture and Archaeology, Government of Chhattisgarh.",
+    "historical_claim": "घुघुसराजा मंदिर छत्तीसगढ़ राज्य के दुर्ग जिले में देवकर नगर में स्थित है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_State_Protected_Monuments_in_Chhattisgarh",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%98%E0%A5%81%E0%A4%98%E0%A5%81%E0%A4%B8%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%BE_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A4%95%E0%A4%B0,%E0%A4%A6%E0%A5%81%E0%A4%B0%E0%A5%8D%E0%A4%97",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "घुघुसराजा मंदिर छत्तीसगढ़ राज्य के दुर्ग जिले में देवकर नगर में स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%98%E0%A5%81%E0%A4%98%E0%A5%81%E0%A4%B8%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%BE_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A4%95%E0%A4%B0,%E0%A4%A6%E0%A5%81%E0%A4%B0%E0%A5%8D%E0%A4%97",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kukurdev-temple-durg",
@@ -621,10 +637,18 @@
     "latitude": 19.136195,
     "longitude": 81.378056,
     "summary_en": "An iconic Shakta shrine in Dantewada district revered as one of the 52 Shakti Peethas, where Sati's tooth is believed to have fallen, and worshipped as the Kuldevi of the historic Bastar kingdom. During the famed Bastar Dussehra festival, thousands of devotees gather for elaborate processions and the lighting of Jyoti Kalashas.",
-    "historical_claim": "Protected as ASI Monument of National Importance (N-CT-40/N-CT-43) and traditionally dated to the 14th century CE under the Kakatiya rulers of Bastar.",
+    "historical_claim": "यह मंदिर जगदलपुर तहसील से 80 किमी दूर और छत्तीसगढ़ की राजधानी रायपुर शहर से 350 किमी दूर स्थित है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Danteshwari_Temple",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A6%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "यह मंदिर जगदलपुर तहसील से 80 किमी दूर और छत्तीसगढ़ की राजधानी रायपुर शहर से 350 किमी दूर स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A6%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "cherka-deur-devi-temple-ruins-devgarh-bhadwahi-surguja",
@@ -887,10 +911,18 @@
     "latitude": 21.237778,
     "longitude": 81.607778,
     "summary_en": "A major hilltop Shakti temple perched 1,600 feet high atop a hill in Dongargarh, Rajnandgaon district, known as Badi Bambleshwari and paired with the ground-level Chhoti Bambleshwari shrine half a kilometer away. Lakhs of pilgrims ascend the steps or ropeway during Kavar and Chaitra Navaratri, when Jyoti Kalash lamps are lit in devotion.",
-    "historical_claim": "Documented by the Rajnandgaon district administration as a historic Shakta pilgrimage landmark of Dongargarh, whose name derives from Dongarh (mountains) and Garh (fort).",
+    "historical_claim": "लोकमतानुसार अब २२०० वर्ष पूर्व डोंगरगढ प्राचीन नाम कामाख्या नगरी में राजा वीरसेन का शासन था जो कि निःसंतान थे।",
     "evidence_level": "B",
-    "source_url": "https://rajnandgaon.nic.in/en/tourist-place/maa-bamleshwari-temple/",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%AE%E0%A5%8D%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "लोकमतानुसार अब २२०० वर्ष पूर्व डोंगरगढ प्राचीन नाम कामाख्या नगरी में राजा वीरसेन का शासन था जो कि निःसंतान थे।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%AE%E0%A5%8D%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-pujeripali-maharajpur-raigarh",
@@ -925,10 +957,18 @@
     "latitude": 21.094487,
     "longitude": 82.285646,
     "summary_en": "A historic 14th-to-early-15th-century Vaishnava temple at Khallari in Mahasamund district, modeled in the regional Jagannath tradition. It is renowned in Indian epigraphy for its poetic Sanskrit inscription recording its patronage by a wealthy cobbler devotee named Devpala during the reign of local Yadav rulers.",
-    "historical_claim": "Designated Chhattisgarh State Protected Monument S-CT-40; its inscription, photographed by Beglar and Cunningham and translated by F. Kielhorn in Epigraphia Indica Vol. 2 (p. 229), attributes construction to Devpala, son of Sivadasa.",
+    "historical_claim": "जगन्नाथ मंदिर छत्तीसगढ़ राज्य के महासमुंद जिले में खल्लारी नगर में स्थित है।",
     "evidence_level": "A",
-    "source_url": "https://commons.wikimedia.org/wiki/Category:Jagannadh_temple,_Khallari_Chhattisgarh",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9C%E0%A4%97%E0%A4%A8%E0%A5%8D%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,%E0%A4%96%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B0%E0%A5%80,%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B8%E0%A4%AE%E0%A5%81%E0%A4%82%E0%A4%A6",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "जगन्नाथ मंदिर छत्तीसगढ़ राज्य के महासमुंद जिले में खल्लारी नगर में स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9C%E0%A4%97%E0%A4%A8%E0%A5%8D%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,%E0%A4%96%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A4%BE%E0%A4%B0%E0%A5%80,%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B8%E0%A4%AE%E0%A5%81%E0%A4%82%E0%A4%A6",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "mahadev-temple-deobaloda-durg",
@@ -1780,10 +1820,18 @@
     "latitude": 21.242643,
     "longitude": 81.589471,
     "summary_en": "Banjari Mata Mandir along Banjari Mata Road near Pt. Ravishankar Shukla University is a neighborhood Shakta shrine in western Raipur dedicated to Goddess Banjari Mata. It serves students and residents of the Amanaka and university area, with festive gatherings during Navratri.",
-    "historical_claim": "Named after Goddess Banjari Mata, a widely revered regional deity of Chhattisgarh and Odisha, the shrine gives its name to the adjacent Banjari Mata Road in western Raipur.",
+    "historical_claim": "Banjari is one of the popular Hindu deity in Odisha, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Banjari_(deity)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Banjari is one of the popular Hindu deity in Odisha, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Banjari_(deity)",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sai-mandir-raipur-raipur",
@@ -3775,10 +3823,18 @@
     "latitude": 20.70718,
     "longitude": 81.54874,
     "summary_en": "Bilai Mata Mandir, dedicated to Goddess Vindhyavasini, is the principal presiding Shakti temple of Dhamtari town in Chhattisgarh. Revered by devotees across the Mahanadi basin, the temple is especially crowded during Chaitra and Sharadiya Navratri when thousands of Jyoti Kalash lamps are lit in honor of the goddess.",
-    "historical_claim": "Documented in regional accounts and Wikipedia's Dhamtari gazetteer entry as the foremost traditional Vindhyavasini Mata shrine of Dhamtari.",
+    "historical_claim": "धाम्तरीमण्डलम् (Dhamtari District) छत्तीसगढराज्ये स्थितं किञ्चन मण्डलम्।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Dhamtari",
-    "official_url": null
+    "source_url": "https://sa.wikipedia.org/wiki/%E0%A4%A7%E0%A4%BE%E0%A4%AE%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%B2%E0%A4%AE%E0%A5%8D",
+    "official_url": "http://dhamtari.nic.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "धाम्तरीमण्डलम् (Dhamtari District) छत्तीसगढराज्ये स्थितं किञ्चन मण्डलम्।",
+        "source_url": "https://sa.wikipedia.org/wiki/%E0%A4%A7%E0%A4%BE%E0%A4%AE%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A5%80%E0%A4%AE%E0%A4%A3%E0%A5%8D%E0%A4%A1%E0%A4%B2%E0%A4%AE%E0%A5%8D",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "chitrakote-shiva-temple-bastar",

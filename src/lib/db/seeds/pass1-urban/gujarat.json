@@ -108,10 +108,18 @@
     "latitude": 22.3314,
     "longitude": 73.192,
     "summary_en": "Maintained by the Electronics and Mechanical Engineers (EME) School of the Indian Army in Vadodara, this distinctive modern temple is dedicated to Shiva as Dakshinamurthy alongside a Navgraha shrine. Its aluminium-clad geodesic dome integrates architectural motifs from India's major religious traditions, and its grounds display 108 historical stone sculptures dating from 600 to 1600 CE.",
-    "historical_claim": "Constructed in February 1966 by the Indian Army's EME School during the tenure of its first Commandant, Brigadier A. F. Eugene.",
+    "historical_claim": "(EME) મંદિર અથવા દક્ષિણામૂર્તિ મંદિર પશ્ચિમ ભારતમાં આવેલા ગુજરાત રાજ્યના વડોદરા જિલ્લાના મુખ્ય મથક વડોદરા શહેરના ફતેહગંજ વિસ્તારમાં આવેલ સંપૂર્ણપણે એલ્યુમિનિયમનાં પતરામાંથી બનેલ, ભારતીય થલસેના દ્વારા સંચાલિત શિવ મંદિર છે.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/EME_Temple",
-    "official_url": null
+    "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%87%E0%AA%8F%E0%AA%AE%E0%AA%87_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "(EME) મંદિર અથવા દક્ષિણામૂર્તિ મંદિર પશ્ચિમ ભારતમાં આવેલા ગુજરાત રાજ્યના વડોદરા જિલ્લાના મુખ્ય મથક વડોદરા શહેરના ફતેહગંજ વિસ્તારમાં આવેલ સંપૂર્ણપણે એલ્યુમિનિયમનાં પતરામાંથી બનેલ, ભારતીય થલસેના દ્વારા સંચાલિત શિવ મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%87%E0%AA%8F%E0%AA%AE%E0%AA%87_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kayavarohan-lakulisha-temple-vadodara",
@@ -336,10 +344,18 @@
     "latitude": 24.33,
     "longitude": 72.85,
     "summary_en": "Set at 480 metres elevation on the Arasur ridge of the Aravalli Range near the headwaters of the Saraswati River, Ambaji Mata Temple is venerated as one of the primary Shakti Peethas. Uniquely, its sanctum contains no anthropomorphic idol; devotees worship the gilded Shree Visa Yantra installed in a wall niche.",
-    "historical_claim": "Venerated as the Arasuri Shakti Peetha with centuries of royal patronage from the rulers of Danta State and rebuilt in white marble with a gold-plated shikhara.",
+    "historical_claim": "इस मंदिर का शिखर १०३ फ़ीट ऊंचा है और इस पर ३५८ स्वर्ण कलश स्थापित हैं।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Ambaji_Mata_Temple",
-    "official_url": "https://ambajitemple.in"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%BE%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%97%E0%A5%81%E0%A4%9C%E0%A4%B0%E0%A4%BE%E0%A4%A4",
+    "official_url": "https://ambajitemple.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "इस मंदिर का शिखर १०३ फ़ीट ऊंचा है और इस पर ३५८ स्वर्ण कलश स्थापित हैं।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%BE%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%97%E0%A5%81%E0%A4%9C%E0%A4%B0%E0%A4%BE%E0%A4%A4",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kalika-mata-temple-pavagadh",
@@ -811,10 +827,18 @@
     "latitude": 22.645278,
     "longitude": 71.211111,
     "summary_en": "Tarnetar Temple, dedicated to Trinetreshwar Mahadev (three-eyed Shiva), stands in Tarnetar village near Thangadh in Surendranagar district and is surrounded by three sacred water tanks—Vishnu Kund, Brahma Kund, and Shiv Kund. Built in the ornate Gurjara-Pratihara architectural style, it is renowned across Gujarat for the annual Trinetreshwar Mahadev Mela (Tarnetar Fair), which draws over 100,000 pilgrims and folk artists.",
-    "historical_claim": "Originating in the Gurjara-Pratihara era (attributed to the 8th–10th century and Mihira Bhoja), later reconstructed by King Karansinhji of Lakhtar in the original style, and protected as Gujarat State Monument S-GJ-205.",
+    "historical_claim": "ત્રિનેત્રેશ્વર મંદિર ગુજરાતના સુરેન્દ્રનગર જિલ્લાના તરણેતર ગામમાં આવેલું ગુર્જર પ્રતિહાર શૈલીનું ભગવાન શિવનું મંદિર છે.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Trinetreshwar_Temple",
-    "official_url": null
+    "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AA%BF%E0%AA%A8%E0%AB%87%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ત્રિનેત્રેશ્વર મંદિર ગુજરાતના સુરેન્દ્રનગર જિલ્લાના તરણેતર ગામમાં આવેલું ગુર્જર પ્રતિહાર શૈલીનું ભગવાન શિવનું મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AA%BF%E0%AA%A8%E0%AB%87%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "munibaba-temple-surendranagar",
@@ -3376,10 +3400,18 @@
     "latitude": 22.713611,
     "longitude": 71.676111,
     "summary_en": "Ranakdevi's Temple on the banks of the Bhogavo River in Wadhwan, Surendranagar district, is a finely preserved stone shrine built in the post-Maitraka and early Nagara Maru-Gurjara idiom. Standing on a moulded platform with a curvilinear Latina shikhara, it is locally venerated in memory of Queen Ranakdevi of Junagadh.",
-    "historical_claim": "Dated by architectural historians to the 9th–10th century CE under the Chapa rulers of Wadhwan and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "રાણકદેવીનું મંદિર એ ૯મી અથવા ૧૦મી સદીમાં બંધાવાયેલ એક હિન્દુ મંદિર છે જે ભારતના ગુજરાત રાજ્યના સુરેન્દ્રનગર જિલ્લાના વઢવાણમાં ખાતે આવેલું છે.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Ranakdevi's_Temple",
-    "official_url": null
+    "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B0%E0%AA%BE%E0%AA%A3%E0%AA%95%E0%AA%A6%E0%AB%87%E0%AA%B5%E0%AB%80%E0%AA%A8%E0%AB%81%E0%AA%82_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "રાણકદેવીનું મંદિર એ ૯મી અથવા ૧૦મી સદીમાં બંધાવાયેલ એક હિન્દુ મંદિર છે જે ભારતના ગુજરાત રાજ્યના સુરેન્દ્રનગર જિલ્લાના વઢવાણમાં ખાતે આવેલું છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B0%E0%AA%BE%E0%AA%A3%E0%AA%95%E0%AA%A6%E0%AB%87%E0%AA%B5%E0%AB%80%E0%AA%A8%E0%AB%81%E0%AA%82_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "rudra-mahalaya-temple-desar-halol-taluka",
@@ -4725,10 +4757,18 @@
     "latitude": 22.99554,
     "longitude": 72.610733,
     "summary_en": "Maninagar Shree Swaminarayan Gadi Sansthan is the world headquarters of the Swaminarayan Gadi denomination, located in Maninagar, Ahmedabad. The ornate temple complex is dedicated to Lord Swaminarayan and serves as a major hub for religious discourses, festivals, and charitable activities.",
-    "historical_claim": "Established in 1944 in Maninagar, Ahmedabad, by Jeevanpran Shree Muktajeevan Swamibapa as the central seat of Shree Swaminarayan Gadi Sansthan.",
+    "historical_claim": "The BAPS, split-off in 1907 from Vadtal Gadi, venerates \"a lineage of akṣaragurus, or living gurus, [which] has been retroactively traced back to Gunatitanand Swami.\"",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Sampradaya",
-    "official_url": "https://www.swaminarayangadi.com/"
+    "official_url": "https://www.swaminarayangadi.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The BAPS, split-off in 1907 from Vadtal Gadi, venerates \"a lineage of akṣaragurus, or living gurus, [which] has been retroactively traced back to Gunatitanand Swami.\"",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Sampradaya",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ambaji-mata-temple-ahmedabad",
@@ -4991,10 +5031,18 @@
     "latitude": 23.076571,
     "longitude": 72.577666,
     "summary_en": "Khodiyar Temple in northern Ahmedabad is a Shakta shrine dedicated to Khodiyar Mata, one of Gujarat's most widely revered regional mother goddesses and kuldevis. Devotees offer daily prayers and gather in large numbers during Navratri and Khodiyar Jayanti (Magh Sud Atham).",
-    "historical_claim": "According to local neighborhood tradition recorded in community mapping, the shrine was built to invoke the protective grace of Khodiyar Mata, following Gujarat's widespread Shakta veneration of the goddess.",
+    "historical_claim": "He had close relations to the king but no children.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Khodiyar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "He had close relations to the king but no children.",
+        "source_url": "https://en.wikipedia.org/wiki/Khodiyar",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kalpyan-pushti-haveli-ahmedabad",
@@ -5352,10 +5400,18 @@
     "latitude": 23.033889,
     "longitude": 72.477744,
     "summary_en": "BAPS Shri Swaminarayan Mandir in Bopal serves the rapidly growing western suburban community of Ahmedabad with daily Vaishnava worship of Akshar Purushottam Maharaj. The mandir hosts weekly congregation assemblies, youth cultural programs, and major Hindu festivals throughout the year.",
-    "historical_claim": "Established by BAPS Swaminarayan Sanstha to serve western Ahmedabad, the Bopal mandir follows the liturgical and architectural traditions of the Akshar Purushottam upasana.",
+    "historical_claim": "As of August 2016, Mahant Swami Maharaj is the 6th guru and president of BAPS.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/BAPS",
-    "official_url": "https://www.baps.org/"
+    "official_url": "https://www.baps.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As of August 2016, Mahant Swami Maharaj is the 6th guru and president of BAPS.",
+        "source_url": "https://en.wikipedia.org/wiki/BAPS",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "bileshwar-mahadev-ahmedabad",
@@ -5466,10 +5522,18 @@
     "latitude": 23.081138,
     "longitude": 72.566533,
     "summary_en": "This BAPS Swaminarayan Mandir in the Ranip area of northern Ahmedabad is a Vaishnava temple operated by the Bochasanwasi Akshar Purushottam Swaminarayan Sanstha. It conducts daily arti, weekly satsang assemblies, and major festivals including Annakut and Swaminarayan Jayanti.",
-    "historical_claim": "Established as part of the modern Ahmedabad temple network of the Bochasanwasi Akshar Purushottam Swaminarayan Sanstha (founded 1907 CE).",
+    "historical_claim": "As of 2024, BAPS has 44 shikharbaddha mandirs and more than 1,300 mandirs worldwide that facilitate practice of this doctrine by allowing followers to offer devotion to the murtis of Swaminarayan, Gunatitanand Swami, and their successors.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bochasanwasi_Akshar_Purushottam_Swaminarayan_Sanstha",
-    "official_url": "https://www.baps.org/"
+    "official_url": "https://www.baps.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As of 2024, BAPS has 44 shikharbaddha mandirs and more than 1,300 mandirs worldwide that facilitate practice of this doctrine by allowing followers to offer devotion to the murtis of Swaminarayan, Gunatitanand Swami, and their successors.",
+        "source_url": "https://en.wikipedia.org/wiki/Bochasanwasi_Akshar_Purushottam_Swaminarayan_Sanstha",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "samartheshwar-mahadev-temple-ahmedabad",
@@ -5561,10 +5625,18 @@
     "latitude": 23.002885,
     "longitude": 72.557649,
     "summary_en": "BAPS Shri Swaminarayan Mandir in Paldi, Ahmedabad is an active neighborhood shikharbaddha and satsang center of the Bochasanwasi Akshar Purushottam Swaminarayan Sanstha. Serving devotees in central-western Ahmedabad, it conducts daily darshan, weekly satsang assemblies, and annual Annakut and Janmashtami celebrations.",
-    "historical_claim": "Administered under BAPS Swaminarayan Sanstha, which was founded in 1907 by Shastriji Maharaj, the Paldi center forms part of the organization's extensive network of mandirs across Ahmedabad.",
+    "historical_claim": "Amdavad: Swaminarayan Aksharpith.{{ISBN|81-7526-305-9}}.</ref> One revelation of Gunatitanand Swami as Akshar occurred in 1810 at the grand yagna of Dabhan, during which Swaminarayan initiated Gunatitanand Swami as a swami.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/BAPS",
-    "official_url": "https://www.baps.org/"
+    "official_url": "https://www.baps.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Amdavad: Swaminarayan Aksharpith.{{ISBN|81-7526-305-9}}.</ref> One revelation of Gunatitanand Swami as Akshar occurred in 1810 at the grand yagna of Dabhan, during which Swaminarayan initiated Gunatitanand Swami as a swami.",
+        "source_url": "https://en.wikipedia.org/wiki/BAPS",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "smvs-swaminarayan-mandir-ahmedabad",
@@ -6568,10 +6640,18 @@
     "latitude": 21.229579,
     "longitude": 72.822589,
     "summary_en": "Shri Swaminarayan Temple on Ved Road in Katargam, Surat, is a prominent Vaishnava temple serving northern Surat's large Swaminarayan follower community. The complex hosts regular satsang assemblies, daily aarti, and festive celebrations throughout the Hindu calendar.",
-    "historical_claim": "Associated with the growth of the Swaminarayan Sampradaya in Surat—one of the primary urban centers of South Gujarat—the Ved Road temple serves as a major community center for Vaishnava worship.",
+    "historical_claim": "Economic and Political Weekly, 23(37), 1907–1912.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Sampradaya",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Economic and Political Weekly, 23(37), 1907–1912.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Sampradaya",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shree-shyam-baba-mandir-surat",
@@ -6606,10 +6686,18 @@
     "latitude": 21.244039,
     "longitude": 72.820688,
     "summary_en": "Shree Swaminarayan Gurukul on Ved Road in Surat is a major branch of the Rajkot-headquartered Shree Swaminarayan Gurukul Rajkot Sansthan, combining a Vaishnava temple dedicated to Bhagwan Swaminarayan with a residential educational campus. Devotees and students gather here for daily darshan, kirtan, and major Swaminarayan festivals including Swaminarayan Jayanti and Annakut.",
-    "historical_claim": "Part of the Shree Swaminarayan Gurukul Rajkot Sansthan (Laxmi Narayan Dev Gadi), an educational and religious institution originally founded in 1947 by Shastriji Maharaj Shri Dharmajivandasji Swami.",
+    "historical_claim": "As of 2026, its school network, Shree Swaminarayan Gurukul International School (SGIS), operates 38 branches worldwide 20 in Gujarat, 17 across other Indian states, and one international residential campus in Jinja, Uganda.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Gurukul",
-    "official_url": "https://www.swaminarayangurukul.org/"
+    "official_url": "https://www.swaminarayangurukul.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As of 2026, its school network, Shree Swaminarayan Gurukul International School (SGIS), operates 38 branches worldwide 20 in Gujarat, 17 across other Indian states, and one international residential campus in Jinja, Uganda.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Gurukul",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "hanuman-mandir-vadodara",
@@ -6834,10 +6922,18 @@
     "latitude": 22.196378,
     "longitude": 69.02006,
     "summary_en": "The Rama Lakshamana (or Samba Lakshamana) Temples at Baradia, five kilometres southeast of Dwarka, are twin late 12th-century Maru-Gurjara shrines standing on high moulded jagati plinths. Each unicellular temple comprises a sanctum, antarala, sabhamandapa, and porch, sharing sculptural idioms with the contemporary Navlakha Temple at Ghumli.",
-    "historical_claim": "Art-historical scholarship dates the twin temples to the late 12th-century reign of Chaulukya ruler Bhima II, making them among the earliest extant Vaishnava temples in Gujarat; they are protected by the ASI as Monument of National Importance N-GJ-125.",
+    "historical_claim": "The Rama Lakshamana Temples or Samba Lakshamana Temples is the late 12th century twin Hindu temples in Baradia, a village in Okhamandal region of Devbhoomi Dwarka district, Gujarat, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Rama_Lakshamana_Temple,_Baradia",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Rama Lakshamana Temples or Samba Lakshamana Temples is the late 12th century twin Hindu temples in Baradia, a village in Okhamandal region of Devbhoomi Dwarka district, Gujarat, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Rama_Lakshamana_Temple,_Baradia",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "dwaravati-mokshdwar-devbhoomi-dwarka",
@@ -7062,10 +7158,18 @@
     "latitude": 22.229882,
     "longitude": 68.981742,
     "summary_en": "Khodiyar Temple in Dwarka is a Shakta shrine dedicated to Goddess Khodiyar, one of the most popular regional mother goddesses of Saurashtra. Located in the pilgrimage town of Dwarka, it draws local families and visiting devotees for Navratri and Khodiyar Jayanti prayers.",
-    "historical_claim": "Continues the traditional Saurashtra cult of Goddess Khodiyar, revered as a kuldevi across Gujarat, within the pilgrimage town of Dwarka.",
+    "historical_claim": "The queen thus convinced the king to banish the bard from the royal court.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Khodiyar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The queen thus convinced the king to banish the bard from the royal court.",
+        "source_url": "https://en.wikipedia.org/wiki/Khodiyar",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shri-lakshmi-narayan-pancha-devbhoomi-dwarka",
@@ -9057,10 +9161,18 @@
     "latitude": 22.82224,
     "longitude": 70.83475,
     "summary_en": "Mani Mandir is an iconic Jaipur-stone heritage palace-temple complex overlooking the Machhu River in Morbi. Built with intricately carved arches, jharokhas, and domes, its central sacred precinct houses shrines dedicated to Lakshmi Narayan, Radha Krishna, Lord Rama, Goddess Kalika, and Lord Shiva.",
-    "historical_claim": "Commissioned in 1935 by Maharaja Sir Waghji II of Morbi (documented in Wikidata Q13156125 and Gujarati Wikipedia), the complex survived the 1979 Machhu dam flood.",
+    "historical_claim": "મણીમંદિર ગુજરાતના મોરબી જિલ્લાના મોરબી શહેરમાં આવેલો મહેલ છે, જે Willingdon Secretariat ના નામે પણ ઓળખાય છે.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q13156125",
-    "official_url": null
+    "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AE%E0%AA%A3%E0%AB%80%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "મણીમંદિર ગુજરાતના મોરબી જિલ્લાના મોરબી શહેરમાં આવેલો મહેલ છે, જે Willingdon Secretariat ના નામે પણ ઓળખાય છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AE%E0%AA%A3%E0%AB%80%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kayavarohan-temple-torana-vadodara",

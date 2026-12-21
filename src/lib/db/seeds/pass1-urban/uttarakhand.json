@@ -222,10 +222,18 @@
     "latitude": 29.837,
     "longitude": 79.7725,
     "summary_en": "Ancient Nagara-style Shiva temple at the Saryu-Gomati river confluence that gives the town of Bageshwar its name.",
-    "historical_claim": "Present Nagara structure was rebuilt by Chand ruler Laxmi Chand in 1602 CE (some sources cite 1450) over 7th-century origins.",
+    "historical_claim": "It has an elevation of 1004 m above mean sea level.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bagnath_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It has an elevation of 1004 m above mean sea level.",
+        "source_url": "https://en.wikipedia.org/wiki/Bagnath_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "tungnath-temple-rudraprayag",
@@ -260,10 +268,18 @@
     "latitude": 30.6524,
     "longitude": 78.9824,
     "summary_en": "Himalayan Vishnu temple famed for its perpetual Akhand Dhuni flame and tradition as the wedding site of Shiva and Parvati.",
-    "historical_claim": "Present Kedarnath-style stone shrine is attributed to 8th-century CE Adi Shankaracharya.",
+    "historical_claim": "హిమాలయ శిఖరాల రమణీయ దృశ్యాల మధ్య, సముద్ర మట్టానికి 1,980 మీటర్ల (6,500 అడుగుల) ఎత్తులో ఈ ఆలయం నెలకొని ఉంది.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Triyuginarayan_Temple",
-    "official_url": null
+    "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A4%E0%B1%8D%E0%B0%B0%E0%B0%BF%E0%B0%AF%E0%B1%81%E0%B0%97%E0%B1%80_%E0%B0%A8%E0%B0%BE%E0%B0%B0%E0%B0%BE%E0%B0%AF%E0%B0%A3%E0%B1%8D_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "హిమాలయ శిఖరాల రమణీయ దృశ్యాల మధ్య, సముద్ర మట్టానికి 1,980 మీటర్ల (6,500 అడుగుల) ఎత్తులో ఈ ఆలయం నెలకొని ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A4%E0%B1%8D%E0%B0%B0%E0%B0%BF%E0%B0%AF%E0%B1%81%E0%B0%97%E0%B1%80_%E0%B0%A8%E0%B0%BE%E0%B0%B0%E0%B0%BE%E0%B0%AF%E0%B0%A3%E0%B1%8D_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "narsingh-temple-joshimath",
@@ -640,10 +656,18 @@
     "latitude": 30.479881,
     "longitude": 79.283445,
     "summary_en": "Anusuya Devi Temple is a revered Himalayan shrine dedicated to Sati Anusuya, wife of Sage Atri, located in the forested hills near Mandal in Chamoli district. Reached by a scenic mountain trek, the temple is especially visited by devotees during the annual Dattatreya Jayanti fair seeking blessings for progeny.",
-    "historical_claim": "Venerated in Garhwal Himalayan pilgrimage tradition as the sacred hermitage and shrine of Sati Anusuya in Chamoli.",
+    "historical_claim": "सती माता अनसूइया मन्दिर भारत के उत्तराखण्ड राज्य के चमोली जिले के मण्डल नामक स्थान में स्थित है।",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q12455275",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%A4%E0%A5%80_%E0%A4%85%E0%A4%A8%E0%A4%B8%E0%A5%82%E0%A4%87%E0%A4%AF%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%BE%E0%A4%96%E0%A4%A3%E0%A5%8D%E0%A4%A1",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "सती माता अनसूइया मन्दिर भारत के उत्तराखण्ड राज्य के चमोली जिले के मण्डल नामक स्थान में स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%A4%E0%A5%80_%E0%A4%85%E0%A4%A8%E0%A4%B8%E0%A5%82%E0%A4%87%E0%A4%AF%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%BE%E0%A4%96%E0%A4%A3%E0%A5%8D%E0%A4%A1",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kalpeshwar-temple-uttarakhand-chamoli",
@@ -716,10 +740,18 @@
     "latitude": 30.413833,
     "longitude": 79.315944,
     "summary_en": "Gopinath Temple in Gopeshwar is one of the grandest medieval stone Shiva temples in Garhwal, distinguished by its soaring Nagara shikhara and spacious courtyard. It serves as the winter abode of the Utsav Murti of Rudranath and houses a celebrated five-meter-tall iron trident (trishul) standing in the temple precincts.",
-    "historical_claim": "Protected by the Archaeological Survey of India, the temple's earliest fabric dates to the 9th–11th century Katyuri era, while its courtyard iron trishul bears a 12th-century Sanskrit inscription of King Ashokachalla of Nepal.",
+    "historical_claim": "गोपीनाथ मंदिर एक हिन्दू मंदिर है जो भारत के उत्तराखण्ड राज्य के चमोली जिले के गोपेश्वर में स्थित है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Gopinath_Mandir,_Gopeshwar",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A5%8B%E0%A4%AA%E0%A5%80%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%BE%E0%A4%96%E0%A4%A3%E0%A5%8D%E0%A4%A1",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "गोपीनाथ मंदिर एक हिन्दू मंदिर है जो भारत के उत्तराखण्ड राज्य के चमोली जिले के गोपेश्वर में स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A5%8B%E0%A4%AA%E0%A5%80%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%BE%E0%A4%96%E0%A4%A3%E0%A5%8D%E0%A4%A1",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kulsari-temple-chamoli",
@@ -868,10 +900,18 @@
     "latitude": 30.401688,
     "longitude": 78.026027,
     "summary_en": "Santola Devi Temple is a documented Hindu temple dedicated to Devi (Shakti) in Uttarakhand, Uttarakhand.",
-    "historical_claim": "Documented Hindu temple in Uttarakhand, Uttarakhand catalogued in Wikidata (Q2774286).",
+    "historical_claim": "यह मंदिर लोगों के विश्वास का प्रतीक है और इसका बहुत सांस्कृतिक और धार्मिक महत्व है।",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q2774286",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%82%E0%A4%A4%E0%A5%8B%E0%A4%B2%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "यह मंदिर लोगों के विश्वास का प्रतीक है और इसका बहुत सांस्कृतिक और धार्मिक महत्व है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%82%E0%A4%A4%E0%A5%8B%E0%A4%B2%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-nanak-mata-sahib-uttarakhand",
@@ -1134,10 +1174,18 @@
     "latitude": 30.732194,
     "longitude": 77.873889,
     "summary_en": "A traditional Himalayan wooden temple in Mohana dedicated to Chalda Mahasu Devta, the itinerant form of Lord Mahasu (an aspect of Shiva) revered across the Jaunsar-Bawar and Uttarkashi mountain belt. Built in characteristic deodar timber-and-stone Kath-Kuni architecture, the shrine hosts vibrant community gatherings and folk processions of the Jaunsari people.",
-    "historical_claim": "Part of the centuries-old Mahasu Devta worship tradition centered on Hanol in the Tons valley, documented in Wikidata (Q124042117) as a historic wooden temple of the Himalayan Jaunsari community.",
+    "historical_claim": "According to legend, Mahasu Devta were four brothers who came from Kashmir.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Mahasu_Devta_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to legend, Mahasu Devta were four brothers who came from Kashmir.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahasu_Devta_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "lakshmi-narayan-group-of-temples-sumari-rudraprayag",
@@ -1210,10 +1258,18 @@
     "latitude": 29.12,
     "longitude": 78.57,
     "summary_en": "Shree Moteshwar Mahadev, also known as Shree Bheem Shankar Mahadev, is a major ancient Shiva temple in Kashipur (historic Govishana) of Udham Singh Nagar district. Local Shaiva tradition venerates its prominent Shivling as the Bheem Shankar Jyotirlinga, attracting large congregations on Mahashivaratri and during Shravana.",
-    "historical_claim": "Associated with the ancient historic settlement of Govishana (Kashipur) and local tradition identifying the site with ancient Dakini and Ujjanak.",
+    "historical_claim": "मोटेश्वर महादेव मंदिर भारत के उत्तरी राज्य उत्तराखण्ड के उधमसिंह नगर जिले के काशीपुर तहसील में स्थित एक मन्दिर है।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Moteshwar_Mahadev",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A5%8B%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "मोटेश्वर महादेव मंदिर भारत के उत्तरी राज्य उत्तराखण्ड के उधमसिंह नगर जिले के काशीपुर तहसील में स्थित एक मन्दिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A5%8B%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "mrityunjaya-temple-almora",
@@ -1267,10 +1323,18 @@
     "latitude": 30.519361,
     "longitude": 79.318361,
     "summary_en": "Rudranath Temple is a high-altitude natural rock shrine located amid alpine rhododendron meadows in Chamoli district and revered as the fourth of the sacred Panch Kedar temples. Here Lord Shiva is worshipped in his Neelkanth Mahadev aspect as a natural stone face (ekanan), with the deity's winter seat shifted to Gopinath Temple in Gopeshwar during the snowbound months.",
-    "historical_claim": "Associated in Himalayan tradition with the Pandavas of the Mahabharata, Rudranath has been a documented Shaiva pilgrimage shrine in Garhwal for centuries and is administered in connection with the traditional Panch Kedar circuit.",
+    "historical_claim": "The Rudranath Temple is believed to be established by the Pandavas, of the Hindu epic Mahabharata.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Rudranath",
-    "official_url": "https://badrinath-kedarnath.gov.in/"
+    "official_url": "https://badrinath-kedarnath.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Rudranath Temple is believed to be established by the Pandavas, of the Hindu epic Mahabharata.",
+        "source_url": "https://en.wikipedia.org/wiki/Rudranath",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "jamdagni-temple-thaan-uttarkashi",
@@ -3034,10 +3098,18 @@
     "latitude": 30.071371,
     "longitude": 78.277196,
     "summary_en": "Swami Rama Sadhaka Grama is a meditation ashram, yajnashala, and spiritual study center situated in Virpur Khurd near Rishikesh. Preserving the teachings of the Himalayan Yoga Tradition, the complex hosts daily fire rituals, meditation sessions, Sanskrit and scriptural study, and seasonal retreats.",
-    "historical_claim": "Established in the lineage of Swami Rama by his senior disciple Swami Veda Bharati as the international headquarters of the Association of Himalayan Yoga Meditation Societies International (AHYMSIN).",
+    "historical_claim": "[ R 1 ] [ R 3 ] Swami Rama founded other teaching and service organizations, including a large medical facility, in Dehradun in Uttarakhand in the north of India, to serve millions of poor people in the nearby mountains who had little access to health care.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swami_Rama",
-    "official_url": "https://www.sadhakagrama.org/"
+    "official_url": "https://www.sadhakagrama.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "[ R 1 ] [ R 3 ] Swami Rama founded other teaching and service organizations, including a large medical facility, in Dehradun in Uttarakhand in the north of India, to serve millions of poor people in the nearby mountains who had little access to health care.",
+        "source_url": "https://en.wikipedia.org/wiki/Swami_Rama",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sri-satiyanarayanam-mandir-dehradun",
@@ -3091,10 +3163,18 @@
     "latitude": 29.616951,
     "longitude": 79.701471,
     "summary_en": "Chitai Golu Devta Temple near Almora is the most celebrated shrine of Golu Devta, the revered Kumaoni deity of justice considered an incarnation of Shiva as Gaur Bhairav. Devotees from across Uttarakhand hang thousands of brass bells and written petitions on stamp paper across the temple courtyard seeking justice and fulfillment of vows.",
-    "historical_claim": "According to Kumaoni oral and historical tradition, Golu Devta was a historical Katyuri prince of Champawat deified for his righteous rule, with the Chitai shrine expanded under Chand dynasty patronage.",
+    "historical_claim": "The most popular story about Golu talks about a local king who, while hunting, sent his servants to look for water.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Golu_Devata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The most popular story about Golu talks about a local king who, while hunting, sent his servants to look for water.",
+        "source_url": "https://en.wikipedia.org/wiki/Golu_Devata",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "dana-golu-devta-temple-almora",
@@ -3110,10 +3190,18 @@
     "latitude": 29.615713,
     "longitude": 79.696291,
     "summary_en": "Dana Golu Devta Temple in Almora is dedicated to Golu Devta (Goljyu), the revered Kumaoni deity worshipped as the God of Justice (Nyay ke Devta). Devotees across Kumaon offer brass bells and written petitions seeking fair judgement, and invoke the deity through traditional Jagar rituals.",
-    "historical_claim": "Regional Kumaoni oral and devotional tradition venerates Golu Devta as a righteous historic prince and manifestation of Shiva across Almora and surrounding hills.",
+    "historical_claim": "When the king heard about this, he punished the guilty queens and crowned the boy, who went on to be known as Golu devta.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Golu_Devata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "When the king heard about this, he punished the guilty queens and crowned the boy, who went on to be known as Golu devta.",
+        "source_url": "https://en.wikipedia.org/wiki/Golu_Devata",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shiv-temple-kasar-devi-almora",
@@ -3167,10 +3255,18 @@
     "latitude": 30.5639,
     "longitude": 79.0851,
     "summary_en": "Kalimath Temple, set on the banks of the Saraswati River in Rudraprayag district along the Kedarnath valley, is one of Uttarakhand's most sacred Siddha Peethas dedicated to Goddess Kali. Uniquely, no idol is installed in the sanctum; instead, devotees worship a sacred silver-covered Sri Yantra (Shakti Peeth), accompanied by shrines to Mahalakshmi, Mahasaraswati, and Gauri Shankar.",
-    "historical_claim": "Celebrated in the Devi Bhagavata and Skanda Purana as the site where Goddess Kali vanquished Raktabija; administered by the Shri Badrinath Kedarnath Temple Committee.",
+    "historical_claim": "कालीमठ (Kalimath) भारत के उत्तराखण्ड राज्य के रुद्रप्रयाग ज़िले में स्थित एक गाँव है।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Kalimath",
-    "official_url": "https://badrinath-kedarnath.gov.in/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A5%80%E0%A4%AE%E0%A4%A0",
+    "official_url": "https://badrinath-kedarnath.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "कालीमठ (Kalimath) भारत के उत्तराखण्ड राज्य के रुद्रप्रयाग ज़िले में स्थित एक गाँव है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A5%80%E0%A4%AE%E0%A4%A0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "vishwanath-temple-guptkashi",

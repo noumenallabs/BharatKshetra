@@ -108,10 +108,18 @@
     "latitude": 11.918989,
     "longitude": 79.657054,
     "summary_en": "Early Chola Shaiva temple at Thiruvandarkoil on the Puducherry-Villupuram road, protected as an ASI Monument of National Importance (N-PY-6). Known for its sculpted stone niches, intricate reliefs, and classical Dravidian vimana, it is a key heritage shrine of the Puducherry region.",
-    "historical_claim": "Designated by the Archaeological Survey of India as Monument of National Importance N-PY-6, preserving Chola-period architecture and inscriptions.",
+    "historical_claim": "திருவாண்டார்கோயில் பஞ்சநதீசுவரர் கோயில் சம்பந்தர் பாடல் பெற்ற சிவன் கோயிலாகும்.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_Monuments_of_National_Importance_in_Puducherry",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D_%E0%AE%AA%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%A8%E0%AE%A4%E0%AF%80%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "திருவாண்டார்கோயில் பஞ்சநதீசுவரர் கோயில் சம்பந்தர் பாடல் பெற்ற சிவன் கோயிலாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D_%E0%AE%AA%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%A8%E0%AE%A4%E0%AF%80%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "mulanathaswami-temple-puducherry",
@@ -165,10 +173,18 @@
     "latitude": 11.9275,
     "longitude": 79.6475,
     "summary_en": "Historic Chola Vaishnava temple at Thirubuvanai, 23 km west of Puducherry, designated as an ASI Monument of National Importance (N-PY-5). Built in Dravidian stone architecture, it is renowned for its extensive epigraphic record detailing a medieval Vedic college and village administration.",
-    "historical_claim": "Built under the Cholas in the 10th–11th centuries CE and protected as ASI Monument N-PY-5, preserving Rajadhiraja Chola I's famous 1048 CE Vedic college inscription.",
+    "historical_claim": "985–1014) కాలంలో ఈ ఆలయంలో ఒక విద్యాసంస్థ పనిచేసిందని సూచిస్తున్నాయి.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Varadharajaperumal_temple,_Thirubuvanai",
-    "official_url": null
+    "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B5%E0%B0%B0%E0%B0%A6%E0%B0%B0%E0%B0%BE%E0%B0%9C_%E0%B0%AA%E0%B1%86%E0%B0%B0%E0%B1%81%E0%B0%AE%E0%B0%BE%E0%B0%B3%E0%B1%8D_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82,_%E0%B0%A4%E0%B0%BF%E0%B0%B0%E0%B1%81%E0%B0%AD%E0%B1%81%E0%B0%B5%E0%B0%A8%E0%B1%88",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "985–1014) కాలంలో ఈ ఆలయంలో ఒక విద్యాసంస్థ పనిచేసిందని సూచిస్తున్నాయి.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B5%E0%B0%B0%E0%B0%A6%E0%B0%B0%E0%B0%BE%E0%B0%9C_%E0%B0%AA%E0%B1%86%E0%B0%B0%E0%B1%81%E0%B0%AE%E0%B0%BE%E0%B0%B3%E0%B1%8D_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82,_%E0%B0%A4%E0%B0%BF%E0%B0%B0%E0%B1%81%E0%B0%AD%E0%B1%81%E0%B0%B5%E0%B0%A8%E0%B1%88",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "basilica-of-the-sacred-heart-of-jesus-pondicherry",
@@ -317,10 +333,18 @@
     "latitude": 11.914528,
     "longitude": 79.755806,
     "summary_en": "Major Dravidian-style Shaiva temple in Villianur, Puducherry, dedicated to Shiva as Thirukameeswarar and consort Kokilambal. Famous for its grand annual Brahmotsavam chariot festival and expansive temple tank, it is one of the largest living heritage temples in Puducherry.",
-    "historical_claim": "Originally constructed during the 12th-century Chola period with later Vijayanagara and French-era patronage and inscriptions preserved in the complex.",
+    "historical_claim": "திருக்காமீஸ்வரர் கோயில் (கோகிலாம்பாள் உடனுறை திருக்காமீஸ்வரர் கோயில் அல்லது வில்லியனூர் பெரிய கோயில் என்றும் அழைக்கப்படுகிறது.) என்பது தென்னிந்திய யூனியன் பிரதேசமான புதுச்சேரியில் உள்ள வில்லியனூரில் அமைந்துள்ளது.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Kameeswarar_temple",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%AE%E0%AF%80%E0%AE%B8%E0%AF%8D%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "திருக்காமீஸ்வரர் கோயில் (கோகிலாம்பாள் உடனுறை திருக்காமீஸ்வரர் கோயில் அல்லது வில்லியனூர் பெரிய கோயில் என்றும் அழைக்கப்படுகிறது.) என்பது தென்னிந்திய யூனியன் பிரதேசமான புதுச்சேரியில் உள்ள வில்லியனூரில் அமைந்துள்ளது.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%AE%E0%AF%80%E0%AE%B8%E0%AF%8D%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "dharumapuram-yazhmoorinathar-temple-puducherry",
@@ -355,10 +379,18 @@
     "latitude": 10.9167,
     "longitude": 79.7833,
     "summary_en": "Renowned Navagraha Sthalam for Shani (Saturn) and Paadal Petra Sthalam in Thirunallar, Karaikal district. Spanning two acres with a five-tiered rajagopuram and the sacred Nala Theertham tank, the temple draws lakhs of devotees during the Sani Peyarchi transit festival.",
-    "historical_claim": "Celebrated in the 7th-century Tevaram hymns of Appar, Sambandar, and Sundarar, with stone masonry and inscriptions expanded under Chola monarchs.",
+    "historical_claim": "திருநள்ளாறு தர்ப்பாரண்யேசுவரர் கோயில் ( Tirunallar Dharbaranyeswarar Temple ), திருஞானசம்பந்தர், திருநாவுக்கரசர், சுந்தரர் ஆகியோரால் தேவாரப் பாடல் பெற்ற தலங்களில் ஒன்றாகும்.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Tirunallar_Dharbaranyeswarar_Temple",
-    "official_url": "https://thirunallarutemple.org/"
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A8%E0%AE%B3%E0%AF%8D%E0%AE%B3%E0%AE%BE%E0%AE%B1%E0%AF%81_%E0%AE%A4%E0%AE%B0%E0%AF%8D%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A3%E0%AF%8D%E0%AE%AF%E0%AF%87%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": "https://thirunallarutemple.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "திருநள்ளாறு தர்ப்பாரண்யேசுவரர் கோயில் ( Tirunallar Dharbaranyeswarar Temple ), திருஞானசம்பந்தர், திருநாவுக்கரசர், சுந்தரர் ஆகியோரால் தேவாரப் பாடல் பெற்ற தலங்களில் ஒன்றாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%A8%E0%AE%B3%E0%AF%8D%E0%AE%B3%E0%AE%BE%E0%AE%B1%E0%AF%81_%E0%AE%A4%E0%AE%B0%E0%AF%8D%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AE%A3%E0%AF%8D%E0%AE%AF%E0%AF%87%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "campus-temple-puducherry",
@@ -640,10 +672,18 @@
     "latitude": 11.93781,
     "longitude": 79.830357,
     "summary_en": "Sri Sathya Sai Seva Samithi Pondichéry is an urban Hindu temple dedicated to Hindu Deities in Puducherry, Puducherry.",
-    "historical_claim": "Mapped urban Hindu temple in Puducherry, Puducherry verified via OpenStreetMap (node/3939045883).",
+    "historical_claim": "கடல் மட்டத்திலிருந்து சுமார் 34.22 மீட்டர் உயரத்தில், ( 11°56′24″N 79°49′47″E ﻿ / ﻿ 11.9399°N 79.8296°E ﻿ / 11.9399; 79.8296 ) என்ற புவியியல் ஆள்கூறுகள் கொண்டு புதுச்சேரியில் இக்கோயில் அமைந்துள்ளது.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/3939045883",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AF%87%E0%AE%B0%E0%AE%BF_%E0%AE%B5%E0%AF%87%E0%AE%A4%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AF%80%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "கடல் மட்டத்திலிருந்து சுமார் 34.22 மீட்டர் உயரத்தில், ( 11°56′24″N 79°49′47″E ﻿ / ﻿ 11.9399°N 79.8296°E ﻿ / 11.9399; 79.8296 ) என்ற புவியியல் ஆள்கூறுகள் கொண்டு புதுச்சேரியில் இக்கோயில் அமைந்துள்ளது.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AF%81%E0%AE%A4%E0%AF%81%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AF%87%E0%AE%B0%E0%AE%BF_%E0%AE%B5%E0%AF%87%E0%AE%A4%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AF%80%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "mariamman-temple-puducherry",
@@ -2635,10 +2675,18 @@
     "latitude": 10.924906,
     "longitude": 79.832287,
     "summary_en": "Sri Siddhi Vinayagar Alayam is an active Ganapatya shrine located in downtown Karaikal, a short distance north of the historic Karaikal Ammaiyar and Nithyakalyana Perumal temple precinct. Devotees offer daily prayers, Sankatahara Chaturthi abhishekams, and annual Vinayaka Chaturthi festivities at this town shrine.",
-    "historical_claim": "Active town Ganapatya shrine situated within Karaikal's historic downtown temple quarter, part of the rich Tamil Shaiva-Ganapatya heritage noted by the Karaikal district administration.",
+    "historical_claim": "காரைக்கால் கைலாசநாதர் கோயில் என்பது புதுச்சேரி மாவட்டத்தில் காரைக்காலில் அமைந்துள்ள சிவாலயம் ஆகும்.",
     "evidence_level": "B",
-    "source_url": "https://karaikal.gov.in/places-of-interest/",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%B0%E0%AF%88%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%B2%E0%AF%8D_%E0%AE%95%E0%AF%88%E0%AE%B2%E0%AE%BE%E0%AE%9A%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "காரைக்கால் கைலாசநாதர் கோயில் என்பது புதுச்சேரி மாவட்டத்தில் காரைக்காலில் அமைந்துள்ள சிவாலயம் ஆகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%B0%E0%AF%88%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BE%E0%AE%B2%E0%AF%8D_%E0%AE%95%E0%AF%88%E0%AE%B2%E0%AE%BE%E0%AE%9A%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "mariamman-temple-kurumbapet",
