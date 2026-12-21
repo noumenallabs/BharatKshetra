@@ -115,6 +115,41 @@
   /* Gazetteer Motion Tokens (docs/design/gazetteer-for-pilgrims.md §3.6) */
   --duration-fast: 150ms;
   --duration-sheet: 250ms;
+  /* Fluid type scale utilities (Gazetteer §3.4) */
+  --text-caption: var(--bk-text-caption);
+  --text-caption--line-height: var(--bk-leading-caption);
+  --text-small: var(--bk-text-small);
+  --text-small--line-height: var(--bk-leading-small);
+  --text-body: var(--bk-text-body);
+  --text-body--line-height: var(--bk-leading-body);
+  --text-body-lg: var(--bk-text-body-lg);
+  --text-body-lg--line-height: var(--bk-leading-body-lg);
+  --text-lead: var(--bk-text-lead);
+  --text-lead--line-height: var(--bk-leading-lead);
+  --text-h3: var(--bk-text-h3);
+  --text-h3--line-height: var(--bk-leading-h3);
+  --text-h2: var(--bk-text-h2);
+  --text-h2--line-height: var(--bk-leading-h2);
+  --text-h1: var(--bk-text-h1);
+  --text-h1--line-height: var(--bk-leading-h1);
+  --text-display: var(--bk-text-display);
+  --text-display--line-height: var(--bk-leading-display);
+
+  --leading-caption: var(--bk-leading-caption);
+  --leading-small: var(--bk-leading-small);
+  --leading-body: var(--bk-leading-body);
+  --leading-body-lg: var(--bk-leading-body-lg);
+  --leading-lead: var(--bk-leading-lead);
+  --leading-h3: var(--bk-leading-h3);
+  --leading-h2: var(--bk-leading-h2);
+  --leading-h1: var(--bk-leading-h1);
+  --leading-display: var(--bk-leading-display);
+
+  /* Sacred Kinematic Tokens */
+  --ease-sanctum-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-sanctum-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-consecration: cubic-bezier(0.04, 0.9, 0.16, 1);
+  --ease-blossom: cubic-bezier(0.34, 1.3, 0.64, 1);
   --ease-atlas: cubic-bezier(0.16, 1, 0.3, 1);
 
   /* Radii: frames are square, controls take 4px, badges are pills. */
@@ -151,8 +186,8 @@ body {
   background: var(--color-canvas);
   color: var(--color-text-primary);
   font-family: var(--font-sans);
-  font-size: 15px;
-  line-height: 1.5;
+  font-size: var(--bk-text-body);
+  line-height: var(--bk-leading-body);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -357,7 +392,7 @@ body:has(.atlas-root) {
   font-family: var(--font-sacred);
   font-synthesis: none;
   line-height: 1.55 !important;
-  line-height: max(1.4, var(--bk-te-leading, 1.55)) !important;
+  line-height: max(1.4, var(--bk-leading-te, 1.55)) !important;
   letter-spacing: normal !important;
   text-transform: none !important;
 }

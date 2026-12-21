@@ -910,7 +910,7 @@ function SearchContent() {
               {!isIdleEmpty && (
                 <span
                   lang={locale === "te" ? "te" : undefined}
-                  className="text-[13px] font-semibold text-text-muted"
+                  className="text-[13px] font-semibold text-text-muted tabular-nums"
                 >
                   {isLoading && displayedResults.length === 0 ? (
                     locale === "en" ? (
@@ -921,7 +921,7 @@ function SearchContent() {
                   ) : (
                     <>
                       Showing{" "}
-                      <strong className="text-text-primary">
+                      <strong className="text-text-primary tabular-nums">
                         {displayedResults.length}
                       </strong>{" "}
                       matching{" "}

@@ -133,7 +133,7 @@ export function CircuitsList({
                   <dt className="text-[var(--color-text-muted)]">
                     {t("circuits_shrines")}
                   </dt>
-                  <dd>{route.stopCount}</dd>
+                  <dd className="tabular-nums">{route.stopCount}</dd>
                   <dt className="text-[var(--color-text-muted)]">
                     {t("circuits_span")}
                   </dt>
@@ -143,7 +143,9 @@ export function CircuitsList({
                       <dt className="text-[var(--color-text-muted)]">
                         {t("circuits_duration")}
                       </dt>
-                      <dd>{route.suggestedDuration}</dd>
+                      <dd className="tabular-nums">
+                        {route.suggestedDuration}
+                      </dd>
                     </>
                   )}
                   <dt className="text-[var(--color-text-muted)]">
