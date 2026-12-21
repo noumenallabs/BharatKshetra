@@ -11,10 +11,15 @@ function readSrc(relPath: string): string {
 
 describe("Accessibility: Radix Dialog primitives and ARIA semantics", () => {
   it("exports SheetDialog and AdminModal built on @radix-ui/react-dialog and @radix-ui/react-visually-hidden", () => {
+    const sheetDialogSrc = readSrc("src/components/ui/sheet-dialog.tsx");
+    assert.match(sheetDialogSrc, /@radix-ui\/react-dialog/);
+    assert.match(sheetDialogSrc, /@radix-ui\/react-visually-hidden/);
+    assert.match(sheetDialogSrc, /export function SheetDialog/);
+    assert.match(sheetDialogSrc, /<Dialog\.Title/);
+
     const dialogSrc = readSrc("src/components/ui/dialog.tsx");
     assert.match(dialogSrc, /@radix-ui\/react-dialog/);
     assert.match(dialogSrc, /@radix-ui\/react-visually-hidden/);
-    assert.match(dialogSrc, /SheetDialog/);
     assert.match(dialogSrc, /export function AdminModal/);
     assert.match(dialogSrc, /<Dialog\.Title/);
 
