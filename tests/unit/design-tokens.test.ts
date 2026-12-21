@@ -1,7 +1,15 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
-import { scanDirectory, scanFile } from "../../scripts/check-tokens.mjs";
+import {
+  DEFINED_COLOR_TOKENS,
+  parseDefinedColorTokens,
+  scanDirectory,
+  scanFile,
+} from "../../scripts/check-tokens.mjs";
+import { isDesignLabEnabled } from "../../src/app/design-lab/guard";
 
 const REPO_ROOT = path.resolve(import.meta.dirname, "../..");
 
@@ -125,5 +133,89 @@ describe("Gazetteer design token guardrail (scripts/check-tokens.mjs)", () => {
       </section>`,
     );
     assert.deepEqual(violations, []);
+  });
+
+  it("parses defined --color-* tokens from src/app/globals.css", () => {
+    assert.ok(DEFINED_COLOR_TOKENS.has("--color-canvas"));
+    assert.ok(DEFINED_COLOR_TOKENS.has("--color-surface"));
+    assert.ok(DEFINED_COLOR_TOKENS.has("--color-surface-alt"));
+    assert.ok(DEFINED_COLOR_TOKENS.has("--color-focus"));
+    assert.equal(DEFINED_COLOR_TOKENS.has("--color-surface-sunk"), false);
+
+    const parsed = parseDefinedColorTokens(
+      `:root { --color-focus: var(--bk-kumkum); } @theme inline { --color-canvas: var(--bk-paper); }`,
+    );
+    assert.deepEqual([...parsed].sort(), ["--color-canvas", "--color-focus"]);
+  });
+
+  it("rejects undefined var(--color-*) references in scanFile and accepts defined tokens", () => {
+    const violations = scanFile(
+      "src/components/example.tsx",
+      `<div style={{ background: "var(--color-surface-sunk)", borderColor: "var(--color-does-not-exist)" }} />`,
+    );
+    assert.equal(violations.length, 2);
+    assert.ok(violations.every((v) => v.rule === "no-undefined-css-var"));
+    assert.deepEqual(
+      violations.map((v) => v.token),
+      ["--color-surface-sunk", "--color-does-not-exist"],
+    );
+
+    const clean = scanFile(
+      "src/components/example.tsx",
+      `<div style={{ background: "var(--color-surface-alt)", color: "var(--color-text-primary)" }} />`,
+    );
+    assert.deepEqual(clean, []);
+  });
+
+  it("rejects undefined var(--color-*) references in scanDirectory", () => {
+    const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "bk-tokens-"));
+    try {
+      fs.mkdirSync(path.join(tmpRoot, "src/app"), { recursive: true });
+      fs.writeFileSync(
+        path.join(tmpRoot, "src/app/globals.css"),
+        `@theme inline { --color-surface-alt: var(--bk-paper-sunk); --color-text-primary: var(--bk-ink); }\n`,
+      );
+      fs.writeFileSync(
+        path.join(tmpRoot, "src/app/good.tsx"),
+        `export const Good = () => <div style={{ background: "var(--color-surface-alt)" }} />;\n`,
+      );
+      fs.writeFileSync(
+        path.join(tmpRoot, "src/app/bad.tsx"),
+        `export const Bad = () => <div style={{ background: "var(--color-surface-sunk)" }} />;\n`,
+      );
+
+      const violations = scanDirectory(tmpRoot);
+      assert.equal(violations.length, 1);
+      assert.equal(violations[0]?.file, "src/app/bad.tsx");
+      assert.equal(violations[0]?.rule, "no-undefined-css-var");
+      assert.equal(violations[0]?.token, "--color-surface-sunk");
+    } finally {
+      fs.rmSync(tmpRoot, { recursive: true, force: true });
+    }
+  });
+});
+
+describe("/design-lab production guard", () => {
+  it("enables /design-lab outside production", () => {
+    assert.equal(isDesignLabEnabled({ NODE_ENV: "development" }), true);
+    assert.equal(isDesignLabEnabled({ NODE_ENV: "test" }), true);
+  });
+
+  it("disables /design-lab in production unless ENABLE_DESIGN_LAB=true", () => {
+    assert.equal(isDesignLabEnabled({ NODE_ENV: "production" }), false);
+    assert.equal(
+      isDesignLabEnabled({
+        NODE_ENV: "production",
+        ENABLE_DESIGN_LAB: "false",
+      }),
+      false,
+    );
+    assert.equal(
+      isDesignLabEnabled({
+        NODE_ENV: "production",
+        ENABLE_DESIGN_LAB: "true",
+      }),
+      true,
+    );
   });
 });

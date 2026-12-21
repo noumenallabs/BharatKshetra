@@ -216,7 +216,7 @@ export function CanonicalRouteView({
             style={{
               padding: "32px 32px 24px",
               background:
-                "linear-gradient(135deg, var(--color-canvas) 0%, var(--color-surface-sunk) 100%)",
+                "linear-gradient(135deg, var(--color-canvas) 0%, var(--color-surface-alt) 100%)",
               borderBottom: "1px solid var(--color-border)",
               borderTopLeftRadius: 7,
               borderTopRightRadius: 7,
@@ -522,7 +522,7 @@ export function CanonicalRouteView({
             <div
               style={{
                 padding: "16px 32px",
-                background: "var(--color-surface-sunk)",
+                background: "var(--color-surface-alt)",
                 borderBottomLeftRadius: 7,
                 borderBottomRightRadius: 7,
                 display: "flex",
@@ -714,7 +714,7 @@ export function CanonicalRouteView({
                               fontWeight: 600,
                               padding: "4px 10px",
                               borderRadius: 20,
-                              background: "var(--color-surface-sunk)",
+                              background: "var(--color-surface-alt)",
                               color: "var(--color-ev-tradition)",
                               border: "1px solid var(--color-border)",
                             }}
@@ -744,7 +744,7 @@ export function CanonicalRouteView({
                       className="flex flex-wrap items-center gap-4 print:hidden"
                       style={{
                         paddingTop: 12,
-                        borderTop: "1px solid var(--color-surface-sunk)",
+                        borderTop: "1px solid var(--color-surface-alt)",
                       }}
                     >
                       <Link
