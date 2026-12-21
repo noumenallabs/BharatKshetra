@@ -14,6 +14,7 @@ import type {
   AdminMediaItem,
 } from "@/lib/admin/admin-data";
 import type { Locale, Filters } from "@/lib/domain/schemas";
+import { isUuid } from "@/lib/validations";
 
 // ── Admin Role Helpers ───────────────────────────────────────────────────────
 
@@ -498,9 +499,7 @@ export class AdminCatalogService {
         // Guard the uuid comparison: a slug value would throw
         // "invalid input syntax for type uuid" and empty the whole list.
         query = query.where((eb) =>
-          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-            dSlug,
-          )
+          isUuid(dSlug)
             ? eb.or([eb("d.slug", "=", dSlug), eb("d.id", "=", dSlug)])
             : eb("d.slug", "=", dSlug),
         );
@@ -690,9 +689,7 @@ export class AdminCatalogService {
           "tr.slug as primary_deity",
         ])
         .where((eb) =>
-          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-            slug,
-          )
+          isUuid(slug)
             ? eb.or([eb("t.canonical_slug", "=", slug), eb("t.id", "=", slug)])
             : eb("t.canonical_slug", "=", slug),
         );
@@ -795,12 +792,7 @@ export class AdminCatalogService {
     // for new records, which is not a valid uuid PK).
     const rawId = (input as any).id;
     const id =
-      typeof rawId === "string" &&
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-        rawId,
-      )
-        ? rawId
-        : createUuidV7();
+      typeof rawId === "string" && isUuid(rawId) ? rawId : createUuidV7();
     const now = new Date().toISOString();
     const slug = input.slug;
 
@@ -915,9 +907,7 @@ export class AdminCatalogService {
       .selectFrom("temples")
       .selectAll()
       .where((eb) =>
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-          slugOrId,
-        )
+        isUuid(slugOrId)
           ? eb.or([
               eb("canonical_slug", "=", slugOrId),
               eb("id", "=", slugOrId),

@@ -6,6 +6,8 @@ import {
 } from "@/lib/repositories/temple-repository";
 import type { Filters, Locale, TempleSummary } from "@/lib/domain/schemas";
 import { inPublicProjection } from "@/lib/repositories/public-gate";
+import { hasSetting } from "@/lib/repositories/temple-filters";
+import { isUuid } from "@/lib/validations";
 import {
   SEARCH_DEFAULT_LIMIT,
   SEARCH_MAX_LIMIT,
@@ -185,15 +187,12 @@ export class PublicCatalogService {
       };
     }
 
-    const isUuid =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-        slug,
-      );
+    const slugIsUuid = isUuid(slug);
     const state = await db
       .selectFrom("states")
       .selectAll()
       .where((eb) =>
-        isUuid
+        slugIsUuid
           ? eb.or([
               eb("slug", "=", slug),
               eb("id", "=", slug),
@@ -434,10 +433,7 @@ export class PublicCatalogService {
     // Guard uuid comparison: binding a slug (e.g. "synth-temple-10-ntr") as
     // t.id raises `invalid input syntax for type uuid` in Postgres. Same guard
     // as geography-repository getDistrictBySlug.
-    const isUuidTemple =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-        templeSlug,
-      );
+    const isUuidTemple = isUuid(templeSlug);
     let templeQuery = db
       .selectFrom("temples as t")
       .select(["t.id", "t.state_id as stateId", "t.canonical_slug as slug"])
@@ -694,14 +690,8 @@ export class PublicCatalogService {
                 .where(inPublicProjection("t.id"));
 
               if (normalizedSetting) {
-                templeQuery = templeQuery.where((eb) =>
-                  eb.exists(
-                    eb
-                      .selectFrom("temple_settings as ts")
-                      .innerJoin("settings as stg", "stg.id", "ts.setting_id")
-                      .whereRef("ts.temple_id", "=", "t.id")
-                      .where("stg.slug", "=", normalizedSetting),
-                  ),
+                templeQuery = templeQuery.where(
+                  hasSetting("t.id", [normalizedSetting]),
                 );
               }
 
@@ -765,14 +755,8 @@ export class PublicCatalogService {
               .where(inPublicProjection("t.id"));
 
             if (normalizedSetting) {
-              templeQuery = templeQuery.where((eb) =>
-                eb.exists(
-                  eb
-                    .selectFrom("temple_settings as ts")
-                    .innerJoin("settings as stg", "stg.id", "ts.setting_id")
-                    .whereRef("ts.temple_id", "=", "t.id")
-                    .where("stg.slug", "=", normalizedSetting),
-                ),
+              templeQuery = templeQuery.where(
+                hasSetting("t.id", [normalizedSetting]),
               );
             }
 
@@ -1358,10 +1342,8 @@ export class PublicCatalogService {
     // Static TEMPLES_DATA ids (e.g. "temple-tirumala-venkateswara") are not DB
     // UUIDs — binding one as temple_id raises invalid-UUID/FK 500s. Only use a
     // supplied templeId when UUID-shaped AND present; else resolve via slug.
-    const uuidRe =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
     let resolvedTempleId: string | undefined;
-    if (input.templeId && uuidRe.test(input.templeId)) {
+    if (input.templeId && isUuid(input.templeId)) {
       const ex = await db
         .selectFrom("temples")
         .select(["id"])

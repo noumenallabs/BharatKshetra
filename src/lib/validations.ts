@@ -1,5 +1,12 @@
 import { z } from "zod";
 
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isUuid(value: string): boolean {
+  return UUID_RE.test(value);
+}
+
 // Bilingual Text Schema
 export const bilingualTextSchema = z.object({
   en: z.string().min(1, "English text is required"),
