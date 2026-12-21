@@ -753,3 +753,11 @@
     transition: none;
   }
 }
+
+@media print {
+  .header,
+  .tabs,
+  .tabsSpacer {
+    display: none !important;
+  }
+}

@@ -1217,7 +1217,7 @@ function SavedPlacesContent() {
                       key={temple.id || temple.slug}
                       data-testid="itinerary-stop-card"
                       data-status={visited ? "visited" : "unvisited"}
-                      className="rounded border p-5 sm:p-6"
+                      className="break-inside-avoid print-avoid-break rounded border p-5 sm:p-6"
                       style={{
                         background: "var(--color-surface)",
                         borderColor: "var(--color-border)",
@@ -1518,7 +1518,7 @@ function SavedPlacesContent() {
                           {/* Inline Cream Note Input */}
                           {!isSharedView && (
                             <div
-                              className="flex items-center gap-2.5 rounded border px-3.5 py-2.5"
+                              className="flex items-center gap-2.5 rounded border px-3.5 py-2.5 print:hidden"
                               style={{
                                 background: "var(--color-canvas)",
                                 borderColor: "var(--color-border)",
@@ -1548,9 +1548,29 @@ function SavedPlacesContent() {
                             </div>
                           )}
 
+                          {/* Plain-Text Note for Print */}
+                          {!isSharedView && noteValue.trim().length > 0 && (
+                            <p
+                              data-testid="print-pilgrim-note"
+                              className="m-0 hidden border-l-2 px-3 py-2 text-xs leading-relaxed print:block"
+                              style={{
+                                background: "var(--color-surface-alt)",
+                                borderColor: "var(--color-accent)",
+                                color: "var(--color-text-secondary)",
+                              }}
+                            >
+                              <strong
+                                style={{ color: "var(--color-text-primary)" }}
+                              >
+                                Pilgrim Note:
+                              </strong>{" "}
+                              {noteValue.trim()}
+                            </p>
+                          )}
+
                           {/* Footer Links */}
                           <div
-                            className="flex flex-wrap items-center gap-5 pt-2.5"
+                            className="flex flex-wrap items-center gap-5 pt-2.5 print:hidden"
                             style={{
                               borderTop: "1px solid var(--color-border)",
                             }}

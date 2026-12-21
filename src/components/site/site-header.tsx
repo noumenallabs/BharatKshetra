@@ -227,7 +227,7 @@ export function SiteHeader({
   return (
     <header
       ref={headerRef}
-      className={`${styles.header} ${isAtlas ? styles.headerAtlas : ""} ${!isAtlas && searchOpen ? styles.headerSearchOpen : ""}`}
+      className={`${styles.header} ${isAtlas ? styles.headerAtlas : ""} ${!isAtlas && searchOpen ? styles.headerSearchOpen : ""} print:hidden`}
     >
       <Link href="/" className={styles.wordmark}>
         {te ? (
@@ -411,7 +411,7 @@ export function SiteTabs({
 
   return (
     <nav
-      className={`${styles.tabs} ${hidden ? styles.tabsHidden : ""}`}
+      className={`${styles.tabs} ${hidden ? styles.tabsHidden : ""} print:hidden`}
       lang={te ? "te" : undefined}
       aria-label={te ? "విభాగాలు" : "Sections"}
     >
@@ -474,5 +474,7 @@ export function SiteTabs({
 
 /** Keeps a text page's last lines clear of the phone tab bar. */
 export function SiteTabsSpacer() {
-  return <div className={styles.tabsSpacer} aria-hidden="true" />;
+  return (
+    <div className={`${styles.tabsSpacer} print:hidden`} aria-hidden="true" />
+  );
 }

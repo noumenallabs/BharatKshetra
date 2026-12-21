@@ -132,15 +132,11 @@ export function CanonicalRouteView({
     >
       {/* Sub-navigation bar (non-header so it never clashes with global Navbar) */}
       <div
+        className="flex flex-wrap items-center justify-between gap-2.5 print:hidden"
         style={{
           borderBottom: "1px solid var(--color-border)",
           background: "var(--color-surface)",
           padding: "10px 20px",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: 10,
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
@@ -208,12 +204,12 @@ export function CanonicalRouteView({
       >
         {/* Route Hero Card */}
         <div
+          className="shadow-[0_4px_16px_rgba(51,40,32,0.05)] print:shadow-none"
           style={{
             background: "var(--color-surface)",
             border: "1px solid var(--color-border)",
             borderRadius: 8,
             marginBottom: 32,
-            boxShadow: "0 4px 16px rgba(51, 40, 32, 0.05)",
           }}
         >
           <div
@@ -323,14 +319,7 @@ export function CanonicalRouteView({
               </div>
 
               {/* Action Buttons */}
-              <div
-                style={{
-                  display: "flex",
-                  flexDirection: "column",
-                  gap: 8,
-                  flexShrink: 0,
-                }}
-              >
+              <div className="flex shrink-0 flex-col gap-2 print:hidden">
                 <GoogleMapsExportButton
                   legs={navigationLegs}
                   disabledReason="At least 2 stops with location data are required for multi-stop directions."
@@ -562,12 +551,14 @@ export function CanonicalRouteView({
         </div>
 
         {/* Interactive Circuit Route Map */}
-        <CircuitRouteMap
-          stops={mappedStops}
-          totalStopCount={route.waypoints.length}
-          selectedStopOrder={selectedStopOrder}
-          onSelectStop={handleSelectStopFromMap}
-        />
+        <div className="print:hidden">
+          <CircuitRouteMap
+            stops={mappedStops}
+            totalStopCount={route.waypoints.length}
+            selectedStopOrder={selectedStopOrder}
+            onSelectStop={handleSelectStopFromMap}
+          />
+        </div>
 
         {/* Sequential Waypoint Timeline */}
         <section>
@@ -613,6 +604,11 @@ export function CanonicalRouteView({
                   id={`stop-${wp.order}`}
                   data-selected={isSelected ? "true" : "false"}
                   onClick={() => setSelectedStopOrder(wp.order)}
+                  className={`break-inside-avoid print-avoid-break print:shadow-none ${
+                    isSelected
+                      ? "shadow-[0_4px_14px_rgba(164,35,58,0.1)]"
+                      : "shadow-[0_2px_8px_rgba(51,40,32,0.03)]"
+                  }`}
                   style={{
                     background: "var(--color-surface)",
                     border: "1px solid var(--color-border)",
@@ -623,9 +619,6 @@ export function CanonicalRouteView({
                     padding: "24px",
                     display: "flex",
                     gap: 20,
-                    boxShadow: isSelected
-                      ? "0 4px 14px rgba(164, 35, 58, 0.1)"
-                      : "0 2px 8px rgba(51, 40, 32, 0.03)",
                     position: "relative",
                     transition:
                       "border-color 0.15s ease, box-shadow 0.15s ease",
@@ -633,6 +626,7 @@ export function CanonicalRouteView({
                 >
                   {/* Step Order Badge */}
                   <div
+                    className="shadow-[0_2px_6px_rgba(197,40,61,0.25)] print:shadow-none"
                     style={{
                       width: 38,
                       height: 38,
@@ -646,7 +640,6 @@ export function CanonicalRouteView({
                       fontSize: 16,
                       flexShrink: 0,
                       fontVariantNumeric: "tabular-nums",
-                      boxShadow: "0 2px 6px rgba(197, 40, 61, 0.25)",
                     }}
                   >
                     {wp.order}
@@ -737,11 +730,8 @@ export function CanonicalRouteView({
 
                     {/* Waypoint Actions */}
                     <div
+                      className="flex flex-wrap items-center gap-4 print:hidden"
                       style={{
-                        display: "flex",
-                        alignItems: "center",
-                        flexWrap: "wrap",
-                        gap: 16,
                         paddingTop: 12,
                         borderTop: "1px solid var(--color-surface-sunk)",
                       }}
