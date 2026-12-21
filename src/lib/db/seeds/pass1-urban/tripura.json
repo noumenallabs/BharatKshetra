@@ -13,10 +13,19 @@
     "latitude": 23.5089,
     "longitude": 91.4981,
     "summary_en": "Revered Shakti Peetha atop tortoise-shaped Kurma hillock in Udaipur, Tripura's most visited Hindu pilgrimage shrine.",
-    "historical_claim": "Erected in 1501 CE by Maharaja Dhanya Manikya in the Bengali Ek-ratna architectural style.",
+    "historical_claim": "The main shrine, a cubical edifice with a three-tier roof with a finial, erected by Maharaja of Tripura Dhanya Manikya in 1501 CE, is constructed in the Bengali Ek-ratna style.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Tripura_Sundari_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The main shrine, a cubical edifice with a three-tier roof with a finial, erected by Maharaja of Tripura Dhanya Manikya in 1501 CE, is constructed in the Bengali Ek-ratna style.",
+        "source_url": "https://en.wikipedia.org/wiki/Tripura_Sundari_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d74f53a049074c178c23a0daf746648863ce8ee0e137fa6302c5f7e9ea395ce4"
+      }
+    ]
   },
   {
     "slug": "bhuvaneswari-temple-udaipur",
@@ -51,10 +60,19 @@
     "latitude": 23.8414,
     "longitude": 91.3452,
     "summary_en": "Royal Tripuri-domed temple at Old Agartala enshrining the fourteen tutelary deities and hosting the annual Kharchi Puja.",
-    "historical_claim": "Constructed in 1760–1761 CE by Maharaja Krishna Manikya when Old Agartala became the Manikya capital.",
+    "historical_claim": "It was built by King Krishna Manikya of Tripura in 1760, when Agartala became the capital city.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chaturdasha_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built by King Krishna Manikya of Tripura in 1760, when Agartala became the capital city.",
+        "source_url": "https://en.wikipedia.org/wiki/Chaturdasha_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c5875b98b02ac56966be4fe78b4a5cf4a61605fbf31dda7c73dbfdde98bfcb39"
+      }
+    ]
   },
   {
     "slug": "lakshmi-narayan-temple-agartala-west-tripura",
@@ -70,10 +88,19 @@
     "latitude": 23.834233,
     "longitude": 91.282904,
     "summary_en": "Located within the Ujjayanta Palace grounds in central Agartala, the Lakshmi Narayan Temple is a prominent Vaishnava shrine dedicated to Lord Vishnu and Goddess Lakshmi. Its whitewashed shikharas and peaceful courtyard host major Janmashtami and Diwali celebrations.",
-    "historical_claim": "Historical records of the Tripura royal house date the temple's foundation to Maharaja Birendra Kishore Manikya during his reign (1909–1923 CE).",
+    "historical_claim": "It was founded by the King of Tripura, Birendra Kishore Manikya, during his reign from 1909 to 1923.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narayan_Temple,_Agartala",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was founded by the King of Tripura, Birendra Kishore Manikya, during his reign from 1909 to 1923.",
+        "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narayan_Temple,_Agartala",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "429630b1ce6517aa3394e20af5513ffe4a82ef4f4bc264c2badd49e2a21bcf6f"
+      }
+    ]
   },
   {
     "slug": "agartala-jagannath-mandir-west-tripura",
@@ -89,10 +116,19 @@
     "latitude": 23.836278,
     "longitude": 91.279889,
     "summary_en": "Located within the Ujjayanta Palace grounds in Agartala, the Jagannath Mandir is a prominent Vaishnava temple dedicated to Lord Jagannath, Balabhadra, and Subhadra. Built on an octagonal base with a striking four-storey orange stepped shikhara, the shrine exemplifies the eclectic Tripura architectural style.",
-    "historical_claim": "Constructed in the 19th century under the patronage of Maharaja Radha Kishore Manikya of the Manikya dynasty of Tripura within the royal palace complex.",
+    "historical_claim": "Built by the Maharaja of Tripura of the Manikya Dynasty in the 19th century, the Jagannath temple is situated in the Ujjayanta Palace grounds and is dedicated to the Hindu Gods Jagannath, Balabhadra and Subhadra.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Agartala_Jagannath_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Built by the Maharaja of Tripura of the Manikya Dynasty in the 19th century, the Jagannath temple is situated in the Ujjayanta Palace grounds and is dedicated to the Hindu Gods Jagannath, Balabhadra and Subhadra.",
+        "source_url": "https://en.wikipedia.org/wiki/Agartala_Jagannath_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1eec1cde8f410eb2ba98afcb9722bd8dc97bb596e4d77a701206f56a886d169a"
+      }
+    ]
   },
   {
     "slug": "kasbeswari-kali-mata-sepahijala",
@@ -108,10 +144,19 @@
     "latitude": 23.740164,
     "longitude": 91.159819,
     "summary_en": "Kasbeswari Kali Mata Temple (Kamalasagar Kali Temple) stands on a scenic hillock overlooking the artificial Kamalasagar lake near the India-Bangladesh border in Sepahijala district. Built in the late 15th century, its sandstone sanctum enshrines a revered sandstone image of Mahishasuramardini Durga worshipped locally as Goddess Kali, attracting thousands during Kali Puja and Navaratri.",
-    "historical_claim": "Historical chronicles of the Manikya dynasty attribute the temple and adjacent Kamalasagar tank to Maharaja Dhanya Manikya in the late 15th century CE.",
+    "historical_claim": "Kasbeswari Kali Mata or Kamalasagar Kali Temple was built on a hill-top by Maharaja Dhanya Manikya in the late 15th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kasbeswari_Kali_Mata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kasbeswari Kali Mata or Kamalasagar Kali Temple was built on a hill-top by Maharaja Dhanya Manikya in the late 15th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Kasbeswari_Kali_Mata",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "be777fb3de011f707382963cad4c4edcb2cec22db752dc933ae1c239f433c9cc"
+      }
+    ]
   },
   {
     "slug": "gunavati-group-of-temples-gomati",
@@ -184,10 +229,19 @@
     "latitude": 23.542,
     "longitude": 91.6057,
     "summary_en": "Chabimura (also known as Devtamura) is a dramatic riverside sacred rock-art site along the steep forested cliffs of the Gomati River near Amarpur. Its towering cliff panels feature colossal rock-cut reliefs of Mahishasuramardini Durga, Shiva, Vishnu, and Kartikeya accessible by boat along the river gorge.",
-    "historical_claim": "Archaeological studies and Tripura state tourism records date the monumental rock-cut Hindu sculptures of Chabimura to the 15th–16th centuries CE.",
+    "historical_claim": "The carvings images date back to 15-16th centuries.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chabimura",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The carvings images date back to 15-16th centuries.",
+        "source_url": "https://en.wikipedia.org/wiki/Chabimura",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "620d9d27f94c46c6085d7116930ae30e0d3c2b6b5d2c4c079de367cdb3f48119"
+      }
+    ]
   },
   {
     "slug": "umamaheshwar-temple-agartala",

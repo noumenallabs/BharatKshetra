@@ -13,10 +13,19 @@
     "latitude": 30.7325,
     "longitude": 76.7645,
     "summary_en": "Marble Gaudiya Vaishnava temple and cultural center on Dakshin Marg strictly inside Chandigarh Union Territory.",
-    "historical_claim": "Traces its roots to Srila Prabhupada's October 1976 visit to Chandigarh, with its Sita-Ram altar consecrated in October 2026.",
+    "historical_claim": "The roots of ISKCON Chandigarh trace back to October 1976 when Srila Prabhupāda sanctified the city with his personal visit.",
     "evidence_level": "B",
     "source_url": "https://iskconchd.com/about.php",
-    "official_url": "https://iskconchandigarh.com/"
+    "official_url": "https://iskconchandigarh.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The roots of ISKCON Chandigarh trace back to October 1976 when Srila Prabhupāda sanctified the city with his personal visit.",
+        "source_url": "https://iskconchd.com/about.php",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f084ebb8bc6b50619b8245950147c7e0997a2e803ffaa943ec790eebace7cf22"
+      }
+    ]
   },
   {
     "slug": "hari-mandir-chandigarh",
@@ -51,10 +60,19 @@
     "latitude": 30.820693,
     "longitude": 76.781395,
     "summary_en": "Jayanti Devi Temple is a revered Shakta hilltop shrine dedicated to Goddess Jayanti, the deity of victory, located in the Shivalik foothills near Chandigarh. Pilgrims climb a flight of steps to the sanctum, which draws large congregations during Navaratri and the annual Jayanti Devi fair.",
-    "historical_claim": "According to regional tradition and historical accounts, the hilltop shrine was established centuries ago by a local ruler of Hathnaur in honor of his kuldevi Jayanti Devi.",
+    "historical_claim": "Jayanti Devi Temple is a temple of the Hindu goddess of victory Jayanti at Jayantipuri, about 15 km from Chandigarh in the Ropar district of Punjab, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Jayanti_Devi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Jayanti Devi Temple is a temple of the Hindu goddess of victory Jayanti at Jayantipuri, about 15 km from Chandigarh in the Ropar district of Punjab, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Jayanti_Devi_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "08380692608dcdac5a7c61364596bdfd04fa328d4eb97309562810a647fd859a"
+      }
+    ]
   },
   {
     "slug": "shiv-mandir-sector-39-chandigarh",

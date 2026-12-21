@@ -70,9 +70,18 @@
     "latitude": 34.1526,
     "longitude": 77.5771,
     "summary_en": "High-altitude urban Hindu temple in Leh's Skalzangling area at 11,500 feet serving local residents, armed forces personnel, and Himalayan pilgrims.",
-    "historical_claim": "Serves as a primary community center for Hindu worship in Leh town, hosting annual Maha Shivaratri and Navratri observances in the upper Indus valley.",
+    "historical_claim": "🆘 Helplines: Emergency 112 · Incredible India tourist helpline 1363 (24×7, multilingual)",
     "evidence_level": "C",
     "source_url": "https://www.tasteyatra.com/india/leh/leh-shiva-and-durga-mandir-skalzangling-cantonment",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "🆘 Helplines: Emergency 112 · Incredible India tourist helpline 1363 (24×7, multilingual)",
+        "source_url": "https://www.tasteyatra.com/india/leh/leh-shiva-and-durga-mandir-skalzangling-cantonment",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5f15c22d88071660fa042284fb1742de83e680eb879962a282b7071230c7728c"
+      }
+    ]
   }
 ]

@@ -32,10 +32,19 @@
     "latitude": 26.1909,
     "longitude": 91.7653,
     "summary_en": "Ancient hilltop sanctuary on Chitrachal Hill enshrining nine draped stone lingams representing the Navagrahas.",
-    "historical_claim": "Rebuilt in 1752 CE by Ahom king Rajeswar Singha per a site inscription, and repaired after the 1897 Assam earthquake.",
+    "historical_claim": "Although, it is speculated that the Koch Kings had built the earliest temple structure in the 16th Century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Navagraha_Mandir,_Guwahati",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Although, it is speculated that the Koch Kings had built the earliest temple structure in the 16th Century.",
+        "source_url": "https://en.wikipedia.org/wiki/Navagraha_Mandir,_Guwahati",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "fd52770a879719e18af7f91e50201d9c78897761c77dcef3d2fba0a40cb89661"
+      }
+    ]
   },
   {
     "slug": "basistha-temple-guwahati",
@@ -70,10 +79,19 @@
     "latitude": 26.2427,
     "longitude": 91.5265,
     "summary_en": "Prominent stone Vaishnava shrine atop Manikut Hill in Hajo, noted for its elephant-frieze base and eternal oil lamps.",
-    "historical_claim": "Reconstructed in 1583 CE by Koch king Raghudeva Narayan as recorded in an inscribed stone slab at the temple.",
+    "historical_claim": "Sayani, the first wife of Kalia Bhomora Borphukan donated a family of paiks and also a plot of land for their maintenance to the Hayagriva Madhava temple during the reign of Ahom king Kamaleswar Singha.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Hayagriva_Madhava_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sayani, the first wife of Kalia Bhomora Borphukan donated a family of paiks and also a plot of land for their maintenance to the Hayagriva Madhava temple during the reign of Ahom king Kamaleswar Singha.",
+        "source_url": "https://en.wikipedia.org/wiki/Hayagriva_Madhava_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e7b0e84cdfb0bf7080852992d213e5b51a8b63edffe5f33f0a307eea589ddf6e"
+      }
+    ]
   },
   {
     "slug": "mahabhairav-temple-tezpur",
@@ -89,10 +107,19 @@
     "latitude": 26.6342,
     "longitude": 92.7964,
     "summary_en": "Revered hilltop Shiva temple in northern Tezpur enshrining a massive monolithic lingam and hosting major Maha Shivaratri fairs.",
-    "historical_claim": "Renovated in the 18th century under Ahom patronage on the site of an earlier stone temple attributed to King Bana.",
+    "historical_claim": "Mahabhairav Temple is a Hindu temple dedicated to Shiva.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mahabhairav_Temple",
-    "official_url": "https://www.mahabhairab.org"
+    "official_url": "https://www.mahabhairab.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mahabhairav Temple is a Hindu temple dedicated to Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahabhairav_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c39c4e42fbcbb853549ee148f681a38b601afbcbbc8127e59c039fcbcf5d6aa5"
+      }
+    ]
   },
   {
     "slug": "da-parbatia-temple-tezpur",
@@ -127,10 +154,19 @@
     "latitude": 26.9888,
     "longitude": 94.6313,
     "summary_en": "Towering 32-metre Ahom-era Shiva temple with a gilded dome standing on the bank of the historic Sivasagar Borpukhuri tank.",
-    "historical_claim": "Built in 1734 CE by Bar Raja Ambika, queen of Ahom king Swargadeo Siva Singha, beside the tank dug in 1731–1738.",
+    "historical_claim": "The tank was constructed between 1731 and 1738 and the temples were built in 1734 by Bar Raja Ambika, queen of Ahom king Swargadeo Siva Singha (1714–1744).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sivasagar_Sivadol",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The tank was constructed between 1731 and 1738 and the temples were built in 1734 by Bar Raja Ambika, queen of Ahom king Swargadeo Siva Singha (1714–1744).",
+        "source_url": "https://en.wikipedia.org/wiki/Sivasagar_Sivadol",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5f62ee54625f5aab484b441aca741198cefda402a27908324fc7530b1ff991c5"
+      }
+    ]
   },
   {
     "slug": "vishnudol-sivasagar",
@@ -165,10 +201,19 @@
     "latitude": 26.4044,
     "longitude": 92.5594,
     "summary_en": "Birthplace of Srimanta Sankardev and premier Ekasarana Vaishnava pilgrimage centre featuring the historic Kirtan Ghar.",
-    "historical_claim": "Founded in 1468 CE by Srimanta Sankardev as Assam's first Namghar; present Kirtan Ghar was rebuilt in 1958.",
+    "historical_claim": "Sankardev at the age of 19, established the Bordowa Than in 1468, it is also the first Namghar or Than constructed.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bordowa_Than",
-    "official_url": "https://bordowathan.org/"
+    "official_url": "https://bordowathan.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sankardev at the age of 19, established the Bordowa Than in 1468, it is also the first Namghar or Than constructed.",
+        "source_url": "https://en.wikipedia.org/wiki/Bordowa_Than",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "33346237fe03542c420d9ec29df734d046a5bf166b7841579ff19546be1d786e"
+      }
+    ]
   },
   {
     "slug": "purva-tirupati-sri-balaji-temple-guwahati-assam",
@@ -260,10 +305,19 @@
     "latitude": 25.965395,
     "longitude": 92.872422,
     "summary_en": "Jagannath Govinda Temple in Gauranagar, Hojai district, is a prominent regional Vaishnava shrine dedicated to Lord Govinda and Lord Jagannath. It serves as a major spiritual gathering place in central Assam during Rath Yatra, Dol Yatra, and Janmashtami.",
-    "historical_claim": "Wikipedia records that the Jagannath Govinda Temple at Gauranagar in Hojai was established in 1928 CE.",
+    "historical_claim": "Jagannath Govinda Temple is a Hindu temple in Gauranagar, in the Indian state of Assam which was established in 1928.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Govinda_Temple,_Hojai",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Jagannath Govinda Temple is a Hindu temple in Gauranagar, in the Indian state of Assam which was established in 1928.",
+        "source_url": "https://en.wikipedia.org/wiki/Govinda_Temple,_Hojai",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "25638dae36e0459a347a8cdd2e724e6f68e4453e82348b407817dc8b1c38403c"
+      }
+    ]
   },
   {
     "slug": "maha-mrityunjay-temple-assam",
@@ -279,10 +333,19 @@
     "latitude": 26.343057,
     "longitude": 92.776127,
     "summary_en": "Maha Mrityunjay Temple in Nagaon district is an iconic modern Shiva shrine renowned for its monumental 126-foot temple structure sculpted in the form of a colossal Shivalinga—the tallest of its kind in the world. Consecrated with a grand Pran Pratishtha Mahayajna in 2021, it draws pilgrims from across Northeast India.",
-    "historical_claim": "Constructed beginning in 2003 CE under the vision of Acharya Bhrigu Giri Maharaj and consecrated in February 2021 CE.",
+    "historical_claim": "Maha Mrityunjay Temple is a Hindu Temple dedicated to Hindu God Shiva, situated in Nagaon, Assam, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Maha_Mrityunjay_Temple",
-    "official_url": "http://www.mrityunjay.in/"
+    "official_url": "http://www.mrityunjay.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Maha Mrityunjay Temple is a Hindu Temple dedicated to Hindu God Shiva, situated in Nagaon, Assam, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Maha_Mrityunjay_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "22b7bf275fabed338ada97b43812e004f3c9c70f2b78b94098a7641154b25dfc"
+      }
+    ]
   },
   {
     "slug": "moinaporia-namghar-jorhat",
@@ -301,7 +364,7 @@
     "historical_claim": "Established within the Satra–Namghar institutional tradition initiated by Mahapurush Srimanta Sankardev and Sri Sri Madhavdev, Moinaporia Namghar grew into a major regional center of Ekasarana Vaishnava devotion in Jorhat district.",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AE%E0%A6%87%E0%A6%A8%E0%A6%BE%E0%A6%AA%E0%A7%B0%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%A8%E0%A6%BE%E0%A6%AE%E0%A6%98%E0%A7%B0",
-    "official_url": null
+    "official_url": "http://www.moinaporianamghar.org/"
   },
   {
     "slug": "podumoni-than-assam",
@@ -507,10 +570,19 @@
     "latitude": 26.4693,
     "longitude": 91.5643,
     "summary_en": "Bagheswari Temple, Bongaigaon is a documented Hindu temple dedicated to Bagheswari in Bongaigaon district, Assam.",
-    "historical_claim": "Documented Hindu temple in Bongaigaon district, Assam with Wikipedia and Wikidata (Q19457005) records.",
+    "historical_claim": "Here exists a rock-cut Ganesha of the mediaeval period, along with architectural components of a stone temple datable to 10th -11th CE",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bagheswari_Temple%2C_Bongaigaon",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Here exists a rock-cut Ganesha of the mediaeval period, along with architectural components of a stone temple datable to 10th -11th CE",
+        "source_url": "https://en.wikipedia.org/wiki/Bagheswari_Temple%2C_Bongaigaon",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0608401feae58d5e744f534f49b4e04c1bdf36f7933763435a5b340d6aa3f7d8"
+      }
+    ]
   },
   {
     "slug": "negheriting-shiva-doul-golaghat",
@@ -526,10 +598,19 @@
     "latitude": 26.71,
     "longitude": 93.96,
     "summary_en": "Negheriting Shiva Doul is an iconic hillock-top Shiva temple at Dergaon in Golaghat district, situated about 1.5 kilometers north of National Highway 37. Protected as an ASI Monument of National Importance (N-AS-22), the brick temple complex features a central Shiva shrine surrounded by subsidiary shrines dedicated to Vishnu, Ganesha, Surya, and Durga.",
-    "historical_claim": "Buranji chronicles reference an earlier stone temple at Negheriting during early 16th-century Ahom–Kachari conflicts; after natural calamities destroyed the earlier shrine, Ahom king Swargadeo Rajeswar Singha built the present brick temple in 1765 under architect Ghanashyam Khonikar.",
+    "historical_claim": "Ahom king Rajeswar Singha (1751–1769) brought the linga from the river and reconstructed the present temple and established the Shivalinga in it.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Negheriting_Shiva_Doul",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ahom king Rajeswar Singha (1751–1769) brought the linga from the river and reconstructed the present temple and established the Shivalinga in it.",
+        "source_url": "https://en.wikipedia.org/wiki/Negheriting_Shiva_Doul",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4f932366f7fcdef2e6ff15117a2fbc131aafce18a2d606ddc0f43e36a015c7d3"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sri-guru-tegh-bahadur-sahib-dhubri",
@@ -602,10 +683,19 @@
     "latitude": 27.2825,
     "longitude": 94.7928,
     "summary_en": "Raidongia Doul at Lejai-Kalakhowa in Dibrugarh district is an 18th-century brick temple standing amidst tranquil rural surroundings. Originally consecrated as a Devi shrine, it evolved into a revered center of Shiva worship and showcases classic late-medieval Ahom temple architecture.",
-    "historical_claim": "Ahom historical records date Raidongia Doul to 1750 CE during the reign of Swargadeo Pramatta Singha.",
+    "historical_claim": "It was built in 1750 by the Ahom king Swargadeo Pramatta Singha (1744–1751).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Raidongia_Doul",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in 1750 by the Ahom king Swargadeo Pramatta Singha (1744–1751).",
+        "source_url": "https://en.wikipedia.org/wiki/Raidongia_Doul",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0c190d31fd1f4306235427127e901148e6a143e32b657fc50d4c195dbbb50fe6"
+      }
+    ]
   },
   {
     "slug": "bezar-doul-dibrugarh",
@@ -621,10 +711,19 @@
     "latitude": 27.155673,
     "longitude": 94.773421,
     "summary_en": "Bezor Doul (also known as Bez Doul) in the Dhemechi area of Dibrugarh district is a late-medieval Ahom-era brick Vishnu temple. Distinguished by its octagonal sanctum and steep curvilinear roof, it is preserved as a significant heritage monument of Upper Assam.",
-    "historical_claim": "Documented in Assam archaeological surveys and Wikipedia as a late-medieval Ahom-period brick Vishnu doul near Demow.",
+    "historical_claim": "The Bezor Doul is a Vishnu Doul and is built with an octagonal sanctuary and a steep gap.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bezor_Doul",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Bezor Doul is a Vishnu Doul and is built with an octagonal sanctuary and a steep gap.",
+        "source_url": "https://en.wikipedia.org/wiki/Bezor_Doul",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d96df4f3297fcf3b4f95c4cf5b5932abbcdccc9d92e3e01eb9152af0b5c24514"
+      }
+    ]
   },
   {
     "slug": "hatigarh-siva-dewalaya-jorhat",
@@ -659,10 +758,19 @@
     "latitude": 26.758889,
     "longitude": 94.214722,
     "summary_en": "Burhi Gosani Devalaya on Dewal Road in Jorhat is a historic Shakta temple enshrining an ancient image of Goddess Durga originally revered as Burhi Gosani. It is one of Jorhat's oldest active shrines and a focal point of Durga Puja celebrations.",
-    "historical_claim": "Ahom chronicles record that the deity was brought from Jayantia by King Rudra Singha and installed in Jorhat in 1794 CE when the Ahom capital shifted there.",
+    "historical_claim": "Later Ahom king Gaurinath Singha shifted the capital from Rangpur (Ahom capital) to Jorhat and established the Burhi Gosani Devalaya in Jorhat in the year 1794.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Burhi_Gosani_Devalaya_Jorhat",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Later Ahom king Gaurinath Singha shifted the capital from Rangpur (Ahom capital) to Jorhat and established the Burhi Gosani Devalaya in Jorhat in the year 1794.",
+        "source_url": "https://en.wikipedia.org/wiki/Burhi_Gosani_Devalaya_Jorhat",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "37b9367d8f73f62865f949eb5c466233407f62742cd022e2da2b209d9e9ddaec"
+      }
+    ]
   },
   {
     "slug": "mahamaya-dham-kokrajhar",
@@ -678,10 +786,19 @@
     "latitude": 26.2143,
     "longitude": 90.1185,
     "summary_en": "Mahamaya Dham at Bogribari in Kokrajhar district is regarded as the second most prominent Shakta pilgrimage site in Lower Assam after Kamakhya. Revered by both local ethnic communities and Hindu pilgrims, it hosts a major annual Durga Puja fair.",
-    "historical_claim": "Historically patronized by the Zamindars of Parbatjhora and revered in Lower Assam Shakta tradition as an ancient seat of Goddess Mahamaya.",
+    "historical_claim": "In the ancient time, as the local people belief, it is the place where the goddess Mahamaya used to take bath.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In the ancient time, as the local people belief, it is the place where the goddess Mahamaya used to take bath.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Dham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a146dd60c80801f8e1c52b9146cf4e0a8c85591be91e23fa68e53bb7e2498b79"
+      }
+    ]
   },
   {
     "slug": "nagsankar-mandir-sonitpur",
@@ -735,10 +852,19 @@
     "latitude": 26.618056,
     "longitude": 92.819444,
     "summary_en": "Perched on a scenic hillock overlooking the Brahmaputra River on the outskirts of Tezpur, Bhairabi Temple (locally known as Maithan) is a revered Shakta pith dedicated to Goddess Tripura Bhairavi. Celebrated in local tradition as the shrine worshipped by Usha, daughter of King Banasura, it hosts grand Durga Puja festivities.",
-    "historical_claim": "Local tradition links the hill shrine to ancient Sonitpur, while the present stone-and-brick structure reflects medieval and Ahom-era patronage in Tezpur.",
+    "historical_claim": "The art work on stone carvings that were used within the structure are from the 9th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bhairabi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The art work on stone carvings that were used within the structure are from the 9th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhairabi_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "3679cb7555c5a5f7333b30c14590e4f375f4d2fc0ef985e67a860e3310672940"
+      }
+    ]
   },
   {
     "slug": "siva-doul-sivasagar",
@@ -754,10 +880,19 @@
     "latitude": 26.9527,
     "longitude": 94.5855,
     "summary_en": "Na-Pukhuri Shiva Dol, also known as Rudrasagar Shiva Dol, is an 18th-century Ahom-era Shiva temple standing on the southern bank of Rudrasagar Tank about eight kilometers from Sivasagar town. It represents the last monumental temple constructed during the Ahom kingdom prior to its political decline.",
-    "historical_claim": "Built during the reign of Ahom king Swargadeo Lakshmi Singha (1769–1780) beside Rudrasagar Pukhuri excavated in honor of Rudra Singha, the temple is documented as the final grand Ahom architectural shrine.",
+    "historical_claim": "Na-Pukhuri Shiva Dol or Rudrasagar Shiva Dol in an 18th-century Hindu temple constructed during the reign of king Lakshmi Singha (1769-1780).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Na-Pukhuri_Shiva_Dol",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Na-Pukhuri Shiva Dol or Rudrasagar Shiva Dol in an 18th-century Hindu temple constructed during the reign of king Lakshmi Singha (1769-1780).",
+        "source_url": "https://en.wikipedia.org/wiki/Na-Pukhuri_Shiva_Dol",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1a6ccd145fd66ea905efc5fbd22681b5ff891bca25af2de2136ca89017c1cc4e"
+      }
+    ]
   },
   {
     "slug": "haragouri-doul-sivasagar",
@@ -887,10 +1022,19 @@
     "latitude": 26.17904,
     "longitude": 91.74361,
     "summary_en": "Located in the Chatribari commercial district of Guwahati, Shree Shyam Mandir is a vibrant marble temple dedicated to Shri Khatu Shyam Ji alongside subsidiary shrines to Ganesha, Hanuman, Shiva Parivar, and Rani Sati Dadi. It hosts grand Phalgun Mela and Ekadashi kirtans.",
-    "historical_claim": "Established by Guwahati's Marwari Vaishnava community as one of the premier Khatu Shyam temples in Northeast India.",
+    "historical_claim": "It has His Supremacy, Shri Khatushyamji or Shyam baba as the presiding deity and many sub-temples dedicated to other deities viz.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Shree_Shyam_Mandir,_Guwahati",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It has His Supremacy, Shri Khatushyamji or Shyam baba as the presiding deity and many sub-temples dedicated to other deities viz.",
+        "source_url": "https://en.wikipedia.org/wiki/Shree_Shyam_Mandir,_Guwahati",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "08367ca7a7384eea4cbaa105eb52a5f5d8a981a296aae03d905c37d6a31b21fd"
+      }
+    ]
   },
   {
     "slug": "jagannath-temple-dibrugarh",
@@ -906,10 +1050,19 @@
     "latitude": 27.436361,
     "longitude": 94.931361,
     "summary_en": "Srikshetra Dham Mahaprabhu Jagannath Temple is a prominent 85-foot-tall Vaishnava temple located near Mahatma Gandhi Park in Khanikar along the Dibrugarh–Tinsukia bypass road in Dibrugarh. Architecturally modeled as a replica of the historic Jagannath Temple of Puri in Odisha, it serves as a major pilgrimage and festival center in Upper Assam.",
-    "historical_claim": "Constructed in 2014 in Khanikar, Dibrugarh, the temple was designed to replicate the Kalinga architectural form of the Puri Jagannath Temple.",
+    "historical_claim": "Srikshetra Dham, Mahaprabhu Jagannath Temple is a temple dedicated to Lord Jagannath, located in Dibrugarh city in the Dibrugarh district of Assam.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple%2C_Dibrugarh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Srikshetra Dham, Mahaprabhu Jagannath Temple is a temple dedicated to Lord Jagannath, located in Dibrugarh city in the Dibrugarh district of Assam.",
+        "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple%2C_Dibrugarh",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "81b37ca43cc63297fb01dcacd07777c0c83f7a9c446f8a19dea3d3fe55a58106"
+      }
+    ]
   },
   {
     "slug": "ugro-tara-temple-guwahati",
@@ -963,10 +1116,19 @@
     "latitude": 26.206772,
     "longitude": 91.741706,
     "summary_en": "Doul Govinda Temple is a renowned Krishna temple situated at the foothills of Chandra Bharati Hill at Rajaduar in North Guwahati along the northern bank of the Brahmaputra River. The complex includes both a main temple sanctum and a traditional Assamese Namghar, and is especially famous for its five-day Holi (Doul Utsav) celebrations.",
-    "historical_claim": "Built at the historic foothills of Chandra Bharati Hill in North Guwahati, Doul Govinda Temple has long been a leading Vaishnava pilgrimage center of Kamrup documented in regional gazetteers and Wikipedia.",
+    "historical_claim": "The first structure of Doul Govinda Temple was erected more than one hundred and fifty years ago but it was again renovated in 1966.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Doul_Govinda_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The first structure of Doul Govinda Temple was erected more than one hundred and fifty years ago but it was again renovated in 1966.",
+        "source_url": "https://en.wikipedia.org/wiki/Doul_Govinda_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "aff44ea1bfcf4750a94617913d1698247cde85c76a346a3da215a9d8e1993046"
+      }
+    ]
   },
   {
     "slug": "aswakranta-temple-kamrup",
@@ -1001,10 +1163,19 @@
     "latitude": 26.241783,
     "longitude": 91.543968,
     "summary_en": "Shri Kedar (Kedareswara) Temple stands atop Madanachala Hill in the historic pilgrimage town of Hajo in Kamrup district. Its sanctum enshrines a revered swayambhu (self-manifested) Ardhanarishvara Shivalinga, protected by the Archaeological Survey of India.",
-    "historical_claim": "An Ahom inscription records that the brick temple and its two flanking enclosure walls were constructed by Swargadeo Rajeswar Singha in 1753 CE.",
+    "historical_claim": "Shri Kedar Temple (also known as Kedareswara Temple) is a medieval Hindu temple dedicated to Shiva located at top of Madanachala hill in Hajo, Kamrup, Assam.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Kedar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shri Kedar Temple (also known as Kedareswara Temple) is a medieval Hindu temple dedicated to Shiva located at top of Madanachala hill in Hajo, Kamrup, Assam.",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Kedar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e5998423e18d300d5a22fe7fb0d84330466af5968b9318e8674406be9d1a2a5d"
+      }
+    ]
   },
   {
     "slug": "sri-kameswar-temple-kamrup",
@@ -1039,10 +1210,19 @@
     "latitude": 26.56118,
     "longitude": 92.975332,
     "summary_en": "Bharali Namghar in the Kaliabor subdivision of Nagaon district is a cherished Ekasarana Vaishnava congregational prayer hall. Guided by Assam's rich Sattriya spiritual heritage, it serves as a center for nam-kirtan, Bhaona performances, and devotional gatherings.",
-    "historical_claim": "Documented in Nagaon's Sattriya Vaishnava heritage and Wikipedia as an active regional Namghar near historic Hatbor.",
+    "historical_claim": "The Namghar was burnt down by the Burmese Army (during the Burmese invasion of Assam between 1817 and 1826).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bharali_Namghar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Namghar was burnt down by the Burmese Army (during the Burmese invasion of Assam between 1817 and 1826).",
+        "source_url": "https://en.wikipedia.org/wiki/Bharali_Namghar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "aa79e3c73941b28685c5e7e893b9c032268b5efb3ad4fc1035c8f6e5f71c58c6"
+      }
+    ]
   },
   {
     "slug": "maghnowa-doul-assam",
@@ -1248,10 +1428,19 @@
     "latitude": 26.21885,
     "longitude": 93.8275,
     "summary_en": "Deopani Durga Mandir is a venerated Shakti temple dedicated to Goddess Durga located at Borsewaguri near Bokajan along Asian Highway 1 in Karbi Anglong district. Situated in a scenic foothill corridor, it is a major regional center for Durga Puja and Shakta worship in central Assam.",
-    "historical_claim": "Documented on English Wikipedia as a prominent Hindu Shakti shrine of Karbi Anglong, Deopani Durga Mandir is associated with ancient sculpted stone traditions of the Deopani region.",
+    "historical_claim": "The idol of the temple was excavated by a Rajput tea planter Surendra Nath Roy (Nunu Babu) along with some other archaeological materials from his family owned Deopani Tea Estate and the temple was established in a little distance from the site where the idol was discovered.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Deopani_Durga_Mandir",
-    "official_url": null
+    "official_url": "https://deopanidurgamandir.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The idol of the temple was excavated by a Rajput tea planter Surendra Nath Roy (Nunu Babu) along with some other archaeological materials from his family owned Deopani Tea Estate and the temple was established in a little distance from the site where the idol was discovered.",
+        "source_url": "https://en.wikipedia.org/wiki/Deopani_Durga_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "04bc4d069b92dbf5833025367ed863af0bf08739e74f6d74fe288d17711e6276"
+      }
+    ]
   },
   {
     "slug": "lankeshwar-temple-guwahati",
@@ -1267,10 +1456,19 @@
     "latitude": 26.171452,
     "longitude": 91.644776,
     "summary_en": "Situated atop a quiet hillock in western Guwahati near Gauhati University, Lankeshwar Devalaya is an ancient hilltop temple dedicated to Lord Shiva as Lankeshwar. Surrounded by lush greenery, it draws devotees throughout the year and especially on Maha Shivaratri.",
-    "historical_claim": "Recognized in Guwahati's Shaiva heritage as an ancient hilltop shrine associated with the medieval temple landscape of Kamrup.",
+    "historical_claim": "Lankeshwar Temple ( Assamese: লংকেশ্বৰ দেৱালয় ) is an ancient temple dedicated to Shiva on top of a hill in the western part of Guwahati, Assam, India, near the campus of Gauhati University.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Lankeshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Lankeshwar Temple ( Assamese: লংকেশ্বৰ দেৱালয় ) is an ancient temple dedicated to Shiva on top of a hill in the western part of Guwahati, Assam, India, near the campus of Gauhati University.",
+        "source_url": "https://en.wikipedia.org/wiki/Lankeshwar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f7b41ff956c05bdfc535119a02396532c75a460142b5c1143b5fe65644591981"
+      }
+    ]
   },
   {
     "slug": "bhimeswar-dham-kamrup-metropolitan",
@@ -1286,10 +1484,19 @@
     "latitude": 26.0971,
     "longitude": 91.696054,
     "summary_en": "Bhimeswar Dham sits nestled in the Dakini Hills near Pamohi beside Deepor Beel on the outskirts of Guwahati. Famous for its open-air natural Shivalinga washed by a perennial mountain stream, it is revered in Assam as the site associated with Bhimashankar in regional Jyotirlinga lore.",
-    "historical_claim": "Revered in regional Assamese Purana tradition as the Dakini hill site where Lord Shiva vanquished the demon Bhimasura.",
+    "historical_claim": "Bhimeswar dham at Pamohi is interpreted by the devotees to be the same Dwadas Jyotirlinga.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bhimeswar_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bhimeswar dham at Pamohi is interpreted by the devotees to be the same Dwadas Jyotirlinga.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhimeswar_Dham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f58228aa5570abdf8fa54b131f442f5f9cf4fa5000ffbc7d8b1848966a140e9a"
+      }
+    ]
   },
   {
     "slug": "sukreswar-temple-kamrup-metropolitan",
@@ -1305,10 +1512,19 @@
     "latitude": 26.187806,
     "longitude": 91.741006,
     "summary_en": "Standing atop Sukreswar (Itakhuli) Hill on the southern bank of the Brahmaputra in Panbazar, Guwahati, Sukreswar Temple enshrines one of the largest Shivalingas in India. A long flight of stone steps descends from the temple precinct directly to the river ghat, where devotees perform rituals and admire sunset views.",
-    "historical_claim": "Constructed in 1744 CE by Ahom King Swargadeo Pramatta Singha, with later additions and land grants recorded under King Rajeswar Singha in 1759 CE.",
+    "historical_claim": "It is believed to be constructed in 1744 by Ahom King Pramatta Singha (1744–1751).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sukreswar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is believed to be constructed in 1744 by Ahom King Pramatta Singha (1744–1751).",
+        "source_url": "https://en.wikipedia.org/wiki/Sukreswar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "af1d548cf34708acbe8a0ab414d446b2c132dcca5174ef2234bd0e47f417ebed"
+      }
+    ]
   },
   {
     "slug": "bordol-temple-bishwanath",
@@ -1343,10 +1559,19 @@
     "latitude": 26.708342,
     "longitude": 92.766158,
     "summary_en": "Located about 10 km north of Tezpur in Sonitpur district, Haleswar Devalaya is an 18th-century Shiva temple named after a plow ('Hal') that struck a buried Shivalinga according to local legend. Its tranquil rural setting and historic pond attract devotees across Sonitpur.",
-    "historical_claim": "Built in the early 18th century CE under the patronage of Ahom King Swargadeo Rudra Singha and documented on Wikipedia.",
+    "historical_claim": "The farmer, known as Halowa colloquially, gave rise to the term Haleswar derived from \"Halowa\" Initially, a temple was built upon the linga, and later, in 1705 A.D., it was reconstructed by King Rudra Singha of the Ahom dynasty.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Haleswar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The farmer, known as Halowa colloquially, gave rise to the term Haleswar derived from \"Halowa\" Initially, a temple was built upon the linga, and later, in 1705 A.D., it was reconstructed by King Rudra Singha of the Ahom dynasty.",
+        "source_url": "https://en.wikipedia.org/wiki/Haleswar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "903e8c666db2e530b67e718934d593df133de296baa59d2babf42c5bc0b9facc"
+      }
+    ]
   },
   {
     "slug": "tetris-koti-dev-mandir-guwahati",
@@ -1381,10 +1606,19 @@
     "latitude": 26.381833,
     "longitude": 91.352611,
     "summary_en": "Billeswar Devalaya at Belsor in Nalbari district is one of Lower Assam's most venerated ancient Shiva temples. Known for its serene tank, age-old Durga Puja and Shivaratri observances, and royal copperplate heritage, it draws pilgrims from across Kamrup and Nalbari.",
-    "historical_claim": "Attributed by local tradition to over 500 years ago, the temple received major royal reconstruction and copperplate land grants under Ahom King Lakshmi Singha in the 18th century.",
+    "historical_claim": "This temple is believed to have been built 500 years ago.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Billeswar_Devalaya",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple is believed to have been built 500 years ago.",
+        "source_url": "https://en.wikipedia.org/wiki/Billeswar_Devalaya",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1de3bab9e8293930a8a15ffd142de171ce4fb3e999f706223b0ca2f09656c431"
+      }
+    ]
   },
   {
     "slug": "dhandi-temple-bishwanath",
@@ -1628,10 +1862,19 @@
     "latitude": 26.168319,
     "longitude": 91.707455,
     "summary_en": "Kotilinga (Kautilinga) Shiva Temple is a traditional Shaiva shrine located on Nilachal Hill within the wider Kamakhya Temple sacred landscape in Guwahati, Assam. Revered as one of the Pancha (Five) Shivas guarding the Nilachal Shakti Peetha alongside Amratokeshwara, Kameshwara, Herukeswar, and Muktinath, it receives regular worship from pilgrims visiting Kamakhya.",
-    "historical_claim": "Recorded in the sacred geography of the Kamakhya Temples complex on Nilachal Hill as one of the five canonical Shiva peethas traditionally paired with the Mahavidya shrines of Kamarupa.",
+    "historical_claim": "On this Kamakhya Hill, the temple of great Devi Kamakhya is surrounded by the temples of seven of the Dasa Mahavidyas, other Devis, Pancha Shivas, Mahakal Ganesha, Dwarpal Ganeshas, Vishnu, other deities, sacred ponds, and numerous sacred sites, scattered all over the hill.",
     "evidence_level": "C",
     "source_url": "https://kamakhya.org/kamakhya-temples-and-landscape/",
-    "official_url": "https://kamakhya.org/kamakhya-temples-and-landscape/"
+    "official_url": "https://kamakhya.org/kamakhya-temples-and-landscape/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On this Kamakhya Hill, the temple of great Devi Kamakhya is surrounded by the temples of seven of the Dasa Mahavidyas, other Devis, Pancha Shivas, Mahakal Ganesha, Dwarpal Ganeshas, Vishnu, other deities, sacred ponds, and numerous sacred sites, scattered all over the hill.",
+        "source_url": "https://kamakhya.org/kamakhya-temples-and-landscape/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "80f147f062ab471406bc1c25cea35a669c17f67d8fbe41e466b06f6cc7308f05"
+      }
+    ]
   },
   {
     "slug": "shiv-mandir-kamrup-metropolitan-kamrup-metropolitan",
@@ -2217,10 +2460,19 @@
     "latitude": 26.47,
     "longitude": 94.19,
     "summary_en": "A historic Ekasarana Vaishnava prayer hall on the eastern outskirts of Jorhat, famed for its continuously burning mustard-oil earthen lamp.",
-    "historical_claim": "Established in 1528 CE (1450 Saka) by Assamese saint-reformer Madhavdeva across a 13-bigha campus.",
+    "historical_claim": "Dhekiakhowa Bornaamghar is a naamghar in Jorhat district, Assam, India, that was established by saint-reformer Madhavdeva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dhekiakhowa_Bornamghar",
-    "official_url": "https://dhekiakhowabornamghar.com/"
+    "official_url": "https://dhekiakhowabornamghar.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dhekiakhowa Bornaamghar is a naamghar in Jorhat district, Assam, India, that was established by saint-reformer Madhavdeva.",
+        "source_url": "https://en.wikipedia.org/wiki/Dhekiakhowa_Bornamghar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e46a0ebd8723e5a945583c1298b51c13afb909012340a46d3aa418e0f9c1858b"
+      }
+    ]
   },
   {
     "slug": "iskcon-cachar",
@@ -2236,10 +2488,19 @@
     "latitude": 24.819674,
     "longitude": 92.796158,
     "summary_en": "ISKCON Silchar (Sri Sri Vrindaban Mandir) is an officially recognized Gaudiya Vaishnava temple and spiritual center located in Tarapur, Silchar, Cachar district, Assam. Serving devotees across the Barak Valley, the temple hosts daily aratis, Bhagavad Gita discourses, and major Vaishnava festivals including Janmashtami and Ratha Yatra.",
-    "historical_claim": "Affiliated with the International Society for Krishna Consciousness (founded in 1966), the Tarapur center in Silchar is listed in the official global ISKCON Centres directory as Sri Sri Vrindaban Mandir.",
+    "historical_claim": "ISKCON Centres is the official global centres directory of the International Society for Krishna Consciousness, and includes temples and other centers that are officially recognized as ISKCON Organizations.",
     "evidence_level": "C",
     "source_url": "https://centres.iskcon.org/centre/iskcon-silchar/",
-    "official_url": "https://centres.iskcon.org/centre/iskcon-silchar/"
+    "official_url": "https://centres.iskcon.org/centre/iskcon-silchar/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ISKCON Centres is the official global centres directory of the International Society for Krishna Consciousness, and includes temples and other centers that are officially recognized as ISKCON Organizations.",
+        "source_url": "https://centres.iskcon.org/centre/iskcon-silchar/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f391bf335a997c5ab028f6c2acbcd157a83a5dd4eb3906d01de94a1e24653f89"
+      }
+    ]
   },
   {
     "slug": "shyamananda-baba-ashram-cachar",
@@ -2578,10 +2839,19 @@
     "latitude": 26.2426,
     "longitude": 91.7494,
     "summary_en": "Nestled on a rocky hillock on the northern bank of the Brahmaputra in North Guwahati, Dirgheshwari Devalaya is an ancient Shakta pitha revered alongside Kamakhya. Surrounded by medieval rock-cut sculptures of Ganesha, Shiva, and Durga, the brick temple is celebrated for its grand annual Durga Puja.",
-    "historical_claim": "Historical records and ASI documentation credit Ahom King Swargadeo Siva Singha with building the brick temple in the early 18th century over a site with 10th–11th century rock-cut images.",
+    "historical_claim": "The present temple at Dirgheswari was constructed by Ahom king Swargadeo Siva Singha reign 1714 CE-1744 CE, under the supervision of Tarun Duwarah Barphukan, the Ahom viceroy of Guwahati and Lower Assam.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dirgheshwari_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present temple at Dirgheswari was constructed by Ahom king Swargadeo Siva Singha reign 1714 CE-1744 CE, under the supervision of Tarun Duwarah Barphukan, the Ahom viceroy of Guwahati and Lower Assam.",
+        "source_url": "https://en.wikipedia.org/wiki/Dirgheshwari_temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "638380532d16c2f1cef4f00b51b5de8d12cd4e931d1473fe2e8150cb9ae8708e"
+      }
+    ]
   },
   {
     "slug": "rudreswar-temple-north-guwahati",
@@ -2616,10 +2886,19 @@
     "latitude": 26.2071,
     "longitude": 91.748,
     "summary_en": "Standing atop Manikhalaya Hill overlooking the Brahmaputra in North Guwahati, Manikarneswar Devalaya is an ancient Shiva temple built upon a rare star-shaped stone plinth. Although its original shikhara collapsed in the 1897 Assam earthquake, the shrine remains an active and historically prized monument.",
-    "historical_claim": "Constructed in 1755 CE by Ahom King Swargadeo Rajeswar Singha atop the star-shaped stone foundation of an earlier 10th–11th century Pala-era temple.",
+    "historical_claim": "Manikarneswar Devalaya at the top of Manikhalaya hill in Assam, North Guwahati is a temple dedicated to god Shiva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Manikarneswar_Devalaya",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Manikarneswar Devalaya at the top of Manikhalaya hill in Assam, North Guwahati is a temple dedicated to god Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Manikarneswar_Devalaya",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "933a4984b9ee6e8d446f7cccbcbef9c11c3b0e55efbd3a7be85c4911ade09962"
+      }
+    ]
   },
   {
     "slug": "tukreswari-temple-goalpara",
@@ -2635,10 +2914,19 @@
     "latitude": 26.0496,
     "longitude": 90.6322,
     "summary_en": "Situated atop Tukura Hill in Goalpara district, Tukreswari Devalaya is an ancient Shakta pitha revered in Lower Assam as the sacred spot where a fragment ('tukura') of Goddess Sati fell. Surrounded by forested slopes inhabited by troops of monkeys, it hosts major Durga Puja and Navaratri celebrations.",
-    "historical_claim": "Revered in regional Shakta tradition as a Sati Pitha and documented in Assam gazetteers and Wikipedia as a historic hilltop shrine of Goalpara.",
+    "historical_claim": "Tukreswari Temple (also known as Tukreswari Devalaya) in Goalpara district, Assam is an ancient Hindu temple and is dedicated to Sati as Shakta pitha.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Tukreswari_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Tukreswari Temple (also known as Tukreswari Devalaya) in Goalpara district, Assam is an ancient Hindu temple and is dedicated to Sati as Shakta pitha.",
+        "source_url": "https://en.wikipedia.org/wiki/Tukreswari_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "dafac15bc6b82d884383766c30fd5eb4565a988703627a54b5771f2b49fe6d36"
+      }
+    ]
   },
   {
     "slug": "basudev-devalaya-nalbari",
@@ -2654,10 +2942,19 @@
     "latitude": 26.4341,
     "longitude": 91.4083,
     "summary_en": "Basudev Devalaya at Balikaria in Nalbari district is a revered 18th-century Vaishnava temple dedicated to Lord Basudev (Vishnu). Featuring a peaceful temple pond and traditional Ahom-period brick heritage, it draws pilgrims from across Lower Assam during Janmashtami and Dol Yatra.",
-    "historical_claim": "Ahom historical records attribute the temple's construction to King Sutanphaa (Swargadeo Siva Singha, r. 1714–1744 CE).",
+    "historical_claim": "Basudev Devalaya (Assamese:বসুদেৱ দেৱালয়) in Balikaria, Nalbari district, Assam is an ancient Hindu temple and is dedicated to Basudev.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basudev_Devalaya",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Basudev Devalaya (Assamese:বসুদেৱ দেৱালয়) in Balikaria, Nalbari district, Assam is an ancient Hindu temple and is dedicated to Basudev.",
+        "source_url": "https://en.wikipedia.org/wiki/Basudev_Devalaya",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a788b7d4e10f4a2546b589173903f5614e51e9a6e2b98a73ab283896cfc9f63b"
+      }
+    ]
   },
   {
     "slug": "ketakeshwar-dewal-tezpur",
@@ -2673,10 +2970,19 @@
     "latitude": 26.6488,
     "longitude": 92.7804,
     "summary_en": "Located in the Ketakibari area of Tezpur, Ketakeshwar Dewal is famous for enshrining one of the largest ancient stone Shivalingas in the world. The sacred complex comprises two adjacent shrines—one housing the colossal linga and another a few metres away preserving its massive original yoni-pitha base.",
-    "historical_claim": "Local historical tradition attributes the separation of the massive stone linga from its pedestal to a major historical earthquake in ancient Sonitpur.",
+    "historical_claim": "Recently there is a full shelter that has been built on the site for the protection of the holy area from the natural elements as well as for the devotees to assemble and offer their prayers.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ketakeshwar_Dewal",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Recently there is a full shelter that has been built on the site for the protection of the holy area from the natural elements as well as for the devotees to assemble and offer their prayers.",
+        "source_url": "https://en.wikipedia.org/wiki/Ketakeshwar_Dewal",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "779596e4f55350cb836e2a4d8aa95a7c4862d4837d25312ebdd9b1bcb808e903"
+      }
+    ]
   },
   {
     "slug": "madan-kamdev-temple-ruins-kamrup",
@@ -2692,10 +2998,19 @@
     "latitude": 26.3197,
     "longitude": 91.7408,
     "summary_en": "Perched atop Dewangiri Hill near Baihata Chariali in Kamrup district, Madan Kamdev is an extraordinary archaeological temple complex often called the 'Khajuraho of Assam'. Spread over 500 metres, its finely sculpted granite ruins depict Uma-Maheshvara, Vishnu, Surya, and celestial figures alongside an active hilltop shrine.",
-    "historical_claim": "Archaeological excavations by the Assam Directorate of Archaeology date the temple complex to the 9th–10th centuries CE under the Pala dynasty of Kamarupa.",
+    "historical_claim": "Analysis of the temples and the idols engraved on the walls, led them to conclude these were constructed from the 10th century to the 12th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Madan_Kamdev",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Analysis of the temples and the idols engraved on the walls, led them to conclude these were constructed from the 10th century to the 12th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Madan_Kamdev",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "abd5a0347e2528ed479e80feae1b61bb8621399a97f9cbbdb2c508e97dee2925"
+      }
+    ]
   },
   {
     "slug": "auniati-satra-majuli",
@@ -2711,10 +3026,19 @@
     "latitude": 26.9402,
     "longitude": 94.1238,
     "summary_en": "Located on the sacred river island of Majuli in the Brahmaputra, Sri Sri Auniati Satra is one of Assam's foremost royal Vaishnava monastic institutions (Raj Satras). Renowned for its grand Namghar, Paalnaam and Apsara dances, and museum of ancient Assamese manuscripts and royal artifacts, it is a premier pilgrimage center.",
-    "historical_claim": "Founded in 1653 CE by Niranjan Pathakdeva under the patronage of Ahom King Sutamla (Jayadhwaj Singha) within the Brahma Sanghati tradition of Ekasarana Dharma.",
+    "historical_claim": "It is usually believed that this satra was established in the year 1653 CE, with the initiative of Ahom king Jayadhwaj Singha, the first head monk or satradhikar being Sri Sri Niranjana Deva Goswami, even though different opinions exist.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Auniati_Satra",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is usually believed that this satra was established in the year 1653 CE, with the initiative of Ahom king Jayadhwaj Singha, the first head monk or satradhikar being Sri Sri Niranjana Deva Goswami, even though different opinions exist.",
+        "source_url": "https://en.wikipedia.org/wiki/Auniati_Satra",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e4f741fac1402ea9e03cf643b0928399c6a138deff04fe7b8d427b50f810f60b"
+      }
+    ]
   },
   {
     "slug": "dakhinpat-satra-majuli",
@@ -2730,10 +3054,19 @@
     "latitude": 26.918,
     "longitude": 94.2667,
     "summary_en": "Situated in the southeastern corner of Majuli river island, Dakhinpat Satra is one of the four principal royal Satras of Assam. Celebrated for its exquisitely carved entrance gate, sacred Jadavrai shrine, and vibrant annual Rasotsava festival, it preserves centuries of Sattriya art and devotion.",
-    "historical_claim": "Established in 1654 CE by Banamali Dev Goswami under the royal patronage of Ahom King Jayadhwaj Singha.",
+    "historical_claim": "Dakhinpat Satra, situated in the south-east corner of Majuli, is one of Assam's best known and principle monastic Satra, established by Banamali Dev Goswami in 1654 under the patronization of Ahom King Jayadhwaj Singha.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dakhinpat_Satra",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dakhinpat Satra, situated in the south-east corner of Majuli, is one of Assam's best known and principle monastic Satra, established by Banamali Dev Goswami in 1654 under the patronization of Ahom King Jayadhwaj Singha.",
+        "source_url": "https://en.wikipedia.org/wiki/Dakhinpat_Satra",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a43964ee0fee710d691ed3c49e10c8ae2d5c0e82b71c21cd8d7fb9e2400348bf"
+      }
+    ]
   },
   {
     "slug": "barpeta-satra-barpeta",
@@ -2749,10 +3082,19 @@
     "latitude": 26.4988,
     "longitude": 90.9668,
     "summary_en": "Barpeta Satra is one of the oldest and most influential Ekasarana Vaishnava monastic centers in Assam, famous for its grand Kirtan Ghar and the eternal earthen lamp (Akshay Banti) burning for centuries. It is renowned nationwide for its spectacular multi-day Doul Utsav (Holi) celebrations.",
-    "historical_claim": "Established in 1505 Saka (1583 CE) by the revered Vaishnava saint Mahapurusha Madhabdev, who entrusted its governance to Mathuradasa Burha Ata.",
+    "historical_claim": "It was established by vaishnavite saint Madhabdev in 1505 shakabda (1583 AD).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Barpeta_Satra",
-    "official_url": "http://barpetasatra.org/"
+    "official_url": "http://barpetasatra.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was established by vaishnavite saint Madhabdev in 1505 shakabda (1583 AD).",
+        "source_url": "https://en.wikipedia.org/wiki/Barpeta_Satra",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ca2290ea89ee879009770fcfd505960fabaad13e6f68dd2caf43b503a5d9381a"
+      }
+    ]
   },
   {
     "slug": "thetha-gohain-than-nalbari",
@@ -2768,10 +3110,19 @@
     "latitude": 26.3324,
     "longitude": 91.4902,
     "summary_en": "Thetha Gohain Than at Dokoha in Nalbari district is a cherished 19th-century Vaishnava shrine dedicated to Child Krishna (locally revered as Thetha Gohain). Devotees from neighboring villages gather here for congregational nam-kirtan, Janmashtami, and annual religious fairs.",
-    "historical_claim": "Established in the late 19th century CE on land donated by Janmi Majumdar of Kamarkuchi, as documented on Wikipedia.",
+    "historical_claim": "The temple was established at the end of the 19th century, on a piece of land donated by the late Janmi Majumdar who was an inhabitant of Kamarkuchi of Nalbari district.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Thetha_Gohain_Than",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was established at the end of the 19th century, on a piece of land donated by the late Janmi Majumdar who was an inhabitant of Kamarkuchi of Nalbari district.",
+        "source_url": "https://en.wikipedia.org/wiki/Thetha_Gohain_Than",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "80b65830f2f09ec5c9e56ec33d10315b316e79467853063f90e32f92aaa1e0ff"
+      }
+    ]
   },
   {
     "slug": "madhab-than-nagaon",
@@ -2787,10 +3138,19 @@
     "latitude": 26.2,
     "longitude": 92.63,
     "summary_en": "Madhab Than in Kampur, Nagaon district, is a peaceful Vaishnava pilgrimage center dedicated to Lord Krishna in central Assam. Surrounded by rural greenery, it serves as an active hub for devotional singing, Bhaona dramas, and regional Vaishnava festivals.",
-    "historical_claim": "Documented in Nagaon's Vaishnava heritage and Wikipedia as an established Krishna pilgrimage center in Kampur.",
+    "historical_claim": "Madhab Than is a pilgrim center dedicated to lord Krishna, one of the main Hindu deities.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Madhab_Than",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Madhab Than is a pilgrim center dedicated to lord Krishna, one of the main Hindu deities.",
+        "source_url": "https://en.wikipedia.org/wiki/Madhab_Than",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "db49090124281ad841cb3dd80304386de624d445dfbaead0c32f932ffb689c05"
+      }
+    ]
   },
   {
     "slug": "deopahar-shiva-temple-golaghat",
@@ -2806,10 +3166,19 @@
     "latitude": 26.602222,
     "longitude": 93.731111,
     "summary_en": "Deopahar (Deoparvat) is a major ancient stone temple site situated atop a hillock inside the Deopani Reserve Forest at Numaligarh in Golaghat district, Assam. Excavated stone architectural blocks, sculptural panels, and a large monolith ceiling slab preserve a rich synthesis of classical Brahmanical iconography and regional Assamese art, maintained with a site museum.",
-    "historical_claim": "Protected as an archaeological park by the Directorate of Archaeology, Government of Assam, the stone temple ruins are dated stylistically to the late medieval/early medieval period and are thought to have been damaged in the 1897 Assam earthquake.",
+    "historical_claim": "The Shiva Linga from the Temple was shifted, and the Baba Than, Numaligarh temple, adjacent to Deopahar, was established in the 19th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Deopahar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Shiva Linga from the Temple was shifted, and the Baba Than, Numaligarh temple, adjacent to Deopahar, was established in the 19th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Deopahar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c320997fb1bf363162e82ece3d3d8e33a21c4a5039a9ce75b115fa7403f6c95b"
+      }
+    ]
   },
   {
     "slug": "gupteswar-temple-singri",
@@ -2844,10 +3213,19 @@
     "latitude": 27.335316,
     "longitude": 94.929407,
     "summary_en": "Moiramora Doul (also known as Moiramora Than) is a historic temple archaeological site on the banks of the Dihing River at Khamtighat in Dibrugarh district, Assam. While only the ancient temple ruins and carved stone sculptures survive from the earlier structure, the active Moiramora Satra continues Vaishnava worship on the sacred precinct.",
-    "historical_claim": "Listed as Assam State Protected Monument S-AS-14, the original Moiramora Doul and its stone sculptural remains are attributed to the medieval Chutia dynasty of eastern Assam.",
+    "historical_claim": "During the reign of the Ahom king Sujinphaa (1675–77 AD), both the king and the premier Atan Burhagohain converted to Nam Dharma and became disciples of the Moiramora Satra.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Moiramora_Doul",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "During the reign of the Ahom king Sujinphaa (1675–77 AD), both the king and the premier Atan Burhagohain converted to Nam Dharma and became disciples of the Moiramora Satra.",
+        "source_url": "https://en.wikipedia.org/wiki/Moiramora_Doul",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f738b054954949cf7007bc3132b769f373bb5a5bf4749529ec0e86b551a353e3"
+      }
+    ]
   },
   {
     "slug": "garh-doul-sonitpur",
@@ -2863,10 +3241,19 @@
     "latitude": 26.646111,
     "longitude": 92.755278,
     "summary_en": "Garh Doul is a fortified ancient brick temple archaeological site situated at Tarajan Kumargaon, about 7 km from Tezpur in Sonitpur district, Assam. Enclosed by a 250 m by 250 m earthen rampart, the site preserves two brick mounds containing the plinth foundations of early medieval Hindu temples.",
-    "historical_claim": "Protected by the Directorate of Archaeology, Government of Assam as State Protected Monument S-AS-95, the brick temple plinths at Garh Doul are dated by archaeologists to the 7th–8th century CE.",
+    "historical_claim": "Excavations and architectural analysis date Garh Doul’s construction to the 7th–8th centuries CE, a period marked by early Brahminical temple building in Assam under local dynasties such as the Varman Dynasty and Salastambha rulers.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Garh_Doul",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Excavations and architectural analysis date Garh Doul’s construction to the 7th–8th centuries CE, a period marked by early Brahminical temple building in Assam under local dynasties such as the Varman Dynasty and Salastambha rulers.",
+        "source_url": "https://en.wikipedia.org/wiki/Garh_Doul",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0feeb443de58e47a55fabb2bd5ac99eb45964d6f58d7618527fe9c2e8f6aa000"
+      }
+    ]
   },
   {
     "slug": "ek-patthar-ghar-maibang",
@@ -2920,10 +3307,19 @@
     "latitude": 27.361667,
     "longitude": 94.563333,
     "summary_en": "Basudev Than, also known as Narowa Satra (originally Laumura Satra), is a historic Vaishnava satra and Vishnu shrine located about 10 kilometers from Dhakuakhana Chariali in Lakhimpur district. Spanning roughly 200 bighas with a dedicated Vasudeva Namghar, it is one of Upper Assam's foremost centers of Vaishnava pilgrimage.",
-    "historical_claim": "Historical records cited in English and Assamese Wikipedia state that Basudev Than was initially established in the 14th century under Chutia king Satyanarayan before evolving into the famed Narowa Satra.",
+    "historical_claim": "Damodar Ata established this satra in the 17th century as Laumura Satra.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Basudev_Than",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Damodar Ata established this satra in the 17th century as Laumura Satra.",
+        "source_url": "https://en.wikipedia.org/wiki/Basudev_Than",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "79644ae24ad727bf11ce57139055369de7b6e6705d4170e156de2b2e8f4f8735"
+      }
+    ]
   },
   {
     "slug": "garamur-satra-majuli",
@@ -3015,10 +3411,19 @@
     "latitude": 26.10656,
     "longitude": 90.70635,
     "summary_en": "Sri Surya Pahar is a major hilly archaeological and sacred site located about 13 km southeast of Goalpara in Assam. Renowned for its extensive clusters of rock-cut Shiva lingas, twelve-armed Vishnu, Surya, Ganesha, and Devi reliefs alongside Buddhist stupas and Jain tirthankara carvings, it is one of Northeast India's most significant ancient religious complexes.",
-    "historical_claim": "Protected by the Archaeological Survey of India as Monument of National Importance N-AS-20; excavations and stylistic studies date its brick temple remains and rock-cut Hindu, Buddhist, and Jain sculptures from roughly the 6th to 12th centuries CE.",
+    "historical_claim": "Some scholars even referred to the accounts of famous Chinese traveler Huen Tsang to claim it was Sri Surya Pahar and not Guwahati that was the ancient land of Pragjyotishpur or Pragjyotisha Kingdom, the capital of the Kingdom of Kumar Bhaskara Varman (600-650).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sri_Surya_Pahar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Some scholars even referred to the accounts of famous Chinese traveler Huen Tsang to claim it was Sri Surya Pahar and not Guwahati that was the ancient land of Pragjyotishpur or Pragjyotisha Kingdom, the capital of the Kingdom of Kumar Bhaskara Varman (600-650).",
+        "source_url": "https://en.wikipedia.org/wiki/Sri_Surya_Pahar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7a03b22529ffc5f3c41ccc3bdfc3a86be25acb42b7d099d2d1aff3df01d9958c"
+      }
+    ]
   },
   {
     "slug": "ghanashyam-house-nati-gosain-dol-sivasagar",
@@ -3034,10 +3439,19 @@
     "latitude": 26.95021,
     "longitude": 94.6181,
     "summary_en": "Ghanashyam House, also known locally as Nati Gosain Dol or Ghanashyam Dol, is a distinctive early 18th-century brick temple-shrine on the western bank of the Joysagar Tank in Sivasagar district. Celebrated for its finely carved terracotta plaques depicting floral motifs and mythological scenes, it represents an important example of Ahom-era brick and terracotta architecture.",
-    "historical_claim": "Protected by the Archaeological Survey of India as Monument of National Importance N-AS-40; historical accounts attribute its early 18th-century construction to the Ahom royal court (Rudra Singha / Rajeswar Singha period) and associate it with the royal architect Ghanashyam.",
+    "historical_claim": "Ghanashyam House or Nati Gosain dol is an early 18th-century brick monument built during the reign of the king Rudra Singha dedicated to the architect Ghanashyam.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ghanashyam_House",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ghanashyam House or Nati Gosain dol is an early 18th-century brick monument built during the reign of the king Rudra Singha dedicated to the architect Ghanashyam.",
+        "source_url": "https://en.wikipedia.org/wiki/Ghanashyam_House",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "dc77eac9d656588015436201e159347a7c71e5ad2cbd5b1fe06bfa43d3dcd84a"
+      }
+    ]
   },
   {
     "slug": "athkheliya-namghar-golaghat",
@@ -3053,10 +3467,19 @@
     "latitude": 26.47,
     "longitude": 94.09,
     "summary_en": "Sri Sri Athkheliya Namghar is one of Assam's most revered Vaishnava pilgrimage centres, located at Bosa Gaon in Golaghat district near the confluence of the Ghiladhari, Mokrong, and Kakodonga rivers. Named after the eight traditional 'khels' (communities) that collectively organized its religious duties, the namghar draws thousands of devotees year-round, especially during the sacred month of Bhadra.",
-    "historical_claim": "According to documented local tradition and its entrance inscription reading 'Sri Sri Athkheliya Hori Mandir', the shrine was collectively maintained by eight Ahom-era khels and formally renamed Sri Sri Athkheliya Namghar after the 1970s under Assamese Vaishnava influence.",
+    "historical_claim": "Before 1970, Sri Sri Athkheliya Namghar was known as Sri Sri Athkhelia Hori Mandir.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Athkheliya_Namghar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Before 1970, Sri Sri Athkheliya Namghar was known as Sri Sri Athkhelia Hori Mandir.",
+        "source_url": "https://en.wikipedia.org/wiki/Athkheliya_Namghar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9f9f8531a60269c3206832d1862d97439650ef151b83d9d6777b2f468db7d592"
+      }
+    ]
   },
   {
     "slug": "patbausi-satra-barpeta",
@@ -3205,10 +3628,19 @@
     "latitude": 26.83065,
     "longitude": 94.1788,
     "summary_en": "Shanti Ashram, formally known as the Assam Bangiya Saraswata Matha, is a historic Hindu monastic temple and pilgrimage centre located at Kumarveti Chapori village in Kokilamukh, Jorhat district. Situated near the Brahmaputra river north of Jorhat town, the matha follows the Dashanami Saraswati Smarta tradition and attracts pilgrims for Akshaya Tritiya and annual utsavas.",
-    "historical_claim": "Documented on English Wikipedia as having been founded by Swami Nigamananda Paramahansa on Akshaya Tritiya in 1319 BS (1912 CE) on 80 bighas of land at Kokilamukh, completing its centenary in May 2011.",
+    "historical_claim": "Shanti Ashram ( Assamese: শান্তি আশ্ৰম ) ( Hindi: शांति आश्रम ), now known as \"Saraswata Matha\" or \"Assam Bongiya Saraswata Matha\" founded by Swami Nigamananda on the occasion of Akshay Tritiya at Kokilamukh on 5th Baisakh 1319 B.S.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shanti_Ashram",
-    "official_url": null
+    "official_url": "http://www.absmath.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shanti Ashram ( Assamese: শান্তি আশ্ৰম ) ( Hindi: शांति आश्रम ), now known as \"Saraswata Matha\" or \"Assam Bongiya Saraswata Matha\" founded by Swami Nigamananda on the occasion of Akshay Tritiya at Kokilamukh on 5th Baisakh 1319 B.S.",
+        "source_url": "https://en.wikipedia.org/wiki/Shanti_Ashram",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ef96f338415195129627a680734a8ac7794b766fd26d699e5dae1574b0eaad06"
+      }
+    ]
   },
   {
     "slug": "iskcon-guwahati-kamrup-metropolitan",
@@ -3224,10 +3656,19 @@
     "latitude": 26.158777,
     "longitude": 91.696193,
     "summary_en": "ISKCON Guwahati (Sri Sri Rukmini Krishna Temple) is a major Gaudiya Vaishnava temple and cultural centre operated by the International Society for Krishna Consciousness in Guwahati, Assam. The temple conducts daily arati, Bhagavad Gita classes, prasadam distribution, and large annual Janmashtami and Ratha Yatra celebrations.",
-    "historical_claim": "Listed in the official global ISKCON Centres directory as the principal Guwahati temple centre of the International Society for Krishna Consciousness.",
+    "historical_claim": "ISKCON Centres is the official global centres directory of the International Society for Krishna Consciousness, and includes temples and other centers that are officially recognized as ISKCON Organizations.",
     "evidence_level": "C",
     "source_url": "https://centres.iskcon.org/centre/iskcon-guwahati/",
-    "official_url": "https://centres.iskcon.org/centre/iskcon-guwahati/"
+    "official_url": "https://centres.iskcon.org/centre/iskcon-guwahati/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ISKCON Centres is the official global centres directory of the International Society for Krishna Consciousness, and includes temples and other centers that are officially recognized as ISKCON Organizations.",
+        "source_url": "https://centres.iskcon.org/centre/iskcon-guwahati/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d7b63f2725ba3416259f9793c018d493d2200f85c67b045bbecfc8d3cb5721f5"
+      }
+    ]
   },
   {
     "slug": "sonai-kali-temple-cachar",
@@ -3661,10 +4102,19 @@
     "latitude": 27.021667,
     "longitude": 93.863889,
     "summary_en": "Sri Sri Madhavdev Janmasthan at Letekupukhuri in Narayanpur, Lakhimpur district, is a revered Vaishnava pilgrimage shrine marking the 1489 CE birthplace of Mahapurush Sri Sri Madhavdev, chief disciple of Srimanta Sankardev. Featuring a traditional namghar and manikut, it attracts devotees from across Assam during Madhavdev Janmotsav, Tithi, and Bhadra month kirtans.",
-    "historical_claim": "Biographical Assamese Vaishnava chronicles (Charit Puthis) and regional histories identify Letekupukhuri in Narayanpur as the birthplace of Sri Sri Madhavdev in 1489 CE under the shelter of Sutiya official Harasinga Bora.",
+    "historical_claim": "Madhavdev (May 1489–1596) is an important preceptor of the Ekasarana Dharma known for his loyalty to his guru, Srimanta Sankardev as well as his artistic brilliance.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Madhavdev",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Madhavdev (May 1489–1596) is an important preceptor of the Ekasarana Dharma known for his loyalty to his guru, Srimanta Sankardev as well as his artistic brilliance.",
+        "source_url": "https://en.wikipedia.org/wiki/Madhavdev",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c49f14221c881e1236b0b714cde75c61a3caf368e225886e8c5575e30f0ebe72"
+      }
+    ]
   },
   {
     "slug": "sri-sri-bengenaati-satra-majuli",

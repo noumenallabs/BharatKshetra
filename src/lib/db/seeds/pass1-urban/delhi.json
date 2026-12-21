@@ -13,10 +13,19 @@
     "latitude": 28.6125,
     "longitude": 77.2772,
     "summary_en": "Monumental BAPS carved pink sandstone and marble temple complex showcasing traditional Hindu art and devotion in East Delhi.",
-    "historical_claim": "Consecrated and inaugurated on 6 November 2005 by Pramukh Swami Maharaj in the presence of President A. P. J. Abdul Kalam.",
+    "historical_claim": "Under the temple's central dome lies the 3.4 metres (11 ft) high murti of Swaminarayan seated in abhayamudra to whom the temple is dedicated.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Delhi)",
-    "official_url": "https://akshardham.com/"
+    "official_url": "https://akshardham.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Under the temple's central dome lies the 3.4 metres (11 ft) high murti of Swaminarayan seated in abhayamudra to whom the temple is dedicated.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Delhi)",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f56ca990236386bf18de2141b1bb14be27cbbcfc3384c85c81edf85feea823fb"
+      }
+    ]
   },
   {
     "slug": "laxminarayan-birla-mandir-delhi",
@@ -32,10 +41,19 @@
     "latitude": 28.6327,
     "longitude": 77.1989,
     "summary_en": "Iconic Nagara-style temple dedicated to Lakshmi and Vishnu, renowned as New Delhi's first major twentieth-century Hindu shrine.",
-    "historical_claim": "Built between 1933 and 1939 by Baldeo Das and Jugal Kishore Birla and inaugurated by Mahatma Gandhi on condition of universal caste entry.",
+    "historical_claim": "The construction of the temple dedicated to Laxmi Narayana started in 1933, built by industrialist and philanthropist, Baldeo Das Birla and his son Jugal Kishore Birla of the Birla family, thus, the temple is also known as Birla Temple.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Laxminarayan_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The construction of the temple dedicated to Laxmi Narayana started in 1933, built by industrialist and philanthropist, Baldeo Das Birla and his son Jugal Kishore Birla of the Birla family, thus, the temple is also known as Birla Temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Laxminarayan_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "19e0d6b591beb6ed5eb7649309980e451e8c3a4cac1a74fcc2a9b88cb220d536"
+      }
+    ]
   },
   {
     "slug": "kalkaji-mandir-delhi",
@@ -108,10 +126,19 @@
     "latitude": 28.525,
     "longitude": 77.1825,
     "summary_en": "Ancient pre-Sultanate Devi shrine near the Qutb complex central to Delhi's interfaith Phool Walon Ki Sair festival.",
-    "historical_claim": "Mehrauli is cited as Yoginipura in 12th-century Jain texts; the present temple was rebuilt in 1827 by Lala Sethmal under Akbar II.",
+    "historical_claim": "Yogmaya Temple, also Jogmaya temple, is a Hindu temple dedicated to the goddess Yogmaya, also considered to be a sister of Krishna as she took avatar as Vindhyavasini, and situated in Mehrauli, Delhi, India, close to the Qutb complex.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Yogmaya_Temple,_Delhi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Yogmaya Temple, also Jogmaya temple, is a Hindu temple dedicated to the goddess Yogmaya, also considered to be a sister of Krishna as she took avatar as Vindhyavasini, and situated in Mehrauli, Delhi, India, close to the Qutb complex.",
+        "source_url": "https://en.wikipedia.org/wiki/Yogmaya_Temple,_Delhi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "90bb34d9633c8d74f51a70bcac02246b2de2ee194b4ce7bf83163539801b94b0"
+      }
+    ]
   },
   {
     "slug": "hanuman-mandir-connaught-place",
@@ -127,10 +154,19 @@
     "latitude": 28.63,
     "longitude": 77.215,
     "summary_en": "Historic Bala Hanuman shrine on Baba Kharak Singh Marg known for its self-manifested idol and crescent-topped shikhara.",
-    "historical_claim": "The present temple structure was reconstructed in 1724 CE by Maharaja Sawai Jai Singh II of Amber alongside Jantar Mantar.",
+    "historical_claim": "It is believed that Tulsidas (1532–1623), who wrote Ramacharitamanas (popularly known as Tulsi Ramayan ) and penned the famous Hanuman Chalisa hymns in praise of Hanuman, visited this temple in Delhi.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Hanuman_Temple,_Connaught_Place",
-    "official_url": null
+    "official_url": "http://www.hanumantempledelhi.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is believed that Tulsidas (1532–1623), who wrote Ramacharitamanas (popularly known as Tulsi Ramayan ) and penned the famous Hanuman Chalisa hymns in praise of Hanuman, visited this temple in Delhi.",
+        "source_url": "https://en.wikipedia.org/wiki/Hanuman_Temple,_Connaught_Place",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d62b5203ab84db3e5a7da0567f4c08c57b9405ffabf4d0db2ecbd3661aa446f9"
+      }
+    ]
   },
   {
     "slug": "gauri-shankar-temple-chandni-chowk",
@@ -165,10 +201,19 @@
     "latitude": 28.5581,
     "longitude": 77.2433,
     "summary_en": "Modernist hilltop Vaishnava temple and Vedic cultural complex housing the Astounding Bhagavad Gita in East of Kailash.",
-    "historical_claim": "Designed by architect Achyut Kanvinde and inaugurated on 5 April 1998 by Prime Minister Atal Bihari Vajpayee.",
+    "historical_claim": "Sri Sri Radha Parthasarathi Mandir, generally known as the ISKCON Temple Delhi, is a Hindu temple dedicated to Krishna and Radha in the form of Radha Parthasarathi.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Delhi",
-    "official_url": "https://www.iskcondelhi.com/"
+    "official_url": "https://www.iskcondelhi.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sri Sri Radha Parthasarathi Mandir, generally known as the ISKCON Temple Delhi, is a Hindu temple dedicated to Krishna and Radha in the form of Radha Parthasarathi.",
+        "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Delhi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "861f878e54ab1a88f7d22abcc132902de2e01280a1653bee8c98b070364c08a5"
+      }
+    ]
   },
   {
     "slug": "uttara-swamimalai-malai-mandir-delhi",
@@ -184,10 +229,19 @@
     "latitude": 28.5675,
     "longitude": 77.1656,
     "summary_en": "Chola-style granite hilltop shrine dedicated to Lord Murugan serving Delhi's South Indian and broader Hindu communities.",
-    "historical_claim": "Foundation laid on 8 September 1965 under PM Lal Bahadur Shastri; main Swaminatha shrine consecrated on 7 June 1973.",
+    "historical_claim": "A North Indian replica of the Swamimalai temple near Kumbakonam in Tamil Nadu, the temple is primarily dedicated to Lord Swaminatha (more commonly known as Lord Murugan), most revered by the religious Hindus of Tamil and other South Indian community in the city.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Uttara_Swami_Malai_Temple",
-    "official_url": "https://malaimandir.org.in/"
+    "official_url": "https://malaimandir.org.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A North Indian replica of the Swamimalai temple near Kumbakonam in Tamil Nadu, the temple is primarily dedicated to Lord Swaminatha (more commonly known as Lord Murugan), most revered by the religious Hindus of Tamil and other South Indian community in the city.",
+        "source_url": "https://en.wikipedia.org/wiki/Uttara_Swami_Malai_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4350d1f6e92fd93bb499ca06672e185429d6118e3b84e263648f55c086e16848"
+      }
+    ]
   },
   {
     "slug": "st-sebastian-s-church-delhi",
@@ -393,10 +447,19 @@
     "latitude": 28.553325,
     "longitude": 77.2586,
     "summary_en": "Lotus Temple is a bahá'í House of Worship in Delhi, India.",
-    "historical_claim": "Wikidata records temple inception circa 1986 CE (Q940843).",
+    "historical_claim": "It was dedicated on 24 December 1986 and opened to the public on 1 January 1987.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Lotus_Temple",
-    "official_url": "http://www.bahai.in/house-of-worship"
+    "official_url": "http://www.bahai.in/house-of-worship",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was dedicated on 24 December 1986 and opened to the public on 1 January 1987.",
+        "source_url": "https://en.wikipedia.org/wiki/Lotus_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "df2c4206c95f74f32341390f07d3bc6d22b0c207b456a84fffd662e9482bb2b9"
+      }
+    ]
   },
   {
     "slug": "chhatarpur-temple-delhi",
@@ -507,10 +570,19 @@
     "latitude": 28.662652,
     "longitude": 77.242431,
     "summary_en": "Nili Chhatri Mandir is an ancient Shiva temple situated in the Yamuna Bazar area of Old Delhi near Salimgarh Fort and Nigambodh Ghat along the banks of the Yamuna River. Named after its distinctive blue-tiled dome, it remains a revered Shaiva shrine attracting devotees on Mondays and Maha Shivaratri.",
-    "historical_claim": "Local tradition attributes the founding of Nili Chhatri Mandir and the adjacent Nigambodh Ghat to Yudhishthira of the Mahabharata, who is said to have performed an Ashvamedha Yajna here.",
+    "historical_claim": "Nili Chhatri Temple (Neeli Chhatri) is an ancient Hindu temple in Old Delhi, India dedicated to Shiva.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Nili_Chhatri",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Nili Chhatri Temple (Neeli Chhatri) is an ancient Hindu temple in Old Delhi, India dedicated to Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Nili_Chhatri",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "45d40dc773b5247cf7a840c529b29ad947e0ab757abf86cf6dc17516d5d3e55a"
+      }
+    ]
   },
   {
     "slug": "shani-mandir-new-delhi",
@@ -1096,10 +1168,19 @@
     "latitude": 28.671533,
     "longitude": 77.200527,
     "summary_en": "Shani Mandir at Roshanara Garden stands along Roshanara Road near the historic Mughal-era Roshanara Bagh in North Delhi. Dedicated to Lord Shani, the neighborhood shrine attracts devotees especially on Saturdays and Shani Amavasya for oil offerings, lamp lighting, and Navagraha prayers.",
-    "historical_claim": "Located adjacent to the 17th-century Roshanara Bagh precinct in North Delhi; the present Shani shrine is a modern community temple attested in urban mapping records with no dated foundation inscription.",
+    "historical_claim": "Today the garden holds a white marble pavilion built in memory of princess Roshanara, who died in 1671 and was buried there.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Roshanara_Bagh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Today the garden holds a white marble pavilion built in memory of princess Roshanara, who died in 1671 and was buried there.",
+        "source_url": "https://en.wikipedia.org/wiki/Roshanara_Bagh",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "70c4beae8dcd5f80f987bf675596e82f77f914dbcd77e9e20bfbc6b1f67913cc"
+      }
+    ]
   },
   {
     "slug": "palam-shiv-mandir-new-delhi",
@@ -1115,10 +1196,19 @@
     "latitude": 28.584233,
     "longitude": 77.091285,
     "summary_en": "Palam Shiv Mandir is a neighborhood Shaiva temple in historic Palam in South West Delhi dedicated to Lord Shiva. It serves the Palam community for daily Shivalinga worship, Shravan Kanwar offerings, and Maha Shivaratri observances.",
-    "historical_claim": "Located within Palam, a historically documented village in South West Delhi, though the present temple structure is maintained by modern community patronage.",
+    "historical_claim": "Palam is listed in the Ain-i-Akbari as a pargana under Delhi sarkar, producing a revenue of 5,726,787 dams for the imperial treasury and supplying a force of 1000 infantry and 70 cavalry.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Palam",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Palam is listed in the Ain-i-Akbari as a pargana under Delhi sarkar, producing a revenue of 5,726,787 dams for the imperial treasury and supplying a force of 1000 infantry and 70 cavalry.",
+        "source_url": "https://en.wikipedia.org/wiki/Palam",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "603db30d2165dab4b9f1db39fed05e71a88b694b39953a3211fbff89a6c831ed"
+      }
+    ]
   },
   {
     "slug": "shree-radha-krishna-mandir-new-delhi",
@@ -1403,7 +1493,7 @@
     "historical_claim": "Established in central New Delhi as part of the Arya Samaj movement founded by Swami Dayananda Saraswati in 1875, with its present Hanuman Road premises documented in modern civic records.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Arya_Samaj",
-    "official_url": null
+    "official_url": "https://www.aryasamaj.org/"
   },
   {
     "slug": "shri-chamatkari-hanuman-mandir-new-delhi",
@@ -2198,10 +2288,19 @@
     "latitude": 28.729032,
     "longitude": 77.173714,
     "summary_en": "Shri Siddha Baba Balak Nathan Ji Mandir is a North Delhi shrine near Majlis Park and Adarsh Nagar dedicated to Baba Balak Nath, a North Indian ascetic deity revered as an incarnation of Kartikeya (Skanda). Devotees gather especially on Sundays and during the Chaitra pilgrimage season for bhajans, rot prasad offerings, and community langar.",
-    "historical_claim": "Part of the broader Himachal-Punjabi Baba Balak Nath devotional network established in North Delhi neighbourhoods; documented in local geospatial records without an archival founding inscription.",
+    "historical_claim": "Baba Balak Nath is a Hindu deity, who is worshiped in the North-Indian state of Himachal Pradesh and Punjab.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Baba_Balak_Nath",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Baba Balak Nath is a Hindu deity, who is worshiped in the North-Indian state of Himachal Pradesh and Punjab.",
+        "source_url": "https://en.wikipedia.org/wiki/Baba_Balak_Nath",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "aca315389a35ccbf499e14ba3bd68f4fd250d510a0e42eaaf08433d486d56277"
+      }
+    ]
   },
   {
     "slug": "prachin-shri-maharshi-valmiki-mandir-new-delhi",
@@ -2597,10 +2696,19 @@
     "latitude": 28.637425,
     "longitude": 77.304227,
     "summary_en": "Shri Hinglaj Bhawani Mandir is a Shakta shrine located in East Delhi dedicated to Goddess Hinglaj Bhawani, a revered form of Shakti whose primary Shakti Peetha lies in Balochistan. Devotees offer daily prayers here with heightened attendance during Chaitra and Sharadiya Navaratri.",
-    "historical_claim": "Dedicated to Hinglaj Mata in the Shakta tradition, this East Delhi temple continues the devotion of communities connected to the ancient Hinglaj pilgrimage.",
+    "historical_claim": "Other temples dedicated to the goddess exist in neighbouring Indian states Gujarat, Rajasthan and Maharastra, including a 13th century temple in Hinglajgarh.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Hinglaj_Mata_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Other temples dedicated to the goddess exist in neighbouring Indian states Gujarat, Rajasthan and Maharastra, including a 13th century temple in Hinglajgarh.",
+        "source_url": "https://en.wikipedia.org/wiki/Hinglaj_Mata_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "42c38224cfbac009e195c4859b5c14620b7a1343cd132ea24d10128315d9b498"
+      }
+    ]
   },
   {
     "slug": "hanumanji-mandir-sadh-nagar-new-delhi",
@@ -2730,10 +2838,19 @@
     "latitude": 28.503315,
     "longitude": 77.178762,
     "summary_en": "Shri Aadya Katyayani Shakti Peeth, widely known as Chhatarpur Mandir, is a sprawling marble temple complex spread across 70 acres in South Delhi dedicated to Goddess Katyayani. Blending North and South Indian architectural styles, it houses over twenty shrines and draws massive crowds during Navaratri.",
-    "historical_claim": "The temple complex was established in 1974 by Sant Baba Nagpal Ji, whose samadhi shrine stands within the Shiv-Gauri Nageshwar Mandir premises inside the complex.",
+    "historical_claim": "The temple was established in 1974, by Baba Sant Nagpal ji, who died in 1998.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Chhatarpur_Temple",
-    "official_url": "https://www.chhattarpurmandir.org/"
+    "official_url": "https://www.chhattarpurmandir.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was established in 1974, by Baba Sant Nagpal ji, who died in 1998.",
+        "source_url": "https://en.wikipedia.org/wiki/Chhatarpur_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a6d60a5f4d57f27b8d5b13efc21ba69d79bed199dc77ae0b14d9fcb40633fe35"
+      }
+    ]
   },
   {
     "slug": "sheetla-mata-mandir-new-delhi",
@@ -3281,10 +3398,19 @@
     "latitude": 28.578275,
     "longitude": 77.334839,
     "summary_en": "Noida Kalibari is a prominent Bengali Shakta temple and cultural center located in Sector 26, Noida in the Delhi National Capital Region. Dedicated to Goddess Dakshina Kali alongside shrines to Shiva and Radha Krishna, the temple serves as a major hub for Durga Puja, Kali Puja, and community gatherings across eastern Delhi NCR.",
-    "historical_claim": "Established by the Bengali community of Noida and eastern Delhi NCR in Sector 26, Noida Kalibari is documented in OpenStreetMap and regional civic records as a major Shakta temple and cultural institution.",
+    "historical_claim": "Situated in the floodplain region between the Yamuna and the Hindon rivers, the city was established in 1976, and is regarded as one of the most systematically planned cities in India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Noida",
-    "official_url": null
+    "official_url": "https://www.noidaauthorityonline.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Situated in the floodplain region between the Yamuna and the Hindon rivers, the city was established in 1976, and is regarded as one of the most systematically planned cities in India.",
+        "source_url": "https://en.wikipedia.org/wiki/Noida",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "445c21564722065e311c3c157fdb57362485266d7d294694799468866729453a"
+      }
+    ]
   },
   {
     "slug": "bhumiya-new-delhi",
@@ -4041,10 +4167,19 @@
     "latitude": 28.603422,
     "longitude": 77.298458,
     "summary_en": "Uttara Guruvayurappan Temple in Pocket 3, Mayur Vihar Phase-I, is a prominent Vaishnava temple built in traditional Kerala temple architecture with tiled roofs, copper-clad dwajasthambam, and granite sanctum. Dedicated to Lord Krishna worshipped in the form of Guruvayurappan of Kerala, it also includes subordinate shrines to Ganapati, Ayyappa, and Devi, and serves as a major devotional center for Malayali and Tamil communities in Delhi.",
-    "historical_claim": "Founded by the Arsha Dharma Parishad on 17 May 1983 and consecrated in traditional Kerala tantric style by 1989, as documented in temple records and Wikipedia.",
+    "historical_claim": "The temple is dedicated to Shri Krishna, who is worshiped as Guruvayurappan, the deity of the famous Sri Krishna Temple in Guruvayur town in the state of Kerala.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Uttara_Guruvayurappan_Temple",
-    "official_url": "https://www.uttaraguruvayurappan.org/"
+    "official_url": "https://www.uttaraguruvayurappan.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Shri Krishna, who is worshiped as Guruvayurappan, the deity of the famous Sri Krishna Temple in Guruvayur town in the state of Kerala.",
+        "source_url": "https://en.wikipedia.org/wiki/Uttara_Guruvayurappan_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "cbda3c3b80b60beb10a96440711a14a056ff70326d38165114a5023152b183b1"
+      }
+    ]
   },
   {
     "slug": "shri-harihar-udaseen-ashram-new-delhi",
@@ -4079,10 +4214,19 @@
     "latitude": 28.536768,
     "longitude": 77.247528,
     "summary_en": "Chittaranjan Park Kali Mandir is a celebrated Shakta temple and Bengali cultural center set on a low rocky hillock in Chittaranjan Park, South East Delhi. The complex features terracotta-adorned shrines dedicated to Goddess Kali, Lord Shiva, and Radha Krishna, and is one of Delhi's foremost venues for traditional Bengali Durga Puja, Kali Puja, and Saraswati Puja celebrations.",
-    "historical_claim": "Managed by the Chittaranjan Park Kali Mandir Society, the site began as a Shiva shrine in 1973, hosted its first Durga Puja in 1977, and added the main Kali, Shiva, and Radha Krishna temples in 1984.",
+    "historical_claim": "Built on a small hill, it started as a Shiv temple in 1973, which still stands within the complex, the larger shrines dedicated to goddess Kali, Shiva, and Radhakrishna were added in 1984.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Chittaranjan_Park_Kali_Mandir",
-    "official_url": "https://crparkkalimandir.org/"
+    "official_url": "https://crparkkalimandir.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Built on a small hill, it started as a Shiv temple in 1973, which still stands within the complex, the larger shrines dedicated to goddess Kali, Shiva, and Radhakrishna were added in 1984.",
+        "source_url": "https://en.wikipedia.org/wiki/Chittaranjan_Park_Kali_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "90c49763fd48cf4fab70711494fedfd63949e7e7adf665b1bea8e1f4181cd870"
+      }
+    ]
   },
   {
     "slug": "shree-aadha-katyayni-shaktipith-temple-new-delhi",
@@ -4136,10 +4280,19 @@
     "latitude": 28.553345,
     "longitude": 77.199965,
     "summary_en": "Shri Jagannath Temple in Hauz Khas, New Delhi, is a prominent Kalinga-style shrine built by the Odia community and dedicated to Lord Jagannath along with Balabhadra and Subhadra. It is renowned for its vibrant annual Rath Yatra procession that draws thousands of devotees from across the National Capital Region.",
-    "historical_claim": "Established in the late 1960s by the Shri Neelachal Seva Sangha of Delhi's Odia community, modeled on the architectural and ritual traditions of Puri.",
+    "historical_claim": "The Jagannath Temple in Delhi, India is a modern temple built by the Odia community of Delhi dedicated to the Hindu God Jagannath.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Delhi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Jagannath Temple in Delhi, India is a modern temple built by the Odia community of Delhi dedicated to the Hindu God Jagannath.",
+        "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Delhi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "01bfde623462bcd9bc0769e10d56e32ac468cd6e2bf8650147db3a7f57c0a2cc"
+      }
+    ]
   },
   {
     "slug": "gulabi-shiv-mandir-new-delhi",
@@ -4896,10 +5049,19 @@
     "latitude": 28.5703,
     "longitude": 77.247205,
     "summary_en": "Sant Kanwar Ram Mandir is a community shrine on Shiv Mandir Marg in Lajpat Nagar II, South East Delhi, honoring the revered Sindhi saint-poet Bhagat Kanwar Ram alongside Hindu deities. Established by the Sindhi refugee community that settled in Lajpat Nagar after Partition, it hosts devotional bhajans, satsang, and annual commemorations.",
-    "historical_claim": "Dedicated to Bhagat Kanwar Ram (1885–1939) in Lajpat Nagar, a South Delhi colony developed in the 1950s for Partition refugees; no pre-modern inscription is associated with the site.",
+    "historical_claim": "Kanwar Ram was born to Tarachand Morira and Tirath Bai on 13 April 1885 in the Jarwar village of Sukkur (Sakhar) district in Sind, British India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sant_Kanwar_Ram",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kanwar Ram was born to Tarachand Morira and Tirath Bai on 13 April 1885 in the Jarwar village of Sukkur (Sakhar) district in Sind, British India.",
+        "source_url": "https://en.wikipedia.org/wiki/Sant_Kanwar_Ram",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "46151af53a8608d074b0b8b5ad37125f8f3b25c75dc326f6cf1382ef2dac2aaf"
+      }
+    ]
   },
   {
     "slug": "shri-anandpur-satsang-bhawan-new-delhi",
@@ -5542,10 +5704,19 @@
     "latitude": 28.566108,
     "longitude": 77.250023,
     "summary_en": "Shri Sheetala Mata Mandir is a Shakta shrine located along Mahatma Gandhi Marg (Ring Road) near Lajpat Nagar in South Delhi, dedicated to Goddess Sheetala, revered as a protector against illness. Devotees visit especially on Sheetala Ashtami (Basoda) and during Navaratri.",
-    "historical_claim": "Dedicated to Goddess Sheetala in accordance with North Indian Shakta folk tradition, this South Delhi shrine observes annual Basoda and Navaratri rituals.",
+    "historical_claim": "The earliest Bengali language poems on Shitala were composed in Saptagram in 1690. 18th-century compositions from Midnapore, West Bengal led to Shitala's increasing prominence in religious worship.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shitala",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The earliest Bengali language poems on Shitala were composed in Saptagram in 1690. 18th-century compositions from Midnapore, West Bengal led to Shitala's increasing prominence in religious worship.",
+        "source_url": "https://en.wikipedia.org/wiki/Shitala",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0b9ab0d4f32a1010d74e7accb109d17dd9c2107ffbbd2d9412aeac6ef3e236d9"
+      }
+    ]
   },
   {
     "slug": "shri-mokshdata-new-delhi",
@@ -6112,10 +6283,19 @@
     "latitude": 28.607228,
     "longitude": 77.301846,
     "summary_en": "Kali Bari Mayur Vihar is a well-known Bengali Hindu temple dedicated to Goddess Kali located in Mayur Vihar Phase I, East Delhi. Functioning as a vibrant religious and cultural hub for the East Delhi Bengali community, it hosts grand Durga Puja, Kali Puja, and Saraswati Puja celebrations every year.",
-    "historical_claim": "Established by the Bengali resident community of Mayur Vihar Phase I in East Delhi, the temple follows traditional Bengali Shakta worship and festival calendars.",
+    "historical_claim": "The 5.5 km-long Chilla elevated corridor Mahamaya Flyover in Noida Sector 18 and Mayur Vihar is set to be ready in 2022 with a reduced project cost of Rs. 605 crore.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Mayur_Vihar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The 5.5 km-long Chilla elevated corridor Mahamaya Flyover in Noida Sector 18 and Mayur Vihar is set to be ready in 2022 with a reduced project cost of Rs. 605 crore.",
+        "source_url": "https://en.wikipedia.org/wiki/Mayur_Vihar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2ba3de9bb1db5ab0dac4f7ec3a8139290db10a59e598447cf88de1ebf10c38de"
+      }
+    ]
   },
   {
     "slug": "ram-mandir-mayur-vihar-new-delhi",
@@ -6131,10 +6311,19 @@
     "latitude": 28.606639,
     "longitude": 77.299656,
     "summary_en": "Ram Mandir Mayur Vihar is a community Hindu temple situated in Mayur Vihar Phase I, East Delhi, dedicated to Lord Rama along with Sita, Lakshmana, and Hanuman. The temple hosts regular Sundarkand recitations, Ramayana discourses, and festive gatherings during Ram Navami and Diwali.",
-    "historical_claim": "Developed as a neighbourhood place of worship in Mayur Vihar Phase I, the shrine serves East Delhi residents with daily aarti and annual Ram Navami observances.",
+    "historical_claim": "The 5.5 km-long Chilla elevated corridor Mahamaya Flyover in Noida Sector 18 and Mayur Vihar is set to be ready in 2022 with a reduced project cost of Rs. 605 crore.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Mayur_Vihar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The 5.5 km-long Chilla elevated corridor Mahamaya Flyover in Noida Sector 18 and Mayur Vihar is set to be ready in 2022 with a reduced project cost of Rs. 605 crore.",
+        "source_url": "https://en.wikipedia.org/wiki/Mayur_Vihar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2ba3de9bb1db5ab0dac4f7ec3a8139290db10a59e598447cf88de1ebf10c38de"
+      }
+    ]
   },
   {
     "slug": "kali-badi-mandir-new-delhi",
@@ -6169,10 +6358,19 @@
     "latitude": 28.673273,
     "longitude": 77.187285,
     "summary_en": "Gulabi Bagh Temple is a community Hindu temple located in the Gulabi Bagh residential colony near Shastri Nagar in North Delhi. Enshrining multiple Sanatana deities, it anchors neighbourhood spiritual life with daily aarti, bhajan sessions, and major Hindu festival observances including Navaratri and Janmashtami.",
-    "historical_claim": "Serves the government and residential colony of Gulabi Bagh in North Delhi as a local Sanatana community temple.",
+    "historical_claim": "Approximately two acres of the park will be redesigned and built to support physical fitness activities for adults and children.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gulabi_Bagh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Approximately two acres of the park will be redesigned and built to support physical fitness activities for adults and children.",
+        "source_url": "https://en.wikipedia.org/wiki/Gulabi_Bagh",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f05f0166d26b5bad3bddab3be29b1e518d2775da8843fbc9a4cf7630564cc7b2"
+      }
+    ]
   },
   {
     "slug": "sain-bhagat-shiv-mandir-narayani-dham-new-delhi",
@@ -6340,10 +6538,19 @@
     "latitude": 28.630331,
     "longitude": 77.197245,
     "summary_en": "New Delhi Kali Bari is a historic Hindu temple dedicated to Goddess Kali and a premier center of Bengali culture situated on Mandir Marg beside the Laxminarayan (Birla) Mandir in New Delhi. Modeled after the Kalighat Kali Temple of Kolkata, it features a library, guest house, and community hall, and hosts one of the capital's oldest and most traditional Durga Puja celebrations.",
-    "historical_claim": "Established in the 1930s on one acre allotted on Mandir Marg for Delhi's Bengali community, with its managing committee formalized in 1935 under Subhas Chandra Bose as its first president.",
+    "historical_claim": "New Delhi Kali Bari is a Hindu temple dedicated to Goddess Kali and the center for Bengali culture in New Delhi, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/New_Delhi_Kali_Bari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "New Delhi Kali Bari is a Hindu temple dedicated to Goddess Kali and the center for Bengali culture in New Delhi, India.",
+        "source_url": "https://en.wikipedia.org/wiki/New_Delhi_Kali_Bari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f9c2b46ba1e2fcbe8ea6366d9b3f2f6a8ac17ab61e9c26993f0bbe3a9422d487"
+      }
+    ]
   },
   {
     "slug": "shani-dham-temple-asola",
@@ -6359,10 +6566,19 @@
     "latitude": 28.460434,
     "longitude": 77.190823,
     "summary_en": "Shani Dham Temple is a prominent shrine dedicated to Lord Shani located along Sant Shri Nagpal Marg in Fatehpur Beri, Asola, on the southern edge of Delhi. Divided into eastern and western precincts, the complex houses a monumental natural-rock statue of Lord Shani alongside shrines to other deities and draws thousands of worshippers on Saturdays and Shani Amavasya.",
-    "historical_claim": "The temple's monumental rock-carved idol of Lord Shani was formally unveiled on 31 May 2003, as recorded in published news reports and Wikipedia.",
+    "historical_claim": "Shani Dham Temple is a temple dedicated to the Hindu deity Shani.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shani_Dham_Temple",
-    "official_url": "https://www.shanidham.org/"
+    "official_url": "https://www.shanidham.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shani Dham Temple is a temple dedicated to the Hindu deity Shani.",
+        "source_url": "https://en.wikipedia.org/wiki/Shani_Dham_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a89a896af8ab578a04c3af5655744528b3ca82a3a04307717b4b0869232c83f5"
+      }
+    ]
   },
   {
     "slug": "prachin-bhairav-mandir-govindpuri",
@@ -6435,10 +6651,19 @@
     "latitude": 28.6305,
     "longitude": 77.2008,
     "summary_en": "New Delhi Kali Bari on Mandir Marg, situated immediately adjacent to Laxminarayan (Birla) Mandir, is a historic Hindu temple dedicated to Goddess Kali and a major center of Bengali culture in the national capital. Its idol is modeled on the Kalighat Kali Temple in Kolkata, and its annual Durga Puja and Kali Puja celebrations are among the oldest in Delhi.",
-    "historical_claim": "Established in the 1930s on one acre of land allotted on Mandir Marg, with its mandir committee formalized in 1935 under Subhas Chandra Bose as its first president.",
+    "historical_claim": "New Delhi Kali Bari is a Hindu temple dedicated to Goddess Kali and the center for Bengali culture in New Delhi, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/New_Delhi_Kali_Bari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "New Delhi Kali Bari is a Hindu temple dedicated to Goddess Kali and the center for Bengali culture in New Delhi, India.",
+        "source_url": "https://en.wikipedia.org/wiki/New_Delhi_Kali_Bari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f9c2b46ba1e2fcbe8ea6366d9b3f2f6a8ac17ab61e9c26993f0bbe3a9422d487"
+      }
+    ]
   },
   {
     "slug": "kilkari-baba-bhairavnath-mandir-new-delhi",
@@ -7423,10 +7648,19 @@
     "latitude": 28.66465,
     "longitude": 77.236923,
     "summary_en": "Nigambodh Ghat is Delhi's oldest and most sacred stepped riverfront ghat and Hindu shrine complex on the western bank of the Yamuna along Ring Road behind the Red Fort. Revered in tradition as the site where Lord Brahma regained sacred Vedic knowledge (Nigamabodha) after bathing in the Yamuna, it combines ceremonial bathing piers, riverside shrines, and traditional Antyesti rites.",
-    "historical_claim": "Traditional accounts link Nigambodh Ghat to Mahabharata-era Indraprastha and Yudhishthira alongside nearby Nili Chhatri; its historic riverfront piers are documented in Delhi gazetteers and Wikipedia.",
+    "historical_claim": "It is believed that the ghats were established by the eldest Pandava brother, Prince Yudhishthira, the king of Indraprastha.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Nigambodh_Ghat",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is believed that the ghats were established by the eldest Pandava brother, Prince Yudhishthira, the king of Indraprastha.",
+        "source_url": "https://en.wikipedia.org/wiki/Nigambodh_Ghat",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "36d76ac2f284c7e0ff5fc871dfb3b638df08bc29a8d670ab1a3691a655231743"
+      }
+    ]
   },
   {
     "slug": "hanuman-mandir-bawana-north-west-delhi",
@@ -7518,10 +7752,19 @@
     "latitude": 28.591005,
     "longitude": 77.222526,
     "summary_en": "Sri Jagadeeshwara Shrine at Chinmaya Mission Delhi is a serene Advaita Vedanta temple and cultural center located on Lodhi Road in New Delhi. Dedicated to Lord Shiva as Sri Jagadeeshwara along with Dakshinamurthy, the complex combines traditional worship with regular Vedanta discourses, Bhagavad Gita study classes, and classical music concerts.",
-    "historical_claim": "Established by Chinmaya Mission under the inspiration of Swami Chinmayananda on Lodhi Road in New Delhi, the center and its Sri Jagadeeshwara shrine serve as the Mission's flagship Delhi branch.",
+    "historical_claim": "The Chinmaya Mission Hospital in Bengaluru was established in 1960 and expanded by 1970, since its establishment, the hospital has provided medical services.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Chinmaya_Mission",
-    "official_url": "https://delhi.chinmayamission.com/"
+    "official_url": "https://delhi.chinmayamission.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Chinmaya Mission Hospital in Bengaluru was established in 1960 and expanded by 1970, since its establishment, the hospital has provided medical services.",
+        "source_url": "https://en.wikipedia.org/wiki/Chinmaya_Mission",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "034d899f1cd01698796ea166773ee1d5a1d89ce80dda2b5d6098ae7da4934795"
+      }
+    ]
   },
   {
     "slug": "shri-somnath-mandir-bengali-market-new-delhi",
@@ -8544,10 +8787,19 @@
     "latitude": 28.680202,
     "longitude": 77.208324,
     "summary_en": "ISKCON Delhi University Centre is a Gaudiya Vaishnava temple and youth devotional centre situated near the University of Delhi North Campus and Civil Lines in North Delhi. Dedicated to Sri Sri Radha Krishna, it hosts daily kirtan, Bhagavad Gita study sessions, prasadam feasts, and Janmashtami and Gaura Purnima celebrations for students and local residents.",
-    "historical_claim": "Documented in OpenStreetMap (node/14239314740) as an active ISKCON place of worship serving the University of Delhi North Campus area in North Delhi.",
+    "historical_claim": "The University of Delhi was established in 1922 and was created by an act of the Central Legislative Assembly.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/University_of_Delhi",
-    "official_url": null
+    "official_url": "https://www.du.ac.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The University of Delhi was established in 1922 and was created by an act of the Central Legislative Assembly.",
+        "source_url": "https://en.wikipedia.org/wiki/University_of_Delhi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "347eea760e7cdf6b34bdcf829f73f97e98bad71cf5bbce398f284737074ada42"
+      }
+    ]
   },
   {
     "slug": "hanuman-mandir-bakhtawarpur-north-delhi",

@@ -13,10 +13,19 @@
     "latitude": 16.3333,
     "longitude": 81.7333,
     "summary_en": "Located at the confluence of the Vasishta Godavari distributary and the Bay of Bengal, this revered Vaishnava pilgrimage center is counted among the Nava Narasimha Kshetras of Andhra Pradesh. Known in temple tradition as Narasimhakshetra and Mukti Kshetra, it draws major crowds during Ratha Saptami, Bheeshma Ekadasi, and Vaikunta Ekadasi.",
-    "historical_claim": "A stone inscription (Navada Lothpala Malika) at the temple records that Koppanathi Krishnamma completed the present stone temple structure in Shalivahana Saka 1745 (1823 CE), building upon earlier 15th–16th century origins.",
+    "historical_claim": "It was built in the 15th and 16th centuries.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narasimha_Temple,_Antarvedi",
-    "official_url": "https://antarveditemple.com/"
+    "official_url": "https://antarveditemple.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in the 15th and 16th centuries.",
+        "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narasimha_Temple,_Antarvedi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "3e5abf5249c9f1c385d93ff9e7bccfbdd4e4ef2b2d710770011b677301d22793"
+      }
+    ]
   },
   {
     "slug": "konaseema-appanapalli-bala-balaji-temple",
@@ -70,10 +79,19 @@
     "latitude": 16.5333,
     "longitude": 81.5333,
     "summary_en": "Bhimavaram's presiding gramadevata and one of the most heavily visited Shakta shrines in the Godavari districts, the Mavullamma temple sits at the heart of the town. The temple is renowned for its month-long Jyeshta Masa jatara and annual cultural utsavam celebrating traditional performing arts.",
-    "historical_claim": "According to West Godavari district administration records, public worship of Sri Mavullamma in Bhimavaram came to prominence in 1880 CE, with the present sculpted murti consecrated in 1920 following the 1910 floods.",
+    "historical_claim": "3.MAVULLAMMA AMMAVARI TEMPLE, BHIMAVARAM",
     "evidence_level": "C",
     "source_url": "https://westgodavari.ap.gov.in/tourist-places-2/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "3.MAVULLAMMA AMMAVARI TEMPLE, BHIMAVARAM",
+        "source_url": "https://westgodavari.ap.gov.in/tourist-places-2/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9554beb3ba9a3e01a02f4c8b9005cdec0cc8eee6179a906191d8f2bec50e7961"
+      }
+    ]
   },
   {
     "slug": "guntur-undavalli-ananthapadmanabha-caves",
@@ -89,10 +107,19 @@
     "latitude": 16.4967,
     "longitude": 80.5817,
     "summary_en": "Overlooking the southern bank of the Krishna River southwest of Vijayawada, the multi-storey rock-cut caves of Undavalli represent a landmark of early Deccan monolithic architecture. The main second-floor sanctum houses a colossal reclining image of Vishnu sculpted from a single granite block.",
-    "historical_claim": "Carved out of solid sandstone hills in the 4th–5th centuries CE during the reign of the Vishnukundina dynasty, the complex is an Archaeological Survey of India centrally protected Monument of National Importance.",
+    "historical_claim": "The Undavalli Caves are monolithic Indian rock-cut architecture, located in Guntur district in the Indian state of Andhra Pradesh.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Undavalli_Caves",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Undavalli Caves are monolithic Indian rock-cut architecture, located in Guntur district in the Indian state of Andhra Pradesh.",
+        "source_url": "https://en.wikipedia.org/wiki/Undavalli_Caves",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "3a27d71c66c6bd09e23a9248b656236418c58bf5cd579318df1eded00224321e"
+      }
+    ]
   },
   {
     "slug": "visakhapatnam-bheemunipatnam-lakshmi-narasimha-temple",
@@ -241,10 +268,19 @@
     "latitude": 14.4483,
     "longitude": 79.9695,
     "summary_en": "Located in Mulapeta on the western edge of Nellore city, Sri Mulasthaneswara Swamy Temple is among the oldest Shaiva shrines in the district. It is celebrated for its Maha Shivaratri and Karthika Masam observances as well as its deep literary heritage.",
-    "historical_claim": "Dated to at least the 11th century with architectural patronage linked to the Kakatiya and Nellore Choda periods, the temple is famously associated with 13th-century Telugu poet Tikkana Somayaji, who worshipped here before commencing his Telugu Mahabharata.",
+    "historical_claim": "Sri Moolastaneswara Swamy Temple is the oldest Sri Shaiva Kshetra, from 11th Century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Sri_Moolastaneswara_Swamy_Temple,_Mulapeta",
-    "official_url": "https://spsnellore.ap.gov.in/sri-moolastaneswara-swamy-temple-nellore/"
+    "official_url": "https://spsnellore.ap.gov.in/sri-moolastaneswara-swamy-temple-nellore/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sri Moolastaneswara Swamy Temple is the oldest Sri Shaiva Kshetra, from 11th Century.",
+        "source_url": "https://en.wikipedia.org/wiki/Sri_Moolastaneswara_Swamy_Temple,_Mulapeta",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d16a213eccfc4299173e6e9fdebb2014dfb20bccde1491a32b40b82ca40cb35f"
+      }
+    ]
   },
   {
     "slug": "nellore-narasimhakonda-vedagiri-lakshmi-narasimha-temple",
@@ -260,10 +296,19 @@
     "latitude": 14.4598,
     "longitude": 79.8777,
     "summary_en": "Crowning a 350-foot wooded hillock on the southern bank of the Penna River about 15 km west of Nellore, Vedagiri is a prominent Vaishnava hill pilgrimage center. Alongside the main sanctum of Lord Narasimha, the complex houses a revered shrine for Adilakshmi Ammavaru and hosts grand annual Brahmotsavams in May.",
-    "historical_claim": "Rock inscriptions at Narasimhakonda document early Pallava patronage of the hilltop temple, traditionally attributed in site records to Pallava ruler Narasimhavarman I and the 9th century CE.",
+    "historical_claim": "According to rock inscriptions at the site, the temple was built by the Pallava king Narasimhavarman I in the 9th Century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Narasimha_Konda",
-    "official_url": "https://spsnellore.ap.gov.in/sri-vedagiri-lakshimi-narasimha-swamy-temple-narasimhakonda/"
+    "official_url": "https://spsnellore.ap.gov.in/sri-vedagiri-lakshimi-narasimha-swamy-temple-narasimhakonda/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to rock inscriptions at the site, the temple was built by the Pallava king Narasimhavarman I in the 9th Century.",
+        "source_url": "https://en.wikipedia.org/wiki/Narasimha_Konda",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "3123e1fef80ef6d51c35a3f4caa675a95ea14fc0c84e2be4ec8220b83508abe1"
+      }
+    ]
   },
   {
     "slug": "east-godavari-biccavolu-golingeswara-swamy-temple",
@@ -336,10 +381,19 @@
     "latitude": 13.610778,
     "longitude": 79.327722,
     "summary_en": "Situated about 12 km west of Tirupati, this Dravidian-style Vaishnava shrine is revered as the place where Lord Venkateswara and Goddess Padmavathi stayed after their wedding before ascending Tirumala. Maintained by Tirumala Tirupati Devasthanams since 1967, it is also a centrally protected monument of the Archaeological Survey of India.",
-    "historical_claim": "Protected by the Archaeological Survey of India, the historic temple structure dates to the Vijayanagara era, with official TTD records attributing major construction to the 15th–16th century period.",
+    "historical_claim": "The Kalyana Venkateswara Temple which is under the control of Archaeological Survey of India (ASI) is maintained by Tirumala Tirupati Devasthanams since 1967 and utsavams and rituals in this temple are being performed since 1981.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kalyana_Venkateswara_Temple,_Srinivasamangapuram",
-    "official_url": "https://www.tirumala.org/MoreTemples.aspx"
+    "official_url": "https://www.tirumala.org/MoreTemples.aspx",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Kalyana Venkateswara Temple which is under the control of Archaeological Survey of India (ASI) is maintained by Tirumala Tirupati Devasthanams since 1967 and utsavams and rituals in this temple are being performed since 1981.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalyana_Venkateswara_Temple,_Srinivasamangapuram",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a50c544bde2de2bceb98952add2b93e8ee571d76aa2ed55e7f92f25529586a48"
+      }
+    ]
   },
   {
     "slug": "tirupati-govindaraja-swamy-temple",
@@ -355,10 +409,19 @@
     "latitude": 13.635977,
     "longitude": 79.420852,
     "summary_en": "Standing in the historic core of Tirupati city, Sri Govindaraja Swamy Temple is one of the largest temple complexes in Rayalaseema and served as the nucleus around which modern Tirupati grew. Worshipped in reclining posture as the elder brother of Lord Venkateswara, the temple follows Vaikhanasa Agama rituals under Tirumala Tirupati Devasthanams.",
-    "historical_claim": "Consecrated in 1130 CE by Sri Vaishnava philosopher Ramanujacharya, the complex preserves numerous Telugu and Tamil inscriptions documenting medieval Chola and Vijayanagara endowments.",
+    "historical_claim": "The temple was built during 12th century and was consecrated in the year 1130 AD by Ramanuja as per the Vaikhanasa traditions, and the pancharatra jeeyar overseeing the divya prabandam recitation.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Govindaraja_Temple,_Tirupati",
-    "official_url": "https://www.tirumala.org/TemplesAtTirupathi.aspx"
+    "official_url": "https://www.tirumala.org/TemplesAtTirupathi.aspx",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built during 12th century and was consecrated in the year 1130 AD by Ramanuja as per the Vaikhanasa traditions, and the pancharatra jeeyar overseeing the divya prabandam recitation.",
+        "source_url": "https://en.wikipedia.org/wiki/Govindaraja_Temple,_Tirupati",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "abcc709ea441aca652ad98e4dbfaa031302aba3bad335c249eabe09192e8dc23"
+      }
+    ]
   },
   {
     "slug": "kapila-theertham-kapileswara-swamy-temple",
@@ -374,10 +437,19 @@
     "latitude": 13.65639,
     "longitude": 79.42083,
     "summary_en": "Nestled at the foot of the Seshachalam (Tirumala) hills, Kapila Theertham is the sole major Shiva temple in Tirupati administered by Tirumala Tirupati Devasthanams. A seasonal mountain waterfall cascades directly into the sacred temple pushkarini in front of the sanctum.",
-    "historical_claim": "Temple inscriptions attest to 11th-century Chola patronage as well as 16th-century Vijayanagara additions, including the Sandhyavandana Mandapas built under Achyutadevaraya (c. 1531 CE) and a 1544 CE grant by Tallapakam Periya Tirumalaiyyangar.",
+    "historical_claim": "The temple received very good patronage from the rulers of Vijayanagara in the 13th thru 16th centuries, especially Saluva Narasimha Deva Raya, and the well known Sri Krishna Deva Raya, and some of the later rulers like Venkatapathi Raya, and Aliya Ramaraya, Sri Krishna Deva Raya's son-in-law.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kapila_Theertham",
-    "official_url": "https://www.tirumala.org/TemplesAtTirupathi.aspx"
+    "official_url": "https://www.tirumala.org/TemplesAtTirupathi.aspx",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple received very good patronage from the rulers of Vijayanagara in the 13th thru 16th centuries, especially Saluva Narasimha Deva Raya, and the well known Sri Krishna Deva Raya, and some of the later rulers like Venkatapathi Raya, and Aliya Ramaraya, Sri Krishna Deva Raya's son-in-law.",
+        "source_url": "https://en.wikipedia.org/wiki/Kapila_Theertham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "118bba5a6d15c72ce6b0a7718d4cef5a2fa524e8a25fda5222d3ffab9b60c2b2"
+      }
+    ]
   },
   {
     "slug": "nagalapuram-vedanarayana-swamy-temple",
@@ -393,10 +465,19 @@
     "latitude": 13.387694,
     "longitude": 79.796861,
     "summary_en": "Located in Nagalapuram in Tirupati district, this TTD-administered shrine is one of the very few temples in India dedicated to Vishnu in his Matsya (fish) avatar. Its west-facing sanctum is renowned for the annual Surya Pooja Utsavam, when evening sunlight aligns through the gopuram to illuminate the deity over three consecutive days.",
-    "historical_claim": "Constructed and expanded in the early 16th century by Vijayanagara emperor Sri Krishnadevaraya, who founded the settlement in memory of his mother Nagamamba, as corroborated by Telugu and Sanskrit inscriptions at the site.",
+    "historical_claim": "Vedanarayana Temple or Matsya Narayana Temple is a Hindu temple in Nagalapuram, Andhra Pradesh, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vedanarayana_Temple,_Nagalapuram",
-    "official_url": "https://www.tirumala.org/MoreTemples.aspx"
+    "official_url": "https://www.tirumala.org/MoreTemples.aspx",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Vedanarayana Temple or Matsya Narayana Temple is a Hindu temple in Nagalapuram, Andhra Pradesh, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Vedanarayana_Temple,_Nagalapuram",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c81d663c22fc738ac18631af16c403fcd1ef6a1c4f3c6f0c611768c1c072e463"
+      }
+    ]
   },
   {
     "slug": "surutapalli-pallikondeswara-swamy-temple",
@@ -415,7 +496,7 @@
     "historical_claim": "Built during the early Vijayanagara period under Harihara and Bukka Raya (1344–1347 CE), the temple also bears an 1833 CE inscription recording its renovation by a princess of Kalahasti.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pallikondeswara_Temple,_Surutupalle",
-    "official_url": null
+    "official_url": "http://pallikondeswarar.com/index.html"
   },
   {
     "slug": "ardhagiri-veeranjaneya-swamy-temple",
@@ -431,10 +512,19 @@
     "latitude": 13.294831,
     "longitude": 78.951316,
     "summary_en": "Perched on Ardhagiri hill in Aragonda village of Chittoor district, this hilltop shrine is dedicated to Veeranjaneya Swamy and overlooks a natural pond fed by hill streams. Local tradition associates the hill with a fragment of the Sanjeevani (Dronagiri) mountain carried by Hanuman during the Ramayana.",
-    "historical_claim": "Documented in regional temple literature and Chittoor district heritage surveys as an established hill shrine of Aragonda with longstanding pilgrimage traditions around its medicinal hill spring.",
+    "historical_claim": "Due to its effect, half of the mountain fell down at this place and hence, the name Ardhagiri.",
     "evidence_level": "D",
     "source_url": "https://en.wikipedia.org/wiki/Ardhagiri",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Due to its effect, half of the mountain fell down at this place and hence, the name Ardhagiri.",
+        "source_url": "https://en.wikipedia.org/wiki/Ardhagiri",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9890997404abf76dbaf3f55987d44b512231ffd2920c6e544615a8e40a1b8e98"
+      }
+    ]
   },
   {
     "slug": "tarigonda-lakshmi-narasimha-swamy-temple",
@@ -469,10 +559,19 @@
     "latitude": 14.267242,
     "longitude": 79.11763,
     "summary_en": "Situated on the west bank of the Cheyyeru (Bahuda) river in Nandalur, this expansive red-stone Dravidian temple enshrines a seven-foot-tall standing image of Soumyanatha. Saint-composer Tallapaka Annamacharya visited the shrine and composed sankirtanas in praise of the deity.",
-    "historical_claim": "Founded in the 11th century under Chola emperor Kulottunga Chola I, the temple walls preserve numerous Tamil and Telugu inscriptions recording major additions and village grants by the Pandyas, Kakatiya ruler Prataparudra, and Vijayanagara kings.",
+    "historical_claim": "The temple complex is expansive and includes several subsidiary shrines dedicated to other deities, making it a comprehensive pilgrimage site for devotees.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sri_Soumyanatha_Swamy_Temple_(Nandalur)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple complex is expansive and includes several subsidiary shrines dedicated to other deities, making it a comprehensive pilgrimage site for devotees.",
+        "source_url": "https://en.wikipedia.org/wiki/Sri_Soumyanatha_Swamy_Temple_(Nandalur)",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0e734ede35ba42ba596f96e1a3a2e5921a542b881f0e81e2cdda2e17eade9112"
+      }
+    ]
   },
   {
     "slug": "gandi-veeranjaneya-swamy-temple",
@@ -507,10 +606,19 @@
     "latitude": 14.84139,
     "longitude": 78.88028,
     "summary_en": "Located at Kandimallayapalle in YSR Kadapa district, Brahmamgari Matham is one of Rayalaseema's foremost pilgrimage centers, built around the Jeevasamadhi of the Telugu mystic and social reformer Sri Potuluri Veerabrahmendra Swamy. The shrine hosts an annual six-day Aradhana festival during Vaisakha month drawing devotees from across Andhra Pradesh and Telangana.",
-    "historical_claim": "YSR Kadapa district historical records document the matham as the 17th-century Jeevasamadhi site of Saint Potuluri Veerabrahmendra Swamy, author of the prophetic Telugu text Kalagnanam.",
+    "historical_claim": "Bramhamgari Matham is a village in Kadapa district of the Indian state of Andhra Pradesh.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Brahmamgari_Matham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bramhamgari Matham is a village in Kadapa district of the Indian state of Andhra Pradesh.",
+        "source_url": "https://en.wikipedia.org/wiki/Brahmamgari_Matham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e839a82a1ba44f69002f5afb6a35789b8abe63cd39a6656d9fcd11ec5893487c"
+      }
+    ]
   },
   {
     "slug": "urukunda-eranna-swamy-temple",
@@ -545,10 +653,19 @@
     "latitude": 14.8603,
     "longitude": 77.3065,
     "summary_en": "Set atop a hill near the Penna rivulet in Uravakonda mandal of Anantapur district, Penna Ahobilam is revered as a Swayambhu Narasimha kshetra built in regional Vijayanagara architectural style. The temple is a major ceremonial center in Anantapur district for annual Rathotsavam and traditional weddings.",
-    "historical_claim": "Anantapur district historical records attribute major construction and renovation of the hilltop temple to the Vijayanagara period, dated to Saka 1478 (c. 1556 CE) during the era of Sadasivaraya.",
+    "historical_claim": "The temple is built on a hill, at an elevation of about 2800 feet (853 m) above sea level, in the Vijayanagara architectural style.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narasimha_swamy_temple,_Penna_Ahobilam",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is built on a hill, at an elevation of about 2800 feet (853 m) above sea level, in the Vijayanagara architectural style.",
+        "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narasimha_swamy_temple,_Penna_Ahobilam",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f801a1bdacbb0d25ce8d856fc1a83f47afca306ccc93a4d0c79e572a145ad119"
+      }
+    ]
   },
   {
     "slug": "hemavathi-siddheswara-swamy-temple",
@@ -602,10 +719,19 @@
     "latitude": 17.666922,
     "longitude": 80.882761,
     "summary_en": "Located on the banks of the Godavari River and revered as Dakshina Ayodhya, this temple enshrines a rare four-armed Vaikuntha Rama alongside Sita and Lakshmana. It is celebrated for its annual Sri Rama Navami Kalyanam and its enduring connection to Telugu bhakti composer Kancherla Gopanna (Ramadasu).",
-    "historical_claim": "Constructed and expanded in the 17th century CE by Kancherla Gopanna (Bhadrachala Ramadasu), then revenue officer of Bhadrachalam under Golconda Sultan Abul Hasan Qutb Shah (Tana Shah).",
+    "historical_claim": "By some accounts the Bhadrachalam temple was built, and other accounts repaired by the legendary Bhakti saint Kancherla Gopanna – also known as Bhadrachala Ramadasu – in the 17th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sita_Ramachandraswamy_Temple,_Bhadrachalam",
-    "official_url": "https://bhadradritemple.telangana.gov.in/"
+    "official_url": "https://bhadradritemple.telangana.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "By some accounts the Bhadrachalam temple was built, and other accounts repaired by the legendary Bhakti saint Kancherla Gopanna – also known as Bhadrachala Ramadasu – in the 17th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Sita_Ramachandraswamy_Temple,_Bhadrachalam",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9759936d974d4ce11709f54fcf4993bbeeed572410fcabbf556ceeb70cc0a813"
+      }
+    ]
   },
   {
     "slug": "ramappa-rudreshwara-temple",
@@ -621,10 +747,19 @@
     "latitude": 18.25917,
     "longitude": 79.94333,
     "summary_en": "Inscribed as a UNESCO World Heritage Site in 2021, the Rudreshwara Temple at Palampet is a masterpiece of Kakatiya sandstone and dolerite sculpture. It is famous for its earthquake-resistant sandbox foundation, lightweight porous clay bricks in its vimana, and finely carved bracket figures.",
-    "historical_claim": "A basalt pillar inscription in the nearby courtyard records that the temple was commissioned in 1213 CE by Kakatiya military general Recherla Rudra during the reign of Ganapati Deva.",
+    "historical_claim": "The temple is located near Ramappa Lake, an artificial reservoir constructed by the Kakatiyas in the 13th century to store rainwater; according to local legend, both structures are named after the chief architect of the temple.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ramappa_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is located near Ramappa Lake, an artificial reservoir constructed by the Kakatiyas in the 13th century to store rainwater; according to local legend, both structures are named after the chief architect of the temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramappa_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e55d0fd15d9eeb95e54f7223547b1e7442da3dc449aff75e9431d24678bc7e80"
+      }
+    ]
   },
   {
     "slug": "thousand-pillar-temple-hanamkonda",
@@ -640,10 +775,19 @@
     "latitude": 18.003722,
     "longitude": 79.57475,
     "summary_en": "This star-shaped trikutalayam in Hanamkonda is one of the earliest surviving masterworks of Kakatiya temple architecture, dedicated to Shiva, Vishnu, and Surya. Set on a raised platform with a monolithic black basalt Nandi pavilion, it forms part of India's tentative UNESCO World Heritage nomination for Kakatiya monuments.",
-    "historical_claim": "Constructed in 1163 CE by order of Kakatiya king Rudra Deva as a three-shrine temple dedicated primarily to Rudreshwara (Shiva).",
+    "historical_claim": "The Thousand Pillar Temple was believed to have been constructed between 1175 and 1324 CE by the order of the Kakatiya king Rudra Deva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Thousand_Pillar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Thousand Pillar Temple was believed to have been constructed between 1175 and 1324 CE by the order of the Kakatiya king Rudra Deva.",
+        "source_url": "https://en.wikipedia.org/wiki/Thousand_Pillar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4c8793fd1048f97c223cca9f6b8fd33e641b86e15e1c5a839aaa0e3072b67817"
+      }
+    ]
   },
   {
     "slug": "vemulawada-raja-rajeshwara-temple",
@@ -659,10 +803,19 @@
     "latitude": 18.46729,
     "longitude": 78.870914,
     "summary_en": "Revered as Dakshina Kashi, this major Shaiva pilgrimage center enshrines Sri Raja Rajeshwara Swamy (locally known as Rajanna) flanked by Raja Rajeshwari Devi and Siddi Vinayaka. Devotees traditionally bathe in the Dharma Gundam tank and perform the distinctive Kode Mokku bull-offering ritual.",
-    "historical_claim": "Built between the 8th and 10th centuries CE (c. 750–973 CE) under the Vemulawada Chalukyas, whose inscriptions record the capital town as Lembula-pataka.",
+    "historical_claim": "Sri Raja Rajeshwara Temple is one of the most famous Hindu temples in Telangana, India, dedicated to Lord Shiva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Raja_Rajeswara_Temple,_Vemulawada",
-    "official_url": "https://vemulawadatemple.telangana.gov.in/"
+    "official_url": "https://vemulawadatemple.telangana.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sri Raja Rajeshwara Temple is one of the most famous Hindu temples in Telangana, India, dedicated to Lord Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Raja_Rajeswara_Temple,_Vemulawada",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "132e5260ec83bc476f179aee29a38fc9439a6b3cf9f691016c78e6641149a37e"
+      }
+    ]
   },
   {
     "slug": "alampur-jogulamba-navabrahma-temples",
@@ -678,10 +831,19 @@
     "latitude": 15.877806,
     "longitude": 78.134833,
     "summary_en": "Standing on the western bank of the Tungabhadra River near its confluence with the Krishna, Alampur unites the 5th of the Ashtadasa Maha Shakti Peethas with a cluster of nine early Nagara-style Shiva temples. Historically considered the western gateway to Srisailam, the complex showcases intricate sandstone carvings spanning Shaiva, Vaishnava, and Shakta themes.",
-    "historical_claim": "The nine Navabrahma temples were erected between the 7th and 9th centuries CE by the Badami Chalukyas, corroborated by early 8th-century inscriptions at the site, while the adjacent Jogulamba shrine was rebuilt in 2005 after its 1390 CE destruction.",
+    "historical_claim": "The Sangameswara Temple was constructed by Pulakesi I ( 540 CE to 566 CE), in a similar style to the Navabrahma Temples.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Alampur_Navabrahma_Temples",
-    "official_url": "https://www.srijogulamba.com/public/"
+    "official_url": "https://www.srijogulamba.com/public/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Sangameswara Temple was constructed by Pulakesi I ( 540 CE to 566 CE), in a similar style to the Navabrahma Temples.",
+        "source_url": "https://en.wikipedia.org/wiki/Alampur_Navabrahma_Temples",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "83858b570ff16610c5db3800ad32c0e40ff3c909391d96a995ca15f8ae4568fe"
+      }
+    ]
   },
   {
     "slug": "basara-gnana-saraswati-temple",
@@ -697,10 +859,19 @@
     "latitude": 18.87778,
     "longitude": 77.95639,
     "summary_en": "Located on the banks of the Godavari River, Basara is one of the very few major temples in India dedicated to Goddess Saraswati alongside shrines to Lakshmi and Kali. Families from across southern and central India bring young children here for the traditional Aksharabhyasam initiation into learning.",
-    "historical_claim": "The existing temple structure is attributed to the Chalukya period, with regional historical accounts linking its patronage to King Bijjaludu of Nandagiri (6th century CE) and a 17th-century restoration.",
+    "historical_claim": "In the 17th century, the idols of the temple were reinstated by a chieftain of Nandagiri (Nanded) subsequent to destruction caused by Muslim invaders.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gnana_Saraswati_Temple",
-    "official_url": "https://www.basaratemple.org/"
+    "official_url": "https://www.basaratemple.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In the 17th century, the idols of the temple were reinstated by a chieftain of Nandagiri (Nanded) subsequent to destruction caused by Muslim invaders.",
+        "source_url": "https://en.wikipedia.org/wiki/Gnana_Saraswati_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "405de0394f671e47cad1dfe39db3e85b0a43b25736491df4fb1df35c816052b5"
+      }
+    ]
   },
   {
     "slug": "kaleshwaram-mukteswara-swamy-temple",
@@ -716,10 +887,19 @@
     "latitude": 18.811821,
     "longitude": 79.904026,
     "summary_en": "Positioned at the confluence of the Godavari and Pranahita rivers on the Telangana–Maharashtra border, this temple is unique for enshrining two Shiva lingas—representing Shiva (Mukteswara) and Yama (Kaleshwara)—on a single pedestal. It is traditionally counted as one of the three foundational Shiva kshetras of Trilinga Desham.",
-    "historical_claim": "Revered as one of the three shrines of Trilinga Desham, the temple and surrounding river-confluence fortifications received major patronage during the 12th–14th-century Kakatiya era, including under Rudra Deva.",
+    "historical_claim": "Kaleshwara Mukteeshwara Swamy Temple is a Hindu temple located in Kaleshwaram, Bhoopalpally, Telangana, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kaleshwara_Mukteswara_Swamy_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kaleshwara Mukteeshwara Swamy Temple is a Hindu temple located in Kaleshwaram, Bhoopalpally, Telangana, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Kaleshwara_Mukteswara_Swamy_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f626068d266beed954cbb6d5a56443d7f802b8c2af677af40b7daf5aa5181b41"
+      }
+    ]
   },
   {
     "slug": "kondagattu-anjaneya-swamy-temple",
@@ -735,10 +915,19 @@
     "latitude": 18.4045,
     "longitude": 78.5521,
     "summary_en": "Nestled amidst forested hills and valleys near Jagtial, Kondagattu is one of Telangana's most prominent Hanuman pilgrimage shrines. Alongside the swayambhu image of Anjaneya Swamy, the complex houses shrines to Venkateswara, Lakshmi, and Alwars, drawing massive crowds for Hanuman Jayanti and 40-day devotional vows.",
-    "historical_claim": "An external wall inscription (silasasana) attributes the shrine's founding to Singam Sanjeevudu and Ashamma of Kodimyal around the 17th–18th century CE, with the present complex renovated in the 19th century by Krishna Rao Deshmukh.",
+    "historical_claim": "Kondagattu Anjaneya Swamy Temple is a temple dedicated to Lord Anjaneya Swamy.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kondagattu_Anjaneya_Swamy_Temple",
-    "official_url": "https://kondagattutemple.telangana.gov.in/"
+    "official_url": "https://kondagattutemple.telangana.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kondagattu Anjaneya Swamy Temple is a temple dedicated to Lord Anjaneya Swamy.",
+        "source_url": "https://en.wikipedia.org/wiki/Kondagattu_Anjaneya_Swamy_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "fccdd5d857a3f9d41890426a62fe8606de0437f30d5941e6f35953c9c1ffb00b"
+      }
+    ]
   },
   {
     "slug": "dharmapuri-lakshmi-narasimha-temple",
@@ -754,10 +943,19 @@
     "latitude": 18.9504,
     "longitude": 79.0973,
     "summary_en": "Located on the banks of the south-flowing (Dakshina Vahini) Godavari River, Dharmapuri is celebrated as one of the Nava Narasimha Kshetras and a historic seat of Vedic learning. The temple complex enshrines distinct forms of Narasimha alongside a rare entrance shrine dedicated to Yama Dharmaraja.",
-    "historical_claim": "Established during the Chalukya era and expanded with an intricately carved four-pillared kalyanamandapam under the Kakatiya dynasty (12th–14th century CE), the main shrine was later rebuilt after the 15th century.",
+    "historical_claim": "The temple was built during the reign of the Chalukyas, and later expanded by the Kakatiyas.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narasimha_Temple,_Dharmapuri",
-    "official_url": "https://dharmapuritemple.telangana.gov.in/"
+    "official_url": "https://dharmapuritemple.telangana.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built during the reign of the Chalukyas, and later expanded by the Kakatiyas.",
+        "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narasimha_Temple,_Dharmapuri",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4a55d607492d01716a4be92d6ed5d8d00815238778842e4b420baa5e7a91d17a"
+      }
+    ]
   },
   {
     "slug": "chilkur-balaji-temple",
@@ -773,10 +971,19 @@
     "latitude": 17.35833,
     "longitude": 78.29861,
     "summary_en": "Situated near Osman Sagar on the outskirts of Hyderabad, Chilkur Balaji is a historic Venkateswara shrine widely known for operating without a donation box (hundi) or VIP queues. Popularly nicknamed 'Visa Balaji,' devotees perform 11 pradakshinas while making a vow and 108 upon its fulfillment.",
-    "historical_claim": "Historical accounts associate the temple's construction with the 17th-century Golconda Qutb Shahi period under ministers Madanna and Akkanna, uncles of Bhakta Ramadasu.",
+    "historical_claim": "Chilkur Balaji Temple is an ancient Hindu temple of Lord Balaji on the banks of Osman Sagar in Rangareddy District in Telangana.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chilkoor_Balaji_Temple",
-    "official_url": "http://www.chilkurbalaji.com/"
+    "official_url": "http://www.chilkurbalaji.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Chilkur Balaji Temple is an ancient Hindu temple of Lord Balaji on the banks of Osman Sagar in Rangareddy District in Telangana.",
+        "source_url": "https://en.wikipedia.org/wiki/Chilkoor_Balaji_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6ca4d3cd35b488bb2cc59048c9d7ab8ecf46dbd24c53c2f259fdaebe25013c19"
+      }
+    ]
   },
   {
     "slug": "keesaragutta-ramalingeswara-temple",
@@ -792,10 +999,19 @@
     "latitude": 17.53,
     "longitude": 78.6881,
     "summary_en": "Perched on a rocky hillock about 30 km from central Hyderabad, Keesaragutta is dedicated to Shiva as Ramalingeswara alongside Bhavani and Sivadurga. Surrounding excavations have uncovered ancient brick fortifications, ritual structures, rock-cut cisterns, and numerous scattered stone Shiva lingas.",
-    "historical_claim": "A rock-cut cave near the hill temple bears the 4th–5th-century CE early Telugu label inscription 'Thulachuvanru' from the Vishnukundina period, the earliest known Telugu inscription in Telangana.",
+    "historical_claim": "Keesaragutta Temple is a Hindu temple dedicated to Lord Shiva and his consort, Parvati, at Keesaragutta, Keesara Village, Medchal-Malkajgiri district, Telangana, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Keesaragutta_Temple",
-    "official_url": "https://keesaragutta.telangana.gov.in/"
+    "official_url": "https://keesaragutta.telangana.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Keesaragutta Temple is a Hindu temple dedicated to Lord Shiva and his consort, Parvati, at Keesaragutta, Keesara Village, Medchal-Malkajgiri district, Telangana, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Keesaragutta_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "171bf3042ecfb3adc74e927166ece39f5bd7ee33f5b6cfc83b42371ca306b05e"
+      }
+    ]
   },
   {
     "slug": "panagal-chaya-someswara-temple",
@@ -811,10 +1027,19 @@
     "latitude": 17.07747,
     "longitude": 79.29528,
     "summary_en": "This trikutalayam in Panagal near Nalgonda features three sanctums dedicated to Shiva, Vishnu, and Surya sharing a carved central mandapam. It derives its name from an optical architectural design in which carefully positioned pillars cast a constant pillar-like shadow over the Shiva lingam throughout the day.",
-    "historical_claim": "Built in the late 11th to early 12th century CE under the Kunduru Chodas and embellished by subsequent Telangana dynasties, with surviving inscriptions recording its construction.",
+    "historical_claim": "Between about 1150 to 1250 CE, two major temples were built in Panagal, including the Chaya Someshwara temple.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chaya_Someswara_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Between about 1150 to 1250 CE, two major temples were built in Panagal, including the Chaya Someshwara temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Chaya_Someswara_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "eab74bbc1b438cd2828ee95efff237a1743c856949303f412683ecc3fb539744"
+      }
+    ]
   },
   {
     "slug": "kolanupaka-someswara-swamy-temple",
@@ -830,10 +1055,19 @@
     "latitude": 17.69882,
     "longitude": 79.032312,
     "summary_en": "Located in the historic town of Kolanupaka (ancient Kollipaka), this Shaiva complex is locally known as Veyi Lingala Gudi for its Sahasralinga shrine and is sacred in Veerashaiva tradition to Renukacharya. Its premises also house an archaeological site museum preserving medieval sculptures and inscriptions from the surrounding region.",
-    "historical_claim": "Flourishing as Kollipaka under the Western Chalukyas of Kalyani and Kakatiyas, the temple complex is attested by epigraphic records including a 1125 CE Western Chalukya inscription and a 1220 CE Kakatiya inscription recording a Sahasralinga consecration.",
+    "historical_claim": "Dedicated to Lord Shiva as Someswara and associated with Goddess Chandikamba, the complex is popularly known as Veyi Lingala Gudi (Temple of a Thousand Lingas) because of its celebrated Sahasralinga shrine.",
     "evidence_level": "A",
     "source_url": "https://www.telangana360.com/2023/09/kolanupaka-sri-someswara-temple.html",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to Lord Shiva as Someswara and associated with Goddess Chandikamba, the complex is popularly known as Veyi Lingala Gudi (Temple of a Thousand Lingas) because of its celebrated Sahasralinga shrine.",
+        "source_url": "https://www.telangana360.com/2023/09/kolanupaka-sri-someswara-temple.html",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "00ab70358d8c22daec210637eb494b10bd3c9c154482a2e6f5b5fdf6b622c1e9"
+      }
+    ]
   },
   {
     "slug": "bhadrakali-temple-warangal",
@@ -849,10 +1083,19 @@
     "latitude": 17.9949,
     "longitude": 79.5828,
     "summary_en": "Set on a hillock overlooking Bhadrakali Lake between Hanamkonda and Warangal, this ancient Shakta shrine houses a monolithic stone image of eight-armed Goddess Bhadrakali. Restored in 1950 after centuries of decline following the fall of the Kakatiya kingdom, it remains a major center of Devi worship in Telangana.",
-    "historical_claim": "Attributed by temple wall records to Badami Chalukya king Pulakeshin II in c. 625 CE to commemorate his Vengi victory, the temple was later adopted by the Kakatiya rulers as their kuladevata with the adjacent lake built under Ganapati Deva.",
+    "historical_claim": "The temple is believed to be built in 625 CE by the King Pulakeshin II of Chalukya dynasty to commemorate his victory over Vengi region of Andhra Desham, as per the writings on the temple wall.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bhadrakali_Temple,_Warangal",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is believed to be built in 625 CE by the King Pulakeshin II of Chalukya dynasty to commemorate his victory over Vengi region of Andhra Desham, as per the writings on the temple wall.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhadrakali_Temple,_Warangal",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a8984888e33b3cf1f91605e31b971a43fa4b9cb54e0701f514eb9288cdcefac6"
+      }
+    ]
   },
   {
     "slug": "brihadisvara-temple-thanjavur",
@@ -887,10 +1130,19 @@
     "latitude": 9.9197,
     "longitude": 78.1194,
     "summary_en": "Located on the southern bank of the Vaigai River in the historic heart of Madurai, the Meenakshi Sundareswarar Temple is a twin-sanctum complex dedicated to Goddess Meenakshi and Lord Sundareswarar. It is celebrated for its towering sculpted gopurams, the Potramarai Kulam (Golden Lotus Tank), and major annual festivals such as Meenakshi Tirukalyanam.",
-    "historical_claim": "Revered in the 6th–11th century Tevaram hymns as a Paadal Petra Sthalam, its early surviving structures were built by the Pandya dynasty in the 12th–13th centuries and rebuilt by the Vijayanagara Empire from the 14th century onward, attested by over 40 inscriptions.",
+    "historical_claim": "The tallest is the southern tower, which was built in the 16th century and rises to 170 ft (52 m).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Meenakshi_Temple",
-    "official_url": "https://maduraimeenakshi.hrce.tn.gov.in/"
+    "official_url": "https://maduraimeenakshi.hrce.tn.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The tallest is the southern tower, which was built in the 16th century and rises to 170 ft (52 m).",
+        "source_url": "https://en.wikipedia.org/wiki/Meenakshi_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "cd22a94d8af0f492961987165f058de920854e069b07c176ffbbbc9e2fc23ebf"
+      }
+    ]
   },
   {
     "slug": "sri-ranganathaswamy-temple-srirangam",
@@ -906,10 +1158,19 @@
     "latitude": 10.8625,
     "longitude": 78.68972,
     "summary_en": "Situated on the river island of Srirangam between the Kaveri and Kollidam rivers, Sri Ranganathaswamy Temple is the foremost of the 108 Vaishnava Divya Desams. Spanning seven concentric enclosures (prakarams) with 21 gopurams and a 72-metre Rajagopuram, it is one of the largest functioning temple complexes in the world.",
-    "historical_claim": "Preserves over 640 published inscriptions (documented in ASI's South Indian Inscriptions, Vol. XXIV) spanning from the late 9th-century Chola ruler Aditya I through the Pandya, Hoysala, Vijayanagara, and Nayak dynasties.",
+    "historical_claim": "The Ranganathaswamy Temple, also known as Arulmigu Ranganathar Thirukovil, is a Hindu temple dedicated to Ranganathar (a form of Vishnu ) and his consort Ranganayaki (a form of Lakshmi ).",
     "evidence_level": "A",
     "source_url": "https://whc.unesco.org/en/tentativelists/5894/",
-    "official_url": "https://srirangamranganathar.hrce.tn.gov.in/"
+    "official_url": "https://srirangamranganathar.hrce.tn.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Ranganathaswamy Temple, also known as Arulmigu Ranganathar Thirukovil, is a Hindu temple dedicated to Ranganathar (a form of Vishnu ) and his consort Ranganayaki (a form of Lakshmi ).",
+        "source_url": "https://en.wikipedia.org/wiki/Ranganathaswamy_Temple,_Srirangam",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "fb5c164cc844dce5a02f555c27cc66fde1b9741a07bbae5bc9da34ce23ea6c34"
+      }
+    ]
   },
   {
     "slug": "ramanathaswamy-temple-rameswaram",
@@ -925,10 +1186,19 @@
     "latitude": 9.288106,
     "longitude": 79.317282,
     "summary_en": "Located on Rameswaram Island, Ramanathaswamy Temple is both one of the twelve Jyotirlingas and one of the four pan-Indian Char Dham pilgrimage sites. Revered by Shaivites, Vaishnavites, and Smartas alike, the temple is famous for its sacred water tirthas and the longest pillared temple corridor in India.",
-    "historical_claim": "Glorified in the 7th–8th century Tevaram hymns as a Paadal Petra Sthalam, the temple was expanded in the 12th century by the Pandya dynasty, renovated by the monarchs of the Jaffna kingdom, and fitted with its monumental corridor by King Muthuramalinga Sethupathy.",
+    "historical_claim": "Ramanathaswamy Temple ( Rāmanātasvāmi Kōyil ) is a Hindu temple dedicated to the Hindu god Shiva located on Rameswaram island in the state of Tamil Nadu, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ramanathaswamy_Temple",
-    "official_url": "https://rameswaramramanathar.hrce.tn.gov.in/"
+    "official_url": "https://rameswaramramanathar.hrce.tn.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ramanathaswamy Temple ( Rāmanātasvāmi Kōyil ) is a Hindu temple dedicated to the Hindu god Shiva located on Rameswaram island in the state of Tamil Nadu, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramanathaswamy_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d8037b01b62c4bc0d5f463ef85a8a6e13ba73f90c420bd08e601b9648b697265"
+      }
+    ]
   },
   {
     "slug": "thillai-nataraja-temple-chidambaram",
@@ -944,10 +1214,19 @@
     "latitude": 11.399283,
     "longitude": 79.693565,
     "summary_en": "Thillai Nataraja Temple in Chidambaram is dedicated to Shiva as the Cosmic Dancer and represents the element of space (Akasha) among the five Pancha Bhuta Sthalams. It is the only Shiva temple belonging to both the Pancha Sabha and Pancha Bhuta traditions, and houses the golden-roofed Chit Sabha alongside the Sivaganga tank and a 1,000-pillared hall.",
-    "historical_claim": "Renovated into its monumental form in the 10th century under the Chola dynasty, with the Thiruvalangadu copper-plate inscriptions recording that Parantaka Chola I gilded the roof of the Chit Sabha (Ponnambalam).",
+    "historical_claim": "Thillai Nataraja Temple, also referred as the Chidambaram Nataraja Temple, is a Hindu temple dedicated to Nataraja, the form of Shiva as the lord of dance (cosmic dancer).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nataraja_Temple,_Chidambaram",
-    "official_url": "https://www.chidambaramnataraja.org/"
+    "official_url": "https://www.chidambaramnataraja.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Thillai Nataraja Temple, also referred as the Chidambaram Nataraja Temple, is a Hindu temple dedicated to Nataraja, the form of Shiva as the lord of dance (cosmic dancer).",
+        "source_url": "https://en.wikipedia.org/wiki/Nataraja_Temple,_Chidambaram",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5d1d7a5dd71c56ac1b94d955e9a1ebf195d0ba058cd3b84d670de7adbecb2a2b"
+      }
+    ]
   },
   {
     "slug": "ekambareswarar-temple-kanchipuram",
@@ -963,10 +1242,19 @@
     "latitude": 12.847296,
     "longitude": 79.699572,
     "summary_en": "Ekambareswarar Temple in Kanchipuram is the largest temple in the city and represents the element of earth (Prithvi) among the five Pancha Bhuta Sthalams. Covering roughly 10 hectares, the complex features an 11-storey southern rajagopuram rising nearly 59 metres, a thousand-pillared hall, and the revered sacred mango tree (sthala vriksham).",
-    "historical_claim": "Revered in the 7th-century Tevaram hymns and originally patronized by the Pallavas, the complex was rebuilt by the later Cholas and expanded in the 16th century under the Vijayanagara Empire, including the southern rajagopuram by Krishnadevaraya and a 1532 CE inscription recording village grants by Achyuta Deva Raya.",
+    "historical_claim": "Ekambareswarar Temple ( Kanchi Ekambaranathar Thirukkovil ) is a Hindu temple dedicated to the god Shiva, located in the town of Kanchipuram in Tamil Nadu, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ekambareswarar_Temple_(Kanchipuram)",
-    "official_url": "https://ekambaranathar.hrce.tn.gov.in/"
+    "official_url": "https://ekambaranathar.hrce.tn.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ekambareswarar Temple ( Kanchi Ekambaranathar Thirukkovil ) is a Hindu temple dedicated to the god Shiva, located in the town of Kanchipuram in Tamil Nadu, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Ekambareswarar_Temple_(Kanchipuram)",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "13f8f62a1efc6bcbc23bf9775e5e1a1840a32d7b6fc7fe08e088a65e172eee46"
+      }
+    ]
   },
   {
     "slug": "kailasanathar-temple-kanchipuram",
@@ -982,10 +1270,19 @@
     "latitude": 12.842306,
     "longitude": 79.689667,
     "summary_en": "The Kailasanathar Temple is the oldest surviving structural stone monument in Kanchipuram and a landmark of early Dravidian temple architecture. Built primarily of sandstone on a square plan, its four-storey vimana and cloistered courtyard of 58 sub-shrines preserve rich late 7th- and early 8th-century Pallava sculpture and traces of ancient murals.",
-    "historical_claim": "Built around 700 CE (late 7th to early 8th century) by Pallava king Narasimhavarman II (Rajasimha) with additions by his son Mahendravarman III, and identified in Pallava inscriptions as Rajasimhesvaram.",
+    "historical_claim": "It reflects a Dravidian architecture and was built around 700 CE by Narasimhavarman II with additions by Mahendravarman III.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kailasanathar_Temple,_Kanchipuram",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It reflects a Dravidian architecture and was built around 700 CE by Narasimhavarman II with additions by Mahendravarman III.",
+        "source_url": "https://en.wikipedia.org/wiki/Kailasanathar_Temple,_Kanchipuram",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ed9555d31ff9a91d9299c4541df9a81c7b537e5b62d7176e5fc07cf01428a6c6"
+      }
+    ]
   },
   {
     "slug": "arunachaleswarar-temple-tiruvannamalai",
@@ -1020,10 +1317,19 @@
     "latitude": 10.85333,
     "longitude": 78.70556,
     "summary_en": "Located on Srirangam island in Tiruchirappalli, Jambukeswarar Temple represents the element of water (Appu) among the five Pancha Bhuta Sthalams. Its sanctum houses an Appu Lingam fed by a perennial underground water stream, alongside a prominent shrine for Goddess Akilandeswari across five concentric enclosures.",
-    "historical_claim": "Revered in the 7th-century Tevaram hymns as a Paadal Petra Sthalam, the temple preserves 156 inscriptions documenting royal endowments, with the earliest epigraphs belonging to the 10th-century Chola ruler Parantaka Chola I.",
+    "historical_claim": "During 1236-37 CE, he built a lot of shrines namely Vallaliswara, Padumalisvara, Vira Narasingeswara and Somleswara evidently named after his grandfather Ballalla II, grandmother Padmaladevei, father Vira Narasimha and aunt Somala Devi.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jambukeswarar_Temple,_Thiruvanaikaval",
-    "official_url": "https://thiruvanaikavaljambukeswarar.hrce.tn.gov.in/"
+    "official_url": "https://thiruvanaikavaljambukeswarar.hrce.tn.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "During 1236-37 CE, he built a lot of shrines namely Vallaliswara, Padumalisvara, Vira Narasingeswara and Somleswara evidently named after his grandfather Ballalla II, grandmother Padmaladevei, father Vira Narasimha and aunt Somala Devi.",
+        "source_url": "https://en.wikipedia.org/wiki/Jambukeswarar_Temple,_Thiruvanaikaval",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1caf78871dc689a65137c522ef60d919d68c798ee1dce718b9f3119b46c11943"
+      }
+    ]
   },
   {
     "slug": "shore-temple-mahabalipuram",
@@ -1039,10 +1345,19 @@
     "latitude": 12.61639,
     "longitude": 80.19861,
     "summary_en": "Overlooking the Bay of Bengal on the Coromandel Coast, the Shore Temple at Mahabalipuram is one of the earliest structural granite temples in South India and a centerpiece of the UNESCO World Heritage Group of Monuments at Mahabalipuram. The complex integrates two pyramidal Shiva shrines flanking an intervening rock-cut shrine dedicated to reclining Vishnu.",
-    "historical_claim": "Constructed circa 700–728 CE (8th century) during the reign of Pallava king Narasimhavarman II (Rajasimha), with inscriptions on the smaller Shiva shrine and Vishnu shrine lintel naming them Kshatriyasimha Pallavesvara-gruham, Rajasimha Pallavesvara-gruham, and Narapatisimha Pallava Vishnu Griha.",
+    "historical_claim": "The Shore Temple (c. 725 AD) is a complex of temples and shrines that overlooks the shore of the Bay of Bengal.",
     "evidence_level": "A",
     "source_url": "https://whc.unesco.org/en/list/249/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Shore Temple (c. 725 AD) is a complex of temples and shrines that overlooks the shore of the Bay of Bengal.",
+        "source_url": "https://en.wikipedia.org/wiki/Shore_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "672ca55694e005f2f2fc5d981143d8482c2741104e0982195d92ce89d98b619e"
+      }
+    ]
   },
   {
     "slug": "brihadisvara-temple-gangaikonda-cholapuram",
@@ -1058,10 +1373,19 @@
     "latitude": 11.206233,
     "longitude": 79.44889,
     "summary_en": "Located in Ariyalur district, the Brihadisvara Temple at Gangaikonda Cholapuram is one of the three Great Living Chola Temples inscribed by UNESCO. Distinguished by its gracefully curved 53-metre vimana and refined Chola stonework, the temple houses one of the largest Shiva lingams in South India alongside fine sculptural panels.",
-    "historical_claim": "Completed in 1035 CE (11th century) by Chola emperor Rajendra Chola I as the royal temple of his new imperial capital Gangaikonda Cholapuram, attested by Chola-era Tamil inscriptions.",
+    "historical_claim": "The Brihadisvara Temple is a Hindu temple dedicated to Shiva in Gangaikonda Cholapuram, Jayankondam, in the South Indian state of Tamil Nadu.",
     "evidence_level": "A",
     "source_url": "https://whc.unesco.org/en/list/250/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Brihadisvara Temple is a Hindu temple dedicated to Shiva in Gangaikonda Cholapuram, Jayankondam, in the South Indian state of Tamil Nadu.",
+        "source_url": "https://en.wikipedia.org/wiki/Brihadisvara_Temple,_Gangaikonda_Cholapuram",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8d965c1bd7cf5aee64530cf67aa2402f8a21cd1d93f7eef63a219e0a7105381e"
+      }
+    ]
   },
   {
     "slug": "airavatesvara-temple-darasuram",
@@ -1077,10 +1401,19 @@
     "latitude": 10.94841,
     "longitude": 79.356708,
     "summary_en": "Situated in Darasuram near Kumbakonam in Thanjavur district, the Airavatesvara Temple is the third monument in UNESCO's Great Living Chola Temples ensemble. Renowned for its chariot-shaped stone mandapa, 24-metre vimana, and miniature frieze panels, it showcases late Chola craftsmanship across Shaiva, Vaishnava, and Shakta themes.",
-    "historical_claim": "Built in the 12th century CE by Chola emperor Rajaraja II, preserving Tamil inscriptions and sculptural narratives of the 63 Shaivite Nayanmar saints.",
+    "historical_claim": "This temple, built by Chola emperor Rajaraja II in the 12th century CE is a UNESCO World Heritage Site, along with the Brihadeeswara Temple at Thanjavur, the Gangaikondacholisvaram Temple at Gangaikonda Cholapuram that are referred to as the Great Living Chola Temples.",
     "evidence_level": "A",
     "source_url": "https://whc.unesco.org/en/list/250/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple, built by Chola emperor Rajaraja II in the 12th century CE is a UNESCO World Heritage Site, along with the Brihadeeswara Temple at Thanjavur, the Gangaikondacholisvaram Temple at Gangaikonda Cholapuram that are referred to as the Great Living Chola Temples.",
+        "source_url": "https://en.wikipedia.org/wiki/Airavatesvara_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "58f39c34bc72b18b291f0899ba235d2466e4ef7555a2febcfb62786079b6070e"
+      }
+    ]
   },
   {
     "slug": "kapaleeshwarar-temple-mylapore",
@@ -1096,10 +1429,19 @@
     "latitude": 13.033651,
     "longitude": 80.269895,
     "summary_en": "Kapaleeshwarar Temple in Mylapore, Chennai, is a historic Dravidian Shiva temple dedicated to Lord Kapaleeshwarar and Goddess Karpagambal. Surrounded by traditional mada streets and a large temple tank, it is a Paadal Petra Sthalam celebrated for its annual Panguni Peruvizha and Arubathumoovar festival.",
-    "historical_claim": "Revered in the 7th-century Tevaram hymns of the Nayanars and preserving 12th-century inscriptions, the temple was rebuilt at its present inland site by the Vijayanagara rulers around the 16th–17th centuries.",
+    "historical_claim": "The temple was built around the 17th century A.D. and is an example of South Indian Architecture.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kapaleeshwarar_Temple",
-    "official_url": "https://mylaikapaleeswarar.hrce.tn.gov.in/"
+    "official_url": "https://mylaikapaleeswarar.hrce.tn.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built around the 17th century A.D. and is an example of South Indian Architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Kapaleeshwarar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "979144bc2d15fb70b417372e37e2d141deb12a49005f9c82c17b1c8ba18bbba1"
+      }
+    ]
   },
   {
     "slug": "arulmigu-dhandayuthapani-swamy-temple-palani",
@@ -1115,10 +1457,19 @@
     "latitude": 10.438805,
     "longitude": 77.520261,
     "summary_en": "Perched atop Sivagiri hill in Dindigul district, Arulmigu Dhandayuthapani Swamy Temple is one of the six sacred abodes (Arupadai Veedu) of Lord Murugan. Accessible by hill steps, winch railway, or rope car, it draws millions of pilgrims annually—especially during Thaipusam—and is renowned for its Navapashanam murti and Geographical Indication-tagged Panchamirtham prasadam.",
-    "historical_claim": "Referenced as Thiru Avinankudi in the Sangam work Tirumurukarruppatai, the temple preserves Chola inscriptions from the 10th century CE and 13th-century Pandya inscriptions recording grants by rulers including Jatavarman Sundara Pandyan I.",
+    "historical_claim": "The temple was built between 2nd and 5th century CE by the Cheras and was expanded multiple times over the years by various kingdoms.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dhandayuthapani_Swamy_Temple",
-    "official_url": "https://palanimurugan.hrce.tn.gov.in/"
+    "official_url": "https://palanimurugan.hrce.tn.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built between 2nd and 5th century CE by the Cheras and was expanded multiple times over the years by various kingdoms.",
+        "source_url": "https://en.wikipedia.org/wiki/Dhandayuthapani_Swamy_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b37fcd1c9b286d391c3fb7aa4bc731aba1bbeb6fc6f0992e11df47fb57864104"
+      }
+    ]
   },
   {
     "slug": "nellaiappar-temple-tirunelveli",
@@ -1134,10 +1485,19 @@
     "latitude": 8.728444,
     "longitude": 77.688722,
     "summary_en": "Situated in Tirunelveli near the northern bank of the Thamirabarani River, Nellaiappar Temple is a sprawling 5.9-hectare twin-temple complex dedicated to Shiva as Nellaiappar and Parvati as Kanthimathi Amman. It is celebrated for its Tambra Sabha (Copper Hall of Dance) among the Pancha Sabhas and its carved monolithic musical pillars.",
-    "historical_claim": "Glorified in the 7th-century Tevaram hymns as a Paadal Petra Sthalam, the original complex is attributed to the 7th-century Early Pandya king Nindraseer Nedumaran, with major masonry structures added by the Medieval Cholas, Later Pandyas, and Madurai Nayaks.",
+    "historical_claim": "The sanctums of the temple and the gopurams were constructed by Nindraseer Nedumaran (Koon Pandian) who reigned in the 7th century AD.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nellaiappar_Temple",
-    "official_url": "http://kanthimathinellaiappar.tnhrce.in/"
+    "official_url": "http://kanthimathinellaiappar.tnhrce.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The sanctums of the temple and the gopurams were constructed by Nindraseer Nedumaran (Koon Pandian) who reigned in the 7th century AD.",
+        "source_url": "https://en.wikipedia.org/wiki/Nellaiappar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "831486ea6ae66fcefab922bc7bba6a7ef1500a55b34e2079385cbc414d98f6f8"
+      }
+    ]
   },
   {
     "slug": "virupaksha-temple-hampi",
@@ -1153,10 +1513,19 @@
     "latitude": 15.335165,
     "longitude": 76.458727,
     "summary_en": "Situated on the southern bank of the Tungabhadra River in Hampi, the Virupaksha Temple is the principal living pilgrimage shrine within the UNESCO World Heritage Group of Monuments at Hampi. Dedicated to Virupaksha, a form of Shiva venerated as the consort of local river goddess Pampa, it features a monumental nine-tiered eastern gopuram, pillared mandapas, and a 750-metre stone bazaar street. Worship has continued here uninterruptedly even after the 1565 sack of Vijayanagara.",
-    "historical_claim": "Inscriptions referencing Shiva at the Virupaksha-Pampa sanctuary date back to the 9th–10th centuries CE, and the complex was majorly expanded under the Vijayanagara Empire by Lakkana Dandesha under Deva Raya II (15th century) and by Krishnadevaraya, who inscribed a stone record of his central pillared hall in 1510 CE.",
+    "historical_claim": "Study shows how the 12th century Mula Virupaksha Temple contributed to Hampi's development from a local Shaiva pilgrimage center associated with Pampa and Bhairava into a prominent center of Virupaksha worship.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Virupaksha_Temple,_Hampi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Study shows how the 12th century Mula Virupaksha Temple contributed to Hampi's development from a local Shaiva pilgrimage center associated with Pampa and Bhairava into a prominent center of Virupaksha worship.",
+        "source_url": "https://en.wikipedia.org/wiki/Virupaksha_Temple,_Hampi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f64610875615316d9abe50c5604bbe6259ac49dbfce92bcbdc9e7da5195e4dd0"
+      }
+    ]
   },
   {
     "slug": "vittala-temple-hampi",
@@ -1191,10 +1560,19 @@
     "latitude": 13.16293,
     "longitude": 75.860593,
     "summary_en": "Standing in Belur near the Yagachi River in Hassan district, the Chennakeshava Temple is a 12th-century living Vaishnava shrine and part of the UNESCO World Heritage Sacred Ensembles of the Hoysalas. Renowned for its stellate plan, soapstone carvings, madanika bracket figures, and narrative friezes from the Ramayana, Mahabharata, and Puranas, it represents the largest surviving pre-14th-century Karnata-Dravida temple complex.",
-    "historical_claim": "Commissioned by Hoysala King Vishnuvardhana and consecrated on 10 March 1117 CE (12th century), with subsequent additions carried out across three Hoysala generations over 103 years.",
+    "historical_claim": "He commissioned the Chennakeshava temple dedicated to Vishnu in 1117 CE, a temple considered as one of \"five foundations\" of his legacy.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Belur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "He commissioned the Chennakeshava temple dedicated to Vishnu in 1117 CE, a temple considered as one of \"five foundations\" of his legacy.",
+        "source_url": "https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Belur",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "425c441b53b3bb35d5018941294b395b11ce3508b0db8ad719961df706d7ddc5"
+      }
+    ]
   },
   {
     "slug": "hoysaleswara-temple-halebidu",
@@ -1210,10 +1588,19 @@
     "latitude": 13.213194,
     "longitude": 75.995,
     "summary_en": "Located in Halebidu, the former Hoysala capital of Dorasamudra, the Hoysaleswara Temple is a twin-shrine 12th-century Shiva temple and a component of the UNESCO World Heritage Sacred Ensembles of the Hoysalas. Built on the banks of a large man-made lake, its exterior walls are covered with intricate bands of soapstone sculpture depicting Hindu epics, deities, dancers, and courtly life alongside two large Nandi pavilions.",
-    "historical_claim": "Sponsored by Hoysala King Vishnuvardhana and built by Ketamalla in the 12th century CE, with construction beginning around 1121 CE and concluding around 1160 CE before the capital was sacked twice by Delhi Sultanate forces in the early 14th century.",
+    "historical_claim": "Hoysaleshwara temple (also spelled as Hoysaleswara, Hoysaleśvara or Hoywalesvara temple ), also referred simply as the Halebidu temple, is a 12th-century Hindu temple dedicated to the god Shiva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Hoysaleswara_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Hoysaleshwara temple (also spelled as Hoysaleswara, Hoysaleśvara or Hoywalesvara temple ), also referred simply as the Halebidu temple, is a 12th-century Hindu temple dedicated to the god Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Hoysaleswara_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c0f633af4deac363cb6e6e9a39e4e6f15a2b6177dcfb8595dae383503b6e50be"
+      }
+    ]
   },
   {
     "slug": "chennakeshava-temple-somanathapura",
@@ -1229,10 +1616,19 @@
     "latitude": 12.275692,
     "longitude": 76.881653,
     "summary_en": "Situated 38 kilometres east of Mysuru city, the Keshava Temple at Somanathapura is a finely preserved trikuta (three-shrined) Hoysala temple inscribed in 2023 as part of the UNESCO World Heritage Sacred Ensembles of the Hoysalas. Set within a pillared courtyard on a star-shaped platform, its three symmetrical sanctums were dedicated to Keshava, Janardhana, and Venugopala.",
-    "historical_claim": "Founded and consecrated in 1258 CE (13th century) by Somanatha Dandanayaka, a general under Hoysala King Narasimha III, who established the surrounding agrahara settlement of Somanathapura.",
+    "historical_claim": "The Somanathapura town was founded in the 13th century by a general named Somanatha (Someya Dandanayaka in some inscriptions).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Somanathapura",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Somanathapura town was founded in the 13th century by a general named Somanatha (Someya Dandanayaka in some inscriptions).",
+        "source_url": "https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Somanathapura",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9c1c8214d4d00d895c285e416173a20808f67ace9e4d0dc4dbab80f01f26dd3f"
+      }
+    ]
   },
   {
     "slug": "udupi-sri-krishna-matha",
@@ -1248,10 +1644,19 @@
     "latitude": 13.3409,
     "longitude": 74.7516,
     "summary_en": "Located on Car Street in the coastal city of Udupi, the Sri Krishna Matha is the premier monastic and pilgrimage centre of the Dvaita Vedanta tradition. The west-facing vigraha of Balakrishna is famously viewed by devotees through the nine-holed silver-plated Navagraha Kindi and Kanakana Kindi, while temple administration rotates every two years among the eight Ashta Mathas during the Paryaya festival.",
-    "historical_claim": "Established in the 13th century CE (traditionally 1285 CE) by the Dvaita philosopher-saint Madhvacharya, who instituted the Ashta Mathas lineage to oversee the temple's daily worship.",
+    "historical_claim": "The Krishna Matha was founded by the Vaishnavite saint Madhvacharya in the 13th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Udupi_Sri_Krishna_Matha",
-    "official_url": "https://shrikrishnamatha.org/"
+    "official_url": "https://shrikrishnamatha.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Krishna Matha was founded by the Vaishnavite saint Madhvacharya in the 13th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Udupi_Sri_Krishna_Matha",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "59f17df2419b557e2c99907b1afc5ccb89fe9758da6336114dacdb56d13a4777"
+      }
+    ]
   },
   {
     "slug": "kukke-subrahmanya-temple",
@@ -1267,10 +1672,19 @@
     "latitude": 12.663808,
     "longitude": 75.615361,
     "summary_en": "Nestled on the banks of the Kumaradhara River at the foothills of Kumara Parvatha in the Western Ghats, Kukke Subrahmanya Temple is one of Karnataka's major pilgrimage centres. Kartikeya is venerated here as Subrahmanya, lord of serpents, alongside the divine serpent Vasuki, making the shrine widely known for Sarpa Samskara and Ashlesha Bali rituals performed according to Madhvacharya's Tantra Sara Sangraha.",
-    "historical_claim": "Attested in the 8th-century Subrahmanya Bhujangaprayata Stotram attributed to Adi Shankaracharya ('Bhaje Kukke Lingam'), with later medieval administration linked to regional chieftains affiliated with the Ikkeri/Keladi Nayaka and Haleri lineages.",
+    "historical_claim": "Kukke Subrahmanya Temple is dedicated to Lord Subrahmanya, also known as Kartikeya, the son of God Shiva and Goddess Parvati.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kukke_Subrahmanya_Temple",
-    "official_url": "https://itms.kar.nic.in/hrcehome/index_temple.php?tid=21"
+    "official_url": "https://itms.kar.nic.in/hrcehome/index_temple.php?tid=21",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kukke Subrahmanya Temple is dedicated to Lord Subrahmanya, also known as Kartikeya, the son of God Shiva and Goddess Parvati.",
+        "source_url": "https://en.wikipedia.org/wiki/Kukke_Subrahmanya_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "00a5941561de3d9627e6e93e0dfad27ff7237f29c92f5061e40fdbd46d3784ca"
+      }
+    ]
   },
   {
     "slug": "kollur-mookambika-temple",
@@ -1286,10 +1700,19 @@
     "latitude": 13.8638,
     "longitude": 74.8145,
     "summary_en": "Situated in the foothills of the Kodachadri hills on the southern bank of the Souparnika River in Udupi district, the Kollur Mookambika Temple is a major Shakta pilgrimage site drawing devotees across Karnataka, Kerala, and Tamil Nadu. The presiding deity Mookambika is worshipped both as a self-manifested Jyotirlinga bisected by a golden line representing Shiva and Shakti and as a four-armed panchaloha goddess image.",
-    "historical_claim": "Epigraphically attested by a 1481 CE (15th-century) inscription found in the locality, and substantially renovated and endowed by the Keladi Nayaka rulers Sankanna Nayaka and Shivappa Nayaka in the 16th–17th centuries.",
+    "historical_claim": "It is a Hindu temple dedicated to the mother goddess Mookambika.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kollur_Mookambika_Temple",
-    "official_url": "https://kollurmookambikatemple.org/"
+    "official_url": "https://kollurmookambikatemple.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is a Hindu temple dedicated to the mother goddess Mookambika.",
+        "source_url": "https://en.wikipedia.org/wiki/Kollur_Mookambika_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "87ef5d7a532c070d35999a7c303553b128d8b8fb645ef4b7d58bd6b8be5e484b"
+      }
+    ]
   },
   {
     "slug": "sringeri-sharada-peetham-vidyashankara-temple",
@@ -1305,10 +1728,19 @@
     "latitude": 13.416519,
     "longitude": 75.251972,
     "summary_en": "Located on the northern bank of the Tunga River in Chikkamagaluru district, the Sringeri Sharada Peetham is the southern cardinal Advaita Vedanta monastery traditionally founded by Adi Shankara. Alongside the Sri Sharadamba shrine stands the ASI-protected Vidyashankara Temple, an apsidal stone monument blending Hoysala and Dravidian styles and celebrated for its twelve zodiac (rashi) pillars aligned to the sun's monthly course.",
-    "historical_claim": "The stone Vidyashankara Temple was constructed in 1338 CE (14th century) under early Vijayanagara Empire patronage (Harihara and Bukka) over the samadhi of Jagadguru Vidyashankara Tirtha.",
+    "historical_claim": "The peetham or matha is traditionally believed to have been established by Ādi Śaṅkara to preserve and propagate Sanātana Dharma and Advaita Vedānta, the doctrine of non-dualism.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sringeri_Sharada_Peetham",
-    "official_url": "https://www.sringeri.net/"
+    "official_url": "https://www.sringeri.net/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The peetham or matha is traditionally believed to have been established by Ādi Śaṅkara to preserve and propagate Sanātana Dharma and Advaita Vedānta, the doctrine of non-dualism.",
+        "source_url": "https://en.wikipedia.org/wiki/Sringeri_Sharada_Peetham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f80a70ea2d5da594464e0da7947fc725b97c0b3c802bd1f9c5271d22a34e3771"
+      }
+    ]
   },
   {
     "slug": "murudeshwara-temple",
@@ -1400,10 +1832,19 @@
     "latitude": 10.52444,
     "longitude": 76.21444,
     "summary_en": "Occupying a nine-acre walled hillock encircled by Thekkinkadu Maidan at the heart of Thrissur city, the Vadakkunnathan Temple is a classical exemplar of traditional Kerala temple architecture and an ASI-declared National Monument. Its complex houses three principal shrines dedicated to Shiva, Shankaranarayana, and Rama, a timber Koothambalam theatre, and historic Mahabharata mural paintings, and serves as the focal venue of Thrissur Pooram.",
-    "historical_claim": "An ancient Kerala temple complex dating back to at least the 11th century CE that gained its modern civic prominence in the late 18th century under Kingdom of Cochin ruler Sakthan Thampuran, who cleared the surrounding teak forest and instituted the Thrissur Pooram.",
+    "historical_claim": "The Vadakkumnathan Temple is an ancient Hindu temple dedicated to Shiva in Thrissur, in the Thrissur district of Kerala, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vadakkunnathan_Temple",
-    "official_url": "https://sreewadakkunathantemple.org/"
+    "official_url": "https://sreewadakkunathantemple.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Vadakkumnathan Temple is an ancient Hindu temple dedicated to Shiva in Thrissur, in the Thrissur district of Kerala, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Vadakkunnathan_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f547c912aacc648c25986bd635835ccff9a147888d13628ce6e5460f89484c54"
+      }
+    ]
   },
   {
     "slug": "ettumanoor-mahadeva-temple",
@@ -1438,10 +1879,19 @@
     "latitude": 25.310775,
     "longitude": 83.010614,
     "summary_en": "Kashi Vishwanath Temple is one of the twelve Jyotirlinga shrines dedicated to Shiva, located in Vishwanath Gali near the western bank of the Ganga in Varanasi. Revered as the spiritual heart of Kashi, the temple complex was expanded in 2021 through the Kashi Vishwanath Corridor linking the shrine directly to the riverfront.",
-    "historical_claim": "Rebuilt in 1585 CE by Man Singh I and Raja Todar Mal, demolished in 1669 CE under Mughal emperor Aurangzeb, and constructed in its present form in 1780 CE by Maratha ruler Maharani Ahilyabai Holkar of Indore.",
+    "historical_claim": "Kashi Vishwanath Temple is a Hindu temple dedicated to Shiva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kashi_Vishwanath_Temple",
-    "official_url": "https://www.shrikashivishwanath.org/"
+    "official_url": "https://www.shrikashivishwanath.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kashi Vishwanath Temple is a Hindu temple dedicated to Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Kashi_Vishwanath_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f9b714e7ab3f4a860a9c84d185791369322b93c98e6c8a083fa43966f4fe1964"
+      }
+    ]
   },
   {
     "slug": "somnath-temple-prabhas-patan",
@@ -1476,10 +1926,19 @@
     "latitude": 22.237886,
     "longitude": 68.967561,
     "summary_en": "Dwarkadhish Temple, also known as the Jagat Mandir, is a west-facing five-storied limestone temple dedicated to Krishna on the coast of Dwarka. Supported by 72 pillars, it is one of the four cardinal Char Dham pilgrimage sites and an ASI-protected Monument of National Importance.",
-    "historical_claim": "Archaeological findings indicate an earlier shrine dating to at least 200 BCE, while the extant Māru-Gurjara superstructure was rebuilt and enlarged during the 15th–16th century CE.",
+    "historical_claim": "The Dwarkadhish temple, also known as the Jagat Mandir and occasionally spelled Dwarakadheesh, is a Hindu temple dedicated to Krishna, who is worshiped in the temple by the name Dwarkadhish ( Sanskrit: द्वारकाधीश, IAST: Dvārakādhīśa, meaning: 'Lord of Dvārakā').",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dwarkadhish_Temple",
-    "official_url": "https://www.dwarkadhish.org/"
+    "official_url": "https://www.dwarkadhish.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Dwarkadhish temple, also known as the Jagat Mandir and occasionally spelled Dwarakadheesh, is a Hindu temple dedicated to Krishna, who is worshiped in the temple by the name Dwarkadhish ( Sanskrit: द्वारकाधीश, IAST: Dvārakādhīśa, meaning: 'Lord of Dvārakā').",
+        "source_url": "https://en.wikipedia.org/wiki/Dwarkadhish_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e66a8af1dd7ade1027fe1801c7574f72abcceb7cff95aa073e177205e4bff21b"
+      }
+    ]
   },
   {
     "slug": "sun-temple-modhera",
@@ -1495,10 +1954,19 @@
     "latitude": 23.583806,
     "longitude": 72.132686,
     "summary_en": "The Sun Temple of Modhera is a monumental sandstone temple complex dedicated to Surya on the bank of the Pushpavati River in Mehsana district. Comprising the axially aligned Gudhamandapa, Sabhamandapa, and stepped Suryakund reservoir, it is no longer an active place of worship and is maintained by the Archaeological Survey of India.",
-    "historical_claim": "Constructed in the 11th century CE (after 1026–27 CE) in Māru-Gurjara style during the reigns of Chaulukya kings Bhima I and Karna I.",
+    "historical_claim": "Soon after Bhima had returned to power, the temple proper, the miniature and the niche shrines in the tank were built shortly after 1026 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sun_Temple,_Modhera",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Soon after Bhima had returned to power, the temple proper, the miniature and the niche shrines in the tank were built shortly after 1026 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Sun_Temple,_Modhera",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "28455f9db66052b4b41deca45680fd42ac1b6dfcc45db2cf7211337b387f1058"
+      }
+    ]
   },
   {
     "slug": "jagannath-temple-puri",
@@ -1514,10 +1982,19 @@
     "latitude": 19.80472,
     "longitude": 85.81833,
     "summary_en": "The Shree Jagannath Temple in Puri is one of India's four Char Dham pilgrimage destinations and is dedicated to Jagannath, Balabhadra, and Subhadra, whose wooden icons are periodically renewed during Nabakalebara. Built in Kalinga architectural style on the Odisha coast, it is world-renowned for its annual Ratha Yatra chariot festival.",
-    "historical_claim": "Rebuilt on the site of earlier shrines from the late 11th century CE onward under Eastern Ganga founder Anantavarman Chodaganga and completed around 1161 CE.",
+    "historical_claim": "During the late 16th century, Ramachandra Deva I of Khurda re-established the Jagannath temple and commissioned new wooden images for worship.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Puri",
-    "official_url": "https://www.shreejagannatha.in/"
+    "official_url": "https://www.shreejagannatha.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "During the late 16th century, Ramachandra Deva I of Khurda re-established the Jagannath temple and commissioned new wooden images for worship.",
+        "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Puri",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "07dc8d53cc5b2b685737f40ac2711af48dd5d80f4ac59538614ebdfbe3293467"
+      }
+    ]
   },
   {
     "slug": "konark-sun-temple-konark",
@@ -1536,7 +2013,7 @@
     "historical_claim": "Commissioned around 1250 CE by Eastern Ganga king Narasingha Deva I and inscribed as a UNESCO World Heritage Site in 1984.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Konark_Sun_Temple",
-    "official_url": null
+    "official_url": "http://konark.nic.in/"
   },
   {
     "slug": "lingaraja-temple-bhubaneswar",
@@ -1552,10 +2029,19 @@
     "latitude": 20.23833,
     "longitude": 85.83361,
     "summary_en": "Lingaraja Temple is the largest and most prominent landmark of Bhubaneswar's historic Ekamra Kshetra, dedicated to Shiva worshipped as Harihara-associated Lingaraja. Its 55-meter central rekha deula tower exemplifies the maturity of medieval Kalinga temple architecture.",
-    "historical_claim": "Built in its present monumental Kalinga architectural form in the 11th century CE under the Somavamsi dynasty, attributed to King Jajati Keshari.",
+    "historical_claim": "The temple has images of Vishnu, possibly because of the rising prominence of Jagannath sect emanating from the Ganga rulers who built the Jagannath Temple in Puri in the 12th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lingaraja_Temple",
-    "official_url": "https://www.lordlingaraj.org.in/"
+    "official_url": "https://www.lordlingaraj.org.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple has images of Vishnu, possibly because of the rising prominence of Jagannath sect emanating from the Ganga rulers who built the Jagannath Temple in Puri in the 12th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Lingaraja_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e9730edf6e29bc07c6d68098a7153c6e4b73b85539814ea2ff91f2439d89872e"
+      }
+    ]
   },
   {
     "slug": "kamakhya-temple-guwahati",
@@ -1571,10 +2057,19 @@
     "latitude": 26.166426,
     "longitude": 91.705509,
     "summary_en": "Kamakhya Temple sits atop Nilachal Hill in western Guwahati and is one of the oldest and most revered Shakta Pithas and centers of Tantric worship in India. Its distinctive Nilachal-style complex hosts the annual Ambubachi Mela celebrating the goddess.",
-    "historical_claim": "Its surviving stone adhisthana dates to the 8th–9th century CE under the Mlechchha dynasty of Kamarupa, while the extant brick superstructure was rebuilt in the 16th–17th century CE by Koch king Nara Narayan and Ahom kings.",
+    "historical_claim": "Its inside walls bear inscriptions from Rajeswar Singha (1759) and Gaurinath Singha (1782), which indicate the period this structure was built.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kamakhya_Temple",
-    "official_url": "https://www.maakamakhya.org/"
+    "official_url": "https://www.maakamakhya.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Its inside walls bear inscriptions from Rajeswar Singha (1759) and Gaurinath Singha (1782), which indicate the period this structure was built.",
+        "source_url": "https://en.wikipedia.org/wiki/Kamakhya_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8040108b97181dc0885be9aa9ca31b6616ef129b383cf162080337a2a03a8b51"
+      }
+    ]
   },
   {
     "slug": "kedarnath-temple-rudraprayag",
@@ -1628,10 +2123,19 @@
     "latitude": 23.18278,
     "longitude": 75.76833,
     "summary_en": "Mahakaleshwar Jyotirlinga in Ujjain is one of the twelve Jyotirlingas and uniquely houses a south-facing (dakshinamurti) lingam near the Shipra River and Rudra Sagar lake. The multi-tiered shrine is renowned for its daily pre-dawn Bhasma Aarti and the expanded Mahakal Mahalok corridor.",
-    "historical_claim": "Patronized under the Paramara dynasty before its medieval structure was destroyed by Delhi Sultan Shams-ud-din Iltutmish in 1234–35 CE, and reconstructed in the 1730s CE under Maratha general Ranoji Shinde (Scindia).",
+    "historical_claim": "Mahakaleshwar Jyotirlinga ( IAST: mahākāleśvara ) is a Hindu temple dedicated to Shiva and is one of the twelve Jyotirlingas, shrines which are said to be the most sacred abodes of Shiva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahakaleshwar_Jyotirlinga",
-    "official_url": "https://www.shrimahakaleshwar.mp.gov.in/"
+    "official_url": "https://www.shrimahakaleshwar.mp.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mahakaleshwar Jyotirlinga ( IAST: mahākāleśvara ) is a Hindu temple dedicated to Shiva and is one of the twelve Jyotirlingas, shrines which are said to be the most sacred abodes of Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahakaleshwar_Jyotirlinga",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ba29127e3f77a469cce66bdea27f44f5b757dcb79318cf4c7fa2d29c70e4c6c5"
+      }
+    ]
   },
   {
     "slug": "kandariya-mahadeva-temple-khajuraho",
@@ -1647,10 +2151,19 @@
     "latitude": 24.853056,
     "longitude": 79.919722,
     "summary_en": "Kandariya Mahadeva Temple is the largest and most ornate surviving Hindu temple in the medieval Khajuraho complex, rising 31 meters in the Nagara architectural tradition. Celebrated for its clustered shikhara spires and intricate sandstone sculptures, it is protected by the Archaeological Survey of India.",
-    "historical_claim": "Commissioned by Chandela ruler Vidyadhara in the early 11th century CE (c. 1025–1050 CE) and inscribed as part of the Khajuraho Group of Monuments UNESCO World Heritage Site in 1986.",
+    "historical_claim": "The Kandariya Mahadeva temple was built by the Chandela emperor Vidyadhara (r. c. 1003-1035 CE).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kandariya_Mahadeva_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Kandariya Mahadeva temple was built by the Chandela emperor Vidyadhara (r. c. 1003-1035 CE).",
+        "source_url": "https://en.wikipedia.org/wiki/Kandariya_Mahadeva_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6703e6dedf3d3b1bccf343098de27bf6fc4e113894cb5d9826a6e252ece55db4"
+      }
+    ]
   },
   {
     "slug": "kailasa-temple-ellora",
@@ -1666,10 +2179,19 @@
     "latitude": 20.02389,
     "longitude": 75.17917,
     "summary_en": "Kailasa Temple (Cave 16) at Ellora is the largest monolithic rock-cut Hindu temple in the world, carved entirely top-down from a single basalt cliff face in the Sahyadri hills. Reaching 32.6 meters above its courtyard floor, it is the centerpiece of the 34 Ellora cave monuments.",
-    "historical_claim": "Excavated in the 8th century CE under Rashtrakuta emperor Krishna I (r. 756–773 CE) and designated part of the Ellora Caves UNESCO World Heritage Site.",
+    "historical_claim": "The Dashavatara cave contains an inscription of Krishna's predecessor and nephew Dantidurga (c. 735–756 CE).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Dashavatara cave contains an inscription of Krishna's predecessor and nephew Dantidurga (c. 735–756 CE).",
+        "source_url": "https://en.wikipedia.org/wiki/Kailasa_Temple,_Ellora",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ff3dbb9b8df24a1d1daed0e40e397256dad61ae7819a74d9e38fbc1efa68f5af"
+      }
+    ]
   },
   {
     "slug": "trimbakeshwar-shiva-temple-nashik",
@@ -1685,10 +2207,19 @@
     "latitude": 19.93222,
     "longitude": 73.53083,
     "summary_en": "Trimbakeshwar Shiva Temple is one of the twelve Jyotirlingas, located in the town of Trimbak at the base of Brahmagiri Hill near the origin of the Godavari River. Built in black stone with the sacred Kusavarta Kunda nearby, it is a major center for Shaiva pilgrimage and traditional ancestral rites.",
-    "historical_claim": "Reconstructed in Hemadpanthi-style black stone architecture in the mid-18th century CE by Maratha Peshwa Balaji Baji Rao.",
+    "historical_claim": "It is dedicated to the Hindu god Shiva and is one of the twelve jyotirlingas where the Hindu genealogy registers at Trimbakeshwar, Maharashtra are kept.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Trimbakeshwar_Temple",
-    "official_url": "https://www.trimbakeshwartrust.com/"
+    "official_url": "https://www.trimbakeshwartrust.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is dedicated to the Hindu god Shiva and is one of the twelve jyotirlingas where the Hindu genealogy registers at Trimbakeshwar, Maharashtra are kept.",
+        "source_url": "https://en.wikipedia.org/wiki/Trimbakeshwar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "94f566e2142a1383dcf35e5d4f2176f04c68d5a1a6c96e70474a169f08fe2f69"
+      }
+    ]
   },
   {
     "slug": "dakshineswar-kali-temple-kolkata",
@@ -1704,10 +2235,19 @@
     "latitude": 22.655,
     "longitude": 88.35778,
     "summary_en": "Dakshineswar Kali Temple is a prominent nine-spired Bengal Navaratna temple on the eastern bank of the Hooghly River dedicated to Goddess Kali as Bhavatarini. The riverfront complex also houses twelve Shiva shrines and a Radha-Krishna temple, and is closely associated with 19th-century mystic Ramakrishna Paramahamsa and Sarada Devi.",
-    "historical_claim": "Founded by zamindar Rani Rashmoni of the Janbazar Raj and consecrated on 31 May 1855 CE in the Bengal Navaratna architectural style.",
+    "historical_claim": "The temple was built in 1855 by Rani Rashmoni, a zamindar (feudal lord) of the Janbazar Raj, and a devotee of Kali.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dakshineswar_Kali_Temple",
-    "official_url": null
+    "official_url": "http://www.dakshineswarkalitemple.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in 1855 by Rani Rashmoni, a zamindar (feudal lord) of the Janbazar Raj, and a devotee of Kali.",
+        "source_url": "https://en.wikipedia.org/wiki/Dakshineswar_Kali_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "08e845ae433003488d10a036017a6ffcec2ba1bfa8b84bca114c5c07c3cf378c"
+      }
+    ]
   },
   {
     "slug": "neelkanth-mahadev-temple-kumbhalgarh",
@@ -1761,10 +2301,19 @@
     "latitude": 23.1817,
     "longitude": 85.5617,
     "summary_en": "Perched atop a hillock near Bundu on the Ranchi–Jamshedpur highway, the Surya Mandir is sculpted in the form of a grand chariot with eighteen giant wheels drawn by seven spirited horses. Surrounded by a sacred pond where devotees offer arghya during Chhath Puja, it is one of Jharkhand's most recognizable modern Saura landmarks.",
-    "historical_claim": "Built by Sanskriti Vihar under the patronage of philanthropist Sita Ram Maroo, the temple's foundation was laid in 1991 and the main shrine was consecrated in 1994.",
+    "historical_claim": "The Surya Temple or Surya Mandir ( Hindi: सूर्य मंदिर, रांची ), located near Bundu, is a Hindu temple complex dedicated to the solar deity, Surya.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Surya_Temple,_Ranchi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Surya Temple or Surya Mandir ( Hindi: सूर्य मंदिर, रांची ), located near Bundu, is a Hindu temple complex dedicated to the solar deity, Surya.",
+        "source_url": "https://en.wikipedia.org/wiki/Surya_Temple,_Ranchi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d2df1fa63d17a66cf11f292cbc9c371cd2b22499574d956bec2f5fae0000b33e"
+      }
+    ]
   },
   {
     "slug": "lakshmana-temple-sirpur-mahasamund",
@@ -1818,10 +2367,19 @@
     "latitude": 32.7,
     "longitude": 76.6833,
     "summary_en": "Perched above the Chandrabhaga (Chenab) River in Lahaul and Spiti, Sri Trilokinath Temple is uniquely revered by both Hindus as Lord Shiva and Himalayan Buddhists as Arya Avalokiteshvara. Its stone shikhara temple and whitewashed courtyard host the vibrant annual Pauri festival in August.",
-    "historical_claim": "Inscriptions and architectural features indicate the stone shikhara temple was built around the 10th–11th centuries CE, with a marble image of six-armed Trilokinath installed in the sanctum.",
+    "historical_claim": "Handa, though, both these images can be dated on stylistic grounds to around the 8th century or a century earlier.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Trilokinath_Temple_at_Tunde",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Handa, though, both these images can be dated on stylistic grounds to around the 8th century or a century earlier.",
+        "source_url": "https://en.wikipedia.org/wiki/Trilokinath_Temple_at_Tunde",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "771100256695ac97f39e213507b9ba8996913d87d6b629b70025c206c3ac4aea"
+      }
+    ]
   },
   {
     "slug": "machail-mata-temple-kishtwar",
@@ -1989,10 +2547,19 @@
     "latitude": 27.5365,
     "longitude": 82.395,
     "summary_en": "Located at Tulsipur in Balrampur district near the Indo-Nepal border, Devi Patan is venerated as one of the 51 Shakti Peethas where Goddess Sati's left shoulder (skandha) with her garment (pata) is believed to have fallen. Closely associated with the Nath Sampradaya and Guru Gorakhnath, it hosts a massive month-long Chaitra Navaratri fair.",
-    "historical_claim": "Mentioned in the Puranas and linked to Guru Gorakhnath's Nath monastic lineage, the temple is administered under the Gorakhnath Math tradition and serves as a major cross-border pilgrimage shrine for Uttar Pradesh and Nepal.",
+    "historical_claim": "Devi Patan was patronized by the rajas of Tulsipur until the annexation of the state after the Indian Rebellion of 1857.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Devi_Patan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Devi Patan was patronized by the rajas of Tulsipur until the annexation of the state after the Indian Rebellion of 1857.",
+        "source_url": "https://en.wikipedia.org/wiki/Devi_Patan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7612d394f8c3cedea8118d55895f894baebc09ea4865f037b88d82eb7a1abaf1"
+      }
+    ]
   },
   {
     "slug": "gola-gokarannath-shiva-temple-lakhimpur-kheri",
@@ -2122,10 +2689,19 @@
     "latitude": 29.7952,
     "longitude": 79.8731,
     "summary_en": "Situated in pine-forested hills near Binsar Wildlife Sanctuary in Almora district, the Chitai Golu Devta Temple is Kumaon's most beloved shrine dedicated to Golu Devta, revered as the God of Justice (Nyaya Devta). The temple courtyard is famously draped in thousands of brass bells and handwritten petitions offered by devotees seeking fairness and fulfillment of vows.",
-    "historical_claim": "Regional Kumaoni folklore and Chand-era chronicles trace the veneration of Golu Devta (Gaurav / Goljyu) to a medieval Katyuri–Chand prince deified as an incarnation of Lord Shiva.",
+    "historical_claim": "The Chitai Golu devta temple is the most notable temple dedicated to the deity and is about 4 km (2.5 mi) from the main gate of Binsar wildlife sanctuary & about 10 km (6.2 mi) from Almora.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Golu_Devata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Chitai Golu devta temple is the most notable temple dedicated to the deity and is about 4 km (2.5 mi) from the main gate of Binsar wildlife sanctuary & about 10 km (6.2 mi) from Almora.",
+        "source_url": "https://en.wikipedia.org/wiki/Golu_Devata",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "dc6116b17cc5b688e2d63f7bd368763e08f2abc5b1086af8924edd94470cbf56"
+      }
+    ]
   },
   {
     "slug": "nalhateswari-shakti-peetha-nalhati",
