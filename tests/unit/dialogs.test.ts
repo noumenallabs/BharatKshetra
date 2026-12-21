@@ -61,7 +61,7 @@ describe("Accessibility: Radix Dialog primitives and ARIA semantics", () => {
     assert.match(loadingBlock, /onClick=\{handleClose\}/);
   });
 
-  it("migrates all 12 admin modals across 8 admin pages to AdminModal or ConfirmDialog with zero custom position: fixed overlays", () => {
+  it("migrates all 12 admin modals across 8 admin pages to AdminModal, ConfirmDialog, or ArchiveTempleModal with zero custom position: fixed overlays", () => {
     const adminModalPages: Array<{ file: string; expectedCount: number }> = [
       { file: "src/app/admin/media/page.tsx", expectedCount: 3 },
       { file: "src/app/admin/temples/page.tsx", expectedCount: 1 },
@@ -73,6 +73,12 @@ describe("Accessibility: Radix Dialog primitives and ARIA semantics", () => {
       { file: "src/app/admin/temples/[id]/page.tsx", expectedCount: 1 },
     ];
 
+    const archiveModalSrc = readSrc(
+      "src/components/admin/ArchiveTempleModal.tsx",
+    );
+    assert.doesNotMatch(archiveModalSrc, /position:\s*["']fixed["']/);
+    assert.match(archiveModalSrc, /<AdminModal\b/);
+
     let totalModals = 0;
     for (const { file, expectedCount } of adminModalPages) {
       const src = readSrc(file);
@@ -81,11 +87,12 @@ describe("Accessibility: Radix Dialog primitives and ARIA semantics", () => {
         /position:\s*["']fixed["']/,
         `${file} must not render custom position: "fixed" modals`,
       );
-      const modalMatches = src.match(/<(?:AdminModal|ConfirmDialog)\b/g) ?? [];
+      const modalMatches =
+        src.match(/<(?:AdminModal|ConfirmDialog|ArchiveTempleModal)\b/g) ?? [];
       assert.equal(
         modalMatches.length,
         expectedCount,
-        `${file} should render ${expectedCount} AdminModal/ConfirmDialog(s), found ${modalMatches.length}`,
+        `${file} should render ${expectedCount} AdminModal/ConfirmDialog/ArchiveTempleModal(s), found ${modalMatches.length}`,
       );
       totalModals += modalMatches.length;
     }

@@ -2,21 +2,22 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
-import { AdminDistrict } from "@/lib/admin/admin-data";
 import {
-  MapPin,
-  Search,
-  Edit2,
-  X,
-  Save,
-  Compass,
-  Layers,
-  Sparkles,
-  Waves,
-  Landmark,
-  Building,
-} from "lucide-react";
+  AdminFilterBar,
+  AdminModal,
+  AdminModalForm,
+  AdminPageHeader,
+  Card,
+  Field,
+  fieldInputClass,
+  fieldSelectClass,
+  fieldTextareaClass,
+  filterSelectClass,
+  NotSavedNotice,
+  Pill,
+} from "@/app/admin/ui";
+import { AdminDistrict } from "@/lib/admin/admin-data";
+import { MapPin, Edit2, Building } from "lucide-react";
 
 export default function AdminDistrictsPage() {
   const { districts, temples, updateDistrict } = useAdmin();
@@ -93,63 +94,43 @@ export default function AdminDistrictsPage() {
   return (
     <div className="max-w-[1200px]">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
-        <div>
-          <h1 className="font-telugu text-[28px] font-normal mb-1 text-text-primary">
-            Andhra Pradesh Districts (26)
-          </h1>
-          <p className="text-text-muted text-[13px] m-0">
-            Manage regional boundaries, river networks, cultural summaries, and
-            heritage temple density.
-          </p>
+      <AdminPageHeader
+        title="Andhra Pradesh Districts (26)"
+        subtitle="Manage regional boundaries, river networks, cultural summaries, and heritage temple density."
+        notice={
           <NotSavedNotice>
-            District edits aren't saved to the server yet. They stay in this tab
-            and are lost when you reload.
+            District edits aren&apos;t saved to the server yet. They stay in
+            this tab and are lost when you reload.
           </NotSavedNotice>
-        </div>
-      </div>
+        }
+      />
 
       {/* Filter Row */}
-      <div className="bg-surface border border-border rounded-md px-4.5 py-3.5 mb-6 flex gap-3 flex-wrap items-center justify-between">
-        <div className="flex gap-3 flex-[1_1_320px]">
-          <div className="flex-1 flex items-center gap-2 bg-surface-alt border border-border rounded-sm px-3">
-            <Search size={16} className="text-text-muted shrink-0" />
-            <input
-              type="text"
-              placeholder="Search district, Telugu name, headquarters, code..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full py-2 bg-transparent border-0 outline-none text-[13px] text-text-primary"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="bg-transparent border-0 cursor-pointer text-text-muted hover:text-text-primary"
-              >
-                <X size={14} />
-              </button>
-            )}
-          </div>
-
-          <select
-            value={selectedRegion}
-            onChange={(e) => setSelectedRegion(e.target.value)}
-            className="px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-          >
-            <option value="all">All Regions (3)</option>
-            <option value="Coastal Andhra">Coastal Andhra (12)</option>
-            <option value="Rayalaseema">Rayalaseema (8)</option>
-            <option value="Uttarandhra">Uttarandhra (6)</option>
-          </select>
-        </div>
-
-        <div className="text-xs text-text-muted">
-          Showing <strong>{filteredDistricts.length}</strong> of 26 districts
-        </div>
-      </div>
+      <AdminFilterBar
+        searchValue={searchQuery}
+        onSearchChange={setSearchQuery}
+        searchPlaceholder="Search district, Telugu name, headquarters, code..."
+        clearable
+        trailing={
+          <span>
+            Showing <strong>{filteredDistricts.length}</strong> of 26 districts
+          </span>
+        }
+      >
+        <select
+          value={selectedRegion}
+          onChange={(e) => setSelectedRegion(e.target.value)}
+          className={filterSelectClass}
+        >
+          <option value="all">All Regions (3)</option>
+          <option value="Coastal Andhra">Coastal Andhra (12)</option>
+          <option value="Rayalaseema">Rayalaseema (8)</option>
+          <option value="Uttarandhra">Uttarandhra (6)</option>
+        </select>
+      </AdminFilterBar>
 
       {/* Districts Table */}
-      <div className="bg-surface border border-border rounded-md overflow-hidden shadow-2xs">
+      <Card padding="none" className="rounded-md overflow-hidden shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-[13px]">
             <thead>
@@ -202,11 +183,9 @@ export default function AdminDistrictsPage() {
 
                     {/* Region */}
                     <td className="py-3 px-4">
-                      <span
-                        className={`inline-block px-2 py-0.5 rounded-full text-[11px] font-semibold border ${regClass}`}
-                      >
+                      <Pill variant="custom" className={regClass}>
                         {district.geographicalRegion}
-                      </span>
+                      </Pill>
                     </td>
 
                     {/* Rivers */}
@@ -230,15 +209,16 @@ export default function AdminDistrictsPage() {
 
                     {/* Temple Count */}
                     <td className="py-3 px-4 text-center">
-                      <span
-                        className={`inline-block px-2 py-0.5 rounded-full text-xs font-bold ${
+                      <Pill
+                        variant="custom"
+                        className={`border-0 text-xs font-bold ${
                           district.templeCount > 0
                             ? "bg-status-verified-wash text-status-verified"
                             : "bg-surface-alt text-text-muted"
                         }`}
                       >
                         {district.templeCount}
-                      </span>
+                      </Pill>
                     </td>
 
                     {/* Edit Action */}
@@ -257,7 +237,7 @@ export default function AdminDistrictsPage() {
             </tbody>
           </table>
         </div>
-      </div>
+      </Card>
 
       {/* Edit District Modal */}
       <AdminModal
@@ -275,15 +255,13 @@ export default function AdminDistrictsPage() {
         maxWidth={720}
       >
         {editingDistrict && (
-          <form
+          <AdminModalForm
             onSubmit={handleSave}
-            className="flex-1 overflow-y-auto p-6 flex flex-col gap-4"
+            onCancel={() => setEditingDistrict(null)}
+            submitLabel="Save District"
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              <div>
-                <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                  Headquarters City
-                </label>
+              <Field label="Headquarters City">
                 <input
                   type="text"
                   required
@@ -291,14 +269,11 @@ export default function AdminDistrictsPage() {
                   onChange={(e) =>
                     setFormData({ ...formData, headquarters: e.target.value })
                   }
-                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                  className={fieldInputClass}
                 />
-              </div>
+              </Field>
 
-              <div>
-                <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                  Geographical Region
-                </label>
+              <Field label="Geographical Region">
                 <select
                   value={formData.geographicalRegion}
                   onChange={(e) =>
@@ -307,32 +282,26 @@ export default function AdminDistrictsPage() {
                       geographicalRegion: e.target.value as any,
                     })
                   }
-                  className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                  className={fieldSelectClass}
                 >
                   <option value="Coastal Andhra">Coastal Andhra</option>
                   <option value="Rayalaseema">Rayalaseema</option>
                   <option value="Uttarandhra">Uttarandhra</option>
                 </select>
-              </div>
+              </Field>
             </div>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Major River Networks (comma separated)
-              </label>
+            <Field label="Major River Networks (comma separated)">
               <input
                 type="text"
                 value={riversInput}
                 onChange={(e) => setRiversInput(e.target.value)}
                 placeholder="e.g. Godavari, Vasishta, Vainateya, Gautami"
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldInputClass}
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Cultural & Heritage Summary (English) *
-              </label>
+            <Field label="Cultural & Heritage Summary (English)" required>
               <textarea
                 rows={4}
                 required
@@ -340,14 +309,11 @@ export default function AdminDistrictsPage() {
                 onChange={(e) =>
                   setFormData({ ...formData, culturalSummary: e.target.value })
                 }
-                className="w-full px-3 py-2.5 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldTextareaClass}
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Cultural & Heritage Summary (Telugu)
-              </label>
+            <Field label="Cultural & Heritage Summary (Telugu)">
               <textarea
                 rows={3}
                 lang="te"
@@ -358,14 +324,11 @@ export default function AdminDistrictsPage() {
                     culturalSummaryTe: e.target.value,
                   })
                 }
-                className="w-full px-3 py-2.5 rounded-sm border border-border bg-surface text-text-primary font-telugu text-[13px]"
+                className={`${fieldTextareaClass} font-telugu`}
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Historical Significance & Dynasty Associations
-              </label>
+            <Field label="Historical Significance & Dynasty Associations">
               <input
                 type="text"
                 value={formData.historicalSignificance || ""}
@@ -375,28 +338,10 @@ export default function AdminDistrictsPage() {
                     historicalSignificance: e.target.value,
                   })
                 }
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldInputClass}
               />
-            </div>
-
-            <div className="mt-4 pt-4 border-t border-border flex justify-end gap-2.5">
-              <button
-                type="button"
-                onClick={() => setEditingDistrict(null)}
-                className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer hover:border-border-strong"
-              >
-                Cancel
-              </button>
-
-              <button
-                type="submit"
-                className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5"
-              >
-                <Save size={15} />
-                <span>Save District</span>
-              </button>
-            </div>
-          </form>
+            </Field>
+          </AdminModalForm>
         )}
       </AdminModal>
     </div>

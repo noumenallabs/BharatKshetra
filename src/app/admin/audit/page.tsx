@@ -2,9 +2,16 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { AdminModal } from "@/app/admin/ui";
+import {
+  AdminFilterBar,
+  AdminModal,
+  AdminPageHeader,
+  Card,
+  filterSelectClass,
+  Pill,
+} from "@/app/admin/ui";
 import { AdminAuditEvent } from "@/lib/admin/admin-data";
-import { History, Search, Download, Eye, FileCode } from "lucide-react";
+import { Download, FileCode } from "lucide-react";
 
 export default function AdminAuditPage() {
   const { auditLogs } = useAdmin();
@@ -68,77 +75,63 @@ export default function AdminAuditPage() {
   return (
     <div className="max-w-[1200px]">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
-        <div>
-          <h1 className="font-telugu text-[28px] font-normal mb-1 text-text-primary">
-            Administrative Audit & Changelog
-          </h1>
-          <p className="text-text-muted text-[13px] m-0">
-            Immutable chronological trace of all curation events, editorial
-            reviews, publications, and schema changes.
-          </p>
-        </div>
-
-        <button
-          onClick={handleExportJSON}
-          className="flex items-center gap-2 px-4 py-2 bg-surface text-text-primary border border-border rounded-sm text-[13px] font-semibold cursor-pointer hover:bg-surface-alt transition-colors"
-        >
-          <Download size={15} />
-          <span>Export Audit Trail (JSON)</span>
-        </button>
-      </div>
+      <AdminPageHeader
+        title="Administrative Audit & Changelog"
+        subtitle="Immutable chronological trace of all curation events, editorial reviews, publications, and schema changes."
+        action={
+          <button
+            onClick={handleExportJSON}
+            className="flex items-center gap-2 px-4 py-2 bg-surface text-text-primary border border-border rounded-sm text-[13px] font-semibold cursor-pointer hover:bg-surface-alt transition-colors"
+          >
+            <Download size={15} />
+            <span>Export Audit Trail (JSON)</span>
+          </button>
+        }
+      />
 
       {/* Filters */}
-      <div className="bg-surface border border-border rounded-md px-4.5 py-3.5 mb-6 flex gap-3 flex-wrap items-center justify-between">
-        <div className="flex gap-3 flex-[1_1_320px] flex-wrap">
-          <div className="flex-[1_1_240px] flex items-center gap-2 bg-surface-alt border border-border rounded-sm px-3">
-            <Search size={16} className="text-text-muted shrink-0" />
-            <input
-              type="text"
-              placeholder="Search target entity, summary, actor..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full py-2 bg-transparent border-0 outline-none text-[13px] text-text-primary"
-            />
-          </div>
+      <AdminFilterBar
+        searchValue={searchQuery}
+        onSearchChange={setSearchQuery}
+        searchPlaceholder="Search target entity, summary, actor..."
+        trailing={
+          <span>
+            Showing <strong>{filteredLogs.length}</strong> changelog events
+          </span>
+        }
+      >
+        <select
+          value={selectedAction}
+          onChange={(e) => setSelectedAction(e.target.value)}
+          className={filterSelectClass}
+        >
+          <option value="all">All Actions</option>
+          <option value="CREATE">CREATE</option>
+          <option value="UPDATE">UPDATE</option>
+          <option value="DELETE">DELETE</option>
+          <option value="PUBLISH">PUBLISH</option>
+          <option value="APPROVE_CORRECTION">APPROVE_CORRECTION</option>
+          <option value="REJECT_CORRECTION">REJECT_CORRECTION</option>
+          <option value="STATUS_CHANGE">STATUS_CHANGE</option>
+        </select>
 
-          <select
-            value={selectedAction}
-            onChange={(e) => setSelectedAction(e.target.value)}
-            className="px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-          >
-            <option value="all">All Actions</option>
-            <option value="CREATE">CREATE</option>
-            <option value="UPDATE">UPDATE</option>
-            <option value="DELETE">DELETE</option>
-            <option value="PUBLISH">PUBLISH</option>
-            <option value="APPROVE_CORRECTION">APPROVE_CORRECTION</option>
-            <option value="REJECT_CORRECTION">REJECT_CORRECTION</option>
-            <option value="STATUS_CHANGE">STATUS_CHANGE</option>
-          </select>
-
-          <select
-            value={selectedEntityType}
-            onChange={(e) => setSelectedEntityType(e.target.value)}
-            className="px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-          >
-            <option value="all">All Entity Types</option>
-            <option value="temple">Temple Record</option>
-            <option value="district">District Record</option>
-            <option value="route">Pilgrimage Route</option>
-            <option value="source">Source Citation</option>
-            <option value="correction">Correction Submission</option>
-            <option value="media">Media Asset</option>
-          </select>
-        </div>
-
-        <div className="text-xs text-text-muted">
-          Showing <strong>{filteredLogs.length}</strong> changelog events
-        </div>
-      </div>
+        <select
+          value={selectedEntityType}
+          onChange={(e) => setSelectedEntityType(e.target.value)}
+          className={filterSelectClass}
+        >
+          <option value="all">All Entity Types</option>
+          <option value="temple">Temple Record</option>
+          <option value="district">District Record</option>
+          <option value="route">Pilgrimage Route</option>
+          <option value="source">Source Citation</option>
+          <option value="correction">Correction Submission</option>
+          <option value="media">Media Asset</option>
+        </select>
+      </AdminFilterBar>
 
       {/* Audit Changelog Table */}
-      <div className="bg-surface border border-border rounded-md overflow-hidden shadow-2xs">
+      <Card padding="none" className="rounded-md overflow-hidden shadow-2xs">
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-left text-[13px]">
             <thead>
@@ -189,11 +182,12 @@ export default function AdminAuditPage() {
 
                     {/* Action Pill */}
                     <td className="py-3 px-4">
-                      <span
-                        className={`inline-block px-2 py-0.5 rounded-sm text-[11px] font-bold border ${actionClass}`}
+                      <Pill
+                        variant="custom"
+                        className={`rounded-sm font-bold ${actionClass}`}
                       >
                         {log.action}
-                      </span>
+                      </Pill>
                     </td>
 
                     {/* Entity */}
@@ -225,7 +219,7 @@ export default function AdminAuditPage() {
             </tbody>
           </table>
         </div>
-      </div>
+      </Card>
 
       {/* JSON Payload Diff Modal */}
       <AdminModal
