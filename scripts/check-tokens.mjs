@@ -8,6 +8,9 @@
  *   3. No retired legacy CSS variables (--color-bk-*, --color-jasmine-*, --color-kumkum, etc.)
  *      or retired legacy Tailwind color classes (bg-bk-*, text-kumkum, etc.)
  *   4. No inline <style dangerouslySetInnerHTML={...}> blocks in components
+ *   5. No unscoped transition: all / transition-all declarations
+ *   6. No retired --ease-* motion tokens (--ease-sanctum-out, --ease-sanctum-in,
+ *      --ease-consecration, --ease-blossom)
  */
 
 import fs from "node:fs";
@@ -34,6 +37,13 @@ const LEGACY_TW_CLASS_RE =
   /\b(?:bg|text|border|ring|fill|stroke|from|via|to)-(?:bk-[a-z0-9-]+|jasmine-(?:canvas|raised)|pale-sandalwood|light-sandalwood|sandalwood|deep-sandalwood|dark-sandalwood|black-stone|soft-stone|kumkum|aged-brass)\b/g;
 
 const INLINE_STYLE_TAG_RE = /<style\b[^>]*dangerouslySetInnerHTML/;
+
+const TRANSITION_ALL_CSS_RE = /\btransition\s*[:=]\s*["']?all\b/gi;
+
+const TRANSITION_ALL_TW_RE = /\btransition-all\b/g;
+
+const RETIRED_EASE_VAR_RE =
+  /--ease-(?:sanctum-out|sanctum-in|consecration|blossom)\b/g;
 
 /**
  * Scan a single file's contents and return an array of violation objects.
@@ -108,6 +118,38 @@ export function scanFile(relPath, content) {
             "Inline <style dangerouslySetInnerHTML> is forbidden; use a CSS Module",
         });
       }
+
+      for (const match of line.matchAll(TRANSITION_ALL_TW_RE)) {
+        violations.push({
+          file: normalized,
+          line: lineNum,
+          rule: "no-transition-all",
+          token: match[0],
+          message:
+            'Unscoped "transition-all" utility is forbidden; transition explicit properties instead',
+        });
+      }
+    }
+
+    for (const match of line.matchAll(TRANSITION_ALL_CSS_RE)) {
+      violations.push({
+        file: normalized,
+        line: lineNum,
+        rule: "no-transition-all",
+        token: match[0],
+        message:
+          'Unscoped "transition: all" is forbidden; transition explicit properties with Gazetteer motion tokens',
+      });
+    }
+
+    for (const match of line.matchAll(RETIRED_EASE_VAR_RE)) {
+      violations.push({
+        file: normalized,
+        line: lineNum,
+        rule: "no-retired-ease-token",
+        token: match[0],
+        message: `Retired easing token "${match[0]}" is forbidden; use var(--ease-atlas)`,
+      });
     }
   }
 

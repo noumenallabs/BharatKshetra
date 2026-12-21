@@ -360,7 +360,8 @@ export default function AdminCorrectionsPage() {
                       key={item.id}
                       style={{
                         borderBottom: "1px solid var(--color-surface-alt)",
-                        transition: "background 0.1s ease",
+                        transition:
+                          "background-color var(--duration-fast) var(--ease-atlas)",
                       }}
                       onMouseEnter={(e) =>
                         (e.currentTarget.style.background =

@@ -153,7 +153,7 @@ function AdminShell({ children }: { children: React.ReactNode }) {
                     key={item.href}
                     href={item.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-[4px] text-[13.5px] no-underline transition-all border-l-[3px] ${
+                    className={`flex items-center justify-between px-3.5 py-2.5 rounded-[4px] text-[13.5px] no-underline transition-colors border-l-[3px] ${
                       isActive
                         ? "font-semibold text-accent bg-accent-soft border-l-accent"
                         : "font-medium text-text-primary bg-transparent border-l-transparent hover:bg-surface-alt"

@@ -71,9 +71,9 @@
   cursor: pointer;
   flex-shrink: 0;
   transition:
-    background 150ms ease-out,
-    color 150ms ease-out,
-    border-color 150ms ease-out;
+    background-color var(--duration-fast) var(--ease-atlas),
+    color var(--duration-fast) var(--ease-atlas),
+    border-color var(--duration-fast) var(--ease-atlas);
 }
 
 .searchToggle:hover,
@@ -109,9 +109,9 @@
   cursor: pointer;
   flex-shrink: 0;
   transition:
-    background 150ms ease-out,
-    color 150ms ease-out,
-    border-color 150ms ease-out;
+    background-color var(--duration-fast) var(--ease-atlas),
+    color var(--duration-fast) var(--ease-atlas),
+    border-color var(--duration-fast) var(--ease-atlas);
 }
 
 .infoButton:hover {
@@ -149,7 +149,7 @@
   color: var(--bk-ink);
   font: 500 13px/1.3 var(--font-sans);
   text-decoration: none;
-  transition: background 150ms ease-out;
+  transition: background-color var(--duration-fast) var(--ease-atlas);
 }
 
 .infoItem:hover {
@@ -190,7 +190,7 @@
   font: 500 14px/1 var(--font-sans);
   text-decoration: none;
   cursor: pointer;
-  transition: color 160ms ease-out;
+  transition: color var(--duration-fast) var(--ease-atlas);
 }
 
 .navLink:hover {

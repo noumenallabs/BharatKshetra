@@ -378,7 +378,8 @@ export function CircuitRouteMap({
           badge.style.fontSize = "12px";
           badge.style.fontWeight = "700";
           badge.style.fontVariantNumeric = "tabular-nums";
-          badge.style.transition = "width 0.15s ease, height 0.15s ease";
+          badge.style.transition =
+            "width var(--duration-fast) var(--ease-atlas), height var(--duration-fast) var(--ease-atlas)";
 
           const label = document.createElement("span");
           const shortName =

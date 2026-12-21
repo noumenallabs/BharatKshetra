@@ -625,7 +625,7 @@
   background: var(--color-surface);
   padding: 18px 20px;
   text-decoration: none;
-  transition: border-color 150ms ease;
+  transition: border-color var(--duration-fast) var(--ease-atlas);
 }
 
 .circuitCard:hover {
