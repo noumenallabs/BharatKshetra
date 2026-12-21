@@ -1,3 +1,9 @@
+import {
+  formatMissingTempleProposedChanges,
+  normalizeCorrectionStatus,
+  type CorrectionStatus,
+  type MissingTempleDetails,
+} from "@/lib/corrections-helpers";
 import { getDb, createUuidV7, sql } from "@/lib/db";
 import { geographyRepository } from "@/lib/repositories/geography-repository";
 import {
@@ -144,6 +150,16 @@ export interface PublicCorrectionInput {
   proposedChanges: string;
   sourceReferences?: string;
   consentGiven?: boolean;
+  missingTemple?: MissingTempleDetails;
+}
+
+export interface PublicCorrectionStatus {
+  id: string;
+  status: CorrectionStatus;
+  templeName: string;
+  category: string;
+  submittedAt: string;
+  reviewedAt: string | null;
 }
 
 export class PublicCatalogService {
@@ -1342,8 +1358,9 @@ export class PublicCatalogService {
     // Static TEMPLES_DATA ids (e.g. "temple-tirumala-venkateswara") are not DB
     // UUIDs — binding one as temple_id raises invalid-UUID/FK 500s. Only use a
     // supplied templeId when UUID-shaped AND present; else resolve via slug.
+    const isMissingTemple = input.category === "missing_temple";
     let resolvedTempleId: string | undefined;
-    if (input.templeId && isUuid(input.templeId)) {
+    if (!isMissingTemple && input.templeId && isUuid(input.templeId)) {
       const ex = await db
         .selectFrom("temples")
         .select(["id"])
@@ -1352,7 +1369,7 @@ export class PublicCatalogService {
       if (ex) resolvedTempleId = ex.id;
     }
 
-    if (!resolvedTempleId && input.templeSlug) {
+    if (!isMissingTemple && !resolvedTempleId && input.templeSlug) {
       const t = await db
         .selectFrom("temples")
         .select(["id"])
@@ -1362,16 +1379,22 @@ export class PublicCatalogService {
     }
 
     const id = createUuidV7();
+    const suggestedCorrection = isMissingTemple
+      ? formatMissingTempleProposedChanges(
+          input.proposedChanges,
+          input.missingTemple,
+        )
+      : input.proposedChanges;
 
     await db
       .insertInto("correction_submissions")
       .values({
         id,
-        temple_id: resolvedTempleId || null,
+        temple_id: isMissingTemple ? null : resolvedTempleId || null,
         reported_name: input.templeName?.trim() || null,
         submitted_by: input.submittedBy?.trim() || null,
         field: input.category || "general",
-        suggested_correction: input.proposedChanges,
+        suggested_correction: suggestedCorrection,
         source_url: input.sourceReferences || null,
         contact_email: input.email || null,
         consent_given: input.consentGiven ?? true,
@@ -1382,6 +1405,52 @@ export class PublicCatalogService {
     // Queue all public corrections for moderator review without altering temples.status.
     // Unauthenticated input must never auto-delist published records.
     return { id, status: "accepted" };
+  }
+
+  /**
+   * Public read-only status lookup for a correction submission by Archival Reference ID.
+   * Explicitly omits contributor PII (contact_email, submitted_by) and reviewer metadata
+   * (reviewed_by, internal admin notes).
+   */
+  async getCorrectionStatus(
+    id: string,
+  ): Promise<PublicCorrectionStatus | null> {
+    const db = getDb();
+    const row = await db
+      .selectFrom("correction_submissions")
+      .leftJoin("temples", "temples.id", "correction_submissions.temple_id")
+      .select([
+        "correction_submissions.id as id",
+        "correction_submissions.status as status",
+        "correction_submissions.reported_name as reported_name",
+        "correction_submissions.field as field",
+        "correction_submissions.created_at as created_at",
+        "correction_submissions.reviewed_at as reviewed_at",
+        "temples.name_en as temple_name_en",
+      ])
+      .where("correction_submissions.id", "=", id)
+      .executeTakeFirst();
+
+    if (!row) return null;
+
+    return {
+      id: row.id,
+      status: normalizeCorrectionStatus(row.status),
+      templeName:
+        row.temple_name_en?.trim() ||
+        row.reported_name?.trim() ||
+        "Temple Submission",
+      category: row.field || "other",
+      submittedAt:
+        typeof row.created_at === "string"
+          ? row.created_at
+          : new Date(row.created_at).toISOString(),
+      reviewedAt: row.reviewed_at
+        ? typeof row.reviewed_at === "string"
+          ? row.reviewed_at
+          : new Date(row.reviewed_at).toISOString()
+        : null,
+    };
   }
 }
 

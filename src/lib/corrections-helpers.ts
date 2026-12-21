@@ -4,6 +4,7 @@ export const CORRECTION_CATEGORIES = [
   "logistics",
   "architecture",
   "coordinates",
+  "missing_temple",
   "other",
 ] as const;
 
@@ -15,8 +16,195 @@ export const CORRECTION_CATEGORY_LABELS: Record<CorrectionCategory, string> = {
   logistics: "Darshan Timings, Sevas & Transport Logistics",
   architecture: "Architectural Highlights & Style",
   coordinates: "Coordinates & Locality Boundary",
+  missing_temple: "Missing Temple Proposal",
   other: "Other Historical or Administrative Details",
 };
+
+export const CORRECTION_CATEGORY_LABELS_TE: Record<CorrectionCategory, string> =
+  {
+    sthala_purana: "స్థల పురాణం & మూల చరిత్ర",
+    epigraphy: "శాసనాలు & చారిత్రక ఆధారాలు",
+    logistics: "దర్శన సమయాలు, సేవలు & ప్రయాణ వివరాలు",
+    architecture: "శిల్పకళ & ఆలయ నిర్మాణ శైలి",
+    coordinates: "భౌగోళిక కోఆర్డినేట్లు & ప్రాంత సరిహద్దులు",
+    missing_temple: "లేని ఆలయ ప్రతిపాదన",
+    other: "ఇతర చారిత్రక లేదా పరిపాలనా వివరాలు",
+  };
+
+export type CorrectionStatus =
+  "pending" | "in_review" | "approved" | "rejected";
+
+const STATUS_MAP: Record<string, CorrectionStatus> = {
+  new: "pending",
+  triaged: "in_review",
+  needs_source: "pending",
+  accepted: "approved",
+  rejected: "rejected",
+  duplicate: "rejected",
+  applied: "approved",
+  closed: "approved",
+  pending: "pending",
+  approved: "approved",
+  in_review: "in_review",
+};
+
+export function normalizeCorrectionStatus(
+  status?: string | null,
+): CorrectionStatus {
+  if (!status) return "pending";
+  return STATUS_MAP[status.trim().toLowerCase()] ?? "pending";
+}
+
+const CORRECTION_UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isValidCorrectionId(value?: string | null): boolean {
+  if (!value) return false;
+  return CORRECTION_UUID_RE.test(value.trim());
+}
+
+export function formatShortReferenceId(id: string): string {
+  const trimmed = id.trim();
+  if (trimmed.length <= 16) return trimmed;
+  return `${trimmed.slice(0, 8)}...${trimmed.slice(-4)}`;
+}
+
+export interface RecentSubmissionItem {
+  id: string;
+  templeName: string;
+  category: CorrectionCategory;
+  submittedAt: string;
+}
+
+export const RECENT_SUBMISSIONS_STORAGE_NAME = "bk:recent-submissions";
+export const MAX_RECENT_SUBMISSIONS = 20;
+
+export function loadRecentSubmissions(
+  storage: StorageLike | null | undefined,
+): RecentSubmissionItem[] {
+  if (!storage) return [];
+  try {
+    const raw = storage.getItem(RECENT_SUBMISSIONS_STORAGE_NAME);
+    if (!raw) return [];
+    const parsed = JSON.parse(raw);
+    if (!Array.isArray(parsed)) return [];
+    const items: RecentSubmissionItem[] = [];
+    const seen = new Set<string>();
+    for (const entry of parsed) {
+      if (!entry || typeof entry !== "object") continue;
+      const rec = entry as Record<string, unknown>;
+      const id = typeof rec.id === "string" ? rec.id.trim() : "";
+      const templeName =
+        typeof rec.templeName === "string" ? rec.templeName.trim() : "";
+      const submittedAt =
+        typeof rec.submittedAt === "string" ? rec.submittedAt.trim() : "";
+      if (!id || !templeName || !submittedAt || seen.has(id)) continue;
+      seen.add(id);
+      items.push({
+        id,
+        templeName,
+        category: parseCorrectionCategory(
+          typeof rec.category === "string" ? rec.category : null,
+          "other",
+        ),
+        submittedAt,
+      });
+      if (items.length >= MAX_RECENT_SUBMISSIONS) break;
+    }
+    return items;
+  } catch {
+    return [];
+  }
+}
+
+export function saveRecentSubmission(
+  storage: StorageLike | null | undefined,
+  item: RecentSubmissionItem,
+): RecentSubmissionItem[] {
+  const sanitized: RecentSubmissionItem = {
+    id: item.id.trim(),
+    templeName: item.templeName.trim(),
+    category: parseCorrectionCategory(item.category, "other"),
+    submittedAt: item.submittedAt.trim() || new Date().toISOString(),
+  };
+  if (!sanitized.id || !sanitized.templeName) {
+    return loadRecentSubmissions(storage);
+  }
+  const existing = loadRecentSubmissions(storage).filter(
+    (entry) => entry.id !== sanitized.id,
+  );
+  const next = [sanitized, ...existing].slice(0, MAX_RECENT_SUBMISSIONS);
+  if (storage) {
+    try {
+      storage.setItem(RECENT_SUBMISSIONS_STORAGE_NAME, JSON.stringify(next));
+    } catch {
+      // Ignore storage quota or privacy-mode errors.
+    }
+  }
+  return next;
+}
+
+export function clearRecentSubmissions(
+  storage: StorageLike | null | undefined,
+): void {
+  if (!storage) return;
+  try {
+    storage.removeItem(RECENT_SUBMISSIONS_STORAGE_NAME);
+  } catch {
+    // Ignore storage errors.
+  }
+}
+
+export interface MissingTemplePhotoReference {
+  url: string;
+  license?: string;
+  credit?: string;
+}
+
+export interface MissingTempleDetails {
+  state: string;
+  district: string;
+  latitude?: number;
+  longitude?: number;
+  primaryDeity?: string;
+  photoReference?: MissingTemplePhotoReference;
+}
+
+export function formatMissingTempleProposedChanges(
+  summary: string,
+  details?: MissingTempleDetails,
+): string {
+  const trimmedSummary = summary.trim();
+  if (!details) return trimmedSummary;
+
+  const lines: string[] = [];
+  if (details.state.trim()) {
+    lines.push(`State: ${details.state.trim()}`);
+  }
+  if (details.district.trim()) {
+    lines.push(`District: ${details.district.trim()}`);
+  }
+  if (
+    typeof details.latitude === "number" &&
+    typeof details.longitude === "number"
+  ) {
+    lines.push(`Coordinates: ${details.latitude}, ${details.longitude}`);
+  }
+  if (details.primaryDeity?.trim()) {
+    lines.push(`Primary Deity: ${details.primaryDeity.trim()}`);
+  }
+  if (details.photoReference?.url?.trim()) {
+    const license = details.photoReference.license?.trim() || "CC BY-SA 4.0";
+    const credit = details.photoReference.credit?.trim() || "";
+    const meta = credit ? ` (${license}; Credit: ${credit})` : ` (${license})`;
+    lines.push(`Photo Reference: ${details.photoReference.url.trim()}${meta}`);
+  }
+
+  if (lines.length === 0) return trimmedSummary;
+  const header = lines.join("\n");
+  if (trimmedSummary.includes(header)) return trimmedSummary;
+  return `${header}\n\n${trimmedSummary}`;
+}
 
 export interface CorrectionDraft {
   templeId: string;

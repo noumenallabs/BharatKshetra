@@ -269,6 +269,8 @@ export default function AdminCorrectionsPage() {
             <option value="logistics">Logistics & Timings</option>
             <option value="architecture">Architecture & Style</option>
             <option value="coordinates">Coordinates & Geo</option>
+            <option value="missing_temple">Missing Temple Proposals</option>
+            <option value="other">Other Details</option>
           </select>
         </div>
 

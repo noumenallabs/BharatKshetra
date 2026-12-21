@@ -1,8 +1,12 @@
 import { NextResponse } from "next/server";
 import { publicCatalogService } from "@/lib/services/public-catalog-service";
 import { filtersSchema, localeSchema } from "@/lib/domain/schemas";
-import { templeFilterQuerySchema, correctionSubmissionSchema } from "@/lib/validations";
+import {
+  templeFilterQuerySchema,
+  correctionSubmissionSchema,
+} from "@/lib/validations";
 import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
+import { isValidCorrectionId } from "@/lib/corrections-helpers";
 import { parseBBox } from "@/lib/db/spatial";
 import { parseNear } from "@/lib/repositories/temple-repository";
 import {
@@ -19,7 +23,11 @@ import { createModuleLogger } from "@/lib/logger";
 // ── HTTP Transport Helpers ───────────────────────────────────────────────────
 
 function computeETag(data: unknown): string {
-  const hash = crypto.createHash("sha256").update(JSON.stringify(data)).digest("hex").slice(0, 16);
+  const hash = crypto
+    .createHash("sha256")
+    .update(JSON.stringify(data))
+    .digest("hex")
+    .slice(0, 16);
   return `W/"${hash}"`;
 }
 
@@ -32,7 +40,7 @@ function jsonOk(
     cacheControl?: string;
     status?: number;
     traceHeaders?: Record<string, string>;
-  } = {}
+  } = {},
 ) {
   const etag = options.etag || computeETag(data);
 
@@ -40,9 +48,10 @@ function jsonOk(
     return new Response(null, {
       status: 304,
       headers: {
-        "ETag": etag,
+        ETag: etag,
         "x-request-id": requestId,
-        "Cache-Control": options.cacheControl || "public, max-age=60, s-maxage=300",
+        "Cache-Control":
+          options.cacheControl || "public, max-age=60, s-maxage=300",
         ...options.traceHeaders,
       },
     });
@@ -51,9 +60,10 @@ function jsonOk(
   return NextResponse.json(data, {
     status: options.status || 200,
     headers: {
-      "ETag": etag,
+      ETag: etag,
       "x-request-id": requestId,
-      "Cache-Control": options.cacheControl || "public, max-age=60, s-maxage=300",
+      "Cache-Control":
+        options.cacheControl || "public, max-age=60, s-maxage=300",
       ...options.traceHeaders,
     },
   });
@@ -65,7 +75,7 @@ function errorResponse(
   status: number,
   requestId: string,
   fieldErrors?: Record<string, string>,
-  traceHeaders?: Record<string, string>
+  traceHeaders?: Record<string, string>,
 ) {
   return NextResponse.json(
     {
@@ -82,7 +92,7 @@ function errorResponse(
         "x-request-id": requestId,
         ...traceHeaders,
       },
-    }
+    },
   );
 }
 
@@ -90,7 +100,7 @@ function errorResponse(
 
 export async function GET_state(
   request: Request,
-  context: { params: Promise<{ stateSlug: string }> }
+  context: { params: Promise<{ stateSlug: string }> },
 ) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
@@ -105,20 +115,59 @@ export async function GET_state(
 
     const state = await publicCatalogService.getState(slug);
     if (!state) {
-      log.warn({ route: "GET /api/v1/states/:stateSlug", statusCode: 404, slug, durationMs: Date.now() - start }, "state not found");
-      return errorResponse("NOT_FOUND", `State '${slug}' was not found.`, 404, requestId, undefined, traceHeaders);
+      log.warn(
+        {
+          route: "GET /api/v1/states/:stateSlug",
+          statusCode: 404,
+          slug,
+          durationMs: Date.now() - start,
+        },
+        "state not found",
+      );
+      return errorResponse(
+        "NOT_FOUND",
+        `State '${slug}' was not found.`,
+        404,
+        requestId,
+        undefined,
+        traceHeaders,
+      );
     }
 
     const ifNoneMatch = request?.headers.get("if-none-match");
-    log.info({ route: "GET /api/v1/states/:stateSlug", statusCode: 200, durationMs: Date.now() - start, slug }, "request ok");
+    log.info(
+      {
+        route: "GET /api/v1/states/:stateSlug",
+        statusCode: 200,
+        durationMs: Date.now() - start,
+        slug,
+      },
+      "request ok",
+    );
     return jsonOk(state, requestId, {
       ifNoneMatch,
-      cacheControl: "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
+      cacheControl:
+        "public, max-age=300, s-maxage=3600, stale-while-revalidate=86400",
       traceHeaders,
     });
   } catch (err) {
-    log.error({ err, route: "GET /api/v1/states/:stateSlug", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
+    log.error(
+      {
+        err,
+        route: "GET /api/v1/states/:stateSlug",
+        statusCode: 500,
+        durationMs: Date.now() - start,
+      },
+      "handler failed",
+    );
+    return errorResponse(
+      "INTERNAL_ERROR",
+      "An unexpected error occurred while processing the request.",
+      500,
+      requestId,
+      undefined,
+      traceHeaders,
+    );
   }
 }
 
@@ -126,7 +175,7 @@ export async function GET_state(
 
 export async function GET_districts(
   request: Request,
-  context?: { params?: Promise<{ stateSlug?: string }> }
+  context?: { params?: Promise<{ stateSlug?: string }> },
 ) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
@@ -134,14 +183,17 @@ export async function GET_districts(
   const start = Date.now();
   try {
     const { searchParams } = new URL(request.url);
-    let stateSlug = searchParams.get("state") || searchParams.get("stateSlug") || "all";
+    let stateSlug =
+      searchParams.get("state") || searchParams.get("stateSlug") || "all";
     if (context?.params) {
       const p = await context.params;
       if (p.stateSlug) stateSlug = p.stateSlug;
     }
 
     const includeGeometry = searchParams.get("includeGeometry") === "true";
-    const localeResult = localeSchema.safeParse(searchParams.get("locale") ?? "en");
+    const localeResult = localeSchema.safeParse(
+      searchParams.get("locale") ?? "en",
+    );
     const locale = localeResult.success ? localeResult.data : "en";
 
     const filtersResult = filtersSchema.safeParse({
@@ -154,19 +206,43 @@ export async function GET_districts(
     const districts = await publicCatalogService.listDistricts(
       stateSlug,
       filtersResult.success ? filtersResult.data : undefined,
-      { includeGeometry, locale }
+      { includeGeometry, locale },
     );
 
     const ifNoneMatch = request.headers.get("if-none-match");
-    log.info({ route: "GET /api/v1/districts", statusCode: 200, durationMs: Date.now() - start, count: districts.length }, "request ok");
+    log.info(
+      {
+        route: "GET /api/v1/districts",
+        statusCode: 200,
+        durationMs: Date.now() - start,
+        count: districts.length,
+      },
+      "request ok",
+    );
     return jsonOk({ items: districts }, requestId, {
       ifNoneMatch,
-      cacheControl: "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
+      cacheControl:
+        "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
       traceHeaders,
     });
   } catch (err) {
-    log.error({ err, route: "GET /api/v1/districts", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
+    log.error(
+      {
+        err,
+        route: "GET /api/v1/districts",
+        statusCode: 500,
+        durationMs: Date.now() - start,
+      },
+      "handler failed",
+    );
+    return errorResponse(
+      "INTERNAL_ERROR",
+      "An unexpected error occurred while processing the request.",
+      500,
+      requestId,
+      undefined,
+      traceHeaders,
+    );
   }
 }
 
@@ -174,7 +250,7 @@ export async function GET_districts(
 
 export async function GET_district(
   request: Request,
-  context: { params: Promise<{ districtSlug: string; stateSlug?: string }> }
+  context: { params: Promise<{ districtSlug: string; stateSlug?: string }> },
 ) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
@@ -183,22 +259,64 @@ export async function GET_district(
   try {
     const { districtSlug, stateSlug = "all" } = await context.params;
 
-    const district = await publicCatalogService.getDistrict(stateSlug, districtSlug);
+    const district = await publicCatalogService.getDistrict(
+      stateSlug,
+      districtSlug,
+    );
     if (!district) {
-      log.warn({ route: "GET /api/v1/districts/:districtSlug", statusCode: 404, districtSlug, durationMs: Date.now() - start }, "district not found");
-      return errorResponse("NOT_FOUND", `District '${districtSlug}' was not found.`, 404, requestId, undefined, traceHeaders);
+      log.warn(
+        {
+          route: "GET /api/v1/districts/:districtSlug",
+          statusCode: 404,
+          districtSlug,
+          durationMs: Date.now() - start,
+        },
+        "district not found",
+      );
+      return errorResponse(
+        "NOT_FOUND",
+        `District '${districtSlug}' was not found.`,
+        404,
+        requestId,
+        undefined,
+        traceHeaders,
+      );
     }
 
     const ifNoneMatch = request.headers.get("if-none-match");
-    log.info({ route: "GET /api/v1/districts/:districtSlug", statusCode: 200, durationMs: Date.now() - start, districtSlug }, "request ok");
+    log.info(
+      {
+        route: "GET /api/v1/districts/:districtSlug",
+        statusCode: 200,
+        durationMs: Date.now() - start,
+        districtSlug,
+      },
+      "request ok",
+    );
     return jsonOk(district, requestId, {
       ifNoneMatch,
-      cacheControl: "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
+      cacheControl:
+        "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
       traceHeaders,
     });
   } catch (err) {
-    log.error({ err, route: "GET /api/v1/districts/:districtSlug", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
+    log.error(
+      {
+        err,
+        route: "GET /api/v1/districts/:districtSlug",
+        statusCode: 500,
+        durationMs: Date.now() - start,
+      },
+      "handler failed",
+    );
+    return errorResponse(
+      "INTERNAL_ERROR",
+      "An unexpected error occurred while processing the request.",
+      500,
+      requestId,
+      undefined,
+      traceHeaders,
+    );
   }
 }
 
@@ -220,12 +338,22 @@ export async function GET_temples(request: Request) {
     const effectiveSort = sortRaw ?? (near ? "distance" : "name");
 
     const rawParams = {
-      state: searchParams.get("state") || searchParams.get("stateSlug") || undefined,
+      state:
+        searchParams.get("state") || searchParams.get("stateSlug") || undefined,
       search: searchParams.get("search") || searchParams.get("q") || undefined,
       district: searchParams.get("district") || undefined,
-      tradition: searchParams.getAll("tradition").length > 0 ? searchParams.getAll("tradition") : (searchParams.get("tradition") || undefined),
-      setting: searchParams.getAll("setting").length > 0 ? searchParams.getAll("setting") : (searchParams.get("setting") || undefined),
-      facility: searchParams.getAll("facility").length > 0 ? searchParams.getAll("facility") : (searchParams.get("facility") || undefined),
+      tradition:
+        searchParams.getAll("tradition").length > 0
+          ? searchParams.getAll("tradition")
+          : searchParams.get("tradition") || undefined,
+      setting:
+        searchParams.getAll("setting").length > 0
+          ? searchParams.getAll("setting")
+          : searchParams.get("setting") || undefined,
+      facility:
+        searchParams.getAll("facility").length > 0
+          ? searchParams.getAll("facility")
+          : searchParams.get("facility") || undefined,
       bbox: searchParams.get("bbox") || undefined,
       openNow: searchParams.get("openNow") || undefined,
       locale: searchParams.get("locale") || "en",
@@ -246,17 +374,35 @@ export async function GET_temples(request: Request) {
       }
     }
     if (nearRaw !== undefined && !near) {
-      fieldErrors.near = "near must be 'lat,lng' in decimal degrees (lat -90..90, lng -180..180).";
+      fieldErrors.near =
+        "near must be 'lat,lng' in decimal degrees (lat -90..90, lng -180..180).";
     }
     if (effectiveSort === "distance" && !near) {
       fieldErrors.sort = "sort=distance requires near=<lat>,<lng>.";
     }
     if (Object.keys(fieldErrors).length > 0 || !parsedQuery.success) {
-      log.warn({ route: "GET /api/v1/temples", statusCode: 400, durationMs: Date.now() - start, fieldErrors }, "validation failed");
-      return errorResponse("VALIDATION_ERROR", "The request query parameters could not be validated.", 400, requestId, fieldErrors, traceHeaders);
+      log.warn(
+        {
+          route: "GET /api/v1/temples",
+          statusCode: 400,
+          durationMs: Date.now() - start,
+          fieldErrors,
+        },
+        "validation failed",
+      );
+      return errorResponse(
+        "VALIDATION_ERROR",
+        "The request query parameters could not be validated.",
+        400,
+        requestId,
+        fieldErrors,
+        traceHeaders,
+      );
     }
 
-    const bbox = rawParams.bbox ? (parseBBox(rawParams.bbox) ?? undefined) : undefined;
+    const bbox = rawParams.bbox
+      ? (parseBBox(rawParams.bbox) ?? undefined)
+      : undefined;
     const stateParam = rawParams.state || "all";
     const openNow = parsedQuery.data.openNow === true;
 
@@ -267,12 +413,26 @@ export async function GET_temples(request: Request) {
       bbox,
       near: near ?? undefined,
       locale: rawParams.locale as "en" | "te",
-      sort: effectiveSort as "name" | "recently-reviewed" | "prominence" | "centuryCe" | "district" | "recent" | "distance",
+      sort: effectiveSort as
+        | "name"
+        | "recently-reviewed"
+        | "prominence"
+        | "centuryCe"
+        | "district"
+        | "recent"
+        | "distance",
       order: rawParams.order as "asc" | "desc",
     });
 
     const ifNoneMatch = request.headers.get("if-none-match");
-    log.info({ route: "GET /api/v1/temples", statusCode: 200, durationMs: Date.now() - start }, "request ok");
+    log.info(
+      {
+        route: "GET /api/v1/temples",
+        statusCode: 200,
+        durationMs: Date.now() - start,
+      },
+      "request ok",
+    );
     return jsonOk(result, requestId, {
       ifNoneMatch,
       cacheControl: openNow
@@ -285,11 +445,40 @@ export async function GET_temples(request: Request) {
     const status = (err as { status?: unknown })?.status;
     if (status === 400) {
       const message = err instanceof Error ? err.message : "Invalid request.";
-      log.warn({ route: "GET /api/v1/temples", statusCode: 400, durationMs: Date.now() - start }, "validation failed");
-      return errorResponse("VALIDATION_ERROR", "The request query parameters could not be validated.", 400, requestId, { request: message }, traceHeaders);
+      log.warn(
+        {
+          route: "GET /api/v1/temples",
+          statusCode: 400,
+          durationMs: Date.now() - start,
+        },
+        "validation failed",
+      );
+      return errorResponse(
+        "VALIDATION_ERROR",
+        "The request query parameters could not be validated.",
+        400,
+        requestId,
+        { request: message },
+        traceHeaders,
+      );
     }
-    log.error({ err, route: "GET /api/v1/temples", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
+    log.error(
+      {
+        err,
+        route: "GET /api/v1/temples",
+        statusCode: 500,
+        durationMs: Date.now() - start,
+      },
+      "handler failed",
+    );
+    return errorResponse(
+      "INTERNAL_ERROR",
+      "An unexpected error occurred while processing the request.",
+      500,
+      requestId,
+      undefined,
+      traceHeaders,
+    );
   }
 }
 
@@ -297,7 +486,7 @@ export async function GET_temples(request: Request) {
 
 export async function GET_temple(
   request: Request,
-  context: { params: Promise<{ templeSlug: string; stateSlug?: string }> }
+  context: { params: Promise<{ templeSlug: string; stateSlug?: string }> },
 ) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
@@ -306,27 +495,72 @@ export async function GET_temple(
   try {
     const { templeSlug, stateSlug = "all" } = await context.params;
     const { searchParams } = new URL(request.url);
-    const localeResult = localeSchema.safeParse(searchParams.get("locale") ?? "en");
+    const localeResult = localeSchema.safeParse(
+      searchParams.get("locale") ?? "en",
+    );
     const locale = localeResult.success ? localeResult.data : "en";
 
-    const temple = await publicCatalogService.getTemple(stateSlug, templeSlug, locale);
+    const temple = await publicCatalogService.getTemple(
+      stateSlug,
+      templeSlug,
+      locale,
+    );
 
     // Strictly fail closed for unpublished or missing records
     if (!temple) {
-      log.warn({ route: "GET /api/v1/temples/:templeSlug", statusCode: 404, templeSlug, durationMs: Date.now() - start }, "temple not found");
-      return errorResponse("NOT_FOUND", `Temple '${templeSlug}' was not found or is not published.`, 404, requestId, undefined, traceHeaders);
+      log.warn(
+        {
+          route: "GET /api/v1/temples/:templeSlug",
+          statusCode: 404,
+          templeSlug,
+          durationMs: Date.now() - start,
+        },
+        "temple not found",
+      );
+      return errorResponse(
+        "NOT_FOUND",
+        `Temple '${templeSlug}' was not found or is not published.`,
+        404,
+        requestId,
+        undefined,
+        traceHeaders,
+      );
     }
 
     const ifNoneMatch = request.headers.get("if-none-match");
-    log.info({ route: "GET /api/v1/temples/:templeSlug", statusCode: 200, durationMs: Date.now() - start, templeSlug }, "request ok");
+    log.info(
+      {
+        route: "GET /api/v1/temples/:templeSlug",
+        statusCode: 200,
+        durationMs: Date.now() - start,
+        templeSlug,
+      },
+      "request ok",
+    );
     return jsonOk(temple, requestId, {
       ifNoneMatch,
-      cacheControl: "public, max-age=60, s-maxage=600, stale-while-revalidate=1800",
+      cacheControl:
+        "public, max-age=60, s-maxage=600, stale-while-revalidate=1800",
       traceHeaders,
     });
   } catch (err) {
-    log.error({ err, route: "GET /api/v1/temples/:templeSlug", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
+    log.error(
+      {
+        err,
+        route: "GET /api/v1/temples/:templeSlug",
+        statusCode: 500,
+        durationMs: Date.now() - start,
+      },
+      "handler failed",
+    );
+    return errorResponse(
+      "INTERNAL_ERROR",
+      "An unexpected error occurred while processing the request.",
+      500,
+      requestId,
+      undefined,
+      traceHeaders,
+    );
   }
 }
 
@@ -351,7 +585,8 @@ export async function GET_search(request: Request) {
 
     const typeParam = parseSearchType(searchParams.get("type"));
     if (typeParam === null) {
-      fieldErrors.type = "type must be one of: all, temple, district, circuit, route, state.";
+      fieldErrors.type =
+        "type must be one of: all, temple, district, circuit, route, state.";
     }
 
     const settingParam = parseSearchSetting(searchParams.get("setting"));
@@ -374,23 +609,50 @@ export async function GET_search(request: Request) {
       try {
         decodeSearchCursor(cursorParam);
       } catch (err) {
-        fieldErrors.cursor = err instanceof Error ? err.message : "Invalid cursor.";
+        fieldErrors.cursor =
+          err instanceof Error ? err.message : "Invalid cursor.";
       }
     }
 
     if (Object.keys(fieldErrors).length > 0) {
-      log.warn({ route: "GET /api/v1/search", statusCode: 400, durationMs: Date.now() - start, fieldErrors }, "validation failed");
+      log.warn(
+        {
+          route: "GET /api/v1/search",
+          statusCode: 400,
+          durationMs: Date.now() - start,
+          fieldErrors,
+        },
+        "validation failed",
+      );
       const message = fieldErrors.q
         ? "Search query must be between 1 and 100 characters."
         : "The request query parameters could not be validated.";
-      return errorResponse("VALIDATION_ERROR", message, 400, requestId, fieldErrors, traceHeaders);
+      return errorResponse(
+        "VALIDATION_ERROR",
+        message,
+        400,
+        requestId,
+        fieldErrors,
+        traceHeaders,
+      );
     }
 
-    const rawState = searchParams.get("state") || searchParams.get("stateSlug") || undefined;
-    const stateParam = rawState && rawState !== "all" && rawState !== "pan-india" ? rawState : undefined;
+    const rawState =
+      searchParams.get("state") || searchParams.get("stateSlug") || undefined;
+    const stateParam =
+      rawState && rawState !== "all" && rawState !== "pan-india"
+        ? rawState
+        : undefined;
 
     if (q.length === 0 && !settingParam && !traditionParam && !stateParam) {
-      log.info({ route: "GET /api/v1/search", statusCode: 200, durationMs: Date.now() - start }, "empty query");
+      log.info(
+        {
+          route: "GET /api/v1/search",
+          statusCode: 200,
+          durationMs: Date.now() - start,
+        },
+        "empty query",
+      );
       return jsonOk({ query: "", results: [], nextCursor: null }, requestId, {
         ifNoneMatch,
         cacheControl: "public, max-age=30, s-maxage=60",
@@ -409,7 +671,15 @@ export async function GET_search(request: Request) {
       cursor: cursorParam,
     });
 
-    log.info({ route: "GET /api/v1/search", statusCode: 200, durationMs: Date.now() - start, qLength: q.length }, "request ok");
+    log.info(
+      {
+        route: "GET /api/v1/search",
+        statusCode: 200,
+        durationMs: Date.now() - start,
+        qLength: q.length,
+      },
+      "request ok",
+    );
     return jsonOk(searchResult, requestId, {
       ifNoneMatch,
       cacheControl: "public, max-age=30, s-maxage=60",
@@ -419,11 +689,40 @@ export async function GET_search(request: Request) {
     const status = (err as { status?: unknown })?.status;
     if (status === 400) {
       const message = err instanceof Error ? err.message : "Invalid request.";
-      log.warn({ route: "GET /api/v1/search", statusCode: 400, durationMs: Date.now() - start }, "validation failed");
-      return errorResponse("VALIDATION_ERROR", "The request query parameters could not be validated.", 400, requestId, { request: message }, traceHeaders);
+      log.warn(
+        {
+          route: "GET /api/v1/search",
+          statusCode: 400,
+          durationMs: Date.now() - start,
+        },
+        "validation failed",
+      );
+      return errorResponse(
+        "VALIDATION_ERROR",
+        "The request query parameters could not be validated.",
+        400,
+        requestId,
+        { request: message },
+        traceHeaders,
+      );
     }
-    log.error({ err, route: "GET /api/v1/search", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
+    log.error(
+      {
+        err,
+        route: "GET /api/v1/search",
+        statusCode: 500,
+        durationMs: Date.now() - start,
+      },
+      "handler failed",
+    );
+    return errorResponse(
+      "INTERNAL_ERROR",
+      "An unexpected error occurred while processing the request.",
+      500,
+      requestId,
+      undefined,
+      traceHeaders,
+    );
   }
 }
 
@@ -438,15 +737,39 @@ export async function GET_routes(request: Request) {
     const routes = await publicCatalogService.listRoutes("andhra-pradesh");
 
     const ifNoneMatch = request?.headers.get("if-none-match");
-    log.info({ route: "GET /api/v1/routes", statusCode: 200, durationMs: Date.now() - start, count: routes.length }, "request ok");
+    log.info(
+      {
+        route: "GET /api/v1/routes",
+        statusCode: 200,
+        durationMs: Date.now() - start,
+        count: routes.length,
+      },
+      "request ok",
+    );
     return jsonOk({ items: routes }, requestId, {
       ifNoneMatch,
-      cacheControl: "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
+      cacheControl:
+        "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
       traceHeaders,
     });
   } catch (err) {
-    log.error({ err, route: "GET /api/v1/routes", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
+    log.error(
+      {
+        err,
+        route: "GET /api/v1/routes",
+        statusCode: 500,
+        durationMs: Date.now() - start,
+      },
+      "handler failed",
+    );
+    return errorResponse(
+      "INTERNAL_ERROR",
+      "An unexpected error occurred while processing the request.",
+      500,
+      requestId,
+      undefined,
+      traceHeaders,
+    );
   }
 }
 
@@ -454,7 +777,7 @@ export async function GET_routes(request: Request) {
 
 export async function GET_route(
   request: Request,
-  context: { params: Promise<{ routeSlug: string; stateSlug?: string }> }
+  context: { params: Promise<{ routeSlug: string; stateSlug?: string }> },
 ) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
@@ -465,20 +788,59 @@ export async function GET_route(
 
     const route = await publicCatalogService.getRoute(stateSlug, routeSlug);
     if (!route) {
-      log.warn({ route: "GET /api/v1/routes/:routeSlug", statusCode: 404, routeSlug, durationMs: Date.now() - start }, "route not found");
-      return errorResponse("NOT_FOUND", `Sacred route '${routeSlug}' was not found.`, 404, requestId, undefined, traceHeaders);
+      log.warn(
+        {
+          route: "GET /api/v1/routes/:routeSlug",
+          statusCode: 404,
+          routeSlug,
+          durationMs: Date.now() - start,
+        },
+        "route not found",
+      );
+      return errorResponse(
+        "NOT_FOUND",
+        `Sacred route '${routeSlug}' was not found.`,
+        404,
+        requestId,
+        undefined,
+        traceHeaders,
+      );
     }
 
     const ifNoneMatch = request.headers.get("if-none-match");
-    log.info({ route: "GET /api/v1/routes/:routeSlug", statusCode: 200, durationMs: Date.now() - start, routeSlug }, "request ok");
+    log.info(
+      {
+        route: "GET /api/v1/routes/:routeSlug",
+        statusCode: 200,
+        durationMs: Date.now() - start,
+        routeSlug,
+      },
+      "request ok",
+    );
     return jsonOk(route, requestId, {
       ifNoneMatch,
-      cacheControl: "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
+      cacheControl:
+        "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
       traceHeaders,
     });
   } catch (err) {
-    log.error({ err, route: "GET /api/v1/routes/:routeSlug", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
+    log.error(
+      {
+        err,
+        route: "GET /api/v1/routes/:routeSlug",
+        statusCode: 500,
+        durationMs: Date.now() - start,
+      },
+      "handler failed",
+    );
+    return errorResponse(
+      "INTERNAL_ERROR",
+      "An unexpected error occurred while processing the request.",
+      500,
+      requestId,
+      undefined,
+      traceHeaders,
+    );
   }
 }
 
@@ -490,13 +852,22 @@ export async function POST_corrections(request: Request) {
   const log = createModuleLogger("api:public:corrections", { requestId });
   const start = Date.now();
   try {
-    const { checkRateLimitPersistent, clientIpFromRequest, LIMITS, rateLimitHeaders } = await import(
-      "@/lib/security/rate-limit"
-    );
+    const {
+      checkRateLimitPersistent,
+      clientIpFromRequest,
+      LIMITS,
+      rateLimitHeaders,
+    } = await import("@/lib/security/rate-limit");
     const ip = clientIpFromRequest(request);
-    const rl = await checkRateLimitPersistent(`corrections:${ip}`, LIMITS.corrections);
+    const rl = await checkRateLimitPersistent(
+      `corrections:${ip}`,
+      LIMITS.corrections,
+    );
     if (!rl.allowed) {
-      log.warn({ route: "POST /api/v1/corrections", statusCode: 429, ip }, "rate limited");
+      log.warn(
+        { route: "POST /api/v1/corrections", statusCode: 429, ip },
+        "rate limited",
+      );
       return NextResponse.json(
         {
           error: {
@@ -510,10 +881,14 @@ export async function POST_corrections(request: Request) {
           headers: {
             "x-request-id": requestId,
             "Retry-After": String(rl.retryAfterSec ?? 60),
-            ...rateLimitHeaders(rl.remaining, LIMITS.corrections.limit, rl.resetAt),
+            ...rateLimitHeaders(
+              rl.remaining,
+              LIMITS.corrections.limit,
+              rl.resetAt,
+            ),
             ...traceHeaders,
           },
-        }
+        },
       );
     }
 
@@ -525,15 +900,43 @@ export async function POST_corrections(request: Request) {
       for (const issue of parseResult.error.issues) {
         fieldErrors[issue.path.join(".")] = issue.message;
       }
-      log.warn({ route: "POST /api/v1/corrections", statusCode: 400, durationMs: Date.now() - start, fieldErrors }, "validation failed");
-      return errorResponse("VALIDATION_ERROR", "Invalid correction submission payload.", 400, requestId, fieldErrors, traceHeaders);
+      log.warn(
+        {
+          route: "POST /api/v1/corrections",
+          statusCode: 400,
+          durationMs: Date.now() - start,
+          fieldErrors,
+        },
+        "validation failed",
+      );
+      return errorResponse(
+        "VALIDATION_ERROR",
+        "Invalid correction submission payload.",
+        400,
+        requestId,
+        fieldErrors,
+        traceHeaders,
+      );
     }
 
     const { checkChallenge } = await import("@/lib/security/turnstile");
-    const challenge = await checkChallenge((body as { captchaToken?: unknown })?.captchaToken, ip);
+    const challenge = await checkChallenge(
+      (body as { captchaToken?: unknown })?.captchaToken,
+      ip,
+    );
     if (challenge === "unavailable") {
-      log.warn({ route: "POST /api/v1/corrections", statusCode: 503 }, "verification unavailable");
-      return errorResponse("SERVICE_UNAVAILABLE", "Verification is temporarily unavailable.", 503, requestId, undefined, traceHeaders);
+      log.warn(
+        { route: "POST /api/v1/corrections", statusCode: 503 },
+        "verification unavailable",
+      );
+      return errorResponse(
+        "SERVICE_UNAVAILABLE",
+        "Verification is temporarily unavailable.",
+        503,
+        requestId,
+        undefined,
+        traceHeaders,
+      );
     }
     if (challenge !== "passed") {
       return errorResponse(
@@ -542,15 +945,170 @@ export async function POST_corrections(request: Request) {
         400,
         requestId,
         { captchaToken: "Verification failed or expired." },
-        traceHeaders
+        traceHeaders,
       );
     }
 
-    const created = await publicCatalogService.submitCorrection(parseResult.data);
-    log.info({ route: "POST /api/v1/corrections", statusCode: 202, durationMs: Date.now() - start, id: created.id }, "correction accepted");
-    return jsonOk({ status: "accepted", id: created.id, requestId }, requestId, { status: 202, traceHeaders });
+    const created = await publicCatalogService.submitCorrection(
+      parseResult.data,
+    );
+    log.info(
+      {
+        route: "POST /api/v1/corrections",
+        statusCode: 202,
+        durationMs: Date.now() - start,
+        id: created.id,
+      },
+      "correction accepted",
+    );
+    return jsonOk(
+      { status: "accepted", id: created.id, requestId },
+      requestId,
+      { status: 202, traceHeaders },
+    );
   } catch (err) {
-    log.error({ err, route: "POST /api/v1/corrections", statusCode: 500, durationMs: Date.now() - start }, "handler failed");
-    return errorResponse("INTERNAL_ERROR", "An unexpected error occurred while processing the request.", 500, requestId, undefined, traceHeaders);
+    log.error(
+      {
+        err,
+        route: "POST /api/v1/corrections",
+        statusCode: 500,
+        durationMs: Date.now() - start,
+      },
+      "handler failed",
+    );
+    return errorResponse(
+      "INTERNAL_ERROR",
+      "An unexpected error occurred while processing the request.",
+      500,
+      requestId,
+      undefined,
+      traceHeaders,
+    );
+  }
+}
+
+// ── GET /api/v1/corrections/{id} ─────────────────────────────────────────────
+
+export async function GET_correctionById(
+  request: Request,
+  context: { params: Promise<{ id: string }> },
+) {
+  const requestId = getRequestId(request);
+  const traceHeaders = getTraceHeaders(request);
+  const log = createModuleLogger("api:public:correction-status", { requestId });
+  const start = Date.now();
+  try {
+    const {
+      checkRateLimitPersistent,
+      clientIpFromRequest,
+      LIMITS,
+      rateLimitHeaders,
+    } = await import("@/lib/security/rate-limit");
+    const ip = clientIpFromRequest(request);
+    const rl = await checkRateLimitPersistent(
+      `correction_status:${ip}`,
+      LIMITS.public_read,
+    );
+    if (!rl.allowed) {
+      log.warn(
+        { route: "GET /api/v1/corrections/:id", statusCode: 429, ip },
+        "rate limited",
+      );
+      return NextResponse.json(
+        {
+          error: {
+            code: "RATE_LIMITED",
+            message:
+              "Too many status lookup requests. Please try again shortly.",
+            requestId,
+          },
+        },
+        {
+          status: 429,
+          headers: {
+            "x-request-id": requestId,
+            "Retry-After": String(rl.retryAfterSec ?? 60),
+            ...rateLimitHeaders(
+              rl.remaining,
+              LIMITS.public_read.limit,
+              rl.resetAt,
+            ),
+            ...traceHeaders,
+          },
+        },
+      );
+    }
+
+    const { id } = await context.params;
+    const trimmedId = (id ?? "").trim();
+    if (!isValidCorrectionId(trimmedId)) {
+      log.warn(
+        {
+          route: "GET /api/v1/corrections/:id",
+          statusCode: 400,
+          durationMs: Date.now() - start,
+        },
+        "invalid reference id",
+      );
+      return errorResponse(
+        "VALIDATION_ERROR",
+        "Invalid Archival Reference ID format. Expected a valid UUID.",
+        400,
+        requestId,
+        { id: "Archival Reference ID must be a valid UUID." },
+        traceHeaders,
+      );
+    }
+
+    const record = await publicCatalogService.getCorrectionStatus(trimmedId);
+    if (!record) {
+      log.warn(
+        {
+          route: "GET /api/v1/corrections/:id",
+          statusCode: 404,
+          durationMs: Date.now() - start,
+        },
+        "correction not found",
+      );
+      return errorResponse(
+        "NOT_FOUND",
+        "No submission was found with that Archival Reference ID.",
+        404,
+        requestId,
+        undefined,
+        traceHeaders,
+      );
+    }
+
+    log.info(
+      {
+        route: "GET /api/v1/corrections/:id",
+        statusCode: 200,
+        durationMs: Date.now() - start,
+      },
+      "request ok",
+    );
+    return jsonOk(record, requestId, {
+      cacheControl: "no-store",
+      traceHeaders,
+    });
+  } catch (err) {
+    log.error(
+      {
+        err,
+        route: "GET /api/v1/corrections/:id",
+        statusCode: 500,
+        durationMs: Date.now() - start,
+      },
+      "handler failed",
+    );
+    return errorResponse(
+      "INTERNAL_ERROR",
+      "An unexpected error occurred while processing the request.",
+      500,
+      requestId,
+      undefined,
+      traceHeaders,
+    );
   }
 }
