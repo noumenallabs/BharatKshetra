@@ -16,7 +16,9 @@ import {
   STORAGE_KEY_V2,
   type ExportableTemple,
   type SavedPlacesStateV2,
+  type SavedTripDay,
   type SavedTripList,
+  addDayInState,
   addSaveInState,
   buildItineraryJson,
   buildItineraryMarkdown,
@@ -27,17 +29,22 @@ import {
   deleteListInState,
   getActiveList,
   getAllSavedTempleIds,
+  getListDays,
   getTempleNote,
   isTempleSavedInList,
   isTempleVisitedInList,
   isValidV2State,
   loadAndMigrateState,
+  moveStopToDayInState,
   moveTempleToListInState,
   registerTempleIdentityInState,
+  removeDayInState,
   removeSaveFromAllListsInState,
   removeSaveInState,
+  renameDayInState,
   renameListInState,
   reorderSavedInState,
+  reorderStopInDaysInState,
   sanitizeV2State,
   setActiveListInState,
   setCustomNoteInState,
@@ -46,7 +53,7 @@ import {
   toggleVisitedInState,
 } from "@/lib/saved-places/store";
 
-export type { ExportableTemple, SavedTripList };
+export type { ExportableTemple, SavedTripDay, SavedTripList };
 
 interface SavedPlacesContextType {
   // Backward-compatible active-list API
@@ -68,16 +75,19 @@ interface SavedPlacesContextType {
   exportItineraryJson: (
     overrideTemples?: ExportableTemple[],
     overrideListName?: string,
+    overrideDays?: SavedTripDay[],
   ) => void;
   exportItineraryMarkdown: (
     overrideTemples?: ExportableTemple[],
     overrideListName?: string,
+    overrideDays?: SavedTripDay[],
   ) => string;
 
   // Named trip lists (v2)
   lists: SavedTripList[];
   activeListId: string;
   activeList: SavedTripList;
+  activeDays: SavedTripDay[];
   allSavedTempleIds: string[];
   setActiveList: (listId: string) => void;
   createList: (name: string) => SavedTripList | null;
@@ -90,6 +100,24 @@ interface SavedPlacesContextType {
     sourceListId?: string,
   ) => void;
   removeSaveFromAllLists: (templeId: string) => void;
+
+  // Multi-day itinerary buckets (v2)
+  addDay: (title?: string, listId?: string) => void;
+  renameDay: (dayId: string, newTitle: string, listId?: string) => void;
+  removeDay: (dayId: string, listId?: string) => void;
+  moveStopToDay: (
+    templeId: string,
+    targetDayId: string,
+    targetIndex?: number,
+    listId?: string,
+  ) => void;
+  reorderStopInDays: (
+    sourceDayId: string,
+    fromIndex: number,
+    targetDayId: string,
+    toIndex: number,
+    listId?: string,
+  ) => void;
 
   // Visited status (v2)
   visitedMap: Record<string, boolean>;
@@ -207,6 +235,7 @@ export function SavedPlacesProvider({
   }, []);
 
   const activeList = useMemo(() => getActiveList(state), [state]);
+  const activeDays = useMemo(() => getListDays(activeList), [activeList]);
   const savedTempleIds = activeList.templeIds;
   const customNotes = state.notes;
   const visitedMap = activeList.visited;
@@ -428,6 +457,90 @@ export function SavedPlacesProvider({
     [persist],
   );
 
+  const addDay = useCallback(
+    (title?: string, listId?: string) => {
+      setState((prev) => {
+        const next = addDayInState(prev, title, listId);
+        if (next === prev) return prev;
+        persist(next);
+        return next;
+      });
+    },
+    [persist],
+  );
+
+  const renameDay = useCallback(
+    (dayId: string, newTitle: string, listId?: string) => {
+      setState((prev) => {
+        const next = renameDayInState(prev, dayId, newTitle, listId);
+        if (next === prev) return prev;
+        persist(next);
+        return next;
+      });
+    },
+    [persist],
+  );
+
+  const removeDay = useCallback(
+    (dayId: string, listId?: string) => {
+      setState((prev) => {
+        const next = removeDayInState(prev, dayId, listId);
+        if (next === prev) return prev;
+        persist(next);
+        return next;
+      });
+    },
+    [persist],
+  );
+
+  const moveStopToDay = useCallback(
+    (
+      templeId: string,
+      targetDayId: string,
+      targetIndex?: number,
+      listId?: string,
+    ) => {
+      setState((prev) => {
+        const next = moveStopToDayInState(
+          prev,
+          templeId,
+          targetDayId,
+          targetIndex,
+          listId,
+        );
+        if (next === prev) return prev;
+        persist(next);
+        return next;
+      });
+    },
+    [persist],
+  );
+
+  const reorderStopInDays = useCallback(
+    (
+      sourceDayId: string,
+      fromIndex: number,
+      targetDayId: string,
+      toIndex: number,
+      listId?: string,
+    ) => {
+      setState((prev) => {
+        const next = reorderStopInDaysInState(
+          prev,
+          sourceDayId,
+          fromIndex,
+          targetDayId,
+          toIndex,
+          listId,
+        );
+        if (next === prev) return prev;
+        persist(next);
+        return next;
+      });
+    },
+    [persist],
+  );
+
   const openDrawer = useCallback(() => setIsDrawerOpen(true), []);
   const closeDrawer = useCallback(() => setIsDrawerOpen(false), []);
   const toggleDrawer = useCallback(() => setIsDrawerOpen((prev) => !prev), []);
@@ -590,13 +703,20 @@ export function SavedPlacesProvider({
   );
 
   const exportItineraryJson = useCallback(
-    (overrideTemples?: ExportableTemple[], overrideListName?: string) => {
+    (
+      overrideTemples?: ExportableTemple[],
+      overrideListName?: string,
+      overrideDays?: SavedTripDay[],
+    ) => {
       const templesToExport =
         overrideTemples ?? savedTemples.map(templeToExportable);
       const listName = overrideListName ?? activeList.name;
+      const daysToExport =
+        overrideDays ?? (overrideTemples ? undefined : activeDays);
       const data = buildItineraryJson({
         listName,
         temples: templesToExport,
+        days: daysToExport,
         isVisited: (id, slug) =>
           isTempleVisitedInList(state, id) ||
           (slug ? isTempleVisitedInList(state, slug) : false),
@@ -620,27 +740,31 @@ export function SavedPlacesProvider({
       a.click();
       URL.revokeObjectURL(url);
     },
-    [savedTemples, activeList.name, state],
+    [savedTemples, activeList.name, activeDays, state],
   );
 
   const exportItineraryMarkdown = useCallback(
     (
       overrideTemples?: ExportableTemple[],
       overrideListName?: string,
+      overrideDays?: SavedTripDay[],
     ): string => {
       const templesToExport =
         overrideTemples ?? savedTemples.map(templeToExportable);
       const listName = overrideListName ?? activeList.name;
+      const daysToExport =
+        overrideDays ?? (overrideTemples ? undefined : activeDays);
       return buildItineraryMarkdown({
         listName,
         temples: templesToExport,
+        days: daysToExport,
         isVisited: (id, slug) =>
           isTempleVisitedInList(state, id) ||
           (slug ? isTempleVisitedInList(state, slug) : false),
         getNote: (id, slug) => getTempleNote(state, id, slug),
       });
     },
-    [savedTemples, activeList.name, state],
+    [savedTemples, activeList.name, activeDays, state],
   );
 
   const value = useMemo(
@@ -665,6 +789,7 @@ export function SavedPlacesProvider({
       lists: state.lists,
       activeListId: state.activeListId,
       activeList,
+      activeDays,
       allSavedTempleIds,
       setActiveList,
       createList,
@@ -673,6 +798,11 @@ export function SavedPlacesProvider({
       addTempleToList,
       moveTempleToList,
       removeSaveFromAllLists,
+      addDay,
+      renameDay,
+      removeDay,
+      moveStopToDay,
+      reorderStopInDays,
       visitedMap,
       isVisited,
       toggleVisited,
@@ -701,6 +831,7 @@ export function SavedPlacesProvider({
       state.lists,
       state.activeListId,
       activeList,
+      activeDays,
       allSavedTempleIds,
       setActiveList,
       createList,
@@ -709,6 +840,11 @@ export function SavedPlacesProvider({
       addTempleToList,
       moveTempleToList,
       removeSaveFromAllLists,
+      addDay,
+      renameDay,
+      removeDay,
+      moveStopToDay,
+      reorderStopInDays,
       visitedMap,
       isVisited,
       toggleVisited,

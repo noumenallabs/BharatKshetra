@@ -1,3 +1,24 @@
+# [1.5.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.4.0...v1.5.0) (2026-12-20)
+
+
+### Features
+
+* **data:** gate evidence relevance, shrine scope, India bounds and cross-district duplicates ([#120](https://github.com/noumenallabs/BharatKshetra/issues/120)) ([afc50a2](https://github.com/noumenallabs/BharatKshetra/commit/afc50a24223304db3cf7130acd3a66ee482af810)), closes [#119](https://github.com/noumenallabs/BharatKshetra/issues/119)
+
+# [1.4.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.3.0...v1.4.0) (2026-12-20)
+
+
+### Features
+
+* **data:** check sampled evidence quotes against live pages in CI; add Gemini worker brief ([#103](https://github.com/noumenallabs/BharatKshetra/issues/103)) ([f96ec0c](https://github.com/noumenallabs/BharatKshetra/commit/f96ec0cb7bb7e242ad1a6b2c70570e56fbb0fe51))
+
+# [1.3.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.2.1...v1.3.0) (2026-12-20)
+
+
+### Features
+
+* **data:** add a data gate that requires sourced, grounded seed data ([#102](https://github.com/noumenallabs/BharatKshetra/issues/102)) ([e37cef1](https://github.com/noumenallabs/BharatKshetra/commit/e37cef16b2a059443a2d2324f1404c71d881252f))
+
 ## [1.2.1](https://github.com/noumenallabs/BharatKshetra/compare/v1.2.0...v1.2.1) (2026-12-19)
 
 

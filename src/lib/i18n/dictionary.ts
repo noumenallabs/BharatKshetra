@@ -243,6 +243,18 @@ export const DICTIONARY = {
     en: "Community pin, not yet reviewed",
     te: "సంఘ సూచన — ఇంకా సమీక్షించబడలేదు",
   },
+  temple_tier_detail_governed: {
+    en: "Reviewed against epigraphical and archival sources",
+    te: "శిలా శాసనాలు మరియు ప్రామాణిక ఆధారాలతో సమీక్షించబడింది",
+  },
+  temple_tier_detail_source_attributed: {
+    en: "Machine-collected historical citations; editorial verification ongoing",
+    te: "సేకరించిన చారిత్రక ఆధారాలు; సంపాదకీయ ధృవీకరణ కొనసాగుతోంది",
+  },
+  temple_tier_detail_community_attributed: {
+    en: "Crowd-sourced map location only; history and timings unverified",
+    te: "సంఘం సూచించిన పటం స్థానం మాత్రమే; చరిత్ర మరియు సమయాలు ధృవీకరించబడలేదు",
+  },
   temple_not_verified: { en: "Not yet verified", te: "ఇంకా ధృవీకరించబడలేదు" },
   temple_overview_heading: { en: "Overview", te: "సమగ్ర పరిచయం" },
   temple_community_overview_note: {
@@ -258,6 +270,10 @@ export const DICTIONARY = {
     te: "ఈ ఆలయ సమగ్ర పరిచయం ప్రస్తుతం ఆంగ్లంలో మాత్రమే అందుబాటులో ఉంది.",
   },
   temple_evidence_heading: { en: "Evidence", te: "ఆధారాలు" },
+  temple_evidence_intro: {
+    en: "Historical records, scholarly studies, and oral traditions are listed separately so you can trace each claim.",
+    te: "చారిత్రక రికార్డులు, విద్వాంసుల అధ్యయనాలు మరియు మౌఖిక సంప్రదాయాలను విడివిడిగా జాబితా చేయడం జరిగింది, తద్వారా మీరు ప్రతి ఆధారాన్ని పరిశీలించవచ్చు.",
+  },
   temple_evidence_lede: {
     en: "Dated bars come from named periods in the claims; tradition is undated.",
     te: "కాలానుక్రమ పట్టీలు ఆధారాలలోని నిర్దిష్ట కాలాల నుండి తీసుకోబడ్డాయి; సంప్రదాయానికి నిర్దిష్ట తేదీ లేదు.",
@@ -269,6 +285,30 @@ export const DICTIONARY = {
   temple_evidence_none: {
     en: "No dated evidence yet.",
     te: "తేదీలతో కూడిన ఆధారాలు ఇంకా నమోదు కాలేదు.",
+  },
+  temple_claims_empty: {
+    en: "No historical claims recorded yet.",
+    te: "ఇంకా చారిత్రక ఆధారాలు నమోదు కాలేదు.",
+  },
+  temple_claim_fallback_heading: {
+    en: "Historical record",
+    te: "చారిత్రక రికార్డు",
+  },
+  temple_disputed_note: {
+    en: "Disputed note",
+    te: "వివాదాస్పద గమనిక",
+  },
+  temple_disputed_fallback: {
+    en: "Scholars or historical records differ on this claim.",
+    te: "ఈ అంశంపై విద్వాంసులు లేదా చారిత్రక రికార్డుల మధ్య భిన్నాభిప్రాయాలు ఉన్నాయి.",
+  },
+  temple_source_prefix: {
+    en: "Source:",
+    te: "ఆధారం:",
+  },
+  temple_view_source: {
+    en: "View source",
+    te: "ఆధారం చూడండి",
   },
   temple_lane_inscription: {
     en: "Inscription & official record",
@@ -296,17 +336,54 @@ export const DICTIONARY = {
   temple_specialities_heading: { en: "Specialities", te: "విశేషాలు" },
   temple_features_heading: { en: "Features", te: "సౌకర్యాలు" },
   temple_visit_heading: { en: "Visit", te: "సందర్శన వివరాలు" },
+  temple_visit_unverified_banner: {
+    en: "Visit timings and access details have not yet been verified for this shrine.",
+    te: "ఈ ఆలయ దర్శన సమయాలు మరియు ప్రవేశ వివరాలు ఇంకా ధృవీకరించబడలేదు.",
+  },
   temple_visit_english_only_note: {
     en: "Practical visit notes are currently recorded in English.",
     te: "సందర్శన సూచనలు ప్రస్తుతం ఆంగ్లంలో నమోదు చేయబడ్డాయి.",
   },
   temple_visit_morning: { en: "Morning hours", te: "ఉదయం దర్శన వేళలు" },
   temple_visit_evening: { en: "Evening hours", te: "సాయంత్రం దర్శన వేళలు" },
+  temple_visit_schedule_status: {
+    en: "Schedule status",
+    te: "సమయాల స్థితి",
+  },
+  temple_visit_schedule_notes: {
+    en: "Schedule notes",
+    te: "సమయాల గమనికలు",
+  },
   temple_visit_best_window: { en: "Best window", te: "సందర్శనకు ఉత్తమ సమయం" },
   temple_visit_etiquette: { en: "Etiquette", te: "ఆలయ నియమాలు" },
   temple_visit_accessibility: { en: "Accessibility", te: "ప్రవేశ సౌలభ్యం" },
   temple_visit_getting_there: { en: "Getting there", te: "చేరుకునే విధానం" },
+  temple_facilities_aria: {
+    en: "Temple facilities and accessibility",
+    te: "ఆలయ వసతులు మరియు ప్రవేశ సౌలభ్యం",
+  },
+  temple_festivals_heading: { en: "Festivals", te: "ఉత్సవాలు" },
+  temple_circuits_heading: {
+    en: "Related pilgrimage circuits",
+    te: "సంబంధిత యాత్రా పథాలు",
+  },
+  temple_circuit_stop: { en: "Stop", te: "మజిలీ" },
   temple_sources_heading: { en: "Sources", te: "మూలాలు" },
+  temple_not_found_title: {
+    en: "Temple Not Found — Bharat Kshetra",
+    te: "ఆలయం కనుగొనబడలేదు — భారత క్షేత్ర",
+  },
+  gallery_view_photo: { en: "View photo", te: "ఫోటో చూడండి" },
+  gallery_view_all_prefix: { en: "View all", te: "మొత్తం" },
+  gallery_view_all_suffix: { en: "photos", te: "ఫోటోలు చూడండి" },
+  gallery_close: { en: "Close photo gallery", te: "ఫోటో గ్యాలరీని మూసివేయండి" },
+  gallery_prev_photo: { en: "Previous photograph", te: "మునుపటి ఫోటో" },
+  gallery_next_photo: { en: "Next photograph", te: "తదుపరి ఫోటో" },
+  gallery_license_prefix: { en: "License:", te: "లైసెన్స్:" },
+  gallery_thumbnails_aria: {
+    en: "Gallery thumbnails",
+    te: "గ్యాలరీ చిన్న చిత్రాలు",
+  },
   temple_source_status_prefix: { en: "Source status:", te: "ఆధార స్థితి:" },
   temple_suggest_correction_short: {
     en: "Suggest a correction",
@@ -449,9 +526,21 @@ export const DICTIONARY = {
     en: "Circuits are unavailable right now. Please try again shortly.",
     te: "యాత్రా పథాలు ప్రస్తుతం అందుబాటులో లేవు. దయచేసి కొద్దిసేపటి తర్వాత మళ్ళీ ప్రయత్నించండి.",
   },
+  circuits_try_again: {
+    en: "Try again",
+    te: "మళ్ళీ ప్రయత్నించండి",
+  },
+  circuits_back_to_atlas: {
+    en: "Back to the atlas",
+    te: "పటానికి తిరిగి వెళ్ళండి",
+  },
   circuits_empty: {
     en: "No circuits are published yet.",
     te: "ఇంకా ఏ యాత్రా పథాలు ప్రచురించబడలేదు.",
+  },
+  circuits_empty_guidance: {
+    en: "Explore published temples across India on the atlas while new circuits are being compiled.",
+    te: "కొత్త యాత్రా పథాలు సిద్ధమవుతున్న సమయంలో పటంలో ప్రచురించబడిన ఆలయాలను అన్వేషించండి.",
   },
   circuits_state: { en: "State", te: "రాష్ట్రం" },
   circuits_shrines: { en: "Shrines", te: "ఆలయాలు" },
@@ -747,28 +836,33 @@ export function translate(
 
 export interface BilingualHeading {
   primary: string;
-  primaryLang: Language;
+  primaryLang: string;
   secondary: string | null;
-  secondaryLang: Language | null;
+  secondaryLang: string | null;
 }
 
 /**
  * Resolves primary and secondary script headings for a bilingual entity so the
  * active heading is never repeated verbatim on the secondary line.
+ * When `localLang` is provided for a non-Telugu regional script, English stays
+ * primary even in `locale === "te"` and the regional script renders as the
+ * secondary line with its BCP-47 language tag.
  */
 export function resolveBilingualHeading(
   en: string,
-  te: string | null | undefined,
+  local: string | null | undefined,
   locale: Language,
+  localLang: string | null | undefined = "te",
 ): BilingualHeading {
   const cleanEn = (en ?? "").trim();
-  const cleanTe = (te ?? "").trim();
+  const cleanLocal = (local ?? "").trim();
+  const resolvedLocalLang = (localLang ?? "").trim() || "te";
 
-  if (locale === "te") {
-    if (cleanTe) {
-      const secondary = cleanEn && cleanEn !== cleanTe ? cleanEn : null;
+  if (locale === "te" && resolvedLocalLang === "te") {
+    if (cleanLocal) {
+      const secondary = cleanEn && cleanEn !== cleanLocal ? cleanEn : null;
       return {
-        primary: cleanTe,
+        primary: cleanLocal,
         primaryLang: "te",
         secondary,
         secondaryLang: secondary ? "en" : null,
@@ -782,12 +876,12 @@ export function resolveBilingualHeading(
     };
   }
 
-  const secondary = cleanTe && cleanTe !== cleanEn ? cleanTe : null;
+  const secondary = cleanLocal && cleanLocal !== cleanEn ? cleanLocal : null;
   return {
-    primary: cleanEn || cleanTe,
-    primaryLang: cleanEn ? "en" : "te",
+    primary: cleanEn || cleanLocal,
+    primaryLang: cleanEn ? "en" : resolvedLocalLang,
     secondary,
-    secondaryLang: secondary ? "te" : null,
+    secondaryLang: secondary ? resolvedLocalLang : null,
   };
 }
 

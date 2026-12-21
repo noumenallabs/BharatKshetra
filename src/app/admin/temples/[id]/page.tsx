@@ -6,9 +6,9 @@ import { useRouter } from "next/navigation";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { AdminTemple } from "@/lib/admin/admin-data";
 import { TempleEditorForm } from "@/components/admin/TempleEditorForm";
-import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
-import { AdminModal } from "../../ui";
-import { AlertTriangle, ArrowLeft } from "lucide-react";
+import { ArchiveTempleModal } from "@/components/admin/ArchiveTempleModal";
+import { AdminBackPageShell } from "../../ui";
+import { ArrowLeft } from "lucide-react";
 
 export default function EditTemplePage({
   params,
@@ -256,17 +256,7 @@ export default function EditTemplePage({
   }
 
   return (
-    <div className="max-w-[960px] space-y-5">
-      <div className="flex items-center gap-3">
-        <Link
-          href="/admin/temples"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-surface border border-border text-[13px] font-medium text-text-primary no-underline hover:bg-surface-alt transition-colors"
-        >
-          <ArrowLeft size={15} />
-          <span>Back to Temples</span>
-        </Link>
-      </div>
-
+    <AdminBackPageShell backHref="/admin/temples" backLabel="Back to Temples">
       <TempleEditorForm
         mode="edit"
         layout="page"
@@ -279,51 +269,15 @@ export default function EditTemplePage({
         }}
       />
 
-      <AdminModal
+      <ArchiveTempleModal
         open={showArchiveModal}
-        onOpenChange={(open) => {
-          if (!isArchiving) setShowArchiveModal(open);
-        }}
-        title="Archive this temple?"
-        titleIcon={<AlertTriangle size={20} className="text-accent shrink-0" />}
-        maxWidth={440}
-        showCloseButton={!isArchiving}
-      >
-        <div className="p-6 space-y-4">
-          <p className="m-0 text-[13px] leading-relaxed text-text-primary">
-            <strong>&ldquo;{temple.name.en}&rdquo;</strong> will be archived and
-            removed from the public atlas. You can restore it later by changing
-            its status.
-          </p>
-
-          {archiveError && (
-            <InlineFeedbackBanner
-              variant="error"
-              message={`Archive failed: ${archiveError}`}
-              onDismiss={() => setArchiveError(null)}
-            />
-          )}
-
-          <div className="flex justify-end gap-2.5 pt-2">
-            <button
-              type="button"
-              disabled={isArchiving}
-              onClick={() => setShowArchiveModal(false)}
-              className="px-3.5 py-2 rounded-sm bg-surface-alt border border-border text-[13px] text-text-primary cursor-pointer hover:bg-surface disabled:opacity-50"
-            >
-              Cancel
-            </button>
-            <button
-              type="button"
-              disabled={isArchiving}
-              onClick={() => void handleConfirmArchive()}
-              className="px-4 py-2 rounded-sm bg-accent hover:bg-accent-strong text-surface border-0 text-[13px] font-semibold cursor-pointer disabled:opacity-50"
-            >
-              {isArchiving ? "Archiving…" : "Archive record"}
-            </button>
-          </div>
-        </div>
-      </AdminModal>
-    </div>
+        templeName={temple.name.en}
+        isArchiving={isArchiving}
+        error={archiveError}
+        onDismissError={() => setArchiveError(null)}
+        onOpenChange={setShowArchiveModal}
+        onConfirm={handleConfirmArchive}
+      />
+    </AdminBackPageShell>
   );
 }

@@ -21,6 +21,19 @@ import {
   searchResultHref,
   type SearchKind,
 } from "@/lib/search/result-href";
+import {
+  QUICK_DISCOVERY_SHORTCUTS,
+  buildDiscoveryHref,
+  type DiscoveryShortcut,
+} from "@/lib/atlas/filter-options";
+import {
+  RECENT_SEARCHES_EVENT,
+  clearRecentSearches,
+  loadRecentSearches,
+  removeRecentSearch,
+  saveRecentSearch,
+  type RecentSearchItem,
+} from "@/lib/search/recent-searches";
 import styles from "./site.module.css";
 
 export interface OmniboxHit {
@@ -125,6 +138,18 @@ export function Omnibox({
     "idle",
   );
   const [active, setActive] = useState(0);
+  const [recentSearches, setRecentSearches] = useState<RecentSearchItem[]>([]);
+
+  useEffect(() => {
+    const syncRecents = () => setRecentSearches(loadRecentSearches());
+    syncRecents();
+    window.addEventListener(RECENT_SEARCHES_EVENT, syncRecents);
+    window.addEventListener("storage", syncRecents);
+    return () => {
+      window.removeEventListener(RECENT_SEARCHES_EVENT, syncRecents);
+      window.removeEventListener("storage", syncRecents);
+    };
+  }, []);
 
   // Fetch as the reader types. Stale responses are dropped by the abort.
   useEffect(() => {
@@ -209,6 +234,36 @@ export function Omnibox({
   const groups = useMemo(() => groupHits(hits, PER_GROUP), [hits]);
   const flat = useMemo(() => groups.flatMap((g) => g.items), [groups]);
 
+  type ZeroQueryOption =
+    | { kind: "recent"; id: string; recent: RecentSearchItem }
+    | {
+        kind: "suggestion";
+        id: string;
+        shortcut: DiscoveryShortcut;
+        href: string;
+      };
+
+  const zeroQueryOptions = useMemo<ZeroQueryOption[]>(() => {
+    const items: ZeroQueryOption[] = recentSearches.map((recent) => ({
+      kind: "recent",
+      id: `recent:${recent.id}`,
+      recent,
+    }));
+    for (const shortcut of QUICK_DISCOVERY_SHORTCUTS) {
+      items.push({
+        kind: "suggestion",
+        id: `suggestion:${shortcut.id}`,
+        shortcut,
+        href: buildDiscoveryHref(shortcut),
+      });
+    }
+    return items;
+  }, [recentSearches]);
+
+  const isZeroQuery = query.trim().length === 0;
+  const activeCount = isZeroQuery ? zeroQueryOptions.length : flat.length;
+  const safeActive = activeCount === 0 ? 0 : Math.min(active, activeCount - 1);
+
   const reset = useCallback(() => {
     setOpen(false);
     setQuery("");
@@ -218,6 +273,16 @@ export function Omnibox({
 
   const choose = useCallback(
     (hit: OmniboxHit, mode: "open" | "map") => {
+      setRecentSearches(
+        saveRecentSearch({
+          id: hit.id,
+          kind: hit.kind,
+          label: hit.title,
+          labelTe: hit.titleTe,
+          subtitle: hit.subtitle,
+          href: hit.href,
+        }),
+      );
       if (mode === "map" && hit.kind === "temple" && onShowOnMap) {
         onShowOnMap(hit);
         reset();
@@ -233,7 +298,38 @@ export function Omnibox({
       onNavigate?.();
       router.push(hit.href);
     },
-    [onFrameDistrict, onNavigate, onShowOnMap, reset, router],
+    [inputRef, onFrameDistrict, onNavigate, onShowOnMap, reset, router],
+  );
+
+  const chooseZeroQuery = useCallback(
+    (option: ZeroQueryOption) => {
+      if (option.kind === "recent") {
+        const { recent } = option;
+        setRecentSearches(
+          saveRecentSearch({
+            id: recent.id,
+            kind: recent.kind,
+            label: recent.label,
+            labelTe: recent.labelTe,
+            subtitle: recent.subtitle,
+            query: recent.query,
+            href: recent.href,
+          }),
+        );
+        reset();
+        onNavigate?.();
+        if (recent.kind === "query" && recent.query) {
+          router.push(`/search?q=${encodeURIComponent(recent.query)}`);
+        } else if (recent.href) {
+          router.push(recent.href);
+        }
+        return;
+      }
+      reset();
+      onNavigate?.();
+      router.push(option.href);
+    },
+    [onNavigate, reset, router],
   );
 
   const onKeyDown = (e: KeyboardEvent<HTMLInputElement>) => {
@@ -253,22 +349,33 @@ export function Omnibox({
     if (e.key === "ArrowDown") {
       e.preventDefault();
       setOpen(true);
-      if (flat.length) setActive((i) => (i + 1) % flat.length);
+      if (activeCount) setActive((safeActive + 1) % activeCount);
       return;
     }
     if (e.key === "ArrowUp") {
       e.preventDefault();
-      if (flat.length) setActive((i) => (i - 1 + flat.length) % flat.length);
+      setOpen(true);
+      if (activeCount) setActive((safeActive - 1 + activeCount) % activeCount);
       return;
     }
     if (e.key === "Enter") {
       const q = query.trim();
-      if (!q) return;
+      if (!q) {
+        const selected = zeroQueryOptions[safeActive];
+        if (open && selected) {
+          e.preventDefault();
+          chooseZeroQuery(selected);
+        }
+        return;
+      }
       e.preventDefault();
-      const hit = flat[active];
+      const hit = flat[safeActive];
       if (open && hit) {
         choose(hit, e.altKey ? "map" : "open");
       } else {
+        setRecentSearches(
+          saveRecentSearch({ kind: "query", label: q, query: q }),
+        );
         reset();
         onNavigate?.();
         router.push(`/search?q=${encodeURIComponent(q)}`);
@@ -276,9 +383,12 @@ export function Omnibox({
     }
   };
 
-  const showPanel = open && query.trim().length > 0;
+  const showPanel = open;
+  const hasActiveOption = isZeroQuery
+    ? Boolean(zeroQueryOptions[safeActive])
+    : Boolean(flat[safeActive]);
   const activeId =
-    showPanel && flat[active] ? `${listboxId}-${active}` : undefined;
+    showPanel && hasActiveOption ? `${listboxId}-${safeActive}` : undefined;
   // Each group's first position in the flat option list, for ids and the active row.
   const groupStart = groups.reduce<number[]>(
     (starts, g, n) => [
@@ -317,7 +427,11 @@ export function Omnibox({
             setQuery(e.target.value);
             setOpen(true);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            setRecentSearches(loadRecentSearches());
+            setActive(0);
+            setOpen(true);
+          }}
           onKeyDown={onKeyDown}
         />
         {query && (
@@ -343,81 +457,223 @@ export function Omnibox({
             id={listboxId}
             role="listbox"
             lang={te ? "te" : undefined}
-            aria-label={te ? "శోధన ఫలితాలు" : "Search results"}
+            aria-label={
+              isZeroQuery
+                ? te
+                  ? "ఇటీవలి శోధనలు మరియు సూచనలు"
+                  : "Recent searches and quick suggestions"
+                : te
+                  ? "శోధన ఫలితాలు"
+                  : "Search results"
+            }
           >
-            {groups.map((group, groupIndex) => {
-              const label = SEARCH_GROUPS.find((g) => g.kind === group.kind);
-              const labelId = `${listboxId}-${group.kind}`;
-              return (
-                <div
-                  key={group.kind}
-                  role="group"
-                  aria-labelledby={labelId}
-                  className={styles.group}
-                >
-                  <p
-                    id={labelId}
-                    lang={te ? "te" : undefined}
-                    className={styles.groupLabel}
+            {isZeroQuery ? (
+              <>
+                {recentSearches.length > 0 && (
+                  <div
+                    role="group"
+                    aria-labelledby={`${listboxId}-recent`}
+                    className={styles.group}
                   >
-                    {te ? label?.te : label?.en}
-                  </p>
-                  {group.items.map((hit, itemIndex) => {
-                    const i = groupStart[groupIndex] + itemIndex;
-                    return (
-                      <div
-                        key={hit.id}
-                        id={`${listboxId}-${i}`}
-                        role="option"
-                        aria-selected={i === active}
-                        className={styles.option}
-                        onMouseEnter={() => setActive(i)}
-                        onMouseDown={(e) => e.preventDefault()}
-                        onClick={(e) => choose(hit, e.altKey ? "map" : "open")}
+                    <div className={styles.groupHeader}>
+                      <p
+                        id={`${listboxId}-recent`}
+                        lang={te ? "te" : undefined}
+                        className={styles.groupLabel}
                       >
-                        <span className={styles.optionIcon}>
-                          <Glyph name={KIND_GLYPH[hit.kind]} size={18} />
-                        </span>
-                        <span className={styles.optionText}>
-                          <span className={styles.optionTitle}>
-                            {hit.title}
-                            {hit.titleTe && hit.titleTe !== hit.title ? (
-                              <span
-                                lang={hit.titleLocalLang || undefined}
-                                className={styles.optionLocal}
-                              >
-                                {hit.titleTe}
+                        {te ? "ఇటీవలి శోధనలు" : "Recent searches"}
+                      </p>
+                      <button
+                        type="button"
+                        lang={te ? "te" : undefined}
+                        className={styles.groupClear}
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => setRecentSearches(clearRecentSearches())}
+                      >
+                        {te ? "తుడిచివేయి" : "Clear"}
+                      </button>
+                    </div>
+                    {recentSearches.map((recent, idx) => {
+                      const option = zeroQueryOptions[idx];
+                      const iconName: GlyphName =
+                        recent.kind === "query"
+                          ? "clock"
+                          : KIND_GLYPH[recent.kind];
+                      return (
+                        <div
+                          key={recent.id}
+                          id={`${listboxId}-${idx}`}
+                          role="option"
+                          aria-selected={idx === safeActive}
+                          className={styles.option}
+                          onMouseEnter={() => setActive(idx)}
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={() => chooseZeroQuery(option)}
+                        >
+                          <span className={styles.optionIcon}>
+                            <Glyph name={iconName} size={18} />
+                          </span>
+                          <span className={styles.optionText}>
+                            <span className={styles.optionTitle}>
+                              {recent.label}
+                              {!te && recent.labelTe ? (
+                                <span lang="te" className={styles.optionLocal}>
+                                  {recent.labelTe}
+                                </span>
+                              ) : null}
+                            </span>
+                            {recent.subtitle ? (
+                              <span className={styles.optionMeta}>
+                                {recent.subtitle}
                               </span>
                             ) : null}
                           </span>
-                          {hit.subtitle ? (
-                            <span className={styles.optionMeta}>
-                              {hit.subtitle}
-                            </span>
-                          ) : null}
-                        </span>
-                        {hit.kind === "temple" && onShowOnMap ? (
                           <button
                             type="button"
                             tabIndex={-1}
                             lang={te ? "te" : undefined}
-                            className={styles.showOnMap}
+                            className={styles.optionRemove}
+                            aria-label={
+                              te
+                                ? `${recent.label} తొలగించండి`
+                                : `Remove ${recent.label} from recent searches`
+                            }
+                            onMouseDown={(e) => e.preventDefault()}
                             onClick={(e) => {
                               e.stopPropagation();
-                              choose(hit, "map");
+                              setRecentSearches(removeRecentSearch(recent.id));
                             }}
                           >
-                            {te ? "పటంలో చూపు" : "Show on map"}
+                            <Glyph name="close" size={14} />
                           </button>
-                        ) : null}
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
+
+                <div
+                  role="group"
+                  aria-labelledby={`${listboxId}-suggestions`}
+                  className={styles.group}
+                >
+                  <p
+                    id={`${listboxId}-suggestions`}
+                    lang={te ? "te" : undefined}
+                    className={styles.groupLabel}
+                  >
+                    {te ? "త్వరిత సూచనలు" : "Quick suggestions"}
+                  </p>
+                  {QUICK_DISCOVERY_SHORTCUTS.map((shortcut, sIdx) => {
+                    const idx = recentSearches.length + sIdx;
+                    const option = zeroQueryOptions[idx];
+                    return (
+                      <div
+                        key={shortcut.id}
+                        id={`${listboxId}-${idx}`}
+                        role="option"
+                        aria-selected={idx === safeActive}
+                        className={styles.option}
+                        onMouseEnter={() => setActive(idx)}
+                        onMouseDown={(e) => e.preventDefault()}
+                        onClick={() => chooseZeroQuery(option)}
+                      >
+                        <span className={styles.optionIcon}>
+                          <Glyph
+                            name={shortcut.params.state ? "map" : "temple"}
+                            size={18}
+                          />
+                        </span>
+                        <span className={styles.optionText}>
+                          <span
+                            lang={te ? "te" : undefined}
+                            className={styles.optionTitle}
+                          >
+                            {te ? shortcut.te : shortcut.en}
+                          </span>
+                        </span>
                       </div>
                     );
                   })}
                 </div>
-              );
-            })}
+              </>
+            ) : (
+              groups.map((group, groupIndex) => {
+                const label = SEARCH_GROUPS.find((g) => g.kind === group.kind);
+                const labelId = `${listboxId}-${group.kind}`;
+                return (
+                  <div
+                    key={group.kind}
+                    role="group"
+                    aria-labelledby={labelId}
+                    className={styles.group}
+                  >
+                    <p
+                      id={labelId}
+                      lang={te ? "te" : undefined}
+                      className={styles.groupLabel}
+                    >
+                      {te ? label?.te : label?.en}
+                    </p>
+                    {group.items.map((hit, itemIndex) => {
+                      const i = groupStart[groupIndex] + itemIndex;
+                      return (
+                        <div
+                          key={hit.id}
+                          id={`${listboxId}-${i}`}
+                          role="option"
+                          aria-selected={i === safeActive}
+                          className={styles.option}
+                          onMouseEnter={() => setActive(i)}
+                          onMouseDown={(e) => e.preventDefault()}
+                          onClick={(e) =>
+                            choose(hit, e.altKey ? "map" : "open")
+                          }
+                        >
+                          <span className={styles.optionIcon}>
+                            <Glyph name={KIND_GLYPH[hit.kind]} size={18} />
+                          </span>
+                          <span className={styles.optionText}>
+                            <span className={styles.optionTitle}>
+                              {hit.title}
+                              {hit.titleTe && hit.titleTe !== hit.title ? (
+                                <span
+                                  lang={hit.titleLocalLang || undefined}
+                                  className={styles.optionLocal}
+                                >
+                                  {hit.titleTe}
+                                </span>
+                              ) : null}
+                            </span>
+                            {hit.subtitle ? (
+                              <span className={styles.optionMeta}>
+                                {hit.subtitle}
+                              </span>
+                            ) : null}
+                          </span>
+                          {hit.kind === "temple" && onShowOnMap ? (
+                            <button
+                              type="button"
+                              tabIndex={-1}
+                              lang={te ? "te" : undefined}
+                              className={styles.showOnMap}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                choose(hit, "map");
+                              }}
+                            >
+                              {te ? "పటంలో చూపు" : "Show on map"}
+                            </button>
+                          ) : null}
+                        </div>
+                      );
+                    })}
+                  </div>
+                );
+              })
+            )}
           </div>
-          {status === "loading" && flat.length === 0 ? (
+          {!isZeroQuery && status === "loading" && flat.length === 0 ? (
             <p
               lang={te ? "te" : undefined}
               className={styles.status}
@@ -426,7 +682,7 @@ export function Omnibox({
               {te ? "వెతుకుతోంది…" : "Searching…"}
             </p>
           ) : null}
-          {status === "done" && flat.length === 0 ? (
+          {!isZeroQuery && status === "done" && flat.length === 0 ? (
             <p
               lang={te ? "te" : undefined}
               className={styles.status}
@@ -437,7 +693,7 @@ export function Omnibox({
                 : "Nothing found. Try another name or spelling."}
             </p>
           ) : null}
-          {status === "error" ? (
+          {!isZeroQuery && status === "error" ? (
             <p
               lang={te ? "te" : undefined}
               className={styles.status}
@@ -448,21 +704,26 @@ export function Omnibox({
                 : "Search is unavailable right now. Try again shortly."}
             </p>
           ) : null}
-          <a
-            lang={te ? "te" : undefined}
-            className={styles.allResults}
-            href={`/search?q=${encodeURIComponent(query.trim())}`}
-            onMouseDown={(e) => e.preventDefault()}
-            onClick={(e) => {
-              e.preventDefault();
-              const q = query.trim();
-              reset();
-              onNavigate?.();
-              router.push(`/search?q=${encodeURIComponent(q)}`);
-            }}
-          >
-            {te ? "అన్ని ఫలితాలు" : "All results"}
-          </a>
+          {!isZeroQuery && (
+            <a
+              lang={te ? "te" : undefined}
+              className={styles.allResults}
+              href={`/search?q=${encodeURIComponent(query.trim())}`}
+              onMouseDown={(e) => e.preventDefault()}
+              onClick={(e) => {
+                e.preventDefault();
+                const q = query.trim();
+                setRecentSearches(
+                  saveRecentSearch({ kind: "query", label: q, query: q }),
+                );
+                reset();
+                onNavigate?.();
+                router.push(`/search?q=${encodeURIComponent(q)}`);
+              }}
+            >
+              {te ? "అన్ని ఫలితాలు" : "All results"}
+            </a>
+          )}
         </div>
       )}
     </div>

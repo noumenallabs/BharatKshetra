@@ -188,6 +188,72 @@ describe("PublicCatalogService.search() indexed trigram & parallel queries (data
     }
   });
 
+  it("filters temples by tradition and state with and without q", async () => {
+    const traditionOnly = await publicCatalogService.search("", "en", {
+      tradition: "shiva",
+      limit: 10,
+    });
+    assert.ok(
+      traditionOnly.results.length > 0,
+      "expected Shaiva temples for tradition-only search",
+    );
+    for (const item of traditionOnly.results) {
+      assert.strictEqual(item.kind, "temple");
+    }
+
+    const traditionWithQuery = await publicCatalogService.search(
+      "srisailam",
+      "en",
+      {
+        tradition: "shiva",
+        stateSlug: "andhra-pradesh",
+        limit: 10,
+      },
+    );
+    assert.ok(
+      traditionWithQuery.results.length > 0,
+      "expected Shaiva Srisailam matches in Andhra Pradesh",
+    );
+    for (const item of traditionWithQuery.results) {
+      assert.strictEqual(item.kind, "temple");
+      assert.strictEqual(item.stateSlug, "andhra-pradesh");
+    }
+
+    const stateOnly = await publicCatalogService.search("", "en", {
+      stateSlug: "andhra-pradesh",
+      limit: 10,
+    });
+    assert.ok(
+      stateOnly.results.length > 0,
+      "expected temples for state-only search without q",
+    );
+    for (const item of stateOnly.results) {
+      assert.strictEqual(item.kind, "temple");
+      assert.strictEqual(item.stateSlug, "andhra-pradesh");
+    }
+
+    const nonTempleWithTradition = await publicCatalogService.search("", "en", {
+      type: "district",
+      tradition: "shiva",
+    });
+    assert.deepStrictEqual(nonTempleWithTradition, {
+      query: "",
+      results: [],
+      nextCursor: null,
+    });
+
+    const res = await GET_search(
+      new Request(
+        "http://localhost:3000/api/v1/search?tradition=shiva&state=andhra-pradesh&limit=5",
+        { headers: { "x-request-id": "req-search-tradition-state-1" } },
+      ),
+    );
+    assert.strictEqual(res.status, 200);
+    const json = await res.json();
+    assert.ok(Array.isArray(json.results) && json.results.length > 0);
+    assert.ok(json.results.length <= 5);
+  });
+
   it("installs idx_temples_name_local_trgm and matches native-script queries across Devanagari, Tamil, Malayalam, Kannada, and Bengali (v019)", async () => {
     const pool = getPool();
     const idxRes = await pool.query(

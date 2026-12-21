@@ -1,4 +1,6 @@
-import { logStructured } from "@/lib/observability/telemetry";
+import { createModuleLogger } from "@/lib/logger";
+
+const log = createModuleLogger("ingest:circuit-breaker");
 
 // Bulletproof circuit breaker — per-connector, per-state, backed by background_jobs error rate concept
 // In-memory bucket with sliding window; distributed alarm is via CloudWatch DvaraIngestFailedRate.
@@ -31,7 +33,7 @@ export function recordFailure(connector: string, stateSlug?: string | null): voi
   b.failures.push(now());
   if (b.failures.length >= FAILURE_THRESHOLD && !b.openedAt) {
     b.openedAt = now();
-    try { logStructured("WARN", "circuit breaker OPEN", { connector, stateSlug, failures: b.failures.length }); } catch {}
+    try { log.warn({ connector, stateSlug, failures: b.failures.length }, "circuit breaker OPEN"); } catch {}
   }
   buckets.set(k, b);
 }
@@ -40,7 +42,7 @@ export function recordSuccess(connector: string, stateSlug?: string | null): voi
   const k = circuitKey(connector, stateSlug);
   const prev = buckets.get(k);
   if (prev?.openedAt) {
-    try { logStructured("INFO", "circuit breaker CLOSED", { connector, stateSlug }); } catch {}
+    try { log.info({ connector, stateSlug }, "circuit breaker CLOSED"); } catch {}
   }
   buckets.delete(k);
 }

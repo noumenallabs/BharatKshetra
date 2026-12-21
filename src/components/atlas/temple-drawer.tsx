@@ -1,8 +1,9 @@
 "use client";
 
-import { useState, useEffect, useCallback, useMemo } from "react";
+import { useState, useEffect, useCallback, useMemo, useRef } from "react";
 import useSWR from "swr";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
+import { LiveStatusPill } from "@/components/visit/live-status-pill";
 import { SheetDialog, SheetDialogTitle } from "@/components/ui/sheet-dialog";
 import { TeluguText } from "@/components/ui/telugu-text";
 import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
@@ -46,6 +47,13 @@ import {
   type TempleRelatedRoute,
   type TempleVisit,
 } from "@/lib/domain/temple-detail";
+import { buildSingleStopDirectionsUrl } from "@/lib/geo/google-maps";
+import {
+  buildNearbyTemplesApiUrl,
+  DEFAULT_NEARBY_LIMIT,
+  normalizeNearbyTemplesResponse,
+} from "@/lib/domain/nearby-temples";
+import { formatDistance } from "@/lib/geo/distance";
 import { detectLocalLang } from "@/lib/i18n/local-script";
 import styles from "./temple-drawer.module.css";
 
@@ -96,6 +104,10 @@ interface TempleDrawerProps {
   locale: "en" | "te";
   savedTempleIds: Set<string>;
   onToggleSave: (templeId: string) => void;
+  onSelectTemple?: (
+    templeSlug: string,
+    coords?: [number, number] | null,
+  ) => void;
 }
 
 interface DrawerTemple {
@@ -144,6 +156,7 @@ export function TempleDrawer({
   locale,
   savedTempleIds,
   onToggleSave,
+  onSelectTemple,
 }: TempleDrawerProps) {
   const te = locale === "te";
   const [activeTab, setActiveTab] = useState<
@@ -152,9 +165,14 @@ export function TempleDrawer({
   const [shareStatus, setShareStatus] = useState<"idle" | "copied" | "error">(
     "idle",
   );
+  const bodyRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     setShareStatus("idle");
+    setActiveTab("overview");
+    if (bodyRef.current) {
+      bodyRef.current.scrollTop = 0;
+    }
   }, [templeId]);
 
   const {
@@ -351,6 +369,44 @@ export function TempleDrawer({
     return mapped;
   }, [rawData, open, templeId, locale]);
 
+  const hasCoords =
+    temple != null &&
+    typeof temple.lat === "number" &&
+    Number.isFinite(temple.lat) &&
+    typeof temple.lng === "number" &&
+    Number.isFinite(temple.lng);
+
+  const nearbyKey =
+    open && hasCoords && temple
+      ? buildNearbyTemplesApiUrl(
+          temple.lat as number,
+          temple.lng as number,
+          locale,
+          DEFAULT_NEARBY_LIMIT + 1,
+        )
+      : null;
+
+  const {
+    data: nearbyRawData,
+    error: nearbyError,
+    isLoading: nearbyLoading,
+  } = useSWR(nearbyKey, fetcher, {
+    dedupingInterval: 60000,
+    revalidateOnFocus: false,
+  });
+
+  const nearbyTemples = useMemo(
+    () =>
+      temple
+        ? normalizeNearbyTemplesResponse(
+            nearbyRawData,
+            { id: temple.id, slug: temple.slug },
+            DEFAULT_NEARBY_LIMIT,
+          )
+        : [],
+    [nearbyRawData, temple],
+  );
+
   const handleClose = useCallback(() => {
     setActiveTab("overview");
     onClose();
@@ -419,10 +475,12 @@ export function TempleDrawer({
     : "";
 
   const mapsUrl = temple
-    ? temple.lat != null && temple.lng != null
-      ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${temple.lat},${temple.lng}`)}`
-      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${temple.name} ${temple.locality}`)}`
-    : "";
+    ? buildSingleStopDirectionsUrl({
+        lat: temple.lat,
+        lng: temple.lng,
+        query: [temple.name, temple.locality].filter(Boolean).join(" "),
+      })
+    : null;
 
   return (
     <SheetDialog
@@ -829,7 +887,11 @@ export function TempleDrawer({
             </button>
           </div>
 
-          <article lang={te ? "te" : undefined} className={styles.body}>
+          <article
+            ref={bodyRef}
+            lang={te ? "te" : undefined}
+            className={styles.body}
+          >
             {activeTab === "overview" && (
               <div
                 id="drawer-panel-overview"
@@ -1038,6 +1100,27 @@ export function TempleDrawer({
                     : "సందర్శకుల మార్గదర్శి"}
                 </h3>
 
+                <div className={styles.drawerLiveStatusRow}>
+                  <LiveStatusPill
+                    verificationStatus={temple.visit.scheduleStatus}
+                    expiresAt={temple.visit.expiresAt}
+                    windows={temple.visit.weeklyWindows}
+                    exceptions={temple.visit.exceptions}
+                    evidenceTier={temple.evidenceTier}
+                    timezone={temple.visit.timezone}
+                    locale={locale}
+                    variant="full"
+                  />
+                  {temple.visit.scheduleStatus === "verified" &&
+                    temple.visit.scheduleNotice && (
+                      <span
+                        className={`${styles.drawerVerifiedMeta} font-tabular`}
+                      >
+                        {temple.visit.scheduleNotice}
+                      </span>
+                    )}
+                </div>
+
                 <div className={styles.facts}>
                   <div className={styles.fact}>
                     <Clock3 size={16} />
@@ -1191,18 +1274,190 @@ export function TempleDrawer({
                     )}
                 </div>
 
-                <a
-                  className={styles.openRoute}
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Navigation size={16} />
-                  {locale === "en"
-                    ? "Directions in Google Maps"
-                    : "గూగుల్ మ్యాప్స్‌లో మార్గం"}
-                </a>
+                {mapsUrl && (
+                  <a
+                    className={styles.openRoute}
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Navigation size={16} />
+                    {locale === "en"
+                      ? "Directions in Google Maps"
+                      : "గూగుల్ మ్యాప్స్‌లో మార్గం"}
+                  </a>
+                )}
               </div>
+            )}
+
+            {hasCoords && !nearbyError && (
+              <section
+                className={styles.nearbySection}
+                aria-labelledby="drawer-nearby-heading"
+              >
+                <div className={styles.nearbyHead}>
+                  <h3 id="drawer-nearby-heading" className={styles.nearbyTitle}>
+                    {locale === "en" ? "Nearby temples" : "సమీప ఆలయాలు"}
+                  </h3>
+                  <span className={styles.nearbySub}>
+                    {locale === "en"
+                      ? "Straight-line distances"
+                      : "నేరుగా దూరాలు"}
+                  </span>
+                </div>
+
+                {nearbyLoading && nearbyTemples.length === 0 ? (
+                  <p className={styles.emptyNote}>
+                    {locale === "en"
+                      ? "Loading nearby temples…"
+                      : "సమీప ఆలయాలు లోడ్ అవుతున్నాయి…"}
+                  </p>
+                ) : nearbyTemples.length > 0 ? (
+                  <ul className={styles.nearbyList}>
+                    {nearbyTemples.map((item) => {
+                      const itemKey = item.slug || item.id;
+                      const itemSaved =
+                        savedTempleIds.has(itemKey) ||
+                        savedTempleIds.has(item.id);
+                      const distLabel = formatDistance(item.distanceKm);
+                      const displayDistrict =
+                        locale === "te"
+                          ? (item.districtNameTe ?? item.districtName)
+                          : item.districtName;
+                      const metaLine = [item.tradition, displayDistrict]
+                        .filter(Boolean)
+                        .join(" · ");
+                      const coords: [number, number] | null =
+                        item.lng != null && item.lat != null
+                          ? [item.lng, item.lat]
+                          : null;
+
+                      return (
+                        <li key={item.id} className={styles.nearbyItem}>
+                          {onSelectTemple ? (
+                            <button
+                              type="button"
+                              className={styles.nearbySelectBtn}
+                              onClick={() => onSelectTemple(item.slug, coords)}
+                            >
+                              <span className={styles.nearbyItemText}>
+                                <span className={styles.nearbyItemName}>
+                                  {item.name}
+                                </span>
+                                {metaLine && (
+                                  <span className={styles.nearbyItemMeta}>
+                                    {metaLine}
+                                  </span>
+                                )}
+                              </span>
+                              {distLabel && (
+                                <span
+                                  className={styles.nearbyDistance}
+                                  aria-label={
+                                    locale === "en"
+                                      ? `${distLabel} straight-line distance`
+                                      : `${distLabel} నేరుగా దూరం`
+                                  }
+                                  title={
+                                    locale === "en"
+                                      ? "Straight-line distance"
+                                      : "నేరుగా దూరం"
+                                  }
+                                >
+                                  {distLabel}
+                                </span>
+                              )}
+                            </button>
+                          ) : (
+                            <a
+                              href={item.canonicalUrl}
+                              className={styles.nearbySelectBtn}
+                            >
+                              <span className={styles.nearbyItemText}>
+                                <span className={styles.nearbyItemName}>
+                                  {item.name}
+                                </span>
+                                {metaLine && (
+                                  <span className={styles.nearbyItemMeta}>
+                                    {metaLine}
+                                  </span>
+                                )}
+                              </span>
+                              {distLabel && (
+                                <span
+                                  className={styles.nearbyDistance}
+                                  aria-label={
+                                    locale === "en"
+                                      ? `${distLabel} straight-line distance`
+                                      : `${distLabel} నేరుగా దూరం`
+                                  }
+                                  title={
+                                    locale === "en"
+                                      ? "Straight-line distance"
+                                      : "నేరుగా దూరం"
+                                  }
+                                >
+                                  {distLabel}
+                                </span>
+                              )}
+                            </a>
+                          )}
+                          <button
+                            type="button"
+                            className={`${styles.nearbySaveBtn}${
+                              itemSaved ? ` ${styles.saveBtnSaved}` : ""
+                            }`}
+                            onClick={() => onToggleSave(itemKey)}
+                            aria-pressed={itemSaved}
+                            aria-label={
+                              itemSaved
+                                ? locale === "en"
+                                  ? `Remove ${item.name} from saved`
+                                  : `${item.name} ను దాచిన వాటి నుండి తీసివేయి`
+                                : locale === "en"
+                                  ? `Save ${item.name}`
+                                  : `${item.name} ను దాచండి`
+                            }
+                            title={
+                              itemSaved
+                                ? locale === "en"
+                                  ? "Saved"
+                                  : "దాచినది"
+                                : locale === "en"
+                                  ? "Save temple"
+                                  : "ఆలయాన్ని దాచండి"
+                            }
+                          >
+                            <Glyph
+                              name="save"
+                              size={16}
+                              className={
+                                itemSaved ? styles.glyphFilled : undefined
+                              }
+                            />
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                ) : (
+                  <p className={styles.emptyNote}>
+                    {locale === "en"
+                      ? "No other published temples found nearby."
+                      : "సమీపంలో ఇతర ప్రచురించిన ఆలయాలు కనబడలేదు."}{" "}
+                    {temple.districtSlug && (
+                      <a
+                        href={`/${temple.stateSlug}/districts/${temple.districtSlug}`}
+                        className={styles.nearbyDistrictLink}
+                      >
+                        {locale === "en"
+                          ? `More temples in ${districtLabel || temple.districtName}`
+                          : `${districtLabel || temple.districtName} లో మరిన్ని ఆలయాలు`}
+                      </a>
+                    )}
+                  </p>
+                )}
+              </section>
             )}
           </article>
 

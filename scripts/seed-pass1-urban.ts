@@ -61,13 +61,8 @@ const worse = (a: Quality, b: Quality): Quality =>
  * the same source (osm/wikidata/wikipedia connectors are "C"; government
  * endowment portals "B"; ASI "A"). A Wikipedia link is never level A.
  */
-export function effectiveSourceQuality(
-  sourceUrl: string,
-  swarmLevel: string,
-): Quality {
-  const claimed = (
-    QUALITY_ORDER.includes(swarmLevel as Quality) ? swarmLevel : "D"
-  ) as Quality;
+export function effectiveSourceQuality(sourceUrl: string, swarmLevel: string): Quality {
+  const claimed = (QUALITY_ORDER.includes(swarmLevel as Quality) ? swarmLevel : "D") as Quality;
   let host = "";
   try {
     host = new URL(sourceUrl).hostname.toLowerCase();
@@ -75,13 +70,8 @@ export function effectiveSourceQuality(
     return worse(claimed, "D");
   }
   if (host === "asi.nic.in" || host.endsWith(".asi.nic.in")) return claimed;
-  if (host.endsWith(".gov.in") || host.endsWith(".nic.in"))
-    return worse(claimed, "B");
-  if (
-    /(^|\.)(openstreetmap\.org|wikidata\.org|wikipedia\.org|wikimedia\.org|google\.com)$/.test(
-      host,
-    )
-  ) {
+  if (host.endsWith(".gov.in") || host.endsWith(".nic.in")) return worse(claimed, "B");
+  if (/(^|\.)(openstreetmap\.org|wikidata\.org|wikipedia\.org|wikimedia\.org|google\.com)$/.test(host)) {
     return worse(claimed, "C");
   }
   return worse(claimed, "C");
@@ -136,17 +126,12 @@ export async function seedPass1Urban() {
 
   const records: UrbanTempleRecord[] = [];
   for (const file of files) {
-    const chunk = JSON.parse(
-      fs.readFileSync(path.join(passDir, file), "utf8"),
-    ) as UrbanTempleRecord[];
+    const chunk = JSON.parse(fs.readFileSync(path.join(passDir, file), "utf8")) as UrbanTempleRecord[];
     records.push(...chunk);
   }
 
   const db = getDb();
-  const stateRows = await db
-    .selectFrom("states")
-    .select(["id", "slug", "code"])
-    .execute();
+  const stateRows = await db.selectFrom("states").select(["id", "slug", "code"]).execute();
   const stateBySlug = new Map(stateRows.map((s) => [s.slug, s]));
 
   const districtRows = await db
@@ -154,7 +139,7 @@ export async function seedPass1Urban() {
     .select(["id", "state_id", "slug"])
     .execute();
   const districtByKey = new Map(
-    districtRows.map((d) => [`${d.state_id}:${d.slug}`, d.id]),
+    districtRows.map((d) => [`${d.state_id}:${d.slug}`, d.id])
   );
 
   let upsertedTemples = 0;
@@ -191,12 +176,8 @@ export async function seedPass1Urban() {
     let districtId = districtByKey.get(districtKey);
 
     if (!districtId) {
-      districtId = deterministicUuid(
-        `district:${t.state_slug}:${t.district_slug}`,
-      );
-      const bvId = deterministicUuid(
-        `bv:district:${t.state_slug}:${t.district_slug}`,
-      );
+      districtId = deterministicUuid(`district:${t.state_slug}:${t.district_slug}`);
+      const bvId = deterministicUuid(`bv:district:${t.state_slug}:${t.district_slug}`);
       const districtCode = `${state.code}-${t.district_slug
         .replace(/[^a-z0-9]/gi, "")
         .slice(0, 3)
@@ -301,10 +282,7 @@ export async function seedPass1Urban() {
       tier.tier === "community_attributed"
         ? `Listed in ${sourceLabel(t.source_url)}: name and location only. History, traditions and visit details are not yet verified — help improve this record via Suggest a correction.`
         : t.summary_en.slice(0, 2000);
-    const geohash = `u${t.latitude.toFixed(4)}${t.longitude.toFixed(4)}`.slice(
-      0,
-      12,
-    );
+    const geohash = `u${t.latitude.toFixed(4)}${t.longitude.toFixed(4)}`.slice(0, 12);
 
     await db
       .insertInto("temples")
@@ -347,7 +325,7 @@ export async function seedPass1Urban() {
           latitude: t.latitude,
           longitude: t.longitude,
           evidence_tier: tier.tier,
-        }),
+        })
       )
       .execute();
 
@@ -368,32 +346,24 @@ export async function seedPass1Urban() {
         tradition_id: traditionId,
         is_primary: true,
       } as any)
-      .onConflict((oc: any) =>
-        oc.columns(["temple_id", "tradition_id"]).doNothing(),
-      )
+      .onConflict((oc: any) => oc.columns(["temple_id", "tradition_id"]).doNothing())
       .execute();
 
-    const settingId =
-      SETTING_TO_ID[t.setting.toLowerCase()] ?? SEED.settingTown;
+    const settingId = SETTING_TO_ID[t.setting.toLowerCase()] ?? SEED.settingTown;
     await db
       .insertInto("temple_settings")
       .values({
         temple_id: resolvedTempleId,
         setting_id: settingId,
       } as any)
-      .onConflict((oc: any) =>
-        oc.columns(["temple_id", "setting_id"]).doNothing(),
-      )
+      .onConflict((oc: any) => oc.columns(["temple_id", "setting_id"]).doNothing())
       .execute();
 
     if (t.historical_claim) {
-      const claimId = deterministicUuid(
-        `claim:pass1:${t.state_slug}:${t.slug}:0`,
-      );
+      const claimId = deterministicUuid(`claim:pass1:${t.state_slug}:${t.slug}:0`);
       // An encyclopedia or map entry is secondary interpretation, never an
       // inscription; only official portals count as official records.
-      const confidence =
-        quality === "A" ? "high" : quality === "B" ? "medium" : "low";
+      const confidence = quality === "A" ? "high" : quality === "B" ? "medium" : "low";
       const kind = official ? "official_record" : "scholarly_interpretation";
 
       await db
@@ -418,9 +388,7 @@ export async function seedPass1Urban() {
           claim_id: claimId,
           source_id: sourceId,
         } as any)
-        .onConflict((oc: any) =>
-          oc.columns(["claim_id", "source_id"]).doNothing(),
-        )
+        .onConflict((oc: any) => oc.columns(["claim_id", "source_id"]).doNothing())
         .execute();
     }
 
@@ -428,7 +396,7 @@ export async function seedPass1Urban() {
   }
 
   console.log(
-    `Pass 1 urban seed complete (${files.length} shards): ${upsertedTemples} temples upserted, ${createdDistricts} districts created, ${activatedStates} states checked/activated, ${outOfScope} out-of-scope records skipped.`,
+    `Pass 1 urban seed complete (${files.length} shards): ${upsertedTemples} temples upserted, ${createdDistricts} districts created, ${activatedStates} states checked/activated, ${outOfScope} out-of-scope records skipped.`
   );
   await closeDb();
 }

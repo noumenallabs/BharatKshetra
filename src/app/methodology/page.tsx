@@ -83,9 +83,9 @@ function MethodologyPage() {
   return (
     <div className="w-full bg-canvas text-text-primary">
       {/* Header Banner */}
-      <section className="w-full bg-surface border-b border-border py-12 md:py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-[4px] border border-border-hover bg-surface-alt text-accent">
+      <section className="w-full bg-surface border-b border-border py-12 md:py-14">
+        <div className="max-w-[680px] mx-auto px-4 sm:px-6 space-y-5">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 text-caption font-medium rounded-[4px] border border-border-hover bg-accent-soft text-accent">
             <FileCheck size={14} />
             <span lang={language === "te" ? "te" : undefined}>
               {language === "te"
@@ -96,7 +96,7 @@ function MethodologyPage() {
 
           <h1
             lang={language === "te" ? "te" : undefined}
-            className={`text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-text-primary ${
+            className={`text-display font-normal tracking-[-0.015em] text-text-primary ${
               language === "te" ? "font-sacred" : "font-display"
             }`}
           >
@@ -107,7 +107,7 @@ function MethodologyPage() {
 
           <p
             lang={language === "te" ? "te" : undefined}
-            className="text-base sm:text-lg leading-relaxed text-text-muted"
+            className="text-lead leading-relaxed text-text-muted"
           >
             {language === "te"
               ? "భారత క్షేత్ర రికార్డులలోని ప్రతి చారిత్రక, శిల్పకళా మరియు సందర్శన సమాచారం ఏ విధంగా సేకరించబడుతుందో మరియు ధృవీకరించబడుతుందో వివరించే సమగ్ర ప్రమాణ పత్రం."
@@ -117,18 +117,18 @@ function MethodologyPage() {
       </section>
 
       {/* Main Content */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-sm leading-relaxed text-text-muted">
+      <section className="max-w-[680px] mx-auto px-4 sm:px-6 py-12 space-y-12 text-body-lg text-text-muted">
         {/* Section 1: Inclusion Criteria */}
         <div className="space-y-4">
-          <h2 className="text-xl font-bold flex items-center gap-2 text-text-primary">
-            <ShieldCheck size={18} className="text-accent" />
+          <h2 className="font-display text-h2 font-normal flex items-center gap-2 text-text-primary">
+            <ShieldCheck size={20} className="text-accent shrink-0" />
             <span>1. Inclusion Criteria &amp; Cataloging Gates</span>
           </h2>
           <p>
             A temple enters Bharat Kshetra&apos;s published catalog only when it
             fulfills at least one primary gate:
           </p>
-          <ul className="list-disc pl-5 space-y-1.5">
+          <ul className="list-disc pl-5 space-y-2">
             <li>
               An official inscription or epigraph catalogued in state
               archaeological series.
@@ -146,7 +146,7 @@ function MethodologyPage() {
               Pancharamas, Nava Narasimhas).
             </li>
           </ul>
-          <p className="text-xs leading-relaxed bg-surface-alt p-3 rounded-none border border-border text-text-primary">
+          <p className="text-body bg-surface-alt p-4 rounded-none border border-border text-text-primary">
             <strong>Coverage Tiers:</strong> Records in Bharat Kshetra are
             explicitly badged by verification stage: <em>Governed</em>{" "}
             (epigraphically reviewed), <em>Source-attributed</em> (ingested from
@@ -159,8 +159,8 @@ function MethodologyPage() {
 
         {/* Section 2: Source Quality Grading */}
         <div id="sources" className="space-y-4">
-          <h2 className="text-xl font-bold flex items-center gap-2 text-text-primary">
-            <ScrollText size={18} className="text-accent-brass" />
+          <h2 className="font-display text-h2 font-normal flex items-center gap-2 text-text-primary">
+            <ScrollText size={20} className="text-accent-brass shrink-0" />
             <span>2. Four-Tier Source Quality Hierarchy</span>
           </h2>
           <p>
@@ -173,22 +173,22 @@ function MethodologyPage() {
             {evidenceLevels.map((item) => (
               <div
                 key={item.level}
-                className="p-4 rounded-none border border-border bg-surface space-y-1.5"
+                className="p-4 sm:p-5 rounded-none border border-border bg-surface space-y-2"
               >
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-2 flex-wrap">
                   <span
-                    className={`px-2 py-0.5 text-xs font-bold rounded-[4px] ${item.badgeClass}`}
+                    className={`px-2 py-0.5 text-caption font-semibold rounded-[4px] ${item.badgeClass}`}
                   >
                     {item.level}
                   </span>
                   <strong
                     lang={language === "te" ? "te" : undefined}
-                    className="text-sm text-text-primary"
+                    className="text-body font-semibold text-text-primary"
                   >
                     {language === "te" ? item.labelTe : item.label}
                   </strong>
                 </div>
-                <p className="text-xs leading-relaxed">{item.description}</p>
+                <p className="text-body text-text-muted">{item.description}</p>
               </div>
             ))}
           </div>
@@ -196,8 +196,8 @@ function MethodologyPage() {
 
         {/* Section 3: Timing Freshness Policy */}
         <div id="freshness" className="space-y-4">
-          <h2 className="text-xl font-bold flex items-center gap-2 text-text-primary">
-            <Clock3 size={18} className="text-accent" />
+          <h2 className="font-display text-h2 font-normal flex items-center gap-2 text-text-primary">
+            <Clock3 size={20} className="text-accent shrink-0" />
             <span>3. Darshan Timings &amp; Freshness Controls</span>
           </h2>
           <p>
@@ -211,13 +211,13 @@ function MethodologyPage() {
                 key={idx}
                 className="p-4 rounded-none border border-border bg-surface space-y-2"
               >
-                <span className="text-[11px] font-mono font-bold uppercase text-accent-brass">
+                <span className="inline-block font-sans text-caption font-semibold uppercase tracking-[0.08em] text-accent-brass tabular-nums">
                   {f.validity}
                 </span>
-                <h3 className="font-bold text-xs text-text-primary">
+                <h3 className="font-semibold text-body text-text-primary">
                   {f.type}
                 </h3>
-                <p className="text-xs leading-relaxed">{f.rule}</p>
+                <p className="text-small text-text-muted">{f.rule}</p>
               </div>
             ))}
           </div>
@@ -225,8 +225,8 @@ function MethodologyPage() {
 
         {/* Section 4: Public Corrections & Submissions */}
         <div className="space-y-4 border-t border-border pt-8">
-          <h2 className="text-xl font-bold flex items-center gap-2 text-text-primary">
-            <HelpCircle size={18} className="text-accent-brass" />
+          <h2 className="font-display text-h2 font-normal flex items-center gap-2 text-text-primary">
+            <HelpCircle size={20} className="text-accent-brass shrink-0" />
             <span>4. Public Corrections &amp; Triage Workflow</span>
           </h2>
           <p>
@@ -239,7 +239,7 @@ function MethodologyPage() {
           <div className="pt-2">
             <Link
               href="/corrections"
-              className="inline-flex items-center gap-2 px-5 py-2.5 text-xs font-bold rounded-[4px] bg-accent hover:bg-accent-strong text-surface transition-colors"
+              className="inline-flex items-center gap-2 px-5 py-2.5 text-small font-semibold rounded-[4px] bg-accent hover:bg-accent-strong text-surface transition-colors"
             >
               <span>Submit a Research Insight / Correction →</span>
             </Link>

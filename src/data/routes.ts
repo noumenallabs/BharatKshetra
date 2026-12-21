@@ -326,6 +326,3 @@ export const ROUTES_DATA: PilgrimageRoute[] = [
     isFeatured: true,
   },
 ];
-
-export const PILGRIMAGE_ROUTES = ROUTES_DATA;
-export default ROUTES_DATA;

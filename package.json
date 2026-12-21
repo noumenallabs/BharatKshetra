@@ -1,6 +1,6 @@
 {
   "name": "bharatkshetra",
-  "version": "1.2.1",
+  "version": "1.5.0",
   "private": true,
   "description": "Bharat Kshetra — The Living Temple Atlas",
   "scripts": {
@@ -37,7 +37,8 @@
     "quality:gate": "pnpm lint && pnpm typecheck && pnpm tokens:check && pnpm build && pnpm test:unit && pnpm test:contract && pnpm openapi:check && pnpm ingest:check && pnpm security:scan",
     "test:coverage": "c8 --check-coverage --lines 80 --functions 80 --branches 70 --statements 80 node --import tsx --import ./tests/helpers/css-register.mjs --test 'tests/unit/**/*.test.ts' 'tests/contract/**/*.test.ts'",
     "prepare": "husky",
-    "prepare:release": "semantic-release --dry-run"
+    "prepare:release": "semantic-release --dry-run",
+    "data:check": "tsx scripts/data-check.ts"
   },
   "dependencies": {
     "@paralleldrive/cuid2": "^3.3.0",

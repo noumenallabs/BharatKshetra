@@ -1,3 +1,9 @@
+import {
+  formatMissingTempleProposedChanges,
+  normalizeCorrectionStatus,
+  type CorrectionStatus,
+  type MissingTempleDetails,
+} from "@/lib/corrections-helpers";
 import { getDb, createUuidV7, sql } from "@/lib/db";
 import { geographyRepository } from "@/lib/repositories/geography-repository";
 import {
@@ -6,12 +12,15 @@ import {
 } from "@/lib/repositories/temple-repository";
 import type { Filters, Locale, TempleSummary } from "@/lib/domain/schemas";
 import { inPublicProjection } from "@/lib/repositories/public-gate";
+import { hasSetting } from "@/lib/repositories/temple-filters";
+import { isUuid } from "@/lib/validations";
 import {
   SEARCH_DEFAULT_LIMIT,
   SEARCH_MAX_LIMIT,
   decodeSearchCursor,
   encodeSearchCursor,
   parseSearchSetting,
+  parseSearchTradition,
   parseSearchType,
   type SearchTypeParam,
 } from "@/lib/search/search-cursor";
@@ -143,6 +152,16 @@ export interface PublicCorrectionInput {
   proposedChanges: string;
   sourceReferences?: string;
   consentGiven?: boolean;
+  missingTemple?: MissingTempleDetails;
+}
+
+export interface PublicCorrectionStatus {
+  id: string;
+  status: CorrectionStatus;
+  templeName: string;
+  category: string;
+  submittedAt: string;
+  reviewedAt: string | null;
 }
 
 export class PublicCatalogService {
@@ -186,15 +205,12 @@ export class PublicCatalogService {
       };
     }
 
-    const isUuid =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-        slug,
-      );
+    const slugIsUuid = isUuid(slug);
     const state = await db
       .selectFrom("states")
       .selectAll()
       .where((eb) =>
-        isUuid
+        slugIsUuid
           ? eb.or([
               eb("slug", "=", slug),
               eb("id", "=", slug),
@@ -413,6 +429,21 @@ export class PublicCatalogService {
   }
 
   /**
+   * List up to `limit` published temples nearest to a reference coordinate across all states,
+   * excluding the current temple and capping results to a regional search radius.
+   */
+  async listNearbyTemples(params: {
+    excludeTempleId: string;
+    lat: number;
+    lng: number;
+    limit?: number;
+    radiusMeters?: number;
+    locale?: Locale;
+  }) {
+    return await templeRepository.listNearbyTemples(params);
+  }
+
+  /**
    * Fetch single published temple detail, projected from the relational tables.
    * Never returns the `record_revisions` snapshot: that is the internal audit copy
    * (full temple row, every claim including drafts, publisher and reason), not the
@@ -435,10 +466,7 @@ export class PublicCatalogService {
     // Guard uuid comparison: binding a slug (e.g. "synth-temple-10-ntr") as
     // t.id raises `invalid input syntax for type uuid` in Postgres. Same guard
     // as geography-repository getDistrictBySlug.
-    const isUuidTemple =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-        templeSlug,
-      );
+    const isUuidTemple = isUuid(templeSlug);
     let templeQuery = db
       .selectFrom("temples as t")
       .select(["t.id", "t.state_id as stateId", "t.canonical_slug as slug"])
@@ -494,6 +522,7 @@ export class PublicCatalogService {
       stateSlug?: string;
       type?: SearchTypeParam | string;
       setting?: string;
+      tradition?: string;
     } = {},
   ): Promise<PublicSearchResult> {
     const db = getDb();
@@ -521,20 +550,31 @@ export class PublicCatalogService {
       );
     }
 
+    const normalizedTradition = parseSearchTradition(options.tradition);
+    if (normalizedTradition === null) {
+      throw Object.assign(
+        new Error("tradition must be a valid tradition slug."),
+        {
+          status: 400,
+        },
+      );
+    }
+
     const offset = options.cursor ? decodeSearchCursor(options.cursor) : 0;
 
-    if (!q && !normalizedSetting) {
+    const isStateFiltered = Boolean(
+      options.stateSlug &&
+      options.stateSlug !== "all" &&
+      options.stateSlug !== "pan-india",
+    );
+
+    if (!q && !normalizedSetting && !normalizedTradition && !isStateFiltered) {
       return { query: "", results: [], nextCursor: null };
     }
 
     const limit = Math.min(
       Math.max(options.limit ?? SEARCH_DEFAULT_LIMIT, 1),
       SEARCH_MAX_LIMIT,
-    );
-    const isStateFiltered = Boolean(
-      options.stateSlug &&
-      options.stateSlug !== "all" &&
-      options.stateSlug !== "pan-india",
     );
     let stateId: string | null = null;
     if (isStateFiltered) {
@@ -543,9 +583,9 @@ export class PublicCatalogService {
       stateId = state.id;
     }
 
-    // Only temples carry landscape settings. If a setting filter is active with a non-temple type, return empty.
+    // Only temples carry landscape settings and traditions. If either filter is active with a non-temple type, return empty.
     if (
-      normalizedSetting &&
+      (normalizedSetting || normalizedTradition) &&
       normalizedType !== "all" &&
       normalizedType !== "temple"
     ) {
@@ -556,14 +596,17 @@ export class PublicCatalogService {
       normalizedType === "all" || normalizedType === "temple";
     const includeDistricts =
       !normalizedSetting &&
+      !normalizedTradition &&
       Boolean(q) &&
       (normalizedType === "all" || normalizedType === "district");
     const includeCircuits =
       !normalizedSetting &&
+      !normalizedTradition &&
       Boolean(q) &&
       (normalizedType === "all" || normalizedType === "circuit");
     const includeStates =
       !normalizedSetting &&
+      !normalizedTradition &&
       Boolean(q) &&
       !stateId &&
       (normalizedType === "all" || normalizedType === "state");
@@ -686,13 +729,19 @@ export class PublicCatalogService {
                 .where(inPublicProjection("t.id"));
 
               if (normalizedSetting) {
+                templeQuery = templeQuery.where(
+                  hasSetting("t.id", [normalizedSetting]),
+                );
+              }
+
+              if (normalizedTradition) {
                 templeQuery = templeQuery.where((eb) =>
                   eb.exists(
                     eb
-                      .selectFrom("temple_settings as ts")
-                      .innerJoin("settings as stg", "stg.id", "ts.setting_id")
-                      .whereRef("ts.temple_id", "=", "t.id")
-                      .where("stg.slug", "=", normalizedSetting),
+                      .selectFrom("temple_traditions as tt")
+                      .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
+                      .whereRef("tt.temple_id", "=", "t.id")
+                      .where("tr.slug", "=", normalizedTradition),
                   ),
                 );
               }
@@ -747,13 +796,19 @@ export class PublicCatalogService {
               .where(inPublicProjection("t.id"));
 
             if (normalizedSetting) {
+              templeQuery = templeQuery.where(
+                hasSetting("t.id", [normalizedSetting]),
+              );
+            }
+
+            if (normalizedTradition) {
               templeQuery = templeQuery.where((eb) =>
                 eb.exists(
                   eb
-                    .selectFrom("temple_settings as ts")
-                    .innerJoin("settings as stg", "stg.id", "ts.setting_id")
-                    .whereRef("ts.temple_id", "=", "t.id")
-                    .where("stg.slug", "=", normalizedSetting),
+                    .selectFrom("temple_traditions as tt")
+                    .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
+                    .whereRef("tt.temple_id", "=", "t.id")
+                    .where("tr.slug", "=", normalizedTradition),
                 ),
               );
             }
@@ -1334,10 +1389,9 @@ export class PublicCatalogService {
     // Static TEMPLES_DATA ids (e.g. "temple-tirumala-venkateswara") are not DB
     // UUIDs — binding one as temple_id raises invalid-UUID/FK 500s. Only use a
     // supplied templeId when UUID-shaped AND present; else resolve via slug.
-    const uuidRe =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+    const isMissingTemple = input.category === "missing_temple";
     let resolvedTempleId: string | undefined;
-    if (input.templeId && uuidRe.test(input.templeId)) {
+    if (!isMissingTemple && input.templeId && isUuid(input.templeId)) {
       const ex = await db
         .selectFrom("temples")
         .select(["id"])
@@ -1346,7 +1400,7 @@ export class PublicCatalogService {
       if (ex) resolvedTempleId = ex.id;
     }
 
-    if (!resolvedTempleId && input.templeSlug) {
+    if (!isMissingTemple && !resolvedTempleId && input.templeSlug) {
       const t = await db
         .selectFrom("temples")
         .select(["id"])
@@ -1356,16 +1410,22 @@ export class PublicCatalogService {
     }
 
     const id = createUuidV7();
+    const suggestedCorrection = isMissingTemple
+      ? formatMissingTempleProposedChanges(
+          input.proposedChanges,
+          input.missingTemple,
+        )
+      : input.proposedChanges;
 
     await db
       .insertInto("correction_submissions")
       .values({
         id,
-        temple_id: resolvedTempleId || null,
+        temple_id: isMissingTemple ? null : resolvedTempleId || null,
         reported_name: input.templeName?.trim() || null,
         submitted_by: input.submittedBy?.trim() || null,
         field: input.category || "general",
-        suggested_correction: input.proposedChanges,
+        suggested_correction: suggestedCorrection,
         source_url: input.sourceReferences || null,
         contact_email: input.email || null,
         consent_given: input.consentGiven ?? true,
@@ -1376,6 +1436,52 @@ export class PublicCatalogService {
     // Queue all public corrections for moderator review without altering temples.status.
     // Unauthenticated input must never auto-delist published records.
     return { id, status: "accepted" };
+  }
+
+  /**
+   * Public read-only status lookup for a correction submission by Archival Reference ID.
+   * Explicitly omits contributor PII (contact_email, submitted_by) and reviewer metadata
+   * (reviewed_by, internal admin notes).
+   */
+  async getCorrectionStatus(
+    id: string,
+  ): Promise<PublicCorrectionStatus | null> {
+    const db = getDb();
+    const row = await db
+      .selectFrom("correction_submissions")
+      .leftJoin("temples", "temples.id", "correction_submissions.temple_id")
+      .select([
+        "correction_submissions.id as id",
+        "correction_submissions.status as status",
+        "correction_submissions.reported_name as reported_name",
+        "correction_submissions.field as field",
+        "correction_submissions.created_at as created_at",
+        "correction_submissions.reviewed_at as reviewed_at",
+        "temples.name_en as temple_name_en",
+      ])
+      .where("correction_submissions.id", "=", id)
+      .executeTakeFirst();
+
+    if (!row) return null;
+
+    return {
+      id: row.id,
+      status: normalizeCorrectionStatus(row.status),
+      templeName:
+        row.temple_name_en?.trim() ||
+        row.reported_name?.trim() ||
+        "Temple Submission",
+      category: row.field || "other",
+      submittedAt:
+        typeof row.created_at === "string"
+          ? row.created_at
+          : new Date(row.created_at).toISOString(),
+      reviewedAt: row.reviewed_at
+        ? typeof row.reviewed_at === "string"
+          ? row.reviewed_at
+          : new Date(row.reviewed_at).toISOString()
+        : null,
+    };
   }
 }
 
