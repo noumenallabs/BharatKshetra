@@ -489,6 +489,19 @@ export function AtlasShell({
     });
   }, []);
 
+  // Nearby temple clicked inside TempleDrawer: switch drawer in place & highlight on map.
+  const handleSwitchDrawerTemple = useCallback(
+    (templeSlug: string, coords?: [number, number] | null) => {
+      startTransition(() => {
+        setSelectedTemple(templeSlug);
+        setSelectedTempleCoords(coords ?? null);
+        setHoveredTemple(null);
+        setDetailsOpen(true);
+      });
+    },
+    [],
+  );
+
   // Saved sheet: the user asked for this temple, so open its details.
   const handleSelectDistrictAndTemple = useCallback(
     (districtSlug: string, templeId: string) => {
@@ -955,6 +968,7 @@ export function AtlasShell({
             locale={locale}
             savedTempleIds={savedTempleIds}
             onToggleSave={handleToggleSave}
+            onSelectTemple={handleSwitchDrawerTemple}
           />
         )}
       </div>

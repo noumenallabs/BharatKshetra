@@ -1,6 +1,9 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTempleCached } from "@/lib/services/public-catalog-service.cached";
+import {
+  getTempleCached,
+  listNearbyTemplesCached,
+} from "@/lib/services/public-catalog-service.cached";
 import { CanonicalTempleView } from "@/components/temple/temple-view";
 import { mapPublishedToDetail } from "@/lib/domain/temple-detail";
 import { resolveBilingualHeading, translate } from "@/lib/i18n/dictionary";
@@ -8,6 +11,10 @@ import {
   resolveServerLocale,
   type LocaleSearchParams,
 } from "@/lib/i18n/server-locale";
+import {
+  DEFAULT_NEARBY_LIMIT,
+  type NearbyTemple,
+} from "@/lib/domain/nearby-temples";
 
 // Dynamic per-request SSR for locale cookie & ?lang= resolution.
 // Database reads remain cached for 300s per (state, slug, locale) via getTempleCached.
@@ -82,11 +89,31 @@ export default async function StateTempleCanonicalPage({
   }
 
   const detail = mapPublishedToDetail(published, locale);
+  let nearbyTemples: NearbyTemple[] = [];
+  if (
+    typeof detail.lat === "number" &&
+    Number.isFinite(detail.lat) &&
+    typeof detail.lng === "number" &&
+    Number.isFinite(detail.lng)
+  ) {
+    try {
+      nearbyTemples = await listNearbyTemplesCached(
+        detail.id,
+        detail.lat,
+        detail.lng,
+        DEFAULT_NEARBY_LIMIT,
+      );
+    } catch {
+      nearbyTemples = [];
+    }
+  }
+
   return (
     <CanonicalTempleView
       temple={detail}
       stateSlug={stateSlug}
       locale={locale}
+      nearbyTemples={nearbyTemples}
     />
   );
 }

@@ -1,9 +1,16 @@
 import Link from "next/link";
 import { Glyph } from "@/components/glyphs/glyph";
-import { IndiaSurveyMap } from "@/components/atlas/india-survey-map";
+import {
+  IndiaSurveyMap,
+  type SurveyPin,
+} from "@/components/atlas/india-survey-map";
 import { EvidenceRibbon } from "@/components/evidence/evidence-ribbon";
 import { LiveStatusPill } from "@/components/visit/live-status-pill";
 import { EVIDENCE_LANES } from "@/lib/domain/public-display";
+import {
+  buildExploreNearbyMapHref,
+  type NearbyTemple,
+} from "@/lib/domain/nearby-temples";
 import {
   formatFacilityStatus,
   type TempleClaimSource,
@@ -19,6 +26,8 @@ import {
   type TranslationKey,
 } from "@/lib/i18n/dictionary";
 import type { Language } from "@/types";
+import { formatDistance } from "@/lib/geo/distance";
+import { NearbySaveButton } from "./nearby-save-button";
 import { TempleActions } from "./temple-actions";
 import { TempleGallery } from "./temple-gallery";
 import { buildPopulatedVisitRows } from "./visit-rows";
@@ -134,11 +143,13 @@ export function CanonicalTempleView({
   stateSlug: propStateSlug,
   stateName: propStateName,
   locale = "en",
+  nearbyTemples = [],
 }: {
   temple: TempleDetail;
   stateSlug?: string;
   stateName?: string;
   locale?: Language;
+  nearbyTemples?: NearbyTemple[];
 }) {
   const isTe = locale === "te";
   const t = (key: TranslationKey) => translate(key, locale);
@@ -165,7 +176,10 @@ export function CanonicalTempleView({
   const heading = resolveBilingualHeading(temple.name, temple.nameTe, locale);
 
   const hasCoords =
-    typeof temple.lat === "number" && typeof temple.lng === "number";
+    typeof temple.lat === "number" &&
+    Number.isFinite(temple.lat) &&
+    typeof temple.lng === "number" &&
+    Number.isFinite(temple.lng);
   const lat = temple.lat as number;
   const lng = temple.lng as number;
   const directionsHref = buildSingleStopDirectionsUrl({
@@ -178,6 +192,37 @@ export function CanonicalTempleView({
   const overviewText = isTe
     ? (clean(temple.overviewTe) ?? clean(temple.overview))
     : clean(temple.overview);
+  const exploreNearbyHref = hasCoords
+    ? buildExploreNearbyMapHref(lat, lng)
+    : null;
+  const locatorPins: SurveyPin[] = hasCoords
+    ? [
+        ...nearbyTemples
+          .filter(
+            (n): n is NearbyTemple & { lat: number; lng: number } =>
+              typeof n.lat === "number" &&
+              Number.isFinite(n.lat) &&
+              typeof n.lng === "number" &&
+              Number.isFinite(n.lng),
+          )
+          .map((n) => ({
+            id: n.id,
+            lat: n.lat,
+            lng: n.lng,
+            label: `${n.name} (${formatDistance(n.distanceKm)} straight-line)`,
+            href: n.canonicalUrl,
+            selected: false,
+          })),
+        {
+          id: temple.id,
+          lat,
+          lng,
+          label: temple.name,
+          selected: true,
+          major: true,
+        },
+      ]
+    : [];
   const visit = temple.visit ?? {};
   const isCommunity = temple.evidenceTier === "community_attributed";
   const history = temple.history ?? [];
@@ -681,6 +726,102 @@ export function CanonicalTempleView({
               </section>
             )}
 
+            {hasCoords && (
+              <section className={styles.sec} aria-labelledby="tp-nearby">
+                <div className={styles.nearbyHeader}>
+                  <div className={styles.nearbyHeadingGroup}>
+                    <h2
+                      id="tp-nearby"
+                      className={`${styles.h2} ${styles.nearbyHeading}`}
+                    >
+                      Nearby temples
+                    </h2>
+                    <span className={styles.nearbySub}>
+                      Straight-line distances
+                    </span>
+                  </div>
+                  {exploreNearbyHref && (
+                    <Link
+                      href={exploreNearbyHref}
+                      className={styles.nearbyMapLink}
+                    >
+                      <span>Explore nearby on map</span>
+                      <Glyph name="arrow" size={16} />
+                    </Link>
+                  )}
+                </div>
+
+                {nearbyTemples.length > 0 ? (
+                  <div className={styles.nearbyGrid}>
+                    {nearbyTemples.map((item) => {
+                      const distanceLabel = formatDistance(item.distanceKm);
+                      const subtitle = [item.tradition, item.districtName]
+                        .filter(Boolean)
+                        .join(" · ");
+                      return (
+                        <article key={item.id} className={styles.nearbyCard}>
+                          <div className={styles.nearbyCardHead}>
+                            <div className={styles.nearbyCardInfo}>
+                              <h3 className={styles.nearbyCardTitle}>
+                                <Link
+                                  href={item.canonicalUrl}
+                                  className={styles.nearbyTitleLink}
+                                >
+                                  {item.name}
+                                </Link>
+                              </h3>
+                              {subtitle && (
+                                <p className={styles.nearbyCardMeta}>
+                                  {subtitle}
+                                </p>
+                              )}
+                            </div>
+                            <NearbySaveButton
+                              templeId={item.id}
+                              templeSlug={item.slug}
+                              templeName={item.name}
+                            />
+                          </div>
+                          <div className={styles.nearbyCardFoot}>
+                            {distanceLabel && (
+                              <span
+                                className={styles.distanceBadge}
+                                aria-label={`${distanceLabel} straight-line distance`}
+                                title="Straight-line distance"
+                              >
+                                {distanceLabel}
+                              </span>
+                            )}
+                            <Link
+                              href={item.canonicalUrl}
+                              className={styles.nearbyEntryLink}
+                            >
+                              View entry
+                            </Link>
+                          </div>
+                        </article>
+                      );
+                    })}
+                  </div>
+                ) : (
+                  <div className={styles.nearbyEmpty}>
+                    <p className={styles.note}>
+                      No other published temples were found within 150 km of
+                      this location yet.
+                    </p>
+                    <div className={styles.linkRow}>
+                      <Link
+                        className={styles.link}
+                        href={`/${stateSlug}/districts/${temple.districtSlug}`}
+                      >
+                        More temples in {temple.districtName}
+                      </Link>
+                    </div>
+                  </div>
+                )}
+              </section>
+            )}
+
             <section className={styles.sec} aria-labelledby="tp-sources">
               <h2 id="tp-sources" className={styles.h2}>
                 {t("temple_sources_heading")}
@@ -743,19 +884,13 @@ export function CanonicalTempleView({
               {hasCoords ? (
                 <IndiaSurveyMap
                   variant="locator"
-                  pins={[
-                    {
-                      id: temple.id,
-                      lat,
-                      lng,
-                      label: heading.primary,
-                      selected: true,
-                    },
-                  ]}
+                  pins={locatorPins}
                   title={
                     isTe
                       ? `${heading.primary} ${t("temple_location_aria")}`
-                      : `Location of ${heading.primary}`
+                      : nearbyTemples.length > 0
+                        ? `Location of ${heading.primary} and ${nearbyTemples.length} nearby temples`
+                        : `Location of ${heading.primary}`
                   }
                 />
               ) : (
