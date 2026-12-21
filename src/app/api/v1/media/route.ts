@@ -1,11 +1,10 @@
 import { NextResponse } from "next/server";
-import { createUuidV7 } from "@/lib/db";
+import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
 import { createModuleLogger } from "@/lib/logger";
 function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); S.setContext?.("request",{id:requestId}); }catch{} }
-function getTraceHeaders(req: Request): Record<string,string>{ const h: Record<string,string>={}; const tp=req.headers.get("traceparent"); if(tp) h["traceparent"]=tp; const bg=req.headers.get("baggage"); if(bg) h["baggage"]=bg; return h; }
 
 export async function GET(request: Request) {
-  const requestId = request.headers.get("x-request-id") || createUuidV7();
+  const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:public:media", { requestId });
   tagSentry(requestId);
