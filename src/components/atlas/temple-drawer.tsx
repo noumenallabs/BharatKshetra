@@ -46,6 +46,7 @@ import {
   type TempleRelatedRoute,
   type TempleVisit,
 } from "@/lib/domain/temple-detail";
+import { buildSingleStopDirectionsUrl } from "@/lib/geo/google-maps";
 import styles from "./temple-drawer.module.css";
 
 const TAB_CORRECTION_CATEGORY: Record<
@@ -411,10 +412,12 @@ export function TempleDrawer({
     : "";
 
   const mapsUrl = temple
-    ? temple.lat != null && temple.lng != null
-      ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${temple.lat},${temple.lng}`)}`
-      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${temple.name} ${temple.locality}`)}`
-    : "";
+    ? buildSingleStopDirectionsUrl({
+        lat: temple.lat,
+        lng: temple.lng,
+        query: [temple.name, temple.locality].filter(Boolean).join(" "),
+      })
+    : null;
 
   return (
     <SheetDialog
@@ -1179,17 +1182,19 @@ export function TempleDrawer({
                     )}
                 </div>
 
-                <a
-                  className={styles.openRoute}
-                  href={mapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  <Navigation size={16} />
-                  {locale === "en"
-                    ? "Directions in Google Maps"
-                    : "గూగుల్ మ్యాప్స్‌లో మార్గం"}
-                </a>
+                {mapsUrl && (
+                  <a
+                    className={styles.openRoute}
+                    href={mapsUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <Navigation size={16} />
+                    {locale === "en"
+                      ? "Directions in Google Maps"
+                      : "గూగుల్ మ్యాప్స్‌లో మార్గం"}
+                  </a>
+                )}
               </div>
             )}
           </article>

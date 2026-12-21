@@ -43,7 +43,10 @@ import {
 import { useLanguage } from "@/context/LanguageContext";
 import { calculateRouteDistanceKm } from "@/lib/saved-places/store";
 import { mapFacilitiesToLabels } from "@/lib/domain/public-display";
-import { buildMultiStopDirectionsLegs } from "@/lib/geo/google-maps";
+import {
+  buildMultiStopDirectionsLegs,
+  buildSingleStopDirectionsUrl,
+} from "@/lib/geo/google-maps";
 import { GoogleMapsExportButton } from "@/components/circuits/google-maps-export-button";
 import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
 
@@ -1203,13 +1206,13 @@ function SavedPlacesContent() {
                 {filteredEntries.map(({ temple, listIndex }) => {
                   const visited = checkVisited(temple);
                   const noteValue = getCustomNote(temple.id, temple.slug);
-                  const directionsHref =
-                    typeof temple.lat === "number" &&
-                    typeof temple.lng === "number"
-                      ? `https://www.google.com/maps/search/?api=1&query=${temple.lat},${temple.lng}`
-                      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                          `${temple.name} ${temple.districtName}`,
-                        )}`;
+                  const directionsHref = buildSingleStopDirectionsUrl({
+                    lat: temple.lat,
+                    lng: temple.lng,
+                    query: [temple.name, temple.districtName]
+                      .filter(Boolean)
+                      .join(" "),
+                  });
                   const otherLists = lists.filter((l) => l.id !== activeListId);
 
                   return (
@@ -1584,16 +1587,18 @@ function SavedPlacesContent() {
                               <span>View Full Story &amp; History</span>
                             </Link>
 
-                            <a
-                              href={directionsHref}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold no-underline hover:underline"
-                              style={{ color: "var(--color-text-secondary)" }}
-                            >
-                              <Navigation size={13} />
-                              <span>Directions</span>
-                            </a>
+                            {directionsHref && (
+                              <a
+                                href={directionsHref}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 text-xs font-semibold no-underline hover:underline"
+                                style={{ color: "var(--color-text-secondary)" }}
+                              >
+                                <Navigation size={13} />
+                                <span>Directions</span>
+                              </a>
+                            )}
                           </div>
                         </div>
                       </div>

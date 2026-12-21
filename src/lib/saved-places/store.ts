@@ -1,3 +1,5 @@
+import { haversineKm } from "../geo/distance";
+
 export const STORAGE_KEY_V2 = "bharatkshetra.saved-temple-ids.v2"; // gitleaks:allow
 export const STORAGE_KEY_V1 = "bharatkshetra.saved-temple-ids.v1"; // gitleaks:allow
 export const LEGACY_STORAGE_KEY = "dvara.saved-temple-ids.v1"; // gitleaks:allow
@@ -796,26 +798,6 @@ export function moveTempleToListInState(
   return next;
 }
 
-/** Haversine great-circle distance in km. */
-export function haversineDistanceKm(
-  lat1: number,
-  lon1: number,
-  lat2: number,
-  lon2: number,
-): number {
-  const R = 6371;
-  const dLat = ((lat2 - lat1) * Math.PI) / 180;
-  const dLon = ((lon2 - lon1) * Math.PI) / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((lat1 * Math.PI) / 180) *
-      Math.cos((lat2 * Math.PI) / 180) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c;
-}
-
 /** Computes total sequential road-estimated distance (1.25x geodesic) across stops with coordinates. */
 export function calculateRouteDistanceKm(
   temples: Array<{ coordinates?: { lat: number; lng: number } | null }>,
@@ -833,9 +815,7 @@ export function calculateRouteDistanceKm(
   for (let i = 0; i < withCoords.length - 1; i++) {
     const p1 = withCoords[i].coordinates;
     const p2 = withCoords[i + 1].coordinates;
-    total += Math.round(
-      haversineDistanceKm(p1.lat, p1.lng, p2.lat, p2.lng) * 1.25,
-    );
+    total += Math.round(haversineKm(p1, p2) * 1.25);
   }
   return total;
 }

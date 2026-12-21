@@ -21,7 +21,8 @@ import { TeluguText } from "@/components/ui/telugu-text";
 import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import type { MapViewport, UserLocation } from "./atlas-map";
-import { directionsUrl, formatDistance, haversineKm } from "@/lib/geo/distance";
+import { formatDistance, haversineKm } from "@/lib/geo/distance";
+import { buildSingleStopDirectionsUrl } from "@/lib/geo/google-maps";
 import { useLiveRoutes, type SacredRoute } from "./route-band";
 import { fetchTempleRecord } from "@/lib/domain/public-display";
 import { extractTempleCoords, getExploreTempleKey } from "@/lib/atlas/map-sync";
@@ -753,6 +754,10 @@ export function ExploreSheet({
     </div>
   );
 
+  const selectedDirectionsUrl = selected
+    ? buildSingleStopDirectionsUrl({ lat: selected.lat, lng: selected.lng })
+    : null;
+
   const selectedCard = selected && (
     <div className={styles.card}>
       <div className={styles.cardKicker}>
@@ -814,15 +819,11 @@ export function ExploreSheet({
             {te ? "వివరాలు" : "Details"}
           </button>
         )}
-        {selected.lat !== null && selected.lng !== null && (
+        {selectedDirectionsUrl && (
           <a
             lang={te ? "te" : undefined}
             className={styles.secondary}
-            href={directionsUrl({
-              lat: selected.lat,
-              lng: selected.lng,
-              label: selected.name,
-            })}
+            href={selectedDirectionsUrl}
             target="_blank"
             rel="noopener noreferrer"
           >
