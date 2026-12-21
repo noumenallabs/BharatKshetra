@@ -13,10 +13,19 @@
     "latitude": 29.9581,
     "longitude": 78.1647,
     "summary_en": "Hilltop Shakti Siddha Peetha atop Bilwa Parvat in Haridwar, revered as one of the city's Panch Tirth pilgrimage shrines.",
-    "historical_claim": "Present hilltop shrine structure is attributed to Maharaja Gopal Singh of Manimajra, built between 1811 and 1815 CE.",
-    "evidence_level": "B",
+    "historical_claim": "Mansa Devi Temple, Haridwar ( Hindi: मंसा देवी मंदिर, हरिद्वार) is a Hindu temple dedicated to Mansa Devi in the city of Haridwar in the Uttarakhand state of India, atop the Bilwa Parvat on the Sivalik Hills, the southernmost mountain chain of the Himalayas.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mansa_Devi_Temple,_Haridwar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mansa Devi Temple, Haridwar ( Hindi : मंसा देवी मंदिर, हरिद्वार) is a Hindu temple dedicated to Mansa Devi in the city of Haridwar in the Uttarakhand state of India, atop the Bilwa Parvat [ 1 ] [ 2 ] on the Sivalik Hills , the southernmost mountain chain of the Himalayas .",
+        "source_url": "https://en.wikipedia.org/wiki/Mansa_Devi_Temple,_Haridwar",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "d1ed255ffede76dd19a171b6959bb17bb176d04a89aa1036c5179f5fe2824da1"
+      }
+    ]
   },
   {
     "slug": "chandi-devi-temple-haridwar",
@@ -32,10 +41,19 @@
     "latitude": 29.9342,
     "longitude": 78.1794,
     "summary_en": "Siddha Peetha dedicated to Goddess Chandi atop Neel Parvat on the eastern Sivalik summit overlooking Haridwar.",
-    "historical_claim": "Main murti is traditionally attributed to 8th-century Adi Shankaracharya; current temple was built in 1929 by King Suchat Singh.",
-    "evidence_level": "B",
+    "historical_claim": "Chandi Devi Temple was built in 1929 by Suchat Singh in his reign as the King of Kashmir.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chandi_Devi_Temple,_Haridwar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Chandi Devi Temple was built in 1929 by Suchat Singh in his reign as the King of Kashmir .",
+        "source_url": "https://en.wikipedia.org/wiki/Chandi_Devi_Temple,_Haridwar",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "e33e26d1af706853e722ff33288e4a2afc2d5e816d20df9fce44df6b58d9e9a0"
+      }
+    ]
   },
   {
     "slug": "maya-devi-temple-haridwar",
@@ -51,10 +69,19 @@
     "latitude": 29.95,
     "longitude": 78.1619,
     "summary_en": "Ancient Shakta Peetha dedicated to Haridwar's tutelary goddess Maya Devi, revered as one of the city's three Siddha Peethas.",
-    "historical_claim": "Standing temple structure dates back to the 11th century CE, making it one of Haridwar's three intact ancient shrines.",
-    "evidence_level": "B",
+    "historical_claim": "Maya Devi Temple, Haridwar ( Hindi: माया देवी मंदिर, हरिद्वार) is a Hindu temple dedicated to goddess Maya in the holy city of Haridwar of Uttarakhand state in India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Maya_Devi_Temple,_Haridwar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Maya Devi Temple, Haridwar ( Hindi : माया देवी मंदिर, हरिद्वार) is a Hindu temple dedicated to goddess Maya in the holy city of Haridwar of Uttarakhand state in India .",
+        "source_url": "https://en.wikipedia.org/wiki/Maya_Devi_Temple,_Haridwar",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "0a70b396e6e29a8843bb562e327da0519c7cdc11e70a2e1546853ba652fedc22"
+      }
+    ]
   },
   {
     "slug": "daksheswar-mahadev-temple-kankhal",
@@ -70,10 +97,19 @@
     "latitude": 29.9219,
     "longitude": 78.1458,
     "summary_en": "Shaiva shrine in Kankhal near the Ganga commemorating the Daksha Yajna legend of King Daksha Prajapati and Goddess Sati.",
-    "historical_claim": "Present Nagara-style temple was built by Queen Dhankaur of Landaura Estate in 1810 CE and later rebuilt in 1962.",
-    "evidence_level": "B",
+    "historical_claim": "Daksheswar Mahadev ( Hindi: दक्षेश्‍वर महादेव मन्दिर ) or Daksha Mahadev temple is a Hindu temple dedicated to Lord Shiva, located in the town of Kankhal, about 4 km from Haridwar, Uttarakhand, India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Daksheswar_Mahadev_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Daksheswar Mahadev ( Hindi : दक्षेश्‍वर महादेव मन्दिर ) or Daksha Mahadev temple is a Hindu temple dedicated to Lord Shiva , located in the town of Kankhal , about 4 km from Haridwar , Uttarakhand , India .",
+        "source_url": "https://en.wikipedia.org/wiki/Daksheswar_Mahadev_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "50b705e372862938499e44d8a3e10d126377b82d331857862a61d4a3d4769f41"
+      }
+    ]
   },
   {
     "slug": "neelkanth-mahadev-temple-pauri-garhwal",
@@ -89,10 +125,19 @@
     "latitude": 30.0807,
     "longitude": 78.3409,
     "summary_en": "Forest-ringed Shaiva pilgrimage shrine above Rishikesh at the Pankaja-Madhumati confluence, linked to Shiva's Samudra Manthan legend.",
-    "historical_claim": "Traditional pilgrimage shrine renovated in the 20th century with a Dravidian-style gopuram depicting the Samudra Manthan.",
-    "evidence_level": "C",
+    "historical_claim": "Neelkanth Mahadev Temple is a Hindu temple dedicated to Nilkanth, an aspect of Shiva.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nilkanth_Mahadev",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Neelkanth Mahadev Temple is a Hindu temple dedicated to Nilkanth, an aspect of Shiva .",
+        "source_url": "https://en.wikipedia.org/wiki/Nilkanth_Mahadev",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "9e1635377878d0bc070fec8c7cfbe2466ec19e4c4db0eae68bb3fc776efcad41"
+      }
+    ]
   },
   {
     "slug": "bharat-mandir-rishikesh",
@@ -127,10 +172,19 @@
     "latitude": 30.3573,
     "longitude": 78.0167,
     "summary_en": "Natural limestone cave shrine beside the Tons River in Dehradun where water drips continuously onto a swayambhu Shivalinga.",
-    "historical_claim": "Cave shrine linked in local tradition to Mahabharata preceptor Dronacharya; damaged by a Dehradun cloudburst in August 2022.",
-    "evidence_level": "C",
+    "historical_claim": "Every year during Mahashivratri, a fair is held in Tapkeshwar Mahadev temple for over a week.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Tapkeshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Every year during Mahashivratri, a fair is held in Tapkeshwar Mahadev temple for over a week.",
+        "source_url": "https://en.wikipedia.org/wiki/Tapkeshwar_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "d564440179bbd0a8047ee88619c4dad510b9dfbffbeb0a042dae8cb2b6dcc337"
+      }
+    ]
   },
   {
     "slug": "naina-devi-temple-nainital",
@@ -241,10 +295,19 @@
     "latitude": 30.4894,
     "longitude": 79.2153,
     "summary_en": "Highest of the five Panch Kedar shrines and one of the world's highest Shiva temples, situated at 3,680 m below Chandrashila.",
-    "historical_claim": "Built in North Indian Himalayan Katyuri style, with its pilgrimage tradition associated with 8th-century Adi Shankaracharya.",
-    "evidence_level": "B",
+    "historical_claim": "Tungnath Temple ( IAST:tuņgnāth) is one of the highest Shiva temples in the world and is the highest of the five Panch Kedar temples located in the Rudraprayag district, in the Indian state of Uttarakhand.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Tungnath",
-    "official_url": "https://badrinath-kedarnath.gov.in/other-temples/Other-Temples.aspx"
+    "official_url": "https://badrinath-kedarnath.gov.in/other-temples/Other-Temples.aspx",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Tungnath Temple ( IAST :tuņgnāth) is one of the highest Shiva temples in the world [ 1 ] and is the highest of the five Panch Kedar temples located in the Rudraprayag district , in the Indian state of Uttarakhand .",
+        "source_url": "https://en.wikipedia.org/wiki/Tungnath",
+        "retrieved_at": "2026-12-20T14:16:53Z",
+        "snapshot_sha256": "88cfae9570a4ec3f57dbc638393596fda4a00a73c8c6837d32cc223b2c8545de"
+      }
+    ]
   },
   {
     "slug": "triyuginarayan-temple-rudraprayag",
@@ -526,10 +589,19 @@
     "latitude": 30.4114,
     "longitude": 78.2887,
     "summary_en": "Surkanda Devi Temple is a prominent hilltop Shakti Peetha located near Dhanaulti in Tehri Garhwal district at an altitude of about 2,756 metres. Offering sweeping views of the Himalayan peaks, the temple draws thousands of devotees especially during the Ganga Dussehra festival.",
-    "historical_claim": "Revered in Shakta tradition as the sacred Peetha where the head of Goddess Sati is believed to have fallen.",
-    "evidence_level": "C",
+    "historical_claim": "Surkanda Devi Temple is a Hindu shrine located near Dhanaulti in the Tehri Garhwal district of Uttarakhand, India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Surkanda_Devi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Surkanda Devi Temple is a Hindu shrine located near Dhanaulti in the Tehri Garhwal district of Uttarakhand, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Surkanda_Devi",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "94a9f8d18ddff47fc0dc251a10362aab322c730d08f68d0ba17b8d521781423b"
+      }
+    ]
   },
   {
     "slug": "chandrabadani-devi-tehri-garhwal",
@@ -545,10 +617,19 @@
     "latitude": 30.38259,
     "longitude": 78.473805,
     "summary_en": "Chandrabadani Devi Temple stands atop Chandrakoot Mountain at 2,277 metres in Tehri Garhwal district and is revered as a major Shakti Siddha Peetha of Uttarakhand. Instead of an anthropomorphic idol, devotees worship a sacred Shri Yantra engraved on a flat stone beneath a canopy, offering panoramic views of the Garhwal Himalayas.",
-    "historical_claim": "Celebrated in the Skanda Purana (Kedar Khanda) as the site where Sati's torso fell, with centuries of continuous worship by the priests of Pujargaon.",
-    "evidence_level": "B",
+    "historical_claim": "Chandrabadani is a Siddhpeeth temple located on the border of Devaprayag and Pratapnagar tehsils. The temple is located 2,277 m above sea level, at the top of the Chandrakoot mountain about 32 km north of Devaprayag.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chandrabadani_Devi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Chandrabadani is a Siddhpeeth temple located on the border of Devaprayag and Pratapnagar tehsils. [ 1 ] The temple is located 2,277 m above sea level, at the top of the Chandrakoot mountain about 32 km north of Devaprayag .",
+        "source_url": "https://en.wikipedia.org/wiki/Chandrabadani_Devi",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "56ed6888380889c3d27547bdf2991d7f927a6ca4bd886d8b4dfb0c3b6869e6c9"
+      }
+    ]
   },
   {
     "slug": "kalinka-pauri-garhwal-uttarakhand",
@@ -564,10 +645,19 @@
     "latitude": 29.8621,
     "longitude": 79.0693,
     "summary_en": "Kalinka Temple is a centuries-old hilltop Shakti shrine dedicated to Goddess Kali in Bironkhal block of Pauri Garhwal district near the Almora border. Venerated by communities across both Garhwal and Kumaon, the temple hosts major devotional gatherings during Navaratri.",
-    "historical_claim": "Documented as a centuries-old hill shrine of Goddess Kali in Bironkhal, Pauri Garhwal, whose standing structure has been renovated in recent decades.",
-    "evidence_level": "C",
+    "historical_claim": "The hill temple of Kalinka is situated in Bironkhal block of Pauri Garhwal district, Uttarakhand in northern India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kalinka_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The hill temple of Kalinka is situated in Bironkhal block of Pauri Garhwal district , Uttarakhand in northern India.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalinka_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "6f1ea1d9a318db01f1e468a6ab3eb2404e3f802cd50917e27afe2e35ccbf65a4"
+      }
+    ]
   },
   {
     "slug": "hariyali-devi-temple-uttarakhand",
@@ -621,10 +711,19 @@
     "latitude": 30.731444,
     "longitude": 78.067556,
     "summary_en": "Lakhamandal in the Jaunsar-Bawar region of Dehradun district is an ancient Shaiva temple complex set beside the Yamuna River, housing a lustrous graphite Shiva Lingam that reflects offerings. The ASI-protected precinct preserves hundreds of ancient Shiva lingams, twin stone dwarapalas, and early medieval sculptures.",
-    "historical_claim": "A 6th–7th century CE Sanskrit stone inscription of Princess Ishvara of Singhapura records the construction of a Shiva temple here; protected as an ASI Monument of National Importance.",
+    "historical_claim": "The earliest evidence of structural activity at Lakhamandal goes back to circa 5th-8th century CE, on the basis of bricks structure noticed below stones build the pyramidal structure.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lakhamandal",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The earliest evidence of structural activity at Lakhamandal goes back to circa 5th-8th century CE, on the basis of bricks structure noticed below stones build the pyramidal structure.",
+        "source_url": "https://en.wikipedia.org/wiki/Lakhamandal",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "e3d2225f9f8e2965e6236b75a85aa213e9e1aad2001d0a9fa376184b40c7c824"
+      }
+    ]
   },
   {
     "slug": "anusuya-devi-temple-uttarakhand",
@@ -659,10 +758,19 @@
     "latitude": 30.549806,
     "longitude": 79.449111,
     "summary_en": "Kalpeshwar Temple is a serene stone-and-cave shrine set in the lush Urgam Valley of Chamoli district and venerated as the fifth of the Panch Kedar temples. Uniquely among the Panch Kedar, Kalpeshwar remains accessible throughout the year, where pilgrims enter a natural rock passage to worship the matted hair (jata) of Lord Shiva.",
-    "historical_claim": "According to Skanda Purana and Garhwali pilgrimage tradition, Kalpeshwar marks the site where Shiva's locks appeared to the Pandavas and where sage Durvasa meditated beneath the Kalpavriksha tree.",
-    "evidence_level": "C",
+    "historical_claim": "Kalpeshwar ( Sanskrit: कल्पेश्वर ) is a Hindu temple dedicated to Shiva located at an elevation of 2,200 m (7,217.8 ft) in the Urgam valley in the Garhwal region of Uttarakhand state in India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kalpeshwar",
-    "official_url": "https://badrinath-kedarnath.gov.in/"
+    "official_url": "https://badrinath-kedarnath.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kalpeshwar ( Sanskrit : कल्पेश्वर ) is a Hindu temple dedicated to Shiva located at an elevation of 2,200 m (7,217.8 ft) in the Urgam valley in the Garhwal region of Uttarakhand state in India.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalpeshwar",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "99346b0b4a09af18a194751182bff76b2ebb4ea407acd500ae94e4a772442a0b"
+      }
+    ]
   },
   {
     "slug": "vaitarani-kund-and-temples-gopeshwar-chamoli",
@@ -773,10 +881,19 @@
     "latitude": 29.494,
     "longitude": 79.1412,
     "summary_en": "Garjiya Devi Temple is a famed Shakti shrine perched atop a 60-foot rock outcrop in the Kosi River at Garjiya village, 14 km north of Ramnagar near Corbett National Park. Dedicated to Goddess Garjiya (a form of Parvati), the complex also houses a black granite Lakshmi-Narayan statue and hosts a grand fair on Kartik Purnima.",
-    "historical_claim": "Preserves a 9th-century CE black granite sculpture of Lakshmi-Narayan alongside the worship of Devi Girija initiated by Pandit Keshav Dutt Pandey.",
-    "evidence_level": "C",
+    "historical_claim": "Garjiya Devi Temple is a hindu Devi temple located in the Garjiya village 14 km north of the city Ramnagar, Uttarakhand, India, on the outskirts of the Corbett National Park. It is a sacred Shakti shrine where Garjiya Devi is the presiding deity.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Garjiya_Devi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Garjiya Devi Temple is a hindu Devi temple located in the Garjiya village 14 km north of the city Ramnagar , Uttarakhand , India , on the outskirts of the Corbett National Park . [ 1 ] It is a sacred Shakti shrine where Garjiya Devi is the presiding deity.",
+        "source_url": "https://en.wikipedia.org/wiki/Garjiya_Devi",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "283f3f7d2258fa37dd555e7505a08be472bd19c4fd270cf5798eeb864d9dea6f"
+      }
+    ]
   },
   {
     "slug": "umra-narayan-uttarakhand",
@@ -792,10 +909,19 @@
     "latitude": 30.28,
     "longitude": 78.98,
     "summary_en": "Umra Narayan Temple is a respected Hindu temple dedicated to Lord Vishnu located 5–7 km from Rudraprayag town in Uttarakhand. Set in the scenic Garhwal hills along the Alaknanda–Mandakini region, it is an important local Vaishnava pilgrimage spot.",
-    "historical_claim": "Recognised in Uttarakhand regional gazetteer and Wikipedia records as a dedicated Vishnu temple in the Rudraprayag area.",
-    "evidence_level": "C",
+    "historical_claim": "Umra Narayan is a Hindu temple dedicated to Vishnu.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Umra_Narayan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Umra Narayan is a Hindu temple dedicated to Vishnu .",
+        "source_url": "https://en.wikipedia.org/wiki/Umra_Narayan",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "c3e9a906841af32f2d575bc780b6743b6bd8ed255b57bcc29d43b55e7a84232f"
+      }
+    ]
   },
   {
     "slug": "gujrugarhi-uttarakhand",
@@ -849,10 +975,19 @@
     "latitude": 30.636944,
     "longitude": 79.216111,
     "summary_en": "Madhyamaheshwar Temple, situated at an altitude of 3,497 metres in Rudraprayag district beneath the Chaukhamba peaks, is the fourth shrine in the sacred Panch Kedar pilgrimage circuit. Built in classical North Indian stone shikhara style, it worships the navel (madhya) manifestation of Lord Shiva, with winter worship shifting to Omkareshwar Temple in Ukhimath.",
-    "historical_claim": "Attributed in Mahabharata tradition to the Pandavas and administered by the Shri Badrinath Kedarnath Temple Committee with priests from the South Indian Jangama Lingayat lineage.",
-    "evidence_level": "B",
+    "historical_claim": "Madhyamaheshwar ( Sanskrit: मध्यमहेश्वर ) or Madmaheshwar is a Hindu temple dedicated to Shiva, located in Gaundar, a village in Rudraprayag district, situated amidst the Garhwal Himalayas of Uttarakhand, India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Madhyamaheshwar",
-    "official_url": "https://badrinath-kedarnath.gov.in/"
+    "official_url": "https://badrinath-kedarnath.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Madhyamaheshwar ( Sanskrit : मध्यमहेश्वर ) or Madmaheshwar is a Hindu temple dedicated to Shiva , located in Gaundar, [ 1 ] a village in Rudraprayag district , situated amidst the Garhwal Himalayas of Uttarakhand, India .",
+        "source_url": "https://en.wikipedia.org/wiki/Madhyamaheshwar",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "16db3d8365c0846e29a560c64dce1415de494055d65326b22968b5203a508a91"
+      }
+    ]
   },
   {
     "slug": "santola-devi-temple-uttarakhand",
@@ -906,10 +1041,19 @@
     "latitude": 30.733335,
     "longitude": 79.066659,
     "summary_en": "Kedarnath Temple is a documented Hindu temple dedicated to Shiva in Rudraprayag district, Uttarakhand.",
-    "historical_claim": "Wikidata records temple inception in the 9th century CE (Q866014).",
-    "evidence_level": "B",
+    "historical_claim": "According to the hagiographies based on Madhava's Sankshepa-shankara-vijaya, the 8th century philosopher Adi Shankara died at the mountains near Kedarnath; although other hagiographies, based on Anandagiri's Prachina-Shankara-Vijaya, state that he died at Kanchipuram.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kedarnath_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the hagiographies based on Madhava's Sankshepa-shankara-vijaya , the 8th century philosopher Adi Shankara died at the mountains near Kedarnath; although other hagiographies, based on Anandagiri's Prachina-Shankara-Vijaya , state that he died at Kanchipuram .",
+        "source_url": "https://en.wikipedia.org/wiki/Kedarnath_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "12d03dd1523675365ba7ec6913ecb5e339b434829c4af498adb12d532b0d51c8"
+      }
+    ]
   },
   {
     "slug": "narayankoti-group-of-temples-uttarakhand-rudraprayag",
@@ -963,10 +1107,19 @@
     "latitude": 29.422547,
     "longitude": 79.51245,
     "summary_en": "Kainchi Dham (Neem Karoli Ashram) is a renowned Hindu temple complex and ashram situated beside the Shipra mountain stream on the Nainital–Almora road. Centered on its Hanuman temple and closely associated with saint Neem Karoli Baba, it attracts over two million pilgrims annually, especially on its 15 June foundation festival.",
-    "historical_claim": "Established by Neem Karoli Baba in 1964 on land donated by Purnanand, with its main Hanuman temple consecrated on 15 June 1964.",
-    "evidence_level": "C",
+    "historical_claim": "Each year on 15 June a large mela (fair) known as Kainchi Dham Mela is organised to commemorate the foundation day of the temple in 1964.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kainchi_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Each year on 15 June a large mela (fair) known as Kainchi Dham Mela is organised to commemorate the foundation day of the temple in 1964.",
+        "source_url": "https://en.wikipedia.org/wiki/Kainchi_Dham",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "294dfca234c7c0c059ff74df0793e00ecda2419773ccd024b49b7cc75f2b0600"
+      }
+    ]
   },
   {
     "slug": "yamunotri-temple-uttarkashi",
@@ -1115,10 +1268,19 @@
     "latitude": 29.3366,
     "longitude": 80.0904,
     "summary_en": "Baleshwar Temple in Champawat is a celebrated medieval stone temple complex dedicated to Lord Shiva, flanked by shrines to Ratneshwar and Champawati Durga. Renowned for its intricate Kumaoni stone carvings, sculpted mandapa ceilings, and a sacred baoli (stepwell), it is the architectural highlight of historic Champawat.",
-    "historical_claim": "Constructed between the 10th and 12th centuries CE under the early Chand dynasty rulers of Kumaon, with copper-plate inscriptions recording royal grants; protected by the ASI.",
+    "historical_claim": "Built by the rulers of the Chand dynasty, Baleshwar Temple is a marvelous symbol of stone carving.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Baleshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Built by the rulers of the Chand dynasty , Baleshwar Temple is a marvelous symbol of stone carving.",
+        "source_url": "https://en.wikipedia.org/wiki/Baleshwar_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "9d273d31eff482c5313531fbc609b5469555b5d92a72c61d46c0abc41e74222f"
+      }
+    ]
   },
   {
     "slug": "mahasu-chalda-temple-mohana-uttarkashi",
@@ -1191,10 +1353,19 @@
     "latitude": 30.533333,
     "longitude": 79.333333,
     "summary_en": "Rudranath Temple is a natural rock shrine dedicated to Lord Shiva nestled amidst dense rhododendron forests and alpine meadows in the Garhwal Himalayas of Chamoli district. It is the fourth shrine in the sacred Panch Kedar pilgrimage circuit, where Shiva's face (mukh) is worshipped.",
-    "historical_claim": "Revered in Garhwal Shaiva tradition as the fourth of the five Panch Kedar shrines linked to the Pandavas of the Mahabharata.",
-    "evidence_level": "C",
+    "historical_claim": "The Rudranath Temple is believed to be established by the Pandavas, of the Hindu epic Mahabharata.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Rudranath",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Rudranath Temple is believed to be established by the Pandavas , of the Hindu epic Mahabharata .",
+        "source_url": "https://en.wikipedia.org/wiki/Rudranath",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "97a1e1e7832de31625be3e2ee5398fff5c20bdfb22675654ff1bd64274a171ee"
+      }
+    ]
   },
   {
     "slug": "moteshwar-mahadev-udham-singh-nagar",
@@ -1210,10 +1381,19 @@
     "latitude": 29.12,
     "longitude": 78.57,
     "summary_en": "Shree Moteshwar Mahadev, also known as Shree Bheem Shankar Mahadev, is a major ancient Shiva temple in Kashipur (historic Govishana) of Udham Singh Nagar district. Local Shaiva tradition venerates its prominent Shivling as the Bheem Shankar Jyotirlinga, attracting large congregations on Mahashivaratri and during Shravana.",
-    "historical_claim": "Associated with the ancient historic settlement of Govishana (Kashipur) and local tradition identifying the site with ancient Dakini and Ujjanak.",
-    "evidence_level": "C",
+    "historical_claim": "Shree Moteshwar Mahadev, also known as Shree Bheem Shankar Mahadev, is an abode of Lord Shiva in Kashipur of Uttarakhand state, India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Moteshwar_Mahadev",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shree Moteshwar Mahadev , also known as Shree Bheem Shankar Mahadev, is an abode of Lord Shiva in Kashipur of Uttarakhand state, India .",
+        "source_url": "https://en.wikipedia.org/wiki/Moteshwar_Mahadev",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "475abb585e3f5649a22af403cb150a9a97fd8679275d98ea2bcc43e6bd8bd79f"
+      }
+    ]
   },
   {
     "slug": "mrityunjaya-temple-almora",
@@ -1400,10 +1580,19 @@
     "latitude": 30.971278,
     "longitude": 77.927778,
     "summary_en": "Mahasu Devta Temple stands on the banks of the Tons River in Hanol village of Jaunsar-Bawar, Dehradun district. Dedicated to Lord Shiva worshipped locally as Mahasu Devta, the temple blends a curved Nagara stone shikhara over its sanctum with traditional Himalayan Kath Kuni wood-and-stone architecture.",
-    "historical_claim": "Listed by the Archaeological Survey of India (Dehradun Circle), the surviving mulaprasada sanctum dates to the 9th–10th century CE with later mandapa additions.",
+    "historical_claim": "Mahasu Devta Temple ( Mahasui: 𑚢𑚩𑚭𑚨𑚱 𑚛𑚲𑚦𑚙𑚭 𑚢𑚫𑚛𑚮𑚤, Hindi: महासू देवता मंदिर) is on the Tons River in the village of Hanol (near Chakrata ), in Jaunsar, Dehradun district, Uttarakhand, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahasu_Devta_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mahasu Devta Temple ( Mahasui : 𑚢𑚩𑚭𑚨𑚱 𑚛𑚲𑚦𑚙𑚭 𑚢𑚫𑚛𑚮𑚤, Hindi : महासू देवता मंदिर) is on the Tons River in the village of Hanol (near Chakrata ), in Jaunsar , Dehradun district , Uttarakhand , India .",
+        "source_url": "https://en.wikipedia.org/wiki/Mahasu_Devta_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "6e92621020b93f151bd78d2791d316311556c96fb009c92ba751559f15fa5343"
+      }
+    ]
   },
   {
     "slug": "tallihat-group-of-temples-and-katyuri-mound-uttarakhand-bageshwar",
@@ -1457,10 +1646,19 @@
     "latitude": 29.907056,
     "longitude": 79.615278,
     "summary_en": "Baijnath Temple Complex is a historic cluster of 18 stone Hindu temples on the left bank of the Gomati River in Bageshwar district at 1,125 metres elevation. Dedicated primarily to Shiva as Vaidyanath alongside Parvati, Ganesha, Karttikeya, Surya, and Mahishasuramardini, it is a major pilgrimage destination during Shivaratri and Makar Sankranti.",
-    "historical_claim": "Protected by the Archaeological Survey of India, the complex preserves 18 medieval stone shrines and 102 stone sculptures dating to the Katyuri era.",
+    "historical_claim": "Baijnath Temple Complex is a cluster of 18 Hindu temples which are situated in the town of Baijnath in Uttarakhand, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Baijnath_Temple_Complex",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Baijnath Temple Complex is a cluster of 18 Hindu temples which are situated in the town of Baijnath in Uttarakhand , India.",
+        "source_url": "https://en.wikipedia.org/wiki/Baijnath_Temple_Complex",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "f156967bc460bf9d3a6c34f29facbb0c7a86dc6f2fcb4db792247278aa425680"
+      }
+    ]
   },
   {
     "slug": "kacheri-group-of-temples-dwarahat-almora",
@@ -1628,10 +1826,19 @@
     "latitude": 30.258085,
     "longitude": 78.877382,
     "summary_en": "Dhari Devi Temple is a revered Shakti shrine situated on the Alaknanda River near Srinagar in Pauri Garhwal district. Worshipped as the guardian deity of Uttarakhand and protector of the Char Dham, the temple enshrines the upper half of the goddess's image, while the lower half is venerated at Kalimath.",
-    "historical_claim": "Enumerated among the 108 Shakti Peethas in the Srimad Devi Bhagavatam tradition and revered across Garhwal as a guardian shrine.",
-    "evidence_level": "C",
+    "historical_claim": "Dhari Devi a Hindu temple located on the banks of the Alaknanda River between Srinagar and Pauri Garhwal in the Garhwal Region of Uttarakhand, India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dhari_Devi",
-    "official_url": "http://www.maadharidevi.org"
+    "official_url": "http://www.maadharidevi.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dhari Devi a Hindu temple located on the banks of the Alaknanda River between Srinagar and Pauri Garhwal in the Garhwal Region of Uttarakhand , India .",
+        "source_url": "https://en.wikipedia.org/wiki/Dhari_Devi",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "779d4cec77deb04797befcf4da79b80f0ca84a7d208036138d3746a56965beb7"
+      }
+    ]
   },
   {
     "slug": "gurdwara-gyan-godri-sahib-har-ki-pauri",
@@ -1742,10 +1949,19 @@
     "latitude": 30.0165,
     "longitude": 79.1621,
     "summary_en": "Bindeshwar Mahadev Temple, popularly known as Binsar Mahadev or Binsar Devta, is a highland Shiva shrine at 2,480 metres elevation in Bisaona village of Thalisain block, Pauri Garhwal. Surrounded by dense birch, deodar, and rhododendron forests, its sanctum houses images of Shiva-Parvati, Ganesha, and Mahishasuramardini, hosting an annual fair on Vaikuntha Chaturdashi.",
-    "historical_claim": "Historically an ancient rock-built Garhwal Shiva temple whose original structure was later replaced by a renovated modern shrine.",
-    "evidence_level": "C",
+    "historical_claim": "Bindeshwar Mahadev Temple, also known as Binsar Devta or simply Binsar, is an ancient Hindu rock temple dedicated to Lord Shiva, worshipped as Bindeshwar, a popular deity in this region.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Binsar_Mahadev",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bindeshwar Mahadev Temple , also known as Binsar Devta or simply Binsar , is an ancient Hindu rock temple dedicated to Lord Shiva , worshipped as Bindeshwar , a popular deity in this region .",
+        "source_url": "https://en.wikipedia.org/wiki/Binsar_Mahadev",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "9ff7008f18e334ede7021a7ef26657d63edc5370a5c6cdd39857a9d8d364c29e"
+      }
+    ]
   },
   {
     "slug": "sai-mandir-dehradun",
@@ -3148,10 +3364,19 @@
     "latitude": 29.4073,
     "longitude": 80.0759,
     "summary_en": "Maa Purnagiri Temple sits atop Annapurna Peak near Tanakpur on the right bank of the Sharda (Kali) River in Champawat district and is venerated as one of India's 108 Siddha Peethas. Reached by a steep stone-stepped ridge trail offering dramatic views of the Kali River gorge, it hosts a massive annual fair during Chaitra Navaratri.",
-    "historical_claim": "Revered in Shakta Puranic tradition as the site where Sati's navel fell, with centuries of continuous pilgrimage linking Kumaon and western Nepal.",
-    "evidence_level": "B",
+    "historical_claim": "Purnagiri Temple is a Hindu temple and Shakti Peetha located atop Annapurna peak near Tanakpur in the Champawat district of Uttarakhand, India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Purnagiri_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Purnagiri Temple is a Hindu temple and Shakti Peetha located atop Annapurna peak near Tanakpur in the Champawat district of Uttarakhand , India.",
+        "source_url": "https://en.wikipedia.org/wiki/Purnagiri_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "105c5b52b13a8483355fb09be6e8c96c998e722ef88476dad558815b779dddb0"
+      }
+    ]
   },
   {
     "slug": "kalimath-temple-rudraprayag",
@@ -3224,10 +3449,19 @@
     "latitude": 29.7764,
     "longitude": 80.1233,
     "summary_en": "Patal Bhuvaneshwar is a celebrated limestone cave temple located near Gangolihat in Pithoragarh district, descending roughly 90 feet underground through a narrow natural passage. Natural stalactite and stalagmite formations inside the cavern are revered as manifestations of Lord Shiva, Sheshnag, Ganesha, and the thirty-three crore Hindu deities.",
-    "historical_claim": "Mentioned in the Manaskhand of the Skanda Purana, the cave shrine is traditionally believed to have been rediscovered by Adi Shankaracharya in the 8th century CE and later patronized by the Chand and Katyuri rulers of Kumaon.",
-    "evidence_level": "C",
+    "historical_claim": "Built by the flow of water, Patal Bhuvaneshwar is not just one cave, rather a series of caves within caves.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Patal_Bhuvaneshwar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Built by the flow of water, Patal Bhuvaneshwar is not just one cave, rather a series of caves within caves.",
+        "source_url": "https://en.wikipedia.org/wiki/Patal_Bhuvaneshwar",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "dbb48c1a290a242e282d7208ebbb01e41f5f444f82cb281e65b9be1ebec1bdf0"
+      }
+    ]
   },
   {
     "slug": "kartik-swami-temple-rudraprayag",
@@ -3338,10 +3572,19 @@
     "latitude": 30.0725,
     "longitude": 78.7586,
     "summary_en": "Jwalpa Devi Temple is a celebrated Shakta Siddha Peetha situated on the banks of the Nayar River along the Pauri–Kotdwar highway in Pauri Garhwal district. Dedicated to Goddess Durga as Jwalpa Devi, the shrine is deeply revered by local Garhwali communities and hosts large seasonal fairs during Navaratri.",
-    "historical_claim": "According to the Skanda Purana and regional tradition, Sachi, daughter of sage Puloma, performed penance here to win Indra as her consort, establishing Jwalpa Devi as an enduring Shakta pilgrimage site in Garhwal.",
-    "evidence_level": "C",
+    "historical_claim": "Jwalpa Devi Temple is a shrine dedicated to the goddess Jwalpa, a form of goddess Parvati.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jwalpa_Devi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Jwalpa Devi Temple is a shrine dedicated to the goddess Jwalpa, a form of goddess Parvati .",
+        "source_url": "https://en.wikipedia.org/wiki/Jwalpa_Devi_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "eff894dfc344a293351c6939b538a1d1b9943f6ff38260e27f718f472560e788"
+      }
+    ]
   },
   {
     "slug": "sem-mukhem-nagraja-temple-tehri-garhwal",
@@ -3414,10 +3657,19 @@
     "latitude": 30.0128,
     "longitude": 79.5229,
     "summary_en": "Badhangarhi Temple (Maa Badhangarhi Mandir) is an ancient hilltop Hindu shrine dedicated to Goddess Kali worshipped as Maa Dakshineshwar Kali or Bhagwati, perched at 2,260 metres elevation in Tharali tehsil of Chamoli district near Gwaldam. It is deeply revered by communities across both Chamoli in Garhwal and Bageshwar in Kumaon.",
-    "historical_claim": "Venerated in regional Garhwal–Kumaon borderland tradition as an ancient hilltop Devi shrine near the historic Badhangarh fort site.",
-    "evidence_level": "C",
+    "historical_claim": "BadhanGarhi name made by Two words combination one is Badhan and another one is Garhi, where Badhan Name meaning is Maa kali and Lord Shiva Temple and Garhi Mean Peak or height.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Badhangarhi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "BadhanGarhi name made by Two words combination one is Badhan and another one is Garhi, where Badhan Name meaning is Maa kali and Lord Shiva Temple and Garhi Mean Peak or height.",
+        "source_url": "https://en.wikipedia.org/wiki/Badhangarhi_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "8d1e80be250adde183044a199e476dd9fc68adbefd5216b8003287cd94e37eec"
+      }
+    ]
   },
   {
     "slug": "golu-devta-temple-ghorakhal",
@@ -3949,6 +4201,25 @@
     "historical_claim": "Situated at Nandaprayag, recorded in Garhwal historical and pilgrimage accounts as one of the five Panch Prayag confluences and traditionally linked to the ancient Yadu kingdom.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Nandaprayag",
+    "official_url": null
+  },
+  {
+    "slug": "guru-gorakhnath-temple-champawat-champawat",
+    "name_en": "Guru Gorakhnath Temple, Champawat",
+    "name_local": null,
+    "state_slug": "uttarakhand",
+    "district_slug": "champawat",
+    "locality_en": "Champawat",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "hill",
+    "prominence": "local",
+    "latitude": 29.2623,
+    "longitude": 80.221,
+    "summary_en": "Hindu temple in Champawat district, Uttarakhand, India.",
+    "historical_claim": null,
+    "evidence_level": "C",
+    "source_url": "https://www.wikidata.org/wiki/Q142401350",
     "official_url": null
   }
 ]
