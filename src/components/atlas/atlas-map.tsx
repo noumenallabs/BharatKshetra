@@ -26,6 +26,14 @@ import {
   resolveOverviewBounds,
   resolveSelectionCoords,
 } from "@/lib/atlas/map-sync";
+import {
+  buildCircuitKey,
+  buildCircuitRouteGeoJson,
+  computeCircuitBounds,
+  formatStopShortName,
+  shouldFitCircuitBounds,
+  type AtlasCircuitOverlay,
+} from "@/lib/atlas/circuit-overlay";
 
 /** Camera area covered by UI (sheet/panel), CSS px. The map centres content in the rest. */
 export interface MapPadding {
@@ -89,6 +97,26 @@ const PIN_LAYERS = [
   "temples-cluster",
 ];
 const PIN_PICK_RADIUS = 14;
+const CIRCUIT_ROUTE_SOURCE_ID = "atlas-circuit-route-line";
+const CIRCUIT_ROUTE_LAYER_ID = "atlas-circuit-route-line-layer";
+const CIRCUIT_FIT_MARGIN_Y_PX = 48;
+const CIRCUIT_FIT_MARGIN_X_DESKTOP_PX = 84;
+const CIRCUIT_FIT_MARGIN_X_MOBILE_PX = 64;
+
+function applyCircuitStopMarkerStyle(
+  btn: HTMLButtonElement,
+  isSelected: boolean,
+) {
+  const badge = btn.querySelector<HTMLSpanElement>("[data-marker-badge]");
+  if (!badge) return;
+  badge.style.width = isSelected ? "30px" : "26px";
+  badge.style.height = isSelected ? "30px" : "26px";
+  badge.style.boxShadow = isSelected
+    ? "0 0 0 6px rgba(164, 35, 58, 0.24), 0 2px 6px rgba(36, 32, 27, 0.28)"
+    : "0 2px 5px rgba(36, 32, 27, 0.22)";
+  btn.style.zIndex = isSelected ? "20" : "10";
+  btn.setAttribute("aria-pressed", isSelected ? "true" : "false");
+}
 
 function defaultMapPadding(): MapPadding {
   const mobile = typeof window !== "undefined" && window.innerWidth <= 899;
@@ -379,6 +407,12 @@ interface AtlasMapProps {
   initialCamera?: MapCamera | null;
   /** Bumped by the Near me tab to start (or recentre) location tracking. */
   locateRequest?: number;
+  /** Active pilgrimage circuit to render as a route line and numbered stop markers. */
+  activeCircuit?: AtlasCircuitOverlay | null;
+  /** Keep the explicit URL camera instead of fitting bounds when the active circuit loads. */
+  preserveCameraOnCircuitLoad?: boolean;
+  /** Notifies parent when the map enters or leaves WebGL/error fallback mode. */
+  onMapFallbackChange?: (fallback: boolean) => void;
 }
 
 function DistrictList({
@@ -510,10 +544,16 @@ export function AtlasMap({
   padding,
   initialCamera = null,
   locateRequest = 0,
+  activeCircuit = null,
+  preserveCameraOnCircuitLoad = false,
+  onMapFallbackChange,
 }: AtlasMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
   const markersRef = useRef<any[]>([]);
+  const circuitMarkersRef = useRef<
+    Map<string, { marker: any; btn: HTMLButtonElement }>
+  >(new Map());
   // P0 bundle: dynamically loaded maplibre instance (code-split)
   const [maplibregl, setMaplibregl] = useState<any>(null);
   const initializedRef = useRef(false);
@@ -521,6 +561,10 @@ export function AtlasMap({
   const onTempleSelectRef = useRef(onTempleSelect);
   const onViewportChangeRef = useRef(onViewportChange);
   const onUserLocationRef = useRef(onUserLocation);
+  const onMapFallbackChangeRef = useRef(onMapFallbackChange);
+  const activeCircuitRef = useRef<AtlasCircuitOverlay | null>(activeCircuit);
+  const preserveCameraOnCircuitLoadRef = useRef(preserveCameraOnCircuitLoad);
+  const lastFittedCircuitKeyRef = useRef<string | null>(null);
 
   // Padding (sheet/panel coverage). Read through a ref by every camera move.
   const resolvedPadding = padding ?? defaultMapPadding();
@@ -761,7 +805,104 @@ export function AtlasMap({
     onTempleSelectRef.current = onTempleSelect;
     onViewportChangeRef.current = onViewportChange;
     onUserLocationRef.current = onUserLocation;
+    onMapFallbackChangeRef.current = onMapFallbackChange;
   });
+
+  useEffect(() => {
+    activeCircuitRef.current = activeCircuit;
+    preserveCameraOnCircuitLoadRef.current = preserveCameraOnCircuitLoad;
+  }, [activeCircuit, preserveCameraOnCircuitLoad]);
+
+  useEffect(() => {
+    onMapFallbackChangeRef.current?.(
+      fallbackMode || !webglSupported || Boolean(mapError),
+    );
+  }, [fallbackMode, webglSupported, mapError]);
+
+  const syncCircuitRouteLayer = useCallback(
+    (map: any, circuit: AtlasCircuitOverlay | null) => {
+      if (!map) return;
+      if (!circuit || circuit.stops.length === 0) {
+        try {
+          if (map.getLayer(CIRCUIT_ROUTE_LAYER_ID)) {
+            map.removeLayer(CIRCUIT_ROUTE_LAYER_ID);
+          }
+        } catch {}
+        try {
+          if (map.getSource(CIRCUIT_ROUTE_SOURCE_ID)) {
+            map.removeSource(CIRCUIT_ROUTE_SOURCE_ID);
+          }
+        } catch {}
+        return;
+      }
+      const geojson = buildCircuitRouteGeoJson(circuit.stops);
+      try {
+        if (!map.getSource(CIRCUIT_ROUTE_SOURCE_ID)) {
+          map.addSource(CIRCUIT_ROUTE_SOURCE_ID, {
+            type: "geojson",
+            data: geojson,
+          });
+        } else {
+          const src = map.getSource(CIRCUIT_ROUTE_SOURCE_ID);
+          src?.setData?.(geojson);
+        }
+        if (!map.getLayer(CIRCUIT_ROUTE_LAYER_ID)) {
+          map.addLayer({
+            id: CIRCUIT_ROUTE_LAYER_ID,
+            type: "line",
+            source: CIRCUIT_ROUTE_SOURCE_ID,
+            layout: {
+              "line-cap": "round",
+              "line-join": "round",
+            },
+            paint: {
+              "line-color": mapPalette.route,
+              "line-width": 2.5,
+              "line-opacity": 0.9,
+            },
+          });
+        }
+      } catch {
+        // Style may still be transitioning; style.load will re-invoke this safely.
+      }
+    },
+    [],
+  );
+
+  const fitCircuitCamera = useCallback(
+    (map: any, circuit: AtlasCircuitOverlay, durationMs: number) => {
+      if (!map || circuit.stops.length === 0) return;
+      const p = paddingRef.current;
+      const bounds = computeCircuitBounds(circuit.stops);
+      try {
+        if (bounds) {
+          const marginX =
+            typeof window !== "undefined" && window.innerWidth <= 899
+              ? CIRCUIT_FIT_MARGIN_X_MOBILE_PX
+              : CIRCUIT_FIT_MARGIN_X_DESKTOP_PX;
+          map.fitBounds(bounds, {
+            padding: {
+              top: p.top + CIRCUIT_FIT_MARGIN_Y_PX,
+              right: p.right + marginX,
+              bottom: p.bottom + CIRCUIT_FIT_MARGIN_Y_PX,
+              left: p.left + marginX,
+            },
+            maxZoom: 12,
+            duration: durationMs,
+          });
+        } else {
+          const first = circuit.stops[0];
+          map.easeTo({
+            center: [first.lng, first.lat],
+            zoom: 11,
+            padding: p,
+            duration: durationMs,
+          });
+        }
+      } catch {}
+    },
+    [],
+  );
 
   const setLocate = useCallback((mode: LocateMode) => {
     locateModeRef.current = mode;
@@ -820,6 +961,19 @@ export function AtlasMap({
     const map = mapRef.current;
     if (!map || !mapReady) return;
     try {
+      const currentCircuit = activeCircuitRef.current;
+      const untouchedCircuit =
+        currentCircuit &&
+        currentCircuit.stops.length > 0 &&
+        !preserveCameraOnCircuitLoadRef.current &&
+        !userMovedRef.current &&
+        !selectedDistrictRef.current &&
+        !selectedTempleRef.current &&
+        locateModeRef.current === "idle";
+      if (untouchedCircuit) {
+        fitCircuitCamera(map, currentCircuit, motionMs(250));
+        return;
+      }
       const bounds = overviewBoundsRef.current;
       const untouchedOverview =
         bounds &&
@@ -836,7 +990,7 @@ export function AtlasMap({
         map.easeTo({ padding: paddingRef.current, duration: motionMs(250) });
       }
     } catch {}
-  }, [padTop, padRight, padBottom, padLeft, mapReady]);
+  }, [padTop, padRight, padBottom, padLeft, mapReady, fitCircuitCamera]);
 
   // Locate me: watch position, follow while active, detach on user gesture
   const showLocateMessage = useCallback((msg: string) => {
@@ -1225,8 +1379,14 @@ export function AtlasMap({
           setMapError(null);
         }
       };
+      const onStyleLoad = () => {
+        if (activeCircuitRef.current) {
+          syncCircuitRouteLayer(map, activeCircuitRef.current);
+        }
+      };
       map.on("error", onError);
       map.on("styledata", onStyleData);
+      map.on("style.load", onStyleLoad);
 
       // Keep India/AP center responsive: initial view is state-wide, district focus handled after load
       const initialSelectedDistrict = selectedDistrict;
@@ -1919,7 +2079,8 @@ export function AtlasMap({
               id.startsWith("soi-") ||
               id.startsWith("district-") ||
               id.startsWith("temples-") ||
-              id.startsWith("user-")
+              id.startsWith("user-") ||
+              id.startsWith("atlas-circuit-")
             )
               continue;
             if (layer.type === "background") {
@@ -1988,6 +2149,8 @@ export function AtlasMap({
           onWinResize;
       } catch {}
 
+      const circuitMarkers = circuitMarkersRef.current;
+
       return () => {
         try {
           ro?.disconnect();
@@ -2003,6 +2166,15 @@ export function AtlasMap({
         try {
           map.off("styledata", onStyleData);
         } catch {}
+        try {
+          map.off("style.load", onStyleLoad);
+        } catch {}
+        circuitMarkers.forEach(({ marker }) => {
+          try {
+            marker.remove();
+          } catch {}
+        });
+        circuitMarkers.clear();
         try {
           map.remove();
         } catch {}
@@ -2232,6 +2404,137 @@ export function AtlasMap({
     mapReady,
     stateSlug,
   ]);
+
+  // Render or clear the active pilgrimage circuit overlay (route polyline + numbered stop markers).
+  const activeCircuitKey = useMemo(
+    () => buildCircuitKey(activeCircuit),
+    [activeCircuit],
+  );
+  useEffect(() => {
+    const activeMarkers = circuitMarkersRef.current;
+    if (!mapReady || fallbackMode || !webglSupported || mapError || !maplibregl) {
+      return;
+    }
+    const map = mapRef.current;
+    if (!map) return;
+
+    // Clear existing circuit stop markers before re-rendering or removing.
+    activeMarkers.forEach(({ marker }) => {
+      try {
+        marker.remove();
+      } catch {}
+    });
+    activeMarkers.clear();
+
+    if (!activeCircuit || activeCircuit.stops.length === 0) {
+      syncCircuitRouteLayer(map, null);
+      if (!activeCircuit) {
+        lastFittedCircuitKeyRef.current = null;
+      }
+      return;
+    }
+
+    syncCircuitRouteLayer(map, activeCircuit);
+
+    for (const stop of activeCircuit.stops) {
+      templeCoordsRef.current.set(stop.templeSlug, [stop.lng, stop.lat]);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.setAttribute("aria-label", `Stop ${stop.order}: ${stop.nameEn}`);
+      btn.setAttribute("data-circuit-stop-marker", String(stop.order));
+      btn.setAttribute("data-temple-slug", stop.templeSlug);
+      btn.style.display = "flex";
+      btn.style.flexDirection = "column";
+      btn.style.alignItems = "center";
+      btn.style.gap = "4px";
+      btn.style.background = "transparent";
+      btn.style.border = "none";
+      btn.style.padding = "0";
+      btn.style.cursor = "pointer";
+
+      const badge = document.createElement("span");
+      badge.setAttribute("data-marker-badge", "true");
+      badge.textContent = String(stop.order);
+      badge.style.display = "flex";
+      badge.style.alignItems = "center";
+      badge.style.justifyContent = "center";
+      badge.style.borderRadius = "9999px";
+      badge.style.background = palette.kumkum;
+      badge.style.color = "var(--color-surface)";
+      badge.style.border = `2px solid ${palette.paperRaised}`;
+      badge.style.fontSize = "12px";
+      badge.style.fontWeight = "700";
+      badge.style.fontVariantNumeric = "tabular-nums";
+      badge.style.transition = "width 0.15s ease, height 0.15s ease";
+
+      const label = document.createElement("span");
+      label.textContent = formatStopShortName(stop.nameEn);
+      label.style.background = "rgba(251, 248, 241, 0.92)";
+      label.style.color = palette.ink;
+      label.style.border = `1px solid ${palette.hairline}`;
+      label.style.borderRadius = "4px";
+      label.style.padding = "1px 6px";
+      label.style.fontSize = "10.5px";
+      label.style.fontWeight = "600";
+      label.style.whiteSpace = "nowrap";
+      label.style.pointerEvents = "none";
+
+      btn.appendChild(badge);
+      btn.appendChild(label);
+      applyCircuitStopMarkerStyle(
+        btn,
+        selectedTempleRef.current === stop.templeSlug,
+      );
+
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        templeCoordsRef.current.set(stop.templeSlug, [stop.lng, stop.lat]);
+        onTempleSelectRef.current(stop.templeSlug);
+      });
+
+      try {
+        const marker = new maplibregl.Marker({
+          element: btn,
+          anchor: "top",
+          offset: [0, -13],
+        })
+          .setLngLat([stop.lng, stop.lat])
+          .addTo(map);
+        activeMarkers.set(stop.templeSlug, { marker, btn });
+      } catch {}
+    }
+
+    if (
+      shouldFitCircuitBounds({
+        hasExplicitCamera: preserveCameraOnCircuitLoad,
+        stopsCount: activeCircuit.stops.length,
+        lastFittedCircuitKey: lastFittedCircuitKeyRef.current,
+        nextCircuitKey: activeCircuitKey,
+      })
+    ) {
+      lastFittedCircuitKeyRef.current = activeCircuitKey;
+      fitCircuitCamera(map, activeCircuit, motionMs(400));
+    }
+  }, [
+    activeCircuit,
+    activeCircuitKey,
+    preserveCameraOnCircuitLoad,
+    mapReady,
+    maplibregl,
+    fallbackMode,
+    webglSupported,
+    mapError,
+    syncCircuitRouteLayer,
+    fitCircuitCamera,
+  ]);
+
+  // Keep selected stop highlight in sync without rebuilding circuit markers.
+  useEffect(() => {
+    circuitMarkersRef.current.forEach(({ btn }, slug) => {
+      applyCircuitStopMarkerStyle(btn, selectedTemple === slug);
+    });
+  }, [selectedTemple]);
 
   // Sync list hover from ExploreSheet into MVT hover halo, unclustered pins, and district markers.
   useEffect(() => {
