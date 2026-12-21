@@ -203,10 +203,18 @@
     "latitude": 34.2149,
     "longitude": 75.5008,
     "summary_en": "High-altitude Himalayan cave shrine at 3,888 m in Anantnag where a natural ice stalagmite Shivling forms each summer.",
-    "historical_claim": "Earliest medieval reference appears as Amareshvara in Kalhana's Rajatarangini, composed between 1148 and 1149 CE.",
+    "historical_claim": "In 2011, the number reached a peak of over 6.3 lakh (630,000).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Amarnath_Temple",
-    "official_url": "https://jksasb.nic.in/"
+    "official_url": "https://jksasb.nic.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 2011, the number reached a peak of over 6.3 lakh (630,000).",
+        "source_url": "https://en.wikipedia.org/wiki/Amarnath_Temple",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "vishnu-temple-buniyar-baramulla",

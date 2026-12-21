@@ -32,10 +32,18 @@
     "latitude": 29.9706,
     "longitude": 76.8277,
     "summary_en": "Haryana's sole Siddha Shakti Peetha, revered for its sacred Devikoop well and tradition of offering miniature horses.",
-    "historical_claim": "Documented in the early medieval Vamana Purana (c. 9th–11th century CE) among Kurukshetra's four sacred kups.",
+    "historical_claim": "यह ऐतिहासिक मंदिर हरियाणा की एकमात्र सिद्ध शक्तिपीठ है, जहां मां भद्रकाली शक्ति रूप में विराजमान हैं।",
     "evidence_level": "B",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AD%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-    "official_url": "https://www.maabhadrakalishaktipeeth.com/"
+    "official_url": "https://www.maabhadrakalishaktipeeth.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "यह ऐतिहासिक मंदिर हरियाणा की एकमात्र सिद्ध शक्तिपीठ है, जहां मां भद्रकाली शक्ति रूप में विराजमान हैं।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AD%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sarveshwar-mahadev-kurukshetra",
@@ -1343,10 +1351,18 @@
     "latitude": 28.361198,
     "longitude": 77.077936,
     "summary_en": "Shani Mandir is a local Navagraha shrine in southern Gurugram dedicated to Shani Dev, the deity associated with Saturn in Hindu tradition. Devotees visit especially on Saturdays and Shani Amavasya to offer mustard oil, black sesame, and prayers.",
-    "historical_claim": "Documented in local geographic records as an active neighbourhood Shani Dev shrine in Gurugram; no pre-modern historical inscriptions are recorded.",
+    "historical_claim": "Other texts such as Surya Siddhanta (dated to sometime between the 5th and 10th century) present their chapters on various planets as divine knowledge linked to deities.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shani",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Other texts such as Surya Siddhanta (dated to sometime between the 5th and 10th century) present their chapters on various planets as divine knowledge linked to deities.",
+        "source_url": "https://en.wikipedia.org/wiki/Shani",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shri-jagannath-mandir-gurugram",

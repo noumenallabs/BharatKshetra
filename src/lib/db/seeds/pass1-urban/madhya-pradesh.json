@@ -5257,10 +5257,18 @@
     "latitude": 23.883611,
     "longitude": 82.502778,
     "summary_en": "This rock-cut cave shrine (associated with Vivah Mada) belongs to the Mada Caves group in Mada tehsil of Singrauli district, Madhya Pradesh. Carved into sandstone hills alongside Ganesh Mada, Shankar Mada, and Jaljalia Mada, the cave complex is a major archaeological and pilgrimage landmark of eastern Madhya Pradesh.",
-    "historical_claim": "Designated State Protected Monument S-MP-245 by the Government of Madhya Pradesh Directorate of Archaeology and dated to the 7th–8th century CE on the official Singrauli district portal.",
+    "historical_claim": "This area has group of rock cut caves made in the 7-8th century AD in Mada, 32 km from Waidhan.",
     "evidence_level": "B",
     "source_url": "https://singrauli.nic.in/en/tourist-place/mada-caves/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This area has group of rock cut caves made in the 7-8th century AD in Mada, 32 km from Waidhan.",
+        "source_url": "https://singrauli.nic.in/en/tourist-place/mada-caves/",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "jaljalia-mada-caves-singrauli",
@@ -8411,10 +8419,18 @@
     "latitude": 23.35,
     "longitude": 81.05,
     "summary_en": "Maa Birasini Devi Temple in Birsinghpur Pali, Umaria district, Madhya Pradesh, is one of the most prominent Shakti shrines of the Baghelkhand–Gondwana region. Revered as a manifestation of Goddess Kali, the temple complex also enshrines an ancient sculpture of Lord Harihara and draws massive crowds during Chaitra and Sharadiya Navratri.",
-    "historical_claim": "Attributed to the 10th-century Kalachuri period in regional historical accounts of Birsinghpur Pali, which was historically one of the 52 garhs of the Gondwana kingdom.",
+    "historical_claim": "पाली बीरसिंहपुर (Pali Birsinghpur), जिसे कभी-कभी केवल पाली (Pali) भी कहते हैं,यहां मां बिरासीनी का कल्चुरी कालीन 10 वी सदी का मन्दिर है,जिन्हें मां काली का ही एक रूप माना जाता है, मां बिरासीनी की भव्य प्रतिमा के साथ-साथ भगवान श्री हरिहर की प्रतिमा भी स्थापित है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80_%E0%A4%AC%E0%A5%80%E0%A4%B0%E0%A4%B8%E0%A4%BF%E0%A4%82%E0%A4%B9%E0%A4%AA%E0%A5%81%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "पाली बीरसिंहपुर (Pali Birsinghpur), जिसे कभी-कभी केवल पाली (Pali) भी कहते हैं,यहां मां बिरासीनी का कल्चुरी कालीन 10 वी सदी का मन्दिर है,जिन्हें मां काली का ही एक रूप माना जाता है, मां बिरासीनी की भव्य प्रतिमा के साथ-साथ भगवान श्री हरिहर की प्रतिमा भी स्थापित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%BE%E0%A4%B2%E0%A5%80_%E0%A4%AC%E0%A5%80%E0%A4%B0%E0%A4%B8%E0%A4%BF%E0%A4%82%E0%A4%B9%E0%A4%AA%E0%A5%81%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shri-ganeshji-mandir-deosar-singrauli",
@@ -8430,10 +8446,18 @@
     "latitude": 24.2976,
     "longitude": 82.3538,
     "summary_en": "Shri Ganeshji Mandir near Khadaura village in Deosar tehsil of Singrauli district, Madhya Pradesh, is a prominent local Ganapatya shrine dedicated to Lord Ganesha. Serving devotees across eastern Baghelkhand, the temple sees heightened festivities during Ganesh Chaturthi and auspicious Sankashti observances.",
-    "historical_claim": "Documented in regional gazetteer and Hindi Wikipedia records as an established Ganesha temple near Khadaura in Deosar tehsil of Singrauli district.",
+    "historical_claim": "श्री गणेशजी मन्दिर (Shree Ganeshji temple) भारत के मध्य प्रदेश राज्य के सिंगरौली ज़िले की देवसर तहसील में खदौरा गाँव के समीप स्थित गणेश जी को समर्पित एक हिन्दू मन्दिर है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%97%E0%A4%A3%E0%A5%87%E0%A4%B6%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A4%B8%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "श्री गणेशजी मन्दिर (Shree Ganeshji temple) भारत के मध्य प्रदेश राज्य के सिंगरौली ज़िले की देवसर तहसील में खदौरा गाँव के समीप स्थित गणेश जी को समर्पित एक हिन्दू मन्दिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%97%E0%A4%A3%E0%A5%87%E0%A4%B6%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A4%B8%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "roopnath-dham-shiva-temple-katni",
@@ -8620,10 +8644,18 @@
     "latitude": 23.283758,
     "longitude": 77.388706,
     "summary_en": "Gufa Mandir is a famous hilltop cave temple complex located in Lalghati on the northwestern edge of Bhopal. Featuring natural rock caves enshrining Shiva lingas alongside shrines to Rama, Sita, Durga, and Hanuman, the complex also houses a Sanskrit college and draws large crowds during Shravan and Mahashivratri.",
-    "historical_claim": "Documented in Hindi Wikipedia and regional Bhopal heritage accounts as a natural cave shrine complex developed in the mid-twentieth century by Swami Narayandas Tyagi.",
+    "historical_claim": "गुफा मंदिर की खोज वर्ष १९४९ में श्री महंत नारायणदास जी त्यागी द्वारा की गई थी तथा पुनर्निर्माण कार्य ०२ अप्रैल १९६५ (चैत्र शुक्ल पक्ष प्रतिपदा दिन शुक्रवार संवत २०२२) को उन्हीं के द्वारा किया गया था।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A5%81%E0%A4%AB%E0%A4%BE_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%AD%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%B2",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "गुफा मंदिर की खोज वर्ष १९४९ में श्री महंत नारायणदास जी त्यागी द्वारा की गई थी तथा पुनर्निर्माण कार्य ०२ अप्रैल १९६५ (चैत्र शुक्ल पक्ष प्रतिपदा दिन शुक्रवार संवत २०२२) को उन्हीं के द्वारा किया गया था।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A5%81%E0%A4%AB%E0%A4%BE_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%AD%E0%A5%8B%E0%A4%AA%E0%A4%BE%E0%A4%B2",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "khatlapura-mandir-bhopal",

@@ -963,10 +963,18 @@
     "latitude": 11.955971,
     "longitude": 79.827064,
     "summary_en": "Revered Siddha and Shaiva shrine at Karuvadikkuppam in Puducherry dedicated to the 18th-century Tamil saint Siddhananda Swamigal. Devotees gather here for regular Shaiva worship and the annual Guru Pooja festival observed in the Tamil month of Aavani.",
-    "historical_claim": "Tamil Wikipedia records Siddhananda Swamigal as an 18th-century Siddha born in Cuddalore who lived in Muthialpet, with this temple established in his honour at Karuvadikkuppam, Puducherry.",
+    "historical_claim": "சித்தானந்த சுவாமிகள் என்பவர் 18ம் நூற்றாண்டில் வாழ்ந்த சித்தராவார்.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%9A%E0%AE%BF%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BE%E0%AE%A9%E0%AE%A8%E0%AF%8D%E0%AE%A4_%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%AE%E0%AE%BF%E0%AE%95%E0%AE%B3%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "சித்தானந்த சுவாமிகள் என்பவர் 18ம் நூற்றாண்டில் வாழ்ந்த சித்தராவார்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%9A%E0%AE%BF%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BE%E0%AE%A9%E0%AE%A8%E0%AF%8D%E0%AE%A4_%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%AE%E0%AE%BF%E0%AE%95%E0%AE%B3%E0%AF%8D",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "siddhi-vinayagar-temple-puducherry",

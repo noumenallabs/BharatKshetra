@@ -450,10 +450,18 @@
     "latitude": 20.23903,
     "longitude": 85.825196,
     "summary_en": "Bhavani Shankar Temple is a historic Shaiva shrine located in Old Town (Ekamra Kshetra), Bhubaneswar, very close to Bindusagar Lake. Set within a spacious temple precinct, the shrine is dedicated to Lord Shiva alongside Goddess Parvati and forms part of Bhubaneswar's ancient sacred geography.",
-    "historical_claim": "Local Puranic tradition recorded on Odia Wikipedia links the shrine to the legend of Parvati slaying the demons Kirti and Vasa and resting here while being attended by Shiva, alongside the adjacent Kirtivasa shrine.",
+    "historical_claim": "ଭବାନୀଶଙ୍କର ଶିବ ମନ୍ଦିର ଓଡ଼ିଶାର ଭୁବନେଶ୍ୱରରେ ଅବସ୍ଥିତ ଏକ ଶିବ ମନ୍ଦିର।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AD%E0%AC%AC%E0%AC%BE%E0%AC%A8%E0%AD%80%E0%AC%B6%E0%AC%99%E0%AD%8D%E0%AC%95%E0%AC%B0_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଭବାନୀଶଙ୍କର ଶିବ ମନ୍ଦିର ଓଡ଼ିଶାର ଭୁବନେଶ୍ୱରରେ ଅବସ୍ଥିତ ଏକ ଶିବ ମନ୍ଦିର।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AD%E0%AC%AC%E0%AC%BE%E0%AC%A8%E0%AD%80%E0%AC%B6%E0%AC%99%E0%AD%8D%E0%AC%95%E0%AC%B0_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "maheshwari-temple-athmallik-subdivision",
@@ -469,10 +477,18 @@
     "latitude": 20.719394,
     "longitude": 84.53357,
     "summary_en": "Maheshwari Temple in Athmallik, Angul district, is a prominent Shakta pitha revered as a major regional centre of goddess worship in central Odisha. Located in the historic heart of Athmallik subdivision, the temple attracts devotees throughout the year for Shakta rituals and seasonal festivals.",
-    "historical_claim": "According to Odia historical tradition cited on Wikipedia, the region was formerly ruled by tribal chiefs worshipping Stambheswari before the 11th-century Kadamba ruler Pratap Deo established Handapagada (later Athmallik) and patronized Shakta worship.",
+    "historical_claim": "ତାଙ୍କର ମନ୍ଦିର 1922 ମସିହାରେ ରାଜା କିଶୋର ଚନ୍ଦ୍ର ଦେଓଙ୍କଦ୍ୱାରା ନିର୍ମିତ ହୋଇଥିଲା।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AE%E0%AC%BE%E0%AC%B9%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AC%B5%E0%AC%B0%E0%AD%80_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ତାଙ୍କର ମନ୍ଦିର 1922 ମସିହାରେ ରାଜା କିଶୋର ଚନ୍ଦ୍ର ଦେଓଙ୍କଦ୍ୱାରା ନିର୍ମିତ ହୋଇଥିଲା।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AE%E0%AC%BE%E0%AC%B9%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AC%B5%E0%AC%B0%E0%AD%80_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "bata-mangala-puri",
@@ -507,10 +523,18 @@
     "latitude": 19.783282,
     "longitude": 84.705759,
     "summary_en": "Shankulai Temple is a rural Shakta shrine dedicated to Goddess Maa Shankulai near Antarapada and Kalamba in Ganjam district, Odisha, accessible from Bhanjanagar and Buguda. Located close to the historic Bhanja-patronized settlement of Sadashivapur Sasan and the Trinath Bata shrine, it draws regional devotees throughout the year.",
-    "historical_claim": "Odia Wikipedia describes Maa Shankulai Pitha near Antarapada and Kalamba as a longstanding local Shakta shrine in the historic Bhanja kingdom region of Ganjam.",
+    "historical_claim": "ସେ ୧୬୩୬ ଖ୍ରୀ:ବ୍ଦରୁ ୧୭୦୧ ଖ୍ରୀ:ବ୍ଦ ପର୍ଯ୍ୟନ୍ତ ରାଜ୍ୟ ଶାସନ କରିଥିଲେ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B6%E0%AC%BE%E0%AC%99%E0%AD%8D%E0%AC%95%E0%AD%81%E0%AC%B3%E0%AC%BE%E0%AC%87_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ସେ ୧୬୩୬ ଖ୍ରୀ:ବ୍ଦରୁ ୧୭୦୧ ଖ୍ରୀ:ବ୍ଦ ପର୍ଯ୍ୟନ୍ତ ରାଜ୍ୟ ଶାସନ କରିଥିଲେ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B6%E0%AC%BE%E0%AC%99%E0%AD%8D%E0%AC%95%E0%AD%81%E0%AC%B3%E0%AC%BE%E0%AC%87_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "barahi-temple-puri",
@@ -526,10 +550,18 @@
     "latitude": 19.800998,
     "longitude": 85.815963,
     "summary_en": "Barahi Temple is a revered Shakti shrine situated about 500 metres south of the Dakshina Dwara (South Gate) of the Jagannath Temple in Puri. Worshipped in the form of Narayani with a boar-like countenance, Goddess Barahi is counted among the Saptamatrikas and is venerated as one of the eight guardian goddesses (Ashta-Shaktis) protecting Srimandira from the south.",
-    "historical_claim": "Sacred geography of Puri kshetra recorded in Odia literary and temple traditions identifies Barahi as the southern guardian deity among the Ashta-Shaktis of Srimandira.",
+    "historical_claim": "ବାରାହୀ ମନ୍ଦିର ଓଡ଼ିଶାର ପୁରୀ ଜିଲ୍ଲାଠାରେ ଅବସ୍ଥିତ ଜଗନ୍ନାଥ ମନ୍ଦିର ନିକଟରେ ଦକ୍ଷିଣ ଦିଗରେ ଥିବା ଏକ ଶକ୍ତିପୀଠ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AC%E0%AC%BE%E0%AC%B0%E0%AC%BE%E0%AC%B9%E0%AD%80_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ବାରାହୀ ମନ୍ଦିର ଓଡ଼ିଶାର ପୁରୀ ଜିଲ୍ଲାଠାରେ ଅବସ୍ଥିତ ଜଗନ୍ନାଥ ମନ୍ଦିର ନିକଟରେ ଦକ୍ଷିଣ ଦିଗରେ ଥିବା ଏକ ଶକ୍ତିପୀଠ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AC%E0%AC%BE%E0%AC%B0%E0%AC%BE%E0%AC%B9%E0%AD%80_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shikhar-chandi-bhubaneswar",
@@ -545,10 +577,18 @@
     "latitude": 20.357017,
     "longitude": 85.80441,
     "summary_en": "Shikhar Chandi Temple is a well-known hilltop Shakta shrine atop the 250-acre Shikhar Chandi hill in northern Bhubaneswar, Odisha. The sanctum enshrines a six-armed image of Goddess Shikhar Chandi (a form of Durga), and the surrounding forested hillock is a popular pilgrimage and scenic site. Jhamu Yatra is celebrated here as a major annual festival.",
-    "historical_claim": "Odia Wikipedia notes that local tradition attributes the rediscovery and regular worship of the six-armed Shikhar Chandi image to the reign of Gajapati Mukunda Deva, with later devotion from the rulers of Sarangagarh (Patia).",
+    "historical_claim": "ଏଠାରେ ଥିବା ପାହାଡ଼ର ଆୟତନ ପ୍ରାୟ ୨୫୦ଏକର ଓ ଏହି ପାହାଡ଼ ଉପରେ ଷଡ଼ଭୂଜା ଦେବୀ ଶିଖରଚଣ୍ଡୀଙ୍କର ଏକ ମନ୍ଦିର ରହିଛି।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B6%E0%AC%BF%E0%AC%96%E0%AC%B0%E0%AC%9A%E0%AC%A3%E0%AD%8D%E0%AC%A1%E0%AD%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଏଠାରେ ଥିବା ପାହାଡ଼ର ଆୟତନ ପ୍ରାୟ ୨୫୦ଏକର ଓ ଏହି ପାହାଡ଼ ଉପରେ ଷଡ଼ଭୂଜା ଦେବୀ ଶିଖରଚଣ୍ଡୀଙ୍କର ଏକ ମନ୍ଦିର ରହିଛି।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B6%E0%AC%BF%E0%AC%96%E0%AC%B0%E0%AC%9A%E0%AC%A3%E0%AD%8D%E0%AC%A1%E0%AD%80",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ma-mangala-ma-temple-rayagada-rayagada",
@@ -564,10 +604,18 @@
     "latitude": 19.17,
     "longitude": 83.42,
     "summary_en": "Ma Mangala Ma Temple is located in the Raniguda locality of Rayagada town, about 2 km from the district headquarters near the Hatipathar scenic area. Alongside Goddess Mangala, the finely sculpted temple enshrines Hanuman, Sankata Tarini, Rama, and Shiva. Devotees throng the shrine on Tuesdays and during Mahashtami, Dussehra, Shivaratri, Rama Navami, and Pana Sankranti.",
-    "historical_claim": "According to Odia Wikipedia records, the temple was consecrated on 3 September 2009 through the initiative of local resident Madan Mohan Mishra.",
+    "historical_claim": "ସୁନ୍ଦର କାରୁକାର୍ଯ୍ୟରେ ଶୋଭିତ ଏହି ମନ୍ଦିରରେ ମା ମଙ୍ଗଳା, ହନୁମାନ, ମା ସଙ୍କଟ ତାରିଣୀ ଓ ଭଗବାନ ରାମ ପୂଜା ପାଆନ୍ତି।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AE%E0%AC%BE_%E0%AC%AE%E0%AC%99%E0%AD%8D%E0%AC%97%E0%AC%B3%E0%AC%BE_%E0%AC%AE%E0%AC%BE_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0,_%E0%AC%B0%E0%AC%BE%E0%AD%9F%E0%AC%97%E0%AC%A1%E0%AC%BC%E0%AC%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ସୁନ୍ଦର କାରୁକାର୍ଯ୍ୟରେ ଶୋଭିତ ଏହି ମନ୍ଦିରରେ ମା ମଙ୍ଗଳା, ହନୁମାନ, ମା ସଙ୍କଟ ତାରିଣୀ ଓ ଭଗବାନ ରାମ ପୂଜା ପାଆନ୍ତି।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AE%E0%AC%BE_%E0%AC%AE%E0%AC%99%E0%AD%8D%E0%AC%97%E0%AC%B3%E0%AC%BE_%E0%AC%AE%E0%AC%BE_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0,_%E0%AC%B0%E0%AC%BE%E0%AD%9F%E0%AC%97%E0%AC%A1%E0%AC%BC%E0%AC%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "samaleswari-temple-odisha",
@@ -621,10 +669,18 @@
     "latitude": 20.27,
     "longitude": 86.17,
     "summary_en": "Gorakhnath Temple at Kerekera in Raghunathpur block, about 12 km from Jagatsinghpur town, is one of the most revered Shaiva pithas of coastal Odisha. Dedicated to Lord Shiva in the form of Baba Gorakhnath and linked to the Nath yogic tradition, the shrine is famous for healing vows, sacred ash (vibhuti), and a sacred banyan tree in its courtyard where devotees tie wish-threads.",
-    "historical_claim": "Odia Wikipedia records that Baba Gorakhnath has been worshipped at Kerekera for over two centuries, predating the construction of the present temple structure, with strong links to the Nath Shaiva tradition.",
+    "historical_claim": "ଗୋରଖନାଥ ମନ୍ଦିର ଓଡ଼ିଶାର ଜଗତସିଂହପୁର ଜିଲ୍ଲାରେ ଅବସ୍ଥିତ ଏକ ଶିବ ମନ୍ଦିର।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%97%E0%AD%8B%E0%AC%B0%E0%AC%96%E0%AC%A8%E0%AC%BE%E0%AC%A5_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଗୋରଖନାଥ ମନ୍ଦିର ଓଡ଼ିଶାର ଜଗତସିଂହପୁର ଜିଲ୍ଲାରେ ଅବସ୍ଥିତ ଏକ ଶିବ ମନ୍ଦିର।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%97%E0%AD%8B%E0%AC%B0%E0%AC%96%E0%AC%A8%E0%AC%BE%E0%AC%A5_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "narayani-temple-odisha",
@@ -659,10 +715,18 @@
     "latitude": 20.947894,
     "longitude": 85.299271,
     "summary_en": "The ancient Ashtashambhu Peetha at Kualo village in Parjang block, Dhenkanal district, comprises eight Shiva shrines—Kanakeswar, Swapneswar, Aishaneswar, Kapileswar, Baidyanatheswar, Paschimeswar, Baneswar, and Lokanatheswar—alongside a ten-armed Mahishasuramardini Durga shrine known as Kanakadurga. The central Kanakeswar temple houses an impressive eight-foot-tall Shiva lingam and preserves Ganga-Yamuna doorway sculptures and an Ardhanarishvara relief on its western wall.",
-    "historical_claim": "Surveyed by IGNCA and the Archaeological Survey of India, the Kualo Ashtashambhu complex represents an early medieval Kalinga temple cluster built atop a unified stone platform.",
+    "historical_claim": "ଲିଙ୍ଗ ଚତୁପାର୍ଶ୍ୱରେ ଥିବା ଶକ୍ତି ନଷ୍ଟ ହୋଇଯାଇଥିବାରୁ ୧୯୮୦ ମସିହାରେ ନୂତନ ଶକ୍ତି ନିର୍ମାଣ କରାଯାଇଥିଲା।",
     "evidence_level": "B",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%85%E0%AC%B7%E0%AD%8D%E0%AC%9F%E0%AC%B6%E0%AC%AE%E0%AD%8D%E0%AC%AD%E0%AD%81_%E0%AC%AA%E0%AD%80%E0%AC%A0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଲିଙ୍ଗ ଚତୁପାର୍ଶ୍ୱରେ ଥିବା ଶକ୍ତି ନଷ୍ଟ ହୋଇଯାଇଥିବାରୁ ୧୯୮୦ ମସିହାରେ ନୂତନ ଶକ୍ତି ନିର୍ମାଣ କରାଯାଇଥିଲା।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%85%E0%AC%B7%E0%AD%8D%E0%AC%9F%E0%AC%B6%E0%AC%AE%E0%AD%8D%E0%AC%AD%E0%AD%81_%E0%AC%AA%E0%AD%80%E0%AC%A0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "jagannath-temple-banarpal-banarpal-block",
@@ -678,10 +742,18 @@
     "latitude": 20.841975,
     "longitude": 85.189607,
     "summary_en": "Jagannath Temple at Banarpal in Angul district is a Vaishnava temple dedicated to the Puri triad of Lord Jagannath, Balabhadra, and Subhadra along with Sudarshana. Subsidiary icons of Lakshmi, Saraswati, Bhudevi, Sridevi, and Vimala are also worshipped within the shrine. While it observes the liturgical calendar and festivals of Puri's Jagannath Temple, Ratha Yatra is notably not held here.",
-    "historical_claim": "Odia Wikipedia documents the Banarpal Jagannath Temple as an established local centre of the Odia Jagannath tradition following Puri's ritual cycle except for the chariot festival.",
+    "historical_claim": "ଏହି ଜଗନ୍ନାଥ ମନ୍ଦିର ଅନୁଗୋଳ ଜିଲ୍ଲା, ( ଓଡ଼ିଶା )ର ବଅଁରପାଳଠାରେ ଅବସ୍ଥିତ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%9C%E0%AC%97%E0%AC%A8%E0%AD%8D%E0%AC%A8%E0%AC%BE%E0%AC%A5_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0,_%E0%AC%AC%E0%AC%85%E0%AC%81%E0%AC%B0%E0%AC%AA%E0%AC%BE%E0%AC%B3",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଏହି ଜଗନ୍ନାଥ ମନ୍ଦିର ଅନୁଗୋଳ ଜିଲ୍ଲା, ( ଓଡ଼ିଶା )ର ବଅଁରପାଳଠାରେ ଅବସ୍ଥିତ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%9C%E0%AC%97%E0%AC%A8%E0%AD%8D%E0%AC%A8%E0%AC%BE%E0%AC%A5_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0,_%E0%AC%AC%E0%AC%85%E0%AC%81%E0%AC%B0%E0%AC%AA%E0%AC%BE%E0%AC%B3",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "trilochaneswar-temple-jajpur-block",
@@ -697,10 +769,18 @@
     "latitude": 20.829096,
     "longitude": 86.339747,
     "summary_en": "Trilochaneswar Temple is an ancient Shaiva shrine situated about 1 km from the famous Biraja Temple along the Jajpur–Singhpur road in Jajpur, Odisha. The temple compound and its mukhasala preserve numerous antique Chamunda sculptures and conserved fragments of ancient Shiva lingams, reflecting Jajpur's Puranic heritage as a sacred Shaiva-Shakta centre on the Baitarani River.",
-    "historical_claim": "Odia Wikipedia notes that the broken Shiva lingams and Chamunda sculptures preserved within the Trilochaneswar compound are historically attributed to medieval iconoclastic raids (traditionally associated with Kalapahad) in Jajpur.",
+    "historical_claim": "ଗଲାପରେ ରାସ୍ତାର ବାମପାଖରୁ ପୂର୍ବଦିଗକୁ ଗଲେ ପଡ଼ିବ ତ୍ରିଲୋଚନେଶ୍ୱର ମନ୍ଦିର।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%A4%E0%AD%8D%E0%AC%B0%E0%AC%BF%E0%AC%B2%E0%AD%8B%E0%AC%9A%E0%AC%A8%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AC%B5%E0%AC%B0_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଗଲାପରେ ରାସ୍ତାର ବାମପାଖରୁ ପୂର୍ବଦିଗକୁ ଗଲେ ପଡ଼ିବ ତ୍ରିଲୋଚନେଶ୍ୱର ମନ୍ଦିର।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%A4%E0%AD%8D%E0%AC%B0%E0%AC%BF%E0%AC%B2%E0%AD%8B%E0%AC%9A%E0%AC%A8%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AC%B5%E0%AC%B0_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "champanath-athgarh-subdivision",
@@ -735,10 +815,18 @@
     "latitude": 20.794719,
     "longitude": 86.894251,
     "summary_en": "Dhamerei (Dhamarai) Temple is a revered coastal Shakta shrine situated near the mouth of the Baitarani River at Dhamra on the Bhadrak–Kendrapara border, close to the Bay of Bengal and Bhitarkanika mangroves. Dedicated to Goddess Dhamarai, the shrine is celebrated alongside Biraja Dhama and Aradi Dhama as a major sacred centre along the Baitarani basin and historic maritime port of Dhamra.",
-    "historical_claim": "Regional maritime folklore recorded on Odia Wikipedia attributes the installation of Goddess Dhamarai's stone image at Dhamra to a sea merchant named Dhaneswar returning from Simhala (Sri Lanka).",
+    "historical_claim": "ଏହି ଲେଖାଟି ଧାମରେଈ/ଧାମରାଈ ଠାକୁରାଣୀଙ୍କ ବାବଦରେ, ଧାମରେଈ ମନ୍ଦିର ବିଷୟରେ ଜାଣିବାପାଇଁ ଧାମରେଈ ମନ୍ଦିର ଦେଖନ୍ତୁ",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%A7%E0%AC%BE%E0%AC%AE%E0%AC%B0%E0%AC%BE%E0%AC%88",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଏହି ଲେଖାଟି ଧାମରେଈ/ଧାମରାଈ ଠାକୁରାଣୀଙ୍କ ବାବଦରେ, ଧାମରେଈ ମନ୍ଦିର ବିଷୟରେ ଜାଣିବାପାଇଁ ଧାମରେଈ ମନ୍ଦିର ଦେଖନ୍ତୁ",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%A7%E0%AC%BE%E0%AC%AE%E0%AC%B0%E0%AC%BE%E0%AC%88",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "lingaraj-rest-house-odisha",
@@ -906,10 +994,18 @@
     "latitude": 20.480211,
     "longitude": 85.784333,
     "summary_en": "Bali Bhuasuni Peeth is a Shakta shrine dedicated to Goddess Maa Bhuasuni in Cuttack district, Odisha. Revered by local devotees across Cuttack and neighbouring villages, the shrine serves as an active centre of Devi worship and seasonal folk festivals.",
-    "historical_claim": "Odia Wikipedia notes that while the original antiquity of the Bali Bhuasuni shrine is undocumented, the present temple structure was rebuilt in the late 20th century.",
+    "historical_claim": "ବାଲି ଭୁଆସୁଣୀ ପୀଠ ଓଡ଼ିଶାର କଟକ ଜିଲ୍ଲାରେ ଅବସ୍ଥିତ ମା' ଭୁଆସୁଣୀଙ୍କ ମନ୍ଦିର।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AC%E0%AC%BE%E0%AC%B2%E0%AC%BF_%E0%AC%AD%E0%AD%81%E0%AC%86%E0%AC%B8%E0%AD%81%E0%AC%A3%E0%AD%80_%E0%AC%AA%E0%AD%80%E0%AC%A0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ବାଲି ଭୁଆସୁଣୀ ପୀଠ ଓଡ଼ିଶାର କଟକ ଜିଲ୍ଲାରେ ଅବସ୍ଥିତ ମା' ଭୁଆସୁଣୀଙ୍କ ମନ୍ଦିର।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AC%E0%AC%BE%E0%AC%B2%E0%AC%BF_%E0%AC%AD%E0%AD%81%E0%AC%86%E0%AC%B8%E0%AD%81%E0%AC%A3%E0%AD%80_%E0%AC%AA%E0%AD%80%E0%AC%A0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "maa-lobhi-thakurani-temple-angul",
@@ -925,10 +1021,18 @@
     "latitude": 20.802583,
     "longitude": 85.19727,
     "summary_en": "Maa Lobhi Thakurani Temple is a revered rural Shakta shrine situated at Gadasantri village in Angul district, beside an ancient ankula tree and sacred pond. Major worship takes place twice a year during Shravana and on Kartika Purnima, when a four-day yatra draws thousands of devotees. During the festival, priests (dehuris) carry the goddess's sacred emblem in procession from her alam shrine at Tulasipal village.",
-    "historical_claim": "Local tradition documented on Odia Wikipedia records Maa Lobhi Thakurani as a longstanding village tutelary deity of Gadasantri and Tulasipal in Angul, invoked before auspicious ceremonies.",
+    "historical_claim": "ଅନୁଗୋଳ ଜିଲ୍ଲାର ପ୍ରଖ୍ୟାତ ଦେବୀ ମା ଲୋଭୀ ଠାକୁରାଣୀ ଙ୍କ ବିଜେସ୍ଥଳୀ ଗଡସନ୍ତ୍ରୀ ଗ୍ରାମରେ ଓ ଆଲମ ଘର ତୁଳସୀପାଳ ଗ୍ରାମରେ ଅବସ୍ଥିତ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B2%E0%AD%8B%E0%AC%AD%E0%AD%80_%E0%AC%A0%E0%AC%BE%E0%AC%95%E0%AD%81%E0%AC%B0%E0%AC%BE%E0%AC%A3%E0%AD%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଅନୁଗୋଳ ଜିଲ୍ଲାର ପ୍ରଖ୍ୟାତ ଦେବୀ ମା ଲୋଭୀ ଠାକୁରାଣୀ ଙ୍କ ବିଜେସ୍ଥଳୀ ଗଡସନ୍ତ୍ରୀ ଗ୍ରାମରେ ଓ ଆଲମ ଘର ତୁଳସୀପାଳ ଗ୍ରାମରେ ଅବସ୍ଥିତ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B2%E0%AD%8B%E0%AC%AD%E0%AD%80_%E0%AC%A0%E0%AC%BE%E0%AC%95%E0%AD%81%E0%AC%B0%E0%AC%BE%E0%AC%A3%E0%AD%80",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "binikei-temple-athmallik-subdivision",
@@ -944,10 +1048,18 @@
     "latitude": 20.6181,
     "longitude": 84.394673,
     "summary_en": "Binikei Temple is a scenic riverside Shakta shrine located near Doruha village in Athmallik subdivision of Angul district, about 25 km east of Athmallik town. Situated on the banks of the Mahanadi River at the foot of the Panchadhara hills near the entrance to Satkosia Gorge, the goddess is worshipped beneath a sacred tree. The shrine hosts the three-day Binikei Yatra beginning eight days after Dola Purnima (Athadola).",
-    "historical_claim": "Odia Wikipedia documents Maa Binikei at Doruha as a traditional riverine Shakta shrine of the Athmallik region, long associated with the annual Athadola festival along the Mahanadi.",
+    "historical_claim": "ବିନିକେୟୀ ଅନୁଗୋଳ ଜିଲ୍ଲାର ଆଠମଲ୍ଲିକ ଉପଖଣ୍ଡସ୍ଥିତ ଏକ ପ୍ରାକୃତିକ ମନୋହର ପର୍ଯ୍ୟଟନ ସ୍ଥଳୀ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AC%E0%AC%BF%E0%AC%A8%E0%AC%BF%E0%AC%95%E0%AD%87%E0%AC%87",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ବିନିକେୟୀ ଅନୁଗୋଳ ଜିଲ୍ଲାର ଆଠମଲ୍ଲିକ ଉପଖଣ୍ଡସ୍ଥିତ ଏକ ପ୍ରାକୃତିକ ମନୋହର ପର୍ଯ୍ୟଟନ ସ୍ଥଳୀ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AC%E0%AC%BF%E0%AC%A8%E0%AC%BF%E0%AC%95%E0%AD%87%E0%AC%87",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "balaram-temple-dhenkanal-dhenkanal",
@@ -982,10 +1094,18 @@
     "latitude": 20.834643,
     "longitude": 85.073212,
     "summary_en": "Budhi Thakurani Temple is a prominent Shakta shrine situated on Sunashagada hill in the heart of Angul town, Odisha. The presiding goddess is carved in black chlorite (muguni) stone and is flanked by subsidiary shrines to Madanamohana, Shiva-Parvati, and Gayatri, with a Durga Mandapa in front. The hill also hosts the Saila Srikhetra Jagannath temple at its summit.",
-    "historical_claim": "Odia regional gazetteer and Wikipedia accounts identify Budhi Thakurani as the tutelary goddess of Angul on Sunashagada hill, where the summit Saila Srikhetra shrine was later established in 2002.",
+    "historical_claim": "ଏହା ଓଡ଼ିଶାର ଅନୁଗୋଳ ସହର ମଧ୍ୟସ୍ଥଳରେ ଥିବା ସୁନାଶଗଡ଼ ପାହାଡ଼ରେ ଅବସ୍ଥିତ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AC%E0%AD%81%E0%AC%A2%E0%AC%BC%E0%AD%80%E0%AC%A0%E0%AC%BE%E0%AC%95%E0%AD%81%E0%AC%B0%E0%AC%BE%E0%AC%A3%E0%AD%80_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଏହା ଓଡ଼ିଶାର ଅନୁଗୋଳ ସହର ମଧ୍ୟସ୍ଥଳରେ ଥିବା ସୁନାଶଗଡ଼ ପାହାଡ଼ରେ ଅବସ୍ଥିତ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AC%E0%AD%81%E0%AC%A2%E0%AC%BC%E0%AD%80%E0%AC%A0%E0%AC%BE%E0%AC%95%E0%AD%81%E0%AC%B0%E0%AC%BE%E0%AC%A3%E0%AD%80_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "neelkantheswar-temple-jeypore-subdivision",
@@ -1001,10 +1121,18 @@
     "latitude": 18.862555,
     "longitude": 82.57836,
     "summary_en": "Neelkantheswar Temple at Puranagarh in Jeypore, Koraput district, is one of the oldest surviving Shaiva shrines in southern Odisha. Located in the historic old-fort quarter of Jeypore, the temple remains an active centre of Shaiva worship and Maha Shivaratri celebrations.",
-    "historical_claim": "Local historical accounts cited on Odia Wikipedia attribute the Neelkantheswar Temple at Puranagarh to the 15th-century Suryavamsi rulers who founded Jeypore, placing its age at roughly six centuries.",
+    "historical_claim": "ସେଥିମଧ୍ୟରୁ ସହରର ପୁରୁଣାଗଡ଼ଠାରେ ଅବସ୍ଥିତ ପ୍ରାଚୀନ ନୀଳକଣ୍ଠେଶ୍ୱର ମନ୍ଦିର ଅନ୍ୟତମ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%A8%E0%AD%80%E0%AC%B3%E0%AC%95%E0%AC%A3%E0%AD%8D%E0%AC%A0%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AC%B5%E0%AC%B0_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ସେଥିମଧ୍ୟରୁ ସହରର ପୁରୁଣାଗଡ଼ଠାରେ ଅବସ୍ଥିତ ପ୍ରାଚୀନ ନୀଳକଣ୍ଠେଶ୍ୱର ମନ୍ଦିର ଅନ୍ୟତମ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%A8%E0%AD%80%E0%AC%B3%E0%AC%95%E0%AC%A3%E0%AD%8D%E0%AC%A0%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AC%B5%E0%AC%B0_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shri-ram-temple-dumuriput-koraput",
@@ -1020,10 +1148,18 @@
     "latitude": 18.769113,
     "longitude": 82.794823,
     "summary_en": "Shri Ram Temple at Dumuriput lies 12 km from Koraput along the Sunabeda road in Padmapur panchayat of Koraput district. The shrine enshrines Rama, Sita, and Lakshmana alongside a towering 33-foot statue of Hanuman, noted as the tallest Hanuman idol in Koraput district and the second tallest in Odisha. Major festivals include Rama Navami, Hanuman Jayanti on Mesha Sankranti, and its foundation day on Magha Shukla Ekadashi.",
-    "historical_claim": "According to Odia Wikipedia records, the temple was consecrated in 1997 and celebrates its annual foundation festival on Magha Shukla Ekadashi.",
+    "historical_claim": "କୋରାପୁଟ ଜିଲ୍ଲା ସଦର ବ୍ଳକ ଅନ୍ତର୍ଗତ ପଦ୍ମପୁର ପଞ୍ଚାୟତର ଡୁମୁରିପୁଟରେ ଏହି ଶ୍ରୀରାମ ମନ୍ଦିର ଅବସ୍ଥିତ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B6%E0%AD%8D%E0%AC%B0%E0%AD%80%E0%AC%B0%E0%AC%BE%E0%AC%AE_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0,_%E0%AC%A1%E0%AD%81%E0%AC%AE%E0%AD%81%E0%AC%B0%E0%AC%BF%E0%AC%AA%E0%AD%81%E0%AC%9F",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "କୋରାପୁଟ ଜିଲ୍ଲା ସଦର ବ୍ଳକ ଅନ୍ତର୍ଗତ ପଦ୍ମପୁର ପଞ୍ଚାୟତର ଡୁମୁରିପୁଟରେ ଏହି ଶ୍ରୀରାମ ମନ୍ଦିର ଅବସ୍ଥିତ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B6%E0%AD%8D%E0%AC%B0%E0%AD%80%E0%AC%B0%E0%AC%BE%E0%AC%AE_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0,_%E0%AC%A1%E0%AD%81%E0%AC%AE%E0%AD%81%E0%AC%B0%E0%AC%BF%E0%AC%AA%E0%AD%81%E0%AC%9F",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "megheswara-temple-bhubaneswar",
@@ -1058,10 +1194,18 @@
     "latitude": 19.855827,
     "longitude": 82.786885,
     "summary_en": "Paradeswar Temple in Dharmagarh town, Kalahandi district, is a notable 52-foot-high Shaiva temple housing a rare mercury (parada) Shiva lingam. The finely sculpted temple complex features three ornate gateways (Simhadwara, Shandhadwara, and Hatidwara) and an adjoining shrine dedicated to Maa Ambe with sixteen forms of the goddess.",
-    "historical_claim": "Odia Wikipedia records that the Paradeswar Temple at Dharmagarh was constructed under the direct supervision of late Mahant Ayodhya Das Maharaj of the Balaramakota Matha in Puri.",
+    "historical_claim": "thumb|ପାରଦେଶ୍ୱର ମନ୍ଦିର କଳାହାଣ୍ଡି ଜିଲ୍ଲାର ଧର୍ମଗଡ଼ ସହରରେ ପାରଦେଶ୍ୱରଙ୍କ ମନ୍ଦିର ଅବସ୍ଥିତ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AA%E0%AC%BE%E0%AC%B0%E0%AC%A6%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AC%B5%E0%AC%B0_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "thumb|ପାରଦେଶ୍ୱର ମନ୍ଦିର କଳାହାଣ୍ଡି ଜିଲ୍ଲାର ଧର୍ମଗଡ଼ ସହରରେ ପାରଦେଶ୍ୱରଙ୍କ ମନ୍ଦିର ଅବସ୍ଥିତ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AA%E0%AC%BE%E0%AC%B0%E0%AC%A6%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AC%B5%E0%AC%B0_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "mahuri-kalua-digapahandi-block",
@@ -1077,10 +1221,18 @@
     "latitude": 19.343795,
     "longitude": 84.676585,
     "summary_en": "Mahuri Kalua Temple is a celebrated Shakta shrine nestled in a scenic open valley beside the Kerandimala hill range near Brahmapur in Ganjam district, Odisha. Dedicated to Goddess Mahuri Kalua, the shrine is a major pilgrimage destination for devotees from southern Odisha, especially during Dussehra and festive fairs.",
-    "historical_claim": "Odia Wikipedia states that the Mahuri Kalua temple was founded by the historical rulers of the Mahuri estate, who revered the goddess as their royal tutelary deity (Ishtadevi).",
+    "historical_claim": "ବ୍ରହ୍ମପୁର ନିକଟରେ ଅବସ୍ଥିତ କେରାଣ୍ଡିମାଳ ପାହଡ଼ମାଳା ସନ୍ନିକଟସ୍ଥ ଏକ ମନୋରମ ପରିବେଶରେ ତଥା ବିସ୍ତୀର୍ଣ୍ଣ ପଡ଼ିଆର ମଧ୍ୟଭାଗରେ ପ୍ରତିଷ୍ଠିତ ମନ୍ଦିରରେ ଦେବୀ ମହୁରିକାଳୁଆ ପୂଜିତା।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AE%E0%AC%B9%E0%AD%81%E0%AC%B0%E0%AD%80_%E0%AC%95%E0%AC%BE%E0%AC%B3%E0%AD%81%E0%AC%86",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ବ୍ରହ୍ମପୁର ନିକଟରେ ଅବସ୍ଥିତ କେରାଣ୍ଡିମାଳ ପାହଡ଼ମାଳା ସନ୍ନିକଟସ୍ଥ ଏକ ମନୋରମ ପରିବେଶରେ ତଥା ବିସ୍ତୀର୍ଣ୍ଣ ପଡ଼ିଆର ମଧ୍ୟଭାଗରେ ପ୍ରତିଷ୍ଠିତ ମନ୍ଦିରରେ ଦେବୀ ମହୁରିକାଳୁଆ ପୂଜିତା।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%AE%E0%AC%B9%E0%AD%81%E0%AC%B0%E0%AD%80_%E0%AC%95%E0%AC%BE%E0%AC%B3%E0%AD%81%E0%AC%86",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "langleswar-temple-balasore",
@@ -1096,10 +1248,18 @@
     "latitude": 21.620727,
     "longitude": 87.196298,
     "summary_en": "Langleswar Temple is an ancient Shaiva shrine situated along the Basta–Baliapal road at Nangaleswar in Balasore district, Odisha. Uniquely, instead of an aniconic Shiva lingam, the sanctum enshrines a full anthropomorphic image of Lord Shiva accompanied by Parvati. The temple walls feature fine black chlorite (muguni) stone sculptures of chariot-riding Surya, ten-armed Durga, and eight-armed Ganesha.",
-    "historical_claim": "Odia Wikipedia notes Langleswar as an old Shaiva shrine in Balasore distinguished by its rare anthropomorphic Shiva-Parvati icon and carved black-stone temple sculptures.",
+    "historical_claim": "ଲଙ୍ଗଳେଶ୍ୱର ଶିବ ମନ୍ଦିର ଓଡ଼ିଶାର ବାଲେଶ୍ୱରରେ ଥିବା ଏକ ପୁରାତନ ଶିବ ମନ୍ଦିର।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B2%E0%AC%99%E0%AD%8D%E0%AC%97%E0%AC%B3%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AC%B5%E0%AC%B0_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଲଙ୍ଗଳେଶ୍ୱର ଶିବ ମନ୍ଦିର ଓଡ଼ିଶାର ବାଲେଶ୍ୱରରେ ଥିବା ଏକ ପୁରାତନ ଶିବ ମନ୍ଦିର।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B2%E0%AC%99%E0%AD%8D%E0%AC%97%E0%AC%B3%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AC%B5%E0%AC%B0_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ram-temple-junia-ganjam",
@@ -1115,10 +1275,18 @@
     "latitude": 21.312273,
     "longitude": 86.817105,
     "summary_en": "Ram Temple at Junia is a traditional Hindu shrine dedicated to Lord Rama worshipped alongside Goddess Sita and his brother Lakshmana. Situated in the Bahanaga block area of northern coastal Odisha, the temple serves as a local focal point for Rama Navami and daily Vaishnava devotion.",
-    "historical_claim": "Odia Wikipedia documents the Junia Ram Temple in Bahanaga block as an active rural Rama-Sita-Lakshmana shrine.",
+    "historical_claim": "ବାଲେଶ୍ୱର ଜିଲ୍ଲାର ବାହାନଗା ବ୍ଲକ ଅନ୍ତର୍ଗତ ଜୁଣିଆ ନାମକ ସ୍ଥାନରେ ଏକ ରାମ ମନ୍ଦିର ଅବସ୍ଥିତ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B0%E0%AC%BE%E0%AC%AE_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0,_%E0%AC%9C%E0%AD%81%E0%AC%A3%E0%AC%BF%E0%AC%86",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ବାଲେଶ୍ୱର ଜିଲ୍ଲାର ବାହାନଗା ବ୍ଲକ ଅନ୍ତର୍ଗତ ଜୁଣିଆ ନାମକ ସ୍ଥାନରେ ଏକ ରାମ ମନ୍ଦିର ଅବସ୍ଥିତ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B0%E0%AC%BE%E0%AC%AE_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0,_%E0%AC%9C%E0%AD%81%E0%AC%A3%E0%AC%BF%E0%AC%86",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "hingula-temple-angul",
@@ -1134,10 +1302,18 @@
     "latitude": 20.972493,
     "longitude": 85.038347,
     "summary_en": "Hingula Temple (Hingula Pitha) at Gopalprasad in Talcher, Angul district, is one of Odisha's celebrated Shakta shrines dedicated to Goddess Hingula in her fiery form (Agnirupa). Located near the Singada River, the shrine draws large crowds during the annual Hingula Yatra held on Chaitra Shukla Chaturdashi. Devotees also revere the goddess as the presiding deity of the sacred kitchen (Rosaghara) of the Jagannath Temple in Puri.",
-    "historical_claim": "Odisha temple tradition and Odia Wikipedia records associate the emergence of Hingula Pitha at Gopalprasad with natural subterranean flames near the Singada River and royal Gajapati devotion linking the goddess to Puri's Mahaprasad.",
+    "historical_claim": "ହିଙ୍ଗୁଳା ମନ୍ଦିର ( ହିଙ୍ଗୁଳା ପୀଠ) ତାଳଚେର ଗଡ଼ର ଗୋପାଳପ୍ରସାଦ ଗ୍ରାମରେ ଅବସ୍ଥିତ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B9%E0%AC%BF%E0%AC%99%E0%AD%8D%E0%AC%97%E0%AD%81%E0%AC%B3%E0%AC%BE_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ହିଙ୍ଗୁଳା ମନ୍ଦିର ( ହିଙ୍ଗୁଳା ପୀଠ) ତାଳଚେର ଗଡ଼ର ଗୋପାଳପ୍ରସାଦ ଗ୍ରାମରେ ଅବସ୍ଥିତ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B9%E0%AC%BF%E0%AC%99%E0%AD%8D%E0%AC%97%E0%AD%81%E0%AC%B3%E0%AC%BE_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "nilakantheswar-temple-odisha",
@@ -1172,10 +1348,18 @@
     "latitude": 19.887039,
     "longitude": 85.683023,
     "summary_en": "Siruli Mahavir Temple is a widely revered Hanuman pilgrimage shrine situated at Siruli village, about 27 km from Puri and 71 km from Bhubaneswar in Puri district. Counted alongside Siddha Mahavir of Puri as one of Odisha's foremost Hanuman temples, it draws devotees throughout the week and on Hanuman Jayanti and Rama Navami.",
-    "historical_claim": "Regional devotional records in Puri district highlight Siruli Mahavir as a major traditional Hanuman pilgrimage seat linked to the broader Puri sacred circuit.",
+    "historical_claim": "ସିରୁଳୀ ମହାବୀର ଓଡ଼ିଶାର ଧାର୍ମିକ ସହର ପୁରୀଠାରେ ଥିବା ଏକ ହନୁମାନଙ୍କ ମନ୍ଦିର।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B8%E0%AC%BF%E0%AC%B0%E0%AD%81%E0%AC%B3%E0%AD%80_%E0%AC%AE%E0%AC%B9%E0%AC%BE%E0%AC%AC%E0%AD%80%E0%AC%B0_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ସିରୁଳୀ ମହାବୀର ଓଡ଼ିଶାର ଧାର୍ମିକ ସହର ପୁରୀଠାରେ ଥିବା ଏକ ହନୁମାନଙ୍କ ମନ୍ଦିର।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B8%E0%AC%BF%E0%AC%B0%E0%AD%81%E0%AC%B3%E0%AD%80_%E0%AC%AE%E0%AC%B9%E0%AC%BE%E0%AC%AC%E0%AD%80%E0%AC%B0_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "biranchinarayan-temple-buguda-ganjam",
@@ -1723,10 +1907,18 @@
     "latitude": 19.975735,
     "longitude": 86.037116,
     "summary_en": "Gangeswari Temple at Bayalisbati in Gop block of Puri district is an ancient Kalinga-style Shakti shrine dedicated to Goddess Gangeswari, the tutelary deity of the Eastern Ganga dynasty. Celebrated for its finely carved stone architecture, the temple observes Solapuja and Dussehra as its primary annual festivals. Local folklore describes the temple as an architectural precursor or miniature model crafted prior to the Konark Sun Temple.",
-    "historical_claim": "IGNCA archaeological documentation and architectural analysis date the Gangeswari Temple at Bayalisbati to the 13th century CE under Eastern Ganga royal patronage.",
+    "historical_claim": "ଗଙ୍ଗେଶ୍ୱରୀ ଦେଉଳ ପୁରୀ ଜିଲ୍ଲାର ବୟାଳିଶବାଟିରେ ଥିବା ୧୩ଶ ଶତାବ୍ଦୀର ଏକ ପ୍ରାଚୀନ ଦେଉଳ।",
     "evidence_level": "B",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%97%E0%AC%99%E0%AD%8D%E0%AC%97%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AD%B1%E0%AC%B0%E0%AD%80_%E0%AC%A6%E0%AD%87%E0%AC%89%E0%AC%B3,_%E0%AC%AC%E0%AD%9F%E0%AC%BE%E0%AC%B3%E0%AC%BF%E0%AC%B6%E0%AC%AC%E0%AC%BE%E0%AC%9F%E0%AC%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଗଙ୍ଗେଶ୍ୱରୀ ଦେଉଳ ପୁରୀ ଜିଲ୍ଲାର ବୟାଳିଶବାଟିରେ ଥିବା ୧୩ଶ ଶତାବ୍ଦୀର ଏକ ପ୍ରାଚୀନ ଦେଉଳ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%97%E0%AC%99%E0%AD%8D%E0%AC%97%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AD%B1%E0%AC%B0%E0%AD%80_%E0%AC%A6%E0%AD%87%E0%AC%89%E0%AC%B3,_%E0%AC%AC%E0%AD%9F%E0%AC%BE%E0%AC%B3%E0%AC%BF%E0%AC%B6%E0%AC%AC%E0%AC%BE%E0%AC%9F%E0%AC%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-south-balanda-angul",
@@ -1970,10 +2162,18 @@
     "latitude": 20.708507,
     "longitude": 86.1031,
     "summary_en": "Chandi Temple at Chandikhole is a serene hilltop Shakta shrine located about 4 km from Chandikhole Chhak on the Barunei hill range in Jajpur district, Odisha. Dedicated to Goddess Maa Chandi and set amidst forested hills and natural springs, the temple is a popular pilgrimage and picnic destination in northern Odisha.",
-    "historical_claim": "Odia Wikipedia records that the Chandi Temple on Barunei hill at Chandikhole was established in 1932 by the ascetic Baba Bhairabananda Brahmachari.",
+    "historical_claim": "ଏହି ସ୍ଥାନରେ ସେ ଚଣ୍ଡୀ ମନ୍ଦିରର ୧୯୩୨ ମସିହାରେ ପ୍ରତିଷ୍ଠା କରିଥିଲେ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%9A%E0%AC%A3%E0%AD%8D%E0%AC%A1%E0%AD%80_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0,_%E0%AC%9A%E0%AC%A3%E0%AD%8D%E0%AC%A1%E0%AD%80%E0%AC%96%E0%AD%8B%E0%AC%B2",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଏହି ସ୍ଥାନରେ ସେ ଚଣ୍ଡୀ ମନ୍ଦିରର ୧୯୩୨ ମସିହାରେ ପ୍ରତିଷ୍ଠା କରିଥିଲେ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%9A%E0%AC%A3%E0%AD%8D%E0%AC%A1%E0%AD%80_%E0%AC%AE%E0%AC%A8%E0%AD%8D%E0%AC%A6%E0%AC%BF%E0%AC%B0,_%E0%AC%9A%E0%AC%A3%E0%AD%8D%E0%AC%A1%E0%AD%80%E0%AC%96%E0%AD%8B%E0%AC%B2",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "jagannath-temple-angul-angul",
@@ -3376,10 +3576,18 @@
     "latitude": 19.808393,
     "longitude": 85.82211,
     "summary_en": "Shree Chaitanya Gaudiya Math in Puri is a Gaudiya Vaishnava monastery and temple serving devotees of Radha-Krishna and Chaitanya Mahaprabhu. Located within the sacred town of Puri, it conducts daily arati, scriptural discourses, and festivals such as Gaura Purnima and Janmashtami.",
-    "historical_claim": "The math belongs to the 20th-century Gaudiya Math monastic lineage founded by Bhaktisiddhanta Sarasvati in 1920 to propagate Chaitanya Vaishnavism across India.",
+    "historical_claim": "The first European preaching center was established in London in 1933 (London Glouster House, Cornwall Garden, W7 South Kensington) under the name Gaudiya Mission Society of London'.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gaudiya_Math",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The first European preaching center was established in London in 1933 (London Glouster House, Cornwall Garden, W7 South Kensington) under the name Gaudiya Mission Society of London'.",
+        "source_url": "https://en.wikipedia.org/wiki/Gaudiya_Math",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shveta-ganga-puri",
@@ -5922,10 +6130,18 @@
     "latitude": 19.99179,
     "longitude": 86.0107,
     "summary_en": "Sobhanesvara Siva Temple is an ancient Kalinga-style temple dedicated to Lord Shiva on the left bank of the Prachi River in Niali block, Cuttack district. Renowned for its refined sculptural reliefs and historical epigraphy, it stands as one of the signature medieval monuments of the Prachi Valley.",
-    "historical_claim": "According to its temple inscription, Sobhanesvara Temple was constructed during the reign of Eastern Ganga monarch Anangabhima Deva (1190–1198 CE) by the Nagavamshi feudatory ruler Vaidyanatha, with the master architect named Savana.",
+    "historical_claim": "ଶୋଭନେଶ୍ୱର ମନ୍ଦିର ଗଙ୍ଗବଂଶର ଅନଙ୍ଗଭୀମ ଦେବଙ୍କ ରାଜୁତି କାଳରେ (ଖ୍ରୀଷ୍ଟାବ୍ଦ ୧୧୯୦-୧୧୯୮) ଶ୍ରୀ ବୈଦ୍ୟନାଥ ନାମକ ଏକ ରାଜାଙ୍କଦ୍ୱାରା ନିର୍ମିତ ହୋଇଥିଲା।",
     "evidence_level": "A",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B6%E0%AD%8B%E0%AC%AD%E0%AC%A8%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AD%B1%E0%AC%B0_%E0%AC%A6%E0%AD%87%E0%AC%89%E0%AC%B3,_%E0%AC%A8%E0%AC%BF%E0%AC%86%E0%AC%B3%E0%AC%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ଶୋଭନେଶ୍ୱର ମନ୍ଦିର ଗଙ୍ଗବଂଶର ଅନଙ୍ଗଭୀମ ଦେବଙ୍କ ରାଜୁତି କାଳରେ (ଖ୍ରୀଷ୍ଟାବ୍ଦ ୧୧୯୦-୧୧୯୮) ଶ୍ରୀ ବୈଦ୍ୟନାଥ ନାମକ ଏକ ରାଜାଙ୍କଦ୍ୱାରା ନିର୍ମିତ ହୋଇଥିଲା।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%B6%E0%AD%8B%E0%AC%AD%E0%AC%A8%E0%AD%87%E0%AC%B6%E0%AD%8D%E0%AD%B1%E0%AC%B0_%E0%AC%A6%E0%AD%87%E0%AC%89%E0%AC%B3,_%E0%AC%A8%E0%AC%BF%E0%AC%86%E0%AC%B3%E0%AC%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "baneswaranasi-temple-cuttack",
@@ -5960,10 +6176,18 @@
     "latitude": 19.80389,
     "longitude": 85.82194,
     "summary_en": "Angira Ashram is an ancient sacred hermitage and temple situated in Dolamandapa Sahi, about 300 metres from the Shree Jagannath Temple in Puri. Dedicated to the Vedic sage Maharshi Angira, the complex is celebrated for its intertwined sacred banyan-peepal tree (Kamyavata) and a rare south-facing shrine of the Jagannath triad.",
-    "historical_claim": "Mentioned in the Sanskrit Niladri Mahodaya as the sacred seat of Kamyavata—considered contemporary with the Kalpavata of the Shree Jagannath Temple—housing an early temple shrine.",
+    "historical_claim": "ହିନ୍ଦୁ ପୁରାଣୋକ୍ତ ସପ୍ତର୍ଷିମାନଙ୍କ ମଧ୍ୟରେ ଅନ୍ୟତମ ମହର୍ଷି ଅଙ୍ଗିରା ଙ୍କ ଆଶ୍ରମ ଶ୍ରୀମନ୍ଦିରଠାରୁ ତିନିଶହ ମିଟର ଦୂର ଦୋଳମଣ୍ଡପ ସାହିରେ ଅବସ୍ଥିତ।",
     "evidence_level": "C",
     "source_url": "https://or.wikipedia.org/wiki/%E0%AC%85%E0%AC%99%E0%AD%8D%E0%AC%97%E0%AC%BF%E0%AC%B0%E0%AC%BE_%E0%AC%86%E0%AC%B6%E0%AD%8D%E0%AC%B0%E0%AC%AE,_%E0%AC%AA%E0%AD%81%E0%AC%B0%E0%AD%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ହିନ୍ଦୁ ପୁରାଣୋକ୍ତ ସପ୍ତର୍ଷିମାନଙ୍କ ମଧ୍ୟରେ ଅନ୍ୟତମ ମହର୍ଷି ଅଙ୍ଗିରା ଙ୍କ ଆଶ୍ରମ ଶ୍ରୀମନ୍ଦିରଠାରୁ ତିନିଶହ ମିଟର ଦୂର ଦୋଳମଣ୍ଡପ ସାହିରେ ଅବସ୍ଥିତ।",
+        "source_url": "https://or.wikipedia.org/wiki/%E0%AC%85%E0%AC%99%E0%AD%8D%E0%AC%97%E0%AC%BF%E0%AC%B0%E0%AC%BE_%E0%AC%86%E0%AC%B6%E0%AD%8D%E0%AC%B0%E0%AC%AE,_%E0%AC%AA%E0%AD%81%E0%AC%B0%E0%AD%80",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ramakrishna-math-bhubaneswar",

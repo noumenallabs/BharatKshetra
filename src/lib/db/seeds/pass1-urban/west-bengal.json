@@ -678,10 +678,18 @@
     "latitude": 22.815,
     "longitude": 88.246944,
     "summary_en": "Singure Dakat Kali Temple at Purushottampur near Singur in Hooghly district is a famous Shakta shrine housed in an At-chala temple decorated with terracotta depictions of Vishnu's Dashavatara and floral motifs. The sanctum enshrines an imposing nine-foot-tall image of Goddess Kali revered locally as Siddheshwari.",
-    "historical_claim": "While its exact foundation date is unrecorded, local lore links the shrine to the bandits Raghu and Gagan Dakat, a miraculous encounter with Sarada Devi, and later patronage by the Maharaja of Bardhaman.",
+    "historical_claim": "সিঙ্গুরে ডাকাতকালী মন্দির পশ্চিমবঙ্গের হুগলি জেলার সিঙ্গুর নামক স্থানের নিকট পুরুষোত্তমপুরে অবস্থিত একটি বিখ্যাত কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A1%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B8%E0%A6%BF%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "সিঙ্গুরে ডাকাতকালী মন্দির পশ্চিমবঙ্গের হুগলি জেলার সিঙ্গুর নামক স্থানের নিকট পুরুষোত্তমপুরে অবস্থিত একটি বিখ্যাত কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A1%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%A4%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B8%E0%A6%BF%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A7%81%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "bhawani-kali-temple-north-24-parganas",
@@ -735,10 +743,18 @@
     "latitude": 23.943889,
     "longitude": 88.040278,
     "summary_en": "Dakshina Kali Temple, widely known locally as Dohalia Kalibari, is a revered Shakta shrine in Dohalia village near Kandi in Murshidabad district. The goddess is worshipped in aniconic form as a tiger-shaped sacred stone (Byaghrakali) beside a historic temple pond associated with regional healing folklore.",
-    "historical_claim": "Local folklore and regional press accounts link the origins of Dohalia Kalibari to the medieval Sena dynasty rulers Ballala Sena and Lakshmana Sena, estimating its unbroken folk worship at several centuries.",
+    "historical_claim": "দক্ষিণাকালী মন্দির, স্থানীয়ভাবে দোহালিয়া কালীবাড়ি নামে পরিচিত, পশ্চিমবঙ্গের মুর্শিদাবাদ জেলার কান্দি এলাকার দোহালিয়া গ্রামে অবস্থিত একটি কালীমন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A6%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%A3%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%A6%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "দক্ষিণাকালী মন্দির, স্থানীয়ভাবে দোহালিয়া কালীবাড়ি নামে পরিচিত, পশ্চিমবঙ্গের মুর্শিদাবাদ জেলার কান্দি এলাকার দোহালিয়া গ্রামে অবস্থিত একটি কালীমন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A6%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A6%BF%E0%A6%A3%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%A6%E0%A7%8B%E0%A6%B9%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "banakali-temple-murshidabad",
@@ -754,10 +770,18 @@
     "latitude": 23.393611,
     "longitude": 87.109444,
     "summary_en": "Banakali Temple in Aroya village, Murshidabad district, is an ancient rural Shakta-Shaiva shrine where Goddess Banakali is worshipped as a stone emblem carved with eyes, nose, and ears, accompanied by a pointed vertical stone revered as Bhairava Mahadeva.",
-    "historical_claim": "Local tradition and Bengali Shakta temple compilations place the antiquity of the carved stone emblems of Banakali and Bhairava Mahadeva at Aroya at approximately five hundred years.",
+    "historical_claim": "বনকালীমন্দির পশ্চিমবঙ্গের মুর্শিদাবাদ জেলার অরোয়া নামক গ্রামে অবস্থিত একটি প্রাচীন কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%A8%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%85%E0%A6%B0%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "বনকালীমন্দির পশ্চিমবঙ্গের মুর্শিদাবাদ জেলার অরোয়া নামক গ্রামে অবস্থিত একটি প্রাচীন কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%A8%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%85%E0%A6%B0%E0%A7%8B%E0%A6%AF%E0%A6%BC%E0%A6%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shikal-kali-temple-murshidabad",
@@ -811,10 +835,18 @@
     "latitude": 24.996667,
     "longitude": 88.139722,
     "summary_en": "Jahura Kali Temple at Jahuratala near English Bazar in Malda district is a widely revered Shakta shrine where Goddess Kali is worshipped in aniconic form as a sacred earthen mound rather than a full anthropomorphic idol. Every year during the Bengali month of Baishakh, a month-long Kali Puja and fair attract devotees from across Malda.",
-    "historical_claim": "While its exact foundation date is unrecorded, local tradition attributes the shrine's origin to a sadhak from Uttar Pradesh who began worshipping Jahura Kali here after a dream vision roughly 300 years ago.",
+    "historical_claim": "কথিত আছে, ৩০০ বছর আগে উত্তরপ্রদেশের এক সাধক স্বপ্নাদেশ পেয়ে দেবী জহুরা কালীর আরাধনা শুরু করেছিলেন।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A6%B9%E0%A7%81%E0%A6%B0%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "কথিত আছে, ৩০০ বছর আগে উত্তরপ্রদেশের এক সাধক স্বপ্নাদেশ পেয়ে দেবী জহুরা কালীর আরাধনা শুরু করেছিলেন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A6%B9%E0%A7%81%E0%A6%B0%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kali-temple-at-patharkunchi-birbhum",
@@ -1153,10 +1185,18 @@
     "latitude": 22.830222,
     "longitude": 88.378967,
     "summary_en": "Brahmamoyee Kali Temple is an early 19th-century navaratna (nine-pinnacled) Shakta temple set within a garden precinct at Mulajore in Bhatpara, North 24 Parganas. The complex includes twelve Shiva temples, three large lingams (Anandashankar, Gopishankar, and Harashankar), and a rear Gopinath Jiu shrine, hosting festivals on Amavasya, Ratanti Chaturdashi, and throughout Paush.",
-    "historical_claim": "Constructed in 1805 CE by Gopimohan Tagore of Pathuriaghata in memory of his daughter Brahmamoyee, the temple is also linked in Bengali cultural history to composer-singer Kali Mirza and Gopimohan's Shyama Sangeet compositions.",
+    "historical_claim": "ব্রহ্মময়ী কালীমন্দির পশ্চিমবঙ্গের উত্তর চব্বিশ পরগনা জেলার মূলাজোড় গ্রামে অবস্থিত একটি প্রাচীন কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AE%E0%A7%82%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A7%8B%E0%A6%A1%E0%A6%BC",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ব্রহ্মময়ী কালীমন্দির পশ্চিমবঙ্গের উত্তর চব্বিশ পরগনা জেলার মূলাজোড় গ্রামে অবস্থিত একটি প্রাচীন কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%8D%E0%A6%B0%E0%A6%B9%E0%A7%8D%E0%A6%AE%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AE%E0%A7%82%E0%A6%B2%E0%A6%BE%E0%A6%9C%E0%A7%8B%E0%A6%A1%E0%A6%BC",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shantinath-shiva-temple-chandrakona",
@@ -1286,10 +1326,18 @@
     "latitude": 23.248889,
     "longitude": 87.8325,
     "summary_en": "Durlabha Kali Temple is a distinctive Shakta shrine in Lakhuddipara on the western side of Bardhaman town. Uniquely, its 8-to-9-inch stone idol of Goddess Durlabha Kali is kept within a small cavity atop an ashtadhatu Kamalatmika statue and brought out specifically during ritual worship.",
-    "historical_claim": "Local religious tradition attributes the establishment of the Durlabha Kali shrine and its unusual nested-idol worship practice to the sadhak Gokulananda.",
+    "historical_claim": "দুর্লভা কালীমন্দির পশ্চিমবঙ্গের বর্ধমান জেলার বর্ধমান শহরের পশ্চিমে লাখুড্ডিপাড়া নামক স্থানে অবস্থিত একটি কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%B2%E0%A6%AD%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A7%E0%A6%AE%E0%A6%BE%E0%A6%A8",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "দুর্লভা কালীমন্দির পশ্চিমবঙ্গের বর্ধমান জেলার বর্ধমান শহরের পশ্চিমে লাখুড্ডিপাড়া নামক স্থানে অবস্থিত একটি কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A6%E0%A7%81%E0%A6%B0%E0%A7%8D%E0%A6%B2%E0%A6%AD%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AC%E0%A6%B0%E0%A7%8D%E0%A6%A7%E0%A6%AE%E0%A6%BE%E0%A6%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "santinath-siva-temple-chandrakona",
@@ -1514,10 +1562,18 @@
     "latitude": 22.573056,
     "longitude": 88.363611,
     "summary_en": "Dayamoyee Kalibari is an eighteenth-century Bengali dalan-style Kali temple located on Ramanath Mallik Lane near College Square in central Kolkata. The sanctum houses a black touchstone (kashtipathar) image of Dakshina Kali worshipped according to Shakta rites without animal sacrifice.",
-    "historical_claim": "A white marble inscription on the temple records its founding in 1178 Bangabda (1771 CE) on Jagaddhatri Puja day by Guruprasad Bandyopadhyay.",
+    "historical_claim": "১৭৭১ খ্রিষ্টাব্দে জগদ্ধাত্রী পূজার দিন গুরুপ্রসাদ বন্দ্যোপাধ্যায় মন্দিরটি প্রতিষ্ঠা করেন।",
     "evidence_level": "A",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A6%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১৭৭১ খ্রিষ্টাব্দে জগদ্ধাত্রী পূজার দিন গুরুপ্রসাদ বন্দ্যোপাধ্যায় মন্দিরটি প্রতিষ্ঠা করেন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A6%E0%A6%AF%E0%A6%BC%E0%A6%BE%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "anandamoyee-kalibari-kolkata",
@@ -1533,10 +1589,18 @@
     "latitude": 22.593056,
     "longitude": 88.353056,
     "summary_en": "Sri Sri Anandamoyee Kalibari is a renowned two-storey chandni-style Kali temple standing beside Nimtala Mahashmashan on the bank of the Hooghly River in north Kolkata. Inside sits a two-foot touchstone idol of Dakshina Kali on a silver throne above a panchamundi asana, accompanied by an old aatchala Shiva shrine nearby where Shivaratri is celebrated grandly.",
-    "historical_claim": "According to Bengali temple chronicles, a Kali sadhaka first worshipped here in a riverside hut before zamindar Madhabchandra Bandyopadhyay erected the permanent masonry temple.",
+    "historical_claim": "শ্রীশ্রীআনন্দময়ী কালীবাড়ি হল কলকাতার নিমতলা অঞ্চলের একটি বিখ্যাত কালীমন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%A8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF,_%E0%A6%A8%E0%A6%BF%E0%A6%AE%E0%A6%A4%E0%A6%B2%E0%A6%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "শ্রীশ্রীআনন্দময়ী কালীবাড়ি হল কলকাতার নিমতলা অঞ্চলের একটি বিখ্যাত কালীমন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%A8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF,_%E0%A6%A8%E0%A6%BF%E0%A6%AE%E0%A6%A4%E0%A6%B2%E0%A6%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "chinese-kali-mandir-kolkata",
@@ -1552,10 +1616,18 @@
     "latitude": 22.547828,
     "longitude": 88.391297,
     "summary_en": "Chinese Kali Mandir in Tangra, east Kolkata, is a distinctive neighbourhood Kali shrine established and maintained by the city's Indo-Chinese community. Famous for its syncretic Bengali-Chinese devotional customs, it reflects the deep cultural integration of Kolkata's Hakka Chinese residents with local Shakta worship.",
-    "historical_claim": "Documented in Bengali Wikipedia and Kolkata cultural records as a community Kali shrine established roughly six decades ago in Tangra by Kolkata's Indo-Chinese population.",
+    "historical_claim": "ট্যাংরার কালী বা চীনা কালী পূর্ব কলকাতার ট্যাংরায় ভারতীয় চীনাদের প্রতিষ্ঠিত কালী।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A7%80%E0%A6%A8%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ট্যাংরার কালী বা চীনা কালী পূর্ব কলকাতার ট্যাংরায় ভারতীয় চীনাদের প্রতিষ্ঠিত কালী।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A7%80%E0%A6%A8%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "rameshwar-temple-jhargram",
@@ -2103,10 +2175,18 @@
     "latitude": 22.609444,
     "longitude": 88.429444,
     "summary_en": "Rajrajeshwari Kali Temple in Konnagar, Hooghly district, is an ancient Shakta temple dedicated to Goddess Kali as Rajrajeshwari. Inside the sanctum, the deity stands upon Lord Shiva and is flanked on either side by images of her attendants Jaya and Vijaya.",
-    "historical_claim": "According to Bengali temple records documented in Wikipedia, regular worship at the Rajrajeshwari Kali Temple of Konnagar began in 1107 Bangabda (c. 1700 CE).",
+    "historical_claim": "১১০৭ বঙ্গাব্দে রাজরাজেশ্বরী কালীমন্দিরে প্রথম পূজা শুরু হয়।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%95%E0%A7%8B%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A6%97%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১১০৭ বঙ্গাব্দে রাজরাজেশ্বরী কালীমন্দিরে প্রথম পূজা শুরু হয়।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%95%E0%A7%8B%E0%A6%A8%E0%A7%8D%E0%A6%A8%E0%A6%97%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "nistarini-kali-temple-ranaghat",
@@ -2141,10 +2221,18 @@
     "latitude": 22.467222,
     "longitude": 88.113889,
     "summary_en": "Sri Sri Anandamoyee Kali Temple, widely known as Uluberia Kalibari, is a century-old navaratna Shakta temple located on the banks of the Hooghly River in Uluberia, Howrah district. Its sanctum houses a stone idol of Goddess Kali standing upon a white marble image of recumbent Shiva.",
-    "historical_claim": "Established on 17 Baishakh 1327 BS (1920 CE) on the banks of the Bhagirathi-Hooghly River, as recorded on Bengali Wikipedia and Wikidata.",
+    "historical_claim": "১৩২৭ বঙ্গাব্দের ১৭ই বৈশাখ ভাগীরথী নদীর তীরে ধনুকাকৃতি নবরত্ন আনন্দময়ী কালীমন্দির প্রতিষ্ঠিত হয়।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%A8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%89%E0%A6%B2%E0%A7%81%E0%A6%AC%E0%A7%87%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১৩২৭ বঙ্গাব্দের ১৭ই বৈশাখ ভাগীরথী নদীর তীরে ধনুকাকৃতি নবরত্ন আনন্দময়ী কালীমন্দির প্রতিষ্ঠিত হয়।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%A8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%89%E0%A6%B2%E0%A7%81%E0%A6%AC%E0%A7%87%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gourchandra-and-krishnachandra-temples-serampore",
@@ -2236,10 +2324,18 @@
     "latitude": 22.721111,
     "longitude": 88.350556,
     "summary_en": "Siddheshwari Kali Temple is a renowned historic Kali temple in Rishra, Hooghly district, West Bengal. Its sanctum houses a distinctive five-foot black two-armed image of Goddess Kali holding a scimitar in her right hand and a severed head in her left, with Shiva worshipped reclining beside her rather than beneath her feet.",
-    "historical_claim": "An older inscribed plaque in the temple attributes the establishment of the Kali deity to Shakta sadhaka Jatadhar Pakrashi, with Wikidata and Bengali historical sources citing an early 18th-century foundation.",
+    "historical_claim": "১৩০৪ বঙ্গাব্দে শক্তিসাধক জটাধর পাকড়াশী সিদ্ধেশ্বরী কালীমন্দির স্থাপন করেন।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B0%E0%A6%BF%E0%A6%B7%E0%A6%A1%E0%A6%BC%E0%A6%BE,_%E0%A6%B9%E0%A7%81%E0%A6%97%E0%A6%B2%E0%A6%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১৩০৪ বঙ্গাব্দে শক্তিসাধক জটাধর পাকড়াশী সিদ্ধেশ্বরী কালীমন্দির স্থাপন করেন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B0%E0%A6%BF%E0%A6%B7%E0%A6%A1%E0%A6%BC%E0%A6%BE,_%E0%A6%B9%E0%A7%81%E0%A6%97%E0%A6%B2%E0%A6%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sita-rama-temple-kharar",
@@ -2331,10 +2427,18 @@
     "latitude": 26.299444,
     "longitude": 88.734722,
     "summary_en": "Bhadrakali Temple at Pandapara is an ancient Shakta temple located in the Pandapara area of Jalpaiguri district in northern West Bengal. Dedicated to Goddess Bhadrakali, it is a well-known local center of Kali worship and annual Kali Puja observances.",
-    "historical_claim": "Documented on Bengali Wikipedia and Wikidata as an ancient Kali temple situated at Pandapara in Jalpaiguri district.",
+    "historical_claim": "১৬৯৩ খ্রিষ্টাব্দে কোচবিহারের রাজা রূপনারায়ণ এই মন্দির প্রতিষ্ঠা করেন বলে মত থাকলেও অন্যমতে বৈকুণ্ঠপুরের রাজা দর্পদেব এই বিগ্রহের প্রতিষ্ঠাতা ছিলেন বলে মনে করা হয়।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AD%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AA%E0%A6%BE%E0%A6%A3%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১৬৯৩ খ্রিষ্টাব্দে কোচবিহারের রাজা রূপনারায়ণ এই মন্দির প্রতিষ্ঠা করেন বলে মত থাকলেও অন্যমতে বৈকুণ্ঠপুরের রাজা দর্পদেব এই বিগ্রহের প্রতিষ্ঠাতা ছিলেন বলে মনে করা হয়।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AD%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AA%E0%A6%BE%E0%A6%A3%E0%A7%8D%E0%A6%A1%E0%A6%BE%E0%A6%AA%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "singhabahini-temple-ghatal",
@@ -2388,10 +2492,18 @@
     "latitude": 23.178611,
     "longitude": 88.567222,
     "summary_en": "Siddheshwari Kali Temple is an ancient Shakta shrine in Ranaghat town, Nadia district, West Bengal, housing a three-foot touchstone (kashtipathar) image of Goddess Kali seated on a panchamundi asana with a white marble reclining Shiva. Revered locally as Rana Dakat's Kali, the temple is a major centre of Shakti worship and Kali Puja in the Ranaghat region.",
-    "historical_claim": "Local tradition traces the shrine's origin to the 16th century and records that Maharaja Krishnachandra Ray of Nadia formally reinstalled the deity and revived its worship, with folklore also linking it to saint-poet Ramprasad Sen.",
+    "historical_claim": "সিদ্ধেশ্বরী কালীমন্দির পশ্চিমবঙ্গের নদিয়া জেলার রাণাঘাট শহরে অবস্থিত একটি প্রাচীন কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B0%E0%A6%BE%E0%A6%A3%E0%A6%BE%E0%A6%98%E0%A6%BE%E0%A6%9F",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "সিদ্ধেশ্বরী কালীমন্দির পশ্চিমবঙ্গের নদিয়া জেলার রাণাঘাট শহরে অবস্থিত একটি প্রাচীন কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B0%E0%A6%BE%E0%A6%A3%E0%A6%BE%E0%A6%98%E0%A6%BE%E0%A6%9F",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sitalananda-shiva-temple-kshirpai",
@@ -2578,10 +2690,18 @@
     "latitude": 22.775556,
     "longitude": 88.329722,
     "summary_en": "Nistarini Kali Temple is a historic flat-roofed Shakta temple at Sheoraphuli in the Baidyabati urban area of Hooghly district. Inside the sanctum, the image of Goddess Nistarini Kali is installed upon a copper lotus pedestal over a panchamundi asana with Shiva reclining beneath her feet.",
-    "historical_claim": "Historical chronicles record that zamindar Harishchandra Roy of Sheoraphuli founded this pinnacle-less Kali temple in 1234 Bangabda (1827 CE) following the untimely passing of his wife.",
+    "historical_claim": "১২৩৪ বঙ্গাব্দে শেওড়াফুলির জমিদার হরিশ্চন্দ্র রায় তার স্ত্রীর অপমৃত্যুর পর চূড়াবিহীন নিস্তারিণী কালীমন্দির প্রতিষ্ঠা করেন।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A8%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A3%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B6%E0%A7%87%E0%A6%93%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%AB%E0%A7%81%E0%A6%B2%E0%A6%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১২৩৪ বঙ্গাব্দে শেওড়াফুলির জমিদার হরিশ্চন্দ্র রায় তার স্ত্রীর অপমৃত্যুর পর চূড়াবিহীন নিস্তারিণী কালীমন্দির প্রতিষ্ঠা করেন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A8%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A3%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B6%E0%A7%87%E0%A6%93%E0%A6%A1%E0%A6%BC%E0%A6%BE%E0%A6%AB%E0%A7%81%E0%A6%B2%E0%A6%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "madan-gopal-temple-bishnupur",
@@ -2616,10 +2736,18 @@
     "latitude": 22.786389,
     "longitude": 88.329444,
     "summary_en": "Bhadrakali Temple is an ancient at-chala Shakta temple in Baidyabati, Hooghly district. Its sanctum enshrines a two-foot black touchstone four-armed idol of Goddess Bhadrakali seated on a panchamundi asana, holding a sword and severed head with Shiva beneath her feet.",
-    "historical_claim": "Bengali regional records state that an ascetic established the deity in the 16th century and zamindar Manohar Roy of Sheoraphuli built the present at-chala temple in 1110 Bangabda (1703 CE).",
+    "historical_claim": "১১১০ বঙ্গাব্দে শেওড়াফুলির জমিদার মনোহর রায় আটচালা ভদ্রকালীমন্দির প্রতিষ্ঠা করেন।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AD%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AC%E0%A7%88%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%BE%E0%A6%9F%E0%A7%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১১১০ বঙ্গাব্দে শেওড়াফুলির জমিদার মনোহর রায় আটচালা ভদ্রকালীমন্দির প্রতিষ্ঠা করেন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AD%E0%A6%A6%E0%A7%8D%E0%A6%B0%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AC%E0%A7%88%E0%A6%A6%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%BE%E0%A6%9F%E0%A7%80",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gour-nitai-temple-bishnupur",
@@ -2768,10 +2896,18 @@
     "latitude": 23.785556,
     "longitude": 87.370556,
     "summary_en": "Pahareshwar Kali Temple is a historic Shmashan Kali and Shiva shrine located near the granite outcrops of Mama Bhagne Pahar in Dubrajpur, Birbhum district. The temple enshrines a twelve-foot-tall clay idol of Goddess Kali standing over reclining Shiva, sculpted annually from Durga Trayodashi and worshipped from Kali Puja through the following year.",
-    "historical_claim": "Local tradition attributes the foundation of this ancient shrine to the 16th century under the patronage of Raja Ramjiban Chowdhury of Birbhum.",
+    "historical_claim": "পাহাড়েশ্বর শ্মশানকালীমন্দির পশ্চিমবঙ্গের বীরভূম জেলার দুবরাজপুর শহরের নিকট মামা ভাগ্নে পাহাড় এ অবস্থিত একটি প্রাচীন শিব কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0_%E0%A6%B6%E0%A7%8D%E0%A6%AE%E0%A6%B6%E0%A6%BE%E0%A6%A8%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%A6%E0%A7%81%E0%A6%AC%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "পাহাড়েশ্বর শ্মশানকালীমন্দির পশ্চিমবঙ্গের বীরভূম জেলার দুবরাজপুর শহরের নিকট মামা ভাগ্নে পাহাড় এ অবস্থিত একটি প্রাচীন শিব কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A6%BE%E0%A6%B9%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0_%E0%A6%B6%E0%A7%8D%E0%A6%AE%E0%A6%B6%E0%A6%BE%E0%A6%A8%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%A6%E0%A7%81%E0%A6%AC%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A7%81%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "dhirdham-temple-darjeeling",
@@ -3661,10 +3797,18 @@
     "latitude": 22.896111,
     "longitude": 88.246111,
     "summary_en": "Anandabhairavi Temple at Sukharia in Balagarh block of Hooghly district is a grand 25-pinnacled (panchavimshati-ratna) Kali temple rising over 70 feet in height. Its outer walls feature sculpted figures of Rama, Sita, Jagaddhatri, and Radha-Krishna, while the sanctum houses a three-foot Kali image standing atop Shiva.",
-    "historical_claim": "Historical records document that Bireswar Mustafi constructed the Anandamoyee/Anandabhairavi Kali temple at Sukharia in 1813 CE.",
+    "historical_claim": "১৮১৩ খ্রিষ্টাব্দে বীরেশ্বর মুস্তাফি আনন্দময়ী কালীমন্দির নির্মাণ করান।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%A8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%AD%E0%A7%88%E0%A6%B0%E0%A6%AC%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B8%E0%A7%81%E0%A6%96%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১৮১৩ খ্রিষ্টাব্দে বীরেশ্বর মুস্তাফি আনন্দময়ী কালীমন্দির নির্মাণ করান।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%86%E0%A6%A8%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%AD%E0%A7%88%E0%A6%B0%E0%A6%AC%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B8%E0%A7%81%E0%A6%96%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "dakshina-kali-temple-bagnan-i-community-development-block",
@@ -6169,10 +6313,18 @@
     "latitude": 22.4142,
     "longitude": 88.2821,
     "summary_en": "BAPS Shri Swaminarayan Mandir at Bhasha 14 No. near Amtala in Bishnupur I block is a prominent Vaishnava temple complex along Diamond Harbour Road (NH 12), about 19 km south of central Kolkata. Opened to the public in 2014 under the guidance of Pramukh Swami Maharaj, it features carved stone shikharas and hosts regular Swaminarayan festivals and discourses.",
-    "historical_claim": "Opened in 2014 by BAPS Swaminarayan Sanstha, the temple commemorates the tradition that Bhagwan Swaminarayan passed through this region as Nilkanth Varni en route to Gangasagar.",
+    "historical_claim": "২০১৪ খ্রিস্টাব্দে আনুষ্ঠানিক পূজা-অর্চনার মধ্য দিয়ে সর্বসাধারণের জন্য উন্মুক্ত করা হয়।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80_%E0%A6%B8%E0%A7%8D%E0%A6%AC%E0%A6%BE%E0%A6%AE%E0%A7%80%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%95%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A4%E0%A6%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "২০১৪ খ্রিস্টাব্দে আনুষ্ঠানিক পূজা-অর্চনার মধ্য দিয়ে সর্বসাধারণের জন্য উন্মুক্ত করা হয়।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80_%E0%A6%B8%E0%A7%8D%E0%A6%AC%E0%A6%BE%E0%A6%AE%E0%A7%80%E0%A6%A8%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%A3_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%95%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A4%E0%A6%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kaikhali-shiv-temple-bishnupur-i-community-development-block",
@@ -8164,10 +8316,18 @@
     "latitude": 22.4051,
     "longitude": 88.219,
     "summary_en": "The Baba Baro Kachhari Temple at Jhikurberia near Bakhrahat in Bishnupur II block of South 24 Parganas district is a prominent rural Shaiva pilgrimage center located about 30 km from Kolkata. Devotees worship Lord Shiva here in his folk-revered form as Baba Baro Kachhari, gathering in large numbers on auspicious days and during annual fairs.",
-    "historical_claim": "Documented on Bengali Wikipedia as a longstanding folk-Shaiva shrine rooted in rural South 24 Parganas religious tradition, where Shiva is worshipped as Baba Baro Kachhari.",
+    "historical_claim": "বাবা বড় কাছারী মন্দির হল গ্রামবাংলার লৌকিক ধ্যানধারণা ও বিশ্বাসে প্রতিষ্ঠা পাওয়া হিন্দুদের পূজার্চনার স্থল।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%BE_%E0%A6%AC%E0%A6%A1%E0%A6%BC_%E0%A6%95%E0%A6%BE%E0%A6%9B%E0%A6%BE%E0%A6%B0%E0%A6%BF_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "বাবা বড় কাছারী মন্দির হল গ্রামবাংলার লৌকিক ধ্যানধারণা ও বিশ্বাসে প্রতিষ্ঠা পাওয়া হিন্দুদের পূজার্চনার স্থল।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%AC%E0%A6%BE_%E0%A6%AC%E0%A6%A1%E0%A6%BC_%E0%A6%95%E0%A6%BE%E0%A6%9B%E0%A6%BE%E0%A6%B0%E0%A6%BF_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "nimtala-shitala-temple-bishnupur-ii-community-development-block",
@@ -8487,10 +8647,18 @@
     "latitude": 26.381001,
     "longitude": 89.514153,
     "summary_en": "Siddheswari Kali Temple is an ancient south-facing octagonal Shakta shrine standing about thirty feet tall in Siddheswari village of Cooch Behar II CD block, Cooch Behar district, West Bengal. Its sanctum enshrines a six-inch metal four-armed idol of Goddess Kali seated atop Shiva on a lotus.",
-    "historical_claim": "Regional Bengali gazetteer and Wikipedia accounts document Siddheswari Kalibari as an ancient octagonal Kali temple of northern Bengal's Cooch Behar heritage.",
+    "historical_claim": "সিদ্ধেশ্বরী কালীমন্দির পশ্চিমবঙ্গের কোচবিহার জেলার সিদ্ধেশ্বরী নামক গ্রামে অবস্থিত একটি প্রাচীন কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%95%E0%A7%8B%E0%A6%9A%E0%A6%AC%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "সিদ্ধেশ্বরী কালীমন্দির পশ্চিমবঙ্গের কোচবিহার জেলার সিদ্ধেশ্বরী নামক গ্রামে অবস্থিত একটি প্রাচীন কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B8%E0%A6%BF%E0%A6%A6%E0%A7%8D%E0%A6%A7%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%95%E0%A7%8B%E0%A6%9A%E0%A6%AC%E0%A6%BF%E0%A6%B9%E0%A6%BE%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "terjipara-sarbajanin-bonbibi-temple-canning-ii-community-development-blo",
@@ -8506,10 +8674,18 @@
     "latitude": 22.3279,
     "longitude": 88.7059,
     "summary_en": "Terjipara Sarbajanin Bonbibi Temple in Canning II block of South 24 Parganas is a community shrine dedicated to Goddess Bonbibi, revered across the Sundarbans as the guardian of the forest. Annual winter puja and Bonbibi-r Pala recitals bring local villagers together in devotion.",
-    "historical_claim": "Rooted in the historic Sundarbans worship of Bonbibi as protector against the tiger-deity Dakshin Rai, the community shrine maintains traditional deltaic folk rituals.",
+    "historical_claim": "A major annual celebration dedicated to Bonbibi is the Jatal Puja, observed during the Bengali month of Magh.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bonbibi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A major annual celebration dedicated to Bonbibi is the Jatal Puja, observed during the Bengali month of Magh.",
+        "source_url": "https://en.wikipedia.org/wiki/Bonbibi",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "behulabari-makali-shitala-temple-canning-ii-community-development-block",
@@ -11717,10 +11893,18 @@
     "latitude": 22.200695,
     "longitude": 88.460601,
     "summary_en": "Mayda Kali Temple is a prominent Shakta temple situated in Mayda village of Jaynagar II CD block in South 24 Parganas district, West Bengal. Every year on Makar Sankranti (1st Magh), the temple hosts a major Gangasagar fair recognized as the third largest such fair in South 24 Parganas.",
-    "historical_claim": "Declared a protected heritage site by the West Bengal Heritage Commission (Wikidata Q67008129) and documented on Bengali Wikipedia for its regional pilgrimage fair.",
+    "historical_claim": "১১৭৬ বঙ্গাব্দে বড়িশার সাবর্ণ চৌধুরী আটচালা ময়দা কালীমন্দির প্রতিষ্ঠা করেন।",
     "evidence_level": "B",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%A6%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১১৭৬ বঙ্গাব্দে বড়িশার সাবর্ণ চৌধুরী আটচালা ময়দা কালীমন্দির প্রতিষ্ঠা করেন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%A6%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "hari-temple-jaynagar-ii-community-development-block",
@@ -18044,10 +18228,18 @@
     "latitude": 23.2475,
     "longitude": 87.858889,
     "summary_en": "Tarakshya Kali Temple at Sushunia (Tarasushuna) in Manteswar block, Purba Bardhaman district, houses a rare four-armed black touchstone (kashtipathar) image of Kali seated on a lotus and embracing Shiva, flanked by Jaya and Vijaya. The temple holds a Panchamundi asana inside and celebrates its grand annual Mahapuja on Champak Chaturdashi in the month of Jyeshtha.",
-    "historical_claim": "Worship of Tarakshya Kali has continued in Sushunia for roughly 400 years; local records note that Maharaja Tejchandra of Burdwan endowed 252 bighas of land for the temple's rituals, which gained further prominence under zamindar Debendranath Chattopadhyay.",
+    "historical_claim": "তারাক্ষ্যা কালীমন্দির পশ্চিমবঙ্গের পূর্ব বর্ধমান জেলার মন্তেশ্বর ব্লকের নিকটে শুশুনা বা তারাশুশুনা নামক গ্রামে অবস্থিত একটি প্রাচীন কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AF%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B8%E0%A7%81%E0%A6%B6%E0%A7%81%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "তারাক্ষ্যা কালীমন্দির পশ্চিমবঙ্গের পূর্ব বর্ধমান জেলার মন্তেশ্বর ব্লকের নিকটে শুশুনা বা তারাশুশুনা নামক গ্রামে অবস্থিত একটি প্রাচীন কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%8D%E0%A6%AF%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B8%E0%A7%81%E0%A6%B6%E0%A7%81%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "aatchala-shiva-temple-of-basu-family-manteswar-community-development-blo",
@@ -18101,10 +18293,18 @@
     "latitude": 23.425556,
     "longitude": 88.110833,
     "summary_en": "Chamunda Kali Temple at Manteswar in Purba Bardhaman district is an ancient Shakta shrine housing a striking three-eyed, dark-complexioned image of Goddess Chamunda. Bearing a damaru, spear, sword, and bowl in her right hands and slaying the demons Chanda and Munda with a trident in her left, the deity wears a garland of skulls.",
-    "historical_claim": "Documented in regional Bengali Shakta gazetteers as an ancient village shrine of Manteswar in Bardhaman preserving traditional iconographic worship of Goddess Chamunda.",
+    "historical_claim": "চামুন্ডা কালীমন্দির পশ্চিমবঙ্গের বর্ধমান জেলার মন্তেশ্বর নামক স্থানে অবস্থিত একটি প্রাচীন কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%BE%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "চামুন্ডা কালীমন্দির পশ্চিমবঙ্গের বর্ধমান জেলার মন্তেশ্বর নামক স্থানে অবস্থিত একটি প্রাচীন কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%9A%E0%A6%BE%E0%A6%AE%E0%A7%81%E0%A6%A8%E0%A7%8D%E0%A6%A1%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "dayamoyee-kali-temple-hugli-chuchura",
@@ -18234,10 +18434,18 @@
     "latitude": 22.764,
     "longitude": 88.008806,
     "summary_en": "Rajballabhi Temple is a renowned Shakta temple located in Rajbalhat of Jangipara CD block in Hooghly district, West Bengal. Goddess Durga is worshipped here as Rajballabhi Devi, the tutelary deity after whom the town of Rajbalhat is named.",
-    "historical_claim": "Bengali Wikipedia records that the temple was constructed in the 16th century by Maharaja Rudranarayan Raymukhuti of the historic Bhurshut kingdom.",
+    "historical_claim": "রাজবল্লভী কালীমন্দির পশ্চিমবঙ্গের হুগলি জেলার শ্রীরামপুর মহকুমার অন্তর্গত রাজবলহাট নামক স্থানে অবস্থিত একটি বিখ্যাত কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%AD%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%B2%E0%A6%B9%E0%A6%BE%E0%A6%9F",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "রাজবল্লভী কালীমন্দির পশ্চিমবঙ্গের হুগলি জেলার শ্রীরামপুর মহকুমার অন্তর্গত রাজবলহাট নামক স্থানে অবস্থিত একটি বিখ্যাত কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%AD%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AC%E0%A6%B2%E0%A6%B9%E0%A6%BE%E0%A6%9F",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "raj-rajeshwar-temple-jangipara-community-development-block",
@@ -18462,10 +18670,18 @@
     "latitude": 23.397522,
     "longitude": 88.364347,
     "summary_en": "Anu Mahaprabhu Mandir is the royal Vaishnava temple of the Manipur Rajbari in southern Nabadwip, enshrining a jackfruit-wood idol of Sri Chaitanya Mahaprabhu crafted in Manipuri style and originally worshipped by Princess Bimbabati Devi. Known for its Manipuri Vaishnava Raslila during Dol Jatra and its Rathayatra, the present navaratna spire was completed in 1972.",
-    "historical_claim": "According to Bengali Wikipedia and local records, the deity was brought to Nabadwip in 1798 by Manipur King Bhagyachandra, the temple was built in 1813 by Maharaj Chaurajit Singh, and it is declared a heritage site by the West Bengal Heritage Commission.",
+    "historical_claim": "অনু মহাপ্রভু মন্দিরের প্রাচীন মূর্তিটি ১৭৯৮ খ্রিষ্টাব্দে মনিপুর রাজ ভাগ্যচন্দ্র নবদ্বীপে নিয়ে এসেছিলেন।",
     "evidence_level": "B",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A6%A8%E0%A7%81_%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AD%E0%A7%81_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "অনু মহাপ্রভু মন্দিরের প্রাচীন মূর্তিটি ১৭৯৮ খ্রিষ্টাব্দে মনিপুর রাজ ভাগ্যচন্দ্র নবদ্বীপে নিয়ে এসেছিলেন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A6%A8%E0%A7%81_%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%AA%E0%A7%8D%E0%A6%B0%E0%A6%AD%E0%A7%81_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "nrisingha-temple-nabadwip-ward-no-13-nabadwip-municipality",
@@ -18538,10 +18754,18 @@
     "latitude": 23.411361,
     "longitude": 88.363889,
     "summary_en": "Buroshib Temple is an over-two-century-old Shaiva shrine in Buroshibtala, Ward No. 2 of Nabadwip, Nadia district, built in the Bengali navaratna (nine-pinnacled) architectural style. Its ancient sanctum of thin brick houses the venerated Buroshib idol, making it one of the most prominent Shaiva landmarks in the predominantly Vaishnava town.",
-    "historical_claim": "The original shrine was built before 1882 by Krishnakanta Shiromani, the present navaratna temple was erected in 1907 by Taraprasanna Chudamani (with a plaque recording renovation in 1316 BS), and it is declared a heritage site by the West Bengal Heritage Commission.",
+    "historical_claim": "বুড়োশিবের আদি প্রাচীন মন্দিরটি নবদ্বীপ পৌরসভার প্রথম কমিটির সদস্য কৃষ্ণকান্ত শিরোমণি ১৮৮২ খ্রিষ্টাব্দের পূর্বে প্রতিষ্ঠা করেন।",
     "evidence_level": "B",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A7%8B%E0%A6%B6%E0%A6%BF%E0%A6%AC_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%A8%E0%A6%AC%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "বুড়োশিবের আদি প্রাচীন মন্দিরটি নবদ্বীপ পৌরসভার প্রথম কমিটির সদস্য কৃষ্ণকান্ত শিরোমণি ১৮৮২ খ্রিষ্টাব্দের পূর্বে প্রতিষ্ঠা করেন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%81%E0%A6%A1%E0%A6%BC%E0%A7%8B%E0%A6%B6%E0%A6%BF%E0%A6%AC_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%A8%E0%A6%AC%E0%A6%A6%E0%A7%8D%E0%A6%AC%E0%A7%80%E0%A6%AA",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "hari-sobha-temple-nabadwip-ward-no-2-nabadwip-municipality",
@@ -18652,10 +18876,18 @@
     "latitude": 22.171704,
     "longitude": 88.420845,
     "summary_en": "Dhanwantari Temple, also known as Dhanwantari Kalibari, is a famous Shakta shrine in Majilpur (Ward No. 5, Jaynagar Majilpur) in South 24 Parganas district. Inside the sanctum, a three-eyed black touchstone idol of Dakshina Kali stands upon Shiva on an ornate wooden chariot-throne (ratha-singhasan).",
-    "historical_claim": "According to Bengali Wikipedia and local tradition, Tantric sadhaka Bhairabananda discovered the Dhanwantari Kali idol and established the temple in the 17th century; it is declared a heritage site by the West Bengal Heritage Commission.",
+    "historical_claim": "ধন্বন্তরী মন্দির হল ভারতের পশ্চিমবঙ্গ রাজ্যের দক্ষিণ চব্বিশ পরগণা জেলার মজিলপুর শহরে অবস্থিত একটি বিখ্যাত কালী মন্দির।",
     "evidence_level": "B",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A7%E0%A6%A8%E0%A7%8D%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ধন্বন্তরী মন্দির হল ভারতের পশ্চিমবঙ্গ রাজ্যের দক্ষিণ চব্বিশ পরগণা জেলার মজিলপুর শহরে অবস্থিত একটি বিখ্যাত কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A7%E0%A6%A8%E0%A7%8D%E0%A6%AC%E0%A6%A8%E0%A7%8D%E0%A6%A4%E0%A6%B0%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "jaychandi-temple-ward-no-9-jaynagar-majilpur-municipality",
@@ -18899,10 +19131,18 @@
     "latitude": 25.329486,
     "longitude": 88.710575,
     "summary_en": "Bolla Kali Temple is a prominent Shakta pilgrimage shrine located in Bolla village along the Balurghat–Malda highway in Dakshin Dinajpur district. It is famous across West Bengal and neighboring Bangladesh for its grand annual Kali Puja and four-day fair held on the Friday following Ras Purnima.",
-    "historical_claim": "Local tradition traces the shrine's origin over four centuries to a dream-revealed black stone worshipped as Kali, with the formal temple built in gratitude by zamindar Murari Mohan Chowdhury during the East India Company period.",
+    "historical_claim": "বোল্লা কালীমন্দির পশ্চিমবঙ্গের দক্ষিণ দিনাজপুর জেলার একটি বিখ্যাত কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%8B%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "বোল্লা কালীমন্দির পশ্চিমবঙ্গের দক্ষিণ দিনাজপুর জেলার একটি বিখ্যাত কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%8B%E0%A6%B2%E0%A7%8D%E0%A6%B2%E0%A6%BE_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-barackpore-north-24-parganas",
@@ -19032,10 +19272,18 @@
     "latitude": 24.479722,
     "longitude": 88.043611,
     "summary_en": "Petkati Kali Temple is an ancient Shakta temple situated in Domohani Kathalbari village of Jalpaiguri district, West Bengal. Dedicated to Goddess Kali, the shrine attracts devotees from surrounding villages, particularly during Kali Puja and Amavasya rituals.",
-    "historical_claim": "Documented on Bengali Wikipedia and Wikidata as an ancient Kali temple located at Domohani Kathalbari village in Jalpaiguri district.",
+    "historical_claim": "পেটকাটি কালীমন্দির পশ্চিমবঙ্গের জলপাইগুড়ি জেলার দোমহনী কাঁঠালবাড়ি গ্রামে অবস্থিত একটি প্রাচীন কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A7%87%E0%A6%9F%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BF_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "পেটকাটি কালীমন্দির পশ্চিমবঙ্গের জলপাইগুড়ি জেলার দোমহনী কাঁঠালবাড়ি গ্রামে অবস্থিত একটি প্রাচীন কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A7%87%E0%A6%9F%E0%A6%95%E0%A6%BE%E0%A6%9F%E0%A6%BF_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "bhavatarini-shmashanpith-kali-temple-purba-medinipur",
@@ -19108,10 +19356,18 @@
     "latitude": 22.379747,
     "longitude": 88.531511,
     "summary_en": "Gourdaha Maa Kali Temple, locally known as Gourdaha Kalibari or Gourdaha Mandirbari, is a Shakta shrine near Gourdaha railway station in the Canning subdivision of South 24 Parganas. Built in Bengali at-chala temple style, it serves as an active center of Goddess Kali worship for the surrounding region.",
-    "historical_claim": "Documented on Bengali Wikipedia as a local Shakta temple established by Tapan Kumar Roy and Nilima Roy in Gourdaha, South 24 Parganas.",
+    "historical_claim": "গৌড়দহ মা কালী মন্দির বা গৌড়দহ কালীবাড়ি হল ভারতবর্ষের পশ্চিমবঙ্গ রাজ্যের দক্ষিণ ২৪ পরগনা বা প্রস্তাবিত সুন্দরবন জেলায় অবস্থিত ক্যানিং মহকুমাধীন জীবনতলা থানা অন্তর্গত গৌড়দহ নগরে অবস্থিত একটি বিখ্যাত এবং জাগ্রত কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%97%E0%A7%8C%E0%A6%A1%E0%A6%BC%E0%A6%A6%E0%A6%B9_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "গৌড়দহ মা কালী মন্দির বা গৌড়দহ কালীবাড়ি হল ভারতবর্ষের পশ্চিমবঙ্গ রাজ্যের দক্ষিণ ২৪ পরগনা বা প্রস্তাবিত সুন্দরবন জেলায় অবস্থিত ক্যানিং মহকুমাধীন জীবনতলা থানা অন্তর্গত গৌড়দহ নগরে অবস্থিত একটি বিখ্যাত এবং জাগ্রত কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%97%E0%A7%8C%E0%A6%A1%E0%A6%BC%E0%A6%A6%E0%A6%B9_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0_%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "joyrampur-shiv-temple-south-24-parganas",
@@ -19127,10 +19383,18 @@
     "latitude": 22.373281,
     "longitude": 88.251661,
     "summary_en": "Joyrampur Shiv Temple, locally known as Khargeshwar Shiv Mandir, is a Shaiva shrine in Joyrampur village near Amtala in South 24 Parganas district. The at-chala temple houses a swayambhu Shiva linga, features a natmandir in front, and has a sacred pond to the south where devotees bathe before worship.",
-    "historical_claim": "According to Bengali Wikipedia and local tradition, the present at-chala temple was constructed in 1925 after a devotee from Kasba discovered a sword (kharga) and Shiva linga at the site in the 1880s.",
+    "historical_claim": "জয়রামপুর মন্দির বা জয়রামপুর শিব মন্দির ভারতের পশ্চিমবঙ্গ রাজ্যের দক্ষিণ চব্বিশ পরগনা জেলার আলিপুর মহকুমার বিষ্ণুপুর থানার আমতলা জনগণনা শহরের অন্তর্ভুক্ত জয়রামপুর গ্রামের শিব মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%B6%E0%A6%BF%E0%A6%AC_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "জয়রামপুর মন্দির বা জয়রামপুর শিব মন্দির ভারতের পশ্চিমবঙ্গ রাজ্যের দক্ষিণ চব্বিশ পরগনা জেলার আলিপুর মহকুমার বিষ্ণুপুর থানার আমতলা জনগণনা শহরের অন্তর্ভুক্ত জয়রামপুর গ্রামের শিব মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%AA%E0%A7%81%E0%A6%B0_%E0%A6%B6%E0%A6%BF%E0%A6%AC_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "mahamaya-mandir-raipur-bankura",
@@ -19146,10 +19410,18 @@
     "latitude": 22.792892,
     "longitude": 86.958722,
     "summary_en": "Mahamaya Mandir at Chandudanga village in Raipur, Bankura district, is an ancient Shakta temple dedicated to Kokamukha Mahamaya, a rare form of Goddess Durga. The temple is locally noted for its distinctive iconography and folk legends associated with the six-armed goddess.",
-    "historical_claim": "Regional royal family tradition attributes the founding of the temple around 1595 CE to Raja Krishna Singhadev, with subsequent patronage during the Chuar Rebellion under Raja Durjan Singh and local Malla rulers.",
+    "historical_claim": "রাজপরিবারের ভাষ্য অনুসারে, প্রায় ১৫৯৫ সালে রাজা কৃষ্ণ সিংহদেব স্বপ্নাদেশ পেয়ে চাঁদুডাঙ্গা জঙ্গলের এক ঝোপ থেকে দেবী মহামায়াকে উদ্ধার করেন এবং মন্দির প্রতিষ্ঠা করেন।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AA%E0%A7%81%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "রাজপরিবারের ভাষ্য অনুসারে, প্রায় ১৫৯৫ সালে রাজা কৃষ্ণ সিংহদেব স্বপ্নাদেশ পেয়ে চাঁদুডাঙ্গা জঙ্গলের এক ঝোপ থেকে দেবী মহামায়াকে উদ্ধার করেন এবং মন্দির প্রতিষ্ঠা করেন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%B9%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%B0%E0%A6%BE%E0%A6%87%E0%A6%AA%E0%A7%81%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "fatima-church-kolkata",
@@ -19222,10 +19494,18 @@
     "latitude": 23.73564,
     "longitude": 86.813072,
     "summary_en": "The Begunia Temple Complex, also known as the Siddheshwar Temple group, stands near the banks of the Barakar River at Barakar in Asansol. Four ancient stone rekha deuls survive from an original cluster of five, with the smallest fourth shrine widely regarded among the oldest stone deul structures in Bengal.",
-    "historical_claim": "Protected by the Archaeological Survey of India as a Monument of National Importance, with epigraphic records cited by Binoy Ghosh dating an inscription to 1382 Saka (1460 CE) and J. D. Beglar documenting the fifth ruined shrine.",
+    "historical_claim": "বরাকরে বরাকর নদের প্রায় কোল ঘেঁষে চারটি মন্দির একত্রে বেগুনিয়া মন্দিরগোষ্ঠী নামে পরিচিত।",
     "evidence_level": "A",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%87%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE_(%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%B0_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0_%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%AA%E0%A6%A4%E0%A7%8D%E0%A6%AF)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "বরাকরে বরাকর নদের প্রায় কোল ঘেঁষে চারটি মন্দির একত্রে বেগুনিয়া মন্দিরগোষ্ঠী নামে পরিচিত।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%87%E0%A6%97%E0%A7%81%E0%A6%A8%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE_(%E0%A6%AC%E0%A6%BE%E0%A6%82%E0%A6%B2%E0%A6%BE%E0%A6%B0_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0_%E0%A6%B8%E0%A7%8D%E0%A6%A5%E0%A6%BE%E0%A6%AA%E0%A6%A4%E0%A7%8D%E0%A6%AF)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "dunlop-sikh-sangat-gurdwara-kolkata",
@@ -20267,10 +20547,18 @@
     "latitude": 22.485833,
     "longitude": 88.339444,
     "summary_en": "Karunamoyee Kalibari is a historic Kali temple situated on the banks of the Adi Ganga in Tollygunge, Kolkata, near Mahanayak Uttam Kumar metro station. Its presiding black-stone idol of Goddess Kali and Shiva is carved from a single stone and seated on a panchamundi asana, surrounded by twelve Shiva temples, a Ganesha shrine, and a Ramakrishna shrine.",
-    "historical_claim": "Tradition attributes its founding to Nandadulal Roy Chowdhury of the Sabarna Roy Chowdhury zamindar family in memory of his seven-year-old daughter Karuna; listed as a Grade I Heritage Building by the Kolkata Municipal Corporation.",
+    "historical_claim": "করুণাময়ী কালীবাড়ি কলকাতার টালিগঞ্জ এলাকায় আদিগঙ্গার তীরে অবস্থিত একটি পুরনো কালীমন্দির।",
     "evidence_level": "B",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%B0%E0%A7%81%E0%A6%A3%E0%A6%BE%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF,_%E0%A6%9F%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "করুণাময়ী কালীবাড়ি কলকাতার টালিগঞ্জ এলাকায় আদিগঙ্গার তীরে অবস্থিত একটি পুরনো কালীমন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%B0%E0%A7%81%E0%A6%A3%E0%A6%BE%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF,_%E0%A6%9F%E0%A6%BE%E0%A6%B2%E0%A6%BF%E0%A6%97%E0%A6%9E%E0%A7%8D%E0%A6%9C",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kamarghat-dwadash-shiva-temple-ward-no-116-kolkata-municipal-corporation",
@@ -27981,10 +28269,18 @@
     "latitude": 23.0049,
     "longitude": 87.4929,
     "summary_en": "Dakat Kali Temple is an ancient folk-Shakta shrine in Maynapur village of Bankura district. Distinctively, rather than a conventional anthropomorphic statue, a trident mounted upon a skull motif is worshipped inside the sanctum as Goddess Kali.",
-    "historical_claim": "Documented in Bengali regional gazetteers and Wikipedia as an ancient Kali shrine of unknown founding date in Maynapur, Bankura district.",
+    "historical_claim": "ডাকাত কালীমন্দির পশ্চিমবঙ্গের বাঁকুড়া জেলার ময়নাপুর গ্রামে অবস্থিত একটি প্রাচীন কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A1%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%A4_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ডাকাত কালীমন্দির পশ্চিমবঙ্গের বাঁকুড়া জেলার ময়নাপুর গ্রামে অবস্থিত একটি প্রাচীন কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A1%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A6%A4_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AE%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%BE%E0%A6%AA%E0%A7%81%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "siva-temple-ramnagar-birbhum",
@@ -28133,10 +28429,18 @@
     "latitude": 22.901463,
     "longitude": 87.656203,
     "summary_en": "Baidyabari Kali Temple in Sripur village adjacent to Kamarpukur in Hooghly district is a revered family-founded Shakta shrine where the goddess is worshipped in the form of Chamunda. The temple is renowned locally for its strict hereditary rituals and deep devotional association with the Kamarpukur region.",
-    "historical_claim": "Attributed by local and Bengali Wikipedia records to a roughly 400-year-old tradition initiated by Ramtarak Gupta, a Brahmin physician remembered as the childhood doctor of Sri Ramakrishna.",
+    "historical_claim": "তার বাড়ির ১০০ মিটারের মধ্যেই তারই প্রতিষ্ঠিত মন্দিরে দেবী চামুণ্ডারূপে পূজিতা হন।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%B0_%E0%A6%AC%E0%A7%88%E0%A6%A6%E2%80%8D%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%B0_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "তার বাড়ির ১০০ মিটারের মধ্যেই তারই প্রতিষ্ঠিত মন্দিরে দেবী চামুণ্ডারূপে পূজিতা হন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%95%E0%A6%BE%E0%A6%AE%E0%A6%BE%E0%A6%B0%E0%A6%AA%E0%A7%81%E0%A6%95%E0%A7%81%E0%A6%B0%E0%A7%87%E0%A6%B0_%E0%A6%AC%E0%A7%88%E0%A6%A6%E2%80%8D%E0%A7%8D%E0%A6%AF%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A6%BF%E0%A6%B0_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "harirampur-shiva-temple-hooghly",
@@ -28285,10 +28589,18 @@
     "latitude": 23.700278,
     "longitude": 88.041389,
     "summary_en": "The Bahula Shakti Peetha Temple at Ketugram near the Ajay River in Purba Bardhaman district is venerated as one of the 51 sacred Shakti Peethas of Hinduism. According to Shakta Puranic tradition, the left arm of Goddess Sati fell here, where Devi is worshipped as Maa Bahula alongside Kartikeya and Ganesha, with Shiva as Bhiruk Bhairav.",
-    "historical_claim": "Recognized by West Bengal Tourism and Bengali Shakta peetha texts as one of the 51 Shakti Peethas of Bengal, located at Ketugram in Katwa subdivision of Purba Bardhaman.",
+    "historical_claim": "সত্য যুগে দক্ষ যজ্ঞে সতী শিবের নিন্দা সহ্য করতে না পেরে আত্মাহুতি দেন।",
     "evidence_level": "B",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%87%E0%A6%B9%E0%A7%81%E0%A6%B2%E0%A6%BE_%E0%A6%B6%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%AA%E0%A7%80%E0%A6%A0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "সত্য যুগে দক্ষ যজ্ঞে সতী শিবের নিন্দা সহ্য করতে না পেরে আত্মাহুতি দেন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%87%E0%A6%B9%E0%A7%81%E0%A6%B2%E0%A6%BE_%E0%A6%B6%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%AA%E0%A7%80%E0%A6%A0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "brindabon-chandra-jiu-temple-nabadwip",
@@ -28380,10 +28692,18 @@
     "latitude": 23.5405,
     "longitude": 87.8973,
     "summary_en": "Ujani Mangalchandi Temple in Purba Bardhaman district is one of the 51 Shakti Peethas of Hinduism, where Sati's right wrist is revered as having fallen. Presiding as Goddess Mangalchandika alongside Shiva as Kapilambar Bhairava, the shrine draws devotees from across Bengal on Tuesdays, Saturdays, Durga Puja, Kali Puja, and Maha Shivaratri.",
-    "historical_claim": "Recognised in the Peethanirnaya Tantra and Bengali Shakta pilgrimage tradition as the Ujani Shakti Peetha located about 16 km from Guskara in Purba Bardhaman.",
+    "historical_claim": "মঙ্গল চন্ডী মন্দির বা উজ্জনি শক্তি পীঠ ভারতের পশ্চিমবঙ্গের বর্ধমান জেলার উজ্জনি গ্রামে অবস্থিত।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%E0%A6%9A%E0%A6%A3%E0%A7%8D%E0%A6%A1%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "মঙ্গল চন্ডী মন্দির বা উজ্জনি শক্তি পীঠ ভারতের পশ্চিমবঙ্গের বর্ধমান জেলার উজ্জনি গ্রামে অবস্থিত।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AE%E0%A6%99%E0%A7%8D%E0%A6%97%E0%A6%B2%E0%A6%9A%E0%A6%A3%E0%A7%8D%E0%A6%A1%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "bahula-shakti-peetha-ketugram-purba-bardhaman",
@@ -28418,10 +28738,18 @@
     "latitude": 26.6505,
     "longitude": 88.6236,
     "summary_en": "Bhramari Devi Temple, revered as the Trisrota Shakti Peetha in Jalpaiguri district of northern West Bengal, is located near the three-stream course of the Teesta River. Counted among the 51 Shakti Peethas where Sati's left leg is believed to have fallen, it is one of North Bengal's foremost Shakta pilgrimage centres.",
-    "historical_claim": "Identified in Shakta Peetha texts and regional North Bengal tradition as the Trisrota Shakti Peetha dedicated to Goddess Bhramari Devi along the Teesta basin.",
+    "historical_claim": "ভ্রামরী দেবী মন্দির ভারতের পশ্চিমবঙ্গের জলপাইগুড়ি জেলার ধুপগুড়ি ব্লকের তিস্তা নদীর তীরে পুরনো শালবাড়িতে অবস্থিত।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AD%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%B0%E0%A7%80_%E0%A6%A6%E0%A7%87%E0%A6%AC%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ভ্রামরী দেবী মন্দির ভারতের পশ্চিমবঙ্গের জলপাইগুড়ি জেলার ধুপগুড়ি ব্লকের তিস্তা নদীর তীরে পুরনো শালবাড়িতে অবস্থিত।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AD%E0%A7%8D%E0%A6%B0%E0%A6%BE%E0%A6%AE%E0%A6%B0%E0%A7%80_%E0%A6%A6%E0%A7%87%E0%A6%AC%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "maa-manasa-temple-jakpur-paschim-medinipur",
@@ -28874,10 +29202,18 @@
     "latitude": 22.499205,
     "longitude": 88.317345,
     "summary_en": "Siddheswari Kali Temple is a historic Shakta landmark situated along Diamond Harbour Road in Behala, South Kolkata, bordering the South 24 Parganas corridor. Listed among Behala's notable heritage shrines, the temple is over a century old and draws large congregations on Kali Puja, Amavasya nights, and Tuesdays and Saturdays.",
-    "historical_claim": "Cited in the Bengali Wikipedia article on Behala as one of the locality's principal historic shrines, with Wikimedia Commons documentation noting the temple is over 120 years old.",
+    "historical_claim": "বর্তমানে উক্ত পৌরসংস্থার ১১৮, ১১৯, ১২০, ১২১, ১২২, ১২৩, ১২৪, ১২৫, ১২৬, ১২৭, ১২৮, ১২৯, ১৩০, ১৩১ ও ১৩২ নং ওয়ার্ডগুলি বেহালা অঞ্চলের অন্তর্ভুক্ত।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%87%E0%A6%B9%E0%A6%BE%E0%A6%B2%E0%A6%BE,_%E0%A6%95%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A4%E0%A6%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "বর্তমানে উক্ত পৌরসংস্থার ১১৮, ১১৯, ১২০, ১২১, ১২২, ১২৩, ১২৪, ১২৫, ১২৬, ১২৭, ১২৮, ১২৯, ১৩০, ১৩১ ও ১৩২ নং ওয়ার্ডগুলি বেহালা অঞ্চলের অন্তর্ভুক্ত।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A7%87%E0%A6%B9%E0%A6%BE%E0%A6%B2%E0%A6%BE,_%E0%A6%95%E0%A6%B2%E0%A6%95%E0%A6%BE%E0%A6%A4%E0%A6%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sanyasi-shiva-temple-silpara-behala",
@@ -29045,10 +29381,18 @@
     "latitude": 26.32114,
     "longitude": 89.43652,
     "summary_en": "Boro Debi Bari in Cooch Behar is the historic royal Shakta shrine of Goddess Boro Debi, the tutelary deity (kuladevi) of the Koch Bihar dynasty. Worshipped in a striking crimson ten-armed Mahishasuramardini form accompanied by both a lion and a tiger, the deity's annual Durga Puja is one of North Bengal's most revered royal religious traditions.",
-    "historical_claim": "Local historical tradition recorded in Bengali Wikipedia attributes the origin of Boro Debi worship to Maharaja Biswa Singha over 400 years ago, with royal patronage formalized around 1600 CE.",
+    "historical_claim": "স্থানীয় কিংবদন্তি অনুসারে কোচবিহারের বড় দেবীর আরাধনা আনুমানিক ৪০০ বছরের পুরনো।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%A1%E0%A6%BC_%E0%A6%A6%E0%A7%87%E0%A6%AC%E0%A7%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "স্থানীয় কিংবদন্তি অনুসারে কোচবিহারের বড় দেবীর আরাধনা আনুমানিক ৪০০ বছরের পুরনো।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%A1%E0%A6%BC_%E0%A6%A6%E0%A7%87%E0%A6%AC%E0%A7%80",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "assam-bangiya-saraswat-math-halisahar",
@@ -29368,10 +29712,18 @@
     "latitude": 22.204,
     "longitude": 88.4283,
     "summary_en": "Dharmaraj Temple in Baharu is an ancient folk-Hindu shrine of the Yogi community located in Jaynagar I block of South 24 Parganas district, West Bengal. Housing a traditional image of Dharmaraj (Dharma Thakur) inside a tiled earthen sanctuary, it draws large crowds of devotees during the annual Vaishakhi Buddha Purnima festival.",
-    "historical_claim": "Documented in Bengali Wikipedia as a longstanding Yogi-community temple of Dharmaraj in Baharu with annual Vaishakhi Purnima worship.",
+    "historical_claim": "ধর্মরাজ মন্দির হল পশ্চিমবঙ্গের দক্ষিণ চব্বিশ পরগণা জেলার জয়নগর থানার বহড়ু গ্রামে অবস্থিত যোগী সম্প্রদায়ের একটি মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A7%E0%A6%B0%E0%A7%8D%E0%A6%AE%E0%A6%B0%E0%A6%BE%E0%A6%9C_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AC%E0%A6%B9%E0%A6%A1%E0%A6%BC%E0%A7%81",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ধর্মরাজ মন্দির হল পশ্চিমবঙ্গের দক্ষিণ চব্বিশ পরগণা জেলার জয়নগর থানার বহড়ু গ্রামে অবস্থিত যোগী সম্প্রদায়ের একটি মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A7%E0%A6%B0%E0%A7%8D%E0%A6%AE%E0%A6%B0%E0%A6%BE%E0%A6%9C_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%AC%E0%A6%B9%E0%A6%A1%E0%A6%BC%E0%A7%81",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ambulinga-shiva-temple-chhatrabhog-south-24-parganas",
@@ -29520,10 +29872,18 @@
     "latitude": 22.586777,
     "longitude": 88.355047,
     "summary_en": "Pute Kali Mandir is a historic Shakta temple located on Kalikrishna Tagore Street beside Tarasundari Park in the Burrabazar quarter of North Kolkata. Built in traditional Bengali char-chala style with three pinnacles bearing chakra, trishula, and flag emblems, the temple features an underground chamber beneath the sanctum and enshrines a revered six-inch murti of Goddess Kali.",
-    "historical_claim": "According to Bengali Wikipedia and local heritage accounts (Wikidata Q16345797), the temple was established by tantrik Manikchandra Bandyopadhyay in old Burrabazar.",
+    "historical_claim": "পুঁটেকালী মন্দির হল কলকাতার বড়োবাজার অঞ্চলে কালীকৃষ্ণ ঠাকুর স্ট্রিটে তারাসুন্দরী পার্কের পাশে অবস্থিত একটি পুরনো কালীমন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A7%81%E0%A6%81%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "পুঁটেকালী মন্দির হল কলকাতার বড়োবাজার অঞ্চলে কালীকৃষ্ণ ঠাকুর স্ট্রিটে তারাসুন্দরী পার্কের পাশে অবস্থিত একটি পুরনো কালীমন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AA%E0%A7%81%E0%A6%81%E0%A6%9F%E0%A7%87%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "nistarini-kalibari-simla-kolkata",
@@ -29539,10 +29899,18 @@
     "latitude": 22.5886,
     "longitude": 88.367235,
     "summary_en": "Nistarini Kalibari is a nineteenth-century Shakta temple situated at 25 Bethune Row in the historic Simla neighbourhood of North Kolkata. The sanctum enshrines a stone murti of Goddess Kali sculpted in Varanasi after the Bhavatarini image of Dakshineswar, and daily worship continues under the stewardship of The Ishwarchandra Nan Debottar Trust.",
-    "historical_claim": "Documented in Bengali Wikipedia (Wikidata Q16345719) as having been consecrated on Rathayatra day in 1865 by Ishwarchandra Nan after receiving the Varanasi-carved idol from neighbour Krishnachandra Singha.",
+    "historical_claim": "১৮৬৫ সালে রথযাত্রার দিন ঈশ্বরচন্দ্র নান এই মন্দিরটি প্রতিষ্ঠা করেন।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A8%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A3%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১৮৬৫ সালে রথযাত্রার দিন ঈশ্বরচন্দ্র নান এই মন্দিরটি প্রতিষ্ঠা করেন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A8%E0%A6%BF%E0%A6%B8%E0%A7%8D%E0%A6%A4%E0%A6%BE%E0%A6%B0%E0%A6%BF%E0%A6%A3%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AC%E0%A6%BE%E0%A6%A1%E0%A6%BC%E0%A7%80",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "dwadash-shiva-temples-barisha-kolkata",
@@ -29672,10 +30040,18 @@
     "latitude": 23.587,
     "longitude": 88.2641,
     "summary_en": "Gopinath Temple at Agradwip is a renowned Gaudiya Vaishnava shrine situated along the Bhagirathi river in Katwa II block, Purba Bardhaman district. Revered across Bengal as one of the premier historical Krishna shrines of the Nadia-Bardhaman Vaishnava belt, it hosts the famed annual Gopinath Mela and Barodol celebrations drawing thousands of pilgrims.",
-    "historical_claim": "Bengali historical accounts of the Nadia royal family and Barodol festival record the celebrated Gopinath deity of Agradwip as a major 16th-18th century Vaishnava shrine that was even briefly carried off by Raja Nabakrishna Deb of Shobhabazar during Maharaja Krishnachandra's later years before being restored.",
+    "historical_claim": "নদিয়া রাজপরিবার বা নবদ্বীপ রাজবংশ ভট্টনারায়ণ নামক ব্রাহ্মণের বংশজাত বলে দাবি করে, যিনি বাংলার রাজা আদিশূর কর্তৃক বিশুদ্ধতার (কৌলিক) আচরণে নির্বাচিত হয়েছিলেন।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A8%E0%A6%A6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "নদিয়া রাজপরিবার বা নবদ্বীপ রাজবংশ ভট্টনারায়ণ নামক ব্রাহ্মণের বংশজাত বলে দাবি করে, যিনি বাংলার রাজা আদিশূর কর্তৃক বিশুদ্ধতার (কৌলিক) আচরণে নির্বাচিত হয়েছিলেন।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%A8%E0%A6%A6%E0%A6%BF%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%B0%E0%A6%BE%E0%A6%9C%E0%A6%AA%E0%A6%B0%E0%A6%BF%E0%A6%AC%E0%A6%BE%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "nangteswar-shiva-temple-babladihi-purba-bardhaman",
@@ -30223,10 +30599,18 @@
     "latitude": 22.72919,
     "longitude": 87.86656,
     "summary_en": "Ratnavali Shakti Peetha, locally revered as Anandamayee Shakti Peetha, is a sacred Shakta pilgrimage site on the banks of the Ratnakar River in Khanakul-Krishnanagar, Hooghly district. Considered one of the 51 Shakti Peethas where Goddess Sati's right shoulder is believed to have fallen, it draws devotees from across Bengal, especially during Durga Puja and Kali Puja.",
-    "historical_claim": "According to Bengali Shakta tradition documented on Wikipedia (Q64358987), the renowned 16th-century tantric scholar Krishnananda Agamavagisha practiced sadhana at this riverfront peetha.",
+    "historical_claim": "রত্নাবলী শক্তিপীঠ ভারতের পশ্চিমবঙ্গে হুগলি জেলার রত্নাকর নদীর তীরে খানকুল-কৃষ্ণনগরে অবস্থিত।এটি স্থানীয়ভাবে আনন্দময়ী শক্তিপীঠ নামে পরিচিত।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B0%E0%A6%A4%E0%A7%8D%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A6%B2%E0%A7%80_%E0%A6%B6%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%AA%E0%A7%80%E0%A6%A0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "রত্নাবলী শক্তিপীঠ ভারতের পশ্চিমবঙ্গে হুগলি জেলার রত্নাকর নদীর তীরে খানকুল-কৃষ্ণনগরে অবস্থিত।এটি স্থানীয়ভাবে আনন্দময়ী শক্তিপীঠ নামে পরিচিত।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B0%E0%A6%A4%E0%A7%8D%E0%A6%A8%E0%A6%BE%E0%A6%AC%E0%A6%B2%E0%A7%80_%E0%A6%B6%E0%A6%95%E0%A7%8D%E0%A6%A4%E0%A6%BF%E0%A6%AA%E0%A7%80%E0%A6%A0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "bishalakshmi-kali-temple-titagarh-north-24-parganas",
@@ -30242,10 +30626,18 @@
     "latitude": 22.74,
     "longitude": 88.37,
     "summary_en": "Bishalakshmi Kali Temple is an old Shakta shrine in the municipal town of Titagarh, North 24 Parganas, within the Kolkata metropolitan belt. Dedicated to Goddess Bishalakshmi in her Kali aspect, the temple is a well-known local pilgrimage center for daily Shakta worship and annual Kali Puja celebrations.",
-    "historical_claim": "Documented on Bengali Wikipedia and Wikidata (Q19741698) as an old Kali temple situated in Titagarh, North 24 Parganas.",
+    "historical_claim": "বিশালাক্ষী কালীমন্দির পশ্চিমবঙ্গের উত্তর চব্বিশ পরগনা জেলার টিটাগড় শহরের একটি সুপ্রাচীন কালী মন্দির।",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%9F%E0%A6%BF%E0%A6%9F%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "বিশালাক্ষী কালীমন্দির পশ্চিমবঙ্গের উত্তর চব্বিশ পরগনা জেলার টিটাগড় শহরের একটি সুপ্রাচীন কালী মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BF%E0%A6%B6%E0%A6%BE%E0%A6%B2%E0%A6%BE%E0%A6%95%E0%A7%8D%E0%A6%B7%E0%A7%80_%E0%A6%95%E0%A6%BE%E0%A6%B2%E0%A7%80%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0,_%E0%A6%9F%E0%A6%BF%E0%A6%9F%E0%A6%BE%E0%A6%97%E0%A6%A1%E0%A6%BC",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sripat-bharatpur-murshidabad",
@@ -30261,10 +30653,18 @@
     "latitude": 23.8881,
     "longitude": 88.08329,
     "summary_en": "Sripat Bharatpur is a revered Gaudiya Vaishnava seat (Sripat) in Bharatpur village of Kandi subdivision, Murshidabad district. It attracts Vaishnava pilgrims from across West Bengal for kirtan, Mahotsav gatherings, and devotional observances honoring the lineage of Chaitanya Mahaprabhu's associates.",
-    "historical_claim": "Documented on Bengali Wikipedia as an important Gaudiya Vaishnava Sripat in Murshidabad associated with Srila Gadadhara Pandita and Sri Nayanananda Prabhu.",
+    "historical_claim": "‌‌\" শ্রীল পন্ডিত গদাধর প্রভু স্মরণম্ \", \" শ্রী শ্রী নয়নানন্দ প্রভু সহায়ম্ \"",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A6%BE%E0%A6%9F_%E0%A6%AD%E0%A6%B0%E0%A6%A4%E0%A6%AA%E0%A7%81%E0%A6%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "‌‌\" শ্রীল পন্ডিত গদাধর প্রভু স্মরণম্ \", \" শ্রী শ্রী নয়নানন্দ প্রভু সহায়ম্ \"",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%B6%E0%A7%8D%E0%A6%B0%E0%A7%80%E0%A6%AA%E0%A6%BE%E0%A6%9F_%E0%A6%AD%E0%A6%B0%E0%A6%A4%E0%A6%AA%E0%A7%81%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "parul-jorbangla-temple-arambagh-hooghly",

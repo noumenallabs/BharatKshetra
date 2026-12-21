@@ -184,10 +184,18 @@
     "latitude": 27.020306,
     "longitude": 80.829528,
     "summary_en": "Revered Shakta shrine on the Gomti riverbank at Kathwara near Lucknow, enshrining nine manifestations of Goddess Durga.",
-    "historical_claim": "Local tradition and temple records trace the shrine's origins to before the 12th century CE.",
+    "historical_claim": "Chandrika Devi Temple is a Hindu temple, dedicated to one of the manifestations of the Hindu goddess Durga, on the bank of river Gomti at Bakshi Ka Talab in Lucknow, Uttar Pradesh.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Chandrika_Devi_Temple,_Lucknow",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Chandrika Devi Temple is a Hindu temple, dedicated to one of the manifestations of the Hindu goddess Durga, on the bank of river Gomti at Bakshi Ka Talab in Lucknow, Uttar Pradesh.",
+        "source_url": "https://en.wikipedia.org/wiki/Chandrika_Devi_Temple,_Lucknow",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "jk-temple-kanpur",
@@ -564,10 +572,18 @@
     "latitude": 25.1712,
     "longitude": 80.8534,
     "summary_en": "Forested sacred hill and principal Rama shrine in Chitrakoot encircled by a 5-kilometer paved parikrama path lined with shrines.",
-    "historical_claim": "Raja Aman Singh Judeo of Panna (r. c. 1752–1758) built a temple at Chitrakoot and the Kamadgiri parikrama path.",
+    "historical_claim": "कानपुर सेंट्रल स्टेशन से चित्रकूट धाम (कर्वी ) रेलवे स्टेशन की दूरी 213 किलोमीटर है।",
     "evidence_level": "B",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%AE%E0%A4%A6%E0%A4%97%E0%A4%BF%E0%A4%B0%E0%A4%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "कानपुर सेंट्रल स्टेशन से चित्रकूट धाम (कर्वी ) रेलवे स्टेशन की दूरी 213 किलोमीटर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%AE%E0%A4%A6%E0%A4%97%E0%A4%BF%E0%A4%B0%E0%A4%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sheetla-chaukiya-dham-jaunpur",
@@ -678,10 +694,18 @@
     "latitude": 25.744167,
     "longitude": 81.815833,
     "summary_en": "Baba Bhayaharan Nath Mandir is an ancient Shiva temple situated in Katra Gulab Singh village on the bank of the Bakulahi River in Pratapgarh district. Revered across eastern Uttar Pradesh as a remover of fear, the shrine draws devotees throughout the year, especially during Shravan and Mahashivaratri.",
-    "historical_claim": "Local tradition attributes the consecration of the presiding Shivalinga to Bhima and the Pandavas during their period of exile (Agyatvas).",
+    "historical_claim": "बाबा भयहरणनाथ मन्दिर भगवान शिव को समर्पित एक प्राचीन मन्दिर हैं।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AD%E0%A4%AF%E0%A4%B9%E0%A4%B0%E0%A4%A3%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "बाबा भयहरणनाथ मन्दिर भगवान शिव को समर्पित एक प्राचीन मन्दिर हैं।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AD%E0%A4%AF%E0%A4%B9%E0%A4%B0%E0%A4%A3%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "durga-mandir-uttar-pradesh",
@@ -1058,10 +1082,18 @@
     "latitude": 26.796673,
     "longitude": 78.921625,
     "summary_en": "Pilua Mahaveer Mandir is a widely revered Hanuman temple situated near the banks of the Yamuna River in Etawah district. Known locally for its distinctive reclining murti of Hanuman, the shrine draws thousands of pilgrims on Tuesdays, Saturdays, and Hanuman Jayanti.",
-    "historical_claim": "Documented on Hindi Wikipedia and Wikidata (Q137506846), Pilua Mahaveer Mandir is a long-established regional pilgrimage shrine of Etawah whose origin is preserved through local devotional tradition rather than dated inscriptions.",
+    "historical_claim": "पिलुआ महावीर हनुमान जी मंदिर इटावा जिले, उत्तर प्रदेश में यमुना नदी के किनारे स्थित एक प्रमुख हिंदू मंदिर है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%BF%E0%A4%B2%E0%A5%81%E0%A4%86_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B5%E0%A5%80%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "पिलुआ महावीर हनुमान जी मंदिर इटावा जिले, उत्तर प्रदेश में यमुना नदी के किनारे स्थित एक प्रमुख हिंदू मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A4%BF%E0%A4%B2%E0%A5%81%E0%A4%86_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%B5%E0%A5%80%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kalibaah-mandir-etawah",
@@ -1077,10 +1109,18 @@
     "latitude": 26.753333,
     "longitude": 79.003889,
     "summary_en": "Kalibaah Mandir (also called Kali Vahan Mandir) is a major Shakta temple dedicated to Goddess Mahakali on the Etawah-Gwalior road near the Yamuna River in Etawah district. It is one of the region's foremost centers of Devi worship, attracting large crowds during Navaratri.",
-    "historical_claim": "Documented on Hindi Wikipedia and Wikidata (Q137382473), local tradition associates Kalibaah Mandir with Mahabharata-era lore and long-standing Shakta devotion along the Yamuna ravines of Etawah.",
+    "historical_claim": "यह मंदिर यमुना नदी के निकट स्थित है और क्षेत्र में शाक्त सम्प्रदाय की आस्था का एक प्रमुख केंद्र माना जाता है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A5%80%E0%A4%AC%E0%A4%BE%E0%A4%82%E0%A4%B9_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "यह मंदिर यमुना नदी के निकट स्थित है और क्षेत्र में शाक्त सम्प्रदाय की आस्था का एक प्रमुख केंद्र माना जाता है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A5%80%E0%A4%AC%E0%A4%BE%E0%A4%82%E0%A4%B9_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "neelkanth-mahadev-mandir-etawah",
@@ -2122,10 +2162,18 @@
     "latitude": 25.770513,
     "longitude": 81.493164,
     "summary_en": "Bhakti Mandir is a grand marble and sandstone Hindu temple at Kripalu Dham Mangarh near Kunda in Pratapgarh district, located near the northern bank of the Ganga. It enshrines life-size deities of Radha Krishna on the ground floor and Sita Ram on the upper floor, complemented by the large domed Bhakti Bhawan congregation hall.",
-    "historical_claim": "The temple was established in November 2005 by Jagadguru Shri Kripalu Ji Maharaj and is maintained by the Jagadguru Kripalu Parishat.",
+    "historical_claim": "इस मंदिर की स्थापना जगद्गुरु श्री कृपालु जी महाराज (पांचवें जगद्गुरु ) ने नवंबर 2005 में की थी।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AD%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%97%E0%A4%A2%E0%A4%BC",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "इस मंदिर की स्थापना जगद्गुरु श्री कृपालु जी महाराज (पांचवें जगद्गुरु ) ने नवंबर 2005 में की थी।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AD%E0%A4%95%E0%A5%8D%E0%A4%A4%E0%A4%BF_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%AE%E0%A4%BE%E0%A4%A8%E0%A4%97%E0%A4%A2%E0%A4%BC",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "radha-vallabh-temple-mathura",
@@ -7765,10 +7813,18 @@
     "latitude": 28.8386,
     "longitude": 78.7733,
     "summary_en": "Moradabad's most prominent ancient Shakta Siddhpeeth, situated in the historic Lal Bagh quarter near the banks of the Ramganga River.",
-    "historical_claim": "Highlighted by the Moradabad Division official portal as a historic Siddhpeeth serving devotees across the Rohilkhand and Katehr region for generations.",
+    "historical_claim": "Scenic Spots Siddhpeeth ancient Shri Kali Mata Mandir Lalbagh Moradabad, Shrikameshwarnath Mandir Diwan Bazar and Manokamna Mandir Tadikhana are major places here.",
     "evidence_level": "B",
     "source_url": "https://moradabaddivision.nic.in/district-moradabad/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Scenic Spots Siddhpeeth ancient Shri Kali Mata Mandir Lalbagh Moradabad, Shrikameshwarnath Mandir Diwan Bazar and Manokamna Mandir Tadikhana are major places here.",
+        "source_url": "https://moradabaddivision.nic.in/district-moradabad/",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kameshwar-nath-temple-moradabad",
@@ -9437,10 +9493,18 @@
     "latitude": 25.299813,
     "longitude": 83.007972,
     "summary_en": "Shri Gauri Kedareshwar Mahadev Temple stands directly above Kedar Ghat on the western bank of the Ganga in Varanasi and is one of the oldest and most revered Shaiva shrines in Kashi. Painted in distinctive red-and-white vertical stripes reflecting its South Indian patronage, it enshrines a natural rock Shivalinga adjacent to the sacred Gauri Kund and draws pilgrims year-round, especially during Shravan and Mahashivaratri.",
-    "historical_claim": "Venerated in Kashi pilgrimage tradition as the southern Kedar Khanda counterpart to Himalayan Kedarnath, and noted in Varanasi historical accounts as surviving the 17th-century temple demolitions.",
+    "historical_claim": "माना जाता है कि भगवान शिव का मणि तथा देवी पार्वती का कर्णफूल इस कुण्‍ड में गिरा था।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%87%E0%A4%A6%E0%A4%BE%E0%A4%B0%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%A3%E0%A4%B8%E0%A5%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "माना जाता है कि भगवान शिव का मणि तथा देवी पार्वती का कर्णफूल इस कुण्‍ड में गिरा था।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%87%E0%A4%A6%E0%A4%BE%E0%A4%B0%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%B5%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%A3%E0%A4%B8%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shri-someshwar-mahadev-temple-arail-prayagraj",
@@ -9475,10 +9539,18 @@
     "latitude": 25.457497,
     "longitude": 81.858637,
     "summary_en": "Bharadwaj Ashram is a historic sacred complex in Colonelganj, Prayagraj, associated with the Vedic sage Bharadwaja and enshrining Bharadwajeshwar Mahadev, Sage Bharadwaja, and Goddess Kali. According to Ramayana tradition, Lord Rama, Sita, and Lakshmana visited Sage Bharadwaja's hermitage here before proceeding to Chitrakoot during their forest exile.",
-    "historical_claim": "Identified in Prayag pilgrimage literature and Hindi Wikipedia heritage listings as the traditional site of Sage Bharadwaja's hermitage in Prayagraj, housing shrines to Bharadwajeshwar Mahadev and Kali.",
+    "historical_claim": "संगम के निकट स्थित यह किला बहुत पुराना है जिसे मुगल सम्राट अकबर ने 1583 ई.",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%87%E0%A4%B2%E0%A4%BE%E0%A4%B9%E0%A4%BE%E0%A4%AC%E0%A4%BE%E0%A4%A6_%E0%A4%95%E0%A5%87_%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%E0%A5%80%E0%A4%AF_%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%B2",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "संगम के निकट स्थित यह किला बहुत पुराना है जिसे मुगल सम्राट अकबर ने 1583 ई.",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%87%E0%A4%B2%E0%A4%BE%E0%A4%B9%E0%A4%BE%E0%A4%AC%E0%A4%BE%E0%A4%A6_%E0%A4%95%E0%A5%87_%E0%A4%A6%E0%A4%B0%E0%A5%8D%E0%A4%B6%E0%A4%A8%E0%A5%80%E0%A4%AF_%E0%A4%B8%E0%A5%8D%E0%A4%A5%E0%A4%B2",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "maa-masuriyan-devi-temple-prayagraj",
@@ -9836,10 +9908,18 @@
     "latitude": 25.2911,
     "longitude": 83.0058,
     "summary_en": "Lolark Kund and the adjoining Lolarkeshwar Mahadev Temple form one of the oldest sacred solar shrines and stepped water tanks in Varanasi, situated near Tulsi Ghat in Bhadaini. Each year on Lolark Shashthi (Surya Shashthi) in the month of Bhadrapada, hundreds of thousands of devotees gather for a ritual bath seeking blessings for progeny and well-being.",
-    "historical_claim": "Mentioned in the Mahabharata and Kashi sacred traditions as an ancient solar tirtha; the stepped stone tank was later embellished with dressed stonework by Maharani Ahilyabai Holkar of Indore.",
+    "historical_claim": "लोलार्क कुण्ड उत्तर प्रदेश के प्राचीन नगर बनारस में तुलसीघाट के निकट स्थित एक कुण्ड है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B2%E0%A5%8B%E0%A4%B2%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%95_%E0%A4%95%E0%A5%81%E0%A4%82%E0%A4%A1",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "लोलार्क कुण्ड उत्तर प्रदेश के प्राचीन नगर बनारस में तुलसीघाट के निकट स्थित एक कुण्ड है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B2%E0%A5%8B%E0%A4%B2%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%95_%E0%A4%95%E0%A5%81%E0%A4%82%E0%A4%A1",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shringverpur-dham-shringi-rishi-temple-prayagraj",

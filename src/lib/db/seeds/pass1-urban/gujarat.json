@@ -621,10 +621,18 @@
     "latitude": 23.108972,
     "longitude": 73.276535,
     "summary_en": "Gopanath Mahadev Temple at Amodara in Bayad Taluka of Aravalli district is a traditional Shiva shrine situated beside a village lake. It serves as an active local pilgrimage center that hosts a large fair on Mahashivaratri and draws heavy devotee footfall throughout the holy month of Shravan.",
-    "historical_claim": "Documented as an established regional Shaiva shrine of Bayad Taluka in Gujarat with an annual Mahashivaratri fair tradition.",
+    "historical_claim": "ગોપનાથ મહાદેવ ગુજરાતના અરવલ્લી જિલ્લાના બાયડ તાલુકાના અમોદરામાં આવેલું ભગવાન શિવનું મંદિર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%97%E0%AB%8B%E0%AA%AA%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_(%E0%AA%86%E0%AA%AE%E0%AB%8B%E0%AA%A6%E0%AA%B0%E0%AA%BE)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ગોપનાથ મહાદેવ ગુજરાતના અરવલ્લી જિલ્લાના બાયડ તાલુકાના અમોદરામાં આવેલું ભગવાન શિવનું મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%97%E0%AB%8B%E0%AA%AA%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_(%E0%AA%86%E0%AA%AE%E0%AB%8B%E0%AA%A6%E0%AA%B0%E0%AA%BE)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shantinath-jain-temple-kothara-gujarat",
@@ -982,10 +990,18 @@
     "latitude": 21.722444,
     "longitude": 72.005463,
     "summary_en": "Khodiyar Mata Temple at Rajpara in Sihor taluka of Bhavnagar district is a premier Shakta pilgrimage shrine situated 18 km from Bhavnagar and 4 km from Sihor along the Bhavnagar–Rajkot highway. Set beside the sacred Tataniya Dhara reservoir, the temple draws large congregations of devotees throughout the year and especially during Navratri and Sundays.",
-    "historical_claim": "Dedicated to the revered Gujarati folk goddess Khodiyar Mata depicted with her crocodile vahana, the Rajpara shrine has long been patronized as a major regional Shakta centre of Saurashtra.",
+    "historical_claim": "ખોડિયાર મંદિર - રાજપરા એ ભારત દેશનાં પશ્ચિમે આવેલા ગુજરાત રાજ્યનાં ભાવનગર જિલ્લા નાં સિહોર તાલુકાનાં રાજપરા ગામે આવેલું ખોડિયાર માતાજી નું એક મંદિર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%96%E0%AB%8B%E0%AA%A1%E0%AA%BF%E0%AA%AF%E0%AA%BE%E0%AA%B0_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0_-_%E0%AA%B0%E0%AA%BE%E0%AA%9C%E0%AA%AA%E0%AA%B0%E0%AA%BE_(%E0%AA%97%E0%AB%81%E0%AA%9C%E0%AA%B0%E0%AA%BE%E0%AA%A4)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ખોડિયાર મંદિર - રાજપરા એ ભારત દેશનાં પશ્ચિમે આવેલા ગુજરાત રાજ્યનાં ભાવનગર જિલ્લા નાં સિહોર તાલુકાનાં રાજપરા ગામે આવેલું ખોડિયાર માતાજી નું એક મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%96%E0%AB%8B%E0%AA%A1%E0%AA%BF%E0%AA%AF%E0%AA%BE%E0%AA%B0_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0_-_%E0%AA%B0%E0%AA%BE%E0%AA%9C%E0%AA%AA%E0%AA%B0%E0%AA%BE_(%E0%AA%97%E0%AB%81%E0%AA%9C%E0%AA%B0%E0%AA%BE%E0%AA%A4)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "firangi-deval-bhavnagar",
@@ -2312,10 +2328,18 @@
     "latitude": 22.468895,
     "longitude": 69.130579,
     "summary_en": "Hanuman Dandi Temple is a renowned Hindu shrine on Bet Dwarka island, located about 5 km from the island's Dwarkadhish Temple in Devbhoomi Dwarka district. It is uniquely revered for housing images of Hanuman alongside his son Makaradhwaja, a rare iconographic pairing in Hindu temple tradition.",
-    "historical_claim": "Associated in local Puranic tradition with the reunion of Hanuman and Makaradhwaja on Bet Dwarka island and documented as a major regional pilgrimage shrine.",
+    "historical_claim": "હનુમાન દાંડી મંદિર એ એક હિંદુ મંદિર છે, જે ભારતના ગુજરાત રાજ્યના દરિયાકાંઠે આવેલા એક દ્વીપ બેટ દ્વારકા પર આવેલું છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B9%E0%AA%A8%E0%AB%81%E0%AA%AE%E0%AA%BE%E0%AA%A8_%E0%AA%A6%E0%AA%BE%E0%AA%82%E0%AA%A1%E0%AB%80_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "હનુમાન દાંડી મંદિર એ એક હિંદુ મંદિર છે, જે ભારતના ગુજરાત રાજ્યના દરિયાકાંઠે આવેલા એક દ્વીપ બેટ દ્વારકા પર આવેલું છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B9%E0%AA%A8%E0%AB%81%E0%AA%AE%E0%AA%BE%E0%AA%A8_%E0%AA%A6%E0%AA%BE%E0%AA%82%E0%AA%A1%E0%AB%80_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "matri-mata-temple-junagadh",
@@ -3034,10 +3058,18 @@
     "latitude": 22.2496,
     "longitude": 72.5263,
     "summary_en": "Stambheshwar Mahadev at Kamboi in Jambusar Taluka of Bharuch district is a famous coastal Shiva shrine located at the estuary where the Mahi River meets the Arabian Sea. Known as the disappearing temple, its swayambhu Shivalinga submerges beneath the sea at high tide and becomes accessible for darshan during low tide.",
-    "historical_claim": "Revered in Puranic tradition (Skanda Purana) as a tirtha associated with Kartikeya at Mahisagar Sangam and documented as a major coastal pilgrimage site of Bharuch district.",
+    "historical_claim": "સ્તંભેશ્વર મહાદેવ ભારત દેશના પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના ભરૂચ જિલ્લામાં આવેલા જંબુસર તાલુકાના દરિયાકિનારે આવેલા કંબોઇ ગામ ખાતે આવેલું પૌરાણીક તિર્થધામ છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AA%82%E0%AA%AD%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "સ્તંભેશ્વર મહાદેવ ભારત દેશના પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના ભરૂચ જિલ્લામાં આવેલા જંબુસર તાલુકાના દરિયાકિનારે આવેલા કંબોઇ ગામ ખાતે આવેલું પૌરાણીક તિર્થધામ છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AA%82%E0%AA%AD%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "munsar-lake-and-shrines-viramgam-taluka",
@@ -3433,10 +3465,18 @@
     "latitude": 22.086,
     "longitude": 70.415,
     "summary_en": "Shri Nathjidada Ni Jagya at Danidhar, located 20 km south of Kalavad in Jamnagar district, is a prominent Saurashtra pilgrimage seat housing the marble samadhi temple and charan paduka of saint Shri Nathjidada. The complex also honors ten companions who attained samadhi alongside him and draws devotees from across the region.",
-    "historical_claim": "According to the Gujarati gazetteer tradition documented on Gujarati Wikipedia, the original samadhi shrine was established on Jeth Vad Choth in Vikram Samvat 1679 (c. 1622 CE) and later renovated in marble during a year-long Samvatsar Mahavishnuyag.",
+    "historical_claim": "તેમજ અન્ય નવ સમાધી દેરીની સામેની બાજુએ તેજ ઓટા ઉપર ચરણ પાદુકા પધરાવવામાં આવેલી છે.જે સંવત ૧૬૭૯ જેઠ વદ ચોથનાં રોજ બનાવવામાં આવેલી છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B6%E0%AB%8D%E0%AA%B0%E0%AB%80_%E0%AA%A8%E0%AA%BE%E0%AA%A5%E0%AA%9C%E0%AB%80%E0%AA%A6%E0%AA%BE%E0%AA%A6%E0%AA%BE%E0%AA%A8%E0%AB%80_%E0%AA%9C%E0%AA%97%E0%AB%8D%E0%AA%AF%E0%AA%BE_-_%E0%AA%A6%E0%AA%BE%E0%AA%A3%E0%AB%80%E0%AA%A7%E0%AA%BE%E0%AA%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "તેમજ અન્ય નવ સમાધી દેરીની સામેની બાજુએ તેજ ઓટા ઉપર ચરણ પાદુકા પધરાવવામાં આવેલી છે.જે સંવત ૧૬૭૯ જેઠ વદ ચોથનાં રોજ બનાવવામાં આવેલી છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B6%E0%AB%8D%E0%AA%B0%E0%AB%80_%E0%AA%A8%E0%AA%BE%E0%AA%A5%E0%AA%9C%E0%AB%80%E0%AA%A6%E0%AA%BE%E0%AA%A6%E0%AA%BE%E0%AA%A8%E0%AB%80_%E0%AA%9C%E0%AA%97%E0%AB%8D%E0%AA%AF%E0%AA%BE_-_%E0%AA%A6%E0%AA%BE%E0%AA%A3%E0%AB%80%E0%AA%A7%E0%AA%BE%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gop-temple-jam-jodhpur-taluka",
@@ -4326,10 +4366,18 @@
     "latitude": 21.227285,
     "longitude": 72.831018,
     "summary_en": "Kantareshwar Mahadev Mandir is a prominent Shaiva temple located in the Katargam area of Surat, Gujarat. Revered by local devotees across northern Surat, the shrine sees large gatherings on Shravan Mondays and Mahashivratri.",
-    "historical_claim": "Recognized among Surat's notable historic Shiva temples in Gujarati regional listings of Surat's places of worship.",
+    "historical_claim": "તે ભારતનું આઠમું સૌથી મોટું શહેર અને નવમો સૌથી મોટો શહેરી સમૂહ છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B8%E0%AB%81%E0%AA%B0%E0%AA%A4%E0%AA%AE%E0%AA%BE%E0%AA%82_%E0%AA%9C%E0%AB%8B%E0%AA%B5%E0%AA%BE%E0%AA%B2%E0%AA%BE%E0%AA%AF%E0%AA%95_%E0%AA%B8%E0%AB%8D%E0%AA%A5%E0%AA%B3%E0%AB%8B%E0%AA%A8%E0%AB%80_%E0%AA%B8%E0%AB%82%E0%AA%9A%E0%AA%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "તે ભારતનું આઠમું સૌથી મોટું શહેર અને નવમો સૌથી મોટો શહેરી સમૂહ છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B8%E0%AB%81%E0%AA%B0%E0%AA%A4%E0%AA%AE%E0%AA%BE%E0%AA%82_%E0%AA%9C%E0%AB%8B%E0%AA%B5%E0%AA%BE%E0%AA%B2%E0%AA%BE%E0%AA%AF%E0%AA%95_%E0%AA%B8%E0%AB%8D%E0%AA%A5%E0%AA%B3%E0%AB%8B%E0%AA%A8%E0%AB%80_%E0%AA%B8%E0%AB%82%E0%AA%9A%E0%AA%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shanidev-mandir-surat",
@@ -4763,10 +4811,18 @@
     "latitude": 22.992009,
     "longitude": 72.605944,
     "summary_en": "Baba Ramdev Pir Temple in Uttamnagar, Maninagar, Ahmedabad, is dedicated to the revered 14th-century folk deity Ramdevji, venerated across Gujarat and Rajasthan as an incarnation of Vishnu-Krishna. The shrine draws devotees from Maninagar and surrounding eastern Ahmedabad neighborhoods, especially during Bhadrapada Sud Bij and Ramdev Jayanti.",
-    "historical_claim": "Local community worship at this Maninagar shrine follows the western Indian Ramdev Pir devotional tradition centered on Runicha (Ramdevra), which spread widely across Gujarat's urban neighborhoods.",
+    "historical_claim": "The temple complex was built around Ramdev's grave by Maharaja Ganga Singh of Bikaner in 1931.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ramdev_Pir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple complex was built around Ramdev's grave by Maharaja Ganga Singh of Bikaner in 1931.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramdev_Pir",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "panchdev-mahadev-mandir-ahmedabad",
@@ -4801,10 +4857,18 @@
     "latitude": 23.092594,
     "longitude": 72.566453,
     "summary_en": "Located along GST Crossing Road in New Ranip, Ahmedabad, this Shakta temple is dedicated to Khodiyar Mata, one of Gujarat's most widely revered regional mother goddesses. Devotees visit the shrine for regular darshan as well as Navaratri and Khodiyar Jayanti celebrations.",
-    "historical_claim": "Verified as a Hindu Shakta temple dedicated to Khodiyar Mataji on GST Crossing Road in New Ranip (PIN 382480), Ahmedabad.",
+    "historical_claim": "In the late 8th century in the Maitraka kingdom, a Cāraṇ named Mamadiya Gaḍhvī lived near the capital of Vallabhi.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Khodiyar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In the late 8th century in the Maitraka kingdom, a Cāraṇ named Mamadiya Gaḍhvī lived near the capital of Vallabhi.",
+        "source_url": "https://en.wikipedia.org/wiki/Khodiyar",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "jain-temple-ahmedabad",
@@ -5276,10 +5340,18 @@
     "latitude": 23.045063,
     "longitude": 72.533786,
     "summary_en": "Shree Swaminarayan Gurukul Mandir on Gurukul Road in Memnagar, Ahmedabad, is a major urban Vaishnava temple and educational campus affiliated with the Rajkot Swaminarayan Gurukul Sansthan under the Laxmi Narayan Dev Gadi. The temple hosts daily aarti, scriptural discourses, and major Vaishnava festivals including Swaminarayan Jayanti, Janmashtami, and Annakut.",
-    "historical_claim": "According to institutional records of Shree Swaminarayan Gurukul Rajkot Sansthan (founded in 1947 by Shastriji Maharaj Dharmajivandasji Swami), the Ahmedabad Memnagar branch was established as one of its flagship Gujarat temple-cum-gurukul centres.",
+    "historical_claim": "The foundation stone of Shree Swaminarayan Gurukul at Rajkot was laid on November 5, 1948.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Gurukul",
-    "official_url": "https://gurukul.org/ahmedabad/"
+    "official_url": "https://gurukul.org/ahmedabad/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The foundation stone of Shree Swaminarayan Gurukul at Rajkot was laid on November 5, 1948.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Gurukul",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "mansi-baps-swaminarayan-temple-ahmedabad",
@@ -5295,10 +5367,18 @@
     "latitude": 23.03282,
     "longitude": 72.525356,
     "summary_en": "Mansi BAPS Swaminarayan Mandir near Vastrapur and Satellite in Ahmedabad is a well-attended community Vaishnava temple enshrining Swaminarayan and Gunatitanand Swami. It provides daily darshan, arti, and regular satsang gatherings for devotees in western Ahmedabad.",
-    "historical_claim": "Part of the BAPS Swaminarayan Sanstha network in Ahmedabad, the Mansi mandir reflects the modern expansion of Swaminarayan community temples across the city's western neighbourhoods.",
+    "historical_claim": "It was formed in 1905 by Shastri Yagnapurushdas ( Shastriji Maharaj ) following his conviction that the yogi Swaminarayan remained present on earth through a lineage of gurus starting with Gunatitanand Swami.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/BAPS",
-    "official_url": "https://www.baps.org/"
+    "official_url": "https://www.baps.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was formed in 1905 by Shastri Yagnapurushdas ( Shastriji Maharaj ) following his conviction that the yogi Swaminarayan remained present on earth through a lineage of gurus starting with Gunatitanand Swami.",
+        "source_url": "https://en.wikipedia.org/wiki/BAPS",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "iskcon-temple-ahmedabad",
@@ -6644,10 +6724,18 @@
     "latitude": 22.287161,
     "longitude": 73.194751,
     "summary_en": "Kashi Vishwanath Temple in the Lalbaug area of Vadodara stands directly opposite the Laxmi Vilas Palace and features a white marble sanctum housing a Shivalinga with a silver-plated base, a black-stone Nandi, and carved ceilings. Its campus also includes Hanuman and Somnath Mahadev shrines and hosts busy fairs during Shravan and Mahashivratri.",
-    "historical_claim": "Established over 120 years ago during the reign of Maharaja Sayajirao Gaekwad III of Baroda and presently managed by a public temple trust.",
+    "historical_claim": "આ ઐતિહાસિક મંદિરની સ્થાપના લગભગ ૧૨૦ વર્ષ પહેલા સયાજીરાવ ગાયકવાડ મહારાજના શાસન દરમિયાન થઈ હતી..",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AA%BE%E0%AA%B6%E0%AB%80_%E0%AA%B5%E0%AA%BF%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0,_%E0%AA%B5%E0%AA%A1%E0%AB%8B%E0%AA%A6%E0%AA%B0%E0%AA%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "આ ઐતિહાસિક મંદિરની સ્થાપના લગભગ ૧૨૦ વર્ષ પહેલા સયાજીરાવ ગાયકવાડ મહારાજના શાસન દરમિયાન થઈ હતી..",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AA%BE%E0%AA%B6%E0%AB%80_%E0%AA%B5%E0%AA%BF%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0,_%E0%AA%B5%E0%AA%A1%E0%AB%8B%E0%AA%A6%E0%AA%B0%E0%AA%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "swaminarayan-ahmedabad",
@@ -8221,10 +8309,18 @@
     "latitude": 21.982931,
     "longitude": 73.471518,
     "summary_en": "Kuber Bhandari Temple at Karnali in Dabhoi Taluka, Vadodara district, is a celebrated Shiva pilgrimage center perched on the banks of the Narmada River. Reached by stone steps descending to the riverfront ghats, the temple complex also includes shrines to Ranchhodji, Mahakali, Shitala Mata, and Baliya Dev, drawing thousands of devotees on every Amavasya.",
-    "historical_claim": "Revered in Narmada Parikrama and Puranic tradition as the site where Kubera performed penance to Shiva on the banks of the Narmada.",
+    "historical_claim": "કુબેર ભંડારી એ ગુજરાતનાં વડોદરા જિલ્લાનાં ડભોઇ તાલુકાનાં કરનાળી ગામમાં નર્મદા નદીને કિનારે આવેલું એક મંદીર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AB%81%E0%AA%AC%E0%AB%87%E0%AA%B0_%E0%AA%AD%E0%AA%82%E0%AA%A1%E0%AA%BE%E0%AA%B0%E0%AB%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "કુબેર ભંડારી એ ગુજરાતનાં વડોદરા જિલ્લાનાં ડભોઇ તાલુકાનાં કરનાળી ગામમાં નર્મદા નદીને કિનારે આવેલું એક મંદીર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AB%81%E0%AA%AC%E0%AB%87%E0%AA%B0_%E0%AA%AD%E0%AA%82%E0%AA%A1%E0%AA%BE%E0%AA%B0%E0%AB%80",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "unai-mata-temple-unai",
@@ -8696,10 +8792,18 @@
     "latitude": 21.284417,
     "longitude": 72.876264,
     "summary_en": "Veninath Mahadev Temple is a historic Shaiva temple complex located in Kosad in northern Surat, Gujarat, about 2.5 km east of Kosad railway station. The spacious complex houses shrines to Veninath Mahadev, Ganesha, Hanuman, and Kaushik Mata, and hosts a well-attended annual fair during the month of Shravan.",
-    "historical_claim": "Documented on Gujarati Wikipedia as a roughly 500-year-old Shiva temple of Kosad village (now part of Surat city) that was later renovated and expanded by local devotees and a managing trust.",
+    "historical_claim": "વેણીનાથ મહાદેવ મંદિર ૫૦૦ વર્ષ જૂનું ઐતિહાસિક શિવાલય છે, જે ભારત દેશના પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના સુરત જિલ્લા ના ચોર્યાસી તાલુકા ના કોસાડ ગામમાં આવેલ છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B5%E0%AB%87%E0%AA%A3%E0%AB%80%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5,_%E0%AA%95%E0%AB%8B%E0%AA%B8%E0%AA%BE%E0%AA%A1",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "વેણીનાથ મહાદેવ મંદિર ૫૦૦ વર્ષ જૂનું ઐતિહાસિક શિવાલય છે, જે ભારત દેશના પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના સુરત જિલ્લા ના ચોર્યાસી તાલુકા ના કોસાડ ગામમાં આવેલ છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B5%E0%AB%87%E0%AA%A3%E0%AB%80%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5,_%E0%AA%95%E0%AB%8B%E0%AA%B8%E0%AA%BE%E0%AA%A1",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kala-ramji-mandir-ahmedabad",
@@ -8848,10 +8952,18 @@
     "latitude": 23.029375,
     "longitude": 72.478977,
     "summary_en": "Kamaleshwar Mahadev Temple is a lakeside Shaiva shrine situated beside Ambli Lake in western Ahmedabad. The temple complex also houses subsidiary shrines dedicated to Hanuman, Khodiyar Mata, and Ramdevpir, alongside an Ayurvedic garden and an old banyan tree overlooking the water.",
-    "historical_claim": "Constructed in 2006 beside Ambli Lake, which was subsequently selected by the Government of Gujarat in August 2020 for lakefront tourism development.",
+    "historical_claim": "શિવાલયની બાજુમાં હનુમાનજી, આઇશ્રી ખોડીયાર માતાજી અને રામદેવપીરના પણ ધાર્મિક સ્થળો આવેલ છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AA%AE%E0%AA%B2%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "શિવાલયની બાજુમાં હનુમાનજી, આઇશ્રી ખોડીયાર માતાજી અને રામદેવપીરના પણ ધાર્મિક સ્થળો આવેલ છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AA%AE%E0%AA%B2%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "pataleshwar-mahadev-temple-palanpur",
@@ -8867,10 +8979,18 @@
     "latitude": 24.17383,
     "longitude": 72.43218,
     "summary_en": "Pataleshwar Mahadev Temple is a historic Shaiva shrine located beside the Kirti Stambh in Palanpur, Banaskantha district. Built with a sunken subterranean sanctum housing a Swayambhu Shivalinga, it draws large crowds of devotees throughout the holy month of Shravan and on Maha Shivaratri.",
-    "historical_claim": "Local history and the inscription on the adjacent Kirti Stambh associate the site with the birthplace of Solanki king Siddharaj Jaisinh and attribute the temple's founding to Queen Minaldevi after a Shivalinga emerged during stepwell excavation.",
+    "historical_claim": "પાતાળેશ્વર મહાદેવ મંદિર ભારત દેશના પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના ઉત્તર ભાગમાં આવેલા પાલનપુર શહેર ખાતે આવેલ એક ઐતિહાસિક શિવ મંદિર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AA%E0%AA%BE%E0%AA%A4%E0%AA%BE%E0%AA%B3%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5,_%E0%AA%AA%E0%AA%BE%E0%AA%B2%E0%AA%A8%E0%AA%AA%E0%AB%81%E0%AA%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "પાતાળેશ્વર મહાદેવ મંદિર ભારત દેશના પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના ઉત્તર ભાગમાં આવેલા પાલનપુર શહેર ખાતે આવેલ એક ઐતિહાસિક શિવ મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AA%E0%AA%BE%E0%AA%A4%E0%AA%BE%E0%AA%B3%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5,_%E0%AA%AA%E0%AA%BE%E0%AA%B2%E0%AA%A8%E0%AA%AA%E0%AB%81%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gautameshwar-mahadev-temple-sihor",
@@ -8886,10 +9006,18 @@
     "latitude": 21.696742,
     "longitude": 71.955427,
     "summary_en": "Gautameshwar Mahadev Temple is one of the revered Navnath Shiva shrines of Sihor, nestled in a scenic hill gorge near the Gautami River about three kilometers from Sihor town. Surrounded by rocky hills and natural greenery, the shrine attracts pilgrims year-round and especially during Shravan.",
-    "historical_claim": "An inscribed plaque in the temple precinct records the tradition that Sage Gautama discovered the Shivalinga here and invoked the Gautami River, while regional accounts also associate the secluded site with Nana Saheb Peshwa after 1857.",
+    "historical_claim": "ગૌતમેશ્વર મહાદેવ નું મંદિર સિહોર શહેર પાસેની ડુંગરમાળામાં ગૌતમી નદીના વહેણની નજીક ડુંગરની કોતર પર આવેલું છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%97%E0%AB%8C%E0%AA%A4%E0%AA%AE%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0_(%E0%AA%B8%E0%AA%BF%E0%AA%B9%E0%AB%8B%E0%AA%B0)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ગૌતમેશ્વર મહાદેવ નું મંદિર સિહોર શહેર પાસેની ડુંગરમાળામાં ગૌતમી નદીના વહેણની નજીક ડુંગરની કોતર પર આવેલું છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%97%E0%AB%8C%E0%AA%A4%E0%AA%AE%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0_(%E0%AA%B8%E0%AA%BF%E0%AA%B9%E0%AB%8B%E0%AA%B0)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "malnath-mahadev-temple-bhandariya",
@@ -8905,10 +9033,18 @@
     "latitude": 21.604099,
     "longitude": 72.100252,
     "summary_en": "Malnath Mahadev Temple is an ancient Shaiva shrine tucked amidst the Malnath hill range near Bhandariya village in Bhavnagar district. Surrounded by seasonal streams, waterfalls, and a traditional stepwell along the pilgrimage route, it is a popular monsoon and Shravan destination for devotees and trekkers.",
-    "historical_claim": "Described in Gujarati regional records as an old hilltop Shiva shrine in the Malnath hills accessible via traditional footpaths from Bhandariya and Trambak villages.",
+    "historical_claim": "માળનાથ મહાદેવ એ ભાવનગર જિલ્લામા આવેલા ભંડારિયા ગામ પાસેના માળનાથ ડુંગરમાળાની વચ્ચે આવેલું પુરાતન શિવ મંદિર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AE%E0%AA%BE%E0%AA%B3%E0%AA%A8%E0%AA%BE%E0%AA%A5_(%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "માળનાથ મહાદેવ એ ભાવનગર જિલ્લામા આવેલા ભંડારિયા ગામ પાસેના માળનાથ ડુંગરમાળાની વચ્ચે આવેલું પુરાતન શિવ મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AE%E0%AA%BE%E0%AA%B3%E0%AA%A8%E0%AA%BE%E0%AA%A5_(%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "chitra-vichitra-mahadev-temple-gunbhankhari",
@@ -8924,10 +9060,18 @@
     "latitude": 24.345828,
     "longitude": 73.126276,
     "summary_en": "Chitra Vichitra Mahadev Temple stands at the triveni confluence of the Sabarmati, Akul, and Vyakul rivers in Gunbhankhari village in the Aravalli foothills of Sabarkantha district. It is renowned across Gujarat and Rajasthan for the vibrant Chitra Vichitra tribal fair held fourteen days after Holi.",
-    "historical_claim": "Local tradition links the temple and its name to the Mahabharata princes Chitrangada and Vichitravirya, sons of King Shantanu, and the site has long served as a major tribal pilgrimage center in the Aravalli region.",
+    "historical_claim": "ચિત્રવિચિત્ર મહાદેવ મંદિર ભારત દેશની પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના ઉત્તર-પૂર્વ ભાગમાં આવતા સાબરકાંઠા જિલ્લામાં આવેલા પોશિના તાલુકાના ગુણભાંખરી ગામમાં આવેલું મહાભારતના કાળનું મંદિર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%9A%E0%AA%BF%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AA%B5%E0%AA%BF%E0%AA%9A%E0%AA%BF%E0%AA%A4%E0%AB%8D%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ચિત્રવિચિત્ર મહાદેવ મંદિર ભારત દેશની પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના ઉત્તર-પૂર્વ ભાગમાં આવતા સાબરકાંઠા જિલ્લામાં આવેલા પોશિના તાલુકાના ગુણભાંખરી ગામમાં આવેલું મહાભારતના કાળનું મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%9A%E0%AA%BF%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AA%B5%E0%AA%BF%E0%AA%9A%E0%AA%BF%E0%AA%A4%E0%AB%8D%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "pipaliya-goga-maharaj-temple-ranasana",
@@ -8962,10 +9106,18 @@
     "latitude": 22.33553,
     "longitude": 70.61872,
     "summary_en": "Ranuja Temple near Kalavad is a prominent devotional shrine dedicated to Baba Ramdevpir located about 8 km north of Kalavad town in Jamnagar district, Gujarat. Each year during the Hindu month of Bhadarva (Sud 9 to 11), the temple hosts a major three-day fair drawing pilgrims from across Saurashtra.",
-    "historical_claim": "Documented in Gujarati gazetteer and Wikipedia sources as a longstanding Saurashtra pilgrimage center dedicated to Baba Ramdevpir with an established annual Bhadarva fair.",
+    "historical_claim": "રણુજા મંદીર ભારત દેશનાં પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના જામનગર જિલ્લા નાં કાલાવડ શહેરથી ૮ કિમી ઉતર દિશાએ આવેલું છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B0%E0%AA%A3%E0%AB%81%E0%AA%9C%E0%AA%BE_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AB%80%E0%AA%B0,_%E0%AA%95%E0%AA%BE%E0%AA%B2%E0%AA%BE%E0%AA%B5%E0%AA%A1",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "રણુજા મંદીર ભારત દેશનાં પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના જામનગર જિલ્લા નાં કાલાવડ શહેરથી ૮ કિમી ઉતર દિશાએ આવેલું છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B0%E0%AA%A3%E0%AB%81%E0%AA%9C%E0%AA%BE_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AB%80%E0%AA%B0,_%E0%AA%95%E0%AA%BE%E0%AA%B2%E0%AA%BE%E0%AA%B5%E0%AA%A1",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ambeshwar-mahadev-temple-vanthali",
@@ -8981,10 +9133,18 @@
     "latitude": 21.7225,
     "longitude": 70.58306,
     "summary_en": "Ambeshwar Mahadev Temple is a revered rural Shaiva shrine situated in Vanthali taluka of Junagadh district, Gujarat, near the course of the Madhuvanti River. The temple receives continuous local pilgrimage throughout the year and hosts a vibrant two-day annual fair during Janmashtami.",
-    "historical_claim": "Documented in Gujarati Wikipedia as an active regional Shiva temple in Vanthali taluka near the Madhuvanti River known for its annual Janmashtami fair.",
+    "historical_claim": "અમ્બેશ્વર મહાદેવ મંદિર, ગુજરાત રાજયના જુનાગઢ જિલ્લાના વંથલી તાલુકા માં આવેલું ભગવાન શંકરનુ મંદિર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%85%E0%AA%AE%E0%AB%8D%E0%AA%AC%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "અમ્બેશ્વર મહાદેવ મંદિર, ગુજરાત રાજયના જુનાગઢ જિલ્લાના વંથલી તાલુકા માં આવેલું ભગવાન શંકરનુ મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%85%E0%AA%AE%E0%AB%8D%E0%AA%AC%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sahasralinga-tank-shiva-shrines-patan",
