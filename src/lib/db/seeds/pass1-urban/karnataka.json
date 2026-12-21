@@ -792,10 +792,18 @@
     "latitude": 13.29561,
     "longitude": 76.213084,
     "summary_en": "Jenukal Siddeshwara Swamy Temple is a revered hilltop Shaiva shrine located at Yadapur village near Arsikere in Hassan district, Karnataka. Devotees climb 1,101 stone steps from either the northern or southern approach to venerate the sacred footprints of Siddeshwara Swamy near the summit gopuram and Gangamma pond, with a Basavanna shrine and daily annadasoha at the base.",
-    "historical_claim": "Kannada Wikipedia and Wikidata (Q134880603) document the hill shrine at Yadapur near Arsikere as a long-standing regional Shaiva pilgrimage center where devotees seek floral prasada blessings.",
+    "historical_claim": "೧೧೦೧ ಮೆಟ್ಟಿಲುಗಳನ್ನು ಹೊಂದಿರುವ ಬೆಟ್ಟ ವನ್ನು ಉತ್ತರ ದಕ್ಷಿಣವಾಗಿ ಎರಡು ಕಡೆಯಿಂದ ಹತ್ತಬಹುದು.",
     "evidence_level": "C",
     "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%9C%E0%B3%87%E0%B2%A8%E0%B3%81%E0%B2%95%E0%B2%B2%E0%B3%8D%E0%B2%B2%E0%B3%81_%E0%B2%B8%E0%B2%BF%E0%B2%A6%E0%B3%8D%E0%B2%A6%E0%B3%87%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0_%E0%B2%B8%E0%B3%8D%E0%B2%B5%E0%B2%BE%E0%B2%AE%E0%B2%BF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "೧೧೦೧ ಮೆಟ್ಟಿಲುಗಳನ್ನು ಹೊಂದಿರುವ ಬೆಟ್ಟ ವನ್ನು ಉತ್ತರ ದಕ್ಷಿಣವಾಗಿ ಎರಡು ಕಡೆಯಿಂದ ಹತ್ತಬಹುದು.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%9C%E0%B3%87%E0%B2%A8%E0%B3%81%E0%B2%95%E0%B2%B2%E0%B3%8D%E0%B2%B2%E0%B3%81_%E0%B2%B8%E0%B2%BF%E0%B2%A6%E0%B3%8D%E0%B2%A6%E0%B3%87%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0_%E0%B2%B8%E0%B3%8D%E0%B2%B5%E0%B2%BE%E0%B2%AE%E0%B2%BF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shri-jagadguru-moorusavirmath-karnataka",
@@ -811,10 +819,18 @@
     "latitude": 15.346592,
     "longitude": 75.136608,
     "summary_en": "Shri Jagadguru Moorusavirmath in Hubballi is one of the most influential Veerashaiva-Lingayat monastic seats and sacred shrines in North Karnataka. Revered locally as Gurusiddhappana Matha, the institution serves as a major center of Shaiva spirituality, religious education, and community welfare across Dharwad district.",
-    "historical_claim": "According to Kannada Wikipedia citing scholar Varadaraja Umarji, a 12th-century Kalachuri stone inscription from Sirsi contains an early epigraphic reference to the Moorusavirmath.",
+    "historical_claim": "ವರದರಾಜ ಉಮರ್ಜಿಯವರು ಬೆಳಕಿಗೆ ತಂದ ಕಲಚೂರಿಯ ೧೨ ನೇ ಶತಮಾನದ ಶಿರಸಿಯ ಶಿಲಾಶಾಸನದಲ್ಲಿ ಮೂರುಸಾವಿರಮಠದ ಉಲ್ಲೇಖವಿದೆ.",
     "evidence_level": "A",
     "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80_%E0%B2%9C%E0%B2%97%E0%B2%A6%E0%B3%8D%E0%B2%97%E0%B3%81%E0%B2%B0%E0%B3%81_%E0%B2%AE%E0%B3%82%E0%B2%B0%E0%B3%81%E0%B2%B8%E0%B2%BE%E0%B2%B5%E0%B2%BF%E0%B2%B0%E0%B2%AE%E0%B2%A0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ವರದರಾಜ ಉಮರ್ಜಿಯವರು ಬೆಳಕಿಗೆ ತಂದ ಕಲಚೂರಿಯ ೧೨ ನೇ ಶತಮಾನದ ಶಿರಸಿಯ ಶಿಲಾಶಾಸನದಲ್ಲಿ ಮೂರುಸಾವಿರಮಠದ ಉಲ್ಲೇಖವಿದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80_%E0%B2%9C%E0%B2%97%E0%B2%A6%E0%B3%8D%E0%B2%97%E0%B3%81%E0%B2%B0%E0%B3%81_%E0%B2%AE%E0%B3%82%E0%B2%B0%E0%B3%81%E0%B2%B8%E0%B2%BE%E0%B2%B5%E0%B2%BF%E0%B2%B0%E0%B2%AE%E0%B2%A0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "mahameru-panchamukha-ganesha-temple-karnataka",
@@ -830,10 +846,18 @@
     "latitude": 12.900274,
     "longitude": 77.467131,
     "summary_en": "Mahameru Panchamukha Ganesha Temple is a notable Ganapatya shrine situated near Kengeri in Bengaluru, Karnataka, about two kilometers from the Kengeri bus station. The temple is widely recognized for the distinctive five-faced Panchamukha Ganesha statue crowning its roof structure and attracts devotees especially on Sankashti Chaturthi and Ganesh Chaturthi.",
-    "historical_claim": "Kannada Wikipedia and Wikidata (Q134962688) record this Kengeri shrine as a prominent contemporary Ganapatya temple distinguished by its rooftop Panchamukha Ganesha iconography.",
+    "historical_claim": "ಮಹಾಮೇರು ಪಂಚಮುಖಿ ಗಣೇಶ ದೇವಸ್ಥಾನ ವು ಕರ್ನಾಟಕದ ಬೆಂಗಳೂರು ಜಿಲ್ಲೆಯ ಕೆಂಗೇರಿ ಯಲ್ಲಿರುವ ಪ್ರಸಿದ್ಧ ಹಿಂದೂ ದೇವಾಲಯವಾಗಿದೆ.",
     "evidence_level": "C",
     "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AE%E0%B2%B9%E0%B2%BE%E0%B2%AE%E0%B3%87%E0%B2%B0%E0%B3%81_%E0%B2%AA%E0%B2%82%E0%B2%9A%E0%B2%AE%E0%B3%81%E0%B2%96%E0%B2%BF_%E0%B2%97%E0%B2%A3%E0%B3%87%E0%B2%B6_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಮಹಾಮೇರು ಪಂಚಮುಖಿ ಗಣೇಶ ದೇವಸ್ಥಾನ ವು ಕರ್ನಾಟಕದ ಬೆಂಗಳೂರು ಜಿಲ್ಲೆಯ ಕೆಂಗೇರಿ ಯಲ್ಲಿರುವ ಪ್ರಸಿದ್ಧ ಹಿಂದೂ ದೇವಾಲಯವಾಗಿದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AE%E0%B2%B9%E0%B2%BE%E0%B2%AE%E0%B3%87%E0%B2%B0%E0%B3%81_%E0%B2%AA%E0%B2%82%E0%B2%9A%E0%B2%AE%E0%B3%81%E0%B2%96%E0%B2%BF_%E0%B2%97%E0%B2%A3%E0%B3%87%E0%B2%B6_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-suryanarayana-swamy-temple-bangalore-domlur",
@@ -1495,10 +1519,18 @@
     "latitude": 12.938615,
     "longitude": 77.543432,
     "summary_en": "Sri Ganapathi Sacchidananda Ashrama in Girinagar (Banashankari 3rd Stage), Bengaluru, is a major spiritual branch of Avadhoota Datta Peetham, housing the celebrated Karya Siddhi Anjaneya Temple. Consecrated by Sri Ganapathi Sachchidananda Swamiji, the complex is renowned for its large monolithic Hanuman murti and Vedic chanting programs.",
-    "historical_claim": "Established in Girinagar, Bengaluru by Sri Ganapathi Sachchidananda Swamiji of Avadhoota Datta Peetham (Mysuru), with the Karya Siddhi Hanuman shrine serving as a major contemporary pilgrimage centre.",
+    "historical_claim": "ಕಾರ್ಯ ಸಿದ್ಧಿ ಹನುಮಾನ್ ದೇವಾಲಯದ ಉದ್ಘಾಟನೆಯ ನಂತರ, ೨೦೧೫ ರಲ್ಲಿ ಅವರ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಹನುಮಾನ್ ಚಾಲಿಸಾ ಅವರನ್ನು ೨೪ ಗಂಟೆಗಳ ಕಾಲ ನಿರಂತರವಾಗಿ ಪಠಿಸಲಾಯಿತು.",
     "evidence_level": "C",
     "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%95%E0%B2%BE%E0%B2%B0%E0%B3%8D%E0%B2%AF_%E0%B2%B8%E0%B2%BF%E0%B2%A6%E0%B3%8D%E0%B2%A7%E0%B2%BF_%E0%B2%86%E0%B2%82%E0%B2%9C%E0%B2%A8%E0%B3%86%E0%B2%AF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
-    "official_url": "https://www.dattapeetham.org/"
+    "official_url": "https://www.dattapeetham.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಕಾರ್ಯ ಸಿದ್ಧಿ ಹನುಮಾನ್ ದೇವಾಲಯದ ಉದ್ಘಾಟನೆಯ ನಂತರ, ೨೦೧೫ ರಲ್ಲಿ ಅವರ ಮಾರ್ಗದರ್ಶನದಲ್ಲಿ ಹನುಮಾನ್ ಚಾಲಿಸಾ ಅವರನ್ನು ೨೪ ಗಂಟೆಗಳ ಕಾಲ ನಿರಂತರವಾಗಿ ಪಠಿಸಲಾಯಿತು.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%95%E0%B2%BE%E0%B2%B0%E0%B3%8D%E0%B2%AF_%E0%B2%B8%E0%B2%BF%E0%B2%A6%E0%B3%8D%E0%B2%A7%E0%B2%BF_%E0%B2%86%E0%B2%82%E0%B2%9C%E0%B2%A8%E0%B3%86%E0%B2%AF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sharadamba-temple-bengaluru-urban-bengaluru-urban",
@@ -8221,10 +8253,18 @@
     "latitude": 12.98141,
     "longitude": 74.796898,
     "summary_en": "Shree Vitobha Rukmayi Kshetra and Brahmashree Narayana Guru Mandir in the Surathkal-Kulai area of Mangaluru is a community Vaishnava temple dedicated to Lord Vithoba and Rukmini alongside a shrine honoring social reformer and saint Sree Narayana Guru. The mandir hosts bhajan sessions, Ekadashi observances, and Narayana Guru Jayanti.",
-    "historical_claim": "Combines traditional coastal Karnataka Vithoba-Rukmini bhakti worship with the temple-building reform legacy of Sree Narayana Guru in Mangaluru.",
+    "historical_claim": "On 31 March 1922, under the guidance of Sree Narayana Guru, the Travancore Labour Association, which is the first organised labour union in Kerala was established at the Kalappura Temple grounds in Alappuzha.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Narayana_Guru",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On 31 March 1922, under the guidance of Sree Narayana Guru, the Travancore Labour Association, which is the first organised labour union in Kerala was established at the Kalappura Temple grounds in Alappuzha.",
+        "source_url": "https://en.wikipedia.org/wiki/Narayana_Guru",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "idya-mahalingeshwara-temple-dakshina-kannada",
@@ -9855,10 +9895,18 @@
     "latitude": 15.335838,
     "longitude": 75.118688,
     "summary_en": "Shri Siddharoodha Swami Math in Hubballi is a major spiritual and pilgrimage center dedicated to the revered Advaita-Shaiva saint Sadguru Siddharoodha Swami (1836–1929). Devotees from across North Karnataka and Maharashtra visit the samadhi shrine throughout the year, with Maha Shivaratri celebrations drawing lakhs of pilgrims.",
-    "historical_claim": "Biographical records including the Siddharoodh Charitra document that Siddharoodha Swami settled in Hubballi in the late 19th century and established the matha as a center of spiritual teaching before attaining mahasamadhi in 1929.",
+    "historical_claim": "Siddharudha Swami (26 March 1836-21 August 1929) was an Indian Hindu guru and philosopher.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Siddharudha_Swami",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Siddharudha Swami (26 March 1836-21 August 1929) was an Indian Hindu guru and philosopher.",
+        "source_url": "https://en.wikipedia.org/wiki/Siddharudha_Swami",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sadguru-sadananda-ashrama-dharwad",
@@ -9969,10 +10017,18 @@
     "latitude": 15.367507,
     "longitude": 75.117043,
     "summary_en": "Shri Uttaradi Math in Hubballi-Dharwad is a regional branch of the premier Dvaita Vedanta monastery dedicated to the worship of Moola Rama and the teachings of Sri Madhvacharya. It serves as an active hub for Madhva festivals, Haridasa devotional music, and Vedanta study in North Karnataka.",
-    "historical_claim": "Affiliated with Sri Uttaradi Matha, one of the three primary Dvaita monasteries (Mathatraya) descended from Madhvacharya through Padmanabha Tirtha and Jayatirtha.",
+    "historical_claim": "Sri Uttaradi Math (also written as Uttaradi Matha or Uttaradi Mutt; IAST: Śrī Uttarādi Maṭha, also known as Uttaradi Pitha, is one of the main monasteries (matha) founded by Madhvacharya with Padmanabha Tirtha as its head to preserve and propagate Dvaita Vedanta ( Tattvavada ) outside Tulunadu region.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Uttaradi_Math",
-    "official_url": "https://www.uttaradimath.org/"
+    "official_url": "https://www.uttaradimath.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sri Uttaradi Math (also written as Uttaradi Matha or Uttaradi Mutt; IAST: Śrī Uttarādi Maṭha, also known as Uttaradi Pitha, is one of the main monasteries (matha) founded by Madhvacharya with Padmanabha Tirtha as its head to preserve and propagate Dvaita Vedanta ( Tattvavada ) outside Tulunadu region.",
+        "source_url": "https://en.wikipedia.org/wiki/Uttaradi_Math",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-raghavendra-swamy-mutt-dharwad",
@@ -11223,10 +11279,18 @@
     "latitude": 14.47509,
     "longitude": 75.917097,
     "summary_en": "Sri Durgambika Temple in the Halepete (Old Town) quarter of Davanagere is the city's principal Shakta shrine and guardian deity temple. Devotees venerate the goddess as Durgambika, Durgamma, or Durgavva, and the biennial Durgambika Jatre draws massive crowds from across central Karnataka.",
-    "historical_claim": "Local tradition recorded on Kannada Wikipedia holds that a sacred stone from Dugatti village was consecrated here about two centuries ago and rebuilt into the present temple in 1932.",
+    "historical_claim": "ಈ ದೇವಾಲಯವು ಬೆಂಗಳೂರಿನಿಂದ ೨೫೦ ಕಿ.ಮೀ ದೂರದಲ್ಲಿರುವ ದಾವಣಗೆರೆ ಜಿಲ್ಲೆಯ ಜಿಲ್ಲಾ ಕೇಂದ್ರವಾದ ನಗರದ ಹೃದಯಭಾಗದಲ್ಲಿದೆ.",
     "evidence_level": "C",
     "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%A6%E0%B3%81%E0%B2%B0%E0%B3%8D%E0%B2%97%E0%B2%BE%E0%B2%82%E0%B2%AC%E0%B2%BF%E0%B2%95%E0%B2%BE_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8,%E0%B2%A6%E0%B2%BE%E0%B2%B5%E0%B2%A3%E0%B2%97%E0%B3%86%E0%B2%B0%E0%B3%86",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಈ ದೇವಾಲಯವು ಬೆಂಗಳೂರಿನಿಂದ ೨೫೦ ಕಿ.ಮೀ ದೂರದಲ್ಲಿರುವ ದಾವಣಗೆರೆ ಜಿಲ್ಲೆಯ ಜಿಲ್ಲಾ ಕೇಂದ್ರವಾದ ನಗರದ ಹೃದಯಭಾಗದಲ್ಲಿದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%A6%E0%B3%81%E0%B2%B0%E0%B3%8D%E0%B2%97%E0%B2%BE%E0%B2%82%E0%B2%AC%E0%B2%BF%E0%B2%95%E0%B2%BE_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8,%E0%B2%A6%E0%B2%BE%E0%B2%B5%E0%B2%A3%E0%B2%97%E0%B3%86%E0%B2%B0%E0%B3%86",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-kannika-parameshwari-temple-davanagere",
@@ -13883,10 +13947,18 @@
     "latitude": 12.73869,
     "longitude": 75.026065,
     "summary_en": "Shri Gurudevadatta Samsthanam at Odiyoor in Karopady village, Bantwal taluk is a major coastal Karnataka temple and monastic center dedicated to Lord Dattatreya, Panchamukhi Anjaneya (in a cave-style sanctum), and Goddess Vajramata. Nestled in scenic rural surroundings, it attracts pilgrims from Dakshina Kannada and northern Kerala for Datta Jayanti and annual Rathotsava.",
-    "historical_claim": "Consecrated on 15 February 1989 as Om Sri Veeranjaneya Swamy Kshetra by Sri Gurudevananda Swamiji (Narayana Swamy) and subsequently expanded into Shri Gurudevadatta Samsthanam.",
+    "historical_claim": "ದಿನಾಂಕ ೧೫-೦೨-೧೯೮೯ ರಂದು ನಾರಾಯಣಸ್ವಾಮಿ ಅವರಿಂದ ಪ್ರತಿಷ್ಠಾಪಿಸಲ್ಪಟ್ಟ ಓಂ ಶ್ರೀ ವೀರಾಂಜನೇಯಸ್ವಾಮೀ ಕ್ಷೇತ್ರವೇ ಮುಂದೆ ಶ್ರೀ ಗುರುದೇವದತ್ತ ಸಂಸ್ಥಾನವಾಯಿತು.",
     "evidence_level": "C",
     "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%92%E0%B2%A1%E0%B2%BF%E0%B2%AF%E0%B3%82%E0%B2%B0%E0%B3%81_%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80_%E0%B2%97%E0%B3%81%E0%B2%B0%E0%B3%81%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%A6%E0%B2%A4%E0%B3%8D%E0%B2%A4_%E0%B2%B8%E0%B2%82%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8%E0%B2%AE%E0%B3%8D",
-    "official_url": "https://shreeodiyoor.org/"
+    "official_url": "https://shreeodiyoor.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ದಿನಾಂಕ ೧೫-೦೨-೧೯೮೯ ರಂದು ನಾರಾಯಣಸ್ವಾಮಿ ಅವರಿಂದ ಪ್ರತಿಷ್ಠಾಪಿಸಲ್ಪಟ್ಟ ಓಂ ಶ್ರೀ ವೀರಾಂಜನೇಯಸ್ವಾಮೀ ಕ್ಷೇತ್ರವೇ ಮುಂದೆ ಶ್ರೀ ಗುರುದೇವದತ್ತ ಸಂಸ್ಥಾನವಾಯಿತು.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%92%E0%B2%A1%E0%B2%BF%E0%B2%AF%E0%B3%82%E0%B2%B0%E0%B3%81_%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80_%E0%B2%97%E0%B3%81%E0%B2%B0%E0%B3%81%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%A6%E0%B2%A4%E0%B3%8D%E0%B2%A4_%E0%B2%B8%E0%B2%82%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8%E0%B2%AE%E0%B3%8D",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-durgaparameshwari-temple-iruvail",
@@ -13902,10 +13974,18 @@
     "latitude": 12.996664,
     "longitude": 75.005931,
     "summary_en": "Sri Durgaparameshwari Temple in Iruvail village near Moodabidri is a revered Shakta temple in Dakshina Kannada dedicated to Goddess Durgaparameshwari. Serving as a major spiritual and cultural hub for surrounding villages, the temple observes Navaratri, deepotsava, and annual jatra festivals.",
-    "historical_claim": "A traditional Tulu Nadu village Shakta kshetra in Iruvail near Moodabidri documented in Kannada Wikipedia and regional Dakshina Kannada temple records.",
+    "historical_claim": "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ದೇವಸ್ಥಾನವು ಭಾರತದ ಕರ್ನಾಟಕದ ದಕ್ಷಿಣ ಕನ್ನಡ ಜಿಲ್ಲೆಯ ಮೂಡುಬಿದಿರೆ ಬಳಿಯ ಇರುವೈಲು ಗ್ರಾಮದಲ್ಲಿರುವ ಒಂದು ಪೂಜ್ಯ ಹಿಂದೂ ದೇವಾಲಯವಾಗಿದೆ.",
     "evidence_level": "C",
     "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80_%E0%B2%A6%E0%B3%81%E0%B2%B0%E0%B3%8D%E0%B2%97%E0%B2%BE%E0%B2%AA%E0%B2%B0%E0%B2%AE%E0%B3%87%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0%E0%B2%BF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8_%E0%B2%87%E0%B2%B0%E0%B3%81%E0%B2%B5%E0%B3%88%E0%B2%B2%E0%B3%81",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಶ್ರೀ ದುರ್ಗಾಪರಮೇಶ್ವರಿ ದೇವಸ್ಥಾನವು ಭಾರತದ ಕರ್ನಾಟಕದ ದಕ್ಷಿಣ ಕನ್ನಡ ಜಿಲ್ಲೆಯ ಮೂಡುಬಿದಿರೆ ಬಳಿಯ ಇರುವೈಲು ಗ್ರಾಮದಲ್ಲಿರುವ ಒಂದು ಪೂಜ್ಯ ಹಿಂದೂ ದೇವಾಲಯವಾಗಿದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80_%E0%B2%A6%E0%B3%81%E0%B2%B0%E0%B3%8D%E0%B2%97%E0%B2%BE%E0%B2%AA%E0%B2%B0%E0%B2%AE%E0%B3%87%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0%E0%B2%BF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8_%E0%B2%87%E0%B2%B0%E0%B3%81%E0%B2%B5%E0%B3%88%E0%B2%B2%E0%B3%81",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "bardila-sri-samba-sadashiva-temple",
@@ -13921,10 +14001,18 @@
     "latitude": 12.988216,
     "longitude": 74.997969,
     "summary_en": "Bardila Sri Samba Sadashiva Temple is a scenic hilltop Shaiva temple situated atop Devaragudde in Kilenjaru village, Mangaluru taluk. Here Lord Shiva is worshipped as Samba Sadashiva together with Goddess Parvati (Amba) and Lord Ganapathi, attracting pilgrims during Maha Shivaratri and annual festivals.",
-    "historical_claim": "Located atop Devaragudde in Kilenjaru village within the traditional Parashurama Kshetra heritage of Tulu Nadu, documented in Kannada Wikipedia.",
+    "historical_claim": "ತದನಂತರ ಸುಮಾರು ೮೦೦ ವರ್ಷಗಳ ಹಿಂದೆ, ಶಿಥಿಲಗೊಂಡಿರುವ ಈ ಕ್ಷೇತ್ರದ ಪವಿತ್ರ ಶಿವಲಿಂಗವನ್ನು ಚೌಟರ ಅರಸರ ಆಡಳಿತದಲ್ಲಿ ನಿರ್ಮಾಣಗೊಂಡ ಪುತ್ತಿಗೆ ಶ್ರೀ ಸೋಮನಾಥ ದೇವಸ್ಥಾನದಲ್ಲಿ ಪ್ರತಿಷ್ಠೆ ಮಾಡಲಾಯಿತೆಂದು ತಿಳಿದುಬಂದಿದೆ.",
     "evidence_level": "C",
     "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AC%E0%B2%BE%E0%B2%B0%E0%B3%8D%E0%B2%A6%E0%B2%BF%E0%B2%B2_%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80_%E0%B2%B8%E0%B2%BE%E0%B2%82%E0%B2%AC%E0%B2%B8%E0%B2%A6%E0%B2%BE%E0%B2%B6%E0%B2%BF%E0%B2%B5_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ತದನಂತರ ಸುಮಾರು ೮೦೦ ವರ್ಷಗಳ ಹಿಂದೆ, ಶಿಥಿಲಗೊಂಡಿರುವ ಈ ಕ್ಷೇತ್ರದ ಪವಿತ್ರ ಶಿವಲಿಂಗವನ್ನು ಚೌಟರ ಅರಸರ ಆಡಳಿತದಲ್ಲಿ ನಿರ್ಮಾಣಗೊಂಡ ಪುತ್ತಿಗೆ ಶ್ರೀ ಸೋಮನಾಥ ದೇವಸ್ಥಾನದಲ್ಲಿ ಪ್ರತಿಷ್ಠೆ ಮಾಡಲಾಯಿತೆಂದು ತಿಳಿದುಬಂದಿದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AC%E0%B2%BE%E0%B2%B0%E0%B3%8D%E0%B2%A6%E0%B2%BF%E0%B2%B2_%E0%B2%B6%E0%B3%8D%E0%B2%B0%E0%B3%80_%E0%B2%B8%E0%B2%BE%E0%B2%82%E0%B2%AC%E0%B2%B8%E0%B2%A6%E0%B2%BE%E0%B2%B6%E0%B2%BF%E0%B2%B5_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "moole-shankareshvara-temple-turuvekere",
@@ -14149,10 +14237,18 @@
     "latitude": 12.952544,
     "longitude": 77.54082,
     "summary_en": "Gali Anjaneya Temple is one of Bengaluru's oldest and most revered Hanuman temples, situated near Byatarayanapura on Mysuru Road close to the Vrishabhavathi river course. The west-facing icon of Anjaneya features a bell tied to the tip of his tail, a lotus instead of a mace, and a tall rajagopuram; the temple is famed for its Rama Navami Brahmarathotsava and Saturday butter and vada alankaras.",
-    "historical_claim": "According to Kannada Wikipedia and Madhwa temple tradition, the presiding Anjaneya idol was consecrated in 1425 CE by the Vijayanagara-era saint Sri Vyasaraja Tirtha as one of his 732 Prana Devara installations.",
+    "historical_claim": "ಈ ದೇವಾಲಯವನ್ನು ೧೪೨೫ ರಲ್ಲಿ ನಿರ್ಮಿಸಲಾಗಿದ್ದು ಇದು ಸುಮಾರು ೬೦೦ ವರ್ಷಗಳ ಇತಿಹಾಸವನ್ನು ಹೊಂದಿದೆ.",
     "evidence_level": "C",
     "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%97%E0%B2%BE%E0%B2%B3%E0%B2%BF_%E0%B2%86%E0%B2%82%E0%B2%9C%E0%B2%A8%E0%B3%87%E0%B2%AF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8_%E0%B2%AC%E0%B3%86%E0%B2%82%E0%B2%97%E0%B2%B3%E0%B3%82%E0%B2%B0%E0%B3%81",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಈ ದೇವಾಲಯವನ್ನು ೧೪೨೫ ರಲ್ಲಿ ನಿರ್ಮಿಸಲಾಗಿದ್ದು ಇದು ಸುಮಾರು ೬೦೦ ವರ್ಷಗಳ ಇತಿಹಾಸವನ್ನು ಹೊಂದಿದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%97%E0%B2%BE%E0%B2%B3%E0%B2%BF_%E0%B2%86%E0%B2%82%E0%B2%9C%E0%B2%A8%E0%B3%87%E0%B2%AF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8_%E0%B2%AC%E0%B3%86%E0%B2%82%E0%B2%97%E0%B2%B3%E0%B3%82%E0%B2%B0%E0%B3%81",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-subrahmanya-temple-halasuru-bengaluru",
@@ -15213,10 +15309,18 @@
     "latitude": 14.443193,
     "longitude": 75.646657,
     "summary_en": "Sri Karibasaveshwara (Ajjayya) Temple at Ukkadagatri in Harihara taluk of Davanagere district stands on the sacred banks of the Tungabhadra River. Revered across Karnataka as a powerful pilgrimage centre, it draws large crowds of devotees for Amavasya observances, river snana, and annual Maha Shivaratri fairs.",
-    "historical_claim": "Documented as one of Karnataka's most famous Shaiva-Veerashaiva pilgrimage shrines on the Tungabhadra riverbank at the border of Harihara and Ranebennur taluks.",
+    "historical_claim": "ಇದು ತುಂಗಭದ್ರ ನದಿಯ ದಡದಲ್ಲಿದೆ,, ಇದು ಕರ್ನಾಟಕ ರಾಜ್ಯದಲ್ಲಿ ಅತ್ಯಂತ ಪ್ರಸಿದ್ದ ದೇವಾಲಯಗಳಲ್ಲಿ ಒಂದಾಗಿದೆ..",
     "evidence_level": "C",
     "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%89%E0%B2%95%E0%B3%8D%E0%B2%95%E0%B2%A1%E0%B2%97%E0%B2%BE%E0%B2%A4%E0%B3%8D%E0%B2%B0%E0%B2%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಇದು ತುಂಗಭದ್ರ ನದಿಯ ದಡದಲ್ಲಿದೆ,, ಇದು ಕರ್ನಾಟಕ ರಾಜ್ಯದಲ್ಲಿ ಅತ್ಯಂತ ಪ್ರಸಿದ್ದ ದೇವಾಲಯಗಳಲ್ಲಿ ಒಂದಾಗಿದೆ..",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%89%E0%B2%95%E0%B3%8D%E0%B2%95%E0%B2%A1%E0%B2%97%E0%B2%BE%E0%B2%A4%E0%B3%8D%E0%B2%B0%E0%B2%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "mayakonda-obala-narasimha-temple-davanagere",
@@ -15289,10 +15393,18 @@
     "latitude": 13.686177,
     "longitude": 75.244404,
     "summary_en": "Sri Rameshwara Temple is a historic Shaiva pilgrimage shrine located on the banks of the Tunga River in Tirthahalli, Shivamogga district. Famous for the sacred Parashurama Teertha rock pool in the river beside the temple, it hosts the major Ellamavasya Jatra (car festival) each December–January.",
-    "historical_claim": "Puranic tradition associates the Tirthahalli Rameshwara shrine and the adjacent Parashurama Teertha with Sage Parashurama washing his axe in the Tunga River, with later Vijayanagara and Keladi Nayaka architectural patronage.",
+    "historical_claim": "ಪುರಾಣದಲ್ಲಿ ಉಲ್ಲೇಖಗೊಂಡಂತೆ ರೇಣುಕಾದೇವಿಯ ಮೋಹದ ಕಾರಣದಿಂದಾಗಿ ಮಡಕೆ ಮಾಡುವುದು ಅಸಾಧ್ಯವಾಗುತ್ತದೆ.",
     "evidence_level": "C",
     "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%A4%E0%B3%80%E0%B2%B0%E0%B3%8D%E0%B2%A5%E0%B2%B9%E0%B2%B3%E0%B3%8D%E0%B2%B3%E0%B2%BF%E0%B2%AF_%E0%B2%B0%E0%B2%BE%E0%B2%AE%E0%B3%87%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಪುರಾಣದಲ್ಲಿ ಉಲ್ಲೇಖಗೊಂಡಂತೆ ರೇಣುಕಾದೇವಿಯ ಮೋಹದ ಕಾರಣದಿಂದಾಗಿ ಮಡಕೆ ಮಾಡುವುದು ಅಸಾಧ್ಯವಾಗುತ್ತದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%A4%E0%B3%80%E0%B2%B0%E0%B3%8D%E0%B2%A5%E0%B2%B9%E0%B2%B3%E0%B3%8D%E0%B2%B3%E0%B2%BF%E0%B2%AF_%E0%B2%B0%E0%B2%BE%E0%B2%AE%E0%B3%87%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "chennakeshava-temple-kaidala-tumakuru",
@@ -16106,10 +16218,18 @@
     "latitude": 13.467738,
     "longitude": 74.755706,
     "summary_en": "Moodukeri Sri Someshwara Temple is a historic Shaiva shrine located in the ancient temple town of Barkur on the banks of the Seetha River in Udupi district, Karnataka. Built in traditional coastal Tulu Nadu style with sloping terracotta-tiled roofs, the temple forms part of Barkur's celebrated medieval heritage of Alupa and Vijayanagara shrines.",
-    "historical_claim": "Stone and copper-plate inscriptions attested in Kannada heritage records document the antiquity of Moodukeri Someshwara Temple in Barkur, the medieval capital of the Alupa kingdom.",
+    "historical_claim": "ಮೂಡುಕೇರಿ ಸೋಮೇಶ್ವರ ದೇವಸ್ಥಾನ, ಬಾರ್ಕೂರು ಮೂಡುಕೇರಿಯ ಸೋಮೇಶ್ವರ ದೇವಸ್ಥಾನ, ಪ್ರಸಿದ್ಧ್ವಾದ ಮತ್ತು ಕಾರಣಿಕವಾದ ದೇವಸ್ಥಾನ.",
     "evidence_level": "C",
     "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AE%E0%B3%82%E0%B2%A1%E0%B3%81%E0%B2%95%E0%B3%87%E0%B2%B0%E0%B2%BF_%E0%B2%B8%E0%B3%8B%E0%B2%AE%E0%B3%87%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8,_%E0%B2%AC%E0%B2%BE%E0%B2%B0%E0%B3%8D%E0%B2%95%E0%B3%82%E0%B2%B0%E0%B3%81",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಮೂಡುಕೇರಿ ಸೋಮೇಶ್ವರ ದೇವಸ್ಥಾನ, ಬಾರ್ಕೂರು ಮೂಡುಕೇರಿಯ ಸೋಮೇಶ್ವರ ದೇವಸ್ಥಾನ, ಪ್ರಸಿದ್ಧ್ವಾದ ಮತ್ತು ಕಾರಣಿಕವಾದ ದೇವಸ್ಥಾನ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AE%E0%B3%82%E0%B2%A1%E0%B3%81%E0%B2%95%E0%B3%87%E0%B2%B0%E0%B2%BF_%E0%B2%B8%E0%B3%8B%E0%B2%AE%E0%B3%87%E0%B2%B6%E0%B3%8D%E0%B2%B5%E0%B2%B0_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8,_%E0%B2%AC%E0%B2%BE%E0%B2%B0%E0%B3%8D%E0%B2%95%E0%B3%82%E0%B2%B0%E0%B3%81",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-prasanna-someshwara-temple-udyavara",

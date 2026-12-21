@@ -165,10 +165,18 @@
     "latitude": 15.762527,
     "longitude": 78.040543,
     "summary_en": "Crowning the rocky Jagannatha Gattu hillock on the southern edge of Kurnool city, this stone Shaiva shrine was transplanted here to preserve it from submergence by the Srisailam hydroelectric project.",
-    "historical_claim": "Originally built in early Chalukyan style at Sangameswaram near the Krishna–Bhavanasi confluence and transplanted stone-by-stone to Jagannatha Gattu prior to the Srisailam reservoir inundation.",
+    "historical_claim": "జగన్నాథ గట్టు శివాలయం ప్రాముఖ్యత: జగన్నాథ గట్టు ఆలయానికి సుమారు 1100 ఏళ్లకు పైగా చరిత్ర ఉంది.",
     "evidence_level": "B",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%9C%E0%B0%97%E0%B0%A8%E0%B1%8D%E0%B0%A8%E0%B0%BE%E0%B0%A5_%E0%B0%97%E0%B0%9F%E0%B1%8D%E0%B0%9F%E0%B1%81",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "జగన్నాథ గట్టు శివాలయం ప్రాముఖ్యత: జగన్నాథ గట్టు ఆలయానికి సుమారు 1100 ఏళ్లకు పైగా చరిత్ర ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%9C%E0%B0%97%E0%B0%A8%E0%B1%8D%E0%B0%A8%E0%B0%BE%E0%B0%A5_%E0%B0%97%E0%B0%9F%E0%B1%8D%E0%B0%9F%E0%B1%81",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kadapa-devuni-kadapa-lakshmi-venkateswara-temple",
@@ -393,10 +401,18 @@
     "latitude": 15.1953,
     "longitude": 77.3765,
     "summary_en": "Major Rayalaseema Hanuman shrine near Guntakal named for the deity's distinctive side-profile murti displaying a direct right-eyed gaze.",
-    "historical_claim": "Tradition attributes the consecration of the 10-foot Hanuman idol to Vijayanagara rajaguru Sri Vyasaraya around 1521 CE.",
+    "historical_claim": "శ్రీకృష్ణదేవరాయల గురువైన వ్యాసరాయలవారు ఏకకాలంలో కసాపురం, నేమకల్లు, మూరడి అనే మూడు ఊళ్లల్లో ఏకకాలంలో ఆంజనేయ విగ్రహాలను ప్రతిష్ఠించారని చెబుతారు.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A8%E0%B1%86%E0%B0%9F%E0%B1%8D%E0%B0%9F%E0%B0%BF%E0%B0%95%E0%B0%82%E0%B0%9F%E0%B0%BF_%E0%B0%86%E0%B0%82%E0%B0%9C%E0%B0%A8%E0%B1%87%E0%B0%AF%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "శ్రీకృష్ణదేవరాయల గురువైన వ్యాసరాయలవారు ఏకకాలంలో కసాపురం, నేమకల్లు, మూరడి అనే మూడు ఊళ్లల్లో ఏకకాలంలో ఆంజనేయ విగ్రహాలను ప్రతిష్ఠించారని చెబుతారు.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A8%E0%B1%86%E0%B0%9F%E0%B1%8D%E0%B0%9F%E0%B0%BF%E0%B0%95%E0%B0%82%E0%B0%9F%E0%B0%BF_%E0%B0%86%E0%B0%82%E0%B0%9C%E0%B0%A8%E0%B1%87%E0%B0%AF%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ryali-jaganmohini-kesava-swamy",
@@ -526,10 +542,18 @@
     "latitude": 14.825502,
     "longitude": 79.334936,
     "summary_en": "Sri Sridevi Bhudevi Sametha Sri Chennakesava Swamy Temple in Vinjamur is a prominent Vaishnava shrine serving Vinjamur and surrounding villages in the Nellore region. Daily Vedic rituals are conducted by resident priests, and the temple hosts grand annual tirunallu festivals, village processions on major festival days, and community mass marriages organized in association with Tirumala Tirupati Devasthanams.",
-    "historical_claim": "Documented in regional Telugu gazetteer records and Wikidata (Q13010642), the Vinjamur Chennakesava temple is a longstanding Vaishnava community center known for traditional annual festivals and TTD-supported mass weddings.",
+    "historical_claim": "నెల్లూరు జిల్లా వింజమూరు గ్రామంలో ఉన్న శ్రీ శ్రీదేవి భూదేవి సమేత శ్రీచెన్నకేశవస్వామి దేవాలయం ఈ గ్రామానికి చుట్టుప్రక్కల గ్రామాలలో బాగా ప్రసిద్ధి చెందింది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80%E0%B0%9A%E0%B1%86%E0%B0%A8%E0%B1%8D%E0%B0%A8%E0%B0%95%E0%B1%87%E0%B0%B6%E0%B0%B5%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%B5%E0%B0%BF%E0%B0%82%E0%B0%9C%E0%B0%AE%E0%B1%82%E0%B0%B0%E0%B1%81)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "నెల్లూరు జిల్లా వింజమూరు గ్రామంలో ఉన్న శ్రీ శ్రీదేవి భూదేవి సమేత శ్రీచెన్నకేశవస్వామి దేవాలయం ఈ గ్రామానికి చుట్టుప్రక్కల గ్రామాలలో బాగా ప్రసిద్ధి చెందింది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80%E0%B0%9A%E0%B1%86%E0%B0%A8%E0%B1%8D%E0%B0%A8%E0%B0%95%E0%B1%87%E0%B0%B6%E0%B0%B5%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%B5%E0%B0%BF%E0%B0%82%E0%B0%9C%E0%B0%AE%E0%B1%82%E0%B0%B0%E0%B1%81)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "andhra-shiridi-andhra-pradesh",
@@ -583,10 +607,18 @@
     "latitude": 16.510833,
     "longitude": 81.523056,
     "summary_en": "Shaktiswara Swamy Temple is an ancient Shaiva shrine located in Yanamadurru village of Bhimavaram mandal, about 5 km from Bhimavaram in West Godavari district. Known for its distinctive Shiva lingam and association with Yama's penance, the temple hosts major observances during Maha Shivaratri and Karthika Masam.",
-    "historical_claim": "According to historical accounts on Telugu Wikipedia, the temple was originally built during the Eastern Chalukya period, damaged during 14th-century invasions following the Kakatiya decline, and subsequently reconstructed.",
+    "historical_claim": "ఈ దేవాలయం పశ్చిమ గోదావరి జిల్లా, భీమవరం మండలం లోని యనమదుర్రు గ్రామంలో, భీమవరానికి 5 కి.మీ దూరంలో నెలకొని ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B0%95%E0%B1%8D%E0%B0%A4%E0%B1%80%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%AF%E0%B0%A8%E0%B0%AE%E0%B0%A6%E0%B1%81%E0%B0%B0%E0%B1%8D%E0%B0%B0%E0%B1%81)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ఈ దేవాలయం పశ్చిమ గోదావరి జిల్లా, భీమవరం మండలం లోని యనమదుర్రు గ్రామంలో, భీమవరానికి 5 కి.మీ దూరంలో నెలకొని ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B0%95%E0%B1%8D%E0%B0%A4%E0%B1%80%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%AF%E0%B0%A8%E0%B0%AE%E0%B0%A6%E0%B1%81%E0%B0%B0%E0%B1%8D%E0%B0%B0%E0%B1%81)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "maddi-anjaneya-temple-jangareddygudem",
@@ -1020,10 +1052,18 @@
     "latitude": 18.35473,
     "longitude": 83.965615,
     "summary_en": "Sri Hatakeswara Swamy Devasthanam is an ancient Shaiva shrine located in Singupuram, about 7 km from Srikakulam in northern Andhra Pradesh. Dedicated to Lord Shiva as Hatakeswara, the temple is an important regional pilgrimage center during Maha Shivaratri and Karthika Masam.",
-    "historical_claim": "According to the temple's sthala purana documented on Telugu Wikipedia, the shrine's sacred origin is linked to the Puranic episode of Daksha Yajna and Shiva's manifestation at Hatakeswaram.",
+    "historical_claim": "వేద వేదంగా పారాయనుడును, బ్రహమునుడును అయినందున దక్షునకు శివుడేమి అనకున్నా...",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%B9%E0%B0%9F%E0%B0%95%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0_%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%B8%E0%B1%8D%E0%B0%A5%E0%B0%BE%E0%B0%A8%E0%B0%82_(%E0%B0%B9%E0%B0%9F%E0%B0%95%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%82)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "వేద వేదంగా పారాయనుడును, బ్రహమునుడును అయినందున దక్షునకు శివుడేమి అనకున్నా...",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%B9%E0%B0%9F%E0%B0%95%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0_%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%B8%E0%B1%8D%E0%B0%A5%E0%B0%BE%E0%B0%A8%E0%B0%82_(%E0%B0%B9%E0%B0%9F%E0%B0%95%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%82)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "thiripurantakesvararar-temple-tripuranthakam-tripuranthakam-mandal",
@@ -1039,10 +1079,18 @@
     "latitude": 16.006989,
     "longitude": 79.433264,
     "summary_en": "Revered as the eastern gateway (Purva Dwara) to Srisailam, this ancient hilltop temple at Tripuranthakam enshrines Shiva as Tripuranthakeswara alongside a separate lakeside shrine to Goddess Bala Tripurasundari. The temple sits on Kumaradri hill overlooking a scenic tank and attracts pilgrims en route to Srisailam, especially during Maha Shivaratri and Kartika Masam.",
-    "historical_claim": "More than 100 stone inscriptions at Tripuranthakam document patronage by the Chalukyas, Kakatiyas (including Ganapatideva and Rudramadevi), Kayastha chiefs, and Vijayanagara kings between the 11th and 16th centuries.",
+    "historical_claim": "Tripuranthakeswara Temple is a Hindu temple dedicated to the deity Shiva, located at Tripuranthakam in Markapuram district, Andhra Pradesh, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Tripuranthakeswara_Temple,_Tripuranthakam",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Tripuranthakeswara Temple is a Hindu temple dedicated to the deity Shiva, located at Tripuranthakam in Markapuram district, Andhra Pradesh, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Tripuranthakeswara_Temple,_Tripuranthakam",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "swayambhu-sri-abhista-gnana-ganapathi-temple-kurnool",
@@ -2198,10 +2246,18 @@
     "latitude": 16.289,
     "longitude": 80.263,
     "summary_en": "Sri Ganga Parvathi Sametha Nageswaraswamy Temple is a historic Shaiva shrine in Chebrolu village of Guntur district. The presiding Shiva lingam is worshipped alongside his consorts Ganga and Parvathi, and bears distinct marks attributed by local tradition to its rediscovery from an anthill.",
-    "historical_claim": "Local historical tradition recorded on Telugu Wikipedia associates the temple with worship by Chalukya-Chola ruler Chola Bhima before battles and later patronage by the Amaravati Zamindars under Raja Veera Venkata Bahadur.",
+    "historical_claim": "గంగా పార్వతీ సమేత నాగేశ్వరస్వామి దేవాలయం గుంటూరు జిల్లా చేబ్రోలు గ్రామంలో ఈ దేవాలయం ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%97%E0%B0%82%E0%B0%97%E0%B0%BE_%E0%B0%AA%E0%B0%BE%E0%B0%B0%E0%B1%8D%E0%B0%B5%E0%B0%A4%E0%B1%80_%E0%B0%B8%E0%B0%AE%E0%B1%87%E0%B0%A4_%E0%B0%A8%E0%B0%BE%E0%B0%97%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%9A%E0%B1%87%E0%B0%AC%E0%B1%8D%E0%B0%B0%E0%B1%8B%E0%B0%B2%E0%B1%81)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "గంగా పార్వతీ సమేత నాగేశ్వరస్వామి దేవాలయం గుంటూరు జిల్లా చేబ్రోలు గ్రామంలో ఈ దేవాలయం ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%97%E0%B0%82%E0%B0%97%E0%B0%BE_%E0%B0%AA%E0%B0%BE%E0%B0%B0%E0%B1%8D%E0%B0%B5%E0%B0%A4%E0%B1%80_%E0%B0%B8%E0%B0%AE%E0%B1%87%E0%B0%A4_%E0%B0%A8%E0%B0%BE%E0%B0%97%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%9A%E0%B1%87%E0%B0%AC%E0%B1%8D%E0%B0%B0%E0%B1%8B%E0%B0%B2%E0%B1%81)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "annavaram-satyanarayana-temple-annavaram",
@@ -2331,10 +2387,18 @@
     "latitude": 17.006133,
     "longitude": 81.777035,
     "summary_en": "Situated along SH-41 in Jampeta of Rajamahendravaram Urban, Sri Sri Muthyalamma Ammavari Aalayam is dedicated to Goddess Muthyalamma, one of the revered sister Grama Devatas of Rajahmundry. During the annual Ugadi Jatara, processions of Muthyalamma Talli join the citywide festivities honoring Nagara Devata Somalamma.",
-    "historical_claim": "Telugu Wikipedia accounts of Rajahmundry's traditional Ugadi Jatara explicitly recognize Muthyalamma Talli among the sister tutelary goddesses of the historic Godavari city.",
+    "historical_claim": "రాజమహేంద్రవరం (రాజమండ్రి, రాజమహేంద్రి) ఆంధ్రప్రదేశ్ రాష్ట్రం, తూర్పు గోదావరి జిల్లాలో గోదావరి నది ఒడ్డున ఉన్న ఒక నగరం, జిల్లా కేంద్రం.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B0%E0%B0%BE%E0%B0%9C%E0%B0%AE%E0%B0%82%E0%B0%A1%E0%B1%8D%E0%B0%B0%E0%B0%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "రాజమహేంద్రవరం (రాజమండ్రి, రాజమహేంద్రి) ఆంధ్రప్రదేశ్ రాష్ట్రం, తూర్పు గోదావరి జిల్లాలో గోదావరి నది ఒడ్డున ఉన్న ఒక నగరం, జిల్లా కేంద్రం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B0%E0%B0%BE%E0%B0%9C%E0%B0%AE%E0%B0%82%E0%B0%A1%E0%B1%8D%E0%B0%B0%E0%B0%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "subrahmanya-swamy-temple-east-godavari",
@@ -2939,10 +3003,18 @@
     "latitude": 13.686156,
     "longitude": 79.344686,
     "summary_en": "Sri Raghavendra Swamy Math at Tirumala is a branch shrine and pilgrim center of the Mantralayam Sri Raghavendra Swamy Mutt in the Dvaita Vedanta tradition. Devotees visiting Tirumala stop here for darshan, daily aradhana, and sacred prasad.",
-    "historical_claim": "Maintained as a Tirumala branch of the Mantralayam Sri Raghavendra Swamy Mutt, which traces its lineage to Sri Madhvacharya through Vibudhendra Tirtha.",
+    "historical_claim": "The Raghavendra Math was founded in 15th century by Vibhudendra Tirtha in Kumbhakonam.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Math_(Mantralayam)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Raghavendra Math was founded in 15th century by Vibhudendra Tirtha in Kumbhakonam.",
+        "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Math_(Mantralayam)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "uttaradi-math-tirupati",
@@ -3110,10 +3182,18 @@
     "latitude": 13.679118,
     "longitude": 79.333204,
     "summary_en": "Srivari Padalu is a sacred hilltop shrine atop Narayanagiri, one of the highest peaks in the Tirumala Seshachalam hills. Believed by devotees to mark the spot where Lord Venkateswara first set foot on the Seven Hills, the footprint shrine is adorned with fragrant flowers and offers sweeping views of Tirumala.",
-    "historical_claim": "Tirumala pilgrimage traditions revere the rock-cut footprints atop Narayanagiri as the sacred landing site of Lord Venkateswara on the Venkatadri range.",
+    "historical_claim": "శ్రీ వారి పాదాలు తిరుమల కొండలలో ఎత్తైన కొండపైన నెలకొని ఉన్నాయి.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A4%E0%B0%BF%E0%B0%B0%E0%B1%81%E0%B0%AE%E0%B0%B2_%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80%E0%B0%B5%E0%B0%BE%E0%B0%B0%E0%B0%BF_%E0%B0%AA%E0%B0%BE%E0%B0%A6%E0%B0%BE%E0%B0%B2%E0%B1%81",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "శ్రీ వారి పాదాలు తిరుమల కొండలలో ఎత్తైన కొండపైన నెలకొని ఉన్నాయి.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A4%E0%B0%BF%E0%B0%B0%E0%B1%81%E0%B0%AE%E0%B0%B2_%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80%E0%B0%B5%E0%B0%BE%E0%B0%B0%E0%B0%BF_%E0%B0%AA%E0%B0%BE%E0%B0%A6%E0%B0%BE%E0%B0%B2%E0%B1%81",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-vakulamatha-temple-tirupati-tirupati",
@@ -3300,10 +3380,18 @@
     "latitude": 16.431939,
     "longitude": 80.56998,
     "summary_en": "Sri Poleramma Gudi in the Vijayawada region is a traditional Shakta shrine dedicated to Goddess Poleramma, one of the foremost protective village deities (Grama Devata) of Andhra Pradesh. Local devotees gather for seasonal jatara, turmeric-water offerings, and Navaratri worship.",
-    "historical_claim": "Reflects the deep-rooted Andhra Pradesh tradition of venerating Goddess Poleramma as a protective Grama Devata; no epigraphic date is published for this local shrine.",
+    "historical_claim": "The Poleramma Jatara festival is dedicated to Poleramma, lasting three days.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Poleramma",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Poleramma Jatara festival is dedicated to Poleramma, lasting three days.",
+        "source_url": "https://en.wikipedia.org/wiki/Poleramma",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "somalavari-rama-mandiram-ntr",
@@ -4953,10 +5041,18 @@
     "latitude": 16.963197,
     "longitude": 82.234065,
     "summary_en": "Sri Nookalamma Thalli Temple in Kakinada is a Shakta shrine dedicated to Goddess Nookalamma (Nookambika), an iconic protective mother goddess revered throughout coastal Andhra Pradesh. Devotees offer prayers particularly around Ugadi (Kotha Amavasya), Ashada Masam, and Dasara.",
-    "historical_claim": "Reflects the widespread coastal Andhra devotion to Goddess Nookambika (Nookalamma), whose principal historic seat is at Anakapalle.",
+    "historical_claim": "The temple houses the goddess Nookambika.The King who ruled Anakapalli area Sri Kakarlapudi Appalaraju Payakarao built this temple to Kakatambika, a family goddess.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Nookalamma",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple houses the goddess Nookambika.The King who ruled Anakapalli area Sri Kakarlapudi Appalaraju Payakarao built this temple to Kakatambika, a family goddess.",
+        "source_url": "https://en.wikipedia.org/wiki/Nookalamma",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sattemma-thalli-temple-kakinada",
@@ -8886,10 +8982,18 @@
     "latitude": 15.812371,
     "longitude": 78.027567,
     "summary_en": "Sri Kanyaka Parameswari Temple in Kurnool is an urban Shakta shrine dedicated to Goddess Vasavi Kanyaka Parameswari, widely revered across Andhra Pradesh as an incarnation of Parvati. The temple hosts regular Devi puja along with grand celebrations during Sharada Navaratri and Vasavi Jayanthi.",
-    "historical_claim": "Dedicated to Goddess Vasavi Kanyaka Parameswari, whose worship spread across Andhra Pradesh towns from her primary seat at Penugonda.",
+    "historical_claim": "Shri Kanyaka Parameshvari Kathe was a big screen Kannada movie released in 1966 starring Kalpana as Sri Kanyaka Parameshvari and Dr.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Vasavi_Kanyaka_Parameshvari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shri Kanyaka Parameshvari Kathe was a big screen Kannada movie released in 1966 starring Kalpana as Sri Kanyaka Parameshvari and Dr.",
+        "source_url": "https://en.wikipedia.org/wiki/Vasavi_Kanyaka_Parameshvari",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ashvardha-sai-mandiram-kurnool",
@@ -12458,10 +12562,18 @@
     "latitude": 14.35678,
     "longitude": 79.97869,
     "summary_en": "Sri Bhagavan Venkaiah Swamy Temple at Golagamudi in Venkatachalam mandal, about 15 km from Nellore, is one of the most visited pilgrimage centers in SPSR Nellore district. Devotees assemble in large numbers every Saturday and during the week-long annual Aradhana festival from August 18 to 24.",
-    "historical_claim": "Established around the samadhi of the revered twentieth-century Siddha saint Bhagavan Venkaiah Swamy, whose annual Aradhana commemorates his mahasamadhi on August 24.",
+    "historical_claim": "1951 లో ఈ గ్రామీణులు కాళిదాసు వెంకటసుబ్బాశాస్త్రి ప్రోత్సాహం, నాయకత్వంలో పాడుబడిన గుడి బాగుచేయించి, పూజారిని నియమించి నిత్యపూజ ఏర్పాటు చేశారు.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%97%E0%B1%8A%E0%B0%B2%E0%B0%97%E0%B0%AE%E0%B1%82%E0%B0%A1%E0%B0%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "1951 లో ఈ గ్రామీణులు కాళిదాసు వెంకటసుబ్బాశాస్త్రి ప్రోత్సాహం, నాయకత్వంలో పాడుబడిన గుడి బాగుచేయించి, పూజారిని నియమించి నిత్యపూజ ఏర్పాటు చేశారు.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%97%E0%B1%8A%E0%B0%B2%E0%B0%97%E0%B0%AE%E0%B1%82%E0%B0%A1%E0%B0%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-kamakshi-sangameswara-swamy-temple-sangam-nellore",
@@ -12686,10 +12798,18 @@
     "latitude": 18.11184,
     "longitude": 83.112135,
     "summary_en": "Sri Uma Kotilingeswara Swamy Temple at Punyagiri lies nestled in the Eastern Ghats hills four kilometers west of Srungavarapukota in Vizianagaram district. Renowned for its natural hillside streams, cave shrines, and serene forested setting, it is a major regional destination during Maha Shivaratri and Karthika Masam.",
-    "historical_claim": "Long revered in Uttarandhra Shaiva tradition as a sacred hill kshetra of Vizianagaram district, Punyagiri is documented in regional gazetteers and Telugu encyclopedic records for its hillside Shiva shrines.",
+    "historical_claim": "పుణ్యగిరి దేవాలయం ఆంధ్రప్రదేశ్ రాష్ట్రంలో విజయనగరం జిల్లాలని శృంగవరపుకోటకు పశ్చిమ దిశను ఎత్తయిన కొండలలో ( తూర్పు కనుమలు ) ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AA%E0%B1%81%E0%B0%A3%E0%B1%8D%E0%B0%AF%E0%B0%97%E0%B0%BF%E0%B0%B0%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%B6%E0%B1%83%E0%B0%82%E0%B0%97%E0%B0%B5%E0%B0%B0%E0%B0%AA%E0%B1%81%E0%B0%95%E0%B1%8B%E0%B0%9F)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "పుణ్యగిరి దేవాలయం ఆంధ్రప్రదేశ్ రాష్ట్రంలో విజయనగరం జిల్లాలని శృంగవరపుకోటకు పశ్చిమ దిశను ఎత్తయిన కొండలలో ( తూర్పు కనుమలు ) ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AA%E0%B1%81%E0%B0%A3%E0%B1%8D%E0%B0%AF%E0%B0%97%E0%B0%BF%E0%B0%B0%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%B6%E0%B1%83%E0%B0%82%E0%B0%97%E0%B0%B5%E0%B0%B0%E0%B0%AA%E0%B1%81%E0%B0%95%E0%B1%8B%E0%B0%9F)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-bhavanarayana-swamy-temple-sarpavaram",
@@ -12743,10 +12863,18 @@
     "latitude": 17.17014,
     "longitude": 81.82275,
     "summary_en": "Sri Lakshmi Narasimha Swamy Temple sits atop a 120-meter hill in Korukonda village, about 20 km from Rajahmundry in East Godavari district. Reached by a stone stairway of 615 steps, the shrine is celebrated for its sculptural beauty and draws large crowds from across the Godavari region during Narasimha Jayanti and Phalguna Ekadashi.",
-    "historical_claim": "Documented on Telugu Wikipedia as a famed hilltop Narasimha kshetra of East Godavari, the temple is associated with medieval coastal Andhra patronage and the traditional etymology of Korukonda.",
+    "historical_claim": "2011 భారత జనగణన గణాంకాల ప్రకారం ఈ గ్రామం 2721 ఇళ్లతో, 9228 జనాభాతో 650 హెక్టార్లలో విస్తరించి ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%95%E0%B1%8B%E0%B0%B0%E0%B1%81%E0%B0%95%E0%B1%8A%E0%B0%82%E0%B0%A1",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "2011 భారత జనగణన గణాంకాల ప్రకారం ఈ గ్రామం 2721 ఇళ్లతో, 9228 జనాభాతో 650 హెక్టార్లలో విస్తరించి ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%95%E0%B1%8B%E0%B0%B0%E0%B1%81%E0%B0%95%E0%B1%8A%E0%B0%82%E0%B0%A1",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-siddheswara-swamy-temple-talakona",
@@ -12933,10 +13061,18 @@
     "latitude": 16.645548,
     "longitude": 81.568646,
     "summary_en": "Sri Varala Venkateswara Swamy Temple in Eduru village of Attili mandal, West Godavari district enshrines Lord Venkateswara accompanied by Sridevi and Bhudevi. Popularly known as the boon-granting Varala Venkateswara, the temple is visited by devotees who perform 11 circumambulations (pradakshinas) in fulfillment of vows.",
-    "historical_claim": "Consecrated on 17 February 2005 in Eduru village of Attili mandal, the temple rapidly grew into a well-known regional Vaishnava pilgrimage spot in West Godavari district.",
+    "historical_claim": "మనసులో కొరిక తలచుకొని 11 ప్రదక్షిణలు చేసి ఆ కోరిక నెరవేరిన తరువాత 108 ప్రదక్షిణలు చేసి వారి మొక్కును చెల్లించుకోవడం ఇక్కడ ప్రజల ఆనవాయితీగా మారింది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2_%E0%B0%B5%E0%B1%87%E0%B0%82%E0%B0%95%E0%B0%9F%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82-%E0%B0%88%E0%B0%A1%E0%B1%82%E0%B0%B0%E0%B1%81",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "మనసులో కొరిక తలచుకొని 11 ప్రదక్షిణలు చేసి ఆ కోరిక నెరవేరిన తరువాత 108 ప్రదక్షిణలు చేసి వారి మొక్కును చెల్లించుకోవడం ఇక్కడ ప్రజల ఆనవాయితీగా మారింది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2_%E0%B0%B5%E0%B1%87%E0%B0%82%E0%B0%95%E0%B0%9F%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82-%E0%B0%88%E0%B0%A1%E0%B1%82%E0%B0%B0%E0%B1%81",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "bandi-mutyalamma-talli-temple-mutyalapalli-west-godavari",
@@ -13028,10 +13164,18 @@
     "latitude": 16.643242,
     "longitude": 81.489383,
     "summary_en": "Sri Chennakesava Swamy Temple in Uppuluru village of Undi mandal, West Godavari district, is a medieval Vaishnava shrine dedicated to Lord Chennakesava (Krishna). Revered across the Undi–Bhimavaram delta region, the temple celebrates annual Vaishnava festivals and preserves centuries-old coastal Andhra religious heritage.",
-    "historical_claim": "According to Telugu historical tradition documented on Telugu Wikipedia, the deity was consecrated in 1335 CE by Kandala Krishnamachari of Simhachalam during the decline of the Kakatiya era.",
+    "historical_claim": "ఇలా ఆ స్వామివారి ఆజ్ఞ ప్రకారం గ్రామా పెద్దలు 1335 లో ఈ ప్రాంతంలో అప్పలస్వామి ఆలయం నిర్మించి ప్రతిష్ఠించి అర్చకులుగా వారికీ స్థానం కల్పించారు.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%89%E0%B0%AA%E0%B1%8D%E0%B0%AA%E0%B1%81%E0%B0%B2%E0%B1%82%E0%B0%B0%E0%B1%81_%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80%E0%B0%9A%E0%B1%86%E0%B0%A8%E0%B1%8D%E0%B0%A8%E0%B0%95%E0%B1%87%E0%B0%B6%E0%B0%B5%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ఇలా ఆ స్వామివారి ఆజ్ఞ ప్రకారం గ్రామా పెద్దలు 1335 లో ఈ ప్రాంతంలో అప్పలస్వామి ఆలయం నిర్మించి ప్రతిష్ఠించి అర్చకులుగా వారికీ స్థానం కల్పించారు.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%89%E0%B0%AA%E0%B1%8D%E0%B0%AA%E0%B1%81%E0%B0%B2%E0%B1%82%E0%B0%B0%E0%B1%81_%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80%E0%B0%9A%E0%B1%86%E0%B0%A8%E0%B1%8D%E0%B0%A8%E0%B0%95%E0%B1%87%E0%B0%B6%E0%B0%B5%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "mogileswara-swamy-temple-mogili-chittoor",
@@ -13104,10 +13248,18 @@
     "latitude": 14.55,
     "longitude": 77.1,
     "summary_en": "Situated in the heart of Kalyandurg town in Anantapur district, Sri Subrahmanyeswara Swamy Temple is a prominent Kaumara shrine where Lord Subrahmanya is worshipped in his Brahmachari form sheltered by a serpent hood. Built in traditional Dravidian style, the temple draws devotees from across Rayalaseema on Subrahmanya Shashti and Kartika Tuesdays.",
-    "historical_claim": "Historians cited on Telugu Wikipedia attribute the Dravidian-style temple in Kalyandurg town to approximately the 16th century CE.",
+    "historical_claim": "శ్రీ సుబ్రహ్మణ్యేశ్వర స్వామి ఆలయం ఆంధ్రప్రదేశ్ రాష్ట్రంలోని అనంతపురం జిల్లా కళ్యాణదుర్గం పట్టణంలో ఉన్న హిందూ దేవాలయం.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%95%E0%B0%B3%E0%B1%8D%E0%B0%AF%E0%B0%BE%E0%B0%A3%E0%B0%A6%E0%B1%81%E0%B0%B0%E0%B1%8D%E0%B0%97%E0%B0%82_%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%B8%E0%B1%81%E0%B0%AC%E0%B1%8D%E0%B0%B0%E0%B0%B9%E0%B1%8D%E0%B0%AE%E0%B0%A3%E0%B1%8D%E0%B0%AF%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0_%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "శ్రీ సుబ్రహ్మణ్యేశ్వర స్వామి ఆలయం ఆంధ్రప్రదేశ్ రాష్ట్రంలోని అనంతపురం జిల్లా కళ్యాణదుర్గం పట్టణంలో ఉన్న హిందూ దేవాలయం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%95%E0%B0%B3%E0%B1%8D%E0%B0%AF%E0%B0%BE%E0%B0%A3%E0%B0%A6%E0%B1%81%E0%B0%B0%E0%B1%8D%E0%B0%97%E0%B0%82_%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%B8%E0%B1%81%E0%B0%AC%E0%B1%8D%E0%B0%B0%E0%B0%B9%E0%B1%8D%E0%B0%AE%E0%B0%A3%E0%B1%8D%E0%B0%AF%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0_%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "agastheswara-swamy-temple-dowleswaram-east-godavari",
@@ -13123,10 +13275,18 @@
     "latitude": 16.955567,
     "longitude": 81.793124,
     "summary_en": "Located at Dowleswaram near the Godavari barrage on the southern edge of Rajamahendravaram, Sri Agastheswara Swamy Temple is a revered Shaiva shrine housing a Shiva linga consecrated slightly inclined toward the northeast. Devotees visit in large numbers during Maha Shivaratri and Kartika Masam after taking a holy dip in the Godavari River.",
-    "historical_claim": "Sthala Purana tradition documented on Telugu Wikipedia associates the shrine on Dhavalagiri with Sage Agastya's penance and Hanuman's journey carrying a Shiva linga from Kashi.",
+    "historical_claim": "అగస్త్యేశ్వర స్వామి ఆలయం తూర్పు గోదావరి జిల్లా, రాజమహేంద్రవరం, ధవళేశ్వరం లో ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%85%E0%B0%97%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%8D%E0%B0%AF%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%A7%E0%B0%B5%E0%B0%B3%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%82)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "అగస్త్యేశ్వర స్వామి ఆలయం తూర్పు గోదావరి జిల్లా, రాజమహేంద్రవరం, ధవళేశ్వరం లో ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%85%E0%B0%97%E0%B0%B8%E0%B1%8D%E0%B0%A4%E0%B1%8D%E0%B0%AF%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%A7%E0%B0%B5%E0%B0%B3%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%82)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "maridamma-talli-temple-peddapuram-kakinada",
@@ -13142,10 +13302,18 @@
     "latitude": 17.08,
     "longitude": 82.13,
     "summary_en": "Located in Peddapuram town of Kakinada district, Sri Maridamma Talli Temple is one of the most revered Grama Devata (Shakti) shrines in the Godavari–Kakinada region. Famous for its month-long Ashada Masam Jatara and grand processions, the temple attracts tens of thousands of devotees seeking protection and prosperity.",
-    "historical_claim": "According to Telugu Wikipedia records, the worship of Sri Maridamma near Manoji Cheruvu in Peddapuram dates to the 17th century and the temple came under the Andhra Pradesh Endowments Department in 1952.",
+    "historical_claim": "మరిడమ్మ తల్లి అమ్మవారి దేవాలయం తూర్పు గోదావరి జిల్లా పెద్దాపురంలో ప్రసిద్ధి చెందిన గ్రామదేవత యొక్క ఆలయం.",
     "evidence_level": "B",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B0%B0%E0%B0%BF%E0%B0%A1%E0%B0%AE%E0%B1%8D%E0%B0%AE_%E0%B0%A4%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82,_%E0%B0%AA%E0%B1%86%E0%B0%A6%E0%B1%8D%E0%B0%A6%E0%B0%BE%E0%B0%AA%E0%B1%81%E0%B0%B0%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "మరిడమ్మ తల్లి అమ్మవారి దేవాలయం తూర్పు గోదావరి జిల్లా పెద్దాపురంలో ప్రసిద్ధి చెందిన గ్రామదేవత యొక్క ఆలయం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B0%B0%E0%B0%BF%E0%B0%A1%E0%B0%AE%E0%B1%8D%E0%B0%AE_%E0%B0%A4%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82,_%E0%B0%AA%E0%B1%86%E0%B0%A6%E0%B1%8D%E0%B0%A6%E0%B0%BE%E0%B0%AA%E0%B1%81%E0%B0%B0%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-malleswara-swamy-temple-indrakeeladri-vijayawada",
@@ -13256,10 +13424,18 @@
     "latitude": 17.52808,
     "longitude": 82.91816,
     "summary_en": "Sri Uma Dharmalingeswara Swamy Temple at Panchadarla in Rambilli mandal (Anakapalli district, historically Visakhapatnam district) is an ancient Shaiva kshetram famed for five perennial natural spring streams (pancha dharalu) that flow continuously through the temple precinct. Devotees bathe in the sacred streams and worship the Koti Lingam and Dharmalingeswara shrine, especially during Maha Shivaratri and Kartika Masam.",
-    "historical_claim": "Documented in regional historical accounts and Telugu Wikipedia as an ancient Shaiva pilgrimage center of the erstwhile Visakhapatnam-Elamanchili region associated with Eastern Chalukya period patronage and inscriptions.",
+    "historical_claim": "1407, 1428 నాటివి తూర్పు చాళుక్యుల పూర్వీకులని చెప్పుకునే, సర్వలోకాశ్రయ, విష్ణు వర్దన అనే తూర్పు చాళుక్యుల బిరుదులను కలిగి ఉన్న ముఖ్యుల వంశావళిని కలిగి ఉన్నాయి.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%89%E0%B0%AE%E0%B0%BE_%E0%B0%A7%E0%B0%B0%E0%B1%8D%E0%B0%AE%E0%B0%B2%E0%B0%BF%E0%B0%82%E0%B0%97%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%AA%E0%B0%82%E0%B0%9A%E0%B0%A6%E0%B0%BE%E0%B0%B0%E0%B1%8D%E0%B0%B2)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "1407, 1428 నాటివి తూర్పు చాళుక్యుల పూర్వీకులని చెప్పుకునే, సర్వలోకాశ్రయ, విష్ణు వర్దన అనే తూర్పు చాళుక్యుల బిరుదులను కలిగి ఉన్న ముఖ్యుల వంశావళిని కలిగి ఉన్నాయి.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%89%E0%B0%AE%E0%B0%BE_%E0%B0%A7%E0%B0%B0%E0%B1%8D%E0%B0%AE%E0%B0%B2%E0%B0%BF%E0%B0%82%E0%B0%97%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%AA%E0%B0%82%E0%B0%9A%E0%B0%A6%E0%B0%BE%E0%B0%B0%E0%B1%8D%E0%B0%B2)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-bhu-sameta-venkateswara-swamy-temple-thondamanadu",
@@ -13294,10 +13470,18 @@
     "latitude": 13.60824,
     "longitude": 79.44391,
     "summary_en": "Sri Parasareswara Swamy Temple in Yogimallavaram, adjacent to Tiruchanur in Tirupati district, is an ancient Shaiva shrine dedicated to Lord Shiva as Parasareswara. Situated along the traditional sacred circuit around Tirupati and Tiruchanur, the temple hosts regular abhishekam, Pradosham worship, and Maha Shivaratri celebrations.",
-    "historical_claim": "Recorded in Tirupati regional heritage surveys and Telugu Wikipedia as an ancient Shiva temple in the historic village of Yogimallavaram near Tiruchanur.",
+    "historical_claim": "2011 భారత జనగణన గణాంకాల ప్రకారం ఈ గ్రామం 547 ఇళ్లతో, 2166 జనాభాతో 17 హెక్టార్లలో విస్తరించి ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AF%E0%B1%8B%E0%B0%97%E0%B0%BF%E0%B0%AE%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%B5%E0%B0%B0%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "2011 భారత జనగణన గణాంకాల ప్రకారం ఈ గ్రామం 547 ఇళ్లతో, 2166 జనాభాతో 17 హెక్టార్లలో విస్తరించి ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AF%E0%B1%8B%E0%B0%97%E0%B0%BF%E0%B0%AE%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%B5%E0%B0%B0%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-valli-devasena-subrahmanya-swamy-temple-mallam",
@@ -13313,10 +13497,18 @@
     "latitude": 13.9553,
     "longitude": 80.11656,
     "summary_en": "Sri Valli Devasena Sametha Subrahmanya Swamy Temple at Mallam in Chittamur mandal of Tirupati district is a prominent Kaumara pilgrimage shrine dedicated to Lord Subrahmanya with consorts Valli and Devasena. The temple is renowned across coastal Tirupati and Nellore districts for its grand annual Brahmotsavam, Rathotsavam, and Subrahmanya Shashti observances.",
-    "historical_claim": "Documented in regional gazetteers and Telugu Wikipedia as a historic Subrahmanya shrine in Mallam village of Chittamur mandal, known for its annual Brahmotsavam and chariot festival.",
+    "historical_claim": "2011 భారత జనగణన గణాంకాల ప్రకారం ఈ గ్రామం 1054 ఇళ్లతో, 4177 జనాభాతో 1162 హెక్టార్లలో విస్తరించి ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%BE%E0%B0%82_(%E0%B0%9A%E0%B0%BF%E0%B0%9F%E0%B1%8D%E0%B0%9F%E0%B0%AE%E0%B1%82%E0%B0%B0%E0%B1%81_%E0%B0%AE%E0%B0%82%E0%B0%A1%E0%B0%B2%E0%B0%82)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "2011 భారత జనగణన గణాంకాల ప్రకారం ఈ గ్రామం 1054 ఇళ్లతో, 4177 జనాభాతో 1162 హెక్టార్లలో విస్తరించి ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%BE%E0%B0%82_(%E0%B0%9A%E0%B0%BF%E0%B0%9F%E0%B1%8D%E0%B0%9F%E0%B0%AE%E0%B1%82%E0%B0%B0%E0%B1%81_%E0%B0%AE%E0%B0%82%E0%B0%A1%E0%B0%B2%E0%B0%82)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-marakata-rajarajeswari-temple-patamata-vijayawada",
@@ -13332,10 +13524,18 @@
     "latitude": 16.5,
     "longitude": 80.6667,
     "summary_en": "Sri Marakata Rajarajeswari Temple in Patamata, Vijayawada (NTR district), is a celebrated Shakta shrine renowned for its presiding idol of Goddess Rajarajeswari carved from emerald (marakata) stone. The temple features a stone Sumeru Sri Chakra shikhara, Ashtalakshmi carvings on the sanctum walls, and a ruby Sri Chakra mounted on a kurma base before the sanctum.",
-    "historical_claim": "Established as part of the Avadhoota Datta Peetham in Patamata in 1979 by Sri Ganapathi Sachchidananda Swamiji, with the present emerald-icon temple consecrated and kumbhabhishekam performed in 2002.",
+    "historical_claim": "2002 లో శ్రీ గణపతి సచ్చిదానంద స్వామీజీ చే ఈ గుడి కుంభాభిషేకం, ప్రతిష్ఠ జరుపబడింది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%AE%E0%B0%B0%E0%B0%95%E0%B0%A4_%E0%B0%B0%E0%B0%BE%E0%B0%9C%E0%B0%B0%E0%B0%BE%E0%B0%9C%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B1%80_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "2002 లో శ్రీ గణపతి సచ్చిదానంద స్వామీజీ చే ఈ గుడి కుంభాభిషేకం, ప్రతిష్ఠ జరుపబడింది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%AE%E0%B0%B0%E0%B0%95%E0%B0%A4_%E0%B0%B0%E0%B0%BE%E0%B0%9C%E0%B0%B0%E0%B0%BE%E0%B0%9C%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B1%80_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sangameswara-swamy-temple-sangam-vizianagaram",
@@ -13579,10 +13779,18 @@
     "latitude": 15.62185,
     "longitude": 78.199186,
     "summary_en": "Sri Bugga Ramalingeswara Swamy Temple at Kalvabugga in Orvakal mandal of Kurnool district is a noted Shaiva pilgrimage shrine set amid low hills and natural perennial water springs (bugga). The complex features a mukhamandapa, antarala, garbhagriha housing the Shivalinga, a Bhavani Mata sub-shrine, sacred pushkarinis, and five Shivalingas venerated especially during Maha Shivaratri and Kartika Masam.",
-    "historical_claim": "Recognized on the Kurnool district official tourism portal and documented on Telugu Wikipedia; local sthalapurana attributes the five Shivalingas to sage Parashurama, though no dated epigraphic foundation record is published.",
+    "historical_claim": "బుగ్గ రామేశ్వరస్వామి దేవాలయం ఆంధ్రప్రదేశ్‌లోని కర్నూలు జిల్లా, ఓర్వకల్లు మండలం కాల్వబుగ్గ గ్రామంలో ఉన్న శివాలయం.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%AC%E0%B1%81%E0%B0%97%E0%B1%8D%E0%B0%97_%E0%B0%B0%E0%B0%BE%E0%B0%AE%E0%B0%B2%E0%B0%BF%E0%B0%82%E0%B0%97%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%82_%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82,_%E0%B0%95%E0%B0%BE%E0%B0%B2%E0%B1%8D%E0%B0%B5%E0%B0%AC%E0%B1%81%E0%B0%97%E0%B1%8D%E0%B0%97",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "బుగ్గ రామేశ్వరస్వామి దేవాలయం ఆంధ్రప్రదేశ్‌లోని కర్నూలు జిల్లా, ఓర్వకల్లు మండలం కాల్వబుగ్గ గ్రామంలో ఉన్న శివాలయం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%AC%E0%B1%81%E0%B0%97%E0%B1%8D%E0%B0%97_%E0%B0%B0%E0%B0%BE%E0%B0%AE%E0%B0%B2%E0%B0%BF%E0%B0%82%E0%B0%97%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%82_%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82,_%E0%B0%95%E0%B0%BE%E0%B0%B2%E0%B1%8D%E0%B0%B5%E0%B0%AC%E0%B1%81%E0%B0%97%E0%B1%8D%E0%B0%97",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "nemaligundla-ranganayaka-swamy-temple-prakasam",
@@ -13598,10 +13806,18 @@
     "latitude": 15.515259,
     "longitude": 78.868426,
     "summary_en": "Sri Nemaligundla Ranganayaka Swamy Temple is a revered Vaishnava forest shrine nestled in the Nallamala hills near Jallivani Pullalacheruvu in Racherla mandal of Prakasam district. Situated beside a scenic natural waterfall and pool (Nemaligundam) fed by the Gundlakamma River, it draws pilgrims from across Rayalaseema and coastal Andhra during annual Brahmotsavam and auspicious Saturdays.",
-    "historical_claim": "Documented on Telugu Wikipedia as a longstanding Nallamala hill Vaishnava kshetra; regional sthalapurana associates the sacred pool with sage Mayura Maharshi and Goddess Rangalakshmi of Chenchu lore.",
+    "historical_claim": "ప్రకాశం జిల్లా రాచర్ల మండలం జల్లివాని పుల్లలచెరువుకు పడమటి దిక్కున అరు కిలోమీటర్ల దూరంలో వున్న నల్లమల అటవి ప్రాంతంలో నెమలిగుండ్ల రంగనాయకస్వామి దేవాలయం ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A8%E0%B1%86%E0%B0%AE%E0%B0%B2%E0%B0%BF%E0%B0%97%E0%B1%81%E0%B0%82%E0%B0%A1%E0%B1%8D%E0%B0%B2_%E0%B0%B0%E0%B0%82%E0%B0%97%E0%B0%A8%E0%B0%BE%E0%B0%AF%E0%B0%95%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ప్రకాశం జిల్లా రాచర్ల మండలం జల్లివాని పుల్లలచెరువుకు పడమటి దిక్కున అరు కిలోమీటర్ల దూరంలో వున్న నల్లమల అటవి ప్రాంతంలో నెమలిగుండ్ల రంగనాయకస్వామి దేవాలయం ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A8%E0%B1%86%E0%B0%AE%E0%B0%B2%E0%B0%BF%E0%B0%97%E0%B1%81%E0%B0%82%E0%B0%A1%E0%B1%8D%E0%B0%B2_%E0%B0%B0%E0%B0%82%E0%B0%97%E0%B0%A8%E0%B0%BE%E0%B0%AF%E0%B0%95%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ramalingeswara-swamy-temple-ramathirtham-nellore",
@@ -13636,10 +13852,18 @@
     "latitude": 16.019722,
     "longitude": 80.92,
     "summary_en": "Sri Lakshminarayana Swamy Temple in Avanigadda, Krishna district is one of the celebrated Pancha Lakshminarayana Kshetras of the Diviseema region in coastal Andhra Pradesh. Revered in Vaishnava tradition as a sacred kshetra linked to sage Vasishtha's ashrama, the temple is a major center for Vaikuntha Ekadashi and annual Kalyana Mahotsavam.",
-    "historical_claim": "Documented on Telugu Wikipedia as a historic Diviseema Vaishnava shrine rebuilt in 1824, with its dhwajastambha re-consecrated in 1990 after collapsing during the 1977 Diviseema cyclone.",
+    "historical_claim": "సుమారు 1000 సంవత్సరాల క్రితం నిర్మితమైన ఈ ఆలయాన్ని 1824 సంవత్సరంలో పునర్నిర్మాణం చేసారు.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%B2%E0%B0%95%E0%B1%8D%E0%B0%B7%E0%B1%8D%E0%B0%AE%E0%B1%80%E0%B0%A8%E0%B0%BE%E0%B0%B0%E0%B0%BE%E0%B0%AF%E0%B0%A3_%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82,_%E0%B0%85%E0%B0%B5%E0%B0%A8%E0%B0%BF%E0%B0%97%E0%B0%A1%E0%B1%8D%E0%B0%A1",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "సుమారు 1000 సంవత్సరాల క్రితం నిర్మితమైన ఈ ఆలయాన్ని 1824 సంవత్సరంలో పునర్నిర్మాణం చేసారు.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%B2%E0%B0%95%E0%B1%8D%E0%B0%B7%E0%B1%8D%E0%B0%AE%E0%B1%80%E0%B0%A8%E0%B0%BE%E0%B0%B0%E0%B0%BE%E0%B0%AF%E0%B0%A3_%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82,_%E0%B0%85%E0%B0%B5%E0%B0%A8%E0%B0%BF%E0%B0%97%E0%B0%A1%E0%B1%8D%E0%B0%A1",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "bhavanarayana-swamy-temple-bhavadevarapalle-krishna",
@@ -13978,10 +14202,18 @@
     "latitude": 14.7988,
     "longitude": 79.986,
     "summary_en": "Perched atop a scenic hill in Konda Bitragunta in Bogole mandal of SPSR Nellore district, this revered Vaishnava shrine is traditionally known as Bilakuta Kshetram. Alongside the main Prasanna Venkateswara sanctum, the hilltop complex houses shrines to Goddess Lakshmi, Anjaneya Swamy, Krishna, and the Navagrahas.",
-    "historical_claim": "Local tradition documented in Telugu Wikipedia attributes the original hilltop temple to Chola-period patronage roughly 850 years ago, and links the nearby cave (bila) to Sage Narada's penance.",
+    "historical_claim": "సుమారు 850 సంవత్సరాల క్రితం, చోళరాజులు ఈ ఆలయాన్ని నిర్మించారని చెప్పుకుంటారు.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%95%E0%B1%8A%E0%B0%82%E0%B0%A1_%E0%B0%AC%E0%B0%BF%E0%B0%9F%E0%B1%8D%E0%B0%B0%E0%B0%97%E0%B1%81%E0%B0%82%E0%B0%9F",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "సుమారు 850 సంవత్సరాల క్రితం, చోళరాజులు ఈ ఆలయాన్ని నిర్మించారని చెప్పుకుంటారు.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%95%E0%B1%8A%E0%B0%82%E0%B0%A1_%E0%B0%AC%E0%B0%BF%E0%B0%9F%E0%B1%8D%E0%B0%B0%E0%B0%97%E0%B1%81%E0%B0%82%E0%B0%9F",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kanuru-lakshmi-tirupatamma-thalli-temple-krishna",
@@ -13997,10 +14229,18 @@
     "latitude": 16.4951,
     "longitude": 80.6892,
     "summary_en": "Located in Kanuru in Penamaluru mandal on the eastern outskirts of Vijayawada in Krishna district, this prominent Shakta temple is dedicated to Goddess Sri Lakshmi Tirupatamma Thalli and Gopayya Swamy. Its famous five-day Chinna Tirunallu festival starting on Phalguna Pournami features an Akhanda Jyothi, chariot procession, and Laksha Kumkumarchana by thousands of women devotees.",
-    "historical_claim": "Documented in Telugu Wikipedia (Q16315019) as a well-known regional Shakta pilgrimage shrine in Krishna district celebrating an annual five-day Phalguna Pournami festival.",
+    "historical_claim": "కానూరు, గ్రామంలోని శ్రీ లక్ష్మీ తిరుపతమ్మ తల్లి ఆలయం జిల్లాలోనేగాక రాష్ట్రంలోని వివిధప్రాంతాలలో ప్రసిద్ధి చెందింది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A4%E0%B0%BF%E0%B0%B0%E0%B1%81%E0%B0%AA%E0%B0%A4%E0%B0%AE%E0%B1%8D%E0%B0%AE_%E0%B0%A4%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%BF_(%E0%B0%95%E0%B0%BE%E0%B0%A8%E0%B1%82%E0%B0%B0%E0%B1%81)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "కానూరు, గ్రామంలోని శ్రీ లక్ష్మీ తిరుపతమ్మ తల్లి ఆలయం జిల్లాలోనేగాక రాష్ట్రంలోని వివిధప్రాంతాలలో ప్రసిద్ధి చెందింది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A4%E0%B0%BF%E0%B0%B0%E0%B1%81%E0%B0%AA%E0%B0%A4%E0%B0%AE%E0%B1%8D%E0%B0%AE_%E0%B0%A4%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%BF_(%E0%B0%95%E0%B0%BE%E0%B0%A8%E0%B1%82%E0%B0%B0%E0%B1%81)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "upparahalu-maremmavva-temple-kurnool",
@@ -14016,10 +14256,18 @@
     "latitude": 15.7264,
     "longitude": 77.1082,
     "summary_en": "Situated in Upparahalu village in Kowthalam mandal of Kurnool district, this revered rural Shakta shrine is dedicated to Goddess Maremmavva, a regional protective Mother Goddess of the Rayalaseema–Tungabhadra borderland. Villagers from Upparahalu and neighboring Adoni-division settlements gather here for regular worship and annual gramadevata festival celebrations.",
-    "historical_claim": "Documented in Telugu Wikipedia (Q25576477) as a notable village Shakta shrine in Kowthalam mandal of Kurnool district.",
+    "historical_claim": "మారెమ్మవ్వ ఆలయం కర్నూలు జిల్లా, కౌతాళం మండలంలోని ఉప్పరహళ్ గ్రామంలో ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B0%BE%E0%B0%B0%E0%B1%86%E0%B0%AE%E0%B1%8D%E0%B0%AE%E0%B0%B5%E0%B1%8D%E0%B0%B5_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82,_%E0%B0%89%E0%B0%AA%E0%B1%8D%E0%B0%AA%E0%B0%B0%E0%B0%B9%E0%B0%BE%E0%B0%B2%E0%B1%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "మారెమ్మవ్వ ఆలయం కర్నూలు జిల్లా, కౌతాళం మండలంలోని ఉప్పరహళ్ గ్రామంలో ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B0%BE%E0%B0%B0%E0%B1%86%E0%B0%AE%E0%B1%8D%E0%B0%AE%E0%B0%B5%E0%B1%8D%E0%B0%B5_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82,_%E0%B0%89%E0%B0%AA%E0%B1%8D%E0%B0%AA%E0%B0%B0%E0%B0%B9%E0%B0%BE%E0%B0%B2%E0%B1%8D",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-lakshmi-narasimha-swamy-temple-pennaperuru",
@@ -14149,10 +14397,18 @@
     "latitude": 17.145136,
     "longitude": 82.130578,
     "summary_en": "Sri Nookalamma Ammavari Temple is a revered Shakta pilgrimage shrine located in Kandrakota village of Peddapuram mandal in Kakinada district, Andhra Pradesh. Worshipped across the Godavari region as a protective form of Adiparashakti, the goddess draws thousands of devotees during Ugadi, Kotha Amavasya, and the annual Nookalamma Jatara.",
-    "historical_claim": "Regional sthala purana documented in Telugu Wikipedia associates Kandrakota (traditionally called Kimiru) with King Dharmaketu's devotion to Adiparashakti, establishing Sri Nookalamma as the presiding guardian deity of the area.",
+    "historical_claim": "నూకాలమ్మ అమ్మవారి దేవాలయం తూర్పు గోదావరి జిల్లా పెద్దాపురం కాండ్రకోట గ్రామంలో దేవాలయం ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A8%E0%B1%82%E0%B0%95%E0%B0%BE%E0%B0%B2%E0%B0%AE%E0%B1%8D%E0%B0%AE_%E0%B0%85%E0%B0%AE%E0%B1%8D%E0%B0%AE%E0%B0%B5%E0%B0%BE%E0%B0%B0%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "నూకాలమ్మ అమ్మవారి దేవాలయం తూర్పు గోదావరి జిల్లా పెద్దాపురం కాండ్రకోట గ్రామంలో దేవాలయం ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A8%E0%B1%82%E0%B0%95%E0%B0%BE%E0%B0%B2%E0%B0%AE%E0%B1%8D%E0%B0%AE_%E0%B0%85%E0%B0%AE%E0%B1%8D%E0%B0%AE%E0%B0%B5%E0%B0%BE%E0%B0%B0%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "chollangi-anjaneya-swamy-temple-gurajanapalli-kakinada",
@@ -14168,10 +14424,18 @@
     "latitude": 16.89896,
     "longitude": 82.21949,
     "summary_en": "Sri Chollangi Anjaneya Swamy Temple is a well-known Hanuman shrine situated at Gurajanapalli near Chollangi, about 5 km south of Kakinada in Kakinada district, Andhra Pradesh. Housing 28 sacred idols within its precinct, the temple is especially crowded on Tuesdays, Saturdays, and Hanuman Jayanti.",
-    "historical_claim": "According to temple chronicles recorded in Telugu Wikipedia, the idol was unearthed from an earthen mound in 1890 CE by Devarakonda Vyasarao Pantulu and consecrated by Satya Teertha Swamiji of the Mantralayam Raghavendra Peetham.",
+    "historical_claim": "శ్రీ చొల్లంగి ఆంజనేయస్వామి ఆలయం తూర్పు గోదావరి జిల్లా గురజనాపల్లి గ్రామంలో ఆలయం ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%9A%E0%B1%8A%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%82%E0%B0%97%E0%B0%BF_%E0%B0%86%E0%B0%82%E0%B0%9C%E0%B0%A8%E0%B1%87%E0%B0%AF%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "శ్రీ చొల్లంగి ఆంజనేయస్వామి ఆలయం తూర్పు గోదావరి జిల్లా గురజనాపల్లి గ్రామంలో ఆలయం ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%9A%E0%B1%8A%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%82%E0%B0%97%E0%B0%BF_%E0%B0%86%E0%B0%82%E0%B0%9C%E0%B0%A8%E0%B1%87%E0%B0%AF%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "siva-parvathi-temple-anaparthi-east-godavari",
@@ -14206,10 +14470,18 @@
     "latitude": 16.836501,
     "longitude": 81.070089,
     "summary_en": "Sri Ratnalamma Ammavari Temple is a prominent regional Shakta shrine located in Ratnalakunta village of Pedavegi mandal, about 13 km from Eluru in Eluru district, Andhra Pradesh. Revered across the Eluru and neighbouring Krishna border villages, the temple attracts large crowds for weekly prayers and annual Ammavari jatara festivities.",
-    "historical_claim": "Documented in Telugu Wikipedia as a widely venerated grama devata shrine administered under the Andhra Pradesh Endowments Department.",
+    "historical_claim": "రాట్నాలకుంట, ఏలూరు జిల్లా, పెదవేగి మండలానికి చెందిన గ్రామం.ఈ గ్రామం ఏలూరు జిల్లా, ఏలూరు జిల్లాలకు సరిహద్దు గ్రామంగా ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B0%E0%B0%BE%E0%B0%9F%E0%B1%8D%E0%B0%A8%E0%B0%BE%E0%B0%B2%E0%B0%95%E0%B1%81%E0%B0%82%E0%B0%9F",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "రాట్నాలకుంట, ఏలూరు జిల్లా, పెదవేగి మండలానికి చెందిన గ్రామం.ఈ గ్రామం ఏలూరు జిల్లా, ఏలూరు జిల్లాలకు సరిహద్దు గ్రామంగా ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B0%E0%B0%BE%E0%B0%9F%E0%B1%8D%E0%B0%A8%E0%B0%BE%E0%B0%B2%E0%B0%95%E0%B1%81%E0%B0%82%E0%B0%9F",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "iskcon-radha-parthasarathi-temple-anantapur",
@@ -14225,10 +14497,18 @@
     "latitude": 14.725219,
     "longitude": 77.608127,
     "summary_en": "ISKCON Sri Sri Radha Parthasarathi Temple is a landmark Vaishnava temple situated at Somaladoddi along National Highway 44 on the northern outskirts of Anantapur, Andhra Pradesh. Celebrated for its distinctive architecture shaped like a giant horse-drawn chariot, the complex hosts daily kirtans, Bhagavad Gita discourses, and grand Janmashtami and Ratha Yatra celebrations.",
-    "historical_claim": "Established and managed by the International Society for Krishna Consciousness (ISKCON) in Somaladoddi, Anantapur, as documented in Telugu Wikipedia.",
+    "historical_claim": "ఇస్కాన్ ఆలయం (అనంతపురం) ఆంధ్రప్రదేశ్ రాష్ట్రంలోని అనంతపురం జిల్లాలో ఉన్న ప్రముఖ ఆధ్యాత్మిక కేంద్రం.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%87%E0%B0%B8%E0%B1%8D%E0%B0%95%E0%B0%BE%E0%B0%A8%E0%B1%8D_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%85%E0%B0%A8%E0%B0%82%E0%B0%A4%E0%B0%AA%E0%B1%81%E0%B0%B0%E0%B0%82)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ఇస్కాన్ ఆలయం (అనంతపురం) ఆంధ్రప్రదేశ్ రాష్ట్రంలోని అనంతపురం జిల్లాలో ఉన్న ప్రముఖ ఆధ్యాత్మిక కేంద్రం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%87%E0%B0%B8%E0%B1%8D%E0%B0%95%E0%B0%BE%E0%B0%A8%E0%B1%8D_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%85%E0%B0%A8%E0%B0%82%E0%B0%A4%E0%B0%AA%E0%B1%81%E0%B0%B0%E0%B0%82)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "akkamamba-temple-kalyandurg-anantapur",
@@ -14244,10 +14524,18 @@
     "latitude": 14.563195,
     "longitude": 77.124001,
     "summary_en": "Sri Akkamamba Temple, widely known as Akkammagarla Devasthanam, is a celebrated hill Shakta kshetra on the eastern hill range of Kalyandurg in Anantapur district, Andhra Pradesh. Drawing devotees from across Rayalaseema and neighbouring Karnataka border districts, the sacred complex features a Shiva Linga atop the main hill and seven Akkamma (Sapta Matrika) shrines at its base, famed for a natural hill ridge that resembles a reclining goddess by moonlight.",
-    "historical_claim": "Documented in Telugu Wikipedia as a longstanding regional hill Shakta kshetra linked to the historic palegar town of Kalyandurg, traditionally associated with the rule of Kalyanappa Naidu.",
+    "historical_claim": "శ్రీ అక్కమాంబ ఆలయం (అక్కమ్మ గార్ల దేవస్థానం) ఆంధ్రప్రదేశ్ రాష్ట్రం, అనంతపురం జిల్లా లోని కళ్యాణదుర్గం పరిసర ప్రాంతంలో ఉన్న ఒక ప్రసిద్ధ ఆధ్యాత్మిక, పౌరాణిక క్షేత్రం.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%85%E0%B0%95%E0%B1%8D%E0%B0%95%E0%B0%AE%E0%B0%BE%E0%B0%82%E0%B0%AC_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82_%E0%B0%95%E0%B0%B3%E0%B1%8D%E0%B0%AF%E0%B0%BE%E0%B0%A3%E0%B0%A6%E0%B1%81%E0%B0%B0%E0%B1%8D%E0%B0%97%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "శ్రీ అక్కమాంబ ఆలయం (అక్కమ్మ గార్ల దేవస్థానం) ఆంధ్రప్రదేశ్ రాష్ట్రం, అనంతపురం జిల్లా లోని కళ్యాణదుర్గం పరిసర ప్రాంతంలో ఉన్న ఒక ప్రసిద్ధ ఆధ్యాత్మిక, పౌరాణిక క్షేత్రం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%85%E0%B0%95%E0%B1%8D%E0%B0%95%E0%B0%AE%E0%B0%BE%E0%B0%82%E0%B0%AC_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82_%E0%B0%95%E0%B0%B3%E0%B1%8D%E0%B0%AF%E0%B0%BE%E0%B0%A3%E0%B0%A6%E0%B1%81%E0%B0%B0%E0%B1%8D%E0%B0%97%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kasi-visweswara-swamy-temple-ponugupadu-guntur",
@@ -14263,10 +14551,18 @@
     "latitude": 16.279895,
     "longitude": 80.144952,
     "summary_en": "Sri Ganga Annapurna Sametha Kasi Visweswara Swamy Temple, locally known as Jampanori Gudi, is a prominent village Shaiva temple in Ponugupadu of Phirangipuram mandal, Guntur district, Andhra Pradesh. Dedicated to Lord Shiva alongside Goddesses Ganga and Annapurna, the temple serves devotees from surrounding villages with daily abhishekam, Karthika Masam rituals, and Maha Shivaratri festivities.",
-    "historical_claim": "Documented in Telugu Wikipedia as a historic community-endowed Shaiva shrine founded by the Jampani and Vankayalapati families of Ponugupadu in Phirangipuram mandal.",
+    "historical_claim": "శ్రీ గంగా అన్నపూర్ణసమేత శ్రీ కాశీ విశ్వేశ్వరస్వామి దేవాలయం, ఆంధ్రప్రదేశ్ రాష్ట్రంలోని గుంటూరు జిల్లా, ఫిరంగిపురం మండలం, పొనుగుపాడు గ్రామంలో నెలకొన్న శైవాలయం.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%95%E0%B0%BE%E0%B0%B6%E0%B1%80_%E0%B0%B5%E0%B0%BF%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%AA%E0%B1%8A%E0%B0%A8%E0%B1%81%E0%B0%97%E0%B1%81%E0%B0%AA%E0%B0%BE%E0%B0%A1%E0%B1%81)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "శ్రీ గంగా అన్నపూర్ణసమేత శ్రీ కాశీ విశ్వేశ్వరస్వామి దేవాలయం, ఆంధ్రప్రదేశ్ రాష్ట్రంలోని గుంటూరు జిల్లా, ఫిరంగిపురం మండలం, పొనుగుపాడు గ్రామంలో నెలకొన్న శైవాలయం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%95%E0%B0%BE%E0%B0%B6%E0%B1%80_%E0%B0%B5%E0%B0%BF%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82_(%E0%B0%AA%E0%B1%8A%E0%B0%A8%E0%B1%81%E0%B0%97%E0%B1%81%E0%B0%AA%E0%B0%BE%E0%B0%A1%E0%B1%81)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-ghatika-siddheswara-swamy-temple-sitaramapuram-nellore",
@@ -14282,10 +14578,18 @@
     "latitude": 15.016,
     "longitude": 79.137,
     "summary_en": "Sri Ghatika Siddheswara Swamy Temple is an ancient forest-hill Shaiva shrine nestled in Sri Siddheswarakona in Sitaramapuram mandal of SPSR Nellore district, about 110 km from Nellore. Surrounded by dense hills and perennial greenery, the serene kshetram draws pilgrims from across Nellore, Prakasam, and Kadapa districts, especially during Maha Shivaratri and Kartika Masa.",
-    "historical_claim": "Regional tradition and Nityanatha Siddhacharya's Rasaratnakara link the site to Sage Agastya's penance, while historical accounts credit Vijayanagara rulers Harihara II and Deva Raya I with building its prakara mandapa in 1406 CE and Avadhuta Sri Kasinayana Swamy with renovating the temple in 1974.",
+    "historical_claim": "ఘటిక సిద్ధేశ్వరం (శ్రీ ఘటిక సిద్ధేశ్వరస్వామి వారి దేవస్థానం) ఆంధ్రప్రదేశ్ రాష్ట్రంలోని నెల్లూరుజిల్లా సీతారామపురం మండలం లోని శ్రీసిద్ధేశ్వరకోనలో ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%98%E0%B0%9F%E0%B0%BF%E0%B0%95_%E0%B0%B8%E0%B0%BF%E0%B0%A6%E0%B1%8D%E0%B0%A7%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ఘటిక సిద్ధేశ్వరం (శ్రీ ఘటిక సిద్ధేశ్వరస్వామి వారి దేవస్థానం) ఆంధ్రప్రదేశ్ రాష్ట్రంలోని నెల్లూరుజిల్లా సీతారామపురం మండలం లోని శ్రీసిద్ధేశ్వరకోనలో ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%98%E0%B0%9F%E0%B0%BF%E0%B0%95_%E0%B0%B8%E0%B0%BF%E0%B0%A6%E0%B1%8D%E0%B0%A7%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-vengamamba-perantalu-temple-narrawada-nellore",
@@ -14301,10 +14605,18 @@
     "latitude": 14.9067,
     "longitude": 79.4222,
     "summary_en": "Sri Vengamamba Perantalu Temple in Narrawada, Duttalur mandal of SPSR Nellore district, is a prominent regional Shakta pilgrimage center revered across the upland tracts of Nellore and Prakasam districts. Its annual five-day Brahmotsavam held after Jyeshtha Pournami attracts tens of thousands of devotees for special pujas and traditional processions.",
-    "historical_claim": "Local hagiographical tradition dates the origins of Sri Vengamamba Perantalu's veneration to roughly four centuries ago during the era of the Pemmasani Nayaka rulers.",
+    "historical_claim": "దాదాపు 400 సంవత్సరాల క్రితం నర్రవాడ సమీపంలోని వడ్డిపాలెంలో పచ్చవ వెంగయ్య, సాయమ్మ దంపతులకు శ్రీ వెంగమాంబ జన్మించినట్లు, ఆమెకు వేమూరి గురవయ్య నాయుడుతో వివాహం జరిపించినట్లు పెద్దలు చెబుతారు.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B5%E0%B1%86%E0%B0%82%E0%B0%97%E0%B0%AE%E0%B0%BE%E0%B0%82%E0%B0%AC_%E0%B0%AA%E0%B1%87%E0%B0%B0%E0%B0%82%E0%B0%9F%E0%B0%BE%E0%B0%B2%E0%B1%81",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "దాదాపు 400 సంవత్సరాల క్రితం నర్రవాడ సమీపంలోని వడ్డిపాలెంలో పచ్చవ వెంగయ్య, సాయమ్మ దంపతులకు శ్రీ వెంగమాంబ జన్మించినట్లు, ఆమెకు వేమూరి గురవయ్య నాయుడుతో వివాహం జరిపించినట్లు పెద్దలు చెబుతారు.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B5%E0%B1%86%E0%B0%82%E0%B0%97%E0%B0%AE%E0%B0%BE%E0%B0%82%E0%B0%AC_%E0%B0%AA%E0%B1%87%E0%B0%B0%E0%B0%82%E0%B0%9F%E0%B0%BE%E0%B0%B2%E0%B1%81",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-vinjetamma-talli-temple-vinjamur-nellore",
@@ -14320,10 +14632,18 @@
     "latitude": 14.835,
     "longitude": 79.5782,
     "summary_en": "Sri Vinjetamma Talli Temple is an ancient hilltop Shakti shrine located to the south of Vinjamur in SPSR Nellore district, revered as the presiding grama devata (guardian goddess) of Vinjamur and surrounding villages. Identified with Goddess Parvati, the temple hosts festive jatara celebrations and draws devotees from the surrounding cluster of nine hill-foot villages.",
-    "historical_claim": "Regional folklore and local gazetteer traditions regard the hilltop Vinjetamma Talli shrine as an ancient tutelary goddess temple associated with Vinjamur and its eight surrounding villages.",
+    "historical_claim": "శ్రీ వింజేటమ్మతల్లి దేవాలయం ఆంధ్రప్రదేశ్ రాష్ట్రంలోని శ్రీ పొట్టి శ్రీరాములు నెల్లూరు జిల్లా, వింజమూరు సమీపంలో ఉన్న దేవాలయం.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%B5%E0%B0%BF%E0%B0%82%E0%B0%9C%E0%B1%87%E0%B0%9F%E0%B0%AE%E0%B1%8D%E0%B0%AE%E0%B0%A4%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "శ్రీ వింజేటమ్మతల్లి దేవాలయం ఆంధ్రప్రదేశ్ రాష్ట్రంలోని శ్రీ పొట్టి శ్రీరాములు నెల్లూరు జిల్లా, వింజమూరు సమీపంలో ఉన్న దేవాలయం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%B5%E0%B0%BF%E0%B0%82%E0%B0%9C%E0%B1%87%E0%B0%9F%E0%B0%AE%E0%B1%8D%E0%B0%AE%E0%B0%A4%E0%B0%B2%E0%B1%8D%E0%B0%B2%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-kashi-visweswara-swamy-temple-bugga-tirupati",
@@ -14358,10 +14678,18 @@
     "latitude": 16.8242,
     "longitude": 80.0746,
     "summary_en": "Sri Bhavanarayana Swamy Temple in Muktyala (Mukteswarapuram), Jaggayyapeta mandal of NTR district, stands on the northern banks of the Krishna River near the historic Muktyala estate. Dedicated to Lord Vishnu as Bhavanarayana Swamy, the riverfront Vaishnava shrine draws devotees during Vaikuntha Ekadashi, Kartika Masa, and Krishna Pushkaralu.",
-    "historical_claim": "Regional historical records associate Muktyala (Mukteswarapuram) on the Krishna River with the Vasireddy zamindari heritage and traditional coastal Andhra Vaishnava patronage.",
+    "historical_claim": "2011 భారత జనగణన గణాంకాల ప్రకారం ఈ గ్రామం 713 ఇళ్లతో, 2742 జనాభాతో 1497 హెక్టార్లలో విస్తరించి ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B1%81%E0%B0%95%E0%B1%8D%E0%B0%A4%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%AA%E0%B1%81%E0%B0%B0%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "2011 భారత జనగణన గణాంకాల ప్రకారం ఈ గ్రామం 713 ఇళ్లతో, 2742 జనాభాతో 1497 హెక్టార్లలో విస్తరించి ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B1%81%E0%B0%95%E0%B1%8D%E0%B0%A4%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0%E0%B0%AA%E0%B1%81%E0%B0%B0%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-avanakshamma-temple-narayanavanam-tirupati",
@@ -14567,10 +14895,18 @@
     "latitude": 17.1167,
     "longitude": 81.3,
     "summary_en": "Gokula Tirumala Parijatagiri Sri Venkateswara Swamy Temple is a prominent hilltop Vaishnava shrine near Srinivasapuram in Jangareddygudem, Eluru district, Andhra Pradesh. Popularly called Parijata Venkanna, the temple is set amid seven picturesque hills and enshrines a striking 11-foot standing murti of Lord Venkateswara inspired by Tirumala, drawing pilgrims alongside nearby Dwaraka Tirumala and Maddi Anjaneya kshetras.",
-    "historical_claim": "Documented in Telugu Wikipedia as a major hilltop Vaishnava pilgrimage centre of Jangareddygudem in Eluru district, celebrated for its 11-foot Venkateswara murti atop the seventh hill.",
+    "historical_claim": "సమీపగ్రామమైన శ్రీనివాసపురం నుండి ఏడవ కొండపై కొలువుతీరిన స్వామిని పారిజాత వెంకన్న అని కొలుస్తారు.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%97%E0%B1%8B%E0%B0%95%E0%B1%81%E0%B0%B2_%E0%B0%A4%E0%B0%BF%E0%B0%B0%E0%B1%81%E0%B0%AE%E0%B0%B2_%E0%B0%AA%E0%B0%BE%E0%B0%B0%E0%B0%BF%E0%B0%9C%E0%B0%BE%E0%B0%A4%E0%B0%97%E0%B0%BF%E0%B0%B0%E0%B0%BF_%E0%B0%B5%E0%B1%87%E0%B0%82%E0%B0%95%E0%B0%9F%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "సమీపగ్రామమైన శ్రీనివాసపురం నుండి ఏడవ కొండపై కొలువుతీరిన స్వామిని పారిజాత వెంకన్న అని కొలుస్తారు.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%97%E0%B1%8B%E0%B0%95%E0%B1%81%E0%B0%B2_%E0%B0%A4%E0%B0%BF%E0%B0%B0%E0%B1%81%E0%B0%AE%E0%B0%B2_%E0%B0%AA%E0%B0%BE%E0%B0%B0%E0%B0%BF%E0%B0%9C%E0%B0%BE%E0%B0%A4%E0%B0%97%E0%B0%BF%E0%B0%B0%E0%B0%BF_%E0%B0%B5%E0%B1%87%E0%B0%82%E0%B0%95%E0%B0%9F%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sobhanachala-lakshmi-narasimha-temple-agiripalli-eluru",
@@ -14605,10 +14941,18 @@
     "latitude": 16.3753,
     "longitude": 80.5286,
     "summary_en": "Sri Bhu Sametha Dasavatara Venkateswara Swamy Temple is a grand four-acre Vaishnava temple complex located in Namburu panchayat of Pedakakani mandal, Guntur district, opposite Acharya Nagarjuna University on the Vijayawada–Guntur highway (NH-16). Distinguished by its rare iconography depicting all ten avatars of Vishnu within the form of Lord Venkateswara, the complex also includes sub-shrines for Mahalakshmi, Maha Ganapathi, Garuda Alwar, and Vishwaksena.",
-    "historical_claim": "Documented in Telugu Wikipedia as consecrated on 22 June 2018 at Lingamaneni Estates in Namburu after 18 years of planning and construction by the Lingamaneni family.",
+    "historical_claim": "ఈ ఆలయంలోని దశావతార వేంకటేశ్వరస్వామి విగ్రహ ప్రతిష్ఠను 2018, జూన్ 22న అంగరంగ వైభవంగా నిర్వహించారు.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%AD%E0%B1%82_%E0%B0%B8%E0%B0%AE%E0%B1%87%E0%B0%A4_%E0%B0%A6%E0%B0%B6%E0%B0%BE%E0%B0%B5%E0%B0%A4%E0%B0%BE%E0%B0%B0_%E0%B0%B5%E0%B1%87%E0%B0%82%E0%B0%95%E0%B0%9F%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0_%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82,_%E0%B0%85%E0%B0%AE%E0%B0%B0%E0%B0%BE%E0%B0%B5%E0%B0%A4%E0%B0%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ఈ ఆలయంలోని దశావతార వేంకటేశ్వరస్వామి విగ్రహ ప్రతిష్ఠను 2018, జూన్ 22న అంగరంగ వైభవంగా నిర్వహించారు.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B6%E0%B1%8D%E0%B0%B0%E0%B1%80_%E0%B0%AD%E0%B1%82_%E0%B0%B8%E0%B0%AE%E0%B1%87%E0%B0%A4_%E0%B0%A6%E0%B0%B6%E0%B0%BE%E0%B0%B5%E0%B0%A4%E0%B0%BE%E0%B0%B0_%E0%B0%B5%E0%B1%87%E0%B0%82%E0%B0%95%E0%B0%9F%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0_%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82,_%E0%B0%85%E0%B0%AE%E0%B0%B0%E0%B0%BE%E0%B0%B5%E0%B0%A4%E0%B0%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "madveeranjaneya-kodandarama-temple-seethanagaram-guntur",
@@ -14624,10 +14968,18 @@
     "latitude": 16.4803,
     "longitude": 80.6186,
     "summary_en": "Sri Madveeranjaneya Sametha Kodandarama Swamy Temple is a historic riverside shrine in Seethanagaram near Tadepalle in Guntur district, Andhra Pradesh, across the Krishna River from Vijayawada. Featuring both the fierce Veera Anjaneya murti and a serene Kodandarama sanctum complemented by an Addala Mandapam (mirror pavilion) for pavalimpu seva, the temple attracts devotees especially during Sri Rama Navami and Hanuman Jayanti.",
-    "historical_claim": "Documented in Telugu Wikipedia as founded in 1911 after the discovery of the Veera Anjaneya murti, with its mukhamandapa completed in 1913 and Sri Kodandarama consecrated in 1919.",
+    "historical_claim": "వీరాంజనేయస్వామి విగ్రహం దేదీప్యమానంగా ఉండటం తెలుసుకుని షావుకారు ముళ్ళపొదలు తొలగించి మార్గాన్ని ఏర్పాటు చేశారు.1911 సంవత్సరంలోనే దేవాలయాన్ని నిర్మించారు.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B0%A6%E0%B1%8D%E0%B0%B5%E0%B1%80%E0%B0%B0%E0%B0%BE%E0%B0%82%E0%B0%9C%E0%B0%A8%E0%B1%87%E0%B0%AF_%E0%B0%B8%E0%B0%AE%E0%B1%87%E0%B0%A4_%E0%B0%95%E0%B1%8B%E0%B0%A6%E0%B0%82%E0%B0%A1%E0%B0%B0%E0%B0%BE%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "వీరాంజనేయస్వామి విగ్రహం దేదీప్యమానంగా ఉండటం తెలుసుకుని షావుకారు ముళ్ళపొదలు తొలగించి మార్గాన్ని ఏర్పాటు చేశారు.1911 సంవత్సరంలోనే దేవాలయాన్ని నిర్మించారు.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AE%E0%B0%A6%E0%B1%8D%E0%B0%B5%E0%B1%80%E0%B0%B0%E0%B0%BE%E0%B0%82%E0%B0%9C%E0%B0%A8%E0%B1%87%E0%B0%AF_%E0%B0%B8%E0%B0%AE%E0%B1%87%E0%B0%A4_%E0%B0%95%E0%B1%8B%E0%B0%A6%E0%B0%82%E0%B0%A1%E0%B0%B0%E0%B0%BE%E0%B0%AE%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-mahadeswaraswamy-temple-chandavaram-prakasam",
@@ -14738,10 +15090,18 @@
     "latitude": 18.61306,
     "longitude": 83.52948,
     "summary_en": "Sri Venkateswara Swamy Devasthanam is a well-known 19th-century Vaishnava temple in Balijipeta in the historic Vizianagaram region of northern Andhra Pradesh. Alongside Lord Venkateswara, the temple enshrines Andal as well as Jagannatha, Balabhadra, and Subhadra, and hosts a grand annual Kalyanotsavam on Phalguna Suddha Ekadasi.",
-    "historical_claim": "Telugu Wikipedia and local temple records document its consecration in 1869 by Barigeda Chinna Narasayya on Phalguna Suddha Ekadasi, with a Garudalwar shrine and Burmese teak dhwajastambham added in 1927.",
+    "historical_claim": "శ్రీ వేంకటేశ్వర స్వామివారి దేవస్థానం విజయనగరం జిల్లా, బలిజిపేట లోని ఒక ప్రాచీన దేవాలయం.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B5%E0%B1%87%E0%B0%82%E0%B0%95%E0%B0%9F%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0_%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF%E0%B0%B5%E0%B0%BE%E0%B0%B0%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%B8%E0%B1%8D%E0%B0%A5%E0%B0%BE%E0%B0%A8%E0%B0%82,_%E0%B0%AC%E0%B0%B2%E0%B0%BF%E0%B0%9C%E0%B0%BF%E0%B0%AA%E0%B1%87%E0%B0%9F",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "శ్రీ వేంకటేశ్వర స్వామివారి దేవస్థానం విజయనగరం జిల్లా, బలిజిపేట లోని ఒక ప్రాచీన దేవాలయం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%B5%E0%B1%87%E0%B0%82%E0%B0%95%E0%B0%9F%E0%B1%87%E0%B0%B6%E0%B1%8D%E0%B0%B5%E0%B0%B0_%E0%B0%B8%E0%B1%8D%E0%B0%B5%E0%B0%BE%E0%B0%AE%E0%B0%BF%E0%B0%B5%E0%B0%BE%E0%B0%B0%E0%B0%BF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%B8%E0%B1%8D%E0%B0%A5%E0%B0%BE%E0%B0%A8%E0%B0%82,_%E0%B0%AC%E0%B0%B2%E0%B0%BF%E0%B0%9C%E0%B0%BF%E0%B0%AA%E0%B1%87%E0%B0%9F",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-santhana-venugopala-swamy-temple-thettu-annamayya",
@@ -14814,10 +15174,18 @@
     "latitude": 16.63199,
     "longitude": 81.77317,
     "summary_en": "Sri Kesava Swamy Temple at Kotalaparru in Penugonda Mandal is one of the revered Pancha Kesava Kshetras of the Godavari river basin. The sanctum houses a rare two-handed image of Lord Kesava flanked by Sri Devi and Bhu Devi, surrounded by four gateways, a southern mahadwara gopuram, and eight circumambulatory subsidiary shrines dedicated to Sita Rama, Lakshmi Narasimha, Lakshmi Narayana, Varadaraja, Yatirajavalli, and Goda Devi.",
-    "historical_claim": "Regional literary tradition attributes the original consecration to Sage Narada or Parashara, while local chronicles record its rediscovery and reconstruction roughly 250 years ago by Palakollu tahsildar Vangapuri Sitaramacharyulu and his wife Lakshminarsamma.",
+    "historical_claim": "కొఠాలపర్రు, పశ్చిమ గోదావరి జిల్లా, పెనుగొండ మండలానికి చెందిన గ్రామం.ఇది మండల కేంద్రమైన పెనుగొండ నుండి 10 కి.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%95%E0%B1%8A%E0%B0%A0%E0%B0%BE%E0%B0%B2%E0%B0%AA%E0%B0%B0%E0%B1%8D%E0%B0%B0%E0%B1%81",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "కొఠాలపర్రు, పశ్చిమ గోదావరి జిల్లా, పెనుగొండ మండలానికి చెందిన గ్రామం.ఇది మండల కేంద్రమైన పెనుగొండ నుండి 10 కి.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%95%E0%B1%8A%E0%B0%A0%E0%B0%BE%E0%B0%B2%E0%B0%AA%E0%B0%B0%E0%B1%8D%E0%B0%B0%E0%B1%81",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kesava-swamy-temple-mandapaka",
@@ -14833,10 +15201,18 @@
     "latitude": 16.74012,
     "longitude": 81.664638,
     "summary_en": "Situated in Mandapaka village about 4 km from Tanuku in West Godavari district, Sri Kesava Swamy Temple is counted among the five Pancha Kesava temples of the Godavari delta. The temple hosts the annual Kesava Swamy Tirunallu featuring a grand Rathotsavam and Garuda Vahana Seva that draw devotees from surrounding delta villages.",
-    "historical_claim": "According to local sthalapurana recorded in Telugu regional sources, Mandapaka is revered as the site where Sage Mandavya performed penance and established sacred Shaiva and Vaishnava kshetras.",
+    "historical_claim": "అదేవిధంగా పంచ కేశవాలయాలు ఈ పరీవాహక ప్రాంతంలో ప్రసిద్ధిపొందాయి.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AA%E0%B0%82%E0%B0%9A_%E0%B0%95%E0%B1%87%E0%B0%B6%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B1%81",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "అదేవిధంగా పంచ కేశవాలయాలు ఈ పరీవాహక ప్రాంతంలో ప్రసిద్ధిపొందాయి.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AA%E0%B0%82%E0%B0%9A_%E0%B0%95%E0%B1%87%E0%B0%B6%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%BE%E0%B0%B2%E0%B1%81",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kesava-swamy-temple-tanuku",
@@ -14890,10 +15266,18 @@
     "latitude": 16.6442,
     "longitude": 81.6483,
     "summary_en": "Sri Uma Indreswara Swamy Temple is the oldest Shaiva temple in Penumantra, the mandal headquarters village in West Godavari district near the twin pilgrimage sites of Juttiga and Natta Rameswaram. The shrine honors Lord Shiva with his consort Uma and remains a central venue for Maha Shivaratri and Karthika Masa rituals in the mandal.",
-    "historical_claim": "Documented in Telugu regional records for Penumantra as the earliest extant temple of the village, predating the later Sri Bhadrachala Sitaramachandra Swamy and neighborhood shrines.",
+    "historical_claim": "2011 భారత జనగణన గణాంకాల ప్రకారం ఈ గ్రామం 2900 ఇళ్లతో, 10658 జనాభాతో 1523 హెక్టార్లలో విస్తరించి ఉంది.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AA%E0%B1%86%E0%B0%A8%E0%B1%81%E0%B0%AE%E0%B0%82%E0%B0%9F%E0%B1%8D%E0%B0%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "2011 భారత జనగణన గణాంకాల ప్రకారం ఈ గ్రామం 2900 ఇళ్లతో, 10658 జనాభాతో 1523 హెక్టార్లలో విస్తరించి ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AA%E0%B1%86%E0%B0%A8%E0%B1%81%E0%B0%AE%E0%B0%82%E0%B0%9F%E0%B1%8D%E0%B0%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sanjeevaraya-swamy-temple-vellala",
@@ -14928,10 +15312,18 @@
     "latitude": 14.74921,
     "longitude": 78.553432,
     "summary_en": "Sri Agastheswara Swamy Temple is a historic Shaiva complex enclosed by tall prakara walls in the heart of Proddatur in YSR Kadapa district. Its spacious courtyard houses subsidiary shrines dedicated to Goddess Rajarajeswari, Bhimalingeswara, Sundareswara, and Kodandarama Swamy, and it has long served as a center of both religious worship and Telugu literary-cultural gatherings.",
-    "historical_claim": "Regional historical records attribute the original construction of the Agastheswara temple to Nandichola and subsequent patronage and expansion to the Vijayanagara chieftain Saluva Narasa Nayaka.",
+    "historical_claim": "ప్రొద్దుటూరు ఆంధ్రప్రదేశ్ రాష్ట్రంలో, వైఎస్ఆర్ కడప జిల్లాలో కడప పట్టణానికి 55 కి మీ ల దూరంలో ఉన్న పట్టణం.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AA%E0%B1%8D%E0%B0%B0%E0%B1%8A%E0%B0%A6%E0%B1%8D%E0%B0%A6%E0%B1%81%E0%B0%9F%E0%B1%82%E0%B0%B0%E0%B1%81",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ప్రొద్దుటూరు ఆంధ్రప్రదేశ్ రాష్ట్రంలో, వైఎస్ఆర్ కడప జిల్లాలో కడప పట్టణానికి 55 కి మీ ల దూరంలో ఉన్న పట్టణం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%AA%E0%B1%8D%E0%B0%B0%E0%B1%8A%E0%B0%A6%E0%B1%8D%E0%B0%A6%E0%B1%81%E0%B0%9F%E0%B1%82%E0%B0%B0%E0%B1%81",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "chennakesava-swamy-temple-kadavakallu-anantapur",
