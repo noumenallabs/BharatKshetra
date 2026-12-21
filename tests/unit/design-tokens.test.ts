@@ -140,7 +140,7 @@ describe("Gazetteer design token guardrail (scripts/check-tokens.mjs)", () => {
     assert.ok(DEFINED_COLOR_TOKENS.has("--color-surface"));
     assert.ok(DEFINED_COLOR_TOKENS.has("--color-surface-alt"));
     assert.ok(DEFINED_COLOR_TOKENS.has("--color-focus"));
-    assert.equal(DEFINED_COLOR_TOKENS.has("--color-surface-sunk"), false);
+    assert.equal(DEFINED_COLOR_TOKENS.has("--color-not-a-token"), false);
 
     const parsed = parseDefinedColorTokens(
       `:root { --color-focus: var(--bk-kumkum); } @theme inline { --color-canvas: var(--bk-paper); }`,
@@ -151,13 +151,13 @@ describe("Gazetteer design token guardrail (scripts/check-tokens.mjs)", () => {
   it("rejects undefined var(--color-*) references in scanFile and accepts defined tokens", () => {
     const violations = scanFile(
       "src/components/example.tsx",
-      `<div style={{ background: "var(--color-surface-sunk)", borderColor: "var(--color-does-not-exist)" }} />`,
+      `<div style={{ background: "var(--color-not-a-token)", borderColor: "var(--color-does-not-exist)" }} />`,
     );
     assert.equal(violations.length, 2);
     assert.ok(violations.every((v) => v.rule === "no-undefined-css-var"));
     assert.deepEqual(
       violations.map((v) => v.token),
-      ["--color-surface-sunk", "--color-does-not-exist"],
+      ["--color-not-a-token", "--color-does-not-exist"],
     );
 
     const clean = scanFile(
@@ -181,14 +181,14 @@ describe("Gazetteer design token guardrail (scripts/check-tokens.mjs)", () => {
       );
       fs.writeFileSync(
         path.join(tmpRoot, "src/app/bad.tsx"),
-        `export const Bad = () => <div style={{ background: "var(--color-surface-sunk)" }} />;\n`,
+        `export const Bad = () => <div style={{ background: "var(--color-not-a-token)" }} />;\n`,
       );
 
       const violations = scanDirectory(tmpRoot);
       assert.equal(violations.length, 1);
       assert.equal(violations[0]?.file, "src/app/bad.tsx");
       assert.equal(violations[0]?.rule, "no-undefined-css-var");
-      assert.equal(violations[0]?.token, "--color-surface-sunk");
+      assert.equal(violations[0]?.token, "--color-not-a-token");
     } finally {
       fs.rmSync(tmpRoot, { recursive: true, force: true });
     }

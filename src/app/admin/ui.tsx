@@ -457,4 +457,3 @@ export function AdminBackPageShell({
     </div>
   );
 }
-
