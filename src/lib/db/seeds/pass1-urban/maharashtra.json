@@ -1218,7 +1218,7 @@
   {
     "slug": "gurdwara-kondhali-maharashtra-maharashtra",
     "name_en": "Gurdwara Kondhali Maharashtra",
-    "name_local": null,
+    "name_local": "गुरद्वारा कोंढाली महाराष्ट्र",
     "state_slug": "maharashtra",
     "district_slug": "maharashtra",
     "locality_en": "Maharashtra",
@@ -1237,7 +1237,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-shrirampur-mh-ahilyanagar",
     "name_en": "Gurdwara Sri Guru Singh Sabha Shrirampur MH",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਸ਼੍ਰੀਰਾਮਪੁਰ ਐੱਮ. ਐੱਚ",
     "state_slug": "maharashtra",
     "district_slug": "ahilyanagar",
     "locality_en": "Ahilyanagar district",
@@ -1256,7 +1256,7 @@
   {
     "slug": "gurdwara-sri-guru-nanak-dev-ji-devlalai-camp-nashik",
     "name_en": "Gurdwara Sri Guru Nanak Dev Ji Devlalai Camp",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੇਵਲਾਲੀ ਕੈਂਪ",
     "state_slug": "maharashtra",
     "district_slug": "nashik",
     "locality_en": "Nashik district",
@@ -1275,7 +1275,7 @@
   {
     "slug": "guru-nanak-gurdwara-amaravati-amravati",
     "name_en": "Guru Nanak Gurdwara Amaravati",
-    "name_local": null,
+    "name_local": "ਗੁਰੂ ਨਾਨਕ ਗੁਰਦਵਾਰਾ ਅਮਰਾਵਤੀ",
     "state_slug": "maharashtra",
     "district_slug": "amravati",
     "locality_en": "Amravati district",
@@ -1294,7 +1294,7 @@
   {
     "slug": "guru-nanak-gurdwara-khalsa-educational-complex-nasik-nashik",
     "name_en": "Guru Nanak Gurdwara Khalsa Educational complex Nasik",
-    "name_local": null,
+    "name_local": "ਗੁਰੂ ਨਾਨਕ ਗੁਰਦਵਾਰਾ ਖ਼ਾਲਸਾ ਐਜੂਕੇਸ਼ਨਲ ਕੰਪਲੈਕਸ ਨਾਸਿਕ",
     "state_slug": "maharashtra",
     "district_slug": "nashik",
     "locality_en": "Nashik district",
@@ -3992,7 +3992,7 @@
   {
     "slug": "singh-sabha-gurdwara-prem-nagar-naharashtra-nagpur",
     "name_en": "Singh Sabha Gurdwara Prem Nagar Naharashtra",
-    "name_local": null,
+    "name_local": "ਸਿੰਘ ਸਭਾ ਗੁਰਦੁਆਰਾ ਪ੍ਰੇਮ ਨਗਰ ਨਾਰਾਸ਼ਟਰਾ",
     "state_slug": "maharashtra",
     "district_slug": "nagpur",
     "locality_en": "Nagpur district",
@@ -4011,7 +4011,7 @@
   {
     "slug": "gurdwara-sri-guru-granth-sahib-ji-darbar-nagpur",
     "name_en": "Gurdwara Sri Guru Granth Sahib Ji Darbar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦਰਬਾਰ",
     "state_slug": "maharashtra",
     "district_slug": "nagpur",
     "locality_en": "Nagpur district",
@@ -4163,7 +4163,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-dehu-road-pune",
     "name_en": "Gurdwara Sri Guru Singh Sabha Dehu Road",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਦੇਹੂ ਰੋਡ",
     "state_slug": "maharashtra",
     "district_slug": "pune",
     "locality_en": "Pune district",
@@ -5943,8 +5943,16 @@
     "summary_en": "Our Lady of the Immaculate Conception Church, Pune is a church in Pune, Maharashtra.",
     "historical_claim": "Wikidata records temple inception circa 1852 CE (Q28041574).",
     "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q28041574",
-    "official_url": "https://immaculateconceptionpune.in/"
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%B8%E0%A4%BF%E0%A4%9F%E0%A5%80_%E0%A4%9A%E0%A4%B0%E0%A5%8D%E0%A4%9A_(%E0%A4%AA%E0%A5%81%E0%A4%A3%E0%A5%87)",
+    "official_url": "https://immaculateconceptionpune.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%B8%E0%A4%BF%E0%A4%9F%E0%A5%80_%E0%A4%9A%E0%A4%B0%E0%A5%8D%E0%A4%9A_(%E0%A4%AA%E0%A5%81%E0%A4%A3%E0%A5%87)",
+        "quote": "त्या जागेवर ८ डिसेंबर १७९२ रोजी इमॅक्युलेट कन्सेप्शन चर्च एका शेडमध्ये सुरू झाले.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "tulshibaug-ganapati-temple-pune",
@@ -6310,7 +6318,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-ganesh-peth-pune",
     "name_en": "Gurdwara Sri Guru Singh Sabha Ganesh Peth",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਗਣੇਸ਼ ਪੇਠ",
     "state_slug": "maharashtra",
     "district_slug": "pune",
     "locality_en": "Pune",
@@ -6367,7 +6375,7 @@
   {
     "slug": "gurdwara-guru-nanak-darbar-camp-pune-i-pune",
     "name_en": "Gurdwara Guru Nanak Darbar Camp Pune I",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਕ ਦਰਬਾਰ ਕੈਂਪ ਪੂਨੇ 1",
     "state_slug": "maharashtra",
     "district_slug": "pune",
     "locality_en": "Pune",

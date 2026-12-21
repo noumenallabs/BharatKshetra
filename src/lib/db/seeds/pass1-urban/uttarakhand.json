@@ -344,7 +344,7 @@
   {
     "slug": "gurdwara-sri-harkrishan-sahib-patel-nagar-dehradun",
     "name_en": "Gurdwara Sri Harkrishan Sahib Patel Nagar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਪਟੇਲ ਨਗਰ",
     "state_slug": "uttarakhand",
     "district_slug": "dehradun",
     "locality_en": "Dehradun district",
@@ -363,7 +363,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-aurangabad-tanda-haridwar",
     "name_en": "Gurdwara Sri Guru Singh Sabha Aurangabad Tanda",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਔਰੰਗਾਬਾਦ ਟਾਂਡਾ",
     "state_slug": "uttarakhand",
     "district_slug": "haridwar",
     "locality_en": "Haridwar district",
@@ -382,7 +382,7 @@
   {
     "slug": "gurdwara-guru-nanak-niwas-dehradun-dehradun",
     "name_en": "Gurdwara Guru Nanak Niwas Dehradun",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਾਕ ਨਿਵਾਸ ਦੇਹਰਾਦੂਨ",
     "state_slug": "uttarakhand",
     "district_slug": "dehradun",
     "locality_en": "Dehradun district",
@@ -401,7 +401,7 @@
   {
     "slug": "gurdwara-chhevin-patshahi-nanak-mata-udham-singh-nagar",
     "name_en": "Gurdwara Chhevin Patshahi Nanak Mata",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਛੇਵੀਂ ਪਾਤਸ਼ਾਹੀ ਨਾਨਕ ਮਤਾ",
     "state_slug": "uttarakhand",
     "district_slug": "udham-singh-nagar",
     "locality_en": "Udham Singh Nagar district",
@@ -420,7 +420,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-dehradun-dehradun",
     "name_en": "Gurdwara Sri Guru Singh Sabha Dehradun",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਡੇਹਰਾਦੂਨ",
     "state_slug": "uttarakhand",
     "district_slug": "dehradun",
     "locality_en": "Dehradun district",
@@ -439,7 +439,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-roorkee-haridwar",
     "name_en": "Gurdwara Sri Guru Singh Sabha Roorkee",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਰੁੜਕੀ",
     "state_slug": "uttarakhand",
     "district_slug": "haridwar",
     "locality_en": "Haridwar district",
@@ -458,7 +458,7 @@
   {
     "slug": "gurdwara-sri-nankana-sahib-kashipur-udham-singh-nagar",
     "name_en": "Gurdwara Sri Nankana Sahib Kashipur",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਨਨਕਾਣਾ ਸਾਹਿਬ ਕਾਸ਼ੀਪੁਰ",
     "state_slug": "uttarakhand",
     "district_slug": "udham-singh-nagar",
     "locality_en": "Udham Singh Nagar district",
@@ -477,7 +477,7 @@
   {
     "slug": "gurdwara-gobind-nagar-racecourse-dehradun",
     "name_en": "Gurdwara Gobind Nagar Racecourse",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੋਬਿੰਦ ਨਗਰ ਰੇਸ-ਕੋਰਸ",
     "state_slug": "uttarakhand",
     "district_slug": "dehradun",
     "locality_en": "Dehradun district",
@@ -496,7 +496,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-jawalapur-haridwar",
     "name_en": "Gurdwara Sri Guru Singh Sabha Jawalapur",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਜਵਾਲਾਪੁਰ",
     "state_slug": "uttarakhand",
     "district_slug": "haridwar",
     "locality_en": "Haridwar district",
@@ -1712,7 +1712,7 @@
   {
     "slug": "gurdwara-guru-amardas-sahib-ji-kankhal-haridwar-kankhal",
     "name_en": "Gurdwara Guru Amardas Sahib Ji ,Kankhal Haridwar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਅਮਰਦਾਸ ਸਾਹਿਬ ਜੀ ,ਕੰਨਖਲ ਹਰਦਵਾਰ",
     "state_slug": "uttarakhand",
     "district_slug": "kankhal",
     "locality_en": "Kankhal",
@@ -2182,7 +2182,15 @@
     "historical_claim": "Dedicated in the regional Garhwali Shakta tradition honoring Surkanda Devi, one of the revered Siddhpeeths of the Dehradun–Tehri hill belt.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Surkanda_Devi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Surkanda_Devi",
+        "quote": "According to Hindu mythology, Sati, the daughter of King Daksha and consort of Shiva, self-immolated during a sacrificial ritual ( yajna ) conducted by her father after he insulted Shiva.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "pahalwan-baba-temple-dehradun",

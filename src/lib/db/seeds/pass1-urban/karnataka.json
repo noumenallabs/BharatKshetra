@@ -7274,7 +7274,15 @@
     "historical_claim": "Operates as a Mysuru branch shrine in the Dvaita Vedanta lineage of Sri Raghavendra Tirtha (c. 1595–1671) of Mantralayam.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Tirtha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Raghavendra_Tirtha",
+        "quote": "Raghavendra Tirtha ( Rāghavēndra Tīrtha ), also referred as Raghavendra Swami, ( c. 1595 – c. 1671) was a Vaishnava scholar, theologian, and saint.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "sri-chandramaulishvara-temple-mysuru",
