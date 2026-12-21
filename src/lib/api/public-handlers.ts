@@ -10,6 +10,7 @@ import {
   decodeSearchCursor,
   parseSearchLimit,
   parseSearchSetting,
+  parseSearchTradition,
   parseSearchType,
 } from "@/lib/search/search-cursor";
 import crypto from "crypto";
@@ -385,6 +386,11 @@ export async function GET_search(request: Request) {
       fieldErrors.setting = "setting must be a valid landscape setting slug.";
     }
 
+    const traditionParam = parseSearchTradition(searchParams.get("tradition"));
+    if (traditionParam === null) {
+      fieldErrors.tradition = "tradition must be a valid tradition slug.";
+    }
+
     const limitParam = parseSearchLimit(searchParams.get("limit"));
     if (limitParam === null) {
       fieldErrors.limit = `limit must be an integer between 1 and ${SEARCH_MAX_LIMIT}.`;
@@ -407,7 +413,10 @@ export async function GET_search(request: Request) {
       return errorResponse("VALIDATION_ERROR", message, 400, requestId, fieldErrors, traceHeaders);
     }
 
-    if (q.length === 0 && !settingParam) {
+    const rawState = searchParams.get("state") || searchParams.get("stateSlug") || undefined;
+    const stateParam = rawState && rawState !== "all" && rawState !== "pan-india" ? rawState : undefined;
+
+    if (q.length === 0 && !settingParam && !traditionParam && !stateParam) {
       log.info({ route: "GET /api/v1/search", statusCode: 200, durationMs: Date.now() - start }, "empty query");
       return jsonOk({ query: "", results: [], nextCursor: null }, requestId, {
         ifNoneMatch,
@@ -417,13 +426,13 @@ export async function GET_search(request: Request) {
     }
 
     const locale = searchParams.get("locale") === "te" ? "te" : "en";
-    const stateParam = searchParams.get("state") || searchParams.get("stateSlug") || undefined;
 
     const searchResult = await publicCatalogService.search(q, locale, {
       limit: limitParam!,
       stateSlug: stateParam,
       type: typeParam!,
       setting: settingParam ?? undefined,
+      ...(traditionParam ? { tradition: traditionParam } : {}),
       cursor: cursorParam,
     });
 

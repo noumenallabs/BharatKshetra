@@ -113,6 +113,20 @@ export function parseSearchSetting(
 }
 
 /**
+ * Normalizes the optional `tradition` query parameter.
+ * Returns `undefined` when omitted or `"all"`, and `null` when malformed.
+ */
+export function parseSearchTradition(
+  raw: string | null | undefined,
+): string | undefined | null {
+  if (raw === null || raw === undefined || raw.trim() === "") return undefined;
+  const normalized = raw.trim().toLowerCase();
+  if (normalized === "all") return undefined;
+  if (!SETTING_SLUG_RE.test(normalized)) return null;
+  return normalized;
+}
+
+/**
  * Parses and validates the optional `limit` query parameter (1..SEARCH_MAX_LIMIT).
  * Returns `null` when malformed or out of bounds.
  */
