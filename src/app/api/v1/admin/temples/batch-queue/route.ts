@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 import { createModuleLogger } from "@/lib/logger";
-function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); S.setContext?.("request",{id:requestId}); }catch{} }
-function captureSentry(err: unknown){ try{ const S=eval("require")("@sentry/nextjs") as any; S.captureException?.(err);}catch{} }
 import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
 import { requireAdminSession, requirePermission } from "@/lib/auth/guards";
 import { buildBatchCertificate } from "@/lib/editorial/batch-queue";
@@ -19,7 +17,6 @@ export async function GET(request: Request) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:admin:temples:batch-queue", { requestId });
-  tagSentry(requestId);
   const _start = Date.now();
 
   try {
@@ -36,7 +33,6 @@ export async function GET(request: Request) {
     log.info({ route: "GET batch-queue", statusCode: 200, durationMs: Date.now() - _start, count: cert.count }, "queue ok");
     return NextResponse.json({ success: true, data: cert }, { status: 200, headers: { "x-request-id": requestId, ...traceHeaders } });
   } catch (err) {
-    captureSentry(err);
     log.error({ err, route: "GET batch-queue", statusCode: 500 }, "handler failed");
     return NextResponse.json(
       { success: false, error: { code: "INTERNAL_ERROR", message: "Batch queue failed.", requestId } },

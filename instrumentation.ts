@@ -1,21 +1,14 @@
 /**
- * OpenTelemetry + Sentry instrumentation hook. It never writes to the database:
+ * OpenTelemetry instrumentation hook. It never writes to the database:
  * seeding is an explicit `pnpm db:seed`, not a side effect of a server start.
  * Runs once on server startup when `experimental.instrumentationHook` is enabled.
- * Project-local only; no secrets are imported. OTel and Sentry are activated
- * only when their DSN / endpoint env vars are present, and all imports are
- * dynamic so the app builds even before `pino` / `@sentry/nextjs` / OTel are installed.
+ * Project-local only; no secrets are imported. OTel is activated only when its
+ * endpoint env var is present, and all imports are dynamic so the app builds
+ * even before `pino` / OTel are installed.
  */
 export async function register(): Promise<void> {
   if (process.env.NEXT_RUNTIME === "nodejs") {
-    // 1) Sentry server config (no-op if SENTRY_DSN is unset or SDK not installed)
-    try {
-      await import("./sentry.server.config");
-    } catch {
-      // SDK not installed yet or config error — continue without Sentry
-    }
-
-    // 2) Lightweight OTel Node SDK bootstrap — only when OTLP endpoint configured
+    // Lightweight OTel Node SDK bootstrap — only when OTLP endpoint configured
     const otlpEndpoint = process.env.OTEL_EXPORTER_OTLP_ENDPOINT;
     const serviceName = process.env.OTEL_SERVICE_NAME ?? "dvara-web";
     if (otlpEndpoint) {
@@ -65,16 +58,8 @@ export async function register(): Promise<void> {
 
         sdk.start();
       } catch {
-        // OTel SDK not installed — tracing is still provided by Sentry if configured.
+        // OTel SDK not installed — continue without OTel tracing.
       }
-    }
-  }
-
-  if (process.env.NEXT_RUNTIME === "edge") {
-    try {
-      await import("./sentry.server.config");
-    } catch {
-      // edge runtime: no-op without SDK
     }
   }
 }

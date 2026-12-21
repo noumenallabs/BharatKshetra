@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 import { createModuleLogger } from "@/lib/logger";
-function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); S.setContext?.("request",{id:requestId}); }catch{} }
-function captureSentry(err: unknown){ try{ const S=eval("require")("@sentry/nextjs") as any; S.captureException?.(err);}catch{} }
 import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
 import { requireAdminSession, requirePermission } from "@/lib/auth/guards";
 import { publishTemple } from "@/lib/editorial/publishing";
@@ -21,7 +19,6 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:admin:publish", { requestId });
-  tagSentry(requestId);
   const _start = Date.now();
   const { id } = await context.params;
 
@@ -81,7 +78,7 @@ export async function POST(request: Request, context: { params: Promise<{ id: st
       }
     );
   } catch (err: any) {
-    try{ log.error({ err: err, route: "POST /api/v1/admin/temples/:id/publish", statusCode: err?.status ?? 500, durationMs: Date.now()-_start }, "handler failed"); captureSentry(err); }catch{}
+    try{ log.error({ err: err, route: "POST /api/v1/admin/temples/:id/publish", statusCode: err?.status ?? 500, durationMs: Date.now()-_start }, "handler failed"); }catch{}
     const status = err?.status ?? 500;
     const code =
       err?.code === "PUBLISHING_GATE_FAILED"

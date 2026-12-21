@@ -2,14 +2,11 @@ import { NextResponse } from "next/server";
 import { getDb, checkDatabaseHealth } from "@/lib/db";
 import { createModuleLogger } from "@/lib/logger";
 import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
-function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); S.setContext?.("request",{id:requestId}); }catch{} }
-function captureSentry(err: unknown){ try{ const S=eval("require")("@sentry/nextjs") as any; S.captureException?.(err);}catch{} }
 
 export async function GET(request: Request) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:health:deep", { requestId });
-  tagSentry(requestId);
   const start = performance.now();
   try {
     const db = getDb();
@@ -54,7 +51,6 @@ export async function GET(request: Request) {
     const latencyMs = Math.round(performance.now() - start);
     const message = error instanceof Error ? error.message : "Unknown deep health error";
     log.error({ err: error, route:"GET /api/health/deep", statusCode:503, durationMs: latencyMs }, "deep health failed");
-    captureSentry(error);
     return NextResponse.json(
       {
         status: "error",

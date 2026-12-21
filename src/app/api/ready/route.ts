@@ -2,13 +2,11 @@ import { NextResponse } from "next/server";
 import { checkDatabaseHealth } from "@/lib/db";
 import { createModuleLogger } from "@/lib/logger";
 import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
-function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); }catch{} }
 
 export async function GET(request: Request) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:ready", { requestId });
-  tagSentry(requestId);
   const start = Date.now();
   const dbHealth = await checkDatabaseHealth();
   const checks = {

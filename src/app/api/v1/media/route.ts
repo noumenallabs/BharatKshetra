@@ -1,13 +1,11 @@
 import { NextResponse } from "next/server";
 import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
 import { createModuleLogger } from "@/lib/logger";
-function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); S.setContext?.("request",{id:requestId}); }catch{} }
 
 export async function GET(request: Request) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:public:media", { requestId });
-  tagSentry(requestId);
   log.warn({ route:"GET /api/v1/media", statusCode:404 }, "public media decommissioned");
   return NextResponse.json(
     {

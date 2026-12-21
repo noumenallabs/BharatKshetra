@@ -1,7 +1,5 @@
 import { NextResponse } from "next/server";
 import { createModuleLogger } from "@/lib/logger";
-function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); S.setContext?.("request",{id:requestId}); }catch{} }
-function captureSentry(err: unknown){ try{ const S=eval("require")("@sentry/nextjs") as any; S.captureException?.(err);}catch{} }
 import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
 import { adminCatalogService } from "@/lib/services/admin_catalog_service";
 import { requireAdminSession, requirePermission } from "@/lib/auth/guards";
@@ -25,7 +23,6 @@ export async function GET(request: Request) {
   const traceHeaders = getTraceHeaders(request);
   const url = new URL(request.url);
   const log = createModuleLogger("api:admin:temples:list", { requestId });
-  tagSentry(requestId);
   const _start = Date.now();
   try {
     const stateSlug = url.searchParams.get("stateSlug") || undefined;
@@ -54,7 +51,6 @@ export async function GET(request: Request) {
     );
   } catch (err) {
     log.error({ err, route: "GET /api/v1/admin/temples", statusCode: 500, durationMs: Date.now()-_start }, "handler failed");
-    captureSentry(err);
     return errorResponse("INTERNAL_ERROR", "Failed to fetch temples.", 500, requestId, traceHeaders);
   }
 }
@@ -69,7 +65,6 @@ export async function POST(request: Request) {
   const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:admin:temples:create", { requestId });
-  tagSentry(requestId);
   const _start = Date.now();
   try {
     const body = await request.json();
@@ -85,7 +80,6 @@ export async function POST(request: Request) {
     );
   } catch (err) {
     log.error({ err, route: "POST /api/v1/admin/temples", statusCode: 400, durationMs: Date.now()-_start }, "handler failed");
-    captureSentry(err);
     return NextResponse.json(
       {
         success: false,
