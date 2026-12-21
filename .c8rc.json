@@ -9,6 +9,7 @@
     "src/lib/editorial/score-rows.ts",
     "src/lib/domain/schemas.ts",
     "src/lib/validations.ts",
+    "src/lib/observability/**",
     "tests/**"
   ]
 }

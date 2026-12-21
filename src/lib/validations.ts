@@ -210,7 +210,7 @@ export const sourceCitationSchema = z.object({
 });
 
 // Correction Submission Schema
-export const correctionCategoryEnum = z.enum([
+const correctionCategoryEnum = z.enum([
   "sthala_purana",
   "epigraphy",
   "logistics",
@@ -219,7 +219,12 @@ export const correctionCategoryEnum = z.enum([
   "other",
 ]);
 
-export const correctionStatusEnum = z.enum(["pending", "approved", "rejected", "in_review"]);
+const correctionStatusEnum = z.enum([
+  "pending",
+  "approved",
+  "rejected",
+  "in_review",
+]);
 
 export const correctionSubmissionSchema = z.object({
   consentGiven: z.boolean().optional(),
@@ -230,29 +235,15 @@ export const correctionSubmissionSchema = z.object({
   submittedBy: z.string().min(1, "Your name is required"),
   email: z.string().email("Valid email address is required"),
   category: correctionCategoryEnum,
-  proposedChanges: z.string().min(10, "Proposed changes must be at least 10 characters"),
+  proposedChanges: z
+    .string()
+    .min(10, "Proposed changes must be at least 10 characters"),
   sourceReferences: z.string().optional(),
 });
 
 export const updateCorrectionSchema = z.object({
   status: correctionStatusEnum,
   notes: z.string().optional(),
-});
-
-// Media Item Schema
-export const mediaItemSchema = z.object({
-  id: z.string().optional(),
-  title: z.string().min(1),
-  url: z.string().min(1),
-  type: z.enum(["photo", "floor_plan", "inscription_photo", "diagram"]),
-  templeId: z.string().optional(),
-  templeName: z.string().optional(),
-  districtSlug: z.string().optional(),
-  license: z.string().default("CC BY-SA 4.0"),
-  credit: z.string().min(1),
-  tags: z.array(z.string()).default([]),
-  width: z.number().optional(),
-  height: z.number().optional(),
 });
 
 export const templeFilterQuerySchema = z.object({
@@ -262,19 +253,40 @@ export const templeFilterQuerySchema = z.object({
   district: z.string().optional(),
   deity: z.string().optional(),
   tradition: z.preprocess(
-    (v) => (v === undefined || v === null ? undefined : Array.isArray(v) ? v : typeof v === "string" ? [v] : v),
-    z.array(z.string()).optional()
+    (v) =>
+      v === undefined || v === null
+        ? undefined
+        : Array.isArray(v)
+          ? v
+          : typeof v === "string"
+            ? [v]
+            : v,
+    z.array(z.string()).optional(),
   ),
   dynasty: z.string().optional(),
   architecture: z.string().optional(),
   tag: z.string().optional(),
   setting: z.preprocess(
-    (v) => (v === undefined || v === null ? undefined : Array.isArray(v) ? v : typeof v === "string" ? [v] : v),
-    z.array(z.string()).optional()
+    (v) =>
+      v === undefined || v === null
+        ? undefined
+        : Array.isArray(v)
+          ? v
+          : typeof v === "string"
+            ? [v]
+            : v,
+    z.array(z.string()).optional(),
   ),
   facility: z.preprocess(
-    (v) => (v === undefined || v === null ? undefined : Array.isArray(v) ? v : typeof v === "string" ? [v] : v),
-    z.array(z.string()).optional()
+    (v) =>
+      v === undefined || v === null
+        ? undefined
+        : Array.isArray(v)
+          ? v
+          : typeof v === "string"
+            ? [v]
+            : v,
+    z.array(z.string()).optional(),
   ),
   bbox: z.string().optional(),
   openNow: z
@@ -297,18 +309,18 @@ export const templeFilterQuerySchema = z.object({
     .transform((val) => val === "true")
     .optional(),
   sort: z
-    .enum(["name", "recently-reviewed", "prominence", "centuryCe", "district", "recent", "distance"])
+    .enum([
+      "name",
+      "recently-reviewed",
+      "prominence",
+      "centuryCe",
+      "district",
+      "recent",
+      "distance",
+    ])
     .optional()
     .default("name"),
   order: z.enum(["asc", "desc"]).optional().default("asc"),
   page: z.coerce.number().int().min(1).optional().default(1),
   limit: z.coerce.number().int().min(1).max(100).optional().default(20),
-});
-
-export const searchQuerySchema = z.object({
-  state: z.string().optional(),
-  stateSlug: z.string().optional(),
-  q: z.string().min(1, "Search query 'q' cannot be empty"),
-  locale: z.enum(["en", "te"]).optional().default("en"),
-  limit: z.coerce.number().int().min(1).max(50).optional().default(10),
 });
