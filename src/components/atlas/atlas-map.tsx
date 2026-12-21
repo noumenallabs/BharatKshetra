@@ -3,7 +3,7 @@
 import { useEffect, useRef, useCallback, useState, useMemo } from "react";
 import useSWR from "swr";
 import "maplibre-gl/dist/maplibre-gl.css";
-import type { DistrictWithCount } from "@/lib/queries/public";
+import type { DistrictSummaryRow } from "@/lib/repositories/geography-repository";
 import type { MapCamera } from "@/lib/atlas/url-state";
 import { ZoomIn, ZoomOut, RotateCcw } from "lucide-react";
 import { Glyph } from "@/components/glyphs/glyph";
@@ -267,7 +267,7 @@ function getChoroplethColor(count: number, maxCount: number): string {
 }
 
 function buildCountMap(
-  districts: DistrictWithCount[],
+  districts: DistrictSummaryRow[],
 ): Record<string, { count: number; nameEn: string; nameTe: string | null }> {
   const result: Record<
     string,
@@ -385,7 +385,7 @@ function matchesSettingFilter(
 }
 
 interface AtlasMapProps {
-  districts: DistrictWithCount[];
+  districts: DistrictSummaryRow[];
   selectedDistrict: string | null;
   selectedTemple: string | null;
   /** Optional `[lng, lat]` fallback for the selected temple (e.g. ExploreSheet selection or deep link). */
@@ -422,7 +422,7 @@ function DistrictList({
   onDistrictSelect,
   onPreload,
 }: {
-  districts: DistrictWithCount[];
+  districts: DistrictSummaryRow[];
   selectedDistrict?: string | null;
   stateSlug: string;
   onDistrictSelect: (slug: string) => void;

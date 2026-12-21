@@ -4,7 +4,7 @@ import {
   getStateCached,
   listDistrictsCached,
 } from "@/lib/services/public-catalog-service.cached";
-import type { DistrictWithCount } from "@/lib/queries/public";
+import type { DistrictSummaryRow } from "@/lib/repositories/geography-repository";
 import type { Metadata } from "next";
 import { describeView, parseAtlasState } from "@/lib/atlas/url-state";
 
@@ -33,7 +33,7 @@ export default async function DynamicStateAtlasPage({ params, searchParams }: St
   }
 
   let state = null;
-  let districts: DistrictWithCount[] = [];
+  let districts: DistrictSummaryRow[] = [];
   let dbAvailable = true;
 
   try {
