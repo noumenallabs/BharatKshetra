@@ -301,4 +301,59 @@ describe("CanonicalTempleView Nearby temples section", () => {
     assert.ok(!html.includes("Explore nearby on map"));
     assert.ok(!html.includes("4.2 km"));
   });
+
+  it("localizes Nearby temples heading, metadata, action links, locator aria, and empty state in Telugu", () => {
+    const temple = buildTempleDetailFixture();
+    const nearbyWithTe: NearbyTemple[] = [
+      {
+        ...SAMPLE_NEARBY[0],
+        nameTe: "ఉండవల్లి గుహల ఆలయం",
+      },
+      ...SAMPLE_NEARBY.slice(1),
+    ];
+
+    const html = renderToStaticMarkup(
+      React.createElement(
+        SavedPlacesProvider,
+        null,
+        React.createElement(CanonicalTempleView, {
+          temple,
+          stateSlug: "andhra-pradesh",
+          locale: "te",
+          nearbyTemples: nearbyWithTe,
+        }),
+      ),
+    );
+
+    assert.ok(html.includes("సమీప ఆలయాలు"));
+    assert.ok(html.includes("నేరుగా దూరాలు"));
+    assert.ok(html.includes("పటంలో సమీప ఆలయాలు చూడండి"));
+    assert.ok(html.includes("ఉండవల్లి గుహల ఆలయం"));
+    assert.ok(html.includes("గుంటూరు"));
+    assert.ok(html.includes("వివరాలు చూడండి"));
+    assert.ok(html.includes('aria-label="కనక దుర్గ ఆలయం స్థానం"'));
+    assert.ok(!html.includes("Explore nearby on map"));
+    assert.ok(!html.includes("Straight-line distances"));
+
+    const emptyHtml = renderToStaticMarkup(
+      React.createElement(
+        SavedPlacesProvider,
+        null,
+        React.createElement(CanonicalTempleView, {
+          temple,
+          stateSlug: "andhra-pradesh",
+          locale: "te",
+          nearbyTemples: [],
+        }),
+      ),
+    );
+
+    assert.ok(emptyHtml.includes("సమీప ఆలయాలు"));
+    assert.ok(
+      emptyHtml.includes(
+        "ఈ ప్రాంతానికి 150 కి.మీ. పరిధిలో ఇతర ప్రచురించబడిన ఆలయాలు ఇంకా కనుగొనబడలేదు.",
+      ),
+    );
+    assert.ok(!emptyHtml.includes("No other published temples were found"));
+  });
 });

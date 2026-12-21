@@ -745,8 +745,9 @@ export function mapPublishedToDetail(
     options.locale ?? (published?.locale === "te" ? "te" : "en");
 
   const name =
-    published?.name?.primary ||
+    published?.name?.en ||
     published?.name_en ||
+    published?.name?.primary ||
     (locale === "te" ? "తెలియని ఆలయం" : "Unknown Temple");
   const nameTe = published?.name?.local || published?.name_te || null;
   const districtName =
@@ -770,14 +771,11 @@ export function mapPublishedToDetail(
   const overviewTe =
     published?.overview?.summaryTe || published?.summary_te || null;
   const overview =
-    (locale === "te"
-      ? overviewTe ||
-        published?.overview?.summary ||
-        published?.overview ||
-        published?.summary_en
-      : published?.overview?.summary ||
-        published?.overview ||
-        published?.summary_en) || "";
+    published?.overview?.summaryEn ||
+    published?.overview?.summary ||
+    (typeof published?.overview === "string" ? published.overview : null) ||
+    published?.summary_en ||
+    "";
 
   const specialities: string[] = (
     published?.specialities ||

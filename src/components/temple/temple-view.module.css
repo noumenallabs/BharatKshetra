@@ -61,6 +61,11 @@
   color: var(--color-text-primary);
 }
 
+.h1[lang="te"] {
+  font-family: var(--font-telugu);
+  line-height: 1.4;
+}
+
 .native {
   font-family: var(--font-native);
   font-size: clamp(20px, 3vw, 31px);
