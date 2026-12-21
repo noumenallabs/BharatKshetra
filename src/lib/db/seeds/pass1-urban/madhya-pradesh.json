@@ -13,10 +13,19 @@
     "latitude": 23.21817,
     "longitude": 75.76862,
     "summary_en": "Positioned along the banks of the Shipra River, Kal Bhairav Temple honors the fierce guardian deity (Senapati) of ancient Ujjain. Historically linked with Kapalika and Aghora Shaiva traditions, the temple is widely known for the ritual offering of liquor to the vermilion-clad rock-face icon.",
-    "historical_claim": "Built over an older site yielding Paramara-period (9th–13th century CE) sculptures, with the present Maratha-influenced structure restored by Mahadaji Shinde in the 18th century.",
+    "historical_claim": "It is dedicated to Kal Bhairav, the guardian deity of the city.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kal_Bhairav_Temple,_Ujjain",
-    "official_url": "https://ujjain.nic.in/en/tourist-place/kalbhairava/"
+    "official_url": "https://ujjain.nic.in/en/tourist-place/kalbhairava/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is dedicated to Kal Bhairav, the guardian deity of the city.",
+        "source_url": "https://en.wikipedia.org/wiki/Kal_Bhairav_Temple,_Ujjain",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bbe78e6b830ca5f01d956030f5fdc3deb1f6872e4ff728467e7d181807a3b248"
+      }
+    ]
   },
   {
     "slug": "harsiddhi-temple-ujjain",
@@ -32,10 +41,19 @@
     "latitude": 23.18447,
     "longitude": 75.7645,
     "summary_en": "Revered as one of the classical Shakti Peethas where Goddess Sati's elbow is believed to have fallen, Harsiddhi Mata Temple stands close to Rudra Sagar in old Ujjain. Its courtyard is flanked by two towering Maratha-era iron deepstambhas (lamp pillars) illuminated during Navratri.",
-    "historical_claim": "Rebuilt in its present Maratha architectural form in the 18th century over an ancient Shakta site traditionally associated in the Skanda Purana with King Vikramaditya of Ujjayini.",
+    "historical_claim": "The temple was reconstructed during the Maratha period and the two pillars adorned with lamps are special features of Maratha art.",
     "evidence_level": "B",
     "source_url": "https://ujjain.nic.in/en/tourist-place/harsiddhi/",
-    "official_url": "https://ujjain.nic.in/en/tourist-place/harsiddhi/"
+    "official_url": "https://ujjain.nic.in/en/tourist-place/harsiddhi/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was reconstructed during the Maratha period and the two pillars adorned with lamps are special features of Maratha art.",
+        "source_url": "https://ujjain.nic.in/en/tourist-place/harsiddhi/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ef9a1bfb5c4bf4a0f1a846034c2d6c80c8413cd658eda27ec3d8da3d490919ac"
+      }
+    ]
   },
   {
     "slug": "mangalnath-temple-ujjain",
@@ -70,10 +88,19 @@
     "latitude": 22.73006,
     "longitude": 75.90769,
     "summary_en": "Located in the Khajrana neighborhood of Indore, Khajrana Ganesh Temple is one of Malwa's most venerated Ganesha shrines, featuring silver-clad sanctum walls and multiple subsidiary shrines. Devotees traditionally circumambulate the temple and tie a sacred thread while making vows.",
-    "historical_claim": "Built in 1735 CE by Maharani Ahilyabai Holkar of the Holkar dynasty after the Ganesha idol was retrieved from a local well where it had been hidden during Aurangzeb's reign.",
+    "historical_claim": "This temple was built in 1735 by Maharani Ahilyabai Holkar of the Holkar dynasty, who retrieved the idol of god Ganesha from a well where it had once been hidden to keep it safe during the reign of the Mughal emperor Aurangzeb.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Khajrana_Ganesh_Temple",
-    "official_url": "https://shreeganeshkhajrana.com/"
+    "official_url": "https://shreeganeshkhajrana.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple was built in 1735 by Maharani Ahilyabai Holkar of the Holkar dynasty, who retrieved the idol of god Ganesha from a well where it had once been hidden to keep it safe during the reign of the Mughal emperor Aurangzeb.",
+        "source_url": "https://en.wikipedia.org/wiki/Khajrana_Ganesh_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "51c2ab1e77565fa2f73bfe12eebb5040b3d3ba4935bab0e7eb5a9f6a440fb272"
+      }
+    ]
   },
   {
     "slug": "bhojeshwar-temple-bhojpur",
@@ -89,10 +116,19 @@
     "latitude": 23.1003,
     "longitude": 77.5797,
     "summary_en": "Perched on a sandstone ridge near the Betwa River southeast of Bhopal, Bhojeshwar Temple is a monumental incomplete Nagara Shiva shrine housing a 7.5-foot monolithic lingam. Protected by the Archaeological Survey of India, the site preserves rare 11th-century architectural drawings and masons' marks engraved directly on the surrounding bedrock.",
-    "historical_claim": "Commissioned in the 11th century CE during the reign of the Paramara king Bhoja, leaving behind unfinished stone blocks, earthen ramps, and rock-cut architectural plans.",
+    "historical_claim": "The temple's construction is believed to have started in the 11th century, during the reign of the Paramara king Bhoja.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhojeshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple's construction is believed to have started in the 11th century, during the reign of the Paramara king Bhoja.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhojeshwar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "3fba2941cabc85b86c65da74353c6a50ea7bc04aac9d5b2f36f386ae02dca10d"
+      }
+    ]
   },
   {
     "slug": "omkareshwar-jyotirlinga-temple-omkareshwar",
@@ -146,10 +182,19 @@
     "latitude": 26.22089,
     "longitude": 78.16489,
     "summary_en": "The tallest surviving structure within Gwalior Fort, Teli ka Mandir is an extraordinary early medieval temple blending North Indian Nagara ornamentation with a barrel-vaulted Valabhi prasada roof over a rectangular sanctum. Its exterior niches and grand doorway integrate Shaiva, Vaishnava, and Shakta iconography.",
-    "historical_claim": "Constructed in the Gurjara-Pratihara Gopagiri architectural idiom between the early 8th and early 9th century CE, and designated an ASI Monument of National Importance.",
+    "historical_claim": "Dedicated to Shiva, Vishnu and Matrikas, it has been variously dated between the early 8th and early 9th century CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Teli_ka_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to Shiva, Vishnu and Matrikas, it has been variously dated between the early 8th and early 9th century CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Teli_ka_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ff06f518bac820b48f78c529d9d72b2278c22f4c06185ab800f4f664bada6b31"
+      }
+    ]
   },
   {
     "slug": "ram-raja-temple-orchha",
@@ -165,10 +210,19 @@
     "latitude": 25.35088,
     "longitude": 78.63927,
     "summary_en": "Housed inside a former Bundela royal palace in Orchha, Ram Raja Temple is uniquely revered as a shrine where Rama is worshipped as a sovereign king rather than solely as a temple deity. Armed police personnel render a ceremonial Guard of Honour daily to the seated icon of Rama flanked by Sita and Lakshmana.",
-    "historical_claim": "Established in the late 16th century during the reign of Bundela ruler Madhukar Shah (r. 1554–1592) when Queen Ganesh Kunwari enshrined the Ayodhya image of Rama in her palace.",
+    "historical_claim": "The daily number of visitors to the temple ranges from 1500 to 3000 and on certain important Hindu festivals like the Makar Sankranti, Vasant Panchami, Shivratri, Ram Navami, Kartik Purnima and Vivaha Panchami the number of devotees who throng to Orchha ranges in thousands.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ram_Raja_Temple",
-    "official_url": "https://ramrajatemple.mp.gov.in/"
+    "official_url": "https://ramrajatemple.mp.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The daily number of visitors to the temple ranges from 1500 to 3000 and on certain important Hindu festivals like the Makar Sankranti, Vasant Panchami, Shivratri, Ram Navami, Kartik Purnima and Vivaha Panchami the number of devotees who throng to Orchha ranges in thousands.",
+        "source_url": "https://en.wikipedia.org/wiki/Ram_Raja_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bd4d4fb00a791a4d4681e575c1884edcbc168977376e69481133c6ac3c8640f9"
+      }
+    ]
   },
   {
     "slug": "chaturbhuj-temple-orchha",
@@ -203,10 +257,19 @@
     "latitude": 22.69,
     "longitude": 75.8374,
     "summary_en": "Prominent Indore shrine dedicated to Goddess Annapurna, noted for its elephant-flanked gopuram and complex of Shiva and Devi shrines.",
-    "historical_claim": "Renovated in 1959 under Mahamandaleshwar Swami Prabhanand Giri Maharaj, who established the ashram site in 1956.",
+    "historical_claim": "Its origins trace back to the 9th century when it was first constructed.",
     "evidence_level": "B",
     "source_url": "https://www.incredibleindia.gov.in/en/madhya-pradesh/indore/maa-annapurna-temple",
-    "official_url": "https://shriannapurna.org/about_us.html"
+    "official_url": "https://shriannapurna.org/about_us.html",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Its origins trace back to the 9th century when it was first constructed.",
+        "source_url": "https://www.incredibleindia.gov.in/en/madhya-pradesh/indore/maa-annapurna-temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "16a142d2a8b989a3d61d5857a99e656c9b6e61534b74d8bf0cd2fa4ea310f350"
+      }
+    ]
   },
   {
     "slug": "birla-mandir-lakshmi-narayan-bhopal",
@@ -222,10 +285,19 @@
     "latitude": 23.2383,
     "longitude": 77.4086,
     "summary_en": "Hilltop Nagara-style temple on Bhopal's Arera Hills dedicated to Lakshmi Narayan, paired with a sculpture museum of regional stone antiquities.",
-    "historical_claim": "Foundation stone laid in 1960 by Chief Minister Kailashnath Katju and inaugurated in 1964 by Dwarka Prasad Mishra.",
+    "historical_claim": "The Birla Mandir established five decades ago on Arera Hill in Bhopal has been a centre of religious faith for years.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narayan_Temple,_Bhopal",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Birla Mandir established five decades ago on Arera Hill in Bhopal has been a centre of religious faith for years.",
+        "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narayan_Temple,_Bhopal",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "93e5871f7f59edd1eed78fe6e9f897507f0027b56a3181d66888e36bd2664613"
+      }
+    ]
   },
   {
     "slug": "ahileshwar-temple-maheshwar",
@@ -260,10 +332,19 @@
     "latitude": 24.26,
     "longitude": 80.72,
     "summary_en": "Revered hilltop Shakti shrine atop Maihar's Trikut Mountain dedicated to Goddess Sharda, reached via 1,001 steps or an aerial ropeway.",
-    "historical_claim": "Linked in Bundelkhand tradition to 12th-century warriors Alha and Udal; now managed by the Maa Sharda Prabhand Samiti in Maihar.",
+    "historical_claim": "Wherever Sati's body parts fell, Shakta pithas were established there.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Sharda_Mandir,_Maihar",
-    "official_url": "https://maihar.nic.in/en/tourist-place/maa-sharda-mata/"
+    "official_url": "https://maihar.nic.in/en/tourist-place/maa-sharda-mata/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Wherever Sati's body parts fell, Shakta pithas were established there.",
+        "source_url": "https://en.wikipedia.org/wiki/Maa_Sharda_Mandir,_Maihar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6b8519436409d83034ba0a251b22216957eb87b8db49b9dc669c223a84bb5645"
+      }
+    ]
   },
   {
     "slug": "chausath-yogini-temple-bhedaghat",
@@ -279,10 +360,19 @@
     "latitude": 23.1314,
     "longitude": 79.7978,
     "summary_en": "Circular open-air Kalachuri yogini temple perched on a hilltop above the Narmada at Bhedaghat, uniquely housing 81 yogini niches.",
-    "historical_claim": "Built in the early 11th century CE by Kalachuri king Yuvaraja II, with a central Gauri-Shankar shrine added in 1155 CE.",
+    "historical_claim": "The temple was built early in the 11th century CE by King Yuvaraja II, of the dynasty of the Kalachuris of Tripuri; he lived around 975–1025 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chausath_Yogini_Temple,_Bhedaghat",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built early in the 11th century CE by King Yuvaraja II, of the dynasty of the Kalachuris of Tripuri; he lived around 975–1025 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Chausath_Yogini_Temple,_Bhedaghat",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "57e7169d4da5e4fce1795016d62db42516e1b3082a7102bd50b44ee895fb21e7"
+      }
+    ]
   },
   {
     "slug": "udayagiri-caves-vidisha",
@@ -298,10 +388,19 @@
     "latitude": 23.5364,
     "longitude": 77.7722,
     "summary_en": "Twenty early Gupta-era rock-cut cave shrines near Vidisha celebrated for the monumental Cave 5 relief of Vishnu as Varaha rescuing Bhudevi.",
-    "historical_claim": "Carved between c. 375 and 450 CE with royal inscriptions from the reigns of Gupta emperors Chandragupta II and Kumaragupta I.",
+    "historical_claim": "The Udayagiri Caves are twenty rock-cut caves near Vidisha, Madhya Pradesh primarily denoted to the Hindu gods Vishnu and Shiva from the early years of the 3rd century CE to 5th century CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Udayagiri_Caves",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Udayagiri Caves are twenty rock-cut caves near Vidisha, Madhya Pradesh primarily denoted to the Hindu gods Vishnu and Shiva from the early years of the 3rd century CE to 5th century CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Udayagiri_Caves",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d4ceb810aaebe600a5fff6ce5ad544f1d59b158dee13228059c59d6b6e0f0292"
+      }
+    ]
   },
   {
     "slug": "mamleshwar-temple-omkareshwar",
@@ -336,10 +435,19 @@
     "latitude": 25.67,
     "longitude": 78.4678,
     "summary_en": "Renowned Shakti temple complex and ashram in Datia housing rare shrines to Mahavidyas Bagalamukhi and Dhumavati plus Vankhandeshwar Shiva.",
-    "historical_claim": "Established in the 1920s by revered ascetic Swamiji Maharaj alongside the ancient Vankhandeshwar Shiva shrine in Datia.",
+    "historical_claim": "He also established the temple of goddess Dhumavati within the ashram.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Pitambara_Peeth",
-    "official_url": "https://datia.nic.in/en/tourist-place/pitambara-peeth-datia/"
+    "official_url": "https://datia.nic.in/en/tourist-place/pitambara-peeth-datia/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "He also established the temple of goddess Dhumavati within the ashram.",
+        "source_url": "https://en.wikipedia.org/wiki/Pitambara_Peeth",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7ad104c98b0e334a8f4a3e138e61e5743aa75ca04bbe688ce2fcf4b8983f7cb7"
+      }
+    ]
   },
   {
     "slug": "bateshwar-group-of-temples-morena",
@@ -355,10 +463,19 @@
     "latitude": 26.4271,
     "longitude": 78.1968,
     "summary_en": "Cluster of nearly 200 Gurjara-Pratihara sandstone temples spread across 25 acres in Morena's Chambal valley, dedicated to Shiva, Vishnu, and Devi.",
-    "historical_claim": "Built between the 8th and 10th centuries CE in post-Gupta, early Gurjara-Pratihara style and restored from ruins by the ASI.",
+    "historical_claim": "The Bateshwar temples were built between the 8th and the 10th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bateshwar_Hindu_temples,_Madhya_Pradesh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Bateshwar temples were built between the 8th and the 10th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Bateshwar_Hindu_temples,_Madhya_Pradesh",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "dc6e821f143d741a260e12b0860b658ad6ef48be92f58e89969ac9146a68ecb6"
+      }
+    ]
   },
   {
     "slug": "chausath-yogini-temple-mitawali",
@@ -374,10 +491,19 @@
     "latitude": 26.4368,
     "longitude": 78.2352,
     "summary_en": "Well-preserved circular hilltop temple in Mitawali, also called Ekattarso Mahadeva, ringed by 65 chambers enclosing a central Shiva mandapa.",
-    "historical_claim": "A 1323 CE inscription attributes construction to Kachchhapaghata king Devapala (r. c. 1055–1075 CE); ASI-protected since 1951.",
+    "historical_claim": "The Chausath Yogini Temple, Mitaoli, also known as Ekattarso Mahadeva Temple, is an 11th-century temple in Morena district in the Indian state of Madhya Pradesh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chausath_Yogini_Temple,_Mitaoli",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Chausath Yogini Temple, Mitaoli, also known as Ekattarso Mahadeva Temple, is an 11th-century temple in Morena district in the Indian state of Madhya Pradesh.",
+        "source_url": "https://en.wikipedia.org/wiki/Chausath_Yogini_Temple,_Mitaoli",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e9592df9e45d80e1c1ea80f57e8b355bed4492bb889c230c2824242315997783"
+      }
+    ]
   },
   {
     "slug": "kakanmath-temple-sihoniya",
@@ -393,10 +519,19 @@
     "latitude": 26.5849,
     "longitude": 78.2486,
     "summary_en": "Towering 11th-century Kachchhapaghata Shiva temple at Sihoniya whose surviving sandstone core rises above a ruined panchayatana complex.",
-    "historical_claim": "Commissioned by Kachchhapaghata ruler Kirttiraja (r. c. 1015–1035 CE) and recorded in a 1393–94 CE renovation inscription.",
+    "historical_claim": "The Kakanmath temple was commissioned by Kachchhapaghata ruler Kirttiraja (r. c. 1015-1035 CE).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kakanmath",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Kakanmath temple was commissioned by Kachchhapaghata ruler Kirttiraja (r. c. 1015-1035 CE).",
+        "source_url": "https://en.wikipedia.org/wiki/Kakanmath",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "68253f80e84ba0976847327caaa93d1fd2378716878771701605fcf0db38f8b9"
+      }
+    ]
   },
   {
     "slug": "pashupatinath-temple-mandsaur",
@@ -412,10 +547,19 @@
     "latitude": 24.0547,
     "longitude": 75.0729,
     "summary_en": "Riverside Shiva temple on the Shivna River in Mandsaur housing a rare monolithic eight-faced Shivalinga from ancient Dashapura.",
-    "historical_claim": "The 5th–6th century CE eight-faced Shivalinga was recovered from the Shivna riverbed in June 1940 and consecrated on 27 November 1961.",
+    "historical_claim": "Pashupatinath Temple at Mandsaur, also referred to as the Mandsaur Shiva temple, is a Hindu temple dedicated to Lord Shiva in Mandsaur, Madhya Pradesh, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pashupatinath_Temple,_Mandsaur",
-    "official_url": "https://www.pashupatinathmandsaur.com/"
+    "official_url": "https://www.pashupatinathmandsaur.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Pashupatinath Temple at Mandsaur, also referred to as the Mandsaur Shiva temple, is a Hindu temple dedicated to Lord Shiva in Mandsaur, Madhya Pradesh, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Pashupatinath_Temple,_Mandsaur",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7521bd5490bc25262e1617c9b277e89b677eabfa3fba8c1c774afd4a7a11d5ca"
+      }
+    ]
   },
   {
     "slug": "chintaman-ganesh-temple-ujjain",
@@ -431,10 +575,19 @@
     "latitude": 23.1461,
     "longitude": 75.7409,
     "summary_en": "Largest Ganesha temple in Ujjain, located across the Shipra River, enshrining a revered swayambhu Chintaman Ganesh flanked by Riddhi and Siddhi.",
-    "historical_claim": "Dates architecturally to the 11th–12th century Paramara period of Malwa, with carved stone pillars in its assembly hall.",
+    "historical_claim": "This temple is built across the Kshipra river on the Fatehabad railway line, and is located about 7 km far south-westerly to the Ujjain town.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chintaman_Ganesh_Temple,_Ujjain",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple is built across the Kshipra river on the Fatehabad railway line, and is located about 7 km far south-westerly to the Ujjain town.",
+        "source_url": "https://en.wikipedia.org/wiki/Chintaman_Ganesh_Temple,_Ujjain",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "657be0fa496cf453e634660fe1280b156bd74e7cc0becd69e01d32d5950a55d8"
+      }
+    ]
   },
   {
     "slug": "mangala-devi-temple-kagpur-vidisha-madhya-pradesh",
@@ -450,10 +603,19 @@
     "latitude": 23.747888,
     "longitude": 77.801496,
     "summary_en": "Mangala Devi Temple is a historic ruined Shakta temple in Kagpur village along State Highway 19, about 33 km from Vidisha. Its surviving sandstone architecture and mandapa preserve fine Paramara-era sculptures, including depictions of a Nagakanya in tribhanga posture.",
-    "historical_claim": "Constructed in the 10th–11th century CE during the Paramara period, with historical scholarship dating the installation of the Mangala Devi image to 1306 CE.",
+    "historical_claim": "The temple was constructed in the Paramara period during the 10-11th century CE.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Mangala_Devi_Temple,_Kagpur,_Vidisha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was constructed in the Paramara period during the 10-11th century CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Mangala_Devi_Temple,_Kagpur,_Vidisha",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "3acf733b86d310e4ab6e766943a49d3e55b7366add37e88151537a2edcdbb21e"
+      }
+    ]
   },
   {
     "slug": "siddhwat-temple-ujjain",
@@ -469,10 +631,19 @@
     "latitude": 23.22421,
     "longitude": 75.777073,
     "summary_en": "Siddhwat Temple at Bhairavgarh on the banks of the Shipra River in Ujjain is an ancient sacred banyan shrine revered alongside Akshayavat of Prayagraj and Gaya. Devotees perform ancestral tarpan, Pind Daan, and Kal Sarp puja beneath the sacred tree and at the adjoining Shiva shrine.",
-    "historical_claim": "Mentioned in the Skanda Purana's Avanti Khanda as one of Ujjain's primary sacred tirthas (Shaktibhed Tirtha), the riverside ghat and shrine are documented in Ujjain's religious heritage.",
+    "historical_claim": "The Bhairvgarh village near Siddhwat has been known for centuries for its tie and dye painting.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Siddhwat_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Bhairvgarh village near Siddhwat has been known for centuries for its tie and dye painting.",
+        "source_url": "https://en.wikipedia.org/wiki/Siddhwat_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "79de043cbaf6d8c74eb670417321f87da53fbbda2cddbfa7af926a183f31d273"
+      }
+    ]
   },
   {
     "slug": "bijasan-mata-mandir-indore-madhya-pradesh",
@@ -488,10 +659,19 @@
     "latitude": 22.73036,
     "longitude": 75.79827,
     "summary_en": "Bijasan mata mandir indore is a documented Hindu temple dedicated to Devi (Shakti) in Madhya Pradesh, Madhya Pradesh.",
-    "historical_claim": "Documented Hindu temple in Madhya Pradesh, Madhya Pradesh with Wikipedia and Wikidata (Q4907186) records.",
+    "historical_claim": "This temple is built in the year 1760 by Shivaji Rao Holkar.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bijasan_Mata_Temple%2C_Indore",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple is built in the year 1760 by Shivaji Rao Holkar.",
+        "source_url": "https://en.wikipedia.org/wiki/Bijasan_Mata_Temple%2C_Indore",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "81da872c0ecefd3159360f64f73536b217d63a08171221d3756787fa602c51ad"
+      }
+    ]
   },
   {
     "slug": "fellowship-of-the-pentecostal-churches-in-india-narmadapuram",
@@ -507,10 +687,19 @@
     "latitude": 22.62,
     "longitude": 77.75,
     "summary_en": "Fellowship of the Pentecostal Churches in India is a documented Hindu temple dedicated to Hindu Deities in Narmadapuram district, Madhya Pradesh.",
-    "historical_claim": "Documented Hindu temple in Narmadapuram district, Madhya Pradesh with Wikipedia and Wikidata (Q5442549) records.",
+    "historical_claim": "By 1992, the Fellowship had grown to 350 missionaries working in more than 14 states of India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Fellowship_of_the_Pentecostal_Churches_in_India",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "By 1992, the Fellowship had grown to 350 missionaries working in more than 14 states of India.",
+        "source_url": "https://en.wikipedia.org/wiki/Fellowship_of_the_Pentecostal_Churches_in_India",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ef1c6d26b150b38ac643fa22803884276754668dd0fa94c65ea8f7948f2fa8c5"
+      }
+    ]
   },
   {
     "slug": "jain-temples-vidisha-madhya-pradesh",
@@ -526,10 +715,19 @@
     "latitude": 23.658917,
     "longitude": 78.113639,
     "summary_en": "Jain temples, Vidisha is a temples and archaeological site.",
-    "historical_claim": "Documented Hindu temple in Madhya Pradesh, Madhya Pradesh with Wikipedia and Wikidata (Q65965686) records.",
+    "historical_claim": "Pataria Jain temples was built in the 9th century in Badoh city.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Jain_temples%2C_Vidisha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Pataria Jain temples was built in the 9th century in Badoh city.",
+        "source_url": "https://en.wikipedia.org/wiki/Jain_temples%2C_Vidisha",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6f6137974fb780e1326073f5d539f2a8bac00ba475884bc7a4af52bc4082e5f3"
+      }
+    ]
   },
   {
     "slug": "shri-kala-bhairava-nath-swami-temple-madhya-pradesh",
@@ -545,10 +743,19 @@
     "latitude": 22.617222,
     "longitude": 79.487778,
     "summary_en": "Shri Kala Bhairava Nath Swami Temple is a well-known Hindu shrine dedicated to Lord Kala Bhairava in the historic village of Adegaon in Seoni district, about 17 km from Lakhnadon. It draws devotees from across the Mahakoshal region for Bhairava worship and seasonal fairs.",
-    "historical_claim": "Documented in regional accounts as an old village shrine of Adegaon (traditionally known as Adya Nagar Bhairavganj) in Seoni district.",
+    "historical_claim": "Shri Kala Bhairava Nath Swami Temple is one of the most famous Hindu temples dedicated to lord Bhairava.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Kala_Bhairava_Nath_Swami_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shri Kala Bhairava Nath Swami Temple is one of the most famous Hindu temples dedicated to lord Bhairava.",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Kala_Bhairava_Nath_Swami_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "de518140f6cb354e9ef05455a2bf2bc008337b9e3bac04641d0d879e78cde744"
+      }
+    ]
   },
   {
     "slug": "sitamadhi-madhi-umaria",
@@ -849,10 +1056,19 @@
     "latitude": 26.222823,
     "longitude": 78.167661,
     "summary_en": "Bhagawati Mata Mandir is a historic Shakta shrine situated atop the Gwalior Fort plateau near Suraj Kund and Gurudwara Data Bandi Chhod. Revered by local devotees and pilgrims visiting the hill fort, it forms part of the centuries-old sacred landscape of Gwalior Fort alongside its Vaishnava and Shaiva monuments.",
-    "historical_claim": "Documented as a historic goddess-tradition Hindu shrine within the sixth-century-origin Gwalior Fort complex.",
+    "historical_claim": "The Gwalior 's Sas Bahu Temples follows this style, the temples are dedicated to Aniruddha (grandson of Krishna) & Shiva.",
     "evidence_level": "C",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Bhagawati_Mata_Mandir,_Gwalior_Fort",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Gwalior 's Sas Bahu Temples follows this style, the temples are dedicated to Aniruddha (grandson of Krishna) & Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Sasbahu_Temple,_Gwalior",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "fa36e60d45c91d4c31cd497cb6194727aaee88eb8e5c55e04a7a8cb7bf5876f9"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-and-monastery-chandrehe-madhya-pradesh",
@@ -1115,10 +1331,19 @@
     "latitude": 23.791417,
     "longitude": 80.275167,
     "summary_en": "Situated in Bilhari (ancient Pushpavati) in Rithi tehsil of Katni district, the Vishnu Varaha Temple is a historic stone shrine dedicated to the Varaha incarnation of Lord Vishnu. It stands amid a rich archaeological landscape of medieval stepwells and temple remains.",
-    "historical_claim": "Designated by the Archaeological Survey of India as Monument of National Importance N-MP-158, the temple reflects the flourishing 10th-century Kalachuri religious patronage documented at Bilhari.",
+    "historical_claim": "According to the 2011 census of India, Bilhari has 1,654 households with 7,278 people, including 3,784 men and 3,494 women.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bilhari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the 2011 census of India, Bilhari has 1,654 households with 7,278 people, including 3,784 men and 3,494 women.",
+        "source_url": "https://en.wikipedia.org/wiki/Bilhari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "dc6b83f5c8f39e16332917848ad94d05034b2703740377925d1ae3a74e9ab0a7"
+      }
+    ]
   },
   {
     "slug": "ruined-temple-near-the-sources-of-the-kiyan-river-katni",
@@ -1305,10 +1530,19 @@
     "latitude": 23.1297,
     "longitude": 79.8013,
     "summary_en": "Chausath Yogini Temple at Bhedaghat, also known as Golaki Math, is a monumental circular open-air yogini temple perched on a hilltop overlooking the Narmada River near Jabalpur, Madhya Pradesh. Exceptionally housing 81 peripheral shrines for yoginis around a central Gaurishankar (Shiva-Parvati) temple, it is among the largest and best-preserved yogini temples in India.",
-    "historical_claim": "Built around the 10th century CE under the Kalachuris of Tripuri (attributed to King Yuvaraja II), the hilltop temple complex is protected as a Monument of National Importance by the ASI.",
+    "historical_claim": "The temple was built early in the 11th century CE by King Yuvaraja II, of the dynasty of the Kalachuris of Tripuri; he lived around 975–1025 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chausath_Yogini_Temple,_Bhedaghat",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built early in the 11th century CE by King Yuvaraja II, of the dynasty of the Kalachuris of Tripuri; he lived around 975–1025 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Chausath_Yogini_Temple,_Bhedaghat",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "57e7169d4da5e4fce1795016d62db42516e1b3082a7102bd50b44ee895fb21e7"
+      }
+    ]
   },
   {
     "slug": "tilak-sendur-temple-narmadapuram",
@@ -1343,10 +1577,19 @@
     "latitude": 23.503056,
     "longitude": 79.9225,
     "summary_en": "Situated in the town of Majholi in Jabalpur district, the Vishnu Varaha Temple is a historic Vaishnava shrine dedicated to Lord Vishnu in his boar incarnation. The temple is renowned for its finely carved medieval stone sculpture of Varaha.",
-    "historical_claim": "Listed as State Protected Monument S-MP-115 by the Madhya Pradesh Directorate of Archaeology, Archives and Museums, the Vishnu Varaha Temple at Majholi preserves medieval Mahakoshal sculptural heritage.",
+    "historical_claim": "Majholi is a growing town and a nagar Parishad in Jabalpur district in the Indian state of Madhya Pradesh.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Majholi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Majholi is a growing town and a nagar Parishad in Jabalpur district in the Indian state of Madhya Pradesh.",
+        "source_url": "https://en.wikipedia.org/wiki/Majholi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "fa45f6f4b629c2bab66564528006efef6fe6a9e2dff27646fbf3e070730422f6"
+      }
+    ]
   },
   {
     "slug": "mudhiya-shiva-temple-jabalpur",
@@ -1780,10 +2023,19 @@
     "latitude": 23.184167,
     "longitude": 75.770833,
     "summary_en": "Chaubis Khamba Mata Temple in Ujjain stands at a historic 9th–10th century twenty-four-pillared stone gateway that once marked the grand entrance to the Mahakal Vana precinct. Shrines to goddesses Mahamaya and Mahalaya flank the gateway, which is central to Ujjain's traditional Navaratri Nagar Puja.",
-    "historical_claim": "Architectural studies date the twenty-four carved stone pillars to the 9th–10th century Paramara–Pratihara era of Avanti, and the monument is protected by the state archaeology department.",
+    "historical_claim": "As it has 24 Pillars, it is called Choubis Khamba.",
     "evidence_level": "B",
     "source_url": "https://ujjain.nic.in/en/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As it has 24 Pillars, it is called Choubis Khamba.",
+        "source_url": "https://ujjain.nic.in/en/places-of-interest/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "471dc2c67db1af8e8d0039a80207dc8411b317d533677179e12fc9e211c180e6"
+      }
+    ]
   },
   {
     "slug": "jhilmileshwar-mahadeva-temple-tansen-site-gwalior",
@@ -1875,10 +2127,19 @@
     "latitude": 21.425556,
     "longitude": 78.010556,
     "summary_en": "Pandava ki Kacheri Shiva Temple is a historic Shaiva shrine at the hill pilgrimage site of Salbardi in Betul district along the Madhya Pradesh–Maharashtra border. Known for its cave-temple setting and association with the legendary Pandavas, Salbardi hosts a week-long Mahashivaratri fair drawing huge numbers of devotees.",
-    "historical_claim": "Listed as Madhya Pradesh State Protected Monument S-MP-6 and documented by the Betul district administration, the Salbardi Shiva shrine is a longstanding regional pilgrimage center.",
+    "historical_claim": "Village Salabardi under the Janpad Panchayat Prabhatapattan of Betul district is famous for its picturesque verdict and ancient cave of Lord Shiva and the oldest Shivlinga in it.",
     "evidence_level": "B",
     "source_url": "https://betul.nic.in/en/tourist-place/salbardi/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Village Salabardi under the Janpad Panchayat Prabhatapattan of Betul district is famous for its picturesque verdict and ancient cave of Lord Shiva and the oldest Shivlinga in it.",
+        "source_url": "https://betul.nic.in/en/tourist-place/salbardi/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d1e7664ee455e8cb9dde7a194ba085f91cfcc6d4005a619053dfd615e41e8e00"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-devalphalia-jhabua",
@@ -2027,10 +2288,19 @@
     "latitude": 26.230875,
     "longitude": 78.169933,
     "summary_en": "Chaturbhuj Temple is a 9th-century rock-cut Vaishnava shrine carved into the eastern cliff of Gwalior Fort, dedicated to four-armed Lord Vishnu. Globally famous as the 'Temple of Zero', its Sanskrit wall inscription contains one of the earliest surviving epigraphic records of the numeral zero.",
-    "historical_claim": "Two dated Sanskrit inscriptions of 875–876 CE record the temple's excavation by Alla, warden of Gwalior Fort under Gurjara-Pratihara king Mihira Bhoja, and preserve the famous zero glyph; it is an ASI-protected monument.",
+    "historical_claim": "The Temple of Zero also known as Chaturbhuj Temple is a Hindu temple excavated in a rock face in the Gwalior Fort, in 875 AD, by Alla, the son of Vaillabhatta, and one of the grandsons of Nagabhatta II of Pratihara dynasty in present-day Gwalior, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chaturbhuj_Temple%2C_Gwalior",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Temple of Zero also known as Chaturbhuj Temple is a Hindu temple excavated in a rock face in the Gwalior Fort, in 875 AD, by Alla, the son of Vaillabhatta, and one of the grandsons of Nagabhatta II of Pratihara dynasty in present-day Gwalior, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Chaturbhuj_Temple%2C_Gwalior",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "070711c3a1f56b021f9a4e0e285318739b76075161c360fc6fdceaec6f918cfa"
+      }
+    ]
   },
   {
     "slug": "gurdwara-phool-bagh-gwalior-gwalior",
@@ -2350,10 +2620,19 @@
     "latitude": 25.576155,
     "longitude": 78.599762,
     "summary_en": "Unao Balaji Sun Temple near the Pahuj River in Datia district is one of the few living Sun temples in central India, revered as Balaji Surya. Pilgrims bathe in the sacred Pahuj waters before offering prayers at the shrine, especially on Sundays and Makar Sankranti.",
-    "historical_claim": "Regional historical accounts trace the temple's antiquity to prehistoric/ancient sun-worship traditions in Bundelkhand, with the surviving masonry structure patronized by the Bundela rulers of Datia.",
+    "historical_claim": "The Balaji temple was built in the pre-historic time by the king of Datia.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Unao_Balaji_Sun_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Balaji temple was built in the pre-historic time by the king of Datia.",
+        "source_url": "https://en.wikipedia.org/wiki/Unao_Balaji_Sun_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5c516a385815bb60dc86e52257789d89b01df310806a8ef1cffe29c828895c40"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sahib-dhamnod-dhar",
@@ -2426,10 +2705,19 @@
     "latitude": 22.170833,
     "longitude": 75.597778,
     "summary_en": "The Jaleshwar Temple in Maheshwar, Khargone district, is a historic Shiva shrine situated along the banks of the Narmada River. Revered by local devotees and Narmada pilgrims, it showcases classic Maratha-period stone craftsmanship typical of Maheshwar's waterfront shrines.",
-    "historical_claim": "Protected by the Madhya Pradesh Directorate of Archaeology as State Protected Monument S-MP-359, the Jaleshwar Temple is part of the historic Shaiva heritage of Maheshwar.",
+    "historical_claim": "Maheshwar has been a centre of handloom weaving since the 5th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Maheshwar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Maheshwar has been a centre of handloom weaving since the 5th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Maheshwar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e796c67f3e496b37c9530258a6244b8818616a2437c5e3547f8abf1ed21cba3b"
+      }
+    ]
   },
   {
     "slug": "ruins-of-a-gupta-temple-on-hill-top-vidisha",
@@ -2464,10 +2752,19 @@
     "latitude": 21.65,
     "longitude": 77.63,
     "summary_en": "The Ancient Shiva Temple (Prachin Shiv Mandir) at Bhainsdehi in Betul district is a historic stone Shaiva shrine located near the Satpura mountain range and the source of the Purna River. Protected by the Government of Madhya Pradesh as State Protected Monument S-MP-4, the temple is revered locally and celebrated for its intricate medieval stone carvings.",
-    "historical_claim": "Catalogued as Madhya Pradesh State Protected Monument S-MP-4 (Ancient Shiva Temple, Bhainsdehi), the surviving sandstone structure is attributed to the 15th century CE in state archaeological listings.",
+    "historical_claim": "According to mythological beliefs, Bhainsdehi was known as Mahishmati, the capital of Raghuvanshi King Gaya.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/List_of_State_Protected_Monuments_in_Madhya_Pradesh/_Central_%26_West_Zone",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to mythological beliefs, Bhainsdehi was known as Mahishmati, the capital of Raghuvanshi King Gaya.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhainsdehi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c9353d9e52ed505393119af6dc547ee19a72f287ce350e49e1a1b8188d168871"
+      }
+    ]
   },
   {
     "slug": "dashavatara-temple-vidisha",
@@ -2578,10 +2875,19 @@
     "latitude": 22.171111,
     "longitude": 75.593611,
     "summary_en": "Located in the historic Narmada riverfront town of Maheshwar in Khargone district, the Keshav Temple is a traditional Vaishnava shrine dedicated to Lord Vishnu as Keshava. It forms part of Maheshwar's rich sacred landscape of stone temples and river ghats.",
-    "historical_claim": "Designated as State Protected Monument S-MP-361 by the Madhya Pradesh Directorate of Archaeology, the Keshav Temple belongs to the historic temple heritage of Maheshwar embellished under Holkar patronage.",
+    "historical_claim": "Maheshwar has been a centre of handloom weaving since the 5th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Maheshwar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Maheshwar has been a centre of handloom weaving since the 5th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Maheshwar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e796c67f3e496b37c9530258a6244b8818616a2437c5e3547f8abf1ed21cba3b"
+      }
+    ]
   },
   {
     "slug": "baijnath-temple-dhar",
@@ -2996,10 +3302,19 @@
     "latitude": 22.07,
     "longitude": 78.93,
     "summary_en": "Kali Bari Chhindwara is a prominent Hindu temple dedicated to Goddess Kali in Chhindwara, Madhya Pradesh. Constructed in white marble following traditional Bengal temple architecture, it serves as an active center of Shakta worship and Bengali cultural festivals such as Durga Puja and Kali Puja for devotees across the district.",
-    "historical_claim": "Established and built in 1995 by the local Bengali community in Chhindwara, the temple continues to function as a major regional Shakta shrine and cultural hub.",
+    "historical_claim": "Kali Bari Chhindwara was built in 1995 from marble in the Bengal architectural style.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kali_Bari_Chhindwara",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kali Bari Chhindwara was built in 1995 from marble in the Bengal architectural style.",
+        "source_url": "https://en.wikipedia.org/wiki/Kali_Bari_Chhindwara",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6610846d4fbfae54d8550680cb5b692b6d49c061c52a032427a49ab3fbb06b8c"
+      }
+    ]
   },
   {
     "slug": "group-of-hindu-temples-vyas-bhadora-chhatarpur",
@@ -3053,10 +3368,19 @@
     "latitude": 24.593,
     "longitude": 74.8175,
     "summary_en": "Nava Toran Temple at Khor near Jawad in Neemuch district is an 11th-century stone temple celebrated for its ten intricately carved ornamental arches (toranas) framing the mandapa. Inside the sanctum stands a notable stone sculpture of Varaha, the boar incarnation of Lord Vishnu.",
-    "historical_claim": "Dated to the 11th century CE during the Paramara–Pratihara cultural sphere of Malwa, Nava Toran Temple is a centrally protected ASI monument.",
+    "historical_claim": "It is an eleventh-century temple which consists of ten decorative arches arranged in two rows.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nava_Toran_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is an eleventh-century temple which consists of ten decorative arches arranged in two rows.",
+        "source_url": "https://en.wikipedia.org/wiki/Nava_Toran_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "474fa77b49ea8eb283d271950c910d7c76fd31068be1fc5271f3afeedf71e648"
+      }
+    ]
   },
   {
     "slug": "vishnu-temple-gopalpur-vidisha",
@@ -3091,10 +3415,19 @@
     "latitude": 23.6626,
     "longitude": 78.111719,
     "summary_en": "Bajramath Temple, Gyaraspur is a 10th century Hindu temple converted into Jain temple in Madhya Pradesh.",
-    "historical_claim": "Documented Hindu temple in Vidisha district, Madhya Pradesh with Wikipedia and Wikidata (Q97946308) records.",
+    "historical_claim": "Bajramath Temple is famous for carvings and craftmanship, and are representative of post- Gupta architecture.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bajramath_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bajramath Temple is famous for carvings and craftmanship, and are representative of post- Gupta architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Bajramath_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "33d99e6349bed116f414a185cc8c271ae73110b56c957c0c59e26d823eb796de"
+      }
+    ]
   },
   {
     "slug": "athakamba-temple-vidisha",
@@ -3129,10 +3462,19 @@
     "latitude": 23.918338,
     "longitude": 78.222529,
     "summary_en": "Gadarmal Devi Temple at Badoh village in Vidisha district is a striking 9th–10th century sandstone temple featuring an oblong sanctum surrounded by seven subsidiary shrines and 42 niches for Yogini images. Its towering shikhara and carved doorway reflect the Gurjara-Pratihara architectural tradition.",
-    "historical_claim": "Dated by art historians to the 9th–10th century Gurjara-Pratihara period, the Gadarmal Devi complex is a centrally protected monument under the Archaeological Survey of India.",
+    "historical_claim": "Gadarmal Devi temple was built in the 7th-8th century by the Gadaria caste.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Gadarmal_Devi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Gadarmal Devi temple was built in the 7th-8th century by the Gadaria caste.",
+        "source_url": "https://en.wikipedia.org/wiki/Gadarmal_Devi_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f04d405aff99a062d12ba685ba16394987832dd70cf6b2229e4b5348127ca9b2"
+      }
+    ]
   },
   {
     "slug": "hindola-torana-and-chaukhamba-vidisha",
@@ -3300,10 +3642,19 @@
     "latitude": 23.320467,
     "longitude": 81.35886,
     "summary_en": "Virateshwar Temple at Sohagpur in Shahdol district is a towering 11th-century Kalachuri sandstone temple dedicated to Lord Shiva, admired for its soaring Nagara shikhara and graceful exterior sculptures. Its sculptural richness is often compared with the contemporary temples of Khajuraho.",
-    "historical_claim": "Built under the Kalachuri rulers of Tripuri (traditionally associated with Yuvarajadeva / Karna in the 10th–11th century CE), the temple is an ASI-protected monument of national importance.",
+    "historical_claim": "This temple was built by the Kalchuri ruler, Maharaja Yuvarajadeva II between 950 CE and 1050 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Virateshwar_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple was built by the Kalchuri ruler, Maharaja Yuvarajadeva II between 950 CE and 1050 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Virateshwar_temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "24e8c1614ae8c3435863584d81a5883e3380de804ee5f3d7160cc2aa6a7e6128"
+      }
+    ]
   },
   {
     "slug": "sita-marhi-group-of-temples-thubon-ashoknagar",
@@ -3547,10 +3898,19 @@
     "latitude": 23.618333,
     "longitude": 78.922222,
     "summary_en": "Harsiddhi Devi Temple at Rangir stands on a hill beside the Dahar River along the Sagar-Rehli road in Sagar district. Revered across Bundelkhand, devotees believe the goddess manifests in three forms daily—as a child at dawn, a young maiden at midday, and an elder in the evening—and major fairs are held during Chaitra and Ashwin Navratri.",
-    "historical_claim": "Protected as Madhya Pradesh State Protected Monument S-MP-204, Rangir is recorded by the Sagar District Administration as a historic Shakti pilgrimage site and the scene of a battle between Chhatrasal Bundela and Mughal forces.",
+    "historical_claim": "On the adjoining Hill stands a temple of Harsiddi Devi in whose honour fairs are held in the months of Asvina and Chaitra.",
     "evidence_level": "B",
     "source_url": "https://sagar.nic.in/en/tourist-place/rangir/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On the adjoining Hill stands a temple of Harsiddi Devi in whose honour fairs are held in the months of Asvina and Chaitra.",
+        "source_url": "https://sagar.nic.in/en/tourist-place/rangir/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1bf95482172ba0f0dbfcea8578ab939c2a1c5f5029e090d354033a61cfa3cd5d"
+      }
+    ]
   },
   {
     "slug": "madhpipria-shiva-temple-sagar",
@@ -3813,10 +4173,19 @@
     "latitude": 24.75,
     "longitude": 79.14,
     "summary_en": "Aharji is a documented Hindu temple dedicated to Hindu Deities in Tikamgarh district, Madhya Pradesh.",
-    "historical_claim": "Documented Hindu temple in Tikamgarh district, Madhya Pradesh with Wikipedia and Wikidata (Q4694978) records.",
+    "historical_claim": "It was the last major temple to be built here in the Chandella period.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Aharji",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was the last major temple to be built here in the Chandella period.",
+        "source_url": "https://en.wikipedia.org/wiki/Aharji",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b81f91c0b9f4603cb5c67ab5ab6c4052860e0548ef330461262d2e81f5a000b3"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-bhirkadi-bhind",
@@ -4440,10 +4809,19 @@
     "latitude": 24.825112,
     "longitude": 79.931008,
     "summary_en": "Chaturbhuj Temple, also known as the Jatakari Temple, is a Chandela-era Hindu temple in the Southern Group of the Khajuraho Group of Monuments in Chhatarpur district, Madhya Pradesh. Dedicated to four-armed Vishnu (Chaturbhuja), it enshrines a monumental carved sandstone idol and is uniquely noted as the only temple in Khajuraho without erotic sculptures.",
-    "historical_claim": "Constructed around 1100 CE under the Chandela dynasty in Jatakari village, the temple was inscribed on the UNESCO World Heritage List in 1986 as part of the Khajuraho Group of Monuments.",
+    "historical_claim": "The temple was built by Yasovarman of the Chandela Dynasty in c. 1100 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chaturbhuj_Temple_(Khajuraho)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built by Yasovarman of the Chandela Dynasty in c. 1100 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Chaturbhuj_Temple_(Khajuraho)",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ab6f293963105988c557521dff3b399e4cda9c1a8bfddd5fb37dbf88bb5b7ec1"
+      }
+    ]
   },
   {
     "slug": "brahma-temple-chhatarpur",
@@ -4459,10 +4837,19 @@
     "latitude": 24.8492,
     "longitude": 79.93276,
     "summary_en": "Brahma Temple stands on the bank of Khajuraho Sagar lake in the Eastern Group of Khajuraho Monuments, built with a granite lower body and a pyramidal sandstone roof. Although popularly called Brahma Temple, its sanctum enshrines a four-faced Shiva linga (Chaturmukha Linga).",
-    "historical_claim": "Dated to the late 9th or early 10th century CE during the early Chandela phase, the temple is protected by the ASI as part of the Khajuraho UNESCO World Heritage site.",
+    "historical_claim": "Although titled after the Hindu god Brahma, the temple is dedicated to Shiva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Brahma_Temple%2C_Khajuraho",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Although titled after the Hindu god Brahma, the temple is dedicated to Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Brahma_Temple%2C_Khajuraho",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "13552a1d32598d6bad1b9262f128dde64ab187c0e2dc0e13a1e3b65debe18142"
+      }
+    ]
   },
   {
     "slug": "duladeo-temple-chhatarpur",
@@ -4478,10 +4865,19 @@
     "latitude": 24.83905,
     "longitude": 79.93175,
     "summary_en": "Duladeo Temple in the Southern Group of Khajuraho Monuments is a finely proportioned early 12th-century sandstone Shiva temple featuring a sahasralinga (thousand-faceted Shiva linga) in its sanctum. Its graceful apsara brackets and soaring shikhara represent the final phase of Chandela temple art.",
-    "historical_claim": "Dated to c. 1100–1150 CE under the late Chandela dynasty, Duladeo Temple is part of the UNESCO World Heritage Khajuraho Group of Monuments protected by the ASI.",
+    "historical_claim": "It is also said that Madanaverman (1128–1165) of the Chandela dynasty built this temple during his reign.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Duladeo_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is also said that Madanaverman (1128–1165) of the Chandela dynasty built this temple during his reign.",
+        "source_url": "https://en.wikipedia.org/wiki/Duladeo_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "eb2fbadd0090b2e331a8abb8d52e14da3ae39f5f2688f9f6c1b2e8b7866ecbae"
+      }
+    ]
   },
   {
     "slug": "adinatha-temple-chhatarpur",
@@ -4497,10 +4893,19 @@
     "latitude": 24.845111,
     "longitude": 79.936607,
     "summary_en": "Adinatha temple is a building in Khajuraho, India.",
-    "historical_claim": "Documented Hindu temple in Chhatarpur district, Madhya Pradesh with Wikipedia and Wikidata (Q28035249) records.",
+    "historical_claim": "It is dedicated to Adinatha, although its exterior walls also feature Hindu deities.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Adinatha_temple%2C_Khajuraho",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is dedicated to Adinatha, although its exterior walls also feature Hindu deities.",
+        "source_url": "https://en.wikipedia.org/wiki/Adinatha_temple%2C_Khajuraho",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0626c76ff447591c40b24bae1a0aa75cf84ccebbc101ec726f9d411a0664e52d"
+      }
+    ]
   },
   {
     "slug": "ghantai-temple-chhatarpur",
@@ -4516,10 +4921,19 @@
     "latitude": 24.84615,
     "longitude": 79.9333,
     "summary_en": "Ghantai temple is a documented Hindu temple dedicated to Hindu Deities in Chhatarpur district, Madhya Pradesh.",
-    "historical_claim": "Documented Hindu temple in Chhatarpur district, Madhya Pradesh with Wikipedia and Wikidata (Q28171838) records.",
+    "historical_claim": "When Alexander Cunningham surveyed the temple ruins in the 19th century, he assumed it to be a Buddhist shrine because of a Buddha statue found near the site.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ghantai_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "When Alexander Cunningham surveyed the temple ruins in the 19th century, he assumed it to be a Buddhist shrine because of a Buddha statue found near the site.",
+        "source_url": "https://en.wikipedia.org/wiki/Ghantai_temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "53a4165141f675ad4ca9ce62ea20b085f007fcad34fd2d57cf4c7190c8a8be34"
+      }
+    ]
   },
   {
     "slug": "sun-temple-madkhera-tikamgarh",
@@ -4535,10 +4949,19 @@
     "latitude": 24.870083,
     "longitude": 78.785306,
     "summary_en": "Sun Temple at Madkhera in Tikamgarh district is an east-facing 9th-century Gurjara-Pratihara stone temple dedicated to Lord Surya. Set on a raised platform with a sculpted Nagara shikhara and carved doorway, it stands as an important early Saura monument of Bundelkhand.",
-    "historical_claim": "Stylistically dated to the 9th-century Gurjara-Pratihara period, the Madkhera Sun Temple is listed as a state-protected monument by the Madhya Pradesh Directorate of Archaeology.",
+    "historical_claim": "The temple was built during the reign of the Pratihara dynasty.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Sun_Temple%2C_Madkhera",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built during the reign of the Pratihara dynasty.",
+        "source_url": "https://en.wikipedia.org/wiki/Sun_Temple%2C_Madkhera",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "50f6b879e0db3596400a0e7de75e5a2d2c9c2891eb2270f76534a88b95aafa12"
+      }
+    ]
   },
   {
     "slug": "chitragupta-temple-chhatarpur",
@@ -4554,10 +4977,19 @@
     "latitude": 24.854423,
     "longitude": 79.920066,
     "summary_en": "Chitragupta Temple is an 11th-century Nagara-style Hindu temple dedicated to Surya, the Sun God, located in the Western Group of the Khajuraho Group of Monuments in Chhatarpur district, Madhya Pradesh. Closely resembling the neighboring Devi Jagadambi Temple in plan and sculptural richness, its sanctum houses a tall standing image of Surya driving a seven-horse chariot.",
-    "historical_claim": "Built during the 11th century under Chandela patronage, the temple is protected by the Archaeological Survey of India and forms part of the UNESCO World Heritage Khajuraho Group of Monuments.",
+    "historical_claim": "This suggests that the Chitragupta temple was constructed slightly later than the Jagadambi temple.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chitragupta_Temple,_Khajuraho",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This suggests that the Chitragupta temple was constructed slightly later than the Jagadambi temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Chitragupta_Temple,_Khajuraho",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0fdee949d293763f1e2933342e3b1089a5e58d056c967d28403b6b48f15a6251"
+      }
+    ]
   },
   {
     "slug": "javari-temple-khajuraho-chhatarpur",
@@ -4573,10 +5005,19 @@
     "latitude": 24.849497,
     "longitude": 79.935316,
     "summary_en": "Javari Temple is a finely proportioned Chandela-era Hindu temple dedicated to Vishnu in the Eastern Group of Khajuraho in Chhatarpur district, Madhya Pradesh. Noted for its ornate makara-torana gateway and sculpted exterior bands of surasundaris and deities, the temple is part of the Khajuraho UNESCO World Heritage Site.",
-    "historical_claim": "Attributed to the reign of Chandela ruler Kirttivarman between 1075 and 1100 CE, the temple is a centrally protected ASI monument within the Khajuraho Group of Monuments.",
+    "historical_claim": "This temple was built by Emperor Kirttivarman of the Chandela Empire between 1075 and 1100 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Javari_Temple,_Khajuraho",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple was built by Emperor Kirttivarman of the Chandela Empire between 1075 and 1100 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Javari_Temple,_Khajuraho",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c67bf0a030cf95d17aab36e50457b2c9844a5b8b8177acbc2d35afbf1f0854ef"
+      }
+    ]
   },
   {
     "slug": "vamana-temple-khajuraho-chhatarpur",
@@ -4592,10 +5033,19 @@
     "latitude": 24.85148,
     "longitude": 79.93498,
     "summary_en": "Vamana Temple is a Chandela-era Nagara Hindu temple in the Eastern Group of Khajuraho in Chhatarpur district, Madhya Pradesh, dedicated to Vamana, the dwarf avatar of Vishnu. Built on a high plinth with a single curvilinear shikhara and two tiers of celestial nymph sculptures on its exterior walls, it is a prominent Vaishnava shrine in the UNESCO World Heritage complex.",
-    "historical_claim": "Constructed between 1050 and 1075 CE during the Chandela dynasty, the Vamana Temple is protected by the Archaeological Survey of India as part of the Khajuraho Group of Monuments.",
+    "historical_claim": "Vamana temple (Devanagri:वामन मंदिर) is a Hindu temple dedicated to Vamana, an avatar of the god Vishnu.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vamana_Temple,_Khajuraho",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Vamana temple (Devanagri:वामन मंदिर) is a Hindu temple dedicated to Vamana, an avatar of the god Vishnu.",
+        "source_url": "https://en.wikipedia.org/wiki/Vamana_Temple,_Khajuraho",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2514f99c4d9a33a32f9dfe3b8bf9bd9f3525a699525a656440cfa697747f9c74"
+      }
+    ]
   },
   {
     "slug": "lalguan-mahadeva-temple-chhatarpur",
@@ -4611,10 +5061,19 @@
     "latitude": 24.850806,
     "longitude": 79.911267,
     "summary_en": "Lalguan Mahadeva Temple is a ruined early Chandela Shiva temple standing on the bank of Lalguan Sagar in Khajuraho, Chhatarpur district, Madhya Pradesh. Constructed primarily of granite with sandstone elements and a stepped pyramidal roof similar to the Brahma Temple, it represents the transitional phase of Khajuraho temple architecture.",
-    "historical_claim": "Dated to approximately 900 CE, it is the second oldest surviving temple at Khajuraho after the Chausath Yogini Temple and is protected by the ASI as part of the UNESCO World Heritage Site.",
+    "historical_claim": "The construction of the Lalguan Mahadeva temple can be dated to approximately 900 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lalguan_Mahadeva_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The construction of the Lalguan Mahadeva temple can be dated to approximately 900 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Lalguan_Mahadeva_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "506febca00573dc36661ff6a8308e948df765a1ab6176087c25cc3fc7c8a7dbb"
+      }
+    ]
   },
   {
     "slug": "neelkantha-nilkantheswar-dhar",
@@ -4915,10 +5374,19 @@
     "latitude": 25.045667,
     "longitude": 77.94925,
     "summary_en": "Mohajmata Temple at Terahi in Shivpuri district is a 10th-century sandstone Shakti temple fronted by a finely sculpted torana gateway. The shrine's detailed stonework and carved doorjambs illustrate the regional Pratihara-Kachchhapaghata architectural idiom of northern Madhya Pradesh.",
-    "historical_claim": "Dated to the 10th century CE, Mohajmata Temple at Terahi is protected as a monument of national importance by the Archaeological Survey of India.",
+    "historical_claim": "The temple is dedicated to a goddess named Mohajmata.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mohajmata_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to a goddess named Mohajmata.",
+        "source_url": "https://en.wikipedia.org/wiki/Mohajmata_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "aa406f4267ec52a21196a6b8f2b71fc36cbf49dbaf083e4e90489f4ce18470b6"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-sesai-shivpuri",
@@ -4934,10 +5402,19 @@
     "latitude": 25.314583,
     "longitude": 77.639944,
     "summary_en": "The Shiva Temple at Sesai in Shivpuri district is a small west-facing mandapika-style stone shrine standing on a broad platform amidst agricultural fields southeast of the Sesai Surya Temple. Its doorway is flanked by river goddesses Ganga and Yamuna, while exterior niches retain sculptures of two-armed Surya on the east and four-armed Parvati on the north.",
-    "historical_claim": "Dated on architectural grounds to the Gurjara-Pratihara period as a compact mandapika-style Hindu temple.",
+    "historical_claim": "It is dedicated to the worship of Surya, the solar deity in Hinduism.",
     "evidence_level": "C",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Shiva_Temple,_Sesai",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is dedicated to the worship of Surya, the solar deity in Hinduism.",
+        "source_url": "https://en.wikipedia.org/wiki/Sun_Temple,_Sesai",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "21f58e941a677040c7530a4d8c5edb4b9f5b1b43933904b9891b01df6a2feec3"
+      }
+    ]
   },
   {
     "slug": "mahua-mandapika-temple-shivpuri",
@@ -5162,10 +5639,19 @@
     "latitude": 22.947222,
     "longitude": 79.178056,
     "summary_en": "Narsingh Temple is the historic eponymous shrine in Narsinghpur town dedicated to Lord Narasimha, the man-lion incarnation of Vishnu. Located in the district headquarters, the temple serves as the central Vaishnava landmark of the town and gave Narsinghpur its present name.",
-    "historical_claim": "According to the Narsinghpur District Administration and Madhya Pradesh State Protected Monument records (S-MP-482), the temple was constructed during the 18th century by Jat Sardars.",
+    "historical_claim": "Narsinghpur railway station is in the Western Central Railway zone.",
     "evidence_level": "B",
     "source_url": "https://narsinghpur.nic.in/en/tourist-place/narsimha-mandir/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Narsinghpur railway station is in the Western Central Railway zone.",
+        "source_url": "https://narsinghpur.nic.in/en/tourist-place/narsimha-mandir/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "3a18e54e085d20522e3db6998327e6b85c4d0ca65d01d4a4571884729c381463"
+      }
+    ]
   },
   {
     "slug": "kuthiya-bouddh-math-rajpur-shivpuri",
@@ -5238,10 +5724,19 @@
     "latitude": 23.071944,
     "longitude": 79.201667,
     "summary_en": "Shiva Temple at Gararu stands atop a small hillock overlooking the Narmada River about 18 km from Narsinghpur. Built of brick and lime on a raised adhishthana platform, it features a square sanctum housing a Shivalinga surrounded by an arched circumambulatory path and a domed superstructure.",
-    "historical_claim": "Madhya Pradesh State Protected Monument records (S-MP-484) and Narsinghpur District gazetteer notes date the original shrine on stylistic grounds to the late 14th or early 15th century, with 17th-century renovations attributed to local ruler Balwant Singh.",
+    "historical_claim": "On the stylistic basis, the temple was originally constructed in the late 14th century or early 15th century, after which the local God ruler Balwant Singh got the renovation done in the 17th century.",
     "evidence_level": "B",
     "source_url": "https://narsinghpur.nic.in/en/tourist-place/shiv-temple-gararu/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On the stylistic basis, the temple was originally constructed in the late 14th century or early 15th century, after which the local God ruler Balwant Singh got the renovation done in the 17th century.",
+        "source_url": "https://narsinghpur.nic.in/en/tourist-place/shiv-temple-gararu/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a9ad77f0dea3bd953e1694cccf5db46bac505dfeb260515ca4117234a08d8b4c"
+      }
+    ]
   },
   {
     "slug": "rock-cut-cave-singrauli",
@@ -5314,10 +5809,19 @@
     "latitude": 23.15125,
     "longitude": 79.886667,
     "summary_en": "Pisanhari ki Marhia is a pisanhari ki Marhia, Jabalpur, Madhya Pradesh, India.",
-    "historical_claim": "Documented Hindu temple in Jabalpur, Madhya Pradesh with Wikipedia and Wikidata (Q107495618) records.",
+    "historical_claim": "The original temple was contains two pratimas installed in 1442 CE.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Pisanhari_Ki_Marhia",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The original temple was contains two pratimas installed in 1442 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Pisanhari_Ki_Marhia",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9aa3b097de1be24cf6713fbb3afe2cda7d36f5af26aed119696ead3f5ee044db"
+      }
+    ]
   },
   {
     "slug": "hanumantal-bada-jain-mandir-jabalpur",
@@ -5333,10 +5837,19 @@
     "latitude": 23.1667,
     "longitude": 79.9333,
     "summary_en": "Hanumantal Bada Jain Mandir is a historic Jain temple in Jabalpur, India.",
-    "historical_claim": "Documented Hindu temple in Jabalpur, Madhya Pradesh with Wikipedia and Wikidata (Q16892069) records.",
+    "historical_claim": "The bhattarakas of Sonagiri also administered the nearby Jain center of Panagar, where Narendrabhushan installed images in 1797, Surendrabhushana conducted pratishtha in 1822, and Acharyabhushan in 1838.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Hanumantal_Bada_Jain_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The bhattarakas of Sonagiri also administered the nearby Jain center of Panagar, where Narendrabhushan installed images in 1797, Surendrabhushana conducted pratishtha in 1822, and Acharyabhushan in 1838.",
+        "source_url": "https://en.wikipedia.org/wiki/Hanumantal_Bada_Jain_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "43ce8f1e1423f9f5dea10a62ab4ed00c81a8d0c10541a25e7f1887529b9b6532"
+      }
+    ]
   },
   {
     "slug": "chausath-yogini-temple-khajuraho-khajuraho",
@@ -5352,10 +5865,19 @@
     "latitude": 24.848611,
     "longitude": 79.918056,
     "summary_en": "Chausath Yogini Temple in Khajuraho is the oldest surviving temple at the UNESCO World Heritage site and the only one built entirely of coarse granite rather than sandstone. Unlike circular Yogini shrines elsewhere, it features an open-air rectangular courtyard originally lined with 65 peripheral cells.",
-    "historical_claim": "Dated by archaeologists to the late 9th century CE (c. 885 CE) in the early Chandela period, the temple is a centrally protected ASI monument within the Khajuraho UNESCO site.",
+    "historical_claim": "The construction of the Khajuraho Yogini temple can be dated to approximately 885 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chausath_Yogini_Temple%2C_Khajuraho",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The construction of the Khajuraho Yogini temple can be dated to approximately 885 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Chausath_Yogini_Temple%2C_Khajuraho",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ba94dd9ed0b25b9f26d945e672e7d56afec51a9b081f14ce5e8f2b33911a9305"
+      }
+    ]
   },
   {
     "slug": "beejamandal-khajuraho-khajuraho",
@@ -5371,10 +5893,19 @@
     "latitude": 24.82944,
     "longitude": 79.93452,
     "summary_en": "Beejamandal at Jatkara village near Khajuraho is the massive excavated mound of a monumental Chandela temple, measuring over 34 meters in length—larger than Kandariya Mahadeva. Excavations have uncovered richly carved plinth mouldings and sculptures indicating a grand Shaiva shrine.",
-    "historical_claim": "ASI excavations in 1999 identified the 11th-century Chandela temple base, which scholars link to the Vaidyanatha temple mentioned in the Grahapati Kokkala inscription of Khajuraho.",
+    "historical_claim": "It is said that the building was built in 8th century and was then later on reconstructed in Paramara period in the second half of the 11th century by Emperor Naravarman.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Beejamandal",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is said that the building was built in 8th century and was then later on reconstructed in Paramara period in the second half of the 11th century by Emperor Naravarman.",
+        "source_url": "https://en.wikipedia.org/wiki/Beejamandal",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d3c1e800880457f94285e7be2b9a7dc766fcbf62e85242d1d30dd4ec6167fc77"
+      }
+    ]
   },
   {
     "slug": "lakshmi-temple-orchha",
@@ -5580,10 +6111,19 @@
     "latitude": 23.188056,
     "longitude": 75.771106,
     "summary_en": "Dwarkadhish Gopal Mandir in the heart of Ujjain is the city's second-largest temple after Mahakaleshwar and is dedicated to Lord Krishna. Built in Maratha architectural style with a marble-inlaid spire and silver-plated sanctum doors, it hosts grand Janmashtami and Harihar Milan celebrations.",
-    "historical_claim": "Constructed in the 19th century CE by Bayajabai Shinde, queen of Maharaja Daulat Rao Scindia of Gwalior, the shrine is documented in Ujjain district heritage records.",
+    "historical_claim": "It was built by Bayaji bai Shinde, the wife of Maratha King Daulatrao Scindia in the 19th century in Maratha Style.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gopal_Mandir",
-    "official_url": "https://ujjain.nic.in/en/tourist-place/gopal-mandir/"
+    "official_url": "https://ujjain.nic.in/en/tourist-place/gopal-mandir/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built by Bayaji bai Shinde, the wife of Maratha King Daulatrao Scindia in the 19th century in Maratha Style.",
+        "source_url": "https://en.wikipedia.org/wiki/Gopal_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c47db7f99ca12bc78fd935a1bf1afc88e822c6346115c63e45ece5d115f66f29"
+      }
+    ]
   },
   {
     "slug": "bagalamukhi-temple-nalkheda",
@@ -5599,10 +6139,19 @@
     "latitude": 23.827352,
     "longitude": 76.281956,
     "summary_en": "Maa Bagalamukhi Temple on the banks of the Lakhundar River in Nalkheda, Agar Malwa district, is one of India's three renowned Siddha Peethas dedicated to Goddess Bagalamukhi. The swayambhu three-faced Trishakti idol draws devotees for havan rituals, especially during Navaratri.",
-    "historical_claim": "Local tradition attributes the shrine's establishment to Yudhishthira during the Mahabharata era, while the present temple complex was expanded in the 19th century and is managed by a registered temple committee.",
+    "historical_claim": "It is dedicated to the goddess Bagalamukhi, one of the ten Tantric Mahavidya goddesses.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bagalamukhi_Temple%2C_Nalkheda",
-    "official_url": "https://mabaglamukhi.org/"
+    "official_url": "https://mabaglamukhi.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is dedicated to the goddess Bagalamukhi, one of the ten Tantric Mahavidya goddesses.",
+        "source_url": "https://en.wikipedia.org/wiki/Bagalamukhi_Temple%2C_Nalkheda",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a32f85286beccfdda238ede6f3c465a073b4095976724350b610bebfba697c34"
+      }
+    ]
   },
   {
     "slug": "dada-darbar-khandwa",
@@ -5618,10 +6167,19 @@
     "latitude": 21.818611,
     "longitude": 76.333611,
     "summary_en": "Dada Darbar in Khandwa is the principal pilgrimage shrine and samadhi complex dedicated to the revered Avadhoot saint Shri Keshwanand Ji Maharaj, popularly known as Bade Dadaji Dhuniwale. The temple draws large gatherings of devotees from across Madhya Pradesh and Maharashtra, especially on Guru Purnima.",
-    "historical_claim": "According to temple tradition and regional records, Shri Keshwanand Ji Maharaj arrived in Khandwa from Barwaha in 1930 and attained Mahasamadhi here on 3 December 1930, after which the Dada Darbar memorial shrine was established.",
+    "historical_claim": "S hri 1008 Keshwanand Ji Maharaj (Bade Dadaji) was an Avadhoot saint – meaning one who is completely pure and absorbed in the supreme consciousness.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Dada_Darbar_(Khandwa)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "S hri 1008 Keshwanand Ji Maharaj (Bade Dadaji) was an Avadhoot saint – meaning one who is completely pure and absorbed in the supreme consciousness.",
+        "source_url": "https://en.wikipedia.org/wiki/Dada_Darbar_(Khandwa)",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "819e09007d83d4603b780d9048948ec4c4b61e29ee38ca04ef2d86987c9fffff"
+      }
+    ]
   },
   {
     "slug": "bawangaja-barwani",
@@ -5637,10 +6195,19 @@
     "latitude": 21.996,
     "longitude": 74.862,
     "summary_en": "Bawangaja is a documented Hindu temple dedicated to Hindu Deities in Barwani, Madhya Pradesh.",
-    "historical_claim": "Documented Hindu temple in Barwani, Madhya Pradesh with Wikipedia and Wikidata (Q4873758) records.",
+    "historical_claim": "As per the 2011 Census of India, the Bawangaja village accommodates 94 families having a total population of 494 of which 242 are males while 252 are females.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bawangaja",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As per the 2011 Census of India, the Bawangaja village accommodates 94 families having a total population of 494 of which 242 are males while 252 are females.",
+        "source_url": "https://en.wikipedia.org/wiki/Bawangaja",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8fb37b20fda6a2f941566ce69695631a8eca0fb0610004722c3061ef0f638f4f"
+      }
+    ]
   },
   {
     "slug": "hanuman-mandir-khajwa-chauda-kheda-dham-khajwa",
@@ -5713,10 +6280,19 @@
     "latitude": 22.482,
     "longitude": 78.439,
     "summary_en": "Jatashankar is a celebrated natural cave shrine dedicated to Lord Shiva located in a deep rocky ravine north of Pachmarhi in the Satpura hills of Narmadapuram district. Inside the cavern, natural stalagmites are revered as self-manifested Shiva lingams beneath overhanging boulders resembling the hundred-headed Shesha, accompanied by cold and warm spring-fed ponds.",
-    "historical_claim": "Revered in regional Shaiva tradition as the cave refuge of Shiva from the demon Bhasmasura and a major pilgrimage stop in the Mahadeo Hills.",
+    "historical_claim": "Jatashankar (also Jata Shankar) is a natural cave and Hindu shrine located north of Pachmarhi, in Narmadapuram district, Madhya Pradesh, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Jatashankar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Jatashankar (also Jata Shankar) is a natural cave and Hindu shrine located north of Pachmarhi, in Narmadapuram district, Madhya Pradesh, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Jatashankar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0b9612817ab9dc0550d8e75813727f83b1763e75873796726a044cfde42256c6"
+      }
+    ]
   },
   {
     "slug": "sanchi-stupa-no-1-sanchi-town",
@@ -5808,10 +6384,19 @@
     "latitude": 24.392806,
     "longitude": 80.445056,
     "summary_en": "Kumra Matha is a historic stone temple within the Nachna-Kuthara archaeological cluster in Panna district. Part of the renowned group of early North Indian stone temples at Nachna, it showcases carved sandstone architecture and Shaiva iconography in a rural Bundelkhand setting.",
-    "historical_claim": "Scholarly surveys documented on Wikipedia place the Nachna-Kuthara Hindu temples among the earliest surviving stone temples of central India, spanning the 5th–6th century Gupta era through the 9th-century post-Gupta phase.",
+    "historical_claim": "Nevertheless, the discovery confirms that Nachna region was geo-politically important in the 5th century, and it politically links this region to an era when Ajanta Caves were also being built.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Nachna_Hindu_temples",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Nevertheless, the discovery confirms that Nachna region was geo-politically important in the 5th century, and it politically links this region to an era when Ajanta Caves were also being built.",
+        "source_url": "https://en.wikipedia.org/wiki/Nachna_Hindu_temples",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "264bdeb7370f080fce635a44d1b28ecab14c442095398c7ed6cdf56ef5900675"
+      }
+    ]
   },
   {
     "slug": "rupni-temple-nachna-panna",
@@ -5827,10 +6412,19 @@
     "latitude": 24.390417,
     "longitude": 80.442806,
     "summary_en": "Rupni Temple is an archaeological stone shrine situated at Nachna-Kuthara in Panna district, close to the famous Parvati and Chaturmukha Mahadeva temples. Together with neighboring ruins at Nachna, it illustrates the evolution of early North Indian Nagara temple architecture in central India.",
-    "historical_claim": "The Nachna-Kuthara temple complex is documented in archaeological literature and Wikipedia as one of the earliest surviving groups of stone Hindu temples in central India, dating from the 5th to 9th centuries CE.",
+    "historical_claim": "Nevertheless, the discovery confirms that Nachna region was geo-politically important in the 5th century, and it politically links this region to an era when Ajanta Caves were also being built.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Nachna_Hindu_temples",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Nevertheless, the discovery confirms that Nachna region was geo-politically important in the 5th century, and it politically links this region to an era when Ajanta Caves were also being built.",
+        "source_url": "https://en.wikipedia.org/wiki/Nachna_Hindu_temples",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "264bdeb7370f080fce635a44d1b28ecab14c442095398c7ed6cdf56ef5900675"
+      }
+    ]
   },
   {
     "slug": "nand-chand-madhya-pradesh-panna",
@@ -6397,10 +6991,19 @@
     "latitude": 23.236508,
     "longitude": 77.431363,
     "summary_en": "Ramakrishna Mission Ashrama, Bhopal is a branch center of the Ramakrishna Mission situated on Swami Atmananda Marg in MP Nagar, Bhopal. Its temple shrine conducts daily arati, evening prayers, Vedic homa, and Jagaddhatri Puja alongside educational, medical, and charitable welfare programs.",
-    "historical_claim": "According to Belur Math's official branch registry, the center was started in 1968 as Sri Ramakrishna Ashrama, Bhopal, and was affiliated as a branch of the Ramakrishna Mission in 2006.",
+    "historical_claim": "Sri Ramakrishna Ashrama, Bhopal, was started in 1968.",
     "evidence_level": "B",
     "source_url": "https://belurmath.org/ramakrishna-mission-ashrama-bhopal/",
-    "official_url": "https://belurmath.org/ramakrishna-mission-ashrama-bhopal/"
+    "official_url": "https://belurmath.org/ramakrishna-mission-ashrama-bhopal/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sri Ramakrishna Ashrama, Bhopal, was started in 1968.",
+        "source_url": "https://belurmath.org/ramakrishna-mission-ashrama-bhopal/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2316144e2dcae7895925341c6763fd99313c6167e503b403435993dd447e0996"
+      }
+    ]
   },
   {
     "slug": "santoshi-mata-mandir-bhopal",
@@ -6701,10 +7304,19 @@
     "latitude": 23.2145,
     "longitude": 75.7824,
     "summary_en": "Historic gurukul shrine complex on Mangalnath Road venerated as the hermitage where Krishna, Balarama, and Sudama studied under Guru Sandipani.",
-    "historical_claim": "Recognized as the 73rd of Vallabhacharya's 84 baithaks, the premises contain Gomti Kund and a stone Nandi sculpture dated to the Shunga period.",
+    "historical_claim": "Lord Krishna and Sudama received regular education in the ashram of Guru Sandipani.",
     "evidence_level": "A",
     "source_url": "https://ujjain.nic.in/en/tourist-place/sandipani/",
-    "official_url": "http://ujjainsandipaniashram.com/"
+    "official_url": "http://ujjainsandipaniashram.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Lord Krishna and Sudama received regular education in the ashram of Guru Sandipani.",
+        "source_url": "https://ujjain.nic.in/en/tourist-place/sandipani/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b0b270e8a36249d1166ee05dbf39097aff46eb8c0e247214026e010febd484b0"
+      }
+    ]
   },
   {
     "slug": "navagraha-shani-mandir-triveni-ujjain",
@@ -6720,10 +7332,19 @@
     "latitude": 23.1287,
     "longitude": 75.7934,
     "summary_en": "Ancient riverside planetary shrine at Triveni Ghat on the Shipra River housing idols of all nine Navagrahas with Shani as the principal deity.",
-    "historical_claim": "Situated at the historic Triveni confluence on the southern approach to Ujjain, the shrine preserves antique stone sculptures of the nine grahas and hosts major Shanichari Amavasya congregations.",
+    "historical_claim": "Pilgrims gather here on every Shanichari Amaavasya in large Number and take holy bath in Kshipra and after darshan as a custom they donate(leave off) their old cloths and footwear in order to get rid of bad effects of Shani.",
     "evidence_level": "A",
     "source_url": "https://ujjain.nic.in/en/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Pilgrims gather here on every Shanichari Amaavasya in large Number and take holy bath in Kshipra and after darshan as a custom they donate(leave off) their old cloths and footwear in order to get rid of bad effects of Shani.",
+        "source_url": "https://ujjain.nic.in/en/places-of-interest/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "471dc2c67db1af8e8d0039a80207dc8411b317d533677179e12fc9e211c180e6"
+      }
+    ]
   },
   {
     "slug": "bada-ganpati-temple-indore",
@@ -6796,10 +7417,19 @@
     "latitude": 22.7115,
     "longitude": 75.851,
     "summary_en": "Historic 18th-century Siddhapeetha in old Indore dedicated to east-facing Goddess Harsiddhi, bearing a sword and trident in her right hands.",
-    "historical_claim": "Constructed in 1766 CE under Devi Ahilyabai Holkar after the deity's idol was recovered from a stepwell in front of the temple site.",
+    "historical_claim": "Deemed one of the oldest in Indore, Harsiddhi temple was built in the 18th century.",
     "evidence_level": "B",
     "source_url": "https://www.mptourism.com/temples-in-indore.html",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Deemed one of the oldest in Indore, Harsiddhi temple was built in the 18th century.",
+        "source_url": "https://www.mptourism.com/temples-in-indore.html",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2e6c5cc0061ffaff008cc7ad0e69438b28949c4cec542eb5934e3ca145d9b2ee"
+      }
+    ]
   },
   {
     "slug": "devguradia-shiva-temple-indore",
@@ -6815,10 +7445,19 @@
     "latitude": 22.6736,
     "longitude": 75.9345,
     "summary_en": "Ancient rock-cut Shiva shrine also known as Garuda Tirth on Nemawar Road, where natural spring water pours onto the lingam through a sculpted Gomukh.",
-    "historical_claim": "Originally dating to the 7th century CE with an older submerged sanctum below, the present stone temple was reconstructed in the 18th century by Ahilyabai Holkar.",
+    "historical_claim": "Devguradia is famous for the pristine temple of Lord Shiva, which is 8 km from Indore on the Nemawar road.",
     "evidence_level": "B",
     "source_url": "https://dharmdwar.com/mandirdetails/59",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Devguradia is famous for the pristine temple of Lord Shiva, which is 8 km from Indore on the Nemawar road.",
+        "source_url": "https://dharmdwar.com/mandirdetails/59",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b389409280b63a4e3601db7d605c2b2b79439d3e983f1e9fdcc1217beaad963a"
+      }
+    ]
   },
   {
     "slug": "achaleshwar-mahadev-temple-gwalior",
@@ -6834,10 +7473,19 @@
     "latitude": 26.1985,
     "longitude": 78.165,
     "summary_en": "Centrally located Shaiva shrine in Gwalior's Lashkar district venerating a swayambhu Shiva lingam positioned in the middle of a historic carriageway.",
-    "historical_claim": "Named 'Achaleshwar' (the Immovable Lord) after 19th-century Scindia-era road-widening crews were reportedly unable to relocate the deeply rooted lingam.",
+    "historical_claim": "A local story says the Shivling could not be moved, so the temple was built where it stood.",
     "evidence_level": "B",
     "source_url": "https://mptourpackages.com/achaleshwar-mahadev-temple-gwalior/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A local story says the Shivling could not be moved, so the temple was built where it stood.",
+        "source_url": "https://mptourpackages.com/achaleshwar-mahadev-temple-gwalior/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8556ffe30b562a2d7c65db6b1db031ab1f96a1f2252ab7832b3e6cf5cde420e6"
+      }
+    ]
   },
   {
     "slug": "koteshwar-mahadev-temple-gwalior",
@@ -6853,10 +7501,19 @@
     "latitude": 26.2314,
     "longitude": 78.1631,
     "summary_en": "Historic Shiva shrine situated at the northern foothills of Gwalior Fort, housing a centuries-old lingam and traditional murals depicting Shaiva narratives.",
-    "historical_claim": "Local records state the lingam originally worshipped atop Gwalior Fort was recovered from the foothills and reinstalled under Scindia patronage.",
+    "historical_claim": "The same Shivalinga under the fort was restored by the Scindia dynasty in the year 1937-38 in the name of Koteshwar Mahadev.",
     "evidence_level": "B",
     "source_url": "https://myadhyatm.com/shri-koteshwar-mahadev-temple-gwalior-madhya-pradesh/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The same Shivalinga under the fort was restored by the Scindia dynasty in the year 1937-38 in the name of Koteshwar Mahadev.",
+        "source_url": "https://myadhyatm.com/shri-koteshwar-mahadev-temple-gwalior-madhya-pradesh/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "09c73337e80e1768e665e59fcc3e4066a2ecc81111bfc5464689e37a88dd96f9"
+      }
+    ]
   },
   {
     "slug": "gupteshwar-mahadev-temple-gwalior",
@@ -6872,10 +7529,19 @@
     "latitude": 26.2036,
     "longitude": 78.1272,
     "summary_en": "Hillside Shaiva temple on the western edge of Gwalior enshrining a self-manifested Shiva lingam approached via stone steps and a hillside road.",
-    "historical_claim": "Preserved by hereditary priests for generations, local tradition dates the concealed swayambhu lingam shrine back approximately 500 years.",
+    "historical_claim": "मंदिर के पुजारी पंडित अशोक कुमार बिरथरिया के अनुसार, उनके परिवार की चौथी पीढ़ी यहां सेवा कर रही है। वे बताते हैं कि मंदिर लगभग 500 वर्ष पुराना है और यहां भगवान स्वयंभू रूप में गुप्त रूप से विराजमान हैं। सच्चे मन से की गई हर प्रार्थना यहां पूर्ण होती है और श्रद्धालु मनोकामना पूर्ण होने पर पुनः धन्यवाद अर्पित करने आते हैं।",
     "evidence_level": "C",
     "source_url": "https://www.bhaskar.com/g/local/mp/gwalior/news/gwalior-gupteshwar-mandir-swayambhu-shivling-wishes-fulfilled-137207014.html",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "मंदिर के पुजारी पंडित अशोक कुमार बिरथरिया के अनुसार, उनके परिवार की चौथी पीढ़ी यहां सेवा कर रही है। वे बताते हैं कि मंदिर लगभग 500 वर्ष पुराना है और यहां भगवान स्वयंभू रूप में गुप्त रूप से विराजमान हैं। सच्चे मन से की गई हर प्रार्थना यहां पूर्ण होती है और श्रद्धालु मनोकामना पूर्ण होने पर पुनः धन्यवाद अर्पित करने आते हैं।",
+        "source_url": "https://www.bhaskar.com/g/local/mp/gwalior/news/gwalior-gupteshwar-mandir-swayambhu-shivling-wishes-fulfilled-137207014.html",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "30faef307ffa58d6f9487bdf026da59565e13d0acf12dcb26a6251c614d88bbd"
+      }
+    ]
   },
   {
     "slug": "halwai-badshash-mandir-jabalpur",
@@ -7347,10 +8013,19 @@
     "latitude": 22.74517,
     "longitude": 77.47994,
     "summary_en": "Vindhyavasini Bijasan Mata Temple sits atop an 800-foot hillock at Salkanpur in Sehore district, reached by over 1,400 stone steps, a ghat road, or a ropeway. Revered as a major Siddha Peetha of Goddess Durga in central Madhya Pradesh, it hosts massive Navaratri fairs drawing lakhs of pilgrims.",
-    "historical_claim": "Tradition reveres the hilltop shrine as an ancient Siddha Peetha of Vindhyavasini Devi, and it is administered as a prominent public pilgrimage trust documented by Sehore district authorities.",
+    "historical_claim": "The stairs of the summit feature are around 1400.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bijasan_Mata_Temple,_Salkanpur",
-    "official_url": "https://sehore.nic.in/en/tourist-place/salkanpur-durga-temple/"
+    "official_url": "https://sehore.nic.in/en/tourist-place/salkanpur-durga-temple/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The stairs of the summit feature are around 1400.",
+        "source_url": "https://en.wikipedia.org/wiki/Bijasan_Mata_Temple,_Salkanpur",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bd3a5b30b6bfab483ee154f0d3e9d11bcba4306391042ac5ba5309eb0425c31a"
+      }
+    ]
   },
   {
     "slug": "narmada-udgam-temple-amarkantak",
@@ -7442,10 +8117,19 @@
     "latitude": 24.93055,
     "longitude": 79.59583,
     "summary_en": "Bageshwar Dham Balaji Temple at Gadha village near Khajuraho in Chhatarpur district is a major Hanuman pilgrimage center drawing devotees from across northern and central India. Situated beside an ancient Shiva shrine (Bageshwar Mahadev), the complex hosts large Tuesday and Saturday congregations and annual Mahashivaratri festivals.",
-    "historical_claim": "Rooted in a local Chandela-era hilltop Shiva shrine at Gadha and developed into a major Balaji Hanuman pilgrimage center in the late 20th and 21st centuries.",
+    "historical_claim": "Bageshwar Dham Balaji Temple is a Hindu temple dedicated to Hanuman, situated in Chhatarpur district of Madhya Pradesh, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bageshwar_Dham_Balaji_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bageshwar Dham Balaji Temple is a Hindu temple dedicated to Hanuman, situated in Chhatarpur district of Madhya Pradesh, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Bageshwar_Dham_Balaji_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "fc119d5ee89657885e67ef60cbe5a1f375618631be9e24f3e6086884faf886ec"
+      }
+    ]
   },
   {
     "slug": "sati-anusuya-ashram-temple-chitrakoot",
@@ -7480,10 +8164,19 @@
     "latitude": 25.16333,
     "longitude": 80.8675,
     "summary_en": "Tulsi Peeth at Janki Kund in Chitrakoot, Satna district, is a renowned Ramanandi Vaishnava institution and temple complex housing the intricately mirrored Kanch Mandir dedicated to Lord Rama and Sita. Named in honor of Goswami Tulsidas, it serves as a center of Ramayana scholarship and devotional worship.",
-    "historical_claim": "Founded on August 2, 1987 by Jagadguru Ramanandacharya Swami Rambhadracharya at Janki Kund in Chitrakoot, as documented in institutional and biographical records.",
+    "historical_claim": "Following this, on the occasion of Tulsi Jayanti on August 2, 1987, he established Tulsi Peeth at the site of the Ashram.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Tulsi_Peeth",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Following this, on the occasion of Tulsi Jayanti on August 2, 1987, he established Tulsi Peeth at the site of the Ashram.",
+        "source_url": "https://en.wikipedia.org/wiki/Tulsi_Peeth",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "57415a9950a4c327f751b1b273afbaf6763b28c757f0da959be0ab61e04aa9d4"
+      }
+    ]
   },
   {
     "slug": "iskcon-temple-ujjain",
@@ -7518,10 +8211,19 @@
     "latitude": 22.70005,
     "longitude": 75.83567,
     "summary_en": "Ranjeet Hanuman Temple is one of Indore's most beloved and heavily visited Hindu temples, revered for its distinctive icon of Lord Hanuman holding a shield and sword as a grantor of victory. Thousands of devotees flock to the shrine on Tuesdays, Saturdays, and during the grand annual Ranjeet Ashtami Prabhat Pheri.",
-    "historical_claim": "Established over a century ago during the Holkar era of Indore, Ranjeet Hanuman Temple is listed among the city's foremost pilgrimage landmarks by Madhya Pradesh Tourism.",
+    "historical_claim": "The holy shrine attracts millions of devotees every year who pray to the deity of food along with Lord Shiva, Lord Hanuman and Lord Kalbhairava, who also have temples dedicated to them within the premises.",
     "evidence_level": "B",
     "source_url": "https://www.mptourism.com/temples-in-indore.html",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The holy shrine attracts millions of devotees every year who pray to the deity of food along with Lord Shiva, Lord Hanuman and Lord Kalbhairava, who also have temples dedicated to them within the premises.",
+        "source_url": "https://www.mptourism.com/temples-in-indore.html",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2e6c5cc0061ffaff008cc7ad0e69438b28949c4cec542eb5934e3ca145d9b2ee"
+      }
+    ]
   },
   {
     "slug": "gopal-mandir-jhabua",
@@ -7556,10 +8258,19 @@
     "latitude": 24.3141,
     "longitude": 75.23,
     "summary_en": "Aantri Mata Temple stands on an elevated tract along the Gandhi Sagar reservoir backwaters about 35 km from Manasa in Neemuch district. Revered as the ancestral Kuldevi of the Chandrawat Rajputs, the shrine attracts large regional congregations during Chaitra and Sharadiya Navaratri.",
-    "historical_claim": "Historically revered as the tutelary deity (Kuldevi) of the Chandrawat Rajput rulers of Rampura–Manasa in Malwa, the ancient shrine survived the submergence of surrounding lands by Gandhi Sagar.",
+    "historical_claim": "On completion of the vow, in 1964 Gulab Meghwal of the village of Antri Mata offered the tongue.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Aantri_Mata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On completion of the vow, in 1964 Gulab Meghwal of the village of Antri Mata offered the tongue.",
+        "source_url": "https://en.wikipedia.org/wiki/Aantri_Mata",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5e94e622f315623e06918fec8511e49109765de04eef2fee1359714b0738c190"
+      }
+    ]
   },
   {
     "slug": "shyam-kaka-temple-rajgarh",
@@ -7575,10 +8286,19 @@
     "latitude": 24.009,
     "longitude": 76.728,
     "summary_en": "Shyam Kaka Temple at Sanka Jagir near Narsinghgarh in Rajgarh district is a 19th-century stone temple dedicated to Lord Krishna. Built in a distinctive regional Malwa style with finely carved exterior reliefs depicting both Hindu mythological themes and contemporary historical figures, it is an unusual architectural gem.",
-    "historical_claim": "Constructed in 1845 CE in Sanka Jagir near Narsinghgarh, the temple is documented in regional architectural studies and heritage records of Rajgarh district.",
+    "historical_claim": "Shyam Kaka Temple, temple of Hindu God Krishna (Also known as Shyam ), dating back to 1845 CE located in Shaka Jagir village in Rajgarh district, Madhya Pradesh, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shyam_Kaka_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shyam Kaka Temple, temple of Hindu God Krishna (Also known as Shyam ), dating back to 1845 CE located in Shaka Jagir village in Rajgarh district, Madhya Pradesh, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Shyam_Kaka_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0941fe259f6caaa920d83214e9f4b1b65a5613b765afe16d2b339f9d8e63e58e"
+      }
+    ]
   },
   {
     "slug": "siddhi-vinayak-ganesh-temple-nagda-dewas",
@@ -7594,10 +8314,19 @@
     "latitude": 22.907,
     "longitude": 76.05119,
     "summary_en": "Shree Siddhi Vinayak Ganesh Mandir at Nagda village near Dewas is an ancient Ganapatya shrine set beside a historic stepwell and pond. Known for its serene rural setting and traditional Ganesh Chaturthi festivities, it draws devotees from Dewas and neighboring Malwa towns.",
-    "historical_claim": "Local heritage records and village tradition trace the shrine and its adjoining ancient pond to the medieval period of Malwa.",
+    "historical_claim": "Shree Siddhi Vinayak Ganesh Mandir (also known as Nagda Ganesh Mandir ) is a Hindu temple dedicated to Ganesha.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shree_Siddhi_Vinayak_Ganesh_Temple,_Nagda",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shree Siddhi Vinayak Ganesh Mandir (also known as Nagda Ganesh Mandir ) is a Hindu temple dedicated to Ganesha.",
+        "source_url": "https://en.wikipedia.org/wiki/Shree_Siddhi_Vinayak_Ganesh_Temple,_Nagda",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d0caeeb361c61c54770e82a4b938137a5beb16f23342389b5425dbecfae63db9"
+      }
+    ]
   },
   {
     "slug": "gajanan-maharaj-temple-indore",
@@ -7613,10 +8342,19 @@
     "latitude": 22.723,
     "longitude": 75.898,
     "summary_en": "Shri Sant Gajanan Maharaj Temple at Paliwal Nagar in Indore is a prominent devotional temple dedicated to the revered saint of Shegaon, attracting Marathi and Malwi devotees across the city. The peaceful marble sanctum hosts daily aarti, Prakat Din celebrations, and community service activities.",
-    "historical_claim": "Established in Indore as a dedicated shrine to Sant Gajanan Maharaj of Shegaon, the temple is documented in city directories and Wikipedia records.",
+    "historical_claim": "The temple structure is completely built of Dholipuri stones and marble which was completed in the year 1994.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gajanan_Maharaj_Temple,_Indore",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple structure is completely built of Dholipuri stones and marble which was completed in the year 1994.",
+        "source_url": "https://en.wikipedia.org/wiki/Gajanan_Maharaj_Temple,_Indore",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4bd9ae5bd63a90b07cc670769c2b0e5585522ded61c677b959e807936c6f2850"
+      }
+    ]
   },
   {
     "slug": "vankhandeshwar-mahadev-temple-bhind",
@@ -7632,10 +8370,19 @@
     "latitude": 26.5598,
     "longitude": 78.79194,
     "summary_en": "Vankhandeshwar Mahadev Temple is the most prominent Shiva shrine in Bhind, situated on the ghats of Gauri Lake (Gauri Sarovar). It enshrines a swayambhu Shivalinga and maintains an unbroken akhand jyoti (eternal flame) of two oil lamps; weekly Monday maha-aartis and the annual Mahashivaratri fair attract lakhs of devotees.",
-    "historical_claim": "Historical records attribute the present temple on Gauri Lake to Maharaja Badan Singh Devju Bhadauria of Bhadawar in 1652 CE, while local tradition popularly links the original shrine to Prithviraj Chauhan in 1175 CE.",
+    "historical_claim": "Vankhandeshwar Mahadev Mandir is a Hindu temple dedicated to Hindu deity Shiva located on the banks of Gauri Lake in Bhind, Madhya Pradesh, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Vankhandeshwar_Mahadev_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Vankhandeshwar Mahadev Mandir is a Hindu temple dedicated to Hindu deity Shiva located on the banks of Gauri Lake in Bhind, Madhya Pradesh, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Vankhandeshwar_Mahadev_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "936b8083de59dc6227fcac5d3e861da062d2b1ea24a3a9da0802010c19923313"
+      }
+    ]
   },
   {
     "slug": "dhareshwar-mahadev-temple-dhar",
@@ -7651,10 +8398,19 @@
     "latitude": 22.597006,
     "longitude": 75.295475,
     "summary_en": "Situated in the heart of Dhar city, Dhareshwar Mahadev Temple is the chief Shiva shrine of Dhar and the namesake around which the historic town developed. Revered throughout Malwa, the temple hosts major Shravan and Mahashivaratri observances and retains a central place in the civic and religious life of the city.",
-    "historical_claim": "According to the Dhar district administration gazetteer and local Paramara tradition, the temple was originally established by King Vakpati Munja of the Paramara dynasty (late 10th century CE) and was worshipped daily by Raja Bhoja before royal court.",
+    "historical_claim": "This is an historic temple considered to be built by King Munj of Parmar dynasty.",
     "evidence_level": "B",
     "source_url": "https://dhar.nic.in/en/tourist-place/dhareshwar-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This is an historic temple considered to be built by King Munj of Parmar dynasty.",
+        "source_url": "https://dhar.nic.in/en/tourist-place/dhareshwar-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4e75bdb333c6353e28712cb95dbbf49df08b91d28e53f1a4eb8c6ae5c6d40ad9"
+      }
+    ]
   },
   {
     "slug": "gadh-kalika-devi-temple-dhar",
@@ -7670,10 +8426,19 @@
     "latitude": 22.598134,
     "longitude": 75.28267,
     "summary_en": "Gadh Kalika Devi Temple stands atop a prominent hill overlooking the Devi Sagar pond in Dhar city. Dedicated to Goddess Kalika, the hilltop Shakta shrine is celebrated for its traditional Maratha-era Malwa architecture and draws large congregations during Sharad and Chaitra Navratri.",
-    "historical_claim": "Documented by the Dhar district administration, the present hilltop temple was constructed in 1770 CE by Sakwar Bai, queen of Yeshwant Rao Pawar I of the Panwar dynasty of Dhar.",
+    "historical_claim": "In the year 1770, Sakwar Bai, wife of late Yeshwant Rao Panwar I (year 1736 to 1761) built this temple after the death of her husband.",
     "evidence_level": "B",
     "source_url": "https://dhar.nic.in/en/tourist-place/gadh-kalika-devi/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In the year 1770, Sakwar Bai, wife of late Yeshwant Rao Panwar I (year 1736 to 1761) built this temple after the death of her husband.",
+        "source_url": "https://dhar.nic.in/en/tourist-place/gadh-kalika-devi/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "728d081a673a7779808a8a9feed47fa14904a77a37200e180ed2b00ba17c5049"
+      }
+    ]
   },
   {
     "slug": "jageshwar-nath-temple-bandakpur-damoh",
@@ -7689,10 +8454,19 @@
     "latitude": 23.85,
     "longitude": 79.5667,
     "summary_en": "Jageshwar Nath Temple at Bandakpur in Damoh district is one of the foremost Shaiva pilgrimage centers of Bundelkhand, revered for its swayambhu Shivalinga. The temple complex also houses subsidiary shrines to Radha-Krishna, Durga, Kaal Bhairav, Lakshmi-Narayan, and Devi Narmada, and hosts massive fairs on Basant Panchami, Mahashivaratri, and Somvati Amavasya.",
-    "historical_claim": "Documented by the Damoh district administration as the district's premier pilgrimage shrine, the present temple structure is attributed in regional tradition to 18th-century Maratha-era patronage by Diwan Balaji Rao Chandorkar.",
+    "historical_claim": "Developed and hosted by National Informatics Centre, Ministry of Electronics & Information Technology, Government of India",
     "evidence_level": "B",
     "source_url": "https://damoh.nic.in/en/tourist-place/bandakpur/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Developed and hosted by National Informatics Centre, Ministry of Electronics & Information Technology, Government of India",
+        "source_url": "https://damoh.nic.in/en/tourist-place/bandakpur/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "297c28b04fa798b61a922c516a6004c2593c51da89919cf8e369c6dcdc3e09f8"
+      }
+    ]
   },
   {
     "slug": "tapti-udgam-temple-multai-betul",
@@ -7708,10 +8482,19 @@
     "latitude": 21.77,
     "longitude": 78.25,
     "summary_en": "Maa Tapti Udgam Temple stands beside the sacred Tapti Sarovar at Multai (ancient Mooltapi) in Betul district, marking the revered source of the westward-flowing Tapti River. Pilgrims bathe in the stepped tank and offer worship to Goddess Tapti, venerated as Suryaputri (daughter of Surya), especially during Tapti Jayanti and Kartik Purnima.",
-    "historical_claim": "Recognized by the Betul district administration as a major pilgrimage site, the sacredness of the Tapti origin at Multai is extolled in the Tapi Mahatmya tradition of the Skanda Purana.",
+    "historical_claim": "Over the centuries, many civilizations have flourished and developed here.",
     "evidence_level": "B",
     "source_url": "https://betul.nic.in/en/tourist-place/tapti-udgam/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Over the centuries, many civilizations have flourished and developed here.",
+        "source_url": "https://betul.nic.in/en/tourist-place/tapti-udgam/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2fa441a1a703272fab3e0d6195b9aac38262656c459d57da088018d01e53f43e"
+      }
+    ]
   },
   {
     "slug": "balajipuram-rukmini-balaji-temple-betul",
@@ -7727,10 +8510,19 @@
     "latitude": 21.86,
     "longitude": 77.93,
     "summary_en": "Balajipuram at Betul Bazar, about 7 km from Betul town along NH-69, is a grand modern Vaishnava temple complex dedicated to Lord Balaji (Venkateswara) and Goddess Rukmini. Built in South Indian Dravidian style with an ornate gopuram, the complex also features sculpted tableaus depicting episodes from the Ramayana and draws pilgrims year-round from Madhya Pradesh and Vidarbha.",
-    "historical_claim": "Featured by the Betul district administration as a prominent religious landmark, the Balajipuram temple complex was founded in the late 20th century by philanthropist Sam Verma and consecrated in the Tirupati Balaji tradition.",
+    "historical_claim": "Artificial Mandakini river has also been built.",
     "evidence_level": "B",
     "source_url": "https://betul.nic.in/en/tourist-place/balaji-puram/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Artificial Mandakini river has also been built.",
+        "source_url": "https://betul.nic.in/en/tourist-place/balaji-puram/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a5b9f83ce5b098b93e644eca01db6b3b8410929249806907042c11d109bd571e"
+      }
+    ]
   },
   {
     "slug": "tripura-sundari-temple-tewar-jabalpur",
@@ -7860,10 +8652,19 @@
     "latitude": 24.691111,
     "longitude": 78.796944,
     "summary_en": "Kundadev Mahadev Temple is a revered ancient Shiva shrine located at Kundeshwar village, 5 km south of Tikamgarh on the banks of the Jamdar River. Devotees believe the sacred Shivalinga emerged from a kunda (stone basin), and the scenic riverfront complex near Usha Waterfall draws pilgrims throughout the year, especially on Mahashivaratri.",
-    "historical_claim": "According to the Tikamgarh District Administration and Wikipedia, Kundeshwar is an ancient Shaiva pilgrimage village on the Jamdar River historically patronized by Bundela rulers including Maharaja Vir Singh Deo.",
+    "historical_claim": "This place is famous for kundadev Mahadev temple.",
     "evidence_level": "B",
     "source_url": "https://tikamgarh.nic.in/en/tourist-place/kundeshwar/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This place is famous for kundadev Mahadev temple.",
+        "source_url": "https://tikamgarh.nic.in/en/tourist-place/kundeshwar/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ca740f8fdfd7e606d50da96daa9e272cac18827f321d45805f7ad78c21d74108"
+      }
+    ]
   },
   {
     "slug": "jhoteshwar-tripura-sundari-temple-narsinghpur",
@@ -7879,10 +8680,19 @@
     "latitude": 22.946921,
     "longitude": 79.566675,
     "summary_en": "Jhoteshwar Temple at Paramhansi Ganga Ashram lies 15 km from Shridham in Narsinghpur district amid lush forested surroundings. The grand spiritual complex features the golden temple of Goddess Raj Rajeshwari Tripura Sundari alongside the Jhoteshwar Mahadeva crystal Shivalinga, Lodheshwar temple, and Hanuman Tekari, hosting a major seven-day Basant Panchami fair.",
-    "historical_claim": "Documented by the Narsinghpur District Administration, Jhoteshwar is a prominent Shakta and Shaiva pilgrimage center associated with the meditation and patronage of Jagadguru Shankaracharya of Jyotish and Dwarka Peeth.",
+    "historical_claim": "Naturally rich & very gorgeous temple of golden Raj- Rajeshwari tripur sundari.",
     "evidence_level": "B",
     "source_url": "https://narsinghpur.nic.in/en/tourist-place/jhoteswar-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Naturally rich & very gorgeous temple of golden Raj- Rajeshwari tripur sundari.",
+        "source_url": "https://narsinghpur.nic.in/en/tourist-place/jhoteswar-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b86bd8eaf577864d5ae2c7c6b36644aed4fb9ac8f0918e0a8aa1f3cca0cd7c07"
+      }
+    ]
   },
   {
     "slug": "kalika-mata-temple-ratlam",
@@ -7898,10 +8708,19 @@
     "latitude": 23.326969,
     "longitude": 75.047899,
     "summary_en": "Kalika Mata Temple is a revered Shakti shrine situated in the heart of Ratlam city beside the serene Jhali Talab pond. Surrounded by gardens and open courtyards, the temple serves as the foremost Devi worship hub of Ratlam and hosts vibrant Navratri gatherings and fairs.",
-    "historical_claim": "Officially featured by the Ratlam District Administration as a principal religious landmark of Ratlam city adjacent to the historic Jhali Talab.",
+    "historical_claim": "The temple is not only a spiritual hub but also a popular spot for relaxation and recreation.",
     "evidence_level": "B",
     "source_url": "https://ratlam.nic.in/en/tourist-place/kalika-mata-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is not only a spiritual hub but also a popular spot for relaxation and recreation.",
+        "source_url": "https://ratlam.nic.in/en/tourist-place/kalika-mata-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "51a1b3124790517b5d5c29b667d627a108ecfc4b31268b0a471aaa2b29cce27a"
+      }
+    ]
   },
   {
     "slug": "chhind-dham-hanuman-temple-raisen",
@@ -7917,10 +8736,19 @@
     "latitude": 23.22,
     "longitude": 78.05,
     "summary_en": "Chhind Dham is a revered Hanuman temple situated amidst greenery in Gairatganj tehsil of Raisen district. Enshrining a prominent murti of Lord Hanuman, the temple draws steady streams of devotees from across central Madhya Pradesh, particularly on Tuesdays, Saturdays, and Hanuman Jayanti.",
-    "historical_claim": "Recognized by the Raisen District Administration as a major Hanuman pilgrimage and spiritual site in Gairatganj tehsil of Raisen district.",
+    "historical_claim": "The temple, situated amidst natural surroundings and peaceful greenery, draws devotees year-round, especially on Tuesdays and during Hanuman Jayanti.",
     "evidence_level": "B",
     "source_url": "https://raisen.nic.in/en/tourist-place/chhind-dham-sacred-hanuman-temple-and-spiritual-site-near-raisen/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple, situated amidst natural surroundings and peaceful greenery, draws devotees year-round, especially on Tuesdays and during Hanuman Jayanti.",
+        "source_url": "https://raisen.nic.in/en/tourist-place/chhind-dham-sacred-hanuman-temple-and-spiritual-site-near-raisen/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "af563f3e390e3c11b7d7443a60ccd7bb1452443e1d0920961c9fb4a46183ba78"
+      }
+    ]
   },
   {
     "slug": "rani-talab-kalika-devi-temple-rewa",
@@ -7936,10 +8764,19 @@
     "latitude": 24.52432,
     "longitude": 81.29672,
     "summary_en": "Rani Talab Kalika Devi Temple stands on the western bank of the sacred Rani Talab reservoir in southern Rewa city. Dedicated to Goddess Kali, the lakeside shrine is one of the most visited Devi temples in Baghelkhand and comes alive with devotees during Chaitra and Sharadiya Navratri.",
-    "historical_claim": "Documented by the Rewa District Administration, the Goddess Kali temple stands beside Rani Talab, one of the oldest and most sacred historic water tanks in Rewa.",
+    "historical_claim": "The Rani Talab is situated in the southern part of the city and is considered holy.",
     "evidence_level": "B",
     "source_url": "https://rewa.nic.in/en/tourist-place/rani-talab/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Rani Talab is situated in the southern part of the city and is considered holy.",
+        "source_url": "https://rewa.nic.in/en/tourist-place/rani-talab/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a8f04978a35e234ee2592c07eeecba55a539f2b3fc281f6c7d96997a10a7a115"
+      }
+    ]
   },
   {
     "slug": "kunwar-math-jaso-satna",
@@ -7974,10 +8811,19 @@
     "latitude": 24.85,
     "longitude": 79.92859,
     "summary_en": "The Shri Hanuman Temple at Khajuraho enshrines a colossal monolithic sandstone image of Lord Hanuman situated between the Western and Eastern temple groups in Chhatarpur district, Madhya Pradesh. Widely recognized by epigraphists and art historians as the oldest known dated independent Hanuman shrine and statue in India, it remains an active site of veneration.",
-    "historical_claim": "The pedestal bears the 10th-century Khajuraho Hanuman inscription (dated to c. 922 CE), and the shrine is protected by the Archaeological Survey of India as Monument of National Importance N-MP-26.",
+    "historical_claim": "Bhandarkar revisited the inscription in 1904 and published a new reading, in addition to a fresh interpretation of the date.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Khajuraho_Hanuman_inscription",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bhandarkar revisited the inscription in 1904 and published a new reading, in addition to a fresh interpretation of the date.",
+        "source_url": "https://en.wikipedia.org/wiki/Khajuraho_Hanuman_inscription",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "485103c4d0305e8862a9f89c738cd1052458414c6959286a6f2640d57ec7b4da"
+      }
+    ]
   },
   {
     "slug": "paat-baba-mandir-jabalpur",
@@ -7993,10 +8839,19 @@
     "latitude": 23.17255,
     "longitude": 79.97825,
     "summary_en": "Paat Baba Mandir is a celebrated Hanuman temple situated in the Gun Carriage Factory area of Jabalpur, Madhya Pradesh. Devotees gather in large numbers every Tuesday evening for the special aarti, revering Lord Hanuman as the guardian deity of the factory estate and surrounding city.",
-    "historical_claim": "According to documented local tradition and historical accounts, the temple was established on 12 August 1903 by a British officer during the construction of the Gun Carriage Factory in Jabalpur.",
+    "historical_claim": "It was built by a British officer on 12 August 1903.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Paat_Baba_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built by a British officer on 12 August 1903.",
+        "source_url": "https://en.wikipedia.org/wiki/Paat_Baba_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "84bbd0e651b365902e301545076206553f539f8deb12a4f24d7b4ce2cfb63976"
+      }
+    ]
   },
   {
     "slug": "damaru-ghati-shiva-temple-narsinghpur",
@@ -8012,10 +8867,19 @@
     "latitude": 22.9305,
     "longitude": 78.7968,
     "summary_en": "Damaru Ghati is a distinctive Shaiva pilgrimage temple set in a damaru-shaped valley near Gadarwara in Narsinghpur district, Madhya Pradesh. Uniquely featuring a Shivalinga enshrined within a larger Shivalinga-shaped temple structure alongside images of Nandi and Hanuman, it draws thousands of devotees during Mahashivaratri.",
-    "historical_claim": "Documented as a prominent regional Shaiva shrine of Narsinghpur district, Damaru Ghati is celebrated in local tradition for its unusual nested Shivalinga architecture and annual Mahashivaratri fair.",
+    "historical_claim": "A shivalinga is established inside a temple shaped like a shivalinga.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Damaru_Ghati",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A shivalinga is established inside a temple shaped like a shivalinga.",
+        "source_url": "https://en.wikipedia.org/wiki/Damaru_Ghati",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ec2acf422b99b1601782d8eca64d801d2ca4b3159e02786692d4471252f39ea7"
+      }
+    ]
   },
   {
     "slug": "matha-at-raneh-damoh",
@@ -8126,10 +8990,19 @@
     "latitude": 24.649,
     "longitude": 75.757,
     "summary_en": "Taxakeshwar (Takshakeshwar) Temple is a historic Hindu pilgrimage shrine situated near Nawli village about 22 km from Bhanpura in Mandsaur district, Madhya Pradesh. Nestled in the scenic Vindhyan plateau landscape of the Bhanpura region, the temple is associated with the Puranic legend of Naga king Takshaka and Dhanvantari.",
-    "historical_claim": "Recorded in regional tradition and Mandsaur district heritage listings as a historic shrine linked to the Mahabharata-era legend of King Parikshit, Takshaka, and Dhanvantari.",
+    "historical_claim": "Taxakeshwar Temple, Mandsaur is a Hindu temple dedicated to Lord Taxak, in Mandsaur, Mandsaur District, Madhya Pradesh, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Taxakeshwar_Temple,_Mandsaur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Taxakeshwar Temple, Mandsaur is a Hindu temple dedicated to Lord Taxak, in Mandsaur, Mandsaur District, Madhya Pradesh, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Taxakeshwar_Temple,_Mandsaur",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "978f9fb899e85d35e4b4d4714d0e17afc7c0b6d5d5d73f978bd1d2f5501da84b"
+      }
+    ]
   },
   {
     "slug": "ram-temple-bija-nagri-shajapur",
@@ -8373,10 +9246,19 @@
     "latitude": 24.720434,
     "longitude": 80.186264,
     "summary_en": "Jugal Kishore Ji Temple is the most revered Vaishnava temple in Panna, Madhya Pradesh, dedicated to Lord Krishna in Bundelkhandi royal attire and ornaments. Built in classical Bundela temple architecture with a nat mandapa, bhog mandapa, and pradakshina patha, it is a major pilgrimage hub in Bundelkhand, especially during Janmashtami.",
-    "historical_claim": "According to the Panna district administration, the temple was built by Raja Hindupat Singh, the fourth Bundela king of Panna (reigned 1758–1778), with the sanctum idol traditionally believed to have been brought from Vrindavan via Orchha.",
+    "historical_claim": "The ornaments and attire of the lord reflect the Bundelkhandi style.",
     "evidence_level": "B",
     "source_url": "https://panna.nic.in/en/tourist-place/jugal-kishore-ji-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The ornaments and attire of the lord reflect the Bundelkhandi style.",
+        "source_url": "https://panna.nic.in/en/tourist-place/jugal-kishore-ji-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a9a17b742551113f610c19e03b3fee862a9875e436750bd7f462d79037963c9d"
+      }
+    ]
   },
   {
     "slug": "maa-kalehi-devi-temple-pawai-panna",
@@ -8392,10 +9274,19 @@
     "latitude": 24.27,
     "longitude": 80.17,
     "summary_en": "Maa Kalehi Devi Temple is a revered Shakta pilgrimage shrine situated on the banks of the Patne river, two kilometers from Pawai town in Panna district, Madhya Pradesh. Known for its scenic riverside setting, the temple hosts a large annual fair during Chaitra Navratri that draws devotees and traders from across Bundelkhand.",
-    "historical_claim": "Documented by the Panna district administration, which notes that the temple's Chaitra Navratri fair has a documented tradition spanning roughly five centuries.",
+    "historical_claim": "© District Panna, Madhya Pradesh, Developed and hosted by National Informatics Centre, Ministry of Electronics & Information Technology, Government of India",
     "evidence_level": "B",
     "source_url": "https://panna.nic.in/en/tourist-place/maa-kalehi-devi-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "© District Panna, Madhya Pradesh, Developed and hosted by National Informatics Centre, Ministry of Electronics & Information Technology, Government of India",
+        "source_url": "https://panna.nic.in/en/tourist-place/maa-kalehi-devi-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7d386f5ccd21bbcad436a64d5d28da96ef33f34d32b513a83823f9ff2ef031f9"
+      }
+    ]
   },
   {
     "slug": "maa-birasini-devi-temple-birsinghpur-pali",
@@ -8449,10 +9340,19 @@
     "latitude": 23.64067,
     "longitude": 80.03214,
     "summary_en": "Roopnath Dham is a renowned cave shrine of Panchalingi Shiva nestled at the edge of the Kaimur hills near Bahoriband in Katni district, Madhya Pradesh. The scenic site features three tiered natural rock pools named Sita Kund, Lakshman Kund, and Ram Kund alongside a rock-cut Minor Rock Edict of Emperor Ashoka.",
-    "historical_claim": "Protected as ASI Monument of National Importance N-MP-162 for Emperor Ashoka's 3rd-century BCE Minor Rock Edict, and documented on the official Katni district portal as an ancient Shaiva pilgrimage center.",
+    "historical_claim": "There are different discussions about three pools built one above the other on the rocks of the hill, a cave built between the huge stones and Emperor Ashoka’s inscriptions.",
     "evidence_level": "A",
     "source_url": "https://katni.nic.in/en/tourist-place/roopnath-dham/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There are different discussions about three pools built one above the other on the rocks of the hill, a cave built between the huge stones and Emperor Ashoka’s inscriptions.",
+        "source_url": "https://katni.nic.in/en/tourist-place/roopnath-dham/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "edd8d1dc650b152234a093054dc2a83b9d9eda109fc0a91c318c20fdeb8587a3"
+      }
+    ]
   },
   {
     "slug": "jatashankar-mahadev-temple-damoh",
@@ -8487,10 +9387,19 @@
     "latitude": 22.34818,
     "longitude": 75.39229,
     "summary_en": "Lohani Caves are a group of rock-cut Shaiva cave temples and monastic chambers carved into the hillside at Mandu in Dhar district, Madhya Pradesh. Archaeological excavations at the site have revealed finely sculpted stone images of Shiva, Parvati, Vishnu, and Lakshmi from Mandu's pre-Sultanate Hindu heritage.",
-    "historical_claim": "Listed as ASI Monument of National Importance N-MP-90 and dated by archaeological studies to the 11th–12th century CE Paramara period.",
+    "historical_claim": "It is near a group of Islamic monuments built after 13th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lohani_Caves",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is near a group of Islamic monuments built after 13th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Lohani_Caves",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "659e28a26d95144f0ab81d0a6b23eb557f2315aa65d4ba8d2a46e936b14a4479"
+      }
+    ]
   },
   {
     "slug": "khokhai-matha-ranod-shivpuri",
@@ -8525,10 +9434,19 @@
     "latitude": 21.724425,
     "longitude": 75.251131,
     "summary_en": "Bhilat Dev Temple (Shikhardham) at Nagalwadi is a famous hilltop pilgrimage shrine in the Satpura range of Barwani district near the Madhya Pradesh-Maharashtra border. Revered across the Nimar region as a sacred seat of Bhilat Dev (associated with Naga and Shaiva folk devotion), it attracts large crowds especially on Nag Panchami.",
-    "historical_claim": "Documented by the Barwani District Administration (barwani.nic.in) as a major hilltop pilgrimage site in the Satpura range.",
+    "historical_claim": "A very famous Bhilat Dev temple at the hill top is the main attraction for the pilgrims.",
     "evidence_level": "B",
     "source_url": "https://barwani.nic.in/en/tourist-place/nagalwadi/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A very famous Bhilat Dev temple at the hill top is the main attraction for the pilgrims.",
+        "source_url": "https://barwani.nic.in/en/tourist-place/nagalwadi/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0d8a34b67764326e9bd7fbf413bc688e3d449dc42cbfd3f1cfe127988790971d"
+      }
+    ]
   },
   {
     "slug": "jagannath-swami-temple-panna",
@@ -8544,10 +9462,19 @@
     "latitude": 24.720902,
     "longitude": 80.187823,
     "summary_en": "Jagannath Swami Temple is a historic Vaishnava temple in the Raj Mandir complex of Panna enshrining wooden murtis of Lord Jagannath, Balabhadra, and Subhadra brought from Puri. Built in traditional medieval style with a golden kalasha atop its shikhara and 27 subsidiary courtyard shrines, it hosts a grand annual Rath Yatra on Ashadh Shukla Dwitiya.",
-    "historical_claim": "Per Panna District Administration records (panna.nic.in), the temple was constructed in 1817 CE by Maharaja Kishore Singh of Panna.",
+    "historical_claim": "The wood statues of Shri Jagannath Shri Balabhadra and Subhadra Ji from Jagannathpuri, are installed in the temple of Gambhir Griha Shri Jagdish Swami Ji, this temple is built in a traditional medieval style.",
     "evidence_level": "B",
     "source_url": "https://panna.nic.in/en/tourist-place/jagannath-swami-temple-panna/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The wood statues of Shri Jagannath Shri Balabhadra and Subhadra Ji from Jagannathpuri, are installed in the temple of Gambhir Griha Shri Jagdish Swami Ji, this temple is built in a traditional medieval style.",
+        "source_url": "https://panna.nic.in/en/tourist-place/jagannath-swami-temple-panna/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "949ce7d3373b00992c99fcbde9ad7d60a4ebeea73e51a57e948898562f039d85"
+      }
+    ]
   },
   {
     "slug": "shri-prannath-ji-temple-panna",
@@ -8582,10 +9509,19 @@
     "latitude": 23.73,
     "longitude": 76.04,
     "summary_en": "Baba Baijnath Mahadev Temple is a renowned Shaiva shrine situated on the banks of the Banganga River along Susner Road in Agar, Agar-Malwa district. Notable for its 50-foot shikhara and deep local devotion across Malwa, it draws large congregations during Shravan and Mahashivaratri.",
-    "historical_claim": "Per Agar-Malwa District Administration records (agarmalwa.nic.in), the shrine dates to 1528-1536 CE and was famously renovated in the 19th century by a British military officer.",
+    "historical_claim": "The temple is situated on the banks of River Banganga, its construction started in 1528 and it was completed in 1536.",
     "evidence_level": "B",
     "source_url": "https://agarmalwa.nic.in/en/tourist-place/baijnath-mahadev-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is situated on the banks of River Banganga, its construction started in 1528 and it was completed in 1536.",
+        "source_url": "https://agarmalwa.nic.in/en/tourist-place/baijnath-mahadev-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "20e883a1a7ec63dfc624f99c1e4cfe4115360555663dca4afac9145bf9617027"
+      }
+    ]
   },
   {
     "slug": "shri-chinta-haran-hanuman-temple-shivpuri",
@@ -8715,10 +9651,19 @@
     "latitude": 23.693826,
     "longitude": 80.082482,
     "summary_en": "Marhia Temple, also known as the Vamana Temple of Deori, is an ancient west-facing Gupta-era sandstone shrine situated near the banks of the Ken River in the Jabalpur–Katni heritage corridor. Standing on a four-foot-high square platform, the temple is notable for its early classical doorway and Vaishnava sculptural remains.",
-    "historical_claim": "Ascribed to the fifth–sixth century Gupta period; Alexander Cunningham recorded a ruined temple at the site in his 1884 Archaeological Survey of India report.",
+    "historical_claim": "In an 1884 report, Alexander Cunningham notes the presence of a small ruined temple, which might have been the Marhia temple.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Marhia_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In an 1884 report, Alexander Cunningham notes the presence of a small ruined temple, which might have been the Marhia temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Marhia_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "99fe339a4abd6f2ad5b53a50298b602498b1e569569f5bfa3e36195c134cf21e"
+      }
+    ]
   },
   {
     "slug": "sukhanand-dham-jawad-neemuch",
