@@ -174,7 +174,7 @@
     "summary_en": "Prominent Tantric Mahavidya shrine on a hillock at the Damodar–Bhairavi confluence near Rajrappa Falls.",
     "historical_claim": "Though well-established as a centre of Chhinnamasta by the 18th century, the site is a popular place of worship among tribals since ancient times.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Chhinnamasta_Temple,_Rajrappa",
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9B%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%95%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
     "official_url": null,
     "evidence": [
       {
@@ -183,6 +183,12 @@
         "source_url": "https://en.wikipedia.org/wiki/Chhinnamasta_Temple,_Rajrappa",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "d536048ac593b09c324503513794b6d31f16128c467d36bcb73b72269499c5a1"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "छिन्नमस्तिका मन्दिर (Chhinnamastika Temple) भारत के झारखण्ड राज्य के रामगढ़ ज़िले में रजरप्पा में स्थित छिन्नमस्ता देवी को समर्पित एक हिन्दू मन्दिर व तीर्थस्थान है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9B%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%95%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
   },
@@ -284,10 +290,18 @@
     "latitude": 24.333889,
     "longitude": 86.017778,
     "summary_en": "Jharkhand Dham (also known as Jharkhandi) near Dhanwar in Giridih district is a major Shaiva pilgrimage centre on the banks of the Irga River, uniquely renowned for its roofless open-to-sky main sanctum housing a Swayambhu Shiva lingam. Devotees from across Jharkhand and Bihar congregate here during Shravana and Maha Shivaratri.",
-    "historical_claim": "Recorded in Giridih district heritage surveys, Jharkhand Dham is revered as an ancient regional Shaiva tirtha with traditional temple shrines surrounding the open-sky sanctum.",
+    "historical_claim": "ઝારખંડ ધામ ( હિન્દી - झारखंड धाम ) જે ઝારખંડી તરીકે પણ ઓળખાય છે, એક મંદિર છે.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Jharkhand_Dham",
-    "official_url": null
+    "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%9D%E0%AA%BE%E0%AA%B0%E0%AA%96%E0%AA%82%E0%AA%A1_%E0%AA%A7%E0%AA%BE%E0%AA%AE",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ઝારખંડ ધામ ( હિન્દી - झारखंड धाम ) જે ઝારખંડી તરીકે પણ ઓળખાય છે, એક મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%9D%E0%AA%BE%E0%AA%B0%E0%AA%96%E0%AA%82%E0%AA%A1_%E0%AA%A7%E0%AA%BE%E0%AA%AE",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sri-guru-singh-sabha-hazaribagh-hazaribagh",

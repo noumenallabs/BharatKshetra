@@ -610,10 +610,18 @@
     "latitude": 15.51631,
     "longitude": 73.983,
     "summary_en": "Shri Mangueshi Temple in Priol, Ponda taluka is one of the largest and most frequently visited Hindu temples in Goa, dedicated to Lord Shiva worshipped as Shri Manguesh. Renowned for its seven-storey octagonal deepastambha, water tank, and whitewashed Goan-Maratha architecture, it is the principal kuldeva of many Saraswat Brahmin families.",
-    "historical_claim": "Temple chronicles and historical accounts record that the original linga was shifted from Kushasthali (Cortalim) to Priol in the 16th century following Portuguese colonial demolitions in Salcete, with the present structure expanded during the Maratha period.",
+    "historical_claim": "ಶ್ರೀ ಮಂಗೇಶಿ ದೇವಸ್ಥಾನ ವು ಗೋವಾದ ಪೋಂಡ ತಾಲ್ಲೂಕಿನ ಪ್ರಿಯೋಲ್ ಬಳಿ ಇರುವ ಮಂಗೇಶಿ ಹಳ್ಳಿಯಲ್ಲಿದೆ.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Mangueshi_Temple",
-    "official_url": "https://shrimangesh.com/"
+    "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AE%E0%B2%82%E0%B2%97%E0%B3%87%E0%B2%B6%E0%B2%BF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+    "official_url": "https://shrimangesh.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಶ್ರೀ ಮಂಗೇಶಿ ದೇವಸ್ಥಾನ ವು ಗೋವಾದ ಪೋಂಡ ತಾಲ್ಲೂಕಿನ ಪ್ರಿಯೋಲ್ ಬಳಿ ಇರುವ ಮಂಗೇಶಿ ಹಳ್ಳಿಯಲ್ಲಿದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AE%E0%B2%82%E0%B2%97%E0%B3%87%E0%B2%B6%E0%B2%BF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "st-bartholomew-s-church-north-goa",
@@ -1786,10 +1794,18 @@
     "latitude": 15.526004,
     "longitude": 74.002753,
     "summary_en": "Shri Betal Temple in the Amona-Navelim belt of Bicholim taluka, North Goa, is dedicated to Betal (Vetoba), a warrior Bhairava form of Lord Shiva widely venerated as a Kshetrapala and Gramadevata across Goa and the Konkan. During village festivals, the deity is traditionally honoured with processions and community rituals.",
-    "historical_claim": "Wikipedia documents Betal as an indigenous Shaiva protector deity (Gramadevata) of Goa and notes the historic Shri Betal worship tradition of Amona in Bicholim taluka.",
+    "historical_claim": "The temple is dedicated to Purvas Vetal, the warrior god.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shree_Betal_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Purvas Vetal, the warrior god.",
+        "source_url": "https://en.wikipedia.org/wiki/Shree_Betal_temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shri-laxminarayan-temple-north-goa",
@@ -2069,10 +2085,18 @@
     "latitude": 15.488217,
     "longitude": 73.96519,
     "summary_en": "Shri Ravalnath Temple at Adcolna in the Ponda-North Goa region is dedicated to Ravalnath (locally known as Roulu), a guardian aspect of Lord Shiva associated with Ruru Bhairava. Worshipped as a Kshetrapala and Gramadevata across Goan villages, Ravalnath is invoked for protection against natural calamities and ailments.",
-    "historical_claim": "Wikipedia records Ravalnath as one of the principal traditional village guardian deities (Gramadevata) of Goa and coastal Konkan, venerated as either a primary or affiliate deity in Goan temples.",
+    "historical_claim": "In another inscription from Goa, Ravalnath is referred to as Ravaloba as well as Ravaleshwar.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ravalnath",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In another inscription from Goa, Ravalnath is referred to as Ravaloba as well as Ravaleshwar.",
+        "source_url": "https://en.wikipedia.org/wiki/Ravalnath",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shri-mahapurush-temple-north-goa",
@@ -2183,10 +2207,18 @@
     "latitude": 15.536517,
     "longitude": 73.987356,
     "summary_en": "Shri Satteri Shantadurga Temple in North Goa honours the syncretic Goan Mother Goddess Sateri-Shantadurga, combining the ancient earth-mother veneration of Santeri (often symbolized by an anthill) with the Puranic form of Shantadurga. It serves as an active village devasthan for local families.",
-    "historical_claim": "As noted in Wikipedia's article on Shantadurga, Goddess Santeri is worshipped in almost every village of Goa and Sindhudurg and is closely identified with Shantadurga.",
+    "historical_claim": "Though in few shrines dedicated to Shantadurga, an ant hill is found inside the sanctum in place a stone, metal image of the deity or a Kalasha is consecrated.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Though in few shrines dedicated to Shantadurga, an ant hill is found inside the sanctum in place a stone, metal image of the deity or a Kalasha is consecrated.",
+        "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shree-ravalnath-temple-north-goa",
@@ -2202,10 +2234,18 @@
     "latitude": 15.535106,
     "longitude": 73.961124,
     "summary_en": "Shree Ravalnath Temple in the Tonca-Naroa vicinity of North Goa is a local Shaiva shrine dedicated to Lord Ravalnath, revered throughout Goa as a protective Kshetrapala deity. The shrine serves the surrounding village community for daily worship, Shigmo rituals, and annual zatra observances.",
-    "historical_claim": "According to Wikipedia's documentation of Ravalnath worship in Goa, shrines to this Bhairava-associated guardian deity form an integral layer of traditional Goan village temple institutions.",
+    "historical_claim": "However, references to Ravalnath are not found either in Silaharas or Kadamba inscriptions.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ravalnath",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "However, references to Ravalnath are not found either in Silaharas or Kadamba inscriptions.",
+        "source_url": "https://en.wikipedia.org/wiki/Ravalnath",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sateri-temple-north-goa",
@@ -2335,10 +2375,18 @@
     "latitude": 15.359731,
     "longitude": 73.945165,
     "summary_en": "Shri Mahalasa Narayani Devalaya at Verna marks the sacred heritage associated with Goddess Mahalasa, revered as the Mohini incarnation of Lord Vishnu. Worshipped by Gaud Saraswat Brahmins and Vaishnavas across Goa and coastal Karnataka, the deity is iconographically depicted with four hands holding a trishula, sword, severed head, and drinking bowl.",
-    "historical_claim": "Historical accounts record that Verna (Varunapuri) was the original seat of Shri Mahalasa Narayani prior to the 16th-century Portuguese demolition of Salcete temples, when the principal idol was shifted to Mardol.",
+    "historical_claim": "Mahalsa's older temple in Old Mardol or Velham or Verna, Salcette was destroyed by the Portuguese in 1567, though the icon of the Mahalasa was rescued.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Mahalasa_Narayani_Temple,_Mardol",
-    "official_url": "https://www.mahalasa.org/"
+    "official_url": "https://www.mahalasa.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mahalsa's older temple in Old Mardol or Velham or Verna, Salcette was destroyed by the Portuguese in 1567, though the icon of the Mahalasa was rescued.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahalasa_Narayani_Temple,_Mardol",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ganapati-panchayatan-saunsthan-north-goa",
@@ -2848,10 +2896,18 @@
     "latitude": 15.513408,
     "longitude": 73.829714,
     "summary_en": "Located in Ram Nagar at Alto Betim in Bardez taluka across the Mandovi River from Panaji, this temple is dedicated to Goddess Shantadurga, Goa's most widely revered form of Devi. Navaratri, Kojagiri Purnima, and annual jatra rituals bring together local devotees from Betim and Porvorim.",
-    "historical_claim": "Reflects the pan-Goan Shakta devotion to Shantadurga (Santeri) documented in Goan temple traditions and maintained by local Bardez communities.",
+    "historical_claim": "She is a form of the ancient Mother goddess known as Santeri.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "She is a form of the ancient Mother goddess known as Santeri.",
+        "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shree-siddhivanayak-mandir-north-goa",
@@ -3807,10 +3863,18 @@
     "latitude": 15.670385,
     "longitude": 73.842974,
     "summary_en": "Located in Dhargal in Pernem taluka of North Goa, Shri Shantadurga Dhargalkarin Temple is a prominent Shakta panchayatan shrine surrounded by subsidiary shrines of Ravalnath and Dandapani. The temple is renowned across northern Goa for its annual zatra, Navaratri celebrations, and traditional Goan temple architecture with a deepastambha.",
-    "historical_claim": "According to Goan temple tradition, the deity was originally consecrated in Colvale (Bardez) and relocated to Dhargal in Pernem taluka during the sixteenth-century Portuguese religious campaigns.",
+    "historical_claim": "The 17th-century Marathi Koṅkaṇa Mahātmya furnishes an exhaustive account of the conflict between the followers of the Vaisnavism (sect of Vishnu worshippers) and Shaivism (Shiva followers) in Goa.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The 17th-century Marathi Koṅkaṇa Mahātmya furnishes an exhaustive account of the conflict between the followers of the Vaisnavism (sect of Vishnu worshippers) and Shaivism (Shiva followers) in Goa.",
+        "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shri-bhagwati-devi-parcem",

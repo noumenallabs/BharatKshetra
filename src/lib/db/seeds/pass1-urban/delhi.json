@@ -83,10 +83,18 @@
     "latitude": 28.5498,
     "longitude": 77.2607,
     "summary_en": "Revered Shakta shrine dedicated to Goddess Kali on an ancient Delhi ridge, drawing massive pilgrimages during Navratri.",
-    "historical_claim": "Oldest surviving core dates to 1764 CE under Maratha patronage, with its pyramidal dome added in 1816 by Mirza Raja Kidarnath.",
+    "historical_claim": "कालकाजी मंदिर भारत की राजधानी शहर दिल्ली का एक लोकप्रिय और अत्यधिक सम्मानित मंदिर है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Kalkaji_Mandir",
-    "official_url": "https://www.shrikalkajimandir.in/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A4%95%E0%A4%BE%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80",
+    "official_url": "https://www.shrikalkajimandir.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "कालकाजी मंदिर भारत की राजधानी शहर दिल्ली का एक लोकप्रिय और अत्यधिक सम्मानित मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A4%95%E0%A4%BE%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "jhandewalan-devi-mandir-delhi",
@@ -102,10 +110,18 @@
     "latitude": 28.6492,
     "longitude": 77.2042,
     "summary_en": "Prominent Devi shrine named after the prayer flags hoisted over its discovered subterranean sanctum in central Delhi.",
-    "historical_claim": "Founded in the 19th century by Badri Bhagat; the Badri Bhagat Jhandewalan Temple Society was established in 1944.",
+    "historical_claim": "झंडेवालान् मंदिर, भारत की राजधानी महानगर दिल्ली का करोलबाग इलाके मे एक हिन्दू मंदिर है।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Jhandewalan_Temple",
-    "official_url": "https://jhandewalamandir.org/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9D%E0%A4%82%E0%A4%A1%E0%A5%87%E0%A4%B5%E0%A4%BE%E0%A4%B2%E0%A4%BE%E0%A4%A8%E0%A5%8D_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%A8%E0%A4%88_%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80",
+    "official_url": "https://jhandewalamandir.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "झंडेवालान् मंदिर, भारत की राजधानी महानगर दिल्ली का करोलबाग इलाके मे एक हिन्दू मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9D%E0%A4%82%E0%A4%A1%E0%A5%87%E0%A4%B5%E0%A4%BE%E0%A4%B2%E0%A4%BE%E0%A4%A8%E0%A5%8D_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%A8%E0%A4%88_%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "chhatarpur-katyayani-mandir-delhi",
@@ -519,7 +535,7 @@
     "summary_en": "Shri Adya Katyayani Shaktipeeth, popularly known as Chhatarpur Temple, is a sprawling 70-acre marble temple complex in South Delhi dedicated to Goddess Katyayani. Combining North and South Indian architectural styles across more than twenty shrines, it draws massive crowds during Navaratri.",
     "historical_claim": "The entire complex of the temple is spread over a wide area of 28 hectares (70 acres). It is located in Chhatarpur, on the southwestern of Delhi.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Chhatarpur_Temple",
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%86%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%95%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF%E0%A4%BF%E0%A4%A8%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80",
     "official_url": "https://www.chhattarpurmandir.org/",
     "evidence": [
       {
@@ -528,6 +544,12 @@
         "source_url": "https://en.wikipedia.org/wiki/Chhatarpur_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "a6d60a5f4d57f27b8d5b13efc21ba69d79bed199dc77ae0b14d9fcb40633fe35"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "इस मन्दिर की स्थापना बाबा सन्त नागपाल जी द्वारा १९७४ में हुई थी।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%86%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%95%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF%E0%A4%BF%E0%A4%A8%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
   },
@@ -922,10 +944,18 @@
     "latitude": 28.639534,
     "longitude": 77.209786,
     "summary_en": "Sri Ramakrishna Temple at the Ramakrishna Mission centre on Ramakrishna Ashram Marg in New Delhi is a serene spiritual shrine dedicated to Sri Ramakrishna Paramahamsa. Managed as a branch centre of Belur Math, the complex hosts daily vesper prayers, Vedanta discourses, and philanthropic activities.",
-    "historical_claim": "The New Delhi branch of the Ramakrishna Mission, part of the order founded by Swami Vivekananda in 1897, established this temple and ashram complex along Ramakrishna Ashram Marg.",
+    "historical_claim": "रामकृष्ण (आर.के.) आश्रम मार्ग मेट्रो स्टेशन दिल्ली मेट्रो की ब्लू लाइन पर स्थित है।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Ramakrishna_Mission",
-    "official_url": "https://www.rkmdelhi.org/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A3_%E0%A4%86%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A4%AE_%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97_%E0%A4%AE%E0%A5%87%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%8B_%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A4%A8",
+    "official_url": "https://www.rkmdelhi.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "रामकृष्ण (आर.के.) आश्रम मार्ग मेट्रो स्टेशन दिल्ली मेट्रो की ब्लू लाइन पर स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%95%E0%A5%83%E0%A4%B7%E0%A5%8D%E0%A4%A3_%E0%A4%86%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A4%AE_%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97_%E0%A4%AE%E0%A5%87%E0%A4%9F%E0%A5%8D%E0%A4%B0%E0%A5%8B_%E0%A4%B8%E0%A5%8D%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A4%A8",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shri-ram-mandir-new-delhi",
@@ -3152,10 +3182,18 @@
     "latitude": 28.669565,
     "longitude": 77.309758,
     "summary_en": "Jhulelal Temple in the Dilshad Garden–Shahdara area of East Delhi is a Sindhi Hindu shrine dedicated to Lord Jhulelal, revered as an incarnation of the water deity Varuna. It serves as a cultural and devotional hub for Cheti Chand (Sindhi New Year) and Baharana Sahib rituals.",
-    "historical_claim": "Established by Delhi's Sindhi Hindu community in the trans-Yamuna Dilshad Garden area, continuing the Jhulelal devotional tradition brought to Delhi after 1947.",
+    "historical_claim": "Through the widespread introduction of devotional songs, pamphlets, statues, festivals, and cultural events, Jhulelal successfully became established over the subsequent decades as the representative, unifying deity of the Sindhis.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Jhulelal_(Hinduism)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Through the widespread introduction of devotional songs, pamphlets, statues, festivals, and cultural events, Jhulelal successfully became established over the subsequent decades as the representative, unifying deity of the Sindhis.",
+        "source_url": "https://en.wikipedia.org/wiki/Jhulelal_(Hinduism)",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ram-sita-temple-new-delhi",
@@ -3712,10 +3750,18 @@
     "latitude": 28.661476,
     "longitude": 77.142371,
     "summary_en": "Shri Jhulelal Mandir is a Sindhi Hindu temple situated along Shiv Das Puri Marg in West Delhi, dedicated to Ishtadev Jhulelal, revered as an incarnation of Varuna. The temple is a focal point for the local Sindhi community during Cheti Chand, Chaliha Sahib, and weekly devotional gatherings.",
-    "historical_claim": "Established by Delhi's Sindhi community after Partition, the shrine preserves traditional Jhulelal worship and annual Cheti Chand observances.",
+    "historical_claim": "In 1007 Vikram Samvat (950 CE), the day of Cheti Chand in Chaitra, Jhulelal was born to a local Hindu family of the Lohana caste.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Jhulelal_(Hinduism)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1007 Vikram Samvat (950 CE), the day of Cheti Chand in Chaitra, Jhulelal was born to a local Hindu family of the Lohana caste.",
+        "source_url": "https://en.wikipedia.org/wiki/Jhulelal_(Hinduism)",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sheshnag-wala-mandir-new-delhi",

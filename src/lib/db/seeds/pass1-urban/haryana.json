@@ -436,7 +436,7 @@
     "summary_en": "Agroha Dham in Hisar district is a monumental temple complex adjacent to the ancient archaeological mound of Agroha, dedicated primarily to Goddess Mahalakshmi alongside shrines to Saraswati and Maharaja Agrasen. Featuring expansive marble courtyards, a Shakti Sarovar, and a replica Vaishno Devi cave, it is a major pilgrimage hub for the Agrawal community.",
     "historical_claim": "Agroha is a Hindu temple complex in Agroha city of Hisar District of Haryana state of India.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Agroha_Dham",
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%BE_%E0%A4%A7%E0%A4%BE%E0%A4%AE",
     "official_url": "http://www.agroha.com/",
     "evidence": [
       {
@@ -445,6 +445,12 @@
         "source_url": "https://en.wikipedia.org/wiki/Agroha_Dham",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "8cd10f6b4d3c2f2a9ee6dd042422750c76edfa69b61da1a972326232087dafc1"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "मंदिर का निर्माण सन १९७६ में प्रारंभ हुआ और १९८४ में पूरा हुआ।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%BE_%E0%A4%A7%E0%A4%BE%E0%A4%AE",
+        "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
   },
@@ -715,10 +721,18 @@
     "latitude": 28.422,
     "longitude": 76.99,
     "summary_en": "The Ekalavya Temple in Khandsa village, Gurugram, is widely regarded as the only Hindu temple in India dedicated to Ekalavya, the legendary archer of the Mahabharata. Devotees from the Nishada and Bhil communities and local residents revere the shrine as a symbol of guru-bhakti and perseverance.",
-    "historical_claim": "Local Mahabharata tradition identifies Khandsa as the site where Ekalavya offered his right thumb to Guru Dronacharya, with the present shrine built in 1721 CE.",
+    "historical_claim": "ఏకలవ్య ఆలయం (హిందీ: एकलव्य मंदिर) ఏకలవ్యుడికి అంకితం చేయబడిన ఏకైక హిందూ దేవాలయం.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Ekalavya_Temple",
-    "official_url": null
+    "source_url": "https://te.wikipedia.org/wiki/%E0%B0%8F%E0%B0%95%E0%B0%B2%E0%B0%B5%E0%B1%8D%E0%B0%AF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ఏకలవ్య ఆలయం (హిందీ: एकलव्य मंदिर) ఏకలవ్యుడికి అంకితం చేయబడిన ఏకైక హిందూ దేవాలయం.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%8F%E0%B0%95%E0%B0%B2%E0%B0%B5%E0%B1%8D%E0%B0%AF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "immaculate-heart-church-karnal",
@@ -1063,10 +1077,18 @@
     "latitude": 29.954442,
     "longitude": 76.856057,
     "summary_en": "Brahma Mandir in Kurukshetra is a rare temple dedicated to Lord Brahma, the creator deity in Hinduism, situated in the sacred city where Brahma is believed to have performed the primordial yajna at Brahma Sarovar. Devotees visit the shrine for Vedic rituals and during Kartik Purnima.",
-    "historical_claim": "According to Puranic lore of Kurukshetra (Brahmavarta), Lord Brahma conceived the universe from this sacred land, inspiring dedicated shrines to Brahma within the town.",
+    "historical_claim": "It is 3600 feet long, 1500 feet wide, and 45 feet deep.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Brahma_Sarovar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is 3600 feet long, 1500 feet wide, and 45 feet deep.",
+        "source_url": "https://en.wikipedia.org/wiki/Brahma_Sarovar",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "gurudawara-pehli-patshai-kurukshetra",
@@ -2456,10 +2478,18 @@
     "latitude": 30.779964,
     "longitude": 76.788638,
     "summary_en": "Shani Dev Mandir is a local Navagraha shrine in the northern Panchkula area dedicated to Shani Dev. Worshippers visit especially on Saturdays and Shani Jayanti to offer oil lamps, mustard oil, and prayers for relief from planetary afflictions.",
-    "historical_claim": "Recorded in regional mapping sources as an active local Shani Dev shrine in the Panchkula belt; no early epigraphic records are documented.",
+    "historical_claim": "The 1st-millennium-CE Hindu scholars had estimated the time it took for sidereal revolutions of each planet including Shani, from their astronomical studies, with slightly different results:",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shani",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The 1st-millennium-CE Hindu scholars had estimated the time it took for sidereal revolutions of each planet including Shani, from their astronomical studies, with slightly different results:",
+        "source_url": "https://en.wikipedia.org/wiki/Shani",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shri-dera-thakur-dwara-panchkula",
@@ -2655,10 +2685,18 @@
     "latitude": 30.7238,
     "longitude": 76.860829,
     "summary_en": "Shri Mata Mansa Devi Mandir at Bilaspur village in the Shivalik foothills of Panchkula is one of the foremost Shakta pilgrimage centers in northern India. Spread across a sprawling complex with ornate painted murals, marble courtyards, and subsidiary shrines, it draws millions of devotees during the Chaitra and Ashwin Navaratri melas.",
-    "historical_claim": "The main temple was built between 1811 and 1815 CE by Maharaja Gopal Singh of Mani Majra, and the shrine has been administered since 1991 by the statutory Shri Mata Mansa Devi Shrine Board constituted by the Government of Haryana.",
+    "historical_claim": "Mata Mansa Devi is a Hindu temple dedicated to goddess Mansa Devi, a form of Shakti, in the Panchkula district of the Indian state of Haryana.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mata_Mansa_Devi_Mandir",
-    "official_url": "https://mansadevi.org.in/"
+    "official_url": "https://mansadevi.org.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mata Mansa Devi is a Hindu temple dedicated to goddess Mansa Devi, a form of Shakti, in the Panchkula district of the Indian state of Haryana.",
+        "source_url": "https://en.wikipedia.org/wiki/Mata_Mansa_Devi_Mandir",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sanatan-dharm-mandir-panchkula-panchkula",

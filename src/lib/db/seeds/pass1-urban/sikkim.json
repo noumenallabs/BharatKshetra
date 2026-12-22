@@ -78,6 +78,12 @@
         "source_url": "https://en.wikipedia.org/wiki/Kirateshwar_Mahadev_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "6836da5b0b63aa0982e7023dcf2f995c321f976ffb9db332f22a92686a877daa"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The temple is also known as Kirateshwar Mahadev Thaan by the Kirati people or simply known as Shiv Mandir.",
+        "source_url": "https://en.wikipedia.org/wiki/Kirateshwar_Mahadev_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
   },

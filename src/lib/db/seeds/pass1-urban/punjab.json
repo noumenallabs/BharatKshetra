@@ -1173,10 +1173,18 @@
     "latitude": 31.62,
     "longitude": 74.876667,
     "summary_en": "Harmandir Sahib is a sikh religious site in Amritsar, Punjab, India.",
-    "historical_claim": "Wikidata records temple inception circa 1589 CE (Q180422).",
+    "historical_claim": "ਇਹ ਗੁਰੂਦੁਆਰਾ ਚੌਥੇ ਪਾਤਸ਼ਾਹ ਗੁਰੂ ਰਾਮਦਾਸ ਦੁਆਰਾ 1577 ਈਸਵੀ ਵਿੱਚ ਬਣਵਾਏ ਗਏ ਸਰੋਵਰ ਦੇ ਦੁਆਲੇ ਬਣਾਇਆ ਗਿਆ ਹੈ।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Golden_Temple",
-    "official_url": "http://www.sgpc.net/"
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%B9%E0%A8%B0%E0%A8%BF%E0%A8%AE%E0%A9%B0%E0%A8%A6%E0%A8%B0_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+    "official_url": "http://www.sgpc.net/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ਇਹ ਗੁਰੂਦੁਆਰਾ ਚੌਥੇ ਪਾਤਸ਼ਾਹ ਗੁਰੂ ਰਾਮਦਾਸ ਦੁਆਰਾ 1577 ਈਸਵੀ ਵਿੱਚ ਬਣਵਾਏ ਗਏ ਸਰੋਵਰ ਦੇ ਦੁਆਲੇ ਬਣਾਇਆ ਗਿਆ ਹੈ।",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%B9%E0%A8%B0%E0%A8%BF%E0%A8%AE%E0%A9%B0%E0%A8%A6%E0%A8%B0_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "mata-lal-devi-mandir-amritsar",
@@ -2869,10 +2877,18 @@
     "latitude": 30.375,
     "longitude": 76.150009,
     "summary_en": "Thakur Shri Satya Narayan Ji Mandir is a Vaishnava temple in Nabha, the historic former princely state capital in Patiala district. Dedicated to Lord Vishnu as Satyanarayana, the temple hosts regular katha recitals, Purnima prayers, and Janmashtami celebrations.",
-    "historical_claim": "Photographically documented with verified GPS coordinates in Nabha on Wikimedia Commons as an active Vaishnava temple in Patiala district.",
+    "historical_claim": "18-3-1980 में राजस्थान के शहर जयपुर से लाकर मंदिर में राधा कृष्ण और माँ नैना देवी जी की मूर्ती स्थापित हुई।",
     "evidence_level": "C",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Thakur_Shri_Saty_Narayan_Ji.jpg",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%A0%E0%A4%BE%E0%A4%95%E0%A5%81%E0%A4%B0_%E0%A4%B8%E0%A4%A4%E0%A5%8D%E0%A4%AF_%E0%A4%A8%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%A3_%E0%A4%9C%E0%A5%80",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "18-3-1980 में राजस्थान के शहर जयपुर से लाकर मंदिर में राधा कृष्ण और माँ नैना देवी जी की मूर्ती स्थापित हुई।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%A0%E0%A4%BE%E0%A4%95%E0%A5%81%E0%A4%B0_%E0%A4%B8%E0%A4%A4%E0%A5%8D%E0%A4%AF_%E0%A4%A8%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%A3_%E0%A4%9C%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "vishwakarma-temple-lohgarh-zirakpur-sahibzada-ajit-singh-nagar",

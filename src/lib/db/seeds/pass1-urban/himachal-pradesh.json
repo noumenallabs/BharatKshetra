@@ -146,10 +146,18 @@
     "latitude": 32.1018,
     "longitude": 76.2699,
     "summary_en": "Prominent Shakti Peetha in Kangra town dedicated to Goddess Vajreshwari, a fierce thunderbolt-wielding form of Durga.",
-    "historical_claim": "Destroyed in the 1905 Kangra earthquake and rebuilt into the present temple complex by 1920.",
+    "historical_claim": "श्री वज्रेश्वरी माता मंदिर जिसे कांगड़ा देवी मंदिर के नाम से भी जाना जाता है, एक हिंदू मंदिर है जो भारत के हिमाचल प्रदेश में, शहर कांगड़ा में स्थित दुर्गा का एक रूप वज्रेश्वरी देवी को समर्पित है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Bajreshwari_Mata_Temple,_Kangra",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%AC%E0%A4%9C%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%95%E0%A4%BE%E0%A4%81%E0%A4%97%E0%A4%A1%E0%A4%BC%E0%A4%BE",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "श्री वज्रेश्वरी माता मंदिर जिसे कांगड़ा देवी मंदिर के नाम से भी जाना जाता है, एक हिंदू मंदिर है जो भारत के हिमाचल प्रदेश में, शहर कांगड़ा में स्थित दुर्गा का एक रूप वज्रेश्वरी देवी को समर्पित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%AC%E0%A4%9C%E0%A5%8D%E0%A4%B0%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%95%E0%A4%BE%E0%A4%81%E0%A4%97%E0%A4%A1%E0%A4%BC%E0%A4%BE",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "chamunda-devi-temple-kangra",
@@ -266,10 +274,18 @@
     "latitude": 31.306,
     "longitude": 76.5364,
     "summary_en": "Hilltop Shakti Peetha overlooking Gobind Sagar lake in Bilaspur, revered as the site where Goddess Sati's eyes fell.",
-    "historical_claim": "Traditionally attributed to Raja Bir Chand of Kehlur around 900 CE and documented in a 1934 photograph by Dhanna Singh.",
+    "historical_claim": "निर्देशांक: 31°18′22″N 76°32′11″E ﻿ / ﻿ 31.3060277°N 76.5363944°E ﻿ / 31.3060277; 76.5363944 नैना देवी मंदिर (संस्कृत: नयना देवी मन्दिर) हिमाचल प्रदेश के बिलासपुर जिले में है।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Naina_Devi",
-    "official_url": "https://srinainadevi.com/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A8%E0%A5%88%E0%A4%A8%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%B9%E0%A4%BF%E0%A4%AE%E0%A4%BE%E0%A4%9A%E0%A4%B2_%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6",
+    "official_url": "https://srinainadevi.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "निर्देशांक: 31°18′22″N 76°32′11″E ﻿ / ﻿ 31.3060277°N 76.5363944°E ﻿ / 31.3060277; 76.5363944 नैना देवी मंदिर (संस्कृत: नयना देवी मन्दिर) हिमाचल प्रदेश के बिलासपुर जिले में है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A8%E0%A5%88%E0%A4%A8%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%B9%E0%A4%BF%E0%A4%AE%E0%A4%BE%E0%A4%9A%E0%A4%B2_%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "baba-balak-nath-temple-deotsidh",
@@ -742,7 +758,7 @@
     "summary_en": "Baijnath Temple in Kangra district is a celebrated Nagara-style stone temple dedicated to Lord Shiva as Vaidyanatha, the Lord of Physicians. Conserved by the Archaeological Survey of India, the temple houses a sacred Shiva lingam inside its sanctum and features finely carved exterior niches and sculptures.",
     "historical_claim": "Baijnath Temple ( Devanagari: बैजनाथ मंदिर ) is a Nagara style Hindu temple situated in a small town of Baijnath located in Kangra District, Himachal Pradesh, India, and was built in 1204 AD by two local merchants named Ahuka and Manyuka.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Baijnath_Temple",
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A5%88%E0%A4%9C%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
     "official_url": null,
     "evidence": [
       {
@@ -751,6 +767,12 @@
         "source_url": "https://en.wikipedia.org/wiki/Baijnath_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "e2ffa64b10c268ef56181cc04e954910ef58ec6281efcf610235f3a13117f11b"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "इसे 1204 ईस्वी में अहुका और मन्युका नामक दो स्थानीय व्यापारियों ने बनवाया था।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A5%88%E0%A4%9C%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
   },
@@ -990,10 +1012,18 @@
     "latitude": 32.05035,
     "longitude": 76.64339,
     "summary_en": "Sidhnath Temple in Baijnath, Kangra district, is a finely sculpted medieval stone Shiva temple located close to the celebrated Baijnath (Vaidyanatha) shrine. Built in the Nagara shikhara style with ornate doorframe carvings and a Nandi pavilion, it reflects the architectural craftsmanship of the ancient Kiragrama kingdom.",
-    "historical_claim": "Dated by Archaeological Survey of India records to the 13th century CE, contemporary with the nearby Vaidyanatha Temple inscriptions of 1204 CE.",
+    "historical_claim": "बैजनाथ मंदिर बैजनाथ में स्थित नागर शैली में बना हिंदू मंदिर है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_Monuments_of_National_Importance_in_Himachal_Pradesh",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A5%88%E0%A4%9C%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "बैजनाथ मंदिर बैजनाथ में स्थित नागर शैली में बना हिंदू मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A5%88%E0%A4%9C%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "hidimba-devi-temple-dhungri-manali-kullu",
@@ -1009,10 +1039,18 @@
     "latitude": 32.24803,
     "longitude": 77.1805,
     "summary_en": "Hidimba Devi Temple, Dhungri Manali is a 16th-century wooden temple for Hindu goddess in Himachal Pradesh India.",
-    "historical_claim": "Documented Hindu temple in Kullu district, Himachal Pradesh with Wikipedia and Wikidata (Q15223867) records.",
+    "historical_claim": "मन्दिर में उकीर्ण एक अभिलेख के अनुसार यह मंदिर का निर्माण राजा बहादुर सिंह ने 1553 ईस्वी में करवाया था।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Hidimba_Devi_Temple",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B9%E0%A4%BF%E0%A4%A1%E0%A4%BF%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "मन्दिर में उकीर्ण एक अभिलेख के अनुसार यह मंदिर का निर्माण राजा बहादुर सिंह ने 1553 ईस्वी में करवाया था।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B9%E0%A4%BF%E0%A4%A1%E0%A4%BF%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "gauri-shankar-temple-nagar-kullu",
@@ -2014,7 +2052,7 @@
     "summary_en": "Situated on the left bank of the Chenab river opposite Sach in the remote Pangi Valley of Chamba district, the Mindhal Mata Temple is an ancient Shakta shrine dedicated to Goddess Chamunda. It is the principal pilgrimage center of Pangi, hosting a major annual mela in the month of Bhadon attended by devotees from neighboring Himalayan valleys.",
     "historical_claim": "The Mindhal Mata Temple (also called the Mindhal Devi Temple, and the temple of Chámunda) is in the Pangi Valley, situated on the left bank of the Chenab River, opposite Sách.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Mindhal_Mata_Temple",
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%BF%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%B2%E0%AF%8D_%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BE_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
     "official_url": null,
     "evidence": [
       {
@@ -2023,6 +2061,12 @@
         "source_url": "https://en.wikipedia.org/wiki/Mindhal_Mata_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "7f379b1e0d12c51c6126f7c8dfbe29d842eec1b35be9d33fd0c2787655d16f04"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "மிந்தல் மாதா கோயில் ( Mindhal Mata Temple ) (மிந்தல் தேவி கோயில் மற்றும் சாமுண்டா கோயில் என்றும் அழைக்கப்படுகிறது) பாங்கி பள்ளத்தாக்கில், சச் (Sach) பகுதிக்கு எதிரே செனாப் ஆற்றின் இடது கரையில் அமைந்துள்ளது.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%BF%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%B2%E0%AF%8D_%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BE_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
   },

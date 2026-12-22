@@ -590,10 +590,18 @@
     "latitude": 27.798388,
     "longitude": 70.354458,
     "summary_en": "Thar desert border shrine in Jaisalmer dedicated to Goddess Aavad (Tanot Mata), maintained by the BSF and renowned for 1971 war lore.",
-    "historical_claim": "Founded in 828 CE by Bhati Rajput ruler King Tanu Rao; a Vijay Stambh was erected here after the 1971 Battle of Longewala.",
+    "historical_claim": "हे मंदिर पाकिस्तानच्या सीमेजवळ असून १९७१ मधील भारत-पाकिस्तान मधील तिसऱ्या युद्धातील लोंगेवालाची लढाई याच मंदिराजवळ झाली होती.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Tanot_Mata_Temple",
-    "official_url": null
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%A4%E0%A4%A8%E0%A5%8B%E0%A4%9F_%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "हे मंदिर पाकिस्तानच्या सीमेजवळ असून १९७१ मधील भारत-पाकिस्तान मधील तिसऱ्या युद्धातील लोंगेवालाची लढाई याच मंदिराजवळ झाली होती.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%A4%E0%A4%A8%E0%A5%8B%E0%A4%9F_%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kiradu-temples-barmer",
@@ -851,10 +859,18 @@
     "latitude": 28.053742,
     "longitude": 75.76172,
     "summary_en": "A traditional Shaiva shrine dedicated to four-faced Bhairava (Chomukha Bhairavji), located in Kharkhara village of Khetri tehsil in the Shekhawati belt of Rajasthan. The temple serves as an important regional center of Bhairava devotion and local fairs for surrounding rural communities.",
-    "historical_claim": "Recorded in regional lists of Bhairava shrines in Rajasthan as the historic village temple of Chomukha Bhairavji at Kharkhara in Khetri.",
+    "historical_claim": "खरखरा तथा नज़दीकी स्थल के लोग चौमुखा भैरवी की पूजा पाठ करते रहते हैं।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_Bhairava_temples",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9A%E0%A5%8C%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A4%BE_%E0%A4%AD%E0%A5%88%E0%A4%B0%E0%A4%B5%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%9D%E0%A5%81%E0%A4%82%E0%A4%9D%E0%A5%81%E0%A4%A8%E0%A5%82",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "खरखरा तथा नज़दीकी स्थल के लोग चौमुखा भैरवी की पूजा पाठ करते रहते हैं।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9A%E0%A5%8C%E0%A4%AE%E0%A5%81%E0%A4%96%E0%A4%BE_%E0%A4%AD%E0%A5%88%E0%A4%B0%E0%A4%B5%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%9D%E0%A5%81%E0%A4%82%E0%A4%9D%E0%A5%81%E0%A4%A8%E0%A5%82",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "atishaya-kshetra-lunwa-jain-temple-nagaur",
@@ -944,10 +960,18 @@
     "latitude": 27.309167,
     "longitude": 73.916111,
     "summary_en": "Kunjal Mata Temple is a historic Shakta shrine located in Deh village of Jayal tehsil in Nagaur district, just off National Highway 65 between Nagaur and Ladnun. Revered as the Kuldevi of numerous Pareek Brahmin gotras, the temple complex occupies an expansive 38-bigha precinct drawing regional devotees.",
-    "historical_claim": "Documented as a traditional regional pilgrimage center in Nagaur district, Kunjal Mata is historically venerated as the ancestral lineage deity (Kuldevi) of the Pareek Brahmin community.",
+    "historical_claim": "कुंजल माता मंदिर जो राजस्थान के नागौर जिले के डेह के गांव में स्थित है।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Kunjal_Mata_Temple",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%81%E0%A4%82%E0%A4%9C%E0%A4%B2_%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%A1%E0%A5%87%E0%A4%B9",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "कुंजल माता मंदिर जो राजस्थान के नागौर जिले के डेह के गांव में स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%81%E0%A4%82%E0%A4%9C%E0%A4%B2_%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%A1%E0%A5%87%E0%A4%B9",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "jirawala-tirth-rajasthan",
@@ -1490,10 +1514,18 @@
     "latitude": 24.66,
     "longitude": 74.4,
     "summary_en": "Sawariya Seth Temple (Sanwaliya Ji Dham) at Mandphiya in Chittorgarh district is the principal shrine of Lord Krishna as Sanwaliya Seth and one of the most prominent Vaishnava pilgrimage destinations in Mewar after Shrinathji of Nathdwara. Devotees from across Rajasthan, Madhya Pradesh, and Gujarat gather in large numbers for darshan and major Vaishnava festivals.",
-    "historical_claim": "Traditional accounts trace the shrine to 1840 CE, when three buried Krishna idols were discovered near Bagund village and the principal image was enshrined at Mandphiya as Sanwaliya Ji Dham.",
+    "historical_claim": "सांवलिया जी मंदिर राजस्थान राज्य के चित्तौड़गढ़ जिले में स्थित एक प्रसिद्ध हिंदू मंदिर है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%BE%E0%A4%82%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE_%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "सांवलिया जी मंदिर राजस्थान राज्य के चित्तौड़गढ़ जिले में स्थित एक प्रसिद्ध हिंदू मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%BE%E0%A4%82%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE_%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ladnu-jain-temple-rajasthan",
@@ -2754,10 +2786,18 @@
     "latitude": 24.076667,
     "longitude": 73.689444,
     "summary_en": "Kesariya ji Temple is a documented Hindu temple dedicated to Hindu Deities in Udaipur district, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Udaipur district, Rajasthan catalogued in Wikidata (Q97119640).",
+    "historical_claim": "केसरियाजी तीर्थ या ऋषभदेव जैन मंदिर भारत के राजस्थान राज्य के उदयपुर ज़िले के ऋषभदेव शहर में स्थित एक जैन मंदिर है।",
     "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97119640",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%87%E0%A4%B8%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE_%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_(%E0%A4%95%E0%A5%87%E0%A4%B8%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%9C%E0%A5%80)",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "केसरियाजी तीर्थ या ऋषभदेव जैन मंदिर भारत के राजस्थान राज्य के उदयपुर ज़िले के ऋषभदेव शहर में स्थित एक जैन मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A5%87%E0%A4%B8%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE_%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_(%E0%A4%95%E0%A5%87%E0%A4%B8%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%9C%E0%A5%80)",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "gopalji-temple-rambagh-jaipur",
@@ -2811,10 +2851,18 @@
     "latitude": 24.379444,
     "longitude": 73.888333,
     "summary_en": "Ambika Mata Temple at Jagat village, about 50 km southeast of Udaipur, is a renowned 10th-century Shakta shrine dedicated to Ambika Devi, a form of Goddess Durga. Celebrated for its intricately carved transitional Maru-Gurjara sculpture depicting Durga and attendant female divinities, it is preserved by the Rajasthan State Department of Archaeology and Museums.",
-    "historical_claim": "Built during the reign of Rawal Allata of Mewar, the temple bears multiple epigraphic records, the earliest dated to 961 CE referring to a repair, and is listed as State Protected Monument S-RJ-333.",
+    "historical_claim": "It was built under the reign of Rawal Allata of Mewar.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ambika_Mata_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built under the reign of Rawal Allata of Mewar.",
+        "source_url": "https://en.wikipedia.org/wiki/Ambika_Mata_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "meera-temple-ahar-udaipur",
@@ -3285,10 +3333,18 @@
     "latitude": 26.72601,
     "longitude": 72.91239,
     "summary_en": "Situated atop a rocky hill in the ancient oasis town of Osian near Jodhpur, the Sachiya Mata Temple is one of western Rajasthan's foremost Shakti shrines. Revered as Shri Osiya Mataji by diverse Hindu and Jain communities across Rajasthan, Gujarat, and North India, the complex features ornate sandstone gateways, pillared mandapas, and subsidiary shrines.",
-    "historical_claim": "Epigraphic evidence at the Sachiya Mata Temple includes an inscription dated 956 CE (Vikram Samvat 1013), linking the Osian temple complex to the Gurjara-Pratihara period.",
+    "historical_claim": "colour = हरा सच्चियाय माता (सचिया माता) के नाम से भी जानी जाती है इनका मंदिर जोधपुर से 63 किमी दूर ओसियां में स्थित है।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Sachiya_Mata_Temple",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%9A%E0%A5%8D%E0%A4%9A%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%AF_%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "colour = हरा सच्चियाय माता (सचिया माता) के नाम से भी जानी जाती है इनका मंदिर जोधपुर से 63 किमी दूर ओसियां में स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%9A%E0%A5%8D%E0%A4%9A%E0%A4%BF%E0%A4%AF%E0%A4%BE%E0%A4%AF_%E0%A4%AE%E0%A4%BE%E0%A4%A4%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "prachin-shivalay-bhundana-jodhpur",
@@ -3446,10 +3502,18 @@
     "latitude": 24.529528,
     "longitude": 76.177564,
     "summary_en": "The Old Temples near the Chandrabhaga River at Jhalrapatan form an early medieval Shaiva complex anchored by the east-facing Sitaleshwar Mahadeva Temple. Renowned for its richly sculpted pillared mandapa, antechamber, and relief carvings of Hindu deities, the site remains an active pilgrimage center along the riverbanks.",
-    "historical_claim": "Protected as ASI Monument of National Importance N-RJ-71, the Sitaleshwar Temple dates to the 7th century with a 10th-century pillared hall, surveyed in the 19th century by James Fergusson and Alexander Cunningham.",
+    "historical_claim": "इसी समय इस नगर में मंदिरों और अन्य भवनों का निर्माण हुआ होगा।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Sitaleshwar_Temple",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A5%80%E0%A4%A4%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "इसी समय इस नगर में मंदिरों और अन्य भवनों का निर्माण हुआ होगा।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A5%80%E0%A4%A4%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "padma-nabhi-sun-temple-jhalawar",
@@ -3677,10 +3741,18 @@
     "latitude": 27.366667,
     "longitude": 75.4,
     "summary_en": "Khatu Shyam Ji Temple in Khatoo town of Sikar district is one of Rajasthan's foremost pilgrimage centers, dedicated to Khatu Shyam, revered as a manifestation of the Mahabharata warrior Barbarika blessed by Krishna. Millions of devotees visit annually, especially during the Falgun Mela held in February–March, bathing at the adjacent Shyam Kund.",
-    "historical_claim": "According to temple tradition, the earliest shrine was built in 1027 CE by local ruler Roop Singh Chauhan after the idol was unearthed at Shyam Kund, while the present structure dates largely to a 1720 CE renovation.",
+    "historical_claim": "খাটু শ্যাম মন্দির ( রাজস্থানি / হিন্দি: खाटू श्याम मंदिर ) ভারতের রাজস্থান অঙ্গরাজ্যের সীকর জেলার সীকর শহর থেকে মাত্র ৪৩ কিলোমিটার দূরে অবস্থিত খাটু গ্রামের একটি হিন্দু মন্দির।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Khatu_Shyam_Temple",
-    "official_url": null
+    "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%96%E0%A6%BE%E0%A6%9F%E0%A7%81_%E0%A6%B6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "খাটু শ্যাম মন্দির ( রাজস্থানি / হিন্দি: खाटू श्याम मंदिर ) ভারতের রাজস্থান অঙ্গরাজ্যের সীকর জেলার সীকর শহর থেকে মাত্র ৪৩ কিলোমিটার দূরে অবস্থিত খাটু গ্রামের একটি হিন্দু মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%96%E0%A6%BE%E0%A6%9F%E0%A7%81_%E0%A6%B6%E0%A7%8D%E0%A6%AF%E0%A6%BE%E0%A6%AE_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "harshnath-temple-sikar",
@@ -4713,10 +4785,18 @@
     "latitude": 26.270995,
     "longitude": 72.992699,
     "summary_en": "Located atop Masuria Hill in Jodhpur, the Baba Ramdev Temple and Guru Balinath Samadhi Sthal is a major pilgrimage shrine dedicated to the revered folk deity Baba Ramdev, venerated as an incarnation of Krishna. Thousands of devotees visit the hilltop temple, especially during the annual Bhadrapada pilgrimage season to Ramdevra.",
-    "historical_claim": "Associated with the 14th-century saint-deity Ramdev Pir (1352–1385 CE) and the samadhi of his spiritual preceptor Guru Balinath on Masuria Hill in Jodhpur.",
+    "historical_claim": "Ramdev was born on Chaitra Sudi Panchami in V.S. 1409 (1352 CE) to King Ajmal Tanwar and Queen Minaldevi, daughter of Pamji Bhati of Chhahan Baru village, in Ramdevra, Jaisalmer.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ramdev_Pir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ramdev was born on Chaitra Sudi Panchami in V.S. 1409 (1352 CE) to King Ajmal Tanwar and Queen Minaldevi, daughter of Pamji Bhati of Chhahan Baru village, in Ramdevra, Jaisalmer.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramdev_Pir",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "achalnath-ji-temple-jodhpur",
@@ -7059,10 +7139,18 @@
     "latitude": 26.269212,
     "longitude": 73.042912,
     "summary_en": "Baba Ramdev Temple in Jodhpur is a popular devotional shrine dedicated to the revered Rajasthani folk deity Ramdevji, traditionally venerated as an incarnation of Lord Krishna. Pilgrims traveling to the main Ramdevra shrine in Jaisalmer often stop at Jodhpur's Baba Ramdev temples to pay homage. Bhadrapada festivals draw steady streams of local devotees and singing troupes.",
-    "historical_claim": "Folk and hagiographic traditions in western Rajasthan trace the veneration of Baba Ramdev (Ramdev Pir) to the 14th–15th century saint-ruler of Marwar.",
+    "historical_claim": "Ramdev undertook samadhi at Ramdevra (10 km from Pokhran) in Rajasthan, on Bhadrapada Shukla Ekadashi in V.S. 1442 at the age of 33.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ramdev_Pir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ramdev undertook samadhi at Ramdevra (10 km from Pokhran) in Rajasthan, on Bhadrapada Shukla Ekadashi in V.S. 1442 at the age of 33.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramdev_Pir",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "lord-shiva-temple-jodhpur",
@@ -7410,10 +7498,18 @@
     "latitude": 26.485982,
     "longitude": 74.546057,
     "summary_en": "Savitri Mata Mandir is a prominent hilltop Hindu temple perched atop Ratnagiri Hill overlooking Pushkar Lake in Ajmer district, reached by a climb of roughly 970 steps or by ropeway. The sanctum enshrines Goddess Savitri flanked by Goddess Sharda and Goddess Saraswati, and hosts a major night-long jagarana on Bhadrapada Saptami.",
-    "historical_claim": "According to Padma Purana and Pushkar pilgrimage tradition, the hilltop shrine commemorates Goddess Savitri, consort of Brahma, and stands as the second most prominent temple in the Pushkar tirtha after the Jagatpita Brahma Mandir.",
+    "historical_claim": "Savitri Mata Mandir or Savitri Temple is a Hindu temple of Goddess Savitri located in Ratnagiri hill which is a popular pilgrimage site in Pushkar, Ajmer district, Rajasthan, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Savitri_Mata_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Savitri Mata Mandir or Savitri Temple is a Hindu temple of Goddess Savitri located in Ratnagiri hill which is a popular pilgrimage site in Pushkar, Ajmer district, Rajasthan, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Savitri_Mata_Mandir",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "savitri-temple-ajmer-ajmer",
@@ -7429,10 +7525,18 @@
     "latitude": 26.475009,
     "longitude": 74.539928,
     "summary_en": "Savitri Mata Mandir sits atop Ratnagiri Hill overlooking Pushkar Lake and the Brahma Temple in Ajmer district. Reached by a steep flight of steps or ropeway at roughly 750 feet elevation, the shrine houses images of both Savitri and Gayatri, the consorts of Brahma.",
-    "historical_claim": "Local pilgrimage tradition associates Ratnagiri Hill with Goddess Savitri's penance following Brahma's yajna at Pushkar, and the hilltop shrine has long been part of the Pushkar parikrama.",
+    "historical_claim": "Savitri Mata Mandir is a hilltop Hindu temple.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Savitri_Mata_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Savitri Mata Mandir is a hilltop Hindu temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Savitri_Mata_Mandir",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "pap-mochani-temple-ajmer",
@@ -8346,10 +8450,18 @@
     "latitude": 27.725894,
     "longitude": 74.724329,
     "summary_en": "Salasar Balaji Temple in the town of Salasar in Churu district is one of Rajasthan's most visited Hanuman pilgrimage centers, famed for its distinctive bearded and moustachioed murti of Balaji. Major pilgrimage fairs convene here every year during Chaitra and Ashwin Purnima.",
-    "historical_claim": "Established in the 18th century following the discovery of the Hanuman murti in Asota village and its consecration at Salasar through devotee Mohandas, the shrine retains the traditional offering of bajra churma and sacred coconut tying.",
+    "historical_claim": "The farmer started digging and found an idol of Balaji or Hanuman.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Salasar_Balaji_Temple",
-    "official_url": "https://shreesalasarbalajimandir.com/"
+    "official_url": "https://shreesalasarbalajimandir.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The farmer started digging and found an idol of Balaji or Hanuman.",
+        "source_url": "https://en.wikipedia.org/wiki/Salasar_Balaji_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "tripura-sundari-temple-banswara",
@@ -9145,10 +9257,18 @@
     "latitude": 25.863056,
     "longitude": 72.172222,
     "summary_en": "Popularly known as Kher Ranchhodrai Krishna Temple, this ancient Vaishnava shrine stands in Khed village of Balotra district in western Rajasthan. It is renowned across the Jodhpur division for hosting one of the region's largest Annakoot fairs on Kartik Purnima.",
-    "historical_claim": "Traditional accounts trace the establishment of this Sanatan Vaishnava pilgrimage shrine at historic Khed to the 12th century Vikram Samvat.",
+    "historical_claim": "खेड़ मंदिर,जो राजस्थान के बालोतरा जिले के खेड़ में स्थित है,जिसे आम तौर पर खेड़ रणछोरराय कृष्ण मंदिर के नाम से जाना जाता है।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Khed_Temple",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%96%E0%A5%87%E0%A4%A1%E0%A4%BC_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "खेड़ मंदिर,जो राजस्थान के बालोतरा जिले के खेड़ में स्थित है,जिसे आम तौर पर खेड़ रणछोरराय कृष्ण मंदिर के नाम से जाना जाता है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%96%E0%A5%87%E0%A4%A1%E0%A4%BC_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "haldeshwar-mahadev-temple-balotra",

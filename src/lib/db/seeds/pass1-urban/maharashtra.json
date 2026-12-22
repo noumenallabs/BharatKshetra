@@ -69,10 +69,18 @@
     "latitude": 18.95,
     "longitude": 72.83,
     "summary_en": "Mumbadevi Temple in Bhuleshwar is dedicated to the patron goddess Mumbadevi, from whom the city of Mumbai derives its name. Historically revered as the gramadevata of the indigenous Koli fishing communities of the Seven Islands of Bombay, the shrine remains an active center of Navratri worship.",
-    "historical_claim": "After the original shrine at Bori Bunder was dismantled in the mid-18th century (1739–1770), the present temple was erected at Bhuleshwar.",
+    "historical_claim": "(मुळात मुंबादेवी ही मासे पकडणाऱ्या कोळ्यांची देवता होती.) तिचे देऊळ मुंबईच्या सध्याच्या फोर्ट भागात होते.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Mumba_Devi_Temple",
-    "official_url": "https://mumbadevi.org.in"
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%AE%E0%A5%81%E0%A4%82%E0%A4%AC%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "https://mumbadevi.org.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "(मुळात मुंबादेवी ही मासे पकडणाऱ्या कोळ्यांची देवता होती.) तिचे देऊळ मुंबईच्या सध्याच्या फोर्ट भागात होते.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%AE%E0%A5%81%E0%A4%82%E0%A4%AC%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "babulnath-temple-mumbai",
@@ -116,10 +124,18 @@
     "latitude": 18.945,
     "longitude": 72.794,
     "summary_en": "Walkeshwar Temple sits beside the freshwater Banganga Tank on Malabar Hill in South Mumbai. Associated with the Ramayana legend of Rama fashioning a sand linga (Valuka Ishvara) on his journey to Lanka, the precinct preserves one of Mumbai's oldest sacred water complexes.",
-    "historical_claim": "The original temple and Banganga Tank were built in 1127 CE by Lakshman Prabhu, a minister of the Shilahara dynasty.",
+    "historical_claim": "११२७ साली लक्ष्मण प्रभू नावाच्या चांद्रसेनीय कायस्थ प्रभू मंत्री असलेल्या व्यक्तीने १६व्या शतकातील पोर्तुगीज राजवटीने हे मंदिर पाडून टाकले परंतु १७१५ साली राम कामत नावाच्या श्रीमंत इसमाच्या औदार्यामुळे हे मंदिर पुन्हा बांधण्यात आले.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Walkeshwar_Temple",
-    "official_url": null
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%B5%E0%A4%BE%E0%A4%B3%E0%A4%95%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "११२७ साली लक्ष्मण प्रभू नावाच्या चांद्रसेनीय कायस्थ प्रभू मंत्री असलेल्या व्यक्तीने १६व्या शतकातील पोर्तुगीज राजवटीने हे मंदिर पाडून टाकले परंतु १७१५ साली राम कामत नावाच्या श्रीमंत इसमाच्या औदार्यामुळे हे मंदिर पुन्हा बांधण्यात आले.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%B5%E0%A4%BE%E0%A4%B3%E0%A4%95%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "elephanta-caves-raigad",
@@ -412,10 +428,18 @@
     "latitude": 19.072,
     "longitude": 73.536,
     "summary_en": "Set high in the Sahyadri hills amidst the Bhimashankar Wildlife Sanctuary, this revered temple houses one of India's twelve Jyotirlingas and marks the source of the Bhima River. Carved in black basalt, it blends older Nagara-style sanctum stonework with 18th-century Maratha additions.",
-    "historical_claim": "The sanctum dates back to the 13th century, while the sabhamandapa and shikhara were expanded in the 18th century by Maratha statesman Nana Phadnavis.",
+    "historical_claim": "भीमाशंकर हे पुणे जिल्ह्यात असून पुणे जिल्ह्याच्या खेड तालुक्यात आहे.भारतातील बारा ज्योतिर्लिंगांपैकी एक आहे.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Bhimashankar_Temple",
-    "official_url": "https://shreebhimashankar.com/hi/"
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%AD%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%B6%E0%A4%82%E0%A4%95%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "https://shreebhimashankar.com/hi/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "भीमाशंकर हे पुणे जिल्ह्यात असून पुणे जिल्ह्याच्या खेड तालुक्यात आहे.भारतातील बारा ज्योतिर्लिंगांपैकी एक आहे.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%AD%E0%A5%80%E0%A4%AE%E0%A4%BE%E0%A4%B6%E0%A4%82%E0%A4%95%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kalaram-temple-nashik",
@@ -605,10 +629,18 @@
     "latitude": 17.67,
     "longitude": 75.33,
     "summary_en": "Shree Vitthal Rukmini Temple on the banks of the Chandrabhaga (Bhima) River in Pandharpur is the spiritual heart of Maharashtra's Varkari Bhakti movement. It is the destination of the massive Ashadhi and Kartiki Ekadashi Vari pilgrimages, where devotees worship Vithoba standing hands-on-hips upon a brick.",
-    "historical_claim": "Temple inscriptions dated 1189 CE, 1237 CE, and 1273–1277 CE record the early shrine and subsequent temple construction on the present site, with major Deccan-style expansions dating from the 17th century onward.",
+    "historical_claim": "पंढरपूरचे विठोबा मंदिर हे कोट्यवधी हिंदू भाविकांचं आराध्य दैवत तसेच महाराष्ट्राचे कुलदैवत असलेल्या विठ्ठलाचे प्रसिद्ध मंदिर आहे.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Vithoba_Temple",
-    "official_url": "https://vitthalrukminimandir.org/"
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%A0%E0%A5%8D%E0%A4%A0%E0%A4%B2_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_(%E0%A4%AA%E0%A4%82%E0%A4%A2%E0%A4%B0%E0%A4%AA%E0%A5%82%E0%A4%B0)",
+    "official_url": "https://vitthalrukminimandir.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "पंढरपूरचे विठोबा मंदिर हे कोट्यवधी हिंदू भाविकांचं आराध्य दैवत तसेच महाराष्ट्राचे कुलदैवत असलेल्या विठ्ठलाचे प्रसिद्ध मंदिर आहे.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%A0%E0%A5%8D%E0%A4%A0%E0%A4%B2_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_(%E0%A4%AA%E0%A4%82%E0%A4%A2%E0%A4%B0%E0%A4%AA%E0%A5%82%E0%A4%B0)",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "grishneshwar-jyotirlinga-verul",
@@ -720,10 +752,18 @@
     "latitude": 18.842772,
     "longitude": 76.535394,
     "summary_en": "Located in Parli Vaijnath in Beed district, Shri Vaijnath Temple is venerated in Maharashtra as one of the twelve Jyotirlingas of Lord Shiva. Built in Hemadpanthi stone masonry with a brass-plated eastern entrance, it is notable for allowing devotees direct touch worship (sparsha darshan) of the lingam.",
-    "historical_claim": "The present stone structure was renovated in 1706 and further rebuilt in the 18th century under the patronage of Maharani Ahilyabai Holkar.",
+    "historical_claim": "परळी वैजनाथ हे भारतातील बारा ज्योतिर्लिंगांपैकी एक प्रसिद्ध आणि जागृत देवस्थान आहे.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Shri_Vaijnath_Temple",
-    "official_url": "https://www.vaijnathjyotirling.com/"
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%B5%E0%A5%88%E0%A4%9C%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "https://www.vaijnathjyotirling.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "परळी वैजनाथ हे भारतातील बारा ज्योतिर्लिंगांपैकी एक प्रसिद्ध आणि जागृत देवस्थान आहे.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%B5%E0%A5%88%E0%A4%9C%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "aundha-nagnath-jyotirlinga-hingoli",
@@ -739,10 +779,18 @@
     "latitude": 19.537087,
     "longitude": 77.041508,
     "summary_en": "Aundha Nagnath in Hingoli district is an ASI-protected Monument of National Importance revered as the eighth Jyotirlinga. Blending Hemadpanthi carved stone foundations with a Maratha-era shikhara, the shrine features a subterranean sanctum (garbhagriha) and is closely tied to the Bhakti tradition of Sant Namdev.",
-    "historical_claim": "The temple's sculpted Hemadpanthi lower stone structure dates to the 13th-century Yadava (Seuna) dynasty of Devagiri, with its upper superstructure renovated in the 18th century by Ahilyabai Holkar.",
+    "historical_claim": "औंढा नागनाथ मंदिर हे महाराष्ट्र राज्याच्या मराठवाडा विभागातील हिंगोली जिल्ह्यात वसलेले एक ज्योतिर्लिंग आहे.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Aundha_Nagnath_Temple",
-    "official_url": "https://www.aundhanagnath.in/"
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%94%E0%A4%82%E0%A4%A2%E0%A4%BE_%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "https://www.aundhanagnath.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "औंढा नागनाथ मंदिर हे महाराष्ट्र राज्याच्या मराठवाडा विभागातील हिंगोली जिल्ह्यात वसलेले एक ज्योतिर्लिंग आहे.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%94%E0%A4%82%E0%A4%A2%E0%A4%BE_%E0%A4%A8%E0%A4%BE%E0%A4%97%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "renuka-devi-temple-mahur",
@@ -1166,10 +1214,18 @@
     "latitude": 19.4,
     "longitude": 74.8167,
     "summary_en": "Open-air shrine in Ahilyanagar district venerating a black swayambhu stone of Lord Shani in a village famed for doorless homes.",
-    "historical_claim": "Worship of the swayambhu Shani slab predates the 17th century; in April 2016 the trust opened the inner platform to women.",
+    "historical_claim": "अस्य लघुग्रामस्य जनसंख्या प्रायः ३००० स्यात् किन्तु अत्र गृहेषु द्वाराणि न सन्ति इति आश्चर्यम्।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Shani_Shingnapur",
-    "official_url": "https://www.shanidev.com/"
+    "source_url": "https://sa.wikipedia.org/wiki/%E0%A4%B6%E0%A4%A8%E0%A4%BF%E0%A4%B6%E0%A4%BF%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A4%A3%E0%A4%BE%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0%E0%A4%AE%E0%A5%8D",
+    "official_url": "https://www.shanidev.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "अस्य लघुग्रामस्य जनसंख्या प्रायः ३००० स्यात् किन्तु अत्र गृहेषु द्वाराणि न सन्ति इति आश्चर्यम्।",
+        "source_url": "https://sa.wikipedia.org/wiki/%E0%A4%B6%E0%A4%A8%E0%A4%BF%E0%A4%B6%E0%A4%BF%E0%A4%99%E0%A5%8D%E0%A4%97%E0%A4%A3%E0%A4%BE%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0%E0%A4%AE%E0%A5%8D",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ballaleshwar-ashtavinayak-pali",
@@ -1471,10 +1527,18 @@
     "latitude": 18.9647,
     "longitude": 72.8258,
     "summary_en": "ISKCON Sri Sri Radha Gopinath Temple at Chowpatty in South Mumbai is a major Gaudiya Vaishnava temple and spiritual centre dedicated to Radha and Krishna. It is renowned for daily kirtans, Bhagavad Gita discourses, Janmashtami festivities, and extensive community prasadam distribution.",
-    "historical_claim": "Established by the International Society for Krishna Consciousness (ISKCON) in South Mumbai, the temple serves as one of the organization's flagship urban centres in Maharashtra.",
+    "historical_claim": "| coords = 19°06′46″N 72°49′35″E ﻿ / ﻿ 19.112817°N 72.826525°E ﻿ / 19.112817; 72.826525 निर्देशांक: 19°06′46″N 72°49′35″E ﻿ / ﻿ 19.112817°N 72.826525°E ﻿ / 19.112817; 72.826525",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q17005917",
-    "official_url": "https://www.iskconchowpatty.com/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%87%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%89%E0%A4%A8_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%AE%E0%A5%81%E0%A4%82%E0%A4%AC%E0%A4%88",
+    "official_url": "https://www.iskconchowpatty.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "| coords = 19°06′46″N 72°49′35″E ﻿ / ﻿ 19.112817°N 72.826525°E ﻿ / 19.112817; 72.826525 निर्देशांक: 19°06′46″N 72°49′35″E ﻿ / ﻿ 19.112817°N 72.826525°E ﻿ / 19.112817; 72.826525",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%87%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%89%E0%A4%A8_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%AE%E0%A5%81%E0%A4%82%E0%A4%AC%E0%A4%88",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "dashabhuja-temple-maharashtra",
@@ -3456,10 +3520,18 @@
     "latitude": 18.046723,
     "longitude": 73.875477,
     "summary_en": "Mandhardevi Kalubai Temple is a widely revered hilltop Shakti shrine perched at 4,650 feet near Wai in Satara district, overlooking the Sahyadri valleys and Pandavgad Fort. Surrounded by a sacred grove, the temple draws massive regional pilgrimages during the annual Shakambhari Purnima yatra in January.",
-    "historical_claim": "Local tradition attributes the hilltop shrine to over four centuries of continuous worship, with historical patronage during the Maratha period under Chhatrapati Shivaji Maharaj and his successors.",
+    "historical_claim": "மந்தர்தேவி கோயில் நெரிசல் (Mandher Devi temple stampede) என்பது இந்திய மாநிலமான மகாராட்டிராவில் சாத்தாரா மாவட்டத்தில் வய் அருகே உள்ள மந்தர்தேவி கோயிலில் 2005 சனவரி 25 செவ்வாய்க்கிழமை ஏற்பட்ட ஒரு நெரிசலாகும்.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Mandhradevi",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%B5%E0%AE%BF_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D_%E0%AE%A8%E0%AF%86%E0%AE%B0%E0%AE%BF%E0%AE%9A%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "மந்தர்தேவி கோயில் நெரிசல் (Mandher Devi temple stampede) என்பது இந்திய மாநிலமான மகாராட்டிராவில் சாத்தாரா மாவட்டத்தில் வய் அருகே உள்ள மந்தர்தேவி கோயிலில் 2005 சனவரி 25 செவ்வாய்க்கிழமை ஏற்பட்ட ஒரு நெரிசலாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%B0%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%B5%E0%AE%BF_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D_%E0%AE%A8%E0%AF%86%E0%AE%B0%E0%AE%BF%E0%AE%9A%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "tatoba-temple-nashik",
@@ -4637,7 +4709,7 @@
     "summary_en": "Kopeshwar Temple at Khidrapur on the banks of the Krishna River in Kolhapur district is an ornate 12th-century stone Shaiva temple famous for its open-to-sky circular Swargamandapa, elephant-frieze exterior, and twin lingas representing Shiva (Kopeshwar) and Vishnu (Dhopeshwar). Uniquely, the temple has no Nandi pavilion at the entrance, connecting it to the Daksha Yajna legend of Shiva's wrath.",
     "historical_claim": "Built in the 12th century by Shilahara king Gandaraditya between 1109 and 1178 CE.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Kopeshwar_Temple",
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%95%E0%A5%8B%E0%A4%AA%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_(%E0%A4%96%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AA%E0%A5%82%E0%A4%B0)",
     "official_url": null,
     "evidence": [
       {
@@ -4645,6 +4717,12 @@
         "quote": "It was built in the 12th century by Shilahara king Gandaraditya between 1109 and 1178 CE.",
         "source_url": "https://en.wikipedia.org/wiki/Kopeshwar_Temple",
         "retrieved_at": "2026-12-20T09:18:02Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "कोपेश्वर मंदिर हे महाराष्ट्राच्या कोल्हापूर जिल्ह्यात शिरोळ तालुक्यामधील खिद्रापूर या गावी असलेले महादेवाचे एक प्राचीन शिलाहार शिल्प स्थापत्यशैलीचे दगडी मंदिर आहे.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%95%E0%A5%8B%E0%A4%AA%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_(%E0%A4%96%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%AA%E0%A5%82%E0%A4%B0)",
+        "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
   },
@@ -5824,10 +5902,18 @@
     "latitude": 16.678318,
     "longitude": 74.469544,
     "summary_en": "Puratan Mahadev Temple in Ichalkaranji, Kolhapur district, is one of the city's oldest Shaiva shrines dedicated to Lord Shiva. Located in the historic core of Ichalkaranji, it draws steady worship on Mondays and hosts special Rudrabhisheka rituals during Shravan and Mahashivaratri.",
-    "historical_claim": "Listed as Puratan Mahadev Mandir among the ancient temples of Ichalkaranji in Marathi Wikipedia and Wikidata (Q99476728).",
+    "historical_claim": "इचलकरंजी शहरास वस्त्रोद्योग नगरी तसेच औद्योगिक शहर म्हणून ओळखले जाते.",
     "evidence_level": "C",
     "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%87%E0%A4%9A%E0%A4%B2%E0%A4%95%E0%A4%B0%E0%A4%82%E0%A4%9C%E0%A5%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "इचलकरंजी शहरास वस्त्रोद्योग नगरी तसेच औद्योगिक शहर म्हणून ओळखले जाते.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%87%E0%A4%9A%E0%A4%B2%E0%A4%95%E0%A4%B0%E0%A4%82%E0%A4%9C%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "pateshwar-temple-satara",
@@ -5909,10 +5995,18 @@
     "latitude": 16.664956,
     "longitude": 74.416023,
     "summary_en": "Maragubai Temple is a traditional Gramadevata (village goddess) Shakta shrine in Ichalkaranji, Kolhapur district. Deeply rooted in southern Maharashtra folk-Shakta devotion, the temple is visited by local families for blessings and hosts festive gatherings during Navaratri and annual yatra celebrations.",
-    "historical_claim": "Listed among the traditional temples of Ichalkaranji in Marathi Wikipedia and catalogued in Wikidata (Q99476748).",
+    "historical_claim": "'द स्टोरी ऑफ इचलकरंजी' (1929) या पुस्तकात होरेस जॉर्ज फ्रँक्स यांनी वर्णन केल्याप्रमाणे चढ-उतार होते.",
     "evidence_level": "C",
     "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%87%E0%A4%9A%E0%A4%B2%E0%A4%95%E0%A4%B0%E0%A4%82%E0%A4%9C%E0%A5%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "'द स्टोरी ऑफ इचलकरंजी' (1929) या पुस्तकात होरेस जॉर्ज फ्रँक्स यांनी वर्णन केल्याप्रमाणे चढ-उतार होते.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%87%E0%A4%9A%E0%A4%B2%E0%A4%95%E0%A4%B0%E0%A4%82%E0%A4%9C%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "jarandeshwar-temple-satara",
@@ -6247,10 +6341,18 @@
     "latitude": 19.014138,
     "longitude": 72.827495,
     "summary_en": "Prabhadevi Temple is a historic Shakta shrine in the coastal Prabhadevi neighbourhood near Dadar in Mumbai, dedicated to Goddess Prabhavati Devi, from whom the locality derives its name. The sanctum enshrines a 12th-century stone idol of the goddess, originally revered as Shakambari Devi, and draws large congregations during Navaratri and Tuesday worship.",
-    "historical_claim": "Historical accounts identify Prabhavati Devi (Shakambari) as the tutelary deity of Yadava-era ruler Bimba Raja of Devagiri, with the present temple structure erected in 1715 by Shyam Nayak of Mumbai's Pathare Prabhu community.",
+    "historical_claim": "இக்கோயில் 1715 ஆம் ஆண்டில் கட்டப்பட்டு 300 ஆண்டுகள் பழமை வாய்ந்த கோயிலாக திகழ்கிறது.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Prabhadevi_Temple",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%BF%E0%AE%B0%E0%AE%AA%E0%AE%BE%E0%AE%A4%E0%AF%87%E0%AE%B5%E0%AE%BF_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "இக்கோயில் 1715 ஆம் ஆண்டில் கட்டப்பட்டு 300 ஆண்டுகள் பழமை வாய்ந்த கோயிலாக திகழ்கிறது.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%BF%E0%AE%B0%E0%AE%AA%E0%AE%BE%E0%AE%A4%E0%AF%87%E0%AE%B5%E0%AE%BF_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-guru-nanak-punjabi-sabha-chakala-mumbai",
@@ -7313,10 +7415,18 @@
     "latitude": 18.521704,
     "longitude": 73.861838,
     "summary_en": "Trishund Ganpati Mandir in Somwar Peth on the banks of the Nagzari stream in Pune is renowned for its rare three-trunked Ganesha idol seated on a peacock and its richly carved stone architecture. The temple also houses an underground cellar containing the samadhi of its founder, Mahant Dalpatgiri Gosavi, where ritual abhisheka water drains from the sanctum above.",
-    "historical_claim": "Designated a Grade I heritage structure by the Pune Municipal Corporation, the stone temple was completed on 26 August 1754 CE by Bhimgirji Gosavi of the Giri Gosavi sect, with a dedicated maintenance trust established in 1985.",
+    "historical_claim": "त्रिशुंड्या गणपती हे पुण्यातील सोमवार पेठेत असलेले एक मंदिर आहे.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_Grade_I_heritage_structures_in_Pune",
-    "official_url": null
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%B6%E0%A5%81%E0%A4%82%E0%A4%A1_%E0%A4%97%E0%A4%A3%E0%A4%AA%E0%A4%A4%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "त्रिशुंड्या गणपती हे पुण्यातील सोमवार पेठेत असलेले एक मंदिर आहे.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%B6%E0%A5%81%E0%A4%82%E0%A4%A1_%E0%A4%97%E0%A4%A3%E0%A4%AA%E0%A4%A4%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-guru-nanak-darbar-camp-pune-i-pune",
@@ -7389,10 +7499,18 @@
     "latitude": 18.447846,
     "longitude": 73.880658,
     "summary_en": "ISKCON New Vedic Cultural Center (NVCC), formally the Sri Sri Radha Vrindavanchandra Temple, is a major Gaudiya Vaishnava temple complex spread over six acres in Kondhwa, Pune. Recognized as the largest temple in Pune, it comprises a North Indian-style Radha Krishna shrine in red stone and marble alongside a South Indian-style Venkateswara (Balaji) temple, hosting grand Janmashtami, Radhashtami, and Holi festivals.",
-    "historical_claim": "Constructed over seven years at a cost of 40 crore rupees funded by devotees and the Camp ISKCON center, the temple complex was inaugurated by President Pranab Mukherjee in February 2013.",
+    "historical_claim": "इस्कॉन मंदिर हे पुण्यातील कोंढवा येथील राधा-कृष्णाचे एक हिंदू मंदिर आहे.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Pune",
-    "official_url": "https://www.iskconpune.com/"
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%87%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%89%E0%A4%A8_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_(%E0%A4%AA%E0%A5%81%E0%A4%A3%E0%A5%87)",
+    "official_url": "https://www.iskconpune.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "इस्कॉन मंदिर हे पुण्यातील कोंढवा येथील राधा-कृष्णाचे एक हिंदू मंदिर आहे.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%87%E0%A4%B8%E0%A5%8D%E0%A4%95%E0%A5%89%E0%A4%A8_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_(%E0%A4%AA%E0%A5%81%E0%A4%A3%E0%A5%87)",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "narayaneshwar-temple-pune",
@@ -7906,10 +8024,18 @@
     "latitude": 18.510792,
     "longitude": 73.848814,
     "summary_en": "Paavan Maruti Temple is a revered Hanuman shrine situated near Bharat Natya Mandir in Sadashiv Peth, Pune. It serves as an active center of devotion on Saturdays and Hanuman Jayanti within the dense cultural core of old Pune.",
-    "historical_claim": "Officially catalogued as a Grade II heritage structure in the Pune Municipal Corporation (PMC) Heritage List among Sadashiv Peth's historic Peshwa-period Maruti shrines.",
+    "historical_claim": "१८९४ सालच्या दसऱ्याच्या दिवशी, दत्तात्रेय फाटक, गोपाळ वाड, वामन काशीकर, दत्तात्रय परांजपे, दातार या १६ वर्षे वयाच्या हुशार अभ्यासू तरुणांनी 'स्टुडंटस् सोशल क्लब' या नाट्य मंडळाची स्थापना केली.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_Grade_II_heritage_structures_in_Pune",
-    "official_url": null
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%AD%E0%A4%B0%E0%A4%A4_%E0%A4%A8%E0%A4%BE%E0%A4%9F%E0%A5%8D%E0%A4%AF_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "१८९४ सालच्या दसऱ्याच्या दिवशी, दत्तात्रेय फाटक, गोपाळ वाड, वामन काशीकर, दत्तात्रय परांजपे, दातार या १६ वर्षे वयाच्या हुशार अभ्यासू तरुणांनी 'स्टुडंटस् सोशल क्लब' या नाट्य मंडळाची स्थापना केली.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%AD%E0%A4%B0%E0%A4%A4_%E0%A4%A8%E0%A4%BE%E0%A4%9F%E0%A5%8D%E0%A4%AF_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "phadake-ganpati-temple-pune",
@@ -8001,10 +8127,18 @@
     "latitude": 18.508178,
     "longitude": 73.848325,
     "summary_en": "Shri Ram Mandir behind Tilak Smarak is a heritage Rama temple located off Tilak Road in Sadashiv Peth, Pune. Nestled behind the landmark Tilak Smarak Mandir auditorium, it hosts traditional Ram Navami celebrations and daily devotional worship.",
-    "historical_claim": "Officially designated as a Grade II heritage structure in the Pune Municipal Corporation (PMC) Heritage List.",
+    "historical_claim": "टिळक स्मारक मंदिर ही लोकमान्य टिळकांच्या स्मरणार्थ पुणे शहरात बांधलेली वास्तू आहे.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_Grade_II_heritage_structures_in_Pune",
-    "official_url": null
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%9F%E0%A4%BF%E0%A4%B3%E0%A4%95_%E0%A4%B8%E0%A5%8D%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A4%95_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "टिळक स्मारक मंदिर ही लोकमान्य टिळकांच्या स्मरणार्थ पुणे शहरात बांधलेली वास्तू आहे.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%9F%E0%A4%BF%E0%A4%B3%E0%A4%95_%E0%A4%B8%E0%A5%8D%E0%A4%AE%E0%A4%BE%E0%A4%B0%E0%A4%95_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "dulya-maruti-mandir-pune",
@@ -9985,10 +10119,18 @@
     "latitude": 19.025667,
     "longitude": 72.836832,
     "summary_en": "Shree Samarth Vyayam Mandir is an urban Hindu temple dedicated to Hindu Deities in Mumbai, Maharashtra.",
-    "historical_claim": "Mapped urban Hindu temple in Mumbai, Maharashtra verified via OpenStreetMap (node/7442381783).",
+    "historical_claim": "ಬೊಂಬಾಯಿನ ಅತಿ ಹಳೆಯ ವಿದ್ಯಾಸಂಸ್ಥೆಯೆಂದು ಹೆಸರಾದ, ' ಬಾಲ್ ಮೋಹನ್ ವಿದ್ಯಾ ಮಂದಿರ್ ’ ೧೯೪೦ ರಲ್ಲಿ ಸ್ಥಾಪಿಸಲ್ಪಟ್ಟಿತು.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/7442381783",
-    "official_url": null
+    "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AC%E0%B2%BE%E0%B2%B2%E0%B3%8D_%E0%B2%AE%E0%B3%8B%E0%B2%B9%E0%B2%A8%E0%B3%8D_%E0%B2%B5%E0%B2%BF%E0%B2%A6%E0%B3%8D%E0%B2%AF%E0%B2%BE%E0%B2%AE%E0%B2%82%E0%B2%A6%E0%B2%BF%E0%B2%B0%E0%B3%8D,_%E0%B2%A6%E0%B2%BE%E0%B2%A6%E0%B2%B0%E0%B3%8D,_%E0%B2%AE%E0%B3%81%E0%B2%82%E0%B2%AC%E0%B2%AF%E0%B2%BF",
+    "official_url": "http://www.balmohan.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಬೊಂಬಾಯಿನ ಅತಿ ಹಳೆಯ ವಿದ್ಯಾಸಂಸ್ಥೆಯೆಂದು ಹೆಸರಾದ, ' ಬಾಲ್ ಮೋಹನ್ ವಿದ್ಯಾ ಮಂದಿರ್ ’ ೧೯೪೦ ರಲ್ಲಿ ಸ್ಥಾಪಿಸಲ್ಪಟ್ಟಿತು.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AC%E0%B2%BE%E0%B2%B2%E0%B3%8D_%E0%B2%AE%E0%B3%8B%E0%B2%B9%E0%B2%A8%E0%B3%8D_%E0%B2%B5%E0%B2%BF%E0%B2%A6%E0%B3%8D%E0%B2%AF%E0%B2%BE%E0%B2%AE%E0%B2%82%E0%B2%A6%E0%B2%BF%E0%B2%B0%E0%B3%8D,_%E0%B2%A6%E0%B2%BE%E0%B2%A6%E0%B2%B0%E0%B3%8D,_%E0%B2%AE%E0%B3%81%E0%B2%82%E0%B2%AC%E0%B2%AF%E0%B2%BF",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "durga-mata-mandir-mumbai-city",
@@ -11571,10 +11713,18 @@
     "latitude": 19.053845,
     "longitude": 72.899428,
     "summary_en": "The Chembur branch of Sri Ahobila Mutt in Mumbai is a prominent Sri Vaishnava monastic centre and temple dedicated to Lord Lakshmi Narasimha and the Acharya lineage of Ahobilam. It conducts traditional Tamil and Sanskrit Vedic recitals, daily aradhana, and Vaishnava festivals for devotees across Mumbai.",
-    "historical_claim": "Established as the Mumbai branch of the historic 14th-century Sri Ahobila Matha of Andhra Pradesh, preserving the Vadakalai Sri Vaishnava tradition in Maharashtra.",
+    "historical_claim": "It was founded by Adivan Satakopa Jiyar in the early 1400s.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ahobila_Matha",
-    "official_url": "https://www.ahobilamutt.org/"
+    "official_url": "https://www.ahobilamutt.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was founded by Adivan Satakopa Jiyar in the early 1400s.",
+        "source_url": "https://en.wikipedia.org/wiki/Ahobila_Matha",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sai-baba-temple-mumbai-city-mumbai-city",
@@ -14465,10 +14615,18 @@
     "latitude": 18.440221,
     "longitude": 73.807608,
     "summary_en": "Malai Devi Mandir is a local hilltop Shakta shrine situated in the Dhayari area on the southwestern edge of Pune. Dedicated to Goddess Malai Devi, the temple serves surrounding residential and village communities with daily worship and festive Navaratri gatherings.",
-    "historical_claim": "Located on a hillock in Dhayari, Pune, Malai Devi Mandir is documented as an active neighborhood Shakta shrine in local Marathi geographic and OpenStreetMap records.",
+    "historical_claim": "कुलकर्णी यांनी बांधलेल्या डीएसके विश्व या वसाहतीमुळे धायरी गावाचे नाव पुण्यात अधिक परिचयाचे झाले",
     "evidence_level": "C",
     "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%A7%E0%A4%BE%E0%A4%AF%E0%A4%B0%E0%A5%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "कुलकर्णी यांनी बांधलेल्या डीएसके विश्व या वसाहतीमुळे धायरी गावाचे नाव पुण्यात अधिक परिचयाचे झाले",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%A7%E0%A4%BE%E0%A4%AF%E0%A4%B0%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sai-mandir-pune-pune",
@@ -14503,10 +14661,18 @@
     "latitude": 18.443661,
     "longitude": 73.809105,
     "summary_en": "Padmavati Devi Mandir along Dhayari Road in Dhayari, southwestern Pune, is a neighbourhood Shakti temple dedicated to Goddess Padmavati Devi. Devotees from Dhayari and the Sinhagad Road corridor visit the shrine for regular Devi darshan, Ashtami homas, and Navaratri celebrations.",
-    "historical_claim": "Recorded on Dhayari Road (PIN 411041) in Pune as an active Hindu Devi temple in OpenStreetMap records (node/10548616357).",
+    "historical_claim": "तालुक्यातील वार्षिक सरासरी पर्जन्यमान ६१० मिमी पर्यंत असते.येथे दगडाच्या खाणी असून निवासी संकुले बांधण्यासाठी लागणाऱ्या खडीसाठी खाणीतील दगड वापरतात.",
     "evidence_level": "C",
     "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%A7%E0%A4%BE%E0%A4%AF%E0%A4%B0%E0%A5%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "तालुक्यातील वार्षिक सरासरी पर्जन्यमान ६१० मिमी पर्यंत असते.येथे दगडाच्या खाणी असून निवासी संकुले बांधण्यासाठी लागणाऱ्या खडीसाठी खाणीतील दगड वापरतात.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%A7%E0%A4%BE%E0%A4%AF%E0%A4%B0%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "someshwar-mandir-pune-pune",
@@ -14541,10 +14707,18 @@
     "latitude": 18.442455,
     "longitude": 73.816047,
     "summary_en": "Shree Kalubai Mandir on Benkar Vasati Road in Dhayari, southwestern Pune, is a Shakta temple dedicated to Goddess Kalubai (Kalheshwari), a widely revered regional form of the Mother Goddess in western Maharashtra. Devotees gather for Paush Purnima, Navaratri, and Tuesday-Friday Devi prayers.",
-    "historical_claim": "Documented on Benkar Vasati Road in Dhayari (PIN 411041), Pune, as an active Hindu Devi temple in OpenStreetMap records (node/10561865198).",
+    "historical_claim": "या गावाबद्दल धायरी, सोन्याची पायरी असे म्हणतात.",
     "evidence_level": "C",
     "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%A7%E0%A4%BE%E0%A4%AF%E0%A4%B0%E0%A5%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "या गावाबद्दल धायरी, सोन्याची पायरी असे म्हणतात.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%A7%E0%A4%BE%E0%A4%AF%E0%A4%B0%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "jay-bhawani-mandir-pune",
@@ -17939,10 +18113,18 @@
     "latitude": 21.124265,
     "longitude": 79.044158,
     "summary_en": "Situated in the Dharampeth / Hingna Road area of Nagpur, this temple is dedicated to Sant Gajanan Maharaj of Shegaon, the revered late-19th-century saint of Vidarbha. It serves as an active center for Thursday bhajans, Gajanan Vijay parayan, and Pragat Din celebrations.",
-    "historical_claim": "Wikipedia's Gajanan Maharaj Temples article documents Dharampeth in Nagpur among the earliest and most prominent centers of Sant Gajanan Maharaj devotion outside Shegaon.",
+    "historical_claim": "Shri Sant Gajanan Maharaj Temple is built at his place of Samadhi.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gajanan_Maharaj_Temples",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shri Sant Gajanan Maharaj Temple is built at his place of Samadhi.",
+        "source_url": "https://en.wikipedia.org/wiki/Gajanan_Maharaj_Temples",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shree-datta-mandir-panchkrishna-nagar-nagpur",
@@ -18841,10 +19023,18 @@
     "latitude": 21.176159,
     "longitude": 79.060106,
     "summary_en": "Situated on the Ramdeo Tekdi hillock in the Gittikhadan area of northwestern Nagpur, Shri Ramdeobaba Mandir is dedicated to Baba Ramdev, revered in folk Vaishnava tradition as an incarnation of Krishna. The hilltop shrine overlooks the adjacent educational campus named after the temple and draws devotees on Bhadrapada Shukla Beej and Dashami.",
-    "historical_claim": "Associated with the Ramdeo Tekdi hillock in Nagpur, whose name is reflected in the adjacent Shri Ramdeobaba institutional campus documented in Nagpur civic records.",
+    "historical_claim": "महाराष्ट्र सरकारने महाराष्ट्र खाजगी विद्यापीठे (स्थापना आणि नियमन) कायदा २०२३ (२०२४ चा महा.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Nagpur",
-    "official_url": null
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A4%AC%E0%A4%BE%E0%A4%AC%E0%A4%BE_%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AA%E0%A5%80%E0%A4%A0",
+    "official_url": "https://www.rbunagpur.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "महाराष्ट्र सरकारने महाराष्ट्र खाजगी विद्यापीठे (स्थापना आणि नियमन) कायदा २०२३ (२०२४ चा महा.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A4%AC%E0%A4%BE%E0%A4%AC%E0%A4%BE_%E0%A4%B5%E0%A4%BF%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AA%E0%A5%80%E0%A4%A0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ganapati-mandir-nashik",
@@ -19875,10 +20065,18 @@
     "latitude": 16.703673,
     "longitude": 74.242069,
     "summary_en": "Shri Swami Samarth Mandir in Kolhapur is a devotional shrine dedicated to Shri Swami Samarth of Akkalkot. Open to devotees throughout the day, the temple holds daily aarti, Thursday congregation prayers, and annual Prakat Din celebrations.",
-    "historical_claim": "A Kolhapur devotional centre in the Akkalkot Swami Samarth lineage, part of Maharashtra's widespread Dattatreya-tradition network.",
+    "historical_claim": "Swami Samarth probably arrived at Akkalkot in 1856 on receiving an invitation from Chintopant Tol and then stayed on the outskirts of the town for about 22 years.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swami_Samarth",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Swami Samarth probably arrived at Akkalkot in 1856 on receiving an invitation from Chintopant Tol and then stayed on the outskirts of the town for about 22 years.",
+        "source_url": "https://en.wikipedia.org/wiki/Swami_Samarth",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sonya-maruti-mandir-kolhapur",
@@ -20102,10 +20300,18 @@
     "latitude": 16.729493,
     "longitude": 74.241336,
     "summary_en": "Renuka Mandir in Kolhapur is a Shakta temple dedicated to Goddess Renuka (Yellamma), mother of Parashurama and a widely revered folk-Shakta deity in the Maharashtra-Karnataka borderlands. Devotees gather especially during Navaratri and Purnima festivals.",
-    "historical_claim": "Reflects the deep-rooted Shakta veneration of Goddess Renuka across Kolhapur and the southern Deccan region.",
+    "historical_claim": "Another version of the lake story has the Haihaya King Sahasrarjuna ( Kartavirya Arjuna ) killing Jamadagni because he wanted the Kamadhenu cow from Jamadagni and Renuka, causing Renuka to jump into the pond.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Renuka",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Another version of the lake story has the Haihaya King Sahasrarjuna ( Kartavirya Arjuna ) killing Jamadagni because he wanted the Kamadhenu cow from Jamadagni and Renuka, causing Renuka to jump into the pond.",
+        "source_url": "https://en.wikipedia.org/wiki/Renuka",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "vitthal-rukmini-mandir-kolhapur",
@@ -23625,10 +23831,18 @@
     "latitude": 17.79162,
     "longitude": 75.0539,
     "summary_en": "The Temple of Haranareshwar and Ardhanarinateshwar in Velapur, Malshiras taluka of Solapur district, is a celebrated medieval Hemadpanthi shrine dedicated to the composite Shiva-Parvati form. Its compound preserves a square Hemadpanthi water tank (kunda) and medieval viragal hero stones.",
-    "historical_claim": "Protected by the Archaeological Survey of India as Monument of National Importance N-MH-M114 at Velapur, Solapur district.",
+    "historical_claim": "हेमाडपंथी वास्तु-पद्धतीचे हे बांधकाम असून यादव राजा रामचंद्र ( १२७१ ते १३१० ) यांच्या बद्दलचे शिलालेख या देवळाच्या भिंतींवर कोरलेले आहेत.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_monuments_of_national_importance_in_Mumbai_circle",
-    "official_url": null
+    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A7%E0%A4%A8%E0%A4%BE%E0%A4%B0%E0%A5%80%E0%A4%A8%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_(%E0%A4%B5%E0%A5%87%E0%A4%B3%E0%A4%BE%E0%A4%AA%E0%A5%82%E0%A4%B0)",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "हेमाडपंथी वास्तु-पद्धतीचे हे बांधकाम असून यादव राजा रामचंद्र ( १२७१ ते १३१० ) यांच्या बद्दलचे शिलालेख या देवळाच्या भिंतींवर कोरलेले आहेत.",
+        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%85%E0%A4%B0%E0%A5%8D%E0%A4%A7%E0%A4%A8%E0%A4%BE%E0%A4%B0%E0%A5%80%E0%A4%A8%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_(%E0%A4%B5%E0%A5%87%E0%A4%B3%E0%A4%BE%E0%A4%AA%E0%A5%82%E0%A4%B0)",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "hemadpanthi-mahadeo-temple-mahalung-solapur",
