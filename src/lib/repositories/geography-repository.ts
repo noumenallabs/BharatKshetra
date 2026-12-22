@@ -1,6 +1,8 @@
 import { getDb, sql } from "../db";
 import type { Filters } from "../domain/schemas";
+import { isUuid } from "../validations";
 import { inPublicProjection } from "./public-gate";
+import { hasFacility, hasSetting, hasTradition } from "./temple-filters";
 
 export interface DistrictSummaryRow {
   id: string;
@@ -23,12 +25,12 @@ export class GeographyRepository {
    */
   async getStateBySlug(slugOrId: string) {
     const db = getDb();
-    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slugOrId);
+    const slugIsUuid = isUuid(slugOrId);
     const result = await db
       .selectFrom("states")
       .selectAll()
       .where((eb) =>
-        isUuid
+        slugIsUuid
           ? eb.or([
               eb("slug", "=", slugOrId),
               eb("code", "=", slugOrId.toUpperCase()),
@@ -82,38 +84,13 @@ export class GeographyRepository {
 
     if (filters) {
       if (filters.tradition && filters.tradition.length > 0) {
-        query = query.where((eb) =>
-          eb.exists(
-            eb
-              .selectFrom("temple_traditions as tt")
-              .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
-              .whereRef("tt.temple_id", "=", "t.id")
-              .where("tr.slug", "in", filters.tradition)
-          )
-        );
+        query = query.where(hasTradition("t.id", filters.tradition));
       }
       if (filters.setting && filters.setting.length > 0) {
-        query = query.where((eb) =>
-          eb.exists(
-            eb
-              .selectFrom("temple_settings as ts")
-              .innerJoin("settings as s", "s.id", "ts.setting_id")
-              .whereRef("ts.temple_id", "=", "t.id")
-              .where("s.slug", "in", filters.setting)
-          )
-        );
+        query = query.where(hasSetting("t.id", filters.setting));
       }
       if (filters.facility && filters.facility.length > 0) {
-        query = query.where((eb) =>
-          eb.exists(
-            eb
-              .selectFrom("temple_facilities as tf")
-              .innerJoin("facility_types as ft", "ft.id", "tf.facility_id")
-              .whereRef("tf.temple_id", "=", "t.id")
-              .where("ft.slug", "in", filters.facility)
-              .where("tf.status", "in", ["available", "limited"])
-          )
-        );
+        query = query.where(hasFacility("t.id", filters.facility));
       }
     }
 
@@ -139,13 +116,13 @@ export class GeographyRepository {
    */
   async getDistrictBySlug(stateId: string, slug: string) {
     const db = getDb();
-    const isUuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(slug);
+    const slugIsUuid = isUuid(slug);
 
     const district = await db
       .selectFrom("districts")
       .selectAll()
       .where("state_id", "=", stateId)
-      .where((eb) => (isUuid ? eb.or([eb("slug", "=", slug), eb("id", "=", slug)]) : eb("slug", "=", slug)))
+      .where((eb) => (slugIsUuid ? eb.or([eb("slug", "=", slug), eb("id", "=", slug)]) : eb("slug", "=", slug)))
       .where("status", "=", "active")
       .executeTakeFirst();
 

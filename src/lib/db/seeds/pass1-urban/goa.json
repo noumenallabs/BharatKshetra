@@ -13,10 +13,19 @@
     "latitude": 15.4454,
     "longitude": 73.9669,
     "summary_en": "Shree Mangueshi Temple in Priol is one of Goa's largest and most iconic Hindu temples, serving as the kuladevata of numerous Goud Saraswat Brahmin lineages. Its gleaming white Goan-Maratha architecture is instantly recognizable for its seven-storey octagonal deepastambha (lamp tower) and serene temple tank.",
-    "historical_claim": "Temple records and contemporary Jesuit letters document the lingam's relocation from Kushasthali (Cortalim) to Priol before 1 May 1560 CE; the Peshwas granted Mangeshi village to the shrine in 1739, and a golden kalasha was installed on 17 February 1973.",
+    "historical_claim": "Shri Manguesh temple is Hindu temple in India, located at Mangueshi in Priol, Ponda taluk, Goa. It is at a distance of 1 km from Mardol close to Nagueshi, 21 km from Panaji the capital of Goa, and 26 km from Margao.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mangueshi_Temple",
-    "official_url": "https://shrimangesh.com/"
+    "official_url": "https://shrimangesh.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shri Manguesh temple is Hindu temple in India, located at Mangueshi in Priol , Ponda taluk , Goa. [ 1 ] It is at a distance of 1 km from Mardol close to Nagueshi , 21 km from Panaji the capital of Goa , [ 1 ] and 26 km from Margao .",
+        "source_url": "https://en.wikipedia.org/wiki/Mangueshi_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "633c6547d044a9396889d07da890ee2d46d8ce1af85cd7ab640ba348357d5507"
+      }
+    ]
   },
   {
     "slug": "shree-shantadurga-temple-kavlem",
@@ -51,10 +60,19 @@
     "latitude": 15.407469,
     "longitude": 73.983742,
     "summary_en": "Located in verdant Bandode village near Farmagudi, Shree Nagesh Devasthan is one of the rare major Goan temples that remained at its original site rather than being relocated from the Old Conquests. Dedicated to a swayambhu Shiva lingam, the complex is famed for its palm-fringed tali (water tank) that reflects the inner sanctum's lamps.",
-    "historical_claim": "A stone inscription at the temple dated 1413 CE (Shaka 1335) under Vijayanagara ruler Devaraya records land grants by Mai Shenvi Wagle to Shree Nagesh and Shree Mahalakshmi, while a 1222 CE Savoi-Verem copper plate refers to the deity as Shree Nagnath of Bandivade.",
+    "historical_claim": "Shree Nagesh Devasthan, also known as Nagueshi, is a prominent Hindu temple located in the Antruz (Ponda) region of Goa.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nagueshi",
-    "official_url": "https://www.shreenagesh.org/"
+    "official_url": "https://www.shreenagesh.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shree Nagesh Devasthan , also known as Nagueshi , is a prominent Hindu temple located in the Antruz (Ponda) region of Goa.",
+        "source_url": "https://en.wikipedia.org/wiki/Nagueshi",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "ae1e912d1e8df5c87c3d88f6dec7461c965e905dac884ec4a2609739365db6d5"
+      }
+    ]
   },
   {
     "slug": "shree-ramnath-temple-ramnathi",
@@ -89,10 +107,19 @@
     "latitude": 15.44045,
     "longitude": 73.97253,
     "summary_en": "Celebrated Goan shrine to Mahalasa Narayani, Vishnu's Mohini form, famed for its towering brass deepastambha and Konkan-Portuguese architecture.",
-    "historical_claim": "Rescued from Verna during Portuguese temple demolitions in 1567 and reconsecrated at Mardol in the 17th century.",
+    "historical_claim": "Mahalasa Narayani Temple is a Hindu temple dedicated to the goddess Mohini as Mahalasa, located in Mardol, Ponda, in the Indian state of Goa.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahalasa_Narayani_Temple,_Mardol",
-    "official_url": "https://www.mahalasa.org/"
+    "official_url": "https://www.mahalasa.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mahalasa Narayani Temple is a Hindu temple dedicated to the goddess Mohini as Mahalasa , located in Mardol , Ponda , in the Indian state of Goa .",
+        "source_url": "https://en.wikipedia.org/wiki/Mahalasa_Narayani_Temple,_Mardol",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "b3aaf2d895b631d9e43abe627a688d5af47d8759d854a8eb49dec21ffda8bf95"
+      }
+    ]
   },
   {
     "slug": "kamakshi-shiroda",
@@ -203,10 +230,19 @@
     "latitude": 15.18664,
     "longitude": 74.09484,
     "summary_en": "Major South Goa temple on the Kushawati River bank enshrining Lord Damodar, celebrated for its week-long Shigmo and Gulalotsav.",
-    "historical_claim": "Shifted from Margao to Zambaulim in 1567 by local Mahajans during Portuguese temple demolitions in Salcette.",
+    "historical_claim": "At the time of the Portuguese conquest, Margao was in a flourishing condition and contained many well constructed buildings, such as the Damodar temple.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Damodar_Sansthaan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "At the time of the Portuguese conquest, Margao was in a flourishing condition and contained many well constructed buildings, such as the Damodar temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Damodar_Sansthaan",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "b797a9644f617c1bcbb3501b625f5f4bc859f1611b0828b855511c491b29828b"
+      }
+    ]
   },
   {
     "slug": "saptakoteshwar-narve",
@@ -222,10 +258,19 @@
     "latitude": 15.55389,
     "longitude": 73.93694,
     "summary_en": "Historic Kadamba royal family shrine of Shiva in Narve featuring a rock-cut sanctum, Kaavi wall art, and a carved laterite lamp tower.",
-    "historical_claim": "Relocated from Divar after 1560 demolition and reconstructed on 13 November 1668 by Chhatrapati Shivaji Maharaj.",
+    "historical_claim": "Saptakoteshwar Temple is a Hindu temple, dedicated to Lord shiva at Narve in Goa, India, is considered to be one of the six great sites of temples of Shiva in the Konkan area.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Saptakoteshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Saptakoteshwar Temple is a Hindu temple , dedicated to Lord shiva at Narve in Goa , India, is considered to be one of the six great sites of temples of Shiva in the Konkan area. [ 1 ]",
+        "source_url": "https://en.wikipedia.org/wiki/Saptakoteshwar_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "182e42547b3e5436c86fa0f7465d08de8409f38cb5e51334508e082cd4b85c8a"
+      }
+    ]
   },
   {
     "slug": "mallikarjuna-temple-goa-south-goa",
@@ -412,10 +457,19 @@
     "latitude": 15.638333,
     "longitude": 73.9025,
     "summary_en": "Shri Sharvani Devasthan at Advalpal near Bicholim in North Goa is a serene Goan temple complex dedicated jointly to Goddess Sharvani (a form of Parvati) and Vetoba (Vetal, revered as an aspect of Shiva). Surrounded by lush greenery, the shrine is famed for its traditional Goan deepastambha and vibrant annual zatra.",
-    "historical_claim": "Rooted in northern Goa's ancient village-deity (gramadevata) traditions of Bicholim, maintained across generations by local mahajan communities.",
-    "evidence_level": "C",
+    "historical_claim": "Sharvani Devasthan is the temple of Shri Devi Sharvani (Sharavani) and Vetoba (Vetal).",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sharvani_Devasthan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sharvani Devasthan is the temple of Shri Devi Sharvani (Sharavani) and Vetoba (Vetal).",
+        "source_url": "https://en.wikipedia.org/wiki/Sharvani_Devasthan",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "7921d7bd3ee800c3b3b489fff6551bd4a53727053d6717d7911bcc5500ad109f"
+      }
+    ]
   },
   {
     "slug": "our-lady-of-grace-church-north-goa",
@@ -583,10 +637,19 @@
     "latitude": 15.418793,
     "longitude": 73.94351,
     "summary_en": "Shri Navdurga Devasthan at Madkai in Ponda taluka is one of Goa's most distinctive Shakta shrines, famed for its striking stone idol of Goddess Mahishasuramardini depicted with a noticeably tilted head. Its grand annual Navaratri and Kartik zatra attract devotees from across Goa and the Konkan coast.",
-    "historical_claim": "Historically linked to 16th-century deity migrations in Goa during Portuguese rule, with the Madkai temple preserving centuries-old Goan woodcarving, silver-plated mantapa, and mahajan traditions.",
-    "evidence_level": "B",
+    "historical_claim": "Dedicated to the goddess Navdurga, the deity is venerated across two major locations, Madkai and Kundaim, following historical migrations and administrative splits within the community.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Navdurga_Temple,_Madkai",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to the goddess Navdurga, the deity is venerated across two major locations, Madkai and Kundaim , following historical migrations and administrative splits within the community. [ 1 ]",
+        "source_url": "https://en.wikipedia.org/wiki/Navdurga_Temple,_Madkai",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "ab0a1b459e74c7abb9847b2eaaa2aeb560cdd88454bd33e6ee1a2573051ff424"
+      }
+    ]
   },
   {
     "slug": "our-lady-of-the-immaculate-conception-church-panaji",
@@ -659,10 +722,19 @@
     "latitude": 15.533333,
     "longitude": 73.983333,
     "summary_en": "Shri Betal Temple in Amona village of Bicholim taluka is dedicated to Lord Betal, the warrior-form kshetrapala and Bhairava aspect of Shiva revered as the gramadevata of Amona. The shrine houses a towering standing image of Betal, which is ceremonially paraded on horseback during the village's grand annual festival.",
-    "historical_claim": "Preserves one of Goa's oldest indigenous Vetal-Bhairava cult traditions, with medieval roots in the Bicholim-Ponda hinterlands.",
-    "evidence_level": "C",
+    "historical_claim": "The presiding deity is Betal who is worshiped as a Bhairava form of Shiva in the form of a warrior; normally the idol of Shree Betal is standing in the temple, but during festivals his idol is displayed on a horse back in the village.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shree_Betal_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The presiding deity is Betal who is worshiped as a Bhairava form of Shiva in the form of a warrior; normally the idol of Shree Betal is standing in the temple, but during festivals his idol is displayed on a horse back in the village.",
+        "source_url": "https://en.wikipedia.org/wiki/Shree_Betal_temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "0ac46e846e7486bb20765fec092873f1a4461843d10718aebf0699df1110eb0b"
+      }
+    ]
   },
   {
     "slug": "holy-spirit-church-margao-margao",
@@ -697,10 +769,19 @@
     "latitude": 15.634444,
     "longitude": 73.925,
     "summary_en": "Shri Shantadurga Kalangutkarin Devasthan at Nanoda in Bicholim taluka venerates Goddess Shantadurga in her serene Vishweshwari form, serving as the ancestral kuldevi of families originally from Calangute. Featuring classic Goan temple architecture with a sloped tiled roof and tall white deepastambha, it celebrates lively Navaratri and zatra festivals.",
-    "historical_claim": "Established in the Bicholim hinterlands after devotees shifted the original deity from Calangute in Bardez during the 16th-century Portuguese religious demolitions in Old Conquests Goa.",
-    "evidence_level": "B",
+    "historical_claim": "Shri Shantadurga (Kalangutkarin) Devasthan Nanora is a Hindu temple in Nanoda village, Bicholim taluka in Goa.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shantadurga_Kalangutkarin_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shri Shantadurga (Kalangutkarin) Devasthan Nanora is a Hindu temple in Nanoda village, Bicholim taluka in Goa .",
+        "source_url": "https://en.wikipedia.org/wiki/Shantadurga_Kalangutkarin_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "7895c6cc909571c3baa95c42967e0dc757a6c03903715ddacbbc6b1deaea1feb"
+      }
+    ]
   },
   {
     "slug": "chapel-of-our-lady-of-the-mount-tiswadi-taluk",
@@ -3034,10 +3115,19 @@
     "latitude": 15.387895,
     "longitude": 73.875369,
     "summary_en": "Birla Radha Krishna Mandir at Zuarinagar in Sancoale is a prominent modern Vaishnava temple dedicated to Radha and Krishna, situated near the BITS Pilani Goa campus. Constructed with gleaming white marble in classical North Indian temple architecture, it features landscaped gardens and draws both pilgrims and visitors for Janmashtami and daily aarti.",
-    "historical_claim": "Built by the Birla group as part of the nationwide Birla Mandir philanthropic initiative in Zuarinagar, Sancoale, the temple stands as one of Goa's notable contemporary marble Vaishnava shrines.",
-    "evidence_level": "C",
+    "historical_claim": "The Birla Radha Krishna Mandir in Goa was constructed by the Birla family and inaugurated in 2023.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Birla_Radha_Krishna_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Birla Radha Krishna Mandir in Goa was constructed by the Birla family and inaugurated in 2023.",
+        "source_url": "https://en.wikipedia.org/wiki/Birla_Radha_Krishna_Mandir",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "9ab0ba89837599391a88fe6484b43339a34c8eaaafb65cefb5689f8cb1d1b49c"
+      }
+    ]
   },
   {
     "slug": "bhootkhamb-north-goa",
@@ -3205,10 +3295,19 @@
     "latitude": 15.649,
     "longitude": 73.935,
     "summary_en": "Shri Mahamaya Kalika Devasthan at Kasarpal in Bicholim taluka is one of North Goa's most venerated Shakta shrines and a principal kuldevi temple of the Daivadnya Brahmin community. Set against a tranquil rural backdrop with classic Goan deepastambhas and a richly ornamented sabhamandapa, it celebrates grand Navaratri and Shigmo festivals.",
-    "historical_claim": "Local tradition and Goan temple chronicles trace the Kasarpal Kalika shrine back over 800 years, making it one of the oldest continuously active Devi temples in northern Goa.",
-    "evidence_level": "B",
+    "historical_claim": "Mahamaya Kalika Saunsthan ( Devanagari:श्री संस्थान महामाया कालिका) is a temple complex in Kansarpal village of Bicholim taluka in the state of Goa, which belongs to daijna [ daivadnya ] Brahmins of Gomantak, India. The presiding deity of the temple is Kali, worshipped in the form of Mahamaya.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Kalika_Devasthan_Kasarpal",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mahamaya Kalika Saunsthan ( Devanagari :श्री संस्थान महामाया कालिका) is a temple complex in Kansarpal village of Bicholim taluka in the state of Goa , which belongs to daijna [ daivadnya ] Brahmins of Gomantak, India . [ 1 ] [ 2 ] The presiding deity of the temple is Kali , worshipped in the form of Mahamaya .",
+        "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Kalika_Devasthan_Kasarpal",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "30392a7fb70baa294553aa3f79cb8a8d5a872a836d46c04bbc7ebd5300ea0c95"
+      }
+    ]
   },
   {
     "slug": "mandodari-temple-betki",
@@ -3224,10 +3323,19 @@
     "latitude": 15.506,
     "longitude": 73.99,
     "summary_en": "Shri Mandodari Temple in Betki village near Marcel in Ponda taluka is dedicated to Goddess Mandodari, revered locally as a benevolent water goddess and protector of the village's fertile fields. The peaceful Goan temple complex features a traditional courtyard, tall lamp tower, and hosts vibrant annual village festivals.",
-    "historical_claim": "Preserves a distinctive indigenous Goan village-goddess tradition in the Ponda region, maintained by local communities across centuries.",
-    "evidence_level": "C",
+    "historical_claim": "Shree Mandodari Devasthan completed 102 years of its constitution in 2013 but is of far more ancient foundation.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mandodari_Temple,_Betki",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shree Mandodari Devasthan completed 102 years of its constitution in 2013 but is of far more ancient foundation.",
+        "source_url": "https://en.wikipedia.org/wiki/Mandodari_Temple,_Betki",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "0c4e736e66b4af9d8dfe3dc9c7ca368917217d78a8658eb5a37cb5270d7bc33b"
+      }
+    ]
   },
   {
     "slug": "madhav-govind-rameshwar-temple-agapur",
@@ -3281,10 +3389,19 @@
     "latitude": 15.56954,
     "longitude": 74.16267,
     "summary_en": "Brahma Temple at Bramha Karmali (Nagargao) near Valpoi in Sattari taluka is one of the very few ancient temples in India dedicated to Lord Brahma. Surrounded by tranquil Western Ghats village landscapes, its sanctum enshrines a finely carved black stone Trimurti sculpture depicting a bearded Brahma flanked by Vishnu and Shiva.",
-    "historical_claim": "Art-historical and Goa Tourism records date the temple's black-stone Trimurti Brahma idol to the 12th-century Kadamba period, later relocated to Bramha Karmali during the 16th century.",
-    "evidence_level": "B",
+    "historical_claim": "One of the rare temples in India dedicated to Lord Brahma, this shrine holds exceptional religious significance.",
+    "evidence_level": "A",
     "source_url": "https://goatourism.gov.in/shri-brahma-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "One of the rare temples in India dedicated to Lord Brahma, this shrine holds exceptional religious significance.",
+        "source_url": "https://goatourism.gov.in/shri-brahma-temple/",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "f24daf4f3537f02a139e4fb90a72dd5ed585bba65b325d9aa9c4f450b5a180fe"
+      }
+    ]
   },
   {
     "slug": "lakshmi-narayan-devasthan-kundaim",
@@ -3319,10 +3436,19 @@
     "latitude": 15.446422,
     "longitude": 73.95749,
     "summary_en": "Shri Navdurga Temple at the base of a hill in Dasol Wada, Kundaim is a prominent Shakta shrine revered as the gramadevata of Kundaim village in Ponda taluka. Surrounded by parivardevata shrines for Mahadev, Ganapati, Adinayan, and Grampurush, it hosts an annual Margashirsha jatra and distributes a distinctive prasad of cooked raw rice mixed with lime.",
-    "historical_claim": "Temple chronicles record that Kundaim villagers established this shrine after separating from the joint Madkai-Kundaim Gramasanstha, undergoing a major jirnodhar in 1910 CE with idol consecration in 1913.",
-    "evidence_level": "C",
+    "historical_claim": "Dedicated to the goddess Navdurga, it was set up after separating from the Navdurga Temple, Madkai.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Navdurga_Temple,_Kundaim",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to the goddess Navdurga, it was set up after separating from the Navdurga Temple, Madkai .",
+        "source_url": "https://en.wikipedia.org/wiki/Navdurga_Temple,_Kundaim",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "cbf4e36463d1dd01c09bb78e150baa5f9e01e35f2d5c2cf92bef90df4d490790"
+      }
+    ]
   },
   {
     "slug": "vimleshwar-temple-rivona",
@@ -3376,10 +3502,19 @@
     "latitude": 15.552222,
     "longitude": 73.923889,
     "summary_en": "Shri Lakshmi Narayan Devasthan in Naroa (Narvem), Bicholim taluka is a historic Vaishnava temple dedicated to Lord Vishnu and Goddess Lakshmi. Uniquely governed by hereditary Gujarati mahajans alongside open participation by Goan Hindus, the temple maintains centuries-old daily mahanivedya rituals and annual festivals.",
-    "historical_claim": "Documented in Goa University's Konkani Vishwakosh (Vol. 4, 2000) as having been founded in 1650 CE by Sagasti Shet, a Gujarati merchant who migrated from Diu to Goa.",
-    "evidence_level": "B",
+    "historical_claim": "Lakshmi Narayan Devasthan is a temple situated in the village of Naroa, Bicholim, Goa.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narayan_Devasthan,_Narvem",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Lakshmi Narayan Devasthan is a temple situated in the village of Naroa, Bicholim, Goa . [ 1 ]",
+        "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narayan_Devasthan,_Narvem",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "7ba5d84fad3656574d44370c7e14993a096822c49928cd76d01f17be7463509a"
+      }
+    ]
   },
   {
     "slug": "shri-devki-krishna-ravalnath-temple-marcel",

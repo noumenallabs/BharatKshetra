@@ -13,10 +13,18 @@
     "latitude": 12.942894,
     "longitude": 77.568208,
     "summary_en": "Situated inside Bugle Rock Park in South Bengaluru, enshrining one of the world's largest monolithic granite idols of Nandi.",
-    "historical_claim": "Built in the 16th century (c. 1537 CE) in Vijayanagara style by Kempe Gowda I, founder of Bengaluru.",
+    "historical_claim": "Built in 1537 by Kempe Gowda under the Vijayanagara Empire in the Vijayanagara architectural style.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dodda_Basavana_Gudi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in 1537 by Kempe Gowda under the Vijayanagara Empire in the Vijayanagara architectural style , he also founded the city of Bengaluru.",
+        "source_url": "https://en.wikipedia.org/wiki/Dodda_Basavana_Gudi",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "gavi-gangadhareshwara-temple-bengaluru",
@@ -32,10 +40,18 @@
     "latitude": 12.948194,
     "longitude": 77.563,
     "summary_en": "Rock-cut granite cave temple in Gavipuram famous for its monolithic stone discs and Makara Sankranti solar illumination of the lingam.",
-    "historical_claim": "Constructed in the 16th century CE by Kempe Gowda I and protected under the Karnataka Ancient and Historical Monuments Act, 1961.",
+    "historical_claim": "Built in the 16th century by Kempe Gowda I, the founder of the city.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Gavi_Gangadhareshwara_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in the 16th century by Kempe Gowda I , the founder of the city.",
+        "source_url": "https://en.wikipedia.org/wiki/Gavi_Gangadhareshwara_Temple",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "dodda-ganapathi-temple-basavanagudi",
@@ -70,10 +86,18 @@
     "latitude": 12.975445,
     "longitude": 77.624231,
     "summary_en": "One of Bengaluru's oldest surviving temples, featuring an ornate gopura, carved mandapas, and Karnataka Muzrai administration.",
-    "historical_claim": "Originally founded during the Chola period and extensively expanded during the late Vijayanagara era under Hiriya Kempe Gowda II.",
+    "historical_claim": "Dates back to the Chola period, with major additions made during the late Vijayanagara Empire period under Hiriya Kempe Gowda II.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Halasuru_Someshwara_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the old temples in the city, dating back to the Chola period, and it is dedicated to the Hindu god Shiva . [ 1 ] Major additions or modifications were made during the late Vijayanagara Empire period under the rule of Hiriya Kempe Gowda II.",
+        "source_url": "https://en.wikipedia.org/wiki/Halasuru_Someshwara_Temple",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "iskcon-temple-bengaluru",
@@ -89,10 +113,18 @@
     "latitude": 13.009444,
     "longitude": 77.550833,
     "summary_en": "Perched atop Hare Krishna Hill in Rajajinagar, one of the world's largest Radha-Krishna complexes and founding hub of Akshaya Patra.",
-    "historical_claim": "Inaugurated in May 1997 by the ninth President of India, Shankar Dayal Sharma.",
+    "historical_claim": "Inaugurated in May 1997 by the ninth president of India, Shankar Dayal Sharma.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Bengaluru",
-    "official_url": "https://www.iskconbangalore.org"
+    "official_url": "https://www.iskconbangalore.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In May 1997, Bangalore ISKCON Temple was inaugurated by the ninth president of India , Shankar Dayal Sharma .",
+        "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Bengaluru",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "dharmaraya-swamy-temple-bengaluru",
@@ -108,10 +140,18 @@
     "latitude": 12.9654,
     "longitude": 77.5834,
     "summary_en": "Historic pete-area temple dedicated to Draupadi and the Pandavas, serving as the ritual starting point of the Bengaluru Karaga festival.",
-    "historical_claim": "Over 800 years old, predating Kempe Gowda I's 1530s foundation of Bengaluru with Western Ganga, Pallava, and Vijayanagara elements.",
-    "evidence_level": "B",
+    "historical_claim": "More than 800 years old, predating the 1530 foundation of Bangalore by Kempe Gowda I, displaying Western Ganga, Pallava, and Vijayanagara architectural features.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dharmaraya_Swamy_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple displays architectural features of buildings from the Western Ganga dynasty , the Pallava dynasty , and the Vijayanagara Empire . The temple may be more than 800 years old, the first buildings having been in existence before the current city of Bangalore was founded in 1530 by Kempe Gowda I , when he built a mud fort here.",
+        "source_url": "https://en.wikipedia.org/wiki/Dharmaraya_Swamy_Temple",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "chamundeshwari-temple-mysuru",
@@ -127,10 +167,18 @@
     "latitude": 12.272474,
     "longitude": 76.670611,
     "summary_en": "Crowning Chamundi Hills above Mysuru, this revered Shakti Peetha honors Karnataka's Nada Devi and anchors Mysuru Dasara.",
-    "historical_claim": "Revered in Puranic tradition as Krouncha Pitha, patronized and expanded by the Hoysalas, Vijayanagara rulers, and Mysuru Wodeyars.",
+    "historical_claim": "Original shrine built in the 12th century by the Hoysala Dynasty, with its tower built by the Vijayanagara Empire in the 17th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chamundeshwari_Temple",
-    "official_url": "https://chamundeshwaritemple.in/"
+    "official_url": "https://chamundeshwaritemple.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The original shrine is thought to have been built in the 12th century by the rulers of the Hoysala Dynasty while its tower was probably built by the Rulers of the Vijayanagara Empire in the 17th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Chamundeshwari_Temple",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "srikanteshwara-temple-nanjangud",
@@ -146,10 +194,18 @@
     "latitude": 12.11889,
     "longitude": 76.6925,
     "summary_en": "Standing on the Kapila (Kabini) River in Nanjangud, revered as Dakshina Kashi with a multi-tiered gopuram and Dodda Jatre chariot festival.",
-    "historical_claim": "Protected as ASI Monument N-KA-B159 with a 1517 CE Vijayanagara Kannada inscription and major Wodeyar additions.",
+    "historical_claim": "Its 120-foot gopuram was built in 1845 by Devarajammanni, wife of Krishnaraja Wadiyar III.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Srikanteshwara_Temple,_Nanjangud",
-    "official_url": "https://nanjangudtemple.kar.nic.in"
+    "official_url": "https://nanjangudtemple.kar.nic.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The gopuram (gateway tower), 120 feet tall and built by Devarajammanni, wife of Krishnaraja Wadiyar III in 1845, the temple complex measures 385 feet by 160 feet, covering a total area of 50,000 square feet, making it one of the largest temples in Karnataka.",
+        "source_url": "https://en.wikipedia.org/wiki/Srikanteshwara_Temple,_Nanjangud",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "ranganathaswamy-temple-srirangapatna",
@@ -184,10 +240,18 @@
     "latitude": 12.65944,
     "longitude": 76.64833,
     "summary_en": "Premier Sri Vaishnava center atop Yadugiri hills celebrated for its annual Vairamudi festival and association with Ramanujacharya.",
-    "historical_claim": "Revived and rebuilt with a grant by Hoysala King Vishnuvardhana under Ramanujacharya's guidance, completed in 1104 CE.",
+    "historical_claim": "Revived under Ramanujacharya's guidance and constructed with 5000 Gadyanas sanctioned by Vishnuvardhana, completed in 1104 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Cheluvanarayana_Swamy_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "He revived the Cheluvanarayana Swamy Temple at Melukote. Vishnuvardhana (then Bitti Deva) is said to have embraced Vaishnavism under Ramanujacharya’s guidance. Vishnuvardhana sanctioned 5000 Gadyanas for the construction of the temple which was completed in 1104 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Cheluvanarayana_Swamy_Temple",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "kadri-manjunatha-temple-mangaluru",
@@ -222,10 +286,18 @@
     "latitude": 12.8491,
     "longitude": 74.8432,
     "summary_en": "Situated in Bolara, dedicated to the goddess Shakti from whom Mangaluru derives its name, built in coastal Kerala-Karavali architectural style.",
-    "historical_claim": "Constructed in the 9th century CE by King Kundavarman of the Alupa dynasty under the patronage of Matsyendranath.",
-    "evidence_level": "B",
+    "historical_claim": "Believed to have been built during the 9th century by Kundavarman of the Alupa dynasty under the patronage of Matsyendranath.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mangaladevi_Temple",
-    "official_url": "https://mangaladevitemple.com"
+    "official_url": "https://mangaladevitemple.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is of significant antiquity and is believed to have been built during the 9th century by Kundavarman, the most noted king of the Alupa dynasty , under the patronage of Matsyendranath .",
+        "source_url": "https://en.wikipedia.org/wiki/Mangaladevi_Temple",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "kudroli-gokarnanatheshwara-temple-mangaluru",
@@ -241,10 +313,18 @@
     "latitude": 12.876119,
     "longitude": 74.831554,
     "summary_en": "Major Dravidian-style Shiva temple in central Mangaluru celebrated for its inclusive spiritual heritage and grand Mangaluru Dasara.",
-    "historical_claim": "Built in 1912 by Adhyaksha HoigeBazar Koragappa and consecrated by social reformer and saint Sree Narayana Guru.",
+    "historical_claim": "Built in 1912 by Adhyaksha HoigeBazar Koragappa and consecrated by Narayana Guru.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Gokarnanatheshwara_Temple",
-    "official_url": "http://www.kudroligokarnanatha.com/"
+    "official_url": "http://www.kudroligokarnanatha.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was consecrated by Narayana Guru . It is dedicated to Gokarnanatha, a form of Lord Shiva . This temple was built in 1912 by Adhyaksha HoigeBazar Koragappa.",
+        "source_url": "https://en.wikipedia.org/wiki/Gokarnanatheshwara_Temple",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "chandramauleshwara-temple-unkal",
@@ -260,10 +340,18 @@
     "latitude": 15.376778,
     "longitude": 75.11667,
     "summary_en": "ASI-protected 11th-century Kalyani Chalukya temple in Hubballi featuring a rare square-cross sandhara plan with four cardinal entrances.",
-    "historical_claim": "Completed c. 1085 CE by Bommanna Dandanayaka during the Western (Kalyani) Chalukya era.",
+    "historical_claim": "An 11th-century monument from the Kalyana Chalukyan era, dated through inscriptions, architectural style, and iconographic details.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chandramauleshwara_Temple,_Unkal",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Chandramouleshwar is a monument from the Kalyana Chalukyan era. It lacks a foundation inscription, and its date thus has to be indirectly inferred by other inscriptions that mention it, architectural style and iconographic details. According to Dakhy and Meister – scholars known for their encyclopedia on India temple architecture and history, these factors suggest that \"a date no later than the eighties of the 11th century seems admissible\".",
+        "source_url": "https://en.wikipedia.org/wiki/Chandramauleshwara_Temple,_Unkal",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "renuka-yellamma-temple-saundatti",
@@ -298,10 +386,18 @@
     "latitude": 17.33642,
     "longitude": 76.826178,
     "summary_en": "Revered Lingayat shrine in Kalaburagi housing the samadhi of Shri Sharana Basaveshwara and famed for its Dasoha tradition.",
-    "historical_claim": "Dedicated to Lingayat saint Sharana Basaveshwara, with the shrine complex documented in archival photography by 1887–1888 CE.",
-    "evidence_level": "B",
+    "historical_claim": "Dedicated to Shri Sharanabassappa, a 12th century Lingayat saint and philosopher.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sharana_Basaveshwara_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to a Lingayat religious teacher and philosopher, Shri Sharanabassappa, a Lingayat saint of the 12th century known for his Dasoha (Giving is earning) and Kayaka",
+        "source_url": "https://en.wikipedia.org/wiki/Sharana_Basaveshwara_Temple",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "aghoreshwara-temple-ikkeri",
@@ -355,10 +451,18 @@
     "latitude": 13.002427,
     "longitude": 76.093359,
     "summary_en": "Located in the heart of Hassan, giving the city its name and uniquely opening its sanctum to devotees only once a year during Deepavali.",
-    "historical_claim": "Built in the Hoysala architectural tradition during the 12th century CE, traditionally attributed to chieftain Sanjeeva Krishnappa Nayaka.",
-    "evidence_level": "B",
+    "historical_claim": "Believed to have been constructed in the 12th century CE by local chieftain Sanjeeva Krishnappa Nayaka.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Hasanamba_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is believed that the temple was constructed by a local chieftain Sanjeeva Krishnappa Nayaka in the 12th century CE, although the exact date is unknown.",
+        "source_url": "https://en.wikipedia.org/wiki/Hasanamba_Temple",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "harihareshwara-temple-harihar",
@@ -374,10 +478,18 @@
     "latitude": 14.5125,
     "longitude": 75.802778,
     "summary_en": "Hoysala temple near the Tungabhadra River enshrining composite deity Harihara with lathe-turned pillars and Kannada inscription slabs.",
-    "historical_claim": "Constructed c. 1223–1224 CE by commander Polalva under Hoysala King Vira Narasimha II, with 1268 CE additions.",
+    "historical_claim": "Built in c. 1223–1224 CE by Polalva, a commander and minister of Hoysala Empire King Vira Narasimha II, with additions in 1268 CE by Soma, a commander of King Narasimha III.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Harihareshwara_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in c. 1223 – 1224 CE by Polalva, a commander and minister of the Hoysala Empire King Vira Narasimha II . In 1268 CE, Soma, a commander of King Narasimha III of the same dynasty made some additions.",
+        "source_url": "https://en.wikipedia.org/wiki/Harihareshwara_Temple",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "badami-cave-temples-bagalkote",
@@ -393,10 +505,18 @@
     "latitude": 15.91833,
     "longitude": 75.68417,
     "summary_en": "Red sandstone rock-cut caves overlooking Agastya Lake in ancient Vatapi representing the earliest surviving Hindu temple architecture in the Deccan.",
-    "historical_claim": "Excavated in the 6th century CE by the Early Badami Chalukyas, anchored by King Mangalesha's 578 CE Old Kannada inscription in Cave 3.",
+    "historical_claim": "Examples of Indian rock-cut Badami Chalukya architecture, with the earliest caves dating from the 6th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Badami_cave_temples",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The caves are important examples of Indian rock-cut architecture , especially Badami Chalukya architecture , and the earliest date from the 6th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Badami_cave_temples",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "virupaksha-temple-pattadakal",
@@ -431,10 +551,18 @@
     "latitude": 14.54333,
     "longitude": 74.31639,
     "summary_en": "Ancient coastal Shiva shrine in Gokarna housing the revered Atmalinga, counted among Karnataka's seven Muktisthalas and Paadal Petra Sthalams.",
-    "historical_claim": "First constructed around 345–365 CE by Mayurasharma of the Kadamba dynasty and praised in 6th–7th century Tamil Tevaram hymns.",
+    "historical_claim": "One of the 275 paadal petra sthalam temples expounded in the 6th–7th century Tamil Shaivite text Tevaram by the Nayanars.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahabaleshwar_Temple,_Gokarna",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the 275 paadal petra sthalam temples expounded in the Tevaram , a sacred Tamil Shaivite text written during the 6th-7th centuries by the poet-saints called the Nayanars .",
+        "source_url": "https://en.wikipedia.org/wiki/Mahabaleshwar_Temple,_Gokarna",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "dharmasthala-manjunatha-temple",
@@ -488,10 +616,18 @@
     "latitude": 13.418,
     "longitude": 75.252,
     "summary_en": "Historic temple of Goddess Sharadamba on the Tunga river within Sringeri Sharada Peetham, the southern cardinal Advaita Vedanta monastery.",
-    "historical_claim": "Founded in the 8th century by Adi Shankara, restored after a 1791 raid, and consecrated in its present stone structure in 1916.",
+    "historical_claim": "An 8th-century temple established by Adi Shankara, who also established his first Peetham and monastery at the site.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sringeri_Sharadamba_Temple",
-    "official_url": "https://www.sringeri.net/"
+    "official_url": "https://www.sringeri.net/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Sharadamba Temple is an 8th-century temple, established by Adi Shankara , who also established his first Peetham and monastery at the site.",
+        "source_url": "https://en.wikipedia.org/wiki/Sringeri_Sharadamba_Temple",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "banashankari-amma-temple-badami",
@@ -507,10 +643,18 @@
     "latitude": 15.88722,
     "longitude": 75.705,
     "summary_en": "Ancient Shakta shrine in the Tilakaaranya forest near Badami dedicated to Goddess Shakambhari, tutelary deity of the Chalukyas and Devanga weavers.",
-    "historical_claim": "Originally built by the Badami Chalukyas in the 7th century CE, with the present Vijayanagara-style structure rebuilt in the 18th century.",
+    "historical_claim": "Original temple dated by historians to the 7th century CE (603 CE), while the present refurbished structure was built in 1750 by Maratha chieftain Parusharam Agale.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Banashankari_Amma_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Historians have dated the original temple to the 7th century CE - the Kalyani Chalukya period to Jagadekamalla I in 603 CE (according to epigraphic inscriptions) who installed the image of the goddess. The present refurbished temple was built in 1750, by Parusharam Agale, a Maratha chieftain.",
+        "source_url": "https://en.wikipedia.org/wiki/Banashankari_Amma_Temple",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "kotilingeshwara-temple-kolar",
@@ -526,10 +670,18 @@
     "latitude": 12.99519,
     "longitude": 78.29581,
     "summary_en": "Contemporary Shaiva complex in Kammasandra featuring a 108-foot Shivalinga, a 35-foot Nandi, and lakhs of votive lingas across 15 acres.",
-    "historical_claim": "Established in 1980 by Swami Sambashiva Murthy in Kammasandra with the aim of installing one crore Shivalingas.",
-    "evidence_level": "B",
+    "historical_claim": "Initiated and constructed in 1980 by Swami Sambha Shiva Murthy.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kotilingeshwara",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1980, the temple was initiated and constructed by Swami Sambha Shiva Murthy.",
+        "source_url": "https://en.wikipedia.org/wiki/Kotilingeshwara",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "bhoga-nandeeshwara-temple",
@@ -697,10 +849,18 @@
     "latitude": 14.1667,
     "longitude": 75.0333,
     "summary_en": "Situated in the Malnad town of Sagara in Shivamogga district, Sri Marikamba Temple is a deeply revered Shakti shrine dedicated to Goddess Marikamba, the tutelary deity of the town. The temple is renowned for the grand Sagara Marikamba Jatre held once every three years, drawing hundreds of thousands of devotees from across Malnad and coastal Karnataka.",
-    "historical_claim": "Established during the reign of the Keladi Nayakas (16th–17th century) as a guardian Shakti shrine for Sagara, with ongoing community patronage.",
-    "evidence_level": "C",
+    "historical_claim": "Built during the 16th-century reign of Venkatappa Nayaka of the Keladi and Ikkeri kingdom, whose family deity was Marikamba.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Marikamba_Temple,_Sagara",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in the center of the city during the reign of Venkatappa Nayaka who ruled over Keladi and Ikkeri kingdom during the 16th century. Marikamba was the family deity of the Nayakas of Keladi .",
+        "source_url": "https://en.wikipedia.org/wiki/Marikamba_Temple,_Sagara",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
   },
   {
     "slug": "padutirupathi-karnataka",
@@ -716,10 +876,18 @@
     "latitude": 13.215556,
     "longitude": 74.9925,
     "summary_en": "Revered as 'Padutirupathi' (Western Tirupati), Sri Venkataramana Temple in Karkala is one of the foremost Gowda Saraswat Brahmin (GSB) Vaishnava temples in coastal Karnataka. The temple features a grand copper-roofed sanctuary, ornate wooden carvings, and hosts the celebrated annual Laksha Deepotsava and Car Festival (Rathotsava).",
-    "historical_claim": "Consecrated on April 25, 1537 CE by Gowda Saraswat Brahmin settlers who migrated from Goa to coastal Karnataka under the patronage of the Bhairarasa rulers of Karkala.",
-    "evidence_level": "C",
+    "historical_claim": "Completed in the mid-14th century by Goud Saraswat Brahmins in Vastu Shastra architectural style.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sri_Venkataramana_Temple,_Karkala",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Architecture Type Vastu Shastra Creator Goud Saraswat Brahmins Completed mid-14th century",
+        "source_url": "https://en.wikipedia.org/wiki/Sri_Venkataramana_Temple,_Karkala",
+        "retrieved_at": "2026-12-20T09:03:14Z"
+      }
+    ]
   },
   {
     "slug": "chaturmukha-basadi-udupi",
@@ -868,10 +1036,18 @@
     "latitude": 12.914189,
     "longitude": 77.59333,
     "summary_en": "Crowning a five-acre granite hillock in Jayanagar 9th Block, Bengaluru, Ragigudda Sri Prasanna Anjaneya Swamy Temple is one of the city's most prominent Hanuman temples. Alongside the hilltop Hanuman sanctum, the complex features shrines to Rama-Sita-Lakshmana, Shiva, Ganesha, and a grand carved Trimurti relief on the hillside boulders. Hanuman Jayanti is celebrated over twelve days.",
-    "historical_claim": "Established in 1969 by the Sri Prasanna Anjaneya Swamy Trust around a traditional hillock shrine associated with local folklore of a heap of ragi (finger millet) turned to stone.",
-    "evidence_level": "C",
+    "historical_claim": "Formed in 1969 and registered in 1972.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ragigudda_Anjaneya_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was formed in 1969 and registered in 1972.",
+        "source_url": "https://en.wikipedia.org/wiki/Ragigudda_Anjaneya_Temple",
+        "retrieved_at": "2026-12-20T09:03:15Z"
+      }
+    ]
   },
   {
     "slug": "ganesha-temple-bengaluru-urban",
@@ -8552,10 +8728,18 @@
     "latitude": 12.849217,
     "longitude": 74.845288,
     "summary_en": "The historic Shakti temple that gave the coastal city of Mangaluru its name, Mahathobara Sri Mangaladevi Temple stands in Bolara in classic Kerala–Tulunadu sloping-roof architectural style. Devotees especially throng the temple during Navaratri (Mangaluru Dasara), when the goddess is worshipped in nine distinct forms culminating in a grand rathotsava.",
-    "historical_claim": "Built in the 9th century CE by King Kundavarma of the Alupa dynasty under the guidance of Nath yogis Matsyendranath and Gorakhnath, as recorded in coastal Karnataka chronicles.",
-    "evidence_level": "B",
+    "historical_claim": "Believed to have been built during the 9th century by Kundavarman of the Alupa dynasty under the patronage of Matsyendranath.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mangaladevi_Temple",
-    "official_url": "https://www.mangaladevitemple.com/"
+    "official_url": "https://www.mangaladevitemple.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is of significant antiquity and is believed to have been built during the 9th century by Kundavarman, the most noted king of the Alupa dynasty , under the patronage of Matsyendranath .",
+        "source_url": "https://en.wikipedia.org/wiki/Mangaladevi_Temple",
+        "retrieved_at": "2026-12-20T09:03:16Z"
+      }
+    ]
   },
   {
     "slug": "kudupu-ananthapadmanabha-temple-dakshina-kannada",
@@ -10300,10 +10484,18 @@
     "latitude": 15.3502,
     "longitude": 75.1376,
     "summary_en": "Prominent Advaita spiritual center and samadhi shrine in Old Hubballi dedicated to the revered 19th–20th century saint Sadguru Siddharoodha Maharaj.",
-    "historical_claim": "Houses the 1929 samadhi of Siddharoodha Swami (1836–1929), a renowned Shaivite Advaita master honored with a 2024 India Post commemorative stamp.",
+    "historical_claim": "Houses the samadhi of Sri Siddharudha Swami in Hubli Matha, beside the samadhi of his disciple Gurunatharudha.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Siddharudha_Swami",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "He had a devoted disciple, Gurunatharudha. His samadhi is just beside the samadhi of Sri Siddharudha Swami in Hubli Matha.",
+        "source_url": "https://en.wikipedia.org/wiki/Siddharudha_Swami",
+        "retrieved_at": "2026-12-20T09:03:17Z"
+      }
+    ]
   },
   {
     "slug": "kapileshwar-temple-belagavi",
@@ -10357,10 +10549,18 @@
     "latitude": 14.0061,
     "longitude": 75.6742,
     "summary_en": "Ancient river-confluence temple near Shivamogga situated at the sangam where the Tunga and Bhadra rivers unite to form the Tungabhadra.",
-    "historical_claim": "Built in the non-ornate Hoysala architectural style within a historic pilgrimage settlement alongside an 8th-century Sangamesvara shrine and Kudali Matha.",
+    "historical_claim": "A 12th-century Shiva temple in Kudli built as an early non-ornate Hoysala construction in simpler Vesara style.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Koodli",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Rameshvara temple is a 12th-century Shiva temple in Kudli, Shimoga district, Karnataka India. It is an early non-ornate, Hoysala construction with simpler Vesara style.",
+        "source_url": "https://en.wikipedia.org/wiki/Rameshvara_Temple,_Koodli",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
   },
   {
     "slug": "sai-baba-temple-dakshina-kannada",
@@ -12333,10 +12533,18 @@
     "latitude": 15.38758,
     "longitude": 75.71718,
     "summary_en": "Celebrated by art historians as the pinnacle of Kalyani Chalukya temple architecture, the Kasivisvesvara Temple at Lakkundi features twin facing shrines—one dedicated to Shiva and a smaller eastern shrine to Surya—connected by an open platform. Its dark-schist doorways, lathe-turned pillars, and ornate stepped Vesara tower exhibit extraordinary filigree-like carving.",
-    "historical_claim": "Constructed in the 11th century CE during the Western (Kalyani) Chalukya dynasty with later 12th-century Hoysala additions, and protected today by the Archaeological Survey of India.",
+    "historical_claim": "One of the best illustrations of the fully developed Kalyana Chalukya style of Hindu architecture.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kasivisvesvara_Temple,_Lakkundi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Kasivisvesvara temple is one of the best illustrations of fully developed Kalyana Chalukya style of Hindu architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Kasivisvesvara_Temple,_Lakkundi",
+        "retrieved_at": "2026-12-20T09:03:18Z"
+      }
+    ]
   },
   {
     "slug": "mahadeva-temple-itagi",
@@ -12390,10 +12598,18 @@
     "latitude": 13.09585,
     "longitude": 76.00401,
     "summary_en": "Situated 16 km from Hassan, the Lakshmi Devi Temple at Doddagaddavalli is the only surviving Chatushkuta (four-shrined) temple of the Hoysala Empire. Built in soapstone around a shared central hall, its four sanctums house Mahalakshmi, Kali (flanked by dramatic vetala sculptures), Bhutanatha Linga, and Vishnu, topped by Kadamba-Nagara stepped towers.",
-    "historical_claim": "Constructed in 1113 CE during the reign of Hoysala king Vishnuvardhana by the merchant Kullahana Rahuta and his wife Sahaja Devi, as documented in an Old Kannada inscription at the temple.",
+    "historical_claim": "Built in 1113 CE by the wealthy merchant Kalhana Ravuta and his wife Sahaja Devi during the reign of Hoysala King Vishnuvardhana.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Devi_Temple,_Doddagaddavalli",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Lakshmi Devi temple was built in 1113 CE by a wealthy merchant Kalhana Ravuta and his wife Sahaja Devi during the reign of the famous Hoysala King Vishnuvardhana.",
+        "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Devi_Temple,_Doddagaddavalli",
+        "retrieved_at": "2026-12-20T09:03:19Z"
+      }
+    ]
   },
   {
     "slug": "veera-narayana-temple-belavadi",
@@ -12732,10 +12948,18 @@
     "latitude": 12.958318,
     "longitude": 77.656547,
     "summary_en": "Shivoham Shiva Temple on Old Airport Road in Bengaluru is renowned for its towering 65-foot seated white statue of Lord Shiva set against a sculpted Himalayan backdrop, accompanied by a 32-foot Ganesha idol. Attracting roughly 500,000 visitors annually, it hosts massive Maha Shivaratri celebrations and replica Jyotirlinga yatra shrines.",
-    "historical_claim": "Constructed and consecrated in 1995 by AiR (Atman in Ravi) and the AiR Humanitarian Trust, the temple was originally known as the Kemp Fort Shiva Temple.",
-    "evidence_level": "C",
+    "historical_claim": "Formerly known as the Shiv Mandir, the temple was consecrated by the Shankaracharya of Sringeri on 26 February 1995, with the murti of Shiva created by sculptor Kashinath.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shivoham_Shiva_Temple",
-    "official_url": "https://shivohamshivatemple.org/"
+    "official_url": "https://shivohamshivatemple.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Formerly known as the Shiv Mandir, the temple was consecrated by the Shankaracharya of Sringeri on 26 February 1995. The murti of Shiva was created by the sculptor Kashinath.",
+        "source_url": "https://en.wikipedia.org/wiki/Shivoham_Shiva_Temple",
+        "retrieved_at": "2026-12-20T09:03:19Z"
+      }
+    ]
   },
   {
     "slug": "kashi-vishweshwar-temple-kadugodi-bengaluru",
@@ -12827,10 +13051,18 @@
     "latitude": 12.8757,
     "longitude": 74.8378,
     "summary_en": "Kudroli Shri Bhagavathi Kshetra in Kodialbail, Mangaluru, is a revered Shakta temple uniquely enshrining fourteen forms of Goddess Bhagavathi worshipped under three principal names. The temple is renowned for its coastal wooden architecture and vibrant Bharani and Navaratri festivals.",
-    "historical_claim": "Documented on Wikipedia and local Tulu Nadu chronicles, the shrine possesses an approximately 800-year history as a major Bhagavathi centre in Mangaluru.",
-    "evidence_level": "C",
+    "historical_claim": "The temple has an 800-year-old history and is noted for the worship of 14 Goddesses Bhagavathi under three different names.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kudroli_Bhagavathi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple has an 800-year-old history and this is the only temple where 14 Goddesses Bhagavathi are worshiped in three different names",
+        "source_url": "https://en.wikipedia.org/wiki/Kudroli_Bhagavathi_Temple",
+        "retrieved_at": "2026-12-20T09:03:20Z"
+      }
+    ]
   },
   {
     "slug": "brahma-baidarkala-garadi-kshetra-dakshina-kannada",
@@ -13131,10 +13363,18 @@
     "latitude": 12.2125,
     "longitude": 76.90361,
     "summary_en": "Sri Gunja Narasimhaswamy Temple at Tirumakudalu Narasipura in Mysuru district stands near the sacred Triveni Sangama confluence of the Kaveri, Kapila, and mythical Spatika rivers. Celebrated in the Skanda Purana as a Trimakuta Kshetra and host to South India's triennial Kumbha Mela, the temple features a tall Vijayanagara-style gopura and pillared mandapas.",
-    "historical_claim": "Mentioned in the Skanda Purana as a Trimakuta Kshetra, Tirumakudalu Narasipura's Gunja Narasimhaswamy Temple flourished under Vijayanagara and Mysore Wadiyar patronage along the Kaveri–Kapila confluence.",
-    "evidence_level": "C",
+    "historical_claim": "Dates to the 16th century under the Vijayanagara Empire, built in Dravidian style.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Thirumakudalu_Narasipura",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple dates back to about the 16th rule of the Vijayanagara Empire and is built in typical dravidian style with an imposing gopura (tower) over the entrance gate ( mahadwara )",
+        "source_url": "https://en.wikipedia.org/wiki/Gunja_Narasimha_Swamy_Temple,_Tirumakudal_Narasipura",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
   },
   {
     "slug": "shri-kalika-devi-temple-sirsangi-belagavi",
@@ -13283,10 +13523,18 @@
     "latitude": 13.004448,
     "longitude": 77.569496,
     "summary_en": "Sri Gangamma Devi Temple is a popular Shakta temple located on 2nd Temple Street near Kadu Malleshwara Temple in Malleshwaram, northwestern Bengaluru. Dedicated to Goddess Gangamma as a Nada Devathe alongside subsidiary shrines for Ganesha, Subramanya, and the Navagrahas, the temple anchors Malleshwaram's celebrated annual Gangamma Jathre.",
-    "historical_claim": "The annual Malleshwaram Gangamma Jathre has been celebrated continuously since 1928, and the permanent temple structure on 2nd Temple Street was consecrated in 2004.",
-    "evidence_level": "C",
+    "historical_claim": "The annual Gangamma jathre in Bangalore has been held in and around the Malleshwara area since 1928, and a permanent temple was consecrated in honor of the Goddess in 2004.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sri_Gangamma_Devi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The annual Gangamma jathre (Religious fair and festival) is held in various places across India and the event in Bangalore has been held in and around Malleshwara area since 1928. [ 1 ] A permanent temple was consecrated in honor of the Goddess in the year 2004.",
+        "source_url": "https://en.wikipedia.org/wiki/Sri_Gangamma_Devi_Temple",
+        "retrieved_at": "2026-12-20T09:03:21Z"
+      }
+    ]
   },
   {
     "slug": "ghati-subramanya-temple-doddaballapura",
@@ -13758,10 +14006,18 @@
     "latitude": 13.10645,
     "longitude": 78.326599,
     "summary_en": "The Ramalingeshwara Group of Temples at Avani in Kolar district is an ornate Dravidian Shaiva complex comprising shrines dedicated to Ramalingeshwara, Lakshmanalingeshwara, Bharatalingeshwara, and Shatrughnalingeshwara. Celebrated for its finely sculpted Nolamba-era granite reliefs and pillared mandapas, the town is also linked in local tradition to Valmiki's ashrama.",
-    "historical_claim": "According to the Archaeological Survey of India, the core temples are 10th-century Nolamba dynasty constructions partially renovated by the Cholas, with the main mandapa and rajagopuram added by Vijayanagara kings; protected by the ASI as a Monument of National Importance.",
+    "historical_claim": "According to the Archaeological Survey of India (ASI), the temple is an ornate 10th-century Nolamba dynasty construction partially renovated by the Chola dynasty, with the main Mandapam and Rajagopuram built by the Vijayanagara kings, and is protected by the ASI as a monument of national importance.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ramalingeshwara_group_of_temples,_Avani",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the Archaeological Survey of India (ASI), the temple is an ornate 10th-century Nolamba dynasty construction which was partially renovated later by the Chola dynasty.The Vijayanagara kings built the main Mandapam and Rajagopuram. [ 1 ] The temple is protected by the Archaeological Survey of India as a monument of national importance.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramalingeshwara_group_of_temples,_Avani",
+        "retrieved_at": "2026-12-20T09:03:22Z"
+      }
+    ]
   },
   {
     "slug": "kurudumale-maha-ganapathi-temple-kolar",
@@ -13796,10 +14052,18 @@
     "latitude": 12.636667,
     "longitude": 77.326667,
     "summary_en": "Sri Revanasiddeshwara Swamy Temple sits atop Revanasiddeshwara Betta (SRS Betta) at 935 metres elevation in Avverahalli, about 15 km from Ramanagara. Reached via a steep rock-cut stairway passing Renukamba temple at the base and Bheemeshwari midway, the hilltop cave-shrine is a major Veerashaiva and Shaiva pilgrimage centre.",
-    "historical_claim": "Documented in Karnataka gazetteer and Wikipedia records as a traditional Shaiva pilgrimage hill dedicated to the Veerashaiva acharya and Shiva manifestation Revanasiddeshwara.",
-    "evidence_level": "C",
+    "historical_claim": "According to tradition, Revana Siddeshwara lived on the mountain at Averahalli near Ramanagara in Karnataka during his Mission Shivabhakti campaign, and the site is regarded as a holy shivakshetra.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Revanasiddeshwara_Betta",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Revana Siddeshwara, throughout their Mission Shivabhakti campaign, once lived on a mountain at Averahalli near Ramanagara in Karnataka. That place is even currently called a holy shivakshetra [Shiva place].",
+        "source_url": "https://en.wikipedia.org/wiki/Revanasiddeshwara_Betta",
+        "retrieved_at": "2026-12-20T09:03:21Z"
+      }
+    ]
   },
   {
     "slug": "ranganatha-swamy-temple-magadi-ramanagara",
@@ -13853,10 +14117,18 @@
     "latitude": 12.963917,
     "longitude": 74.81,
     "summary_en": "Shree Vishnumurthy Temple in Kulai, Dakshina Kannada is an ancient coastal Karnataka temple dedicated to Lord Vishnu as Vishnumurthy. Celebrated locally for its historic sanctity and community harmony, the temple underwent major restoration in 2022 with broad local participation.",
-    "historical_claim": "Local tradition and regional press accounts date the original temple structure to around 800 years ago, with a documented community-supported renovation completed in 2022.",
-    "evidence_level": "C",
+    "historical_claim": "The temple is an 800-year-old structure that was renovated in 2022 through joint contributions from both Muslims and Hindus.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shree_Vishnumurthy_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is an 800-year-old structure. In 2022 both Muslims and Hindus have come together to contribute and renovate the temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Shree_Vishnumurthy_Temple",
+        "retrieved_at": "2026-12-20T09:03:21Z"
+      }
+    ]
   },
   {
     "slug": "sri-parashakthi-kshetra-madyar",
@@ -16212,6 +16484,1129 @@
     "historical_claim": "Mapped in OpenStreetMap (node/2061399095) as an active Vaishnava temple dedicated to Lakshmi Janardhana situated at Yermal near Uchila in Udupi district.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Uchila,_Udupi_district",
+    "official_url": null
+  },
+  {
+    "slug": "ramesvara-temple-narasamangala",
+    "name_en": "Ramesvara Temple, Narasamangala",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "chamarajanagar",
+    "locality_en": "Narasamangala",
+    "presiding_deity": "Shiva (Ramesvara)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 11.803342,
+    "longitude": 76.859362,
+    "summary_en": "Hindu Shiva shrine dedicated to Ramesvara in Narasamangala, Chamarajanagar district of southern Karnataka.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q97440914",
+    "official_url": null
+  },
+  {
+    "slug": "shree-siddheshwar-mandir-balni-karwar",
+    "name_en": "Shree Siddheshwar Mandir, Balni",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "uttara-kannada",
+    "locality_en": "Balni, Karwar",
+    "presiding_deity": "Siddheshwar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 14.898196,
+    "longitude": 74.282825,
+    "summary_en": "Shree Siddheshwar Mandir is a local Shiva shrine in Balni village near Karwar in Uttara Kannada district, Karnataka.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q24913112",
+    "official_url": null
+  },
+  {
+    "slug": "chennakesava-temple-anekere",
+    "name_en": "Chennakesava Temple, Anekere",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "hassan",
+    "locality_en": "Anekere",
+    "presiding_deity": "Chennakesava (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 12.911053,
+    "longitude": 76.341932,
+    "summary_en": "Dedicated to Chennakesava, this Vaishnava temple serves worshippers in Anekere village of Hassan district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q117006374",
+    "official_url": null
+  },
+  {
+    "slug": "chennakesava-temple-channarayapatna",
+    "name_en": "Chennakesava Temple, Channarayapatna",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "hassan",
+    "locality_en": "Channarayapatna",
+    "presiding_deity": "Chennakesava (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 12.901037,
+    "longitude": 76.391169,
+    "summary_en": "Located in the town of Channarayapatna in Hassan district, this temple honours Vishnu in his form as Chennakesava.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q117006412",
+    "official_url": null
+  },
+  {
+    "slug": "saumyakeshava-temple-nagamangala",
+    "name_en": "Saumyakeshava Temple, Nagamangala",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "mandya",
+    "locality_en": "Nagamangala",
+    "presiding_deity": "Saumyakeshava (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 12.819444,
+    "longitude": 76.753611,
+    "summary_en": "A soapstone trikutachala Vaishnava shrine in Nagamangala, Mandya district, enshrining a six-foot image of Keshava and protected by the Archaeological Survey of India.",
+    "historical_claim": "Constructed in the 12th century at Nagamangala by the rulers of the Hoysala empire.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Saumyakeshava_Temple,_Nagamangala",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Saumyakeshava temple (also spelt Sauymakesava or Soumyakeshava ) at Nagamangala was constructed in the 12th century by the rulers of the Hoysala empire .",
+        "source_url": "https://en.wikipedia.org/wiki/Saumyakeshava_Temple,_Nagamangala",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
+  },
+  {
+    "slug": "lakshminarasimha-temple-javagal",
+    "name_en": "Lakshminarasimha Temple, Javagal",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "hassan",
+    "locality_en": "Javagal",
+    "presiding_deity": "Lakshmi Narasimha",
+    "tradition": "narasimha",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 13.301,
+    "longitude": 76.060083,
+    "summary_en": "Built in Hoysala style in Javagal, Hassan district, this triple-shrine temple is dedicated to Lakshminarasimha, Sridhara, and Venugopala and is known for over 100 carved panels.",
+    "historical_claim": "Completed between 1250 and 1260 CE by King Vira Someshwara of the Hoysala Empire.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Lakshminarasimha_Temple,_Javagal",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was completed between 1250 and 1260 CE by King Vira Someshwara of the Hoysala Empire .",
+        "source_url": "https://en.wikipedia.org/wiki/Lakshminarasimha_Temple,_Javagal",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
+  },
+  {
+    "slug": "nimishamba-temple-srirangapatna",
+    "name_en": "Nimishamba Temple, Srirangapatna",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "mandya",
+    "locality_en": "Ganjam, Srirangapatna",
+    "presiding_deity": "Nimishamba (Parvati)",
+    "tradition": "shakta",
+    "setting": "river",
+    "prominence": "standard",
+    "latitude": 12.418786,
+    "longitude": 76.710672,
+    "summary_en": "Overlooking the Cauvery river at Ganjam near Srirangapatna in Mandya district, this Devi shrine worships Goddess Nimishamba alongside sanctums for Aksheeswara Shiva and Lakshminarayana.",
+    "historical_claim": "Probably built during the reign of Raja Wadiyar I (1610–38 A.D.) who ascended the Mysore throne at Srirangapatna.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Nimishamba",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is probable that the temple might have been built during the reign of Raja Wadiyar I (1610–38 A.D.) who ascended the Mysore throne at Srirangapatna.",
+        "source_url": "https://en.wikipedia.org/wiki/Nimishamba",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
+  },
+  {
+    "slug": "kedareshwara-temple-halebidu",
+    "name_en": "Kedareshwara Temple, Halebidu",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "hassan",
+    "locality_en": "Halebidu",
+    "presiding_deity": "Ishwara (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 13.209028,
+    "longitude": 75.997667,
+    "summary_en": "Standing near the Hoysaleswara complex in Halebidu, Hassan district, this star-planned soapstone trikuta temple of Hoysala architecture is dedicated to Shiva and protected by the ASI.",
+    "historical_claim": "Constructed by Hoysala King Veera Ballala II (r. 1173–1220 CE) and his Queen Ketaladevi.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Kedareshwara_Temple,_Halebidu",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was constructed by Hoysala King Veera Ballala II (r. 1173–1220 CE) and his Queen Ketaladevi, and the main deity is Ishwara (another name for the Hindu god Shiva ).",
+        "source_url": "https://en.wikipedia.org/wiki/Kedareshwara_Temple,_Halebidu",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
+  },
+  {
+    "slug": "shri-hirebeera-temple-hegde",
+    "name_en": "Shri Hirebeera Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "uttara-kannada",
+    "locality_en": "Hegde",
+    "presiding_deity": "Hirebeera",
+    "tradition": "smarta",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 14.468958,
+    "longitude": 74.419712,
+    "summary_en": "Village Hindu shrine in Hegde, Uttara Kannada district, catalogued on Wikidata as Shri Hirebeera Temple.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q24934940",
+    "official_url": null
+  },
+  {
+    "slug": "someshwara-temple-lakshmeswar",
+    "name_en": "Someshwara Temple, Lakshmeswar",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "gadag",
+    "locality_en": "Lakshmeswar",
+    "presiding_deity": "Shiva (Someshwara)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 15.126194,
+    "longitude": 75.473556,
+    "summary_en": "Shaiva shrine dedicated to Someshwara in the town of Lakshmeswar in Gadag district, northern Karnataka.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q106081535",
+    "official_url": null
+  },
+  {
+    "slug": "galaganatha-temple-2-aihole",
+    "name_en": "Galaganatha Temple 2, Aihole",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bagalkot",
+    "locality_en": "Aihole, Hungund",
+    "presiding_deity": "Shiva (Galaganatha)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 16.010583,
+    "longitude": 75.879,
+    "summary_en": "One of the Galaganatha group Hindu shrines located at Aihole in Hungund taluk of Bagalkot district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q66598395",
+    "official_url": null
+  },
+  {
+    "slug": "ambigergudi-western-temple-bagalkot",
+    "name_en": "AmbigerGudi Temple Complex - Western Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bagalkot",
+    "locality_en": "Bagalkot",
+    "presiding_deity": "Unknown",
+    "tradition": "smarta",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 16.019472,
+    "longitude": 75.884167,
+    "summary_en": "Western shrine of the AmbigerGudi temple complex in Bagalkot district, documented as a Wikidata heritage entry.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q66597967",
+    "official_url": null
+  },
+  {
+    "slug": "chennakeshava-temple-hullekere",
+    "name_en": "Chennakeshava Temple, Hullekere",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "hassan",
+    "locality_en": "Hullekere, Arasikere",
+    "presiding_deity": "Vishnu (Chennakeshava)",
+    "tradition": "vaishnava",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 13.19105,
+    "longitude": 76.366085,
+    "summary_en": "Single-shrine soapstone Vaishnava temple in Hullekere village of Arasikere taluk, Hassan district, protected by the Karnataka division of the Archaeological Survey of India.",
+    "historical_claim": "Built in 1163 A.D. by a minister of Hoysala empire king Narasimha I.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Hullekere",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in 1163 A.D. by a minister of Hoysala empire king Narasimha I .",
+        "source_url": "https://en.wikipedia.org/wiki/Chennakeshava_Temple,_Hullekere",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
+  },
+  {
+    "slug": "arakeshvara-temple-hole-alur",
+    "name_en": "Arakeshvara Temple, Hole Alur",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "chamarajanagar",
+    "locality_en": "Hole Alur",
+    "presiding_deity": "Shiva (Arakeshvara)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 11.968066,
+    "longitude": 76.987765,
+    "summary_en": "Western Ganga-style Shiva shrine at Hole Alur in Chamarajanagar district, noted for circular pillar bas-reliefs and protected as a monument of national importance by the ASI.",
+    "historical_claim": "Constructed by King Butuga II around 949 A.D. to celebrate his victory over the Cholas of Tanjore in the battle of Takkolam.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Arakeshvara_Temple,_Hole_Alur",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was constructed by King Butuga II around 949 A.D. to celebrate his victory over the Cholas of Tanjore in the historically important battle of Takkolam .",
+        "source_url": "https://en.wikipedia.org/wiki/Arakeshvara_Temple,_Hole_Alur",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
+  },
+  {
+    "slug": "teru-malleshvara-temple-hiriyur",
+    "name_en": "Teru Malleshvara Temple, Hiriyur",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "chitradurga",
+    "locality_en": "Hiriyur",
+    "presiding_deity": "Shiva (Teru Malleshvara)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 13.95,
+    "longitude": 76.62,
+    "summary_en": "Dravidian-style Shaiva temple in Hiriyur on the right bank of the Vedavati River, distinguished by a tall gopura and entrance hall ceiling murals from the Shivpurana and Ramayana.",
+    "historical_claim": "Built around c.1466 during the rule of the Vijayanagara Empire.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Teru_Malleshvara_Temple,_Hiriyur",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple dates built around c.1466, during rule of the Vijayanagara Empire .",
+        "source_url": "https://en.wikipedia.org/wiki/Teru_Malleshvara_Temple,_Hiriyur",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
+  },
+  {
+    "slug": "someshvara-temple-haranhalli",
+    "name_en": "Someshvara Temple, Haranhalli",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "hassan",
+    "locality_en": "Haranhalli",
+    "presiding_deity": "Shiva (Someshvara)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 13.247389,
+    "longitude": 76.226278,
+    "summary_en": "Hoysala Vesara-style Shiva temple on the eastern edge of Haranhalli in Hassan district, raised on a pallavi-style jagati with a stellate main shrine and ASI state protection.",
+    "historical_claim": "Completed in the 1230s in Vesara-style Hoysala architecture by three brothers, Peddanna Heggade, Sovanna and Kesanna.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Someshvara_Temple,_Haranhalli",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Both temples reflect a Vesara-style Hoysala architecture , share similar design ideas and features, and were completed in the 1230s by three wealthy brothers – Peddanna Heggade, Sovanna and Kesanna.",
+        "source_url": "https://en.wikipedia.org/wiki/Someshvara_Temple,_Haranhalli",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
+  },
+  {
+    "slug": "mallikarjuna-temple-basaralu",
+    "name_en": "Mallikarjuna Temple, Basaralu",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "mandya",
+    "locality_en": "Basaralu",
+    "presiding_deity": "Shiva (Mallikarjuna)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 12.710224,
+    "longitude": 76.816956,
+    "summary_en": "Ornate trikuta Hoysala Shiva temple standing on a jagati platform in Basaralu near Nagamangala, Mandya district, protected as a monument of national importance by the ASI.",
+    "historical_claim": "Built by Harihara Dhannayaka around 1234 A.D. during the rule of Hoysala Empire King Vira Narasimha II.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Mallikarjuna_Temple,_Basaralu",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built by Harihara Dhannayaka around 1234 A.D. during the rule of the Hoysala Empire King Vira Narasimha II .",
+        "source_url": "https://en.wikipedia.org/wiki/Mallikarjuna_Temple,_Basaralu",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
+  },
+  {
+    "slug": "galaganatha-temples-aihole",
+    "name_en": "Galaganatha Temples, Aihole",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bagalkot",
+    "locality_en": "Aihole",
+    "presiding_deity": "Shiva (Galaganatha)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 16.010583,
+    "longitude": 75.879,
+    "summary_en": "Shiva shrine cluster known as the Galaganatha Temples at Aihole in Bagalkot district of northern Karnataka.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q66598383",
+    "official_url": null
+  },
+  {
+    "slug": "jambulinga-temple-bagalkot",
+    "name_en": "Jambulinga Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bagalkot",
+    "locality_en": "Badami Taluk",
+    "presiding_deity": "Shiva (Jambulinga)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 15.950112,
+    "longitude": 75.815976,
+    "summary_en": "Jambulinga shrine venerating Lord Shiva within Badami Taluk in Karnataka's Bagalkot district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q97440566",
+    "official_url": null
+  },
+  {
+    "slug": "kadasiddesvara-temple-bagalkot",
+    "name_en": "Kadasiddesvara Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bagalkot",
+    "locality_en": "Badami Taluk",
+    "presiding_deity": "Shiva (Kadasiddesvara)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 15.95039,
+    "longitude": 75.816031,
+    "summary_en": "Dedicated to Kadasiddesvara, this Shaiva temple stands in Badami Taluk of Bagalkot district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q97440567",
+    "official_url": null
+  },
+  {
+    "slug": "papanatha-temple-bagalkot",
+    "name_en": "Papanatha Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bagalkot",
+    "locality_en": "Badami Taluk",
+    "presiding_deity": "Shiva (Papanatha)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 15.947539,
+    "longitude": 75.816346,
+    "summary_en": "Papanatha Temple is a Shiva place of worship situated in Badami Taluk, Bagalkot district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q97440571",
+    "official_url": null
+  },
+  {
+    "slug": "hazara-rama-temple-vijayanagara",
+    "name_en": "Hazara Rama Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "vijayanagara",
+    "locality_en": "Vijayanagara",
+    "presiding_deity": "Rama",
+    "tradition": "rama",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 15.317779,
+    "longitude": 76.468803,
+    "summary_en": "Vaishnava shrine consecrated to Lord Rama in Karnataka's Vijayanagara district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q68286065",
+    "official_url": null
+  },
+  {
+    "slug": "basavanna-temple-aihole",
+    "name_en": "Basavanna Temple, Aihole",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bagalkot",
+    "locality_en": "Aihole, Hungund Taluk",
+    "presiding_deity": "Nandi (Basavanna)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 16.0205,
+    "longitude": 75.881083,
+    "summary_en": "Located in Aihole under Hungund Taluk, this temple honors Basavanna in Bagalkot district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q66619211",
+    "official_url": null
+  },
+  {
+    "slug": "lad-khan-temple-bagalkot",
+    "name_en": "Lad Khan Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bagalkot",
+    "locality_en": "Bagalkot",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 16.019911,
+    "longitude": 75.881239,
+    "summary_en": "Hindu temple known as Lad Khan Temple, situated in Bagalkot district of northern Karnataka.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q3517573",
+    "official_url": null
+  },
+  {
+    "slug": "mallikarjuna-temple-complex-aihole",
+    "name_en": "Mallikarjuna Temple Complex, Aihole",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bagalkot",
+    "locality_en": "Aihole, Hungund Taluk",
+    "presiding_deity": "Shiva (Mallikarjuna)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 16.019472,
+    "longitude": 75.884167,
+    "summary_en": "Aihole's Mallikarjuna Temple Complex is a Shaiva shrine group in Hungund Taluk, Bagalkot district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q66457024",
+    "official_url": null
+  },
+  {
+    "slug": "bhutanatha-group-of-temples-badami",
+    "name_en": "Bhutanatha Group of Temples, Badami",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bagalkot",
+    "locality_en": "Badami",
+    "presiding_deity": "Shiva (Bhutanatha)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "flagship",
+    "latitude": 15.920833,
+    "longitude": 75.687778,
+    "summary_en": "Shaiva temple complex standing east of Agastya Lake in Badami, comprising the East Bhutanatha and North Mallikarjuna groups protected by the Archaeological Survey of India.",
+    "historical_claim": "7th to 12th century Hindu temple complex situated to the east of Agastya lake in Badami.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Bhutanatha_group_of_temples,_Badami",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Bhutanatha group of temples are 7th to 12th century Hindu temples to the east of Agastya lake in Badami , Karnataka state, India .",
+        "source_url": "https://en.wikipedia.org/wiki/Bhutanatha_group_of_temples,_Badami",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
+  },
+  {
+    "slug": "shri-guru-kottureshwara-temple-kotturu",
+    "name_en": "Shri Guru Kottureshwara Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "vijayanagara",
+    "locality_en": "Kotturu",
+    "presiding_deity": "Guru Kottureshwara (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 14.82,
+    "longitude": 76.219722,
+    "summary_en": "Shaiva shrine in Kotturu, Vijayanagara district, venerating Saint Kottureshwara across four mathas and renowned for its annual Rathothsava car festival and Karthikotsava.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Shri_Guru_Kottureshwara_Temple",
+    "official_url": null
+  },
+  {
+    "slug": "ambigergudi-temple-complex-bagalkot",
+    "name_en": "AmbigerGudi Temple Complex - Easternmost Monument",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bagalkot",
+    "locality_en": "Bagalkot",
+    "presiding_deity": "Hindu Deity",
+    "tradition": "smarta",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 16.019722,
+    "longitude": 75.884306,
+    "summary_en": "Historic Hindu temple monument in Bagalkot district, Karnataka, recorded in Wikidata as the easternmost structure of the AmbigerGudi Temple Complex.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q66541984",
+    "official_url": null
+  },
+  {
+    "slug": "achyutaraya-temple-vijayanagara",
+    "name_en": "Achyutaraya Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "vijayanagara",
+    "locality_en": "Vijayanagara",
+    "presiding_deity": "Hindu Deity",
+    "tradition": "smarta",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 15.332114,
+    "longitude": 76.470156,
+    "summary_en": "Hindu shrine located in Vijayanagara district of Karnataka, catalogued on Wikidata as Achyutaraya Temple.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q68284409",
+    "official_url": null
+  },
+  {
+    "slug": "shri-bande-mahakali-temple-bengaluru",
+    "name_en": "Shri Bande Mahakali Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bengaluru-urban",
+    "locality_en": "Bengaluru",
+    "presiding_deity": "Mahakali",
+    "tradition": "shakta",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 12.948783,
+    "longitude": 77.558383,
+    "summary_en": "Dedicated to Goddess Mahakali, Shri Bande Mahakali Temple is a neighbourhood Shakta shrine situated in Bengaluru, Karnataka.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q138836905",
+    "official_url": null
+  },
+  {
+    "slug": "nannesvara-temple-lakkundi",
+    "name_en": "Nannesvara Temple, Lakkundi",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "gadag",
+    "locality_en": "Lakkundi",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 15.387361,
+    "longitude": 75.716556,
+    "summary_en": "An 11th-century Shiva shrine in Lakkundi village of Gadag district, standing immediately west of the Kasivisvesvara Temple and protected by the Archaeological Survey of India.",
+    "historical_claim": "An 11th-century Hindu temple in Lakkundi, notable as the earliest known imperial-style temple of the Kalyana Chalukyas.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Nannesvara_Temple,_Lakkundi",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Nannesvara Temple , also referred to as the Nanneshvara temple, is an 11th-century Hindu temple in Lakkundi , Gadag district, Karnataka. It is notable for being the earliest known imperial-style temple of the Kalyana Chalukyas",
+        "source_url": "https://en.wikipedia.org/wiki/Nannesvara_Temple,_Lakkundi",
+        "retrieved_at": "2026-12-20T09:03:11Z"
+      }
+    ]
+  },
+  {
+    "slug": "eshwara-temple-kengeri-bengaluru",
+    "name_en": "Eshwara Temple, Kengeri",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bengaluru-urban",
+    "locality_en": "Kengeri, Bengaluru",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 12.932074,
+    "longitude": 77.57342,
+    "summary_en": "Also known as Prasanna Someswara Temple, this Shaiva shrine stands near Kote Anjaneya Swamy Temple in Kengeri, Bengaluru.",
+    "historical_claim": "Dates back to the period of the Chola king Rajendra Chola around 1050 AD.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Eshwara_Temple,_Kengeri,_Bengaluru",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dates back to the Chola king Rajendra Chola 's Period (1050 AD).",
+        "source_url": "https://en.wikipedia.org/wiki/Eshwara_Temple,_Kengeri,_Bengaluru",
+        "retrieved_at": "2026-12-20T09:03:12Z"
+      }
+    ]
+  },
+  {
+    "slug": "kanakachalapathi-temple-kanakagiri",
+    "name_en": "Kanakachalapathi Temple, Kanakagiri",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "koppal",
+    "locality_en": "Kanakagiri",
+    "presiding_deity": "Vishnu (Kanakachalapathi)",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 15.55,
+    "longitude": 76.4,
+    "summary_en": "Situated in the town of Kanakagiri in Koppal district, this Vishnu temple features spacious mantapas, massive Yali pillars, and three tiered gopuras.",
+    "historical_claim": "Built in Dravidian architecture of the Vijayanagara era.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Kanakachalapathi_Temple,_Kanakagiri",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Kanakachalapathi temple is an example of Dravidian architecture of the Vijayanagara era .",
+        "source_url": "https://en.wikipedia.org/wiki/Kanakachalapathi_Temple,_Kanakagiri",
+        "retrieved_at": "2026-12-20T09:03:12Z"
+      }
+    ]
+  },
+  {
+    "slug": "kadu-malleshwara-temple-malleshwaram-bengaluru",
+    "name_en": "Kadu Malleshwara Temple",
+    "name_local": "ಕಾಡು ಮಲ್ಲೇಶ್ವರ",
+    "state_slug": "karnataka",
+    "district_slug": "bengaluru-urban",
+    "locality_en": "Malleshwaram, Bengaluru",
+    "presiding_deity": "Shiva (Mallikarjuna)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 13.004966,
+    "longitude": 77.571446,
+    "summary_en": "Located in Bengaluru's Malleshwaram locality, Kadu Malleshwara Temple worships Shiva as Mallikarjun and draws large gatherings during annual Shivaratri celebrations.",
+    "historical_claim": "Developed in 1669 A.D. (17th century) in Dravidian style by Venkoji, step-brother of the Maratha King Shivaji.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Kadu_Malleshwara_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was developed in the 17th century A.D. (1669 A.D.) by Venkoji, the step-brother of the Maratha King Shivaji in Dravidian style of architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Kadu_Malleshwara_Temple",
+        "retrieved_at": "2026-12-20T09:03:12Z"
+      }
+    ]
+  },
+  {
+    "slug": "kote-jalakantheshwara-temple-bengaluru",
+    "name_en": "Kote Jalakantheshwara Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bengaluru-urban",
+    "locality_en": "Kalasipalya, Bengaluru",
+    "presiding_deity": "Jalakantheshwara (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 12.96142,
+    "longitude": 77.576486,
+    "summary_en": "Standing near Kalasipalya Bus Stand in Bengaluru, this Shaiva shrine houses three distinct sanctums for Jalakantheshwara, Parvathi, and Kailashnathar.",
+    "historical_claim": "Dates back to the Chola era and was later renovated by Kempegowda.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Kote_Jalakantheshwara_temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple dates back to the Chola era and was renovated by Kempegowda .",
+        "source_url": "https://en.wikipedia.org/wiki/Kote_Jalakantheshwara_temple",
+        "retrieved_at": "2026-12-20T09:03:12Z"
+      }
+    ]
+  },
+  {
+    "slug": "ranganathaswamy-temple-chikkapete-bengaluru",
+    "name_en": "Ranganathaswamy Temple, Bengaluru",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bengaluru-urban",
+    "locality_en": "Chikkapete, Bengaluru",
+    "presiding_deity": "Ranganathaswamy",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 12.970261,
+    "longitude": 77.579325,
+    "summary_en": "Vaikhanasa Vaishnava shrine in Bengaluru's Chikkapete area dedicated to Ranganathaswamy with Bhudevi and Neela Devi, hosting annual Chaitra Rathotsavam and Vaikuntha Ekadasi festivals.",
+    "historical_claim": "Built in the Vijayanagara style of architecture with carved granite pillars reminiscent of Hoysala influence, dating back to the 16th century.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Ranganathaswamy_Temple,_Bengaluru",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ranganathaswamy Temple , in Chikkapete, is an ancient and famous Hindu Vaikhanasa temple in Bangalore , Karnataka , India , dating back to the 16th century C.E dedicated to Lord Ranganathaswamy . The temple is built in the Vijayanagara style of architecture and has beautifully carved granite pillars reminiscent of Hoysala influence.",
+        "source_url": "https://en.wikipedia.org/wiki/Ranganathaswamy_Temple,_Bengaluru",
+        "retrieved_at": "2026-12-20T09:03:12Z"
+      }
+    ]
+  },
+  {
+    "slug": "someshwara-temple-kolar",
+    "name_en": "Someshwara Temple, Kolar",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "kolar",
+    "locality_en": "Kolar",
+    "presiding_deity": "Someshwara (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 13.137467,
+    "longitude": 78.138152,
+    "summary_en": "An ornate Dravidian-style Shiva temple in Kolar protected by the Archaeological Survey of India, noted for its tall brick-and-stucco gopuram, pillared mukhamantapa, and carved granite Kalyana mantapa.",
+    "historical_claim": "The Archaeological Survey of India dates the temple to the early Vijayanagara Empire rule of the 14th century, while Michell dates it to about the 17th century.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Someshwara_Temple,_Kolar",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Michell dates the temple to about the 17th century, but the Archaeological Survey of India dates the temple to the early Vijayanagara Empire rule of the 14th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Someshwara_Temple,_Kolar",
+        "retrieved_at": "2026-12-20T09:03:12Z"
+      }
+    ]
+  },
+  {
+    "slug": "yoga-nandeeshwara-temple-nandi-hills",
+    "name_en": "Yoga Nandeeshwara Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "chikkaballapura",
+    "locality_en": "Nandi Hills",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "hill",
+    "prominence": "standard",
+    "latitude": 13.3686,
+    "longitude": 77.6837,
+    "summary_en": "Dedicated to Shiva, this hilltop shrine sits atop Nandi Hills (Nandidurg) in Chikkaballapura district, Karnataka.",
+    "historical_claim": "Yoga Nandeeshwara Temple dates back to the Chola's Period.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Yoga_Nandeeshwara_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Yoga Nandeeshwara Temple is a Hindu temple in Nandi Hills or Nandidurg, Chikkaballapur district, Karnataka , India , is a dedicated to the Lord Shiva . It dates back to the Chola's Period.",
+        "source_url": "https://en.wikipedia.org/wiki/Yoga_Nandeeshwara_Temple",
+        "retrieved_at": "2026-12-20T09:03:12Z"
+      }
+    ]
+  },
+  {
+    "slug": "shiva-temple-narayanapur",
+    "name_en": "Shiva Temple, Narayanapur",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bidar",
+    "locality_en": "Narayanapur, Bidar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 17.858346,
+    "longitude": 76.974583,
+    "summary_en": "A trikutachala Shiva temple in Narayanapur village near Basavakalyan, showcasing Kalyani Chalukyan carvings including Salabhanjika figures and floral ceiling motifs.",
+    "historical_claim": "Completed in the 11th century, the temple is a showcase of Kalyani Chalukyan architecture.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Shiva_temple,_Narayanapur",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Completed 11th century The Shiva temple in Narayanapur village in Bidar district . [ 1 ] The temple is about 4 km from Basavakalyan town. [ 2 ] The temple is a showcase of Kalyani Chalukyan architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Shiva_temple,_Narayanapur",
+        "retrieved_at": "2026-12-20T09:03:12Z"
+      }
+    ]
+  },
+  {
+    "slug": "shri-manik-prabhu-devasthanam-maniknagar",
+    "name_en": "Shri Manik Prabhu Devasthanam",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bidar",
+    "locality_en": "Manik Nagar, Humnabad",
+    "presiding_deity": "Manik Prabhu",
+    "tradition": "smarta",
+    "setting": "river",
+    "prominence": "standard",
+    "latitude": 17.781594,
+    "longitude": 77.113241,
+    "summary_en": "Situated at the confluence of the Viraja and Guru Ganga rivulets on the outskirts of Humnabad, this shrine is dedicated to Manik Prabhu, revered as an incarnation of Dattatreya.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Shri_Manik_Prabhu_Devasthanam",
+    "official_url": null
+  },
+  {
+    "slug": "mailar-mallanna-temple-khanapur",
+    "name_en": "Mailar Mallanna Temple",
+    "name_local": "ಮೈಲಾರ ಮಲ್ಲಣ್ಣಾ ದೇವಾಲಯ",
+    "state_slug": "karnataka",
+    "district_slug": "bidar",
+    "locality_en": "Khanapur (Mailar), Bhalki",
+    "presiding_deity": "Khandoba (Shiva Mailar Mallanna)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 17.9529,
+    "longitude": 77.386,
+    "summary_en": "Dedicated to Khandoba worshipped as Shiva Mailar Mallanna, this temple stands in Khanapur village along the Bidar-Udgir Road in Bhalki taluka.",
+    "historical_claim": "Established in the 15th century in Vijayanagara architectural style under the Vijayanagara Empire.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Mailar_Mallanna_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Architecture Style Vijayanagara architecture Founder Vijayanagara Empire Creator Vijayanagara Empire Established 15th Century",
+        "source_url": "https://en.wikipedia.org/wiki/Mailar_Mallanna_Temple",
+        "retrieved_at": "2026-12-20T09:03:12Z"
+      }
+    ]
+  },
+  {
+    "slug": "papnash-shiva-temple-bidar",
+    "name_en": "Papnash Shiva Temple",
+    "name_local": "ಪಾಪನಾಶ ಶಿವ ದೇವಾಲಯ",
+    "state_slug": "karnataka",
+    "district_slug": "bidar",
+    "locality_en": "Bidar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 17.9286,
+    "longitude": 77.4918,
+    "summary_en": "Located in Bidar, this trikuta Shiva shrine features an ancient stepped kalyani tank and hosts large annual Maha Shivaratri gatherings.",
+    "historical_claim": "Origins date to the 12th-century Kalyana Chalukya period, with later architectural modifications during the Bahmani Sultanate era.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Papnash_Shiva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple's origins date to the Kalyana Chalukya period (12th century), as documented in the Karnataka District Gazetteer: Bidar . [ 1 ] It underwent modifications during the Bahmani Sultanate era, evident in its blended architectural features.",
+        "source_url": "https://en.wikipedia.org/wiki/Papnash_Shiva_Temple",
+        "retrieved_at": "2026-12-20T09:03:12Z"
+      }
+    ]
+  },
+  {
+    "slug": "kukke-subramanya-temple-subramanya",
+    "name_en": "Kukke Subramanya Temple",
+    "name_local": "ಕುಕ್ಕೆ ಸುಬ್ರಹ್ಮಣ್ಯ",
+    "state_slug": "karnataka",
+    "district_slug": "dakshina-kannada",
+    "locality_en": "Subramanya, Kadaba",
+    "presiding_deity": "Subrahmanya (Kartikeya)",
+    "tradition": "kaumara",
+    "setting": "river",
+    "prominence": "flagship",
+    "latitude": 12.66,
+    "longitude": 75.61,
+    "summary_en": "Major Kaumara pilgrimage centre on the banks of the Kumaradhara River at the foothills of Kumara Parvatha, revered as Adi Subrahmanya and noted for Sarpa Dosha rituals.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Kukke_Subramanya_Temple",
+    "official_url": null
+  },
+  {
+    "slug": "iswara-temple-jalasangvi",
+    "name_en": "Iswara Temple, Jalasangvi",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bidar",
+    "locality_en": "Jalasangvi, Humnabad",
+    "presiding_deity": "Shiva (Iswara)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 17.831203,
+    "longitude": 77.176375,
+    "summary_en": "Star-planned Kalyani Chalukya Shiva temple beside the village tank in Jalasangvi, celebrated for its Salabhanjika sculptures and the Shasana Sundari epigraph carving.",
+    "historical_claim": "Built during the reign of emperor Vikramaditya VI of the Kalyana Chalukya dynasty according to inscriptions found at the temple.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Iswara_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the inscriptions found the temple was built during the reign of the celebrated emperor Vikramaditya VI of Kalyana Chalukya dynasty.",
+        "source_url": "https://en.wikipedia.org/wiki/Iswara_Temple",
+        "retrieved_at": "2026-12-20T09:03:12Z"
+      }
+    ]
+  },
+  {
+    "slug": "hikkal-venkataramana-swamy-temple-tumakuru",
+    "name_en": "Hikkal Venkataramana Swamy Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "tumakuru",
+    "locality_en": "Urdigere Taluk, Tumakuru",
+    "presiding_deity": "Venkataramana Swamy (Srinivasa)",
+    "tradition": "vaishnava",
+    "setting": "hill",
+    "prominence": "local",
+    "latitude": 13.330278,
+    "longitude": 77.245556,
+    "summary_en": "Reached via stone steps winding through forest boulders in Urdigere Taluk, this hilltop sanctuary enshrines Srinivasa as Hikkallappa alongside Sridevi and Bhudevi.",
+    "historical_claim": "An idol of Balaji presented by the Tirumala Tirupathi Devasthanam was installed in 1999.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Hikkal",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There is also an idol of Balaji, which was installed in 1999. It was presented by the Tirumala Tirupathi Devasthanam (TTD) of Andhra Pradesh",
+        "source_url": "https://en.wikipedia.org/wiki/Hikkal",
+        "retrieved_at": "2026-12-20T09:03:12Z"
+      }
+    ]
+  },
+  {
+    "slug": "chowdeshwari-temple-dasarighatta",
+    "name_en": "Chowdeshwari Temple, Dasarighatta",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "tumakuru",
+    "locality_en": "Dasarighatta, Tiptur",
+    "presiding_deity": "Chowdeshwari Devi (Sri Ramalinga Chowdeswari Ammanavaru)",
+    "tradition": "shakta",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 13.278278,
+    "longitude": 76.477917,
+    "summary_en": "Dedicated to Sri Ramalinga Chowdeswari Ammanavaru in Dasarighatta near Tiptur, drawing devotees for Tuesday special pujas, Navaratri rituals, and the Chowdeshwari Devi Fair.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Chowdeshwari_Temple",
+    "official_url": null
+  },
+  {
+    "slug": "vijayanarayana-temple-gundlupet",
+    "name_en": "Vijayanarayana Temple, Gundlupet",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "chamarajanagar",
+    "locality_en": "Gundlupet, Chamarajanagar",
+    "presiding_deity": "Vijayanarayana (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 11.80843,
+    "longitude": 76.6894,
+    "summary_en": "Vaishnava shrine in Gundlupet featuring a garbhagriha, sukhanasi, navaranga, ornate pillared mandapa, and an entrance lined with yali pillars.",
+    "historical_claim": "Dates back to the 10th century rule of the Western Ganga Dynasty, with continued patronage up to the 15th century Vijayanagara period.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Vijayanarayana_Temple,_Gundlupet",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple dates back to the 10th century rule of the Western Ganga Dynasty , though it has received continuous patronage from later kingdoms as well, up to the 15th century Vijayanagara period.",
+        "source_url": "https://en.wikipedia.org/wiki/Vijayanarayana_Temple,_Gundlupet",
+        "retrieved_at": "2026-12-20T09:03:13Z"
+      }
+    ]
+  },
+  {
+    "slug": "narasimha-jharni-cave-temple-bidar",
+    "name_en": "Narasimha Jharni Cave Temple",
+    "name_local": "ನರಸಿಂಹ ಝರನಿ",
+    "state_slug": "karnataka",
+    "district_slug": "bidar",
+    "locality_en": "Mangalpet, Bidar",
+    "presiding_deity": "Narasimha",
+    "tradition": "narasimha",
+    "setting": "cave",
+    "prominence": "standard",
+    "latitude": 17.9031,
+    "longitude": 77.5439,
+    "summary_en": "Excavated inside a 300-metre tunnel beneath the Manichoola hill range near Bidar, where devotees wade through water to reach the sanctum of swayambhu Narasimha.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Narasimha_Jharni",
+    "official_url": null
+  },
+  {
+    "slug": "matsya-narayana-temple-bengaluru",
+    "name_en": "Sri Matsya Narayana Temple",
+    "name_local": null,
+    "state_slug": "karnataka",
+    "district_slug": "bengaluru-urban",
+    "locality_en": "Omkar Hills, Bengaluru",
+    "presiding_deity": "Matsya Narayana (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "hill",
+    "prominence": "standard",
+    "latitude": 12.966667,
+    "longitude": 77.633333,
+    "summary_en": "Situated within Omkar Ashram at Omkar Hills in Bengaluru, dedicated to Vishnu's first incarnation Matsya and celebrating Matsya Jayanti annually.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Matsya_Narayana_Temple,_Bengaluru",
     "official_url": null
   }
 ]

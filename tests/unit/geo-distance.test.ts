@@ -1,7 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
 import {
-  directionsUrl,
   formatDistance,
   haversineKm,
   totalPathDistanceKm,
@@ -57,15 +56,6 @@ describe("formatDistance", () => {
   it("returns an empty string for invalid input", () => {
     assert.equal(formatDistance(Number.NaN), "");
     assert.equal(formatDistance(-1), "");
-  });
-});
-
-describe("directionsUrl", () => {
-  it("builds a Google Maps destination link from coordinates", () => {
-    assert.equal(
-      directionsUrl({ lat: 17.1, lng: 78.25, label: "Temple" }),
-      "https://www.google.com/maps/dir/?api=1&destination=17.1,78.25",
-    );
   });
 });
 

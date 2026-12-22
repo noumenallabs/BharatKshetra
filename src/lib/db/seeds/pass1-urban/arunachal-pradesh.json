@@ -13,10 +13,19 @@
     "latitude": 27.6567,
     "longitude": 94.7058,
     "summary_en": "Early medieval granite temple ruins atop a hillock at Likabali overlooking the Brahmaputra plains in Lower Siang.",
-    "historical_claim": "Attributed to 13th–14th-century Chutia kings and unearthed during systematic archaeological excavations in 1968–1971.",
+    "historical_claim": "Malinithan is an archaeological site containing the ruins of an early medieval period temple on the northern bank of the Brahmaputra River in the Indian state of Arunachal Pradesh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Malinithan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Malinithan is an archaeological site containing the ruins of an early medieval period temple on the northern bank of the Brahmaputra River in the Indian state of Arunachal Pradesh .",
+        "source_url": "https://en.wikipedia.org/wiki/Malinithan",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "6c9893f4c3bfcc8248861005aa232767d79d1505d8d4dfaaa94e4a63f5b6e52f"
+      }
+    ]
   },
   {
     "slug": "parshuram-kund-lohit",
@@ -32,10 +41,19 @@
     "latitude": 27.8775,
     "longitude": 96.35917,
     "summary_en": "Major Hindu riverine pilgrimage site dedicated to Sage Parashurama on the lower Lohit River, drawing vast Makar Sankranti crowds.",
-    "historical_claim": "The original kund was buried by the 1950 Assam earthquake, after which river boulders formed a new natural kund.",
+    "historical_claim": "Parshuram Kund is a Hindu pilgrimage site in the Lohit district of Arunachal Pradesh, India. It is situated on the Brahmaputra plateau in the lower reaches of the Lohit River and about 48 km from Tezu in Lohit district of Arunachal Pradesh, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Parshuram_Kund",
-    "official_url": "https://lohit.nic.in/tourist-place/parshuram-kund/"
+    "official_url": "https://lohit.nic.in/tourist-place/parshuram-kund/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Parshuram Kund is a Hindu pilgrimage site in the Lohit district of Arunachal Pradesh , India . [ 1 ] It is situated on the Brahmaputra plateau in the lower reaches of the Lohit River and about 48 km from Tezu in Lohit district of Arunachal Pradesh , India.",
+        "source_url": "https://en.wikipedia.org/wiki/Parshuram_Kund",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "c9812771c1a6ec4809855c853438a27c1468e766da90e1b9d5b54f9a77ccbf46"
+      }
+    ]
   },
   {
     "slug": "akashiganga-temple-likabali",

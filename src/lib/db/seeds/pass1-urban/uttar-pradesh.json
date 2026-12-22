@@ -13,10 +13,18 @@
     "latitude": 27.504748,
     "longitude": 77.669754,
     "summary_en": "Major pilgrimage complex in Mathura marking the traditional birthplace of Krishna with Keshavdeva, Garbh Griha, and Bhagavata Bhavan shrines.",
-    "historical_claim": "Aurangzeb razed the earlier Keshavdeva shrine in 1670; the modern temple complex broke ground in 1953 and completed in 1982.",
+    "historical_claim": "Construction of the modern Krishna Janmasthan temple complex started in October 1953 and was completed in February 1982.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Krishna_Janmasthan_Temple_Complex",
-    "official_url": "https://www.shrikrishnajanmasthan.com/"
+    "official_url": "https://www.shrikrishnajanmasthan.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The construction of the temple complex was started in October 1953 with leveling of lands and completed in February 1982.",
+        "source_url": "https://en.wikipedia.org/wiki/Krishna_Janmasthan_Temple_Complex",
+        "retrieved_at": "2026-12-20T09:18:10Z"
+      }
+    ]
   },
   {
     "slug": "dwarkadhish-temple-mathura",
@@ -222,10 +230,18 @@
     "latitude": 26.7956,
     "longitude": 82.1943,
     "summary_en": "Grand Nagara-style temple complex in Ayodhya marking the traditional birthplace of Rama, enshrining the Balak Ram idol.",
-    "historical_claim": "Groundbreaking took place on 5 August 2020, and the Balak Ram idol was consecrated on 22 January 2024.",
+    "historical_claim": "The Shri Ram Janmbhoomi Teerth Kshetra trust began the first phase of construction of the Ram Mandir in March 2020.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ram_Mandir",
-    "official_url": "https://srjbtkshetra.org/"
+    "official_url": "https://srjbtkshetra.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Shri Ram Janmbhoomi Teerth Kshetra trust began the first phase of construction of the Ram Mandir in March 2020.",
+        "source_url": "https://en.wikipedia.org/wiki/Ram_Mandir",
+        "retrieved_at": "2026-12-20T09:18:10Z"
+      }
+    ]
   },
   {
     "slug": "hanuman-garhi-ayodhya",
@@ -431,10 +447,18 @@
     "latitude": 25.3109,
     "longitude": 83.0104,
     "summary_en": "Prominent Nagara-style shrine in Vishwanath Gali dedicated to Annapurna, the goddess of nourishment, featuring brass and golden icons.",
-    "historical_claim": "Constructed in 1729 CE by Maratha Peshwa Baji Rao I and currently administered by Annapurna Math.",
+    "historical_claim": "Annapurna Devi Mandir was constructed in 1729 AD by Maratha Peshwa Baji Rao.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Annapurna_Devi_Mandir",
-    "official_url": "https://kashiannapurnatemple.com/"
+    "official_url": "https://kashiannapurnatemple.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Annapurna Devi Mandir was constructed in 1729 AD by Maratha Peshwa Baji Rao .",
+        "source_url": "https://en.wikipedia.org/wiki/Annapurna_Devi_Mandir",
+        "retrieved_at": "2026-12-20T09:18:11Z"
+      }
+    ]
   },
   {
     "slug": "new-vishwanath-temple-bhu-varanasi",
@@ -450,10 +474,18 @@
     "latitude": 25.266,
     "longitude": 82.9878,
     "summary_en": "Monumental marble Shiva temple on the Banaras Hindu University campus featuring a 250-foot shikhara and seven interior shrines.",
-    "historical_claim": "Commissioned by the Birla family at Banaras Hindu University and completed in 1966.",
+    "historical_claim": "The Birla family undertook construction of Shri Vishwanath Mandir with the foundation laid in March 1931 and completion in 1966.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Vishwanath_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Birla family undertook the construction and foundation was laid in March 1931. The temple (Shri Vishwanath Mandir) was finally completed in 1966.",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Vishwanath_Mandir",
+        "retrieved_at": "2026-12-20T09:18:12Z"
+      }
+    ]
   },
   {
     "slug": "vishalakshi-shakti-peetha-varanasi",
@@ -840,19 +872,27 @@
     "name_en": "Radha Raman Temple",
     "name_local": "श्री राधा रमण मंदिर",
     "state_slug": "uttar-pradesh",
-    "district_slug": "uttar-pradesh",
-    "locality_en": "Uttar Pradesh",
+    "district_slug": "mathura",
+    "locality_en": "Vrindavan",
     "presiding_deity": "Radha Raman (Krishna)",
     "tradition": "vaishnava",
     "setting": "town",
     "prominence": "flagship",
-    "latitude": 29.6953,
-    "longitude": 77.6806,
+    "latitude": 27.585371,
+    "longitude": 77.698767,
     "summary_en": "Shri Radha Raman Temple in Vrindavan is one of the seven revered ancient temples of Vrindavan, dedicated to Krishna worshipped as Radha Ramana alongside a symbolic presence of Radha. Unlike several historic shrines whose original images were relocated during the seventeenth century, it continues to house its original self-manifested Shaligram-shila murti.",
-    "historical_claim": "Gaudiya Vaishnava tradition attributes the establishment of the shrine over 500 years ago to Gopala Bhatta Goswami, one of the Six Goswamis of Vrindavan, from a Shaligram stone brought from the Kali-Gandaki River in Nepal.",
-    "evidence_level": "C",
+    "historical_claim": "The temple was established over 500 years ago by Gopala Bhatta Goswami.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Radha_Raman_Temple,_Vrindavan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was established over 500 years ago by Gopala Bhatta Goswami .",
+        "source_url": "https://en.wikipedia.org/wiki/Radha_Raman_Temple,_Vrindavan",
+        "retrieved_at": "2026-12-20T09:18:12Z"
+      }
+    ]
   },
   {
     "slug": "parhul-devi-temple-uttar-pradesh",
@@ -1742,10 +1782,18 @@
     "latitude": 26.209801,
     "longitude": 80.275538,
     "summary_en": "The Bhitargaon Temple in Kanpur Nagar district is the oldest and largest surviving terracotta-and-brick Hindu temple from the Gupta Empire. Its pyramidal shikhara, early true-arch vaulting, and expressive terracotta panels depicting Varaha, Ganesha, Durga, and Narayana make it a landmark in Indian temple architecture.",
-    "historical_claim": "Dated by Archaeological Survey of India excavations and Alexander Cunningham's 19th-century surveys to the 5th century CE Gupta period; protected as a Monument of National Importance.",
+    "historical_claim": "Built in the 5th century during the Gupta period, it is the oldest remaining brick and terracotta Hindu shrine with a roof and high shikhara.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhitargaon",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Built in the 5th century during the Gupta period , [ 3 ] [ 4 ] [ 5 ] [ 6 ] [ 7 ] [ 8 ] [ 9 ] [ 10 ] it is the oldest remaining brick/terracotta Hindu shrine with a roof and a high shikhara",
+        "source_url": "https://en.wikipedia.org/wiki/Bhitargaon",
+        "retrieved_at": "2026-12-20T09:18:13Z"
+      }
+    ]
   },
   {
     "slug": "behta-bujurg-temple-kanpur-dehat",
@@ -2711,10 +2759,18 @@
     "latitude": 24.527333,
     "longitude": 78.240019,
     "summary_en": "The Dashavatara Temple at Deogarh in Lalitpur district, overlooking the Betwa River valley, is one of the earliest surviving Panchayatan stone temples of the Gupta Empire. Celebrated for its masterful carved stone reliefs of Sheshashayi Vishnu, Gajendra Moksha, and Nara-Narayana, it represents a formative milestone in North Indian Nagara temple architecture.",
-    "historical_claim": "Dated by Archaeological Survey of India scholarship to the early 6th century CE Gupta period and protected as an ASI Monument of National Importance.",
+    "historical_claim": "Built in the Gupta Period, the Dashavatara Temple at Deogarh shows ornate Gupta style architecture.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dashavatara_Temple,_Deogarh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Built in the Gupta Period , the Dashavatara Temple at Deogarh shows the ornate Gupta style architecture .",
+        "source_url": "https://en.wikipedia.org/wiki/Dashavatara_Temple,_Deogarh",
+        "retrieved_at": "2026-12-20T09:18:13Z"
+      }
+    ]
   },
   {
     "slug": "small-temple-in-the-jungle-lalitpur",
@@ -2863,10 +2919,18 @@
     "latitude": 25.389079,
     "longitude": 78.706951,
     "summary_en": "Jarai-ka-Math is a celebrated 9th-century Gurjara-Pratihara period stone temple near Barwasagar in Jhansi district, built in the classical Nagara style on a raised platform. Dedicated to Goddess Ambika (Parvati), the monument is renowned for its finely carved sanctum doorway, exterior sculptural niches depicting Hindu deities, and surviving shikhara superstructure.",
-    "historical_claim": "Protected by the Archaeological Survey of India as a Monument of National Importance and dated by art-historical scholarship (Wikidata Q6159487) to circa 860 CE under Gurjara-Pratihara patronage.",
+    "historical_claim": "Built by the Gurjara-Pratihara ruler Mihira Bhoja around 860 AD as a red sandstone Panchayatan shrine, Jarai-ka-Math was declared a protected monument by the Archaeological Survey of India in 1928.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jarai-ka-Math",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Jarai-ka-Math was built by the Gurjara-Pratihara ruler Mihira Bhoja . The temple dates backs to approximately 860 AD, this red sandstone temple is a pancharata shrine of the Panchayatan type, in which the main temple is surrounded by four subsidiary shrines at the four corners. Declared a protected monument by the Archaeological Survey of India in 1928, the temple is an excellent example of early Gurjara-Pratihara architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Jarai-ka-Math",
+        "retrieved_at": "2026-12-20T09:18:15Z"
+      }
+    ]
   },
   {
     "slug": "kanpur-memorial-church-kanpur",
@@ -2958,10 +3022,18 @@
     "latitude": 27.572419,
     "longitude": 77.677753,
     "summary_en": "ISKCON Temple, Vrindavan—formally known as Sri Krishna Balaram Mandir—is a major Gaudiya Vaishnava pilgrimage complex in the Raman Reti area of Vrindavan, Uttar Pradesh. Its white marble courtyard and three altars enshrine Krishna-Balarama, Radha-Shyamasundar with Lalita and Vishakha, and Gaura-Nitai, alongside the samadhi mandir of founder A. C. Bhaktivedanta Swami Prabhupada.",
-    "historical_claim": "Founded by A. C. Bhaktivedanta Swami Prabhupada of the International Society for Krishna Consciousness, the Sri Krishna Balaram Mandir was inaugurated with deity installation on Rama Navami, 20 April 1975.",
-    "evidence_level": "C",
+    "historical_claim": "A. C. Bhaktivedanta Swami Prabhupada, founder-acharya of the International Society for Krishna Consciousness, inaugurated the Krishna Balaram Mandir and installed its deities on Ram Navami (April 20) 1975.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Vrindavan",
-    "official_url": "https://iskconvrindavan.com/"
+    "official_url": "https://iskconvrindavan.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A. C. Bhaktivedanta Swami Prabhupada , founder– acharya of the International Society for Krishna Consciousness , inaugurated the Krishna Balaram Mandir and installed deities ( murtis ) of Krishna – Balaram , Radha – Shyamasundar , the gopis Lalita Devi and Vishakha Devi, and Gaura – Nitai on Ram Navami (April 20) 1975.",
+        "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Vrindavan",
+        "retrieved_at": "2026-12-20T09:18:14Z"
+      }
+    ]
   },
   {
     "slug": "st-mary-s-church-noida-noida",
@@ -3148,10 +3220,18 @@
     "latitude": 26.854349,
     "longitude": 83.802804,
     "summary_en": "Ved Mata Gaytri Mandir is a documented Hindu temple dedicated to Devi (Shakti) in Kushinagar, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Kushinagar, Uttar Pradesh with Wikipedia and Wikidata (Q28936230) records.",
-    "evidence_level": "B",
+    "historical_claim": "The Gayatri Mandir in Kushinagar, Uttar Pradesh was founded by Rampravesh Kushwaha.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ved_Mata_Gaytri_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Gayatri Mandir is founded by Mr. Rampravesh Kushwaha.This Temple is situated in Kushinagar , Uttar Pradesh, India since a long time.",
+        "source_url": "https://en.wikipedia.org/wiki/Ved_Mata_Gaytri_Mandir",
+        "retrieved_at": "2026-12-20T09:18:15Z"
+      }
+    ]
   },
   {
     "slug": "rani-lakshmibai-temple-jhansi",
@@ -3889,10 +3969,18 @@
     "latitude": 25.28926,
     "longitude": 83.005957,
     "summary_en": "The Assi Ghat Mandir stands at Assi Ghat, the southernmost riverfront ghat of Varanasi where the Assi stream meets the Ganges. Pilgrims bathe here as the starting point of the classical Panchatirthi pilgrimage and offer worship to Lord Shiva enshrined at the ghat.",
-    "historical_claim": "Documented in Puranic Kashi traditions and Varanasi riverfront records as one of the five cardinal sacred ghats (Panchatirthi) marking the southern boundary of sacred Kashi.",
-    "evidence_level": "C",
+    "historical_claim": "According to Hindu tradition, Tulsidas left for his heavenly abode at Assi Ghat.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Assi_Ghat",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Hindus believe that it was at Assi Ghat that Tulsidas left for his heavenly abode.",
+        "source_url": "https://en.wikipedia.org/wiki/Assi_Ghat",
+        "retrieved_at": "2026-12-20T09:18:16Z"
+      }
+    ]
   },
   {
     "slug": "shri-ram-lala-katha-mandap-ayodhya",
@@ -3946,10 +4034,18 @@
     "latitude": 26.79389,
     "longitude": 82.196572,
     "summary_en": "The Shri Ram Janmabhoomi Temple complex in Ayodhya marks the revered birthplace of Lord Rama in the historic Ramkot precinct. Built in traditional Nagara architecture with carved pink Bansi Paharpur sandstone, the grand complex centers on the sanctum of Balak Ram and draws millions of pilgrims year-round, especially during Ram Navami and Deepotsav.",
-    "historical_claim": "Consecrated on 22 January 2024 following the 2019 Supreme Court of India judgment, the temple complex is managed by the Shri Ram Janmabhoomi Teerth Kshetra trust.",
-    "evidence_level": "C",
+    "historical_claim": "The Ram Mandir Teerth Kshetra Trust announced 22 January 2024 as the date selected by Hindu astrologers for the temple's consecration ceremony.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ram_Mandir",
-    "official_url": "https://srjbtkshetra.org/"
+    "official_url": "https://srjbtkshetra.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Ram Mandir Teerth Kshetra Trust announced that Hindu astrologers had selected 22 January 2024 as the auspicious date for the consecration ceremony.",
+        "source_url": "https://en.wikipedia.org/wiki/Ram_Mandir",
+        "retrieved_at": "2026-12-20T09:18:15Z"
+      }
+    ]
   },
   {
     "slug": "sri-adhinath-barath-bagubali-digamber-jain-mandir-ayodhya",
@@ -8430,10 +8526,18 @@
     "latitude": 27.812994,
     "longitude": 77.769525,
     "summary_en": "Shri Alkheswar Mahadev Mandir in Bera village of Mathura district is a sacred rural Shaiva temple dedicated to Lord Shiva, revered locally as Alakh Baba. Surrounded by the Braj countryside, the shrine draws regional devotees for Shravan Mondays, Maha Shivratri, and community fairs.",
-    "historical_claim": "Regional accounts in Mathura district attribute the historic construction of the Alkheshwar Mahadev temple at Bera to local patronage in earlier centuries.",
-    "evidence_level": "C",
+    "historical_claim": "Shri Alkheswar Mahadev Mandir in the village of Bera, Mathura District, Uttar Pradesh was constructed by Jayas in ancient times.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Alkheswar_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shri Alkheswar Mahadev Mandir is a sacred temple of Alkheshwar mahadev otherwise known among locals as Alakh Baba . The temple is located in the village of Bera , in the Mathura District in the Indian state of Uttar Pradesh . It was constructed by Jayas in ancient times.",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Alkheswar_Mahadev_Mandir",
+        "retrieved_at": "2026-12-20T09:18:16Z"
+      }
+    ]
   },
   {
     "slug": "mankameshwar-mandir-lucknow",
@@ -8620,10 +8724,18 @@
     "latitude": 27.6546,
     "longitude": 77.3806,
     "summary_en": "Kirti Mandir is a grand Vaishnava temple located in Barsana, Mathura district, Uttar Pradesh, uniquely dedicated to Kirti Maiya, the mother of Radha Rani. The temple is renowned for enshrining child Radha Rani seated in her mother's lap and attracts pilgrims visiting Barsana alongside Shri Radha Rani Temple.",
-    "historical_claim": "Built in Barsana under the auspices of Jagadguru Kripalu Parishat as a rare temple specifically dedicated to Kirti Maiya and child Radha Rani.",
-    "evidence_level": "C",
+    "historical_claim": "Envisioned by Jagadguru Shri Kripalu Ji Maharaj, Kirti Mandir had its foundation stone laid in 2006 and was inaugurated on 10 February 2019, coinciding with Vasant Panchami.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kirti_Mandir,_Barsana",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The concept for Kirti Mandir was envisioned by Jagadguru Shri Kripalu Ji Maharaj . The foundation stone was laid by him in 2006. The temple was inaugurated on 10 February 2019, coinciding with Vasant Panchami.",
+        "source_url": "https://en.wikipedia.org/wiki/Kirti_Mandir,_Barsana",
+        "retrieved_at": "2026-12-20T09:18:17Z"
+      }
+    ]
   },
   {
     "slug": "radha-krishna-vivah-sthali-bhandirvan",
@@ -9646,10 +9758,18 @@
     "latitude": 25.7588,
     "longitude": 84.1604,
     "summary_en": "Bhrigu Ashram (Bhrigu Mandir) is the principal historic shrine of Ballia in eastern Uttar Pradesh, enshrining images of the Vedic sage Bhrigu and his disciple Dadar Muni. Located in southeastern Ballia near the annual Dadri Mela ground, the temple is the spiritual focal point of Bhrigu Kshetra and draws large crowds during Kartik Purnima.",
-    "historical_claim": "Regional tradition preserved in Uttar Pradesh gazetteer accounts identifies Ballia as Bhrigu Kshetra, where Sage Bhrigu is believed to have resided and composed the Bhrigu Samhita, though the standing shrine reflects later historical rebuildings.",
-    "evidence_level": "C",
+    "historical_claim": "Tradition associates Bhrigu Kshetra with the ancient sage Bhrigu, who is believed to have written the Bhrigu Samhita here, and Bhrigu Mandir houses the idols of Bhrigu and his disciple Dadar Muni.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhrigu_Ashram_(Ballia)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "another traditional association of the place is with the ancient sage, Bhrigu (the tract also being referred to as Bhrigu Kshetra), who is said to have sojourned here. Thousands of Rishies are said to have performed puja here. A fine temple known as Bhrigu Mandir, contains the idols of Bhrigu & his disciple Dadar Muni. Bhrigu Muni, is supposed to have written Bhrigu Samhita here",
+        "source_url": "https://en.wikipedia.org/wiki/Bhrigu_Ashram_(Ballia)",
+        "retrieved_at": "2026-12-20T09:18:17Z"
+      }
+    ]
   },
   {
     "slug": "shivdwar-uma-maheshwar-temple-sonbhadra",
@@ -10216,10 +10336,18 @@
     "latitude": 24.1219,
     "longitude": 82.6948,
     "summary_en": "Jwala Devi Temple in Shaktinagar, Sonbhadra district, is a celebrated Ashtagrih Shakta shrine dedicated to Goddess Jwala Ji near the Uttar Pradesh–Madhya Pradesh border. Revered by devotees across eastern Uttar Pradesh and Singrauli as a sacred Shakti Peeth where Sati's tongue is worshipped, the temple draws massive crowds during Chaitra and Sharadiya Navaratri.",
-    "historical_claim": "According to regional historical tradition recorded on Wikipedia, the original temple at Shaktinagar was constructed by Raja Udit Narayan Singh of Singrauli Gaharwal before being rebuilt in modern times.",
-    "evidence_level": "C",
+    "historical_claim": "The original temple, believed to be 1000 years old, was constructed by Raja Udit Narayan Singh of Singrauli Gaharwal village before a new temple was built replacing the old one.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jwala_Devi_Temple_(Uttar_Pradesh)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The old temple is believed to be 1000 years old. The old temple was constructed by Raja Udit Narayan Singh of singrauli Gaharwal village. The new temple has been built replacing the old one.",
+        "source_url": "https://en.wikipedia.org/wiki/Jwala_Devi_Temple_(Uttar_Pradesh)",
+        "retrieved_at": "2026-12-20T09:18:18Z"
+      }
+    ]
   },
   {
     "slug": "hajari-mahadev-temple-etawah",
@@ -10466,6 +10594,25 @@
     "historical_claim": "Designated as a Monument of National Importance under the Sarnath Circle of the Archaeological Survey of India (ASI), preserving early historic architectural remains at ancient Shringverpur.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/List_of_Monuments_of_National_Importance_in_Sarnath_circle,_Uttar_Pradesh",
+    "official_url": null
+  },
+  {
+    "slug": "venkat-bihari-temple-kalinjar-fort",
+    "name_en": "Venkat Bihari Temple, Kalinjar Fort",
+    "name_local": null,
+    "state_slug": "uttar-pradesh",
+    "district_slug": "banda",
+    "locality_en": "Kalinjar Fort",
+    "presiding_deity": "Venkat Bihari (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "hill",
+    "prominence": "local",
+    "latitude": 25.000611,
+    "longitude": 80.48525,
+    "summary_en": "Venkat Bihari Temple is a Vaishnava shrine situated within Kalinjar Fort in Banda district of Uttar Pradesh.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q115736268",
     "official_url": null
   }
 ]

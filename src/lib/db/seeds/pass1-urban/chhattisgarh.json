@@ -13,10 +13,19 @@
     "latitude": 21.2317,
     "longitude": 81.6286,
     "summary_en": "Historic Nagara-style Shakta shrine in Purani Basti, Raipur, venerating Goddess Mahamaya alongside Samaleshwari and celebrated for Navratri lamps.",
-    "historical_claim": "Renovated in the 17th–18th century under Maratha confederacy rulers on an older Kalachuri-era sacred site.",
-    "evidence_level": "B",
+    "historical_claim": "Shree Rajrajeshwari Maa Mahamaya Devi Mandir Raipur or popularly Mahamaya Temple is a Hindu temple dedicated to Devi Mahamaya, located at Purani Basti, Raipur, Chhattisgarh.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Temple,_Raipur",
-    "official_url": "https://mahamayaraipur.in/"
+    "official_url": "https://mahamayaraipur.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shree Rajrajeshwari Maa Mahamaya Devi Mandir Raipur or popularly Mahamaya Temple is a Hindu temple dedicated to Devi Mahamaya , located at Purani Basti , Raipur , Chhattisgarh .",
+        "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Temple,_Raipur",
+        "retrieved_at": "2026-12-20T14:16:53Z",
+        "snapshot_sha256": "8c1b8e44798c0686bce25960d51239c679b3be024c3b40e7f80ccfa564efeb48"
+      }
+    ]
   },
   {
     "slug": "dudhadhari-math-raipur",
@@ -70,10 +79,19 @@
     "latitude": 22.2884,
     "longitude": 82.1599,
     "summary_en": "Major Shakti Peetha in historic Ratanpur dedicated to Goddess Mahamaya (Kosaleswari), presiding deity of the ancient Dakshina Kosala region.",
-    "historical_claim": "Originally built in the 12th–13th century by the Kalachuris of Ratnapura; the present shrine was erected in 1492 CE by King Bahar Sai.",
+    "historical_claim": "Built in the 12–13th century, the temple is dedicated to the Goddess Mahamaya. It was built during the reign of Kalachuris of Ratnapura.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Temple",
-    "official_url": "https://mahamayaratanpur.com/"
+    "official_url": "https://mahamayaratanpur.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Built in the 12–13th century, the temple is dedicated to the Goddess Mahamaya. [ 1 ] It was built during the reign of Kalachuris of Ratnapura .",
+        "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "44e246bf1bb03cde114679b5af50fb7303d359c838bafa6d685c2880e58419ab"
+      }
+    ]
   },
   {
     "slug": "rajiv-lochan-temple-rajim",
@@ -89,10 +107,19 @@
     "latitude": 20.964,
     "longitude": 81.8775,
     "summary_en": "Panchayatana Vishnu temple near the Mahanadi Triveni Sangam in Rajim, renowned for its intricately carved stone pillars and doorways.",
-    "historical_claim": "Dated to the 8th century CE via a Nala-dynasty inscription of Vilasatunga, with a second Kalachuri inscription dated 1145 CE.",
+    "historical_claim": "Rajiv Lochan Temple is a temple located in Rajim, in the Indian state of Chhattisgarh. It is dated to the 8th century CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Rajiv_Lochan_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Rajiv Lochan Temple is a temple located in Rajim , in the Indian state of Chhattisgarh . [ 1 ] It is dated to the 8th century CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Rajiv_Lochan_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "498f9cb3cb1e45dc162d42a4f1ee12f69f992b6441b5c227604b3a7950733938"
+      }
+    ]
   },
   {
     "slug": "kuleshwar-mahadev-rajim",
@@ -146,10 +173,19 @@
     "latitude": 18.8966,
     "longitude": 81.345,
     "summary_en": "Revered Shakti Peetha in Dantewada dedicated to Goddess Danteshwari, tutelary deity of Bastar and focal shrine of the Bastar Dussehra.",
-    "historical_claim": "Datable to the 11th–12th century CE and rebuilt in the 14th century CE under Kakatiya ruler Annamdev of Bastar.",
+    "historical_claim": "Danteshwari Temple is Hindu temple, dedicated to Goddess Danteshwari, and is one of the 52 Shakta pithas, shrines of Shakti, the divine feminine, spread across India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Danteshwari_Temple",
-    "official_url": "https://maadanteshwari.in/"
+    "official_url": "https://maadanteshwari.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Danteshwari Temple is Hindu temple , dedicated to Goddess Danteshwari , and is one of the 52 Shakta pithas , shrines of Shakti , the divine feminine, spread across India .",
+        "source_url": "https://en.wikipedia.org/wiki/Danteshwari_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "746e7616ea660244c4e8685b85e7c2a35160e3a1d5660a4e35d2f2d2dd5a8922"
+      }
+    ]
   },
   {
     "slug": "bamleshwari-temple-dongargarh",
@@ -184,10 +220,19 @@
     "latitude": 22.116,
     "longitude": 81.148,
     "summary_en": "Nagara-style stone Shiva temple nestled in the forested Maikal foothills near Kawardha, dubbed the 'Khajuraho of Chhattisgarh' for its carvings.",
-    "historical_claim": "Completed in 1089 CE during the Phani-Naga dynasty, with the nearby Madwa Mahal shrine added in 1349 CE under Ramchandra Deo.",
+    "historical_claim": "Bhoramdeo temple, built of stone, and dated to the 11th century, which is older than the Khajuraho Group of temples is considered an \"outstanding structure\".",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhoramdeo_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bhoramdeo temple, built of stone, and dated to the 11th century, [ 7 ] which is older than the Khajuraho Group of temples [ 8 ] is considered an \"outstanding structure\".",
+        "source_url": "https://en.wikipedia.org/wiki/Bhoramdeo_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "5ab87155846565d23eec3039894898228d32b836344592c03450a0546a8ddb0f"
+      }
+    ]
   },
   {
     "slug": "vishnu-temple-janjgir",
@@ -279,10 +324,19 @@
     "latitude": 21.901222,
     "longitude": 81.975528,
     "summary_en": "Dhumnath Temple (also known as Dhoomnath or Dhumesvari Temple) in Sargaon village along the Bilaspur–Raipur corridor is a historic Shiva temple featuring a carved stone sanctum and medieval sculptural fragments. It serves as an active local pilgrimage site, especially during Mahashivaratri.",
-    "historical_claim": "Listed as a state-protected monument by the Chhattisgarh Department of Culture and Archaeology, the shrine is dated stylistically to the medieval Kalachuri era.",
-    "evidence_level": "B",
+    "historical_claim": "Dhumnath Temple (also known as Dhoomnath, Dhumesvari, or Dhoomeshwari ) is a Shiva temple located in Sargaon village, in the Indian state of Chhattisgarh.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dhumnath_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dhumnath Temple (also known as Dhoomnath , Dhumesvari , or Dhoomeshwari ) is a Shiva temple located in Sargaon village, in the Indian state of Chhattisgarh .",
+        "source_url": "https://en.wikipedia.org/wiki/Dhumnath_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "7375001f9bb6e767dce3842d1412d95aa3d094c9d61f758c3c306aadc478fde3"
+      }
+    ]
   },
   {
     "slug": "rudra-temple-onakona-chhattisgarh",
@@ -355,10 +409,19 @@
     "latitude": 21.746828,
     "longitude": 82.579606,
     "summary_en": "Indal Deul (Andal Deul) Temple at Kharod in Janjgir-Champa district is a rare 7th-century brick temple dedicated to Lord Shiva. Built on a high moulded platform with a finely articulated brick shikhara and carved stone doorframe depicting Ganga and Yamuna, it exemplifies early Dakshina Kosala temple art.",
-    "historical_claim": "Art-historical and ASI studies date the brick shrine to c. 650–675 CE during the Panduvamshi (Somavamshi) period of Dakshina Kosala, and it is protected as a monument of national importance.",
+    "historical_claim": "Indal Deul Temple (also known as Andal Deul Temple ) is a Hindu temple in Kharod, Chhattisgarh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Indal_Deul_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Indal Deul Temple (also known as Andal Deul Temple ) is a Hindu temple in Kharod , Chhattisgarh.",
+        "source_url": "https://en.wikipedia.org/wiki/Indal_Deul_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "593f71561b9c3fd4124692029b10a1cb02a7dae7baadc990790bfe0e8b79c566"
+      }
+    ]
   },
   {
     "slug": "shabari-temple-kharod-chhattisgarh",
@@ -450,10 +513,19 @@
     "latitude": 19.137649,
     "longitude": 81.373546,
     "summary_en": "Mama Bhanja Temple is an 11th-century sandstone Shiva temple in Barsur, Dantewada district, famed for its soaring curvilinear shikhara and intricate exterior stone carvings. Local tradition attributes its construction in a single day to an uncle and nephew pair of master sculptors.",
-    "historical_claim": "Stylistically dated by archaeologists to the 11th-century Chhindaka Naga period of Bastar, the temple is protected as a monument of national importance by the Archaeological Survey of India.",
+    "historical_claim": "Mama Bhanja Temple is a temple in Barsur, Chhattisgarh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mama_Bhanja_Temple",
-    "official_url": "https://dantewada.nic.in/en/tourist-place/barsur-an-archaeological-treasure/"
+    "official_url": "https://dantewada.nic.in/en/tourist-place/barsur-an-archaeological-treasure/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mama Bhanja Temple is a temple in Barsur, Chhattisgarh .",
+        "source_url": "https://en.wikipedia.org/wiki/Mama_Bhanja_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "786fc937418bac5d7c59acaa69f0aea58003853965d74f60ef8189d9e116c327"
+      }
+    ]
   },
   {
     "slug": "dodrepal-temple-chhotegud-chhattisgarh-bastar",
@@ -735,10 +807,19 @@
     "latitude": 21.928636,
     "longitude": 82.088733,
     "summary_en": "A restored Shiva temple standing south of a large historic manmade reservoir at Deokirari in Bilaspur district. Its jagati platform, lower walls, and interior masonry extensively incorporate carved stone panels and river-goddess reliefs salvaged from lost medieval temples in the vicinity.",
-    "historical_claim": "Reuses architectural fragments and sculptural panels from a lost 11th–12th century CE Hindu temple of the Bilaspur region.",
-    "evidence_level": "C",
+    "historical_claim": "The Dhumnath temple is a restored temple in Deokirari that extensively reuses parts of a lost 11th-century to 12th century Hindu temple in Bilaspur district of Chhattisgarh.",
+    "evidence_level": "A",
     "source_url": "https://commons.wikimedia.org/wiki/Category:Dhumnath_temple,_Deokirari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Dhumnath temple is a restored temple in Deokirari that extensively reuses parts of a lost 11th-century to 12th century Hindu temple in Bilaspur district of Chhattisgarh.",
+        "source_url": "https://commons.wikimedia.org/wiki/Category:Dhumnath_temple,_Deokirari",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "735c84a3017f9c2ba615346d23fc2e93a0c109b800fb7249d3e21e58778796c6"
+      }
+    ]
   },
   {
     "slug": "ganiyari-shiva-temple-chhattisgarh-bilaspur",
@@ -887,10 +968,19 @@
     "latitude": 21.237778,
     "longitude": 81.607778,
     "summary_en": "A major hilltop Shakti temple perched 1,600 feet high atop a hill in Dongargarh, Rajnandgaon district, known as Badi Bambleshwari and paired with the ground-level Chhoti Bambleshwari shrine half a kilometer away. Lakhs of pilgrims ascend the steps or ropeway during Kavar and Chaitra Navaratri, when Jyoti Kalash lamps are lit in devotion.",
-    "historical_claim": "Documented by the Rajnandgaon district administration as a historic Shakta pilgrimage landmark of Dongargarh, whose name derives from Dongarh (mountains) and Garh (fort).",
-    "evidence_level": "B",
+    "historical_claim": "Dongargarh is a city and municipality in Rajnandgaon District in the state of Chhattisgarh, India and the site of the Bambleshwari Temple.",
+    "evidence_level": "A",
     "source_url": "https://rajnandgaon.nic.in/en/tourist-place/maa-bamleshwari-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dongargarh is a city and municipality in Rajnandgaon District in the state of Chhattisgarh, India and the site of the Bambleshwari Temple.",
+        "source_url": "https://rajnandgaon.nic.in/en/tourist-place/maa-bamleshwari-temple/",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "d986640eb1519fc040d09c70dacfcba29676772b367be5eefd55e42bd6f35b42"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-pujeripali-maharajpur-raigarh",
@@ -944,10 +1034,19 @@
     "latitude": 21.218842,
     "longitude": 81.473469,
     "summary_en": "Mahadev Temple at Deobaloda in Durg district is a richly sculpted 13th-century Kalachuri-era sandstone temple dedicated to Lord Shiva. Its exterior walls feature finely carved friezes of deities, dancers, and scenes from Hindu epics, and the shrine draws large crowds during Mahashivaratri.",
-    "historical_claim": "Dated by architectural scholarship to the 13th-century Kalachuri period of Chhattisgarh, the temple is maintained as a centrally protected monument under the Archaeological Survey of India.",
+    "historical_claim": "Mahadev Temple is a Hindu temple to Shiva, located in Deobaloda in the Indian state of Chhattisgarh, built in the Kalchuri era. The temple is a protected monument under the Archaeological Survey of India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahadev_Temple%2C_Deobaloda",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mahadev Temple is a Hindu temple to Shiva , located in Deobaloda in the Indian state of Chhattisgarh , built in the Kalchuri era. [ 1 ] The temple is a protected monument under the Archaeological Survey of India .",
+        "source_url": "https://en.wikipedia.org/wiki/Mahadev_Temple%2C_Deobaloda",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "78b951df658da07a9ce2f748ed52a7e23b0205c4bc32a6acd71661510920d052"
+      }
+    ]
   },
   {
     "slug": "mahamaya-temple-and-dhamdha-fort-chhattisgarh-durg",
@@ -1096,10 +1195,19 @@
     "latitude": 20.963117,
     "longitude": 81.878975,
     "summary_en": "Ramachandra Temple in Rajim stands close to the Rajiv Lochan complex near the sacred Triveni Sangam of the Mahanadi, Pairi, and Sondur rivers. Incorporating finely sculpted ancient stone pillars and Vaishnava reliefs, it forms an important stop for pilgrims visiting Rajim.",
-    "historical_claim": "Archaeological documentation notes that the temple incorporates carved stone columns from earlier medieval shrines of the Sirpur–Rajim tradition, later rebuilt during the Kalachuri-to-Maratha periods.",
-    "evidence_level": "C",
+    "historical_claim": "Ramachandra Temple is a temple located in Rajim, in the Indian state of Chhattisgarh.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ramachandra_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ramachandra Temple is a temple located in Rajim , in the Indian state of Chhattisgarh . [ 1 ]",
+        "source_url": "https://en.wikipedia.org/wiki/Ramachandra_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "1f547f2adcf0d104768a4fca8382fc5d53c4c497c717643f99a60b5a4a9c1c3d"
+      }
+    ]
   },
   {
     "slug": "cathedral-of-our-lady-of-the-rosary-kunkuri",
@@ -1134,10 +1242,19 @@
     "latitude": 22.10948,
     "longitude": 81.154099,
     "summary_en": "Madwa Mahal (also known as Dulha Deo Temple) is a 14th-century Shiva temple located about one kilometer from Bhoramdeo Temple in Kabirdham district. Named after a Chhattisgarhi wedding pavilion, its pillared hall and exterior sculptures display Nagara architecture and lively reliefs.",
-    "historical_claim": "An inscription associated with the monument records its construction in 1349 CE under King Ramachandra Deva of the Phani Nagavanshi dynasty to commemorate his marriage to Haihaya princess Ambika Devi, and it is a state-protected monument.",
+    "historical_claim": "Madwa Mahal Temple is a temple in Chhattisgarh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Madwa_Mahal_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Madwa Mahal Temple is a temple in Chhattisgarh .",
+        "source_url": "https://en.wikipedia.org/wiki/Madwa_Mahal_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "3d3841f0ffbd7472661e09a5c99036963f67cc5087225ed78ec0352098dbfc47"
+      }
+    ]
   },
   {
     "slug": "karli-mahadev-temple-samlur",
@@ -1210,10 +1327,19 @@
     "latitude": 21.534904,
     "longitude": 82.177734,
     "summary_en": "Siddheshwar Mandir in Palari, Baloda Bazar district, is an ancient 7th–8th century brick temple dedicated to Lord Shiva standing beside the Balsamand tank. Its soaring brick tower and finely carved stone doorway with river-goddess figures reflect the celebrated brick-temple idiom of early Chhattisgarh.",
-    "historical_claim": "Architectural and archaeological records date Siddheshwar Temple at Palari to the late 7th or 8th century CE under the Panduvamshis of Dakshina Kosala, and it is protected by the Archaeological Survey of India.",
+    "historical_claim": "Siddheshwar Temple is a temple located in Palari, in the Indian state of Chhattisgarh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Siddheshwar_Mandir%2C_Palari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Siddheshwar Temple is a temple located in Palari, in the Indian state of Chhattisgarh .",
+        "source_url": "https://en.wikipedia.org/wiki/Siddheshwar_Mandir%2C_Palari",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "d878132568cfecfc9271d9b7279a9e92f18d2a76b59f7b6a2990aea94a6db020"
+      }
+    ]
   },
   {
     "slug": "phanikeshwar-mahadev-temple-fingeshwar-gariaband",
@@ -2882,10 +3008,19 @@
     "latitude": 21.31883,
     "longitude": 81.81233,
     "summary_en": "Mata Kaushalya Temple at Chandkhuri near Raipur is renowned as the only dedicated temple in the world to Mata Kaushalya, mother of Lord Rama, depicted holding infant Rama in her lap. Set on an island in the middle of the scenic Jal Sen Talab lake and reached by a bridge, it is a centerpiece of Chhattisgarh's Ram Van Gaman tourism circuit.",
-    "historical_claim": "Architectural features of the sanctum are attributed to the 8th–9th century Somavamshi era of Dakshina Kosala (traditionally identified as Kaushalya's maternal homeland), with major conservation and expansion begun in 2020.",
-    "evidence_level": "B",
+    "historical_claim": "In 2020, the Chief minister of Chhattisgarh, Shri Bhupesh Baghel, laid the foundation stone for the expansion of the temple few days before the foundation stone of the Ram temple in Ayodhya was laid. He said that the ancient Mata Kaushalya temple will be given a magnificent look while keeping its original form intact.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mata_Kaushalya_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 2020, the Chief minister of Chhattisgarh, Shri Bhupesh Baghel, laid the foundation stone for the expansion of the temple few days before the foundation stone of the Ram temple in Ayodhya was laid. [ 3 ] He said that the ancient Mata Kaushalya temple will be given a magnificent look while keeping its original form intact. [ 2 ]",
+        "source_url": "https://en.wikipedia.org/wiki/Mata_Kaushalya_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "ae592ea4625d3dc9ec86a5dd910e92e4eec6337020b6dbcc0ea1d15b5f82d4f7"
+      }
+    ]
   },
   {
     "slug": "chandrahasini-devi-temple-chandrapur",
@@ -3357,10 +3492,19 @@
     "latitude": 21.820434,
     "longitude": 82.000483,
     "summary_en": "Mauli Mata Temple is a prominent Shakta shrine located in Singarpur village of Bhatapara tehsil in Baloda Bazar district, Chhattisgarh. Revered across the surrounding plains, the temple draws devotees throughout the year and hosts vibrant Navaratri gatherings dedicated to Goddess Mauli Mata.",
-    "historical_claim": "Documented by the District Baloda Bazar government portal as a longstanding regional Shakta shrine whose presiding image of Mauli Mata is venerated in local tradition as ancient.",
-    "evidence_level": "B",
+    "historical_claim": "The idol of Mata Mauli was established in ancient times.",
+    "evidence_level": "A",
     "source_url": "https://balodabazar.gov.in/en/tourist-place/mauli-mata-temple-singarpur/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The idol of Mata Mauli was established in ancient times.",
+        "source_url": "https://balodabazar.gov.in/en/tourist-place/mauli-mata-temple-singarpur/",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "f7758271a4efe2a08c1c6388f03bb424e316c070cbbefd3ef39326a30f062c83"
+      }
+    ]
   },
   {
     "slug": "shringi-rishi-ashram-temple-sihawa-dhamtari",

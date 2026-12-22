@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
 import { createModuleLogger } from "@/lib/logger";
-function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); S.setContext?.("request",{id:requestId}); }catch{} }
-function captureSentry(err: unknown){ try{ const S=eval("require")("@sentry/nextjs") as any; S.captureException?.(err);}catch{} }
-function getTraceHeaders(req: Request): Record<string,string>{ const h: Record<string,string>={}; const tp=req.headers.get("traceparent"); if(tp) h["traceparent"]=tp; const bg=req.headers.get("baggage"); if(bg) h["baggage"]=bg; return h; }
-import { requireAdminSession, requirePermission, getRequestIdForGuard } from "@/lib/auth/guards";
+import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
+import { requireAdminSession, requirePermission } from "@/lib/auth/guards";
 import { getDb, createUuidV7 } from "@/lib/db";
 import { publishTemple } from "@/lib/editorial/publishing";
 
@@ -23,10 +21,9 @@ export async function POST(request: Request) {
   const auth = await requireAdminSession(request);
   if ("response" in auth) return auth.response;
 
-  const requestId = getRequestIdForGuard(request);
+  const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:admin:temples:batch", { requestId });
-  tagSentry(requestId);
   const _start = Date.now();
 
   try {
@@ -112,7 +109,6 @@ export async function POST(request: Request) {
     log.info({ route: "POST /api/v1/admin/temples/batch", statusCode: 200, durationMs: Date.now() - _start, action, ok, total: results.length }, "batch ok");
     return NextResponse.json({ success: true, data: { action, ok, total: results.length, results } }, { status: 200, headers: { "x-request-id": requestId, ...traceHeaders } });
   } catch (err) {
-    captureSentry(err);
     log.error({ err, route: "POST /api/v1/admin/temples/batch", statusCode: 500 }, "handler failed");
     return NextResponse.json(
       { success: false, error: { code: "INTERNAL_ERROR", message: "Batch operation failed.", requestId } },

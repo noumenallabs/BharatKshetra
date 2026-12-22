@@ -1,5 +1,6 @@
 import { getDb, SEED, sql } from "./index";
 import { INITIAL_SOURCES } from "../admin/admin-data";
+import { isUuid } from "../validations";
 import { LAUNCH_GAZETTEER_SOURCE_ID } from "./migrations/v014_place_sync";
 import { v5 as uuidv5 } from "uuid";
 import type { Kysely } from "kysely";
@@ -289,7 +290,7 @@ export async function seed(dbOverride?: Kysely<DB>) {
       const districtId = districtIdBySlug.get(t.districtSlug || t.district || "srikakulam");
       if (!districtId) continue;
       const slug = String(t.slug || t.id).toLowerCase().replace(/[^a-z0-9-]/g, "-");
-      const tid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t.id) ? t.id : deterministicUuid(`temple:${slug}`);
+      const tid = typeof t.id === "string" && isUuid(t.id) ? t.id : deterministicUuid(`temple:${slug}`);
       const nameEn = t.name?.en || t.title || slug;
       const lat = t.coordinates?.lat ?? t.location?.lat ?? 15.9;
       const lng = t.coordinates?.lng ?? t.location?.lng ?? 80.2;

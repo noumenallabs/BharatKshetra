@@ -89,6 +89,13 @@ export function SiteHeader({
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setSearchOpen(false);
+    setInfoOpen(false);
+  }
 
   const headerRef = useRef<HTMLElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
@@ -113,12 +120,6 @@ export function SiteHeader({
       requestAnimationFrame(() => infoButtonRef.current?.focus());
     }
   }, []);
-
-  // Close overlays when the route changes.
-  useEffect(() => {
-    setSearchOpen(false);
-    setInfoOpen(false);
-  }, [pathname]);
 
   // Focus the search input as soon as the mobile search overlay opens.
   useEffect(() => {
@@ -227,7 +228,7 @@ export function SiteHeader({
   return (
     <header
       ref={headerRef}
-      className={`${styles.header} ${isAtlas ? styles.headerAtlas : ""} ${!isAtlas && searchOpen ? styles.headerSearchOpen : ""}`}
+      className={`${styles.header} ${isAtlas ? styles.headerAtlas : ""} ${!isAtlas && searchOpen ? styles.headerSearchOpen : ""} print:hidden`}
     >
       <Link href="/" className={styles.wordmark}>
         {te ? (
@@ -411,7 +412,7 @@ export function SiteTabs({
 
   return (
     <nav
-      className={`${styles.tabs} ${hidden ? styles.tabsHidden : ""}`}
+      className={`${styles.tabs} ${hidden ? styles.tabsHidden : ""} print:hidden`}
       lang={te ? "te" : undefined}
       aria-label={te ? "విభాగాలు" : "Sections"}
     >
@@ -474,5 +475,7 @@ export function SiteTabs({
 
 /** Keeps a text page's last lines clear of the phone tab bar. */
 export function SiteTabsSpacer() {
-  return <div className={styles.tabsSpacer} aria-hidden="true" />;
+  return (
+    <div className={`${styles.tabsSpacer} print:hidden`} aria-hidden="true" />
+  );
 }

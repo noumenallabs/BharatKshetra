@@ -35,7 +35,8 @@ export type GlyphName =
   | "more-vertical"
   | "map"
   | "filter"
-  | "check";
+  | "check"
+  | "clock";
 
 const dot = (cx: number, cy: number, r: number) => (
   <circle cx={cx} cy={cy} r={r} fill="currentColor" stroke="none" />
@@ -164,6 +165,12 @@ const PATHS: Record<GlyphName, ReactElement> = {
   ),
   filter: <path d="M4 6h16M7 12h10M10 18h4" />,
   check: <path d="m5 12.5 4.5 4.5L19 7.5" />,
+  clock: (
+    <>
+      <circle cx={12} cy={12} r={8.5} />
+      <path d="M12 7.5V12l3 2" />
+    </>
+  ),
 };
 
 export const NETWORK_GLYPHS = [
