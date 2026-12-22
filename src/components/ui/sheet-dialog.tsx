@@ -11,10 +11,8 @@ import * as Dialog from "@radix-ui/react-dialog";
 import * as VisuallyHidden from "@radix-ui/react-visually-hidden";
 
 export const SheetDialogTitle = Dialog.Title;
-export const SheetDialogDescription = Dialog.Description;
-export const SheetDialogClose = Dialog.Close;
 
-export interface SheetDialogProps {
+interface SheetDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   /** Accessible title announced to screen readers. When `visuallyHiddenTitle` is false, render `<SheetDialogTitle>` inside `children` instead. */

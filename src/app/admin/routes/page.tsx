@@ -2,25 +2,21 @@
 
 import React, { useState } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
+import {
+  AdminModal,
+  AdminModalForm,
+  AdminPageHeader,
+  adminPrimaryButtonClass,
+  Card,
+  Field,
+  fieldInputClass,
+  fieldTextareaClass,
+  NotSavedNotice,
+  Pill,
+} from "@/app/admin/ui";
 import { AdminPilgrimageRoute, RouteWaypoint } from "@/lib/admin/admin-data";
 import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
-import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
-import {
-  Route,
-  Plus,
-  Edit2,
-  Trash2,
-  MapPin,
-  Clock,
-  ArrowUp,
-  ArrowDown,
-  Save,
-  Compass,
-  AlertTriangle,
-  Sparkles,
-  Layers,
-} from "lucide-react";
+import { Route, Plus, Edit2, Trash2, ArrowUp, ArrowDown } from "lucide-react";
 
 export default function AdminRoutesPage() {
   const { routes, temples, addRoute, updateRoute, deleteRoute } = useAdmin();
@@ -170,36 +166,30 @@ export default function AdminRoutesPage() {
   return (
     <div className="max-w-[1200px]">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
-        <div>
-          <h1 className="font-telugu text-[28px] font-normal mb-1 text-text-primary">
-            Pilgrimage Circuits & Routes
-          </h1>
-          <p className="text-text-muted text-[13px] m-0">
-            Construct and sequence sacred pilgrimage circuits, waypoint
-            stopovers, and travel itineraries.
-          </p>
+      <AdminPageHeader
+        title="Pilgrimage Circuits & Routes"
+        subtitle="Construct and sequence sacred pilgrimage circuits, waypoint stopovers, and travel itineraries."
+        notice={
           <NotSavedNotice>
-            Circuit edits aren't saved to the server yet. They stay in this tab
-            and are lost when you reload.
+            Circuit edits aren&apos;t saved to the server yet. They stay in this
+            tab and are lost when you reload.
           </NotSavedNotice>
-        </div>
-
-        <button
-          onClick={openCreateModal}
-          className="flex items-center gap-2 px-4.5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer shadow-sm transition-colors"
-        >
-          <Plus size={16} />
-          <span>Create New Circuit</span>
-        </button>
-      </div>
+        }
+        action={
+          <button onClick={openCreateModal} className={adminPrimaryButtonClass}>
+            <Plus size={16} />
+            <span>Create New Circuit</span>
+          </button>
+        }
+      />
 
       {/* Routes List Cards */}
       <div className="flex flex-col gap-4">
         {routes.map((route) => (
-          <div
+          <Card
             key={route.slug}
-            className="bg-surface border border-border rounded-md p-5 flex flex-col gap-3.5 shadow-2xs"
+            padding="none"
+            className="rounded-md p-5 flex flex-col gap-3.5 shadow-2xs"
           >
             <div className="flex justify-between items-start flex-wrap gap-3">
               <div>
@@ -207,15 +197,16 @@ export default function AdminRoutesPage() {
                   <h2 className="m-0 text-lg font-bold text-text-primary">
                     {route.title.en}
                   </h2>
-                  <span
-                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold uppercase border ${
+                  <Pill
+                    variant="custom"
+                    className={`font-bold uppercase ${
                       route.status === "published"
                         ? "bg-status-verified-wash text-status-verified border-status-verified/30"
                         : "bg-surface-alt text-text-muted border-border-strong"
                     }`}
                   >
                     {route.status}
-                  </span>
+                  </Pill>
                 </div>
                 <div
                   lang="te"
@@ -291,7 +282,7 @@ export default function AdminRoutesPage() {
                 ))}
               </div>
             </div>
-          </div>
+          </Card>
         ))}
       </div>
 
@@ -308,23 +299,16 @@ export default function AdminRoutesPage() {
         description="Configure waypoint sequence, recommended duration, and route metadata"
         maxWidth={880}
       >
-        <form
+        <AdminModalForm
           onSubmit={handleSave}
           noValidate
-          className="flex-1 overflow-y-auto p-6 flex flex-col gap-4"
+          error={formError}
+          onDismissError={() => setFormError(null)}
+          onCancel={() => setIsModalOpen(false)}
+          submitLabel="Save Circuit"
         >
-          {formError && (
-            <InlineFeedbackBanner
-              variant="error"
-              message={formError}
-              onDismiss={() => setFormError(null)}
-            />
-          )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Circuit Title (English) *
-              </label>
+            <Field label="Circuit Title (English)" required>
               <input
                 type="text"
                 required
@@ -336,14 +320,11 @@ export default function AdminRoutesPage() {
                   })
                 }
                 placeholder="e.g. Pancharama Kshetras Circuit"
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldInputClass}
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Circuit Title (Telugu)
-              </label>
+            <Field label="Circuit Title (Telugu)">
               <input
                 type="text"
                 lang="te"
@@ -355,14 +336,11 @@ export default function AdminRoutesPage() {
                   })
                 }
                 placeholder="ఉదా: పంచారామ క్షేత్రాల యాత్ర"
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary font-telugu text-[13px]"
+                className={`${fieldInputClass} font-telugu`}
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Theme & Tradition
-              </label>
+            <Field label="Theme & Tradition">
               <input
                 type="text"
                 value={formData.theme || ""}
@@ -370,14 +348,11 @@ export default function AdminRoutesPage() {
                   setFormData({ ...formData, theme: e.target.value })
                 }
                 placeholder="e.g. Shaiva / Pancharama / Narasimha Yatra"
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldInputClass}
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Geographic Span
-              </label>
+            <Field label="Geographic Span">
               <input
                 type="text"
                 value={formData.geographicSpan || ""}
@@ -385,14 +360,11 @@ export default function AdminRoutesPage() {
                   setFormData({ ...formData, geographicSpan: e.target.value })
                 }
                 placeholder="e.g. East & West Godavari, Palnadu"
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldInputClass}
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Total Distance (km)
-              </label>
+            <Field label="Total Distance (km)">
               <input
                 type="number"
                 value={formData.totalDistanceKm || 300}
@@ -402,14 +374,11 @@ export default function AdminRoutesPage() {
                     totalDistanceKm: parseInt(e.target.value) || 0,
                   })
                 }
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldInputClass}
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Estimated Days
-              </label>
+            <Field label="Estimated Days">
               <input
                 type="number"
                 value={formData.estimatedDays || 2}
@@ -419,15 +388,12 @@ export default function AdminRoutesPage() {
                     estimatedDays: parseInt(e.target.value) || 1,
                   })
                 }
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldInputClass}
               />
-            </div>
+            </Field>
           </div>
 
-          <div>
-            <label className="block text-xs font-bold mb-1.5 text-text-primary">
-              Circuit Description (English)
-            </label>
+          <Field label="Circuit Description (English)">
             <textarea
               rows={3}
               value={formData.description || ""}
@@ -435,9 +401,9 @@ export default function AdminRoutesPage() {
                 setFormData({ ...formData, description: e.target.value })
               }
               placeholder="Overview of the spiritual narrative, sequence of temples, and significance..."
-              className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              className={fieldTextareaClass}
             />
-          </div>
+          </Field>
 
           {/* Waypoints Sequence Builder */}
           <div className="bg-surface-alt p-4 rounded-md border border-border">
@@ -548,25 +514,7 @@ export default function AdminRoutesPage() {
               </div>
             )}
           </div>
-
-          <div className="mt-4 pt-4 border-t border-border flex justify-end gap-2.5">
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(false)}
-              className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-            >
-              Cancel
-            </button>
-
-            <button
-              type="submit"
-              className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5"
-            >
-              <Save size={15} />
-              <span>Save Circuit</span>
-            </button>
-          </div>
-        </form>
+        </AdminModalForm>
       </AdminModal>
 
       {/* Delete Modal */}

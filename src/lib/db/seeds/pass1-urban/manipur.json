@@ -22,7 +22,7 @@
         "field": "historical_claim",
         "quote": "Maharaja Nara Singh (1844 – 50 AD) of the Manipur kingdom commissioned the temple on 16 January 1846 and dedicated it to Shree Govindaji, which was their royal deity.",
         "source_url": "https://en.wikipedia.org/wiki/Shree_Govindajee_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "8e1c77fb38f0cda42a84ea7129b18720ce3e2cf13b94eba4d8f1bc3fbb700c21"
       }
     ]
@@ -88,16 +88,16 @@
     "latitude": 24.805045,
     "longitude": 94.035433,
     "summary_en": "Perched atop the sacred Nongmaiching (Selloi Langmai) mountain in Imphal East, Lainingthou Sanamahi Kiyong is a prominent hilltop shrine dedicated to Lainingthou Sanamahi. Offering panoramic views of the Imphal valley, it serves as a major pilgrimage center during Sajibu Nongma Panba and annual festivals.",
-    "historical_claim": "As of March 2012, the construction cost reached ₹ 2 crore (equivalent to ₹ 4.1 crore or US$440,000 in 2026) and the then estimation of net cost was around ₹ 3 crore (equivalent to ₹ 6.2 crore or US$660,000 in 2026).",
-    "evidence_level": "B",
+    "historical_claim": "The Sanamahi Kiyong was previously planned to be inaugurated on 16 May 2019.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lainingthou_Sanamahi_Kiyong",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "As of March 2012, the construction cost reached ₹ 2 crore (equivalent to ₹ 4.1 crore or US$440,000 in 2026) and the then estimation of net cost was around ₹ 3 crore (equivalent to ₹ 6.2 crore or US$660,000 in 2026).",
+        "quote": "The Sanamahi Kiyong was previously planned to be inaugurated on 16 May 2019.",
         "source_url": "https://en.wikipedia.org/wiki/Lainingthou_Sanamahi_Kiyong",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "44d42c7ce07dc997951cf9fcbd4139f3caa01d7b22e700195e2edd03efabe117"
       }
     ]
@@ -135,16 +135,16 @@
     "latitude": 24.497501,
     "longitude": 93.7791,
     "summary_en": "Located in historic Moirang near Loktak Lake, the Ebudhou Thangjing Temple is the principal sacred seat of Lord Thangjing, the ancestral guardian deity of the Moirang principality. Every year the temple hosts the vibrant Moirang Lai Haraoba festival featuring traditional Maibi dances and sacred music.",
-    "historical_claim": "The Temple of Thangjing preserves and displays the royal attires of the 12th-century kings of the Moirang dynasty.",
-    "evidence_level": "B",
+    "historical_claim": "Ancient Meitei literature records that the rulers of the Moirang clan (Moirang Yek Salai ) derived their sovereign legitimacy directly from their role as chief patrons of the deity Thangjing.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Thangjing_Temple,_Moirang",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The Temple of Thangjing preserves and displays the royal attires of the 12th-century kings of the Moirang dynasty.",
+        "quote": "Ancient Meitei literature records that the rulers of the Moirang clan (Moirang Yek Salai ) derived their sovereign legitimacy directly from their role as chief patrons of the deity Thangjing.",
         "source_url": "https://en.wikipedia.org/wiki/Thangjing_Temple,_Moirang",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "545469cee5544f6fcdd268843d1cc9e25e4690d68b42bc8b89a3ad4c009bcd44"
       }
     ]
@@ -221,15 +221,15 @@
     "longitude": 93.941,
     "summary_en": "Situated inside the historic Kangla Fort beside Nungseng Eekon in Imphal, the Pakhangba Temple enshrines Lord Pakhangba, the revered primordial dragon-deity of Manipur. Its distinctive curved Manipuri roof and serene sacred precinct make it a major cultural and spiritual landmark.",
     "historical_claim": "The recently constructed Iputhou Pakhangba Laisang temple is an example of Meitei architecture.",
-    "evidence_level": "B",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pakhangba_Temple,_Kangla",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The recently constructed Iputhou Pakhangba Laisang temple is an example of Meitei architecture.",
+        "quote": "The recently constructed Iputhou Pakhangba Laisang temple is an example of Meitei architecture .",
         "source_url": "https://en.wikipedia.org/wiki/Pakhangba_Temple,_Kangla",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "e5f741160be037bb094e4b50898b7365936da74be8e9c5b7123232e408f18e4b"
       }
     ]
@@ -353,15 +353,15 @@
     "longitude": 93.9167,
     "summary_en": "Perched atop the scenic Heibok Ching hillock in Imphal West, Hiyangthang Lairembi Temple is one of Manipur's most celebrated syncretic shrines, revered simultaneously as Goddess Irai Leima in Sanamahism and Goddess Durga in Hindu Shakta tradition. Thousands of pilgrims ascend the hill annually during Durga Puja (Bor) and Lai Haraoba.",
     "historical_claim": "The worship of Goddess Hiyangthang Lairembi (alias Irai Leima ) was started by the reign of King Senbi Kiyamba (1467-1508 AD) in Manipur.",
-    "evidence_level": "B",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Hiyangthang_Lairembi_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The worship of Goddess Hiyangthang Lairembi (alias Irai Leima ) was started by the reign of King Senbi Kiyamba (1467-1508 AD) in Manipur.",
+        "quote": "The worship of Goddess Hiyangthang Lairembi (alias Irai Leima ) was started by the reign of King Senbi Kiyamba (1467-1508 AD) in Manipur .",
         "source_url": "https://en.wikipedia.org/wiki/Hiyangthang_Lairembi_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "8294cf9adc3d57e1a4cfb305e97bc64fd140fb906bf26f0e25b53f3e6c440a89"
       }
     ]

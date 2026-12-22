@@ -33,15 +33,15 @@
     "longitude": 70.95663,
     "summary_en": "Shri Gangeshwar Mahadev Temple at Fudam village near Diu is an evocative coastal rock-cave shrine where five ancient shivalingas sit directly amidst the Arabian Sea tide rocks. As high tides roll in, sea waves naturally wash over the five lingas in continuous abhisheka, creating one of western India's most iconic coastal Shaiva spectacles.",
     "historical_claim": "Gangeshwar Mahadev Temple ( Hindi: गंगेश्वर माहदेव मंदिर ) or simply Gangeshwar Temple is a Hindu temple dedicated to Lord Shiva (Mahadeva) located at seashore of Fudam village just 3 km away from Diu in the union territory of DNDD.",
-    "evidence_level": "B",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Gangeshwar_Mahadev_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Gangeshwar Mahadev Temple ( Hindi: गंगेश्वर माहदेव मंदिर ) or simply Gangeshwar Temple is a Hindu temple dedicated to Lord Shiva (Mahadeva) located at seashore of Fudam village just 3 km away from Diu in the union territory of DNDD.",
+        "quote": "Gangeshwar Mahadev Temple ( Hindi : गंगेश्वर माहदेव मंदिर ) or simply Gangeshwar Temple is a Hindu temple dedicated to Lord Shiva (Mahadeva) located at seashore of Fudam village just 3 km away from Diu in the union territory of DNDD .",
         "source_url": "https://en.wikipedia.org/wiki/Gangeshwar_Mahadev_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "fd3265db927f77f0ec58676ffd611eb08336fde9176d338eeaab050546768e65"
       }
     ]

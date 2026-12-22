@@ -1,6 +1,6 @@
 import { describe, it } from "node:test";
 import assert from "node:assert";
-import { GET_temples, GET_search, GET_state, POST_corrections } from "@/lib/api/public-handlers";
+import { GET_temples, GET_search, GET_state, POST_corrections, GET_correctionById } from "@/lib/api/public-handlers";
 import { publicCatalogService } from "@/lib/services/public-catalog-service";
 
 describe("Adversarial Public API Edge-Case Tests", () => {
@@ -203,6 +203,126 @@ describe("Adversarial Public API Edge-Case Tests", () => {
       assert.strictEqual(json.id, "0199e0d2-0000-7000-8000-000000000099");
     } finally {
       publicCatalogService.submitCorrection = origSubmitCorrection;
+    }
+  });
+
+  it("accepts missing_temple submissions via POST_corrections with HTTP 202", async () => {
+    const origSubmitCorrection = publicCatalogService.submitCorrection;
+    let capturedCategory = "";
+    publicCatalogService.submitCorrection = async (input) => {
+      capturedCategory = input.category;
+      return {
+        id: "0199e0d2-0000-7000-8000-000000000100",
+        status: "accepted",
+      };
+    };
+
+    try {
+      const req = new Request("http://localhost:3000/api/v1/corrections", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "x-request-id": "req-adv-missing-temple",
+        },
+        body: JSON.stringify({
+          templeName: "Sri Kodandarama Swamy Temple",
+          submittedBy: "Archival Researcher",
+          email: "researcher@example.edu",
+          category: "missing_temple",
+          proposedChanges: "16th-century Vijayanagara temple in Kadapa district with prominent gopuram.",
+          sourceReferences: "ASI Kadapa Gazetteer",
+          missingTemple: {
+            state: "Andhra Pradesh",
+            district: "Kadapa",
+            latitude: 14.3958,
+            longitude: 79.0265,
+            primaryDeity: "Sri Rama",
+            photoReference: {
+              url: "https://commons.wikimedia.org/wiki/File:Vontimitta.jpg",
+              license: "CC BY-SA 4.0",
+              credit: "A. Rao",
+            },
+          },
+        }),
+      });
+
+      const res = await POST_corrections(req);
+      assert.strictEqual(res.status, 202);
+      assert.strictEqual(capturedCategory, "missing_temple");
+      const json = await res.json();
+      assert.strictEqual(json.id, "0199e0d2-0000-7000-8000-000000000100");
+    } finally {
+      publicCatalogService.submitCorrection = origSubmitCorrection;
+    }
+  });
+
+  it("GET_correctionById returns 400 for malformed ID, 404 for unknown UUID, and 200 with no PII for known UUID", async () => {
+    const origGetStatus = publicCatalogService.getCorrectionStatus;
+    const validUuid = "01947c2e-8a11-7d2f-b34a-9f12c0e5a811";
+    const missingUuid = "01947c2e-8a11-7d2f-b34a-9f12c0e5a999";
+
+    publicCatalogService.getCorrectionStatus = async (id) => {
+      if (id === validUuid) {
+        return {
+          id: validUuid,
+          status: "in_review",
+          templeName: "Sri Venkateswara Swamy Temple, Tirumala",
+          category: "epigraphy",
+          submittedAt: "2026-12-14T10:00:00.000Z",
+          reviewedAt: "2026-12-16T15:30:00.000Z",
+        };
+      }
+      return null;
+    };
+
+    try {
+      // 400 malformed ID
+      const badReq = new Request("http://localhost:3000/api/v1/corrections/not-a-uuid", {
+        headers: { "x-request-id": "req-status-400" },
+      });
+      const badRes = await GET_correctionById(badReq, {
+        params: Promise.resolve({ id: "not-a-uuid" }),
+      });
+      assert.strictEqual(badRes.status, 400);
+      const badJson = await badRes.json();
+      assert.strictEqual(badJson.error.code, "VALIDATION_ERROR");
+
+      // 404 unknown UUID
+      const notFoundReq = new Request(`http://localhost:3000/api/v1/corrections/${missingUuid}`, {
+        headers: { "x-request-id": "req-status-404" },
+      });
+      const notFoundRes = await GET_correctionById(notFoundReq, {
+        params: Promise.resolve({ id: missingUuid }),
+      });
+      assert.strictEqual(notFoundRes.status, 404);
+      const notFoundJson = await notFoundRes.json();
+      assert.strictEqual(notFoundJson.error.code, "NOT_FOUND");
+
+      // 200 valid UUID
+      const okReq = new Request(`http://localhost:3000/api/v1/corrections/${validUuid}`, {
+        headers: { "x-request-id": "req-status-200" },
+      });
+      const okRes = await GET_correctionById(okReq, {
+        params: Promise.resolve({ id: validUuid }),
+      });
+      assert.strictEqual(okRes.status, 200);
+      assert.strictEqual(okRes.headers.get("cache-control"), "no-store");
+      const okJson = await okRes.json();
+      assert.strictEqual(okJson.id, validUuid);
+      assert.strictEqual(okJson.status, "in_review");
+      assert.strictEqual(okJson.templeName, "Sri Venkateswara Swamy Temple, Tirumala");
+      assert.strictEqual(okJson.category, "epigraphy");
+      assert.strictEqual(okJson.submittedAt, "2026-12-14T10:00:00.000Z");
+      assert.strictEqual(okJson.reviewedAt, "2026-12-16T15:30:00.000Z");
+      assert.strictEqual("email" in okJson, false);
+      assert.strictEqual("contact_email" in okJson, false);
+      assert.strictEqual("submittedBy" in okJson, false);
+      assert.strictEqual("submitted_by" in okJson, false);
+      assert.strictEqual("reviewedBy" in okJson, false);
+      assert.strictEqual("reviewed_by" in okJson, false);
+      assert.strictEqual("notes" in okJson, false);
+    } finally {
+      publicCatalogService.getCorrectionStatus = origGetStatus;
     }
   });
 });

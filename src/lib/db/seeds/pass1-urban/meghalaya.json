@@ -13,16 +13,16 @@
     "latitude": 25.567,
     "longitude": 92.209,
     "summary_en": "Hilltop Shakti Peetha in West Jaintia Hills where Durga Puja blends Bengali Shakta rites with Khasi-Jaintia traditions.",
-    "historical_claim": "Jaintia king King Dhan Manik (1596–1612) had made Nartiang the summer capital of the Jaintia Kingdom about 600 years ago.",
-    "evidence_level": "B",
+    "historical_claim": "Nartiang Durga Temple is a Hindu temple located in the West Jaintia Hills district of Meghalaya in northeastern India. It is one of the 51 Shakta pithas and is one of the holiest sites for devotees of the Shaktism sect of Hinduism.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nartiang_Durga_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Jaintia king King Dhan Manik (1596–1612) had made Nartiang the summer capital of the Jaintia Kingdom about 600 years ago.",
+        "quote": "Nartiang Durga Temple is a Hindu temple located in the West Jaintia Hills district of Meghalaya in northeastern India. [ 1 ] It is one of the 51 Shakta pithas and is one of the holiest sites for devotees of the Shaktism sect of Hinduism.",
         "source_url": "https://en.wikipedia.org/wiki/Nartiang_Durga_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "896cf5433143e1d3cadd14a74293f12bbf8b8f8169057b87eed8db023018f20b"
       }
     ]
@@ -42,7 +42,7 @@
     "longitude": 91.86211,
     "summary_en": "Revered cave temple dedicated to Lord Shiva along the Umshyrpi River in Shillong, hosting a three-day Maha Shivaratri Mela.",
     "historical_claim": "Mahadev Khola Temple is located on the banks of the river Umshyrpi and was constructed in the North Indian style of architecture.",
-    "evidence_level": "B",
+    "evidence_level": "A",
     "source_url": "https://mahadevkholadham.org/temple-history/",
     "official_url": "https://mahadevkholadham.org/",
     "evidence": [
@@ -50,7 +50,7 @@
         "field": "historical_claim",
         "quote": "Mahadev Khola Temple is located on the banks of the river Umshyrpi and was constructed in the North Indian style of architecture.",
         "source_url": "https://mahadevkholadham.org/temple-history/",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "b88e727d8a76c07ccd297277141dbf04f5978134cf891d4f0bb07924b90137f5"
       }
     ]

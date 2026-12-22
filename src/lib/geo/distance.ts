@@ -67,11 +67,3 @@ export function totalPathDistanceKm(
   }
   return total;
 }
-
-/** Google Maps directions to a destination. Label is accepted for call-site clarity but not sent. */
-export function directionsUrl({
-  lat,
-  lng,
-}: LatLng & { label?: string }): string {
-  return `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`;
-}

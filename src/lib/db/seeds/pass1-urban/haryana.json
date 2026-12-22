@@ -14,15 +14,15 @@
     "longitude": 76.828,
     "summary_en": "Sthaneshwar Mahadev Temple is one of the oldest and most revered Shiva shrines in Thanesar, Kurukshetra, dedicated to Lord Shiva in lingam form. According to Mahabharata tradition, the Pandavas accompanied by Krishna worshipped here for victory before the battle of Kurukshetra, and the temple remains a central pilgrimage stop during Maha Shivaratri and the 48 Kos Parikrama.",
     "historical_claim": "The ancient Sthaneshwar Mahadev Temple, dedicated to Shiva is situated in old Kurukshetra city Kurukshetra district of Haryana, India.",
-    "evidence_level": "C",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sthaneshwar_Mahadev_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The ancient Sthaneshwar Mahadev Temple, dedicated to Shiva is situated in old Kurukshetra city Kurukshetra district of Haryana, India.",
+        "quote": "The ancient Sthaneshwar Mahadev Temple , dedicated to Shiva is situated in old Kurukshetra city Kurukshetra district of Haryana , India.",
         "source_url": "https://en.wikipedia.org/wiki/Sthaneshwar_Mahadev_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "56d6ded86a99f724a21c8f313dfa4ac80ab91feed5b4a9dd72bd0a549287251b"
       }
     ]
@@ -114,9 +114,9 @@
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Maharaja Gopal Das Singh of Mani Majra, who was enthroned in 1783, constructed the present main temple of Shri Mansa Devi, which is situated on the Shivalik foothills in the village Bilaspur, Tehsil and District Panchkula, during the period 1811–1815.",
+        "quote": "Maharaja Gopal Das Singh of Mani Majra, who was enthroned in 1783, constructed the present main temple of Shri Mansa Devi, which is situated on the Shivalik foothills in the village Bilaspur , Tehsil and District Panchkula, during the period 1811–1815.",
         "source_url": "https://en.wikipedia.org/wiki/Mata_Mansa_Devi_Mandir",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "e7c88119b0b019401740d4d8901cdeef2e4cb730f1f29be85e4328cdf65db0b5"
       }
     ]
@@ -295,16 +295,16 @@
     "latitude": 29.98,
     "longitude": 76.58,
     "summary_en": "The Kartikeya Temple in Pehowa (ancient Prithudaka), Kurukshetra district, is one of the oldest and rarest shrines dedicated to Lord Kartikeya in North India. Devotees offer oil to the sacred lamp and perform ancestral rites in this historic town on the ancient Saraswati river course.",
-    "historical_claim": "The deity was venerated also by the Ikshvakus, an Andhra dynasty, and the Guptas.",
-    "evidence_level": "C",
+    "historical_claim": "Kartikeya Temple is a Hindu temple in Pehowa township of the North Indian state of Haryana is one of the oldest Karthikeya temple in North India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kartikeya_Temple,_Pehowa",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The deity was venerated also by the Ikshvakus, an Andhra dynasty, and the Guptas.",
+        "quote": "Kartikeya Temple is a Hindu temple in Pehowa township of the North Indian state of Haryana is one of the oldest Karthikeya temple in North India.",
         "source_url": "https://en.wikipedia.org/wiki/Kartikeya_Temple,_Pehowa",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "d4aff8e1aad9056dde88c08cb4a43c16df907fc82bb71f0510bd056b6b6ba8a1"
       }
     ]
@@ -351,16 +351,16 @@
     "latitude": 30.751879,
     "longitude": 76.841043,
     "summary_en": "Saketri Shiv Mandir is a celebrated Hindu shrine located in Saketri village at the foothills of the Shivaliks in Panchkula district, near Chandigarh. Revered across the Tricity region, the temple hosts massive congregations of devotees during Maha Shivaratri and Shravan Mondays.",
-    "historical_claim": "Dedicated to Lord Shiva, the temple is known for attracting large numbers of pilgrims, particularly during Shivratri.",
-    "evidence_level": "C",
+    "historical_claim": "Saketri Shiv Mandir is a historic Hindu temple located in Panchkula, Haryana, India. Dedicated to Lord Shiva, the temple is known for attracting large numbers of pilgrims, particularly during Shivratri.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Saketri_Shiv_Mandir",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Dedicated to Lord Shiva, the temple is known for attracting large numbers of pilgrims, particularly during Shivratri.",
+        "quote": "Saketri Shiv Mandir is a historic Hindu temple located in Panchkula , Haryana , India . [ 1 ] Dedicated to Lord Shiva , the temple is known for attracting large numbers of pilgrims, particularly during Shivratri .",
         "source_url": "https://en.wikipedia.org/wiki/Saketri_Shiv_Mandir",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "19a96fd74cbd88951ee37038967f997d4adaaecdabe56d514fe68811d087d252"
       }
     ]
@@ -390,18 +390,27 @@
     "name_local": "अग्रोहा धाम",
     "state_slug": "haryana",
     "district_slug": "hisar",
-    "locality_en": "Hisar district",
+    "locality_en": "Agroha, Hisar",
     "presiding_deity": "Mahalakshmi and Maharaja Agrasen",
     "tradition": "shakta",
     "setting": "town",
     "prominence": "standard",
-    "latitude": 29.554444,
-    "longitude": 75.999722,
+    "latitude": 29.331667,
+    "longitude": 75.625278,
     "summary_en": "Agroha Dham in Hisar district is a monumental temple complex adjacent to the ancient archaeological mound of Agroha, dedicated primarily to Goddess Mahalakshmi alongside shrines to Saraswati and Maharaja Agrasen. Featuring expansive marble courtyards, a Shakti Sarovar, and a replica Vaishno Devi cave, it is a major pilgrimage hub for the Agrawal community.",
-    "historical_claim": "Constructed between 1976 and 1984 beside the ancient city mound of Agroha, which archaeological excavations date back to the early historic period.",
-    "evidence_level": "B",
+    "historical_claim": "Agroha is a Hindu temple complex in Agroha city of Hisar District of Haryana state of India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Agroha_Dham",
-    "official_url": "http://www.agroha.com/"
+    "official_url": "http://www.agroha.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Agroha is a Hindu temple complex in Agroha city of Hisar District of Haryana state of India .",
+        "source_url": "https://en.wikipedia.org/wiki/Agroha_Dham",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "8cd10f6b4d3c2f2a9ee6dd042422750c76edfa69b61da1a972326232087dafc1"
+      }
+    ]
   },
   {
     "slug": "gurdwara-guru-gobind-singh-patshahi-dasveen-sirsa",
@@ -597,16 +606,16 @@
     "latitude": 29.6742,
     "longitude": 76.2548,
     "summary_en": "The Kalayat Ancient Bricks Temple Complex in Kaithal district preserves rare early medieval Nagara-style brick temples built without mortar using finely carved interlocking bricks. Set beside the Kapil Muni Tirtha tank, the surviving shrines showcase intricate Gurjara-Pratihara architectural ornamentation.",
-    "historical_claim": "These temples are built in the Gurjara-Pratihara style, and can be dated to 8th century CE.",
+    "historical_claim": "The Kalayat Ancient Brick Temple Complex is a ruined brick temple complex north of Delhi, is located in Kalayat town in Kaithal district of the state of Haryana, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kalayat_Ancient_Bricks_Temple_Complex",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "These temples are built in the Gurjara-Pratihara style, and can be dated to 8th century CE.",
+        "quote": "The Kalayat Ancient Brick Temple Complex is a ruined brick temple complex north of Delhi, is located in Kalayat town in Kaithal district of the state of Haryana , India.",
         "source_url": "https://en.wikipedia.org/wiki/Kalayat_Ancient_Bricks_Temple_Complex",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "f629305fc9b35d064eedcca819b32857517f3ace29c6a5c56a83770a685972ab"
       }
     ]
@@ -767,16 +776,16 @@
     "latitude": 30.7925,
     "longitude": 76.912222,
     "summary_en": "The Bhima Devi Temple Complex at Pinjore in Panchkula district is an open-air archaeological site museum preserving the restored ruins and exquisite sculptures of an ancient Panchayatan Hindu temple. Often called the 'Khajuraho of North India', its carved sandstone panels depict Shiva, Parvati, Vishnu, Ganesha, and celestial figures.",
-    "historical_claim": "The temple complex adjoins the Pinjore Gardens, also known as Mughal gardens built by Aurangzeb ’s foster brother using much of the ruins of the Hindu temples destroyed by the Muslim invaders from the 13th century onwards till the 17th century.",
+    "historical_claim": "The Bhima Devi temple was sculptured during the reign of Gurjara-Pratiharas.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhima_Devi_Temple_Site_Museum",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple complex adjoins the Pinjore Gardens, also known as Mughal gardens built by Aurangzeb ’s foster brother using much of the ruins of the Hindu temples destroyed by the Muslim invaders from the 13th century onwards till the 17th century.",
+        "quote": "The Bhima Devi temple was sculptured during the reign of Gurjara-Pratiharas .",
         "source_url": "https://en.wikipedia.org/wiki/Bhima_Devi_Temple_Site_Museum",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "a99941c10d1de5673981b40899b28c2d32f7bab4479e0c7af56029af305cb15a"
       }
     ]
@@ -3061,16 +3070,16 @@
     "latitude": 28.47,
     "longitude": 77.022,
     "summary_en": "Dronacharya Temple in Bhim Nagar, Gurugram, is one of the very few Hindu temples in India dedicated to Guru Dronacharya, preceptor of the Pandavas and Kauravas in the Mahabharata. Located near the Sheetla Mata Mandir and Bhim Kund, it is frequently visited by pilgrims honouring the epic heritage that gave Gurugram its name.",
-    "historical_claim": "In 1872, Singha Bharat, who was an ardent devotee of Shitala Devi (the wife of Drona ), constructed the current temple.",
-    "evidence_level": "C",
+    "historical_claim": "In 1872, Singha Bharat, who was an ardent devotee of Shitala Devi (the wife of Drona ), constructed the current temple. Singha Bharat had donated a lot of land towards Dronacharya-related structures.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dronacharya_Temple,_Gurugram",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "In 1872, Singha Bharat, who was an ardent devotee of Shitala Devi (the wife of Drona ), constructed the current temple.",
+        "quote": "In 1872, Singha Bharat, who was an ardent devotee of Shitala Devi (the wife of Drona ), constructed the current temple. [ 1 ] Singha Bharat had donated a lot of land towards Dronacharya-related structures.",
         "source_url": "https://en.wikipedia.org/wiki/Dronacharya_Temple,_Gurugram",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "f81e132286909b5825d9e2efae5bb74ea129affb05d0713c69453d6ed1d08372"
       }
     ]
@@ -3090,15 +3099,15 @@
     "longitude": 76.927396,
     "summary_en": "Jhirkeshwar Mahadev Temple, popularly known as Jhir Mandir, is an ancient Shiva cave shrine nestled in the Aravalli foothills at Ferozepur Jhirka in Nuh district. It hosts major fairs during Maha Shivaratri and the month of Shravana and serves as the concluding stop of the annual Braj Mandal Jalabhishek Yatra.",
     "historical_claim": "Jhirkeshwar Mahadev, also known as Jhir Mandir, is an ancient Hindu temple dedicated to Shiva and located in Ferozepur Jhirka, Haryana, India.",
-    "evidence_level": "C",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jhirkeshwar_mahadev",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Jhirkeshwar Mahadev, also known as Jhir Mandir, is an ancient Hindu temple dedicated to Shiva and located in Ferozepur Jhirka, Haryana, India.",
+        "quote": "Jhirkeshwar Mahadev , also known as Jhir Mandir , is an ancient Hindu temple dedicated to Shiva and located in Ferozepur Jhirka , Haryana, India.",
         "source_url": "https://en.wikipedia.org/wiki/Jhirkeshwar_mahadev",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "38f3551098aee9bbd847b17b5796251b591c1075d327de4bd4fc40c27aa0af6b"
       }
     ]
@@ -3193,7 +3202,7 @@
     "longitude": 76.3998,
     "summary_en": "Gyarah Rudri Shiv Temple in Kaithal is a celebrated Shaiva pilgrimage shrine enshrining eleven manifestations of Lord Shiva (Ekadasha Rudra), earning Kaithal the epithet 'Chhoti Kashi'. Part of the sacred 48 Kos Parikrama of Kurukshetra, the temple draws large congregations for Rudrabhishek and Maha Shivaratri.",
     "historical_claim": "Sri Eleven Rudri Shiva Temple was established in the Mahabharata period.",
-    "evidence_level": "B",
+    "evidence_level": "A",
     "source_url": "https://kaithal.gov.in/tourist-place/gyarah-rudri-shiv-temple/",
     "official_url": null,
     "evidence": [
@@ -3201,7 +3210,7 @@
         "field": "historical_claim",
         "quote": "Sri Eleven Rudri Shiva Temple was established in the Mahabharata period.",
         "source_url": "https://kaithal.gov.in/tourist-place/gyarah-rudri-shiv-temple/",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "3d2baffb4d7d8436d6ed0e4ac548b5df6f35d7a45aaf7b31625a42e2f9f6a305"
       }
     ]
@@ -3248,16 +3257,16 @@
     "latitude": 28.795914,
     "longitude": 76.067197,
     "summary_en": "Khakhi Baba Temple in Bhiwani is a revered Vaishnava-Rama temple associated with the renowned local sage Saint Khakhi Baba, an ardent devotee of Lord Rama. Alongside the central sanctum of Lord Rama, the temple complex houses shrines dedicated to Lord Hanuman and Lord Shiva.",
-    "historical_claim": "He built temple of Lord at this place and devoted many years of his life in this temple.",
-    "evidence_level": "B",
+    "historical_claim": "Khakhi Baba Mandir is dedicated to Saint Khakhi Baba, a renowned sage of Bhiwani and passionate devotee of Lord Rama.",
+    "evidence_level": "A",
     "source_url": "https://bhiwani.gov.in/tourist-place/khakhi-baba-temple/",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "He built temple of Lord at this place and devoted many years of his life in this temple.",
+        "quote": "Khakhi Baba Mandir is dedicated to Saint Khakhi Baba, a renowned sage of Bhiwani and passionate devotee of Lord Rama.",
         "source_url": "https://bhiwani.gov.in/tourist-place/khakhi-baba-temple/",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "620fb151972f75b7b700fc587fafec4580552fc174e06cb6b57f1badbed70830"
       }
     ]

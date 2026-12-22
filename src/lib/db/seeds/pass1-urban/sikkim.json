@@ -13,16 +13,16 @@
     "latitude": 27.3478,
     "longitude": 88.6286,
     "summary_en": "High-altitude Hanuman temple complex at 2,195 m above Gangtok maintained by the Indian Army with Kanchenjunga views.",
-    "historical_claim": "In 1950, a bureaucrat, Appaji Pant, built the temple over the stone.",
-    "evidence_level": "B",
+    "historical_claim": "The temple is dedicated to lord Hanuman, and maintained by the Indian army.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Hanuman_Tok",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "In 1950, a bureaucrat, Appaji Pant, built the temple over the stone.",
+        "quote": "The temple is dedicated to lord Hanuman , and maintained by the Indian army .",
         "source_url": "https://en.wikipedia.org/wiki/Hanuman_Tok",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "428bd285889cc3924742224671bf08b15586493b560570277d2935317939e2d2"
       }
     ]
@@ -60,10 +60,19 @@
     "latitude": 27.27,
     "longitude": 88.27,
     "summary_en": "Located on the banks of the holy Rangeet River at Legship in Gyalshing district, Kirateshwar Mahadev Temple (also called Kirateshwar Mahadev Thaan) is one of Sikkim's most revered Shiva shrines. Devotees gather here in large numbers during Bala Chaturdashi and Maha Shivaratri, crossing a suspension footbridge over the river.",
-    "historical_claim": "Associated in local Kirati and Mahabharata tradition with Lord Shiva appearing as a hunter (Kirata) to bless Arjuna, the riverside shrine is documented in Sikkim state gazetteers and Wikipedia.",
-    "evidence_level": "B",
+    "historical_claim": "The temple is also known as Kirateshwar Mahadev Thaan by the Kirati people or simply known as Shiv Mandir.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kirateshwar_Mahadev_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is also known as Kirateshwar Mahadev Thaan by the Kirati people or simply known as Shiv Mandir .",
+        "source_url": "https://en.wikipedia.org/wiki/Kirateshwar_Mahadev_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "6836da5b0b63aa0982e7023dcf2f995c321f976ffb9db332f22a92686a877daa"
+      }
+    ]
   },
   {
     "slug": "shri-viswa-vinayaka-mandir-rhenock-east-sikkim",
@@ -79,16 +88,16 @@
     "latitude": 27.17,
     "longitude": 88.64,
     "summary_en": "Situated amid scenic hills at Rundung village in Rhenock (Pakyong district), Shri Viswa Vinayaka Mandir is one of Sikkim's largest modern Hindu temples dedicated to Lord Ganesha. Its terraced temple architecture and tranquil Himalayan setting attract devotees across East Sikkim during Ganesh Chaturthi.",
-    "historical_claim": "The mandir has been constructed on land where previously the Radha Krishna Mandir stood.",
-    "evidence_level": "B",
+    "historical_claim": "Sri Viswa Vinayaka Mandir was inaugurated by Shri Dinesh Chandra, general secretary of Vishva Hindu Parishad accompanied by the former chief minister, Shri Pawan Chamling, at a beautiful landscape of Rundung Village in Rhenock on 3 October 2016.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Viswa_Vinayaka_Mandir_Rhenock",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The mandir has been constructed on land where previously the Radha Krishna Mandir stood.",
+        "quote": "Sri Viswa Vinayaka Mandir was inaugurated by Shri Dinesh Chandra, general secretary of Vishva Hindu Parishad accompanied by the former chief minister, Shri Pawan Chamling , at a beautiful landscape of Rundung Village in Rhenock on 3 October 2016.",
         "source_url": "https://en.wikipedia.org/wiki/Shri_Viswa_Vinayaka_Mandir_Rhenock",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "02be2c099f0007e59ba4d933af28b4c025b3a3443133da1d02cd1984e354b0df"
       }
     ]
@@ -154,16 +163,16 @@
     "latitude": 27.3301,
     "longitude": 88.6132,
     "summary_en": "One of the oldest Hindu temple complexes in the heart of Gangtok, serving as a central multi-deity sanctuary for Sikkim's Hindu community.",
-    "historical_claim": "It is one of the oldest Hindu temples in Sikkim built on land donated by the erstwhile Chogyal of Sikkim in 1935.",
+    "historical_claim": "Thakurbari Temple ( Nepali: ठाकुरबारी मन्दिर ) is a Hindu temple located in Gangtok, Sikkim, India, in the heart of the town.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Thakurbari_Temple,_Gangtok",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "It is one of the oldest Hindu temples in Sikkim built on land donated by the erstwhile Chogyal of Sikkim in 1935.",
+        "quote": "Thakurbari Temple ( Nepali : ठाकुरबारी मन्दिर ) is a Hindu temple located in Gangtok , Sikkim , India , in the heart of the town.",
         "source_url": "https://en.wikipedia.org/wiki/Thakurbari_Temple,_Gangtok",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "15377900bb05f9cacc9b3b3adbc02e9675da521b409f2dfa1029447a517de4a9"
       }
     ]

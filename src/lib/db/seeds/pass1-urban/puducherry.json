@@ -13,16 +13,16 @@
     "latitude": 11.93583,
     "longitude": 79.83361,
     "summary_en": "Iconic coastal Ganesha temple in Puducherry's heritage quarter, renowned for its gold-plated chariot and 40 sculpted forms of Vinayagar.",
-    "historical_claim": "The Manakula Vinayagar Temple, in Puducherry, is a temple, dedicated to the Hindu god Ganesha.",
+    "historical_claim": "Manakula Vinayagar Temple ( French: Temple de Manakula Vinayagar ) is a Ganesha temple in the Union Territory of Puducherry, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Manakula_Vinayagar_Temple",
     "official_url": "http://manakulavinayagartemple.com/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The Manakula Vinayagar Temple, in Puducherry, is a temple, dedicated to the Hindu god Ganesha.",
+        "quote": "Manakula Vinayagar Temple ( French : Temple de Manakula Vinayagar ) is a Ganesha temple in the Union Territory of Puducherry , India.",
         "source_url": "https://en.wikipedia.org/wiki/Manakula_Vinayagar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "a091b8f8703214a1bc6e5fa4c751b4b5cddcf3cdea406fcc5d4eabd198663ef8"
       }
     ]
@@ -41,16 +41,16 @@
     "latitude": 11.93986,
     "longitude": 79.82978,
     "summary_en": "Dravidian-style Shiva and Tripurasundari temple in central Puducherry with a five-tiered rajagopuram and granite prakarams.",
-    "historical_claim": "Constructed in the Dravidian style of architecture, the temple is destroyed by French troops and Indian subcontinental peoples in religious riots between Hindus and Christians in 1748 CE.",
+    "historical_claim": "Vedapurishvarar Tripurasundari Temple in Puducherry, is dedicated to the Hindu god Shiva and Hindu goddess Parvati.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vedapureeswarar_Temple,_Pondicherry",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Constructed in the Dravidian style of architecture, the temple is destroyed by French troops and Indian subcontinental peoples in religious riots between Hindus and Christians in 1748 CE.",
+        "quote": "Vedapurishvarar Tripurasundari Temple in Puducherry , is dedicated to the Hindu god Shiva and Hindu goddess Parvati .",
         "source_url": "https://en.wikipedia.org/wiki/Vedapureeswarar_Temple,_Pondicherry",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "24ec73d67d4f7e38323d91cf9b49b4797ed88747f572e9d4fe6770867fa9dfac"
       }
     ]
@@ -69,16 +69,16 @@
     "latitude": 10.92556,
     "longitude": 79.79222,
     "summary_en": "Premier Paadal Petra Sthalam and Navagraha Saturn pilgrimage shrine in Karaikal, famous for Nala Theertham and Sani Peyarchi festivals.",
-    "historical_claim": "The present masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Vijayanagar rulers.",
+    "historical_claim": "Dharbaranyeswarar Temple, also known as Tirunallar Saniswaran Temple, is a Hindu temple to the deity Shiva, in Thirunallar village of the Karaikal district, in the Union territory of Puducherry, southeastern India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Tirunallar_Dharbaranyeswarar_Temple",
     "official_url": "https://thirunallarutemple.org/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The present masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Vijayanagar rulers.",
+        "quote": "Dharbaranyeswarar Temple , also known as Tirunallar Saniswaran Temple , is a Hindu temple to the deity Shiva , in Thirunallar village of the Karaikal district, in the Union territory of Puducherry, southeastern India.",
         "source_url": "https://en.wikipedia.org/wiki/Tirunallar_Dharbaranyeswarar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "6203733852af8035cece43b62352e25c3cc21bd12f69e6fb90423a66d6e30799"
       }
     ]
@@ -2404,15 +2404,15 @@
     "longitude": 79.8273,
     "summary_en": "Historic Shaiva temple at Thirumalairayanpattinam in Karaikal district dedicated to Lord Shiva as Rajacholeesvarar and Goddess Abirami. Its prakaram houses sculptures of all 63 Nayanmars along with Manikkavacakar and a distinctive green-stone image of Chandikesvarar.",
     "historical_claim": "Rajacholeesvarar Temple is a Hindu temple dedicated to the deity Shiva, located at Thirumalairayanpattinam in Karaikal district, in Puducherry, India.",
-    "evidence_level": "C",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Rajacholeesvarar_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Rajacholeesvarar Temple is a Hindu temple dedicated to the deity Shiva, located at Thirumalairayanpattinam in Karaikal district, in Puducherry, India.",
+        "quote": "Rajacholeesvarar Temple is a Hindu temple dedicated to the deity Shiva , located at Thirumalairayanpattinam in Karaikal district , in Puducherry , India. [ 1 ] [ 2 ] [ 3 ]",
         "source_url": "https://en.wikipedia.org/wiki/Rajacholeesvarar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "335d20d714804fa093eb850ca4ba203055c2cdebb5b9955ac3a4a6627619b973"
       }
     ]
@@ -2431,16 +2431,16 @@
     "latitude": 10.8678,
     "longitude": 79.8283,
     "summary_en": "Ancient Shakta temple in Thirumalairayanpattinam, Karaikal district, renowned for its sacred wooden image of Goddess Kaliamman. The shrine is famed across Puducherry and Tamil Nadu for its unique Vaikasi festival held once every five years featuring ritual worship with 1,000 ceremonial items.",
-    "historical_claim": "The palm leaf inscription indicated that this deity has to be worshipped with 1000 items daily.",
-    "evidence_level": "C",
+    "historical_claim": "Aayiram Kaliamman Temple is an ancient temple in Tirumalairayanpattinam (T.R.Pattinam).",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Aayiram_Kaliamman_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The palm leaf inscription indicated that this deity has to be worshipped with 1000 items daily.",
+        "quote": "Aayiram Kaliamman Temple is an ancient temple in Tirumalairayanpattinam (T.R.Pattinam).",
         "source_url": "https://en.wikipedia.org/wiki/Aayiram_Kaliamman_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
+        "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "b5dcf5572a853375b6ff1a753ad9bb1a6a7dfe091434efc7dc21bde8e7ba163e"
       }
     ]
