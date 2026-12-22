@@ -31,27 +31,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Sri_Vetrimalai_Murugan_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "fc5e6f497c8a9664a6f9036e4a009621689e79243093950459a2fcf782fd1749"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Sri_Vetrimalai_Murugan_Temple",
+        "quote": "The temple is open from 5am to 12pm and 4pm to 9pm.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
-  },
-  {
-    "slug": "shree-munisuvrat-swami-jain-temple-port-blair-srivijayapuram",
-    "name_en": "Shree Munisuvrat Swami Jain Temple, Port Blair",
-    "name_local": "श्री मुनिसुव्रत स्वामी जैन मंदिर, पोर्ट ब्लेयर",
-    "state_slug": "andaman-and-nicobar-islands",
-    "district_slug": "srivijayapuram",
-    "locality_en": "Srivijayapuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 11.663911,
-    "longitude": 92.747612,
-    "summary_en": "Shree Munisuvrat Swami Jain Temple, Port Blair is a jain Temple in Port Blair.",
-    "historical_claim": "Documented Hindu temple in Srivijayapuram, Andaman and Nicobar Islands catalogued in Wikidata (Q60222611).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q60222611",
-    "official_url": null
+    ],
+    "opening_hours": "The temple is open from 5am to 12pm and 4pm to 9pm."
   },
   {
     "slug": "shri-veer-hanuman-temple-port-blair",

@@ -51,8 +51,15 @@
         "quote": "Badi Patan Devi temple was founded by Shri Badrinath Chaudhary, a famous inspector of British era.",
         "source_url": "https://en.wikipedia.org/wiki/Patan_Devi",
         "retrieved_at": "2026-12-20T09:18:30Z"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Patan_Devi",
+        "quote": "The temple remains open from morning 6 am to 10 pm.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple remains open from morning 6 am to 10 pm."
   },
   {
     "slug": "vishnupad-temple-gaya",
@@ -405,60 +412,6 @@
     ]
   },
   {
-    "slug": "kamaldah-jain-temple-bihar",
-    "name_en": "Kamaldah Jain temple",
-    "name_local": null,
-    "state_slug": "bihar",
-    "district_slug": "bihar",
-    "locality_en": "Bihar",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 25.596583,
-    "longitude": 85.203056,
-    "summary_en": "Kamaldah Jain temple is a jain temple in the state of Bihar.",
-    "historical_claim": "The temple houses an inscription dating back to 1792 CE.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Kamaldah_Jain_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple houses an inscription dating back to 1792 CE.",
-        "source_url": "https://en.wikipedia.org/wiki/Kamaldah_Jain_temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "jain-temple-kundalpur-bihar-bihar",
-    "name_en": "Jain temple, Kundalpur (Bihar)",
-    "name_local": null,
-    "state_slug": "bihar",
-    "district_slug": "bihar",
-    "locality_en": "Bihar",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 25.148,
-    "longitude": 85.444639,
-    "summary_en": "Jain temple, Kundalpur (Bihar) is a jain temple in the state of Bihar.",
-    "historical_claim": "Kundalpur was an ancient capital city ruled by the Licchavi.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Jain_temple%2C_Kundalpur_(Bihar)",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Kundalpur was an ancient capital city ruled by the Licchavi.",
-        "source_url": "https://en.wikipedia.org/wiki/Jain_temple%2C_Kundalpur_(Bihar)",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "kapileshwar-temple-bihar",
     "name_en": "Kapileshwar Sthan, Madhubani",
     "name_local": "कपिलेश्वर स्थान, मधुबनी",
@@ -487,33 +440,6 @@
     ]
   },
   {
-    "slug": "our-lady-of-fatima-church-kirol-vidyavihar",
-    "name_en": "Our Lady of Fatima Church, Kirol",
-    "name_local": "आवर लेडी ऑफ फातिमा चर्च, किरोल",
-    "state_slug": "bihar",
-    "district_slug": "vidyavihar",
-    "locality_en": "Vidyavihar",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 19.082284,
-    "longitude": 72.892886,
-    "summary_en": "Our Lady of Fatima Church, Kirol is a christian Church in Kirol, Mumbai.",
-    "historical_claim": "It has a railway station with the same name on the Mumbai suburban railway on the Central Railway line.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Fatima_Church%2C_Kirol",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It has a railway station with the same name on the Mumbai suburban railway on the Central Railway line.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Fatima_Church%2C_Kirol",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "aranya-devi-temple-arrah-bihar",
     "name_en": "Aranya Devi Temple, Arrah",
     "name_local": "आरण्य देवी मंदिर, आरा",
@@ -530,7 +456,7 @@
     "historical_claim": "The temple was established in 2005.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Aranya_Devi_Temple,_Arrah",
-    "official_url": null,
+    "official_url": "https://www.maaaranyadevi.in/",
     "evidence": [
       {
         "field": "historical_claim",
@@ -540,117 +466,6 @@
         "snapshot_sha256": "5c7cdfe841c78c78011dc3792a7db9835f48b8851561b13f367582d737435129"
       }
     ]
-  },
-  {
-    "slug": "gurdwara-guru-ka-bagh-patna",
-    "name_en": "Gurdwara Guru ka Bagh",
-    "name_local": null,
-    "state_slug": "bihar",
-    "district_slug": "patna",
-    "locality_en": "Patna district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 25.576437,
-    "longitude": 85.248188,
-    "summary_en": "Gurdwara Guru ka Bagh is a historic Gurdwara in Patna Sahib in memory of Guru Tegh Bahadur.",
-    "historical_claim": "A shrine commemorative of the first meeting of Tegh Bahadur and Gobind Singh was established here.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Guru_ka_Bagh",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "A shrine commemorative of the first meeting of Tegh Bahadur and Gobind Singh was established here.",
-        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Guru_ka_Bagh",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "gurdwara-bal-lila-maini-sangat-patna",
-    "name_en": "Gurdwara Bal Lila Maini Sangat",
-    "name_local": null,
-    "state_slug": "bihar",
-    "district_slug": "patna",
-    "locality_en": "Patna district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 25.608,
-    "longitude": 85.1675,
-    "summary_en": "Gurdwara Bal Lila Maini Sangat is a documented Hindu temple dedicated to Hindu Deities in Patna district, Bihar.",
-    "historical_claim": "A wood carving on the old front door is dated 28 August 1668, but the hall housing the sanctum and other blocks of rooms in the inner compound have been reconstructed during recent decades.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Bal_Lila_Maini_Sangat",
-    "official_url": "http://www.gurdwaraballeela.com/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "A wood carving on the old front door is dated 28 August 1668, but the hall housing the sanctum and other blocks of rooms in the inner compound have been reconstructed during recent decades.",
-        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Bal_Lila_Maini_Sangat",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "gurdwara-sahib-chacha-phagu-mal-ji-sasaram-rohtas",
-    "name_en": "Gurdwara Sahib Chacha Phagu Mal ji Sasaram",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਚਾਚਾ ਫੱਗੂ ਮੱਲ ਜੀ ਸਾਸਾਰਾਮ",
-    "state_slug": "bihar",
-    "district_slug": "rohtas",
-    "locality_en": "Rohtas district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 24.942812,
-    "longitude": 84.014062,
-    "summary_en": "Gurdwara Sahib Chacha Phagu Mal ji Sasaram is a gurdwara in memory of visit of Ninth Guru Tegh Bahadur Ji at Sasaram.",
-    "historical_claim": "Documented Hindu temple in Rohtas district, Bihar catalogued in Wikidata (Q65555654).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65555654",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-badi-sangat-varanasi-varanasi",
-    "name_en": "Gurdwara Badi Sangat Varanasi",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਬੜੀ ਸੰਗਤ ਬਨਾਰਸ",
-    "state_slug": "bihar",
-    "district_slug": "varanasi",
-    "locality_en": "Varanasi district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 25.314687,
-    "longitude": 83.011313,
-    "summary_en": "Gurdwara Badi Sangat Varanasi is a tap Asthan ( Austerity place) of Sri Guru Tegh Bahadur ninth Sikh guru.",
-    "historical_claim": "Documented Hindu temple in Varanasi district, Bihar catalogued in Wikidata (Q65680254).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65680254",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwar-sri-guru-singh-sabha-gaya-gaya",
-    "name_en": "Gurdwar Sri Guru Singh Sabha Gaya",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਗਯਾ",
-    "state_slug": "bihar",
-    "district_slug": "gaya",
-    "locality_en": "Gaya district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 24.801813,
-    "longitude": 85.002938,
-    "summary_en": "Gurdwar Sri Guru Singh Sabha Gaya is a documented Hindu temple dedicated to Hindu Deities in Gaya district, Bihar.",
-    "historical_claim": "Documented Hindu temple in Gaya district, Bihar catalogued in Wikidata (Q65680146).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65680146",
-    "official_url": null
   },
   {
     "slug": "maa-khadgeshwari-kali-mandir-araria",
@@ -777,33 +592,6 @@
         "quote": "The temple is datable to circa 14th century ce.",
         "source_url": "https://en.wikipedia.org/wiki/Koncheswar_Mahadev",
         "retrieved_at": "2026-12-20T09:18:31Z"
-      }
-    ]
-  },
-  {
-    "slug": "mahabodhi-chinese-temple-gaya",
-    "name_en": "Mahabodhi Chinese Temple",
-    "name_local": null,
-    "state_slug": "bihar",
-    "district_slug": "gaya",
-    "locality_en": "Gaya district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 24.6964,
-    "longitude": 84.9872,
-    "summary_en": "Mahabodhi Chinese Temple is a documented Hindu temple dedicated to Hindu Deities in Gaya district, Bihar.",
-    "historical_claim": "The railings around the Mahabodhi Temple at Bodh Gaya are ancient.",
-    "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Mahabodhi_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The railings around the Mahabodhi Temple at Bodh Gaya are ancient.",
-        "source_url": "https://en.wikipedia.org/wiki/Mahabodhi_Temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -1161,34 +949,6 @@
     ]
   },
   {
-    "slug": "mahabodhi-temple-bodh-gaya",
-    "name_en": "Mahabodhi Temple",
-    "name_local": "महाबोधि मंदिर",
-    "state_slug": "bihar",
-    "district_slug": "bodh-gaya",
-    "locality_en": "Bodh Gaya",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 24.696004,
-    "longitude": 84.991358,
-    "summary_en": "Mahabodhi Temple is a buddhist temple in Bodh Gaya, Bihar, India.",
-    "historical_claim": "In that location, Mahabodhi Temple was built by Emperor Ashoka in around 260 BCE.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Mahabodhi_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In that location, Mahabodhi Temple was built by Emperor Ashoka in around 260 BCE.",
-        "source_url": "https://en.wikipedia.org/wiki/Mahabodhi_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "29e3e6cc655366d652a5dbcf4faa09cf46bad7f104b7c12c0e338f245598e4b7"
-      }
-    ]
-  },
-  {
     "slug": "parashanatha-temple-arrah-arrah",
     "name_en": "Parashanatha Temple, Arrah",
     "name_local": null,
@@ -1215,25 +975,6 @@
         "snapshot_sha256": "7ccd382da46049cb5c669b73366d4873c1c2844566d4449ba9d6f437ed396514"
       }
     ]
-  },
-  {
-    "slug": "basilica-of-our-lady-of-divine-grace-mokama",
-    "name_en": "Basilica of Our Lady of Divine Grace",
-    "name_local": null,
-    "state_slug": "bihar",
-    "district_slug": "mokama",
-    "locality_en": "Mokama",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 25.389582,
-    "longitude": 85.914175,
-    "summary_en": "Basilica of Our Lady of Divine Grace is a documented Hindu temple dedicated to Hindu Deities in Mokama, Bihar.",
-    "historical_claim": "Documented Hindu temple in Mokama, Bihar with Wikipedia and Wikidata (Q126192581) records.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Divine_Grace",
-    "official_url": null
   },
   {
     "slug": "padri-ki-haveli-patna",
@@ -1719,25 +1460,6 @@
         "retrieved_at": "2026-12-20T09:18:33Z"
       }
     ]
-  },
-  {
-    "slug": "prak-bodhi-temple-gaya",
-    "name_en": "Prak Bodhi Temple",
-    "name_local": "प्राग्बोधि (डुंगेश्वरी देवी) मंदिर",
-    "state_slug": "bihar",
-    "district_slug": "gaya",
-    "locality_en": "Gaya",
-    "presiding_deity": "Goddess Dungeshwari Devi",
-    "tradition": "shakta",
-    "setting": "cave",
-    "prominence": "standard",
-    "latitude": 24.736478,
-    "longitude": 85.043184,
-    "summary_en": "Situated in the Dungeshwari (Pragbodhi) Hills about 12 km northeast of Bodh Gaya in Gaya district, this sacred cave complex houses a revered Hindu shrine to Goddess Dungeshwari Devi alongside Buddhist meditation caves. Pilgrims climb the rocky hillside for darshan of the cave shrine and panoramic views across the Niranjana valley, especially during Navaratri and winter pilgrimage seasons.",
-    "historical_claim": "Documented by the Gaya district administration and Bihar Tourism as the Dungeshwari (Mahakala) cave temples, the hillside preserves both Buddhist meditation caves associated with Pragbodhi and an active Hindu cave shrine dedicated to Goddess Dungeshwari.",
-    "evidence_level": "B",
-    "source_url": "https://tourism.bihar.gov.in/en/destinations/gaya/dungeshwari-mandir",
-    "official_url": null
   },
   {
     "slug": "hanuman-gaya",
@@ -2605,7 +2327,7 @@
     "historical_claim": "Pleased with this, King Mahendra built a temple there and expanded the pond to 52 bighas.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mahendra_Nath_Temple,_Siwan",
-    "official_url": null,
+    "official_url": "https://siwan.nic.in/tourist-place/mahendra-nath-temple",
     "evidence": [
       {
         "field": "historical_claim",
@@ -2792,7 +2514,7 @@
     "historical_claim": "The temple is dedicated to Maa Durga in her Lakshmi Swarupa form and has been a site of religious significance for centuries.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Ratneshwari_Temple",
-    "official_url": null,
+    "official_url": "https://www.jaymaaratneshwari.com/",
     "evidence": [
       {
         "field": "historical_claim",
@@ -3248,8 +2970,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Basuki_Nath_Mahadev_Mandir",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "7a2813244fb6e1d68f887f1fd7f332b76651ca83b334120dec7952641a86955a"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Basuki_Nath_Mahadev_Mandir",
+        "quote": "The temple is open from 6 am to 8 pm every day and has a daily aarti (prayer) at 7 pm.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6 am to 8 pm every day and has a daily aarti (prayer) at 7 pm."
   },
   {
     "slug": "sita-kund-gaya",
@@ -3615,10 +3344,18 @@
     "latitude": 26.531,
     "longitude": 85.7936,
     "summary_en": "Charaut Math is a historic Vaishnava temple and monastic center of the Lakshminarayan tradition located in Charaut block of Sitamarhi district, Bihar. Noted for its ornate brass and silver doors, heavy ceremonial bells, and traditional Sanskrit learning, it stands as one of Mithila's prominent historic mathas.",
-    "historical_claim": "Founded in 1761 CE by Mahant Jai Kishun of Matihani Math on village land granted by the Maharaja of Darbhanga Raj to promote Vedic and Sanskrit education.",
+    "historical_claim": "Charaut Math is a temple at Charaut block (Sitamarhi), in the Indian state of Bihar, of the Lakshminarayan monastic order group of the Hindu tradition.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Charaut_Math",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Charaut_Math",
+        "quote": "Charaut Math is a temple at Charaut block (Sitamarhi), in the Indian state of Bihar, of the Lakshminarayan monastic order group of the Hindu tradition.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "swami-bodhayan-mandir-sitamarhi",
@@ -4562,7 +4299,7 @@
   {
     "slug": "bhudiya-mai-temple-saran",
     "name_en": "Bhudiya Mai Temple",
-    "name_local": null,
+    "name_local": "बुढ़िया माई मंदिर",
     "state_slug": "bihar",
     "district_slug": "saran",
     "locality_en": "Saran",
@@ -4752,7 +4489,7 @@
   {
     "slug": "devi-sthan-mandir-bhatna-bigha-nalanda",
     "name_en": "Devi Sthan Mandir (Bhatna Bigha)",
-    "name_local": null,
+    "name_local": "देवी स्थान मंदिर (भटना बिगहा)",
     "state_slug": "bihar",
     "district_slug": "nalanda",
     "locality_en": "Chandi",
@@ -4766,7 +4503,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/13094379799",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "24/7",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/13094379799",
+        "quote": "name देवी स्थान मंदिर (भटना बिगहा) name:en Devi Sthan Mandir (Bhatna Bigha) opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "devi-sthan-nalanda",
@@ -5355,7 +5101,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/8813131017",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "24/7",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/8813131017",
+        "quote": "name Kalyani Mandir name:en Kalyani Temple name:hi कल्याणी मंदिर opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "khajpura-shiv-mandir-patna",
@@ -5953,8 +5708,8 @@
     "state_slug": "bihar",
     "district_slug": "saharsa",
     "locality_en": "Saharsa",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "local",
     "latitude": 25.831954,
