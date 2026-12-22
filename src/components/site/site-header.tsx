@@ -89,6 +89,13 @@ export function SiteHeader({
 
   const [searchOpen, setSearchOpen] = useState(false);
   const [infoOpen, setInfoOpen] = useState(false);
+  const [prevPathname, setPrevPathname] = useState(pathname);
+
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname);
+    setSearchOpen(false);
+    setInfoOpen(false);
+  }
 
   const headerRef = useRef<HTMLElement>(null);
   const searchButtonRef = useRef<HTMLButtonElement>(null);
@@ -113,12 +120,6 @@ export function SiteHeader({
       requestAnimationFrame(() => infoButtonRef.current?.focus());
     }
   }, []);
-
-  // Close overlays when the route changes.
-  useEffect(() => {
-    setSearchOpen(false);
-    setInfoOpen(false);
-  }, [pathname]);
 
   // Focus the search input as soon as the mobile search overlay opens.
   useEffect(() => {

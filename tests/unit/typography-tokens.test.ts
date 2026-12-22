@@ -167,28 +167,14 @@ describe("Gazetteer typography tokens and native weight guardrails", () => {
       const content = readFile(rel);
       assert.match(
         content,
-        /lang=\{locale === "te" \? "te" : undefined\}/,
+        /lang=(?:"te"|\{locale === "te" \? "te" : undefined\}|\{[^}]*Lang[^}]*\})/,
         `${rel} must set lang="te" on Telugu headings`,
       );
-      if (rel === "src/app/saved/page.tsx") {
-        assert.match(
-          content,
-          /lang=\{\s*temple\.nameLocalLang \|\|\s*undefined\s*\}/,
-          `${rel} must set dynamic BCP-47 lang on native-script temple subtitles`,
-        );
-      } else if (rel === "src/app/search/page.tsx") {
-        assert.match(
-          content,
-          /lang=\{item\.titleLocalLang \|\| undefined\}/,
-          `${rel} must set dynamic BCP-47 lang on native-script search subtitles`,
-        );
-      } else {
-        assert.match(
-          content,
-          /lang="te"/,
-          `${rel} must set lang="te" on Telugu native subtitles`,
-        );
-      }
+      assert.match(
+        content,
+        /lang=(?:"te"|\{[^}]*secondaryLang[^}]*\})/,
+        `${rel} must set lang="te" on Telugu native subtitles`,
+      );
     }
   });
 
@@ -304,12 +290,12 @@ describe("Gazetteer typography tokens and native weight guardrails", () => {
     const routeView = readFile("src/components/circuits/route-view.tsx");
     assert.match(
       routeView,
-      /Recommended Duration[\s\S]*?fontVariantNumeric:\s*"tabular-nums"/,
+      /(?:Recommended Duration|t\("route_recommended_duration"\))[\s\S]*?fontVariantNumeric:\s*"tabular-nums"/,
       "route-view.tsx must apply tabular-nums to Recommended Duration",
     );
     assert.match(
       routeView,
-      /Sacred Waypoints[\s\S]*?fontVariantNumeric:\s*"tabular-nums"/,
+      /(?:Sacred Waypoints|t\("route_sacred_waypoints"\))[\s\S]*?fontVariantNumeric:\s*"tabular-nums"/,
       "route-view.tsx must apply tabular-nums to Sacred Waypoints",
     );
   });

@@ -13,10 +13,18 @@
     "latitude": 23.03,
     "longitude": 72.591,
     "summary_en": "The first temple of the Swaminarayan Sampraday and the headquarters of the NarNarayan Dev Gadi, built on the instructions of Swaminarayan in the walled city of Ahmedabad. Constructed with intricately carved Burma teak and stone from Himmatnagar and Dhrangadhra, it enshrines Nar Narayan Dev, Radha Krishna Dev, and Harikrishna Maharaj.",
-    "historical_claim": "Foundation laid in Vikram Samvat 1876 (1819 CE) and completed on 24 February 1822 under the direction of Swaminarayan.",
+    "historical_claim": "Built under the leadership of Anandanand Swami on Swaminarayan's assignment and inaugurated by Swaminarayan on 24 February 1822 in the presence of 50,000 people.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Temple,_Ahmedabad",
-    "official_url": null
+    "official_url": "http://www.swaminarayan.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Swaminarayan assigned Anandanand Swami, one of his disciples, to lead the construction of the mandir. [ 4 ] On 24 February 1822, Swaminarayan inaugurated the mandir in the presence of 50,000 people.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Temple,_Ahmedabad",
+        "retrieved_at": "2026-12-20T09:18:20Z"
+      }
+    ]
   },
   {
     "slug": "bhadrakali-temple-ahmedabad",
@@ -51,10 +59,19 @@
     "latitude": 23.011417,
     "longitude": 72.580889,
     "summary_en": "A major Vaishnava temple in Jamalpur dedicated to Lord Jagannath along with Balabhadra and Subhadra, managed by the Shree Jagannath Mandir Trust Committee. It is renowned for Ahmedabad's annual 14-kilometre Rath Yatra, celebrated as a state-wide Lokotsav.",
-    "historical_claim": "Its annual Ahmedabad Rath Yatra is recorded as the third largest Jagannath chariot festival in India after Puri and continues to be inaugurated by the Chief Minister of Gujarat through the Pahind Vidhi ritual.",
+    "historical_claim": "The Jagannath Temple is a temple dedicated to the Hindu God Jagannath in the city of Ahmedabad in the Gujarat state of India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Ahmedabad",
-    "official_url": "https://www.jagannathjiahd.org"
+    "official_url": "https://www.jagannathjiahd.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Jagannath Temple is a temple dedicated to the Hindu God Jagannath in the city of Ahmedabad in the Gujarat state of India.",
+        "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Ahmedabad",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8c35ec6289073ad3dd66309633d562dcb5ee15fc9ea477b0aa402c3291556de0"
+      }
+    ]
   },
   {
     "slug": "camp-hanuman-temple-ahmedabad",
@@ -70,10 +87,18 @@
     "latitude": 23.06778,
     "longitude": 72.60389,
     "summary_en": "Located inside the Ahmedabad Cantonment in Shahibaug, Shree Camp Hanuman Temple is among the largest Hanuman shrines in Gujarat and houses a revered swayambhu murti of Hanuman. Managed by the Shri Hanumanji Mandir Camp Trust Ahmedabad, it draws both civilian devotees and armed forces personnel.",
-    "historical_claim": "Handed over by its original custodians in 1952 to establish the registered charitable trust Shri Hanumanji Mandir Camp Trust Ahmedabad.",
-    "evidence_level": "B",
+    "historical_claim": "An almost 250-year-old temple reportedly founded by Pandit Gajanan Prasad, a devoted follower of Lord Hanuman.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Camp_Hanuman_Temple",
-    "official_url": null
+    "official_url": "http://camphanumanji.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The almost 250 year old temple [ 3 ] was reportedly founded by Pandit Gajanan Prasad, a devoted follower of Lord Hanuman.",
+        "source_url": "https://en.wikipedia.org/wiki/Camp_Hanuman_Temple",
+        "retrieved_at": "2026-12-20T09:18:21Z"
+      }
+    ]
   },
   {
     "slug": "swaminarayan-akshardham-gandhinagar",
@@ -89,10 +114,19 @@
     "latitude": 23.22917,
     "longitude": 72.67417,
     "summary_en": "A monumental 23-acre Hindu temple complex in Sector 20 of Gandhinagar created by Pramukh Swami Maharaj of the BAPS Swaminarayan denomination. Built from 6,000 metric tons of pink Rajasthani sandstone, the central shrine stands 108 feet high with 97 carved pillars and 17 domes.",
-    "historical_claim": "Completed and inaugurated on 2 November 1992 after 13 years of construction.",
+    "historical_claim": "The complex was built over 13 years and is a tribute to Swaminarayan and his life and teachings.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Gandhinagar)",
-    "official_url": "https://www.akshardham.com/gujarat/"
+    "official_url": "https://www.akshardham.com/gujarat/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The complex was built over 13 years and is a tribute to Swaminarayan and his life and teachings.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Gandhinagar)",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4db2dbca6e49107378cc43a51f6f1cd56443493c0a08d88a39c8837769e9777c"
+      }
+    ]
   },
   {
     "slug": "eme-dakshinamurthy-temple-vadodara",
@@ -108,10 +142,18 @@
     "latitude": 22.3314,
     "longitude": 73.192,
     "summary_en": "Maintained by the Electronics and Mechanical Engineers (EME) School of the Indian Army in Vadodara, this distinctive modern temple is dedicated to Shiva as Dakshinamurthy alongside a Navgraha shrine. Its aluminium-clad geodesic dome integrates architectural motifs from India's major religious traditions, and its grounds display 108 historical stone sculptures dating from 600 to 1600 CE.",
-    "historical_claim": "Constructed in February 1966 by the Indian Army's EME School during the tenure of its first Commandant, Brigadier A. F. Eugene.",
+    "historical_claim": "(EME) મંદિર અથવા દક્ષિણામૂર્તિ મંદિર પશ્ચિમ ભારતમાં આવેલા ગુજરાત રાજ્યના વડોદરા જિલ્લાના મુખ્ય મથક વડોદરા શહેરના ફતેહગંજ વિસ્તારમાં આવેલ સંપૂર્ણપણે એલ્યુમિનિયમનાં પતરામાંથી બનેલ, ભારતીય થલસેના દ્વારા સંચાલિત શિવ મંદિર છે.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/EME_Temple",
-    "official_url": null
+    "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%87%E0%AA%8F%E0%AA%AE%E0%AA%87_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "(EME) મંદિર અથવા દક્ષિણામૂર્તિ મંદિર પશ્ચિમ ભારતમાં આવેલા ગુજરાત રાજ્યના વડોદરા જિલ્લાના મુખ્ય મથક વડોદરા શહેરના ફતેહગંજ વિસ્તારમાં આવેલ સંપૂર્ણપણે એલ્યુમિનિયમનાં પતરામાંથી બનેલ, ભારતીય થલસેના દ્વારા સંચાલિત શિવ મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%87%E0%AA%8F%E0%AA%AE%E0%AA%87_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kayavarohan-lakulisha-temple-vadodara",
@@ -146,10 +188,19 @@
     "latitude": 22.785042,
     "longitude": 73.277486,
     "summary_en": "Standing at the confluence of the Galta and Mahi rivers near Sarnal village, this ASI-protected Shiva temple is renowned for its rare fusion of Chaulukya Māru-Gurjara ornamentation with the central Indian Malwa Bhumija plan. It features a square garbhagriha paired with a richly carved octagonal mandapa.",
-    "historical_claim": "Built in the 12th century CE during the Chaulukya period and designated an Archaeological Survey of India Monument of National Importance.",
+    "historical_claim": "The 12th century temple is unique in its style and of its period because it is built in central Indian Malwa style, bhumija, without influence of Paramara architecture and with influence of Gujarati Chaulukya architecture.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Galteshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The 12th century temple is unique in its style and of its period because it is built in central Indian Malwa style, bhumija, without influence of Paramara architecture and with influence of Gujarati Chaulukya architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Galteshwar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b84bd2c7bf2c0052a03628919a2179cf0be1fd9471a17ac72fc33025387e1c9f"
+      }
+    ]
   },
   {
     "slug": "ranchhodraiji-temple-dakor",
@@ -222,10 +273,19 @@
     "latitude": 22.3359,
     "longitude": 69.0869,
     "summary_en": "Revered in the Shiva Purana tradition as one of the twelve sacred Jyotirlingas of India, Nageshwar Mahadev stands on the Okhamandal peninsula between Dwarka and Bet Dwarka. The shrine is associated with the ancient Daarukavanam forest and draws massive pilgrimages during Maha Shivaratri.",
-    "historical_claim": "Identified in Puranic Shaiva tradition as the Nageshvara Jyotirlinga of Daarukavanam in western Gujarat.",
+    "historical_claim": "Nageshwar Temple is a Hindu temple dedicated to the Hindu god Shiva located on Dwarka, Gujarat, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Nageshwar_Jyotirlinga",
-    "official_url": "https://www.nageshwarjyotirling.com"
+    "official_url": "https://www.nageshwarjyotirling.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Nageshwar Temple is a Hindu temple dedicated to the Hindu god Shiva located on Dwarka, Gujarat, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Nageshwar_Jyotirlinga",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "47f5eea3418c1bfc2cc33372168c0f86071a0e0cced924048a747d9d5f3d206b"
+      }
+    ]
   },
   {
     "slug": "rukmini-devi-temple-dwarka",
@@ -241,10 +301,19 @@
     "latitude": 22.2575,
     "longitude": 68.964444,
     "summary_en": "Situated two kilometres north of Dwarka, this richly carved Nagara temple is dedicated to Goddess Rukmini, chief queen of Krishna and incarnation of Lakshmi. Its exterior displays sculpted narathara (human) and gajathara (elephant) friezes, and local tradition holds that a Dwarka pilgrimage is complete only after visiting this shrine.",
-    "historical_claim": "Listed as ASI Monument of National Importance N-GJ-128, with its architectural origins traced to the 12th century CE and its present reconstructed form dating to the 19th century.",
+    "historical_claim": "The present structure of temple is believed to have been built in the 19th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Rukmini_Devi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present structure of temple is believed to have been built in the 19th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Rukmini_Devi_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "95ee8a00bcd579a343d108d5407a7c4664e04c1f4b39458cd58102d90d1dddf1"
+      }
+    ]
   },
   {
     "slug": "dwarkadhish-temple-bet-dwarka",
@@ -336,10 +405,18 @@
     "latitude": 24.33,
     "longitude": 72.85,
     "summary_en": "Set at 480 metres elevation on the Arasur ridge of the Aravalli Range near the headwaters of the Saraswati River, Ambaji Mata Temple is venerated as one of the primary Shakti Peethas. Uniquely, its sanctum contains no anthropomorphic idol; devotees worship the gilded Shree Visa Yantra installed in a wall niche.",
-    "historical_claim": "Venerated as the Arasuri Shakti Peetha with centuries of royal patronage from the rulers of Danta State and rebuilt in white marble with a gold-plated shikhara.",
+    "historical_claim": "इस मंदिर का शिखर १०३ फ़ीट ऊंचा है और इस पर ३५८ स्वर्ण कलश स्थापित हैं।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Ambaji_Mata_Temple",
-    "official_url": "https://ambajitemple.in"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%BE%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%97%E0%A5%81%E0%A4%9C%E0%A4%B0%E0%A4%BE%E0%A4%A4",
+    "official_url": "https://ambajitemple.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "इस मंदिर का शिखर १०३ फ़ीट ऊंचा है और इस पर ३५८ स्वर्ण कलश स्थापित हैं।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%AE%E0%A5%8D%E0%A4%AC%E0%A4%BE%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%97%E0%A5%81%E0%A4%9C%E0%A4%B0%E0%A4%BE%E0%A4%A4",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kalika-mata-temple-pavagadh",
@@ -355,10 +432,19 @@
     "latitude": 22.461111,
     "longitude": 73.511667,
     "summary_en": "Crowning the cliff summit of Pavagadh Hill within the UNESCO World Heritage Champaner-Pavagadh Archaeological Park, this major Shakti shrine enshrines Mahakali Mata alongside Kali and Bahuchara Mata as well as a sacred Kali Yantra. Accessible via a forested hilltop footpath or the Pavagadh ropeway, it draws vast crowds during Navaratri.",
-    "historical_claim": "Its Nagara shrine and worshipped Kali Yantra date to the 10th–11th centuries CE, and the Pavagadh ropeway was commissioned in 1986.",
+    "historical_claim": "The idol of Mahakali originally belonged to the Achalgacch of Svetambara sect of Jains that was established on the hill in the 12th century, installing the Mahakali devi as the Adishtayika of the Achalgacch.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kalika_Mata_Temple,_Pavagadh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The idol of Mahakali originally belonged to the Achalgacch of Svetambara sect of Jains that was established on the hill in the 12th century, installing the Mahakali devi as the Adishtayika of the Achalgacch.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalika_Mata_Temple,_Pavagadh",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e1ec5be32341efb3c7361d9c4e8917c761a72c9df9cc802ff789f1e2ca7452d0"
+      }
+    ]
   },
   {
     "slug": "shamlaji-vishnu-temple-aravalli",
@@ -431,10 +517,19 @@
     "latitude": 23.9192,
     "longitude": 72.3792,
     "summary_en": "Ruined Maru-Gurjara Shiva temple complex in Siddhpur retaining monumental carved toranas and pillars as an ASI monument.",
-    "historical_claim": "Construction began in 943 CE under Chaulukya king Mularaja and was completed in 1140 CE by Jayasimha Siddharaja.",
+    "historical_claim": "Its construction was started in 943 CE by Mularaja and completed in 1140 CE by Jayasimha Siddharaja, a ruler of the Chaulukya dynasty.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Rudra_Mahalaya_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Its construction was started in 943 CE by Mularaja and completed in 1140 CE by Jayasimha Siddharaja, a ruler of the Chaulukya dynasty.",
+        "source_url": "https://en.wikipedia.org/wiki/Rudra_Mahalaya_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ed1e0fdd4065d5185afe742411910613b6285698f8d82dea8f3f4ddeaa99e5db"
+      }
+    ]
   },
   {
     "slug": "swaminarayan-mandir-bhuj",
@@ -450,10 +545,19 @@
     "latitude": 23.2461,
     "longitude": 69.6644,
     "summary_en": "Major Swaminarayan temple of the Nar Narayan Dev Gadi in Bhuj, rebuilt in carved marble and gold near Hamirsar Lake.",
-    "historical_claim": "Original shrine was completed on 15 May 1823; after the 2001 earthquake, the new marble temple opened in May 2010.",
+    "historical_claim": "This temple was constructed by Swaminarayan, founder of the Swaminarayan Sampradaya.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Mandir,_Bhuj",
-    "official_url": "https://www.swaminarayan.faith/"
+    "official_url": "https://www.swaminarayan.faith/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple was constructed by Swaminarayan, founder of the Swaminarayan Sampradaya.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Mandir,_Bhuj",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d87c61c0cea57b49b7c4e973492000b13ef0c84e27a468ebc2c6b67968b7232e"
+      }
+    ]
   },
   {
     "slug": "ashapura-mata-matano-madh",
@@ -488,10 +592,19 @@
     "latitude": 21.6425,
     "longitude": 69.6097,
     "summary_en": "Rare marble shrine in Porbandar commemorating the friendship between Lord Krishna and his childhood companion Sudama.",
-    "historical_claim": "Built between 1902 and 1907 under Jethwa patronage, with a memorial inside the complex to ruler Ram Devji Jethwa.",
+    "historical_claim": "Brief History: The Sudama temple was built between 1902 to 1907.",
     "evidence_level": "B",
     "source_url": "https://gujarattourism.com/saurashtra/porbandar/sudama-mandir.html",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Brief History: The Sudama temple was built between 1902 to 1907.",
+        "source_url": "https://gujarattourism.com/saurashtra/porbandar/sudama-mandir.html",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4281efa4354d47b2978ced275c32389684b2ec0d297e78cbbca237bddac3b498"
+      }
+    ]
   },
   {
     "slug": "nishkalank-mahadev-koliyak",
@@ -507,10 +620,19 @@
     "latitude": 21.6,
     "longitude": 72.29,
     "summary_en": "Tidal sea shrine one kilometer off Koliyak Beach housing five swayambhu Shiva lingams accessible only during low tide.",
-    "historical_claim": "Traditional Bhadarvi Amavasya fair and Bhavnagar royal flag-hoisting ritual have been observed here annually for centuries.",
+    "historical_claim": "Located about a kilometer into the sea, the temple is dedicated to Lord Shiva.",
     "evidence_level": "B",
     "source_url": "https://gujarattourism.com/saurashtra/bhavnagar/nishkalank-mahadev.html",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Located about a kilometer into the sea, the temple is dedicated to Lord Shiva.",
+        "source_url": "https://gujarattourism.com/saurashtra/bhavnagar/nishkalank-mahadev.html",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a5daaa1cd6aa24773de99803d447aa8b434f341f7aaf4ad9e16ba788117d0bc3"
+      }
+    ]
   },
   {
     "slug": "ambika-niketan-surat",
@@ -545,10 +667,19 @@
     "latitude": 22.5916,
     "longitude": 72.874,
     "summary_en": "Lotus-shaped temple with nine inner domes serving as headquarters of the Lakshmi Narayan Dev Gadi of Swaminarayan Sampradaya.",
-    "historical_claim": "Designed by Brahmanand Swami and completed on 3 November 1824, with murtis installed by Swaminarayan himself.",
+    "historical_claim": "Gnyanbaug is a garden to the northwest of the temple gate that has four memorials dedicated to Swaminarayan.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Mandir,_Vadtal",
-    "official_url": "https://vadtalmandir.org"
+    "official_url": "https://vadtalmandir.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Gnyanbaug is a garden to the northwest of the temple gate that has four memorials dedicated to Swaminarayan.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Mandir,_Vadtal",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bdcc97d3993e21823f64a8d3f6c9c7fdb7c5ed637fd2f5258d74898056f079fc"
+      }
+    ]
   },
   {
     "slug": "lakkadiya-hanuman-temple-gujarat",
@@ -564,10 +695,19 @@
     "latitude": 22.876654,
     "longitude": 72.465217,
     "summary_en": "Lakkadiya Hanuman Temple, locally known as Hanumanji Mandir, is the primary Hindu place of worship in Bhat village of Daskroi taluka near the Sabarmati River. Located between Ahmedabad and Gandhinagar, it serves as an active center for Tuesday, Saturday, and Hanuman Jayanti devotions.",
-    "historical_claim": "Documented in the regional gazetteer and Wikipedia entry for Bhat, Daskroi, the shrine has long functioned as the focal village temple of the Sabarmati riverside settlement.",
+    "historical_claim": "In 2011, literacy rate of Bhat village was 74.08% compared to 78.03% of Gujarat.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bhat,_Daskroi",
-    "official_url": null
+    "official_url": "http://bhatdaskroi.blogspot.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 2011, literacy rate of Bhat village was 74.08% compared to 78.03% of Gujarat.",
+        "source_url": "https://en.wikipedia.org/wiki/Lakkadiya_Hanuman_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "33e1a5b0fc7df3cac6c68164588c46c98546667c2913a48a5dde95bb2ecbde8a"
+      }
+    ]
   },
   {
     "slug": "umiya-temple-unjha-gujarat",
@@ -583,10 +723,19 @@
     "latitude": 23.801703,
     "longitude": 72.395086,
     "summary_en": "Shri Umiya Mataji Temple in Unjha, Mehsana district, is the supreme spiritual seat and kuldevi shrine of the Kadava Patidar community worldwide. The expansive white-marble complex features ornate gateways, a spacious prayer courtyard, and hosts grand Navaratri and centenary yajna gatherings.",
-    "historical_claim": "Local tradition traces the goddess's worship at Unjha to antiquity, with the temple rebuilt in the 19th century by Gaekwad patronage and expanded into its present marble complex by the Shree Umiya Mataji Sansthan.",
+    "historical_claim": "An Umiya Dham complex is being built by the Kadava Patidar community in Ahmedabad, Gujarat.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Umiya_Mata_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "An Umiya Dham complex is being built by the Kadava Patidar community in Ahmedabad, Gujarat.",
+        "source_url": "https://en.wikipedia.org/wiki/Umiya_Mata_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2ccf5db54e3e4ce4cabceb2a3e9d1b2e5b10c87c756f1d65f6859e8a25d36691"
+      }
+    ]
   },
   {
     "slug": "vardayini-mata-temple-gujarat",
@@ -602,10 +751,19 @@
     "latitude": 23.31,
     "longitude": 72.596944,
     "summary_en": "Vardayini Mata Temple at Rupal in Gandhinagar district is a prominent Shakti shrine dedicated to Goddess Vardayini Mata. The temple is renowned across Gujarat for its annual Navratri Palli festival on the ninth night of Navratri, when a wooden khijada-tree frame carrying five sacred flames is carried through 27 stops in the village and bathed in pure ghee offered by devotees.",
-    "historical_claim": "Local tradition attributes the origin of the Rupal Palli festival to the Pandavas during the Mahabharata era, and the shrine is documented as a major Shakta pilgrimage center of north-central Gujarat.",
+    "historical_claim": "Vardayini Mata Temple ( Gujarati: વરદાયિની માતા મંદિર; Hindi: वरदायिनी माता मंदिर ) is situated at Rupal, Gandhinagar and is dedicated to Goddess Vardayini Mata.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Vardayini_Mata_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Vardayini Mata Temple ( Gujarati: વરદાયિની માતા મંદિર; Hindi: वरदायिनी माता मंदिर ) is situated at Rupal, Gandhinagar and is dedicated to Goddess Vardayini Mata.",
+        "source_url": "https://en.wikipedia.org/wiki/Vardayini_Mata_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0cffaf342c0526018f8a15e73823522f0fec23c34c058a2ee98eaae73fcf47c9"
+      }
+    ]
   },
   {
     "slug": "gopanath-mahadev-amodara-gujarat",
@@ -621,10 +779,18 @@
     "latitude": 23.108972,
     "longitude": 73.276535,
     "summary_en": "Gopanath Mahadev Temple at Amodara in Bayad Taluka of Aravalli district is a traditional Shiva shrine situated beside a village lake. It serves as an active local pilgrimage center that hosts a large fair on Mahashivaratri and draws heavy devotee footfall throughout the holy month of Shravan.",
-    "historical_claim": "Documented as an established regional Shaiva shrine of Bayad Taluka in Gujarat with an annual Mahashivaratri fair tradition.",
+    "historical_claim": "ગોપનાથ મહાદેવ ગુજરાતના અરવલ્લી જિલ્લાના બાયડ તાલુકાના અમોદરામાં આવેલું ભગવાન શિવનું મંદિર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%97%E0%AB%8B%E0%AA%AA%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_(%E0%AA%86%E0%AA%AE%E0%AB%8B%E0%AA%A6%E0%AA%B0%E0%AA%BE)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ગોપનાથ મહાદેવ ગુજરાતના અરવલ્લી જિલ્લાના બાયડ તાલુકાના અમોદરામાં આવેલું ભગવાન શિવનું મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%97%E0%AB%8B%E0%AA%AA%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_(%E0%AA%86%E0%AA%AE%E0%AB%8B%E0%AA%A6%E0%AA%B0%E0%AA%BE)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shantinath-jain-temple-kothara-gujarat",
@@ -640,10 +806,18 @@
     "latitude": 23.135611,
     "longitude": 68.93425,
     "summary_en": "Shantinath Jain temple, Kothara is a jain temple in Kothara, Kutch, Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Gujarat, Gujarat with Wikipedia and Wikidata (Q28173811) records.",
+    "historical_claim": "The temple is dedicated to the 16th Tirthankara Shantinatha and is an important place of pilgrimage for the followers of Jainism.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Shantinath_Jain_temple%2C_Kothara",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to the 16th Tirthankara Shantinatha and is an important place of pilgrimage for the followers of Jainism.",
+        "source_url": "https://en.wikipedia.org/wiki/Shantinath_Jain_temple%2C_Kothara",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "tapkeshwari-temple-gujarat",
@@ -659,10 +833,19 @@
     "latitude": 23.180958,
     "longitude": 69.666939,
     "summary_en": "Tapkeshwari Mata Temple lies tucked inside a scenic rocky valley in the Tapkeshwari hill range south of Bhuj in Kutch district. Surrounded by natural caves, seasonal streams, and rugged sandstone outcrops, the shrine is dedicated to Goddess Tapkeshwari and serves as a popular pilgrimage and nature retreat.",
-    "historical_claim": "Associated with Kutch's regional Shakta heritage and cave-shrine traditions, with historical patronage during the Jadeja rulers of Bhuj.",
+    "historical_claim": "Tapkeshwari Temple is a Hindu temple dedicated to goddess Tapkeshwari situated in a valley surrounded by the hills.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Tapkeshwari_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Tapkeshwari Temple is a Hindu temple dedicated to goddess Tapkeshwari situated in a valley surrounded by the hills.",
+        "source_url": "https://en.wikipedia.org/wiki/Tapkeshwari_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "63910bef628f5d9b70855a2e2b28d78d11d74b745ab1c42e51519f95f602211e"
+      }
+    ]
   },
   {
     "slug": "ahmedabad-kali-bari-gujarat",
@@ -678,15 +861,23 @@
     "latitude": 23.035664,
     "longitude": 72.481719,
     "summary_en": "Ahmedabad Kali Bari on Kali Bari Road off S. G. Highway in West Ahmedabad is a prominent Shakta temple and cultural centre for Gujarat's Bengali community. Built in traditional Bengali kutir (hut) architectural style across 2,000 square yards, its sanctum enshrines a replica of the Dakshineswar Kali murti alongside shrines to Shiva, Rama-Sita, Hanuman, and Krishna.",
-    "historical_claim": "Established in 2014 by the Bengal Cultural Association of Ahmedabad, the organization behind the temple has hosted Ahmedabad's annual Durga Puja celebrations for over 85 years.",
-    "evidence_level": "C",
+    "historical_claim": "Built in 2014 by the Bengal Cultural Association of Ahmedabad, one of the oldest Bengali community organizations in Gujarat.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ahmedabad_Kali_Bari",
-    "official_url": null
+    "official_url": "https://ahmedabadkalibari.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in 2014 by the Bengal Cultural Association of Ahmedabad , one of the oldest Bengali community organizations in Gujarat .",
+        "source_url": "https://en.wikipedia.org/wiki/Ahmedabad_Kali_Bari",
+        "retrieved_at": "2026-12-20T09:18:21Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sri-guru-singh-sabha-nadiad-kheda",
     "name_en": "Gurdwara Sri Guru Singh Sabha Nadiad",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਨਦੀਆਦ",
     "state_slug": "gujarat",
     "district_slug": "kheda",
     "locality_en": "Kheda district",
@@ -705,7 +896,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-ahemdabad-ahmedabad",
     "name_en": "Gurdwara Sri Guru Singh Sabha Ahemdabad",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਅਹਿਮਦਾਬਾਦ",
     "state_slug": "gujarat",
     "district_slug": "ahmedabad",
     "locality_en": "Ahmedabad district",
@@ -724,7 +915,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-anand-anand",
     "name_en": "Gurdwara Sri Guru Singh Sabha Anand",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ਼੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਅਨੰਦ",
     "state_slug": "gujarat",
     "district_slug": "anand",
     "locality_en": "Anand district",
@@ -743,7 +934,7 @@
   {
     "slug": "shri-guru-ram-das-gurdwara-kuber-nagar-ahmedabad",
     "name_en": "Shri Guru Ram Das Gurdwara Kuber Nagar",
-    "name_local": null,
+    "name_local": "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਗੁਰਦਵਾਰਾ ਕੁਬੇਰ ਨਗਰ",
     "state_slug": "gujarat",
     "district_slug": "ahmedabad",
     "locality_en": "Ahmedabad district",
@@ -762,7 +953,7 @@
   {
     "slug": "shri-guru-nanak-singh-sabha-gandhidham-gandhidham",
     "name_en": "Shri Guru Nanak Singh Sabha, Gandhidham",
-    "name_local": null,
+    "name_local": "ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਸਿੰਘ ਸਭਾ  ਗਾਂਧੀਧਾਮ",
     "state_slug": "gujarat",
     "district_slug": "gandhidham",
     "locality_en": "Gandhidham",
@@ -811,10 +1002,18 @@
     "latitude": 22.645278,
     "longitude": 71.211111,
     "summary_en": "Tarnetar Temple, dedicated to Trinetreshwar Mahadev (three-eyed Shiva), stands in Tarnetar village near Thangadh in Surendranagar district and is surrounded by three sacred water tanks—Vishnu Kund, Brahma Kund, and Shiv Kund. Built in the ornate Gurjara-Pratihara architectural style, it is renowned across Gujarat for the annual Trinetreshwar Mahadev Mela (Tarnetar Fair), which draws over 100,000 pilgrims and folk artists.",
-    "historical_claim": "Originating in the Gurjara-Pratihara era (attributed to the 8th–10th century and Mihira Bhoja), later reconstructed by King Karansinhji of Lakhtar in the original style, and protected as Gujarat State Monument S-GJ-205.",
+    "historical_claim": "ત્રિનેત્રેશ્વર મંદિર ગુજરાતના સુરેન્દ્રનગર જિલ્લાના તરણેતર ગામમાં આવેલું ગુર્જર પ્રતિહાર શૈલીનું ભગવાન શિવનું મંદિર છે.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Trinetreshwar_Temple",
-    "official_url": null
+    "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AA%BF%E0%AA%A8%E0%AB%87%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ત્રિનેત્રેશ્વર મંદિર ગુજરાતના સુરેન્દ્રનગર જિલ્લાના તરણેતર ગામમાં આવેલું ગુર્જર પ્રતિહાર શૈલીનું ભગવાન શિવનું મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AA%BF%E0%AA%A8%E0%AB%87%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "munibaba-temple-surendranagar",
@@ -849,10 +1048,19 @@
     "latitude": 22.4519,
     "longitude": 69.0958,
     "summary_en": "Shri Keshavraiji Temple is an ancient Vaishnava shrine on Bet Dwarka island near the sacred Shankh Sarovar, roughly one kilometer from the main Dwarkadhish Temple. Dedicated to Lord Krishna as Keshavraiji, it forms an essential stop for pilgrims visiting the sacred island associated with Krishna's historic residence.",
-    "historical_claim": "Built and maintained historically by the Pushkarna Brahmin community of Saurashtra, preserving centuries-old Vaishnava liturgical traditions on Bet Dwarka.",
+    "historical_claim": "It is an ancient temple dedicated to Lord Krishna which was built by the Pushkarna (Pushtikar) Brahmin community.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Keshavraiji_Temple,_Bet_Dwarka",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is an ancient temple dedicated to Lord Krishna which was built by the Pushkarna (Pushtikar) Brahmin community.",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Keshavraiji_Temple,_Bet_Dwarka",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e9292c459a53d9b93bbf668bcbf3716771e001c5725e31f1ea40c4793ece6707"
+      }
+    ]
   },
   {
     "slug": "sun-temple-thangadh-surendranagar",
@@ -868,10 +1076,19 @@
     "latitude": 22.597222,
     "longitude": 71.214722,
     "summary_en": "The Ancient Sun Temple (Surya Mandir) near Thangadh in Surendranagar district stands atop a low rocky hill in Saurashtra, reflecting the region's deep historical devotion to Surya. Built in the early Maru-Gurjara sandstone idiom, it features a sculpted mandapa and weathered solar iconography facing the rising sun.",
-    "historical_claim": "Dated to the 9th–10th century CE during the Pratihara–Saindhava transition in Saurashtra and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "This is a list of Monuments of National Importance (ASI) as officially recognized by and available through the website of the Archaeological Survey of India in the Indian state Gujarat.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sun_Temple,_Thangadh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This is a list of Monuments of National Importance (ASI) as officially recognized by and available through the website of the Archaeological Survey of India in the Indian state Gujarat.",
+        "source_url": "https://en.wikipedia.org/wiki/Sun_Temple,_Thangadh",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "fad7f10b723c02cc0d7744de226a3bdabe02ebd1bb07f75440c76fe9a817c831"
+      }
+    ]
   },
   {
     "slug": "shri-swaminarayan-mandir-gadhada-gujarat",
@@ -887,10 +1104,19 @@
     "latitude": 21.96663,
     "longitude": 71.57483,
     "summary_en": "Shri Swaminarayan Mandir (Gopinathji Dev Mandir) at Gadhada on the banks of the Ghela River is one of the six historic temples personally constructed by Bhagwan Swaminarayan. Standing on an elevated plinth with two storeys and three towering shikharas, it enshrines Gopinathji Maharaj alongside Harikrishna Maharaj.",
-    "historical_claim": "Built directly under the supervision of Bhagwan Swaminarayan on land donated by Dada Khachar and consecrated on 9 October 1828, serving as his primary residence for nearly three decades.",
+    "historical_claim": "Swaminarayan had installed the idols in this temple on 9 October 1828.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Mandir,_Gadhada",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Swaminarayan had installed the idols in this temple on 9 October 1828.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Mandir,_Gadhada",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "783560d4979c1581d479385119c552065559374e59fd331b38a550227968f2bd"
+      }
+    ]
   },
   {
     "slug": "ananteshwar-temple-anandpur-bhadla-surendranagar",
@@ -963,10 +1189,19 @@
     "latitude": 22.689,
     "longitude": 72.864,
     "summary_en": "Shri Santram Mandir in Nadiad, Kheda district, is a major devotional and philanthropic shrine centered on the samadhi of the 19th-century mystic Santram Maharaj. Known for its continuous akhand jyoti (eternal flame), charitable hospitals, and the spectacular Sakar Varsha (sugar-crystal shower) festival on Magha Purnima.",
-    "historical_claim": "Established in 1831 CE at the samadhi site of Santram Maharaj in Nadiad, growing into one of central Gujarat's most influential devotional and social-service trusts.",
+    "historical_claim": "Santram Mandir is a century old temple that dedicated to Santram Maharaj, a saint of 19th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Santram_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Santram Mandir is a century old temple that dedicated to Santram Maharaj, a saint of 19th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Santram_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "de53f1f10fb4a179e09b46675382082e5b4fce0ec96a36f4b0ccfdfe94684782"
+      }
+    ]
   },
   {
     "slug": "khodiyar-temple-rajapara-gujarat-bhavnagar",
@@ -982,10 +1217,18 @@
     "latitude": 21.722444,
     "longitude": 72.005463,
     "summary_en": "Khodiyar Mata Temple at Rajpara in Sihor taluka of Bhavnagar district is a premier Shakta pilgrimage shrine situated 18 km from Bhavnagar and 4 km from Sihor along the Bhavnagar–Rajkot highway. Set beside the sacred Tataniya Dhara reservoir, the temple draws large congregations of devotees throughout the year and especially during Navratri and Sundays.",
-    "historical_claim": "Dedicated to the revered Gujarati folk goddess Khodiyar Mata depicted with her crocodile vahana, the Rajpara shrine has long been patronized as a major regional Shakta centre of Saurashtra.",
+    "historical_claim": "ખોડિયાર મંદિર - રાજપરા એ ભારત દેશનાં પશ્ચિમે આવેલા ગુજરાત રાજ્યનાં ભાવનગર જિલ્લા નાં સિહોર તાલુકાનાં રાજપરા ગામે આવેલું ખોડિયાર માતાજી નું એક મંદિર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%96%E0%AB%8B%E0%AA%A1%E0%AA%BF%E0%AA%AF%E0%AA%BE%E0%AA%B0_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0_-_%E0%AA%B0%E0%AA%BE%E0%AA%9C%E0%AA%AA%E0%AA%B0%E0%AA%BE_(%E0%AA%97%E0%AB%81%E0%AA%9C%E0%AA%B0%E0%AA%BE%E0%AA%A4)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ખોડિયાર મંદિર - રાજપરા એ ભારત દેશનાં પશ્ચિમે આવેલા ગુજરાત રાજ્યનાં ભાવનગર જિલ્લા નાં સિહોર તાલુકાનાં રાજપરા ગામે આવેલું ખોડિયાર માતાજી નું એક મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%96%E0%AB%8B%E0%AA%A1%E0%AA%BF%E0%AA%AF%E0%AA%BE%E0%AA%B0_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0_-_%E0%AA%B0%E0%AA%BE%E0%AA%9C%E0%AA%AA%E0%AA%B0%E0%AA%BE_(%E0%AA%97%E0%AB%81%E0%AA%9C%E0%AA%B0%E0%AA%BE%E0%AA%A4)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "firangi-deval-bhavnagar",
@@ -1039,10 +1282,19 @@
     "latitude": 21.209722,
     "longitude": 72.105833,
     "summary_en": "Gopnath Mahadev Temple stands near Gopnath Beach along the Gulf of Khambhat in Talaja taluka of Bhavnagar district. Uniquely hoisting two temple flags—a white banner for Vishnu and a saffron banner for Shiva—the shrine is famed as the coastal sanctuary where devotional poet-saint Narsinh Mehta attained his spiritual realization.",
-    "historical_claim": "Protected as Gujarat State Monument S-GJ-34 for its historic ceiling and wall paintings; local tradition and gazetteer accounts date the temple to roughly 700 years ago.",
+    "historical_claim": "There is a fort of the king of Gohilvad in Gopnath.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gopnath_Beach",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There is a fort of the king of Gohilvad in Gopnath.",
+        "source_url": "https://en.wikipedia.org/wiki/Gopnath_Beach",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "64c021251ff7fe32e21b48fed58fdade2e5801efce922fc7186dc14fd1110d4a"
+      }
+    ]
   },
   {
     "slug": "songadh-jain-temple-bhavnagar",
@@ -1058,10 +1310,18 @@
     "latitude": 21.713333,
     "longitude": 71.884583,
     "summary_en": "Songadh Jain temple is a documented Hindu temple dedicated to Hindu Deities in Bhavnagar district, Gujarat.",
-    "historical_claim": "Documented Hindu temple in Bhavnagar district, Gujarat with Wikipedia and Wikidata (Q111942956) records.",
+    "historical_claim": "Kanji Swami, a mystical teacher of Jainism, was born into Śvētāmbara Sthānakavāsī and converted to a celibate Digambara lay scholar under influence of Kundakunda & Pandit Todarmal, at Songadh in 1934.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Songadh_Jain_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kanji Swami, a mystical teacher of Jainism, was born into Śvētāmbara Sthānakavāsī and converted to a celibate Digambara lay scholar under influence of Kundakunda & Pandit Todarmal, at Songadh in 1934.",
+        "source_url": "https://en.wikipedia.org/wiki/Songadh_Jain_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "lakhpat-gurdwara-sahib-kutch",
@@ -1077,10 +1337,18 @@
     "latitude": 23.826183,
     "longitude": 68.778087,
     "summary_en": "Lakhpat Gurdwara Sahib is a gurdwara in Kutch, Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Kutch district, Gujarat with Wikipedia and Wikidata (Q27074014) records.",
+    "historical_claim": "Guru Nanak on his way to Mecca stayed over in the town during his second (1506-1513) and fourth (1519-1521) missionary journey called Udasi s.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Lakhpat_Gurdwara_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Guru Nanak on his way to Mecca stayed over in the town during his second (1506-1513) and fourth (1519-1521) missionary journey called Udasi s.",
+        "source_url": "https://en.wikipedia.org/wiki/Lakhpat_Gurdwara_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-kera-kutch",
@@ -1096,10 +1364,19 @@
     "latitude": 23.088139,
     "longitude": 69.593685,
     "summary_en": "The Shiva Temple at Kera (also known as the Lakheshwara Temple of Kerakot) near Bhuj is a masterwork of early Chaulukya (Solanki) stone architecture in Kutch. Though partially ruined by the 1819 and 2001 Kutch earthquakes, its surviving garbhagriha, circumambulatory passage, and sculpted exterior panels display exquisite 10th-century craftsmanship.",
-    "historical_claim": "Constructed in the late 10th century CE under the Chaulukya (Solanki) period and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "The temple was built during the reign of the Chaulukya dynasty (Solankis) in the later part of the 10th Century (9th to 11th century) and is dedicated to Shiva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shiva_temple,_Kera",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built during the reign of the Chaulukya dynasty (Solankis) in the later part of the 10th Century (9th to 11th century) and is dedicated to Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Shiva_temple,_Kera",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "595bcfc679f0b411bef08a135436ff28450e28e8783318b89f4ff34e558e67a2"
+      }
+    ]
   },
   {
     "slug": "bhuvadeshwar-mahadev-temple-kutch",
@@ -1419,10 +1696,18 @@
     "latitude": 22.462194,
     "longitude": 73.515944,
     "summary_en": "Suparshvanatha temple, Pavagad hill is a 14th-century Jain temple near Champaner, east Gujarat.",
-    "historical_claim": "Documented Hindu temple in Panchmahal district, Gujarat catalogued in Wikidata (Q126486937).",
+    "historical_claim": "Pavagadh was an ancient Jain pilgrimage centre.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q126486937",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Kalika_Mata_Temple%2C_Pavagadh",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Pavagadh was an ancient Jain pilgrimage centre.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalika_Mata_Temple%2C_Pavagadh",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "lakulisa-temple-pavagadh-panchmahal",
@@ -1438,10 +1723,19 @@
     "latitude": 22.463528,
     "longitude": 73.517083,
     "summary_en": "Lakulisa Temple on the Mauliya plateau of Pavagadh hill in Panchmahal district is the earliest surviving Hindu temple in the Champaner-Pavagadh Archaeological Park. Though partly ruined with its gudhamandapa and ardhamandapa intact, its carved stone walls feature fine sculptures of Lakulisha, Dakshinamurti, Brahma, Vishnu, Gajendramoksha, Shiva, Indra, Ambika, and surasundaris.",
-    "historical_claim": "Dated archaeologically to the 10th–11th century CE and protected by the ASI as part of Monument of National Importance N-GJ-114 within the UNESCO World Heritage Site of Champaner-Pavagadh.",
+    "historical_claim": "The Pavagadh Hill was where the Solanki kings and Khichi Chauhans built fortresses and ruled from.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Champaner-Pavagadh_Archaeological_Park",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Pavagadh Hill was where the Solanki kings and Khichi Chauhans built fortresses and ruled from.",
+        "source_url": "https://en.wikipedia.org/wiki/Champaner-Pavagadh_Archaeological_Park",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2ef9e350b26edd366494a9cf659ac3705946a00fc4f3aa6deed88b7b59bb4ffa"
+      }
+    ]
   },
   {
     "slug": "temple-no-2-banaskantha",
@@ -1479,7 +1773,7 @@
     "historical_claim": "Modern pilgrimage shrine in Ambaji developed as part of the wider Shakta circuit surrounding the historic Arasuri Ambaji Mata Temple.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ambaji",
-    "official_url": null
+    "official_url": "http://www.gujaratindia.com/about-gujarat/ambaji.htm"
   },
   {
     "slug": "arasuri-amba-temple-ambaji-banaskantha",
@@ -1495,10 +1789,19 @@
     "latitude": 24.335861,
     "longitude": 72.849528,
     "summary_en": "The Arasuri Ambaji Mata Temple in Banaskantha district sits on the Arasur ridge of the Aravalli Range and is revered as one of the premier Shakti Peethas of India. Uniquely, its inner sanctum contains no anthropomorphic idol; instead, devotees worship the sacred Shree Visa Yantra inscribed on a gilded plate draped daily in royal attire.",
-    "historical_claim": "Venerated in Shakta tradition and Puranic lore as the Hridaya Peetha where Sati's heart fell, with the town and marble temple complex historically associated with the Arasur hills and Danta state patronage.",
+    "historical_claim": "From the 14th century until the accession of princely states in 1948, the hereditary servitorship of the sanctuary was held by the Parmar Rajputs of Danta State, who venerated Arasuri Amba as their primary lineage deity ( kuldevi).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ambaji_Mata_Temple",
-    "official_url": "https://ambajitemple.in/"
+    "official_url": "https://ambajitemple.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "From the 14th century until the accession of princely states in 1948, the hereditary servitorship of the sanctuary was held by the Parmar Rajputs of Danta State, who venerated Arasuri Amba as their primary lineage deity ( kuldevi).",
+        "source_url": "https://en.wikipedia.org/wiki/Ambaji_Mata_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "022f0ff3fe5e510111e26e180c4e49abf5f30032b6a93450ee5d3d6910d38cdc"
+      }
+    ]
   },
   {
     "slug": "temple-no-1-near-kandivas-banaskantha",
@@ -1533,10 +1836,19 @@
     "latitude": 24.324333,
     "longitude": 72.862694,
     "summary_en": "Kumbharia Jain temples is a historic Jain temples site in north Gujarat.",
-    "historical_claim": "Documented Hindu temple in Banaskantha district, Gujarat with Wikipedia and Wikidata (Q99231384) records.",
+    "historical_claim": "These five Jain temples were constructed from 1062 to 1231 CE:",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kumbharia_Jain_temples",
-    "official_url": "https://anandjikalyanjipedhi.org/tirth/kumbhariyaji-tirth/"
+    "official_url": "https://anandjikalyanjipedhi.org/tirth/kumbhariyaji-tirth/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "These five Jain temples were constructed from 1062 to 1231 CE:",
+        "source_url": "https://en.wikipedia.org/wiki/Kumbharia_Jain_temples",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "68dd747e7e7bdeae808b4348d67adeb0780d3aad83907138198f64d809ee4bdd"
+      }
+    ]
   },
   {
     "slug": "bhumapura-hanuman-temple-kheda",
@@ -1913,10 +2225,19 @@
     "latitude": 23.01,
     "longitude": 73.03,
     "summary_en": "Utkanteshwar Mahadev is a revered Shiva temple situated on the scenic banks of the Vatrak River in Kapadvanj Taluka of Kheda district. Surrounded by natural ravines and riverfront ghats, it attracts large numbers of pilgrims during Shravan and Mahashivaratri.",
-    "historical_claim": "Historically attested in the 18th-century Persian chronicle Mirat-i-Ahmadi composed by Ali Muhammad Khan.",
+    "historical_claim": "The temple is described by Ali Muhammad Khan in the 18th century Persian text, Mirat-i-Ahmadi.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Utkanteshwar_Mahadev",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is described by Ali Muhammad Khan in the 18th century Persian text, Mirat-i-Ahmadi.",
+        "source_url": "https://en.wikipedia.org/wiki/Utkanteshwar_Mahadev",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "08765f98dbadee57f876d59a91d5c0e22463c6dac2fc5ac6c41a87a87645f870"
+      }
+    ]
   },
   {
     "slug": "ambika-temple-girnar-junagadh",
@@ -1932,10 +2253,19 @@
     "latitude": 21.528153,
     "longitude": 70.527302,
     "summary_en": "Ambika Temple, Girnar is a documented Hindu temple dedicated to Devi (Shakti) in Junagadh district, Gujarat.",
-    "historical_claim": "Documented Hindu temple in Junagadh district, Gujarat with Wikipedia and Wikidata (Q65045155) records.",
+    "historical_claim": "The early temple was built before 784 CE (probably in middle of the 8th century) because Digambara Acharya Jinasen's Harivamsapurana ( Saka Samvat 705, 783 CE) mentions the temple.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ambika_Jain_Temple%2C_Girnar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The early temple was built before 784 CE (probably in middle of the 8th century) because Digambara Acharya Jinasen's Harivamsapurana ( Saka Samvat 705, 783 CE) mentions the temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Ambika_Jain_Temple%2C_Girnar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "85efe1a975ad094b7a281fa0ea9bdc76e1d062b990d074c4503fb9dedf8b5e9a"
+      }
+    ]
   },
   {
     "slug": "surya-rannada-navagraha-temple-bagvadar-porbandar",
@@ -1970,10 +2300,19 @@
     "latitude": 21.78,
     "longitude": 69.786944,
     "summary_en": "Bileshwar Mahadev Temple (also known as Bilnath Mahadev) is a remarkably well-preserved 7th-century Maitraka-period Shiva temple in Bileshwar village of Ranavav Taluka, Porbandar district, east of the Barda Hills on the banks of the Bhilleshvari river. Revered especially by Rabari and Charan communities, the shrine maintains perpetual ghee lamps and is linked in local tradition to Krishna's worship of Shiva.",
-    "historical_claim": "Dated architecturally to the 7th-century Maitraka period, historically endowed with land and dharmada grants by Porbandar and Navanagar States, and protected as Gujarat State Monument S-GJ-163.",
+    "historical_claim": "The population of Bileshwar by the census of 1872 was 172, but it was increased to 211 souls in 1881.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bileshwar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The population of Bileshwar by the census of 1872 was 172, but it was increased to 211 souls in 1881.",
+        "source_url": "https://en.wikipedia.org/wiki/Bileshwar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "dd490a20f80c52b6c182844ffb4d77dbb52b7c8d1042367d65aae9880bc3dfbb"
+      }
+    ]
   },
   {
     "slug": "khimeshwar-mahadev-temple-kuchhadi-porbandar-porbandar",
@@ -2046,10 +2385,18 @@
     "latitude": 21.526667,
     "longitude": 70.523056,
     "summary_en": "Neminath Jain Temple, Girnar is a jain temple on Girnar hill in Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Junagadh district, Gujarat with Wikipedia and Wikidata (Q117231222) records.",
+    "historical_claim": "According to Vividha Tirtha Kalpa written by Jinprabhasuri, there was an ancient wooden temple on the mountain with a clay idol of Neminatha in it.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Neminath_Jain_Temple%2C_Girnar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to Vividha Tirtha Kalpa written by Jinprabhasuri, there was an ancient wooden temple on the mountain with a clay idol of Neminatha in it.",
+        "source_url": "https://en.wikipedia.org/wiki/Neminath_Jain_Temple%2C_Girnar",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-and-shakti-kund-akhaj-mehsana",
@@ -2065,10 +2412,19 @@
     "latitude": 23.483306,
     "longitude": 72.461722,
     "summary_en": "Located in Akhaj village in Mehsana taluka, this complex pairs a stepped Maru-Gurjara reservoir (Shakti Kund) with an adjoining Shiva temple and sculptural fragments of an extinct Devi shrine and kirti torana. Niches along the three-tiered steps house carvings of eight forms of Ganesha, Shitala, Mahishasuramardini, Matrikas, and Harihararka.",
-    "historical_claim": "Documented by the Gujarat State Department of Archaeology (P. C. Parikh, 1989), the Shakti Kund dates to the third quarter of the 10th century under Chaulukya rule—predating Modhera's Surya Kund—and is protected as State Protected Monument S-GJ-284.",
+    "historical_claim": "It was built in the third quarter of the 10th century during Chaulukya rule ( Māru-Gurjara architecture ).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Akhaj",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in the third quarter of the 10th century during Chaulukya rule ( Māru-Gurjara architecture ).",
+        "source_url": "https://en.wikipedia.org/wiki/Akhaj",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "83c1abbbfc5073620ae362199fcce65fc6bfdadfa0714ef9ef49c4f712582e37"
+      }
+    ]
   },
   {
     "slug": "harsiddhi-mata-temple-sunak-mehsana",
@@ -2103,10 +2459,19 @@
     "latitude": 23.767639,
     "longitude": 72.406194,
     "summary_en": "Located in Aithor village in Unjha taluka of Mehsana district, the Ganapati Dada Temple is a revered North Gujarat Ganesha shrine whose compound also encloses an ancient Vishnu temple displaying sculptural panels such as Trivikrama. A major annual fair is held here from Chaitra Sud 3 to 5.",
-    "historical_claim": "The 1975 Gujarat State Gazetteer for Mehsana District records the Aithor Ganesha and adjoining Vishnu temple complex as more than 900 years old, situated alongside an ancient stepwell.",
+    "historical_claim": "Opposite the temple of Ganesha, the statues of various forms of Lord Vishnu are different from the various parts of the ancient Vishnu temple.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Aithor",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Opposite the temple of Ganesha, the statues of various forms of Lord Vishnu are different from the various parts of the ancient Vishnu temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Aithor",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b48a0db5c455134618500e9976d752d0472275054e9a30217ab1f82c2495c948"
+      }
+    ]
   },
   {
     "slug": "manoranjan-parshwanath-jain-temple-mehsana-mehsana",
@@ -2160,10 +2525,18 @@
     "latitude": 23.687222,
     "longitude": 73.389444,
     "summary_en": "Shamlaji Temple is a major Vaishnava pilgrimage center on the banks of the Meshvo River in Aravalli district, surrounded by wooded hills. Also known as Dholi Dhajawala for its fluttering white silk flag, the temple enshrines a dark-stone Trivikrama form of Vishnu holding a prominent mace (Gadadhara) and hosts a famous annual Kartik Purnima fair.",
-    "historical_claim": "Protected as Gujarat State Monument S-GJ-341; architectural and sculptural evidence indicates origins in the 11th-century Chaulukya period with the extant structure dating to the 15th–16th centuries CE and a Garuda base inscription dated 1584.",
-    "evidence_level": "B",
+    "historical_claim": "Dedicated to Shamlaji, a form of Vishnu, the temple was perhaps started in the 11th century in Chaulukya style while the present structure dates from the 15th-16th centuries.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shamlaji",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present temple dedicated to Shamlaji, a form of Vishnu was perhaps started in the 11th century in Chaulukya style , [ 2 ] [ 3 ] but the present structure dates from the 15th-16th centuries.",
+        "source_url": "https://en.wikipedia.org/wiki/Shamlaji",
+        "retrieved_at": "2026-12-20T09:18:23Z"
+      }
+    ]
   },
   {
     "slug": "amba-mata-temple-mehsana",
@@ -2312,10 +2685,18 @@
     "latitude": 22.468895,
     "longitude": 69.130579,
     "summary_en": "Hanuman Dandi Temple is a renowned Hindu shrine on Bet Dwarka island, located about 5 km from the island's Dwarkadhish Temple in Devbhoomi Dwarka district. It is uniquely revered for housing images of Hanuman alongside his son Makaradhwaja, a rare iconographic pairing in Hindu temple tradition.",
-    "historical_claim": "Associated in local Puranic tradition with the reunion of Hanuman and Makaradhwaja on Bet Dwarka island and documented as a major regional pilgrimage shrine.",
+    "historical_claim": "હનુમાન દાંડી મંદિર એ એક હિંદુ મંદિર છે, જે ભારતના ગુજરાત રાજ્યના દરિયાકાંઠે આવેલા એક દ્વીપ બેટ દ્વારકા પર આવેલું છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B9%E0%AA%A8%E0%AB%81%E0%AA%AE%E0%AA%BE%E0%AA%A8_%E0%AA%A6%E0%AA%BE%E0%AA%82%E0%AA%A1%E0%AB%80_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "હનુમાન દાંડી મંદિર એ એક હિંદુ મંદિર છે, જે ભારતના ગુજરાત રાજ્યના દરિયાકાંઠે આવેલા એક દ્વીપ બેટ દ્વારકા પર આવેલું છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B9%E0%AA%A8%E0%AB%81%E0%AA%AE%E0%AA%BE%E0%AA%A8_%E0%AA%A6%E0%AA%BE%E0%AA%82%E0%AA%A1%E0%AB%80_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "matri-mata-temple-junagadh",
@@ -2426,10 +2807,19 @@
     "latitude": 21.883611,
     "longitude": 69.761667,
     "summary_en": "Navlakha Temple at Ghumli in the Barda Hills of Devbhumi Dwarka district is one of the largest and most ornate surviving Maru-Gurjara Sun temples in Gujarat. Raised on a massive sculpted jagati platform with a two-storeyed mandapa and richly carved elephants and deities, it stands as the architectural crown of ancient Ghumli.",
-    "historical_claim": "Built in the late 11th to 12th century CE by the Jethwa dynasty rulers at their capital Ghumli and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "Navlakha Temple at Ghumli, Gujarat, India, is a 12th Century Sun temple built by Jethwa dynasty rulers.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Navlakha_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Navlakha Temple at Ghumli, Gujarat, India, is a 12th Century Sun temple built by Jethwa dynasty rulers.",
+        "source_url": "https://en.wikipedia.org/wiki/Navlakha_temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "aa38542461c6724052a4ff804e2515cdc449383c028281fea5adb8586a9bd6b8"
+      }
+    ]
   },
   {
     "slug": "kalika-mata-temple-devbhumi-dwarka",
@@ -2464,10 +2854,19 @@
     "latitude": 23.5443,
     "longitude": 72.443161,
     "summary_en": "Situated 2.5 kilometres south of Kherva village along the Mehsana–Kalol highway in Mehsana district, Sadhimataji's Temple is a widely visited regional Shakta shrine dedicated to Goddess Sadhi Mata. Devotees from across North Gujarat visit throughout the year, especially during Navratri and auspicious Sundays.",
-    "historical_claim": "Documented in local Mehsana district records as a longstanding folk-Shakta pilgrimage shrine serving Kherva and surrounding North Gujarat communities.",
+    "historical_claim": "The temple was built by former pujari Shree Khodabhai Raval.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sadhimataji_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built by former pujari Shree Khodabhai Raval.",
+        "source_url": "https://en.wikipedia.org/wiki/Sadhimataji_temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f4f4a51eb2883cabcb7a135d3977c3d84514fe4e44c95e6759e4f0eb187dc19b"
+      }
+    ]
   },
   {
     "slug": "nagnath-temple-jamnagar",
@@ -2673,10 +3072,19 @@
     "latitude": 20.921667,
     "longitude": 70.608611,
     "summary_en": "Mool Prachi is a historic pilgrimage shrine situated along the Una–Veraval Road at Prachi in Sutrapada taluka of Gir Somnath district. Revered in the Prabhas Kshetra pilgrimage circuit, the site is celebrated for ancestral rites and worship of Vishnu along the eastward-flowing Saraswati stream.",
-    "historical_claim": "Listed as State Protected Monument S-GJ-177 by the Gujarat State Department of Archaeology, Prachi Tirth is referenced in the Prabhas Purana and Padma Purana as an ancient sacred site.",
+    "historical_claim": "Prachi is a village in Sutrapada taluka, Gir Somnath district, Gujarat, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Prachi,_Gujarat",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Prachi is a village in Sutrapada taluka, Gir Somnath district, Gujarat, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Prachi,_Gujarat",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0b7a79673db3c2c8ef20d36c61067afc547ff1387db3880ba64df8ca4e98b0df"
+      }
+    ]
   },
   {
     "slug": "shobhayada-shiva-temple-aravalli",
@@ -2920,10 +3328,18 @@
     "latitude": 23.041088,
     "longitude": 72.589611,
     "summary_en": "Hutheesing Jain Temple is a temple in Ahmedabad, Gujarat, India.",
-    "historical_claim": "Wikidata records temple inception circa 1848 CE (Q2776493).",
+    "historical_claim": "It was constructed in 1848 by the Hutheesing family.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Hutheesing_Jain_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was constructed in 1848 by the Hutheesing family.",
+        "source_url": "https://en.wikipedia.org/wiki/Hutheesing_Jain_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shikar-madhi-mahisagar",
@@ -3015,10 +3431,19 @@
     "latitude": 22.156389,
     "longitude": 71.771944,
     "summary_en": "Shree Kashtabhanjan Dev Hanumanji Mandir at Salangpur (Sarangpur) is one of Gujarat's most visited Hanuman pilgrimage centers, administered under the Vadtal Gadi of the Swaminarayan Sampradaya. The sanctum enshrines a distinctive stout murti of Hanuman with Shani Dev beneath his foot, and the complex also features a 54-foot metallic statue unveiled in April 2023.",
-    "historical_claim": "According to Swaminarayan Sampradaya records, the murti of Kashtabhanjan Dev was installed by Gopalanand Swami, and the temple complex was substantially renovated and expanded from 1899 onward under Shastriji Maharaj and the Vadtal Gadi.",
+    "historical_claim": "In 1899, Kothari Gordhandas of Vadtal appointed Shastriji Maharaj (Shastri Yagnapurushdas), the founder of BAPS, to oversee the temple’s affairs.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Hanuman_temple,_Salangpur",
-    "official_url": "https://salangpurhanumanji.org/"
+    "official_url": "https://salangpurhanumanji.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1899, Kothari Gordhandas of Vadtal appointed Shastriji Maharaj (Shastri Yagnapurushdas), the founder of BAPS, to oversee the temple’s affairs.",
+        "source_url": "https://en.wikipedia.org/wiki/Hanuman_temple,_Salangpur",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "92372d9e450a4b4143f7f9e8cd170655646b0738be32101e8a238df010f6332e"
+      }
+    ]
   },
   {
     "slug": "stambheshwar-mahadev-jambusar-taluka",
@@ -3034,10 +3459,18 @@
     "latitude": 22.2496,
     "longitude": 72.5263,
     "summary_en": "Stambheshwar Mahadev at Kamboi in Jambusar Taluka of Bharuch district is a famous coastal Shiva shrine located at the estuary where the Mahi River meets the Arabian Sea. Known as the disappearing temple, its swayambhu Shivalinga submerges beneath the sea at high tide and becomes accessible for darshan during low tide.",
-    "historical_claim": "Revered in Puranic tradition (Skanda Purana) as a tirtha associated with Kartikeya at Mahisagar Sangam and documented as a major coastal pilgrimage site of Bharuch district.",
+    "historical_claim": "સ્તંભેશ્વર મહાદેવ ભારત દેશના પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના ભરૂચ જિલ્લામાં આવેલા જંબુસર તાલુકાના દરિયાકિનારે આવેલા કંબોઇ ગામ ખાતે આવેલું પૌરાણીક તિર્થધામ છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AA%82%E0%AA%AD%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "સ્તંભેશ્વર મહાદેવ ભારત દેશના પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના ભરૂચ જિલ્લામાં આવેલા જંબુસર તાલુકાના દરિયાકિનારે આવેલા કંબોઇ ગામ ખાતે આવેલું પૌરાણીક તિર્થધામ છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B8%E0%AB%8D%E0%AA%A4%E0%AA%82%E0%AA%AD%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "munsar-lake-and-shrines-viramgam-taluka",
@@ -3053,10 +3486,19 @@
     "latitude": 23.122038,
     "longitude": 72.043182,
     "summary_en": "Munsar Lake at Viramgam near Ahmedabad is an extraordinary Chaulukya-era sacred water reservoir encircled by over 300 miniature stone shrines dedicated to Shiva and Vishnu. Shaped like a conch shell, the ghat-lined tank and its rhythmic perimeter of carved stone shrines exemplify medieval Gujarat's integration of hydraulic engineering and temple worship.",
-    "historical_claim": "Commissioned around 1090 CE by Queen Minaldevi, mother of Chaulukya emperor Jayasimha Siddharaja, and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "Munsar Lake (મુનસર તળાવ) is water body constructed by Minaldevi, mother of Jayasimha Siddharaja, of Chaulukya dynasty.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Munsar_Lake",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Munsar Lake (મુનસર તળાવ) is water body constructed by Minaldevi, mother of Jayasimha Siddharaja, of Chaulukya dynasty.",
+        "source_url": "https://en.wikipedia.org/wiki/Munsar_Lake",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7e930da211d84ff55889691fd7de036a503d34133ee42b7c97983e5b9896bb02"
+      }
+    ]
   },
   {
     "slug": "sitala-mata-temple-butapaldi-mehsana",
@@ -3072,10 +3514,19 @@
     "latitude": 23.669444,
     "longitude": 72.356667,
     "summary_en": "Shitala Mata Temple at Butapaldi in Mehsana district is an east-facing 12th-century Chaulukya-period shrine consisting of a mandapa, antarala, and garbhagriha. Its carved plinth carries friezes of kirtimukhas, elephants, and deities, while the exterior niches feature Parvati and Mahishasuramardini.",
-    "historical_claim": "Dated to c. 12th century and protected as a Gujarat State Protected Monument (S-GJ-286).",
+    "historical_claim": "Shitala Mata Temple is a c. 12th century Hindu temple dedicated to goddess Shitala located in Butapaldi village of Mehsana district, Gujarat, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Shitala_Mata_Temple,_Butapaldi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shitala Mata Temple is a c. 12th century Hindu temple dedicated to goddess Shitala located in Butapaldi village of Mehsana district, Gujarat, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Shitala_Mata_Temple,_Butapaldi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "00022b68b3f0121ca7cbb0eadfa72eee955b1237edd0587ae73b266f5b02b6c8"
+      }
+    ]
   },
   {
     "slug": "kaleshwari-group-of-monuments-khanpur-taluka",
@@ -3091,10 +3542,19 @@
     "latitude": 23.321882,
     "longitude": 73.581606,
     "summary_en": "The Kaleshwari Group of Monuments (Kaleshwari-ni-Nal) near Lavana village in Khanpur Taluka, Mahisagar district, lies beside a hill stream in forested terrain along an old Gujarat-Rajasthan trade route. The complex features intricately carved ruined Hindu temples, two stepwells, a reservoir, and sculptural panels scattered across the foothills and hillock.",
-    "historical_claim": "Built between the 10th and 16th centuries with a 10th-century Shiva temple comprising a mulaprasada and sabhamandapa, and protected as Gujarat State Protected Monuments.",
+    "historical_claim": "They were built between the 10th and 16th century; some monuments were reconstructed after the 18th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kaleshwari_Group_of_Monuments",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "They were built between the 10th and 16th century; some monuments were reconstructed after the 18th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Kaleshwari_Group_of_Monuments",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bc9df0feda70cdbc2d6e443a7e5e7412a5c00a3b0f8f21ac3511910e3848906a"
+      }
+    ]
   },
   {
     "slug": "pindara-group-of-temples-kalyanpur-taluka",
@@ -3110,10 +3570,18 @@
     "latitude": 22.26456,
     "longitude": 69.252885,
     "summary_en": "The Pindara Group of Temples near the Gulf of Kutch coast in Devbhumi Dwarka district—locally revered as Durvasa Rishi Ashram and Pindtarak Tirtha—comprises five early stone shrines arranged beside a sacred kund. Pilgrims perform ancestral pind-daan rituals here in continuation of traditions linked to the Mahabharata.",
-    "historical_claim": "Dated to the 7th–10th century CE Maitraka–Saindhava period and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "The temples at Pindara in Kalyanpur Taluka of Devbhoomi Dwarka district belong to the Maitraka-Saindhava period (7th to 10th century).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pindara_Group_of_Temples",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temples at Pindara , locally known as Durvasa Rishi Ashram , in Kalyanpur Taluka of Devbhoomi Dwarka district , Gujarat , India belongs to Maitraka - Saindhava period (7th to 10th century).",
+        "source_url": "https://en.wikipedia.org/wiki/Pindara_Group_of_Temples",
+        "retrieved_at": "2026-12-20T09:18:23Z"
+      }
+    ]
   },
   {
     "slug": "shitalamata-temple-piludra-mehsana-taluka",
@@ -3129,10 +3597,19 @@
     "latitude": 23.664918,
     "longitude": 72.431947,
     "summary_en": "Shitalamata Temple at Piludra in Mehsana Taluka is a richly carved 12th-century Maru-Gurjara temple closely related in style to the medieval shrines of Kasara, Sunak, Sander, and Ruhavi. Its shikhara is ringed with miniature urushringa turrets above intricately sculpted mandovara and jangha walls.",
-    "historical_claim": "Dated to c. 12th century, noted by archaeologist A. S. Gadre as likely originally a Shiva shrine, and protected as an ASI Monument of National Importance (N-GJ-169).",
+    "historical_claim": "The Shitalamata temple at Piludra was built about 12th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Piludra",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Shitalamata temple at Piludra was built about 12th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Piludra",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "87e63bdb25919996ee145241a718423d05f1919405b5006f31f2cee25afe842a"
+      }
+    ]
   },
   {
     "slug": "malai-mata-temple-palodar-mehsana-taluka",
@@ -3167,10 +3644,19 @@
     "latitude": 24.038278,
     "longitude": 73.048222,
     "summary_en": "Shri Brahmaji Mandir at Khedbrahma in Sabarkantha district is one of the very few active ancient temples in India dedicated to Lord Brahma. Built in the Solanki (Maru-Gurjara) architectural tradition, the sanctum enshrines a four-faced image of Brahma flanked by Gayatri and Savitri, with a historic stepped kund nearby.",
-    "historical_claim": "Constructed in the late 11th century CE during the Chaulukya (Solanki) era, preserving rare early sculptural depictions of Brahma on its outer niches.",
+    "historical_claim": "Dhaky, it was built in third quarter of the 11th century during the reign of Chaulukya king Karna.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Brahma_Temple,_Khedbrahma",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dhaky, it was built in third quarter of the 11th century during the reign of Chaulukya king Karna.",
+        "source_url": "https://en.wikipedia.org/wiki/Brahma_Temple,_Khedbrahma",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b2f20b7b304fc7447b7eed48f770ad0945d589b8887d8cb7688e182a869f4943"
+      }
+    ]
   },
   {
     "slug": "old-parshwanath-temple-miyani-porbandar-taluka",
@@ -3281,10 +3767,19 @@
     "latitude": 21.791169,
     "longitude": 70.689376,
     "summary_en": "Khodaldham at Kagvad near Jetpur in Rajkot district is a monumental pink-sandstone temple complex dedicated to Goddess Khodiyar (Khodal), kuldevi of the Leuva Patidar community. Built in the classical Maha-Maru-Gurjara style with over 650 carved stone sculptures and a 135-foot shikhara, it is one of Saurashtra's premier modern pilgrimage landmarks.",
-    "historical_claim": "Conceived and constructed by the Shree Khodaldham Trust using Bansi Paharpur sandstone from Rajasthan and consecrated in January 2017.",
+    "historical_claim": "Khodaldham is a Hindu temple complex dedicated to Khodal, a patron deity of Leuva Patel community, located in Kagvad in Rajkot district, Gujarat, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Khodaldham",
-    "official_url": "https://www.khodaldhamtrust.org/"
+    "official_url": "https://www.khodaldhamtrust.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Khodaldham is a Hindu temple complex dedicated to Khodal, a patron deity of Leuva Patel community, located in Kagvad in Rajkot district, Gujarat, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Khodaldham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9623b120cbbe38f8adf9569ab3c50125acc5f1fa23a53af02e2dc54db6e36add"
+      }
+    ]
   },
   {
     "slug": "kumbheshwar-mahadev-temple-ambaji-danta-taluka",
@@ -3338,10 +3833,19 @@
     "latitude": 21.209722,
     "longitude": 72.107778,
     "summary_en": "Gopnath Mahadev Temple is a renowned seaside Shiva temple situated beside Gopnath Beach on the Gulf of Khambhat in Talaja taluka, Bhavnagar district. Uniquely, the shrine hoists two flags—a white banner representing Vishnu and a saffron banner representing Mahadev.",
-    "historical_claim": "Estimated to be nearly 700 years old, the temple is traditionally revered as the site where the 15th-century Gujarati Bhakti saint-poet Narsinh Mehta attained spiritual realization.",
+    "historical_claim": "There is a fort of the king of Gohilvad in Gopnath.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gopnath_Beach",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There is a fort of the king of Gohilvad in Gopnath.",
+        "source_url": "https://en.wikipedia.org/wiki/Gopnath_Beach",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "64c021251ff7fe32e21b48fed58fdade2e5801efce922fc7186dc14fd1110d4a"
+      }
+    ]
   },
   {
     "slug": "jain-temples-talaja-talaja-taluka",
@@ -3364,7 +3868,7 @@
   },
   {
     "slug": "ranak-devi-s-temple-wadhwan-taluka",
-    "name_en": "Ranak Devi's Temple",
+    "name_en": "Ranakdevi's Temple",
     "name_local": "રાણકદેવીનું મંદિર, વઢવાણ",
     "state_slug": "gujarat",
     "district_slug": "wadhwan-taluka",
@@ -3376,10 +3880,18 @@
     "latitude": 22.713611,
     "longitude": 71.676111,
     "summary_en": "Ranakdevi's Temple on the banks of the Bhogavo River in Wadhwan, Surendranagar district, is a finely preserved stone shrine built in the post-Maitraka and early Nagara Maru-Gurjara idiom. Standing on a moulded platform with a curvilinear Latina shikhara, it is locally venerated in memory of Queen Ranakdevi of Junagadh.",
-    "historical_claim": "Dated by architectural historians to the 9th–10th century CE under the Chapa rulers of Wadhwan and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "A 9th- or 10th-century Hindu temple in Wadhwan, Surendranagar district, built in the post-Maitraka and early Nagara phase of Māru-Gurjara architecture.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Ranakdevi's_Temple",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Ranakdevi%27s_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ranakdevi's Temple is a 9th- or 10th-century Hindu temple dedicated to Ranakdevi located in Wadhwan in Surendranagar district of Gujarat , India. [ 1 ] It is built in post- Maitraka and early Nagara phase of Māru-Gurjara architecture style.",
+        "source_url": "https://en.wikipedia.org/wiki/Ranakdevi%27s_Temple",
+        "retrieved_at": "2026-12-20T09:18:19Z"
+      }
+    ]
   },
   {
     "slug": "rudra-mahalaya-temple-desar-halol-taluka",
@@ -3414,10 +3926,19 @@
     "latitude": 22.466944,
     "longitude": 73.515278,
     "summary_en": "Perched atop the 800-metre volcanic massif of Pavagadh Hill in Halol taluka of Panchmahal district, this monumental complex encompasses historic fortifications and ruined medieval Hindu temples crowned by the Kalika Mata pilgrimage summit. It forms the hilltop core of the Champaner-Pavagadh Archaeological Park, a UNESCO World Heritage Site.",
-    "historical_claim": "Protected by the Archaeological Survey of India as Monument of National Importance N-GJ-114, the hilltop fortifications and Hindu shrines date between the 8th and 14th centuries under the Chavda, Chaulukya, and Chauhan rulers.",
+    "historical_claim": "The Pavagadh Hill was where the Solanki kings and Khichi Chauhans built fortresses and ruled from.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Champaner-Pavagadh_Archaeological_Park",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Pavagadh Hill was where the Solanki kings and Khichi Chauhans built fortresses and ruled from.",
+        "source_url": "https://en.wikipedia.org/wiki/Champaner-Pavagadh_Archaeological_Park",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2ef9e350b26edd366494a9cf659ac3705946a00fc4f3aa6deed88b7b59bb4ffa"
+      }
+    ]
   },
   {
     "slug": "shri-nathjidada-ni-jagya-kalavad-taluka",
@@ -3433,10 +3954,18 @@
     "latitude": 22.086,
     "longitude": 70.415,
     "summary_en": "Shri Nathjidada Ni Jagya at Danidhar, located 20 km south of Kalavad in Jamnagar district, is a prominent Saurashtra pilgrimage seat housing the marble samadhi temple and charan paduka of saint Shri Nathjidada. The complex also honors ten companions who attained samadhi alongside him and draws devotees from across the region.",
-    "historical_claim": "According to the Gujarati gazetteer tradition documented on Gujarati Wikipedia, the original samadhi shrine was established on Jeth Vad Choth in Vikram Samvat 1679 (c. 1622 CE) and later renovated in marble during a year-long Samvatsar Mahavishnuyag.",
+    "historical_claim": "તેમજ અન્ય નવ સમાધી દેરીની સામેની બાજુએ તેજ ઓટા ઉપર ચરણ પાદુકા પધરાવવામાં આવેલી છે.જે સંવત ૧૬૭૯ જેઠ વદ ચોથનાં રોજ બનાવવામાં આવેલી છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B6%E0%AB%8D%E0%AA%B0%E0%AB%80_%E0%AA%A8%E0%AA%BE%E0%AA%A5%E0%AA%9C%E0%AB%80%E0%AA%A6%E0%AA%BE%E0%AA%A6%E0%AA%BE%E0%AA%A8%E0%AB%80_%E0%AA%9C%E0%AA%97%E0%AB%8D%E0%AA%AF%E0%AA%BE_-_%E0%AA%A6%E0%AA%BE%E0%AA%A3%E0%AB%80%E0%AA%A7%E0%AA%BE%E0%AA%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "તેમજ અન્ય નવ સમાધી દેરીની સામેની બાજુએ તેજ ઓટા ઉપર ચરણ પાદુકા પધરાવવામાં આવેલી છે.જે સંવત ૧૬૭૯ જેઠ વદ ચોથનાં રોજ બનાવવામાં આવેલી છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B6%E0%AB%8D%E0%AA%B0%E0%AB%80_%E0%AA%A8%E0%AA%BE%E0%AA%A5%E0%AA%9C%E0%AB%80%E0%AA%A6%E0%AA%BE%E0%AA%A6%E0%AA%BE%E0%AA%A8%E0%AB%80_%E0%AA%9C%E0%AA%97%E0%AB%8D%E0%AA%AF%E0%AA%BE_-_%E0%AA%A6%E0%AA%BE%E0%AA%A3%E0%AB%80%E0%AA%A7%E0%AA%BE%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gop-temple-jam-jodhpur-taluka",
@@ -3452,10 +3981,18 @@
     "latitude": 22.028611,
     "longitude": 69.928889,
     "summary_en": "Gop Temple at Zinavari in Jamjodhpur taluka of Jamnagar district is the oldest surviving structural stone temple in Gujarat. Featuring a distinctive stepped pyramidal phamsana roof with arched chaitya-dormer niches, it marks a pivotal link between Gupta-era architecture and the later Saurashtra Maitraka temple tradition.",
-    "historical_claim": "Dated to the late 6th century CE during the Maitraka dynasty of Vallabhi and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "Most probably dated to the last quarter of the 6th century (Maitraka period) to the first half of the 7th century, and designated a Monument of National Importance (N-GJ-133) by the Archeological Survey of India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Gop_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The most probable date considered now is the last quarter of 6th century ( Maitraka period) to the first half of the 7th century. [ 9 ] The temple is a protected monument by Archeological Survey of India and is designated as a Monument of National Importance (N-GJ-133).",
+        "source_url": "https://en.wikipedia.org/wiki/Gop_Temple",
+        "retrieved_at": "2026-12-20T09:18:24Z"
+      }
+    ]
   },
   {
     "slug": "navlakha-temple-sejakpar-sayla-taluka",
@@ -3509,10 +4046,19 @@
     "latitude": 22.75221,
     "longitude": 74.20147,
     "summary_en": "The Shiva Temple at Bavka stands on a quiet knoll beside Hirlav Lake near Dahod, exemplifying the sculptural richness of eastern Gujarat's Maru-Gurjara panchayatana temples. Its sandstone exterior is adorned with intricate friezes of dancers, apsaras, and deities, earning it recognition as a miniature architectural gem of the Panchmahal-Dahod corridor.",
-    "historical_claim": "Constructed in the 12th–13th century CE during the late Chaulukya (Solanki) period and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "The temple was built during the reign of the last Chaulukya ruler Bhima II ( reigned</span>\"}]]}'>r. c. 1178 – 1240 CE ).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shiva_Temple,_Bavka",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built during the reign of the last Chaulukya ruler Bhima II ( reigned</span>\"}]]}'>r. c. 1178 – 1240 CE ).",
+        "source_url": "https://en.wikipedia.org/wiki/Shiva_Temple,_Bavka",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "fb636eaa2e18900e81d682cc699f307e11943f5695ae46cf9f809368dffcd0b7"
+      }
+    ]
   },
   {
     "slug": "rama-lakshamana-temples-baradia-dwarka-taluka",
@@ -3528,10 +4074,19 @@
     "latitude": 22.205472,
     "longitude": 69.004833,
     "summary_en": "The Rama Lakshamana Temples (also called Samba Lakshamana Temples) at Baradia near Dwarka are twin Maru-Gurjara shrines standing on high moulded jagati plinths. Each temple comprises a sanctum, antarala, sabhamandapa, and porch, sharing sculptural affinities with the contemporary Navlakha Temple at Ghumli.",
-    "historical_claim": "Built in the late 12th century during the reign of Chaulukya ruler Bhima II, they are among the earliest extant Vaishnava temples in Gujarat and are ASI Monuments of National Importance (N-GJ-125).",
+    "historical_claim": "These temples were built in late 12th century during the reign of Bhima II of Chaulukya dynasty in Gujarat.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Rama_Lakshamana_Temple,_Baradia",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "These temples were built in late 12th century during the reign of Bhima II of Chaulukya dynasty in Gujarat.",
+        "source_url": "https://en.wikipedia.org/wiki/Rama_Lakshamana_Temple,_Baradia",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "722fb208da9fcbdb348df8cfdc2f581157d7edd65ae39d69fc72809ce0c6abcb"
+      }
+    ]
   },
   {
     "slug": "guhaditya-temple-varvala-dwarka-taluka",
@@ -3604,10 +4159,19 @@
     "latitude": 22.149327,
     "longitude": 69.072777,
     "summary_en": "Kalika Mata Temple at New Dhrewad in Devbhoomi Dwarka district is a 7th-century Maitraka-period east-facing sandhara shrine. Classified by architectural historians M. A. Dhaky and J. M. Nanavati as Vimanakara with a neo-Dravidic shikhara, it features early mouldings predating evolved Nagara kumbha forms.",
-    "historical_claim": "Dated to the 7th-century Maitraka period and designated a Monument of National Importance (N-GJ-122) by the Archaeological Survey of India.",
+    "historical_claim": "The temple belongs to Maitraka period (7th century).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kalika_Mata_Temple,_New_Dhrewad",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple belongs to Maitraka period (7th century).",
+        "source_url": "https://en.wikipedia.org/wiki/Kalika_Mata_Temple,_New_Dhrewad",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e2e3f2edf208abd61162409e59e889a8163cc7ae05784ce8f68b837bf7c7e493"
+      }
+    ]
   },
   {
     "slug": "kankaneshwar-mahadev-temple-vasai-dwarka-taluka",
@@ -3661,10 +4225,19 @@
     "latitude": 22.289094,
     "longitude": 69.051486,
     "summary_en": "Magderu near Dhrasanvel village in Okhamandal, northeast of Dwarka, is an 8th-century Maitraka-period early Nagara temple standing on a low jagati platform. The north-facing saptayatana complex has a pancharatha central shrine surrounded by six subsidiary shrines and is the earliest known five-fold planned temple in the region.",
-    "historical_claim": "Dated to the 8th-century Maitraka period and protected as a Monument of National Importance (N-GJ-129) by the Archaeological Survey of India.",
+    "historical_claim": "Magderu is an 8th-century temple of Maitraka period located near Dhrasanvel village in Okhamandal Taluka of Devbhoomi Dwarka district, Gujarat, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Magderu",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Magderu is an 8th-century temple of Maitraka period located near Dhrasanvel village in Okhamandal Taluka of Devbhoomi Dwarka district, Gujarat, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Magderu",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "df70a922a957b776d9b3f9ba9a9aa70b69f4d580302a8c5c511514f02410d5d3"
+      }
+    ]
   },
   {
     "slug": "adnath-temple-kodinar-taluka",
@@ -3777,8 +4350,16 @@
     "summary_en": "Dhareshwar Mahadev Temple is a documented Hindu temple dedicated to Shiva in Himatnagar Taluka, Gujarat.",
     "historical_claim": "Documented Hindu temple in Himatnagar Taluka, Gujarat catalogued in Wikidata (Q18015117).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q18015117",
-    "official_url": null
+    "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%A7%E0%AA%BE%E0%AA%B0%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5,_%E0%AA%96%E0%AB%87%E0%AA%A1%E0%AA%BE%E0%AA%B5%E0%AA%BE%E0%AA%A1%E0%AA%BE",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%A7%E0%AA%BE%E0%AA%B0%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5,_%E0%AA%96%E0%AB%87%E0%AA%A1%E0%AA%BE%E0%AA%B5%E0%AA%BE%E0%AA%A1%E0%AA%BE",
+        "quote": "ધારેશ્વર મહાદેવ ગુજરાત રાજ્યના ઉત્તર ભાગમાં આવેલા હિંમતનગર તાલુકામાં આવેલા ખેડાવાડા ગામમાં સાબરમતી નદીના કિનારે મહાદેવનું એક મંદિર છે.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "roda-group-of-temples-himatnagar-taluka",
@@ -3794,10 +4375,19 @@
     "latitude": 23.659032,
     "longitude": 73.083052,
     "summary_en": "The Khed-Roda Group of Monuments near Himmatnagar in Sabarkantha district consists of seven early stone Hindu temples alongside an ornate stepped kund and stepwell along a seasonal stream. Showcasing early Pratihara–Maha-Gurjara architecture, the shrines feature crisp geometric shikharas and finely carved doorways.",
-    "historical_claim": "Constructed during the 8th–9th century CE under the Gurjara-Pratihara or Rashtrakuta period and protected by the Gujarat State Department of Archaeology.",
+    "historical_claim": "The Khed-Roda Group of Monuments include eighth-ninth century dated seven Hindu temples built during Pratihara or Rashtrakuta period.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Roda_Group_of_Temples",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Khed-Roda Group of Monuments include eighth-ninth century dated seven Hindu temples built during Pratihara or Rashtrakuta period.",
+        "source_url": "https://en.wikipedia.org/wiki/Roda_Group_of_Temples",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d08e2df62555b064e47aef8a279680e1e2bba7e7bf4ddd2da32ae9cc4f4e733e"
+      }
+    ]
   },
   {
     "slug": "modheshwari-temple-modhera-becharaji-taluka",
@@ -3813,10 +4403,19 @@
     "latitude": 23.58344,
     "longitude": 72.1454,
     "summary_en": "Modheshwari Mata Temple at Modhera in Becharaji taluka is an ancient Shakta shrine dedicated to Goddess Modheshwari, an eighteen-armed aspect of Matangi and Parvati. She is venerated as the kuldevi (clan deity) of the Modh community across Gujarat and Rajasthan, with the town of Modhera drawing its name from her.",
-    "historical_claim": "Traditional Shakta pilgrimage shrine located below ground level near the 11th-century Sun Temple at Modhera, documented as the ancestral seat of Modheshwari Mata.",
+    "historical_claim": "Another ancient temple is located at Chanasama in Patan taluka of Gujarat.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Modheshwari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Another ancient temple is located at Chanasama in Patan taluka of Gujarat.",
+        "source_url": "https://en.wikipedia.org/wiki/Modheshwari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "06ba74c5df9d4913f1b44516c338c1da031441520b040da7e3b18fd0c390d280"
+      }
+    ]
   },
   {
     "slug": "kankanpur-group-of-temples-godhra-taluka",
@@ -3908,10 +4507,19 @@
     "latitude": 23.583412,
     "longitude": 72.590233,
     "summary_en": "Jasmalnathji Mahadev Temple, Asoda is a 10th-century panchayatana Hindu temple complex in north Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Vijapur Taluka, Gujarat with Wikipedia and Wikidata (Q26898655) records.",
+    "historical_claim": "The temple is built in the 12th century during the reign of the Chaulukya ruler Jayasimha Siddharaja.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Jasmalnathji_Mahadev_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is built in the 12th century during the reign of the Chaulukya ruler Jayasimha Siddharaja.",
+        "source_url": "https://en.wikipedia.org/wiki/Jasmalnathji_Mahadev_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "060ef2653c120902ac65e23f03c95a3f92f894e6439c152f0edfedda40faf84b"
+      }
+    ]
   },
   {
     "slug": "taranga-satlasana-taluka",
@@ -3927,10 +4535,19 @@
     "latitude": 23.9664,
     "longitude": 72.7547,
     "summary_en": "Taranga is a documented Hindu temple dedicated to Hindu Deities in Satlasana Taluka, Gujarat.",
-    "historical_claim": "Documented Hindu temple in Satlasana Taluka, Gujarat with Wikipedia and Wikidata (Q2723675) records.",
+    "historical_claim": "The Ajitnatha temple, was constructed in 1161 by the Solanki king Kumarapala, under the advice of his teacher, Acharya Hemachandra.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Taranga_Jain_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Ajitnatha temple, was constructed in 1161 by the Solanki king Kumarapala, under the advice of his teacher, Acharya Hemachandra.",
+        "source_url": "https://en.wikipedia.org/wiki/Taranga_Jain_temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "efbcb18c6bc0f9aad69fce4b61de51d3fa366e80b59198827aa1f0d250652cbf"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-kotai-anjar-taluka",
@@ -3965,10 +4582,18 @@
     "latitude": 23.737194,
     "longitude": 73.198917,
     "summary_en": "Bhavnath Temple at Mau village in Bhiloda taluka of Aravalli district is an ancient Shaiva complex situated near the Hathmati and Indrasi river reservoir, about 6 km from Bhiloda. The site includes a shrine to Shiva, a shrine to Avan Rishi (son of Bhrigu), and the sacred Bhrigukund reservoir, hosting major fairs on Mahashivratri and the last Monday of Shraavana.",
-    "historical_claim": "An inscription associated with the Mau Bhavnath Temple complex attests to an antiquity of approximately 1,300 years in north-eastern Gujarat.",
+    "historical_claim": "Situated 6 km away from Bhiloda and about 1300 years old as acknowledged from an inscription.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhavnath_Temple,_Mau",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is situated 6 km away from Bhiloda and is about 1300 years old acknowledged from an inscription.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhavnath_Temple,_Mau",
+        "retrieved_at": "2026-12-20T09:18:24Z"
+      }
+    ]
   },
   {
     "slug": "palitana-temples-palitana",
@@ -3984,10 +4609,19 @@
     "latitude": 21.483,
     "longitude": 71.794,
     "summary_en": "Palitana temples is a palitana temples of Jainism are located on Mount Shatrunjaya.",
-    "historical_claim": "Documented Hindu temple in Palitana, Gujarat with Wikipedia and Wikidata (Q2800980) records.",
+    "historical_claim": "The earliest temples in the complex date as far back as the 11th century CE.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Palitana_temples",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The earliest temples in the complex date as far back as the 11th century CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Palitana_temples",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "26b5555ae6603e6baa87a87d91d996802921179a90a6b4fbdcc2ac5189690f7b"
+      }
+    ]
   },
   {
     "slug": "bhadreshwar-jain-temple-bhadresar",
@@ -4003,10 +4637,18 @@
     "latitude": 22.911667,
     "longitude": 69.903889,
     "summary_en": "Bhadreshwar Jain Temple is a jain temple in Kutch, Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Bhadresar, Gujarat with Wikipedia and Wikidata (Q26936243) records.",
+    "historical_claim": "According to Bantvijaya Chronicles, a 19th-century Jain scripture composed by Acharya Bantvijaya, the temples date back to 516 BCE ( Vira Nirvana Samvat 12) during the reign of Raja Siddhasen.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bhadreshwar_Jain_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to Bantvijaya Chronicles, a 19th-century Jain scripture composed by Acharya Bantvijaya, the temples date back to 516 BCE ( Vira Nirvana Samvat 12) during the reign of Raja Siddhasen.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhadreshwar_Jain_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shankheshwar-jain-temple-shankheshwar",
@@ -4022,10 +4664,18 @@
     "latitude": 23.508139,
     "longitude": 71.787667,
     "summary_en": "Shankheshwar Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Shankheshwar, Gujarat.",
-    "historical_claim": "Documented Hindu temple in Shankheshwar, Gujarat with Wikipedia and Wikidata (Q2773775) records.",
+    "historical_claim": "The temple is dedicated to Parshwanath and is an important place of pilgrimage for the followers of Jainism.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Shankheshwar_Jain_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Parshwanath and is an important place of pilgrimage for the followers of Jainism.",
+        "source_url": "https://en.wikipedia.org/wiki/Shankheshwar_Jain_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "panchasara-parshwanath-temple-patan",
@@ -4041,10 +4691,19 @@
     "latitude": 23.853972,
     "longitude": 72.117083,
     "summary_en": "Panchasara Parshwanath temple is a śvetāmbara Jain temple in Patan, Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Patan, Gujarat with Wikipedia and Wikidata (Q97671397) records.",
+    "historical_claim": "The temple was constructed in 8th century during the reign of Vanaraja Chavda of Chavda dynasty.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Panchasara_Parshvanath_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was constructed in 8th century during the reign of Vanaraja Chavda of Chavda dynasty.",
+        "source_url": "https://en.wikipedia.org/wiki/Panchasara_Parshvanath_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d7ede20db79eedaac94d662020c9fb405b323de112e105298f9971f5441884c5"
+      }
+    ]
   },
   {
     "slug": "jain-temples-abhapur-vijaynagar-sabarkantha-taluka",
@@ -4060,10 +4719,19 @@
     "latitude": 23.988528,
     "longitude": 73.270583,
     "summary_en": "Jain temples, Abhapur is a jain temples in Polo forest, north Gujarat.",
-    "historical_claim": "Documented Hindu temple in Vijaynagar (Sabarkantha) Taluka, Gujarat with Wikipedia and Wikidata (Q106676304) records.",
+    "historical_claim": "Abhapur Jain temples were constructed in the 15th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Jain_temples%2C_Abhapur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Abhapur Jain temples were constructed in the 15th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Jain_temples%2C_Abhapur",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "cb802553d55aec95c273f05a03b8adb94b93cd0929180bf0f8ca2565accabbe1"
+      }
+    ]
   },
   {
     "slug": "omkar-surat",
@@ -4326,10 +4994,18 @@
     "latitude": 21.227285,
     "longitude": 72.831018,
     "summary_en": "Kantareshwar Mahadev Mandir is a prominent Shaiva temple located in the Katargam area of Surat, Gujarat. Revered by local devotees across northern Surat, the shrine sees large gatherings on Shravan Mondays and Mahashivratri.",
-    "historical_claim": "Recognized among Surat's notable historic Shiva temples in Gujarati regional listings of Surat's places of worship.",
+    "historical_claim": "તે ભારતનું આઠમું સૌથી મોટું શહેર અને નવમો સૌથી મોટો શહેરી સમૂહ છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B8%E0%AB%81%E0%AA%B0%E0%AA%A4%E0%AA%AE%E0%AA%BE%E0%AA%82_%E0%AA%9C%E0%AB%8B%E0%AA%B5%E0%AA%BE%E0%AA%B2%E0%AA%BE%E0%AA%AF%E0%AA%95_%E0%AA%B8%E0%AB%8D%E0%AA%A5%E0%AA%B3%E0%AB%8B%E0%AA%A8%E0%AB%80_%E0%AA%B8%E0%AB%82%E0%AA%9A%E0%AA%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "તે ભારતનું આઠમું સૌથી મોટું શહેર અને નવમો સૌથી મોટો શહેરી સમૂહ છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B8%E0%AB%81%E0%AA%B0%E0%AA%A4%E0%AA%AE%E0%AA%BE%E0%AA%82_%E0%AA%9C%E0%AB%8B%E0%AA%B5%E0%AA%BE%E0%AA%B2%E0%AA%BE%E0%AA%AF%E0%AA%95_%E0%AA%B8%E0%AB%8D%E0%AA%A5%E0%AA%B3%E0%AB%8B%E0%AA%A8%E0%AB%80_%E0%AA%B8%E0%AB%82%E0%AA%9A%E0%AA%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shanidev-mandir-surat",
@@ -4402,10 +5078,19 @@
     "latitude": 21.194381,
     "longitude": 72.824658,
     "summary_en": "Kamnath Mahadev Temple in Gopipura is a well-known historic Shaiva shrine in the old walled-city core of Surat, situated close to the Old Ambaji Mandir. The temple attracts large numbers of local devotees during Shravan Mondays, Maha Shivaratri, and daily morning and evening aarti.",
-    "historical_claim": "Situated in Gopipura, one of the oldest historic residential quarters of old Surat, Kamnath Mahadev Temple is traditionally regarded among the long-established Shaiva shrines of the walled city.",
+    "historical_claim": "Unverified reports in 2022 said that Hindu and Jain people in Gopipura are leaving the area.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gopipura",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Unverified reports in 2022 said that Hindu and Jain people in Gopipura are leaving the area.",
+        "source_url": "https://en.wikipedia.org/wiki/Gopipura",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d43f0a3a1846d47e72d3e1e6a1f689af4d4d7a919b450081fa309e6a84ad7ccd"
+      }
+    ]
   },
   {
     "slug": "aasharam-ashram-surat",
@@ -4725,10 +5410,18 @@
     "latitude": 22.99554,
     "longitude": 72.610733,
     "summary_en": "Maninagar Shree Swaminarayan Gadi Sansthan is the world headquarters of the Swaminarayan Gadi denomination, located in Maninagar, Ahmedabad. The ornate temple complex is dedicated to Lord Swaminarayan and serves as a major hub for religious discourses, festivals, and charitable activities.",
-    "historical_claim": "Established in 1944 in Maninagar, Ahmedabad, by Jeevanpran Shree Muktajeevan Swamibapa as the central seat of Shree Swaminarayan Gadi Sansthan.",
+    "historical_claim": "The BAPS, split-off in 1907 from Vadtal Gadi, venerates \"a lineage of akṣaragurus, or living gurus, [which] has been retroactively traced back to Gunatitanand Swami.\"",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Sampradaya",
-    "official_url": "https://www.swaminarayangadi.com/"
+    "official_url": "https://www.swaminarayangadi.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The BAPS, split-off in 1907 from Vadtal Gadi, venerates \"a lineage of akṣaragurus, or living gurus, [which] has been retroactively traced back to Gunatitanand Swami.\"",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Sampradaya",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ambaji-mata-temple-ahmedabad",
@@ -4747,7 +5440,7 @@
     "historical_claim": "Maintained as a local Shakta temple in Maninagar reflecting Gujarat's widespread Ambaji Mata worship centered on the Arasur Shakti Peetha.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ambaji",
-    "official_url": null
+    "official_url": "http://www.gujaratindia.com/about-gujarat/ambaji.htm"
   },
   {
     "slug": "baba-ramdev-pir-temple-ahmedabad",
@@ -4763,10 +5456,18 @@
     "latitude": 22.992009,
     "longitude": 72.605944,
     "summary_en": "Baba Ramdev Pir Temple in Uttamnagar, Maninagar, Ahmedabad, is dedicated to the revered 14th-century folk deity Ramdevji, venerated across Gujarat and Rajasthan as an incarnation of Vishnu-Krishna. The shrine draws devotees from Maninagar and surrounding eastern Ahmedabad neighborhoods, especially during Bhadrapada Sud Bij and Ramdev Jayanti.",
-    "historical_claim": "Local community worship at this Maninagar shrine follows the western Indian Ramdev Pir devotional tradition centered on Runicha (Ramdevra), which spread widely across Gujarat's urban neighborhoods.",
+    "historical_claim": "The temple complex was built around Ramdev's grave by Maharaja Ganga Singh of Bikaner in 1931.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ramdev_Pir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple complex was built around Ramdev's grave by Maharaja Ganga Singh of Bikaner in 1931.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramdev_Pir",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "panchdev-mahadev-mandir-ahmedabad",
@@ -4801,10 +5502,18 @@
     "latitude": 23.092594,
     "longitude": 72.566453,
     "summary_en": "Located along GST Crossing Road in New Ranip, Ahmedabad, this Shakta temple is dedicated to Khodiyar Mata, one of Gujarat's most widely revered regional mother goddesses. Devotees visit the shrine for regular darshan as well as Navaratri and Khodiyar Jayanti celebrations.",
-    "historical_claim": "Verified as a Hindu Shakta temple dedicated to Khodiyar Mataji on GST Crossing Road in New Ranip (PIN 382480), Ahmedabad.",
+    "historical_claim": "In the late 8th century in the Maitraka kingdom, a Cāraṇ named Mamadiya Gaḍhvī lived near the capital of Vallabhi.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Khodiyar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In the late 8th century in the Maitraka kingdom, a Cāraṇ named Mamadiya Gaḍhvī lived near the capital of Vallabhi.",
+        "source_url": "https://en.wikipedia.org/wiki/Khodiyar",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "jain-temple-ahmedabad",
@@ -4991,10 +5700,18 @@
     "latitude": 23.076571,
     "longitude": 72.577666,
     "summary_en": "Khodiyar Temple in northern Ahmedabad is a Shakta shrine dedicated to Khodiyar Mata, one of Gujarat's most widely revered regional mother goddesses and kuldevis. Devotees offer daily prayers and gather in large numbers during Navratri and Khodiyar Jayanti (Magh Sud Atham).",
-    "historical_claim": "According to local neighborhood tradition recorded in community mapping, the shrine was built to invoke the protective grace of Khodiyar Mata, following Gujarat's widespread Shakta veneration of the goddess.",
+    "historical_claim": "He had close relations to the king but no children.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Khodiyar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "He had close relations to the king but no children.",
+        "source_url": "https://en.wikipedia.org/wiki/Khodiyar",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kalpyan-pushti-haveli-ahmedabad",
@@ -5222,7 +5939,7 @@
     "historical_claim": "Consecrated in Shahibaug, Ahmedabad, by Yogiji Maharaj in 1962 under the BAPS Swaminarayan Sanstha, which was founded in 1907 by Shastriji Maharaj.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bochasanwasi_Akshar_Purushottam_Swaminarayan_Sanstha",
-    "official_url": null
+    "official_url": "http://www.baps.org/"
   },
   {
     "slug": "gita-mandir-ahmedabad",
@@ -5238,10 +5955,18 @@
     "latitude": 23.012106,
     "longitude": 72.590956,
     "summary_en": "Gita Mandir is a well-known landmark temple in Ahmedabad dedicated to Lord Krishna and the teachings of the Bhagavad Gita, giving its name to the surrounding Gita Mandir neighborhood and central transit hub. Its walls feature inscribed verses of the Gita, and it draws steady crowds during Janmashtami and Gita Jayanti.",
-    "historical_claim": "Established in the mid-20th century in Ahmedabad as a community Vaishnava temple and landmark along Gita Mandir Road.",
+    "historical_claim": "Gita Mandir Road is an area located in Ahmedabad, India.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Ahmedabad",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Gita_Mandir_Road",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Gita Mandir Road is an area located in Ahmedabad, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Gita_Mandir_Road",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kashi-vishwanath-mandir-ahmedabad",
@@ -5276,10 +6001,18 @@
     "latitude": 23.045063,
     "longitude": 72.533786,
     "summary_en": "Shree Swaminarayan Gurukul Mandir on Gurukul Road in Memnagar, Ahmedabad, is a major urban Vaishnava temple and educational campus affiliated with the Rajkot Swaminarayan Gurukul Sansthan under the Laxmi Narayan Dev Gadi. The temple hosts daily aarti, scriptural discourses, and major Vaishnava festivals including Swaminarayan Jayanti, Janmashtami, and Annakut.",
-    "historical_claim": "According to institutional records of Shree Swaminarayan Gurukul Rajkot Sansthan (founded in 1947 by Shastriji Maharaj Dharmajivandasji Swami), the Ahmedabad Memnagar branch was established as one of its flagship Gujarat temple-cum-gurukul centres.",
+    "historical_claim": "The foundation stone of Shree Swaminarayan Gurukul at Rajkot was laid on November 5, 1948.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Gurukul",
-    "official_url": "https://gurukul.org/ahmedabad/"
+    "official_url": "https://gurukul.org/ahmedabad/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The foundation stone of Shree Swaminarayan Gurukul at Rajkot was laid on November 5, 1948.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Gurukul",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "mansi-baps-swaminarayan-temple-ahmedabad",
@@ -5295,10 +6028,18 @@
     "latitude": 23.03282,
     "longitude": 72.525356,
     "summary_en": "Mansi BAPS Swaminarayan Mandir near Vastrapur and Satellite in Ahmedabad is a well-attended community Vaishnava temple enshrining Swaminarayan and Gunatitanand Swami. It provides daily darshan, arti, and regular satsang gatherings for devotees in western Ahmedabad.",
-    "historical_claim": "Part of the BAPS Swaminarayan Sanstha network in Ahmedabad, the Mansi mandir reflects the modern expansion of Swaminarayan community temples across the city's western neighbourhoods.",
+    "historical_claim": "It was formed in 1905 by Shastri Yagnapurushdas ( Shastriji Maharaj ) following his conviction that the yogi Swaminarayan remained present on earth through a lineage of gurus starting with Gunatitanand Swami.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/BAPS",
-    "official_url": "https://www.baps.org/"
+    "official_url": "https://www.baps.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was formed in 1905 by Shastri Yagnapurushdas ( Shastriji Maharaj ) following his conviction that the yogi Swaminarayan remained present on earth through a lineage of gurus starting with Gunatitanand Swami.",
+        "source_url": "https://en.wikipedia.org/wiki/BAPS",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "iskcon-temple-ahmedabad",
@@ -5352,10 +6093,18 @@
     "latitude": 23.033889,
     "longitude": 72.477744,
     "summary_en": "BAPS Shri Swaminarayan Mandir in Bopal serves the rapidly growing western suburban community of Ahmedabad with daily Vaishnava worship of Akshar Purushottam Maharaj. The mandir hosts weekly congregation assemblies, youth cultural programs, and major Hindu festivals throughout the year.",
-    "historical_claim": "Established by BAPS Swaminarayan Sanstha to serve western Ahmedabad, the Bopal mandir follows the liturgical and architectural traditions of the Akshar Purushottam upasana.",
+    "historical_claim": "As of August 2016, Mahant Swami Maharaj is the 6th guru and president of BAPS.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/BAPS",
-    "official_url": "https://www.baps.org/"
+    "official_url": "https://www.baps.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As of August 2016, Mahant Swami Maharaj is the 6th guru and president of BAPS.",
+        "source_url": "https://en.wikipedia.org/wiki/BAPS",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "bileshwar-mahadev-ahmedabad",
@@ -5466,10 +6215,18 @@
     "latitude": 23.081138,
     "longitude": 72.566533,
     "summary_en": "This BAPS Swaminarayan Mandir in the Ranip area of northern Ahmedabad is a Vaishnava temple operated by the Bochasanwasi Akshar Purushottam Swaminarayan Sanstha. It conducts daily arti, weekly satsang assemblies, and major festivals including Annakut and Swaminarayan Jayanti.",
-    "historical_claim": "Established as part of the modern Ahmedabad temple network of the Bochasanwasi Akshar Purushottam Swaminarayan Sanstha (founded 1907 CE).",
+    "historical_claim": "As of 2024, BAPS has 44 shikharbaddha mandirs and more than 1,300 mandirs worldwide that facilitate practice of this doctrine by allowing followers to offer devotion to the murtis of Swaminarayan, Gunatitanand Swami, and their successors.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bochasanwasi_Akshar_Purushottam_Swaminarayan_Sanstha",
-    "official_url": "https://www.baps.org/"
+    "official_url": "https://www.baps.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As of 2024, BAPS has 44 shikharbaddha mandirs and more than 1,300 mandirs worldwide that facilitate practice of this doctrine by allowing followers to offer devotion to the murtis of Swaminarayan, Gunatitanand Swami, and their successors.",
+        "source_url": "https://en.wikipedia.org/wiki/Bochasanwasi_Akshar_Purushottam_Swaminarayan_Sanstha",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "samartheshwar-mahadev-temple-ahmedabad",
@@ -5561,10 +6318,18 @@
     "latitude": 23.002885,
     "longitude": 72.557649,
     "summary_en": "BAPS Shri Swaminarayan Mandir in Paldi, Ahmedabad is an active neighborhood shikharbaddha and satsang center of the Bochasanwasi Akshar Purushottam Swaminarayan Sanstha. Serving devotees in central-western Ahmedabad, it conducts daily darshan, weekly satsang assemblies, and annual Annakut and Janmashtami celebrations.",
-    "historical_claim": "Administered under BAPS Swaminarayan Sanstha, which was founded in 1907 by Shastriji Maharaj, the Paldi center forms part of the organization's extensive network of mandirs across Ahmedabad.",
+    "historical_claim": "Amdavad: Swaminarayan Aksharpith.{{ISBN|81-7526-305-9}}.</ref> One revelation of Gunatitanand Swami as Akshar occurred in 1810 at the grand yagna of Dabhan, during which Swaminarayan initiated Gunatitanand Swami as a swami.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/BAPS",
-    "official_url": "https://www.baps.org/"
+    "official_url": "https://www.baps.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Amdavad: Swaminarayan Aksharpith.{{ISBN|81-7526-305-9}}.</ref> One revelation of Gunatitanand Swami as Akshar occurred in 1810 at the grand yagna of Dabhan, during which Swaminarayan initiated Gunatitanand Swami as a swami.",
+        "source_url": "https://en.wikipedia.org/wiki/BAPS",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "smvs-swaminarayan-mandir-ahmedabad",
@@ -5580,10 +6345,19 @@
     "latitude": 23.094468,
     "longitude": 72.544983,
     "summary_en": "SMVS Swaminarayan Mandir in Ahmedabad is a prominent devotional center of the Swaminarayan Mandir Vasna Sanstha, dedicated to Bhagwan Swaminarayan. The temple hosts regular daily arti, scriptural discourses, and major Vaishnava festivals including Swaminarayan Jayanti and Annakut.",
-    "historical_claim": "The Swaminarayan Mandir Vasna Sanstha (SMVS) denomination was founded in 1987 by Devnandandasji Swami (Bapji) in Gujarat to propagate the teachings of Swaminarayan and Jivanpran Abjibapashree.",
+    "historical_claim": "From a modest beginning in 1987, SMVS has developed into a multifaceted institution.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Mandir_Vasna_Sanstha",
-    "official_url": "https://www.smvs.org/"
+    "official_url": "https://www.smvs.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "From a modest beginning in 1987, SMVS has developed into a multifaceted institution.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Mandir_Vasna_Sanstha",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "97ffee1fe8beda0c451c115346374bb2dd5755604d9d02f88a6ff89b71f616fb"
+      }
+    ]
   },
   {
     "slug": "shree-sai-baba-mandir-ahmedabad",
@@ -5925,7 +6699,7 @@
     "historical_claim": "Listed among the prominent spiritual and cultural institutions of Vadodara in Gujarati Wikipedia's city gazetteer.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B5%E0%AA%A1%E0%AB%8B%E0%AA%A6%E0%AA%B0%E0%AA%BE",
-    "official_url": null
+    "official_url": "https://vmc.gov.in/"
   },
   {
     "slug": "swaminarayan-temple-waghodiya-vadodara",
@@ -6207,10 +6981,19 @@
     "latitude": 21.22574,
     "longitude": 72.83136,
     "summary_en": "Ancient Shaiva shrine in Katargam venerated for its swayambhu Shivalinga and distinct Panchavaktra (five-faced) Shiva worship.",
-    "historical_claim": "Regarded as one of Surat's oldest Shiva shrines, it preserves a rare ritual tradition in which the first morning aarti is offered to Surya Dev before Ganesha, alongside a historic stepped kund.",
+    "historical_claim": "Kanteshwar Mahadev Temple is the ancient temple in Surat & is dedicated to Lord Shiva.",
     "evidence_level": "B",
     "source_url": "https://temple.yatradham.org/temples-in-surat",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kanteshwar Mahadev Temple is the ancient temple in Surat & is dedicated to Lord Shiva.",
+        "source_url": "https://temple.yatradham.org/temples-in-surat",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c2f65890a3f15ba18b79f3e89c16fee97da689b2e1f4d8488e62fe1bec0919bb"
+      }
+    ]
   },
   {
     "slug": "shree-kshetrapal-hanumanji-mandir-surat",
@@ -6226,10 +7009,19 @@
     "latitude": 21.1862,
     "longitude": 72.8264,
     "summary_en": "Revered guardian-deity temple in Sagrampura where self-manifested murtis of Kshetrapal Hanuman, Kaal Bhairav, and Batuk Bhairav are worshipped together.",
-    "historical_claim": "With an estimated 400-year history originating in the 16th century, its sanctum houses all three guardian forms carved from a single stone and was first renovated roughly 250 years ago.",
+    "historical_claim": "12 Jyotirlinga Shakti Peeth Char Dham temples Temples of Bhagwan Shiva Temples of Bhagwan Krishna Hanuman ji temples All temples Sacred places and journeys",
     "evidence_level": "B",
     "source_url": "https://www.tirth.com/temples/shree-kshetrapal-hanumanji-temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "12 Jyotirlinga Shakti Peeth Char Dham temples Temples of Bhagwan Shiva Temples of Bhagwan Krishna Hanuman ji temples All temples Sacred places and journeys",
+        "source_url": "https://www.tirth.com/temples/shree-kshetrapal-hanumanji-temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "fb39c5108a34f1031aa3b75261f942e1d031c5a8941eeb5f9bcdf823cb3e2e57"
+      }
+    ]
   },
   {
     "slug": "ichhanath-mahadev-temple-surat",
@@ -6245,10 +7037,19 @@
     "latitude": 21.18101,
     "longitude": 72.80177,
     "summary_en": "Historic Shiva temple on Dumas Road in Athwalines known for its recessed subterranean Shivalinga and wish-fulfilling epithet.",
-    "historical_claim": "Believed to be over 400 years old, the temple stood near the Tapi River through Surat's Mughal-era maritime prominence and anchors Maha Shivaratri observances in Athwa.",
+    "historical_claim": "Dedicated to Lord Shiva, this temple holds significant religious and historical importance and is a popular pilgrimage site for devotees.",
     "evidence_level": "B",
     "source_url": "https://hisurat.com/explore-places/ichhanath-mahadev-temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to Lord Shiva, this temple holds significant religious and historical importance and is a popular pilgrimage site for devotees.",
+        "source_url": "https://hisurat.com/explore-places/ichhanath-mahadev-temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0a3a5f992c82799b5cf9cf775ce618f834cc383f5bca69ff5825be7eeaa7f142"
+      }
+    ]
   },
   {
     "slug": "baps-shri-swaminarayan-mandir-surat",
@@ -6302,10 +7103,19 @@
     "latitude": 22.29746,
     "longitude": 70.79914,
     "summary_en": "Landmark central Rajkot Shiva temple located beside Shastri Maidan, anchoring the surrounding Panchnath Plot neighbourhood and charitable medical trust.",
-    "historical_claim": "Established in 1933 during the princely state era of Rajkot, the shrine became one of the city's primary Shaiva civic institutions and Shravan pilgrimage hubs.",
+    "historical_claim": "Shree Panchnatha Mahadeva Mandir is located in Rajkot and is dedicated to Lord Shiva.",
     "evidence_level": "B",
     "source_url": "https://temple.yatradham.org/temple/shree-panchnatha-mahadeva-mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shree Panchnatha Mahadeva Mandir is located in Rajkot and is dedicated to Lord Shiva.",
+        "source_url": "https://temple.yatradham.org/temple/shree-panchnatha-mahadeva-mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "54c6d3cdc87bd6d9985d97e52f15167734582ce779866cc2c7a46956210f484c"
+      }
+    ]
   },
   {
     "slug": "shree-ramnath-mahadev-mandir-rajkot",
@@ -6378,10 +7188,19 @@
     "latitude": 22.2886,
     "longitude": 70.7798,
     "summary_en": "Grand marble-clad Swaminarayan temple on Kalavad Road built in classical Nagara style, serving as a flagship spiritual and architectural landmark of Saurashtra.",
-    "historical_claim": "Established in 1998 by BAPS Swaminarayan Sanstha, the monument was crafted from marble quarried in Ambaji, Makrana, and Udaipur.",
+    "historical_claim": "The temple was set up in 1998 by Bochasanwasi Akshar Purushottam Swaminarayan (BAPS) Sanstha and hence is also known as BAPS Swaminarayan Mandir.",
     "evidence_level": "B",
     "source_url": "https://www.holidify.com/places/rajkot/swaminarayan-mandir-sightseeing-1257624.html",
-    "official_url": "https://www.baps.org/rajkot"
+    "official_url": "https://www.baps.org/rajkot",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was set up in 1998 by Bochasanwasi Akshar Purushottam Swaminarayan (BAPS) Sanstha and hence is also known as BAPS Swaminarayan Mandir.",
+        "source_url": "https://www.holidify.com/places/rajkot/swaminarayan-mandir-sightseeing-1257624.html",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b1011372c84d8fb1603d83a1cc22ffebd9b8645f9dab795505343b531b5cfd76"
+      }
+    ]
   },
   {
     "slug": "shree-ishwariya-mahadev-mandir-rajkot",
@@ -6454,10 +7273,18 @@
     "latitude": 21.5167,
     "longitude": 70.4652,
     "summary_en": "Five-domed historic Swaminarayan temple in central Junagadh housing shrines to Ranchhodrai, Trikamrai, Radha Ramana Dev, and Siddheshwar Mahadev.",
-    "historical_claim": "Commissioned by Bhagwan Swaminarayan on land donated by Darbar Hemantsinh (Jinabhai) of Panchala, its foundation was laid in May 1826 and consecrated by Swaminarayan on 1 May 1828 with Gunatitanand Swami appointed its first mahant.",
+    "historical_claim": "Land for the temple was donated by King Hemantsinh (Jinabhai, Darbar of Panchala); Gunatitanand Swami laid the foundation stone on May 10, 1826, and Swaminarayan installed Shri Ranchhodrai and Trikamrai on May 1, 1828.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Swaminarayan_Mandir,_Junagadh",
-    "official_url": "https://www.swaminarayanmandirjunagadh.com/"
+    "official_url": "https://www.swaminarayanmandirjunagadh.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The land for the temple was donated by King Hemantsinh (Jinabhai, Darbar of Panchala), and memories of him have been maintained here. [ 4 ] The foundation stone was laid by Gunatitanand Swami in the presence of Gopalanand Swami and other senior paramhansas on May 10, 1826, A.D. [ 5 ] Construction was supervised by Brahmanand Swami . The prana pratishta , or the installation of the deities, lasted for two full days with the festivities of the auspicious events. On May 1, 1828, A.D., Swaminarayan himself installed Shri Ranchhodrai and Trikamrai in the inner sanctum .",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Swaminarayan_Mandir,_Junagadh",
+        "retrieved_at": "2026-12-20T09:18:26Z"
+      }
+    ]
   },
   {
     "slug": "narsinh-mehta-no-choro-junagadh",
@@ -6473,10 +7300,19 @@
     "latitude": 21.52926,
     "longitude": 70.46375,
     "summary_en": "Historic old-city devotional courtyard and shrine near Majewadi Gate commemorating Gujarat's Adi Kavi, poet-saint Narsinh Mehta, with shrines to Krishna and Gopnath Mahadev.",
-    "historical_claim": "Documented in Government of India Census records as the 15th-century gathering platform where Narsinh Mehta held bhajan satsangs and composed foundational Gujarati Vaishnava poetry.",
+    "historical_claim": "Explore sacred Mount Girnar and Asia's longest ropeway, the 2,300-year-old Upperkot Fort, Indo-Gothic Mahabat Maqbara, ancient Ashokan Rock Edicts, and Asiatic lions at the historic Gir gateway.",
     "evidence_level": "A",
     "source_url": "https://junagadhtourism.com/places/narsinh-mehta-no-choro/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Explore sacred Mount Girnar and Asia's longest ropeway, the 2,300-year-old Upperkot Fort, Indo-Gothic Mahabat Maqbara, ancient Ashokan Rock Edicts, and Asiatic lions at the historic Gir gateway.",
+        "source_url": "https://junagadhtourism.com/places/narsinh-mehta-no-choro/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "68b9f46b600c2492a8e8c74d056be7e942e62fb24ec40bc963938f80223b91ac"
+      }
+    ]
   },
   {
     "slug": "bhootnath-mahadev-temple-junagadh",
@@ -6568,10 +7404,18 @@
     "latitude": 21.229579,
     "longitude": 72.822589,
     "summary_en": "Shri Swaminarayan Temple on Ved Road in Katargam, Surat, is a prominent Vaishnava temple serving northern Surat's large Swaminarayan follower community. The complex hosts regular satsang assemblies, daily aarti, and festive celebrations throughout the Hindu calendar.",
-    "historical_claim": "Associated with the growth of the Swaminarayan Sampradaya in Surat—one of the primary urban centers of South Gujarat—the Ved Road temple serves as a major community center for Vaishnava worship.",
+    "historical_claim": "Economic and Political Weekly, 23(37), 1907–1912.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Sampradaya",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Economic and Political Weekly, 23(37), 1907–1912.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Sampradaya",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shree-shyam-baba-mandir-surat",
@@ -6606,10 +7450,18 @@
     "latitude": 21.244039,
     "longitude": 72.820688,
     "summary_en": "Shree Swaminarayan Gurukul on Ved Road in Surat is a major branch of the Rajkot-headquartered Shree Swaminarayan Gurukul Rajkot Sansthan, combining a Vaishnava temple dedicated to Bhagwan Swaminarayan with a residential educational campus. Devotees and students gather here for daily darshan, kirtan, and major Swaminarayan festivals including Swaminarayan Jayanti and Annakut.",
-    "historical_claim": "Part of the Shree Swaminarayan Gurukul Rajkot Sansthan (Laxmi Narayan Dev Gadi), an educational and religious institution originally founded in 1947 by Shastriji Maharaj Shri Dharmajivandasji Swami.",
+    "historical_claim": "As of 2026, its school network, Shree Swaminarayan Gurukul International School (SGIS), operates 38 branches worldwide 20 in Gujarat, 17 across other Indian states, and one international residential campus in Jinja, Uganda.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Gurukul",
-    "official_url": "https://www.swaminarayangurukul.org/"
+    "official_url": "https://www.swaminarayangurukul.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As of 2026, its school network, Shree Swaminarayan Gurukul International School (SGIS), operates 38 branches worldwide 20 in Gujarat, 17 across other Indian states, and one international residential campus in Jinja, Uganda.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Gurukul",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "hanuman-mandir-vadodara",
@@ -6644,10 +7496,18 @@
     "latitude": 22.287161,
     "longitude": 73.194751,
     "summary_en": "Kashi Vishwanath Temple in the Lalbaug area of Vadodara stands directly opposite the Laxmi Vilas Palace and features a white marble sanctum housing a Shivalinga with a silver-plated base, a black-stone Nandi, and carved ceilings. Its campus also includes Hanuman and Somnath Mahadev shrines and hosts busy fairs during Shravan and Mahashivratri.",
-    "historical_claim": "Established over 120 years ago during the reign of Maharaja Sayajirao Gaekwad III of Baroda and presently managed by a public temple trust.",
+    "historical_claim": "આ ઐતિહાસિક મંદિરની સ્થાપના લગભગ ૧૨૦ વર્ષ પહેલા સયાજીરાવ ગાયકવાડ મહારાજના શાસન દરમિયાન થઈ હતી..",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AA%BE%E0%AA%B6%E0%AB%80_%E0%AA%B5%E0%AA%BF%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0,_%E0%AA%B5%E0%AA%A1%E0%AB%8B%E0%AA%A6%E0%AA%B0%E0%AA%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "આ ઐતિહાસિક મંદિરની સ્થાપના લગભગ ૧૨૦ વર્ષ પહેલા સયાજીરાવ ગાયકવાડ મહારાજના શાસન દરમિયાન થઈ હતી..",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AA%BE%E0%AA%B6%E0%AB%80_%E0%AA%B5%E0%AA%BF%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0,_%E0%AA%B5%E0%AA%A1%E0%AB%8B%E0%AA%A6%E0%AA%B0%E0%AA%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "swaminarayan-ahmedabad",
@@ -6720,10 +7580,19 @@
     "latitude": 22.94135,
     "longitude": 72.579807,
     "summary_en": "Shree Baliyadev Temple in Lambha, southern Ahmedabad, is a widely revered shrine dedicated to Baliyadev, identified in Gujarat's folk-Puranic tradition with Barbarika, grandson of Bhima. Devotees from across Gujarat visit the temple especially to seek blessings for children's health and wellbeing.",
-    "historical_claim": "Longstanding regional pilgrimage shrine in Lambha town of Ahmedabad district rooted in Gujarat's traditional devotion to Baliyadev.",
+    "historical_claim": "Since year 2007, Lambha is considered a part of Ahmedabad.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Lambha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Since year 2007, Lambha is considered a part of Ahmedabad.",
+        "source_url": "https://en.wikipedia.org/wiki/Lambha",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "59f3379966041e4b6c7bd20f706ea51faa2e8885914f735d652cb951bb52d4b9"
+      }
+    ]
   },
   {
     "slug": "radha-madhav-temple-bhadaj-ahmedabad",
@@ -6777,10 +7646,19 @@
     "latitude": 23.109691,
     "longitude": 72.629961,
     "summary_en": "Shree Swaminarayan Vishranti Bhuvan in northeastern Ahmedabad is a Swaminarayan temple and pilgrim rest house affiliated with the historic Shri Swaminarayan Mandir, Bhuj under the Nar-Narayan Dev Gadi. It provides darshan and accommodation for devotees travelling between Ahmedabad and Kutch.",
-    "historical_claim": "Administered under the auspices of the Shri Swaminarayan Mandir, Bhuj (originally consecrated by Swaminarayan in 1823 CE).",
+    "historical_claim": "Vaishnavanand Swami and the accompanying saints went to Bhuj in 1822, camped at the place neighbouring the land of temple drew plans of the temple, complex, executed the plans with minute details and within a short span of one year, they built a temple abode of Nar Narayan Dev.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Mandir,_Bhuj",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Vaishnavanand Swami and the accompanying saints went to Bhuj in 1822, camped at the place neighbouring the land of temple drew plans of the temple, complex, executed the plans with minute details and within a short span of one year, they built a temple abode of Nar Narayan Dev.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Mandir,_Bhuj",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d87c61c0cea57b49b7c4e973492000b13ef0c84e27a468ebc2c6b67968b7232e"
+      }
+    ]
   },
   {
     "slug": "sarveshwar-mahadev-temple-ahmedabad",
@@ -6834,10 +7712,18 @@
     "latitude": 22.196378,
     "longitude": 69.02006,
     "summary_en": "The Rama Lakshamana (or Samba Lakshamana) Temples at Baradia, five kilometres southeast of Dwarka, are twin late 12th-century Maru-Gurjara shrines standing on high moulded jagati plinths. Each unicellular temple comprises a sanctum, antarala, sabhamandapa, and porch, sharing sculptural idioms with the contemporary Navlakha Temple at Ghumli.",
-    "historical_claim": "Art-historical scholarship dates the twin temples to the late 12th-century reign of Chaulukya ruler Bhima II, making them among the earliest extant Vaishnava temples in Gujarat; they are protected by the ASI as Monument of National Importance N-GJ-125.",
+    "historical_claim": "The Rama Lakshamana Temples or Samba Lakshamana Temples is the late 12th century twin Hindu temples in Baradia, a village in Okhamandal region of Devbhoomi Dwarka district, Gujarat, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Rama_Lakshamana_Temple,_Baradia",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Rama Lakshamana Temples or Samba Lakshamana Temples is the late 12th century twin Hindu temples in Baradia, a village in Okhamandal region of Devbhoomi Dwarka district, Gujarat, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Rama_Lakshamana_Temple,_Baradia",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "dwaravati-mokshdwar-devbhoomi-dwarka",
@@ -6929,10 +7815,19 @@
     "latitude": 22.203923,
     "longitude": 68.992481,
     "summary_en": "Ashapura Mata Mandir near Dwarka is a Shakta temple dedicated to Goddess Ashapura, the wish-fulfilling aspect of Devi widely revered across Kutch and Saurashtra. Devotees offer prayers here especially during Ashwin and Chaitra Navratri.",
-    "historical_claim": "Reflects the widespread Saurashtra and Kutch devotional tradition of Ashapura Mata, kuldevi of several Rajput and local communities.",
+    "historical_claim": "They established the Ashapura Mata Temple at Modran village near Jalore, most probably in the 12th century where Patiyats of Dhansa now worship Ashapura Mata as their Kuldevi.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ashapura_Mata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "They established the Ashapura Mata Temple at Modran village near Jalore, most probably in the 12th century where Patiyats of Dhansa now worship Ashapura Mata as their Kuldevi.",
+        "source_url": "https://en.wikipedia.org/wiki/Ashapura_Mata",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "97243cc28e9b22c6f3e4b650135be2154da0954be9cbb2c653a71aba9bdaf671"
+      }
+    ]
   },
   {
     "slug": "aavad-mataji-gorinja-devbhoomi-dwarka",
@@ -7043,10 +7938,19 @@
     "latitude": 22.207976,
     "longitude": 69.011738,
     "summary_en": "Shri Krishna Pranami Sewashram in Dwarka is a pilgrimage temple and ashram affiliated with Shri 5 Navtanpuri Dham of the Pranami Sampradaya. Located on the approach to Dwarka, it welcomes Vaishnava pilgrims with daily Krishna bhakti prayers, Tartam Sagar scripture recitals, and pilgrim hospitality.",
-    "historical_claim": "Affiliated with the Pranami Sampradaya founded in 17th-century Gujarat by Devchandra Maharaj and Mahamati Prannath, headquartered at Navtanpuri Dham in Jamnagar.",
+    "historical_claim": "The Shree Krishna Pranami Temple in Itahari, established in 1978, is described as a pilgrimage site that attracts devotees from across Nepal.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Pranami_Sampradaya",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Shree Krishna Pranami Temple in Itahari, established in 1978, is described as a pilgrimage site that attracts devotees from across Nepal.",
+        "source_url": "https://en.wikipedia.org/wiki/Pranami_Sampradaya",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1715e5209012f2ac832674c2264876cab36e7f573b4d5000b4bc286e5078a887"
+      }
+    ]
   },
   {
     "slug": "khodiyar-temple-dwarka-devbhoomi-dwarka",
@@ -7062,10 +7966,18 @@
     "latitude": 22.229882,
     "longitude": 68.981742,
     "summary_en": "Khodiyar Temple in Dwarka is a Shakta shrine dedicated to Goddess Khodiyar, one of the most popular regional mother goddesses of Saurashtra. Located in the pilgrimage town of Dwarka, it draws local families and visiting devotees for Navratri and Khodiyar Jayanti prayers.",
-    "historical_claim": "Continues the traditional Saurashtra cult of Goddess Khodiyar, revered as a kuldevi across Gujarat, within the pilgrimage town of Dwarka.",
+    "historical_claim": "The queen thus convinced the king to banish the bard from the royal court.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Khodiyar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The queen thus convinced the king to banish the bard from the royal court.",
+        "source_url": "https://en.wikipedia.org/wiki/Khodiyar",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shri-lakshmi-narayan-pancha-devbhoomi-dwarka",
@@ -7613,10 +8525,18 @@
     "latitude": 22.244564,
     "longitude": 68.967794,
     "summary_en": "Dwarkadish temple is an urban Hindu temple dedicated to Hindu Deities in Dwarka, Gujarat.",
-    "historical_claim": "Mapped urban Hindu temple in Dwarka, Gujarat verified via OpenStreetMap (way/1486403332).",
+    "historical_claim": "The Dwarkadhish Temple, also known as the Jagat Mandir, is a five-story structure constructed primarily of limestone and sandstone.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/1486403332",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Dwarkadhish_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Dwarkadhish Temple, also known as the Jagat Mandir, is a five-story structure constructed primarily of limestone and sandstone.",
+        "source_url": "https://en.wikipedia.org/wiki/Dwarkadhish_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "dwarka-devbhoomi-dwarka",
@@ -7841,10 +8761,19 @@
     "latitude": 22.248,
     "longitude": 72.195,
     "summary_en": "Shri Swaminarayan Mandir in Dholera, Ahmedabad district, is one of the original historic temples constructed under the direct supervision of Swaminarayan. Featuring three carved shikhars on land donated by Darbar Punjabhai, the temple enshrines Madan Mohan Dev and remains a foremost pilgrimage center of the Swaminarayan Sampradaya.",
-    "historical_claim": "Built under the supervision of Nishkulanand Swami and consecrated personally by Swaminarayan on May 19, 1826, with the installation of Madan Mohan Dev.",
+    "historical_claim": "Shri Swaminarayan Mandir, Dholera is a Hindu temple in Dholera, Gujarat, India, and is one of nine Shri Swaminarayan Temples built by Swaminarayan.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Swaminarayan_Mandir,_Dholera",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shri Swaminarayan Mandir, Dholera is a Hindu temple in Dholera, Gujarat, India, and is one of nine Shri Swaminarayan Temples built by Swaminarayan.",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Swaminarayan_Mandir,_Dholera",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ec85bdfe6bae42276c6464a379ff78edf6062f4bcd8b7ff9c03e12b06acaded2"
+      }
+    ]
   },
   {
     "slug": "baps-swaminarayan-mandir-bochasan-anand",
@@ -7917,10 +8846,19 @@
     "latitude": 23.752039,
     "longitude": 72.45765,
     "summary_en": "Located in Tarabh village of Visnagar taluka in Mehsana district, Valinath Mahadev Temple is Gujarat's second-largest Shiva temple after Somnath and a major spiritual seat of the Rabari community. Built in Maru-Gurjara Nagara style from Bansi Paharpur pink sandstone, the 101-foot-tall, 68-pillared monument houses Valinath Mahadev with carvings of the 12 Jyotirlingas alongside shrines to Dattatreya and Hinglaj Mata.",
-    "historical_claim": "Traditional accounts trace the Tarabh seat back roughly 900 years to founder Viramgiri Bapu, while the monumental new sandstone temple begun in 2011 was consecrated in February 2024.",
+    "historical_claim": "Valinath Mahadev Temple is a Hindu temple, dedicated to Shiva, located in Tarabh village in Visnagar Taluka of Mehsana district, Gujarat, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Valinath_Mahadev_Temple",
-    "official_url": null
+    "official_url": "https://valinath.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Valinath Mahadev Temple is a Hindu temple, dedicated to Shiva, located in Tarabh village in Visnagar Taluka of Mehsana district, Gujarat, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Valinath_Mahadev_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "013e7a413c5e308f77bf7195a5ab5a714ce7fec1b3def7f3c3c81f3a67f2967d"
+      }
+    ]
   },
   {
     "slug": "khimeshwar-mahadev-temple-khimrana",
@@ -8012,10 +8950,19 @@
     "latitude": 20.611944,
     "longitude": 72.891389,
     "summary_en": "Shri Swaminarayan Mandir at Tithal in Valsad district is a prominent BAPS temple standing directly along the shore of Tithal Beach on the Arabian Sea. Built in carved stone with traditional shikharas, the temple houses murtis of Swaminarayan (Harikrishna Maharaj) alongside shrines for Radha-Krishna, Rama-Sita-Hanuman, and Shiva-Parvati-Ganesha.",
-    "historical_claim": "Construction began in 1991 under the BAPS Swaminarayan Sanstha, and the temple was inaugurated by Pramukh Swami Maharaj; listed as a major pilgrimage site by the Valsad district administration.",
+    "historical_claim": "The temple's construction was started in 1991.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Swaminarayan_Mandir,_Tithal",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple's construction was started in 1991.",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Swaminarayan_Mandir,_Tithal",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "03b8fda14ec7e372be780e8f7feba83958337fe9ab46b1d08d5360d8750bf20a"
+      }
+    ]
   },
   {
     "slug": "tadkeshwar-mahadev-temple-valsad",
@@ -8031,10 +8978,19 @@
     "latitude": 20.59,
     "longitude": 72.936667,
     "summary_en": "Tadkeshwar Mahadev Temple near Abrama in Valsad district is an ancient Shaiva shrine on the bank of the Wanki river, renowned for its open-to-sky sanctum that allows direct sunlight (tadko in Gujarati) to fall upon the towering 6-to-8-foot Shivlinga. Drawing large crowds during Maha Shivaratri and the holy month of Shravan, it is among the most venerated temples in South Gujarat.",
-    "historical_claim": "Documented by the Valsad district administration as more than 800 years old and one of the oldest surviving Shiva temples in Valsad district.",
+    "historical_claim": "A 6 feet 10 inches (2.08 m) semi-circuler Shivlinga type stone was seen in the bushes of the north bank of Wanki river in May 1215.",
     "evidence_level": "B",
     "source_url": "https://valsad.nic.in/tourist-place/tadkeshwar-mahadev-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A 6 feet 10 inches (2.08 m) semi-circuler Shivlinga type stone was seen in the bushes of the north bank of Wanki river in May 1215.",
+        "source_url": "https://en.wikipedia.org/wiki/Tadkeshwar_Mahadev_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "12374dad4d9a1e423e843a3c8f670eefd31f020e24662e9ea3494f0cd54d51e5"
+      }
+    ]
   },
   {
     "slug": "ghela-somnath-mahadev-temple-rajkot",
@@ -8050,10 +9006,19 @@
     "latitude": 22.066687,
     "longitude": 71.367924,
     "summary_en": "Ghela Somnath Mahadev Temple is a historic Shaiva pilgrimage shrine situated along the banks of the Ghela river near Jasdan in Rajkot district. Surrounded by tranquil rural hills, the temple is deeply revered in Saurashtra and attracts thousands of devotees during Shravan Mondays and Maha Shivaratri.",
-    "historical_claim": "Listed by the Rajkot district administration as a prominent historical Shiva temple in the Jasdan–Vinchhiya region of Saurashtra.",
+    "historical_claim": "Ghela Somnath Mahadev Temple is historical temple situated in Jasdan Taluka, Good place to visit.",
     "evidence_level": "B",
     "source_url": "https://rajkot.nic.in/tourist-place/ghela-somnath-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ghela Somnath Mahadev Temple is historical temple situated in Jasdan Taluka, Good place to visit.",
+        "source_url": "https://rajkot.nic.in/tourist-place/ghela-somnath-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "41f58c883bf6771c64738f608b45258e062f372fedc0c9b51b41d3a176b02086"
+      }
+    ]
   },
   {
     "slug": "gangavo-kund-and-temples-dedadara-surendranagar",
@@ -8126,10 +9091,19 @@
     "latitude": 23.93389,
     "longitude": 73.049306,
     "summary_en": "Gorthiya Mahadev Temple is a revered Hindu Shiva temple located at Takaar, about 8 km from Ranasan in Prantij taluka of Sabarkantha district, North Gujarat. The shrine is a major regional gathering place where thousands of devotees assemble for annual fairs on Mahashivratri, Guru Purnima, Maha Bij, and Aatham.",
-    "historical_claim": "Documented as a long-standing rural Shaiva pilgrimage shrine in Sabarkantha district, Gorthiya Mahadev hosts traditional annual religious fairs centered on Mahashivratri and Guru Purnima.",
+    "historical_claim": "Gorthiya Mahadev Temple ( Gujarati: ગોરઠીયા મહાદેવ મંદિર) is a Hindu Temple dedicated to Lord Shiva, located in the town of Takaar, about 8 km from Ranasan in Prantij in Gujarat state in India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gorthiya_Mahadev_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Gorthiya Mahadev Temple ( Gujarati: ગોરઠીયા મહાદેવ મંદિર) is a Hindu Temple dedicated to Lord Shiva, located in the town of Takaar, about 8 km from Ranasan in Prantij in Gujarat state in India.",
+        "source_url": "https://en.wikipedia.org/wiki/Gorthiya_Mahadev_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "66d7eb248427539570e5fc16bfeb68f69d7c9adbef00e019c0fc9b81b5b61b5c"
+      }
+    ]
   },
   {
     "slug": "kashiviswanath-temple-padar-singha-amreli",
@@ -8221,10 +9195,18 @@
     "latitude": 21.982931,
     "longitude": 73.471518,
     "summary_en": "Kuber Bhandari Temple at Karnali in Dabhoi Taluka, Vadodara district, is a celebrated Shiva pilgrimage center perched on the banks of the Narmada River. Reached by stone steps descending to the riverfront ghats, the temple complex also includes shrines to Ranchhodji, Mahakali, Shitala Mata, and Baliya Dev, drawing thousands of devotees on every Amavasya.",
-    "historical_claim": "Revered in Narmada Parikrama and Puranic tradition as the site where Kubera performed penance to Shiva on the banks of the Narmada.",
+    "historical_claim": "કુબેર ભંડારી એ ગુજરાતનાં વડોદરા જિલ્લાનાં ડભોઇ તાલુકાનાં કરનાળી ગામમાં નર્મદા નદીને કિનારે આવેલું એક મંદીર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AB%81%E0%AA%AC%E0%AB%87%E0%AA%B0_%E0%AA%AD%E0%AA%82%E0%AA%A1%E0%AA%BE%E0%AA%B0%E0%AB%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "કુબેર ભંડારી એ ગુજરાતનાં વડોદરા જિલ્લાનાં ડભોઇ તાલુકાનાં કરનાળી ગામમાં નર્મદા નદીને કિનારે આવેલું એક મંદીર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AB%81%E0%AA%AC%E0%AB%87%E0%AA%B0_%E0%AA%AD%E0%AA%82%E0%AA%A1%E0%AA%BE%E0%AA%B0%E0%AB%80",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "unai-mata-temple-unai",
@@ -8316,10 +9298,19 @@
     "latitude": 22.137605,
     "longitude": 73.187292,
     "summary_en": "Por Baliyadev Mandir is a prominent regional Hindu shrine located in Por village south of Vadodara city along the National Highway corridor. Dedicated to Lord Baliyadev, the temple attracts devotees from across central Gujarat seeking blessings for health and family well-being.",
-    "historical_claim": "According to the official Vadodara District Government portal, the Baliyadev Temple in Por village is approximately 500 years old.",
+    "historical_claim": "Vadodara is connected by various domestic airlines to Ahmedabad, Delhi, Mumbai, Daman, and Pune.",
     "evidence_level": "B",
     "source_url": "https://vadodara.nic.in/tourist-place/por-baliyadev-mandir/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Vadodara is connected by various domestic airlines to Ahmedabad, Delhi, Mumbai, Daman, and Pune.",
+        "source_url": "https://vadodara.nic.in/tourist-place/por-baliyadev-mandir/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "958f11f3405e5cacd86a30e9b649c8e92223f3ada89236c33e3988b76afcfc41"
+      }
+    ]
   },
   {
     "slug": "kapileshwar-mahadev-temple-chandod-vadodara",
@@ -8335,10 +9326,19 @@
     "latitude": 21.983333,
     "longitude": 73.45,
     "summary_en": "Kapileshwar Mahadev Temple is a revered riverside Shaiva shrine at Chandod in Dabhoi taluka, Vadodara district, situated near the sacred Triveni Sangam confluence of the Narmada, Orsang, and Gupt Saraswati rivers. Alongside neighboring temples such as Seshasinarayan and Pingleshwar Mahadev, it is a major Hindu pilgrimage center for ancestral rites and Narmada parikrama.",
-    "historical_claim": "Documented by the Vadodara District Government tourism portal and regional gazetteers as one of the principal ancient temples of the Chandod Triveni Sangam pilgrimage complex.",
+    "historical_claim": "The village is considered sacred by many and includes temples such as the kapileshwar mahadev,seshasinarayan mandir, pingleshwar mahadev, Kashi Vishwanath Mahadev.",
     "evidence_level": "B",
     "source_url": "https://vadodara.nic.in/tourist-place/chandod-triveni-sangam/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The village is considered sacred by many and includes temples such as the kapileshwar mahadev,seshasinarayan mandir, pingleshwar mahadev, Kashi Vishwanath Mahadev.",
+        "source_url": "https://vadodara.nic.in/tourist-place/chandod-triveni-sangam/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "37253565a025339a94f7a8b94dc77bc6a55d03b223a0a14348366b884f05abf8"
+      }
+    ]
   },
   {
     "slug": "nadeshwari-mata-temple-nadabet-vav-tharad",
@@ -8373,10 +9373,19 @@
     "latitude": 23.044336,
     "longitude": 72.606834,
     "summary_en": "Mata Bhavani's Stepwell in Asarwa, Ahmedabad is one of the earliest surviving stepwells in India, featuring three storeys and three carved open pavilions along an east–west axis. A living shrine dedicated to Goddess Bhavani sits in the lower gallery, combining sacred Shakta worship with monumental Chaulukya subterranean architecture.",
-    "historical_claim": "Built in the 11th century CE during Chaulukya dynasty rule prior to the founding of modern Ahmedabad, and protected as an ASI Monument of National Importance.",
+    "historical_claim": "Mata Bhavani's stepwell was built in the 11th century during Chaulukya dynasty rule in Gujarat.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mata_Bhavani%27s_Stepwell",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mata Bhavani's stepwell was built in the 11th century during Chaulukya dynasty rule in Gujarat.",
+        "source_url": "https://en.wikipedia.org/wiki/Mata_Bhavani%27s_Stepwell",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "60daf2d10d085b451fe24c0af45a9d8c69c02ab0ad7fb446679681fdd09a87ec"
+      }
+    ]
   },
   {
     "slug": "shree-swaminarayan-mandir-jetalpur-ahmedabad",
@@ -8468,10 +9477,19 @@
     "latitude": 21.707723,
     "longitude": 71.958003,
     "summary_en": "Brahma Kund in old Sihor town of Bhavnagar district is a medieval stepped temple tank ringed with carved miniature shrines and sculptures of Hindu deities, situated next to the Neelkanth Mahadev Temple. Every year on Bhadarvi Amas (the last day of Shravana), tens of thousands of devotees gather here for a traditional fair and sacred bath.",
-    "historical_claim": "Protected as State Protected Monument S-GJ-35, Brahma Kund is mentioned in the Skanda Purana, Merutunga's Prabandha-Chintamani, and the Ain-e-Akbari, and is traditionally credited to 12th-century Chaulukya king Jayasimha Siddharaja.",
+    "historical_claim": "Brahma Kund, built in the style of medieval architecture, has a design of steps, small temples, metaphors, motifs and beliefs, idols of Hindu deities, stone work, some scientific entities, everything carved within and across the complex.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Brahma_Kund",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Brahma Kund, built in the style of medieval architecture, has a design of steps, small temples, metaphors, motifs and beliefs, idols of Hindu deities, stone work, some scientific entities, everything carved within and across the complex.",
+        "source_url": "https://en.wikipedia.org/wiki/Brahma_Kund",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7f492bd10b7946ad2c056157c780676f49db50fd67b2b8d10d2fe30203beb656"
+      }
+    ]
   },
   {
     "slug": "kandhamard-dada-temple-juni-fafani",
@@ -8563,10 +9581,19 @@
     "latitude": 20.884505,
     "longitude": 70.413023,
     "summary_en": "Shri Ram Mandir at Somnath is a grand carved sandstone temple situated near Triveni Sangam in Prabhas Patan, Gir Somnath district. Managed by the Shree Somnath Trust, the shrine enshrines Rama, Sita, and Lakshmana and is a major stop on the Somnath temple pilgrimage walk.",
-    "historical_claim": "Constructed and administered by the Shree Somnath Trust near the confluence of the Hiran, Kapila, and Saraswati rivers at Prabhas Patan.",
+    "historical_claim": "JavaScript is currently disabled in your browser.",
     "evidence_level": "B",
     "source_url": "https://somnath.org/ram-mandir/",
-    "official_url": "https://somnath.org/ram-mandir/"
+    "official_url": "https://somnath.org/ram-mandir/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "JavaScript is currently disabled in your browser.",
+        "source_url": "https://somnath.org/ram-mandir/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "621e83836fdf79d0014925e885a8ffc0be17fd478c6b9c2479ccef148a0ec6d0"
+      }
+    ]
   },
   {
     "slug": "bhimnath-mahadev-temple-prabhas-patan",
@@ -8620,10 +9647,18 @@
     "latitude": 23.984588,
     "longitude": 73.222549,
     "summary_en": "Sharneshwar Shiva Temple is a celebrated 15th-century ruined stone Shaiva monument nestled in the deciduous Polo (Vijaynagar) Forest along the Harnav River in Sabarkantha district. Featuring finely carved pillars, a torana entrance, and sculptural panels in western Indian style, it is the centerpiece Hindu shrine of the Polo monuments.",
-    "historical_claim": "Dated to the 15th century under the Idar and Marwar Rathore period in the abandoned valley settlement of Polo near Abhapur, Sabarkantha.",
-    "evidence_level": "C",
+    "historical_claim": "A 15th-century three-storeyed temple dedicated to Shiva located in Abhapur, enclosed by a fortified wall with gates in the east and west.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Polo_Forest",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The 15th-century Sharaneshwar temple dedicated to Shiva is located in Abhapur. It is a three-storeyed temple with fortified wall around it having gates in east and west.",
+        "source_url": "https://en.wikipedia.org/wiki/Polo_Forest",
+        "retrieved_at": "2026-12-20T09:18:27Z"
+      }
+    ]
   },
   {
     "slug": "ambika-mataji-temple-khedbrahma-sabarkantha",
@@ -8677,10 +9712,19 @@
     "latitude": 22.300833,
     "longitude": 73.203611,
     "summary_en": "Sarveshwar Mahadev is an iconic 111-foot standing statue and lake shrine of Lord Shiva situated at the center of Sursagar Lake (Chand Talao) in the heart of Vadodara, Gujarat. Illuminated at night and visible across the historic stone-walled lake, it serves as a major focal point for Maha Shivaratri celebrations in the city.",
-    "historical_claim": "Constructed between 1996 and 2002 by the Satyam Shivam Sundaram Committee founded by Yogesh Patel, and gilded with approximately 17.5 kg of gold by the Suvarna Sankalp Foundation for dedication on Maha Shivaratri 2023.",
+    "historical_claim": "The lake was rebuilt with stone masonry in the 18th century.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sursagar_Lake",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The lake was rebuilt with stone masonry in the 18th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Sursagar_Lake",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "282c88829062aec95d6a76eda64813c8570129a9cf9e774bf465073179370a2d"
+      }
+    ]
   },
   {
     "slug": "veninath-mahadev-temple-kosad-surat",
@@ -8696,10 +9740,18 @@
     "latitude": 21.284417,
     "longitude": 72.876264,
     "summary_en": "Veninath Mahadev Temple is a historic Shaiva temple complex located in Kosad in northern Surat, Gujarat, about 2.5 km east of Kosad railway station. The spacious complex houses shrines to Veninath Mahadev, Ganesha, Hanuman, and Kaushik Mata, and hosts a well-attended annual fair during the month of Shravan.",
-    "historical_claim": "Documented on Gujarati Wikipedia as a roughly 500-year-old Shiva temple of Kosad village (now part of Surat city) that was later renovated and expanded by local devotees and a managing trust.",
+    "historical_claim": "વેણીનાથ મહાદેવ મંદિર ૫૦૦ વર્ષ જૂનું ઐતિહાસિક શિવાલય છે, જે ભારત દેશના પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના સુરત જિલ્લા ના ચોર્યાસી તાલુકા ના કોસાડ ગામમાં આવેલ છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B5%E0%AB%87%E0%AA%A3%E0%AB%80%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5,_%E0%AA%95%E0%AB%8B%E0%AA%B8%E0%AA%BE%E0%AA%A1",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "વેણીનાથ મહાદેવ મંદિર ૫૦૦ વર્ષ જૂનું ઐતિહાસિક શિવાલય છે, જે ભારત દેશના પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના સુરત જિલ્લા ના ચોર્યાસી તાલુકા ના કોસાડ ગામમાં આવેલ છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B5%E0%AB%87%E0%AA%A3%E0%AB%80%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5,_%E0%AA%95%E0%AB%8B%E0%AA%B8%E0%AA%BE%E0%AA%A1",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kala-ramji-mandir-ahmedabad",
@@ -8791,10 +9843,19 @@
     "latitude": 22.309049,
     "longitude": 73.152488,
     "summary_en": "Situated on a six-acre campus in Harinagar along Gotri Road in Vadodara, ISKCON Baroda's Sri Sri Radha Shyamsundar Mandir is one of the city's principal Gaudiya Vaishnava temples. The complex features a marble temple hall, goshala, community halls, and prasadam facilities, drawing large crowds during Janmashtami, Radhashtami, and Ratha Yatra.",
-    "historical_claim": "Listed in the official global ISKCON Centres directory as ISKCON Baroda (Sri Sri Radha Shyamsundar Mandir) located on a six-acre plot in Harinagar, Gotri, Vadodara.",
+    "historical_claim": "ISKCON Baroda, Sri Sri Radha Shyamsundar Mandir, is located on a six-acre plot, three kilometeres from Baroda Railway Station.",
     "evidence_level": "B",
     "source_url": "https://centres.iskcon.org/centre/iskcon-baroda/",
-    "official_url": "https://centres.iskcon.org/centre/iskcon-baroda/"
+    "official_url": "https://centres.iskcon.org/centre/iskcon-baroda/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ISKCON Baroda, Sri Sri Radha Shyamsundar Mandir, is located on a six-acre plot, three kilometeres from Baroda Railway Station.",
+        "source_url": "https://centres.iskcon.org/centre/iskcon-baroda/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5944bc63f3b077c97a3b383613b2ac65c0a282996e5b98f06d844c5d517159d4"
+      }
+    ]
   },
   {
     "slug": "bhimnath-mahadev-temple-savli-vadodara",
@@ -8848,10 +9909,18 @@
     "latitude": 23.029375,
     "longitude": 72.478977,
     "summary_en": "Kamaleshwar Mahadev Temple is a lakeside Shaiva shrine situated beside Ambli Lake in western Ahmedabad. The temple complex also houses subsidiary shrines dedicated to Hanuman, Khodiyar Mata, and Ramdevpir, alongside an Ayurvedic garden and an old banyan tree overlooking the water.",
-    "historical_claim": "Constructed in 2006 beside Ambli Lake, which was subsequently selected by the Government of Gujarat in August 2020 for lakefront tourism development.",
+    "historical_claim": "શિવાલયની બાજુમાં હનુમાનજી, આઇશ્રી ખોડીયાર માતાજી અને રામદેવપીરના પણ ધાર્મિક સ્થળો આવેલ છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AA%AE%E0%AA%B2%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "શિવાલયની બાજુમાં હનુમાનજી, આઇશ્રી ખોડીયાર માતાજી અને રામદેવપીરના પણ ધાર્મિક સ્થળો આવેલ છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%95%E0%AA%AE%E0%AA%B2%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "pataleshwar-mahadev-temple-palanpur",
@@ -8867,10 +9936,18 @@
     "latitude": 24.17383,
     "longitude": 72.43218,
     "summary_en": "Pataleshwar Mahadev Temple is a historic Shaiva shrine located beside the Kirti Stambh in Palanpur, Banaskantha district. Built with a sunken subterranean sanctum housing a Swayambhu Shivalinga, it draws large crowds of devotees throughout the holy month of Shravan and on Maha Shivaratri.",
-    "historical_claim": "Local history and the inscription on the adjacent Kirti Stambh associate the site with the birthplace of Solanki king Siddharaj Jaisinh and attribute the temple's founding to Queen Minaldevi after a Shivalinga emerged during stepwell excavation.",
+    "historical_claim": "પાતાળેશ્વર મહાદેવ મંદિર ભારત દેશના પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના ઉત્તર ભાગમાં આવેલા પાલનપુર શહેર ખાતે આવેલ એક ઐતિહાસિક શિવ મંદિર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AA%E0%AA%BE%E0%AA%A4%E0%AA%BE%E0%AA%B3%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5,_%E0%AA%AA%E0%AA%BE%E0%AA%B2%E0%AA%A8%E0%AA%AA%E0%AB%81%E0%AA%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "પાતાળેશ્વર મહાદેવ મંદિર ભારત દેશના પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના ઉત્તર ભાગમાં આવેલા પાલનપુર શહેર ખાતે આવેલ એક ઐતિહાસિક શિવ મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AA%E0%AA%BE%E0%AA%A4%E0%AA%BE%E0%AA%B3%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5,_%E0%AA%AA%E0%AA%BE%E0%AA%B2%E0%AA%A8%E0%AA%AA%E0%AB%81%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gautameshwar-mahadev-temple-sihor",
@@ -8886,10 +9963,18 @@
     "latitude": 21.696742,
     "longitude": 71.955427,
     "summary_en": "Gautameshwar Mahadev Temple is one of the revered Navnath Shiva shrines of Sihor, nestled in a scenic hill gorge near the Gautami River about three kilometers from Sihor town. Surrounded by rocky hills and natural greenery, the shrine attracts pilgrims year-round and especially during Shravan.",
-    "historical_claim": "An inscribed plaque in the temple precinct records the tradition that Sage Gautama discovered the Shivalinga here and invoked the Gautami River, while regional accounts also associate the secluded site with Nana Saheb Peshwa after 1857.",
+    "historical_claim": "ગૌતમેશ્વર મહાદેવ નું મંદિર સિહોર શહેર પાસેની ડુંગરમાળામાં ગૌતમી નદીના વહેણની નજીક ડુંગરની કોતર પર આવેલું છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%97%E0%AB%8C%E0%AA%A4%E0%AA%AE%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0_(%E0%AA%B8%E0%AA%BF%E0%AA%B9%E0%AB%8B%E0%AA%B0)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ગૌતમેશ્વર મહાદેવ નું મંદિર સિહોર શહેર પાસેની ડુંગરમાળામાં ગૌતમી નદીના વહેણની નજીક ડુંગરની કોતર પર આવેલું છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%97%E0%AB%8C%E0%AA%A4%E0%AA%AE%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0_(%E0%AA%B8%E0%AA%BF%E0%AA%B9%E0%AB%8B%E0%AA%B0)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "malnath-mahadev-temple-bhandariya",
@@ -8905,10 +9990,18 @@
     "latitude": 21.604099,
     "longitude": 72.100252,
     "summary_en": "Malnath Mahadev Temple is an ancient Shaiva shrine tucked amidst the Malnath hill range near Bhandariya village in Bhavnagar district. Surrounded by seasonal streams, waterfalls, and a traditional stepwell along the pilgrimage route, it is a popular monsoon and Shravan destination for devotees and trekkers.",
-    "historical_claim": "Described in Gujarati regional records as an old hilltop Shiva shrine in the Malnath hills accessible via traditional footpaths from Bhandariya and Trambak villages.",
+    "historical_claim": "માળનાથ મહાદેવ એ ભાવનગર જિલ્લામા આવેલા ભંડારિયા ગામ પાસેના માળનાથ ડુંગરમાળાની વચ્ચે આવેલું પુરાતન શિવ મંદિર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AE%E0%AA%BE%E0%AA%B3%E0%AA%A8%E0%AA%BE%E0%AA%A5_(%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "માળનાથ મહાદેવ એ ભાવનગર જિલ્લામા આવેલા ભંડારિયા ગામ પાસેના માળનાથ ડુંગરમાળાની વચ્ચે આવેલું પુરાતન શિવ મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AE%E0%AA%BE%E0%AA%B3%E0%AA%A8%E0%AA%BE%E0%AA%A5_(%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "chitra-vichitra-mahadev-temple-gunbhankhari",
@@ -8924,10 +10017,18 @@
     "latitude": 24.345828,
     "longitude": 73.126276,
     "summary_en": "Chitra Vichitra Mahadev Temple stands at the triveni confluence of the Sabarmati, Akul, and Vyakul rivers in Gunbhankhari village in the Aravalli foothills of Sabarkantha district. It is renowned across Gujarat and Rajasthan for the vibrant Chitra Vichitra tribal fair held fourteen days after Holi.",
-    "historical_claim": "Local tradition links the temple and its name to the Mahabharata princes Chitrangada and Vichitravirya, sons of King Shantanu, and the site has long served as a major tribal pilgrimage center in the Aravalli region.",
+    "historical_claim": "ચિત્રવિચિત્ર મહાદેવ મંદિર ભારત દેશની પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના ઉત્તર-પૂર્વ ભાગમાં આવતા સાબરકાંઠા જિલ્લામાં આવેલા પોશિના તાલુકાના ગુણભાંખરી ગામમાં આવેલું મહાભારતના કાળનું મંદિર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%9A%E0%AA%BF%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AA%B5%E0%AA%BF%E0%AA%9A%E0%AA%BF%E0%AA%A4%E0%AB%8D%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ચિત્રવિચિત્ર મહાદેવ મંદિર ભારત દેશની પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના ઉત્તર-પૂર્વ ભાગમાં આવતા સાબરકાંઠા જિલ્લામાં આવેલા પોશિના તાલુકાના ગુણભાંખરી ગામમાં આવેલું મહાભારતના કાળનું મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%9A%E0%AA%BF%E0%AA%A4%E0%AB%8D%E0%AA%B0%E0%AA%B5%E0%AA%BF%E0%AA%9A%E0%AA%BF%E0%AA%A4%E0%AB%8D%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "pipaliya-goga-maharaj-temple-ranasana",
@@ -8946,7 +10047,7 @@
     "historical_claim": "Documented in Gujarati Wikipedia and Wikidata (Q131903817) as a regional folk-Hindu Nag Devta shrine near Talod in Sabarkantha district.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AA%E0%AB%80%E0%AA%AA%E0%AA%B3%E0%AB%80%E0%AA%AF%E0%AA%BE_%E0%AA%97%E0%AB%8B%E0%AA%97%E0%AA%BE_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%B0%E0%AA%BE%E0%AA%9C",
-    "official_url": null
+    "official_url": "https://www.pipaliyagogamaharaj.com"
   },
   {
     "slug": "ranuja-ramdevpir-temple-kalavad",
@@ -8962,10 +10063,18 @@
     "latitude": 22.33553,
     "longitude": 70.61872,
     "summary_en": "Ranuja Temple near Kalavad is a prominent devotional shrine dedicated to Baba Ramdevpir located about 8 km north of Kalavad town in Jamnagar district, Gujarat. Each year during the Hindu month of Bhadarva (Sud 9 to 11), the temple hosts a major three-day fair drawing pilgrims from across Saurashtra.",
-    "historical_claim": "Documented in Gujarati gazetteer and Wikipedia sources as a longstanding Saurashtra pilgrimage center dedicated to Baba Ramdevpir with an established annual Bhadarva fair.",
+    "historical_claim": "રણુજા મંદીર ભારત દેશનાં પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના જામનગર જિલ્લા નાં કાલાવડ શહેરથી ૮ કિમી ઉતર દિશાએ આવેલું છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B0%E0%AA%A3%E0%AB%81%E0%AA%9C%E0%AA%BE_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AB%80%E0%AA%B0,_%E0%AA%95%E0%AA%BE%E0%AA%B2%E0%AA%BE%E0%AA%B5%E0%AA%A1",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "રણુજા મંદીર ભારત દેશનાં પશ્ચિમ ભાગમાં આવેલા ગુજરાત રાજ્યના જામનગર જિલ્લા નાં કાલાવડ શહેરથી ૮ કિમી ઉતર દિશાએ આવેલું છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%B0%E0%AA%A3%E0%AB%81%E0%AA%9C%E0%AA%BE_%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AB%80%E0%AA%B0,_%E0%AA%95%E0%AA%BE%E0%AA%B2%E0%AA%BE%E0%AA%B5%E0%AA%A1",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ambeshwar-mahadev-temple-vanthali",
@@ -8981,10 +10090,18 @@
     "latitude": 21.7225,
     "longitude": 70.58306,
     "summary_en": "Ambeshwar Mahadev Temple is a revered rural Shaiva shrine situated in Vanthali taluka of Junagadh district, Gujarat, near the course of the Madhuvanti River. The temple receives continuous local pilgrimage throughout the year and hosts a vibrant two-day annual fair during Janmashtami.",
-    "historical_claim": "Documented in Gujarati Wikipedia as an active regional Shiva temple in Vanthali taluka near the Madhuvanti River known for its annual Janmashtami fair.",
+    "historical_claim": "અમ્બેશ્વર મહાદેવ મંદિર, ગુજરાત રાજયના જુનાગઢ જિલ્લાના વંથલી તાલુકા માં આવેલું ભગવાન શંકરનુ મંદિર છે.",
     "evidence_level": "C",
     "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%85%E0%AA%AE%E0%AB%8D%E0%AA%AC%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "અમ્બેશ્વર મહાદેવ મંદિર, ગુજરાત રાજયના જુનાગઢ જિલ્લાના વંથલી તાલુકા માં આવેલું ભગવાન શંકરનુ મંદિર છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%85%E0%AA%AE%E0%AB%8D%E0%AA%AC%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sahasralinga-tank-shiva-shrines-patan",
@@ -9000,10 +10117,19 @@
     "latitude": 23.8625,
     "longitude": 72.097222,
     "summary_en": "Sahasralinga Tank (Sahasralinga Talav) is a monumental medieval sacred reservoir complex in Patan that was originally bordered by 1,008 small stone shrines dedicated to Lord Shiva. Commissioned during the Chaulukya (Solanki) dynasty, the excavated complex preserves finely carved pillared pavilions, water channels, and temple foundations reflecting Māru-Gurjara architectural craftsmanship.",
-    "historical_claim": "Protected by the Archaeological Survey of India as a Monument of National Importance (N-GJ-161) and attributed in historical chronicles to the 12th-century Chaulukya ruler Siddharaja Jayasimha.",
+    "historical_claim": "Sahasralinga Tank or Sahasralinga Talav is a now-defunct medieval artificial water tank in Patan, Gujarat, India that was commissioned during the Chaulukya (Solanki) dynasty.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sahasralinga_Tank",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sahasralinga Tank or Sahasralinga Talav is a now-defunct medieval artificial water tank in Patan, Gujarat, India that was commissioned during the Chaulukya (Solanki) dynasty.",
+        "source_url": "https://en.wikipedia.org/wiki/Sahasralinga_Tank",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8f71693ff873465eb1cfe597674fd4f90845249b9a618ef7cd355fb496d6a837"
+      }
+    ]
   },
   {
     "slug": "sun-temple-torana-piludra-mehsana",
@@ -9057,10 +10183,18 @@
     "latitude": 22.82224,
     "longitude": 70.83475,
     "summary_en": "Mani Mandir is an iconic Jaipur-stone heritage palace-temple complex overlooking the Machhu River in Morbi. Built with intricately carved arches, jharokhas, and domes, its central sacred precinct houses shrines dedicated to Lakshmi Narayan, Radha Krishna, Lord Rama, Goddess Kalika, and Lord Shiva.",
-    "historical_claim": "Commissioned in 1935 by Maharaja Sir Waghji II of Morbi (documented in Wikidata Q13156125 and Gujarati Wikipedia), the complex survived the 1979 Machhu dam flood.",
+    "historical_claim": "મણીમંદિર ગુજરાતના મોરબી જિલ્લાના મોરબી શહેરમાં આવેલો મહેલ છે, જે Willingdon Secretariat ના નામે પણ ઓળખાય છે.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q13156125",
-    "official_url": null
+    "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AE%E0%AA%A3%E0%AB%80%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "મણીમંદિર ગુજરાતના મોરબી જિલ્લાના મોરબી શહેરમાં આવેલો મહેલ છે, જે Willingdon Secretariat ના નામે પણ ઓળખાય છે.",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%AE%E0%AA%A3%E0%AB%80%E0%AA%AE%E0%AA%82%E0%AA%A6%E0%AA%BF%E0%AA%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kayavarohan-temple-torana-vadodara",
@@ -9114,10 +10248,19 @@
     "latitude": 21.958,
     "longitude": 70.795,
     "summary_en": "The BAPS Shri Swaminarayan Mandir at Gondal houses the sacred Akshar Deri within its rang mandap, making it one of the foremost pilgrimage centers of the Swaminarayan Sampradaya. Built in carved stone with soaring shikharas, the complex commemorates Gunatitanand Swami and draws pilgrims from across India and the global diaspora for circumambulation, daily arti, and major Vaishnava festivals.",
-    "historical_claim": "The Akshar Deri marks the 1867 cremation site and samadhi memorial of Gunatitanand Swami, with the surrounding shikharbaddha BAPS Swaminarayan Mandir consecrated in 1934 under Shastriji Maharaj and later renovated for its 150th anniversary.",
+    "historical_claim": "Gunatitanand Swami's birth anniversary was first celebrated at the site on 1 October 1868 by followers of Swaminarayan from the Sorath region.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Akshar_Deri",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Gunatitanand Swami's birth anniversary was first celebrated at the site on 1 October 1868 by followers of Swaminarayan from the Sorath region.",
+        "source_url": "https://en.wikipedia.org/wiki/Akshar_Deri",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ca9d35be2c3a2b2eb663ead366550d321cedc2847f111763a2d593d300ffa392"
+      }
+    ]
   },
   {
     "slug": "shri-swaminarayan-mandir-muli",

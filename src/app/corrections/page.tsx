@@ -7,7 +7,7 @@ import {
   MissingTempleForm,
   type MissingTempleReceiptPayload,
 } from "./missing-temple-form";
-import React, { useState, useEffect, use, useRef } from "react";
+import React, { useState, useEffect, use, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import {
@@ -50,6 +50,8 @@ interface CorrectionsPageProps {
     ref?: string;
   }>;
 }
+
+const emptySubscribe = () => () => {};
 
 interface TempleSuggestion {
   id: string;
@@ -122,8 +124,13 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   const [consentGiven, setConsentGiven] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
-  const [draftHydrated, setDraftHydrated] = useState(false);
-  const hadSavedDraftRef = useRef(false);
+  const isHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const [hydratedDraftKey, setHydratedDraftKey] = useState<string | null>(null);
+  const [hadSavedDraft, setHadSavedDraft] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -135,13 +142,14 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   const [receipt, setReceipt] = useState<SubmissionReceipt | null>(null);
   const [copiedRef, setCopiedRef] = useState(false);
 
-  // Restore draft from sessionStorage and recent submissions from localStorage on mount
-  useEffect(() => {
+  // Restore draft from sessionStorage and recent submissions from localStorage once post-hydration
+  if (isHydrated && hydratedDraftKey !== draftKey) {
+    setHydratedDraftKey(draftKey);
     const storage =
       typeof window !== "undefined" ? window.sessionStorage : null;
     const saved = loadCorrectionDraft(storage, draftKey);
     if (saved) {
-      hadSavedDraftRef.current = true;
+      setHadSavedDraft(true);
       if (saved.templeId) setTempleId(saved.templeId);
       if (saved.templeName) setTempleName(saved.templeName);
       if (saved.templeSlug) setTempleSlug(saved.templeSlug);
@@ -152,11 +160,11 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       if (saved.proposedChanges) setProposedChanges(saved.proposedChanges);
       if (saved.sourceReferences) setSourceReferences(saved.sourceReferences);
     }
-    setDraftHydrated(true);
-
     const local = typeof window !== "undefined" ? window.localStorage : null;
     setRecentSubmissions(loadRecentSubmissions(local));
-  }, [draftKey]);
+  }
+
+  const draftHydrated = isHydrated && hydratedDraftKey === draftKey;
 
   // Auto-save form inputs to sessionStorage (excluding spam challenge tokens)
   useEffect(() => {
@@ -166,7 +174,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       email.trim() ||
       proposedChanges.trim() ||
       sourceReferences.trim() ||
-      hadSavedDraftRef.current ||
+      hadSavedDraft ||
       (!initialTempleId && templeName.trim()),
     );
     if (!hasUserInput) return;
@@ -185,6 +193,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
     });
   }, [
     draftHydrated,
+    hadSavedDraft,
     receipt,
     draftKey,
     initialTempleId,
@@ -232,11 +241,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   // Debounced live search
   useEffect(() => {
     const q = templeName.trim();
-    if (q.length < 2) {
-      setSuggestions([]);
-      return;
-    }
-    if (!showSuggestions) {
+    if (q.length < 2 || !showSuggestions) {
       return;
     }
     const ctrl = new AbortController();
@@ -384,7 +389,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
         const storage =
           typeof window !== "undefined" ? window.sessionStorage : null;
         clearCorrectionDraft(storage, draftKey);
-        hadSavedDraftRef.current = false;
+        setHadSavedDraft(false);
 
         const returnedId = String(data.id || "");
         const returnedRequestId = String(
@@ -992,7 +997,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                         setTempleStateSlug("");
                         clearFieldError("templeName");
                       }}
-                      items={suggestions}
+                      items={templeName.trim().length >= 2 ? suggestions : []}
                       getItemKey={(s) => s.id}
                       open={showSuggestions}
                       onOpenChange={setShowSuggestions}

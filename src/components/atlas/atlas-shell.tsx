@@ -8,6 +8,7 @@ import {
   useMemo,
   useEffect,
   useRef,
+  useSyncExternalStore,
   startTransition,
 } from "react";
 import { useRouter } from "next/navigation";
@@ -174,6 +175,8 @@ function filtersFromUrl(state: AtlasUrlState): AtlasFilters {
   };
 }
 
+const emptySubscribe = () => () => {};
+
 function isRealState(slug: string): boolean {
   return Boolean(slug) && slug !== "all" && slug !== "pan-india";
 }
@@ -225,7 +228,12 @@ export function AtlasShell({
     [number, number] | null
   >(null);
   const [hoveredTemple, setHoveredTemple] = useState<string | null>(null);
-  const [urlHydrated, setUrlHydrated] = useState(false);
+  const urlHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const [didSyncInitialUrl, setDidSyncInitialUrl] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [showSaved, setShowSaved] = useState(false);
   // Details drawer is separate from selection: selecting shows the sheet card, Details opens the drawer.
@@ -268,17 +276,54 @@ export function AtlasShell({
     [removeSave],
   );
 
-  // Read the address on mount and on back/forward. The server already parsed the same params, so
-  // this only matters for history steps and for links from before the revamp (?district=).
+  // Reconcile client-only URL state (?district=, #near-me) once post-hydration during render
+  // so SSR and initial hydration match, without calling setState synchronously inside useEffect.
+  if (urlHydrated && !didSyncInitialUrl) {
+    setDidSyncInitialUrl(true);
+    const params = new URLSearchParams(window.location.search);
+    const state = parseAtlasState(params);
+    const nextDistrict =
+      districtFromPath(window.location.pathname) ||
+      params.get("district") ||
+      null;
+    if (nextDistrict !== selectedDistrict) {
+      setSelectedDistrict(nextDistrict);
+    }
+    if (state.place !== selectedTemple) {
+      setSelectedTemple(state.place);
+    }
+    if (state.circuit !== activeCircuitSlug) {
+      setActiveCircuitSlug(state.circuit);
+    }
+    if ((state.camera !== null) !== preserveCameraOnCircuitLoad) {
+      setPreserveCameraOnCircuitLoad(state.camera !== null);
+    }
+    setFilters(filtersFromUrl(state));
+    if (window.location.hash === "#near-me") {
+      setLocateRequest((n) => n + 1);
+    }
+  }
+
+  // Sync passThroughRef, tidy #near-me hash, and listen to back/forward history steps.
   useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    passThroughRef.current = parseAtlasState(params);
+    lastWrittenRef.current = null;
+    if (window.location.hash === "#near-me") {
+      window.history.replaceState(
+        window.history.state,
+        "",
+        `${window.location.pathname}${window.location.search}`,
+      );
+    }
     const syncFromLocation = () => {
-      const params = new URLSearchParams(window.location.search);
-      const state = parseAtlasState(params);
+      const nextParams = new URLSearchParams(window.location.search);
+      const state = parseAtlasState(nextParams);
       passThroughRef.current = state;
       lastWrittenRef.current = null;
       setSelectedDistrict(
         districtFromPath(window.location.pathname) ||
-          params.get("district") ||
+          nextParams.get("district") ||
           null,
       );
       setSelectedTemple(state.place);
@@ -289,16 +334,6 @@ export function AtlasShell({
       setFilters(filtersFromUrl(state));
       setDetailsOpen(false);
     };
-    syncFromLocation();
-    if (window.location.hash === "#near-me") {
-      setLocateRequest((n) => n + 1);
-      window.history.replaceState(
-        window.history.state,
-        "",
-        `${window.location.pathname}${window.location.search}`,
-      );
-    }
-    setUrlHydrated(true);
     window.addEventListener("popstate", syncFromLocation);
     return () => window.removeEventListener("popstate", syncFromLocation);
   }, []);

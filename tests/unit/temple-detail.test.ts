@@ -795,4 +795,52 @@ describe("CanonicalTempleView SSR output", () => {
       }
     }
   });
+
+  it("preserves English name and overview alongside Telugu fields and shows English-only prose notes when Telugu prose is missing", () => {
+    const published = buildPublishedFixture({
+      name: {
+        primary: "శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+        en: "Sri Varaha Lakshmi Narasimha Swamy Temple",
+        local: "శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+      },
+      overview: {
+        summary: "Hilltop Vaishnava shrine near Visakhapatnam.",
+        summaryEn: "Hilltop Vaishnava shrine near Visakhapatnam.",
+        summaryTe: null,
+      },
+      visitInfo: {
+        bestTimeToVisit: "Early morning before 08:00 IST.",
+      },
+    });
+
+    const detail = mapPublishedToDetail(published, "te");
+    assert.strictEqual(
+      detail.name,
+      "Sri Varaha Lakshmi Narasimha Swamy Temple",
+    );
+    assert.strictEqual(
+      detail.nameTe,
+      "శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+    );
+    assert.strictEqual(detail.overviewTe, null);
+
+    const html = renderToStaticMarkup(
+      React.createElement(
+        SavedPlacesProvider,
+        null,
+        React.createElement(CanonicalTempleView, {
+          temple: detail,
+          stateSlug: "andhra-pradesh",
+          locale: "te",
+        }),
+      ),
+    );
+
+    assert.match(
+      html,
+      /ఈ ఆలయ సమగ్ర పరిచయం ప్రస్తుతం ఆంగ్లంలో మాత్రమే అందుబాటులో ఉంది\./,
+    );
+    assert.match(html, /సందర్శన సూచనలు ప్రస్తుతం ఆంగ్లంలో నమోదు చేయబడ్డాయి\./);
+    assert.match(html, /Sri Varaha Lakshmi Narasimha Swamy Temple/);
+  });
 });

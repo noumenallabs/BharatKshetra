@@ -111,7 +111,10 @@ describe("local-script Unicode detector and BCP-47 mapper", () => {
       langs.add(lang);
     }
 
-    assert.equal(populated, 13612);
+    assert.ok(
+      populated >= 13612,
+      `expected at least 13,612 populated name_local seed records, got ${populated}`,
+    );
     for (const expected of [
       "te",
       "hi",

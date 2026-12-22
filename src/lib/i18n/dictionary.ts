@@ -201,6 +201,115 @@ export const DICTIONARY = {
     en: "Loading saved places…",
     te: "భద్రపరచిన స్థలాలు లోడ్ అవుతున్నాయి…",
   },
+  saved_all_saved_tab: { en: "All Saved", te: "అన్నీ భద్రపరచినవి" },
+  saved_all_saved_name: {
+    en: "All Saved Places",
+    te: "అన్ని భద్రపరచిన స్థలాలు",
+  },
+  saved_new_trip_list: { en: "New Trip List", te: "కొత్త యాత్రా జాబితా" },
+  saved_rename: { en: "Rename", te: "పేరు మార్చు" },
+  saved_rename_list_title: { en: "Rename list", te: "జాబితా పేరు మార్చు" },
+  saved_delete_list: { en: "Delete List", te: "జాబితా తొలగించు" },
+  saved_create_list: { en: "Create List", te: "జాబితా సృష్టించు" },
+  saved_save_name: { en: "Save Name", te: "పేరు భద్రపరచు" },
+  saved_cancel: { en: "Cancel", te: "రద్దు చేయి" },
+  saved_save: { en: "Save", te: "భద్రపరచు" },
+  saved_export_markdown: { en: "Export Markdown", te: "మార్క్‌డౌన్ ఎగుమతి" },
+  saved_markdown_exported: {
+    en: "Markdown Exported",
+    te: "మార్క్‌డౌన్ ఎగుమతి చేయబడింది",
+  },
+  saved_visited_of: { en: "of", te: "లో" },
+  saved_visited_suffix: { en: "Visited", te: "సందర్శించినవి" },
+  saved_filter_all: { en: "All", te: "అన్నీ" },
+  saved_filter_unvisited: { en: "Want to Visit", te: "సందర్శించాల్సినవి" },
+  saved_filter_visited: { en: "Visited", te: "సందర్శించినవి" },
+  saved_filter_aria: { en: "Filter shrines", te: "ఆలయాలను వడపోయండి" },
+  saved_lists_aria: { en: "Pilgrimage Lists", te: "యాత్రా జాబితాలు" },
+  saved_route_map: { en: "Route Map", te: "యాత్రా పటం" },
+  saved_route_map_aria: {
+    en: "Itinerary Route Map",
+    te: "యాత్రా ప్రణాళిక పటం",
+  },
+  saved_mapped: { en: "mapped", te: "పటంలో చూపబడినవి" },
+  saved_hide: { en: "Hide", te: "దాచు" },
+  saved_show: { en: "Show", te: "చూపించు" },
+  saved_all_days: { en: "All Days", te: "అన్ని రోజులు" },
+  saved_filter_map_day_aria: {
+    en: "Filter route map by day",
+    te: "రోజు వారీగా పటాన్ని వడపోయండి",
+  },
+  saved_pin_singular: { en: "pin", te: "పిన్" },
+  saved_pins_plural: { en: "pins", te: "పిన్లు" },
+  saved_shrine_singular: { en: "shrine", te: "ఆలయం" },
+  saved_shrines_plural: { en: "shrines", te: "ఆలయాలు" },
+  saved_map_click_pin: {
+    en: "Click a pin to jump to stop",
+    te: "మజిలీకి వెళ్ళడానికి పిన్ పై క్లిక్ చేయండి",
+  },
+  saved_map_no_coords: {
+    en: "Verified coordinates are not yet available for these saved shrines.",
+    te: "ఈ భద్రపరచిన ఆలయాలకు ధృవీకరించబడిన అక్షాంశ రేఖాంశాలు ఇంకా అందుబాటులో లేవు.",
+  },
+  saved_map_no_day_coords: {
+    en: "No mapped shrines assigned to this day yet.",
+    te: "ఈ రోజుకు పటంలో ఉన్న ఆలయాలు ఇంకా కేటాయించబడలేదు.",
+  },
+  saved_itinerary_schedule: {
+    en: "Itinerary Schedule",
+    te: "యాత్రా ప్రణాళిక",
+  },
+  saved_add_day: { en: "Add Day", te: "రోజు చేర్చు" },
+  saved_day_directions: { en: "Day Directions", te: "రోజు మార్గం" },
+  saved_remove_day: { en: "Remove Day", te: "రోజు తొలగించు" },
+  saved_empty_day_hint: {
+    en: "No shrines assigned yet. Drag a stop here or use the day selector on any card.",
+    te: "ఇంకా ఆలయాలు కేటాయించబడలేదు. ఏదైనా ఆలయాన్ని ఇక్కడికి లాగండి లేదా కార్డుపై రోజు ఎంపికను ఉపయోగించండి.",
+  },
+  saved_filtered_none_visited: {
+    en: "You haven't marked any stops as visited in this list yet.",
+    te: "ఈ జాబితాలో ఇంకా ఏ ఆలయాలను సందర్శించినవిగా గుర్తించలేదు.",
+  },
+  saved_filtered_all_visited: {
+    en: "All stops in this list have been visited!",
+    te: "ఈ జాబితాలోని అన్ని ఆలయాలను సందర్శించారు!",
+  },
+  saved_show_all_stops: { en: "Show all stops", te: "అన్ని ఆలయాలు చూపించు" },
+  saved_unmapped: { en: "Unmapped", te: "స్థానం లేదు" },
+  saved_move_to_list_placeholder: { en: "List…", te: "జాబితా…" },
+  saved_add_to_list_placeholder: {
+    en: "Add to list…",
+    te: "జాబితాలో చేర్చు…",
+  },
+  saved_note_placeholder: {
+    en: "Add darshan timings or travel notes...",
+    te: "దర్శన సమయాలు లేదా ప్రయాణ గమనికలు జోడించండి...",
+  },
+  saved_pilgrim_note_label: { en: "Pilgrim Note:", te: "యాత్రికుని గమనిక:" },
+  saved_empty_shared_heading: {
+    en: "No temples found in this shared link",
+    te: "ఈ భాగస్వామ్య లింక్‌లో ఆలయాలు కనుగొనబడలేదు",
+  },
+  saved_new_list_placeholder: {
+    en: "e.g., Rayalaseema 3-Day Yatra",
+    te: "ఉదా. రాయలసీమ 3 రోజుల యాత్ర",
+  },
+  saved_dismiss_notification: {
+    en: "Dismiss notification",
+    te: "ప్రకటనను మూసివేయి",
+  },
+  saved_delete_confirm_desc: {
+    en: "Stops saved only in this list will be removed.",
+    te: "ఈ జాబితాలో మాత్రమే భద్రపరచిన ఆలయాలు తొలగించబడతాయి.",
+  },
+  saved_my_subtitle_planner: {
+    en: "Organize multi-stop pilgrimage lists, notes, and visited shrines on this device.",
+    te: "ఈ పరికరంలో బహుళ ఆలయ యాత్రా జాబితాలు, గమనికలు మరియు సందర్శించిన క్షేత్రాలను నిర్వహించండి.",
+  },
+  saved_shared_subtitle_planner: {
+    en: "Viewing a shared pilgrimage list. Save it to this device to customize stops, notes, and visited progress.",
+    te: "భాగస్వామ్య యాత్రా జాబితాను చూస్తున్నారు. మజిలీలు, గమనికలు మరియు సందర్శన వివరాలను సవరించడానికి ఈ పరికరంలో భద్రపరచండి.",
+  },
 
   // General Actions & Feedback
   btn_back: { en: "Back", te: "వెనుకకు" },
@@ -416,6 +525,32 @@ export const DICTIONARY = {
     en: "Archival and epigraphical documentation in progress",
     te: "చారిత్రక మరియు శాసన ఆధారాల సంకలనం కొనసాగుతోంది",
   },
+  temple_nearby_heading: { en: "Nearby temples", te: "సమీప ఆలయాలు" },
+  temple_nearby_sub: {
+    en: "Straight-line distances",
+    te: "నేరుగా దూరాలు",
+  },
+  temple_nearby_explore_map: {
+    en: "Explore nearby on map",
+    te: "పటంలో సమీప ఆలయాలు చూడండి",
+  },
+  temple_nearby_straight_line: {
+    en: "straight-line",
+    te: "నేరుగా",
+  },
+  temple_nearby_straight_line_aria: {
+    en: "straight-line distance",
+    te: "నేరుగా దూరం",
+  },
+  temple_nearby_straight_line_title: {
+    en: "Straight-line distance",
+    te: "నేరుగా దూరం",
+  },
+  temple_nearby_view_entry: { en: "View entry", te: "వివరాలు చూడండి" },
+  temple_nearby_empty: {
+    en: "No other published temples were found within 150 km of this location yet.",
+    te: "ఈ ప్రాంతానికి 150 కి.మీ. పరిధిలో ఇతర ప్రచురించబడిన ఆలయాలు ఇంకా కనుగొనబడలేదు.",
+  },
 
   // Temple Actions
   actions_save_temple: { en: "Save this temple", te: "ఈ ఆలయాన్ని దాచు" },
@@ -610,6 +745,18 @@ export const DICTIONARY = {
     en: "Visit — timing not yet verified",
     te: "సందర్శన — సమయాలు ఇంకా ధృవీకరించబడలేదు",
   },
+  route_directions_min_stops: {
+    en: "At least 2 stops with location data are required for multi-stop directions.",
+    te: "బహుళ మజిలీల మార్గం కోసం స్థాన వివరాలు ఉన్న కనీసం 2 ఆలయాలు అవసరం.",
+  },
+  route_distance_straight_line_suffix: {
+    en: "km (straight-line)",
+    te: "కి.మీ. (నేరుగా)",
+  },
+  route_distance_straight_line_title: {
+    en: "Approximate straight-line distance between geocoded shrines",
+    te: "జియోకోడ్ చేసిన ఆలయాల మధ్య అంచనా నేరుగా దూరం",
+  },
 
   // Search Page
   search_title: { en: "Universal Sacred Search", te: "సమగ్ర ఆలయ శోధన" },
@@ -618,12 +765,43 @@ export const DICTIONARY = {
     te: "పవిత్ర క్షేత్రాలు, జిల్లాలు మరియు యాత్రా పథాలను శోధించండి.",
   },
   search_popular: { en: "Popular Searches:", te: "ప్రముఖ శోధనలు:" },
+  search_recent: { en: "Recent Searches:", te: "ఇటీవలి శోధనలు:" },
+  search_recent_clear: { en: "Clear", te: "తుడిచివేయి" },
+  search_recent_remove: {
+    en: "Remove from recent searches",
+    te: "ఇటీవలి శోధనల నుండి తొలగించు",
+  },
   search_placeholder: {
-    en: "Search temples, deities, districts, or pilgrimage routes (e.g. Shiva, Tirupati, Pancharama)...",
-    te: "ఆలయాలు, దేవతలు, జిల్లాలు లేదా యాత్రా పథాల కోసం వెతకండి...",
+    en: "Search temples, deities, or circuits",
+    te: "ఆలయాలు, దేవుళ్లు లేదా యాత్రా పథాలు వెతకండి",
   },
   search_clear_input: { en: "Clear search input", te: "శోధనను తొలగించు" },
   search_filter_label: { en: "Filter:", te: "వడపోత:" },
+  search_tradition_label: { en: "Tradition:", te: "సంప్రదాయం:" },
+  search_tradition_all: { en: "All Traditions", te: "అన్ని సంప్రదాయాలు" },
+  search_state_label: { en: "State:", te: "రాష్ట్రం:" },
+  search_state_filter_aria: {
+    en: "Filter by state",
+    te: "రాష్ట్రం ద్వారా ఫిల్టర్ చేయండి",
+  },
+  search_state_all: { en: "All States", te: "అన్ని రాష్ట్రాలు" },
+  search_searching: { en: "Searching catalog…", te: "జాబితాలో శోధిస్తోంది…" },
+  search_searching_places: {
+    en: "Searching sacred places…",
+    te: "పవిత్ర క్షేత్రాల కోసం శోధిస్తోంది…",
+  },
+  search_showing_prefix: { en: "Showing", te: "చూపిస్తున్నవి" },
+  search_show_on_map: { en: "Show on map", te: "మ్యాప్‌లో చూడండి" },
+  search_load_more: { en: "Load more results", te: "మరిన్ని ఫలితాలు చూపించు" },
+  search_loading_more: {
+    en: "Loading more results…",
+    te: "మరిన్ని ఫలితాలు లోడ్ అవుతున్నాయి…",
+  },
+  search_load_more_error: {
+    en: "Could not load more results — please try again.",
+    te: "మరిన్ని ఫలితాలను లోడ్ చేయలేకపోయాము — దయచేసి మళ్ళీ ప్రయత్నించండి.",
+  },
+  search_badge_state: { en: "State", te: "రాష్ట్రం" },
   search_type_all: { en: "All Results", te: "అన్ని ఫలితాలు" },
   search_type_temple: { en: "Temples", te: "ఆలయాలు" },
   search_type_district: { en: "Districts", te: "జిల్లాలు" },
@@ -952,4 +1130,21 @@ export function translateStateName(
     if (mapped) return mapped;
   }
   return fallbackEn;
+}
+
+/**
+ * Resolves the active locale from cookie values, preferring `bharatkshetra.locale`
+ * and falling back to legacy `dvara.locale`, then `"en"`.
+ */
+export function resolveLocaleCookie(
+  bharatkshetraLocale?: string | null,
+  dvaraLocale?: string | null,
+): Language {
+  if (bharatkshetraLocale === "te" || bharatkshetraLocale === "en") {
+    return bharatkshetraLocale;
+  }
+  if (dvaraLocale === "te" || dvaraLocale === "en") {
+    return dvaraLocale;
+  }
+  return "en";
 }

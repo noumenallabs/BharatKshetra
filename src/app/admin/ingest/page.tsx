@@ -39,6 +39,57 @@ function formatScheduleLabel(cron: string): string {
   return `Scheduled (${cron})`;
 }
 
+async function fetchIngestPayload(): Promise<{
+  connectors?: Connector[];
+  jobs?: ImportJob[];
+  error: string | null;
+}> {
+  try {
+    const [ingestRes, importsRes] = await Promise.all([
+      fetch("/api/v1/admin/ingest", { credentials: "include" }),
+      fetch("/api/v1/admin/imports", { credentials: "include" }),
+    ]);
+
+    const ingestJson = await ingestRes.json().catch(() => null);
+    const importsJson = await importsRes.json().catch(() => null);
+
+    const errors: string[] = [];
+    let connectors: Connector[] | undefined;
+    let jobs: ImportJob[] | undefined;
+
+    if (!ingestRes.ok) {
+      errors.push(
+        ingestJson?.error?.message ||
+          `Could not load data sources (HTTP ${ingestRes.status})`,
+      );
+    } else {
+      connectors = Array.isArray(ingestJson?.data) ? ingestJson.data : [];
+    }
+
+    if (!importsRes.ok) {
+      errors.push(
+        importsJson?.error?.message ||
+          `Could not load recent import runs (HTTP ${importsRes.status})`,
+      );
+    } else {
+      jobs = Array.isArray(importsJson?.data) ? importsJson.data : [];
+    }
+
+    return {
+      connectors,
+      jobs,
+      error: errors.length > 0 ? errors.join(" · ") : null,
+    };
+  } catch (err) {
+    return {
+      error:
+        err instanceof Error && err.message
+          ? `Could not connect to the ingest service: ${err.message}`
+          : "Could not connect to the ingest service.",
+    };
+  }
+}
+
 export default function IngestPage() {
   const [connectors, setConnectors] = useState<Connector[]>([]);
   const [jobs, setJobs] = useState<ImportJob[]>([]);
@@ -54,51 +105,26 @@ export default function IngestPage() {
   const loadData = useCallback(async () => {
     setLoading(true);
     setLoadError(null);
-    try {
-      const [ingestRes, importsRes] = await Promise.all([
-        fetch("/api/v1/admin/ingest", { credentials: "include" }),
-        fetch("/api/v1/admin/imports", { credentials: "include" }),
-      ]);
-
-      const ingestJson = await ingestRes.json().catch(() => null);
-      const importsJson = await importsRes.json().catch(() => null);
-
-      const errors: string[] = [];
-      if (!ingestRes.ok) {
-        errors.push(
-          ingestJson?.error?.message ||
-            `Could not load data sources (HTTP ${ingestRes.status})`,
-        );
-      } else {
-        setConnectors(Array.isArray(ingestJson?.data) ? ingestJson.data : []);
-      }
-
-      if (!importsRes.ok) {
-        errors.push(
-          importsJson?.error?.message ||
-            `Could not load recent import runs (HTTP ${importsRes.status})`,
-        );
-      } else {
-        setJobs(Array.isArray(importsJson?.data) ? importsJson.data : []);
-      }
-
-      if (errors.length > 0) {
-        setLoadError(errors.join(" · "));
-      }
-    } catch (err) {
-      setLoadError(
-        err instanceof Error && err.message
-          ? `Could not connect to the ingest service: ${err.message}`
-          : "Could not connect to the ingest service.",
-      );
-    } finally {
-      setLoading(false);
-    }
+    const result = await fetchIngestPayload();
+    if (result.connectors !== undefined) setConnectors(result.connectors);
+    if (result.jobs !== undefined) setJobs(result.jobs);
+    if (result.error) setLoadError(result.error);
+    setLoading(false);
   }, []);
 
   useEffect(() => {
-    void loadData();
-  }, [loadData]);
+    let cancelled = false;
+    void fetchIngestPayload().then((result) => {
+      if (cancelled) return;
+      if (result.connectors !== undefined) setConnectors(result.connectors);
+      if (result.jobs !== undefined) setJobs(result.jobs);
+      if (result.error) setLoadError(result.error);
+      setLoading(false);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   const triggerSync = async (connectorId?: string) => {
     const label = connectorId || "all active data sources";

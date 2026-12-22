@@ -21,6 +21,7 @@ import {
 import { PilgrimageRoute } from "@/types";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { resolveBilingualHeading } from "@/lib/i18n/dictionary";
 import {
   buildMultiStopDirectionsLegs,
   buildSingleStopDirectionsUrl,
@@ -35,8 +36,13 @@ export function CanonicalRouteView({
   route: PilgrimageRoute;
   stateSlug?: string;
 }) {
-  const { language: locale } = useLanguage();
+  const { language: locale, t } = useLanguage();
   const { addSave } = useSavedPlaces();
+  const routeHeading = resolveBilingualHeading(
+    route.title.en,
+    route.title.te,
+    locale,
+  );
   const [savedAll, setSavedAll] = useState(false);
   const [copied, setCopied] = useState(false);
   const [selectedStopOrder, setSelectedStopOrder] = useState<number | null>(
@@ -157,7 +163,7 @@ export function CanonicalRouteView({
             }}
           >
             <ArrowLeft size={14} />
-            <span>State Atlas</span>
+            <span>{t("route_state_atlas")}</span>
           </Link>
           <span style={{ color: "var(--color-border-hover)" }}>/</span>
           <Link
@@ -169,7 +175,7 @@ export function CanonicalRouteView({
               textDecoration: "none",
             }}
           >
-            Sacred Circuits
+            {t("route_sacred_circuits")}
           </Link>
         </div>
 
@@ -190,7 +196,7 @@ export function CanonicalRouteView({
           }}
         >
           <Printer size={13} />
-          <span>Print Itinerary</span>
+          <span>{t("route_print_itinerary")}</span>
         </button>
       </div>
 
@@ -254,7 +260,7 @@ export function CanonicalRouteView({
                       letterSpacing: "0.06em",
                     }}
                   >
-                    Pilgrimage Circuit
+                    {t("route_pilgrimage_circuit")}
                   </span>
                   <span
                     style={{
@@ -271,34 +277,40 @@ export function CanonicalRouteView({
                 </div>
 
                 <h1
-                  lang={locale === "te" ? "te" : undefined}
+                  lang={routeHeading.primaryLang === "te" ? "te" : undefined}
                   style={{
                     fontFamily:
-                      locale === "te"
+                      routeHeading.primaryLang === "te"
                         ? "var(--font-telugu), serif"
                         : "var(--font-display), serif",
                     fontSize: "clamp(22px, 4vw, 32px)",
-                    lineHeight: locale === "te" ? 1.4 : 1.2,
+                    lineHeight: routeHeading.primaryLang === "te" ? 1.4 : 1.2,
                     fontWeight: 400,
                     margin: "0 0 6px",
                     color: "var(--color-text-primary)",
                   }}
                 >
-                  {locale === "en" ? route.title.en : route.title.te}
+                  {routeHeading.primary}
                 </h1>
 
-                {route.title.te && (
+                {routeHeading.secondary && (
                   <p
-                    lang="te"
+                    lang={routeHeading.secondaryLang ?? undefined}
                     style={{
-                      fontFamily: "var(--font-telugu), serif",
-                      fontSize: 18,
+                      fontFamily:
+                        routeHeading.secondaryLang === "te"
+                          ? "var(--font-telugu), serif"
+                          : "var(--font-sans)",
+                      fontSize: routeHeading.secondaryLang === "te" ? 18 : 15,
                       lineHeight: 1.4,
-                      color: "var(--color-accent)",
+                      color:
+                        routeHeading.secondaryLang === "te"
+                          ? "var(--color-accent)"
+                          : "var(--color-text-muted)",
                       margin: "0 0 12px",
                     }}
                   >
-                    {route.title.te}
+                    {routeHeading.secondary}
                   </p>
                 )}
 
@@ -322,7 +334,7 @@ export function CanonicalRouteView({
               <div className="flex shrink-0 flex-col gap-2 print:hidden">
                 <GoogleMapsExportButton
                   legs={navigationLegs}
-                  disabledReason="At least 2 stops with location data are required for multi-stop directions."
+                  disabledReason={t("route_directions_min_stops")}
                   fullWidth
                 />
 
@@ -361,7 +373,9 @@ export function CanonicalRouteView({
                       <Bookmark size={14} />
                     )}
                     <span>
-                      {savedAll ? "Saved all stops!" : "Save Full Circuit"}
+                      {savedAll
+                        ? t("route_saved_all_stops")
+                        : t("route_save_full_circuit")}
                     </span>
                   </button>
 
@@ -392,7 +406,7 @@ export function CanonicalRouteView({
                     ) : (
                       <Share2 size={14} />
                     )}
-                    <span>{copied ? "Copied" : "Share"}</span>
+                    <span>{copied ? t("route_copied") : t("route_share")}</span>
                   </button>
                 </div>
               </div>
@@ -421,7 +435,7 @@ export function CanonicalRouteView({
                       fontWeight: 700,
                     }}
                   >
-                    Geographic Span
+                    {t("route_geographic_span")}
                   </small>
                   <strong style={{ fontSize: 13.5 }}>
                     {route.geographicSpan}
@@ -441,7 +455,7 @@ export function CanonicalRouteView({
                       fontWeight: 700,
                     }}
                   >
-                    Total Distance
+                    {t("route_total_distance")}
                   </small>
                   <strong
                     style={{
@@ -450,13 +464,13 @@ export function CanonicalRouteView({
                     }}
                     title={
                       route.totalDistanceKm && route.totalDistanceKm > 0
-                        ? "Approximate straight-line distance between geocoded shrines"
+                        ? t("route_distance_straight_line_title")
                         : undefined
                     }
                   >
                     {route.totalDistanceKm && route.totalDistanceKm > 0
-                      ? `~${Math.round(route.totalDistanceKm).toLocaleString()} km (straight-line)`
-                      : "Distance not yet verified"}
+                      ? `~${Math.round(route.totalDistanceKm).toLocaleString()} ${t("route_distance_straight_line_suffix")}`
+                      : t("route_distance_unverified")}
                   </strong>
                 </div>
               </div>
@@ -473,7 +487,7 @@ export function CanonicalRouteView({
                       fontWeight: 700,
                     }}
                   >
-                    Recommended Duration
+                    {t("route_recommended_duration")}
                   </small>
                   <strong
                     style={{
@@ -484,8 +498,8 @@ export function CanonicalRouteView({
                     {route.suggestedDuration?.trim()
                       ? route.suggestedDuration.trim()
                       : route.estimatedDays && route.estimatedDays > 0
-                        ? `${route.estimatedDays} ${route.estimatedDays === 1 ? "Day" : "Days"}`
-                        : "Duration not yet verified"}
+                        ? `${route.estimatedDays} ${route.estimatedDays === 1 ? t("route_day") : t("route_days")}`
+                        : t("route_duration_unverified")}
                   </strong>
                 </div>
               </div>
@@ -502,7 +516,7 @@ export function CanonicalRouteView({
                       fontWeight: 700,
                     }}
                   >
-                    Sacred Waypoints
+                    {t("route_sacred_waypoints")}
                   </small>
                   <strong
                     style={{
@@ -510,7 +524,7 @@ export function CanonicalRouteView({
                       fontVariantNumeric: "tabular-nums",
                     }}
                   >
-                    {route.waypoints.length} Shrines
+                    {route.waypoints.length} {t("route_shrines")}
                   </strong>
                 </div>
               </div>
@@ -544,7 +558,7 @@ export function CanonicalRouteView({
                     marginBottom: 2,
                   }}
                 >
-                  Road & Transit Logistics:
+                  {t("route_road_transit")}
                 </strong>
                 <p
                   style={{
@@ -582,6 +596,7 @@ export function CanonicalRouteView({
             }}
           >
             <h2
+              lang={locale === "te" ? "te" : undefined}
               style={{
                 fontFamily: "var(--font-display), serif",
                 fontSize: 24,
@@ -589,10 +604,10 @@ export function CanonicalRouteView({
                 margin: 0,
               }}
             >
-              Sequential Pilgrimage Itinerary
+              {t("route_sequential_itinerary")}
             </h2>
             <span style={{ fontSize: 13, color: "var(--color-text-muted)" }}>
-              {route.waypoints.length} Ordered Shrines
+              {route.waypoints.length} {t("route_ordered_shrines")}
             </span>
           </div>
 
@@ -603,6 +618,11 @@ export function CanonicalRouteView({
               const trimmedNotes = (wp.notes || "").trim();
               const showStayBadge =
                 trimmedStay.length > 0 && trimmedStay !== trimmedNotes;
+              const wpHeading = resolveBilingualHeading(
+                wp.templeName.en,
+                wp.templeName.te,
+                locale,
+              );
               const directionsHref = buildSingleStopDirectionsUrl({
                 lat: wp.coordinates?.lat,
                 lng: wp.coordinates?.lng,
@@ -669,7 +689,9 @@ export function CanonicalRouteView({
                     >
                       <div>
                         <h3
-                          lang={locale === "te" ? "te" : undefined}
+                          lang={
+                            wpHeading.primaryLang === "te" ? "te" : undefined
+                          }
                           style={{
                             fontSize: 18,
                             fontWeight: 700,
@@ -677,22 +699,26 @@ export function CanonicalRouteView({
                             color: "var(--color-text-primary)",
                           }}
                         >
-                          {locale === "en"
-                            ? wp.templeName.en
-                            : wp.templeName.te || wp.templeName.en}
+                          {wpHeading.primary}
                         </h3>
-                        {wp.templeName.te && (
+                        {wpHeading.secondary && (
                           <p
-                            lang="te"
+                            lang={wpHeading.secondaryLang ?? undefined}
                             style={{
-                              fontFamily: "var(--font-telugu), serif",
+                              fontFamily:
+                                wpHeading.secondaryLang === "te"
+                                  ? "var(--font-telugu), serif"
+                                  : "var(--font-sans)",
                               fontSize: 14,
                               lineHeight: 1.4,
-                              color: "var(--color-accent)",
+                              color:
+                                wpHeading.secondaryLang === "te"
+                                  ? "var(--color-accent)"
+                                  : "var(--color-text-muted)",
                               margin: "0 0 8px",
                             }}
                           >
-                            {wp.templeName.te}
+                            {wpHeading.secondary}
                           </p>
                         )}
                       </div>
@@ -759,7 +785,7 @@ export function CanonicalRouteView({
                           textDecoration: "none",
                         }}
                       >
-                        <span>Explore Temple Profile & Story</span>
+                        <span>{t("route_explore_temple_profile")}</span>
                         <ChevronRight size={14} />
                       </Link>
 
@@ -779,7 +805,7 @@ export function CanonicalRouteView({
                           }}
                         >
                           <Navigation size={12} />
-                          <span>Get Directions</span>
+                          <span>{t("temple_get_directions")}</span>
                           <ExternalLink size={10} />
                         </a>
                       )}

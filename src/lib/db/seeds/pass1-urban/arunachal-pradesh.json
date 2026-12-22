@@ -13,10 +13,19 @@
     "latitude": 27.6567,
     "longitude": 94.7058,
     "summary_en": "Early medieval granite temple ruins atop a hillock at Likabali overlooking the Brahmaputra plains in Lower Siang.",
-    "historical_claim": "Attributed to 13th–14th-century Chutia kings and unearthed during systematic archaeological excavations in 1968–1971.",
+    "historical_claim": "Malinithan is an archaeological site containing the ruins of an early medieval period temple on the northern bank of the Brahmaputra River in the Indian state of Arunachal Pradesh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Malinithan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Malinithan is an archaeological site containing the ruins of an early medieval period temple on the northern bank of the Brahmaputra River in the Indian state of Arunachal Pradesh .",
+        "source_url": "https://en.wikipedia.org/wiki/Malinithan",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "6c9893f4c3bfcc8248861005aa232767d79d1505d8d4dfaaa94e4a63f5b6e52f"
+      }
+    ]
   },
   {
     "slug": "parshuram-kund-lohit",
@@ -32,10 +41,19 @@
     "latitude": 27.8775,
     "longitude": 96.35917,
     "summary_en": "Major Hindu riverine pilgrimage site dedicated to Sage Parashurama on the lower Lohit River, drawing vast Makar Sankranti crowds.",
-    "historical_claim": "The original kund was buried by the 1950 Assam earthquake, after which river boulders formed a new natural kund.",
+    "historical_claim": "Parshuram Kund is a Hindu pilgrimage site in the Lohit district of Arunachal Pradesh, India. It is situated on the Brahmaputra plateau in the lower reaches of the Lohit River and about 48 km from Tezu in Lohit district of Arunachal Pradesh, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Parshuram_Kund",
-    "official_url": "https://lohit.nic.in/tourist-place/parshuram-kund/"
+    "official_url": "https://lohit.nic.in/tourist-place/parshuram-kund/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Parshuram Kund is a Hindu pilgrimage site in the Lohit district of Arunachal Pradesh , India . [ 1 ] It is situated on the Brahmaputra plateau in the lower reaches of the Lohit River and about 48 km from Tezu in Lohit district of Arunachal Pradesh , India.",
+        "source_url": "https://en.wikipedia.org/wiki/Parshuram_Kund",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "c9812771c1a6ec4809855c853438a27c1468e766da90e1b9d5b54f9a77ccbf46"
+      }
+    ]
   },
   {
     "slug": "akashiganga-temple-likabali",
@@ -51,10 +69,19 @@
     "latitude": 27.68824,
     "longitude": 94.67852,
     "summary_en": "Hillside Shakta pilgrimage shrine and sacred waterfall kund near Likabali, revered as the site where Goddess Sati's head fell.",
-    "historical_claim": "Linked to the Kalika Purana Sati legend, with nearby 10th–12th century stone temple ruins in the Siang foothills.",
+    "historical_claim": "This place is believed to be associated with the legend of Parvati (Sati) mentioned in the 8th century Kalika Purana.",
     "evidence_level": "B",
     "source_url": "https://ecoheritage.cpreec.org/akashiganga/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This place is believed to be associated with the legend of Parvati (Sati) mentioned in the 8th century Kalika Purana.",
+        "source_url": "https://ecoheritage.cpreec.org/akashiganga/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6123f6bf28512b8b1f625a187630ade29f617da16e4aa5d8f8aef140008962e1"
+      }
+    ]
   },
   {
     "slug": "hanuman-mandir-ganga-market-papum-pare",
@@ -108,9 +135,18 @@
     "latitude": 27.5386,
     "longitude": 93.8186,
     "summary_en": "Located amid the verdant Kardo Forest about 4 km from Hapoli in Ziro Valley, Siddheshwar Nath Temple enshrines a remarkable 25-foot-tall natural rock Shivalinga—celebrated as one of the tallest natural Shivalingas in the world. A perennial stream of water flows continuously from the base of the formation alongside natural rock outlines revered as Parvati and Ganesha.",
-    "historical_claim": "Documented by the Lower Subansiri district administration (lowersubansiri.nic.in) after the natural Shivalinga was discovered in Kardo Forest in 2004 CE.",
+    "historical_claim": "At kardo forest a miraculous Shiva Lingam of Sidheshwar Nath Temple can be seen also the image of Goddess Parvati and Lord Ganesha with trunk turning leftward. it is also said that the goddess of water, the Ganga lives with Lord Shiva.",
     "evidence_level": "B",
     "source_url": "https://lowersubansiri.nic.in/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "At kardo forest a miraculous Shiva Lingam of Sidheshwar Nath Temple can be seen also the image of Goddess Parvati and Lord Ganesha with trunk turning leftward. it is also said that the goddess of water, the Ganga lives with Lord Shiva.",
+        "source_url": "https://lowersubansiri.nic.in/places-of-interest/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "279b2404ab5bb6cac6458c2907ca78ab5d76cc10a07978b8e876fcdaac26a12c"
+      }
+    ]
   }
 ]

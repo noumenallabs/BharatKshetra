@@ -922,6 +922,7 @@ export class TempleRepository {
       name: {
         primary:
           locale === "te" && temple.name_te ? temple.name_te : temple.name_en,
+        en: temple.name_en,
         local: detailLocalName,
         localLang: detailLocalLang,
         alternates: alternateNames.map((an) => ({
@@ -972,6 +973,8 @@ export class TempleRepository {
           locale === "te" && temple.summary_te
             ? temple.summary_te
             : temple.summary_en,
+        summaryEn: temple.summary_en,
+        summaryTe: temple.summary_te,
         status: temple.summary_en_status || "reviewed",
       },
       claims: claims.map((c) => ({
