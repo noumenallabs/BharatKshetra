@@ -510,7 +510,7 @@
   {
     "slug": "gurdwara-chhevin-patshahi-srinagar-srinagar",
     "name_en": "Gurdwara Chhevin Patshahi Srinagar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਛੇਵੀਂ ਪਾਤਸ਼ਾਹੀ ਸ੍ਰੀਨਗਰ",
     "state_slug": "jammu-and-kashmir",
     "district_slug": "srinagar",
     "locality_en": "Srinagar district",
@@ -529,7 +529,7 @@
   {
     "slug": "gurdwara-guru-nanak-dev-ji-bijbehara-srinagar",
     "name_en": "Gurdwara Guru Nanak Dev Ji Bijbehara",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਬੀਜਬੇਹਾਰਾ",
     "state_slug": "jammu-and-kashmir",
     "district_slug": "srinagar",
     "locality_en": "Srinagar district",
@@ -730,7 +730,7 @@
   {
     "slug": "gurdwara-shadimarg-chhatti-patshahi-kalampora",
     "name_en": "Gurdwara Shadimarg Chhatti Patshahi",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ਼ਾਦੀਮਾਰਗ ਛੱਟੀ ਪਾਤਸ਼ਾਹੀ",
     "state_slug": "jammu-and-kashmir",
     "district_slug": "kalampora",
     "locality_en": "Kalampora",
@@ -784,7 +784,7 @@
   {
     "slug": "gurdwara-guru-nanak-dev-ji-avantipora-awantipora",
     "name_en": "Gurdwara Guru Nanak Dev Ji Avantipora",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਅਵੰਤੀਪੋਰਾ",
     "state_slug": "jammu-and-kashmir",
     "district_slug": "awantipora",
     "locality_en": "Awantipora",
@@ -1007,7 +1007,7 @@
   {
     "slug": "gurdwara-sri-mattan-sahib-mattan-anantnag",
     "name_en": "Gurdwara Sri Mattan Sahib,Mattan",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਮਟਨ ਸਾਹਿਬ , ਮਟਨ",
     "state_slug": "jammu-and-kashmir",
     "district_slug": "anantnag",
     "locality_en": "Anantnag district",

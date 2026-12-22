@@ -1631,7 +1631,7 @@
   {
     "slug": "gurdwara-sahib-khutar-uttar-pradesh",
     "name_en": "Gurdwara Sahib Khutar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਖੁਟਾਰ",
     "state_slug": "uttar-pradesh",
     "district_slug": "uttar-pradesh",
     "locality_en": "Uttar Pradesh",
@@ -1650,7 +1650,7 @@
   {
     "slug": "sadar-gurdwara-lucknow-uttar-pradesh",
     "name_en": "Sadar Gurdwara Lucknow",
-    "name_local": null,
+    "name_local": "ਸਦਰ ਗੁਰਦਵਾਰਾ ਲਖਨਊ",
     "state_slug": "uttar-pradesh",
     "district_slug": "uttar-pradesh",
     "locality_en": "Uttar Pradesh",
@@ -1669,7 +1669,7 @@
   {
     "slug": "gurdwara-sahib-ranjit-nagar-kanpur-kanpur-nagar",
     "name_en": "Gurdwara Sahib Ranjit Nagar Kanpur",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਰਣਜੀਤ ਨਗਰ ਕਾਨਪੁਰ",
     "state_slug": "uttar-pradesh",
     "district_slug": "kanpur-nagar",
     "locality_en": "Kanpur Nagar District",
@@ -1688,7 +1688,7 @@
   {
     "slug": "gurdwara-sikh-sangat-pritam-nagar-uttar-pradesh",
     "name_en": "Gurdwara Sikh Sangat Pritam Nagar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਿੱਖ ਸੰਗਤ ਪ੍ਰੀਤਮ ਨਗਰ",
     "state_slug": "uttar-pradesh",
     "district_slug": "uttar-pradesh",
     "locality_en": "Uttar Pradesh",
@@ -1707,7 +1707,7 @@
   {
     "slug": "gurdwara-brahamkund-ayodhya-uttar-pradesh",
     "name_en": "Gurdwara Brahamkund Ayodhya",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਬ੍ਰਹਮ ਕੁੰਡ ਅਯੋਧਿਆ",
     "state_slug": "uttar-pradesh",
     "district_slug": "uttar-pradesh",
     "locality_en": "Uttar Pradesh",
@@ -1726,7 +1726,7 @@
   {
     "slug": "gurdwara-nanaksar-sahib-barapura-u-p-pilibhit",
     "name_en": "Gurdwara Nanaksar Sahib Barapura u.p.",
-    "name_local": null,
+    "name_local": "ਗੁਰਦੁਆਰਾ ਨਾਨਕਸਰ ਸਾਹਿਬ ਬੜਾਪੁਰਾ",
     "state_slug": "uttar-pradesh",
     "district_slug": "pilibhit",
     "locality_en": "Pilibhit district",
@@ -1745,7 +1745,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-dhampur-uttar-pradesh",
     "name_en": "Gurdwara Sri Guru Singh Sabha Dhampur",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਧਾਮਪੁਰ",
     "state_slug": "uttar-pradesh",
     "district_slug": "uttar-pradesh",
     "locality_en": "Uttar Pradesh",
@@ -1764,7 +1764,7 @@
   {
     "slug": "thapar-nagar-gurdwara-meerut-meerut",
     "name_en": "Thapar Nagar Gurdwara Meerut",
-    "name_local": null,
+    "name_local": "ਥਾਪਰ ਨਗਰ ਗੁਰਦੁਆਰਾ ਮੇਰਠ",
     "state_slug": "uttar-pradesh",
     "district_slug": "meerut",
     "locality_en": "Meerut district",
@@ -1783,7 +1783,7 @@
   {
     "slug": "gurdwara-ahiyaganj-lucknow-uttar-pradesh",
     "name_en": "Gurdwara Ahiyaganj Lucknow",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਅਹੀਆਗੰਜ ਲਖਨਊ",
     "state_slug": "uttar-pradesh",
     "district_slug": "uttar-pradesh",
     "locality_en": "Uttar Pradesh",
@@ -1802,7 +1802,7 @@
   {
     "slug": "gurdwara-guru-nanak-satsang-sabha-izzat-nagar-bareilly-bareilly",
     "name_en": "Gurdwara Guru Nanak Satsang Sabha Izzat Nagar Bareilly",
-    "name_local": null,
+    "name_local": "ਗੁਰੂ ਨਾਨਾਕ ਸਤਸੰਗ ਸਭਾ ਇਜ਼ਤ ਨਗਰ ਬਰੇਲੀ",
     "state_slug": "uttar-pradesh",
     "district_slug": "bareilly",
     "locality_en": "Bareilly district",
@@ -1821,7 +1821,7 @@
   {
     "slug": "gurdwara-singh-sabha-lakhimpur-kheri-lakhimpur-kheri",
     "name_en": "Gurdwara Singh Sabha Lakhimpur Kheri",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਸਿੰਘ ਸਭਾ ਲਖੀਮਪੁਰ ਖੇਰੀ",
     "state_slug": "uttar-pradesh",
     "district_slug": "lakhimpur-kheri",
     "locality_en": "Lakhimpur Kheri district",
@@ -1840,7 +1840,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-puramufti-prayagraj-barabanki",
     "name_en": "Gurdwara Sri Guru  Singh Sabha Puramufti, Prayagraj",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਪੂਰਾਮੁਫਤੀ ਪ੍ਰਯਾਗਰਾਜ",
     "state_slug": "uttar-pradesh",
     "district_slug": "barabanki",
     "locality_en": "Barabanki district",
@@ -1859,7 +1859,7 @@
   {
     "slug": "gurdwara-pakki-sangat-uttar-pradesh",
     "name_en": "Gurdwara Pakki Sangat",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਪੱਕੀ ਸੰਗਤ",
     "state_slug": "uttar-pradesh",
     "district_slug": "uttar-pradesh",
     "locality_en": "Uttar Pradesh",
@@ -1878,7 +1878,7 @@
   {
     "slug": "gurdwara-sahib-old-kavi-nagar-ghaziabad",
     "name_en": "Gurdwara Sahib Old Kavi Nagar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਪੁਰਾਣਾ ਕਵੀ ਨਗਰ",
     "state_slug": "uttar-pradesh",
     "district_slug": "ghaziabad",
     "locality_en": "Ghaziabad district",
@@ -1925,7 +1925,7 @@
   {
     "slug": "gurdwara-bhai-banno-ji-kanpur-kanpur-nagar",
     "name_en": "Gurdwara Bhai Banno Ji Kanpur",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਭਾਈ ਬੰਨੋ ਜੀ ਕਾਨਪੁਰ",
     "state_slug": "uttar-pradesh",
     "district_slug": "kanpur-nagar",
     "locality_en": "Kanpur Nagar District",
@@ -1944,7 +1944,7 @@
   {
     "slug": "gurdwara-manji-sahib-agra-agra",
     "name_en": "Gurdwara Manji Sahib Agra",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਮੰਜੀ ਸਾਹਿਬ ਆਗਰਾ",
     "state_slug": "uttar-pradesh",
     "district_slug": "agra",
     "locality_en": "Agra district",
@@ -1963,7 +1963,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-manak-nagar-lucknow",
     "name_en": "Gurdwara Sri Guru Singh Sabha Manak Nagar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਮਾਲਕ ਨਗਰ",
     "state_slug": "uttar-pradesh",
     "district_slug": "lucknow",
     "locality_en": "Lucknow district",
@@ -1982,7 +1982,7 @@
   {
     "slug": "gurdwara-singh-sabha-sitapur-sitapur",
     "name_en": "Gurdwara Singh Sabha Sitapur",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਿੰਘ ਸਭਾ ਸੀਤਾਪੁਰ",
     "state_slug": "uttar-pradesh",
     "district_slug": "sitapur",
     "locality_en": "Sitapur",
@@ -2001,7 +2001,7 @@
   {
     "slug": "gurdwara-sri-guru-nanak-bag-bijnor",
     "name_en": "Gurdwara sri Guru Nanak Bag",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਬਾਗ਼",
     "state_slug": "uttar-pradesh",
     "district_slug": "bijnor",
     "locality_en": "Bijnor district",
@@ -2020,7 +2020,7 @@
   {
     "slug": "gurdwara-sangatpura-rampur-kalan-shahjahanpur",
     "name_en": "Gurdwara Sangatpura Rampur Kalan",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸੰਗਤਪੁਰਾ ਰਾਮਪੁਰ ਕਲਾਂ",
     "state_slug": "uttar-pradesh",
     "district_slug": "shahjahanpur",
     "locality_en": "Shahjahanpur district",
@@ -2039,7 +2039,7 @@
   {
     "slug": "gurdwara-shri-guru-singh-sabha-numaish-camp-muzaffarnagar-muzaffarnagar",
     "name_en": "Gurdwara Shri Guru Singh Sabha Numaish Camp Muzaffarnagar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦੁਆਰਾ ਸ਼੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਨੁਮਾਇਸ਼ ਕੈਂਪ ਮੁਜ਼ੱਫਰਨਗਰ",
     "state_slug": "uttar-pradesh",
     "district_slug": "muzaffarnagar",
     "locality_en": "Muzaffarnagar district",
@@ -2344,7 +2344,7 @@
   {
     "slug": "gurdwara-mai-than-agra-agra",
     "name_en": "Gurdwara Mai Than Agra",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਮਾਈ ਥਾਨ ਆਗਰਾ",
     "state_slug": "uttar-pradesh",
     "district_slug": "agra",
     "locality_en": "Agra district",

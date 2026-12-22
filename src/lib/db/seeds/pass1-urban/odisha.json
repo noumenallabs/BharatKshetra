@@ -2134,7 +2134,7 @@
   {
     "slug": "gurdwara-bauli-math-sahib-puri",
     "name_en": "Gurdwara Bauli Math Sahib",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਬਾਉਲ਼ੀ ਮਠ ਸਾਹਿਬ",
     "state_slug": "odisha",
     "district_slug": "puri",
     "locality_en": "Puri district",
@@ -2153,7 +2153,7 @@
   {
     "slug": "gurdwara-aarti-sahib-puri",
     "name_en": "Gurdwara Aarti Sahib",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਆਰਤੀ ਸਾਹਿਬ",
     "state_slug": "odisha",
     "district_slug": "puri",
     "locality_en": "Puri district",
@@ -2199,7 +2199,7 @@
   {
     "slug": "gurdwara-singh-sabha-bhubneshwar-bhubaneswar",
     "name_en": "Gurdwara Singh Sabha Bhubneshwar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਿੰਘ ਸਭਾ ਭੁਬਨੇਸ਼ਵਰ",
     "state_slug": "odisha",
     "district_slug": "bhubaneswar",
     "locality_en": "Bhubaneswar",
@@ -2218,7 +2218,7 @@
   {
     "slug": "gurdwara-guru-nanak-datan-sahib-cuttack-cuttack",
     "name_en": "Gurdwara Guru Nanak Datan Sahib Cuttack",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਕ ਦਾਤਾ ਸਾਹਿਬ ਕੱਟਕ",
     "state_slug": "odisha",
     "district_slug": "cuttack",
     "locality_en": "Cuttack district",
@@ -2237,7 +2237,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-semiliguda-semiliguda",
     "name_en": "Gurdwara Sri Guru Singh Sabha Semiliguda",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ  ਸਭਾ  ਸੈਮਿਲੀਗੁੜਾ",
     "state_slug": "odisha",
     "district_slug": "semiliguda",
     "locality_en": "Semiliguda",
@@ -2256,7 +2256,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-rourkela-rourkela-municipal-corporation-ar",
     "name_en": "Gurdwara Sri Guru Singh Sabha Rourkela",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਰੌੜਕੇਲਾ",
     "state_slug": "odisha",
     "district_slug": "rourkela-municipal-corporation-area",
     "locality_en": "Rourkela Municipal Corporation area",
@@ -2405,7 +2405,7 @@
   {
     "slug": "gurdwara-south-balanda-angul",
     "name_en": "Gurdwara South Balanda",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਊਥ ਬਲੰਦਾ",
     "state_slug": "odisha",
     "district_slug": "angul",
     "locality_en": "Angul district",
@@ -2424,7 +2424,7 @@
   {
     "slug": "gurdwara-sahib-talcher-talcher-subdivision",
     "name_en": "Gurdwara Sahib Talcher",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਤਾਲਚਰ",
     "state_slug": "odisha",
     "district_slug": "talcher-subdivision",
     "locality_en": "Talcher subdivision",
@@ -2443,7 +2443,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-garposh-sambalpur",
     "name_en": "Gurdwara Sri Guru Singh Sabha Garposh",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਗਾਰਪੋਸ਼",
     "state_slug": "odisha",
     "district_slug": "sambalpur",
     "locality_en": "Sambalpur district",
@@ -4679,7 +4679,15 @@
     "historical_claim": "According to regional tradition, the stone image of Radhakanta at the math was brought from Kanchi by Gajapati King Purushottama Deva, and the Gambhira room dates to Chaitanya Mahaprabhu's 16th-century residence in Puri.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Radhakanta_Math",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Radhakanta_Math",
+        "quote": "The stone idol of the presiding deity Radhakanta is said to have been brought from Kanchi by King Purushottama Deva.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "siddha-bakula-puri",

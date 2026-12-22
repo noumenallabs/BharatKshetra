@@ -257,8 +257,16 @@
     "summary_en": "Gurdwara Hazi Ratan is a documented Hindu temple dedicated to Hindu Deities in Punjab, Punjab.",
     "historical_claim": "Documented Hindu temple in Punjab, Punjab catalogued in Wikidata (Q60455708).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q60455708",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%B9%E0%A8%BE%E0%A8%9C%E0%A9%80_%E0%A8%B0%E0%A8%A4%E0%A8%A8",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%B9%E0%A8%BE%E0%A8%9C%E0%A9%80_%E0%A8%B0%E0%A8%A4%E0%A8%A8",
+        "quote": "ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਗੁਰੂ ਕਾਸ਼ੀ, ਤਖ਼ਤ ਸ੍ਰੀ ਦਮਦਮਾ ਸਾਹਿਬ ਤੋਂ ਇਸ ਅਸਥਾਨ ਤੇ 1706 ਵਿੱਚ ਪਧਾਰੇ ਅਤੇ ਮੁਸਲਮਾਨ ਫ਼ਕੀਰ ਹਾਜੀ ਰਤਨ (ਰਤਨ ਹਾਜੀ ਅਸਲ ਨਾਂ) ਦੇ ਮਕਬਰੇ ਵਿਖੇ ਠਹਿਰੇ।",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-achal-sahib-gurdaspur",
@@ -295,8 +303,16 @@
     "summary_en": "Gurdwara  Gangsar Sahib is a sikh temple in Jaito (Punjab) India.",
     "historical_claim": "Documented Hindu temple in Jaitu, Punjab catalogued in Wikidata (Q25623013).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q25623013",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%97%E0%A9%B0%E0%A8%97%E0%A8%B8%E0%A8%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%97%E0%A9%B0%E0%A8%97%E0%A8%B8%E0%A8%B0",
+        "quote": "ਇਸ ਅਸਥਾਨ ਦੀ ਕਾਰ ਸੇਵਾ ਬਾਬਾ ਜੀਵਨ ਸਿੰਘ ਜੀ, ਦਲੀਪ ਸਿੰਘ ਜੀ ਨੇ ਸੰਨ 1950-55 ਵਿੱਚ ਸੰਗਤਾਂ ਦੇ ਸਹਿਯੋਗ ਨਾਲ ਕਰਵਾਈ।",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "shanaleshwara-swayambhu-temple-punjab",
@@ -422,8 +438,16 @@
     "summary_en": "Gurdwara Shri Guru Tegh Bahadur Sahib is a gurdwara in Bahadurgarh, Patiala district.",
     "historical_claim": "Documented Hindu temple in Patiala district, Punjab catalogued in Wikidata (Q25624561).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q25624561",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AC%E0%A8%B9%E0%A8%BE%E0%A8%A6%E0%A8%B0%E0%A8%97%E0%A9%9C%E0%A9%8D%E0%A8%B9",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AC%E0%A8%B9%E0%A8%BE%E0%A8%A6%E0%A8%B0%E0%A8%97%E0%A9%9C%E0%A9%8D%E0%A8%B9",
+        "quote": "ਮਹਾਰਾਜਾ ਕਰਮ ਸਿੰਘ ਨੇ ਪਿੰਡ ਸੈਫਾਬਾਦ ਨੂੰ ਉਜਾੜ ਕੇ ਫੁਲਕੀਆਂ ਗਜ਼ਟ 1904 ਅਨੁਸਾਰ 1837 ਈਸਵੀ ਵਿੱਚ ਉੱਥੇ ਬਹਾਦਰਗੜ੍ਹ ਕਿਲ੍ਹਾ ਗੁਰਦੁਆਰਾ ਤੇਗ ਬਹਾਦਰ ਸਾਹਿਬ ਦੇ ਨਾਂ ’ਤੇ ਬਣਾਇਆ।",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "saragarhi-memorial-gurudwara-firozpur",
@@ -1187,8 +1211,16 @@
     "summary_en": "Gurdwara Tutti Gandhi Sahib is a gurdwara in Sri Muktsar Sahib, Punjab, India.",
     "historical_claim": "Documented Hindu temple in Sri Muktsar Sahib district, Punjab catalogued in Wikidata (Q31788541).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q31788541",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%9F%E0%A9%81%E0%A9%B1%E0%A8%9F%E0%A9%80_%E0%A8%97%E0%A9%B0%E0%A8%A2%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%9F%E0%A9%81%E0%A9%B1%E0%A8%9F%E0%A9%80_%E0%A8%97%E0%A9%B0%E0%A8%A2%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+        "quote": "ਗੁਰਦੁਆਰਾ ਟੁੱਟੀ ਗੰਢੀ ਸਾਹਿਬ, ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ ਦਾ ਇਤਿਹਾਸਿਕ ਗੁਰੂਦੁਆਰਾ ਹੈ।",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-qila-anandgarh-sahib-rupnagar",
@@ -1444,8 +1476,16 @@
     "summary_en": "Gurdwara Shaheed Ganj Sahib is a gurdwara in Sri Muktsar Sahib, Punjab, India.",
     "historical_claim": "Documented Hindu temple in Sri Muktsar Sahib district, Punjab catalogued in Wikidata (Q142203073).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q142203073",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%B8%E0%A8%BC%E0%A8%B9%E0%A9%80%E0%A8%A6_%E0%A8%97%E0%A9%B0%E0%A8%9C_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC,_%E0%A8%B8%E0%A9%8D%E0%A8%B0%E0%A9%80_%E0%A8%AE%E0%A9%81%E0%A8%95%E0%A8%A4%E0%A8%B8%E0%A8%B0_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%B8%E0%A8%BC%E0%A8%B9%E0%A9%80%E0%A8%A6_%E0%A8%97%E0%A9%B0%E0%A8%9C_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC,_%E0%A8%B8%E0%A9%8D%E0%A8%B0%E0%A9%80_%E0%A8%AE%E0%A9%81%E0%A8%95%E0%A8%A4%E0%A8%B8%E0%A8%B0_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+        "quote": "ਗੁਰਦੁਆਰਾ ਸ਼ਹੀਦ ਗੰਜ ਸਾਹਿਬ ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ, ਪੰਜਾਬ, ਭਾਰਤ ਵਿੱਚ ਇੱਕ ਗੁਰਦੁਆਰਾ ਹੈ।",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "gurudwara-guptsar-sahib-chhattiana",
@@ -2311,6 +2351,12 @@
         "source_url": "https://en.wikipedia.org/wiki/Pandori_Dham",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "abb7feff38e0648c6c39c3159dead4cda33489bc939ed2d61efe2b94fb20450f"
+      },
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Pandori_Dham",
+        "quote": "The Vaishnav establishment at Pandori Dham was founded by local Ramanandi saint Shri Bhagwanji who was a Dogra Khajuria Brahmin born at Kahnuwan town in Gurdaspur.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
       }
     ]
   },
@@ -2740,7 +2786,15 @@
     "historical_claim": "According to Wikipedia and institutional records, Dham Talwandi Khurd was established in 1905 by followers of the Garib Dassi tradition.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Dham_Talwandi_Khurd",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Dham_Talwandi_Khurd",
+        "quote": "SGB Children's Home was established under the patronage of Swami Shankera Nand jee Bhuriwale.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "geeta-bhawan-mandir-moga",

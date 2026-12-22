@@ -495,7 +495,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-gopinath-nagar-kamrup-metropolitan",
     "name_en": "Gurdwara Sri Guru Singh Sabha Gopinath Nagar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਗੋਪੀਨਾਥ ਨਗਰ",
     "state_slug": "assam",
     "district_slug": "kamrup-metropolitan",
     "locality_en": "Kamrup Metropolitan district",
@@ -514,7 +514,7 @@
   {
     "slug": "gurdwara-sahib-singh-sabha-barkola-assam",
     "name_en": "Gurdwara Sahib Singh Sabha Barkola",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਸਿੰਘ ਸਭਾ ਬਰਕੋਲਾ",
     "state_slug": "assam",
     "district_slug": "assam",
     "locality_en": "Assam",
@@ -533,7 +533,7 @@
   {
     "slug": "gurdwara-singh-sabha-hatipara-assam",
     "name_en": "Gurdwara Singh Sabha Hatipara",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਿੰਘ ਸਭਾ ਹਾਤੀਪਾੜਾ",
     "state_slug": "assam",
     "district_slug": "assam",
     "locality_en": "Assam",
@@ -552,7 +552,7 @@
   {
     "slug": "gurdwara-sahib-lanka-assam-hojai",
     "name_en": "Gurdwara Sahib Lanka Assam",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਲੰਕਾ ਅਸਾਮ",
     "state_slug": "assam",
     "district_slug": "hojai",
     "locality_en": "Hojai district",
@@ -571,7 +571,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-nagaon-nagaon",
     "name_en": "Gurdwara Sri Guru Singh Sabha Nagaon",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਨੇਗਾਓਂ",
     "state_slug": "assam",
     "district_slug": "nagaon",
     "locality_en": "Nagaon",
@@ -590,7 +590,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-maligaon-assam",
     "name_en": "Gurdwara Sri Guru Singh Sabha Maligaon",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਮਾਲੇਗਾਂਓ",
     "state_slug": "assam",
     "district_slug": "assam",
     "locality_en": "Assam",
@@ -609,7 +609,7 @@
   {
     "slug": "gurdwara-mata-ji-chaparmukh-assam",
     "name_en": "Gurdwara Mata Ji Chaparmukh",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਮਾਤਾ ਜੀ ਛਾਪਰਮੁਖ",
     "state_slug": "assam",
     "district_slug": "assam",
     "locality_en": "Assam",
@@ -3215,7 +3215,15 @@
     "historical_claim": "Documented in geographic surveys of Borbheta in Jorhat, the namghar continues the Neo-Vaishnavite congregational institution pioneered in Assam by Srimanta Sankardev and Madhavdev.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Namghar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Namghar",
+        "quote": "He established the first Naamghar at Bordowa in Nagaon district.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "tarajan-sammilan-pujamandir-jorhat",

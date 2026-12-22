@@ -611,7 +611,7 @@
   {
     "slug": "gurdwara-sahib-chacha-phagu-mal-ji-sasaram-rohtas",
     "name_en": "Gurdwara Sahib Chacha Phagu Mal ji Sasaram",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਚਾਚਾ ਫੱਗੂ ਮੱਲ ਜੀ ਸਾਸਾਰਾਮ",
     "state_slug": "bihar",
     "district_slug": "rohtas",
     "locality_en": "Rohtas district",
@@ -630,7 +630,7 @@
   {
     "slug": "gurdwara-badi-sangat-varanasi-varanasi",
     "name_en": "Gurdwara Badi Sangat Varanasi",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਬੜੀ ਸੰਗਤ ਬਨਾਰਸ",
     "state_slug": "bihar",
     "district_slug": "varanasi",
     "locality_en": "Varanasi district",
@@ -649,7 +649,7 @@
   {
     "slug": "gurdwar-sri-guru-singh-sabha-gaya-gaya",
     "name_en": "Gurdwar Sri Guru Singh Sabha Gaya",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਗਯਾ",
     "state_slug": "bihar",
     "district_slug": "gaya",
     "locality_en": "Gaya district",
@@ -3225,7 +3225,15 @@
     "historical_claim": "Documented in Mithila regional gazetteers and Wikipedia as a historic Shaiva pilgrimage centre in Sheohar district associated in local tradition with the Mahabharata and Ramayana narratives.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Dekuli_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Dekuli_Dham",
+        "quote": "According to the English Gazette published in 1956, Dekuli Dham is situated between the Pashupatinath of Nepal and the Harihar Kshetra of India.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "haleshwar-sthan-sitamarhi",

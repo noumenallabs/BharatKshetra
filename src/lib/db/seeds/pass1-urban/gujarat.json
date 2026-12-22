@@ -898,7 +898,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-nadiad-kheda",
     "name_en": "Gurdwara Sri Guru Singh Sabha Nadiad",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਨਦੀਆਦ",
     "state_slug": "gujarat",
     "district_slug": "kheda",
     "locality_en": "Kheda district",
@@ -917,7 +917,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-ahemdabad-ahmedabad",
     "name_en": "Gurdwara Sri Guru Singh Sabha Ahemdabad",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਅਹਿਮਦਾਬਾਦ",
     "state_slug": "gujarat",
     "district_slug": "ahmedabad",
     "locality_en": "Ahmedabad district",
@@ -936,7 +936,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-anand-anand",
     "name_en": "Gurdwara Sri Guru Singh Sabha Anand",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ਼੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਅਨੰਦ",
     "state_slug": "gujarat",
     "district_slug": "anand",
     "locality_en": "Anand district",
@@ -955,7 +955,7 @@
   {
     "slug": "shri-guru-ram-das-gurdwara-kuber-nagar-ahmedabad",
     "name_en": "Shri Guru Ram Das Gurdwara Kuber Nagar",
-    "name_local": null,
+    "name_local": "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਗੁਰਦਵਾਰਾ ਕੁਬੇਰ ਨਗਰ",
     "state_slug": "gujarat",
     "district_slug": "ahmedabad",
     "locality_en": "Ahmedabad district",
@@ -974,7 +974,7 @@
   {
     "slug": "shri-guru-nanak-singh-sabha-gandhidham-gandhidham",
     "name_en": "Shri Guru Nanak Singh Sabha, Gandhidham",
-    "name_local": null,
+    "name_local": "ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਸਿੰਘ ਸਭਾ  ਗਾਂਧੀਧਾਮ",
     "state_slug": "gujarat",
     "district_slug": "gandhidham",
     "locality_en": "Gandhidham",
@@ -4398,8 +4398,16 @@
     "summary_en": "Dhareshwar Mahadev Temple is a documented Hindu temple dedicated to Shiva in Himatnagar Taluka, Gujarat.",
     "historical_claim": "Documented Hindu temple in Himatnagar Taluka, Gujarat catalogued in Wikidata (Q18015117).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q18015117",
-    "official_url": null
+    "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%A7%E0%AA%BE%E0%AA%B0%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5,_%E0%AA%96%E0%AB%87%E0%AA%A1%E0%AA%BE%E0%AA%B5%E0%AA%BE%E0%AA%A1%E0%AA%BE",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%A7%E0%AA%BE%E0%AA%B0%E0%AB%87%E0%AA%B6%E0%AB%8D%E0%AA%B5%E0%AA%B0_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5,_%E0%AA%96%E0%AB%87%E0%AA%A1%E0%AA%BE%E0%AA%B5%E0%AA%BE%E0%AA%A1%E0%AA%BE",
+        "quote": "ધારેશ્વર મહાદેવ ગુજરાત રાજ્યના ઉત્તર ભાગમાં આવેલા હિંમતનગર તાલુકામાં આવેલા ખેડાવાડા ગામમાં સાબરમતી નદીના કિનારે મહાદેવનું એક મંદિર છે.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "roda-group-of-temples-himatnagar-taluka",

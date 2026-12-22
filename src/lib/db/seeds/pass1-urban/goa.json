@@ -4289,7 +4289,15 @@
     "historical_claim": "Established in the Dvaita Vedanta lineage of Jagadguru Madhvacharya with Narayanatirtha as its first pontiff and named after its third pontiff Jivottama Tirtha, the matha relocated from Madgao during Portuguese missionary persecution before settling at Partagali.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gokarna_Math",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Gokarna_Math",
+        "quote": "Shree Samsthana Gokarn Partagali Jeevottam Math (श्री संस्थान गोकर्ण पर्तगाळी जीवोत्तम मठ) or Partagali Math ( also known as Gokarna Matha, Partagali Jivottama Math ) is the first Gaud Saraswat Mathas of the Dvaita order, a system established by Jagadguru Madhvacharya in the 13th century AD.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "shri-gaudapadacharya-math-kavale-north-goa",

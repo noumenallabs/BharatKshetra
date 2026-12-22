@@ -220,7 +220,7 @@
   {
     "slug": "gurdwara-sri-manji-sahib-ambala-ambala",
     "name_en": "Gurdwara Sri  Manji Sahib Ambala",
-    "name_local": null,
+    "name_local": "ਗੁਰਦੁਆਰਾ ਸ੍ਰੀ ਮੰਜੀ ਸਾਹਿਬ ਅੰਬਾਲਾ",
     "state_slug": "haryana",
     "district_slug": "ambala",
     "locality_en": "Ambala district",
@@ -233,8 +233,16 @@
     "summary_en": "Gurdwara Sri  Manji Sahib Ambala is a gurdwara in Ambala district.",
     "historical_claim": "Documented Hindu temple in Ambala district, Haryana catalogued in Wikidata (Q25624733).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q25624733",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AE%E0%A9%B0%E0%A8%9C%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC_(%E0%A8%85%E0%A9%B0%E0%A8%AC%E0%A8%BE%E0%A8%B2%E0%A8%BE)",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AE%E0%A9%B0%E0%A8%9C%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC_(%E0%A8%85%E0%A9%B0%E0%A8%AC%E0%A8%BE%E0%A8%B2%E0%A8%BE)",
+        "quote": "allaboutsikhs.com ਤੇ ਗੁਰਦੁਆਰਾ ਮੰਜੀ ਸਾਹਿਬ (ਅੰਬਾਲਾ) ਦੇ ਬਾਰੇ Archived 2010-12-06 at the Wayback Machine.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "ranila-haryana",
@@ -267,7 +275,7 @@
   {
     "slug": "gurdwara-manji-sahib-karnal",
     "name_en": "Gurdwara Manji Sahib",
-    "name_local": null,
+    "name_local": "ਗੁਰਦੁਆਰਾ ਮੰਜੀ ਸਾਹਿਬ",
     "state_slug": "haryana",
     "district_slug": "karnal",
     "locality_en": "Karnal district",
@@ -280,8 +288,16 @@
     "summary_en": "Gurdwara Manji Sahib is a gurdwara in Karnal district.",
     "historical_claim": "Documented Hindu temple in Karnal district, Haryana catalogued in Wikidata (Q25624734).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q25624734",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AE%E0%A9%B0%E0%A8%9C%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC_(%E0%A8%95%E0%A8%B0%E0%A8%A8%E0%A8%BE%E0%A8%B2)",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AE%E0%A9%B0%E0%A8%9C%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC_(%E0%A8%95%E0%A8%B0%E0%A8%A8%E0%A8%BE%E0%A8%B2)",
+        "quote": "ਇਹ ਗੁਰਦੁਆਰਾ ਉਸ ਜਗਾ ਤੇ ਬਣਿਆ ਹੈ, ਜਿਥੇ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਆਪਣੀ ਪਹਿਲੀ ਉਦਾਸੀ ਦੇ ਦੋਰਾਨ ਰਹੇ ਸਨ।",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "bhuteshwar-temple-haryana",
@@ -465,7 +481,7 @@
   {
     "slug": "gurdwara-guru-gobind-singh-patshahi-dasveen-sirsa",
     "name_en": "Gurdwara Guru Gobind Singh Patshahi Dasveen",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਪਾਤਸ਼ਾਹੀ ਦਸਵੀਂ",
     "state_slug": "haryana",
     "district_slug": "sirsa",
     "locality_en": "Sirsa District",
@@ -484,7 +500,7 @@
   {
     "slug": "gurdwara-sahib-kartarpura-yamunanagar",
     "name_en": "Gurdwara Sahib Kartarpura",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਕਰਤਾਰਪੁਰ",
     "state_slug": "haryana",
     "district_slug": "yamunanagar",
     "locality_en": "Yamunanagar district",
@@ -503,7 +519,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-sector-15-faridabad",
     "name_en": "Gurdwara Sri Guru Singh Sabha Sector 15",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਸੈਕਟਰ 15",
     "state_slug": "haryana",
     "district_slug": "faridabad",
     "locality_en": "Faridabad district",
@@ -522,7 +538,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-sector-17-jagadhri-yamunanagar",
     "name_en": "Gurdwara Sri Guru Singh Sabha Sector 17 Jagadhri",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਸੈਕਟਰ 17 ਜਗਾਧਰੀ",
     "state_slug": "haryana",
     "district_slug": "yamunanagar",
     "locality_en": "Yamunanagar district",
@@ -541,7 +557,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-model-town-yamunanagar",
     "name_en": "Gurdwara Sri Guru Singh Sabha Model Town",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਮਾਡਲ ਟਾਊਨ",
     "state_slug": "haryana",
     "district_slug": "yamunanagar",
     "locality_en": "Yamunanagar district",
@@ -560,7 +576,7 @@
   {
     "slug": "sant-pura-gurdwara-yamunanagar",
     "name_en": "Sant Pura Gurdwara",
-    "name_local": null,
+    "name_local": "ਸੰਤਪੁਰਾ ਗੁਰਦਵਾਰਾ",
     "state_slug": "haryana",
     "district_slug": "yamunanagar",
     "locality_en": "Yamunanagar district",
@@ -579,7 +595,7 @@
   {
     "slug": "gurdwara-chilla-sahib-patshahi-1-sirsa",
     "name_en": "Gurdwara Chilla Sahib Patshahi 1",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਚਿੱਲਾ ਸਾਹਿਬ ਪਾਤਸ਼ਾਹੀ ਪਹਿਲੀ",
     "state_slug": "haryana",
     "district_slug": "sirsa",
     "locality_en": "Sirsa District",
@@ -598,7 +614,7 @@
   {
     "slug": "gurdwara-manji-sahib-patshahi-nauvin-sudhal-yamunanagar",
     "name_en": "Gurdwara Manji Sahib Patshahi Nauvin Sudhal",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਮੰਜੀ ਸਾਹਿਬ ਪਾਤਸ਼ਾਹੀ ਨੌਂਵੀਂ ਸੁਧਾਲ",
     "state_slug": "haryana",
     "district_slug": "yamunanagar",
     "locality_en": "Yamunanagar district",
@@ -699,7 +715,7 @@
   {
     "slug": "gurudwara-panjokhra-sahib-ambala-cantonment",
     "name_en": "Gurudwara Panjokhra Sahib",
-    "name_local": null,
+    "name_local": "ਗੁਰਦੁਆਰਾ ਪੰਜੋਖਰਾ ਸਾਹਿਬ",
     "state_slug": "haryana",
     "district_slug": "ambala-cantonment",
     "locality_en": "Ambala Cantonment",

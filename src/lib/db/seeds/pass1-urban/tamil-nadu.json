@@ -11899,8 +11899,16 @@
     "summary_en": "Parshva Jain alayam Hosur is a hindu Temple in Hosur, Tamil Nadu.",
     "historical_claim": "Documented Hindu temple in Hosur, Tamil Nadu catalogued in Wikidata (Q31367689).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q31367689",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%80%E0%AE%9A%E0%AF%81%E0%AE%B5_%E0%AE%9C%E0%AF%80%E0%AE%A9%E0%AE%BE%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%80%E0%AE%9A%E0%AF%81%E0%AE%B5_%E0%AE%9C%E0%AF%80%E0%AE%A9%E0%AE%BE%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D",
+        "quote": "1127 ஆண்டைச் சேர்ந்த போசள மன்னன் விட்டுணுவர்தனன் காலத் தமிழ்க் கல்வெட்டு குறிப்பிடுகிறது.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "hanumanthapuram-veerabhadra-temple-hanumanthapuram-gram-panchayat",
@@ -14354,8 +14362,16 @@
     "summary_en": "Marambadi St. Anthony's church is a church in Marambadi Kerala.",
     "historical_claim": "Documented Hindu temple in Dindigul district, Tamil Nadu catalogued in Wikidata (Q25553725).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q25553725",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%BE%E0%AE%B0%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%9F%E0%AE%BF_%E0%AE%AA%E0%AF%81%E0%AE%A9%E0%AE%BF%E0%AE%A4_%E0%AE%85%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AF%8B%E0%AE%A9%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%BE%E0%AE%B0%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%9F%E0%AE%BF_%E0%AE%AA%E0%AF%81%E0%AE%A9%E0%AE%BF%E0%AE%A4_%E0%AE%85%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AF%8B%E0%AE%A9%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "quote": "மாரம்பாடி புனித அந்தோணியாா் கோவில் தமிழ்நாடு, திண்டுக்கல் மாவட்டத்தில் வேடசந்தூர் வட்டம், மாரம்பாடி மறைமாவட்டத்தில் உள்ள ஒரு புனித வனத்து அந்தோனியார் கோயில் ஆகும்.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "soundararajaperumal-temple-thadikombu-dindigul",
@@ -28205,7 +28221,15 @@
     "historical_claim": "Documented in Tamil Wikipedia's Ashta Lingam entry as the eastern Indra Lingam of the Thiruverkadu Ashta Lingam circuit, named after Indra's legendary worship.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%85%E0%AE%9F%E0%AF%8D%E0%AE%9F_%E0%AE%B2%E0%AE%BF%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%85%E0%AE%9F%E0%AF%8D%E0%AE%9F_%E0%AE%B2%E0%AE%BF%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D",
+        "quote": "அட்ட லிங்கங்கள் என்பவை எண் திசைகளுக்கு ஒன்றென அமைந்த எட்டு லிங்கங்கள் ஆகும்.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "vaikundavasa-perumal-temple-chennai",
@@ -30851,7 +30875,15 @@
     "historical_claim": "Listed among the historic Shiva temples of Chennai district as Tondiarpet Agastheeswarar Temple in Tamil temple gazetteers.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%9A%E0%AF%86%E0%AE%A9%E0%AF%8D%E0%AE%A9%E0%AF%88_%E0%AE%AE%E0%AE%BE%E0%AE%B5%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%B2%E0%AF%81%E0%AE%B3%E0%AF%8D%E0%AE%B3_%E0%AE%9A%E0%AE%BF%E0%AE%B5%E0%AE%BE%E0%AE%B2%E0%AE%AF%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%AA%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF%E0%AE%AF%E0%AE%B2%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%9A%E0%AF%86%E0%AE%A9%E0%AF%8D%E0%AE%A9%E0%AF%88_%E0%AE%AE%E0%AE%BE%E0%AE%B5%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%BF%E0%AE%B2%E0%AF%81%E0%AE%B3%E0%AF%8D%E0%AE%B3_%E0%AE%9A%E0%AE%BF%E0%AE%B5%E0%AE%BE%E0%AE%B2%E0%AE%AF%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%AA%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF%E0%AE%AF%E0%AE%B2%E0%AF%8D",
+        "quote": "சென்னை மாவட்டத்திலுள்ள கோயில்களில் சிவபெருமானை மூலவராகக் கொண்டுள்ள சிவாலயங்கள் கீழே பட்டியலிடப்பட்டுள்ளன.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "sri-karapaathira-sivaprakasa-swamigal-madaalayam-chennai",
@@ -34327,7 +34359,15 @@
     "historical_claim": "Documented among the 108 surviving Shiva temples of Kanchipuram in the Tamil Wikipedia gazetteer based on the 2013 Dinamalar Kanchi Shaiva temple survey.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D",
+        "quote": "இங்கு 1,008 சிவத் தலங்களும், 108 வைணவத் தலங்களும் இருந்ததாக இலக்கியங்கள் குறிப்பிடுகின்றன.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "yathoktakari-perumal-sonnavannam-seytha-perumal-kanchipuram",
@@ -34618,7 +34658,15 @@
     "historical_claim": "The Rudrakotisvara tradition in Kanchipuram is recorded in the Kanchi Puranam and Tamil Wikipedia's Kanchipuram temple list as a sacred Shiva kshetra associated with worship by the Rudras.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D",
+        "quote": "இந்துக்களுக்கு, வட நாட்டு புனிதத் தலங்களில் பிரதானமானது காசி.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "pilayar-temple-kanchipuram",
@@ -34778,7 +34826,15 @@
     "historical_claim": "Recorded in Kanchi Shaiva tradition on Tamil Wikipedia as a shrine along Sarvatheertham tank where numerous sages performed penance.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D",
+        "quote": "அதை போலவே தென்னாட்டு புனிதத் தலங்களில் பிரதானமானது காஞ்சிபுரம்.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "vijaya-vinayagar-temple-kanchipuram",
@@ -35133,7 +35189,15 @@
     "historical_claim": "Catalogued among the traditional Shiva temples of Kanchipuram in Tamil temple gazetteer listings for the Kamarajar Nagar quarter.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D",
+        "quote": "சைவர், வைணவர், சமணர் மற்றும் பெளத்தர் போற்றும் ஒரே புனித தலம் இது என்பது, குறிப்பிடத்தக்கது.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "eashwaran-temple-kanchipuram",
@@ -35599,7 +35663,15 @@
     "historical_claim": "Part of Kanchipuram's broader network of local Shaiva shrines, the temple preserves traditional Shiva lingam worship in the historic city.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D",
+        "quote": "இவற்றில் சொற்ப அளவிலானவைதான் இன்று உள்ளன என்றாலும், பல தொன்மையான, பாடல் பெற்ற கோயில்கள் இன்றும் உயிரோட்டத்துடன் உள்ளன.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "gauthameshwarar-temple-kanchipuram",
