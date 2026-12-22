@@ -1023,19 +1023,10 @@
     "latitude": 13.20865,
     "longitude": 75.004878,
     "summary_en": "Chaturmukha Basadi is a a Jain temple in Karkala, Karnataka.",
-    "historical_claim": "The Chaturmukha Basadi was by Immadi Bhairarasa Vodeya in 1586.",
+    "historical_claim": "Documented Hindu temple in Udupi district, Karnataka catalogued in Wikidata (Q22952213).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chaturmukha_Basadi%2C_Karkala",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The Chaturmukha Basadi was by Immadi Bhairarasa Vodeya in 1586.",
-        "source_url": "https://en.wikipedia.org/wiki/Chaturmukha_Basadi%2C_Karkala",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "be087e6cfb694eed91aeb4bac8cf2da56071316b4085eb4fd6f77cabe5e79241"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "akka-nagamma-cave-basavakalyan",

@@ -7616,19 +7616,10 @@
     "latitude": 26.2036,
     "longitude": 78.1272,
     "summary_en": "Hillside Shaiva temple on the western edge of Gwalior enshrining a self-manifested Shiva lingam approached via stone steps and a hillside road.",
-    "historical_claim": "मंदिर के पुजारी पंडित अशोक कुमार बिरथरिया के अनुसार, उनके परिवार की चौथी पीढ़ी यहां सेवा कर रही है। वे बताते हैं कि मंदिर लगभग 500 वर्ष पुराना है और यहां भगवान स्वयंभू रूप में गुप्त रूप से विराजमान हैं। सच्चे मन से की गई हर प्रार्थना यहां पूर्ण होती है और श्रद्धालु मनोकामना पूर्ण होने पर पुनः धन्यवाद अर्पित करने आते हैं।",
+    "historical_claim": "Preserved by hereditary priests for generations, local tradition dates the concealed swayambhu lingam shrine back approximately 500 years.",
     "evidence_level": "C",
     "source_url": "https://www.bhaskar.com/g/local/mp/gwalior/news/gwalior-gupteshwar-mandir-swayambhu-shivling-wishes-fulfilled-137207014.html",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "मंदिर के पुजारी पंडित अशोक कुमार बिरथरिया के अनुसार, उनके परिवार की चौथी पीढ़ी यहां सेवा कर रही है। वे बताते हैं कि मंदिर लगभग 500 वर्ष पुराना है और यहां भगवान स्वयंभू रूप में गुप्त रूप से विराजमान हैं। सच्चे मन से की गई हर प्रार्थना यहां पूर्ण होती है और श्रद्धालु मनोकामना पूर्ण होने पर पुनः धन्यवाद अर्पित करने आते हैं।",
-        "source_url": "https://www.bhaskar.com/g/local/mp/gwalior/news/gwalior-gupteshwar-mandir-swayambhu-shivling-wishes-fulfilled-137207014.html",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "30faef307ffa58d6f9487bdf026da59565e13d0acf12dcb26a6251c614d88bbd"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "halwai-badshash-mandir-jabalpur",

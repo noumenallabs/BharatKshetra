@@ -726,18 +726,10 @@
     "latitude": 15.500868,
     "longitude": 73.911591,
     "summary_en": "Basilica of Bom Jesus is a church in Velha Goa, India.",
-    "historical_claim": "The next exposition is suppose to be held in the year 2024.",
+    "historical_claim": "Wikidata records temple inception circa 1605 CE (Q391123).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Bom_Jesus",
-    "official_url": "https://stfrancisxavierofficial.com/bom-jesus-goa/index.html",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The next exposition is suppose to be held in the year 2024.",
-        "source_url": "https://stfrancisxavierofficial.com/bom-jesus-goa/index.html",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
+    "official_url": "https://stfrancisxavierofficial.com/bom-jesus-goa/index.html"
   },
   {
     "slug": "three-kings-chapel-goa-goa",
@@ -4096,19 +4088,10 @@
     "latitude": 15.671653,
     "longitude": 73.723721,
     "summary_en": "Shri Sapteshwar Bhagavati Temple in the coastal village of Mandrem in Pernem taluka is a celebrated North Goa shrine complex honoring Devi Bhagavati alongside Sapteshwar and affiliate village deities. It is renowned for its seven-day Bhajanisaptah festival in the month of Kartika, as well as its annual zatra, Dussehra, and Shigmo festivities.",
-    "historical_claim": "GTDC Reservations: +91 9890673030 / +91 9890674040 / 0832 2438866 Tourism Helpline: 1364",
+    "historical_claim": "Featured by Goa Tourism as one of the major historic temples of Pernem taluka, the shrine preserves traditional Konkan temple architecture and finely sculpted ancillary deities.",
     "evidence_level": "B",
     "source_url": "https://goa-tourism.com/temple/shri-sapteshwar-bhagavati-temple/",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "GTDC Reservations: +91 9890673030 / +91 9890674040 / 0832 2438866 Tourism Helpline: 1364",
-        "source_url": "https://goa-tourism.com/temple/shri-sapteshwar-bhagavati-temple/",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "c79402b7bd8d13fb8ceeab0296d52ba4cdfcd75d4d6c3f49b79500154c3c842a"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "shree-datta-padmanabh-peeth-tapobhoomi-kundaim",

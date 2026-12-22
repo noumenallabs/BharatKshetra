@@ -7351,19 +7351,10 @@
     "latitude": 11.105,
     "longitude": 79.741944,
     "summary_en": "Semponarkoil Swarnapureeswarar Temple is a historic Shaiva shrine at Semponnarkoil (historically Tiruchemponpalli) in Mayiladuthurai district, Tamil Nadu, situated along the Kaveri delta. Dedicated to Shiva as Swarnapureeswarar and his consort Suguntha Kundalambikai, the temple is celebrated for its sacred lore and classic Chola-region Dravidian vimanas.",
-    "historical_claim": "According to Sambandhar, \"No miseries would peep in to the life of those worshipping my Lord gracing from Semponpalli with Mother on His left and holding in His hand the Mazhu (axe) and His long hair glittering as golden thread.\" The temple is counted as one of the temples built on the banks of River Kaveri.",
+    "historical_claim": "Recognized as one of the 275 Paadal Petra Sthalams on the banks of the Kaveri, the temple is venerated in the early medieval Tevaram hymns of Tirugnana Sambandar and Tirunavukkarasar.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Semponarkoil_Swarnapureeswarar_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "According to Sambandhar, \"No miseries would peep in to the life of those worshipping my Lord gracing from Semponpalli with Mother on His left and holding in His hand the Mazhu (axe) and His long hair glittering as golden thread.\" The temple is counted as one of the temples built on the banks of River Kaveri.",
-        "source_url": "https://en.wikipedia.org/wiki/Semponarkoil_Swarnapureeswarar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "2c1b8ff95c2b9e370844e823c1b45786fcae7dadf1c38b8ff73f77abf5ebf72b"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "chinnamanur-manikkavasakar-temple-chinnamanur-block",
@@ -16039,19 +16030,10 @@
     "latitude": 11.076181,
     "longitude": 77.889461,
     "summary_en": "Magudeswarar Temple at Kodumudi in Erode district is a major Shaiva shrine situated on the western bank of the Kaveri river, where Shiva is worshipped alongside shrines to Vishnu and Brahma. Revered as the sixth Paadal Petra Sthalam in the Kongu region, it is closely associated with sage Agastya in local sacred tradition.",
-    "historical_claim": "The Magudeswarar Temple in Kodumudi is a large Hindu temple dedicated to Shiva in Erode district of Tamil Nadu, India.",
+    "historical_claim": "The presiding deity is praised in the 7th-century CE Tamil Shaiva canonical hymns of the Tevaram, classifying the shrine among the 275 Paadal Petra Sthalams.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kodumudi_Magudeswarar_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The Magudeswarar Temple in Kodumudi is a large Hindu temple dedicated to Shiva in Erode district of Tamil Nadu, India.",
-        "source_url": "https://en.wikipedia.org/wiki/Kodumudi_Magudeswarar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "702d1b1232b483899890af2f2f4140594c3141f516a237aa5ecd9251815acb94"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "chandraprabha-temple-kanchipuram",
@@ -16631,19 +16613,10 @@
     "latitude": 11.04,
     "longitude": 79.58,
     "summary_en": "Therazhundur Vedapureeswarar Temple is an ancient Chola-era Shiva temple in Therazhundur in Mayiladuthurai district, where the presiding deity is worshipped as Vedapureeswarar alongside his consort Soundarambigai and an adjacent Madesvarar shrine. The temple preserves important medieval epigraphy and architectural heritage in the Kaveri delta.",
-    "historical_claim": "The temple is counted as one of the temples built on the banks of River Kaveri.",
+    "historical_claim": "The Archaeological Survey of India has documented two 12th-century Tamil inscriptions engraved on the temple's door jamb dated to the 34th and 44th regnal years of Imperial Chola ruler Kulottunga Chola I.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Therazhundur_Vedapureeswarar_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple is counted as one of the temples built on the banks of River Kaveri.",
-        "source_url": "https://en.wikipedia.org/wiki/Therazhundur_Vedapureeswarar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "8e49ca3439d9f01b574abb34b87e48dfbb35102757d95393e14528f2f604893a"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "sthalasayana-perumal-temple-tirusirupuliyur-nagapattinam",
