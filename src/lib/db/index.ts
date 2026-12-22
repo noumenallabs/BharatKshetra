@@ -475,7 +475,28 @@ export interface CorrectionSubmissionTable {
     | "rejected"
     | "duplicate"
     | "applied"
-    | "closed";
+    | "closed"
+    | "in_review";
+  reviewed_by: ColumnType<
+    string | null,
+    string | null | undefined,
+    string | null | undefined
+  >;
+  reviewed_at: ColumnType<
+    string | null,
+    string | null | undefined,
+    string | null | undefined
+  >;
+  notes: ColumnType<
+    string | null,
+    string | null | undefined,
+    string | null | undefined
+  >;
+  updated_at: ColumnType<
+    string | null,
+    string | null | undefined,
+    string | null | undefined
+  >;
   created_at: ColumnType<string, never, never>;
 }
 

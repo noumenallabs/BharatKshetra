@@ -15,22 +15,7 @@
  *   pnpm tsx scripts/ingest-sweep.ts --state all --connectors osm --max-ticks 20
  *   pnpm tsx scripts/ingest-sweep.ts --plan   # print what would run, no writes
  */
-import * as fs from "node:fs";
-import * as path from "node:path";
-
-// ── Minimal .env.local loader (no new dependencies) ─────────────────────────
-function loadEnvLocal(): void {
-  const p = path.join(process.cwd(), ".env.local");
-  if (!fs.existsSync(p)) return;
-  for (const line of fs.readFileSync(p, "utf8").split("\n")) {
-    const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
-    if (!m || process.env[m[1]] !== undefined) continue;
-    let v = m[2].trim();
-    if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
-    process.env[m[1]] = v;
-  }
-}
-loadEnvLocal();
+import "./lib/load-env";
 
 import { handleImportProcess } from "../src/lib/ingest/jobs/import-process";
 import { getWatermark } from "../src/lib/ingest/watermark";

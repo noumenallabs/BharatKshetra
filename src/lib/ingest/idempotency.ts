@@ -1,5 +1,8 @@
 import crypto from "node:crypto";
 import { getDb } from "@/lib/db";
+import { createModuleLogger } from "@/lib/logger";
+
+const log = createModuleLogger("ingest:idempotency");
 
 /**
  * Canonical payload checksum: sha256 over the JSON-serialized payload.
@@ -75,7 +78,6 @@ export async function markProcessed(connector: string, externalId: string, check
   // Durability is via audit_events written in upsertDraft; this is a no-op trace hook.
   // We keep the function for future per-externalId table if needed.
   try {
-    const { logStructured } = await import("@/lib/observability/telemetry");
-    logStructured("INFO", "ingest:markProcessed", { connector, externalId, checksum: checksum.slice(0,16) });
+    log.info({ connector, externalId, checksum: checksum.slice(0,16) }, "ingest:markProcessed");
   } catch {}
 }

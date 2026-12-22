@@ -10,6 +10,7 @@ import {
   STORAGE_KEY_V2,
   type ExportableTemple,
   type StorageLike,
+  addDayInState,
   addSaveInState,
   buildItineraryJson,
   buildItineraryMarkdown,
@@ -20,17 +21,23 @@ import {
   deleteListInState,
   getActiveList,
   getAllSavedTempleIds,
+  getListDays,
   getTempleNote,
   isTempleSavedInList,
   isTempleVisitedInList,
   isValidV2State,
   loadAndMigrateState,
+  moveStopToDayInState,
   moveTempleToListInState,
   registerTempleIdentityInState,
+  removeDayInState,
   removeSaveFromAllListsInState,
   removeSaveInState,
+  renameDayInState,
   renameListInState,
   reorderSavedInState,
+  reorderStopInDaysInState,
+  sanitizeV2State,
   setActiveListInState,
   setCustomNoteInState,
   setVisitedInState,
@@ -435,5 +442,206 @@ describe("saved-places v2 store: JSON & Markdown exports", () => {
     assert.match(md, /### 2\. Sri Kalahasteeswara Temple/);
     assert.match(md, /\[ \] Want to Visit/);
     assert.match(md, /Rahu-Ketu puja at 7:30 AM/);
+  });
+});
+
+describe("saved-places v2 store: multi-day itinerary buckets", () => {
+  it("migrates legacy v2 payloads without days cleanly into Day 1 preserving stops and visited flags", () => {
+    const legacyV2 = {
+      v: 2 as const,
+      activeListId: "default",
+      lists: [
+        {
+          id: "default",
+          name: "My Pilgrimage",
+          templeIds: ["t1", "t2", "t3"],
+          visited: { t1: true, t3: true },
+          createdAt: "2026-01-01T00:00:00Z",
+          updatedAt: "2026-01-02T00:00:00Z",
+        },
+      ],
+      notes: { t2: "Morning darshan" },
+      aliases: {},
+      updatedAt: "2026-01-02T00:00:00Z",
+    };
+
+    const sanitized = sanitizeV2State(legacyV2);
+    const list = sanitized.lists[0];
+    assert.deepEqual(list.templeIds, ["t1", "t2", "t3"]);
+    assert.equal(list.visited["t1"], true);
+    assert.equal(list.visited["t3"], true);
+    assert.ok(Array.isArray(list.days));
+    assert.equal(list.days!.length, 1);
+    assert.equal(list.days![0].id, "day-1");
+    assert.equal(list.days![0].title, "Day 1");
+    assert.deepEqual(list.days![0].templeIds, ["t1", "t2", "t3"]);
+  });
+
+  it("supports adding, renaming, and removing empty days while rejecting removal of non-empty or last day", () => {
+    let state = createEmptyState("2026-01-01T00:00:00Z");
+    state = addSaveInState(state, "t1");
+    state = addSaveInState(state, "t2");
+
+    // Add Day 2 and custom Day 3
+    state = addDayInState(state);
+    state = addDayInState(state, "Day 3: Return");
+    let days = getListDays(getActiveList(state));
+    assert.equal(days.length, 3);
+    assert.equal(days[1].title, "Day 2");
+    assert.equal(days[2].title, "Day 3: Return");
+
+    // Rename Day 2 (blank rename is a no-op)
+    assert.equal(renameDayInState(state, days[1].id, "   "), state);
+    state = renameDayInState(state, days[1].id, "Day 2: Rayalaseema");
+    days = getListDays(getActiveList(state));
+    assert.equal(days[1].title, "Day 2: Rayalaseema");
+
+    // Cannot remove Day 1 because it is non-empty
+    const nonEmptyUnchanged = removeDayInState(state, days[0].id);
+    assert.equal(nonEmptyUnchanged, state);
+
+    // Can remove empty Day 3 and Day 2
+    state = removeDayInState(state, days[2].id);
+    state = removeDayInState(state, days[1].id);
+    days = getListDays(getActiveList(state));
+    assert.equal(days.length, 1);
+
+    // Cannot remove the only remaining day even if empty
+    state = clearActiveListInState(state);
+    assert.equal(removeDayInState(state, "day-1"), state);
+  });
+
+  it("moves stops across days and reorders within/across days while keeping templeIds synchronized", () => {
+    let state = createEmptyState("2026-01-01T00:00:00Z");
+    state = addSaveInState(state, "t1");
+    state = addSaveInState(state, "t2");
+    state = addSaveInState(state, "t3");
+    state = addDayInState(state); // day-2
+
+    // Move t2 to Day 2
+    state = moveStopToDayInState(state, "t2", "day-2");
+    let list = getActiveList(state);
+    assert.deepEqual(list.days![0].templeIds, ["t1", "t3"]);
+    assert.deepEqual(list.days![1].templeIds, ["t2"]);
+    assert.deepEqual(list.templeIds, ["t1", "t3", "t2"]);
+
+    // Move t3 to Day 2 at index 0 (before t2)
+    state = reorderStopInDaysInState(state, "day-1", 1, "day-2", 0);
+    list = getActiveList(state);
+    assert.deepEqual(list.days![0].templeIds, ["t1"]);
+    assert.deepEqual(list.days![1].templeIds, ["t3", "t2"]);
+    assert.deepEqual(list.templeIds, ["t1", "t3", "t2"]);
+
+    // Reorder within Day 2 (swap t3 and t2)
+    state = reorderStopInDaysInState(state, "day-2", 0, "day-2", 1);
+    list = getActiveList(state);
+    assert.deepEqual(list.days![1].templeIds, ["t2", "t3"]);
+    assert.deepEqual(list.templeIds, ["t1", "t2", "t3"]);
+
+    // Persisting and reloading via localStorage preserves day buckets
+    const storage = createMemoryStorage({
+      [STORAGE_KEY_V2]: JSON.stringify(state),
+    });
+    const reloaded = loadAndMigrateState(storage);
+    const reloadedDays = getListDays(getActiveList(reloaded));
+    assert.equal(reloadedDays.length, 2);
+    assert.deepEqual(reloadedDays[0].templeIds, ["t1"]);
+    assert.deepEqual(reloadedDays[1].templeIds, ["t2", "t3"]);
+    assert.deepEqual(getActiveList(reloaded).templeIds, ["t1", "t2", "t3"]);
+  });
+
+  it("normalizes canonical temple IDs across day buckets without losing day assignments", () => {
+    let state = createEmptyState();
+    state = addSaveInState(state, "tirumala-slug");
+    state = addDayInState(state);
+    state = addSaveInState(
+      state,
+      "srikalahasti-slug",
+      undefined,
+      undefined,
+      "day-2",
+    );
+
+    state = registerTempleIdentityInState(state, "uuid-2", "srikalahasti-slug");
+    const days = getListDays(getActiveList(state));
+    assert.deepEqual(days[0].templeIds, ["tirumala-slug"]);
+    assert.deepEqual(days[1].templeIds, ["uuid-2"]);
+    assert.deepEqual(getActiveList(state).templeIds, [
+      "tirumala-slug",
+      "uuid-2",
+    ]);
+  });
+
+  it("exports day groupings, per-day distances, and visited state in JSON and Markdown", () => {
+    const temples: ExportableTemple[] = [
+      {
+        id: "uuid-1",
+        slug: "tirumala",
+        name: "Sri Venkateswara Swamy Temple",
+        deity: "Vaishnava",
+        districtName: "Tirupati",
+        locality: "Tirumala",
+        coordinates: { lat: 13.6833, lng: 79.3472 },
+      },
+      {
+        id: "uuid-2",
+        slug: "srikalahasti",
+        name: "Sri Kalahasteeswara Temple",
+        deity: "Shaiva",
+        districtName: "Tirupati",
+        locality: "Srikalahasti",
+        coordinates: { lat: 13.7498, lng: 79.6984 },
+      },
+      {
+        id: "uuid-3",
+        slug: "lepakshi",
+        name: "Sri Veerabhadra Swamy Temple",
+        deity: "Shaiva",
+        districtName: "Sri Sathya Sai",
+        locality: "Lepakshi",
+        coordinates: { lat: 13.8037, lng: 77.6094 },
+      },
+    ];
+    const days = [
+      { id: "day-1", title: "Day 1", templeIds: ["uuid-1", "uuid-2"] },
+      { id: "day-2", title: "Day 2", templeIds: ["uuid-3"] },
+    ];
+    const visited = new Set(["uuid-1", "uuid-3"]);
+
+    const json = buildItineraryJson({
+      listName: "Rayalaseema Yatra",
+      temples,
+      days,
+      isVisited: (id) => visited.has(id),
+      getNote: () => "",
+      generatedAt: "2026-12-19T00:00:00Z",
+    });
+
+    assert.equal(json.dayCount, 2);
+    assert.equal(json.days.length, 2);
+    assert.equal(json.days[0].title, "Day 1");
+    assert.equal(json.days[0].stopCount, 2);
+    assert.equal(json.days[0].visitedCount, 1);
+    assert.ok(json.days[0].estimatedDistanceKm > 0);
+    assert.equal(json.days[1].title, "Day 2");
+    assert.equal(json.days[1].stopCount, 1);
+    assert.equal(json.days[1].visitedCount, 1);
+    assert.equal(json.days[1].estimatedDistanceKm, 0);
+    assert.equal(json.waypoints.length, 3);
+    assert.equal(json.waypoints[2].dayTitle, "Day 2");
+
+    const md = buildItineraryMarkdown({
+      listName: "Rayalaseema Yatra",
+      temples,
+      days,
+      isVisited: (id) => visited.has(id),
+      getNote: () => "",
+      dateLabel: "Saturday, 19 December 2026",
+    });
+
+    assert.match(md, /\*\*Days\*\*: 2/);
+    assert.match(md, /## Day 1 \(2 Stops · ~\d+ km\)/);
+    assert.match(md, /## Day 2 \(1 Stop · ~0 km\)/);
+    assert.match(md, /### 3\. Sri Veerabhadra Swamy Temple/);
   });
 });

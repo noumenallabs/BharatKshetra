@@ -13,17 +13,16 @@
     "latitude": 17.406188,
     "longitude": 78.469063,
     "summary_en": "Built atop Naubat Pahad in central Hyderabad from white Makrana marble, blending Dravidian, Rajasthani, and Utkala styles around an 11-foot granite Venkateswara murti.",
-    "historical_claim": "Birla Mandir is a Hindu temple built on a 280 feet (85 m) high hillock called Naubath Pahad 13 acres (53,000 m 2 ) plot in Hyderabad, Telangana, India.",
+    "historical_claim": "Constructed over ten years by the Birla Foundation and opened in 1976 by Swami Ranganathananda of Ramakrishna Mission.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Birla_Mandir,_Hyderabad",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Birla Mandir is a Hindu temple built on a 280 feet (85 m) high hillock called Naubath Pahad 13 acres (53,000 m 2 ) plot in Hyderabad, Telangana, India.",
+        "quote": "The construction took ten years and was opened in 1976 by Swami Ranganathananda of Ramakrishna Mission . The temple was constructed by the Birla Foundation , which has also constructed several similar temples across India, all known as Birla Mandir .",
         "source_url": "https://en.wikipedia.org/wiki/Birla_Mandir,_Hyderabad",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "dd196adc0480a804932efa10540645ca170fb6c027caa60998f59f6b9b220aa8"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -69,17 +68,16 @@
     "latitude": 17.4475,
     "longitude": 78.4491,
     "summary_en": "Situated in Balkampet near Ameerpet, this Shakta shrine honors Yellamma whose presiding murti rests partially submerged in groundwater as Jala Durga.",
-    "historical_claim": "It is dedicated to Yellamma, one of the names of Renuka, a Hindu mother goddess.",
-    "evidence_level": "B",
+    "historical_claim": "The temple is believed to date to the 15th century.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Balkampet_Yellamma_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "It is dedicated to Yellamma, one of the names of Renuka, a Hindu mother goddess.",
+        "quote": "The temple is believed to date to the 15th century.",
         "source_url": "https://en.wikipedia.org/wiki/Balkampet_Yellamma_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "7de5e337fe0c37cbfdfc9481e7752274882197fae6a79a85376f00913239ae86"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -97,17 +95,16 @@
     "latitude": 17.436678,
     "longitude": 78.491074,
     "summary_en": "Located in General Bazaar, Secunderabad, this revered Shakta temple is the centerpiece of Secunderabad's Ashada Masam Bonalu and Jatara celebrations.",
-    "historical_claim": "It is believed that in the year 1813, Cholera broke out in the city and killed thousands.",
+    "historical_claim": "Following a vow made at Mahakali Devastanam in Ujjain, doli bearer Suriti Appaiah and his associates installed the wooden idol in Secunderabad in July 1814.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ujjaini_Mahakali_Temple",
     "official_url": "https://sriujjainimahakalimatha.org/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "It is believed that in the year 1813, Cholera broke out in the city and killed thousands.",
+        "quote": "Doli bearer Suriti Appaiah along with his associates went to Mahakali Devastanam at Ujjain and prayed for the benefit of people. He promised that if the people were saved from the epidemic, he would install an idol of the goddess. [ 4 ] As soon as they returned from Ujjain , Appaiah and his associates installed the wooden idol in Secunderabad in July 1814.",
         "source_url": "https://en.wikipedia.org/wiki/Ujjaini_Mahakali_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "13f6494125a3da5c994040ed7f094062c251f32d4339233921d26ed674ffb082"
+        "retrieved_at": "2026-12-20T09:16:44Z"
       }
     ]
   },
@@ -125,17 +122,16 @@
     "latitude": 17.339722,
     "longitude": 78.524722,
     "summary_en": "One of the oldest Hanuman temples in metropolitan Hyderabad, enshrining Lord Hanuman in a seated meditative form as Dhyana Anjaneya with multiple subsidiary shrines.",
-    "historical_claim": "When the Kakatiya king Prola II went hunting and was resting under a tree, he heard the chanting of the god Rama 's name.",
-    "evidence_level": "B",
+    "historical_claim": "Built in c. 1198 CE and traditionally associated with the Kakatiya king Prola II.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Karmanghat_Hanuman_Temple",
     "official_url": "http://karmanghatsrihanumantemple.org/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "When the Kakatiya king Prola II went hunting and was resting under a tree, he heard the chanting of the god Rama 's name.",
+        "quote": "It was built in c. 1198 CE. When the Kakatiya king Prola II went hunting and was resting under a tree, he heard the chanting of the god Rama 's name.",
         "source_url": "https://en.wikipedia.org/wiki/Karmanghat_Hanuman_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "857c0f164bd9863e8b770a6e5fca7ded9c0b31dcf09d28b15bf1a34b94f80c70"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -172,17 +168,16 @@
     "latitude": 17.384334,
     "longitude": 78.456974,
     "summary_en": "A 25-acre INTACH-listed walled heritage complex in Mangalhat blending Mughal, Rajput, and Qutb Shahi motifs, historically a major Sri Vaishnava scholarship center.",
-    "historical_claim": "The temple was built by Seth Puranmal Ganeriwala, who worked as a banker for the Nizams of Hyderabad and was a member of the Ganeriwala family.",
+    "historical_claim": "Built by Seth Puranmal Ganeriwala, who worked as a banker for the Nizams of Hyderabad and was a member of the Ganeriwala family.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sitaram_Bagh_temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple was built by Seth Puranmal Ganeriwala, who worked as a banker for the Nizams of Hyderabad and was a member of the Ganeriwala family.",
+        "quote": "The temple was built by Seth Puranmal Ganeriwala, who worked as a banker for the Nizams of Hyderabad and was a member of the Ganeriwala family .",
         "source_url": "https://en.wikipedia.org/wiki/Sitaram_Bagh_temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "f3b77b53018acd2aedd9e555ef10c8720e717dbff2f63b6ef7ee04ae0f95edd7"
+        "retrieved_at": "2026-12-20T09:16:44Z"
       }
     ]
   },
@@ -200,7 +195,7 @@
     "latitude": 17.364693,
     "longitude": 78.547896,
     "summary_en": "Dedicated to the eight manifestations of Goddess Lakshmi in classical Dravidian style with an ornate mahagopuram sculpted under S.M. Ganapati Sthapathi.",
-    "historical_claim": "Built under the auspices of the Kanchi Kamakoti Peetam, the temple was consecrated in April 1996.",
+    "historical_claim": "Built under the auspices of the Kanchi Kamakoti Peetam and consecrated in April 1996.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ashtalakshmi_Temple,_Hyderabad",
     "official_url": "https://ashtalakshmitemple.co.in/",
@@ -209,8 +204,7 @@
         "field": "historical_claim",
         "quote": "Built under the auspices of the Kanchi Kamakoti Peetam, the temple was consecrated in April 1996.",
         "source_url": "https://en.wikipedia.org/wiki/Ashtalakshmi_Temple,_Hyderabad",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "964627d6dac51103c3f53eeabb3acef15a4cb9016a4000cb76d1a34208338ab5"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -247,17 +241,16 @@
     "latitude": 17.415148,
     "longitude": 78.426232,
     "summary_en": "Built in red sandstone in the Kalinga style inspired by Puri, enshrining Jagannath, Balabhadra, and Subhadra and hosting Hyderabad's annual Rath Yatra.",
-    "historical_claim": "The Jagannath Temple in Hyderabad, India, Telangana, is a modern temple built by the Odia community of the city of Hyderabad dedicated to the Hindu God Jagannath.",
+    "historical_claim": "Modern temple in Hyderabad built by the Odia community and constructed during 2009.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Hyderabad",
     "official_url": "http://shrijagannathtemplehyderabad.com",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The Jagannath Temple in Hyderabad, India, Telangana, is a modern temple built by the Odia community of the city of Hyderabad dedicated to the Hindu God Jagannath.",
+        "quote": "The Jagannath Temple in Hyderabad, India, Telangana, is a modern temple built by the Odia community of the city of Hyderabad dedicated to the Hindu God Jagannath . The temple located near Banjara hills Road no.12 (twelve) in Hyderabad is famous for its annual Rathyatra festival attended by thousands of devotees. [ 1 ] Jagannath means Lord of the Universe . The temple which was constructed during 2009 recently lies in Center of Hyderabad City.",
         "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Hyderabad",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "93598bd06235dd7a140f02a6b641ef65be65af8137e62c8dff12f64c032a5b97"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -332,8 +325,8 @@
     "latitude": 18.58688,
     "longitude": 78.20629,
     "summary_en": "Built from black and white basalt stone atop a hillock reached by 105 steps, Dichpally Ramalayam features fortified walls and ornate Kakatiya-era reliefs.",
-    "historical_claim": "Dichpally Ramalayam is a Lord Rama temple located in Dichpally Village of Nizamabad, Telangana built in 14th century by Kakatiya kings.",
-    "evidence_level": "B",
+    "historical_claim": "Built in the 14th century by Kakatiya kings in Dichpally Village of Nizamabad, Telangana.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dichpally_Ramalayam",
     "official_url": null,
     "evidence": [
@@ -341,8 +334,7 @@
         "field": "historical_claim",
         "quote": "Dichpally Ramalayam is a Lord Rama temple located in Dichpally Village of Nizamabad, Telangana built in 14th century by Kakatiya kings.",
         "source_url": "https://en.wikipedia.org/wiki/Dichpally_Ramalayam",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "b9d11a44b044bad3405f3b0aa79ba7a505a1a8a645e1b9d4fdc9cf2b568b2a1c"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -388,17 +380,16 @@
     "latitude": 17.169683,
     "longitude": 79.582198,
     "summary_en": "Standing on the Musi River 8 km northwest of Suryapet town, Erakeswara Temple anchors Pillalamarri's celebrated Kakatiya-era granite temple cluster.",
-    "historical_claim": "The temple was built on the banks of the Musi river in c. 1208 CE.",
+    "historical_claim": "Built on the banks of the Musi river in c. 1208 CE and commissioned by Erakasani, wife of Bēti Reddi of the Recherla Reddis family, feudatories of the Kakatiyas.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Erakeswara_Temple,_Pillalamarri",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple was built on the banks of the Musi river in c. 1208 CE.",
+        "quote": "The temple was built on the banks of the Musi river in c. 1208 CE . It was commissioned by Erakasani, the wife of Bēti Reddi of the Recherla Reddis family, who were feudatories of Kakatiyas .",
         "source_url": "https://en.wikipedia.org/wiki/Erakeswara_Temple,_Pillalamarri",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "acfc88e5ea007582d15f947a10d54382b15c0e72bbcaf8d89832d9590bff414c"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -416,17 +407,16 @@
     "latitude": 16.72,
     "longitude": 79.82,
     "summary_en": "Counted among the Pancha Narasimha Kshetras on the northern bank of the Krishna River, enshrining a swayambhu Narasimha murti under the Vaikhanasa Agama tradition.",
-    "historical_claim": "One of the Pancha Narasimha Kshetras, the temple is located on the banks of the Krishna River, and was built in the 11th century by Anumala Machi Reddy, the king of Thangedu region after the deity appeared in his dream and instructed him to do so.",
-    "evidence_level": "B",
+    "historical_claim": "Built in the 11th century by Anumala Machi Reddy, the king of Thangedu region, on the banks of the Krishna River.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Yogananda_Lakshmi_Narasimha_Swamy_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "One of the Pancha Narasimha Kshetras, the temple is located on the banks of the Krishna River, and was built in the 11th century by Anumala Machi Reddy, the king of Thangedu region after the deity appeared in his dream and instructed him to do so.",
+        "quote": "One of the Pancha Narasimha Kshetras, the temple is located on the banks of the Krishna River , and was built in the 11th century by Anumala Machi Reddy, the king of Thangedu region after the deity appeared in his dream and instructed him to do so.",
         "source_url": "https://en.wikipedia.org/wiki/Yogananda_Lakshmi_Narasimha_Swamy_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "ec4f944714473acbd94973e5703955f83abdb5da85beae6b473eeac4953b4068"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -444,17 +434,16 @@
     "latitude": 17.07967,
     "longitude": 79.2882,
     "summary_en": "Situated 4 km from Nalgonda town in Panagal, named for its green onyx Shiva linga and featuring a four-shrine plan with 70 intricately carved mandapa pillars.",
-    "historical_claim": "Panagal Museum, an archaeological museum, was established on the premises of the Pachala Someswara temple in February 1982.",
+    "historical_claim": "Dated to the 11th-12th century CE based on inscriptional evidence and architectural style, likely built during the rule of Kanduru Chodas and Prataparudra I of the Kakatiya dynasty.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pachala_Someswara_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Panagal Museum, an archaeological museum, was established on the premises of the Pachala Someswara temple in February 1982.",
+        "quote": "Based on the inscriptional evidence and the architectural style, the Pachala Someswara temple is dated to the 11th-12th century CE. It was probably built during the rule of Kanduru Chodas and Prataparudra I of Kakatiya dynasty who ruled over the Panagal region.",
         "source_url": "https://en.wikipedia.org/wiki/Pachala_Someswara_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "494ce84fec7d7c8ec2be72d1ebe87d262e7082974611089633a043105653dc65"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -535,13 +524,21 @@
     "tradition": "hanuman",
     "setting": "hill",
     "prominence": "flagship",
-    "latitude": 18.678,
-    "longitude": 78.92,
+    "latitude": 18.4045,
+    "longitude": 78.5521,
     "summary_en": "Revered hillock Hanuman shrine in Jagtial district where devotees observe 40-day mandala deeksha and worship a dual-faced murti.",
-    "historical_claim": "Local history places the original shrine's construction around 300 years ago, with major renovation by Krishna Rao Deshmukh c. 1860s.",
-    "evidence_level": "C",
+    "historical_claim": "According to folklore, the temple was constructed by a cowherd about 300 years ago, and the present-day temple was renovated 160 years ago by Krishna Rao Deshmukh.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kondagattu_Anjaneya_Swamy_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the folklore, the temple was constructed by a cowherd about 300 years ago. The present day temple was renovated 160 years ago by Krishna Rao Deshmukh.",
+        "source_url": "https://en.wikipedia.org/wiki/Kondagattu_Anjaneya_Swamy_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
   },
   {
     "slug": "keesaragutta-ramalingeswara-swamy",
@@ -557,17 +554,16 @@
     "latitude": 17.5225,
     "longitude": 78.6678,
     "summary_en": "Hilltop Shaiva shrine near Hyderabad housing a swayambhu lingam linked to Rama and surrounded by scattered votive lingams.",
-    "historical_claim": "Keesaragutta Temple is a Hindu temple dedicated to Lord Shiva and his consort, Parvati, at Keesaragutta, Keesara Village, Medchal-Malkajgiri district, Telangana, India.",
+    "historical_claim": "A 5th-century CE rock-cut cave inscription read as 'Thalachuvanru' at the temple is the earliest known Telugu inscription in Telangana.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Keesaragutta_Temple",
     "official_url": "https://medchal-malkajgiri.telangana.gov.in/tourist-place/keesaragutta-temple/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Keesaragutta Temple is a Hindu temple dedicated to Lord Shiva and his consort, Parvati, at Keesaragutta, Keesara Village, Medchal-Malkajgiri district, Telangana, India.",
+        "quote": "On top of one of the rock-cut caves around the temple, an early Telugu inscription, read as 'Thalachuvanru', was found. [ 1 ] [ 2 ] Dated to the 5th century CE, it is the earliest known Telugu inscription in the Telangana state .",
         "source_url": "https://en.wikipedia.org/wiki/Keesaragutta_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "171bf3042ecfb3adc74e927166ece39f5bd7ee33f5b6cfc83b42371ca306b05e"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -585,17 +581,16 @@
     "latitude": 17.369528,
     "longitude": 78.451111,
     "summary_en": "Ranganathaswamy Temple, Jiyaguda is a documented Hindu temple dedicated to Vishnu in Telangana, Telangana.",
-    "historical_claim": "Sri Ranganathaswamy temple is a 400 year old Vaishnavite temple dedicated to Lord Ranganatha, a form of the Hindu god Vishnu, which is located at Jiyaguda in Hyderabad, Telangana, India.",
-    "evidence_level": "B",
+    "historical_claim": "Estimated to be more than 400 years old, the temple is the first in Hyderabad established by the Nanganur Prathama Peetham.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ranganathaswamy_Temple%2C_Jiyaguda",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Sri Ranganathaswamy temple is a 400 year old Vaishnavite temple dedicated to Lord Ranganatha, a form of the Hindu god Vishnu, which is located at Jiyaguda in Hyderabad, Telangana, India.",
+        "quote": "The temple is estimated to be more than 400 years old, and is the first in Hyderabad which is established by the Nanganur Prathama Peetham.",
         "source_url": "https://en.wikipedia.org/wiki/Ranganathaswamy_Temple%2C_Jiyaguda",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "296fab21e2705f0092e209021b3a3bf440e5d032721a0a36152f550ef012ba8f"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -698,17 +693,16 @@
     "latitude": 17.471438,
     "longitude": 78.539187,
     "summary_en": "Neredmet Moodu Gullu, formally known as Sri Nallapochamma, Sri Muthyalamma, and Sri Mahakali Devasthanam, is a historic cluster of three goddess shrines in Old Neredmet, Hyderabad. Devotees gather in thousands each year during the Ashada Jathara Sundays to offer prayers and Bonalu offerings to the three presiding goddesses.",
-    "historical_claim": "Sri Nallapochamma, Sri Muthyalamma, Sri Mahakali Devasthanam, also known as Moodu Gullu Temple, is a group of three temples in the Old Neredmet neighbourhood of Hyderabad in the Indian State of Telangana.",
-    "evidence_level": "C",
+    "historical_claim": "Also known as Moodu Gullu Temple, the group of three goddess temples in Old Neredmet, Hyderabad is 120 years old.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Neredmet_Moodu_Gullu",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Sri Nallapochamma, Sri Muthyalamma, Sri Mahakali Devasthanam, also known as Moodu Gullu Temple, is a group of three temples in the Old Neredmet neighbourhood of Hyderabad in the Indian State of Telangana.",
+        "quote": "Sri Nallapochamma, Sri Muthyalamma, Sri Mahakali Devasthanam, also known as Moodu Gullu Temple, is a group of three temples in the Old Neredmet neighbourhood of Hyderabad in the Indian State of Telangana . [ 1 ] It is 120 years old temple.",
         "source_url": "https://en.wikipedia.org/wiki/Neredmet_Moodu_Gullu",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "49a9fc767b5905b656c3213dead571e6e89b608ec585457b71c2f6bf24cd4e31"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -953,17 +947,16 @@
     "latitude": 17.354425,
     "longitude": 78.476373,
     "summary_en": "Located in the historic Old City of Hyderabad near Charminar, Sri Akkanna Madanna Mahankali Temple is a central venue for Hyderabad's iconic Ashadha Bonalu festival. Famous for its grand Ghatam procession on a decorated elephant, the shrine honours Goddess Mahankali as the protector of the city.",
-    "historical_claim": "During the early 17th century, the city of Hyderabad was ruled by King Tana Shah.",
-    "evidence_level": "C",
+    "historical_claim": "Associated with early 17th-century ministers Madanna and Akkanna under King Tana Shah at Golkonda fort, who resided near the Mahankali temple in Hyderabad.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Akkanna_Madanna_Temple",
     "official_url": "http://akkannamadannatemple.com/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "During the early 17th century, the city of Hyderabad was ruled by King Tana Shah.",
+        "quote": "During the early 17th century, the city of Hyderabad was ruled by King Tana Shah . He was the Emperor at Golkonda fort. The royal king had many ministers at his court of which Madanna and Akkanna both were brothers served as the Commander-in-Chief and Prime Minister, respectively. These two brothers were one of the favourite ministers of the king and stayed in a house near his own, where the temple of Mahankali existed.",
         "source_url": "https://en.wikipedia.org/wiki/Akkanna_Madanna_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "624a5d8d2d097c88522429535030d0cba2c1d4020f65214090ef11709dbc96b2"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -1009,8 +1002,8 @@
     "latitude": 18.205833,
     "longitude": 78.988056,
     "summary_en": "Saraswathi Kshetramu is a dedicated temple of Goddess Saraswati located in Ananthasagar village of Chinna Kodur mandal in Siddipet district, Telangana. Situated along the Siddipet-Karimnagar route, it is an active center of learning and devotion where families bring children for Aksharabhyasam.",
-    "historical_claim": "The temple was built on Friday, 2 May 1980 (Roudri Year, Vaishakha month) by Astakala Narasimha Rama Sharma ( Astavadhani ).",
-    "evidence_level": "C",
+    "historical_claim": "Built on 2 May 1980 (Roudri Year, Vaishakha month) by Astakala Narasimha Rama Sharma (Astavadhani).",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Saraswathi_Kshetramu,_Ananthasagar",
     "official_url": null,
     "evidence": [
@@ -1018,8 +1011,7 @@
         "field": "historical_claim",
         "quote": "The temple was built on Friday, 2 May 1980 (Roudri Year, Vaishakha month) by Astakala Narasimha Rama Sharma ( Astavadhani ).",
         "source_url": "https://en.wikipedia.org/wiki/Saraswathi_Kshetramu,_Ananthasagar",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "038b5764c6657c8f1eb38b38e1fec90260a634f30e4f9f16cf1e5373c34b1721"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -1037,17 +1029,16 @@
     "latitude": 17.9202,
     "longitude": 78.9732,
     "summary_en": "Set in a natural cave on Indrakeeladri hillock at Komuravelli in Siddipet district, this major Telangana folk-Shaiva shrine is dedicated to Lord Mallanna (Mallikarjuna Swamy). Devotees draw colourful Patnam (rice-flour rangoli) and offer Bonam during the three-month Brahmotsavam from Sankranti to Ugadi, making it one of Telangana's most vibrant pilgrimage centres.",
-    "historical_claim": "In 2026, the state government opened the Komuravelli railway station to ensure easy access to the temple.",
-    "evidence_level": "B",
+    "historical_claim": "Preserves a 500-year-old clay idol, with inner sanctum rituals conducted by priests of the Linga Balija (Veerashaiva Lingayat) community.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Komrelly_Mallanna_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "In 2026, the state government opened the Komuravelli railway station to ensure easy access to the temple.",
+        "quote": "The main temple priests responsible for the inner sanctum rituals, daily pooja, and the preservation of the 500-year-old clay idol belong to the Linga Balija (Veerashaiva Lingayat) community.",
         "source_url": "https://en.wikipedia.org/wiki/Komrelly_Mallanna_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "aaa94133a81b12056c57503674d59a6273d27dc2ff903de8cfc5c456218321ca"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -1112,17 +1103,16 @@
     "latitude": 18.115167,
     "longitude": 80.037028,
     "summary_en": "Devunigutta Temple (also known as Shiva Temple, Kothur) is a rare early stone Hindu temple situated on a remote forested plateau near Kothur village in the Mulugu–Jayashankar Bhupalpally region of Telangana. The surviving structure features a square sanctum topped by a stepped shikhara tower open to the interior, adorned with an unusual profusion of weathered relief sculptures both inside and outside. Following its rediscovery, local devotees also installed an image of Narasimha for informal worship.",
-    "historical_claim": "Located in a remote forested plateau, it was probably built c. 6th century CE by the Vakatakas.",
+    "historical_claim": "Probably built c. 6th century CE by the Vakatakas on a remote forested plateau.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Devunigutta_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Located in a remote forested plateau, it was probably built c. 6th century CE by the Vakatakas.",
+        "quote": "Located in a remote forested plateau, it was probably built c. 6th century CE by the Vakatakas .",
         "source_url": "https://en.wikipedia.org/wiki/Devunigutta_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "29dfd8173ff3a8989d74ff5e9a94ba6dacbaa39367ec04c6fc95a6ca178e596d"
+        "retrieved_at": "2026-12-20T09:16:45Z"
       }
     ]
   },
@@ -1358,17 +1348,16 @@
     "latitude": 17.7761,
     "longitude": 78.6153,
     "summary_en": "Wargal Saraswati Temple is a documented Hindu temple dedicated to Devi (Shakti) in Siddipet district, Telangana.",
-    "historical_claim": "Wargal Saraswati Temple or Sri Vidya Saraswati Temple is a Hindu temple located in Siddipet district in Telangana, India.",
-    "evidence_level": "B",
+    "historical_claim": "Constructed through the efforts of scholar Yayavaram Chandrashekhara Sharma and maintained by the Kanchi Shanker Mutt.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Wargal_Saraswati_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Wargal Saraswati Temple or Sri Vidya Saraswati Temple is a Hindu temple located in Siddipet district in Telangana, India.",
+        "quote": "It is maintained by the Kanchi Shanker Mutt. Construction of the temple complex was due to the efforts of Yayavaram Chandrashekhara Sharma, a scholar and adherent of Goddess Saraswati.",
         "source_url": "https://en.wikipedia.org/wiki/Wargal_Saraswati_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "861009b560357e248048c17d3b8e1a4fdc13efbf2371295d193251875219a332"
+        "retrieved_at": "2026-12-20T09:16:46Z"
       }
     ]
   },
@@ -1547,17 +1536,16 @@
     "latitude": 16.198,
     "longitude": 78.049,
     "summary_en": "Built beside the scenic Ratna Pushkarini lake in Srirangapur of Wanaparthy district, Sri Ranganayaka Swamy Temple is an impressive Vijayanagara-style Vaishnava shrine with a towering five-tiered gopuram and pillared corridors. Inspired by the great Ranganathaswamy Temple of Srirangam, it hosts a grand annual Brahmotsavam in Phalguna.",
-    "historical_claim": "Sri Ranganayaka Swamy Temple, also known as the Shri Rangapur Temple, was constructed in the 18th century AD by Raja Baheri Gopal Rao of Wanaparthy Samasthanam It is located in Shri Rangapur Village, Pebbair, Wanaparthy District, Telangana.",
-    "evidence_level": "C",
+    "historical_claim": "Constructed in the 18th century AD by Raja Baheri Gopal Rao of Wanaparthy Samasthanam.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sri_Ranganayaka_Swamy_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Sri Ranganayaka Swamy Temple, also known as the Shri Rangapur Temple, was constructed in the 18th century AD by Raja Baheri Gopal Rao of Wanaparthy Samasthanam It is located in Shri Rangapur Village, Pebbair, Wanaparthy District, Telangana.",
+        "quote": "Sri Ranganayaka Swamy Temple , also known as the Shri Rangapur Temple , was constructed in the 18th century AD by Raja Baheri Gopal Rao of Wanaparthy Samasthanam",
         "source_url": "https://en.wikipedia.org/wiki/Sri_Ranganayaka_Swamy_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "fc871f25bcf117e6b2f7b944cb013c6dd19b02c98b86b1bfce2c3ed6cc79f631"
+        "retrieved_at": "2026-12-20T09:16:46Z"
       }
     ]
   },
@@ -1603,10 +1591,18 @@
     "latitude": 17.38,
     "longitude": 78.4,
     "summary_en": "Birla Mandir is a prominent white marble Hindu temple situated atop the 280-foot Naubath Pahad hillock overlooking Hussain Sagar in Hyderabad. Dedicated to Lord Venkateswara, the complex also houses shrines for Padmavati, Andal, Shiva, Ganesha, Hanuman, Brahma, Saraswati, Lakshmi, and Saibaba, blending Dravidian, Rajasthani, and Utkala architectural elements.",
-    "historical_claim": "Constructed over a decade by the Birla Foundation using approximately 2,000 tons of white Makrana marble from Rajasthan, the temple was consecrated in 1976 by Swami Ranganathananda of the Ramakrishna Mission.",
-    "evidence_level": "B",
+    "historical_claim": "Constructed over ten years by the Birla Foundation, the temple was opened in 1976 by Swami Ranganathananda of Ramakrishna Mission.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Birla_Mandir,_Hyderabad",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The construction took ten years and was opened in 1976 by Swami Ranganathananda of Ramakrishna Mission . The temple was constructed by the Birla Foundation",
+        "source_url": "https://en.wikipedia.org/wiki/Birla_Mandir,_Hyderabad",
+        "retrieved_at": "2026-12-20T09:16:46Z"
+      }
+    ]
   },
   {
     "slug": "dichpally-ramalayam-nizamabad-nizamabad",
@@ -1622,10 +1618,18 @@
     "latitude": 18.392,
     "longitude": 78.101,
     "summary_en": "Dichpally Ramalayam, also known as Khilla Ramalayam, is a 14th-century temple dedicated to Lord Rama in Dichpally village of Nizamabad district, Telangana. Built of black and white basalt stone with intricate sculptures covering its walls, pillars, and ceilings, it is popularly called the Khajuraho of Nizamabad and draws thousands of devotees during Sri Rama Navami.",
-    "historical_claim": "Constructed in the 14th century during the Kakatiya era, the enclosed temple complex sits atop a hillock reached by 105 steps and a pedestrian subway connecting to the nearby Raghunanda Temple.",
-    "evidence_level": "C",
+    "historical_claim": "Dichpally Ramalayam in Dichpally Village of Nizamabad, Telangana was built in the 14th century by Kakatiya kings.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dichpally_Ramalayam",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dichpally Ramalayam is a Lord Rama temple located in Dichpally Village of Nizamabad, Telangana built in 14th century by Kakatiya kings.",
+        "source_url": "https://en.wikipedia.org/wiki/Dichpally_Ramalayam",
+        "retrieved_at": "2026-12-20T09:16:46Z"
+      }
+    ]
   },
   {
     "slug": "reddygudi-temple-warangal",
@@ -1660,17 +1664,16 @@
     "latitude": 17.411209,
     "longitude": 78.429763,
     "summary_en": "Situated in Banjara Hills, Hyderabad, the Hare Krishna Golden Temple is Telangana's first golden-plated Vaishnava temple, built around an ancient swayambhu shrine of Sri Lakshmi Narasimha Swamy alongside Sri Radha Govinda. Its ornate gold-leafed gopuram, serene prayer hall, and daily kirtan attract devotees across the city.",
-    "historical_claim": "It is the first Golden Temple to be constructed in Telangana.",
-    "evidence_level": "C",
+    "historical_claim": "The first Golden Temple constructed in Telangana, inaugurated in 2018 by Vice President of India Sri Venkaiah Naidu.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Hare_Krishna_Golden_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "It is the first Golden Temple to be constructed in Telangana.",
+        "quote": "It is the first Golden Temple to be constructed in Telangana . It was inaugurated in 2018 by Vice President of India Sri Venkaiah Naidu .",
         "source_url": "https://en.wikipedia.org/wiki/Hare_Krishna_Golden_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "22529bca8cb78dbb869acaa54989fde9a439730716dcdf5183a5157754f37a4a"
+        "retrieved_at": "2026-12-20T09:16:46Z"
       }
     ]
   },
@@ -1792,17 +1795,16 @@
     "latitude": 18.4667,
     "longitude": 78.8833,
     "summary_en": "Revered as Dakshina Kashi, Vemulawada's Sri Raja Rajeshwara Swamy Temple is Telangana's most celebrated Shaiva pilgrimage centre, situated beside the sacred Dharma Gundam tank. Devotees famously offer Kode Mokku (vowing a bull) to Lord Rajarajeshwara, worshipped alongside Goddess Rajarajeshwari and Siddhi Vinayaka. Maha Shivaratri attracts lakhs of pilgrims.",
-    "historical_claim": "Sri Raja Rajeshwara Temple is one of the most famous Hindu temples in Telangana, India, dedicated to Lord Shiva.",
+    "historical_claim": "Located in Vemulawada, historically the capital of the Vemulawada Chalukyas who ruled from 750 to 973 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Raja_Rajeswara_Temple,_Vemulawada",
     "official_url": "https://vemulawadatemple.telangana.gov.in/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Sri Raja Rajeshwara Temple is one of the most famous Hindu temples in Telangana, India, dedicated to Lord Shiva.",
+        "quote": "Historically the region was the capital of the Vemulawada Chalukyas who ruled from 750 to 973 CE.",
         "source_url": "https://en.wikipedia.org/wiki/Raja_Rajeswara_Temple,_Vemulawada",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "132e5260ec83bc476f179aee29a38fc9439a6b3cf9f691016c78e6641149a37e"
+        "retrieved_at": "2026-12-20T09:16:47Z"
       }
     ]
   },
@@ -8083,17 +8085,16 @@
     "latitude": 17.7698,
     "longitude": 78.6184,
     "summary_en": "One of Telangana's most prominent hilltop shrines dedicated to Goddess Saraswati, widely visited for children's Akshara Abhyasam ceremonies.",
-    "historical_claim": "Wargal Saraswati Temple or Sri Vidya Saraswati Temple is a Hindu temple located in Siddipet district in Telangana, India.",
+    "historical_claim": "Constructed through the efforts of scholar Yayavaram Chandrashekhara Sharma and maintained by the Kanchi Shanker Mutt.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Wargal_Saraswati_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Wargal Saraswati Temple or Sri Vidya Saraswati Temple is a Hindu temple located in Siddipet district in Telangana, India.",
+        "quote": "It is maintained by the Kanchi Shanker Mutt. Construction of the temple complex was due to the efforts of Yayavaram Chandrashekhara Sharma, a scholar and adherent of Goddess Saraswati.",
         "source_url": "https://en.wikipedia.org/wiki/Wargal_Saraswati_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "861009b560357e248048c17d3b8e1a4fdc13efbf2371295d193251875219a332"
+        "retrieved_at": "2026-12-20T09:16:48Z"
       }
     ]
   },
@@ -8130,17 +8131,16 @@
     "latitude": 18.0731,
     "longitude": 78.2315,
     "summary_en": "An ancient rock-boulder hilltop Vaishnava shrine located 6 km from Medak town, enshrining Lord Venkateswara with Sridevi and Bhudevi.",
-    "historical_claim": "Kuchadri Venkateswara Swamy temple is an ancient Hindu temple of Lord Balaji in Kuchanpally village of Medak mandal of Medak district in Indian state of Telangana.",
+    "historical_claim": "Declared a protected monument in 2011 by the then government of Andhra Pradesh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kuchadri_Venkateshwara_Swamy_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Kuchadri Venkateswara Swamy temple is an ancient Hindu temple of Lord Balaji in Kuchanpally village of Medak mandal of Medak district in Indian state of Telangana.",
+        "quote": "In 2011 then government of andhra pradesh declared kuchadri temple as a protected monument.",
         "source_url": "https://en.wikipedia.org/wiki/Kuchadri_Venkateshwara_Swamy_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "3ba034ceccce0e9640cb1a7ba38d418d7d4c7ebd38eab14e4e5ee3ba8da0bb05"
+        "retrieved_at": "2026-12-20T09:16:48Z"
       }
     ]
   },
@@ -12305,6 +12305,158 @@
     "historical_claim": "Regional historical tradition documented on Telugu Wikipedia dates the Utnoor Ramalayam to the 12th century CE under the patronage of the Yadava dynasty of Devagiri.",
     "evidence_level": "C",
     "source_url": "https://te.wikipedia.org/wiki/%E0%B0%89%E0%B0%9F%E0%B1%8D%E0%B0%A8%E0%B1%82%E0%B0%B0%E0%B1%8D_%E0%B0%B0%E0%B0%BE%E0%B0%AE%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
+    "official_url": null
+  },
+  {
+    "slug": "mahadev-temple-nirmal",
+    "name_en": "Mahadev Temple, Nirmal",
+    "name_local": null,
+    "state_slug": "telangana",
+    "district_slug": "nirmal",
+    "locality_en": "Nirmal",
+    "presiding_deity": "Shiva (Mahadeva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 19.10468,
+    "longitude": 78.35548,
+    "summary_en": "Local Shiva shrine known as Mahadev Temple in Nirmal, Telangana.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q142444250",
+    "official_url": null
+  },
+  {
+    "slug": "nageswara-temple-vemulawada",
+    "name_en": "Nageswara Temple, Vemulawada",
+    "name_local": null,
+    "state_slug": "telangana",
+    "district_slug": "rajanna-sircilla",
+    "locality_en": "Vemulawada",
+    "presiding_deity": "Shiva (Nageswara)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 18.468056,
+    "longitude": 78.867222,
+    "summary_en": "Shaiva shrine consecrated to Lord Nageswara within Vemulawada in Rajanna Sircilla district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q142543265",
+    "official_url": null
+  },
+  {
+    "slug": "siva-temple-manthani",
+    "name_en": "Siva Temple, Manthani",
+    "name_local": null,
+    "state_slug": "telangana",
+    "district_slug": "peddapalli",
+    "locality_en": "Manthani",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 18.653333,
+    "longitude": 79.665,
+    "summary_en": "Dedicated to Lord Shiva, this temple stands in the town of Manthani in Peddapalli district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q142542464",
+    "official_url": null
+  },
+  {
+    "slug": "mahalakshmi-temple-manthani",
+    "name_en": "Mahalakshmi Temple, Manthani",
+    "name_local": null,
+    "state_slug": "telangana",
+    "district_slug": "peddapalli",
+    "locality_en": "Manthani",
+    "presiding_deity": "Mahalakshmi",
+    "tradition": "shakta",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 18.652222,
+    "longitude": 79.661111,
+    "summary_en": "Hindu shrine honoring Goddess Mahalakshmi, situated within Manthani in Peddapalli district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q142542477",
+    "official_url": null
+  },
+  {
+    "slug": "lakshminarayana-temple-manthani",
+    "name_en": "Lakshminarayana Temple, Manthani",
+    "name_local": null,
+    "state_slug": "telangana",
+    "district_slug": "peddapalli",
+    "locality_en": "Manthani",
+    "presiding_deity": "Lakshminarayana",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 18.65,
+    "longitude": 79.663611,
+    "summary_en": "Vaishnava place of worship devoted to Lakshminarayana in Manthani, Peddapalli district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q142542501",
+    "official_url": null
+  },
+  {
+    "slug": "shiva-temple-in-south-warangal",
+    "name_en": "Shiva Temple in South, Warangal",
+    "name_local": null,
+    "state_slug": "telangana",
+    "district_slug": "warangal",
+    "locality_en": "Warangal",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 17.955592,
+    "longitude": 79.615942,
+    "summary_en": "Shaiva temple located on the southern side in Warangal district, Telangana.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q142841059",
+    "official_url": null
+  },
+  {
+    "slug": "shiva-temple-in-east-warangal",
+    "name_en": "Shiva Temple in East, Warangal",
+    "name_local": null,
+    "state_slug": "telangana",
+    "district_slug": "warangal",
+    "locality_en": "Warangal",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 17.95723,
+    "longitude": 79.61879,
+    "summary_en": "Shaiva temple situated on the eastern side in Warangal district, Telangana.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q142841083",
+    "official_url": null
+  },
+  {
+    "slug": "shiva-temple-2-katakshapura",
+    "name_en": "Shiva Temple 2, Katakshapura",
+    "name_local": null,
+    "state_slug": "telangana",
+    "district_slug": "warangal",
+    "locality_en": "Katakshapura",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 18.09971,
+    "longitude": 79.80738,
+    "summary_en": "Rural Shaiva sanctuary at Katakshapura in Warangal district, Telangana.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q142841256",
     "official_url": null
   }
 ]

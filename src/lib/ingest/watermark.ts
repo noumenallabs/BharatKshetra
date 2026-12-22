@@ -1,4 +1,7 @@
 import { getDb } from "@/lib/db";
+import { createModuleLogger } from "@/lib/logger";
+
+const log = createModuleLogger("ingest:watermark");
 
 /**
  * Per-state watermark for India-scale ingest.
@@ -24,7 +27,7 @@ export async function getWatermark(connector: string, stateSlug?: string | null)
     return p?.watermark ?? null;
   } catch (err) {
     // Log but return null so fetch starts from beginning rather than crash-looping the job
-    try { const { logStructured } = await import("@/lib/observability/telemetry"); logStructured("WARN", "getWatermark failed", { connector, stateSlug, error: String((err as any)?.message || err) }); } catch {}
+    try { log.warn({ connector, stateSlug, error: String((err as any)?.message || err) }, "getWatermark failed"); } catch {}
     return null;
   }
 }
@@ -43,7 +46,7 @@ export async function setWatermark(connector: string, watermark: string, lastPay
       scheduled_at: new Date().toISOString() as any,
     }).execute();
   } catch (err) {
-    try { const { logStructured } = await import("@/lib/observability/telemetry"); logStructured("ERROR", "setWatermark failed", { connector, stateSlug, error: String((err as any)?.message || err) }); } catch {}
+    try { log.error({ connector, stateSlug, error: String((err as any)?.message || err) }, "setWatermark failed"); } catch {}
     throw err;
   }
 }
