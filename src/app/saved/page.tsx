@@ -12,6 +12,8 @@ import React, {
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
+  ArrowDown,
+  ArrowUp,
   Bookmark,
   BookOpen,
   Braces,
@@ -24,8 +26,11 @@ import {
   Compass,
   FileText,
   FolderInput,
+  GripVertical,
   Landmark,
+  Map as MapIcon,
   MapPin,
+  MapPinOff,
   Navigation,
   NotebookPen,
   Pencil,
@@ -41,10 +46,18 @@ import {
   type ExportableTemple,
 } from "@/context/SavedPlacesContext";
 import { useLanguage } from "@/context/LanguageContext";
+import { resolveBilingualHeading } from "@/lib/i18n/dictionary";
 import { calculateRouteDistanceKm } from "@/lib/saved-places/store";
 import { mapFacilitiesToLabels } from "@/lib/domain/public-display";
-import { buildMultiStopDirectionsLegs } from "@/lib/geo/google-maps";
+import {
+  buildMultiStopDirectionsLegs,
+  buildSingleStopDirectionsUrl,
+} from "@/lib/geo/google-maps";
 import { GoogleMapsExportButton } from "@/components/circuits/google-maps-export-button";
+import {
+  CircuitRouteMap,
+  type CircuitMapStop,
+} from "@/components/circuits/circuit-route-map";
 import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
 
 export interface TempleDetail {
@@ -83,8 +96,9 @@ function normalizeTemple(
   locale: "en" | "te" = "en",
 ): TempleDetail {
   const name =
-    raw?.name?.primary ??
+    raw?.name?.en ??
     raw?.name_en ??
+    raw?.name?.primary ??
     raw?.name ??
     raw?.title ??
     raw?.slug ??
@@ -195,6 +209,7 @@ function SavedPlacesContent() {
     lists,
     activeListId,
     activeList,
+    activeDays,
     setActiveList,
     createList,
     renameList,
@@ -202,10 +217,14 @@ function SavedPlacesContent() {
     addSave,
     removeSave,
     removeSaveFromAllLists,
-    reorderSaved,
     clearAllSaved,
     moveTempleToList,
     addTempleToList,
+    addDay,
+    renameDay,
+    removeDay,
+    moveStopToDay,
+    reorderStopInDays,
     customNotes,
     setCustomNote,
     getCustomNote,
@@ -216,19 +235,36 @@ function SavedPlacesContent() {
     exportItineraryMarkdown,
   } = useSavedPlaces();
 
-  const { language: locale } = useLanguage();
+  const { language: locale, t } = useLanguage();
 
-  const [liveTemples, setLiveTemples] = useState<Record<
-    string,
-    TempleDetail
-  > | null>(null);
-  const [isLoadingTemples, setIsLoadingTemples] = useState(false);
-  const [missingIds, setMissingIds] = useState<string[]>([]);
+  const [fetchState, setFetchState] = useState<{
+    key: string;
+    temples: Record<string, TempleDetail>;
+    missingIds: string[];
+  }>({ key: "", temples: {}, missingIds: [] });
   const [copiedShare, setCopiedShare] = useState(false);
   const [exportedMd, setExportedMd] = useState(false);
   const [statusMessage, setStatusMessage] = useState<string | null>(null);
   const [visitedFilter, setVisitedFilter] = useState<VisitedFilter>("all");
   const [viewingAllSaved, setViewingAllSaved] = useState(false);
+
+  // Multi-day itinerary & synchronized route map state
+  const [selectedStopOrder, setSelectedStopOrder] = useState<number | null>(
+    null,
+  );
+  const [mapDayFilter, setMapDayFilter] = useState<string>("all");
+  const [isMobileMapOpen, setIsMobileMapOpen] = useState<boolean>(true);
+  const [editingDayId, setEditingDayId] = useState<string | null>(null);
+  const [editingDayTitle, setEditingDayTitle] = useState<string>("");
+  const [draggingStop, setDraggingStop] = useState<{
+    dayId: string;
+    index: number;
+    templeId: string;
+  } | null>(null);
+  const [dragOverTarget, setDragOverTarget] = useState<{
+    dayId: string;
+    index?: number;
+  } | null>(null);
 
   // List creation / rename inline form state
   const [isCreatingList, setIsCreatingList] = useState(false);
@@ -241,6 +277,7 @@ function SavedPlacesContent() {
 
   const isSharedView = sharedIds.length > 0;
   const isAllSavedTab = !isSharedView && viewingAllSaved && lists.length > 1;
+  const canEditDays = !isSharedView && !isAllSavedTab;
   const activeIds = isSharedView
     ? sharedIds
     : isAllSavedTab
@@ -254,16 +291,15 @@ function SavedPlacesContent() {
     }, 3500);
   }, []);
 
+  const activeKey =
+    activeIds.length > 0 ? `${locale}:${activeIds.join(",")}` : "";
+
   // Fetch published temple details for all IDs in view
   useEffect(() => {
-    if (activeIds.length === 0) {
-      setLiveTemples({});
-      setMissingIds([]);
-      setIsLoadingTemples(false);
+    if (!activeKey) {
       return;
     }
     const ctrl = new AbortController();
-    setIsLoadingTemples(true);
     Promise.allSettled(
       activeIds.map((id) =>
         fetch(`/api/v1/temples/${encodeURIComponent(id)}?locale=${locale}`, {
@@ -298,18 +334,30 @@ function SavedPlacesContent() {
             miss.push(id);
           }
         });
-        setLiveTemples(map);
-        setMissingIds(miss);
-        setIsLoadingTemples(false);
+        setFetchState({ key: activeKey, temples: map, missingIds: miss });
       })
       .catch(() => {
         if (ctrl.signal.aborted) return;
-        setLiveTemples({});
-        setMissingIds(activeIds.slice());
-        setIsLoadingTemples(false);
+        setFetchState({
+          key: activeKey,
+          temples: {},
+          missingIds: activeIds.slice(),
+        });
       });
     return () => ctrl.abort();
-  }, [activeIds, locale, registerTempleIdentity]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeKey, locale, registerTempleIdentity]);
+
+  const liveTemples = useMemo<Record<string, TempleDetail>>(
+    () => (activeKey && fetchState.key === activeKey ? fetchState.temples : {}),
+    [activeKey, fetchState],
+  );
+  const missingIds = useMemo<string[]>(
+    () =>
+      activeKey && fetchState.key === activeKey ? fetchState.missingIds : [],
+    [activeKey, fetchState],
+  );
+  const isLoadingTemples = Boolean(activeKey) && fetchState.key !== activeKey;
 
   // Ordered resolved temples with their true 0-based index in activeIds
   const resolvedEntries = useMemo(() => {
@@ -370,7 +418,9 @@ function SavedPlacesContent() {
     });
   }, [resolvedEntries, visitedFilter, checkVisited]);
 
-  const estimatedDays = Math.max(1, Math.ceil(savedTemples.length / 2));
+  const configuredDaysCount = canEditDays
+    ? Math.max(1, activeDays.length)
+    : Math.max(1, Math.ceil(savedTemples.length / 2));
 
   const estimatedKm = useMemo(
     () =>
@@ -385,13 +435,195 @@ function SavedPlacesContent() {
     [savedTemples],
   );
 
+  // Group resolved stops into day buckets with global 1-based stop numbers,
+  // per-day distances, and per-day Google Maps directions.
+  const dayBuckets = useMemo(() => {
+    const sourceDays = canEditDays
+      ? activeDays
+      : [{ id: "day-1", title: "Day 1", templeIds: activeIds }];
+
+    const seen = new Set<string>();
+    let globalStopCounter = 0;
+
+    return sourceDays.map((day, dayIndex) => {
+      const entries: Array<{
+        temple: TempleDetail;
+        dayStopIndex: number;
+        globalStopNumber: number;
+      }> = [];
+
+      if (liveTemples) {
+        day.templeIds.forEach((rawId, dayStopIndex) => {
+          const temple = liveTemples[rawId];
+          const dedupeKey = temple?.id || temple?.slug;
+          if (temple && dedupeKey && !seen.has(dedupeKey)) {
+            seen.add(dedupeKey);
+            globalStopCounter += 1;
+            entries.push({
+              temple,
+              dayStopIndex,
+              globalStopNumber: globalStopCounter,
+            });
+          }
+        });
+      }
+
+      const visibleEntries =
+        visitedFilter === "all"
+          ? entries
+          : entries.filter(({ temple }) => {
+              const visited = checkVisited(temple);
+              return visitedFilter === "visited" ? visited : !visited;
+            });
+
+      const dayTemples = entries.map((e) => e.temple);
+      const distanceKm = calculateRouteDistanceKm(
+        dayTemples.map((t) => ({
+          coordinates:
+            typeof t.lat === "number" &&
+            Number.isFinite(t.lat) &&
+            typeof t.lng === "number" &&
+            Number.isFinite(t.lng)
+              ? { lat: t.lat, lng: t.lng }
+              : null,
+        })),
+      );
+
+      const directionsLegs = buildMultiStopDirectionsLegs(
+        entries.map(({ temple, globalStopNumber }) => ({
+          lat: temple.lat ?? undefined,
+          lng: temple.lng ?? undefined,
+          query: temple.name || temple.slug,
+          stopNumber: globalStopNumber,
+        })),
+      );
+
+      const singleDirectionsUrl =
+        entries.length === 1
+          ? buildSingleStopDirectionsUrl({
+              lat: entries[0].temple.lat ?? undefined,
+              lng: entries[0].temple.lng ?? undefined,
+              query: entries[0].temple.name || entries[0].temple.slug,
+            })
+          : null;
+
+      return {
+        id: day.id,
+        title: day.title,
+        dayIndex,
+        rawStopCount: day.templeIds.length,
+        entries,
+        visibleEntries,
+        distanceKm,
+        directionsLegs,
+        singleDirectionsUrl,
+      };
+    });
+  }, [
+    canEditDays,
+    activeDays,
+    activeIds,
+    liveTemples,
+    visitedFilter,
+    checkVisited,
+  ]);
+
+  const effectiveMapDayFilter = useMemo(() => {
+    if (mapDayFilter === "all") return "all";
+    return dayBuckets.some((b) => b.id === mapDayFilter) ? mapDayFilter : "all";
+  }, [mapDayFilter, dayBuckets]);
+
+  const mapFilteredBuckets = useMemo(() => {
+    if (effectiveMapDayFilter === "all") return dayBuckets;
+    return dayBuckets.filter((b) => b.id === effectiveMapDayFilter);
+  }, [dayBuckets, effectiveMapDayFilter]);
+
+  const mapFilteredEntries = useMemo(
+    () => mapFilteredBuckets.flatMap((b) => b.entries),
+    [mapFilteredBuckets],
+  );
+
+  const mapStops: CircuitMapStop[] = useMemo(
+    () =>
+      mapFilteredEntries
+        .filter(
+          ({ temple }) =>
+            typeof temple.lat === "number" &&
+            Number.isFinite(temple.lat) &&
+            typeof temple.lng === "number" &&
+            Number.isFinite(temple.lng),
+        )
+        .map(({ temple, globalStopNumber }) => ({
+          order: globalStopNumber,
+          name: locale === "en" ? temple.name : temple.nameTe || temple.name,
+          lat: temple.lat as number,
+          lng: temple.lng as number,
+        })),
+    [mapFilteredEntries, locale],
+  );
+
+  const mapFilteredDistanceKm = useMemo(
+    () =>
+      calculateRouteDistanceKm(
+        mapFilteredEntries.map(({ temple }) => ({
+          coordinates:
+            typeof temple.lat === "number" &&
+            Number.isFinite(temple.lat) &&
+            typeof temple.lng === "number" &&
+            Number.isFinite(temple.lng)
+              ? { lat: temple.lat, lng: temple.lng }
+              : null,
+        })),
+      ),
+    [mapFilteredEntries],
+  );
+
+  let selectedStopSummary: {
+    order: number;
+    temple: TempleDetail;
+    dayTitle: string;
+    dayDistanceKm: number;
+  } | null = null;
+  if (selectedStopOrder !== null) {
+    for (const bucket of dayBuckets) {
+      const found = bucket.entries.find(
+        (e) => e.globalStopNumber === selectedStopOrder,
+      );
+      if (found) {
+        selectedStopSummary = {
+          order: found.globalStopNumber,
+          temple: found.temple,
+          dayTitle: bucket.title,
+          dayDistanceKm: bucket.distanceKm,
+        };
+        break;
+      }
+    }
+  }
+
+  const handleSelectStopFromMap = useCallback((order: number) => {
+    setSelectedStopOrder(order);
+    if (typeof document !== "undefined") {
+      const target = document.getElementById(`stop-${order}`);
+      if (target) {
+        const reducedMotion = Boolean(
+          window.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+        );
+        target.scrollIntoView({
+          behavior: reducedMotion ? "auto" : "smooth",
+          block: "center",
+        });
+      }
+    }
+  }, []);
+
   const displayListName = isSharedView
-    ? "Shared Pilgrimage Itinerary"
+    ? t("saved_shared_title")
     : isAllSavedTab
-      ? "All Saved Places"
+      ? t("saved_all_saved_name")
       : activeList.name;
 
-  const canReorder = !isSharedView && !isAllSavedTab && visitedFilter === "all";
+  const canReorder = canEditDays && visitedFilter === "all";
 
   // Handlers
   const handleRemove = (temple: TempleDetail) => {
@@ -463,7 +695,11 @@ function SavedPlacesContent() {
 
   const handleExportJson = () => {
     if (savedTemples.length === 0) return;
-    exportItineraryJson(savedTemples.map(detailToExportable), displayListName);
+    exportItineraryJson(
+      savedTemples.map(detailToExportable),
+      displayListName,
+      canEditDays ? activeDays : undefined,
+    );
     showToast(`Exported "${displayListName}" as JSON.`);
   };
 
@@ -472,6 +708,7 @@ function SavedPlacesContent() {
     const md = exportItineraryMarkdown(
       savedTemples.map(detailToExportable),
       displayListName,
+      canEditDays ? activeDays : undefined,
     );
     navigator.clipboard?.writeText(md).catch(() => {});
     const sluggedName = displayListName
@@ -488,6 +725,60 @@ function SavedPlacesContent() {
     URL.revokeObjectURL(url);
     setExportedMd(true);
     setTimeout(() => setExportedMd(false), 3000);
+  };
+
+  const handleMoveStopUp = (
+    dayIndex: number,
+    dayId: string,
+    stopIndexInDay: number,
+  ) => {
+    if (!canReorder) return;
+    if (stopIndexInDay > 0) {
+      reorderStopInDays(dayId, stopIndexInDay, dayId, stopIndexInDay - 1);
+    } else if (dayIndex > 0) {
+      const prevDay = activeDays[dayIndex - 1];
+      reorderStopInDays(dayId, 0, prevDay.id, prevDay.templeIds.length);
+    }
+  };
+
+  const handleMoveStopDown = (
+    dayIndex: number,
+    dayId: string,
+    stopIndexInDay: number,
+    dayStopCount: number,
+  ) => {
+    if (!canReorder) return;
+    if (stopIndexInDay < dayStopCount - 1) {
+      reorderStopInDays(dayId, stopIndexInDay, dayId, stopIndexInDay + 1);
+    } else if (dayIndex < activeDays.length - 1) {
+      const nextDay = activeDays[dayIndex + 1];
+      reorderStopInDays(dayId, stopIndexInDay, nextDay.id, 0);
+    }
+  };
+
+  const handleAddDay = () => {
+    addDay();
+    showToast(`Added Day ${activeDays.length + 1}.`);
+  };
+
+  const handleSaveDayRename = (e: React.FormEvent, dayId: string) => {
+    e.preventDefault();
+    const trimmed = editingDayTitle.trim();
+    if (!trimmed) {
+      setEditingDayId(null);
+      return;
+    }
+    renameDay(dayId, trimmed);
+    setEditingDayId(null);
+    showToast(`Renamed day to "${trimmed}".`);
+  };
+
+  const handleRemoveEmptyDay = (dayId: string, dayTitle: string) => {
+    removeDay(dayId);
+    if (mapDayFilter === dayId) {
+      setMapDayFilter("all");
+    }
+    showToast(`Removed empty "${dayTitle}".`);
   };
 
   const handleCreateListSubmit = (e: React.FormEvent) => {
@@ -528,7 +819,7 @@ function SavedPlacesContent() {
         color: "var(--color-text-primary)",
       }}
     >
-      <div className="mx-auto w-full max-w-[1040px] px-5 pt-8 pb-20 sm:px-6">
+      <div className="mx-auto w-full max-w-7xl px-5 pt-8 pb-20 sm:px-6">
         {/* Status / Warning Banners */}
         {statusMessage && (
           <div
@@ -551,7 +842,7 @@ function SavedPlacesContent() {
             <button
               type="button"
               onClick={() => setStatusMessage(null)}
-              aria-label="Dismiss notification"
+              aria-label={t("saved_dismiss_notification")}
               className="p-1"
               style={{ color: "var(--color-text-muted)" }}
             >
@@ -569,8 +860,7 @@ function SavedPlacesContent() {
               color: "var(--color-text-primary)",
             }}
           >
-            {missingIds.length} saved place(s) could not be resolved from the
-            live catalog.
+            {missingIds.length} {t("saved_missing_notice")}
           </div>
         )}
 
@@ -590,21 +880,16 @@ function SavedPlacesContent() {
                 color: "var(--color-text-primary)",
               }}
             >
-              {isSharedView
-                ? locale === "en"
-                  ? "Shared Pilgrimage Itinerary"
-                  : "భాగస్వామ్య యాత్రా ప్రణాళిక"
-                : locale === "en"
-                  ? "Saved Sacred Places"
-                  : "భద్రపరచిన పుణ్యక్షేత్రాలు"}
+              {isSharedView ? t("saved_shared_title") : t("saved_my_title")}
             </h1>
             <p
+              lang={locale === "te" ? "te" : undefined}
               className="m-0 text-sm sm:text-[15px]"
               style={{ color: "var(--color-text-secondary)" }}
             >
               {isSharedView
-                ? "Viewing a shared pilgrimage list. Save it to this device to customize stops, notes, and visited progress."
-                : "Organize multi-stop pilgrimage lists, notes, and visited shrines on this device."}
+                ? t("saved_shared_subtitle_planner")
+                : t("saved_my_subtitle_planner")}
             </p>
           </div>
 
@@ -622,7 +907,7 @@ function SavedPlacesContent() {
                 }}
               >
                 <Bookmark size={14} />
-                <span>Save to My Device</span>
+                <span>{t("saved_save_to_device")}</span>
               </button>
             )}
 
@@ -650,7 +935,9 @@ function SavedPlacesContent() {
                     />
                   )}
                   <span>
-                    {copiedShare ? "Share Link Copied" : "Share Itinerary"}
+                    {copiedShare
+                      ? t("saved_share_copied")
+                      : t("saved_share_itinerary")}
                   </span>
                 </button>
 
@@ -678,7 +965,9 @@ function SavedPlacesContent() {
                     />
                   )}
                   <span>
-                    {exportedMd ? "Markdown Exported" : "Export Markdown"}
+                    {exportedMd
+                      ? t("saved_markdown_exported")
+                      : t("saved_export_markdown")}
                   </span>
                 </button>
 
@@ -696,7 +985,7 @@ function SavedPlacesContent() {
                     size={14}
                     style={{ color: "var(--color-text-secondary)" }}
                   />
-                  <span>Export JSON</span>
+                  <span>{t("saved_export_json")}</span>
                 </button>
 
                 <button
@@ -713,7 +1002,7 @@ function SavedPlacesContent() {
                     size={14}
                     style={{ color: "var(--color-text-secondary)" }}
                   />
-                  <span>Print</span>
+                  <span>{t("saved_print")}</span>
                 </button>
 
                 {!isSharedView && !isAllSavedTab && (
@@ -729,7 +1018,7 @@ function SavedPlacesContent() {
                     }}
                   >
                     <Trash2 size={14} />
-                    <span>Clear All</span>
+                    <span>{t("saved_clear_all_short")}</span>
                   </button>
                 )}
               </>
@@ -746,7 +1035,7 @@ function SavedPlacesContent() {
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div
                 role="tablist"
-                aria-label="Pilgrimage Lists"
+                aria-label={t("saved_lists_aria")}
                 className="flex items-center gap-6 overflow-x-auto"
               >
                 {lists.map((list) => {
@@ -761,6 +1050,9 @@ function SavedPlacesContent() {
                         setViewingAllSaved(false);
                         setActiveList(list.id);
                         setIsRenamingList(false);
+                        setMapDayFilter("all");
+                        setSelectedStopOrder(null);
+                        setEditingDayId(null);
                       }}
                       className="font-tabular whitespace-nowrap pb-3 text-sm font-semibold transition-colors"
                       style={{
@@ -789,6 +1081,9 @@ function SavedPlacesContent() {
                     onClick={() => {
                       setViewingAllSaved(true);
                       setIsRenamingList(false);
+                      setMapDayFilter("all");
+                      setSelectedStopOrder(null);
+                      setEditingDayId(null);
                     }}
                     className="font-tabular whitespace-nowrap pb-3 text-sm font-semibold transition-colors"
                     style={{
@@ -804,7 +1099,7 @@ function SavedPlacesContent() {
                       borderRight: "none",
                     }}
                   >
-                    All Saved ({allSavedTempleIds.length})
+                    {t("saved_all_saved_tab")} ({allSavedTempleIds.length})
                   </button>
                 )}
               </div>
@@ -819,8 +1114,8 @@ function SavedPlacesContent() {
                         setIsRenamingList((v) => !v);
                         setIsCreatingList(false);
                       }}
-                      aria-label={`Rename ${activeList.name}`}
-                      title="Rename list"
+                      aria-label={`${t("saved_rename")} ${activeList.name}`}
+                      title={t("saved_rename_list_title")}
                       className="inline-flex items-center gap-1 rounded border px-2.5 py-1.5 text-xs font-semibold"
                       style={{
                         borderColor: "var(--color-border)",
@@ -829,14 +1124,16 @@ function SavedPlacesContent() {
                       }}
                     >
                       <Pencil size={13} />
-                      <span className="hidden sm:inline">Rename</span>
+                      <span className="hidden sm:inline">
+                        {t("saved_rename")}
+                      </span>
                     </button>
                     {lists.length > 1 && (
                       <button
                         type="button"
                         onClick={handleDeleteActiveList}
-                        aria-label={`Delete ${activeList.name}`}
-                        title="Delete list"
+                        aria-label={`${t("saved_delete_list")} ${activeList.name}`}
+                        title={t("saved_delete_list")}
                         className="inline-flex items-center gap-1 rounded border px-2.5 py-1.5 text-xs font-semibold"
                         style={{
                           borderColor: "var(--color-border)",
@@ -845,7 +1142,9 @@ function SavedPlacesContent() {
                         }}
                       >
                         <Trash2 size={13} />
-                        <span className="hidden sm:inline">Delete List</span>
+                        <span className="hidden sm:inline">
+                          {t("saved_delete_list")}
+                        </span>
                       </button>
                     )}
                   </>
@@ -865,7 +1164,7 @@ function SavedPlacesContent() {
                   }}
                 >
                   <Plus size={14} style={{ color: "var(--color-accent)" }} />
-                  <span>New Trip List</span>
+                  <span>{t("saved_new_trip_list")}</span>
                 </button>
               </div>
             </div>
@@ -884,8 +1183,8 @@ function SavedPlacesContent() {
                   type="text"
                   value={newListName}
                   onChange={(e) => setNewListName(e.target.value)}
-                  placeholder="e.g., Rayalaseema 3-Day Yatra"
-                  aria-label="New trip list name"
+                  placeholder={t("saved_new_list_placeholder")}
+                  aria-label={t("saved_new_trip_list")}
                   autoFocus
                   className="min-w-[220px] flex-1 rounded border px-3 py-1.5 text-sm"
                   style={{
@@ -903,7 +1202,7 @@ function SavedPlacesContent() {
                     color: "var(--color-surface)",
                   }}
                 >
-                  Create List
+                  {t("saved_create_list")}
                 </button>
                 <button
                   type="button"
@@ -918,7 +1217,7 @@ function SavedPlacesContent() {
                     color: "var(--color-text-secondary)",
                   }}
                 >
-                  Cancel
+                  {t("saved_cancel")}
                 </button>
               </form>
             )}
@@ -937,7 +1236,7 @@ function SavedPlacesContent() {
                   type="text"
                   value={renameValue}
                   onChange={(e) => setRenameValue(e.target.value)}
-                  aria-label="Rename trip list"
+                  aria-label={t("saved_rename_list_title")}
                   autoFocus
                   className="min-w-[220px] flex-1 rounded border px-3 py-1.5 text-sm"
                   style={{
@@ -955,7 +1254,7 @@ function SavedPlacesContent() {
                     color: "var(--color-surface)",
                   }}
                 >
-                  Save Name
+                  {t("saved_save_name")}
                 </button>
                 <button
                   type="button"
@@ -967,7 +1266,7 @@ function SavedPlacesContent() {
                     color: "var(--color-text-secondary)",
                   }}
                 >
-                  Cancel
+                  {t("saved_cancel")}
                 </button>
               </form>
             )}
@@ -1014,20 +1313,20 @@ function SavedPlacesContent() {
               }}
             />
             <h2
+              lang={locale === "te" ? "te" : undefined}
               className="m-0 mb-2 text-xl font-normal"
               style={{ fontFamily: "var(--font-display)" }}
             >
               {isSharedView
-                ? "No temples found in this shared link"
-                : `No temples in "${displayListName}" yet`}
+                ? t("saved_empty_shared_heading")
+                : t("saved_empty_heading")}
             </h2>
             <p
+              lang={locale === "te" ? "te" : undefined}
               className="mx-auto mb-6 max-w-[460px] text-sm leading-relaxed"
               style={{ color: "var(--color-text-secondary)" }}
             >
-              Explore temples across India on the interactive living atlas and
-              tap &quot;Save Place&quot; on any shrine profile to add it to your
-              active pilgrimage list.
+              {t("saved_empty_body")}
             </p>
             <Link
               href="/"
@@ -1038,7 +1337,7 @@ function SavedPlacesContent() {
               }}
             >
               <Compass size={16} />
-              <span>Explore the Living Atlas</span>
+              <span>{t("saved_explore_atlas")}</span>
             </Link>
           </div>
         ) : (
@@ -1059,7 +1358,9 @@ function SavedPlacesContent() {
                   />
                   <span>
                     {savedTemples.length}{" "}
-                    {savedTemples.length === 1 ? "Temple" : "Temples"}
+                    {savedTemples.length === 1
+                      ? t("saved_temple_singular")
+                      : t("saved_temples_plural")}
                   </span>
                 </div>
 
@@ -1078,7 +1379,8 @@ function SavedPlacesContent() {
                         style={{ color: "var(--color-accent)" }}
                       />
                       <span data-testid="visited-counter">
-                        {visitedCount} of {savedTemples.length} Visited
+                        {visitedCount} {t("saved_visited_of")}{" "}
+                        {savedTemples.length} {t("saved_visited_suffix")}
                       </span>
                     </div>
                   </>
@@ -1096,8 +1398,10 @@ function SavedPlacesContent() {
                     size={16}
                     style={{ color: "var(--color-ev-tradition)" }}
                   />
-                  <span>
-                    ~{estimatedDays} {estimatedDays === 1 ? "Day" : "Days"}
+                  <span data-testid="days-summary">
+                    {canEditDays
+                      ? `${configuredDaysCount} ${configuredDaysCount === 1 ? t("saved_day") : t("saved_days")}`
+                      : `~${configuredDaysCount} ${configuredDaysCount === 1 ? t("saved_day") : t("saved_days")}`}
                   </span>
                 </div>
 
@@ -1127,7 +1431,7 @@ function SavedPlacesContent() {
               {!isSharedView && (
                 <div
                   role="group"
-                  aria-label="Filter shrines"
+                  aria-label={t("saved_filter_aria")}
                   className="inline-flex items-center self-start rounded border p-0.5 sm:self-auto print:hidden"
                   style={{
                     background: "var(--color-surface)",
@@ -1136,9 +1440,9 @@ function SavedPlacesContent() {
                 >
                   {(
                     [
-                      { key: "all", label: "All" },
-                      { key: "unvisited", label: "Want to Visit" },
-                      { key: "visited", label: "Visited" },
+                      { key: "all", label: t("saved_filter_all") },
+                      { key: "unvisited", label: t("saved_filter_unvisited") },
+                      { key: "visited", label: t("saved_filter_visited") },
                     ] as const
                   ).map(({ key, label }) => {
                     const active = visitedFilter === key;
@@ -1167,421 +1471,1262 @@ function SavedPlacesContent() {
               )}
             </section>
 
-            {/* Filtered Empty State */}
-            {filteredEntries.length === 0 ? (
-              <div
-                className="mt-6 rounded border px-6 py-10 text-center"
-                style={{
-                  background: "var(--color-surface)",
-                  borderColor: "var(--color-border)",
-                }}
+            {/* Two-Column Split Workspace: Itinerary Schedule (left) + Sticky Route Map (right / collapsible top on mobile) */}
+            <div className="mt-6 flex flex-col items-start gap-6 lg:flex-row">
+              {/* Route Map Pane: collapsible top panel on mobile, sticky right column on desktop */}
+              <aside
+                aria-label={t("saved_route_map_aria")}
+                className="order-1 w-full lg:order-2 lg:sticky lg:top-6 lg:w-[42%] print:hidden"
               >
-                <p
-                  className="m-0 mb-3 text-sm"
-                  style={{ color: "var(--color-text-secondary)" }}
-                >
-                  {visitedFilter === "visited"
-                    ? "You haven't marked any stops as visited in this list yet."
-                    : "All stops in this list have been visited!"}
-                </p>
-                <button
-                  type="button"
-                  onClick={() => setVisitedFilter("all")}
-                  className="rounded border px-3.5 py-1.5 text-xs font-semibold"
+                <div
+                  className="overflow-hidden rounded-lg border"
                   style={{
+                    background: "var(--color-surface)",
                     borderColor: "var(--color-border)",
-                    background: "var(--color-canvas)",
-                    color: "var(--color-text-primary)",
+                    boxShadow: "0 2px 12px rgba(51, 40, 32, 0.04)",
                   }}
                 >
-                  Show all stops
-                </button>
-              </div>
-            ) : (
-              /* Vertical Stack of Numbered Stop Cards */
-              <section className="mt-6 space-y-4" aria-label="Itinerary stops">
-                {filteredEntries.map(({ temple, listIndex }) => {
-                  const visited = checkVisited(temple);
-                  const noteValue = getCustomNote(temple.id, temple.slug);
-                  const directionsHref =
-                    typeof temple.lat === "number" &&
-                    typeof temple.lng === "number"
-                      ? `https://www.google.com/maps/search/?api=1&query=${temple.lat},${temple.lng}`
-                      : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-                          `${temple.name} ${temple.districtName}`,
-                        )}`;
-                  const otherLists = lists.filter((l) => l.id !== activeListId);
+                  {/* Mobile Collapsible Disclosure Bar */}
+                  <button
+                    type="button"
+                    aria-expanded={isMobileMapOpen}
+                    aria-controls="saved-route-map-panel"
+                    onClick={() => setIsMobileMapOpen((prev) => !prev)}
+                    className="flex w-full items-center justify-between gap-2 border-b px-4 py-2.5 text-left text-xs font-semibold lg:hidden"
+                    style={{
+                      background: "var(--color-canvas)",
+                      borderColor: "var(--color-border)",
+                      color: "var(--color-text-primary)",
+                    }}
+                  >
+                    <span className="inline-flex items-center gap-2">
+                      <MapIcon
+                        size={15}
+                        style={{ color: "var(--color-accent)" }}
+                        aria-hidden="true"
+                      />
+                      <span>
+                        {t("saved_route_map")} ({mapStops.length}{" "}
+                        {t("saved_visited_of")} {mapFilteredEntries.length}{" "}
+                        {t("saved_mapped")})
+                      </span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-[11px]">
+                      <span>
+                        {isMobileMapOpen ? t("saved_hide") : t("saved_show")}
+                      </span>
+                      {isMobileMapOpen ? (
+                        <ChevronUp size={15} aria-hidden="true" />
+                      ) : (
+                        <ChevronDown size={15} aria-hidden="true" />
+                      )}
+                    </span>
+                  </button>
 
-                  return (
-                    <article
-                      key={temple.id || temple.slug}
-                      data-testid="itinerary-stop-card"
-                      data-status={visited ? "visited" : "unvisited"}
-                      className="rounded border p-5 sm:p-6"
+                  {/* Map Body (always visible on lg+, toggled on mobile) */}
+                  <div
+                    id="saved-route-map-panel"
+                    className={isMobileMapOpen ? "block" : "hidden lg:block"}
+                  >
+                    {/* Day Filter Strip + Active Distance Readout */}
+                    <div
+                      className="flex flex-wrap items-center justify-between gap-2 border-b px-4 py-2.5"
+                      style={{
+                        background: "var(--color-canvas)",
+                        borderColor: "var(--color-border)",
+                      }}
+                    >
+                      <div
+                        role="group"
+                        aria-label={t("saved_filter_map_day_aria")}
+                        className="flex flex-wrap items-center gap-1"
+                      >
+                        <button
+                          type="button"
+                          aria-pressed={effectiveMapDayFilter === "all"}
+                          onClick={() => {
+                            setMapDayFilter("all");
+                          }}
+                          className="rounded px-2.5 py-1 text-xs font-semibold transition-colors"
+                          style={{
+                            background:
+                              effectiveMapDayFilter === "all"
+                                ? "var(--color-accent)"
+                                : "transparent",
+                            color:
+                              effectiveMapDayFilter === "all"
+                                ? "var(--color-surface)"
+                                : "var(--color-text-secondary)",
+                            border: "none",
+                          }}
+                        >
+                          {t("saved_all_days")}
+                        </button>
+                        {dayBuckets.map((bucket) => {
+                          const active = effectiveMapDayFilter === bucket.id;
+                          return (
+                            <button
+                              key={bucket.id}
+                              type="button"
+                              aria-pressed={active}
+                              onClick={() => {
+                                setMapDayFilter(bucket.id);
+                                if (
+                                  selectedStopOrder !== null &&
+                                  !bucket.entries.some(
+                                    (e) =>
+                                      e.globalStopNumber === selectedStopOrder,
+                                  )
+                                ) {
+                                  setSelectedStopOrder(null);
+                                }
+                              }}
+                              className="rounded px-2.5 py-1 text-xs font-semibold transition-colors"
+                              style={{
+                                background: active
+                                  ? "var(--color-accent)"
+                                  : "transparent",
+                                color: active
+                                  ? "var(--color-surface)"
+                                  : "var(--color-text-secondary)",
+                                border: "none",
+                              }}
+                            >
+                              {bucket.title}
+                            </button>
+                          );
+                        })}
+                      </div>
+
+                      <span
+                        data-testid="map-distance-readout"
+                        className="font-tabular text-xs font-semibold"
+                        style={{ color: "var(--color-text-secondary)" }}
+                      >
+                        {mapFilteredDistanceKm > 0
+                          ? `~${mapFilteredDistanceKm.toLocaleString()} km`
+                          : `${mapStops.length} ${mapStops.length === 1 ? t("saved_pin_singular") : t("saved_pins_plural")}`}
+                      </span>
+                    </div>
+
+                    {/* Interactive Route Map */}
+                    <CircuitRouteMap
+                      stops={mapStops}
+                      totalStopCount={mapFilteredEntries.length}
+                      selectedStopOrder={selectedStopOrder}
+                      onSelectStop={handleSelectStopFromMap}
+                      height={460}
+                      hideHeader
+                      noMarginBottom
+                      ariaLabel={t("saved_route_map_aria")}
+                      emptyMessage={
+                        effectiveMapDayFilter === "all"
+                          ? t("saved_map_no_coords")
+                          : t("saved_map_no_day_coords")
+                      }
+                    />
+
+                    {/* Selected Stop / Map Status Footer */}
+                    <div
+                      className="flex items-center justify-between gap-3 border-t px-4 py-2.5 text-xs"
                       style={{
                         background: "var(--color-surface)",
                         borderColor: "var(--color-border)",
                       }}
                     >
-                      <div className="flex flex-col gap-4 sm:flex-row sm:gap-5">
-                        {/* Left Rail: Crimson Stop Circle + Move Up/Down */}
-                        <div className="flex shrink-0 items-center justify-between gap-2.5 sm:flex-col sm:justify-start">
-                          <div
-                            className="font-tabular flex h-8 w-8 items-center justify-center rounded-full text-sm font-semibold"
+                      {selectedStopSummary ? (
+                        <div className="flex min-w-0 items-center gap-2">
+                          <span
+                            className="font-tabular flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[11px] font-bold"
                             style={{
                               background: "var(--color-accent)",
                               color: "var(--color-surface)",
                             }}
                           >
-                            {listIndex + 1}
-                          </div>
-
-                          {!isSharedView && !isAllSavedTab && (
-                            <div className="flex items-center gap-1 sm:flex-col print:hidden">
-                              <button
-                                type="button"
-                                aria-label={`Move ${temple.name} up`}
-                                title={
-                                  !canReorder
-                                    ? "Switch filter to All to reorder"
-                                    : "Move up"
-                                }
-                                disabled={!canReorder || listIndex === 0}
-                                onClick={() =>
-                                  reorderSaved(listIndex, listIndex - 1)
-                                }
-                                className="flex h-7 w-7 items-center justify-center rounded border transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-                                style={{
-                                  borderColor: "var(--color-border)",
-                                  background: "var(--color-canvas)",
-                                  color: "var(--color-text-secondary)",
-                                }}
-                              >
-                                <ChevronUp size={15} />
-                              </button>
-                              <button
-                                type="button"
-                                aria-label={`Move ${temple.name} down`}
-                                title={
-                                  !canReorder
-                                    ? "Switch filter to All to reorder"
-                                    : "Move down"
-                                }
-                                disabled={
-                                  !canReorder ||
-                                  listIndex >= activeIds.length - 1
-                                }
-                                onClick={() =>
-                                  reorderSaved(listIndex, listIndex + 1)
-                                }
-                                className="flex h-7 w-7 items-center justify-center rounded border transition-colors disabled:cursor-not-allowed disabled:opacity-40"
-                                style={{
-                                  borderColor: "var(--color-border)",
-                                  background: "var(--color-canvas)",
-                                  color: "var(--color-text-secondary)",
-                                }}
-                              >
-                                <ChevronDown size={15} />
-                              </button>
+                            {selectedStopSummary.order}
+                          </span>
+                          <div className="min-w-0">
+                            <div
+                              className="truncate font-semibold"
+                              style={{ color: "var(--color-text-primary)" }}
+                            >
+                              {locale === "en"
+                                ? selectedStopSummary.temple.name
+                                : selectedStopSummary.temple.nameTe ||
+                                  selectedStopSummary.temple.name}
                             </div>
-                          )}
+                            <div
+                              className="truncate text-[11px]"
+                              style={{ color: "var(--color-text-secondary)" }}
+                            >
+                              {selectedStopSummary.dayTitle} ·{" "}
+                              {selectedStopSummary.temple.locality}
+                              {selectedStopSummary.dayDistanceKm > 0
+                                ? ` · ~${selectedStopSummary.dayDistanceKm} km`
+                                : ""}
+                            </div>
+                          </div>
                         </div>
+                      ) : (
+                        <span style={{ color: "var(--color-text-muted)" }}>
+                          {mapStops.length} {t("saved_visited_of")}{" "}
+                          {mapFilteredEntries.length}{" "}
+                          {mapFilteredEntries.length === 1
+                            ? t("saved_shrine_singular")
+                            : t("saved_shrines_plural")}{" "}
+                          {t("saved_mapped")} · {t("saved_map_click_pin")}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </div>
+              </aside>
 
-                        {/* Card Body */}
-                        <div className="min-w-0 flex-1 space-y-3.5">
-                          {/* Header & Right Actions */}
-                          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-start">
-                            <div className="space-y-1">
-                              <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                                <h2
-                                  lang={locale === "te" ? "te" : undefined}
-                                  className="m-0 text-xl font-normal sm:text-[22px]"
+              {/* Left Column: Day-by-Day Itinerary Schedule */}
+              <div className="order-2 w-full space-y-6 lg:order-1 lg:w-[58%]">
+                {/* Itinerary Schedule Header Bar */}
+                <div className="flex items-center justify-between gap-3">
+                  <h2
+                    lang={locale === "te" ? "te" : undefined}
+                    className="m-0 text-xl font-normal"
+                    style={{
+                      fontFamily: "var(--font-display)",
+                      color: "var(--color-text-primary)",
+                    }}
+                  >
+                    {t("saved_itinerary_schedule")}
+                  </h2>
+                  {canEditDays && (
+                    <button
+                      type="button"
+                      onClick={handleAddDay}
+                      data-testid="add-day-button"
+                      className="inline-flex items-center gap-1 rounded border px-3 py-1.5 text-xs font-semibold transition-colors print:hidden"
+                      style={{
+                        borderColor: "var(--color-border)",
+                        background: "var(--color-surface)",
+                        color: "var(--color-text-primary)",
+                      }}
+                    >
+                      <Plus
+                        size={14}
+                        style={{ color: "var(--color-accent)" }}
+                        aria-hidden="true"
+                      />
+                      <span>{t("saved_add_day")}</span>
+                    </button>
+                  )}
+                </div>
+
+                {/* Filtered Empty State */}
+                {filteredEntries.length === 0 ? (
+                  <div
+                    className="rounded border px-6 py-10 text-center"
+                    style={{
+                      background: "var(--color-surface)",
+                      borderColor: "var(--color-border)",
+                    }}
+                  >
+                    <p
+                      lang={locale === "te" ? "te" : undefined}
+                      className="m-0 mb-3 text-sm"
+                      style={{ color: "var(--color-text-secondary)" }}
+                    >
+                      {visitedFilter === "visited"
+                        ? t("saved_filtered_none_visited")
+                        : t("saved_filtered_all_visited")}
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setVisitedFilter("all")}
+                      className="rounded border px-3.5 py-1.5 text-xs font-semibold"
+                      style={{
+                        borderColor: "var(--color-border)",
+                        background: "var(--color-canvas)",
+                        color: "var(--color-text-primary)",
+                      }}
+                    >
+                      {t("saved_show_all_stops")}
+                    </button>
+                  </div>
+                ) : (
+                  /* Day Buckets */
+                  <div className="space-y-6" aria-label="Itinerary days">
+                    {dayBuckets.map((bucket) => {
+                      const isDayDropTarget =
+                        dragOverTarget?.dayId === bucket.id &&
+                        dragOverTarget?.index === undefined;
+                      const isEditingThisDay = editingDayId === bucket.id;
+                      const canRemoveThisDay =
+                        canEditDays &&
+                        activeDays.length > 1 &&
+                        bucket.rawStopCount === 0;
+                      const dayDirectionsHref =
+                        bucket.directionsLegs.length > 0
+                          ? bucket.directionsLegs[0].url
+                          : bucket.singleDirectionsUrl;
+
+                      // When visited filter is active, hide buckets with zero matching stops
+                      if (
+                        visitedFilter !== "all" &&
+                        bucket.visibleEntries.length === 0
+                      ) {
+                        return null;
+                      }
+
+                      return (
+                        <section
+                          key={bucket.id}
+                          data-testid="itinerary-day-section"
+                          data-day-id={bucket.id}
+                          onDragOver={(e) => {
+                            if (!canReorder || !draggingStop) return;
+                            e.preventDefault();
+                            if (
+                              dragOverTarget?.dayId !== bucket.id ||
+                              dragOverTarget?.index !== undefined
+                            ) {
+                              setDragOverTarget({ dayId: bucket.id });
+                            }
+                          }}
+                          onDragLeave={(e) => {
+                            if (
+                              !e.currentTarget.contains(
+                                e.relatedTarget as Node | null,
+                              )
+                            ) {
+                              setDragOverTarget((curr) =>
+                                curr?.dayId === bucket.id ? null : curr,
+                              );
+                            }
+                          }}
+                          onDrop={(e) => {
+                            if (!canReorder || !draggingStop) return;
+                            e.preventDefault();
+                            reorderStopInDays(
+                              draggingStop.dayId,
+                              draggingStop.index,
+                              bucket.id,
+                              bucket.rawStopCount,
+                            );
+                            setDraggingStop(null);
+                            setDragOverTarget(null);
+                          }}
+                          className="space-y-3 rounded-lg transition-colors"
+                          style={{
+                            outline: isDayDropTarget
+                              ? "2px dashed var(--color-accent)"
+                              : "none",
+                            outlineOffset: 4,
+                          }}
+                        >
+                          {/* Day Bucket Header */}
+                          <div
+                            className="flex flex-wrap items-center justify-between gap-2 border-b pb-2"
+                            style={{ borderColor: "var(--color-border)" }}
+                          >
+                            {isEditingThisDay ? (
+                              <form
+                                onSubmit={(e) =>
+                                  handleSaveDayRename(e, bucket.id)
+                                }
+                                className="flex flex-wrap items-center gap-2"
+                              >
+                                <input
+                                  type="text"
+                                  value={editingDayTitle}
+                                  onChange={(e) =>
+                                    setEditingDayTitle(e.target.value)
+                                  }
+                                  aria-label={`Rename ${bucket.title}`}
+                                  autoFocus
+                                  className="rounded border px-2.5 py-1 text-sm font-semibold"
                                   style={{
-                                    fontFamily:
-                                      locale === "te"
-                                        ? "var(--font-telugu)"
-                                        : "var(--font-display)",
+                                    borderColor: "var(--color-accent)",
+                                    background: "var(--color-surface)",
                                     color: "var(--color-text-primary)",
                                   }}
-                                >
-                                  {locale === "en"
-                                    ? temple.name
-                                    : temple.nameTe || temple.name}
-                                </h2>
-                                {temple.nameTe && (
-                                  <span
-                                    lang="te"
-                                    className="font-telugu text-base"
-                                    style={{
-                                      color: "var(--color-text-secondary)",
-                                    }}
-                                  >
-                                    {temple.nameTe}
-                                  </span>
-                                )}
-                              </div>
-
-                              <div className="flex flex-wrap items-center gap-2 pt-0.5">
-                                <span
-                                  className="inline-flex items-center gap-1 text-xs sm:text-[13px]"
-                                  style={{
-                                    color: "var(--color-text-secondary)",
-                                  }}
-                                >
-                                  <MapPin
-                                    size={14}
-                                    style={{
-                                      color: "var(--color-ev-tradition)",
-                                    }}
-                                  />
-                                  <span>
-                                    {temple.locality}, {temple.districtName}{" "}
-                                    District
-                                  </span>
-                                </span>
-
-                                <span
-                                  className="rounded px-2 py-0.5 text-[11px] font-semibold"
-                                  style={{
-                                    background: "var(--color-surface-sunk)",
-                                    color: "var(--color-ev-tradition)",
-                                  }}
-                                >
-                                  {temple.deity}
-                                </span>
-                                <span
-                                  className="rounded px-2 py-0.5 text-[11px] font-semibold"
-                                  style={{
-                                    background: "var(--color-surface-sunk)",
-                                    color: "var(--color-ev-tradition)",
-                                  }}
-                                >
-                                  {temple.setting}
-                                </span>
-                              </div>
-                            </div>
-
-                            {/* Top Right Controls: Visited, Move to List, Remove */}
-                            {!isSharedView && (
-                              <div className="flex flex-wrap items-center gap-2 shrink-0 print:hidden">
+                                />
                                 <button
-                                  type="button"
-                                  aria-pressed={visited}
-                                  onClick={() => handleToggleVisited(temple)}
-                                  className="inline-flex items-center gap-1.5 rounded border px-3 py-1.5 text-xs font-semibold transition-colors"
-                                  style={
-                                    visited
-                                      ? {
-                                          borderColor: "var(--color-accent)",
-                                          background: "var(--color-accent)",
-                                          color: "var(--color-surface)",
-                                        }
-                                      : {
-                                          borderColor: "var(--color-border)",
-                                          background: "var(--color-surface)",
-                                          color: "var(--color-text-primary)",
-                                        }
-                                  }
+                                  type="submit"
+                                  className="rounded border px-2.5 py-1 text-xs font-semibold"
+                                  style={{
+                                    borderColor: "var(--color-accent)",
+                                    background: "var(--color-accent)",
+                                    color: "var(--color-surface)",
+                                  }}
                                 >
-                                  {visited ? (
-                                    <Check size={14} />
-                                  ) : (
-                                    <Circle
-                                      size={14}
-                                      style={{
-                                        color: "var(--color-text-secondary)",
-                                      }}
-                                    />
-                                  )}
-                                  <span>
-                                    {visited ? "Visited" : "Mark Visited"}
-                                  </span>
+                                  {t("saved_save")}
                                 </button>
-
-                                {!isAllSavedTab && otherLists.length > 0 && (
-                                  <label
-                                    className="inline-flex items-center gap-1 rounded border px-2 py-1 text-xs"
-                                    style={{
-                                      borderColor: "var(--color-border)",
-                                      background: "var(--color-surface)",
-                                      color: "var(--color-text-secondary)",
-                                    }}
-                                  >
-                                    <FolderInput size={13} aria-hidden="true" />
-                                    <span className="sr-only">
-                                      Move {temple.name} to another list
-                                    </span>
-                                    <select
-                                      aria-label={`Move ${temple.name} to list`}
-                                      value=""
-                                      onChange={(e) => {
-                                        const targetId = e.target.value;
-                                        if (!targetId) return;
-                                        const targetList = lists.find(
-                                          (l) => l.id === targetId,
-                                        );
-                                        moveTempleToList(
-                                          temple.id,
-                                          targetId,
-                                          activeListId,
-                                        );
-                                        if (targetList) {
-                                          showToast(
-                                            `Moved "${temple.name}" to "${targetList.name}".`,
-                                          );
-                                        }
-                                      }}
-                                      className="max-w-[115px] cursor-pointer border-0 bg-transparent text-xs font-medium"
-                                      style={{
-                                        color: "var(--color-text-primary)",
-                                      }}
-                                    >
-                                      <option value="">Move to…</option>
-                                      {otherLists.map((l) => (
-                                        <option key={l.id} value={l.id}>
-                                          {l.name}
-                                        </option>
-                                      ))}
-                                    </select>
-                                  </label>
-                                )}
-
-                                {isAllSavedTab && lists.length > 0 && (
-                                  <label
-                                    className="inline-flex items-center gap-1 rounded border px-2 py-1 text-xs"
-                                    style={{
-                                      borderColor: "var(--color-border)",
-                                      background: "var(--color-surface)",
-                                      color: "var(--color-text-secondary)",
-                                    }}
-                                  >
-                                    <FolderInput size={13} aria-hidden="true" />
-                                    <select
-                                      aria-label={`Add ${temple.name} to list`}
-                                      value=""
-                                      onChange={(e) => {
-                                        const targetId = e.target.value;
-                                        if (!targetId) return;
-                                        const targetList = lists.find(
-                                          (l) => l.id === targetId,
-                                        );
-                                        addTempleToList(temple.id, targetId);
-                                        if (targetList) {
-                                          showToast(
-                                            `Added "${temple.name}" to "${targetList.name}".`,
-                                          );
-                                        }
-                                      }}
-                                      className="max-w-[115px] cursor-pointer border-0 bg-transparent text-xs font-medium"
-                                      style={{
-                                        color: "var(--color-text-primary)",
-                                      }}
-                                    >
-                                      <option value="">Add to list…</option>
-                                      {lists.map((l) => (
-                                        <option key={l.id} value={l.id}>
-                                          {l.name}
-                                        </option>
-                                      ))}
-                                    </select>
-                                  </label>
-                                )}
-
                                 <button
                                   type="button"
-                                  onClick={() => handleRemove(temple)}
-                                  aria-label={`Remove ${temple.name}`}
-                                  title="Remove from list"
-                                  className="inline-flex h-8 w-8 items-center justify-center rounded border transition-colors"
+                                  onClick={() => setEditingDayId(null)}
+                                  className="rounded border px-2.5 py-1 text-xs font-semibold"
                                   style={{
                                     borderColor: "var(--color-border)",
                                     background: "var(--color-surface)",
                                     color: "var(--color-text-secondary)",
                                   }}
                                 >
-                                  <Trash2 size={15} />
+                                  {t("saved_cancel")}
                                 </button>
+                              </form>
+                            ) : (
+                              <div className="flex flex-wrap items-center gap-2">
+                                <h3
+                                  className="font-tabular m-0 text-base font-semibold"
+                                  style={{
+                                    color: "var(--color-text-primary)",
+                                  }}
+                                >
+                                  {bucket.title}{" "}
+                                  <span
+                                    className="mx-1"
+                                    style={{
+                                      color: "var(--color-text-muted)",
+                                    }}
+                                    aria-hidden="true"
+                                  >
+                                    ·
+                                  </span>{" "}
+                                  {bucket.entries.length}{" "}
+                                  {bucket.entries.length === 1
+                                    ? t("saved_temple_singular")
+                                    : t("saved_temples_plural")}
+                                  {bucket.distanceKm > 0 && (
+                                    <>
+                                      <span
+                                        className="mx-1"
+                                        style={{
+                                          color: "var(--color-text-muted)",
+                                        }}
+                                        aria-hidden="true"
+                                      >
+                                        ·
+                                      </span>
+                                      ~{bucket.distanceKm.toLocaleString()} km
+                                    </>
+                                  )}
+                                </h3>
+
+                                {canEditDays && (
+                                  <button
+                                    type="button"
+                                    aria-label={`Rename ${bucket.title}`}
+                                    title={`Rename ${bucket.title}`}
+                                    onClick={() => {
+                                      setEditingDayId(bucket.id);
+                                      setEditingDayTitle(bucket.title);
+                                    }}
+                                    className="inline-flex h-6 w-6 items-center justify-center rounded border transition-colors print:hidden"
+                                    style={{
+                                      borderColor: "var(--color-border)",
+                                      background: "var(--color-surface)",
+                                      color: "var(--color-text-muted)",
+                                    }}
+                                  >
+                                    <Pencil size={12} aria-hidden="true" />
+                                  </button>
+                                )}
                               </div>
                             )}
+
+                            <div className="flex items-center gap-2 print:hidden">
+                              {dayDirectionsHref && (
+                                <a
+                                  href={dayDirectionsHref}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  className="inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-semibold no-underline transition-colors"
+                                  style={{
+                                    borderColor: "var(--color-border)",
+                                    background: "var(--color-surface)",
+                                    color: "var(--color-text-secondary)",
+                                  }}
+                                >
+                                  <Navigation size={13} aria-hidden="true" />
+                                  <span>{t("saved_day_directions")}</span>
+                                </a>
+                              )}
+
+                              {canRemoveThisDay && (
+                                <button
+                                  type="button"
+                                  onClick={() =>
+                                    handleRemoveEmptyDay(
+                                      bucket.id,
+                                      bucket.title,
+                                    )
+                                  }
+                                  aria-label={`${t("saved_remove_day")} ${bucket.title}`}
+                                  title={t("saved_remove_day")}
+                                  className="inline-flex items-center gap-1 rounded border px-2 py-1 text-xs font-semibold transition-colors"
+                                  style={{
+                                    borderColor: "var(--color-border)",
+                                    background: "var(--color-surface)",
+                                    color: "var(--color-accent)",
+                                  }}
+                                >
+                                  <Trash2 size={12} aria-hidden="true" />
+                                  <span>{t("saved_remove_day")}</span>
+                                </button>
+                              )}
+                            </div>
                           </div>
 
-                          {/* Editorial Description */}
-                          <p
-                            className="m-0 text-sm leading-relaxed"
-                            style={{ color: "var(--color-text-secondary)" }}
-                          >
-                            {locale === "en"
-                              ? temple.overview
-                              : temple.overviewTe || temple.overview}
-                          </p>
-
-                          {/* Inline Cream Note Input */}
-                          {!isSharedView && (
+                          {/* Empty Day Drop Target */}
+                          {bucket.visibleEntries.length === 0 ? (
                             <div
-                              className="flex items-center gap-2.5 rounded border px-3.5 py-2.5"
+                              className="rounded-lg border border-dashed px-4 py-6 text-center text-xs"
                               style={{
-                                background: "var(--color-canvas)",
-                                borderColor: "var(--color-border)",
+                                background: "var(--color-surface)",
+                                borderColor: isDayDropTarget
+                                  ? "var(--color-accent)"
+                                  : "var(--color-border)",
+                                color: "var(--color-text-muted)",
                               }}
                             >
-                              <NotebookPen
-                                size={16}
-                                style={{
-                                  color: noteValue
-                                    ? "var(--color-ev-tradition)"
-                                    : "var(--color-text-muted)",
-                                  flexShrink: 0,
-                                }}
-                                aria-hidden="true"
-                              />
-                              <input
-                                type="text"
-                                value={noteValue}
-                                onChange={(e) =>
-                                  setCustomNote(temple.id, e.target.value)
-                                }
-                                placeholder="Add darshan timings or travel notes..."
-                                aria-label={`Pilgrimage note for ${temple.name}`}
-                                className="w-full border-0 bg-transparent p-0 text-sm"
-                                style={{ color: "var(--color-text-primary)" }}
-                              />
+                              {t("saved_empty_day_hint")}
+                            </div>
+                          ) : (
+                            <div className="space-y-3">
+                              {bucket.visibleEntries.map(
+                                ({
+                                  temple,
+                                  dayStopIndex,
+                                  globalStopNumber,
+                                }) => {
+                                  const visited = checkVisited(temple);
+                                  const noteValue = getCustomNote(
+                                    temple.id,
+                                    temple.slug,
+                                  );
+                                  const hasValidCoords =
+                                    typeof temple.lat === "number" &&
+                                    Number.isFinite(temple.lat) &&
+                                    typeof temple.lng === "number" &&
+                                    Number.isFinite(temple.lng);
+                                  const directionsHref = hasValidCoords
+                                    ? `https://www.google.com/maps/search/?api=1&query=${temple.lat},${temple.lng}`
+                                    : `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+                                        `${temple.name} ${temple.districtName}`,
+                                      )}`;
+                                  const otherLists = lists.filter(
+                                    (l) => l.id !== activeListId,
+                                  );
+                                  const isSelected =
+                                    selectedStopOrder === globalStopNumber;
+                                  const isCardDropTarget =
+                                    dragOverTarget?.dayId === bucket.id &&
+                                    dragOverTarget?.index === dayStopIndex;
+                                  const isFirstOverall =
+                                    bucket.dayIndex === 0 && dayStopIndex === 0;
+                                  const isLastOverall =
+                                    bucket.dayIndex === dayBuckets.length - 1 &&
+                                    dayStopIndex >= bucket.rawStopCount - 1;
+                                  const templeHeading = resolveBilingualHeading(
+                                    temple.name,
+                                    temple.nameTe,
+                                    locale,
+                                  );
+                                  const cardLocality =
+                                    locale === "te" && temple.localityTe
+                                      ? temple.localityTe
+                                      : temple.locality;
+                                  const cardDistrict =
+                                    locale === "te" && temple.districtNameTe
+                                      ? temple.districtNameTe
+                                      : temple.districtName;
+
+                                  return (
+                                    <article
+                                      key={temple.id || temple.slug}
+                                      id={`stop-${globalStopNumber}`}
+                                      data-testid="itinerary-stop-card"
+                                      data-status={
+                                        visited ? "visited" : "unvisited"
+                                      }
+                                      data-selected={
+                                        isSelected ? "true" : "false"
+                                      }
+                                      draggable={canReorder}
+                                      onDragStart={(e) => {
+                                        if (!canReorder) return;
+                                        setDraggingStop({
+                                          dayId: bucket.id,
+                                          index: dayStopIndex,
+                                          templeId: temple.id,
+                                        });
+                                        e.dataTransfer.effectAllowed = "move";
+                                        e.dataTransfer.setData(
+                                          "text/plain",
+                                          temple.id,
+                                        );
+                                      }}
+                                      onDragOver={(e) => {
+                                        if (!canReorder || !draggingStop)
+                                          return;
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        if (
+                                          dragOverTarget?.dayId !== bucket.id ||
+                                          dragOverTarget?.index !== dayStopIndex
+                                        ) {
+                                          setDragOverTarget({
+                                            dayId: bucket.id,
+                                            index: dayStopIndex,
+                                          });
+                                        }
+                                      }}
+                                      onDrop={(e) => {
+                                        if (!canReorder || !draggingStop)
+                                          return;
+                                        e.preventDefault();
+                                        e.stopPropagation();
+                                        reorderStopInDays(
+                                          draggingStop.dayId,
+                                          draggingStop.index,
+                                          bucket.id,
+                                          dayStopIndex,
+                                        );
+                                        setDraggingStop(null);
+                                        setDragOverTarget(null);
+                                      }}
+                                      onDragEnd={() => {
+                                        setDraggingStop(null);
+                                        setDragOverTarget(null);
+                                      }}
+                                      onClick={(e) => {
+                                        const targetEl =
+                                          e.target as HTMLElement;
+                                        if (
+                                          targetEl.closest(
+                                            "button, select, input, a, label",
+                                          )
+                                        ) {
+                                          return;
+                                        }
+                                        setSelectedStopOrder(globalStopNumber);
+                                      }}
+                                      className="break-inside-avoid print-avoid-break rounded-lg p-4 transition-colors sm:p-5"
+                                      style={{
+                                        background: "var(--color-surface)",
+                                        border: isSelected
+                                          ? "2px solid var(--color-accent)"
+                                          : isCardDropTarget
+                                            ? "2px dashed var(--color-accent)"
+                                            : "1px solid var(--color-border)",
+                                        cursor: "pointer",
+                                      }}
+                                    >
+                                      <div className="flex flex-col gap-3.5 sm:flex-row sm:gap-4">
+                                        {/* Left Rail: Drag Handle + Stop Circle + Keyboard Up/Down */}
+                                        <div className="flex shrink-0 items-center justify-between gap-2 sm:flex-col sm:justify-start">
+                                          <div className="flex items-center gap-1.5 sm:flex-col">
+                                            {canReorder && (
+                                              <span
+                                                aria-hidden="true"
+                                                title="Drag to reorder"
+                                                className="cursor-grab print:hidden"
+                                                style={{
+                                                  color:
+                                                    "var(--color-text-muted)",
+                                                }}
+                                              >
+                                                <GripVertical size={16} />
+                                              </span>
+                                            )}
+                                            <div
+                                              className="font-tabular flex h-7 w-7 items-center justify-center rounded-full text-xs font-bold"
+                                              style={{
+                                                background:
+                                                  "var(--color-accent)",
+                                                color: "var(--color-surface)",
+                                              }}
+                                            >
+                                              {globalStopNumber}
+                                            </div>
+                                          </div>
+
+                                          {canEditDays && (
+                                            <div className="flex items-center gap-1 sm:flex-col print:hidden">
+                                              <button
+                                                type="button"
+                                                aria-label={`Move ${temple.name} up`}
+                                                title={
+                                                  !canReorder
+                                                    ? "Switch filter to All to reorder"
+                                                    : "Move up"
+                                                }
+                                                disabled={
+                                                  !canReorder || isFirstOverall
+                                                }
+                                                onClick={() =>
+                                                  handleMoveStopUp(
+                                                    bucket.dayIndex,
+                                                    bucket.id,
+                                                    dayStopIndex,
+                                                  )
+                                                }
+                                                className="flex h-6 w-6 items-center justify-center rounded border transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+                                                style={{
+                                                  borderColor:
+                                                    "var(--color-border)",
+                                                  background:
+                                                    "var(--color-canvas)",
+                                                  color:
+                                                    "var(--color-text-secondary)",
+                                                }}
+                                              >
+                                                <ArrowUp size={13} />
+                                              </button>
+                                              <button
+                                                type="button"
+                                                aria-label={`Move ${temple.name} down`}
+                                                title={
+                                                  !canReorder
+                                                    ? "Switch filter to All to reorder"
+                                                    : "Move down"
+                                                }
+                                                disabled={
+                                                  !canReorder || isLastOverall
+                                                }
+                                                onClick={() =>
+                                                  handleMoveStopDown(
+                                                    bucket.dayIndex,
+                                                    bucket.id,
+                                                    dayStopIndex,
+                                                    bucket.rawStopCount,
+                                                  )
+                                                }
+                                                className="flex h-6 w-6 items-center justify-center rounded border transition-colors disabled:cursor-not-allowed disabled:opacity-40"
+                                                style={{
+                                                  borderColor:
+                                                    "var(--color-border)",
+                                                  background:
+                                                    "var(--color-canvas)",
+                                                  color:
+                                                    "var(--color-text-secondary)",
+                                                }}
+                                              >
+                                                <ArrowDown size={13} />
+                                              </button>
+                                            </div>
+                                          )}
+                                        </div>
+
+                                        {/* Card Body */}
+                                        <div className="min-w-0 flex-1 space-y-3">
+                                          {/* Header & Right Controls */}
+                                          <div className="flex flex-col justify-between gap-2.5 md:flex-row md:items-start">
+                                            <div className="min-w-0 space-y-1">
+                                              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
+                                                <h4
+                                                  lang={
+                                                    templeHeading.primaryLang ===
+                                                    "te"
+                                                      ? "te"
+                                                      : undefined
+                                                  }
+                                                  className="m-0 text-lg font-normal sm:text-xl"
+                                                  style={{
+                                                    fontFamily:
+                                                      templeHeading.primaryLang ===
+                                                      "te"
+                                                        ? "var(--font-telugu)"
+                                                        : "var(--font-display)",
+                                                    color: isSelected
+                                                      ? "var(--color-accent)"
+                                                      : "var(--color-text-primary)",
+                                                  }}
+                                                >
+                                                  {templeHeading.primary}
+                                                </h4>
+                                                {templeHeading.secondary && (
+                                                  <span
+                                                    lang={
+                                                      templeHeading.secondaryLang ??
+                                                      undefined
+                                                    }
+                                                    className={
+                                                      templeHeading.secondaryLang ===
+                                                      "te"
+                                                        ? "font-telugu text-sm"
+                                                        : "text-sm"
+                                                    }
+                                                    style={{
+                                                      color:
+                                                        "var(--color-text-secondary)",
+                                                    }}
+                                                  >
+                                                    {templeHeading.secondary}
+                                                  </span>
+                                                )}
+                                              </div>
+
+                                              <div className="flex flex-wrap items-center gap-2 pt-0.5">
+                                                <span
+                                                  className="inline-flex items-center gap-1 text-xs"
+                                                  style={{
+                                                    color:
+                                                      "var(--color-text-secondary)",
+                                                  }}
+                                                >
+                                                  <MapPin
+                                                    size={13}
+                                                    style={{
+                                                      color:
+                                                        "var(--color-ev-tradition)",
+                                                    }}
+                                                  />
+                                                  <span>
+                                                    {cardLocality},{" "}
+                                                    {cardDistrict}{" "}
+                                                    {t("saved_district_suffix")}
+                                                  </span>
+                                                </span>
+
+                                                <span
+                                                  className="rounded px-2 py-0.5 text-[11px] font-semibold"
+                                                  style={{
+                                                    background:
+                                                      "var(--color-surface-sunk)",
+                                                    color:
+                                                      "var(--color-ev-tradition)",
+                                                  }}
+                                                >
+                                                  {temple.deity}
+                                                </span>
+
+                                                {!hasValidCoords && (
+                                                  <span
+                                                    data-testid="unmapped-indicator"
+                                                    className="inline-flex items-center gap-1 rounded px-2 py-0.5 text-[11px] font-semibold"
+                                                    style={{
+                                                      background:
+                                                        "var(--color-status-unverified-wash)",
+                                                      color:
+                                                        "var(--color-text-primary)",
+                                                    }}
+                                                  >
+                                                    <MapPinOff
+                                                      size={11}
+                                                      aria-hidden="true"
+                                                    />
+                                                    <span>
+                                                      {t("saved_unmapped")}
+                                                    </span>
+                                                  </span>
+                                                )}
+                                              </div>
+                                            </div>
+
+                                            {/* Top Right Controls: Day Selector, Visited, Move to List, Remove */}
+                                            {!isSharedView && (
+                                              <div className="flex shrink-0 flex-wrap items-center gap-2 print:hidden">
+                                                {canEditDays && (
+                                                  <label
+                                                    className="inline-flex items-center rounded border px-2 py-1 text-xs"
+                                                    style={{
+                                                      borderColor:
+                                                        "var(--color-border)",
+                                                      background:
+                                                        "var(--color-canvas)",
+                                                      color:
+                                                        "var(--color-text-primary)",
+                                                    }}
+                                                  >
+                                                    <span className="sr-only">
+                                                      Move {temple.name} to Day
+                                                    </span>
+                                                    <select
+                                                      aria-label={`Move ${temple.name} to Day`}
+                                                      value={bucket.id}
+                                                      onChange={(e) => {
+                                                        const targetDayId =
+                                                          e.target.value;
+                                                        if (
+                                                          !targetDayId ||
+                                                          targetDayId ===
+                                                            bucket.id
+                                                        ) {
+                                                          return;
+                                                        }
+                                                        const targetDay =
+                                                          activeDays.find(
+                                                            (d) =>
+                                                              d.id ===
+                                                              targetDayId,
+                                                          );
+                                                        moveStopToDay(
+                                                          temple.id,
+                                                          targetDayId,
+                                                        );
+                                                        if (targetDay) {
+                                                          showToast(
+                                                            `Moved "${temple.name}" to ${targetDay.title}.`,
+                                                          );
+                                                        }
+                                                      }}
+                                                      className="cursor-pointer border-0 bg-transparent text-xs font-semibold"
+                                                      style={{
+                                                        color:
+                                                          "var(--color-text-primary)",
+                                                      }}
+                                                    >
+                                                      {activeDays.map((d) => (
+                                                        <option
+                                                          key={d.id}
+                                                          value={d.id}
+                                                        >
+                                                          {d.title}
+                                                        </option>
+                                                      ))}
+                                                    </select>
+                                                  </label>
+                                                )}
+
+                                                <button
+                                                  type="button"
+                                                  aria-pressed={visited}
+                                                  onClick={() =>
+                                                    handleToggleVisited(temple)
+                                                  }
+                                                  className="inline-flex items-center gap-1.5 rounded border px-2.5 py-1 text-xs font-semibold transition-colors"
+                                                  style={
+                                                    visited
+                                                      ? {
+                                                          borderColor:
+                                                            "var(--color-accent)",
+                                                          background:
+                                                            "var(--color-accent)",
+                                                          color:
+                                                            "var(--color-surface)",
+                                                        }
+                                                      : {
+                                                          borderColor:
+                                                            "var(--color-border)",
+                                                          background:
+                                                            "var(--color-surface)",
+                                                          color:
+                                                            "var(--color-text-primary)",
+                                                        }
+                                                  }
+                                                >
+                                                  {visited ? (
+                                                    <Check size={13} />
+                                                  ) : (
+                                                    <Circle
+                                                      size={13}
+                                                      style={{
+                                                        color:
+                                                          "var(--color-text-secondary)",
+                                                      }}
+                                                    />
+                                                  )}
+                                                  <span>
+                                                    {visited
+                                                      ? t(
+                                                          "saved_filter_visited",
+                                                        )
+                                                      : t(
+                                                          "saved_filter_unvisited",
+                                                        )}
+                                                  </span>
+                                                </button>
+
+                                                {!isAllSavedTab &&
+                                                  otherLists.length > 0 && (
+                                                    <label
+                                                      className="inline-flex items-center gap-1 rounded border px-2 py-1 text-xs"
+                                                      style={{
+                                                        borderColor:
+                                                          "var(--color-border)",
+                                                        background:
+                                                          "var(--color-surface)",
+                                                        color:
+                                                          "var(--color-text-secondary)",
+                                                      }}
+                                                    >
+                                                      <FolderInput
+                                                        size={13}
+                                                        aria-hidden="true"
+                                                      />
+                                                      <span className="sr-only">
+                                                        Move {temple.name} to
+                                                        another list
+                                                      </span>
+                                                      <select
+                                                        aria-label={`Move ${temple.name} to list`}
+                                                        value=""
+                                                        onChange={(e) => {
+                                                          const targetId =
+                                                            e.target.value;
+                                                          if (!targetId) return;
+                                                          const targetList =
+                                                            lists.find(
+                                                              (l) =>
+                                                                l.id ===
+                                                                targetId,
+                                                            );
+                                                          moveTempleToList(
+                                                            temple.id,
+                                                            targetId,
+                                                            activeListId,
+                                                          );
+                                                          if (targetList) {
+                                                            showToast(
+                                                              `Moved "${temple.name}" to "${targetList.name}".`,
+                                                            );
+                                                          }
+                                                        }}
+                                                        className="max-w-[100px] cursor-pointer border-0 bg-transparent text-xs font-medium"
+                                                        style={{
+                                                          color:
+                                                            "var(--color-text-primary)",
+                                                        }}
+                                                      >
+                                                        <option value="">
+                                                          {t(
+                                                            "saved_move_to_list_placeholder",
+                                                          )}
+                                                        </option>
+                                                        {otherLists.map((l) => (
+                                                          <option
+                                                            key={l.id}
+                                                            value={l.id}
+                                                          >
+                                                            {l.name}
+                                                          </option>
+                                                        ))}
+                                                      </select>
+                                                    </label>
+                                                  )}
+
+                                                {isAllSavedTab &&
+                                                  lists.length > 0 && (
+                                                    <label
+                                                      className="inline-flex items-center gap-1 rounded border px-2 py-1 text-xs"
+                                                      style={{
+                                                        borderColor:
+                                                          "var(--color-border)",
+                                                        background:
+                                                          "var(--color-surface)",
+                                                        color:
+                                                          "var(--color-text-secondary)",
+                                                      }}
+                                                    >
+                                                      <FolderInput
+                                                        size={13}
+                                                        aria-hidden="true"
+                                                      />
+                                                      <select
+                                                        aria-label={`Add ${temple.name} to list`}
+                                                        value=""
+                                                        onChange={(e) => {
+                                                          const targetId =
+                                                            e.target.value;
+                                                          if (!targetId) return;
+                                                          const targetList =
+                                                            lists.find(
+                                                              (l) =>
+                                                                l.id ===
+                                                                targetId,
+                                                            );
+                                                          addTempleToList(
+                                                            temple.id,
+                                                            targetId,
+                                                          );
+                                                          if (targetList) {
+                                                            showToast(
+                                                              `Added "${temple.name}" to "${targetList.name}".`,
+                                                            );
+                                                          }
+                                                        }}
+                                                        className="max-w-[100px] cursor-pointer border-0 bg-transparent text-xs font-medium"
+                                                        style={{
+                                                          color:
+                                                            "var(--color-text-primary)",
+                                                        }}
+                                                      >
+                                                        <option value="">
+                                                          {t(
+                                                            "saved_add_to_list_placeholder",
+                                                          )}
+                                                        </option>
+                                                        {lists.map((l) => (
+                                                          <option
+                                                            key={l.id}
+                                                            value={l.id}
+                                                          >
+                                                            {l.name}
+                                                          </option>
+                                                        ))}
+                                                      </select>
+                                                    </label>
+                                                  )}
+
+                                                <button
+                                                  type="button"
+                                                  onClick={() =>
+                                                    handleRemove(temple)
+                                                  }
+                                                  aria-label={`Remove ${temple.name}`}
+                                                  title="Remove from list"
+                                                  className="inline-flex h-7 w-7 items-center justify-center rounded border transition-colors"
+                                                  style={{
+                                                    borderColor:
+                                                      "var(--color-border)",
+                                                    background:
+                                                      "var(--color-surface)",
+                                                    color:
+                                                      "var(--color-text-secondary)",
+                                                  }}
+                                                >
+                                                  <Trash2 size={14} />
+                                                </button>
+                                              </div>
+                                            )}
+                                          </div>
+
+                                          {/* Editorial Description */}
+                                          <p
+                                            className="m-0 text-sm leading-relaxed"
+                                            style={{
+                                              color:
+                                                "var(--color-text-secondary)",
+                                            }}
+                                          >
+                                            {locale === "en"
+                                              ? temple.overview
+                                              : temple.overviewTe ||
+                                                temple.overview}
+                                          </p>
+
+                                          {/* Inline Cream Note Input */}
+                                          {!isSharedView && (
+                                            <div
+                                              className="flex items-center gap-2.5 rounded border px-3 py-2 print:hidden"
+                                              style={{
+                                                background:
+                                                  "var(--color-canvas)",
+                                                borderColor:
+                                                  "var(--color-border)",
+                                              }}
+                                            >
+                                              <NotebookPen
+                                                size={15}
+                                                style={{
+                                                  color: noteValue
+                                                    ? "var(--color-ev-tradition)"
+                                                    : "var(--color-text-muted)",
+                                                  flexShrink: 0,
+                                                }}
+                                                aria-hidden="true"
+                                              />
+                                              <input
+                                                type="text"
+                                                value={noteValue}
+                                                onChange={(e) =>
+                                                  setCustomNote(
+                                                    temple.id,
+                                                    e.target.value,
+                                                  )
+                                                }
+                                                placeholder={t(
+                                                  "saved_note_placeholder",
+                                                )}
+                                                aria-label={`Pilgrimage note for ${templeHeading.primary}`}
+                                                className="w-full border-0 bg-transparent p-0 text-sm"
+                                                style={{
+                                                  color:
+                                                    "var(--color-text-primary)",
+                                                }}
+                                              />
+                                            </div>
+                                          )}
+
+                                          {/* Plain-Text Note for Print */}
+                                          {!isSharedView &&
+                                            noteValue.trim().length > 0 && (
+                                              <p
+                                                data-testid="print-pilgrim-note"
+                                                className="m-0 hidden border-l-2 px-3 py-2 text-xs leading-relaxed print:block"
+                                                style={{
+                                                  background:
+                                                    "var(--color-surface-alt)",
+                                                  borderColor:
+                                                    "var(--color-accent)",
+                                                  color:
+                                                    "var(--color-text-secondary)",
+                                                }}
+                                              >
+                                                <strong
+                                                  style={{
+                                                    color:
+                                                      "var(--color-text-primary)",
+                                                  }}
+                                                >
+                                                  {t(
+                                                    "saved_pilgrim_note_label",
+                                                  )}
+                                                </strong>{" "}
+                                                {noteValue.trim()}
+                                              </p>
+                                            )}
+
+                                          {/* Footer Links */}
+                                          <div
+                                            className="flex flex-wrap items-center gap-5 pt-2 print:hidden"
+                                            style={{
+                                              borderTop:
+                                                "1px solid var(--color-border)",
+                                            }}
+                                          >
+                                            <Link
+                                              href={`/${temple.stateSlug}/temples/${temple.slug}`}
+                                              className="inline-flex items-center gap-1.5 text-xs font-semibold no-underline hover:underline"
+                                              style={{
+                                                color: "var(--color-accent)",
+                                              }}
+                                            >
+                                              <BookOpen size={14} />
+                                              <span>
+                                                {t("saved_view_full_story")}
+                                              </span>
+                                            </Link>
+
+                                            <a
+                                              href={directionsHref}
+                                              target="_blank"
+                                              rel="noopener noreferrer"
+                                              className="inline-flex items-center gap-1.5 text-xs font-semibold no-underline hover:underline"
+                                              style={{
+                                                color:
+                                                  "var(--color-text-secondary)",
+                                              }}
+                                            >
+                                              <Navigation size={13} />
+                                              <span>
+                                                {t("saved_directions")}
+                                              </span>
+                                            </a>
+                                          </div>
+                                        </div>
+                                      </div>
+                                    </article>
+                                  );
+                                },
+                              )}
                             </div>
                           )}
-
-                          {/* Footer Links */}
-                          <div
-                            className="flex flex-wrap items-center gap-5 pt-2.5"
-                            style={{
-                              borderTop: "1px solid var(--color-border)",
-                            }}
-                          >
-                            <Link
-                              href={`/${temple.stateSlug}/temples/${temple.slug}`}
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold no-underline hover:underline"
-                              style={{ color: "var(--color-accent)" }}
-                            >
-                              <BookOpen size={14} />
-                              <span>View Full Story &amp; History</span>
-                            </Link>
-
-                            <a
-                              href={directionsHref}
-                              target="_blank"
-                              rel="noopener noreferrer"
-                              className="inline-flex items-center gap-1.5 text-xs font-semibold no-underline hover:underline"
-                              style={{ color: "var(--color-text-secondary)" }}
-                            >
-                              <Navigation size={13} />
-                              <span>Directions</span>
-                            </a>
-                          </div>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </section>
-            )}
+                        </section>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
           </>
         )}
       </div>
@@ -1593,16 +2738,20 @@ function SavedPlacesContent() {
         }}
         title={
           confirmAction === "delete"
-            ? `Delete "${activeList.name}"?`
-            : `Clear "${activeList.name}"?`
+            ? `${t("saved_delete_list")}: "${activeList.name}"?`
+            : `${t("saved_clear_all_short")}: "${activeList.name}"?`
         }
         description={
           confirmAction === "delete"
-            ? `Delete the trip list "${activeList.name}"? Stops saved only in this list will be removed.`
-            : `Are you sure you want to remove all temples from "${activeList.name}"?`
+            ? t("saved_delete_confirm_desc")
+            : t("saved_clear_confirm")
         }
-        confirmLabel={confirmAction === "delete" ? "Delete list" : "Clear all"}
-        cancelLabel="Cancel"
+        confirmLabel={
+          confirmAction === "delete"
+            ? t("saved_delete_list")
+            : t("saved_clear_all_short")
+        }
+        cancelLabel={t("saved_cancel")}
         variant="destructive"
         onConfirm={() => {
           if (confirmAction === "delete") {

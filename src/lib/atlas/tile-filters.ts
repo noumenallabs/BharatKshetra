@@ -5,6 +5,7 @@ export interface AtlasFilterValues {
   tradition?: readonly string[];
   setting?: readonly string[];
   facility?: readonly string[];
+  openNow?: boolean;
 }
 
 export function isScopedState(
@@ -103,6 +104,9 @@ export function buildDistrictTemplesUrl(
   for (const value of normalizeFilterValues(filters?.facility)) {
     qs.append("facility", value);
   }
+  if (filters?.openNow) {
+    qs.set("openNow", "true");
+  }
   return `/api/v1/temples?${qs.toString()}`;
 }
 
@@ -120,6 +124,7 @@ export function buildTemplesListUrl(params: {
   tradition?: readonly string[];
   setting?: readonly string[];
   facility?: readonly string[];
+  openNow?: boolean;
 }): string {
   const qs = new URLSearchParams();
   qs.set("bbox", params.bbox);
@@ -148,6 +153,9 @@ export function buildTemplesListUrl(params: {
   }
   for (const value of normalizeFilterValues(params.facility)) {
     qs.append("facility", value);
+  }
+  if (params.openNow) {
+    qs.set("openNow", "true");
   }
 
   return `/api/v1/temples?${qs.toString()}`;

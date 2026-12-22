@@ -6,9 +6,11 @@ export const metadata = {
 
 export default function TermsOfUsePage() {
   return (
-    <div className="mx-auto min-h-screen max-w-[720px] bg-canvas px-5 py-8 sm:py-14 font-sans text-text-primary">
-      <h1 className="font-display text-4xl font-normal mb-2">Terms of Use</h1>
-      <p className="text-base text-text-muted mb-8">
+    <div className="mx-auto min-h-screen max-w-[680px] bg-canvas px-5 py-8 sm:py-14 font-sans text-body-lg text-text-primary">
+      <h1 className="font-display text-display font-normal mb-2">
+        Terms of Use
+      </h1>
+      <p className="text-lead text-text-muted mb-8">
         Guidelines for accessing, citing, and exploring the Bharat Kshetra
         cultural atlas.
       </p>
@@ -61,7 +63,7 @@ export default function TermsOfUsePage() {
         principles.
       </p>
 
-      <div className="border-t border-border mt-12 pt-4 text-[13px] text-text-muted">
+      <div className="border-t border-border mt-12 pt-4 text-small text-text-muted">
         Last Updated: August 31, 2026. Bharat Kshetra Living Temple Atlas.
       </div>
     </div>

@@ -8,6 +8,7 @@ import {
   encodeSearchCursor,
   parseSearchLimit,
   parseSearchSetting,
+  parseSearchTradition,
   parseSearchType,
 } from "../../src/lib/search/search-cursor";
 
@@ -78,6 +79,19 @@ describe("search query parameter parsers", () => {
     assert.equal(parseSearchSetting("rock-cut"), "rock-cut");
     assert.equal(parseSearchSetting("../etc"), null);
     assert.equal(parseSearchSetting("hill; DROP TABLE"), null);
+  });
+
+  it("normalizes valid tradition slugs and rejects malformed values", () => {
+    assert.equal(parseSearchTradition(undefined), undefined);
+    assert.equal(parseSearchTradition(null), undefined);
+    assert.equal(parseSearchTradition(""), undefined);
+    assert.equal(parseSearchTradition("all"), undefined);
+    assert.equal(parseSearchTradition("Shiva"), "shiva");
+    assert.equal(parseSearchTradition("vishnu"), "vishnu");
+    assert.equal(parseSearchTradition("shakti"), "shakti");
+    assert.equal(parseSearchTradition("smart-tradition"), "smart-tradition");
+    assert.equal(parseSearchTradition("../etc"), null);
+    assert.equal(parseSearchTradition("shiva; DROP TABLE"), null);
   });
 
   it("parses valid limit values and rejects invalid or out-of-range limits", () => {
