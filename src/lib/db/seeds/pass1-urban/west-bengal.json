@@ -42,6 +42,13 @@
         "quote": "The temple was built in 1703 by a tantrik Uday Narayan Brahmachari on a shmashana .",
         "source_url": "https://en.wikipedia.org/wiki/Thanthania_Kalibari",
         "retrieved_at": "2026-12-20T09:17:34Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Later in 1806, the present day Thanthania Kalibari was re-established by a businessman Shankar Ghosh.",
+        "source_url": "https://en.wikipedia.org/wiki/Thanthania_Kalibari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "52d3d4a8e26d403afc76d06d80f0db31f296c51b5e804f6c7419a54e5ff95f3a"
       }
     ]
   },
@@ -69,6 +76,13 @@
         "quote": "The construction of the temple began in 1970. It took 26 years to complete the entire structure. The construction was supervised by the Sompuras .",
         "source_url": "https://en.wikipedia.org/wiki/Birla_Mandir,_Kolkata",
         "retrieved_at": "2026-12-20T09:17:35Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Birla Mandir in Ward Number 69, Kolkata, India, is a Hindu temple on Asutosh Chowdhury Avenue, Ballygunge, built by the industrialist Birla family.",
+        "source_url": "https://en.wikipedia.org/wiki/Birla_Mandir,_Kolkata",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "200a8d268471227994332c87c5c059ca6477bd6ec915f77244136ac50d9dc58c"
       }
     ]
   },
@@ -105,10 +119,19 @@
     "latitude": 22.8854,
     "longitude": 88.0176,
     "summary_en": "Major Shaiva pilgrimage center in Hooghly enshrining a swayambhu Shiva linga inside a classic Bengal at-chala temple beside Dudhpukur.",
-    "historical_claim": "The present at-chala shrine was built in 1729 CE by local chieftain Raja Bharamalla Rao.",
+    "historical_claim": "The original temple built by Bharamalla Rao is estimated to have been built in 1634, while the earliest dated reference to the temple in administrative records goes back to 1729.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Taraknath_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The original temple built by Bharamalla Rao is estimated to have been built in 1634, while the earliest dated reference to the temple in administrative records goes back to 1729.",
+        "source_url": "https://en.wikipedia.org/wiki/Taraknath_temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1b85c1af9043fa58c04b64cb0d5ad4177fd930043182a94564021b20b28e180c"
+      }
+    ]
   },
   {
     "slug": "hangseshwari-temple-bansberia-hooghly",
@@ -124,10 +147,19 @@
     "latitude": 22.9643,
     "longitude": 88.3998,
     "summary_en": "Distinctive 13-minar Bengal ratna temple in Bansberia modeled on Tantric Shat-Chakra-Bheda anatomy and dedicated to Goddess Hangseshwari.",
-    "historical_claim": "Founded in December 1799 by Raja Nrisinhadeb Roy and completed in 1814 by his second wife, Rani Sankari.",
+    "historical_claim": "Also near is the Swanbhaba Kali temple built by Raja Nrisinha Deb Roy Mahasay in 1788.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Hangseshwari_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Also near is the Swanbhaba Kali temple built by Raja Nrisinha Deb Roy Mahasay in 1788.",
+        "source_url": "https://en.wikipedia.org/wiki/Hangseshwari_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6628b5d1c596e07d13dc45b7525657b7cd754a45f7c6d3098a2395ee9e3341c8"
+      }
+    ]
   },
   {
     "slug": "iskcon-mayapur-chandrodaya-nadia",
@@ -219,10 +251,19 @@
     "latitude": 23.0682,
     "longitude": 87.3221,
     "summary_en": "Iconic pyramidal laterite-and-brick pavilion in Bishnupur protected by ASI, built to display Vaishnava idols during Ras festivals.",
-    "historical_claim": "Commissioned in 1600 CE by Mallabhum King Hambir Malla Dev (Bir Hambir); annual Ras festivals continued here until 1932.",
+    "historical_claim": "It was commissioned by Mallabhum king Hambir Malla Dev (Bir Hambir) in 1600 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Rasmancha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was commissioned by Mallabhum king Hambir Malla Dev (Bir Hambir) in 1600 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Rasmancha",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9fdc3bb33a7587e1401882e8ee9cf559c738994c1f3d93cb2202cf0ae0015fc8"
+      }
+    ]
   },
   {
     "slug": "madanmohan-temple-bishnupur-bankura",
@@ -238,10 +279,19 @@
     "latitude": 23.0807,
     "longitude": 87.3236,
     "summary_en": "ASI-protected ekaratna terracotta temple in Bishnupur celebrated for intricate plaques depicting Krishna-lila and Dashavatara.",
-    "historical_claim": "Inscribed foundation plaque records its construction in 1694 CE (1000 Mallabda) by King Durjan Singha Dev.",
+    "historical_claim": "The Madan Mohan Temple is built in the eka-ratna type of Ratna style, one of the styles of temple architecture in Bengal.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Madan_Mohan_Temple,_Bishnupur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Madan Mohan Temple is built in the eka-ratna type of Ratna style, one of the styles of temple architecture in Bengal.",
+        "source_url": "https://en.wikipedia.org/wiki/Madan_Mohan_Temple,_Bishnupur",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e5b3b9c10cf4a70d8c4317b06750683cb5bc42154c529178c79a55c6a4e31a46"
+      }
+    ]
   },
   {
     "slug": "jor-bangla-temple-bishnupur-bankura",
@@ -257,10 +307,19 @@
     "latitude": 23.0717,
     "longitude": 87.3268,
     "summary_en": "Largest surviving twin-hut jor-bangla terracotta temple in Bengal, preserved by ASI and on India's UNESCO Tentative list.",
-    "historical_claim": "Foundation plaque dates the temple to 1655 CE (961 Mallabda), built by Mallabhum King Raghunath Singha.",
+    "historical_claim": "According to the Inscriptional plaque, the temple was founded by the 51st King of Mallabhum kingdom Raghunath Singha in 1655 (961 Mallabda ).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jor_Bangla_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the Inscriptional plaque, the temple was founded by the 51st King of Mallabhum kingdom Raghunath Singha in 1655 (961 Mallabda ).",
+        "source_url": "https://en.wikipedia.org/wiki/Jor_Bangla_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4dcf14139162d2c46dbeb7335aa092ae81e634c429d4c807e7afa365e0262456"
+      }
+    ]
   },
   {
     "slug": "108-shiva-temples-kalna-purba-bardhaman",
@@ -276,10 +335,19 @@
     "latitude": 23.2203,
     "longitude": 88.3647,
     "summary_en": "Geometric complex of 108 at-chala Shiva shrines arranged in two concentric circles (74 outer, 34 inner) symbolizing a japamala.",
-    "historical_claim": "Commissioned by Bardhaman ruler Maharaja Teja Chandra Bahadur and completed in 1809 CE.",
+    "historical_claim": "The temple structure, completed in 1809, consists of a combination of two concentric circles with a total of 108 small temples, each dedicated to Shiva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Naba_Kailash_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple structure, completed in 1809, consists of a combination of two concentric circles with a total of 108 small temples, each dedicated to Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Naba_Kailash_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f6c113ced21917136e7959923ff2d71f2993042af0871f8da7a935dca5b62035"
+      }
+    ]
   },
   {
     "slug": "bargabhima-temple-tamluk-purba-medinipur",
@@ -295,10 +363,19 @@
     "latitude": 22.29,
     "longitude": 87.9239,
     "summary_en": "Ancient Vibhash Shakti Peetha on the Rupnarayan River in Tamluk blending Kalinga deul and Bengal chala architectural traditions.",
-    "historical_claim": "Mentioned in medieval Bengali literature and rebuilt by the Tamluk Raj family; Subhas Chandra Bose worshipped here in 1938.",
+    "historical_claim": "Bargabhima Temple is a Hindu ancient temple situated at Tamluk in Purba Medinipur district of West Bengal.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bargabhima_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bargabhima Temple is a Hindu ancient temple situated at Tamluk in Purba Medinipur district of West Bengal.",
+        "source_url": "https://en.wikipedia.org/wiki/Bargabhima_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ee0248017dd4bfcf8d72f20839bfd15c96d360cff67af187d64889a6af21a174"
+      }
+    ]
   },
   {
     "slug": "kapil-muni-temple-gangasagar-south-24-parganas",
@@ -314,10 +391,19 @@
     "latitude": 21.6365,
     "longitude": 88.0733,
     "summary_en": "Major pilgrimage temple on Sagar Island at the Ganga-Bay of Bengal confluence, focal point of the annual Gangasagar Mela.",
-    "historical_claim": "After cyclones destroyed earlier shrines, a brick temple rose in 1961 and the current concrete temple was built in 1974.",
+    "historical_claim": "Around the early 19th century, when Warren Hastings had the island cleared of vegetation and the site came under the zamindari of a local Bengali Hindu zamindar from Purba Medinipur called Yaduram who recovered the shrine of Kapilmuni.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kapil_Muni_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Around the early 19th century, when Warren Hastings had the island cleared of vegetation and the site came under the zamindari of a local Bengali Hindu zamindar from Purba Medinipur called Yaduram who recovered the shrine of Kapilmuni.",
+        "source_url": "https://en.wikipedia.org/wiki/Kapil_Muni_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "41cba92323065a6f087350875bc0b38c1dab35e3f754f3029a6dbe0042953d50"
+      }
+    ]
   },
   {
     "slug": "madan-mohan-temple-cooch-behar",
@@ -333,10 +419,19 @@
     "latitude": 26.3204,
     "longitude": 89.4454,
     "summary_en": "Royal dalan-style temple in central Cooch Behar dedicated to the Koch dynasty's kuladevata Madan Mohan, hosting the annual Raas Mela.",
-    "historical_claim": "Constructed between 1885 and 1889 by Maharaja Nripendra Narayan of the Koch dynasty.",
+    "historical_claim": "Madan Mohan temple was established by Maharaja Nripendra Narayan of the Koch dynasty in the late 19th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Madan_Mohan_temple,_Cooch_Behar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Madan Mohan temple was established by Maharaja Nripendra Narayan of the Koch dynasty in the late 19th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Madan_Mohan_temple,_Cooch_Behar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "14d1a175164abb76161b42b58c65de459ecdc951fcca9c087cd164d68cff30f9"
+      }
+    ]
   },
   {
     "slug": "sarbamangala-temple-bardhaman",
@@ -371,10 +466,19 @@
     "latitude": 26.52565,
     "longitude": 88.86684,
     "summary_en": "Major North Bengal Shaiva shrine on the banks of the Jarda River near Mainaguri, venerating Shiva as Bhramari Shakti Peetha's Bhairava.",
-    "historical_claim": "Founded in 1524 CE by Koch ruler Biswa Singha, rebuilt by Pran Narayan in 1663, and restored by Rani Jagadeswari Devi in 1899.",
+    "historical_claim": "Bishwa Singha, father of Maharaja Nara Narayan of Cooch Behar, founded the Jalpesh temple in 1524.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Jalpesh_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bishwa Singha, father of Maharaja Nara Narayan of Cooch Behar, founded the Jalpesh temple in 1524.",
+        "source_url": "https://en.wikipedia.org/wiki/Jalpesh_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "199d17ac5c4ae7e9820a6b00c593561a2af436f691ce071a0f5ffccc9f323565"
+      }
+    ]
   },
   {
     "slug": "kiriteswari-shakti-peetha-murshidabad",
@@ -390,10 +494,19 @@
     "latitude": 24.200378,
     "longitude": 88.21834,
     "summary_en": "Ancient Shakti Peetha in Kiritkona near the Bhagirathi River in Murshidabad, marking where Goddess Sati's crown is said to have fallen.",
-    "historical_claim": "Original shrine was destroyed in 1405 CE and reconstructed in the 19th century by Raja Darpanarayan of Lalgola.",
+    "historical_claim": "In September 2023 this area was selected as the best tourism village of India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kiriteswari_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In September 2023 this area was selected as the best tourism village of India.",
+        "source_url": "https://en.wikipedia.org/wiki/Kiriteswari_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4d90f8affb006f0ca44c2b8e2c678a02d3bda79dfef1aa4fa99878af4b2e5656"
+      }
+    ]
   },
   {
     "slug": "attahas-fullara-shakti-peetha-purba-bardhaman",
@@ -409,10 +522,19 @@
     "latitude": 23.693508,
     "longitude": 88.022303,
     "summary_en": "Rural Shakti Peetha near Katwa in Purba Bardhaman beside the Ishani River, revered as the spot where Goddess Sati's lower lip fell.",
-    "historical_claim": "Medieval Bengali Shakta peetha whose present at-chala temple complex dates to the 18th–19th centuries.",
+    "historical_claim": "Attahas is a temple in Labhpur in Birbhum district, West Bengal, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Attahas,_Katwa",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Attahas is a temple in Labhpur in Birbhum district, West Bengal, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Attahas,_Katwa",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9baa490d0f73f6f5da67f004b1d8c69a380d5d83153e1d024645c0a8c5cbfb6f"
+      }
+    ]
   },
   {
     "slug": "krosjuri-siva-temple-kashipur-community-development-block",
@@ -675,10 +797,19 @@
     "latitude": 25.229628,
     "longitude": 88.772922,
     "summary_en": "Chakbhabani Kalibari is a historic Shakti temple in the heart of Balurghat, the district headquarters of Dakshin Dinajpur in northern West Bengal. Located near Balurghat College and the civic administrative precinct, it is a beloved centre of daily Kali worship and grand Kali Puja celebrations.",
-    "historical_claim": "Recognized as one of the oldest surviving urban Kali shrines in Balurghat, Chakbhabani Kalibari anchors the Shakta devotional life of Dakshin Dinajpur's district town.",
+    "historical_claim": "The temple is close to Balurghat Girl's High School, Balurghat Jail, Administrative Office, Municipal Office and Balurghat College.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Chakbhabani_Kalibari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is close to Balurghat Girl's High School, Balurghat Jail, Administrative Office, Municipal Office and Balurghat College.",
+        "source_url": "https://en.wikipedia.org/wiki/Chakbhabani_Kalibari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ef4dbfe8d485526a82e223e4fa24836d582047da991603a072febcc248803c58"
+      }
+    ]
   },
   {
     "slug": "singure-dakat-kali-temple-hooghly",
@@ -732,10 +863,19 @@
     "latitude": 26.543056,
     "longitude": 88.918611,
     "summary_en": "Jatileswar Shiva Temple in Maynaguri, Jalpaiguri district, is an ancient Shaiva shrine of North Bengal renowned for its archaeological relics and stone sculptures from the Pala-Sena and Kamata periods. Dedicated to Lord Shiva as Jatileswar, the temple attracts large gatherings during Maha Shivaratri and Shravan month.",
-    "historical_claim": "Documented in Wikipedia and North Bengal archaeological surveys as a historic Shiva temple in Maynaguri, Jalpaiguri, housing medieval stone sculptures and architectural fragments.",
+    "historical_claim": "The temple of Purbba Dehar was built by the feudal chief of Gupta kingdom around 320 AD to 600 AD.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Jatileswar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple of Purbba Dehar was built by the feudal chief of Gupta kingdom around 320 AD to 600 AD.",
+        "source_url": "https://en.wikipedia.org/wiki/Jatileswar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2242e5f7a412aaae5aa14e36721986332a5b5e888a0e92f4f09fa912a5ea6ede"
+      }
+    ]
   },
   {
     "slug": "dakshina-kali-temple-murshidabad",
@@ -1150,10 +1290,19 @@
     "latitude": 22.722122,
     "longitude": 87.512522,
     "summary_en": "Malleswara Shiva Temple in Chandrakona, Ghatal subdivision of Paschim Medinipur district, is a distinguished 18th-century pancha-ratna (five-pinnacled) Bengal temple dedicated to Lord Shiva. Featuring traditional curved cornices and laterite-and-brick masonry, it stands as a key landmark of Chandrakona's rich temple heritage.",
-    "historical_claim": "Historical accounts of Paschim Medinipur date the pancha-ratna Malleswara Shiva Temple at Chandrakona to the 18th century during the era of the Bhan, Bishnupur, and Burdwan rulers.",
+    "historical_claim": "Malleswara Shiva Temple is a pancha-ratna temple, built in the 18th century at Chandrakona in Ghatal subdivision of Paschim Medinipur district in West Bengal, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Malleswara_Shiva_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Malleswara Shiva Temple is a pancha-ratna temple, built in the 18th century at Chandrakona in Ghatal subdivision of Paschim Medinipur district in West Bengal, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Malleswara_Shiva_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a4f9478e1b5ab6e2955ab2ed9c4436f90b2d64906631b150b4e8e503b88580ff"
+      }
+    ]
   },
   {
     "slug": "brahmamoyee-kali-temple-bhatpara",
@@ -1293,6 +1442,13 @@
         "quote": "Palpara is famous for its 17th-century terracotta Kali temple, also popularly known as \"Palpara Temple\", which is now under the supervision of Archaeological Survey of India (ASI).",
         "source_url": "https://en.wikipedia.org/wiki/Palpara",
         "retrieved_at": "2026-12-20T09:17:35Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Palpara is famous for its 17th-century terracotta Kali temple, also popularly known as \"Palpara Temple\", which is now under the supervision of Archaeological Survey of India (ASI).",
+        "source_url": "https://en.wikipedia.org/wiki/Palpara",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f4d10b2b8f9d9f02d2d63c99606ee67c64c5ab1c68cf14de286940d6ae9815bf"
       }
     ]
   },
@@ -1339,6 +1495,13 @@
         "quote": "Shantinath Shiva Temple is a nava-ratna temple, built in 1828 at Mitrasenpur, Chandrakona in Ghatal subdivision of Paschim Medinipur district in West Bengal , India .",
         "source_url": "https://en.wikipedia.org/wiki/Shantinath_Shiva_Temple",
         "retrieved_at": "2026-12-20T09:17:36Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Shantinath Shiva Temple is a nava-ratna temple, built in 1828 at Mitrasenpur, Chandrakona in Ghatal subdivision of Paschim Medinipur district in West Bengal, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Shantinath_Shiva_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f50fc9fd480761c7f9be819fbfdeeca132c0a744c6057d00adc90b86689aafbf"
       }
     ]
   },
@@ -1356,10 +1519,19 @@
     "latitude": 22.738028,
     "longitude": 87.509761,
     "summary_en": "Parvatinatha Temple in Chandrakona, Paschim Medinipur district, is a rare saptadasa-ratna (seventeen-pinnacled) Bengal temple dedicated to Lord Shiva as Parvatinatha. Celebrated for its multi-spired ratna silhouette and decorative brickwork, it is one of the most architecturally distinctive shrines in the Ghatal subdivision.",
-    "historical_claim": "Architectural documentation of Chandrakona dates the seventeen-pinnacled Parvatinatha Temple to the 19th century CE, reflecting the pinnacle of late Bengal ratna temple design.",
+    "historical_claim": "The Parvatinatha Temple (also spelled as Parbatinath) is a saptadasa-ratna (seventeen-pinnacled) temple, built in the 19th century at Chandrakona in Ghatal subdivision of Paschim Medinipur district in West Bengal, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Parvatinatha_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Parvatinatha Temple (also spelled as Parbatinath) is a saptadasa-ratna (seventeen-pinnacled) temple, built in the 19th century at Chandrakona in Ghatal subdivision of Paschim Medinipur district in West Bengal, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Parvatinatha_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ed60b3961d8da3c802a64d9d1c40cb308b8fa97b82e5156c0fb1de1f70959848"
+      }
+    ]
   },
   {
     "slug": "kalkali-temple-chandrakona",
@@ -1527,10 +1699,19 @@
     "latitude": 22.513645,
     "longitude": 88.355177,
     "summary_en": "Lake Kalibari—officially Sree Sree 108 Karunamoyee Kalimata Mandir—on Southern Avenue in South Kolkata is one of the city's most visited modern Shakti temples. Managed by the Sree Sri Karunamoyee Kalimata Trust, it draws thousands of devotees daily, particularly on Tuesdays, Saturdays, and Kali Puja.",
-    "historical_claim": "Founded in 1949 CE by Haripada Chakraborty, the temple grew from a modest shrine near Rabindra Sarobar into a major South Kolkata Shakta landmark.",
+    "historical_claim": "Sree Sree 108 Karunamoyee Kalimata Mandir was founded by Haripada Chakraborty in 1949.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Lake_Kalibari",
-    "official_url": "https://www.lakekalibari.com/"
+    "official_url": "https://www.lakekalibari.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sree Sree 108 Karunamoyee Kalimata Mandir was founded by Haripada Chakraborty in 1949.",
+        "source_url": "https://en.wikipedia.org/wiki/Lake_Kalibari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c4bc4a5b1d013d419c60cf6af2a5501667313d21a7c6dc8d5302e5b1aae763ac"
+      }
+    ]
   },
   {
     "slug": "dayamoyee-kalibari-kolkata",
@@ -2059,10 +2240,19 @@
     "latitude": 22.748951,
     "longitude": 88.366043,
     "summary_en": "Annapurna Mandir is a grand navaratna (nine-pinnacled) heritage temple standing on the eastern bank of the Hooghly River at Rashmoni Ghat in Titagarh, North 24 Parganas. Modeled closely on the Bhavatarini Kali temple at Dakshineswar, its sanctum enshrines an ashtadhatu idol of Maa Annapurna and a silver idol of Lord Shiva, flanked by a natmandir, six Shiva temples, and two nahabatkhanas.",
-    "historical_claim": "Built on 12 April 1875 by Jagadamba Devi, youngest daughter of Rani Rashmoni, with arrangements by her son Dwarikanath Biswas, and inaugurated in the presence of Sri Ramakrishna Paramahamsa.",
+    "historical_claim": "Annapurna Temple was built on 12 April 1875, by Jagadamba Devi, youngest daughter of Rani Rashmoni.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Annapurna_Temple,_Titagarh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Annapurna Temple was built on 12 April 1875, by Jagadamba Devi, youngest daughter of Rani Rashmoni.",
+        "source_url": "https://en.wikipedia.org/wiki/Annapurna_Temple,_Titagarh",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "52ede90754c85860d95221b610075289ae52d1037b6c7af321cae8cf6d4d6ac6"
+      }
+    ]
   },
   {
     "slug": "mahaprabhu-temple-khardah",
@@ -2534,10 +2724,19 @@
     "latitude": 23.060049,
     "longitude": 87.323181,
     "summary_en": "Radha Gobinda Temple is a laterite ek-ratna Krishna temple situated near Lalbandh in Bishnupur, Bankura district. Standing 10.7 meters high on a 12.4-meter square plan, it features a triple-arched porch and fine bas-relief carvings along its front facade and cornice.",
-    "historical_claim": "An inscriptional plaque on the temple records its foundation in 1729 CE by Krishna Singha Dev, son of Malla king Gopal Singha Dev; it is protected by the Archaeological Survey of India.",
+    "historical_claim": "According to the inscriptional plaque found in the temple, the temple was founded in 1729 by Krishna Singha Dev son of Gopal Singha Dev King of Mallabhum.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Radha_Gobind_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the inscriptional plaque found in the temple, the temple was founded in 1729 by Krishna Singha Dev son of Gopal Singha Dev King of Mallabhum.",
+        "source_url": "https://en.wikipedia.org/wiki/Radha_Gobind_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "19b61ab22e652a34875e3baf94a436b1bebe0b0aa9929fde8f865397b17cbcd0"
+      }
+    ]
   },
   {
     "slug": "sridhar-temple-bishnupur",
@@ -2591,10 +2790,19 @@
     "latitude": 23.6834,
     "longitude": 87.0067,
     "summary_en": "Ghaghar Burhi Temple is a revered Shakta shrine dedicated to Goddess Kali Mata alongside the National Highway bypass in Asansol, Paschim Bardhaman district. Widely regarded as the oldest temple in Asansol, it draws large crowds for its annual country fair held every year on 15 January.",
-    "historical_claim": "Local tradition and regional documentation identify Ghaghar Burhi as the oldest surviving shrine in Asansol, continuing traditional Shakta worship and an annual Makar Sankranti fair.",
+    "historical_claim": "Ghaghar Buri ( Bengali: ঘাঘর বুড়ি), is a small shrine dedicated to Goddess Kali Mata.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ghaghar_Burhi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ghaghar Buri ( Bengali: ঘাঘর বুড়ি), is a small shrine dedicated to Goddess Kali Mata.",
+        "source_url": "https://en.wikipedia.org/wiki/Ghaghar_Burhi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2e4078fbc8854925406e656edb9a0bb50cb21238d42f3aa10a97b69dd9f5a95e"
+      }
+    ]
   },
   {
     "slug": "nistarini-kali-temple-baidyabati",
@@ -2629,10 +2837,19 @@
     "latitude": 23.076502,
     "longitude": 87.311874,
     "summary_en": "Madan Gopal Temple in Bishnupur is a grand laterite pancharatna temple dedicated to Lord Krishna, notable as the only five-spired laterite shrine among Bishnupur's royal Malla monuments. Standing on a high square plinth with triple-arched entrances, it originally featured fine lime-stucco ornamentation.",
-    "historical_claim": "Protected by the Archaeological Survey of India, its foundation plaque records construction in 1665 CE by Shiromani Devi, queen of Malla King Bir Singha II.",
+    "historical_claim": "According to the inscriptional plaque found in the temple, the temple was founded in 1665 by Churamoni (Siromoni/Siramani Devi), wife of Bir Singha II King of Mallabhum.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Madan_Gopal_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the inscriptional plaque found in the temple, the temple was founded in 1665 by Churamoni (Siromoni/Siramani Devi), wife of Bir Singha II King of Mallabhum.",
+        "source_url": "https://en.wikipedia.org/wiki/Madan_Gopal_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6cb19c11dcdc1a532c45695659f9997d21922492fa1edf167efbea7423a6efd4"
+      }
+    ]
   },
   {
     "slug": "bhadrakali-temple-baidyabati",
@@ -2705,10 +2922,19 @@
     "latitude": 23.082047,
     "longitude": 87.317735,
     "summary_en": "Murali Mohan Temple in Bishnupur is an elegant laterite ek-ratna shrine dedicated to flute-playing Krishna (Murali Mohan), distinguished by its pillared circumambulatory verandah with stuccoed floral and geometric relief work.",
-    "historical_claim": "Protected by the Archaeological Survey of India, its inscription records that it was built in 1665 CE by Chudamani Devi, queen of Malla King Bir Singha II.",
+    "historical_claim": "According to the Inscriptional plaque, the temple was founded in 1665 by Churamoni (Siromoni/Siramani Devi), wife of Bir Singha King of Mallabhum.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Murali_Mohan_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the Inscriptional plaque, the temple was founded in 1665 by Churamoni (Siromoni/Siramani Devi), wife of Bir Singha King of Mallabhum.",
+        "source_url": "https://en.wikipedia.org/wiki/Murali_Mohan_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f26b2d56bc5e4bd465e8eeb9a952a4acaf92b3fbbd4dec79a065cf021817c503"
+      }
+    ]
   },
   {
     "slug": "madangopal-temple-asansol",
@@ -2762,10 +2988,19 @@
     "latitude": 23.079863,
     "longitude": 87.320183,
     "summary_en": "Malleswar Temple in Bishnupur is a historic laterite Shaiva shrine standing out among the town's Vaishnava temples for its single tall octagonal tower replacing an earlier rekha deul spire. It remains an active place of Shiva worship in the heart of old Bishnupur.",
-    "historical_claim": "Protected by the Archaeological Survey of India, an inscription dates the temple to 1622 CE under Malla King Bir Singha, making it one of Bishnupur's oldest dated brick-and-laterite temples.",
+    "historical_claim": "According to the Inscriptional plaque, the temple was founded in 1622 by King Bir Singha of Mallabhum.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Malleswar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the Inscriptional plaque, the temple was founded in 1622 by King Bir Singha of Mallabhum.",
+        "source_url": "https://en.wikipedia.org/wiki/Malleswar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1aa1fd40076089243243a8921012df67a6bfc56ad1c28beb3f1a8f389510eb68"
+      }
+    ]
   },
   {
     "slug": "patpur-temple-bishnupur",
@@ -2819,10 +3054,19 @@
     "latitude": 27.0375,
     "longitude": 88.2598,
     "summary_en": "Located just below the Darjeeling railway station, Dhirdham Temple is a distinctive Nepali-pagoda style Shaiva shrine modelled on Kathmandu's famous Pashupatinath Temple. Its white marble Panchamukhi Shiva statue and tiered red-and-white roof make it a prominent spiritual landmark of the Darjeeling hills.",
-    "historical_claim": "Constructed in 1939 CE by Rai Saheb Purna Bahadur Pradhan of Nepal and designed by Gorkha architect Beg Raj Shakya, the temple is documented in Darjeeling municipal heritage records.",
+    "historical_claim": "The temple was constructed in 1939 by Rai Saheb Purna Bahadur Pradhan from Nepal.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Dhirdham_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was constructed in 1939 by Rai Saheb Purna Bahadur Pradhan from Nepal.",
+        "source_url": "https://en.wikipedia.org/wiki/Dhirdham_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ea7874613ccabbe22cee22dc532a14905bc680ad77e9d335db482df5a2b25afc"
+      }
+    ]
   },
   {
     "slug": "dayamoyee-kali-temple-berhampore",
@@ -2914,10 +3158,19 @@
     "latitude": 23.059214,
     "longitude": 87.324989,
     "summary_en": "Kalachand Temple on the southern bank of Lalbandh lake in Bishnupur is the earliest surviving ek-ratna (single-spired) laterite temple built by the Malla dynasty. Dedicated to Krishna as Kalachand, its curved Bengali chala roof and carved laterite panels depict Krishna Lila and royal hunting scenes.",
-    "historical_claim": "Protected by the Archaeological Survey of India, an inscription dates the temple to 1656 CE under the patronage of Malla King Raghunath Singha Dev.",
+    "historical_claim": "According to the inscriptional plaque found in the temple, the temple was founded in 1656 by Raghunath Singha Dev King of Mallabhum.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kalachand_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the inscriptional plaque found in the temple, the temple was founded in 1656 by Raghunath Singha Dev King of Mallabhum.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalachand_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d82dcbf14457db2fe0142b13df350e777d11d2faf519d75880df8435393b13ad"
+      }
+    ]
   },
   {
     "slug": "lalji-temple-bishnupur",
@@ -2933,10 +3186,19 @@
     "latitude": 23.073364,
     "longitude": 87.32695,
     "summary_en": "Lalji Temple in Bishnupur is a stately laterite ek-ratna Vaishnava shrine enclosed within a walled courtyard and raised on a square platform. Dedicated to Radha and Krishna, it exemplifies the Malla synthesis of traditional Bengali curved-cornice architecture with a single ornate shikhara.",
-    "historical_claim": "Protected by the Archaeological Survey of India, its foundation inscription records construction in 1658 CE by Malla King Bir Singha II.",
+    "historical_claim": "According to the inscriptional plaque found in the temple, the temple was founded in 1658 by Bir Singha Dev King of Mallabhum.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lalji_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the inscriptional plaque found in the temple, the temple was founded in 1658 by Bir Singha Dev King of Mallabhum.",
+        "source_url": "https://en.wikipedia.org/wiki/Lalji_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "78dddebb001451ef4f4887fbe0bbacf21494e3df15384515e825e206223753fc"
+      }
+    ]
   },
   {
     "slug": "keotala-ashram-deul-ausgram-i-community-development-block",
@@ -3655,10 +3917,19 @@
     "latitude": 22.465556,
     "longitude": 87.903333,
     "summary_en": "Madangopal Jiu Temple, locally known as Gopaler Mandir, is an impressive terracotta-ornamented Vaishnava shrine in Mellak village near Samta in Howrah district. It is celebrated as one of the largest at-chala (eight-sloped roof) temples in West Bengal.",
-    "historical_claim": "Historical accounts attribute the construction of this terracotta at-chala temple in the 17th century to Mukundaprasad Roychowdhury of the Mellak Roychowdhury zamindar family.",
+    "historical_claim": "Madangopal Jiu Temple is a Hindu temple in the village of Mellak, in Howrah district.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Madangopal_Jiu_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Madangopal Jiu Temple is a Hindu temple in the village of Mellak, in Howrah district.",
+        "source_url": "https://en.wikipedia.org/wiki/Madangopal_Jiu_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a878b551301ef5db15565db97076b23bfa273fc2d7571101aa18c9cf324c10b5"
+      }
+    ]
   },
   {
     "slug": "ekteshwar-temple-bankura-ii-community-development-block",
@@ -6657,10 +6928,19 @@
     "latitude": 22.451384,
     "longitude": 88.128846,
     "summary_en": "Chinese temple, Achhipur is a documented Hindu temple dedicated to Hindu Deities in Budge Budge I community development block, West Bengal.",
-    "historical_claim": "Documented Hindu temple in Budge Budge I community development block, West Bengal with Wikipedia and Wikidata (Q137780795) records.",
+    "historical_claim": "A Chinese tea trader Tong Achew landed in 1778 at Achipur on the banks of Hooghly River, near Budge Budge.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Achipur_Chinese_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A Chinese tea trader Tong Achew landed in 1778 at Achipur on the banks of Hooghly River, near Budge Budge.",
+        "source_url": "https://en.wikipedia.org/wiki/Achipur_Chinese_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ad80b4c6ecfc9338257c8e32a8f12e12677fc519a017502ed253ce1057db93c6"
+      }
+    ]
   },
   {
     "slug": "gangakali-shiv-temple-budge-budge-ii-community-development-block",
@@ -8500,10 +8780,19 @@
     "latitude": 26.399063,
     "longitude": 89.497535,
     "summary_en": "Baneswar Shiva Temple in Cooch Behar district is a revered historic Shaiva shrine enshrining a Shiva lingam situated ten feet below the plinth level. The temple is uniquely famous for its sacred pond (Shiv Pukur) inhabited by rare black softshell turtles locally revered as 'Mohan'.",
-    "historical_claim": "Historical accounts of the Koch dynasty record that the present brick temple was built by Maharaja Prananarayan of Cooch Behar in 1665 CE, with repairs after the 1897 Assam earthquake.",
+    "historical_claim": "Baneswar Shiva temple is a Hindu temple dedicated to Shiva located at Baneswar in the Cooch Behar II CD block in the Cooch Behar Sadar subdivision of the Cooch Behar district in West Bengal, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Baneswar_Shiva_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Baneswar Shiva temple is a Hindu temple dedicated to Shiva located at Baneswar in the Cooch Behar II CD block in the Cooch Behar Sadar subdivision of the Cooch Behar district in West Bengal, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Baneswar_Shiva_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5bd64b5a05934112161a76550ba2d4689a1cda81f8ef205422568f35655f2f5e"
+      }
+    ]
   },
   {
     "slug": "siddheswari-temple-cooch-behar-ii-community-development-block",
@@ -10400,10 +10689,19 @@
     "latitude": 26.135068,
     "longitude": 89.362244,
     "summary_en": "Located at Gosanimari near the historic ruins of Kamatapur in Cooch Behar district, Kamteswari Temple is dedicated to Maa Kamteswari, the ancestral tutelary goddess of the Khen and Koch dynasties. Its spacious walled courtyard and chala-style sanctum remain a major Shakta centre of North Bengal.",
-    "historical_claim": "An inscription and Koch royal records attribute the construction of the present temple to Maharaja Prananarayan of Cooch Behar in 1665 CE.",
+    "historical_claim": "Kamteswari temple is at 26°08′29″N 89°21′48″E ﻿ / ﻿ 26.1414°N 89.3632°E ﻿ / 26.1414; 89.3632.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kamteswari_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kamteswari temple is at 26°08′29″N 89°21′48″E ﻿ / ﻿ 26.1414°N 89.3632°E ﻿ / 26.1414; 89.3632.",
+        "source_url": "https://en.wikipedia.org/wiki/Kamteswari_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "079a27fca05a2811d3af8f2d24a75e389aaa2d2a7f24e075d108eea5306a4484"
+      }
+    ]
   },
   {
     "slug": "radhabinod-temple-egra-i-community-development-block",
@@ -10457,10 +10755,19 @@
     "latitude": 24.88945,
     "longitude": 88.128706,
     "summary_en": "Ramkeli Madanmohan Jiu Mandir is a revered Gaudiya Vaishnava temple located in Ramkeli village amidst the ruins of medieval Gauda in Malda district. Dedicated to Lord Krishna as Madanmohan, the temple combines Dalan and Ratna architectural elements and hosts a major annual fair during Joishtho Sankranti commemorating Chaitanya Mahaprabhu's visit.",
-    "historical_claim": "Established in 1509 by Rupa Goswami and Sanatana Goswami, where Chaitanya Mahaprabhu met them on 15 June 1515; the present structure was rebuilt in 1938 and renovated under a West Bengal Tourism Department project in 2016.",
+    "historical_claim": "The temple was established in 1509 by Mahavaishnava Rupa Goswami and Sanatana Goswami at Ramkeli.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ramkeli_Madanmohan_Jiu_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was established in 1509 by Mahavaishnava Rupa Goswami and Sanatana Goswami at Ramkeli.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramkeli_Madanmohan_Jiu_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "85a63dc842dba1ff8937a678c7e72f54a594d443464f1ea61d7812f66f1d1276"
+      }
+    ]
   },
   {
     "slug": "raghunath-temple-egra-i-community-development-block",
@@ -11892,6 +12199,13 @@
         "quote": "According to the ASI information board at the temple, it was built in 1643, during the reign of the Malla king, Raghunath Singha .",
         "source_url": "https://en.wikipedia.org/wiki/Gokulchand_temple",
         "retrieved_at": "2026-12-20T09:17:36Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Gokulchand temple is a 17th-century stone built pancharatna temple in Gokulnagar village in the Joypur CD block in the Bishnupur subdivision of the Bankura district in the state of West Bengal, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Gokulchand_temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7022940c3afb242e360eb79c9f220f60ca836a3c1debe3cc54c7f5dad551d284"
       }
     ]
   },
@@ -13638,10 +13952,19 @@
     "latitude": 23.6094,
     "longitude": 87.451912,
     "summary_en": "Ichhai Ghosher Deul near Gaurangapur on the southern bank of the Ajay River is a solitary 18-metre-tall brick rekha deul temple standing amid forested terrain in Paschim Bardhaman. Though currently empty of an idol, it is celebrated in medieval Bengali Dharmamangal literature as the shrine erected by the local chieftain Ichhai Ghosh in honour of Goddess Bhagabati.",
-    "historical_claim": "Protected by the Archaeological Survey of India, architectural analysis dates the brick deul to the late medieval period (c. 16th–17th century CE, though local legend places it earlier).",
+    "historical_claim": "Scholars date it around 16th-17th century and it was perchance erected by the descendants of Ichhai Ghosh, to perpetuate his memory board.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ichhai_Ghosher_Deul",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Scholars date it around 16th-17th century and it was perchance erected by the descendants of Ichhai Ghosh, to perpetuate his memory board.",
+        "source_url": "https://en.wikipedia.org/wiki/Ichhai_Ghosher_Deul",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "714d0284212915248b9f6601846b937db366dd14350f4ed27b94db63cfe3efc4"
+      }
+    ]
   },
   {
     "slug": "gopaleshwar-shiva-temple-kanksa-community-development-block",
@@ -13866,10 +14189,19 @@
     "latitude": 23.719508,
     "longitude": 88.025303,
     "summary_en": "Attahas Shakti Peetha is a revered Shakta pilgrimage shrine situated at Dakshin Dihi in Nirol Gram Panchayat of Ketugram II block, Purba Bardhaman district, beside the Ishani River in a quiet wooded setting. Revered as one of the 51 Shakti Peethas where Devi Sati's lower lip (adhara) is believed to have fallen, it venerates Goddess Phullara in her Chamunda form alongside Bhairava Vishvesha.",
-    "historical_claim": "Attahas is enumerated in classical Shakta pithamala traditions as the seat of Devi Phullara and Bhairava Vishvesha, with regional accounts linking the shrine's rediscovery to a wandering ascetic beside the Ishani River.",
+    "historical_claim": "Attahas is a temple in Labhpur in Birbhum district, West Bengal, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Attahas%2C_Katwa",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Attahas is a temple in Labhpur in Birbhum district, West Bengal, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Attahas%2C_Katwa",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9baa490d0f73f6f5da67f004b1d8c69a380d5d83153e1d024645c0a8c5cbfb6f"
+      }
+    ]
   },
   {
     "slug": "lakshmi-janardan-temple-keshpur-community-development-block",
@@ -14569,10 +14901,19 @@
     "latitude": 21.994453,
     "longitude": 88.489914,
     "summary_en": "Rising majestically above the deltaic plains of the Sundarbans in South 24 Parganas, Jatar Deul is a towering red-brick rekha deul temple associated with Lord Shiva. Its corbelled brick tower with recessed geometric mouldings stands as rare architectural testimony to early medieval Hindu settlements in the Bengal delta.",
-    "historical_claim": "Protected by the Archaeological Survey of India, Jatar Deul is dated on architectural and epigraphic grounds (a copper-plate grant of Raja Jayachandra of 975 CE) to the 10th–11th century CE.",
+    "historical_claim": "This is a brick temple and is datable between the 10th and 11th century on the basis of its architecture.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jatar_Deul",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This is a brick temple and is datable between the 10th and 11th century on the basis of its architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Jatar_Deul",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e42ff7cd5565f6400c3644ed36fedcf0d60ee880bb363d9c7564504821eaa581"
+      }
+    ]
   },
   {
     "slug": "banchapra-or-bahinchaora-shiv-temple-mandirbazar-community-development-b",
@@ -14683,10 +15024,19 @@
     "latitude": 23.151308,
     "longitude": 88.043894,
     "summary_en": "Sat Deul at Deulia in Purba Bardhaman is a striking early medieval brick rekha deul rising from a high mound, richly embellished with carved brick chaitya-window motifs, geometric bands, and scrollwork. It represents one of the rarest surviving pre-Sultanate brick temple towers in southern Bengal.",
-    "historical_claim": "Protected by the Archaeological Survey of India, stylistic and archaeological evidence dates Sat Deul to the 10th–11th century CE.",
+    "historical_claim": "Sat Deul is a 10th-11th century temple at Deule / Sat Deule in the Memari I CD block in the Bardhaman Sadar South subdivision of the Purba Bardhaman district in the Indian state of West Bengal.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sat_Deul",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sat Deul is a 10th-11th century temple at Deule / Sat Deule in the Memari I CD block in the Bardhaman Sadar South subdivision of the Purba Bardhaman district in the Indian state of West Bengal.",
+        "source_url": "https://en.wikipedia.org/wiki/Sat_Deul",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d95ab07045e62ced669a03c5aff9d2471b4ef1d433a2baa9ec740145fb57c208"
+      }
+    ]
   },
   {
     "slug": "gopal-temple-memari-i-community-development-block",
@@ -16317,10 +16667,19 @@
     "latitude": 23.600842,
     "longitude": 86.564507,
     "summary_en": "Banda Deul is an 11th-century sandstone rekha deul of the triratha variety in Banda (Deulghera) village, Purulia district, West Bengal. Built on a star-shaped ground plan with a square sanctum and a collapsed eight-pillared mukhamandapa, its tower is richly carved with creepers, scroll work, stylised chaitya windows, and a makara-headed water outlet.",
-    "historical_claim": "Documented by archaeologist J. D. Beglar in 1872 and dated by the Archaeological Survey of India to c. 11th century CE, Banda Deul is an ASI Monument of National Importance (N-WB-134).",
+    "historical_claim": "Banda Deul is an 11th-century temple in Banda village (also called Deulghera ) in the Raghunathpur II CD block in the Raghunathpur subdivision of the Purulia district in the Indian state of West Bengal.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Banda_Deul",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Banda Deul is an 11th-century temple in Banda village (also called Deulghera ) in the Raghunathpur II CD block in the Raghunathpur subdivision of the Purulia district in the Indian state of West Bengal.",
+        "source_url": "https://en.wikipedia.org/wiki/Banda_Deul",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d3d4dbbff3cd1733623339e0d6f2aa5cc90b3e0e54bc8fd7de9d4c26f9998879"
+      }
+    ]
   },
   {
     "slug": "radha-gobindo-temple-raghunathpur-ii-community-development-block",
@@ -16431,10 +16790,19 @@
     "latitude": 24.251348,
     "longitude": 88.243683,
     "summary_en": "Located on the western bank of the Bhagirathi River at Baranagar, the Char Bangla complex consists of four do-chala Shiva temples arranged around a square courtyard, each housing three Shiva lingams. The northern and western facades display some of Bengal's most refined 18th-century narrative terracotta art.",
-    "historical_claim": "Protected by the Archaeological Survey of India, the Char Bangla temples were commissioned between 1755 and 1760 CE by Rani Bhabani, the celebrated zamindar of Natore.",
+    "historical_claim": "The temples were built by Rani Bhabani of Natore.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Char_Bangla_Temples",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temples were built by Rani Bhabani of Natore.",
+        "source_url": "https://en.wikipedia.org/wiki/Char_Bangla_Temples",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a3eb38a8bcf13ed1ffe0c1a8af92aead494b0085c13bcff784df2bc1f783ffa9"
+      }
+    ]
   },
   {
     "slug": "gangeshwar-temple-murshidabad-jiaganj-community-development-block",
@@ -16526,10 +16894,19 @@
     "latitude": 22.784009,
     "longitude": 88.221311,
     "summary_en": "Jagatnagar Kalibari is a prominent Shakta temple situated in Jagatnagar near Singur in Hooghly district, about 34 km from Kolkata. Dedicated to Goddess Anandamoyee Kali Maa and built in traditional Bengal temple architecture, it attracts devotees from surrounding towns, especially during Kali Puja.",
-    "historical_claim": "Documented on Wikipedia as a regional Kali shrine in Jagatnagar near Singur in Hooghly district, celebrated annually during Kali Puja.",
+    "historical_claim": "Jagatnagar Kalibari ( Bengali: জগৎনগর কালীবাড়ি) is a Hindu temple located in Jagatnagar near Singur in Hooghly district, dedicated to goddess Kali.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Jagatnagar_Kalibari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Jagatnagar Kalibari ( Bengali: জগৎনগর কালীবাড়ি) is a Hindu temple located in Jagatnagar near Singur in Hooghly district, dedicated to goddess Kali.",
+        "source_url": "https://en.wikipedia.org/wiki/Jagatnagar_Kalibari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "dc6288c88b949a7f6cc5be164117d6ce72592c5054d239d6f5b27067ccd1fda6"
+      }
+    ]
   },
   {
     "slug": "balaramjiu-temple-simlapal-community-development-block",
@@ -18008,10 +18385,19 @@
     "latitude": 23.387772,
     "longitude": 88.444042,
     "summary_en": "Nrisingha Temple at Nrisinghapally (Thakurtala) along the Nabadwip–Krishnanagar road in Nadia district is a revered Vaishnava shrine dedicated to Lord Narasimha. Adjacent to the temple is a sacred pond traditionally associated with the Mandakini River where local legend holds Narasimha washed his claws after slaying Hiranyakashipu.",
-    "historical_claim": "Vaishnava tradition records frequent visits by Chaitanya Mahaprabhu and Jiva Goswami; the shrine received patronage from Maharaja Krishnachandra Roy of Krishnanagar and was reconstructed in 1896 by Raja Kshitish Chandra Roy.",
+    "historical_claim": "The temple was reconstructed in 1896 by Raja Khistish Chandra Roy of Krishnagar.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Nrisingha_Temple,_Nadia",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was reconstructed in 1896 by Raja Khistish Chandra Roy of Krishnagar.",
+        "source_url": "https://en.wikipedia.org/wiki/Nrisingha_Temple,_Nadia",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "534ef761f6bebc0a2bd320f2cf0d772eb7d0deca836a59202e1ddc440694c94b"
+      }
+    ]
   },
   {
     "slug": "harihar-temple-krishnanagar-i-community-development-block",
@@ -18322,6 +18708,13 @@
         "quote": "The temple was built by Nandy family of Rampara, great devotees of Goddess Kali.",
         "source_url": "https://en.wikipedia.org/wiki/Rampara_Kalibari",
         "retrieved_at": "2026-12-20T09:17:38Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built by Nandy family of Rampara, great devotees of Goddess Kali.",
+        "source_url": "https://en.wikipedia.org/wiki/Rampara_Kalibari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "da5024c036fecd070df33e9a42ac8a2b6cd9d69124305fb44490fbf2e7ef406f"
       }
     ]
   },
@@ -18482,6 +18875,13 @@
         "quote": "The Radhanath Temple in Chetla , India built between 1796 and 1807 by Babu Ramnath Mondal of the Bawali Raj family , is one of the most prominent heritage temples along the old Adi Ganga .",
         "source_url": "https://en.wikipedia.org/wiki/Radhakanta_Temple%2C_Chetla",
         "retrieved_at": "2026-12-20T09:17:37Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The Radhanath Temple in Chetla, India built between 1796 and 1807 by Babu Ramnath Mondal of the Bawali Raj family, is one of the most prominent heritage temples along the old Adi Ganga.",
+        "source_url": "https://en.wikipedia.org/wiki/Radhakanta_Temple%2C_Chetla",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "11a8296345b26bad0612cdc25192c30bed6344c4b79e9629a9356ef60a00be2a"
       }
     ]
   },
@@ -18917,10 +19317,19 @@
     "latitude": 22.710556,
     "longitude": 87.854167,
     "summary_en": "Ghanteshwar Temple in Hooghly district of West Bengal is a historic Shaiva shrine dedicated to Lord Shiva worshipped as Ghanteshwar. Nestled in the fertile rural plains of the Damodar–Mundeswari basin, the temple observes Maha Shivaratri, Gajan, and Shravana Mondays with regional devotion.",
-    "historical_claim": "Recorded in regional gazetteers and Wikipedia documentation, Ghanteshwar Temple is a notable traditional Shaiva shrine of rural West Bengal.",
+    "historical_claim": "The temple complex as seen today is said to be created by local Zamindar (Landlord) Bipin Bihari Sinha in 1943 when a flood caused major damage to the earlier construction.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ghanteshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple complex as seen today is said to be created by local Zamindar (Landlord) Bipin Bihari Sinha in 1943 when a flood caused major damage to the earlier construction.",
+        "source_url": "https://en.wikipedia.org/wiki/Ghanteshwar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "965fa7682470f9c4531b78aa0cc4785d62bdab38d7a01f4170c060a5656ca196"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sri-guru-singh-sabha-raniganj-paschim-bardhaman",
@@ -19069,10 +19478,19 @@
     "latitude": 22.89,
     "longitude": 88.42,
     "summary_en": "Boro Maa Kali Temple in Naihati, North 24 Parganas, is one of the most visited Shakta pilgrimage centres in lower Bengal, renowned for its towering 22-foot-tall image of Goddess Kali. During annual Kali Puja celebrations, lakhs of devotees gather here to offer worship and witness the grand immersion procession.",
-    "historical_claim": "Founded in 1923 by Bhavesh Chakraborty after a dream inspired by the grand Kali idols of Nabadwip, the shrine evolved from an annual Kali Puja pandal into a permanent temple dedicated to Boro Maa.",
+    "historical_claim": "The temple's history dates a century back to 1923, when a young man named Bhavesh Chakraborty had a dream after visiting Nabadwip and witnessing the grandeur of the idols there.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Boro_Maa_Kali_Temple,_Naihati",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple's history dates a century back to 1923, when a young man named Bhavesh Chakraborty had a dream after visiting Nabadwip and witnessing the grandeur of the idols there.",
+        "source_url": "https://en.wikipedia.org/wiki/Boro_Maa_Kali_Temple,_Naihati",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b06cdfe0a6e8c5d24fb80fd69b8e1fa926ef9002a2d39814ef5aa05c36071365"
+      }
+    ]
   },
   {
     "slug": "petkati-kali-temple-jalpaiguri",
@@ -19107,10 +19525,19 @@
     "latitude": 22.394167,
     "longitude": 87.715646,
     "summary_en": "Bhavatarini Shmashanpith Kali Temple in Panskura, Purba Medinipur district, is a respected Shakta shrine dedicated to Goddess Kali as Bhavatarini. Associated with traditional Shmashan-Kali worship, it draws large congregations of devotees on new-moon nights and during the annual Kali Puja festival.",
-    "historical_claim": "Regional records of Purba Medinipur document the Bhavatarini Shmashanpith Kali Temple at Panskura as a prominent local Shakta pilgrimage site.",
+    "historical_claim": "Bhavatarini Shmashanpith Kali Temple is a popular Hindu temple located in Balidangri, Purba Medinipur, West Bengal, near Balidangri Primary School in Panskura block.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bhavatarini_Shmashanpith_Kali_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bhavatarini Shmashanpith Kali Temple is a popular Hindu temple located in Balidangri, Purba Medinipur, West Bengal, near Balidangri Primary School in Panskura block.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhavatarini_Shmashanpith_Kali_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c09241739020112458c0d2a863212ec5526026c0d24e683fb4d44a66bd60e632"
+      }
+    ]
   },
   {
     "slug": "begunbari-kali-temple-purba-medinipur",
@@ -19126,10 +19553,19 @@
     "latitude": 22.362864,
     "longitude": 87.696268,
     "summary_en": "Begunbari Kali Temple in Purba Medinipur district is a well-known Shakti temple dedicated to Goddess Kali serving Begunbari and surrounding villages. Featuring traditional Bengali temple rituals, the shrine becomes a vibrant gathering place during Kali Puja and seasonal Shakta observances.",
-    "historical_claim": "Documented in regional accounts of Purba Medinipur, Begunbari Kali Temple is an established village Shakti shrine with longstanding community patronage.",
+    "historical_claim": "A replica of the Dakshineswar Kali Temple was built after the original temple was destroyed.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Begunbari_Kali_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A replica of the Dakshineswar Kali Temple was built after the original temple was destroyed.",
+        "source_url": "https://en.wikipedia.org/wiki/Begunbari_Kali_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e769acb70a1053b846f65e4b9a3403afe362f8fc47b082e854192c7c3f9acc25"
+      }
+    ]
   },
   {
     "slug": "nandikeshwari-temple-birbhum",
@@ -19145,10 +19581,19 @@
     "latitude": 23.9492,
     "longitude": 87.6819,
     "summary_en": "Nandikeshwari Temple (Nandikeshwari Tala) in Sainthia, Birbhum is revered as one of the 51 Shakti Peethas, believed to mark the spot where Goddess Sati's necklace fell. Beneath an ancient banyan tree, devotees worship a large vermilion-anointed sacred rock representing Devi Nandini alongside Bhairava Nandikeshwar.",
-    "historical_claim": "Mentioned in classical Shakta Peetha lists of Bengal, the present temple complex around the sacred banyan tree was constructed in 1913 CE on an older venerated pilgrimage site.",
+    "historical_claim": "The temple's concrete structures are built around the tree's trunk and branches, with the roof supported by pillars that also support its branches.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Nandikeshwari_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple's concrete structures are built around the tree's trunk and branches, with the roof supported by pillars that also support its branches.",
+        "source_url": "https://en.wikipedia.org/wiki/Nandikeshwari_temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "057253a4ee3fffe1cd55d1e5e4e89c97df0541bf35a0690e3843d1da5ca670a4"
+      }
+    ]
   },
   {
     "slug": "gourdaha-maa-kali-temple-south-24-parganas",
@@ -19354,10 +19799,19 @@
     "latitude": 23.226344,
     "longitude": 88.359011,
     "summary_en": "Siddheshwari Kali temple is a documented Hindu temple dedicated to Kali in Purba Bardhaman district, West Bengal.",
-    "historical_claim": "Documented Hindu temple in Purba Bardhaman district, West Bengal with Wikipedia and Wikidata (Q18989156) records.",
+    "historical_claim": "The temple is a great example of Jor-bangla architecture; established in the fifth decade of the 18th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Siddheshwari_Kali_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is a great example of Jor-bangla architecture; established in the fifth decade of the 18th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Siddheshwari_Kali_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a938f2b5837ee92443344c74cea93ce7b9847589c5bb3ab122ce3a3adbd62b79"
+      }
+    ]
   },
   {
     "slug": "guru-nanak-gurdwara-singh-sabha-purba-bardhaman",
@@ -19554,6 +20008,13 @@
         "quote": "The temple was built in 1782 by Lama Dorjey Rinzing and is perched atop the Observatory Hill and is an amalgamation of Hindu and Buddhist religions.",
         "source_url": "https://en.wikipedia.org/wiki/Mahakal_temple",
         "retrieved_at": "2026-12-20T09:17:39Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in 1782 by Lama Dorjey Rinzing and is perched atop the Observatory Hill and is an amalgamation of Hindu and Buddhist religions.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahakal_temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "3ff18b6588a158b2d3ae39209c73313f48f05ef90881c9a5a18e838c8c85c172"
       }
     ]
   },
@@ -19609,10 +20070,19 @@
     "latitude": 23.19713,
     "longitude": 88.440948,
     "summary_en": "Brindaban Chandra's Math at Guptipara in Hooghly district is a walled quadrangle of four historic Vaishnava temples dedicated to Chaitanyadev, Brindabanchandra (Radha-Krishna and Jagannath), Ramchandra, and Krishnachandra. The complex showcases multiple Bengal temple typologies including jor-bangla, eka-ratna, and at-chala forms.",
-    "historical_claim": "Architectural historian David McCutchion identified the jor-bangla Chaitanya temple as the earliest surviving Bangla-style temple from Akbar's reign (1556–1605), joined by the 17th-century eka-ratna Ramchandra temple and the 1801 at-chala Brindabanchandra temple.",
+    "historical_claim": "Brindaban Chandra's Math, or Brindaban Chandra Math, is a complex of 17th–18th century temples at Guptipara in Hooghly district in the Indian state of West Bengal.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Brindaban_Chandra%27s_Math",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Brindaban Chandra's Math, or Brindaban Chandra Math, is a complex of 17th–18th century temples at Guptipara in Hooghly district in the Indian state of West Bengal.",
+        "source_url": "https://en.wikipedia.org/wiki/Brindaban_Chandra%27s_Math",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b51c0a90340cd584ae1411f7b092f4d944d689f6beeea09080059eb5585d168c"
+      }
+    ]
   },
   {
     "slug": "108-shiva-temples-bardhaman",
@@ -19704,10 +20174,19 @@
     "latitude": 22.966714,
     "longitude": 88.479322,
     "summary_en": "Kulia Pat Temple in Kulia under Chakdaha block of Nadia district is a revered Gaudiya Vaishnava shrine in the Kalyani subdivision. Serving devotees across Nadia, the temple hosts regular sankirtana, Vaishnava festivals, and annual mahotsavas.",
-    "historical_claim": "Located in Kulia within Nadia's historic Gaudiya Vaishnava belt, the Pat temple preserves regional Bengali Vaishnava devotional traditions.",
+    "historical_claim": "According to the 2011 Census of India, Kulia had a total population of 10,406, of which 5,434 (52%) were males and 4,972 (48%) were females.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kulia,_Nadia",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the 2011 Census of India, Kulia had a total population of 10,406, of which 5,434 (52%) were males and 4,972 (48%) were females.",
+        "source_url": "https://en.wikipedia.org/wiki/Kulia,_Nadia",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5cad0ae549835dfa30fb8c7d200a68c33aca9bbd131a0d24a088ae768b5eff41"
+      }
+    ]
   },
   {
     "slug": "chapra-christ-church-chapra-community-development-block",
@@ -19799,10 +20278,19 @@
     "latitude": 23.00974,
     "longitude": 87.588529,
     "summary_en": "Kotulpur Sridhar Temple is a finely crafted pancha-ratna terracotta Vaishnava temple located within the Bhadra palace complex at Shiromanipur in Kotulpur, Bankura district. Dedicated to Lord Vishnu worshipped as Sridhar (Shaligram), it features five rekha-deul-style pinnacles atop a curved Bengali roof and sits on a raised rectangular plinth.",
-    "historical_claim": "Built in the early 1830s by the Bhadra zamindar and merchant family of Kotulpur, the temple is also recorded in the Sri Sri Ramakrishna Kathamrita as having been visited by Sri Ramakrishna during his 1880 stay at Kamarpukur.",
+    "historical_claim": "Later, the Zamindar family built the Pancharatna style \"Sridhar Jiu Mandir\", also built the Durgamondapa, Nahabatkhana, Girigovardhan Mondir, Rasamancha.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kotulpur_Sridhar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Later, the Zamindar family built the Pancharatna style \"Sridhar Jiu Mandir\", also built the Durgamondapa, Nahabatkhana, Girigovardhan Mondir, Rasamancha.",
+        "source_url": "https://en.wikipedia.org/wiki/Kotulpur_Sridhar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4f37adc6e836066eb5156084e7176b6349a1224b2c8415fafe5384bdd761d45c"
+      }
+    ]
   },
   {
     "slug": "radhaballabh-temple-complex-krishnaganj-community-development-block",
@@ -20246,6 +20734,13 @@
         "quote": "History says that the feudal king of Chilakigarh, Gopinath Singh, built this temple. Following a divine dream, he crafted the idol using his wife's bangles.",
         "source_url": "https://en.wikipedia.org/wiki/Kanak_Durga_Temple",
         "retrieved_at": "2026-12-20T09:17:40Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Kanak Durga Temple is a Hindu temple dedicated to Devi Durga, located at Chilkigarh, Jhargram district in West Bengal.",
+        "source_url": "https://en.wikipedia.org/wiki/Kanak_Durga_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5ae65f6c92a6f1224bf7062563684e3121bed322c1ba6be8fa15349a4bdcf0af"
       }
     ]
   },
@@ -21061,10 +21556,19 @@
     "latitude": 22.631404,
     "longitude": 88.484988,
     "summary_en": "Rajarhat Police Station Kali Temple is a local Shakta shrine dedicated to Goddess Kali located adjacent to the Rajarhat Police Station in northeastern Kolkata. It hosts daily Devi worship and attracts local devotees during annual Kali Puja celebrations.",
-    "historical_claim": "Situated near the Rajarhat Police Station, the temple reflects the widespread West Bengal tradition of maintaining a Kali shrine alongside police and civic establishments.",
+    "historical_claim": "As per the 2011 census, Rajarhat-Gopalpur Municipality had a total population of 402,844 persons, Males constitute 50.55% of the population and females 49%.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Rajarhat",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As per the 2011 census, Rajarhat-Gopalpur Municipality had a total population of 402,844 persons, Males constitute 50.55% of the population and females 49%.",
+        "source_url": "https://en.wikipedia.org/wiki/Rajarhat",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "317c597282e3b90bb3d4b7c95aa7e205f5222abacdbf9abb7324bf45ee60fe91"
+      }
+    ]
   },
   {
     "slug": "kanjialpara-shani-mandir-kolkata",
@@ -21118,10 +21622,19 @@
     "latitude": 22.624276,
     "longitude": 88.487824,
     "summary_en": "Rajarhat Shitala Kali Temple is a community Shakta temple located in the Rajarhat area of northeastern Greater Kolkata. Dedicated jointly to Goddesses Shitala and Kali, the shrine maintains traditional Bengali Shakta worship with daily puja, annual Shitala Puja in the spring, and Deepanwita Kali Puja.",
-    "historical_claim": "Community Shakta temple in Rajarhat preserving the older village-rooted Shitala and Kali worship traditions of northeastern Greater Kolkata.",
+    "historical_claim": "As per the 2011 census, Rajarhat-Gopalpur Municipality had a total population of 402,844 persons, Males constitute 50.55% of the population and females 49%.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Rajarhat",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As per the 2011 census, Rajarhat-Gopalpur Municipality had a total population of 402,844 persons, Males constitute 50.55% of the population and females 49%.",
+        "source_url": "https://en.wikipedia.org/wiki/Rajarhat",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "317c597282e3b90bb3d4b7c95aa7e205f5222abacdbf9abb7324bf45ee60fe91"
+      }
+    ]
   },
   {
     "slug": "khalpar-radha-krishna-temple-kolkata",
@@ -21232,10 +21745,19 @@
     "latitude": 22.634178,
     "longitude": 88.477812,
     "summary_en": "Manasha Mandir in the Rajarhat–New Town area of Greater Kolkata is a traditional Bengali shrine dedicated to Goddess Manasa, the folk-Shakta goddess of serpents and fertility. Devotees gather especially during Nag Panchami and the month of Shravan for Manasa Puja and Mangal Kavya recitals.",
-    "historical_claim": "Continuing the ancient Bengali worship of Goddess Manasa celebrated in the Manasamangal tradition, the shrine serves villages and townships of Rajarhat.",
+    "historical_claim": "By the 14th century, Manasa was identified as the goddess of fertility and marriage rites and was assimilated into the Shaiva pantheon, related to the god Shiva.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Manasa",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "By the 14th century, Manasa was identified as the goddess of fertility and marriage rites and was assimilated into the Shaiva pantheon, related to the god Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Manasa",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b20b181873d91d8034741644563a962daadf617773bdebd737cf3ed1382bae77"
+      }
+    ]
   },
   {
     "slug": "dasbarir-manasatala-kolkata",
@@ -21327,10 +21849,19 @@
     "latitude": 22.566733,
     "longitude": 88.270038,
     "summary_en": "Satsang Vihar is a prayer hall and devotional centre situated in the Podra–Sankrail belt of Greater Kolkata, affiliated with the Satsang spiritual movement founded by Sree Sree Thakur Anukulchandra. Followers gather here for daily morning and evening congregational prayers (Prarthana), scriptural readings, and anniversary utsavs.",
-    "historical_claim": "Functions as a local congregational centre of Satsang (Deoghar), the spiritual organization established by Thakur Anukulchandra in 1915.",
+    "historical_claim": "Its headquarters was established as Satsang Ashram at Deoghar, Jharkhand (then Bihar ) after Thakur Anukulchandra moved to Deoghar from his birthplace in the Pabna District of East Bengal (now Bangladesh) on 2 September 1946.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Satsang_(Deoghar)",
-    "official_url": "https://satsang.org.in/"
+    "official_url": "https://satsang.org.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Its headquarters was established as Satsang Ashram at Deoghar, Jharkhand (then Bihar ) after Thakur Anukulchandra moved to Deoghar from his birthplace in the Pabna District of East Bengal (now Bangladesh) on 2 September 1946.",
+        "source_url": "https://en.wikipedia.org/wiki/Satsang_(Deoghar)",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ba17bdcb8b1965a67a61dd4451178425710e6f3ccd588a44ed008b315b7dda5f"
+      }
+    ]
   },
   {
     "slug": "lal-mandir-kolkata",
@@ -21365,10 +21896,19 @@
     "latitude": 22.702312,
     "longitude": 88.325913,
     "summary_en": "Kanaipur Barowaritala Kali Mandir is a community-patronised Shakta temple located on Naity Road in Kanaipur near Konnagar in Greater Kolkata. Dedicated to Goddess Kali, the barowari (public subscription) shrine is a focal point for daily devotion and vibrant annual Kali Puja festivities.",
-    "historical_claim": "Mapped as a traditional community barowari Shakta temple (কানাইপুর বারোয়ারিতলা কালী মন্দির) along Naity Road in Kanaipur.",
+    "historical_claim": "As per 2011 Census of India, Kanaipur had a total population of 26,814 of which 13,914 (52%) were males and 12,900 (48%) were females.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kanaipur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As per 2011 Census of India, Kanaipur had a total population of 26,814 of which 13,914 (52%) were males and 12,900 (48%) were females.",
+        "source_url": "https://en.wikipedia.org/wiki/Kanaipur",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "40e6ad2bd3421f4865159a4124caa6059f79fbe687123f35245bb3696530d9f6"
+      }
+    ]
   },
   {
     "slug": "shitala-mandir-kolkata",
@@ -25393,10 +25933,19 @@
     "latitude": 22.714416,
     "longitude": 88.482618,
     "summary_en": "Ramakrishna Math, Barasat is a monastic branch centre of the Ramakrishna Order situated at the birthplace of Swami Shivananda, a direct monastic disciple of Sri Ramakrishna. The temple shrine hosts daily worship, evening arati, and annual Durga Puja alongside charitable medical and educational services.",
-    "historical_claim": "According to the official Belur Math registry, the centre began in 1961 as Ramakrishna Shivananda Ashrama at Swami Shivananda's birthplace in Barasat and was affiliated as a branch of Ramakrishna Math in 1985.",
+    "historical_claim": "Ramakrishna Shivananda Ashrama, Barasat, situated at the birthplace of Swami Shivananda, a monastic disciple of Sri Ramakrishna, was started in 1961.",
     "evidence_level": "B",
     "source_url": "https://belurmath.org/ramakrishna-math-barasat/",
-    "official_url": "https://belurmath.org/ramakrishna-math-barasat/"
+    "official_url": "https://belurmath.org/ramakrishna-math-barasat/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ramakrishna Shivananda Ashrama, Barasat, situated at the birthplace of Swami Shivananda, a monastic disciple of Sri Ramakrishna, was started in 1961.",
+        "source_url": "https://belurmath.org/ramakrishna-math-barasat/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bdc657814291a44c8cdf33aaf565aa3af569979ad618143f5b21e582317282db"
+      }
+    ]
   },
   {
     "slug": "yogoda-satsanga-math-dakshineswar-kolkata",
@@ -25412,10 +25961,19 @@
     "latitude": 22.663396,
     "longitude": 88.35729,
     "summary_en": "Yogoda Satsanga Math, Dakshineswar is a tranquil riverside ashram and meditation shrine on the eastern bank of the Hooghly River at 21 U. N. Mukherjee Road in Dakshineswar. Serving as the registered office of Yogoda Satsanga Society of India, the two-acre hermitage offers daily group meditations, satsangas, and spiritual retreats.",
-    "historical_claim": "Dedicated in 1939 by Paramahansa Yogananda on a two-acre garden house fronting the Ganga, the Dakshineswar Math is recorded in his Autobiography of a Yogi as a principal Indian centre of the Yogoda Satsanga Society.",
+    "historical_claim": "In 1946 Yogananda wrote in his Autobiography of a Yogi, \"A stately Yogoda Math in Dakshineswar, fronting the Ganges, was dedicated in 1939.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Yogoda_Satsanga_Society_of_India",
-    "official_url": "https://yssofindia.org/ashrams/yogoda-satsanga-math-dakshineswar"
+    "official_url": "https://yssofindia.org/ashrams/yogoda-satsanga-math-dakshineswar",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1946 Yogananda wrote in his Autobiography of a Yogi, \"A stately Yogoda Math in Dakshineswar, fronting the Ganges, was dedicated in 1939.",
+        "source_url": "https://en.wikipedia.org/wiki/Yogoda_Satsanga_Society_of_India",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "00f03a36b3c2095c3affbf2e84b2a961aa58fa59d92b2f7ff273241faa5ffdd2"
+      }
+    ]
   },
   {
     "slug": "tala-barowari-kolkata",
@@ -25583,10 +26141,19 @@
     "latitude": 22.654134,
     "longitude": 88.393505,
     "summary_en": "Ramakrishna Mission Mandir in Belgharia is the prayer shrine of the Ramakrishna Mission Calcutta Students' Home campus in northern Kolkata. Devotees and resident students gather here for daily worship, evening vespers, and annual celebrations of Sri Ramakrishna, Holy Mother Sarada Devi, and Swami Vivekananda.",
-    "historical_claim": "Belur Math branch records document that the Ramakrishna Mission Calcutta Students' Home was originally founded in Kolkata in 1916 and established its permanent Belgharia campus and shrine in 1954.",
+    "historical_claim": "Belgharia, Kolkata, West Bengal 700 056, India ☎ 033-2541 1564 & 9836372427 ✉ belgharia@rkmm.org 🌐︎ rkmstudentshome.in",
     "evidence_level": "B",
     "source_url": "https://belurmath.org/ramakrishna-mission-calcutta-students-home-belgharia-kolkata/",
-    "official_url": "https://belurmath.org/ramakrishna-mission-calcutta-students-home-belgharia-kolkata/"
+    "official_url": "https://belurmath.org/ramakrishna-mission-calcutta-students-home-belgharia-kolkata/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Belgharia, Kolkata, West Bengal 700 056, India ☎ 033-2541 1564 & 9836372427 ✉ belgharia@rkmm.org 🌐︎ rkmstudentshome.in",
+        "source_url": "https://belurmath.org/ramakrishna-mission-calcutta-students-home-belgharia-kolkata/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "acbd59cdb54741a3ecd42fee80ad1bfe41a41580f58a657928b999a43e7638a2"
+      }
+    ]
   },
   {
     "slug": "lalit-kanchan-kali-bari-kolkata",
@@ -25640,10 +26207,19 @@
     "latitude": 22.705971,
     "longitude": 88.358312,
     "summary_en": "Konnagar Sadhur Ghat is a historic riverside worship ghat and Shaiva shrine site on the western bank of the Hooghly River in Konnagar, northern Kolkata metropolitan area. Devotees visit the ghat for sacred river bathing, Ganga arati, Shiva worship, and auspicious lunar-day rituals.",
-    "historical_claim": "Traditional Hooghly riverfront ghat and Shiva-Ganga worship site situated in the historic town of Konnagar, documented in regional riverfront heritage records.",
+    "historical_claim": "In 1931, Tomáš Baťa, the Czechoslovak shoe tycoon, established his first Indian operation in Konnagar.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Konnagar",
-    "official_url": null
+    "official_url": "http://www.konnagarmunicipality.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1931, Tomáš Baťa, the Czechoslovak shoe tycoon, established his first Indian operation in Konnagar.",
+        "source_url": "https://en.wikipedia.org/wiki/Konnagar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "78a4c9c02309b9ce914d17a974f40c82638c137be620428a378f2b1cb5adf218"
+      }
+    ]
   },
   {
     "slug": "birla-mandir-kolkata-kolkata",
@@ -25716,10 +26292,19 @@
     "latitude": 22.511507,
     "longitude": 88.313447,
     "summary_en": "Taratala Colony Temple is a community Shaiva shrine situated in the Taratala industrial and residential neighbourhood of southwestern Kolkata, West Bengal. Dedicated to Lord Shiva and Goddess Parvati, it hosts daily Shiva linga worship, Shravana Monday jalabhishek, and Maha Shivaratri vigils.",
-    "historical_claim": "Mapped in OpenStreetMap as a community Hindu temple in Taratala Colony, Kolkata, serving the post-independence residential and industrial settlement of Taratala.",
+    "historical_claim": "Taratala is a neighbourhood of South Kolkata in Kolkata district in the Indian state of West Bengal.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Taratala",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Taratala is a neighbourhood of South Kolkata in Kolkata district in the Indian state of West Bengal.",
+        "source_url": "https://en.wikipedia.org/wiki/Taratala",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e4e3ef45eac57ed95bd34514222e23e3d8a557e22d70f11ff88eadcfe707599f"
+      }
+    ]
   },
   {
     "slug": "radha-govinda-mandir-kolkata",
@@ -25925,10 +26510,19 @@
     "latitude": 22.604486,
     "longitude": 88.406949,
     "summary_en": "Shri Bal Hanuman Mandir Lake Town Dham is a well-known neighbourhood shrine dedicated to Lord Hanuman in his child form in the Lake Town residential area of northeastern Kolkata. Devotees gather here regularly on Tuesdays and Saturdays, with large congregations during Hanuman Jayanti and Ram Navami.",
-    "historical_claim": "The temple serves the planned Lake Town neighbourhood of North Kolkata, which was developed in the mid-twentieth century as a residential township along VIP Road.",
+    "historical_claim": "Completed in October 2015, the tower was conceived by Mamata Banerjee, the Chief Minister of West Bengal, with the intention of incorporating London's architecture in Kolkata.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Lake_Town,_Kolkata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Completed in October 2015, the tower was conceived by Mamata Banerjee, the Chief Minister of West Bengal, with the intention of incorporating London's architecture in Kolkata.",
+        "source_url": "https://en.wikipedia.org/wiki/Lake_Town,_Kolkata",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d856bd6eae6cb8d443a47a9228f8390be57e16ab9eb236aa774cd5d3a7f17fd7"
+      }
+    ]
   },
   {
     "slug": "ram-sita-mandir-kolkata",
@@ -26172,10 +26766,19 @@
     "latitude": 22.548599,
     "longitude": 88.328512,
     "summary_en": "Hastings Mandir is an urban Hindu temple situated in the historic Hastings neighbourhood of central-south Kolkata, near the Lascar War Memorial and Hooghly riverfront approaches. Serving local residents and commuters, the shrine hosts daily puja and major Bengali Hindu festivals.",
-    "historical_claim": "Recorded as an established Hindu place of worship in the historic Hastings locality of Kolkata.",
+    "historical_claim": "The area named after Warren Hastings, who was the first Governor-General of Bengal then the whole of India from 1772 to 1785.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Hastings,_Kolkata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The area named after Warren Hastings, who was the first Governor-General of Bengal then the whole of India from 1772 to 1785.",
+        "source_url": "https://en.wikipedia.org/wiki/Hastings,_Kolkata",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "76eded63d6fbf6e9f8d9362ce94b32275f03053ab883f74d4fe9e186194df549"
+      }
+    ]
   },
   {
     "slug": "devi-chaura-mandir-kolkata",
@@ -26362,10 +26965,19 @@
     "latitude": 22.472205,
     "longitude": 88.366212,
     "summary_en": "Naktala Shiv Temple is a permanent neighbourhood Shaiva temple situated along Naktala Road in South Kolkata. Dedicated to Lord Shiva, the shrine welcomes local devotees for daily jalabhishek, Monday prayers, Shravan offerings, and annual Maha Shivaratri and Neel Shashthi observances.",
-    "historical_claim": "Active neighbourhood Shiva temple situated along Naktala Road (PIN 700047) in the Naktala residential district of South Kolkata.",
+    "historical_claim": "Naktala is a neighbourhood of South Kolkata in West Bengal, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Naktala",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Naktala is a neighbourhood of South Kolkata in West Bengal, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Naktala",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "53a9adf1e05f17aa9b463917b49b91648905ad67440d128b3a4a3a0a582a4d62"
+      }
+    ]
   },
   {
     "slug": "barobattala-kali-mandir-kolkata",
@@ -26666,10 +27278,19 @@
     "latitude": 22.446848,
     "longitude": 88.383803,
     "summary_en": "Sitala Mandir in southern Kolkata near Garia and Bansdroni is a traditional Bengali folk-Shakta shrine dedicated to Goddess Shitala, the protector against illness and fever. Devotees offer cool water, flowers, and sweets, particularly during Sheetala Ashtami and Basanti Puja.",
-    "historical_claim": "Part of the widespread Bengali cult of Goddess Shitala documented in medieval Mangal Kavya literature, the shrine maintains continuous neighborhood worship.",
+    "historical_claim": "The earliest Bengali language poems on Shitala were composed in Saptagram in 1690. 18th-century compositions from Midnapore, West Bengal led to Shitala's increasing prominence in religious worship.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shitala",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The earliest Bengali language poems on Shitala were composed in Saptagram in 1690. 18th-century compositions from Midnapore, West Bengal led to Shitala's increasing prominence in religious worship.",
+        "source_url": "https://en.wikipedia.org/wiki/Shitala",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0b9ab0d4f32a1010d74e7accb109d17dd9c2107ffbbd2d9412aeac6ef3e236d9"
+      }
+    ]
   },
   {
     "slug": "shri-shri-satya-narayan-ramthakur-seva-ashram-kolkata",
@@ -27236,10 +27857,19 @@
     "latitude": 23.8168,
     "longitude": 87.8112,
     "summary_en": "Fullara Temple near Labhpur in Birbhum district is one of the 51 Shakti Peethas, revered as the sacred site where Goddess Sati's lower lip fell. Uniquely, there is no anthropomorphic idol in the sanctum; instead, a large vermilion-adorned stone shaped like a lip is worshipped beside a sprawling lotus pond.",
-    "historical_claim": "Cited in classical Puranic and Tantric Peetha-nirnaya texts as the Attahasa–Fullara Shakta seat of Birbhum, the temple hosts an annual ten-day Magh Purnima mela.",
+    "historical_claim": "Fullara is a temple-town in Labpur CD Block in Bolpur subdivision of Birbhum district in West Bengal in India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Fullara",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Fullara is a temple-town in Labpur CD Block in Bolpur subdivision of Birbhum district in West Bengal in India.",
+        "source_url": "https://en.wikipedia.org/wiki/Fullara",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b0fda8f0de0ceb5e6ca4d8d6db40184812d138c6584bfda49b01e663866021be"
+      }
+    ]
   },
   {
     "slug": "ekachakra-garbhabasa-temple-birbhum",
@@ -27303,6 +27933,13 @@
         "quote": "Born as Dulal Chandra Das to father Sadhan Chandra Das and mother Basantakumari Das, he took interest in spirituality from a very young age. With time, he became a well known matri-sadhak and later, established a idol of Maa Bipattarini Chandi in his house.",
         "source_url": "https://en.wikipedia.org/wiki/Bipadtarini_Chandibari,_Rajpur",
         "retrieved_at": "2026-12-20T09:17:40Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Bipadtarini Chandibari or Bipattarini Chandibari is a Hindu temple dedicated to the Hindu goddess Bipadtarini, one of the aspect goddess and 108 avatars of Maa Durga.",
+        "source_url": "https://en.wikipedia.org/wiki/Bipadtarini_Chandibari,_Rajpur",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b70184397df147865741e792b94064fa02fc6abb88a23b3accdb4578b2fccd1f"
       }
     ]
   },
@@ -27472,10 +28109,19 @@
     "latitude": 22.7282,
     "longitude": 87.5103,
     "summary_en": "Chandrakona Jorbangla Temple at Dakshinbazar in Chandrakona, Paschim Medinipur district, is a celebrated 17th-century twin-hut (jor-bangla) temple built of laterite stone with stucco ornamentation. Recognized as one of the earliest surviving jor-bangla temples in Bengal, it is a prized architectural gem of Ghatal subdivision.",
-    "historical_claim": "Protected by the Government of West Bengal as State Protected Monument S-WB-77, the laterite-built Chandrakona Jorbangla Temple is dated by architectural historian David J. McCutchion to the 17th century CE.",
+    "historical_claim": "McCutchion describes the Chandrakona Jorbangla temple as a standard jorbangla, laterite built, with extensive stucco, measuring 28’ 4” x 26’, built possibly in the 17th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chandrakona_Jorbangla_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "McCutchion describes the Chandrakona Jorbangla temple as a standard jorbangla, laterite built, with extensive stucco, measuring 28’ 4” x 26’, built possibly in the 17th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Chandrakona_Jorbangla_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1fdd233f0939077471aa17e309b9ebc616821fa9e94587f599eaf0533834d27a"
+      }
+    ]
   },
   {
     "slug": "madhupur-satra-cooch-behar",
@@ -27491,10 +28137,19 @@
     "latitude": 26.363537,
     "longitude": 89.37822,
     "summary_en": "Madhupur Satra in Cooch Behar is a major historic Vaishnava monastery and namghar complex of the Ekasarana Dharma tradition, also known as Dahmukutor Than. Revered across Assam and North Bengal as the sacred site where Mahapurusha Srimanta Sankardeva and Mahapurusha Madhavadeva attained mahaprayana, it attracts pilgrims year-round.",
-    "historical_claim": "Established in the mid-16th century under the patronage of the Koch kingdom, Madhupur Satra preserves the final resting place and relics of Bhakti saints Srimanta Sankardeva (1449–1568) and Madhavadeva.",
+    "historical_claim": "This satra buildings were built by Nara Narayan of the Koch dynasty in the mid-16th century.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Madhupur_Satra",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This satra buildings were built by Nara Narayan of the Koch dynasty in the mid-16th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Madhupur_Satra",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8213065cf5d71082032f77c2d129b6d00a665e2f12c40ebed890441e3808677f"
+      }
+    ]
   },
   {
     "slug": "deulghata-temples-purulia",
@@ -27529,10 +28184,19 @@
     "latitude": 22.64881,
     "longitude": 88.3633,
     "summary_en": "Shree Shyam Mandir on Surya Sen Road in Alambazar, Baranagar (North Kolkata), is a vibrant Vaishnava temple dedicated to Baba Khatu Shyam, popularly revered as 'Kolkata ka Khatudham'. Drawing large crowds on Ekadashi and Phalgun Mela, it is one of the foremost Khatu Shyam shrines in eastern India.",
-    "historical_claim": "Established in Alambazar near Dakshineswar in North Kolkata, Shree Shyam Mandir serves as a prominent urban devotional centre for Khatu Shyam worshippers across West Bengal.",
+    "historical_claim": "The temple was built by Alambazar Shree Shyam Dhwaja Mandal and with the support of thousands of Shyam devotees.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shree_Shyam_Mandir_Alambazar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built by Alambazar Shree Shyam Dhwaja Mandal and with the support of thousands of Shyam devotees.",
+        "source_url": "https://en.wikipedia.org/wiki/Shree_Shyam_Mandir_Alambazar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0acfcda4babc8a79b67be6661493cd6341da136b79a0ea59b71f2b64d7481da6"
+      }
+    ]
   },
   {
     "slug": "dhakeshwari-mata-temple-kumortuli-kolkata",
@@ -27548,10 +28212,19 @@
     "latitude": 22.6,
     "longitude": 88.36,
     "summary_en": "Dhakeshwari Mata Temple in Kumortuli, North Kolkata, is a revered Shakta shrine housing the original historic idol of Goddess Dhakeshwari brought from Dhaka after the 1947 Partition. Located in the traditional artisans' quarter near the Hooghly River, it draws large crowds of Bengali devotees during Durga Puja, Ashtami, and Navaratri.",
-    "historical_claim": "Established in Kumortuli, Kolkata following the relocation of the original Dhakeshwari Devi idol from Dhaka in 1948, as documented in Wikipedia and Wikidata (Q54317695).",
+    "historical_claim": "The presiding deity of the temple is Devi Durga, which was taken to Kolkata in 1947 from Dhakeswari Temple in Dhaka, Bangladesh.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Dhakeshwari_Mata_Temple,_Kumortuli",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The presiding deity of the temple is Devi Durga, which was taken to Kolkata in 1947 from Dhakeswari Temple in Dhaka, Bangladesh.",
+        "source_url": "https://en.wikipedia.org/wiki/Dhakeshwari_Mata_Temple,_Kumortuli",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1acc1503f4db3847d70c2ad484067f3c3c68c29b0473a34972f7cdb8fc9dc193"
+      }
+    ]
   },
   {
     "slug": "rasmancha-of-mandal-family-jagatballavpur",
@@ -27586,10 +28259,19 @@
     "latitude": 22.569109,
     "longitude": 88.36216,
     "summary_en": "Firingi Kalibari on B.B. Ganguly Street in Bowbazar is one of Kolkata's oldest and most storied Shakta shrines, dedicated to Goddess Kali worshipped as Maa Siddheshwari. The temple draws large congregations during Kali Puja, Kaushiki Amavasya, and Phalaharini Amavasya, standing as a beloved cultural landmark of central Kolkata.",
-    "historical_claim": "Over 200 years old and famously named after Anthony Firingee (1786–1839), a Portuguese-origin kabiyal poet who embraced Hinduism and became a noted devotee of this Bowbazar Kali temple.",
+    "historical_claim": "The temple is said to be over 200 years old and is named after its association with Anthony Firingee (1786–1839), a European who converted to Hinduism and was a great devotee of Kali.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Firingi_Kalibari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is said to be over 200 years old and is named after its association with Anthony Firingee (1786–1839), a European who converted to Hinduism and was a great devotee of Kali.",
+        "source_url": "https://en.wikipedia.org/wiki/Firingi_Kalibari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2f745da09697fcd0a70a690560059986037f6241da5dca4b7a0bd0455861c346"
+      }
+    ]
   },
   {
     "slug": "choto-rasbari-tollygunge-kolkata",
@@ -27605,10 +28287,19 @@
     "latitude": 22.513315,
     "longitude": 88.341359,
     "summary_en": "Choto Rasbari (Harihar Dham) at 93 Tollygunge Road along the historic Adi Ganga channel is a Grade-I heritage temple complex of Kolkata. Built in classic 19th-century Bengali architectural style with a grand courtyard and riverside ghat, it preserves the devotional and architectural legacy of southern Kolkata's zamindari estates.",
-    "historical_claim": "Founded by Pyarilal Mondal and Monimohan Mondal of the Bawali Raj family and officially inaugurated in April 1847 (31st Chaitra 1253 BS); listed as a Grade-I heritage building by Kolkata Municipal Corporation.",
+    "historical_claim": "The construction started on 27th Phalgun, 1252 and it took almost a year to complete.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Choto_Rasbari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The construction started on 27th Phalgun, 1252 and it took almost a year to complete.",
+        "source_url": "https://en.wikipedia.org/wiki/Choto_Rasbari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d84c98d6097903f569dc5e66619981f20ad002130ac1cfd076c8aabac7ddd1df"
+      }
+    ]
   },
   {
     "slug": "iskcon-radha-govinda-temple-kolkata",
@@ -27662,10 +28353,19 @@
     "latitude": 22.6835,
     "longitude": 88.3685,
     "summary_en": "Giribala Thakurbari at Agarpara near Panihati on the banks of the Hooghly River is a notable early-20th-century Pancharatna-style historic Vaishnava temple complex. Renowned for its refined Bengali architecture and riverside setting, the complex stands as a significant monument of northern Kolkata metropolitan Vaishnava heritage.",
-    "historical_claim": "Established in 1911 (18th Jaistha 1318 BS) by Giribala Debi, wife of Babu Gopal Krishna Das of the Janbazar Raj family, along the Hooghly riverbank at Agarpara.",
+    "historical_claim": "The complex was established in the year 1911 (18th Jaistha, 1318 Bangabda) by Giribala Debi, the wife of Babu Gopal Krishna Das, of the Janbazar Raj family, the temple stands today as an important example of early-twentieth-century Bengali religious architecture and Vaishnavite heritage.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Giribala_Thakurbari,_Agarpara",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The complex was established in the year 1911 (18th Jaistha, 1318 Bangabda) by Giribala Debi, the wife of Babu Gopal Krishna Das, of the Janbazar Raj family, the temple stands today as an important example of early-twentieth-century Bengali religious architecture and Vaishnavite heritage.",
+        "source_url": "https://en.wikipedia.org/wiki/Giribala_Thakurbari,_Agarpara",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8f7091fb4cafd9ae0cc7baab8a0c2eb18dcef2bcac7ff70f3163229424125e64"
+      }
+    ]
   },
   {
     "slug": "baranagar-math-ramakrishna-math-kolkata",
@@ -27700,10 +28400,19 @@
     "latitude": 22.437508,
     "longitude": 88.401764,
     "summary_en": "Ramakrishna Mission Ashrama, Narendrapur in southern Greater Kolkata is a renowned monastic temple complex and residential educational campus of the Ramakrishna Order. The ashrama's central temple hosts daily worship, evening arati, and major celebrations including Durga Puja and Sri Ramakrishna's birth anniversary.",
-    "historical_claim": "Documented in official Belur Math branch centre registries as a major Ramakrishna Mission ashrama and temple centre in Narendrapur, Kolkata 700103.",
+    "historical_claim": "Started in 1943 in North Kolkata and later moved to Narendrapur, this ashrama runs many institutions.",
     "evidence_level": "B",
     "source_url": "https://belurmath.org/ramakrishna-mission-ashrama-narendrapur-kolkata/",
-    "official_url": "https://belurmath.org/ramakrishna-mission-ashrama-narendrapur-kolkata/"
+    "official_url": "https://belurmath.org/ramakrishna-mission-ashrama-narendrapur-kolkata/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Started in 1943 in North Kolkata and later moved to Narendrapur, this ashrama runs many institutions.",
+        "source_url": "https://belurmath.org/ramakrishna-mission-ashrama-narendrapur-kolkata/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f4c5b04874daf39b9f553005ab83239e97a153913d8fbc8f3fae5bafb668ca68"
+      }
+    ]
   },
   {
     "slug": "ramakrishna-mission-institute-of-culture-golpark-kolkata",
@@ -27719,10 +28428,19 @@
     "latitude": 22.515131,
     "longitude": 88.366204,
     "summary_en": "The Ramakrishna Mission Institute of Culture at Golpark in South Kolkata houses a serene central prayer shrine and meditation hall dedicated to Sri Ramakrishna alongside its famed Indological library and cultural centre. Devotees and scholars visit daily for quiet meditation, evening vespers, and scriptural discourses.",
-    "historical_claim": "Founded on 29 January 1938 as part of Sri Ramakrishna's birth centenary commemorations, the Institute of Culture operates as a major Kolkata branch of the Ramakrishna Mission.",
+    "historical_claim": "The Ramakrishna Mission Institute of Culture, a branch of the Ramakrishna Mission (founded by Swami Vivekananda ), started functioning in 1938.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ramakrishna_Mission_Institute_of_Culture",
-    "official_url": null
+    "official_url": "http://sriramakrishna.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Ramakrishna Mission Institute of Culture, a branch of the Ramakrishna Mission (founded by Swami Vivekananda ), started functioning in 1938.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramakrishna_Mission_Institute_of_Culture",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4030d7c9d65bb2f86f3e2e095f83c5dcc1d694da10be21e64c4e96cd8fa44ea0"
+      }
+    ]
   },
   {
     "slug": "kalighat-nakuleshwar-bhairav-kolkata",
@@ -27814,10 +28532,19 @@
     "latitude": 22.6403,
     "longitude": 88.3628,
     "summary_en": "Kripamoyee Kali Temple, popularly known as Joy Mitra Kalibari, is an exquisite nine-spired (navaratna) Bengali terracotta-and-brick temple overlooking the Hooghly River at Baranagar in North Kolkata. Flanked by twelve smaller aatchala Shiva temples along its riverfront courtyard, it served as an architectural precursor to Dakshineswar Kali Temple.",
-    "historical_claim": "Built in 1848 CE by wealthy merchant Joyram Mitra seven years before Dakshineswar Kali Temple, the shrine was frequently visited by Sri Ramakrishna Paramahamsa and is a protected West Bengal heritage monument.",
+    "historical_claim": "The temple was built in 1848 by Jai Narayan Mitra, a famous zamindar and a devotee of Kali.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kripamayee_Kali_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in 1848 by Jai Narayan Mitra, a famous zamindar and a devotee of Kali.",
+        "source_url": "https://en.wikipedia.org/wiki/Kripamayee_Kali_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d51992ab7ad69cdb09ade482de444c014a21720a9cff451bcee450874aee3dff"
+      }
+    ]
   },
   {
     "slug": "ramakrishna-math-cossipore-kolkata",
@@ -27852,10 +28579,19 @@
     "latitude": 21.623008,
     "longitude": 87.492357,
     "summary_en": "The Jagannath Temple at Digha in Purba Medinipur district is a grand coastal Vaishnava temple dedicated to Lord Jagannath alongside his siblings Balarama and Subhadra. Built in classical Kalinga temple architecture near the Bay of Bengal shore, it serves as a major pilgrimage and cultural landmark of coastal West Bengal.",
-    "historical_claim": "According to Wikipedia, the Jagannath Temple at Digha was formally inaugurated on 30 April 2025 following a traditional prana pratishtha consecration ceremony.",
+    "historical_claim": "The Jagannath Temple at Digha, is a Hindu temple dedicated to Jagannath, located in the town of Digha, Purba Medinipur district, West Bengal, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Digha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Jagannath Temple at Digha, is a Hindu temple dedicated to Jagannath, located in the town of Digha, Purba Medinipur district, West Bengal, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Digha",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "aa3a6bc4cf7c267284c3294427db035c70661d4011d4ace381ef4e1322ba7c35"
+      }
+    ]
   },
   {
     "slug": "bhandeswara-siva-temple-bhandiswar-birbhum",
@@ -27985,10 +28721,19 @@
     "latitude": 24.2528,
     "longitude": 88.2432,
     "summary_en": "Bhavaniswar Mandir is an 18-meter-tall lime-and-mortar Shiva temple at Baranagar along the Bhagirathi River in Murshidabad district. It is celebrated as the tallest temple in Baranagar, distinguished by its inverted-lotus dome, circular circumambulatory corridor, and fine floral motifs around the inner sanctum.",
-    "historical_claim": "Historical accounts record that Bhavaniswar Mandir was built in 1755 CE by Tarasundari, daughter of Rani Bhabani of Natore, as part of Baranagar's celebrated 18th-century temple cluster.",
+    "historical_claim": "The Bhavaniswar Mandir at Baranagar was built in 1755 by Tarasundari, daughter of Rani Bhabani.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bhavaniswar_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Bhavaniswar Mandir at Baranagar was built in 1755 by Tarasundari, daughter of Rani Bhabani.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhavaniswar_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "00942c46fd4955d1edfa6f270476499c4668e45e698232914c1d33af718de39b"
+      }
+    ]
   },
   {
     "slug": "biharinath-shiva-temple-bankura",
@@ -28194,10 +28939,19 @@
     "latitude": 22.967472,
     "longitude": 87.171084,
     "summary_en": "Tridhara Milan Mandir in Panchmura under Taldangra police station, Bankura district, is a prominent Hindu temple dedicated primarily to Radha and Krishna and popularly referred to as the 'Second Vrindavan'. The complex symbolizes the confluence of Vaishnava, Shaiva, and Shakta traditions, featuring subsidiary shrines to Shiva, Kali, Rama, Sita, and Hanuman alongside stone-carved depictions of Krishna.",
-    "historical_claim": "Documented on English and Bengali Wikipedia as a contemporary pilgrimage destination in Bankura uniting Vaishnava, Shaiva, and Shakta devotional streams.",
+    "historical_claim": "Tridhara Milan mandir is a Hindu temple dedicated to the Hindu deities Radha & Krishna, in the form of Radha Krishna.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Tridhara_Milan_mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Tridhara Milan mandir is a Hindu temple dedicated to the Hindu deities Radha & Krishna, in the form of Radha Krishna.",
+        "source_url": "https://en.wikipedia.org/wiki/Tridhara_Milan_mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2ce1c9d5c5dbfb77610791695c205bbebab38cdc52ea56bfc31abd9ab1b5117a"
+      }
+    ]
   },
   {
     "slug": "baidyabari-kali-temple-kamarpukur-hooghly",
@@ -28251,10 +29005,19 @@
     "latitude": 22.666374,
     "longitude": 88.870495,
     "summary_en": "Basirhat Dakshina Kali Temple, locally revered as Sangrampur Kalibari, is a prominent historic Kali shrine in Sangrampur near Basirhat in North 24 Parganas district. Built in traditional Bengali architectural style with a raised platform, curved roof, and terracotta panels, it is especially celebrated during Kali Puja and for its distinctive local bhog traditions.",
-    "historical_claim": "Local historical tradition traces the shrine back over three centuries to patronage by zamindar Raja Krishna Chandra Roy, evolving from a thatched shrine into the present masonry temple.",
+    "historical_claim": "Basirhat Dakshina Kali Temple, locally known as Sangrampur Kalibari, is a historic Hindu temple dedicated to Goddess Kali, situated in Sangrampur, North 24 Parganas, West Bengal, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Basirhat_Dakshina_Kali_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Basirhat Dakshina Kali Temple, locally known as Sangrampur Kalibari, is a historic Hindu temple dedicated to Goddess Kali, situated in Sangrampur, North 24 Parganas, West Bengal, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Basirhat_Dakshina_Kali_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ac5145ab547f785d81d365980ba66327cd2aab5c17cf11fdd67f53be018e4ef8"
+      }
+    ]
   },
   {
     "slug": "damodar-temple-kotulpur-bankura",
@@ -28327,10 +29090,19 @@
     "latitude": 22.157097,
     "longitude": 88.440246,
     "summary_en": "Sri Ramkrishna Ashrama at Nimpith in the Sundarbans fringe of South 24 Parganas is a prominent spiritual and rural service institution following the ideals of Belur Math. Its campus houses a serene temple dedicated to Sri Ramakrishna alongside educational, agricultural, and healthcare outreach centres serving the Sundarbans region.",
-    "historical_claim": "Founded in 1960 by Swami Buddhananda as an ashram following the Ramakrishna-Vivekananda ideals, affiliated with the South 24 Parganas Ramakrishna Vivekananda Bhava Prachar Parishad of Belur Math.",
+    "historical_claim": "Sri Ramkrishna Ashrama is a Non-Governmental Organization, started by Swami Buddhanandaji in 1960.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sri_Ramkrishna_Ashrama,_Nimpith",
-    "official_url": null
+    "official_url": "http://www.nimpithrkashram.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sri Ramkrishna Ashrama is a Non-Governmental Organization, started by Swami Buddhanandaji in 1960.",
+        "source_url": "https://en.wikipedia.org/wiki/Sri_Ramkrishna_Ashrama,_Nimpith",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "00fa5e0f9b26bf34adf444ac5f88824ab35d00b9a639562b2392efbc6724592b"
+      }
+    ]
   },
   {
     "slug": "ramakrishna-mission-sevashrama-sargachi-murshidabad",
@@ -28346,10 +29118,19 @@
     "latitude": 24.023033,
     "longitude": 88.251128,
     "summary_en": "Ramakrishna Mission Sevashrama at Sargachi in Murshidabad district is one of the oldest and most historic branch centres of the Ramakrishna Math and Mission under Belur Math. Centered around its prayer hall and temple dedicated to Sri Ramakrishna, the ashram is revered as a landmark of spiritual devotion and humanitarian service in Bengal.",
-    "historical_claim": "Founded in August 1897 by Swami Akhandananda, a direct monastic disciple of Sri Ramakrishna, initially as a famine-relief orphanage and spiritual centre.",
+    "historical_claim": "It was founded by Swami Akhandananda, a direct disciple of Sri Ramakrishna in August, 1897.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ramakrishna_Mission_Sevashrama,_Sargachi",
-    "official_url": "https://www.rkmsargachi.org/"
+    "official_url": "https://www.rkmsargachi.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was founded by Swami Akhandananda, a direct disciple of Sri Ramakrishna in August, 1897.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramakrishna_Mission_Sevashrama,_Sargachi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "39a035f0c3f197b3b21b15b90b85cfa199932b48b808f41851eaad1240b2c1dd"
+      }
+    ]
   },
   {
     "slug": "bahula-shakti-peetha-ketugram",
@@ -28517,10 +29298,19 @@
     "latitude": 22.20347,
     "longitude": 87.41317,
     "summary_en": "A widely revered Hindu shrine dedicated to the serpent goddess Maa Manasa at Jakpur near Kharagpur in Paschim Medinipur district. Uniquely built without a roof over the sanctum, the temple draws large crowds of devotees every Tuesday and Saturday as well as during its special annual puja on the third Tuesday of the Bengali month of Chaitra.",
-    "historical_claim": "According to local tradition recorded on Wikipedia, worship of Maa Manasa at the site originated centuries ago among farming communities of Mahisha village seeking protection from snakes, while the present open-air temple structure was rebuilt in 2012.",
+    "historical_claim": "Dedicated to Maa Manasa, it is one of the most popular temples in Paschim Medinipur.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Manasa_Temple,_Jakpur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to Maa Manasa, it is one of the most popular temples in Paschim Medinipur.",
+        "source_url": "https://en.wikipedia.org/wiki/Maa_Manasa_Temple,_Jakpur",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0e482f053c2c5d065660dbae147931ce3eb1ef5744b09871f0f5e6a4d3669c32"
+      }
+    ]
   },
   {
     "slug": "rasmancha-of-narajole-rajbari-paschim-medinipur",
@@ -29201,10 +29991,19 @@
     "latitude": 22.479905,
     "longitude": 88.306421,
     "summary_en": "The Sabarna Roy Choudhury Aatchala Durga Temple (Aatchala Bari) in Barisha, Behala is celebrated as the oldest surviving Durga Puja temple in Kolkata. Built in the traditional Bengali aatchala (eight-roofed) architectural style, it remains the historic seat of the Sabarna Roy Choudhury family's unbroken annual Durga Puja tradition.",
-    "historical_claim": "Historically attributed to 1610 CE, when Lakshmikantha Gangopadhyay (Mazumdar) of the Sabarna Roy Choudhury zamindar family established the Aatchala Durga Puja at Barisha.",
+    "historical_claim": "Around early March 1698, the East India Company (EIC) proposed to the Roy Choudhurys that Dihi Kalikata be subrented to them.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sabarna_Roy_Choudhury",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Around early March 1698, the East India Company (EIC) proposed to the Roy Choudhurys that Dihi Kalikata be subrented to them.",
+        "source_url": "https://en.wikipedia.org/wiki/Sabarna_Roy_Choudhury",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "15a4266c0b6e22f9e02b8770b47818c02483ec68fca3a9da86b638fa8f6c986a"
+      }
+    ]
   },
   {
     "slug": "adi-shiva-temple-silpara-kolkata",
@@ -29296,10 +30095,19 @@
     "latitude": 22.59622,
     "longitude": 88.36717,
     "summary_en": "Sovabazar Rajbari Thakur Dalan is the historic pillared courtyard shrine of the Shobhabazar royal palace in North Kolkata, renowned for its traditional terracotta-and-stucco arched colonnade. It houses ancestral household worship including Lord Gopinath and hosts one of Kolkata's most celebrated heritage Durga Pujas each autumn.",
-    "historical_claim": "Historical records and Wikipedia note that Maharaja Nabakrishna Deb established the Shobhabazar Rajbari and inaugurated its famed Durga Puja in 1757 CE following the Battle of Plassey.",
+    "historical_claim": "The palace at 33 Raja Nabakrishna Street (known as Choto Rajbari ) was built by him when a son was born to him later in life, and was left to his biological son Raja Rajkrishna and his descendants.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shobhabazar_Rajbari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The palace at 33 Raja Nabakrishna Street (known as Choto Rajbari ) was built by him when a son was born to him later in life, and was left to his biological son Raja Rajkrishna and his descendants.",
+        "source_url": "https://en.wikipedia.org/wiki/Shobhabazar_Rajbari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ad35c13ce1da113d7b26914ab4a7aaa4006628a22c9798a238a8dc6faf642901"
+      }
+    ]
   },
   {
     "slug": "alambazar-math-ramakrishna-math-kolkata",
@@ -29496,6 +30304,13 @@
         "quote": "The history of the establishment of the temple goes back to the late 14th century when Mukundaram Batabyal, the Minister of Raja Gajapati Singha, the king of Bagri brought a Krishna idol from Puri and began to worship it. Raja Gajapati Singha then constructed a temple for the Lord and gave 52 acres of land to Mukundaram.",
         "source_url": "https://en.wikipedia.org/wiki/Krishnarai_Jiu_Temple,_Bagri",
         "retrieved_at": "2026-12-20T09:17:43Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The history of the establishment of the temple goes back to the late 14th century when Mukundaram Batabyal, the Minister of Raja Gajapati Singha, the king of Bagri brought a Krishna idol from Puri and began to worship it.",
+        "source_url": "https://en.wikipedia.org/wiki/Krishnarai_Jiu_Temple,_Bagri",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b0263a5cc9dc25b375f0e908e05b77d0097a0bf7c5b6e5d7c030fa80170c6c24"
       }
     ]
   },
@@ -29513,10 +30328,19 @@
     "latitude": 26.8778,
     "longitude": 88.2772,
     "summary_en": "Jagdish Mandir is a historic Vaishnava temple dedicated to Lord Jagannath located on J. M. Goenka Road (Bank Road) in the hill town of Kurseong, Darjeeling district, West Bengal. Housing traditional neem-wood deities of Lord Jagannath, it serves as an important pilgrimage and community centre in the eastern Himalayan foothills.",
-    "historical_claim": "Per Wikipedia and local temple tradition, Jagdish Mandir was established roughly 300 years ago by Pareek Brahmin brothers who migrated to Kurseong from Mokalpur in Rajasthan.",
+    "historical_claim": "Jagdish Mandir Kurseong is a temple dedicated to Lord Jagganth (Lord Krishna ) and is situated in Kurseong town in Darjeeling District of West Bengal, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Jagdish_Mandir_Kurseong",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Jagdish Mandir Kurseong is a temple dedicated to Lord Jagganth (Lord Krishna ) and is situated in Kurseong town in Darjeeling District of West Bengal, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Jagdish_Mandir_Kurseong",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ccde038d8b3fba3ac656a6540426780b0b0ea77b587532eb875413cbe6600b55"
+      }
+    ]
   },
   {
     "slug": "aparna-ballabh-mahadev-temple-shibpur-howrah",
@@ -29599,6 +30423,13 @@
         "quote": "Raja Rajnarayan Bahadur built the palace during the period of 1830-34 and it was made by the Granville Macleod Company.",
         "source_url": "https://en.wikipedia.org/wiki/Andul_rajbari",
         "retrieved_at": "2026-12-20T09:17:43Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Raja Rajnarayan Bahadur built the palace during the period of 1830-34 and it was made by the Granville Macleod Company.",
+        "source_url": "https://en.wikipedia.org/wiki/Andul_rajbari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0b5e004693c4cc5e4325a5a54ab0bcdad419231d93885e0ff3ffaac3f3b0e12b"
       }
     ]
   },
@@ -29654,10 +30485,19 @@
     "latitude": 22.486451,
     "longitude": 88.320257,
     "summary_en": "Dwadash Shiva Temples in Barisha, southwestern Kolkata, comprise a historic cluster of twelve atchala-style Hindu shrines dedicated to Lord Shiva. Reflecting classical Bengali terracotta-era temple architecture in the ancestral Sabarna Roy Choudhury domain of Barisha, the complex draws Shaiva devotees throughout the year and especially during Maha Shivaratri and Gajan.",
-    "historical_claim": "Documented in English and Bengali Wikipedia as a cluster of twelve atchala Shiva temples built over 350 years ago by Raja Santosh Ray Chowdhury in Barisha, Kolkata.",
+    "historical_claim": "Dwadash Shiva Temples are ancient Hindu temples located in Barisha locality of Kolkata, West Bengal, India, dedicated to God Shiva.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Dwadash_Shiva_Temples",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dwadash Shiva Temples are ancient Hindu temples located in Barisha locality of Kolkata, West Bengal, India, dedicated to God Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Dwadash_Shiva_Temples",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f431701de245db26e9b9f990744bcd5a0dc1890f3e82025c05ac3a69a5418d47"
+      }
+    ]
   },
   {
     "slug": "jagannath-temple-kidderpore-kolkata",
@@ -29942,7 +30782,7 @@
     "historical_claim": "Local tradition recorded in Bengali Wikipedia traces the shrine to the early 18th century when Tantric ascetic Swami Bhairavananda recovered a black-stone Kali image from the adjacent Padmapukur pond and his disciple Rajendralal Chakraborty later built the temple and consecrated a neem-wood murti in the mid-18th century.",
     "evidence_level": "C",
     "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%A8%E0%A6%97%E0%A6%B0_%E0%A6%AE%E0%A6%9C%E0%A6%BF%E0%A6%B2%E0%A6%AA%E0%A7%81%E0%A6%B0",
-    "official_url": null
+    "official_url": "http://www.jaynagar-majilpur-municipality.com"
   },
   {
     "slug": "deulpota-temple-diamond-harbour-ii",
@@ -30015,10 +30855,19 @@
     "latitude": 22.601344,
     "longitude": 88.373764,
     "summary_en": "Balaram Mandir in Bagbazar, North Kolkata, is the historic ancestral residence and shrine of Balaram Bose, one of Sri Ramakrishna's foremost householder disciples, now maintained as a branch of the Ramakrishna Math. Known as Sri Ramakrishna's 'Calcutta Citadel', it preserves a dedicated shrine room and hosts daily worship, Rathayatra, and Ramakrishna–Vivekananda commemorations.",
-    "historical_claim": "Designated a Grade I heritage building by the Kolkata Municipal Corporation (Wikidata Q67649560), Balaram Mandir is the historic site where Swami Vivekananda founded the Ramakrishna Mission Association on 1 May 1897.",
+    "historical_claim": "His residence in north Kolkata, where Swami Vivekananda founded the Ramakrishna Mission on 1 May 1897, is presently known as the Balaram Mandir.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Balaram_Bose",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "His residence in north Kolkata, where Swami Vivekananda founded the Ramakrishna Mission on 1 May 1897, is presently known as the Balaram Mandir.",
+        "source_url": "https://en.wikipedia.org/wiki/Balaram_Bose",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4f26d7f13f09b33a5c532a673a739197a7c395b9dfdc30510b2d2c76dafce8d9"
+      }
+    ]
   },
   {
     "slug": "dhurjoti-bhawan-belgachia-kolkata",
@@ -30148,10 +30997,19 @@
     "latitude": 23.71153,
     "longitude": 86.95018,
     "summary_en": "Ramakrishna Mission Ashrama, Asansol is a prominent monastic centre and Sri Ramakrishna temple located on Vivekananda Sarani (Kanyapur Link Road) in Paschim Bardhaman district. Affiliated with Belur Math, the campus combines a serene universal prayer temple with educational, vocational, and philanthropic institutions serving the Asansol industrial belt.",
-    "historical_claim": "According to the Paschim Bardhaman District Administration and Belur Math records, devotees founded the centre in 1926, Belur Math affiliated it as a branch in 1939, and it relocated to its present premises in 1997.",
+    "historical_claim": "It was established in 1939 and is part of the Ramakrishna Mission Ashrama, Asansol; a branch of Ramakrishna Mission.",
     "evidence_level": "B",
     "source_url": "https://paschimbardhaman.gov.in/tourist-place/ram-krishna-mission/",
-    "official_url": "https://belurmath.org/ramakrishna-mission-ashrama-asansol/"
+    "official_url": "https://belurmath.org/ramakrishna-mission-ashrama-asansol/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was established in 1939 and is part of the Ramakrishna Mission Ashrama, Asansol; a branch of Ramakrishna Mission.",
+        "source_url": "https://paschimbardhaman.gov.in/tourist-place/ram-krishna-mission/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8b7b52c696d3010fb5fcfab65c6e61d99b5f3b3d9cd17c4cc2c8e7ee00e320ac"
+      }
+    ]
   },
   {
     "slug": "ramakrishna-mission-ashrama-sarisha-south-24-parganas",
@@ -30167,10 +31025,19 @@
     "latitude": 22.24398,
     "longitude": 88.18344,
     "summary_en": "Ramakrishna Mission Ashrama, Sarisha is a historic branch centre of the Ramakrishna Order located near Diamond Harbour in South 24 Parganas district. Centered around its dedicated Sri Ramakrishna temple, the ashrama conducts daily vesper services, scriptural classes, and major birth-anniversary celebrations alongside its renowned educational institutions.",
-    "historical_claim": "Founded in 1921 according to Belur Math and Wikipedia records, serving as a century-old Ramakrishna Order monastic shrine and educational centre in South 24 Parganas.",
+    "historical_claim": "The Ramakrishna Mission Siksha Mandir, Sarisha or Sarisha Ramakrishna Mission Siksha Mandir is a semi-residential Bengali Medium, premium higher secondary school in Sarisha, in South 24 Parganas near Kolkata, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ramakrishna_Mission_Siksha_Mandir,_Sarisha",
-    "official_url": "https://belurmath.org/ramakrishna-mission-ashrama-sarisha/"
+    "official_url": "https://belurmath.org/ramakrishna-mission-ashrama-sarisha/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Ramakrishna Mission Siksha Mandir, Sarisha or Sarisha Ramakrishna Mission Siksha Mandir is a semi-residential Bengali Medium, premium higher secondary school in Sarisha, in South 24 Parganas near Kolkata, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramakrishna_Mission_Siksha_Mandir,_Sarisha",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "36b97ec154d426303e556546a3e2f5130aa439cbf646591ccfa5ca5371f3c6f5"
+      }
+    ]
   },
   {
     "slug": "bharat-sevashram-sangha-diamond-harbour-south-24-parganas",
@@ -30186,10 +31053,19 @@
     "latitude": 22.19295,
     "longitude": 88.19179,
     "summary_en": "Bharat Sevashram Sangha, Diamond Harbour is a riverfront Hindu monastic ashram and temple branch situated beside the Hooghly River in South 24 Parganas. Operated by the order founded by Swami Pranavananda in 1917, the ashram conducts daily Shiva worship, spiritual retreats, and pilgrim hospitality for devotees travelling toward Gangasagar.",
-    "historical_claim": "Branch centre of the Bharat Sevashram Sangha (founded in 1917 by Swami Pranavananda), located at Diamond Harbour in South 24 Parganas as documented in geo-referenced Wikimedia Commons records.",
+    "historical_claim": "The Sangha has responded to natural calamities in Andhra Pradesh and Odisha states, the Bengal famine of 1943, the Bhopal disaster, the 2001 Gujarat earthquake, and the 2004 Indian Ocean tsunami.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bharat_Sevashram_Sangha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Sangha has responded to natural calamities in Andhra Pradesh and Odisha states, the Bengal famine of 1943, the Bhopal disaster, the 2001 Gujarat earthquake, and the 2004 Indian Ocean tsunami.",
+        "source_url": "https://en.wikipedia.org/wiki/Bharat_Sevashram_Sangha",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "2e1649c41d2b6379aacc143db2f74ff03e00d14c5968689199943db90ab900be"
+      }
+    ]
   },
   {
     "slug": "hatanakhya-mahadev-temple-bainan-howrah",
@@ -30452,10 +31328,19 @@
     "latitude": 23.650921,
     "longitude": 88.133345,
     "summary_en": "Khaepa Kali Tala (also known locally as Khepima Temple) is a revered Shakta temple complex situated at Malo Pada near Gouranga Bari in Katwa, Purba Bardhaman district, close to the Bhagirathi–Ajay river confluence. Alongside the main shrine of Goddess Khaepa Kali, the precinct houses subsidiary Shiva temples and attracts large crowds during Kali Puja and Amavasya.",
-    "historical_claim": "According to local tradition recorded in Wikipedia, the worship of Khaepa Kali at this site originated centuries ago with local dacoits, while the present brick temple complex was established in the 1970s.",
+    "historical_claim": "Khaepa Kali Tala is a temple situated at Katwa, Malo Pada near the Gouranga Baddi.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Khaepa_Kali_Tala",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Khaepa Kali Tala is a temple situated at Katwa, Malo Pada near the Gouranga Baddi.",
+        "source_url": "https://en.wikipedia.org/wiki/Khaepa_Kali_Tala",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a1922aa40d81f2cd00c9181d4eb929d4def3c582d300c2e49753f8682e677f01"
+      }
+    ]
   },
   {
     "slug": "ghosheshwartala-temple-katwa-purba-bardhaman",
@@ -30718,10 +31603,19 @@
     "latitude": 23.70917,
     "longitude": 88.19807,
     "summary_en": "Juranpur Satipith is a revered Shakta pilgrimage shrine in Juranpur village under Kaliganj block of Nadia district, West Bengal. Honored in regional Shakta tradition as a Satipith where the forehead of Goddess Sati fell, the shrine draws pilgrims for Durga Puja, Kali Puja, and Maghi Purnima fairs.",
-    "historical_claim": "Documented on Wikipedia and Wikidata (Q40887921) as a recognized regional Shakti Peetha (Satipith) situated in Juranpur village, Kaliganj CD block, Nadia district.",
+    "historical_claim": "Up to the early 19th century, this Pith was situated on the bank of the Bhagirathi River, opposite of Katwa.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Juranpur_Satipith",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Up to the early 19th century, this Pith was situated on the bank of the Bhagirathi River, opposite of Katwa.",
+        "source_url": "https://en.wikipedia.org/wiki/Juranpur_Satipith",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b811e6e5ad668ce8b69974e00d8e69c1069d0e3d4a885aa81fb812b3a00b0ce2"
+      }
+    ]
   },
   {
     "slug": "joychandi-pahar-chandi-temple-purulia",
