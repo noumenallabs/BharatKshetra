@@ -160,11 +160,12 @@ describe("Public API Contract & Section 13.1 Compliance", () => {
     }
   });
 
-  it("rejects malformed cursor, invalid type, invalid setting, and out-of-range limit with HTTP 400", async () => {
+  it("rejects malformed cursor, invalid type, invalid setting, invalid tradition, and out-of-range limit with HTTP 400", async () => {
     const cases = [
       { url: "http://localhost:3000/api/v1/search?q=shiva&cursor=not-a-cursor!!!", field: "cursor" },
       { url: "http://localhost:3000/api/v1/search?q=shiva&type=invalid", field: "type" },
       { url: "http://localhost:3000/api/v1/search?q=shiva&setting=../bad", field: "setting" },
+      { url: "http://localhost:3000/api/v1/search?q=shiva&tradition=../bad", field: "tradition" },
       { url: "http://localhost:3000/api/v1/search?q=shiva&limit=999", field: "limit" },
     ];
 
@@ -177,6 +178,42 @@ describe("Public API Contract & Section 13.1 Compliance", () => {
       const json = await res.json();
       assert.strictEqual(json.error.code, "VALIDATION_ERROR");
       assert.ok(json.error.fieldErrors?.[c.field], `expected fieldErrors.${c.field}`);
+    }
+  });
+
+  it("allows tradition-only and state-only search queries without q", async () => {
+    const origSearch = publicCatalogService.search;
+    const seen: Array<{ q: string; tradition?: string; stateSlug?: string }> = [];
+    publicCatalogService.search = async (q, _locale, opts) => {
+      seen.push({
+        q,
+        tradition: opts?.tradition,
+        stateSlug: opts?.stateSlug,
+      });
+      return { query: q, results: [], nextCursor: null };
+    };
+
+    try {
+      const resTrad = await GET_search(
+        new Request("http://localhost:3000/api/v1/search?tradition=Shiva", {
+          headers: { "x-request-id": "req-test-search-tradition-only" },
+        }),
+      );
+      assert.strictEqual(resTrad.status, 200);
+
+      const resState = await GET_search(
+        new Request("http://localhost:3000/api/v1/search?state=andhra-pradesh", {
+          headers: { "x-request-id": "req-test-search-state-only" },
+        }),
+      );
+      assert.strictEqual(resState.status, 200);
+
+      assert.deepStrictEqual(seen, [
+        { q: "", tradition: "shiva", stateSlug: undefined },
+        { q: "", tradition: undefined, stateSlug: "andhra-pradesh" },
+      ]);
+    } finally {
+      publicCatalogService.search = origSearch;
     }
   });
 });

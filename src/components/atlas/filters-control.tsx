@@ -1,7 +1,11 @@
 "use client";
 
 import { Glyph } from "@/components/glyphs/glyph";
-import { filterLabel, type FilterCategory } from "@/lib/atlas/filter-options";
+import {
+  filterLabel,
+  OPEN_NOW_FILTER_OPTION,
+  type FilterCategory,
+} from "@/lib/atlas/filter-options";
 import type { AtlasFilters } from "./filters-sheet";
 import styles from "@/components/site/site.module.css";
 
@@ -56,12 +60,14 @@ export function FiltersControl({
 export function FilterTokens({
   filters,
   onRemove,
+  onRemoveOpenNow,
   onClear,
   locale,
   className,
 }: {
   filters: AtlasFilters;
   onRemove: (category: FilterCategory, value: string) => void;
+  onRemoveOpenNow?: () => void;
   onClear: () => void;
   locale: "en" | "te";
   className?: string;
@@ -81,7 +87,11 @@ export function FilterTokens({
       value,
     })),
   ];
-  if (items.length === 0) return null;
+  const hasOpenNow = Boolean(filters.openNow);
+  if (items.length === 0 && !hasOpenNow) return null;
+  const openNowLabel = te
+    ? OPEN_NOW_FILTER_OPTION.te
+    : OPEN_NOW_FILTER_OPTION.en;
   return (
     <div
       className={`${styles.tokens} ${className ?? ""}`}
@@ -89,6 +99,20 @@ export function FilterTokens({
       lang={te ? "te" : undefined}
       aria-label={te ? "ఎంచుకున్న వడపోతలు" : "Active filters"}
     >
+      {hasOpenNow && (
+        <button
+          key="openNow:true"
+          type="button"
+          className={styles.token}
+          onClick={() => onRemoveOpenNow?.()}
+          aria-label={
+            te ? `${openNowLabel} తొలగించు` : `Remove ${openNowLabel}`
+          }
+        >
+          <span>{openNowLabel}</span>
+          <Glyph name="close" size={14} />
+        </button>
+      )}
       {items.map(({ category, value }) => {
         const label = filterLabel(category, value, locale);
         return (

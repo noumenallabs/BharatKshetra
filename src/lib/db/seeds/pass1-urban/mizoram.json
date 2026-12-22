@@ -32,10 +32,19 @@
     "latitude": 23.7479,
     "longitude": 92.6884,
     "summary_en": "Solomon's Temple, Aizawl Mizoram, India is a documented Hindu temple dedicated to Hindu Deities in Mizoram, Mizoram.",
-    "historical_claim": "Documented Hindu temple in Mizoram, Mizoram with Wikipedia and Wikidata (Q16168962) records.",
+    "historical_claim": "The foundation stone was laid on 23 December 1996, and construction finished 20 years later, with a Christmas service in 2017 inaugurating the temple.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Solomon's_Temple%2C_Aizawl",
-    "official_url": "http://kohhranthianghlim.org/"
+    "official_url": "http://kohhranthianghlim.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The foundation stone was laid on 23 December 1996, and construction finished 20 years later, with a Christmas service in 2017 inaugurating the temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Solomon's_Temple%2C_Aizawl",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6322c47b20a0e3331f5c4740765882801aca58aeddb0335ffe20ca092cef9ead"
+      }
+    ]
   },
   {
     "slug": "shiv-mandir-aizawl",

@@ -13,10 +13,19 @@
     "latitude": 25.60389,
     "longitude": 85.13639,
     "summary_en": "Prominent Hanuman shrine near Patna Junction drawing massive Rama Navami crowds and funding charitable hospitals.",
-    "historical_claim": "Tradition traces its founding to Swami Balanand around 1730 CE; rebuilt in 1947 and reconstructed in marble in 1987.",
+    "historical_claim": "However, historical facts and traditions indicate that the temple was originally established by Swami Balanand, an ascetic of the Ramanandi sect, around 1730 CE.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mahavir_Mandir",
-    "official_url": "https://mahavirmandirpatna.org"
+    "official_url": "https://mahavirmandirpatna.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "However, historical facts and traditions indicate that the temple was originally established by Swami Balanand, an ascetic of the Ramanandi sect, around 1730 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahavir_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "74fee89d975acee85ecbaa90feb8340f0440d19201965e74a10c1777cd528cdf"
+      }
+    ]
   },
   {
     "slug": "badi-patan-devi-patna",
@@ -32,10 +41,18 @@
     "latitude": 25.60531,
     "longitude": 85.20629,
     "summary_en": "Revered Shakta pitha in old Patna enshrining black-stone images of Mahakali, Mahalakshmi, and Mahasaraswati.",
-    "historical_claim": "Surveyor Francis Buchanan documented Patna's Patan Devi shrines in the early 19th century as key civic goddess temples.",
-    "evidence_level": "B",
+    "historical_claim": "Badi Patan Devi temple was founded by Shri Badrinath Chaudhary, an inspector of the British era.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Patan_Devi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Badi Patan Devi temple was founded by Shri Badrinath Chaudhary, a famous inspector of British era.",
+        "source_url": "https://en.wikipedia.org/wiki/Patan_Devi",
+        "retrieved_at": "2026-12-20T09:18:30Z"
+      }
+    ]
   },
   {
     "slug": "vishnupad-temple-gaya",
@@ -51,10 +68,18 @@
     "latitude": 24.7777,
     "longitude": 85.0079,
     "summary_en": "Major Vaishnava pilgrimage shrine on the Phalgu River enshrining a 40-cm basalt footprint of Vishnu for Shraddha rites.",
-    "historical_claim": "The present gray-granite pyramidal temple was rebuilt in 1787 by Queen Ahilyabai Holkar of Indore.",
+    "historical_claim": "The present structure was rebuilt in 1787 by Devi Ahilya Bai Holkar, the ruler of Indore, on the banks of the Falgu river.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present day structure was rebuilt by Devi Ahilya Bai Holkar , the ruler of Indore , in 1787, on the banks of the Falgu river .",
+        "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
+        "retrieved_at": "2026-12-20T09:18:30Z"
+      }
+    ]
   },
   {
     "slug": "mangla-gauri-gaya",
@@ -70,10 +95,19 @@
     "latitude": 24.77514,
     "longitude": 85.00231,
     "summary_en": "Hilltop Maha Shakta pitha in Gaya dedicated to Goddess Sati as Mangla Gauri, approached by stone steps.",
-    "historical_claim": "The present east-facing hilltop shrine structure dates to the 15th century, with local tradition citing 1300 CE.",
+    "historical_claim": "The temple is facing east and is built on top of the Mangalagauri hill.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mangla_Gauri_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is facing east and is built on top of the Mangalagauri hill.",
+        "source_url": "https://en.wikipedia.org/wiki/Mangla_Gauri_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "46bae90315caa44576374f25bac72d27c2505d5708f0ed2bfaef75ef6b373045"
+      }
+    ]
   },
   {
     "slug": "mundeshwari-devi-kaimur",
@@ -89,10 +123,19 @@
     "latitude": 24.9834,
     "longitude": 83.56469,
     "summary_en": "Ancient octagonal hilltop shrine on Kaimur plateau sacred to Durga and Shiva, protected by the Archaeological Survey of India.",
-    "historical_claim": "ASI-protected since 1915; its standing architecture is dated to the 6th–7th century CE, with an inscription dated 635 CE.",
+    "historical_claim": "Discovery of a Brahmi inscribed seal of Sri Lankan king Dutthagamani (1st century BCE) has indicated that Mundeshwari was an ancient site of pilgrimage attracting pilgrims from as far away as Sri Lanka.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mundeshwari_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Discovery of a Brahmi inscribed seal of Sri Lankan king Dutthagamani (1st century BCE) has indicated that Mundeshwari was an ancient site of pilgrimage attracting pilgrims from as far away as Sri Lanka.",
+        "source_url": "https://en.wikipedia.org/wiki/Mundeshwari_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "fc2eda11f0e7632b2c173d424125e24fcc621bf7b96a5e7905e57501c2c35cde"
+      }
+    ]
   },
   {
     "slug": "deo-sun-temple-aurangabad",
@@ -108,10 +151,18 @@
     "latitude": 24.65879,
     "longitude": 84.43703,
     "summary_en": "Unusual west-facing stone solar shrine in Aurangabad district renowned as a major pilgrimage center during Chhath Puja.",
-    "historical_claim": "An inscription from 1437 CE records dedication by King Bhairavendra; ASI attributes earlier shrine strata to the 8th century.",
+    "historical_claim": "देव सूर्य मंदिर, देवार्क सूर्य मंदिर या केवल देवार्क के नाम से प्रसिद्ध, यह भारतीय राज्य बिहार के औरंगाबाद जिले में देव नामक स्थान पर स्थित एक हिंदू मंदिर है जो देवता सूर्य को समर्पित है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Deo_Surya_Mandir",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%B8%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%AF_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "देव सूर्य मंदिर, देवार्क सूर्य मंदिर या केवल देवार्क के नाम से प्रसिद्ध, यह भारतीय राज्य बिहार के औरंगाबाद जिले में देव नामक स्थान पर स्थित एक हिंदू मंदिर है जो देवता सूर्य को समर्पित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%B8%E0%A5%82%E0%A4%B0%E0%A5%8D%E0%A4%AF_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ajgaibinath-sultanganj",
@@ -127,10 +178,19 @@
     "latitude": 25.25239,
     "longitude": 86.73431,
     "summary_en": "Rock-island Shiva temple in the Ganga at Sultanganj where Shravani Mela pilgrims collect holy water for Deoghar.",
-    "historical_claim": "Its granite rock faces bear Gupta-era to 8th-century carvings, and Rani Kalavati donated the boat-shaped shikhara in 1885.",
+    "historical_claim": "Ajgaibinath Dham (also known as Ajgaivinath Dham ) is an ancient Hindu temple located in Sultanganj, Bihar, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ajgaibinath_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ajgaibinath Dham (also known as Ajgaivinath Dham ) is an ancient Hindu temple located in Sultanganj, Bihar, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Ajgaibinath_Dham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8174d542e30bba12dd659bacbe74265871065d58893e749771b54f58cd8d9bd2"
+      }
+    ]
   },
   {
     "slug": "garib-nath-muzaffarpur",
@@ -146,10 +206,19 @@
     "latitude": 26.12444,
     "longitude": 85.39028,
     "summary_en": "Historic Nagara-style Shiva shrine in Muzaffarpur's Purani Bazar widely revered as the 'Deoghar of Bihar' during Shravana.",
-    "historical_claim": "Local historical tradition traces the discovery of its Shiva lingam and shrine establishment to roughly the early 18th century.",
+    "historical_claim": "The temple is one of the oldest temples dedicated to Lord Shiva and known as the \"Deoghar of Bihar\" Devotees from all across the district and state come here to pray and wish for their better life ahead.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Garibnath_Temple",
-    "official_url": "https://garibnathdham.in"
+    "official_url": "https://garibnathdham.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is one of the oldest temples dedicated to Lord Shiva and known as the \"Deoghar of Bihar\" Devotees from all across the district and state come here to pray and wish for their better life ahead.",
+        "source_url": "https://en.wikipedia.org/wiki/Garibnath_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5de658f453c8dc90736c338ec169a82f14c7f1ff0d7f96de57f7a440bba94430"
+      }
+    ]
   },
   {
     "slug": "shyama-mai-darbhanga",
@@ -165,10 +234,19 @@
     "latitude": 26.1605,
     "longitude": 85.89986,
     "summary_en": "Iconic Darbhanga Kali temple built on a royal cremation ground where both Vedic and Tantric worship are performed.",
-    "historical_claim": "Founded in 1933 by Maharaja Sir Kameshwar Singh of Darbhanga over the funerary site of Maharaja Rameshwar Singh.",
+    "historical_claim": "The temple was founded by Maharaj Kameshwar Singh of Darbhanga in 1933.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shyama_Mai_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was founded by Maharaj Kameshwar Singh of Darbhanga in 1933.",
+        "source_url": "https://en.wikipedia.org/wiki/Shyama_Mai_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0b728f54c7cc76dd771c8587124fc3b681c389561e65c38a8afe74195455df46"
+      }
+    ]
   },
   {
     "slug": "punaura-dham-janaki-sthan-sitamarhi",
@@ -184,10 +262,19 @@
     "latitude": 26.58659,
     "longitude": 85.46582,
     "summary_en": "Major Ramayana circuit shrine in Mithila revered as the birthplace of Goddess Sita, where she is worshipped independently.",
-    "historical_claim": "Union Home Minister Amit Shah laid the foundation stone for the grand Janaki Janmasthali redevelopment on 8 August 2025.",
+    "historical_claim": "He has proposed a highway called as Sitamarhi-Ayodhya Ramjanaki Path dedicated for the better connectivity between the two cities at cost of Rs 550 crore.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Janaki_Janmasthali_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "He has proposed a highway called as Sitamarhi-Ayodhya Ramjanaki Path dedicated for the better connectivity between the two cities at cost of Rs 550 crore.",
+        "source_url": "https://en.wikipedia.org/wiki/Janaki_Janmasthali_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b20169b2a5937f447d93dc2c44176ad4b5358dcf207ee1db121a6f2e1dba07e6"
+      }
+    ]
   },
   {
     "slug": "hariharnath-sonepur-saran",
@@ -222,10 +309,18 @@
     "latitude": 26.42917,
     "longitude": 84.39444,
     "summary_en": "Prominent Shakta shrine in Thawe near Gopalganj dedicated to Maa Thawewali, linked to the legend of devotee Rahshu Bhagat.",
-    "historical_claim": "The historic Durga temple adjacent to the former Hathwa Raja residence dates to around the 14th century CE.",
+    "historical_claim": "थावे मंदिर भारत के बिहार राज्य के गोपालगंज जिले के थावे में स्थित माँ थावेवाली का मंदिर है।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Thawe_Mandir",
-    "official_url": "https://thawemandir.org/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A5%E0%A4%BE%E0%A4%B5%E0%A5%87_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "https://thawemandir.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "थावे मंदिर भारत के बिहार राज्य के गोपालगंज जिले के थावे में स्थित माँ थावेवाली का मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A5%E0%A4%BE%E0%A4%B5%E0%A5%87_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ashoka-dham-indradamneshwar-lakhisarai",
@@ -241,10 +336,18 @@
     "latitude": 25.19325,
     "longitude": 86.073306,
     "summary_en": "Major Shaiva temple complex in Lakhisarai centered on a massive Shiva lingam flanked by shrines to Parvati, Durga, and Nandi.",
-    "historical_claim": "Attributed to 12th-century ruler Indradyumna; present complex reconstruction was inaugurated by the Puri Shankaracharya on 11 February 1993.",
+    "historical_claim": "7 अप्रैल 1977 को, अशोक नामक एक युवक ने जमीन के नीचे विशालकाय शिवलिंगम की खोज की।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Ashokdham_Temple",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%B6%E0%A5%8B%E0%A4%95_%E0%A4%A7%E0%A4%BE%E0%A4%AE",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "7 अप्रैल 1977 को, अशोक नामक एक युवक ने जमीन के नीचे विशालकाय शिवलिंगम की खोज की।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%B6%E0%A5%8B%E0%A4%95_%E0%A4%A7%E0%A4%BE%E0%A4%AE",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "singheshwar-asthan-madhepura",
@@ -260,10 +363,18 @@
     "latitude": 25.983856,
     "longitude": 86.795726,
     "summary_en": "Venerated Mithila Shaiva pilgrimage shrine north of Madhepura, linked to Rishi Shringi and famed for its annual Mahashivaratri fair.",
-    "historical_claim": "Referenced in the Varaha Purana; the present temple structure was built in the early 19th century by merchant Hari Charan Choudhury.",
+    "historical_claim": "According to the legend, Sringa Rishi established the Shiva lingam at the Singheshwar Asthan temple.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Singheshwar_(community_development_block)",
-    "official_url": "https://madhepura.nic.in/places-of-interest/"
+    "official_url": "https://madhepura.nic.in/places-of-interest/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the legend, Sringa Rishi established the Shiva lingam at the Singheshwar Asthan temple.",
+        "source_url": "https://madhepura.nic.in/places-of-interest/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sundernath-bihar",
@@ -279,10 +390,19 @@
     "latitude": 26.381018,
     "longitude": 87.393476,
     "summary_en": "Sundernath Dham (Sundari Math) at Kursakanta in Araria district near the India–Nepal border is a celebrated historical Shaiva pilgrimage centre of the Mithila–Seemanchal region. Devotees from both northern Bihar and southern Nepal gather in large numbers during Shravana and Maha Shivaratri to offer gangajal to the ancient Shiva lingam.",
-    "historical_claim": "Regional Mithila traditions associate Sundernath Dham with the Mahabharata era (Virata kingdom), with the temple documented as a major cross-border Shaiva shrine of Araria district.",
+    "historical_claim": "Sundarnath is a temple in Kursakanta Araria of the Indian state of Bihar near the India–Nepal border, at Sundari Math (Sundarnath Dham) where Hindus from South Nepal and North Bihar worship the Hindu god Shiva.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sundernath",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sundarnath is a temple in Kursakanta Araria of the Indian state of Bihar near the India–Nepal border, at Sundari Math (Sundarnath Dham) where Hindus from South Nepal and North Bihar worship the Hindu god Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Sundernath",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b4cc696d668d0b514ca8669b1846821f66bbb56b1c4ae882032640424d30802a"
+      }
+    ]
   },
   {
     "slug": "kamaldah-jain-temple-bihar",
@@ -298,10 +418,18 @@
     "latitude": 25.596583,
     "longitude": 85.203056,
     "summary_en": "Kamaldah Jain temple is a jain temple in the state of Bihar.",
-    "historical_claim": "Documented Hindu temple in Bihar, Bihar with Wikipedia and Wikidata (Q107556941) records.",
+    "historical_claim": "The temple houses an inscription dating back to 1792 CE.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kamaldah_Jain_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple houses an inscription dating back to 1792 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Kamaldah_Jain_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "jain-temple-kundalpur-bihar-bihar",
@@ -317,10 +445,18 @@
     "latitude": 25.148,
     "longitude": 85.444639,
     "summary_en": "Jain temple, Kundalpur (Bihar) is a jain temple in the state of Bihar.",
-    "historical_claim": "Documented Hindu temple in Bihar, Bihar with Wikipedia and Wikidata (Q108148410) records.",
+    "historical_claim": "Kundalpur was an ancient capital city ruled by the Licchavi.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Jain_temple%2C_Kundalpur_(Bihar)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kundalpur was an ancient capital city ruled by the Licchavi.",
+        "source_url": "https://en.wikipedia.org/wiki/Jain_temple%2C_Kundalpur_(Bihar)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kapileshwar-temple-bihar",
@@ -336,10 +472,19 @@
     "latitude": 26.350865,
     "longitude": 86.000472,
     "summary_en": "Kapileshwar Sthan in the Rahika block of Madhubani district is one of Mithila's most revered Shaiva temples, dedicated to Baba Kapileshwar Mahadev. Flanked by a large sacred temple pond, the shrine draws huge congregations of pilgrims on Mondays, Maha Shivaratri, and throughout the month of Shravana.",
-    "historical_claim": "Local Mithila tradition attributes the installation of the Shiva lingam to the Vedic sage Kapila, while the present temple complex was patronized by the Darbhanga Raj.",
+    "historical_claim": "Kapileshwar Temple is situated in the Rahika region of Madhubani District, Bihar, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kapileshwar_Temple,_Bihar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kapileshwar Temple is situated in the Rahika region of Madhubani District, Bihar, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Kapileshwar_Temple,_Bihar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8a65fc59891e1f9785c3c12c87e93b9cedddad9f3b061bfdd23133eae9d150a5"
+      }
+    ]
   },
   {
     "slug": "our-lady-of-fatima-church-kirol-vidyavihar",
@@ -355,10 +500,18 @@
     "latitude": 19.082284,
     "longitude": 72.892886,
     "summary_en": "Our Lady of Fatima Church, Kirol is a christian Church in Kirol, Mumbai.",
-    "historical_claim": "Documented Hindu temple in Vidyavihar, Bihar with Wikipedia and Wikidata (Q38250896) records.",
+    "historical_claim": "It has a railway station with the same name on the Mumbai suburban railway on the Central Railway line.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Fatima_Church%2C_Kirol",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It has a railway station with the same name on the Mumbai suburban railway on the Central Railway line.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Fatima_Church%2C_Kirol",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "aranya-devi-temple-arrah-bihar",
@@ -374,10 +527,19 @@
     "latitude": 25.567897,
     "longitude": 84.672992,
     "summary_en": "Aranya Devi Temple is the tutelary Shakti shrine of Arrah, the headquarters of Bhojpur district in Bihar, located at Sheesh Mahal Chowk. Revered by local devotees as a Siddha Pitha of Goddess Adishakti, the shrine is central to Navaratri worship and city-wide festivals.",
-    "historical_claim": "Tradition associates the shrine with the Devi Bhagavata Purana, the Mahabharata, and Rama's journey with Vishvamitra to Janakpur; the modern structure was rebuilt after 2005 with a multi-storey reconstruction underway in 2022.",
+    "historical_claim": "The temple was established in 2005.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Aranya_Devi_Temple,_Arrah",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was established in 2005.",
+        "source_url": "https://en.wikipedia.org/wiki/Aranya_Devi_Temple,_Arrah",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5c7cdfe841c78c78011dc3792a7db9835f48b8851561b13f367582d737435129"
+      }
+    ]
   },
   {
     "slug": "gurdwara-guru-ka-bagh-patna",
@@ -393,10 +555,18 @@
     "latitude": 25.576437,
     "longitude": 85.248188,
     "summary_en": "Gurdwara Guru ka Bagh is a historic Gurdwara in Patna Sahib in memory of Guru Tegh Bahadur.",
-    "historical_claim": "Documented Hindu temple in Patna district, Bihar with Wikipedia and Wikidata (Q5619957) records.",
+    "historical_claim": "A shrine commemorative of the first meeting of Tegh Bahadur and Gobind Singh was established here.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Guru_ka_Bagh",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A shrine commemorative of the first meeting of Tegh Bahadur and Gobind Singh was established here.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Guru_ka_Bagh",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-bal-lila-maini-sangat-patna",
@@ -412,15 +582,23 @@
     "latitude": 25.608,
     "longitude": 85.1675,
     "summary_en": "Gurdwara Bal Lila Maini Sangat is a documented Hindu temple dedicated to Hindu Deities in Patna district, Bihar.",
-    "historical_claim": "Wikidata records temple inception circa 1668 CE (Q5619949).",
+    "historical_claim": "A wood carving on the old front door is dated 28 August 1668, but the hall housing the sanctum and other blocks of rooms in the inner compound have been reconstructed during recent decades.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Bal_Lila_Maini_Sangat",
-    "official_url": "http://www.gurdwaraballeela.com/"
+    "official_url": "http://www.gurdwaraballeela.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A wood carving on the old front door is dated 28 August 1668, but the hall housing the sanctum and other blocks of rooms in the inner compound have been reconstructed during recent decades.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Bal_Lila_Maini_Sangat",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sahib-chacha-phagu-mal-ji-sasaram-rohtas",
     "name_en": "Gurdwara Sahib Chacha Phagu Mal ji Sasaram",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਚਾਚਾ ਫੱਗੂ ਮੱਲ ਜੀ ਸਾਸਾਰਾਮ",
     "state_slug": "bihar",
     "district_slug": "rohtas",
     "locality_en": "Rohtas district",
@@ -439,7 +617,7 @@
   {
     "slug": "gurdwara-badi-sangat-varanasi-varanasi",
     "name_en": "Gurdwara Badi Sangat Varanasi",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਬੜੀ ਸੰਗਤ ਬਨਾਰਸ",
     "state_slug": "bihar",
     "district_slug": "varanasi",
     "locality_en": "Varanasi district",
@@ -458,7 +636,7 @@
   {
     "slug": "gurdwar-sri-guru-singh-sabha-gaya-gaya",
     "name_en": "Gurdwar Sri Guru Singh Sabha Gaya",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਗਯਾ",
     "state_slug": "bihar",
     "district_slug": "gaya",
     "locality_en": "Gaya district",
@@ -507,10 +685,18 @@
     "latitude": 25.608056,
     "longitude": 85.134444,
     "summary_en": "Sri Sri Radha Banke Bihari Temple on Budh Marg, popularly known as ISKCON Patna, is Bihar's first ISKCON temple and Patna's largest modern Hindu temple complex. Built in gleaming Makrana marble with 84 carved pillars, it enshrines Radha-Banke Bihari, Rama Darbar, and Gaura-Nitai and hosts grand Janmashtami and Rath Yatra festivals.",
-    "historical_claim": "Constructed by the International Society for Krishna Consciousness over a decade, the grand marble temple was formally inaugurated in May 2022.",
-    "evidence_level": "B",
+    "historical_claim": "The temple complex was developed in phases between 2010 and 2023, and inaugurated on 3 May 2022.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Patna",
-    "official_url": "http://iskconpatna.com"
+    "official_url": "http://iskconpatna.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple complex was developed in phases between 2010 and 2023, with the temple inaugurated on 3 May 2022.",
+        "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Patna",
+        "retrieved_at": "2026-12-20T09:18:31Z"
+      }
+    ]
   },
   {
     "slug": "virat-angkor-wat-ram-mandir-east-champaran",
@@ -526,10 +712,18 @@
     "latitude": 26.365,
     "longitude": 84.873,
     "summary_en": "Virat Angkor Wat Ram Mandir is a documented Hindu temple dedicated to Rama in East Champaran District, Bihar.",
-    "historical_claim": "Documented Hindu temple in East Champaran District, Bihar with Wikipedia and Wikidata (Q7933660) records.",
-    "evidence_level": "B",
+    "historical_claim": "On November 13, 2013, Bihar chief minister Nitish Kumar unveiled a model of the temple.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Viraat_Ramayan_Mandir",
-    "official_url": "http://viraatramayanmandir.net"
+    "official_url": "http://viraatramayanmandir.net",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On November 13, 2013, Bihar chief minister Nitish Kumar unveiled a model of the temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Viraat_Ramayan_Mandir",
+        "retrieved_at": "2026-12-20T09:18:31Z"
+      }
+    ]
   },
   {
     "slug": "colgong-rock-temple-bhagalpur",
@@ -545,10 +739,19 @@
     "latitude": 25.261768,
     "longitude": 87.220589,
     "summary_en": "Colgong Rock Temple is a historic rock-cut Shiva shrine situated on granite outcrops at Kahalgaon (formerly Colgong) along the Ganga in Bhagalpur district, Bihar. Its sculpted panels feature carvings reflecting Hindu, Jain, and Buddhist iconography, making it a notable archaeological landmark of eastern Bihar.",
-    "historical_claim": "Dated to the Gupta period and centrally protected by the Archaeological Survey of India, the rock-cut temple preserves multi-religious carvings on granite boulders at Kahalgaon.",
+    "historical_claim": "The temple is dedicated to Lord Shiva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Colgong_Rock_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Lord Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Colgong_Rock_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e0f6df96abdc137dcb20d011dc0e760568f7d4520774c114d5cda1287fbbc647"
+      }
+    ]
   },
   {
     "slug": "koncheswar-mahadev-temple-gaya",
@@ -564,10 +767,18 @@
     "latitude": 24.93,
     "longitude": 84.77,
     "summary_en": "Koncheswar Mahadev Temple at Konch in Gaya district is a remarkable early medieval brick Shaiva temple crowned by a soaring curvilinear Nagara shikhara reminiscent of the Mahabodhi Temple at Bodh Gaya. Its sanctum houses a large Shiva lingam, and its premises preserve finely carved Pala-era black-basalt sculptures.",
-    "historical_claim": "Surveyed by Alexander Cunningham in the 19th century and protected as a heritage monument, architectural evidence dates the Konch brick temple to the 8th century CE during the Pala period.",
+    "historical_claim": "The temple is datable to circa 14th century CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Koncheswar_Mahadev",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is datable to circa 14th century ce.",
+        "source_url": "https://en.wikipedia.org/wiki/Koncheswar_Mahadev",
+        "retrieved_at": "2026-12-20T09:18:31Z"
+      }
+    ]
   },
   {
     "slug": "mahabodhi-chinese-temple-gaya",
@@ -583,10 +794,18 @@
     "latitude": 24.6964,
     "longitude": 84.9872,
     "summary_en": "Mahabodhi Chinese Temple is a documented Hindu temple dedicated to Hindu Deities in Gaya district, Bihar.",
-    "historical_claim": "Documented Hindu temple in Gaya district, Bihar catalogued in Wikidata (Q2267097).",
+    "historical_claim": "The railings around the Mahabodhi Temple at Bodh Gaya are ancient.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q2267097",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Mahabodhi_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The railings around the Mahabodhi Temple at Bodh Gaya are ancient.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahabodhi_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kanhaiya-ji-ka-mandir-kishanganj",
@@ -621,10 +840,18 @@
     "latitude": 24.6103,
     "longitude": 85.0092,
     "summary_en": "Vishnupad Temple is a premier Vaishnava pilgrimage shrine on the banks of the Phalgu River in Gaya, Bihar, housing the 40-centimeter Dharmasila basalt footprint revered as Lord Vishnu's footprint. Managed traditionally by the Gayawal Tirth Purohits, it is the focal center for Shraddha and Pitru Paksha rites.",
-    "historical_claim": "While the original foundation date is unknown and Vaishnava saints including Madhvacharya, Chaitanya Mahaprabhu, and Vallabhacharya visited the site, the present black-stone structure was rebuilt in 1787 CE by Rani Ahilyabai Holkar of Indore.",
-    "evidence_level": "C",
+    "historical_claim": "The present structure was rebuilt in 1787 by Devi Ahilya Bai Holkar, the ruler of Indore, on the banks of the Falgu river.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present day structure was rebuilt by Devi Ahilya Bai Holkar , the ruler of Indore , in 1787, on the banks of the Falgu river .",
+        "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
+        "retrieved_at": "2026-12-20T09:18:31Z"
+      }
+    ]
   },
   {
     "slug": "chandika-sthan-munger",
@@ -640,10 +867,19 @@
     "latitude": 25.3924,
     "longitude": 86.4809,
     "summary_en": "Maa Chandika Sthan near the banks of the Ganga in Munger is revered as one of the 51 Shakti Peethas and a prominent Siddha Peetha where Goddess Sati's left eye is believed to have fallen. Devotees worship the sacred stone representation of Maa Chandika in a subterranean sanctum, especially during Navaratri.",
-    "historical_claim": "Documented in Bihar district gazetteers and regional Mahabharata folklore linking the shrine to King Karna of Anga, Chandika Sthan is one of eastern Bihar's oldest living Shakta sites.",
+    "historical_claim": "Chandika Sthan is a Hindu temple situated in Munger, in the India state of Bihar.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chandika_Sthan",
-    "official_url": "http://munger.nic.in/religious.html"
+    "official_url": "http://munger.nic.in/religious.html",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Chandika Sthan is a Hindu temple situated in Munger, in the India state of Bihar.",
+        "source_url": "https://en.wikipedia.org/wiki/Chandika_Sthan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0901deacb7521c61b943c6669a0ed0aa527caa5034d507c7e877da3ab4902628"
+      }
+    ]
   },
   {
     "slug": "takht-sri-patna-sahib-patna",
@@ -659,10 +895,19 @@
     "latitude": 25.596062,
     "longitude": 85.230063,
     "summary_en": "Takht Sri Patna Sahib is a one of the 5 Thakts of Sikhism in Patna, Bihar, India.",
-    "historical_claim": "Wikidata records temple inception circa 1954 CE (Q30924).",
+    "historical_claim": "The edifice has been reconstructed at least twice; in the early 19th century after a fire and in the mid-20th century after an earthquake.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Takht_Sri_Patna_Sahib",
-    "official_url": "http://www.takhatpatnasahib.in"
+    "official_url": "http://www.takhatpatnasahib.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The edifice has been reconstructed at least twice; in the early 19th century after a fire and in the mid-20th century after an earthquake.",
+        "source_url": "https://en.wikipedia.org/wiki/Takht_Sri_Patna_Sahib",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "39ee2a166a5597097526deb180c9eef9a1a3151290f5e396ee34ca075ad3ab1e"
+      }
+    ]
   },
   {
     "slug": "vishnudham-mandir-siwan",
@@ -678,10 +923,19 @@
     "latitude": 26.1145,
     "longitude": 84.5979,
     "summary_en": "Vishnudham Mandir is a Vaishnava temple located on the border of Bherwania and Sadiha villages in Siwan district, Bihar. Built in Dravidian architectural style, its garbhagriha enshrines a monumental 7.5-foot black granite four-armed Vishnu image holding shankha, chakra, gada, and padma.",
-    "historical_claim": "Wikipedia records that the monumental Gupta-period black granite Vishnu murti was discovered beneath a tree by a local carpenter in 1998, after which villagers and local authorities erected the present temple.",
+    "historical_claim": "The idol of Vishnu, which was placed in the garbhagriha of the temple, was found by a carpenter underneath a tree in 1998.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Vishnudham_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The idol of Vishnu, which was placed in the garbhagriha of the temple, was found by a carpenter underneath a tree in 1998.",
+        "source_url": "https://en.wikipedia.org/wiki/Vishnudham_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ea7ccc9d8126d9226992c69981764a3460bcf6177a4c707228b3b2015fddd78e"
+      }
+    ]
   },
   {
     "slug": "pataleshwar-mandir-vaishali",
@@ -697,10 +951,19 @@
     "latitude": 25.666667,
     "longitude": 85.216667,
     "summary_en": "Baba Pataleshwar Nath Mandir on Jadhua Road in Hajipur is the foremost Shaiva temple of Vaishali district, enshrining a deeply venerated Swayambhu Shiva lingam. Every Maha Shivaratri, the temple hosts a grand Shiv Barat procession that draws tens of thousands of devotees from Hajipur and Patna.",
-    "historical_claim": "Local Vaishali heritage records and oral tradition describe the shrine as an ancient sacred site whose present temple structure was expanded through community patronage in the modern era.",
+    "historical_claim": "Dedicated to Shiva, it is located at Jadhua Road, Hajipur.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Pataleshwar_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to Shiva, it is located at Jadhua Road, Hajipur.",
+        "source_url": "https://en.wikipedia.org/wiki/Pataleshwar_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b3f93f375feacde1710a8005b902ccccb6f2b3c1e1b2609c6791a289aab103e5"
+      }
+    ]
   },
   {
     "slug": "kapileshwar-mahadev-mandir-garhbaruari-supaul",
@@ -716,10 +979,19 @@
     "latitude": 26.038463,
     "longitude": 86.602308,
     "summary_en": "Kapileshwar Mahadev Mandir at Garhbaruari in Supaul district stands on the banks of the Haridra River in the Kosi–Mithila belt, dedicated to Baba Kapileshwar Mahadev. It is a major regional Shaiva pilgrimage centre hosting large fairs during Maha Shivaratri and Shravana.",
-    "historical_claim": "Mithila regional tradition attributes the original installation of the Shiva lingam at Garhbaruari to the Vedic sage Kapila.",
+    "historical_claim": "Kapileshwar Mahadev Mandir ( Maithili: कपिलेश्वर महादेव मंदिर) at Garhbaruari in the Mithila region is a historical Hindu temple dedicated to Lord Shiva.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kapileshwar_Mahadev_Mandir,_Garhbaruari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kapileshwar Mahadev Mandir ( Maithili: कपिलेश्वर महादेव मंदिर) at Garhbaruari in the Mithila region is a historical Hindu temple dedicated to Lord Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Kapileshwar_Mahadev_Mandir,_Garhbaruari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "24f6f0a61d763dabf4a0d0d64a2c6956cdb19ef42f938ef15320a8607812f8ab"
+      }
+    ]
   },
   {
     "slug": "tintoliya-temple-pratapganj-block",
@@ -735,10 +1007,19 @@
     "latitude": 26.293886,
     "longitude": 86.909465,
     "summary_en": "Tintoliya Durga Mandir, locally revered as Badi Durga Mandir, is a prominent Shakti shrine in Chilauni Uttar village of Pratapganj block in Supaul district, Bihar. Serving as a major centre of Devi worship in the Kosi subregion of Mithila, it draws large congregations during Navaratri and Durga Puja.",
-    "historical_claim": "Documented on Wikipedia and the Supaul district government portal (supaul.nic.in) as a long-standing regional Shakti pilgrimage centre in Pratapganj block.",
+    "historical_claim": "Tintoliya Durga Mandir also known as Badi Durga Mandir is an ancient Hindu temple dedicated to goddess Durga located in Chilauni Uttar village of Pratapganj block in Supaul district, Bihar.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Tintoliya_Durga_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Tintoliya Durga Mandir also known as Badi Durga Mandir is an ancient Hindu temple dedicated to goddess Durga located in Chilauni Uttar village of Pratapganj block in Supaul district, Bihar.",
+        "source_url": "https://en.wikipedia.org/wiki/Tintoliya_Durga_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "33eb1d0ce4262b6c0ecde65c09b2f9472986b26eb8cf43ae2b7bdae3541c9746"
+      }
+    ]
   },
   {
     "slug": "bhimshankar-temple-raghopur-supaul",
@@ -754,10 +1035,19 @@
     "latitude": 26.262627,
     "longitude": 86.83481,
     "summary_en": "Bhimshankar Temple, also known as Dharahara Mahadev Mandir and Bhimshankar Mahadev Sthan, is a revered Shiva temple at Dharahara village near Raghopur in Supaul district, Bihar. The shrine sees heavy devotee footfall during Maha Shivaratri and the sacred month of Shravan.",
-    "historical_claim": "According to Wikipedia, while no epigraphic date survives for its original founding, local tradition links the site to the Mahabharata era and records that the temple structure was renovated in the 20th century.",
+    "historical_claim": "Bhimshankar Temple ( Hindi: भीमशंकर मंदिर ), also known as Dharahara Mahadev Mandir and Bhimshankar Mahadev Sthan, is a Hindu temple, dedicated to the lord Shiva.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bhimshankar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bhimshankar Temple ( Hindi: भीमशंकर मंदिर ), also known as Dharahara Mahadev Mandir and Bhimshankar Mahadev Sthan, is a Hindu temple, dedicated to the lord Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhimshankar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1111478f98ed26f77af55144a0ea3fc69c8382055c7b4953c34e0465a6c0d39f"
+      }
+    ]
   },
   {
     "slug": "vishnu-temple-ganpatganj-supaul",
@@ -773,10 +1063,18 @@
     "latitude": 26.284027,
     "longitude": 86.827749,
     "summary_en": "Vishnu Temple at Ganpatganj, also called Vishnudham Temple and Sri Varadraja Perumal Devasthanam, is a large Vaishnava temple complex spread across 15 acres along National Highway 131 in Supaul district, Bihar. It attracts pilgrims from across the Kosi and Mithila regions for daily darshan and Vaishnava festivals.",
-    "historical_claim": "Documented on Wikipedia and the Supaul district portal (supaul.nic.in), with its foundation stone laid in 2004 by Dr. Pawan Kumar Mallik of the Sri Varadraja Perumal Devasthanam Trust and construction completed in 2014.",
-    "evidence_level": "B",
+    "historical_claim": "Dr. Pawan Kumar Mallik, founder of the Sri Varadraja Perumal Devasthanam Trust, laid the foundation stone of the Vishnu temple in 2004, and construction was completed in 2014.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vishnu_Temple,_Ganpatganj",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dr. Pawan Kumar Mallik, founder of the Sri Varadraja Perumal Devasthanam Trust and a popular surgeon in Supaul district, laid the foundation stone of the Vishnu temple in 2004, and construction was completed in 2014.",
+        "source_url": "https://en.wikipedia.org/wiki/Vishnu_Temple,_Ganpatganj",
+        "retrieved_at": "2026-12-20T09:18:32Z"
+      }
+    ]
   },
   {
     "slug": "lal-keshwar-shiv-temple-vaishali",
@@ -792,10 +1090,19 @@
     "latitude": 25.7,
     "longitude": 85.2,
     "summary_en": "Lal Keshwar Shiv Temple is a traditional Shaiva shrine located in the Bagmusa neighbourhood of Hajipur in Vaishali district, Bihar. Dedicated to Lord Shiva worshipped in the form of a Shivalinga, it serves as an active urban pilgrimage and festival temple in historic Hajipur.",
-    "historical_claim": "Documented on Wikipedia as an established Shaiva shrine in Bagmusa, Hajipur, whose origins are attributed by local folklore to ancient times.",
+    "historical_claim": "Dedicated to Lord Shiva, it is located at Bagmusa (Hajipur), Vaishali.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Lal_Keshwar_Shiv_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to Lord Shiva, it is located at Bagmusa (Hajipur), Vaishali.",
+        "source_url": "https://en.wikipedia.org/wiki/Lal_Keshwar_Shiv_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6c468c3d439e3325b3224e0d3091f031fe31c25d346c188855b03388281bb519"
+      }
+    ]
   },
   {
     "slug": "maa-tara-chandi-temple-rohtas",
@@ -811,10 +1118,19 @@
     "latitude": 24.95,
     "longitude": 84.03,
     "summary_en": "Maa Tara Chandi Temple is a the Maa Tara Chandi Temple is a Hindu temple dedicated to Tara located in Sasaram, Bihar, India.",
-    "historical_claim": "Documented Hindu temple in Rohtas district, Bihar with Wikipedia and Wikidata (Q27032022) records.",
+    "historical_claim": "Maa Tara Chandi Temple is a Hindu temple dedicated to Maa Shakti or Maa Durga, located in Sasaram, Bihar, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Tara_Chandi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Maa Tara Chandi Temple is a Hindu temple dedicated to Maa Shakti or Maa Durga, located in Sasaram, Bihar, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Maa_Tara_Chandi_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4b1b32e495352b472a3e0da6d1dad6067b53a4ca37ef6602391148131552c948"
+      }
+    ]
   },
   {
     "slug": "jay-baba-vidyapati-dham-temple-samastipur",
@@ -830,10 +1146,19 @@
     "latitude": 25.601402,
     "longitude": 85.800715,
     "summary_en": "Vidyapati Dham, also known as Baleshwar Sthan, is a celebrated Shiva shrine in Vidyapati Nagar village of Samastipur district in the Mithila region of Bihar. Revered as the nirvana site of the great Maithili poet-saint Vidyapati, it is widely visited for sacred Jalabhisheka upon the Shivalinga.",
-    "historical_claim": "Documented on Wikipedia and Wikidata (Q118435555) as a Mithila Shaiva pilgrimage centre traditionally associated with the final days of the 14th–15th century Maithili poet Vidyapati.",
+    "historical_claim": "Vidyapati Dham ( Maithili: विद्यापति धाम) is a Hindu shrine dedicated to Lord Shiva and the Maithili poet Vidyapati.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Vidyapati_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Vidyapati Dham ( Maithili: विद्यापति धाम) is a Hindu shrine dedicated to Lord Shiva and the Maithili poet Vidyapati.",
+        "source_url": "https://en.wikipedia.org/wiki/Vidyapati_Dham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b48f63b90165c343de72e9ebea4e40c96a9a7eec47688358f8c9abaff227044c"
+      }
+    ]
   },
   {
     "slug": "mahabodhi-temple-bodh-gaya",
@@ -849,10 +1174,19 @@
     "latitude": 24.696004,
     "longitude": 84.991358,
     "summary_en": "Mahabodhi Temple is a buddhist temple in Bodh Gaya, Bihar, India.",
-    "historical_claim": "Documented Hindu temple in Bodh Gaya, Bihar with Wikipedia and Wikidata (Q4513) records.",
+    "historical_claim": "In that location, Mahabodhi Temple was built by Emperor Ashoka in around 260 BCE.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mahabodhi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In that location, Mahabodhi Temple was built by Emperor Ashoka in around 260 BCE.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahabodhi_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "29e3e6cc655366d652a5dbcf4faa09cf46bad7f104b7c12c0e338f245598e4b7"
+      }
+    ]
   },
   {
     "slug": "parashanatha-temple-arrah-arrah",
@@ -868,10 +1202,19 @@
     "latitude": 25.561667,
     "longitude": 84.673056,
     "summary_en": "Parashanatha Temple, Arrah is a documented Hindu temple dedicated to Hindu Deities in Arrah, Bihar.",
-    "historical_claim": "Documented Hindu temple in Arrah, Bihar with Wikipedia and Wikidata (Q98966305) records.",
+    "historical_claim": "A 600 old Jain inscription in the temple of Parshvanatha has mentioned this place as Mahāsāra.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Parashanatha_temple%2C_Arrah",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A 600 old Jain inscription in the temple of Parshvanatha has mentioned this place as Mahāsāra.",
+        "source_url": "https://en.wikipedia.org/wiki/Parashanatha_temple%2C_Arrah",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7ccd382da46049cb5c669b73366d4873c1c2844566d4449ba9d6f437ed396514"
+      }
+    ]
   },
   {
     "slug": "basilica-of-our-lady-of-divine-grace-mokama",
@@ -906,10 +1249,19 @@
     "latitude": 25.611,
     "longitude": 85.144,
     "summary_en": "Padri Ki Haveli is a documented Hindu temple dedicated to Hindu Deities in Patna, Bihar.",
-    "historical_claim": "Wikidata records temple inception circa 1713 CE (Q7123951).",
+    "historical_claim": "Ancient records were destroyed and burnt consequently.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Padri_Ki_Haveli",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ancient records were destroyed and burnt consequently.",
+        "source_url": "https://en.wikipedia.org/wiki/Padri_Ki_Haveli",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "910f55c208b864f89003b4ba1943a76c48035d632d86c9d8a544f0ddffadb022"
+      }
+    ]
   },
   {
     "slug": "van-devi-temple-bihta-bihta",
@@ -925,10 +1277,19 @@
     "latitude": 25.537514,
     "longitude": 84.874653,
     "summary_en": "Maa Van Devi Temple near Bihta in Patna district is a venerated Shakta shrine where the goddess is worshipped in the form of a sacred stone pind. Popular among devotees from Patna and Bhojpur districts, it comes alive during Chaitra and Sharadiya Navaratri.",
-    "historical_claim": "Local tradition holds Van Devi to be an ancient forest-goddess shrine of the Son–Ganga doab, with the modern temple precinct developed by local devotees.",
+    "historical_claim": "The temple is dedicated to Van Devi, who is worshipped at the temple in the form of a sacred pind, a stone-like sacred object.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Van_Devi_Temple,_Bihta",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Van Devi, who is worshipped at the temple in the form of a sacred pind, a stone-like sacred object.",
+        "source_url": "https://en.wikipedia.org/wiki/Van_Devi_Temple,_Bihta",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d5f16291366d40b11d447491a4880813105cff48604b269f05814eb4012d35dc"
+      }
+    ]
   },
   {
     "slug": "khudneshwar-asthan-morwa-samastipur",
@@ -944,10 +1305,19 @@
     "latitude": 25.812,
     "longitude": 85.692,
     "summary_en": "Khudneshwar Asthan at Morwa in Samastipur district is a celebrated Shaiva shrine renowned across Bihar as a symbol of Hindu–Muslim communal harmony. Uniquely, the sanctum honours both Baba Khudneshwar Mahadev and the adjacent grave of Khudni Bibi, a Muslim woman devotee who discovered the Shiva lingam.",
-    "historical_claim": "Regional historical accounts record that the shrine was established in the 19th century (c. 1858 CE) after the discovery of the lingam by Khudni Bibi, with later temple construction supported by local landlords.",
+    "historical_claim": "During the British Empire, Narhan estate built this temple in 1858 and appointed a priest as a caretaker.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Khudneshwar_Asthan_Morwa",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "During the British Empire, Narhan estate built this temple in 1858 and appointed a priest as a caretaker.",
+        "source_url": "https://en.wikipedia.org/wiki/Khudneshwar_Asthan_Morwa",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6a5a1032e27254c95ed159f741d766ec2cefd8484bde42460e0d711a6574796e"
+      }
+    ]
   },
   {
     "slug": "shitala-mata-temple-agam-kuan-patna",
@@ -963,10 +1333,19 @@
     "latitude": 25.5981,
     "longitude": 85.1967,
     "summary_en": "Ancient Shakta temple standing within the Archaeological Survey of India site of Agam Kuan in Patna City. Devotees venerate Shitala Devi and the seven pindas of the Saptamatrikas for protection against epidemic diseases.",
-    "historical_claim": "Situated immediately beside the Mauryan-era circular brick-and-wood-lined well Agam Kuan (c. 3rd century BCE), identified by explorer Laurence Waddell in the 1890s.",
+    "historical_claim": "The Shitala Devi temple is adjacent to the well, and is dedicated to Shitala Devi, which houses the pindas of the Saptamatrikas (the seven mother goddesses).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Agam_Kuan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Shitala Devi temple is adjacent to the well, and is dedicated to Shitala Devi, which houses the pindas of the Saptamatrikas (the seven mother goddesses).",
+        "source_url": "https://en.wikipedia.org/wiki/Agam_Kuan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "26ecd66ebfcf716b21b61abeb62d975ac217a0f685298071e4892c0440ae98f0"
+      }
+    ]
   },
   {
     "slug": "kali-mandir-darbhanga-house-patna",
@@ -982,10 +1361,19 @@
     "latitude": 25.6215,
     "longitude": 85.1646,
     "summary_en": "Historic riverside Kali temple nestled between the Raja and Rani blocks of the heritage Darbhanga House complex on the southern bank of the Ganga. It enshrines Dakshina Kali alongside images of Ganesha and Batuk Bhairav.",
-    "historical_claim": "Constructed in 1901 by Maharajadhiraj Rameshwar Singh of Darbhanga as part of the Charles Munt-designed palace, which was donated to Patna University in 1955–1956.",
+    "historical_claim": "This marvelous piece of architecture, situated on the banks of the river Ganges, was built in the year 1901.",
     "evidence_level": "A",
     "source_url": "https://tourism.bihar.gov.in/en/destinations/patna/darbhanga-house",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This marvelous piece of architecture, situated on the banks of the river Ganges, was built in the year 1901.",
+        "source_url": "https://tourism.bihar.gov.in/en/destinations/patna/darbhanga-house",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "39583875820b2b5f90130707e49d8e4d457a576cf52be5a2f4067e9568ba90ab"
+      }
+    ]
   },
   {
     "slug": "ramshila-hill-temple-gaya",
@@ -1039,10 +1427,19 @@
     "latitude": 24.7789,
     "longitude": 85.0086,
     "summary_en": "Ancient east-facing Sun temple situated beside the sacred Surya Kund tank near Vishnupad Temple in Gaya. It enshrines a distinctive granite image of Aditya attired in a tunic, waist girdle, and high boots.",
-    "historical_claim": "The extant domed sanctum and pillared sabha mandapa date to the 13th century CE and are traditionally attributed to Kakatiya ruler Prataparudra of Warangal.",
+    "historical_claim": "Significance: The Dakshinaarka temple in Gaya is an ancient shrine to the Sun God.",
     "evidence_level": "B",
     "source_url": "http://www.templenet.com/Ganga/gaya04.html",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Significance: The Dakshinaarka temple in Gaya is an ancient shrine to the Sun God.",
+        "source_url": "http://www.templenet.com/Ganga/gaya04.html",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9410a439304f03a69d554b9bbff21a3c18900f5eaee077d8db517bfe9bb3dbba"
+      }
+    ]
   },
   {
     "slug": "budhanath-temple-bhagalpur",
@@ -1058,10 +1455,19 @@
     "latitude": 25.2548,
     "longitude": 86.9749,
     "summary_en": "Revered riverside Shiva temple perched on the banks of the northward-flowing Uttarvahini Ganga in Jogsar (Adampur), Bhagalpur. Spread across a sprawling riverfront compound, it is the principal urban Shaiva shrine of the city.",
-    "historical_claim": "Counted among the 108 Nath shrines mentioned in the twelfth chapter of the Shiva Purana, with its self-manifested lingam traditionally linked to Sage Vashishtha.",
+    "historical_claim": "Built in a localized Nagara‑style architecture, the temple is known more for its spiritual ambiance than grand architecture; imagery and statues date from around 1937, but much of the structure is traditional in design.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Budhanath_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Built in a localized Nagara‑style architecture, the temple is known more for its spiritual ambiance than grand architecture; imagery and statues date from around 1937, but much of the structure is traditional in design.",
+        "source_url": "https://en.wikipedia.org/wiki/Budhanath_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "971a762b0c206d5980d66b3bc9280a7c1a9159bcc98f6cbc05c90f55e33342c9"
+      }
+    ]
   },
   {
     "slug": "bateshwar-sthan-bhagalpur",
@@ -1077,10 +1483,19 @@
     "latitude": 25.328,
     "longitude": 87.26,
     "summary_en": "Ancient Shaiva and Shakta pilgrimage site overlooking the Uttarvahini Ganga near the ruins of Vikramshila in Bhagalpur district. The hillside complex includes rock-cut caves, ancient sculptures, and a Kali shrine opposite the Shiva sanctum.",
-    "historical_claim": "Known in Puranic tradition as Gupta Kashi after Sage Vashishtha (Vashishtheshwar Mahadev), and recorded as having been renovated in 1272 CE by Mathuranatha Chattopadhyaya.",
+    "historical_claim": "It is believed as the Taposthali ( penance place ) of the sage Vashishtha where he established Shivlinga known as Bateshwar Nath Mahadeva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bateshwar_Sthan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is believed as the Taposthali ( penance place ) of the sage Vashishtha where he established Shivlinga known as Bateshwar Nath Mahadeva.",
+        "source_url": "https://en.wikipedia.org/wiki/Bateshwar_Sthan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c7f71e9d69b3e3029f072e5a159c60d5d85fcdfe8ee292f5d73fe4244e58c3b3"
+      }
+    ]
   },
   {
     "slug": "manaskamna-nath-mandir-bhagalpur",
@@ -1096,10 +1511,19 @@
     "latitude": 25.2435,
     "longitude": 86.9425,
     "summary_en": "Historic neighborhood Shiva temple in the Nathnagar quarter of western Bhagalpur, featuring twin worshipped Shivlings and a facing Parvati shrine. It serves as a major community center during Shravana, Mahashivratri, and Durga Puja.",
-    "historical_claim": "Local historical tradition links its twin Shivlings to the Naga and Pala periods, while a stone plaque uncovered during renovation bears an inscription dated 1754.",
+    "historical_claim": "A few years ago, during the renovation here, a rock plate was found on which the year 1754 was inscribed.",
     "evidence_level": "C",
     "source_url": "https://angdesh.com/manaskamana-nath-mandir-bhagalpur/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A few years ago, during the renovation here, a rock plate was found on which the year 1754 was inscribed.",
+        "source_url": "https://angdesh.com/manaskamana-nath-mandir-bhagalpur/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ee8408c95d2256158dba36427792bc982d034934dafc4ceac8c09784f3671881"
+      }
+    ]
   },
   {
     "slug": "maa-baglamukhi-siddhipith-muzaffarpur",
@@ -1153,10 +1577,18 @@
     "latitude": 26.1225,
     "longitude": 85.3906,
     "summary_en": "Historic Vaishnava shrine in central Muzaffarpur that gave its name to the surrounding historic quarter. It enshrines an ancient four-armed image of Lord Vishnu holding conch, discus, mace, and lotus.",
-    "historical_claim": "Regional historical accounts trace the discovery and enshrinement of the medieval four-armed Vishnu idol to the 12th–14th century (c. 1303 CE), making it one of Muzaffarpur's oldest shrines.",
+    "historical_claim": "गरीबनाथ मंदिर, भारत के बिहार राज्य के मुजफ्फरपुर जिला में स्थित एक हिंदू तीर्थस्थल है।",
     "evidence_level": "C",
-    "source_url": "https://myadhyatm.com/chaturbhuj-sthan-temple/",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%97%E0%A4%B0%E0%A5%80%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": "http://www.garibnathdham.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "गरीबनाथ मंदिर, भारत के बिहार राज्य के मुजफ्फरपुर जिला में स्थित एक हिंदू तीर्थस्थल है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%97%E0%A4%B0%E0%A5%80%E0%A4%AC%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sahu-pokhar-shiv-mandir-muzaffarpur",
@@ -1191,10 +1623,19 @@
     "latitude": 26.1635,
     "longitude": 85.8928,
     "summary_en": "Revered royal Shakta shrine situated inside the walled Rambagh Fort (Qila) enclave of the Darbhanga Raj. It is a major center of Mithila Tantric Shakti worship, especially during Navaratri and Kali Puja.",
-    "historical_claim": "Built within the Darbhanga Maharaja's fort complex as a patronized royal Shakta shrine, noted in the official Darbhanga district gazetteer for its prominence among Shakti devotees.",
+    "historical_claim": "The water logged fourteen villages of Kuseshwarasthan block covering an area of 7019 acres and 75 decimals, due to their greater ecological, faunal, floral, geomorphological and natural importance has already been declared as Kuseshwarasthan Bird Sanctuary under Wild Life Protection Act 1972 (as amended upto 1991).",
     "evidence_level": "A",
     "source_url": "https://darbhanga.nic.in/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The water logged fourteen villages of Kuseshwarasthan block covering an area of 7019 acres and 75 decimals, due to their greater ecological, faunal, floral, geomorphological and natural importance has already been declared as Kuseshwarasthan Bird Sanctuary under Wild Life Protection Act 1972 (as amended upto 1991).",
+        "source_url": "https://darbhanga.nic.in/places-of-interest/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "86e12d6574e6c23e5e8457f3e8de1e7de1ec7fa124eb722a37cf16d25f17c636"
+      }
+    ]
   },
   {
     "slug": "mitheshwarnath-shiva-temple-darbhanga",
@@ -1210,10 +1651,19 @@
     "latitude": 26.1696,
     "longitude": 85.909,
     "summary_en": "Neighborhood Shaiva temple located at Chunabhatti near Mitthu Mistri Chowk in Darbhanga. It draws local congregations during Mahashivratri, Shravana, Nag Panchami, and Kartik Purnima.",
-    "historical_claim": "Established in March 1949 by local artisan and patron Mitthu Mistri Thakur, after whom the temple is named and whose descendants continue to maintain the shrine.",
+    "historical_claim": "This temple was built in the 20th century, as compared to Cornerstone of the Temple, and established by \"Mitthu Mistri Thakur\" in March 1949.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mitheshwarnath_Shiva_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple was built in the 20th century, as compared to Cornerstone of the Temple, and established by \"Mitthu Mistri Thakur\" in March 1949.",
+        "source_url": "https://en.wikipedia.org/wiki/Mitheshwarnath_Shiva_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b5d198a2e3ed35fe5004be7518f7ffb679feee1972ea48696b86956472308f14"
+      }
+    ]
   },
   {
     "slug": "vardhmaneshwar-nath-mahadev-darbhanga",
@@ -1229,10 +1679,19 @@
     "latitude": 26.0858,
     "longitude": 85.9226,
     "summary_en": "Medieval Shaiva temple at Dekuli on the southern edge of Darbhanga, celebrated across Mithila for its scholarly and historical heritage. Archaeological surveys in the surrounding mound have yielded ancient pottery and antiquities.",
-    "historical_claim": "Founded in the 14th century CE and named after the celebrated Maithil scholar Vardhman Upadhyay, one of the Navaratnas at the court of King Shivasimha of Mithila.",
+    "historical_claim": "Vardhmaneshwar Nath Mahadev Mandir ( Maithili: वर्धमानेश्वर नाथ महादेव मंदिर) is a Hindu temple in the Mithila region dedicated to Lord Shiva.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vardhmaneshwar_Nath_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Vardhmaneshwar Nath Mahadev Mandir ( Maithili: वर्धमानेश्वर नाथ महादेव मंदिर) is a Hindu temple in the Mithila region dedicated to Lord Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Vardhmaneshwar_Nath_Mahadev_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "dbb8613355d1e0936c4520b8f5e7eb6aacdaaa24daf21a914b89f38475e0ad5f"
+      }
+    ]
   },
   {
     "slug": "ahalya-sthan-darbhanga",
@@ -1248,10 +1707,18 @@
     "latitude": 26.3125,
     "longitude": 85.8145,
     "summary_en": "Historic Ramayana-circuit temple in Kamtaul, Darbhanga district, marking the traditional site of Maharishi Gautama's ashram where Lord Rama liberated Ahalya. It hosts major annual pilgrimages on Ram Navami and Vivah Panchami.",
-    "historical_claim": "The present structural temple was constructed between 1662 and 1682 CE during the reigns of Darbhanga rulers Maharaja Chhatra Singh and Maharaja Rudra Singh.",
+    "historical_claim": "The temple in its present structural form was built between 1662 and 1682 during the rule of Maharaja Chhatra Singh and Maharaja Rudra Singh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ahalya_Sthan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple, in its present structural form was built between 1662 and 1682 during the rule of Maharaja Chhatra Singh and Maharaja Rudra Singh.",
+        "source_url": "https://en.wikipedia.org/wiki/Ahalya_Sthan",
+        "retrieved_at": "2026-12-20T09:18:33Z"
+      }
+    ]
   },
   {
     "slug": "prak-bodhi-temple-gaya",
@@ -1761,10 +2228,19 @@
     "latitude": 24.783778,
     "longitude": 85.003717,
     "summary_en": "Gaya Kali Bari is a prominent Shakta temple dedicated to Goddess Dakshina Kali in the Civil Lines and Durga Bari area of Gaya, situated within a kilometer of Mangla Gauri Temple. Serving both Bengali and Magahi Hindu devotees, the shrine is a focal point for daily Shakta worship, Kali Puja, Durga Puja, and Amavasya observances.",
-    "historical_claim": "Mapped in OpenStreetMap (node/13645638648) as an active Kali Bari temple located approximately 970 meters from Mangla Gauri Temple and 1 kilometer from Durga Bari in Gaya.",
+    "historical_claim": "The area is known for serving several Hindu temples dedicated to goddess Durga and usually gets crowded during the annual Durga Puja celebrations.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Durga_Bari_(Gaya)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The area is known for serving several Hindu temples dedicated to goddess Durga and usually gets crowded during the annual Durga Puja celebrations.",
+        "source_url": "https://en.wikipedia.org/wiki/Durga_Bari_(Gaya)",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a13ca000a8e37af620d92310cc40c1a261387b3097cd8db0b44cefafd79920f9"
+      }
+    ]
   },
   {
     "slug": "ramshila-temple-gaya",
@@ -1799,10 +2275,18 @@
     "latitude": 24.777327,
     "longitude": 85.009347,
     "summary_en": "Shri Vishnupad Temple is Gaya's foremost Vaishnava pilgrimage shrine on the banks of the Phalgu River, enshrining a 40-centimetre footprint of Lord Vishnu incised in basalt known as Dharmasila. It is the primary centre for Shraddha and Pind Daan ancestral rites in India, crowned by a tall octagonal shikhara and a 50-kilogram gold flag.",
-    "historical_claim": "Documented on Gaya district's official portal and Wikipedia as a major ancient Pind Daan tirtha whose present stone temple structure was rebuilt in the late 18th century under Queen Ahilyabai Holkar of Indore.",
-    "evidence_level": "B",
+    "historical_claim": "The present structure was rebuilt in 1787 by Devi Ahilya Bai Holkar, the ruler of Indore, on the banks of the Falgu river.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present day structure was rebuilt by Devi Ahilya Bai Holkar , the ruler of Indore , in 1787, on the banks of the Falgu river .",
+        "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
+        "retrieved_at": "2026-12-20T09:18:33Z"
+      }
+    ]
   },
   {
     "slug": "shiv-mandri-gaya",
@@ -1932,10 +2416,18 @@
     "latitude": 24.9214,
     "longitude": 84.0476,
     "summary_en": "Nestled against the Kaimur Hills on the outskirts of Sasaram, Maa Tara Chandi Temple is an ancient cave-and-hill shrine revered as one of the 51 Siddha Shakta Pithas. Devotees believe the right eye of Goddess Sati fell at this spot.",
-    "historical_claim": "The hillside shrine serves as an ancient regional Shakta center in Rohtas and is historically revered as the kuldevi of the Surwar Rajput lineage.",
+    "historical_claim": "Maa tara chandi is a kuldevi of the surwar rajput(gaur dynasty) who are presently living as a royal family of Namudag Mahuari state.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Tara_Chandi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Maa tara chandi is a kuldevi of the surwar rajput(gaur dynasty) who are presently living as a royal family of Namudag Mahuari state.",
+        "source_url": "https://en.wikipedia.org/wiki/Maa_Tara_Chandi_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "uchchaith-bhagawati-mandir-madhubani",
@@ -1970,10 +2462,19 @@
     "latitude": 26.3257,
     "longitude": 85.8827,
     "summary_en": "Ugna Mahadev Temple at Bhawanipur in Madhubani district is a celebrated Shaiva shrine deeply woven into Mithila's devotional heritage. According to revered tradition, Lord Shiva served the 14th-century Maithili poet-saint Vidyapati in the guise of a humble servant named Ugna and revealed his divine form at this very spot.",
-    "historical_claim": "Rooted in 14th–15th century Mithila literary and devotional history surrounding the poet Vidyapati, the temple is a major state-recognized pilgrimage site of Madhubani district.",
+    "historical_claim": "Ugna or Ugna Mahadev (उगना महादेव) is believed to be an incarnation of Shiva as the servant of his devotee, the Maithili poet Vidyapati around the 14th century in Mithila.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ugna_Mahadev",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ugna or Ugna Mahadev (उगना महादेव) is believed to be an incarnation of Shiva as the servant of his devotee, the Maithili poet Vidyapati around the 14th century in Mithila.",
+        "source_url": "https://en.wikipedia.org/wiki/Ugna_Mahadev",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5923500aee9cdc62cbdb84739f3707b509df0aa381a046f3df298ffaf55e7ebe"
+      }
+    ]
   },
   {
     "slug": "baragaon-surya-mandir-nalanda",
@@ -2046,10 +2547,19 @@
     "latitude": 25.7597,
     "longitude": 85.1925,
     "summary_en": "Budhimai Temple at Ismailpur in Vaishali district is a widely venerated Shakta shrine on the Lalganj–Vaishali road. Its annual Shravana Mela in July–August attracts tens of thousands of devotees from across Vaishali, Muzaffarpur, and Saran districts.",
-    "historical_claim": "Documented as a traditional regional Shakti shrine of Vaishali district, the temple has been a focal point of rural pilgrimage and annual fairs for generations.",
+    "historical_claim": "It is a tourist destination with a rich a cultural and of historical heritage, and is a place of worship.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Budhimai",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is a tourist destination with a rich a cultural and of historical heritage, and is a place of worship.",
+        "source_url": "https://en.wikipedia.org/wiki/Budhimai",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "229d7ece3eb6c81c37476b2c8a988c26b894d67b4ab955d98904b4c31a41695d"
+      }
+    ]
   },
   {
     "slug": "mahavir-balaji-temple-karharia-banka",
@@ -2065,10 +2575,18 @@
     "latitude": 25.24,
     "longitude": 86.58,
     "summary_en": "Shri Shri 1008 Siya-Ram Bhakt Mahavir Balaji Mandir at Karharia in Banka district is a noted Hanuman temple serving the Anga region of eastern Bihar. Devotees gather especially on Tuesdays, Saturdays, Hanuman Jayanti, and Ram Navami.",
-    "historical_claim": "Established and maintained by local Vaishnava-Hanuman devotee communities in Karharia, Banka district as a regional devotional centre.",
-    "evidence_level": "C",
+    "historical_claim": "The temple's first mahant was Shri Ganesh Puri ji Maharaj.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahavir_Balaji_Temple_Karharia",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple's first mahant was Shri Ganesh Puri ji Maharaj.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahavir_Balaji_Temple_Karharia",
+        "retrieved_at": "2026-12-20T09:18:33Z"
+      }
+    ]
   },
   {
     "slug": "mahendra-nath-temple-mehdar-siwan",
@@ -2084,10 +2602,19 @@
     "latitude": 25.815278,
     "longitude": 84.732222,
     "summary_en": "Mahendra Nath Temple, widely known as Mehdar Dham, is the largest Shiva temple complex in northwestern Bihar, situated on the banks of Kamaldah Lake in Mehdar village of Siswan block, Siwan district. Pilgrims from across Bihar and neighbouring Uttar Pradesh visit in large numbers during Shravan and Maha Shivaratri to offer sacred water upon the Shivalinga.",
-    "historical_claim": "Documented on the official Siwan district portal (siwan.nic.in) and Wikipedia as a 17th-century Shaiva temple built by King Mahendravir Vikram Sahdev of Nepal.",
+    "historical_claim": "Pleased with this, King Mahendra built a temple there and expanded the pond to 52 bighas.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mahendra_Nath_Temple,_Siwan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Pleased with this, King Mahendra built a temple there and expanded the pond to 52 bighas.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahendra_Nath_Temple,_Siwan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5a8ca5ffa7deac423142957455b51d3db5f24ba2cbd372eb1e92624e1d5ba4dc"
+      }
+    ]
   },
   {
     "slug": "jaimangla-garh-temple-begusarai",
@@ -2122,10 +2649,19 @@
     "latitude": 25.12694,
     "longitude": 86.23428,
     "summary_en": "Shringi Rishi Dham is a scenic hill-foot Hindu pilgrimage shrine in Suryagarha block of Lakhisarai district, Bihar, surrounded by forested hills, seasonal waterfalls, and natural ponds. Devotees bathe in the natural hot-water spring known as Sita Kund and perform mundan (tonsure) ceremonies here upon the fulfilment of vows.",
-    "historical_claim": "Documented on Wikipedia and Wikidata (Q130218597) as an established hill-foot pilgrimage centre in Lakhisarai traditionally associated with the Vedic sage Shringi Rishi.",
+    "historical_claim": "On the advice of Guru Vashishtha, King Dasharath had the tonsure ceremony of his four sons Rama, Bharata, Laxman and Shatrughna performed at the ashram of Rishi Singh.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sringri_Rishi_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On the advice of Guru Vashishtha, King Dasharath had the tonsure ceremony of his four sons Rama, Bharata, Laxman and Shatrughna performed at the ashram of Rishi Singh.",
+        "source_url": "https://en.wikipedia.org/wiki/Sringri_Rishi_Dham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c615fe1d60490288af2bd2cfbd3650378882862fb43a6ec680a830786d5cb95c"
+      }
+    ]
   },
   {
     "slug": "naulakha-mandir-begusarai",
@@ -2141,10 +2677,19 @@
     "latitude": 25.409167,
     "longitude": 86.149444,
     "summary_en": "Naulakha Mandir is a prominent Hindu temple in Begusarai district, Bihar, dedicated primarily to Lord Rama and Goddess Sita. Known regionally for its ornate architecture and devotional heritage, the temple draws devotees across Begusarai especially during Ram Navami and Vivah Panchami.",
-    "historical_claim": "Documented on Wikipedia and Wikidata (Q139890861) as a recognized Rama-Sita shrine in Begusarai district of Bihar.",
+    "historical_claim": "The Naulakha Mandir was built by Saint Mahavir Das in 1953.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Naulakha_Mandir,_Begusarai",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Naulakha Mandir was built by Saint Mahavir Das in 1953.",
+        "source_url": "https://en.wikipedia.org/wiki/Naulakha_Mandir,_Begusarai",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "83126df888137bcd7a91068b3d97944e37e250062f57609a59876ff152af1377"
+      }
+    ]
   },
   {
     "slug": "radheshyam-temple-begusarai",
@@ -2160,10 +2705,19 @@
     "latitude": 25.698889,
     "longitude": 86.161944,
     "summary_en": "Radheshyam Temple (Radha Shyam Mandir) is a historic 19th-century Vaishnava shrine in Begusarai district, Bihar, dedicated to Lord Krishna and Goddess Radha. The temple is regionally noted for its distinctive architectural fusion and its collection of traditional painted murals.",
-    "historical_claim": "Documented on Wikipedia as a historic 19th-century Radha-Krishna shrine preserved in Begusarai district.",
+    "historical_claim": "The Radheshyam temple was commissioned in 1857 by Shyam Kumari, a female noblewoman of the Ulaw estate, a zamindari estate which ruled Ulao and adjacent areas.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Radheshyam_Temple,_Begusarai",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Radheshyam temple was commissioned in 1857 by Shyam Kumari, a female noblewoman of the Ulaw estate, a zamindari estate which ruled Ulao and adjacent areas.",
+        "source_url": "https://en.wikipedia.org/wiki/Radheshyam_Temple,_Begusarai",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4e09f3a02f538e173ca107b6b7e02e647e555fcc50745e61a631d42b443a7861"
+      }
+    ]
   },
   {
     "slug": "gajana-dham-aurangabad",
@@ -2179,10 +2733,19 @@
     "latitude": 24.505962,
     "longitude": 84.089545,
     "summary_en": "Gajana Dham is a revered Shakti pilgrimage temple on the bank of the Karbar River in Nabinagar block of Aurangabad district, Bihar, near the Jharkhand border. Recognized locally as a Shakti Peeth, it hosts the annual Gajana Mahotsav in the month of Chaitra along with traditional Ramleela and Devi worship.",
-    "historical_claim": "Wikipedia records that while the site preserves older sculptural remains from the Kharwar and medieval periods, the present temple structure was renovated in 1965 by Jagannath Singh (Tyagi).",
+    "historical_claim": "Although the temple is very old, it was renovated by Jagannath Singh alias Tyagi 60 years back in 1965.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gajana_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Although the temple is very old, it was renovated by Jagannath Singh alias Tyagi 60 years back in 1965.",
+        "source_url": "https://en.wikipedia.org/wiki/Gajana_Dham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "407c6e5567a8cfadc3e4c05544ccc1404fdebb62835a2677b937696edcfcd898"
+      }
+    ]
   },
   {
     "slug": "gangeshwar-asthan-darbhanga",
@@ -2198,10 +2761,19 @@
     "latitude": 26.290991,
     "longitude": 85.719397,
     "summary_en": "Baba Gangeshwar Nath Temple, locally known as Gangeshwar Asthan, is a historic Shiva lingam shrine in the western part of Ratanpur Abhiman in Darbhanga district, Bihar. Set beside the Rajkhani Pokhar tank and administered by the Baba Gangeshwarnath Tirth Chetra, it draws pilgrims from across Mithila.",
-    "historical_claim": "According to regional historical accounts cited on Wikipedia, Gangadeva, son of Karnata dynasty ruler Nanyadeva, installed the Shiva lingam and excavated Rajkhani Pokhar between 1160 and 1170 CE during his military campaign against Ballala Sena.",
+    "historical_claim": "According to historical records, between 1160 and 1170 CE, Gangadeva, the son of King Nanyadeva, established a Shiva Lingam in the dense forests of Ratanpur Abhiman during his military preparations.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gangeshwar_Asthan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to historical records, between 1160 and 1170 CE, Gangadeva, the son of King Nanyadeva, established a Shiva Lingam in the dense forests of Ratanpur Abhiman during his military preparations.",
+        "source_url": "https://en.wikipedia.org/wiki/Gangeshwar_Asthan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c69f016d9e02a7e5efd4a54cd3c53ccec4d39ac05e2c0867b98050cd0777c8df"
+      }
+    ]
   },
   {
     "slug": "maa-ratneshwari-temple-darbhanga",
@@ -2217,10 +2789,19 @@
     "latitude": 26.292112,
     "longitude": 85.741444,
     "summary_en": "Maa Ratneshwari Temple, locally known as Durga Asthan, is a revered Shakta shrine in the eastern part of Ratanpur Abhiman in Darbhanga district, Bihar, dedicated to Goddess Durga in her Lakshmi Swarupa form. Worship centers on a sacred pindi without animal sacrifice, drawing large crowds from Mithilanchal and Nepal during Shardiya Navaratri.",
-    "historical_claim": "Historical tradition attributes the original shrine to Ratna Sen, great-grandson of Sena dynasty king Keshava Sena, who migrated to Mithilanchal and built a fort beside the Durga temple, later re-established by Baba Bam Bholi Das.",
+    "historical_claim": "The temple is dedicated to Maa Durga in her Lakshmi Swarupa form and has been a site of religious significance for centuries.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Ratneshwari_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Maa Durga in her Lakshmi Swarupa form and has been a site of religious significance for centuries.",
+        "source_url": "https://en.wikipedia.org/wiki/Maa_Ratneshwari_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a9a13f407959257365e1b904067d49c0ef65f99974efe40301956c55a2adf24d"
+      }
+    ]
   },
   {
     "slug": "kusheshwar-asthan-darbhanga",
@@ -2274,10 +2855,19 @@
     "latitude": 24.651453,
     "longitude": 84.421677,
     "summary_en": "Patalganga Math, also known as Patalganga Dham, is a historic Hindu monastery and pilgrimage site located in the Deo block of Aurangabad district, Bihar, near the famous Deo Sun Temple. Devotees visit the math and its sacred water source as part of regional pilgrimage circuits in southern Bihar.",
-    "historical_claim": "According to local historical accounts on Wikipedia, the monastery is over 300 years old, founded by Baba Gyaninand Brahmachari from Naimisharanya and constructed by Bhishma Dev Narayan Singh.",
+    "historical_claim": "It was founded by Baba Gyaninand Brahmachari.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Patalganga_Math",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was founded by Baba Gyaninand Brahmachari.",
+        "source_url": "https://en.wikipedia.org/wiki/Patalganga_Math",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "82bc06fbe22cdd1c069510aa61e7fec5044c67c80c69539329e182c72150078d"
+      }
+    ]
   },
   {
     "slug": "kalpavriksha-dham-aurangabad",
@@ -2293,10 +2883,19 @@
     "latitude": 24.572823,
     "longitude": 84.296751,
     "summary_en": "Kalpavriksha Dham, also known as Shree Krishnapuri Thakurbadi, is a Hindu monastery and temple complex on the east bank of the Batane River at Kishunpur near Parta in Kutumba block, Aurangabad district, Bihar. Named after its revered Kalpavriksha tree, the complex houses a main temple dedicated to Rama, Sita, and Lakshmana.",
-    "historical_claim": "According to the temple's chief priest Dasharath Das Naga as cited on Wikipedia, the Rama-Sita-Lakshmana temple was constructed roughly nine decades before 2024 by Munshi Shyam Das of the Bengali Estate after a vow made beneath the Kalpavriksha tree.",
+    "historical_claim": "After the wish was fulfilled, the estate built a temple dedicated to Rama, Sita and Lakshmana, about 90 years before 2024.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kalpavriksha_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "After the wish was fulfilled, the estate built a temple dedicated to Rama, Sita and Lakshmana, about 90 years before 2024.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalpavriksha_Dham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7de6c2bb9c27a7036c705e1f4781d992d5a8a7ed96c572c86c075218520a8051"
+      }
+    ]
   },
   {
     "slug": "parshuram-mandir-mokama-patna",
@@ -2312,10 +2911,19 @@
     "latitude": 25.395805,
     "longitude": 85.922064,
     "summary_en": "Parshuram Mandir in Mokama, Patna district, Bihar, is a revered temple dedicated to Lord Parashurama, the sixth avatar of Vishnu. It is renowned for hosting the seven-day Parshuram Mahotsav and Parshuram Utsav Mela on Parashurama Jayanti, which holds state festival status in Bihar.",
-    "historical_claim": "Local Hindu tradition identifies the Mokama temple site as the Treta Yuga penance ground of Lord Parashurama, and its annual Parshuram Utsav Mela is recognized as a Bihar state festival.",
+    "historical_claim": "Parshuram Mandir ( Devanagari: परशुराम मंदिर) in Mokama is an ancient temple dedicated to Lord Parshuram in Hinduism.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Parshuram_Mandir,_Mokama",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Parshuram Mandir ( Devanagari: परशुराम मंदिर) in Mokama is an ancient temple dedicated to Lord Parshuram in Hinduism.",
+        "source_url": "https://en.wikipedia.org/wiki/Parshuram_Mandir,_Mokama",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "137ed53a219f4fc43cd7943ba1de53b2543f1cbf23bc1f23ebeb25c35995cdaa"
+      }
+    ]
   },
   {
     "slug": "umga-sun-temple-aurangabad",
@@ -2331,10 +2939,19 @@
     "latitude": 24.638723,
     "longitude": 84.560713,
     "summary_en": "Umga Sun Temple (Umga Surya Mandir) is a historic stone temple dedicated to Lord Surya perched on the Umga Hills near Madanpur in Aurangabad district, Bihar. Revered alongside the Deo Surya Mandir as one of Bihar's foremost Sun shrines, it draws massive congregations of devotees during Chhath Puja.",
-    "historical_claim": "Documented as part of the historic hilltop temple complex at Umga in Aurangabad district and widely revered in Bihar's Saura pilgrimage tradition alongside Deo Surya Mandir.",
+    "historical_claim": "The temple is a Sun shrine, dedicated to Lord Sun for Chhath Puja.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Umga_Sun_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is a Sun shrine, dedicated to Lord Sun for Chhath Puja.",
+        "source_url": "https://en.wikipedia.org/wiki/Umga_Sun_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "02073ee87e43f602e90ff87ffd5a32205b6394d73bd3b3fc2ceae8da618a844d"
+      }
+    ]
   },
   {
     "slug": "aami-mandir-ambika-bhawani-saran",
@@ -2350,10 +2967,19 @@
     "latitude": 25.751495,
     "longitude": 84.969836,
     "summary_en": "Aami Mandir, also known as Ambika Bhawani Temple, is a major Shakta pilgrimage shrine located at Ami village in Dighwara block of Saran district, Bihar. Revered regionally as a Shakta Peetha dedicated to Goddess Sati, the temple draws large numbers of pilgrims during Navaratri and throughout the year.",
-    "historical_claim": "Revered in Bihar's Shakta tradition as a Shakta Peetha dedicated to Goddess Ambika Bhawani at Ami in Saran district, noted in regional pilgrimage accounts.",
+    "historical_claim": "Aami Mandir, also known as Ambika Bhawani Temple, is considered as a Shakta pitha.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Aami_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Aami Mandir, also known as Ambika Bhawani Temple, is considered as a Shakta pitha.",
+        "source_url": "https://en.wikipedia.org/wiki/Aami_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7935309dc42717923220bcccbe56999167db6fa5ff32f63de640bcf91ff0e18e"
+      }
+    ]
   },
   {
     "slug": "ramchaura-mandir-hajipur-vaishali",
@@ -2369,10 +2995,19 @@
     "latitude": 25.69057,
     "longitude": 85.209035,
     "summary_en": "Ramchaura Mandir is a historic Hindu temple dedicated to Lord Rama in the Rambhadra neighbourhood of Hajipur, Vaishali district, Bihar. Footprints attributed to Rama are worshipped as the central icon, and the temple hosts a prominent annual Rama Navami fair.",
-    "historical_claim": "Local Ramayana tradition holds that Lord Rama halted at Ramchaura on his journey to Janakpur, and archaeological objects excavated from the Ramchaura site are preserved at the Patna Museum.",
+    "historical_claim": "Dedicated to the god Rama, it is located at Rambhadra near Helabazar.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ramchaura_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to the god Rama, it is located at Rambhadra near Helabazar.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramchaura_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d111810e3b77546ea1f5e2977991c3835e1e20025a5fb20f2fdb2350d94c8e20"
+      }
+    ]
   },
   {
     "slug": "purandevi-mandir-purnia",
@@ -2388,10 +3023,19 @@
     "latitude": 25.778,
     "longitude": 87.476,
     "summary_en": "Purandevi Mandir is a renowned Siddhapeeth Shakti shrine dedicated to Goddess Purandevi (Bhagwati) in Purnia, Bihar. Revered in the Mithila-Seemanchal region as an abode associated with the ten Mahavidyas, the temple is a major centre for Navaratri worship as well as mundan and marriage sanskars.",
-    "historical_claim": "Recognised in Mithila's Shakta tradition as a longstanding Siddhapeeth dedicated to Goddess Purandevi in Purnia, closely linked with the city's cultural identity.",
+    "historical_claim": "Purandevi Mandir ( Maithili: पूरण देवी मंदिर) is a Hindu shrine dedicated to Goddess Bhagwati in the Mithila region of the Indian subcontinent.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Purandevi_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Purandevi Mandir ( Maithili: पूरण देवी मंदिर) is a Hindu shrine dedicated to Goddess Bhagwati in the Mithila region of the Indian subcontinent.",
+        "source_url": "https://en.wikipedia.org/wiki/Purandevi_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "da3df858a034a672aaf8e3adf221df2e78e1025284c351940a83ef950737b16e"
+      }
+    ]
   },
   {
     "slug": "girija-sthan-phulhar-madhubani",
@@ -2407,10 +3051,19 @@
     "latitude": 26.3509,
     "longitude": 85.543,
     "summary_en": "Girija Sthan (Girija Devi Mandir) is a celebrated Ramayana-associated Shakti temple at Phulhar village in Harlakhi block of Madhubani district, Bihar. It is one of the fifteen major stops of the Mithila Madhya Parikrama and is included in the Government of India's Ramayana Circuit.",
-    "historical_claim": "Ramayana tradition identifies Phulhar's Baag Taraag Pushpavatika as the royal garden where Sita worshipped King Janaka's kuldevi Girija Devi, and the shrine is officially recognised on the Ramayana Circuit.",
+    "historical_claim": "The temple of Girija Devi might have been several times constructed at different time period.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Girija_Sthan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple of Girija Devi might have been several times constructed at different time period.",
+        "source_url": "https://en.wikipedia.org/wiki/Girija_Sthan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b76059dec85db44d4498a011b7714301262603b612cde03acdc9151736731a00"
+      }
+    ]
   },
   {
     "slug": "sankat-mochan-mandir-nawada",
@@ -2426,10 +3079,19 @@
     "latitude": 24.886667,
     "longitude": 85.543333,
     "summary_en": "Sankat Mochan Mandir is a prominent urban Hindu temple dedicated to Lord Hanuman in Nawada, Bihar. Attracting large numbers of daily devotees from across Nawada district, the shrine is a major focal point for Tuesday and Saturday worship, Ram Navami, and Hanuman Jayanti.",
-    "historical_claim": "Documented on Wikipedia as a major active Hanuman temple in Nawada town serving thousands of daily devotees across the district.",
+    "historical_claim": "The temple is dedicated to Hanuman, and attracts thousands of devotees each day.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sankat_Mochan_Mandir_Nawada",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Hanuman, and attracts thousands of devotees each day.",
+        "source_url": "https://en.wikipedia.org/wiki/Sankat_Mochan_Mandir_Nawada",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1acbf9cb12eac80070653c39ef2dc23a9392f4b91f36e10a2d0a18a85a380e74"
+      }
+    ]
   },
   {
     "slug": "brahmayoni-hill-temple-gaya",
@@ -2464,10 +3126,19 @@
     "latitude": 24.76603,
     "longitude": 83.80725,
     "summary_en": "Gupta Dham, also known as Gupteshwar Cave Temple, is a celebrated natural limestone cave shrine dedicated to Lord Shiva in the Kaimur hills of Rohtas district, Bihar. Inside the deep cavern, devotees worship a naturally formed stalagmite Shivalinga known as Gupteshwar Mahadev, with major pilgrim gatherings occurring during Shravan, Basant Panchami, and Maha Shivaratri.",
-    "historical_claim": "Documented by the District Administration of Rohtas (rohtas.nic.in) and Bihar District Census records as a major Shaiva cave pilgrimage site in the Kaimur Range associated with Puranic legends of Shiva and Bhasmasura.",
+    "historical_claim": "A small rock made of lime deposits in the form of Shivling is called Gupteshwar Mahadev.",
     "evidence_level": "B",
     "source_url": "https://rohtas.nic.in/tourist-place/gupta-dham/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A small rock made of lime deposits in the form of Shivling is called Gupteshwar Mahadev.",
+        "source_url": "https://rohtas.nic.in/tourist-place/gupta-dham/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "895b9a7fd7df198dbe06068377c57d424f50c1f5b674ad363b7e2fda166e5fce"
+      }
+    ]
   },
   {
     "slug": "dekuli-dham-bhuvaneshwar-nath-sheohar",
@@ -2486,7 +3157,15 @@
     "historical_claim": "Documented in Mithila regional gazetteers and Wikipedia as a historic Shaiva pilgrimage centre in Sheohar district associated in local tradition with the Mahabharata and Ramayana narratives.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Dekuli_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Dekuli_Dham",
+        "quote": "According to the English Gazette published in 1956, Dekuli Dham is situated between the Pashupatinath of Nepal and the Harihar Kshetra of India.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "haleshwar-sthan-sitamarhi",
@@ -2502,10 +3181,19 @@
     "latitude": 26.633885,
     "longitude": 85.484895,
     "summary_en": "Haleshwar Sthan is an ancient Hindu pilgrimage site dedicated to Lord Shiva located about 7 km northwest of Sitamarhi town in Girmisani village, Bihar. Recognised on the Mithila Ramayana circuit, the temple sees major festivals during Shravan, Janaki Navami, Vivah Panchami, and Maha Shivaratri.",
-    "historical_claim": "Recognised by the Government of India's Press Information Bureau as a Bihar Ramayana circuit destination; local Mithila tradition holds that King Siradhwaja Janaka consecrated the Shivalinga here prior to the Haleshthi Yajna.",
+    "historical_claim": "The present temple at the legendary site was built around in the 17th century CE.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Haleshwar_Sthan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present temple at the legendary site was built around in the 17th century CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Haleshwar_Sthan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e23a573e0a25006514e31fa3aea05dbc796bba7cae52901b4a6814e9cc9ac25c"
+      }
+    ]
   },
   {
     "slug": "manokamna-mandir-kamtaul-madhubani",
@@ -2521,10 +3209,19 @@
     "latitude": 26.574887,
     "longitude": 85.897682,
     "summary_en": "Manokamna Mandir is a revered Mithila Hindu temple located in Kamtaul village of Harlakhi block in Madhubani district, Bihar, near Phulhar and Girija Sthan. Dedicated to Baba Manokamna Nath Mahadev, the shrine draws devotees from across Mithila and bordering Nepal, especially during Shravan Somvar and Ramayana-circuit pilgrimages.",
-    "historical_claim": "Documented in regional Mithila tradition and Wikipedia as a Ramayana-associated Shaiva shrine in Harlakhi block, Madhubani, linked by local lore to Goddess Sita's devotional prayers before her marriage to Lord Rama.",
+    "historical_claim": "Manokamna Mandir ( Maithili: मनोकामना मंदिर ) is an ancient Hindu temple located at Kamtaul village of Harlakhi block in Madhubani district of Mithila region in Bihar, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Manokamna_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Manokamna Mandir ( Maithili: मनोकामना मंदिर ) is an ancient Hindu temple located at Kamtaul village of Harlakhi block in Madhubani district of Mithila region in Bihar, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Manokamna_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7e3f4fbc7bad5a879adb0c978e9d70846f9c3e180ed82706bdf874127e05c39e"
+      }
+    ]
   },
   {
     "slug": "basuki-nath-mahadev-mandir-madhubani",
@@ -2540,10 +3237,19 @@
     "latitude": 26.591068,
     "longitude": 85.838179,
     "summary_en": "Basuki Nath Mahadev Mandir is a historic Shaiva temple standing on the bank of Chaudhary Pokhair in Basuki Bihari North village, Madhwapur block, Madhubani district, Bihar. Shaded by an old sacred Pipal tree, the temple is a lively regional centre of worship during Maha Shivaratri, Shravan, and Chhath Puja.",
-    "historical_claim": "Documented in Wikipedia and local Maithil accounts as a temple more than 150 years old built by the local Chaudhary Maithil Brahmin family beside Chaudhary Pokhair in Madhwapur block.",
+    "historical_claim": "It is one of the oldest temples in the area and was built by the Chaudhary family, who were Maithil Brahmins and very devoted to Shiva.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Basuki_Nath_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the oldest temples in the area and was built by the Chaudhary family, who were Maithil Brahmins and very devoted to Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Basuki_Nath_Mahadev_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7a2813244fb6e1d68f887f1fd7f332b76651ca83b334120dec7952641a86955a"
+      }
+    ]
   },
   {
     "slug": "sita-kund-gaya",
@@ -2559,10 +3265,19 @@
     "latitude": 24.775329,
     "longitude": 85.014628,
     "summary_en": "Sita Kund is a revered pilgrimage shrine on the eastern bank of the Falgu River directly opposite the Vishnupad Temple in Gaya, Bihar. Its sanctum depicts Goddess Sita offering sand pindas to King Dasharatha's hand emerging from the earth, making it a key stop during Pitru Paksha shradh rituals.",
-    "historical_claim": "Documented by Bihar Tourism (tourism.bihar.gov.in) as a principal Gaya pilgrimage vedi, Sita Kund is traditionally associated with Goddess Sita performing pind-daan for King Dasharatha with Falgu river sand.",
+    "historical_claim": "The idol here beautifully depicts Sita devi offering the pinda with sand balls of river Phalguni(now called as phalgu) & hand of King Dashrath appearing from the earth to accept the daan.",
     "evidence_level": "B",
     "source_url": "https://tourism.bihar.gov.in/en/destinations/gaya/sita-kund",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The idol here beautifully depicts Sita devi offering the pinda with sand balls of river Phalguni(now called as phalgu) & hand of King Dashrath appearing from the earth to accept the daan.",
+        "source_url": "https://tourism.bihar.gov.in/en/destinations/gaya/sita-kund",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "198d2e0f80641a38aabe84a4454758bebe83d45a0b4930345b3c12a29278e599"
+      }
+    ]
   },
   {
     "slug": "prachin-shiv-mandir-bharatpura-patna",
@@ -2578,10 +3293,18 @@
     "latitude": 25.326944,
     "longitude": 84.800556,
     "summary_en": "Prachin Shiv Mandir is a well-known historic Shiva temple situated in Bharatpura village of Patna district, Bihar. Devotees from surrounding villages gather every Monday and in large numbers during Mahashivaratri for bhajan sandhya, jalabhishek, and community bhandaras.",
-    "historical_claim": "Documented on Hindi Wikipedia with verified village coordinates in Bharatpura, Patna district, the shrine is locally revered as an ancient wish-fulfilling Shiva temple.",
+    "historical_claim": "पटना के भरतपुरा गांव में शिव जी का एक प्राचीन मंदिर स्थित है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%9A%E0%A5%80%E0%A4%A8_%E0%A4%B6%E0%A4%BF%E0%A4%B5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A4%BE_%E0%A4%AC%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "पटना के भरतपुरा गांव में शिव जी का एक प्राचीन मंदिर स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%9A%E0%A5%80%E0%A4%A8_%E0%A4%B6%E0%A4%BF%E0%A4%B5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A4%BE_%E0%A4%AC%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kalyaneshwar-mahadev-mandir-madhubani",
@@ -2597,10 +3320,19 @@
     "latitude": 26.6019,
     "longitude": 85.9942,
     "summary_en": "Kalyaneshwar Mahadev Mandir is a major ancient Shiva temple in Kalna village of Harlakhi block, Madhubani district, Bihar, forming an essential station on the 15-day Mithila Madhya Parikrama pilgrimage circuit. During Shravan, vast numbers of devotees carry holy water from the Kamla River at Jaynagar to perform jalabhishek here.",
-    "historical_claim": "According to Mithila tradition recorded on Wikipedia, the Shivling at Kalyaneshwar Mahadev is one of four directional Shiva shrines established around Janakpur by King Janaka.",
+    "historical_claim": "Kalyaneshwar Mahadev Mandir ( Maithili: कल्याणेश्वर महादेव मंदिर) was established by King Janaka in Mithila.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kalyaneshwar_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kalyaneshwar Mahadev Mandir ( Maithili: कल्याणेश्वर महादेव मंदिर) was established by King Janaka in Mithila.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalyaneshwar_Mahadev_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d1b1b133ad0358c1e2187f867acbdb0abdbfe96896343c08e25908f002365642"
+      }
+    ]
   },
   {
     "slug": "shilanath-mahadev-mandir-madhubani",
@@ -2616,10 +3348,19 @@
     "latitude": 26.57244,
     "longitude": 86.11277,
     "summary_en": "Shilanath Mahadev Mandir is an ancient Mithila Shiva temple situated on the outskirts of Jainagar in Madhubani district, Bihar, near the Kamla River. It is an important regional Shaiva pilgrimage center visited heavily during Shravan and Mahashivaratri.",
-    "historical_claim": "Cited on Wikipedia as being mentioned in the Mithila Mahatmya section of the Brihad Vishnu Purana, the temple is an ancient sacred site of the Mithila region.",
+    "historical_claim": "The Shilanath Mahadev Mandir ( Maithili: शिलानाथ महादेव मंदिर) is an ancient temple in the Mithila region of India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shilanath_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Shilanath Mahadev Mandir ( Maithili: शिलानाथ महादेव मंदिर) is an ancient temple in the Mithila region of India.",
+        "source_url": "https://en.wikipedia.org/wiki/Shilanath_Mahadev_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a033928f32f1046043edfe25390a34b7dde27349fdf02c7bf73e74ea0b494920"
+      }
+    ]
   },
   {
     "slug": "maa-jaleshwari-mandir-bhagalpur",
@@ -2635,10 +3376,18 @@
     "latitude": 25.426417,
     "longitude": 86.997667,
     "summary_en": "Maa Jaleshwari Mandir is a revered Shakta pilgrimage shrine situated on the banks of the Kosi River in Bhawanpura, Bhagalpur district, Bihar. Dedicated to Maa Jaleshwari, a form of Goddess Durga venerated as the goddess of water, the temple draws devotees from across eastern Bihar during Navaratri and regional fairs.",
-    "historical_claim": "Documented on Hindi Wikipedia with verified coordinates on the Kosi riverbank at Bhawanpura, the shrine preserves a venerated riverside idol of Goddess Jaleshwari.",
+    "historical_claim": "माँ जलेश्वरी मंदिर एक शक्ति मंदिर है जो भारत के बिहार राज्य में भवनपुरा, भागलपुर में कोसी नदी के तट पर स्थित है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%BE%E0%A4%81_%E0%A4%9C%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "माँ जलेश्वरी मंदिर एक शक्ति मंदिर है जो भारत के बिहार राज्य में भवनपुरा, भागलपुर में कोसी नदी के तट पर स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%BE%E0%A4%81_%E0%A4%9C%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "dhaneshwar-nath-mahadev-mandir-madhubani",
@@ -2654,10 +3403,25 @@
     "latitude": 26.2564,
     "longitude": 86.2909,
     "summary_en": "Dhaneshwar Nath Mahadev Mandir, also known as Gaurishankar Mahadev Sthan, is a historic Shiva temple in Belarahi village of the Jhanjharpur subdivision, Madhubani district, Bihar. Locally revered as Baba Dhaneshwar Nath, the shrine hosts major gatherings during Mahashivaratri and the month of Shravan.",
-    "historical_claim": "According to Wikipedia, the present temple structure at Belarahi in Jhanjharpur subdivision was constructed in 1844 CE.",
-    "evidence_level": "C",
+    "historical_claim": "Its present architecture was built in the year 1844.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dhaneshwar_Nath_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Its present architecture was built in the year 1844.",
+        "source_url": "https://en.wikipedia.org/wiki/Dhaneshwar_Nath_Mahadev_Mandir",
+        "retrieved_at": "2026-12-20T09:18:35Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Its present architecture was built in the year 1844.",
+        "source_url": "https://en.wikipedia.org/wiki/Dhaneshwar_Nath_Mahadev_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "76fca310f10314cb3acf244a1e767c311a3cd5e1ca84a1d584495d835bb3c0d9"
+      }
+    ]
   },
   {
     "slug": "amneswarnath-mahadev-mandir-sitamarhi",
@@ -2673,10 +3437,19 @@
     "latitude": 26.5844,
     "longitude": 85.6767,
     "summary_en": "Amneswarnath Mahadev Mandir is a revered Shiva temple situated on the bank of the Sanghi River in Amana village of Sursand block, Sitamarhi district, Bihar. Locally called Baba Amneshwar Nath Mahadev Mandir, it is a significant Mithila Shaiva center during Shravan and Mahashivaratri.",
-    "historical_claim": "Recorded on Wikipedia in Sursand block of Sitamarhi district, local Ramayana tradition attributes the shrine's antiquity to the Treta Yuga.",
+    "historical_claim": "Amneswarnath Mahadev Mandir ( Maithili: अमनेश्वरनाथ महादेव मंदिर ) is an ancient temple dedicated to Lord Shiva in the Mithila region of the Indian subcontinent.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Amneswarnath_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Amneswarnath Mahadev Mandir ( Maithili: अमनेश्वरनाथ महादेव मंदिर ) is an ancient temple dedicated to Lord Shiva in the Mithila region of the Indian subcontinent.",
+        "source_url": "https://en.wikipedia.org/wiki/Amneswarnath_Mahadev_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9259f218b9fc677e440af6d3df4cbe0828433fc5aee28c711add6b5b332a28f4"
+      }
+    ]
   },
   {
     "slug": "hareshwar-nath-mahadev-mandir-madhubani",
@@ -2692,10 +3465,19 @@
     "latitude": 26.12501,
     "longitude": 86.43208,
     "summary_en": "Hareshwar Nath Mahadev Mandir is an ancient Shiva temple situated on the bank of the Bhutahi-Balan River in Dwalakh village of Madhubani district, Bihar. Serving devotees across the Mithila plains, the riverside shrine is especially active during Shravan and Mahashivaratri.",
-    "historical_claim": "Documented on Wikipedia at Dwalakh village along the Bhutahi-Balan River, the temple is an old regional Shaiva shrine of Mithila.",
+    "historical_claim": "It was built between 1858 AD and 1869 AD under the supervision of the then Chief Executive Officer, Shree Jhuna Lal Shah of the Kingdom.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Hareshwar_Nath_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built between 1858 AD and 1869 AD under the supervision of the then Chief Executive Officer, Shree Jhuna Lal Shah of the Kingdom.",
+        "source_url": "https://en.wikipedia.org/wiki/Hareshwar_Nath_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "db0341eed6df66da4bf1934b0f19935bec53ad481fbca478f3647a97af47ead1"
+      }
+    ]
   },
   {
     "slug": "manokamna-temple-darbhanga",
@@ -2749,10 +3531,19 @@
     "latitude": 25.831535,
     "longitude": 86.582289,
     "summary_en": "Maa Vishhari Sthan (Diwari Sthan) is a historic Shakta temple complex in Diwari village of Saharsa district, Bihar, dedicated to Goddess Vishhari, an incarnation of the serpent goddess Manasa. Revered across the Kosi and Mithila regions as a Siddha Peetha for protection against snakebites, the shrine houses five sister deities and attracts pilgrims from Bihar, West Bengal, and Nepal.",
-    "historical_claim": "Regional historical tradition and Wikipedia records associate the shrine's endowment with land grants made centuries ago by the Rajbaneli estate for its upkeep.",
+    "historical_claim": "Funded by the Bihar government, the temple was re-constructed and reopened in September 2024.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Vishhari_Sthan_Diwari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Funded by the Bihar government, the temple was re-constructed and reopened in September 2024.",
+        "source_url": "https://en.wikipedia.org/wiki/Maa_Vishhari_Sthan_Diwari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8fbceb2971e121298fa815c959db6e33219ac3fb9c32a846b2f5bd0b892476a0"
+      }
+    ]
   },
   {
     "slug": "murali-manohar-mandir-madhubani",
@@ -2768,10 +3559,19 @@
     "latitude": 26.35853,
     "longitude": 86.07371,
     "summary_en": "Murali Manohar Mandir is an iconic 19th-century Vaishnava temple dedicated to Lord Krishna at Babu Saheb Chowk in Madhubani, Bihar. Historically renowned for its traditional ashtadhatu Krishna icons and Mithila devotional heritage, the temple remains a cherished center for Janmashtami and daily Vaishnava worship in the town.",
-    "historical_claim": "Documented in regional Mithila histories as having been constructed between 1850 and 1860 CE under the patronage of Prince Kirti Singh of the Darbhanga Raj.",
+    "historical_claim": "The iconic temple Murali Manohar Mandir was built by the prince Kirti Singh of the Raj Darbhanga.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Murali_Manohar_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The iconic temple Murali Manohar Mandir was built by the prince Kirti Singh of the Raj Darbhanga.",
+        "source_url": "https://en.wikipedia.org/wiki/Murali_Manohar_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "da01c500a0721bf6cb07b383d37370cb6275cbcd71cc9efede311153e3f9d165"
+      }
+    ]
   },
   {
     "slug": "rajnagar-kali-mandir-madhubani",
@@ -2787,10 +3587,19 @@
     "latitude": 26.3958,
     "longitude": 86.1608,
     "summary_en": "Rajnagar Kali Mandir is a striking white-marble Shakta temple situated within the historic Rajnagar Palace complex in Madhubani district, Bihar. Dedicated to Goddess Kali, the kuldevi of the Darbhanga royal family, the temple's luminous marble architecture survived the devastating 1934 Nepal–Bihar earthquake and remains a landmark of Mithila heritage.",
-    "historical_claim": "Built during the reign of Maharajadhiraja Rameshwar Singh of Darbhanga Raj as the royal family's Kuldevi Kali shrine within the Navlakha (Rajnagar) Palace complex.",
+    "historical_claim": "Rajnagar Kali Mandir ( Maithili: राजनगर काली मंदिर) is a Hindu temple dedicated to Goddess Kali in the Mithila region of Bihar.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Rajnagar_Kali_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Rajnagar Kali Mandir ( Maithili: राजनगर काली मंदिर) is a Hindu temple dedicated to Goddess Kali in the Mithila region of Bihar.",
+        "source_url": "https://en.wikipedia.org/wiki/Rajnagar_Kali_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c188be357edbc1cbca27baeb606710abadba16c90aa10fc95131225d42022471"
+      }
+    ]
   },
   {
     "slug": "charaut-math-sitamarhi",
@@ -2825,10 +3634,18 @@
     "latitude": 26.5367,
     "longitude": 85.6181,
     "summary_en": "Swami Bodhayan Mandir is a Hindu temple and Sanskrit gurukul complex in Bongaon village of Bajpatti block, Sitamarhi district, Bihar, venerated as the traditional birthplace of Vedic sage Baudhayana, author of the Baudhayana Sutras. The expansive complex features an ancient banyan tree (Bodhayansar) and the adjacent Baudhayan Sarovar.",
-    "historical_claim": "The temple foundation was laid by saint Devraha Baba in 1956 CE after Sanskrit scholar Sarvabhaum Vasudevacharya identified Bongaon as Bodhayana Tapobhumi.",
-    "evidence_level": "C",
+    "historical_claim": "The foundation of the temple was laid by Devraha Baba in 1956 after Sanskrit scholar Sarvabhaum Vasudevacharya identified the place as the birthplace of Bhagwan Bodhayan.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Swami_Bodhayan_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The foundation of the temple was laid by Devraha Baba in 1956. A lake, named Baudhayan Sarovar, was also constructed near the temple. The place was identified as the birthplace of Bhagwan Bodhayan by the Sanskrit scholar Sarvabhaum Vasudevacharya.",
+        "source_url": "https://en.wikipedia.org/wiki/Swami_Bodhayan_Mandir",
+        "retrieved_at": "2026-12-20T09:18:35Z"
+      }
+    ]
   },
   {
     "slug": "choraut-mandir-sursand-sitamarhi",
@@ -2844,10 +3661,19 @@
     "latitude": 26.64291,
     "longitude": 85.72604,
     "summary_en": "Choraut Mandir is an old Hindu temple situated beside the historic Budhwa Pokhair pond in Sursand town of Sitamarhi district in the Mithila region of Bihar. Easily accessible along National Highway 227 from Sitamarhi, it serves as a longstanding regional Vaishnava shrine for local devotees and pilgrims.",
-    "historical_claim": "Documented in regional Mithila gazetteer and Wikipedia records as an older Hindu shrine located beside Budhwa Pokhair in Sursand, Sitamarhi district.",
+    "historical_claim": "Choraut Mandir (or Charaut Mandir ) ( Maithili: चोरौत मंदिर) is an old Hindu iconic temple in Sursand town of Sitamarhi district in the Mithila region of Bihar.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Choraut_Mandir,_Sursand",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Choraut Mandir (or Charaut Mandir ) ( Maithili: चोरौत मंदिर) is an old Hindu iconic temple in Sursand town of Sitamarhi district in the Mithila region of Bihar.",
+        "source_url": "https://en.wikipedia.org/wiki/Choraut_Mandir,_Sursand",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9491feb1f1f5e01dc1b364503af394375c53195b657f2825d9f0cc25a3bf845d"
+      }
+    ]
   },
   {
     "slug": "janaki-sthan-mandir-sitamarhi",
@@ -2863,10 +3689,19 @@
     "latitude": 26.595648,
     "longitude": 85.496958,
     "summary_en": "Janaki Sthan Mandir in Sitamarhi town is one of the most sacred Rama-Sita shrines in the Mithila region, revered by pilgrims as the site where Goddess Sita manifested from the earth in the Ramayana. Affiliated with the Ramanuja Vaishnava tradition, it draws huge congregations during Ram Navami, Janaki Navami, and Vivah Panchami.",
-    "historical_claim": "According to a 1599 court document cited in Wikipedia, land for Janaki Sthan was donated by King Narpati Singh of Raj Darbhanga, with the shrine's founding attributed to Hiraram Das of Revasa Math.",
+    "historical_claim": "In the 19th century, Birla Group wanted to renovate the Janaki Sthan Mandir, but the then Mahant did not allow this fearing that the temple would be named Birla Mandir.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Janaki_Sthan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In the 19th century, Birla Group wanted to renovate the Janaki Sthan Mandir, but the then Mahant did not allow this fearing that the temple would be named Birla Mandir.",
+        "source_url": "https://en.wikipedia.org/wiki/Janaki_Sthan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7396ad7457fe30b736b25e31c4a16939401c6bd56e9ec71801f018bc756cd548"
+      }
+    ]
   },
   {
     "slug": "bihari-ji-temple-dumraon-buxar",
@@ -2882,10 +3717,19 @@
     "latitude": 25.55,
     "longitude": 84.15,
     "summary_en": "Bihari Ji Temple in Dumraon, about 15 km from Buxar, is a revered Vaishnava temple dedicated to Lord Krishna. Beyond its religious significance across western Bihar, the temple is celebrated in Indian cultural history as the shrine where Bharat Ratna Ustad Bismillah Khan and his father played the shehnai.",
-    "historical_claim": "According to the official Buxar District Government of Bihar portal, the temple was constructed in 1825 on the orders of Maharaja Jaiprakash Singh of the erstwhile Dumraon estate.",
+    "historical_claim": "The temple was constructed in 1825 on orders of the then Maharaja of the erstwhile Dumraon, Jaiprakash Singh.",
     "evidence_level": "B",
     "source_url": "https://buxar.nic.in/tourist-place/bihariji-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was constructed in 1825 on orders of the then Maharaja of the erstwhile Dumraon, Jaiprakash Singh.",
+        "source_url": "https://buxar.nic.in/tourist-place/bihariji-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "607c754ceae1afcb4cc6eab7b3c5ca0ab7d1e17b8b18e7ddb4b8cb8e18fbe9a2"
+      }
+    ]
   },
   {
     "slug": "pandav-sthan-krishna-dham-samastipur",
@@ -2901,10 +3745,19 @@
     "latitude": 25.686672,
     "longitude": 85.800861,
     "summary_en": "Pandav Sthan at Panr village in Dalsingsarai block of Samastipur district is an ancient archaeological site and Vaishnava shrine linked by local tradition to the Mahabharata. The adjoining Pandava Krishna Dham Mandir enshrines idols of Lord Krishna alongside the five Pandavas and attracts pilgrims from across Mithila.",
-    "historical_claim": "Excavations by the Kashi Prasad Jayaswal Research Institute in Patna have yielded radiocarbon-dated antiquities and Kushan-period urban remains at Panr, alongside the modern Pandava Krishna Dham shrine.",
+    "historical_claim": "Pandav Sthan ( Maithili: पांडव स्थान, Romanised: Pāṇḍavasthāna ) also known as Panr is an ancient archaeological site in the Mithila region of the Indian subcontinent.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Pandav_Sthan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Pandav Sthan ( Maithili: पांडव स्थान, Romanised: Pāṇḍavasthāna ) also known as Panr is an ancient archaeological site in the Mithila region of the Indian subcontinent.",
+        "source_url": "https://en.wikipedia.org/wiki/Pandav_Sthan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "957bbbb8ff98f8657f2f3f0d263a1b0c7f5fddaf0d89f7f6dd4dbf28d3a8d27d"
+      }
+    ]
   },
   {
     "slug": "adbhutanath-mahadev-mandir-sitamarhi",
@@ -2920,10 +3773,19 @@
     "latitude": 26.56922,
     "longitude": 85.42628,
     "summary_en": "Adbhutanath Mahadev Mandir at Anahari Dham in Sitamarhi district is a historic Shaiva temple of the Mithila region. Revered locally as Baba Adbhutanath Aakash Margi Mahadev, its Shivalinga is traditionally said to have been formed from two celestial stones that fell from the sky.",
-    "historical_claim": "Local priestly tradition recorded on Wikipedia attributes the temple's establishment to the late 13th century CE (traditionally 1288 CE) following the discovery of meteoritic stones near the village.",
+    "historical_claim": "Adbhutanath Mahadev Mandir ( Maithili: अद्भुतनाथ महादेव मंदिर) is a 13th century temple dedicated to Lord Shiva in the Mithila region of the Indian subcontinent.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Adbhutanath_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Adbhutanath Mahadev Mandir ( Maithili: अद्भुतनाथ महादेव मंदिर) is a 13th century temple dedicated to Lord Shiva in the Mithila region of the Indian subcontinent.",
+        "source_url": "https://en.wikipedia.org/wiki/Adbhutanath_Mahadev_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bdaf21e61a719366bd55bcf849cd5997b2f4896f0dd58d9f8c29e35dd49289bd"
+      }
+    ]
   },
   {
     "slug": "dakshineswar-nath-mahadev-mandir-madhubani",
@@ -2939,10 +3801,19 @@
     "latitude": 26.51345,
     "longitude": 85.84298,
     "summary_en": "Dakshineswar Nath Mahadev Mandir at Uttra village in Madhwapur block of Madhubani district is an ancient Shaiva shrine of Mithila. It is noted for a distinctive devotional custom in which worshippers offer heads of paddy stalks and rice-flour roti on the Shivalinga following jalabhisheka.",
-    "historical_claim": "Traditional Mithila accounts associate the site with Vedic King Daksha Prajapati (hence the older name Daksheshwar Nath), with multi-generational monastic custody documented in local accounts.",
+    "historical_claim": "Dakshineswar Nath Mahadev Mandir is a historical and an ancient Hindu temple in the Mithila region of the Indian state of Bihar, in Madhubani district at Uttra village in Madhwapur block.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Dakshineswar_Nath_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dakshineswar Nath Mahadev Mandir is a historical and an ancient Hindu temple in the Mithila region of the Indian state of Bihar, in Madhubani district at Uttra village in Madhwapur block.",
+        "source_url": "https://en.wikipedia.org/wiki/Dakshineswar_Nath_Mahadev_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "beffdd730609ecabf34af6df146c0f212ef57775224011f7e63a24c01996b787"
+      }
+    ]
   },
   {
     "slug": "nageshwar-nath-mahadev-mandir-pupri-sitamarhi",
@@ -2958,10 +3829,19 @@
     "latitude": 26.47453,
     "longitude": 85.7006,
     "summary_en": "Nageshwar Nath Mahadev Mandir in Pupri town of Sitamarhi district is a well-known Mithila Shaiva temple housing a revered Swayambhu Shivalinga. Devotees from across the subdivision visit regularly for jalabhisheka, especially during Shravan Mondays and Maha Shivaratri.",
-    "historical_claim": "Local accounts documented on Wikipedia record that the Swayambhu Shivalinga was uncovered beneath a peepal tree in Pupri on 15 October 1968, leading to the development of the present temple.",
+    "historical_claim": "It is said that the Shivalinga was seen in a hole by some children playing kancha under a pipil tree there on 15 October 1968 at 4 pm.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Nageshwar_Nath_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is said that the Shivalinga was seen in a hole by some children playing kancha under a pipil tree there on 15 October 1968 at 4 pm.",
+        "source_url": "https://en.wikipedia.org/wiki/Nageshwar_Nath_Mahadev_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "db289ffd6a75ed48242ddde193d8393f0d963a1de33866a4ce72f2115bdc3e44"
+      }
+    ]
   },
   {
     "slug": "lokeshwar-nath-mahadev-mandir-sitamarhi",
@@ -2977,10 +3857,19 @@
     "latitude": 26.51366,
     "longitude": 85.79671,
     "summary_en": "Lokeshwar Nath Mahadev Mandir at Amanpur village in Charaut block of Sitamarhi district is a revered Shaiva temple in the Mithila region. It is widely known for hosting a ten-day Ramcharitmanas Navah Mahayajna as well as major Maha Shivaratri and Sawan Somvari congregations.",
-    "historical_claim": "Documented on Wikipedia as an active regional Shiva temple in Amanpur, Charaut block, situated 3.5 km from nearby Mithila pilgrimage shrines; no epigraphic founding date is recorded.",
+    "historical_claim": "Lokeshwar Nath Mahadev Mandir ( Maithili: लोकेश्वर नाथ महादेव मंदिर) is a Hindu temple of Lord Shiva in the Mithila region.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Lokeshwar_Nath_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Lokeshwar Nath Mahadev Mandir ( Maithili: लोकेश्वर नाथ महादेव मंदिर) is a Hindu temple of Lord Shiva in the Mithila region.",
+        "source_url": "https://en.wikipedia.org/wiki/Lokeshwar_Nath_Mahadev_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d99a95fa3ae008b8635c0bb575e223bc7d82e5a31b9523c3b17bc47b421cac38"
+      }
+    ]
   },
   {
     "slug": "gautam-kund-kamtaul-darbhanga",
@@ -2996,10 +3885,18 @@
     "latitude": 26.3117,
     "longitude": 85.7853,
     "summary_en": "Gautam Kund, situated near the ancient Gautam Ashram in Kamtaul of Darbhanga district, is a revered Mithila pilgrimage tank and shrine complex associated with Vedic sage Maharshi Gautama and the Ramayana. Known traditionally as Gautami Ganga, it draws thousands of Hindu pilgrims for sacred bathing on Maghi Purnima.",
-    "historical_claim": "Mithila regional tradition and Ramayana lore associate Gautam Kund near Kamtaul with the hermitage of Sage Gautama, where devotees gather annually on Maghi Purnima.",
-    "evidence_level": "C",
+    "historical_claim": "Gautam Kund near the ancient Gautam Ashram is associated with the Ramayana, and devotees gather at the lake for a sacred bath on Maghi Purnima.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Gautam_Kund",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A large number of devotees flock into the lake during the occasion of the Maghi Purnima for performing sacred bath in it. [ 1 ] [ 2 ] The Gautam Kund is associated with the epic Ramayana . It is near the ancient Gautam Ashram.",
+        "source_url": "https://en.wikipedia.org/wiki/Gautam_Kund",
+        "retrieved_at": "2026-12-20T09:18:36Z"
+      }
+    ]
   },
   {
     "slug": "urvija-kund-sitamarhi",
@@ -3015,10 +3912,18 @@
     "latitude": 26.5923,
     "longitude": 85.4839,
     "summary_en": "Urvija Kund is a sacred Ramayana pilgrimage tank and shrine site in Sitamarhi, Bihar, revered in Mithila tradition as the miraculous manifestation site of Goddess Sita (Janaki). Every Vaishakh Shukla Shashthi, saints and devotees begin the 19-day Sitamarhi Dham Parikrama Yatra from Urvija Kund with the Janaki Doli to celebrate Janaki Navami.",
-    "historical_claim": "Ramayana folklore and Sitamarhi pilgrimage tradition attribute the excavation of Urvija Kund to King Janaka, serving as the traditional starting point of the 19-day Sitamarhi Dham Parikrama Yatra.",
-    "evidence_level": "C",
+    "historical_claim": "By tradition, the 19-day Sitamarhi Dham Parikrama Yatra begins on Vaishakh Shukla Shashthi from Urvija Kund at Janaki Sthan with the Janaki Doli.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Urvija_Kund",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to tradition, on the Vaishakh Shukla Shashthi , a 19-day spiritual circumambulation known as Sitamarhi Dham Parikrama Yatra is started from Urvija Kund situated at Janaki Sthan with Janaki Doli, in which saints and devotees participate.",
+        "source_url": "https://en.wikipedia.org/wiki/Urvija_Kund",
+        "retrieved_at": "2026-12-20T09:18:36Z"
+      }
+    ]
   },
   {
     "slug": "ekadash-rudra-mahadev-mandir-madhubani",
@@ -3034,10 +3939,19 @@
     "latitude": 26.34788,
     "longitude": 86.07186,
     "summary_en": "Ekadash Rudra Mahadev Mandir in Mangrauni village of Madhubani district is a distinctive Mithila Shaiva temple housing eleven black granite Shivlingas representing the Ekadasha Rudras, alongside a rare Uma-Maheshvara sculpture and Shakta yantras. Every Monday of Shravana, devotees gather for elaborate Mahasringar rituals.",
-    "historical_claim": "Documented in Mithila temple accounts as an over 200-year-old black granite Shaiva shrine in Mangrauni village enshrining eleven distinct Rudra forms of Lord Shiva.",
+    "historical_claim": "Ekadash Rudra Mahadev Mandir is a Hindu temple dedicated to Lord Shiva at Mangrauni village of Madhubani district in the Mithila region of Bihar, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ekadash_Rudra_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ekadash Rudra Mahadev Mandir is a Hindu temple dedicated to Lord Shiva at Mangrauni village of Madhubani district in the Mithila region of Bihar, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Ekadash_Rudra_Mahadev_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e705791acef74ca62c2f1421d43269f30a0dc9a84a2ee5b0c4f60356cd8524da"
+      }
+    ]
   },
   {
     "slug": "swarna-rani-mandir-sursand-sitamarhi",
@@ -3053,10 +3967,19 @@
     "latitude": 26.65,
     "longitude": 85.71667,
     "summary_en": "Swarna Rani Mandir, also known as Swarna Rani Sati Mandir or Rani Mandir, is an 18th-century Hindu temple located in Sursand town of Sitamarhi district near the Indo-Nepal border. Renowned for its ornate carved pillars and traditional Mithila estate architecture, it remains an active devotional landmark.",
-    "historical_claim": "Historical accounts record that Swarna Rani Mandir was constructed in the 18th century under the patronage of Queen Rajvanshi Kunwar of the Sursand Raj.",
+    "historical_claim": "The Swarna Rani Mandir was built in the year 1759.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swarna_Rani_Mandir,_Sursand",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Swarna Rani Mandir was built in the year 1759.",
+        "source_url": "https://en.wikipedia.org/wiki/Swarna_Rani_Mandir,_Sursand",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8c8cf4a0ca58b5aa8c8949e621436610c0e2277bf91dfb74de0e85cd91573be5"
+      }
+    ]
   },
   {
     "slug": "chaumukhi-mahadev-vaishali",
@@ -3072,10 +3995,19 @@
     "latitude": 26.0137,
     "longitude": 85.128,
     "summary_en": "Chaumukhi Mahadev, also known as Chaturmukhi Mahadev, is a historic Hindu temple located about two kilometers east of ancient Vaishali Gadh in Vaishali district, Bihar. Its sanctum enshrines a notable four-faced stone Shivling depicting Brahma, Vishnu, Mahesh, and Surya, drawing pilgrims throughout Shravana and Maha Shivaratri.",
-    "historical_claim": "Local archaeological and historical accounts date the four-faced Chaturmukhi Shivling near ancient Vaishali Gadh to around the 5th century CE.",
+    "historical_claim": "While the construction time is unknown, it is believed to have been built during the fifth century.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Chaumukhi_Mahadev",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "While the construction time is unknown, it is believed to have been built during the fifth century.",
+        "source_url": "https://en.wikipedia.org/wiki/Chaumukhi_Mahadev",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "39d5ebe22ba48f1e4648b7258264f49e3b8fbc2cbe4c808ab25ed587f3c101d5"
+      }
+    ]
   },
   {
     "slug": "ashtavakra-mandir-kahalgaon-bhagalpur",
@@ -3091,10 +4023,19 @@
     "latitude": 25.27,
     "longitude": 87.22,
     "summary_en": "Ashtavakra Mandir is a riverside Hindu temple situated at Charon Dham Ghat along the Uttar Vahini Ganga in Kahalgaon, Bhagalpur district, Bihar. Dedicated to the ancient Vedic philosopher Sage Ashtavakra, whose birthplace is traditionally linked to Kahalgaon, the shrine is managed by Shree Ashtavakra Tirth Seva Nyas Trust.",
-    "historical_claim": "Proposed by Swami Rambhadracharya on 25 April 2022 and inaugurated a year later, Ashtavakra Mandir at Kahalgaon is documented as the first temple dedicated to Sage Ashtavakra.",
+    "historical_claim": "Ashtavakra Mandir is the Hindu temple built in the memory of the Indian philosopher Ashtavakra at the bank of the holy river Ganga near Kahalgaon, Bihar.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ashtavakra_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ashtavakra Mandir is the Hindu temple built in the memory of the Indian philosopher Ashtavakra at the bank of the holy river Ganga near Kahalgaon, Bihar.",
+        "source_url": "https://en.wikipedia.org/wiki/Ashtavakra_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "45510fbe8754d787070cb658413179d96e4302fc339e7361c6e6a5523caefd8c"
+      }
+    ]
   },
   {
     "slug": "shri-adinath-akhara-buxar",
@@ -3110,9 +4051,18 @@
     "latitude": 25.56667,
     "longitude": 83.98333,
     "summary_en": "Shri Adinath Akhara is a traditional Shaiva ashram and temple dedicated to Lord Shiva located near the confluence of the Ganga and Sone canals in Buxar, Bihar. Positioned roughly 1.5 kilometers from Buxar railway station, it serves Shaiva ascetics and local devotees with daily worship and Maha Shivaratri observances.",
-    "historical_claim": "Documented as an active Shaiva akhara and ashram dedicated to Lord Shiva situated 1.5 kilometers from Buxar railway station in Buxar district.",
+    "historical_claim": "Its re-emergence was initiated by Shri Adinath Peethadheeshwar Shri Trilokinathjee Maharaj (Shri Nath Baba jee) in 1964.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Adinath_Akhara",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Its re-emergence was initiated by Shri Adinath Peethadheeshwar Shri Trilokinathjee Maharaj (Shri Nath Baba jee) in 1964.",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Adinath_Akhara",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "52cd92bc84af9f5252921980532400d8ff7e402c5a9693271b4f22741efdead6"
+      }
+    ]
   }
 ]

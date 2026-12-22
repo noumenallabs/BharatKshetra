@@ -1,6 +1,12 @@
 "use client";
 
-import React, { useState, useEffect, useMemo, useCallback, Suspense } from "react";
+import React, {
+  useState,
+  useEffect,
+  useMemo,
+  useCallback,
+  Suspense,
+} from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -10,14 +16,35 @@ import {
   Landmark,
   Route as RouteIcon,
   ArrowRight,
+  Clock,
   X,
 } from "lucide-react";
 import { useLanguage } from "@/context/LanguageContext";
+import {
+  resolveBilingualHeading,
+  translateSetting,
+  translateStateName,
+  type TranslationKey,
+} from "@/lib/i18n/dictionary";
 import {
   normaliseKind,
   searchResultHref,
   searchResultMapHref,
 } from "@/lib/search/result-href";
+import {
+  POPULAR_SEARCH_TERMS,
+  QUICK_DISCOVERY_SHORTCUTS,
+  TRADITION_FILTER_OPTIONS,
+  type DiscoveryShortcut,
+} from "@/lib/atlas/filter-options";
+import {
+  RECENT_SEARCHES_EVENT,
+  clearRecentSearches,
+  loadRecentSearches,
+  removeRecentSearch,
+  saveRecentSearch,
+  type RecentSearchItem,
+} from "@/lib/search/recent-searches";
 import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 
 type ResultType = "temple" | "district" | "route" | "state";
@@ -65,14 +92,17 @@ interface ApiSearchItem {
   evidenceTier?: string;
 }
 
-const SETTING_OPTIONS = [
-  { value: "all", label: "All Settings" },
-  { value: "hill", label: "Hill Setting" },
-  { value: "river", label: "River Setting" },
-  { value: "coast", label: "Coast Setting" },
-  { value: "town", label: "Town Setting" },
-  { value: "forest", label: "Forest Setting" },
-] as const;
+const SETTING_OPTIONS: ReadonlyArray<{
+  value: string;
+  labelKey: TranslationKey;
+}> = [
+  { value: "all", labelKey: "search_setting_all" },
+  { value: "hill", labelKey: "search_setting_hill" },
+  { value: "river", labelKey: "search_setting_river" },
+  { value: "coast", labelKey: "search_setting_coast" },
+  { value: "town", labelKey: "search_setting_town" },
+  { value: "forest", labelKey: "search_setting_forest" },
+];
 
 const SETTING_LABELS: Record<string, string> = {
   hill: "Hill Setting",
@@ -85,22 +115,35 @@ const SETTING_LABELS: Record<string, string> = {
   rural: "Rural Setting",
 };
 
-function formatSettingBadge(raw: string): string {
+function formatSettingBadge(raw: string, locale: "en" | "te"): string {
+  if (locale === "te") {
+    return translateSetting(raw, "te") ?? "";
+  }
   const key = raw.trim().toLowerCase();
   if (SETTING_LABELS[key]) return SETTING_LABELS[key];
   if (!key) return "";
   return `${key.charAt(0).toUpperCase()}${key.slice(1)} Setting`;
 }
 
-function normalizeSettingParam(raw: string | null): string {
+interface StateOption {
+  slug: string;
+  nameEn: string;
+}
+
+function normalizeFilterParam(raw: string | null): string {
   if (!raw) return "all";
   const normalized = raw.trim().toLowerCase();
-  return normalized || "all";
+  if (!normalized || normalized === "pan-india") return "all";
+  return normalized;
 }
 
 function normalizeTypeParam(raw: string | null): TypeFilter {
   const normalized = (raw || "").trim().toLowerCase();
-  if (normalized === "temple" || normalized === "district" || normalized === "route") {
+  if (
+    normalized === "temple" ||
+    normalized === "district" ||
+    normalized === "route"
+  ) {
     return normalized;
   }
   if (normalized === "circuit") return "route";
@@ -111,9 +154,17 @@ function mapApiItems(items: ApiSearchItem[]): SearchResult[] {
   // Every result opens its own page (spec 8.7); a hit with no page is left out.
   return items.flatMap((it) => {
     const kind = normaliseKind(it.kind);
-    const url = searchResultHref({ kind, slug: it.slug, stateSlug: it.stateSlug });
+    const url = searchResultHref({
+      kind,
+      slug: it.slug,
+      stateSlug: it.stateSlug,
+    });
     if (!url) return [];
-    const mapUrl = searchResultMapHref({ kind, slug: it.slug, stateSlug: it.stateSlug });
+    const mapUrl = searchResultMapHref({
+      kind,
+      slug: it.slug,
+      stateSlug: it.stateSlug,
+    });
     const type: ResultType =
       kind === "circuit"
         ? "route"
@@ -144,7 +195,7 @@ function mapApiItems(items: ApiSearchItem[]): SearchResult[] {
 
 // Published circuits from the public routes API (its default scope is Andhra Pradesh,
 // where every circuit is published today). Circuits open at /circuits/[slug].
-function useRouteSearchItems(): SearchResult[] {
+function useRouteSearchItems(shrinesSuffix: string): SearchResult[] {
   const [items, setItems] = useState<SearchResult[]>([]);
   useEffect(() => {
     let cancelled = false;
@@ -159,7 +210,7 @@ function useRouteSearchItems(): SearchResult[] {
             slug: r.slug,
             titleEn: r.title.en,
             titleTe: r.title.te,
-            subtitle: `${r.theme} · ${r.geographicSpan} (${r.stopCount} shrines)`,
+            subtitle: `${r.theme} · ${r.geographicSpan} (${r.stopCount} ${shrinesSuffix})`,
             url: `/circuits/${r.slug}`,
             mapUrl: `/?c=${r.slug}`,
           })),
@@ -169,8 +220,41 @@ function useRouteSearchItems(): SearchResult[] {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [shrinesSuffix]);
   return items;
+}
+
+function useStatesList(): StateOption[] {
+  const [states, setStates] = useState<StateOption[]>([]);
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/v1/states", { headers: { accept: "application/json" } })
+      .then((r) => (r.ok ? r.json() : null))
+      .then(
+        (
+          j: {
+            data?: Array<{
+              slug?: string;
+              name?: { en?: string };
+              status?: string;
+            }>;
+          } | null,
+        ) => {
+          if (cancelled || !Array.isArray(j?.data)) return;
+          const mapped: StateOption[] = [];
+          for (const s of j.data) {
+            if (!s.slug || !s.name?.en) continue;
+            mapped.push({ slug: s.slug, nameEn: s.name.en });
+          }
+          setStates(mapped);
+        },
+      )
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  return states;
 }
 
 function buildSearchApiUrl(params: {
@@ -178,6 +262,8 @@ function buildSearchApiUrl(params: {
   locale: string;
   type: TypeFilter;
   setting: string;
+  tradition: string;
+  state: string;
   cursor?: string | null;
 }): string {
   const sp = new URLSearchParams();
@@ -186,6 +272,10 @@ function buildSearchApiUrl(params: {
   sp.set("locale", params.locale);
   if (params.type !== "all") sp.set("type", params.type);
   if (params.setting !== "all") sp.set("setting", params.setting.toLowerCase());
+  if (params.tradition !== "all") {
+    sp.set("tradition", params.tradition.toLowerCase());
+  }
+  if (params.state !== "all") sp.set("state", params.state.toLowerCase());
   if (params.cursor) sp.set("cursor", params.cursor);
   return `/api/v1/search?${sp.toString()}`;
 }
@@ -193,33 +283,56 @@ function buildSearchApiUrl(params: {
 function SearchContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { language: locale } = useLanguage();
+  const { language: locale, t } = useLanguage();
   const initialQuery = searchParams.get("q") || "";
   const initialType = normalizeTypeParam(searchParams.get("type"));
-  const initialSetting = normalizeSettingParam(searchParams.get("setting"));
+  const initialSetting = normalizeFilterParam(searchParams.get("setting"));
+  const initialTradition = normalizeFilterParam(searchParams.get("tradition"));
+  const initialState = normalizeFilterParam(
+    searchParams.get("state") || searchParams.get("stateSlug"),
+  );
 
   const [query, setQuery] = useState(initialQuery);
   const [selectedType, setSelectedType] = useState<TypeFilter>(initialType);
   const [selectedSetting, setSelectedSetting] =
     useState<string>(initialSetting);
-  const [liveResults, setLiveResults] = useState<SearchResult[] | null>(null);
-  const [nextCursor, setNextCursor] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [selectedTradition, setSelectedTradition] =
+    useState<string>(initialTradition);
+  const [selectedState, setSelectedState] = useState<string>(initialState);
+  const [recentSearches, setRecentSearches] = useState<RecentSearchItem[]>([]);
+  const [rawLiveResults, setLiveResults] = useState<SearchResult[] | null>(
+    null,
+  );
+  const [rawNextCursor, setNextCursor] = useState<string | null>(null);
+  const [rawIsLoading, setIsLoading] = useState(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const [liveError, setLiveError] = useState<string | null>(null);
+  const [rawLiveError, setLiveError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
-  const routeSearchItems = useRouteSearchItems();
+  const routeSearchItems = useRouteSearchItems(t("search_shrines_suffix"));
+  const stateOptions = useStatesList();
 
   useEffect(() => {
-    const q = query.trim();
-    const hasSetting = selectedSetting !== "all";
-    if (q.length < 1 && !hasSetting) {
-      setLiveResults(null);
-      setNextCursor(null);
-      setIsLoading(false);
-      setLiveError(null);
+    const syncRecents = () => setRecentSearches(loadRecentSearches());
+    syncRecents();
+    window.addEventListener(RECENT_SEARCHES_EVENT, syncRecents);
+    window.addEventListener("storage", syncRecents);
+    return () => {
+      window.removeEventListener(RECENT_SEARCHES_EVENT, syncRecents);
+      window.removeEventListener("storage", syncRecents);
+    };
+  }, []);
+
+  const hasSearchCriteria =
+    query.trim().length >= 1 ||
+    selectedSetting !== "all" ||
+    selectedTradition !== "all" ||
+    selectedState !== "all";
+
+  useEffect(() => {
+    if (!hasSearchCriteria) {
       return;
     }
+    const q = query.trim();
     const ctrl = new AbortController();
     const timer = setTimeout(() => {
       setIsLoading(true);
@@ -228,6 +341,8 @@ function SearchContent() {
         locale,
         type: selectedType,
         setting: selectedSetting,
+        tradition: selectedTradition,
+        state: selectedState,
       });
       fetch(url, {
         signal: ctrl.signal,
@@ -251,7 +366,7 @@ function SearchContent() {
           if (e.name !== "AbortError") {
             setLiveResults([]);
             setNextCursor(null);
-            setLiveError("Live catalog unavailable — please try again.");
+            setLiveError(t("search_error_unavailable"));
             setIsLoading(false);
           }
         });
@@ -260,7 +375,20 @@ function SearchContent() {
       clearTimeout(timer);
       ctrl.abort();
     };
-  }, [query, locale, selectedType, selectedSetting, retryCount]);
+  }, [
+    query,
+    locale,
+    selectedType,
+    selectedSetting,
+    selectedTradition,
+    selectedState,
+    retryCount,
+  ]);
+
+  const liveResults = hasSearchCriteria ? rawLiveResults : null;
+  const nextCursor = hasSearchCriteria ? rawNextCursor : null;
+  const isLoading = hasSearchCriteria ? rawIsLoading : false;
+  const liveError = hasSearchCriteria ? rawLiveError : null;
 
   const handleLoadMore = useCallback(() => {
     if (!nextCursor || isLoadingMore) return;
@@ -271,6 +399,8 @@ function SearchContent() {
       locale,
       type: selectedType,
       setting: selectedSetting,
+      tradition: selectedTradition,
+      state: selectedState,
       cursor: nextCursor,
     });
     fetch(url, {
@@ -284,7 +414,9 @@ function SearchContent() {
         const mapped = mapApiItems(items);
         setLiveResults((prev) => {
           const existing = prev ?? [];
-          const seen = new Set(existing.map((item) => `${item.type}-${item.id}`));
+          const seen = new Set(
+            existing.map((item) => `${item.type}-${item.id}`),
+          );
           const appended = mapped.filter(
             (item) => !seen.has(`${item.type}-${item.id}`),
           );
@@ -298,28 +430,50 @@ function SearchContent() {
         setLiveError(null);
       })
       .catch(() => {
-        setLiveError("Could not load more results — please try again.");
+        setLiveError(t("search_load_more_error"));
       })
       .finally(() => {
         setIsLoadingMore(false);
       });
-  }, [nextCursor, isLoadingMore, query, locale, selectedType, selectedSetting]);
+  }, [
+    nextCursor,
+    isLoadingMore,
+    query,
+    locale,
+    selectedType,
+    selectedSetting,
+    selectedTradition,
+    selectedState,
+  ]);
 
-  useEffect(() => {
+  const searchParamsKey = searchParams.toString();
+  const [prevSearchParamsKey, setPrevSearchParamsKey] =
+    useState(searchParamsKey);
+  if (prevSearchParamsKey !== searchParamsKey) {
+    setPrevSearchParamsKey(searchParamsKey);
     const q = searchParams.get("q");
     if (q !== null && q !== query) {
       setQuery(q);
     }
     const t = normalizeTypeParam(searchParams.get("type"));
-    if (searchParams.has("type") && t !== selectedType) {
+    if (t !== selectedType) {
       setSelectedType(t);
     }
-    const s = normalizeSettingParam(searchParams.get("setting"));
-    if (searchParams.has("setting") && s !== selectedSetting) {
+    const s = normalizeFilterParam(searchParams.get("setting"));
+    if (s !== selectedSetting) {
       setSelectedSetting(s);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+    const tr = normalizeFilterParam(searchParams.get("tradition"));
+    if (tr !== selectedTradition) {
+      setSelectedTradition(tr);
+    }
+    const st = normalizeFilterParam(
+      searchParams.get("state") || searchParams.get("stateSlug"),
+    );
+    if (st !== selectedState) {
+      setSelectedState(st);
+    }
+  }
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -368,10 +522,71 @@ function SearchContent() {
     buildAndPushParams({ setting: normalized });
   };
 
+  const handleTraditionChange = (tr: string) => {
+    const normalized = tr.toLowerCase();
+    setSelectedTradition(normalized);
+    buildAndPushParams({ tradition: normalized });
+  };
+
+  const handleStateChange = (st: string) => {
+    const normalized = st.toLowerCase();
+    setSelectedState(normalized);
+    buildAndPushParams({ state: normalized, stateSlug: null });
+  };
+
+  const applyDiscoveryShortcut = (shortcut: DiscoveryShortcut) => {
+    const nextQ = shortcut.params.q ?? "";
+    const nextType: TypeFilter = shortcut.params.type ?? "all";
+    const nextSetting = shortcut.params.setting ?? "all";
+    const nextTradition = shortcut.params.tradition ?? "all";
+    const nextState = shortcut.params.state ?? "all";
+    setQuery(nextQ);
+    setSelectedType(nextType);
+    setSelectedSetting(nextSetting);
+    setSelectedTradition(nextTradition);
+    setSelectedState(nextState);
+    buildAndPushParams({
+      q: nextQ || null,
+      type: nextType,
+      setting: nextSetting,
+      tradition: nextTradition,
+      state: nextState,
+      stateSlug: null,
+    });
+  };
+
+  const handleSelectQuerySuggestion = (term: string) => {
+    setQuery(term);
+    setRecentSearches(
+      saveRecentSearch({ kind: "query", label: term, query: term }),
+    );
+  };
+
+  const handleSelectRecent = (recent: RecentSearchItem) => {
+    setRecentSearches(
+      saveRecentSearch({
+        id: recent.id,
+        kind: recent.kind,
+        label: recent.label,
+        labelTe: recent.labelTe,
+        subtitle: recent.subtitle,
+        query: recent.query,
+        href: recent.href,
+      }),
+    );
+    if (recent.kind === "query" && recent.query) {
+      setQuery(recent.query);
+    } else if (recent.href) {
+      router.push(recent.href);
+    }
+  };
+
   const clearAllFilters = () => {
     setQuery("");
     setSelectedType("all");
     setSelectedSetting("all");
+    setSelectedTradition("all");
+    setSelectedState("all");
     setNextCursor(null);
     router.push("?", { scroll: false });
   };
@@ -381,10 +596,12 @@ function SearchContent() {
     // Preserve backend-ranked results as-is (no client-side substring or setting re-filtering).
     const combined: SearchResult[] = [...(liveResults ?? [])];
 
-    // Append client-fetched curated pilgrimage routes only when no landscape setting filter is active
+    // Append client-fetched curated pilgrimage routes only when no temple-only or state filter is active
     // and routes are eligible for the current type filter.
     if (
       selectedSetting === "all" &&
+      selectedTradition === "all" &&
+      selectedState === "all" &&
       (selectedType === "route" || (selectedType === "all" && q.length > 0))
     ) {
       const existingRouteSlugs = new Set(
@@ -406,7 +623,15 @@ function SearchContent() {
     }
 
     return combined;
-  }, [liveResults, routeSearchItems, query, selectedType, selectedSetting]);
+  }, [
+    liveResults,
+    routeSearchItems,
+    query,
+    selectedType,
+    selectedSetting,
+    selectedTradition,
+    selectedState,
+  ]);
 
   return (
     <div className="min-h-screen bg-canvas font-sans text-text-primary">
@@ -416,47 +641,93 @@ function SearchContent() {
             lang={locale === "te" ? "te" : undefined}
             className="font-display text-2xl sm:text-3xl font-normal text-text-primary m-0"
           >
-            {locale === "en" ? "Universal Sacred Search" : "సమగ్ర ఆలయ శోధన"}
+            {t("search_title")}
           </h1>
           <p
             lang={locale === "te" ? "te" : undefined}
             className="mt-1 text-[13.5px] text-text-muted"
           >
-            {locale === "en"
-              ? "Search the pan-India living temple atlas — documented kshetras, districts, and curated pilgrimage routes."
-              : "పవిత్ర క్షేత్రాలు, జిల్లాలు మరియు యాత్రా పథాలను శోధించండి."}
+            {t("search_subtitle")}
           </p>
         </div>
 
-        {/* Pan-India Popular Suggestion Chips */}
-        {!query && selectedSetting === "all" && (
-          <div className="mb-5 flex flex-wrap items-center gap-2">
-            <span
-              lang={locale === "te" ? "te" : undefined}
-              className="text-xs text-text-muted font-medium"
-            >
-              {locale === "en" ? "Popular Searches:" : "ప్రముఖ శోధనలు:"}
-            </span>
-            {[
-              "Tirupati",
-              "Varanasi",
-              "Madurai",
-              "Srisailam",
-              "Puri",
-              "Kedarnath",
-              "Hampi",
-            ].map((tag) => (
-              <button
-                key={tag}
-                type="button"
-                onClick={() => setQuery(tag)}
-                className="bg-surface border border-border hover:border-border-hover rounded-[4px] px-3 py-1.5 text-[12.5px] text-text-primary transition-colors"
-              >
-                {tag}
-              </button>
-            ))}
-          </div>
-        )}
+        {/* Recent Searches & Popular Suggestion Chips */}
+        {!query &&
+          selectedSetting === "all" &&
+          selectedTradition === "all" &&
+          selectedState === "all" && (
+            <div className="mb-5 space-y-2.5">
+              {recentSearches.length > 0 && (
+                <div className="flex flex-wrap items-center gap-2">
+                  <span
+                    lang={locale === "te" ? "te" : undefined}
+                    className="text-xs text-text-muted font-medium"
+                  >
+                    {t("search_recent")}
+                  </span>
+                  {recentSearches.map((recent) => (
+                    <div
+                      key={recent.id}
+                      className="inline-flex items-center gap-1.5 bg-surface border border-border hover:border-border-hover rounded-[4px] pl-2.5 pr-1.5 py-1 text-[12.5px] text-text-primary transition-colors"
+                    >
+                      <Clock
+                        size={13}
+                        aria-hidden="true"
+                        className="text-text-muted shrink-0"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleSelectRecent(recent)}
+                        className="bg-transparent border-0 p-0 text-inherit font-medium hover:underline cursor-pointer"
+                      >
+                        {locale === "te" && recent.labelTe
+                          ? recent.labelTe
+                          : recent.label}
+                      </button>
+                      <button
+                        type="button"
+                        lang={locale === "te" ? "te" : undefined}
+                        onClick={() =>
+                          setRecentSearches(removeRecentSearch(recent.id))
+                        }
+                        aria-label={`${t("search_recent_remove")}: ${recent.label}`}
+                        className="bg-transparent border-0 p-0.5 text-text-muted hover:text-text-primary inline-flex items-center justify-center cursor-pointer"
+                      >
+                        <X size={13} />
+                      </button>
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    lang={locale === "te" ? "te" : undefined}
+                    onClick={() => setRecentSearches(clearRecentSearches())}
+                    className="bg-transparent border-0 px-1.5 py-1 text-xs text-text-muted hover:text-text-primary underline-offset-2 hover:underline cursor-pointer"
+                  >
+                    {t("search_recent_clear")}
+                  </button>
+                </div>
+              )}
+
+              <div className="flex flex-wrap items-center gap-2">
+                <span
+                  lang={locale === "te" ? "te" : undefined}
+                  className="text-xs text-text-muted font-medium"
+                >
+                  {t("search_popular")}
+                </span>
+                {POPULAR_SEARCH_TERMS.map((tag) => (
+                  <button
+                    key={tag}
+                    type="button"
+                    onClick={() => handleSelectQuerySuggestion(tag)}
+                    className="bg-surface border border-border hover:border-border-hover rounded-[4px] px-3 py-1.5 text-[12.5px] text-text-primary transition-colors"
+                  >
+                    {tag}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
 
         {/* Search Input Box */}
         <div className="relative mb-6">
@@ -469,12 +740,15 @@ function SearchContent() {
             lang={locale === "te" ? "te" : undefined}
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              locale === "en"
-                ? "Search temples, deities, or circuits"
-                : "ఆలయాలు, దేవుళ్లు లేదా యాత్రా పథాలు వెతకండి"
-            }
-            autoFocus
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && query.trim()) {
+                const q = query.trim();
+                setRecentSearches(
+                  saveRecentSearch({ kind: "query", label: q, query: q }),
+                );
+              }
+            }}
+            placeholder={t("search_placeholder")}
             className="w-full py-3.5 pl-12 pr-12 text-base bg-surface border-[1.5px] border-border-strong rounded-[4px] text-text-primary placeholder:text-text-muted box-border"
           />
           {query && (
@@ -482,7 +756,7 @@ function SearchContent() {
               type="button"
               onClick={() => setQuery("")}
               className="absolute right-3 top-1/2 -translate-y-1/2 bg-transparent border-0 text-text-muted hover:text-text-primary p-1.5 min-w-[36px] min-h-[36px] inline-flex items-center justify-center"
-              aria-label="Clear search input"
+              aria-label={t("search_clear_input")}
             >
               <X size={18} />
             </button>
@@ -490,54 +764,133 @@ function SearchContent() {
         </div>
 
         {/* Filter Pills */}
-        <div className="flex items-center gap-2 flex-wrap mb-7 pb-4 border-b border-border">
-          <span className="text-xs font-bold text-accent-brass uppercase">
-            Filter:
-          </span>
-
-          {(["all", "temple", "district", "route"] as const).map((t) => (
-            <button
-              key={t}
-              type="button"
-              onClick={() => handleTypeChange(t)}
-              aria-pressed={selectedType === t}
-              className={`px-3 py-1.5 rounded-[4px] text-[12.5px] font-semibold capitalize transition-colors ${
-                selectedType === t
-                  ? "border border-text-primary bg-text-primary text-surface"
-                  : "border border-border bg-surface hover:border-border-hover text-text-primary"
-              }`}
+        <div className="space-y-2.5 mb-7 pb-4 border-b border-border">
+          <div className="flex items-center gap-2 flex-wrap">
+            <span
+              lang={locale === "te" ? "te" : undefined}
+              className="text-xs font-bold text-accent-brass uppercase"
             >
-              {selectedType === t ? "✓ " : ""}
-              {t === "all"
-                ? "All Results"
-                : t === "temple"
-                  ? "Temples"
-                  : t === "district"
-                    ? "Districts"
-                    : "Routes"}
-            </button>
-          ))}
+              {t("search_filter_label")}
+            </span>
 
-          <span className="text-border-hover" aria-hidden="true">
-            |
-          </span>
+            {(["all", "temple", "district", "route"] as const).map((type) => (
+              <button
+                key={type}
+                type="button"
+                lang={locale === "te" ? "te" : undefined}
+                onClick={() => handleTypeChange(type)}
+                aria-pressed={selectedType === type}
+                className={`px-3 py-1.5 rounded-[4px] text-[12.5px] font-semibold capitalize transition-colors ${
+                  selectedType === type
+                    ? "border border-text-primary bg-text-primary text-surface forced-colors:border-[Highlight] forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:-outline-offset-2"
+                    : "border border-border bg-surface hover:border-border-hover text-text-primary forced-colors:border-[ButtonBorder]"
+                }`}
+              >
+                {selectedType === type ? "✓ " : ""}
+                {type === "all"
+                  ? t("search_type_all")
+                  : type === "temple"
+                    ? t("search_type_temple")
+                    : type === "district"
+                      ? t("search_type_district")
+                      : t("search_type_route")}
+              </button>
+            ))}
 
-          {SETTING_OPTIONS.map((opt) => (
+            <span className="text-border-hover" aria-hidden="true">
+              |
+            </span>
+
+            {SETTING_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                lang={locale === "te" ? "te" : undefined}
+                onClick={() => handleSettingChange(opt.value)}
+                aria-pressed={selectedSetting === opt.value}
+                className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors ${
+                  selectedSetting === opt.value
+                    ? "border border-accent-brass bg-accent-brass text-surface forced-colors:border-[Highlight] forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:-outline-offset-2"
+                    : "border border-border bg-surface hover:border-border-hover text-text-muted forced-colors:border-[ButtonBorder]"
+                }`}
+              >
+                {selectedSetting === opt.value ? "✓ " : ""}
+                {t(opt.labelKey)}
+              </button>
+            ))}
+          </div>
+
+          <div className="flex items-center gap-2 flex-wrap">
+            <span
+              lang={locale === "te" ? "te" : undefined}
+              className="text-xs font-bold text-accent-brass uppercase"
+            >
+              {t("search_tradition_label")}
+            </span>
+
             <button
-              key={opt.value}
               type="button"
-              onClick={() => handleSettingChange(opt.value)}
-              aria-pressed={selectedSetting === opt.value}
+              lang={locale === "te" ? "te" : undefined}
+              onClick={() => handleTraditionChange("all")}
+              aria-pressed={selectedTradition === "all"}
               className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors ${
-                selectedSetting === opt.value
-                  ? "border border-accent-brass bg-accent-brass text-surface"
-                  : "border border-border bg-surface hover:border-border-hover text-text-muted"
+                selectedTradition === "all"
+                  ? "border border-accent-brass bg-accent-brass text-surface forced-colors:border-[Highlight] forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:-outline-offset-2"
+                  : "border border-border bg-surface hover:border-border-hover text-text-muted forced-colors:border-[ButtonBorder]"
               }`}
             >
-              {selectedSetting === opt.value ? "✓ " : ""}
-              {opt.label}
+              {selectedTradition === "all" ? "✓ " : ""}
+              {t("search_tradition_all")}
             </button>
-          ))}
+
+            {TRADITION_FILTER_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                lang={locale === "te" ? "te" : undefined}
+                onClick={() => handleTraditionChange(opt.value)}
+                aria-pressed={selectedTradition === opt.value}
+                className={`px-3 py-1.5 rounded-[4px] text-xs font-medium transition-colors ${
+                  selectedTradition === opt.value
+                    ? "border border-accent-brass bg-accent-brass text-surface forced-colors:border-[Highlight] forced-colors:outline-2 forced-colors:outline-[Highlight] forced-colors:-outline-offset-2"
+                    : "border border-border bg-surface hover:border-border-hover text-text-muted forced-colors:border-[ButtonBorder]"
+                }`}
+              >
+                {selectedTradition === opt.value ? "✓ " : ""}
+                {locale === "te" ? opt.te : opt.en}
+              </button>
+            ))}
+
+            <span className="text-border-hover" aria-hidden="true">
+              |
+            </span>
+
+            <label
+              htmlFor="search-state-filter"
+              lang={locale === "te" ? "te" : undefined}
+              className="inline-flex items-center gap-2"
+            >
+              <span className="text-xs font-bold text-accent-brass uppercase">
+                {t("search_state_label")}
+              </span>
+              <select
+                id="search-state-filter"
+                value={selectedState}
+                onChange={(e) => handleStateChange(e.target.value)}
+                aria-label={t("search_state_filter_aria")}
+                className="px-2.5 py-1.5 rounded-[4px] text-xs font-medium border border-border hover:border-border-hover bg-surface text-text-primary transition-colors"
+              >
+                <option value="all" lang={locale === "te" ? "te" : undefined}>
+                  {t("search_state_all")}
+                </option>
+                {stateOptions.map((st) => (
+                  <option key={st.slug} value={st.slug}>
+                    {translateStateName(st.slug, st.nameEn, locale)}
+                  </option>
+                ))}
+              </select>
+            </label>
+          </div>
         </div>
 
         {liveError && (
@@ -549,34 +902,46 @@ function SearchContent() {
           />
         )}
 
-        <div
-          role="status"
-          aria-live="polite"
-          aria-atomic="true"
-          className="flex justify-between items-center mb-4"
-        >
-          <span
-            lang={locale === "te" ? "te" : undefined}
-            className="text-[13px] font-semibold text-text-muted"
-          >
-            {isLoading && displayedResults.length === 0 ? (
-              locale === "en" ? (
-                "Searching catalog…"
-              ) : (
-                "శోధిస్తోంది…"
-              )
-            ) : (
-              <>
-                Showing{" "}
-                <strong className="text-text-primary">
-                  {displayedResults.length}
-                </strong>{" "}
-                matching {displayedResults.length === 1 ? "result" : "results"}
-                {nextCursor ? "+" : ""}
-              </>
-            )}
-          </span>
-        </div>
+        {(() => {
+          const isIdleEmpty =
+            query.trim() === "" &&
+            selectedType === "all" &&
+            selectedSetting === "all" &&
+            !isLoading;
+
+          return (
+            <div
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+              className={
+                isIdleEmpty ? "" : "flex justify-between items-center mb-4"
+              }
+            >
+              {!isIdleEmpty && (
+                <span
+                  lang={locale === "te" ? "te" : undefined}
+                  className="text-[13px] font-semibold text-text-muted tabular-nums"
+                >
+                  {isLoading && displayedResults.length === 0 ? (
+                    t("search_searching")
+                  ) : (
+                    <>
+                      {t("search_showing_prefix")}{" "}
+                      <strong className="text-text-primary tabular-nums">
+                        {displayedResults.length}
+                      </strong>{" "}
+                      {displayedResults.length === 1
+                        ? t("search_result_singular")
+                        : t("search_result_plural")}
+                      {nextCursor ? "+" : ""}
+                    </>
+                  )}
+                </span>
+              )}
+            </div>
+          );
+        })()}
 
         {displayedResults.length === 0 ? (
           isLoading ? (
@@ -584,56 +949,87 @@ function SearchContent() {
               lang={locale === "te" ? "te" : undefined}
               className="py-12 px-6 text-center bg-surface border border-border rounded-none text-text-muted"
             >
-              {locale === "en"
-                ? "Searching sacred places…"
-                : "పవిత్ర క్షేత్రాల కోసం శోధిస్తోంది…"}
+              {t("search_searching_places")}
             </div>
           ) : query.trim() === "" &&
             selectedType === "all" &&
-            selectedSetting === "all" ? (
+            selectedSetting === "all" &&
+            selectedTradition === "all" &&
+            selectedState === "all" ? (
             <div className="py-12 px-6 text-center bg-surface border border-border rounded-none">
               <Landmark size={32} className="text-accent-brass mx-auto mb-3" />
-              <h2 className="text-lg font-semibold mb-2 text-text-primary">
-                Start typing to explore
+              <h2
+                lang={locale === "te" ? "te" : undefined}
+                className="text-lg font-semibold mb-2 text-text-primary"
+              >
+                {t("search_start_heading")}
               </h2>
-              <p className="text-sm text-text-muted m-0">
-                Search across 33,000+ documented temples, districts, and curated
-                pilgrimage routes.
+              <p
+                lang={locale === "te" ? "te" : undefined}
+                className="text-sm text-text-muted mb-6 mt-0"
+              >
+                {t("search_start_body")}
               </p>
+              <div className="flex flex-wrap items-center justify-center gap-2.5">
+                {QUICK_DISCOVERY_SHORTCUTS.map((shortcut) => (
+                  <button
+                    key={shortcut.id}
+                    type="button"
+                    lang={locale === "te" ? "te" : undefined}
+                    onClick={() => applyDiscoveryShortcut(shortcut)}
+                    className="bg-surface border border-border hover:border-border-hover rounded-[4px] px-3.5 py-2 text-[12.5px] font-medium text-text-primary transition-colors cursor-pointer"
+                  >
+                    {locale === "te" ? shortcut.te : shortcut.en}
+                  </button>
+                ))}
+              </div>
             </div>
           ) : query.trim() === "" ? (
             <div className="py-12 px-6 text-center bg-surface border border-border rounded-none">
               <Landmark size={32} className="text-accent-brass mx-auto mb-3" />
-              <h2 className="text-lg font-semibold mb-2 text-text-primary">
-                No results with these filters
+              <h2
+                lang={locale === "te" ? "te" : undefined}
+                className="text-lg font-semibold mb-2 text-text-primary"
+              >
+                {t("search_no_filter_heading")}
               </h2>
-              <p className="text-sm text-text-muted m-0">
-                Try entering a search term or clearing the active type and
-                landscape filters.
+              <p
+                lang={locale === "te" ? "te" : undefined}
+                className="text-sm text-text-muted m-0"
+              >
+                {t("search_no_filter_body")}
               </p>
               <button
                 type="button"
+                lang={locale === "te" ? "te" : undefined}
                 onClick={clearAllFilters}
-                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-[4px] text-[13px] font-semibold transition-colors"
+                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border border-transparent forced-colors:border-[ButtonBorder] rounded-[4px] text-[13px] font-semibold transition-colors"
               >
-                Clear filters
+                {t("search_clear_filters")}
               </button>
             </div>
           ) : (
             <div className="py-12 px-6 text-center bg-surface border border-border rounded-none">
               <Landmark size={32} className="text-accent-brass mx-auto mb-3" />
-              <h2 className="text-lg font-semibold mb-2 text-text-primary">
-                No matches for &quot;{query}&quot;
+              <h2
+                lang={locale === "te" ? "te" : undefined}
+                className="text-lg font-semibold mb-2 text-text-primary"
+              >
+                {t("search_no_match_prefix")} &quot;{query}&quot;
               </h2>
-              <p className="text-sm text-text-muted m-0">
-                Try another spelling, locality, deity, or district name.
+              <p
+                lang={locale === "te" ? "te" : undefined}
+                className="text-sm text-text-muted m-0"
+              >
+                {t("search_no_match_body")}
               </p>
               <button
                 type="button"
+                lang={locale === "te" ? "te" : undefined}
                 onClick={clearAllFilters}
-                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-[4px] text-[13px] font-semibold transition-colors"
+                className="mt-4 min-h-[44px] px-4 py-2 bg-accent hover:bg-accent-strong text-surface border border-transparent forced-colors:border-[ButtonBorder] rounded-[4px] text-[13px] font-semibold transition-colors"
               >
-                Clear search
+                {t("search_clear_search")}
               </button>
             </div>
           )
@@ -658,8 +1054,22 @@ function SearchContent() {
 
                 const settingLabel =
                   item.type === "temple" && item.setting
-                    ? formatSettingBadge(item.setting)
+                    ? formatSettingBadge(item.setting, locale)
                     : "";
+
+                const itemHeading = resolveBilingualHeading(
+                  item.titleEn,
+                  item.titleTe,
+                  locale,
+                );
+                const typeBadgeLabel =
+                  item.type === "temple"
+                    ? t("search_badge_temple")
+                    : item.type === "district"
+                      ? t("search_badge_district")
+                      : item.type === "state"
+                        ? t("search_badge_state")
+                        : t("search_badge_route");
 
                 const subtitleParts = [item.subtitle];
                 if (
@@ -681,6 +1091,18 @@ function SearchContent() {
                   >
                     <Link
                       href={item.url}
+                      onClick={() => {
+                        setRecentSearches(
+                          saveRecentSearch({
+                            id: `${item.type === "route" ? "circuit" : item.type}:${item.id}`,
+                            kind: item.type === "route" ? "circuit" : item.type,
+                            label: item.titleEn,
+                            labelTe: item.titleTe,
+                            subtitle: item.subtitle,
+                            href: item.url,
+                          }),
+                        );
+                      }}
                       className="flex items-start gap-3.5 text-inherit no-underline flex-1 min-w-0"
                     >
                       <div
@@ -692,13 +1114,17 @@ function SearchContent() {
                       <div className="min-w-0">
                         <div className="flex items-center gap-2 mb-1 flex-wrap">
                           <span
-                            className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[4px] bg-surface-alt ${typeBadgeClass}`}
+                            lang={locale === "te" ? "te" : undefined}
+                            className={`text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-[4px] border border-transparent forced-colors:border-[CanvasText] bg-surface-alt ${typeBadgeClass}`}
                           >
-                            {item.type}
+                            {typeBadgeLabel}
                           </span>
 
                           {settingLabel && (
-                            <span className="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] bg-status-unverified-wash text-accent-brass">
+                            <span
+                              lang={locale === "te" ? "te" : undefined}
+                              className="text-[11px] font-semibold px-2 py-0.5 rounded-[4px] border border-transparent forced-colors:border-[CanvasText] bg-status-unverified-wash text-accent-brass"
+                            >
                               {settingLabel}
                             </span>
                           )}
@@ -709,19 +1135,28 @@ function SearchContent() {
                                 lang={locale === "te" ? "te" : undefined}
                                 className="text-[10px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded-full bg-status-unverified-wash border border-status-unverified text-text-primary"
                               >
-                                {locale === "en" ? "Community" : "సంఘ-ఆధారిత"}
+                                {t("search_badge_community")}
                               </span>
                             )}
                         </div>
 
-                        <h2 className="font-display text-lg font-normal text-text-primary m-0 leading-snug">
-                          {item.titleEn}
-                          {item.titleTe && (
+                        <h2
+                          lang={
+                            itemHeading.primaryLang === "te" ? "te" : undefined
+                          }
+                          className="font-display text-lg font-normal text-text-primary m-0 leading-snug"
+                        >
+                          {itemHeading.primary}
+                          {itemHeading.secondary && (
                             <span
-                              lang="te"
-                              className="font-sacred text-[13.5px] font-normal text-accent ml-1.5"
+                              lang={itemHeading.secondaryLang ?? undefined}
+                              className={
+                                itemHeading.secondaryLang === "te"
+                                  ? "font-sacred text-[13.5px] font-normal text-accent ml-1.5"
+                                  : "font-sans text-[13.5px] font-normal text-text-muted ml-1.5"
+                              }
                             >
-                              ({item.titleTe})
+                              ({itemHeading.secondary})
                             </span>
                           )}
                         </h2>
@@ -742,11 +1177,7 @@ function SearchContent() {
                           className="inline-flex items-center gap-1.5 px-3.5 py-2 min-h-[44px] rounded-[4px] border border-border hover:border-border-hover bg-surface text-text-primary text-[12.5px] font-semibold no-underline whitespace-nowrap transition-colors"
                         >
                           <MapPin size={15} className="text-accent-brass" />
-                          <span>
-                            {locale === "en"
-                              ? "Show on map"
-                              : "మ్యాప్‌లో చూడండి"}
-                          </span>
+                          <span>{t("search_show_on_map")}</span>
                           <ArrowRight size={14} className="text-text-muted" />
                         </Link>
                       </div>
@@ -766,12 +1197,8 @@ function SearchContent() {
                   className="min-h-[44px] px-6 py-2.5 rounded-[4px] border border-border hover:border-border-hover bg-surface text-text-primary text-sm font-semibold transition-colors disabled:opacity-70 disabled:cursor-wait"
                 >
                   {isLoadingMore
-                    ? locale === "en"
-                      ? "Loading more results…"
-                      : "మరిన్ని ఫలితాలు లోడ్ అవుతున్నాయి…"
-                    : locale === "en"
-                      ? "Load more results"
-                      : "మరిన్ని ఫలితాలు చూపించు"}
+                    ? t("search_loading_more")
+                    : t("search_load_more")}
                 </button>
               </div>
             )}

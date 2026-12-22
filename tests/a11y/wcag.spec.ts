@@ -256,6 +256,79 @@ test.describe("public routes WCAG 2.2 AA & structure", () => {
     await assertSequentialHeadings(page, "/methodology");
     await runAxeAudit(page, "/methodology");
   });
+
+  test("/saved loading skeletons respect prefers-reduced-motion: reduce", async ({
+    page,
+  }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+
+    // Hold temple detail fetches open so loading skeletons remain rendered during inspection.
+    const routePattern = "**/api/v1/temples/*";
+    let releasePending: (() => void) | null = null;
+    const pendingGate = new Promise<void>((resolve) => {
+      releasePending = resolve;
+    });
+    await page.route(routePattern, async (route) => {
+      await pendingGate;
+      await route.abort().catch(() => {});
+    });
+
+    try {
+      await page.goto("/saved?ids=reduced-motion-skeleton-check", {
+        waitUntil: "domcontentloaded",
+      });
+
+      const skeletons = page.locator(".saved-skeleton-shimmer");
+      await expect(skeletons.first()).toBeVisible();
+
+      const inspection = await page.evaluate(() => {
+        const probe = document.createElement("div");
+        probe.style.backgroundColor = "var(--bk-paper-sunk)";
+        document.body.appendChild(probe);
+        const expectedBg = window.getComputedStyle(probe).backgroundColor;
+        probe.remove();
+
+        const shimmerNodes = Array.from(
+          document.querySelectorAll<HTMLElement>(".saved-skeleton-shimmer"),
+        );
+        const shimmerStates = shimmerNodes.map((el) => {
+          const style = window.getComputedStyle(el);
+          return {
+            animationName: style.animationName,
+            animationIterationCount: style.animationIterationCount,
+            backgroundImage: style.backgroundImage,
+            backgroundColor: style.backgroundColor,
+          };
+        });
+
+        const infiniteAnimations = Array.from(
+          document.querySelectorAll<HTMLElement>("*"),
+        )
+          .filter((el) => {
+            const style = window.getComputedStyle(el);
+            return (
+              style.animationName !== "none" &&
+              style.animationIterationCount === "infinite"
+            );
+          })
+          .map((el) => el.className || el.tagName);
+
+        return { expectedBg, shimmerStates, infiniteAnimations };
+      });
+
+      expect(inspection.shimmerStates.length).toBeGreaterThan(0);
+      for (const state of inspection.shimmerStates) {
+        expect(state.animationName).toBe("none");
+        expect(state.animationIterationCount).not.toBe("infinite");
+        expect(state.backgroundImage).toBe("none");
+        expect(state.backgroundColor).toBe(inspection.expectedBg);
+      }
+      expect(inspection.infiniteAnimations).toEqual([]);
+    } finally {
+      releasePending?.();
+      await page.unroute(routePattern);
+    }
+  });
 });
 
 test.describe("admin routes WCAG 2.2 AA & structure", () => {

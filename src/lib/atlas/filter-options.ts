@@ -80,6 +80,12 @@ export const FILTER_GROUPS: FilterGroup[] = [
   },
 ];
 
+export const OPEN_NOW_FILTER_OPTION: FilterOption = {
+  value: "openNow",
+  en: "Open now",
+  te: "ఇప్పుడు తెరిచి ఉన్నవి",
+};
+
 export function filterLabel(
   category: FilterCategory,
   value: string,
@@ -91,4 +97,69 @@ export function filterLabel(
     if (hit) return locale === "te" ? hit.te : hit.en;
   }
   return value;
+}
+
+export const TRADITION_FILTER_OPTIONS: FilterOption[] =
+  FILTER_GROUPS.find((g) => g.id === "tradition")?.options ?? [];
+
+export const POPULAR_SEARCH_TERMS = [
+  "Tirupati",
+  "Varanasi",
+  "Madurai",
+  "Srisailam",
+  "Puri",
+  "Kedarnath",
+  "Hampi",
+] as const;
+
+export interface DiscoveryShortcut {
+  id: string;
+  en: string;
+  te: string;
+  params: {
+    q?: string;
+    type?: "temple" | "district" | "route";
+    tradition?: string;
+    setting?: string;
+    state?: string;
+  };
+}
+
+export const QUICK_DISCOVERY_SHORTCUTS: readonly DiscoveryShortcut[] = [
+  {
+    id: "shaiva-hill",
+    en: "Shaiva Hill Temples",
+    te: "శైవ కొండ ఆలయాలు",
+    params: { type: "temple", tradition: "shiva", setting: "hill" },
+  },
+  {
+    id: "vaishnava-riverbank",
+    en: "Vaishnava Riverbank",
+    te: "వైష్ణవ నదీ తీరం",
+    params: { type: "temple", tradition: "vishnu", setting: "river" },
+  },
+  {
+    id: "andhra-pradesh",
+    en: "Andhra Pradesh",
+    te: "ఆంధ్రప్రదేశ్",
+    params: { state: "andhra-pradesh" },
+  },
+  {
+    id: "tamil-nadu",
+    en: "Tamil Nadu",
+    te: "తమిళనాడు",
+    params: { state: "tamil-nadu" },
+  },
+] as const;
+
+export function buildDiscoveryHref(shortcut: DiscoveryShortcut): string {
+  const sp = new URLSearchParams();
+  if (shortcut.params.q) sp.set("q", shortcut.params.q);
+  if (shortcut.params.type) sp.set("type", shortcut.params.type);
+  if (shortcut.params.tradition) sp.set("tradition", shortcut.params.tradition);
+  if (shortcut.params.setting) sp.set("setting", shortcut.params.setting);
+  if (shortcut.params.state) sp.set("state", shortcut.params.state);
+  sp.sort();
+  const qs = sp.toString();
+  return qs ? `/search?${qs}` : "/search";
 }

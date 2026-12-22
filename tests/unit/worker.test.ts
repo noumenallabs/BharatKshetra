@@ -819,3 +819,91 @@ describe("Worker Controller — Graceful Shutdown Drain & Signal Safety", () => 
     ]);
   });
 });
+
+describe("Worker Controller — Default Module Logger", () => {
+  it("routes INFO, WARN, and ERROR through createModuleLogger('worker:controller') when no custom log is supplied", async () => {
+    const clock = new FakeClock();
+    const captured: Array<{
+      stream: string;
+      payload: Record<string, unknown>;
+    }> = [];
+    const origLog = console.log;
+    const origWarn = console.warn;
+    const origError = console.error;
+
+    const capture = (stream: string) => (line: unknown) => {
+      if (typeof line === "string") {
+        captured.push({ stream, payload: JSON.parse(line) });
+      }
+    };
+
+    console.log = capture("log");
+    console.warn = capture("warn");
+    console.error = capture("error");
+
+    try {
+      const jobs: WorkerJob[] = [
+        { id: "ok-1", job_type: "ok", payload: {} },
+        { id: "unk-1", job_type: "missing", payload: {} },
+      ];
+      let claimIdx = 0;
+
+      const store = createMockStore({
+        claimNextJob: async () => {
+          if (claimIdx < jobs.length) return jobs[claimIdx++];
+          if (claimIdx === jobs.length) {
+            claimIdx++;
+            throw new Error("claim boom");
+          }
+          return null;
+        },
+      });
+
+      const controller = createWorkerController({
+        store,
+        registry: {
+          ok: async () => {},
+        },
+        timers: clock.timers,
+        now: clock.now,
+        maxConcurrency: 3,
+      });
+
+      await controller.pollOnce();
+      await clock.flushMicrotasks();
+
+      const infoEntry = captured.find(
+        (e) => e.stream === "log" && e.payload.message === "Job ok succeeded",
+      );
+      const warnEntry = captured.find(
+        (e) =>
+          e.stream === "warn" &&
+          e.payload.message === "Unknown job_type missing",
+      );
+      const errorEntry = captured.find(
+        (e) =>
+          e.stream === "error" &&
+          e.payload.message === "Worker tick: queue claim failed",
+      );
+
+      assert.ok(infoEntry, "expected INFO log entry");
+      assert.strictEqual(infoEntry.payload.module, "worker:controller");
+      assert.strictEqual(infoEntry.payload.level, "info");
+      assert.strictEqual(infoEntry.payload.jobId, "ok-1");
+
+      assert.ok(warnEntry, "expected WARN log entry");
+      assert.strictEqual(warnEntry.payload.module, "worker:controller");
+      assert.strictEqual(warnEntry.payload.level, "warn");
+      assert.strictEqual(warnEntry.payload.jobId, "unk-1");
+
+      assert.ok(errorEntry, "expected ERROR log entry");
+      assert.strictEqual(errorEntry.payload.module, "worker:controller");
+      assert.strictEqual(errorEntry.payload.level, "error");
+      assert.strictEqual(errorEntry.payload.error, "claim boom");
+    } finally {
+      console.log = origLog;
+      console.warn = origWarn;
+      console.error = origError;
+    }
+  });
+});

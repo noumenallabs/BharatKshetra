@@ -3,13 +3,12 @@
 import React, { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useAdmin } from "@/lib/admin/admin-context";
+import { filterDistrictsByState } from "@/lib/admin/admin-catalog-filters";
 import { AdminTemple } from "@/lib/admin/admin-data";
 import { TempleEditorForm } from "@/components/admin/TempleEditorForm";
-import { AdminModal } from "../ui";
-import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
+import { ArchiveTempleModal } from "@/components/admin/ArchiveTempleModal";
 import {
   AlertCircle,
-  AlertTriangle,
   Edit2,
   Landmark,
   Plus,
@@ -45,32 +44,47 @@ function AdminTemplesContent() {
     allStates,
   } = useAdmin();
 
-  // Filter States
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedDistrict, setSelectedDistrict] = useState<string>("all");
-  const [selectedDeity, setSelectedDeity] = useState<string>("all");
-  const [selectedTradition, setSelectedTradition] = useState<string>("all");
+  // Filter States (initialized from URL query params so deep links query the server immediately)
+  const [searchQuery, setSearchQuery] = useState(
+    () => searchParams.get("search") || "",
+  );
+  const [debouncedSearch, setDebouncedSearch] = useState(
+    () => searchParams.get("search") || "",
+  );
+  const [selectedDistrict, setSelectedDistrict] = useState<string>(
+    () =>
+      searchParams.get("district") || searchParams.get("districtSlug") || "all",
+  );
+  const [selectedDeity, setSelectedDeity] = useState<string>(
+    () => searchParams.get("deity") || "all",
+  );
+  const [selectedTradition, setSelectedTradition] = useState<string>(
+    () => searchParams.get("tradition") || "all",
+  );
   const [selectedStatus, setSelectedStatus] = useState<string>(() => {
     const paramStatus = searchParams.get("status");
     return paramStatus && VALID_STATUSES.has(paramStatus) ? paramStatus : "all";
   });
-  const [selectedState, setSelectedState] = useState<string>("all");
+  const [selectedState, setSelectedState] = useState<string>(() => {
+    const paramState =
+      searchParams.get("state") || searchParams.get("stateSlug");
+    return paramState && paramState.trim() ? paramState.trim() : "all";
+  });
 
   // Server-side search (debounced)
   const searchTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
-  const selectedStateRef = useRef(selectedState);
-  useEffect(() => {
-    selectedStateRef.current = selectedState;
-  }, [selectedState]);
 
   const onSearchChange = (q: string) => {
     setSearchQuery(q);
     if (searchTimer.current) clearTimeout(searchTimer.current);
-    searchTimer.current = setTimeout(
-      () => refreshTemples(selectedStateRef.current, q),
-      600,
-    );
+    searchTimer.current = setTimeout(() => setDebouncedSearch(q), 350);
   };
+
+  useEffect(() => {
+    return () => {
+      if (searchTimer.current) clearTimeout(searchTimer.current);
+    };
+  }, []);
 
   const [sortBy, setSortBy] = useState<
     "name" | "district" | "century" | "updated"
@@ -90,17 +104,55 @@ function AdminTemplesContent() {
   const [isArchiving, setIsArchiving] = useState(false);
   const [archiveError, setArchiveError] = useState<string | null>(null);
 
-  // Sync URL query params (?status=... and ?action=new) on navigation
-  useEffect(() => {
+  // Sync URL query params (?status=..., ?state=..., ?action=new) on navigation
+  const currentParamsStr = searchParams.toString();
+  const [prevUrlParams, setPrevUrlParams] = useState(currentParamsStr);
+  if (currentParamsStr !== prevUrlParams) {
+    setPrevUrlParams(currentParamsStr);
+
     const paramStatus = searchParams.get("status");
-    if (paramStatus && VALID_STATUSES.has(paramStatus)) {
-      setSelectedStatus(paramStatus);
+    setSelectedStatus(
+      paramStatus && VALID_STATUSES.has(paramStatus) ? paramStatus : "all",
+    );
+
+    const paramState =
+      searchParams.get("state") || searchParams.get("stateSlug");
+    const nextState =
+      paramState && paramState.trim() ? paramState.trim() : "all";
+    if (selectedState !== nextState) {
+      setSelectedState(nextState);
+      setSelectedDistrict("all");
     }
+
     if (searchParams.get("action") === "new") {
       setEditingTemple(null);
       setEditorMode("create");
     }
-  }, [searchParams]);
+  }
+
+  // Trigger server-side catalog query whenever any filter, sort, or debounced search changes
+  useEffect(() => {
+    refreshTemples({
+      stateSlug: selectedState,
+      districtSlug: selectedDistrict,
+      status: selectedStatus,
+      deity: selectedDeity,
+      tradition: selectedTradition,
+      search: debouncedSearch,
+      sortBy,
+      sortOrder,
+    });
+  }, [
+    refreshTemples,
+    selectedState,
+    selectedDistrict,
+    selectedStatus,
+    selectedDeity,
+    selectedTradition,
+    debouncedSearch,
+    sortBy,
+    sortOrder,
+  ]);
 
   const openCreateEditor = () => {
     setEditingTemple(null);
@@ -126,12 +178,12 @@ function AdminTemplesContent() {
   const clearAllFilters = () => {
     if (searchTimer.current) clearTimeout(searchTimer.current);
     setSearchQuery("");
+    setDebouncedSearch("");
     setSelectedState("all");
     setSelectedDistrict("all");
     setSelectedDeity("all");
     setSelectedTradition("all");
     setSelectedStatus("all");
-    refreshTemples("all", "");
     if (searchParams.toString()) {
       router.replace("/admin/temples");
     }
@@ -168,71 +220,11 @@ function AdminTemplesContent() {
     }
   };
 
-  // Filtered & Sorted Temples
-  const filteredTemples = useMemo(() => {
-    return temples
-      .filter((t) => {
-        const q = searchQuery.trim().toLowerCase();
-        const matchesSearch =
-          q === "" ||
-          t.name.en.toLowerCase().includes(q) ||
-          (t.name.te || "").includes(searchQuery.trim()) ||
-          t.primaryDeity.toLowerCase().includes(q) ||
-          (t.dynasty || "").toLowerCase().includes(q) ||
-          (t.districtName || "").toLowerCase().includes(q) ||
-          (t.locality?.en || "").toLowerCase().includes(q);
-
-        const matchesDistrict =
-          selectedDistrict === "all" || t.districtSlug === selectedDistrict;
-        const matchesDeity =
-          selectedDeity === "all" ||
-          t.primaryDeity.toLowerCase() === selectedDeity.toLowerCase();
-        const matchesTradition =
-          selectedTradition === "all" ||
-          (t.tradition || "")
-            .toLowerCase()
-            .includes(selectedTradition.toLowerCase());
-        const matchesStatus =
-          selectedStatus === "all" || t.status === selectedStatus;
-        const matchesState =
-          selectedState === "all" || t.stateSlug === selectedState;
-
-        return (
-          matchesSearch &&
-          matchesDistrict &&
-          matchesDeity &&
-          matchesTradition &&
-          matchesStatus &&
-          matchesState
-        );
-      })
-      .sort((a, b) => {
-        let comparison = 0;
-        if (sortBy === "name") {
-          comparison = a.name.en.localeCompare(b.name.en);
-        } else if (sortBy === "district") {
-          comparison = (a.districtName || "").localeCompare(
-            b.districtName || "",
-          );
-        } else if (sortBy === "century") {
-          comparison = (a.centuryCe || 0) - (b.centuryCe || 0);
-        } else {
-          comparison =
-            new Date(b.updatedAt).getTime() - new Date(a.updatedAt).getTime();
-        }
-        return sortOrder === "asc" ? comparison : -comparison;
-      });
-  }, [
-    temples,
-    searchQuery,
-    selectedDistrict,
-    selectedDeity,
-    selectedTradition,
-    selectedStatus,
-    selectedState,
-    sortBy,
-    sortOrder,
-  ]);
+  // Server returns the exact filtered & sorted page; scope districts to selectedState
+  const scopedDistricts = useMemo(
+    () => filterDistrictsByState(districts, selectedState),
+    [districts, selectedState],
+  );
 
   const statesList = useMemo(
     () =>
@@ -349,7 +341,18 @@ function AdminTemplesContent() {
             </div>
             <button
               type="button"
-              onClick={() => refreshTemples(selectedState, searchQuery)}
+              onClick={() =>
+                refreshTemples({
+                  stateSlug: selectedState,
+                  districtSlug: selectedDistrict,
+                  status: selectedStatus,
+                  deity: selectedDeity,
+                  tradition: selectedTradition,
+                  search: debouncedSearch,
+                  sortBy,
+                  sortOrder,
+                })
+              }
               disabled={templesLoading}
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-accent text-surface border-0 text-xs font-semibold cursor-pointer hover:bg-accent-strong disabled:opacity-50"
             >
@@ -393,7 +396,7 @@ function AdminTemplesContent() {
               value={selectedState}
               onChange={(e) => {
                 setSelectedState(e.target.value);
-                refreshTemples(e.target.value, searchQuery);
+                setSelectedDistrict("all");
               }}
               className="px-3 py-1.5 rounded-md bg-canvas border border-border text-[13px] text-text-primary cursor-pointer"
             >
@@ -427,7 +430,7 @@ function AdminTemplesContent() {
               className="px-3 py-1.5 rounded-md bg-canvas border border-border text-[13px] text-text-primary cursor-pointer"
             >
               <option value="all">All Districts</option>
-              {districts.map((d) => (
+              {scopedDistricts.map((d) => (
                 <option key={d.slug} value={d.slug}>
                   {d.name.en}
                 </option>
@@ -483,12 +486,14 @@ function AdminTemplesContent() {
                 <>
                   Showing{" "}
                   <strong className="text-text-primary">
-                    {filteredTemples.length}
+                    {temples.length.toLocaleString("en-IN")}
                   </strong>{" "}
-                  of {temples.length} loaded
-                  {templesTotal > temples.length
-                    ? ` (${templesTotal.toLocaleString("en-IN")} total in catalog)`
-                    : " temple records"}
+                  of{" "}
+                  {(templesTotal > 0
+                    ? templesTotal
+                    : temples.length
+                  ).toLocaleString("en-IN")}{" "}
+                  matching temple records
                 </>
               )}
               {templesHasMore && (
@@ -533,7 +538,7 @@ function AdminTemplesContent() {
         </section>
 
         {/* Main Temple Table */}
-        {filteredTemples.length === 0 ? (
+        {temples.length === 0 ? (
           <div className="p-12 text-center bg-surface border border-border rounded-lg">
             <Landmark
               size={36}
@@ -573,7 +578,7 @@ function AdminTemplesContent() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[var(--color-surface-alt)]">
-                  {filteredTemples.map((temple) => {
+                  {temples.map((temple) => {
                     const statusStyle =
                       statusBadges[temple.status] || statusBadges.draft;
                     const isSelected =
@@ -692,6 +697,11 @@ function AdminTemplesContent() {
           className="w-full lg:w-[500px] xl:w-[520px] shrink-0 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] rounded-lg border border-border shadow-[0_8px_30px_rgba(36,32,27,0.1)] overflow-hidden flex flex-col"
         >
           <TempleEditorForm
+            key={
+              editorMode === "edit" && editingTemple
+                ? `edit-${editingTemple.id}-${editingTemple.slug}`
+                : `create-${selectedState}`
+            }
             mode={editorMode}
             layout="drawer"
             initialTemple={editingTemple}
@@ -711,55 +721,27 @@ function AdminTemplesContent() {
       )}
 
       {/* Archive Confirmation Modal */}
-      <AdminModal
+      <ArchiveTempleModal
         open={Boolean(deletingTemple)}
-        onOpenChange={(open) => {
-          if (!open && !isArchiving) setDeletingTemple(null);
-        }}
-        title="Archive this temple?"
-        titleIcon={<AlertTriangle size={20} className="text-accent shrink-0" />}
-        maxWidth={440}
-        showCloseButton={!isArchiving}
-      >
-        {deletingTemple && (
-          <div className="p-6 space-y-4">
-            <p className="m-0 text-[13px] leading-relaxed text-text-primary">
+        templeName={deletingTemple?.name.en}
+        description={
+          deletingTemple ? (
+            <>
               <strong>&ldquo;{deletingTemple.name.en}&rdquo;</strong> will be
               archived and removed from the public atlas. Its inscriptions,
               timings, and sthala purana stay on file, and you can restore it by
               changing its status.
-            </p>
-
-            {archiveError && (
-              <InlineFeedbackBanner
-                variant="error"
-                message={`Archive failed: ${archiveError}`}
-                onDismiss={() => setArchiveError(null)}
-              />
-            )}
-
-            <div className="flex justify-end gap-2.5 pt-2">
-              <button
-                type="button"
-                disabled={isArchiving}
-                onClick={() => setDeletingTemple(null)}
-                className="px-3.5 py-2 rounded-sm bg-surface-alt border border-border text-[13px] text-text-primary cursor-pointer hover:bg-surface disabled:opacity-50"
-              >
-                Cancel
-              </button>
-
-              <button
-                type="button"
-                disabled={isArchiving}
-                onClick={() => void handleConfirmArchive()}
-                className="px-4 py-2 rounded-sm bg-accent hover:bg-accent-strong text-surface border-0 text-[13px] font-semibold cursor-pointer disabled:opacity-50"
-              >
-                {isArchiving ? "Archiving…" : "Archive record"}
-              </button>
-            </div>
-          </div>
-        )}
-      </AdminModal>
+            </>
+          ) : undefined
+        }
+        isArchiving={isArchiving}
+        error={archiveError}
+        onDismissError={() => setArchiveError(null)}
+        onOpenChange={(open) => {
+          if (!open) setDeletingTemple(null);
+        }}
+        onConfirm={handleConfirmArchive}
+      />
     </div>
   );
 }

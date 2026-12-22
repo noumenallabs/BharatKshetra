@@ -11,6 +11,7 @@ export interface AtlasFilters {
   tradition: string[];
   setting: string[];
   facility: string[];
+  openNow?: boolean;
 }
 
 export interface StateChoice {
@@ -23,6 +24,7 @@ interface FiltersSheetProps {
   open: boolean;
   filters: AtlasFilters;
   onFilterChange: (category: FilterCategory, value: string) => void;
+  onOpenNowChange?: (openNow: boolean) => void;
   onClear: () => void;
   onClose: () => void;
   locale: "en" | "te";
@@ -40,6 +42,7 @@ export function FiltersSheet({
   open,
   filters,
   onFilterChange,
+  onOpenNowChange,
   onClear,
   onClose,
   locale,
@@ -50,7 +53,10 @@ export function FiltersSheet({
   const te = locale === "te";
   const [stateQuery, setStateQuery] = useState("");
   const active =
-    filters.tradition.length + filters.setting.length + filters.facility.length;
+    filters.tradition.length +
+    filters.setting.length +
+    filters.facility.length +
+    (filters.openNow ? 1 : 0);
 
   // No list inside the scrolling sheet: with no query, show only All India and the current state;
   // typing narrows the full list to a few matches.
@@ -136,6 +142,28 @@ export function FiltersSheet({
             })}
           </ul>
         </fieldset>
+
+        {onOpenNowChange && (
+          <fieldset className={styles.filterGroup}>
+            <legend>
+              Visit hours
+              <TeluguText className={styles.filtersNative}>
+                సందర్శన సమయాలు
+              </TeluguText>
+            </legend>
+            <label className={styles.check}>
+              <input
+                type="checkbox"
+                checked={Boolean(filters.openNow)}
+                onChange={(e) => onOpenNowChange(e.target.checked)}
+              />
+              <span>Open now (IST)</span>
+              <TeluguText className={styles.filtersNative}>
+                ఇప్పుడు తెరిచి ఉన్నవి
+              </TeluguText>
+            </label>
+          </fieldset>
+        )}
 
         {FILTER_GROUPS.map((group) => (
           <fieldset key={group.id} className={styles.filterGroup}>

@@ -10,6 +10,12 @@ import {
   TILE_FILTER_MAX_VALUES,
   TILE_FILTER_SLUG_RE,
 } from "@/lib/atlas/tile-filters";
+import { inPublicProjection } from "@/lib/repositories/public-gate";
+import {
+  hasFacility,
+  hasSetting,
+  hasTradition,
+} from "@/lib/repositories/temple-filters";
 
 export interface TileQueryFilters {
   state: string | null;
@@ -151,36 +157,17 @@ export function buildTileMvtQuery(
 
   const traditionFilter =
     filters.traditions.length > 0
-      ? sql`AND EXISTS (
-          SELECT 1
-          FROM temple_traditions tt
-          INNER JOIN traditions tr ON tr.id = tt.tradition_id
-          WHERE tt.temple_id = t.id
-            AND tr.slug IN (${sql.join(filters.traditions.map((v) => sql`${v}`))})
-        )`
+      ? sql`AND ${hasTradition("t.id", filters.traditions)}`
       : sql``;
 
   const settingFilter =
     filters.settings.length > 0
-      ? sql`AND EXISTS (
-          SELECT 1
-          FROM temple_settings ts
-          INNER JOIN settings s ON s.id = ts.setting_id
-          WHERE ts.temple_id = t.id
-            AND s.slug IN (${sql.join(filters.settings.map((v) => sql`${v}`))})
-        )`
+      ? sql`AND ${hasSetting("t.id", filters.settings)}`
       : sql``;
 
   const facilityFilter =
     filters.facilities.length > 0
-      ? sql`AND EXISTS (
-          SELECT 1
-          FROM temple_facilities tf
-          INNER JOIN facility_types ft ON ft.id = tf.facility_id
-          WHERE tf.temple_id = t.id
-            AND ft.slug IN (${sql.join(filters.facilities.map((v) => sql`${v}`))})
-            AND tf.status IN ('available', 'limited')
-        )`
+      ? sql`AND ${hasFacility("t.id", filters.facilities)}`
       : sql``;
 
   // At low zoom levels (z <= 7), thousands of shrines fall into the same few pixels.
@@ -223,7 +210,7 @@ export function buildTileMvtQuery(
         LEFT JOIN districts d ON d.id = t.district_id
         WHERE t.location IS NOT NULL
           AND t.status = 'published'
-          AND EXISTS (SELECT 1 FROM public_places pp WHERE pp.id = t.id)
+          AND ${inPublicProjection("t.id")}
           AND t.location && bounds.env_4326
           ${stateFilter}
           ${eraFilter}
@@ -286,7 +273,7 @@ export function buildTileMvtQuery(
       LEFT JOIN districts d ON d.id = t.district_id
       WHERE t.location IS NOT NULL
         AND t.status = 'published'
-        AND EXISTS (SELECT 1 FROM public_places pp WHERE pp.id = t.id)
+        AND ${inPublicProjection("t.id")}
         AND t.location && bounds.env_4326
         ${stateFilter}
         ${eraFilter}

@@ -11,10 +11,15 @@ function readSrc(relPath: string): string {
 
 describe("Accessibility: Radix Dialog primitives and ARIA semantics", () => {
   it("exports SheetDialog and AdminModal built on @radix-ui/react-dialog and @radix-ui/react-visually-hidden", () => {
+    const sheetDialogSrc = readSrc("src/components/ui/sheet-dialog.tsx");
+    assert.match(sheetDialogSrc, /@radix-ui\/react-dialog/);
+    assert.match(sheetDialogSrc, /@radix-ui\/react-visually-hidden/);
+    assert.match(sheetDialogSrc, /export function SheetDialog/);
+    assert.match(sheetDialogSrc, /<Dialog\.Title/);
+
     const dialogSrc = readSrc("src/components/ui/dialog.tsx");
     assert.match(dialogSrc, /@radix-ui\/react-dialog/);
     assert.match(dialogSrc, /@radix-ui\/react-visually-hidden/);
-    assert.match(dialogSrc, /SheetDialog/);
     assert.match(dialogSrc, /export function AdminModal/);
     assert.match(dialogSrc, /<Dialog\.Title/);
 
@@ -56,7 +61,7 @@ describe("Accessibility: Radix Dialog primitives and ARIA semantics", () => {
     assert.match(loadingBlock, /onClick=\{handleClose\}/);
   });
 
-  it("migrates all 12 admin modals across 8 admin pages to AdminModal or ConfirmDialog with zero custom position: fixed overlays", () => {
+  it("migrates all 12 admin modals across 8 admin pages to AdminModal, ConfirmDialog, or ArchiveTempleModal with zero custom position: fixed overlays", () => {
     const adminModalPages: Array<{ file: string; expectedCount: number }> = [
       { file: "src/app/admin/media/page.tsx", expectedCount: 3 },
       { file: "src/app/admin/temples/page.tsx", expectedCount: 1 },
@@ -68,6 +73,12 @@ describe("Accessibility: Radix Dialog primitives and ARIA semantics", () => {
       { file: "src/app/admin/temples/[id]/page.tsx", expectedCount: 1 },
     ];
 
+    const archiveModalSrc = readSrc(
+      "src/components/admin/ArchiveTempleModal.tsx",
+    );
+    assert.doesNotMatch(archiveModalSrc, /position:\s*["']fixed["']/);
+    assert.match(archiveModalSrc, /<AdminModal\b/);
+
     let totalModals = 0;
     for (const { file, expectedCount } of adminModalPages) {
       const src = readSrc(file);
@@ -76,11 +87,12 @@ describe("Accessibility: Radix Dialog primitives and ARIA semantics", () => {
         /position:\s*["']fixed["']/,
         `${file} must not render custom position: "fixed" modals`,
       );
-      const modalMatches = src.match(/<(?:AdminModal|ConfirmDialog)\b/g) ?? [];
+      const modalMatches =
+        src.match(/<(?:AdminModal|ConfirmDialog|ArchiveTempleModal)\b/g) ?? [];
       assert.equal(
         modalMatches.length,
         expectedCount,
-        `${file} should render ${expectedCount} AdminModal/ConfirmDialog(s), found ${modalMatches.length}`,
+        `${file} should render ${expectedCount} AdminModal/ConfirmDialog/ArchiveTempleModal(s), found ${modalMatches.length}`,
       );
       totalModals += modalMatches.length;
     }
@@ -100,9 +112,21 @@ describe("Accessibility: Radix Dialog primitives and ARIA semantics", () => {
     assert.match(mediaSrc, /(?:closeLabel|aria-label)="Close preview"/);
   });
 
-  it("exposes aria-expanded on admin mobile menu toggle and live region semantics on admin toasts", () => {
+  it("exposes aria-expanded on admin mobile menu toggle, supports close button/backdrop/Escape dismissal, and live region semantics on admin toasts", () => {
     const layoutSrc = readSrc("src/app/admin/layout.tsx");
     assert.match(layoutSrc, /aria-expanded=\{mobileMenuOpen\}/);
+    assert.match(layoutSrc, /ref=\{menuToggleRef\}/);
+    assert.match(
+      layoutSrc,
+      /<button[\s\S]*?type="button"[\s\S]*?aria-label="Close navigation menu"[\s\S]*?<X\b/,
+    );
+    assert.match(
+      layoutSrc,
+      /aria-hidden="true"[\s\S]*?onClick=\{\(\) => setMobileMenuOpen\(false\)\}[\s\S]*?fixed inset-0 z-\[45\][\s\S]*?md:hidden/,
+    );
+    assert.match(layoutSrc, /addEventListener\("keydown",\s*handleKeyDown\)/);
+    assert.match(layoutSrc, /event\.key === "Escape"/);
+    assert.match(layoutSrc, /menuToggleRef\.current\?\.focus\(\)/);
     assert.match(layoutSrc, /role="status"/);
     assert.match(layoutSrc, /aria-live="polite"/);
     assert.match(layoutSrc, /role=\{isError \? "alert" : undefined\}/);

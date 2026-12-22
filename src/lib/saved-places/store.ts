@@ -1,3 +1,5 @@
+import { haversineKm } from "../geo/distance";
+
 export const STORAGE_KEY_V2 = "bharatkshetra.saved-temple-ids.v2"; // gitleaks:allow
 export const STORAGE_KEY_V1 = "bharatkshetra.saved-temple-ids.v1"; // gitleaks:allow
 export const LEGACY_STORAGE_KEY = "dvara.saved-temple-ids.v1"; // gitleaks:allow
@@ -8,10 +10,17 @@ export const CHANNEL_NAME = "bharatkshetra.saved";
 export const DEFAULT_LIST_ID = "default";
 export const DEFAULT_LIST_NAME = "My Pilgrimage";
 
+export interface SavedTripDay {
+  id: string;
+  title: string;
+  templeIds: string[];
+}
+
 export interface SavedTripList {
   id: string;
   name: string;
   templeIds: string[];
+  days?: SavedTripDay[];
   visited: Record<string, boolean>;
   createdAt: string;
   updatedAt: string;
@@ -51,14 +60,94 @@ export function normalizeId(raw: string): string {
   return typeof raw === "string" ? raw.trim() : "";
 }
 
+export function createDefaultDay(templeIds: string[] = []): SavedTripDay {
+  return {
+    id: "day-1",
+    title: "Day 1",
+    templeIds: dedupeIds(templeIds),
+  };
+}
+
+function generateDayId(existingIds: Set<string>): string {
+  let n = 1;
+  while (existingIds.has(`day-${n}`)) {
+    n += 1;
+  }
+  return `day-${n}`;
+}
+
+/**
+ * Ensures day buckets are non-empty, have unique IDs, contain no duplicate temple IDs
+ * across days, preserve any fallback IDs not yet assigned (defaulting into Day 1),
+ * and produce a synchronized flattened `templeIds` array.
+ */
+export function syncListDaysAndIds(
+  rawDays: ReadonlyArray<Partial<SavedTripDay>> | undefined,
+  fallbackTempleIds: ReadonlyArray<string> = [],
+): { days: SavedTripDay[]; templeIds: string[] } {
+  const seenTemples = new Set<string>();
+  const seenDayIds = new Set<string>();
+  const days: SavedTripDay[] = [];
+
+  if (Array.isArray(rawDays) && rawDays.length > 0) {
+    for (let i = 0; i < rawDays.length; i++) {
+      const rawDay = rawDays[i];
+      if (!rawDay || typeof rawDay !== "object") continue;
+      const rawId = typeof rawDay.id === "string" ? normalizeId(rawDay.id) : "";
+      const id =
+        rawId && !seenDayIds.has(rawId) ? rawId : generateDayId(seenDayIds);
+      seenDayIds.add(id);
+
+      const rawTitle =
+        typeof rawDay.title === "string" ? rawDay.title.trim() : "";
+      const title = rawTitle || `Day ${days.length + 1}`;
+
+      const dayTempleIds: string[] = [];
+      if (Array.isArray(rawDay.templeIds)) {
+        for (const item of rawDay.templeIds) {
+          if (typeof item !== "string") continue;
+          const clean = normalizeId(item);
+          if (!clean || seenTemples.has(clean)) continue;
+          seenTemples.add(clean);
+          dayTempleIds.push(clean);
+        }
+      }
+
+      days.push({ id, title, templeIds: dayTempleIds });
+    }
+  }
+
+  if (days.length === 0) {
+    days.push(createDefaultDay([]));
+  }
+
+  // Ensure any fallback IDs (e.g. legacy flat templeIds) are placed into Day 1 without loss.
+  for (const item of fallbackTempleIds) {
+    if (typeof item !== "string") continue;
+    const clean = normalizeId(item);
+    if (!clean || seenTemples.has(clean)) continue;
+    seenTemples.add(clean);
+    days[0].templeIds.push(clean);
+  }
+
+  const templeIds = days.flatMap((d) => d.templeIds);
+  return { days, templeIds };
+}
+
+export function getListDays(list: SavedTripList): SavedTripDay[] {
+  return syncListDaysAndIds(list.days, list.templeIds).days;
+}
+
 export function createDefaultList(
   templeIds: string[] = [],
   now = "",
 ): SavedTripList {
+  const deduped = dedupeIds(templeIds);
   return {
     id: DEFAULT_LIST_ID,
     name: DEFAULT_LIST_NAME,
-    templeIds: dedupeIds(templeIds),
+    templeIds: deduped,
+    days: [createDefaultDay(deduped)],
     visited: {},
     createdAt: now,
     updatedAt: now,
@@ -139,16 +228,21 @@ export function sanitizeV2State(
   raw: SavedPlacesStateV2,
   now = new Date().toISOString(),
 ): SavedPlacesStateV2 {
-  const lists: SavedTripList[] = raw.lists.map((l) => ({
-    id: normalizeId(l.id) || DEFAULT_LIST_ID,
-    name: l.name.trim() || DEFAULT_LIST_NAME,
-    templeIds: dedupeIds(
+  const lists: SavedTripList[] = raw.lists.map((l) => {
+    const flatIds = dedupeIds(
       l.templeIds.filter((x): x is string => typeof x === "string"),
-    ),
-    visited: sanitizeBooleanRecord(l.visited),
-    createdAt: typeof l.createdAt === "string" ? l.createdAt : now,
-    updatedAt: typeof l.updatedAt === "string" ? l.updatedAt : now,
-  }));
+    );
+    const { days, templeIds } = syncListDaysAndIds(l.days, flatIds);
+    return {
+      id: normalizeId(l.id) || DEFAULT_LIST_ID,
+      name: l.name.trim() || DEFAULT_LIST_NAME,
+      templeIds,
+      days,
+      visited: sanitizeBooleanRecord(l.visited),
+      createdAt: typeof l.createdAt === "string" ? l.createdAt : now,
+      updatedAt: typeof l.updatedAt === "string" ? l.updatedAt : now,
+    };
+  });
 
   const uniqueLists: SavedTripList[] = [];
   const seenListIds = new Set<string>();
@@ -425,7 +519,10 @@ export function registerTempleIdentityInState(
 
   const alreadyMapped = state.aliases[slug] === canonicalId;
   const needsListNormalization = state.lists.some(
-    (l) => l.templeIds.includes(slug) || l.visited[slug] !== undefined,
+    (l) =>
+      l.templeIds.includes(slug) ||
+      l.visited[slug] !== undefined ||
+      (Array.isArray(l.days) && l.days.some((d) => d.templeIds.includes(slug))),
   );
   const needsNoteNormalization = state.notes[slug] !== undefined;
 
@@ -437,17 +534,29 @@ export function registerTempleIdentityInState(
 
   const nextLists = state.lists.map((list) => {
     let changed = false;
+    const currentDays = getListDays(list);
     const seen = new Set<string>();
-    const nextIds: string[] = [];
-    for (const rawId of list.templeIds) {
-      const mapped = rawId === slug ? canonicalId : rawId;
-      if (rawId === slug) changed = true;
-      if (seen.has(mapped)) {
-        changed = true;
-        continue;
+    const mappedDays: SavedTripDay[] = currentDays.map((day) => {
+      const nextDayIds: string[] = [];
+      for (const rawId of day.templeIds) {
+        const mapped = rawId === slug ? canonicalId : rawId;
+        if (rawId === slug) changed = true;
+        if (seen.has(mapped)) {
+          changed = true;
+          continue;
+        }
+        seen.add(mapped);
+        nextDayIds.push(mapped);
       }
-      seen.add(mapped);
-      nextIds.push(mapped);
+      return { ...day, templeIds: nextDayIds };
+    });
+
+    const nextIds = mappedDays.flatMap((d) => d.templeIds);
+    if (
+      nextIds.length !== list.templeIds.length ||
+      nextIds.some((id, idx) => id !== list.templeIds[idx])
+    ) {
+      changed = true;
     }
 
     let nextVisited = list.visited;
@@ -461,7 +570,13 @@ export function registerTempleIdentityInState(
     }
 
     return changed
-      ? { ...list, templeIds: nextIds, visited: nextVisited, updatedAt: now }
+      ? {
+          ...list,
+          templeIds: nextIds,
+          days: mappedDays,
+          visited: nextVisited,
+          updatedAt: now,
+        }
       : list;
   });
 
@@ -488,6 +603,7 @@ export function addSaveInState(
   templeIdRaw: string,
   listId?: string,
   now = new Date().toISOString(),
+  dayId?: string,
 ): SavedPlacesStateV2 {
   const canonical = resolveCanonicalId(templeIdRaw, state.aliases);
   if (!canonical) return state;
@@ -499,9 +615,19 @@ export function addSaveInState(
     if (list.id !== targetId) return list;
     if (list.templeIds.some((id) => eq.has(id))) return list;
     changed = true;
+    const currentDays = getListDays(list);
+    const targetDayIndex = dayId
+      ? currentDays.findIndex((d) => d.id === dayId)
+      : currentDays.length - 1;
+    const idx = targetDayIndex >= 0 ? targetDayIndex : currentDays.length - 1;
+    const nextDays = currentDays.map((d, i) =>
+      i === idx ? { ...d, templeIds: [...d.templeIds, canonical] } : d,
+    );
+    const { days, templeIds } = syncListDaysAndIds(nextDays);
     return {
       ...list,
-      templeIds: [...list.templeIds, canonical],
+      templeIds,
+      days,
       updatedAt: now,
     };
   });
@@ -522,7 +648,12 @@ export function removeSaveInState(
   let changed = false;
   const nextLists = state.lists.map((list) => {
     if (list.id !== targetId) return list;
-    const nextIds = list.templeIds.filter((id) => !eq.has(id));
+    const currentDays = getListDays(list);
+    const nextDays = currentDays.map((d) => ({
+      ...d,
+      templeIds: d.templeIds.filter((id) => !eq.has(id)),
+    }));
+    const nextIds = nextDays.flatMap((d) => d.templeIds);
     if (nextIds.length === list.templeIds.length) return list;
     changed = true;
     const nextVisited = { ...list.visited };
@@ -532,6 +663,7 @@ export function removeSaveInState(
     return {
       ...list,
       templeIds: nextIds,
+      days: nextDays,
       visited: nextVisited,
       updatedAt: now,
     };
@@ -550,7 +682,12 @@ export function removeSaveFromAllListsInState(
 
   let changed = false;
   const nextLists = state.lists.map((list) => {
-    const nextIds = list.templeIds.filter((id) => !eq.has(id));
+    const currentDays = getListDays(list);
+    const nextDays = currentDays.map((d) => ({
+      ...d,
+      templeIds: d.templeIds.filter((id) => !eq.has(id)),
+    }));
+    const nextIds = nextDays.flatMap((d) => d.templeIds);
     if (nextIds.length === list.templeIds.length) return list;
     changed = true;
     const nextVisited = { ...list.visited };
@@ -560,6 +697,7 @@ export function removeSaveFromAllListsInState(
     return {
       ...list,
       templeIds: nextIds,
+      days: nextDays,
       visited: nextVisited,
       updatedAt: now,
     };
@@ -591,20 +729,36 @@ export function reorderSavedInState(
   let changed = false;
   const nextLists = state.lists.map((list) => {
     if (list.id !== targetId) return list;
+    const currentDays = getListDays(list);
+    const flat = currentDays.flatMap((d) => d.templeIds);
     if (
       fromIndex < 0 ||
-      fromIndex >= list.templeIds.length ||
+      fromIndex >= flat.length ||
       toIndex < 0 ||
-      toIndex >= list.templeIds.length ||
+      toIndex >= flat.length ||
       fromIndex === toIndex
     ) {
       return list;
     }
     changed = true;
-    const updated = [...list.templeIds];
+    const updated = [...flat];
     const [moved] = updated.splice(fromIndex, 1);
     updated.splice(toIndex, 0, moved);
-    return { ...list, templeIds: updated, updatedAt: now };
+
+    // Re-distribute flattened order back into day buckets preserving each day's stop count.
+    let offset = 0;
+    const nextDays = currentDays.map((day) => {
+      const slice = updated.slice(offset, offset + day.templeIds.length);
+      offset += day.templeIds.length;
+      return { ...day, templeIds: slice };
+    });
+
+    return {
+      ...list,
+      templeIds: updated,
+      days: nextDays,
+      updatedAt: now,
+    };
   });
 
   return changed ? { ...state, lists: nextLists, updatedAt: now } : state;
@@ -619,11 +773,211 @@ export function clearActiveListInState(
   let changed = false;
   const nextLists = state.lists.map((list) => {
     if (list.id !== targetId) return list;
-    if (list.templeIds.length === 0 && Object.keys(list.visited).length === 0) {
+    const currentDays = getListDays(list);
+    if (
+      list.templeIds.length === 0 &&
+      Object.keys(list.visited).length === 0 &&
+      currentDays.length <= 1
+    ) {
       return list;
     }
     changed = true;
-    return { ...list, templeIds: [], visited: {}, updatedAt: now };
+    return {
+      ...list,
+      templeIds: [],
+      days: [createDefaultDay([])],
+      visited: {},
+      updatedAt: now,
+    };
+  });
+
+  return changed ? { ...state, lists: nextLists, updatedAt: now } : state;
+}
+
+export function addDayInState(
+  state: SavedPlacesStateV2,
+  titleRaw?: string,
+  listId?: string,
+  now = new Date().toISOString(),
+): SavedPlacesStateV2 {
+  const targetId = listId || state.activeListId;
+  let changed = false;
+  const nextLists = state.lists.map((list) => {
+    if (list.id !== targetId) return list;
+    changed = true;
+    const currentDays = getListDays(list);
+    const existingIds = new Set(currentDays.map((d) => d.id));
+    const id = generateDayId(existingIds);
+    const trimmed = typeof titleRaw === "string" ? titleRaw.trim() : "";
+    const title = trimmed || `Day ${currentDays.length + 1}`;
+    const nextDays = [...currentDays, { id, title, templeIds: [] }];
+    return {
+      ...list,
+      days: nextDays,
+      templeIds: nextDays.flatMap((d) => d.templeIds),
+      updatedAt: now,
+    };
+  });
+  return changed ? { ...state, lists: nextLists, updatedAt: now } : state;
+}
+
+export function renameDayInState(
+  state: SavedPlacesStateV2,
+  dayId: string,
+  newTitleRaw: string,
+  listId?: string,
+  now = new Date().toISOString(),
+): SavedPlacesStateV2 {
+  const newTitle = newTitleRaw.trim();
+  if (!newTitle) return state;
+  const targetId = listId || state.activeListId;
+  let changed = false;
+  const nextLists = state.lists.map((list) => {
+    if (list.id !== targetId) return list;
+    const currentDays = getListDays(list);
+    const nextDays = currentDays.map((day) => {
+      if (day.id !== dayId || day.title === newTitle) return day;
+      changed = true;
+      return { ...day, title: newTitle };
+    });
+    if (!changed) return list;
+    return { ...list, days: nextDays, updatedAt: now };
+  });
+  return changed ? { ...state, lists: nextLists, updatedAt: now } : state;
+}
+
+/** Removes an empty day bucket when at least one other day remains. */
+export function removeDayInState(
+  state: SavedPlacesStateV2,
+  dayId: string,
+  listId?: string,
+  now = new Date().toISOString(),
+): SavedPlacesStateV2 {
+  const targetId = listId || state.activeListId;
+  let changed = false;
+  const nextLists = state.lists.map((list) => {
+    if (list.id !== targetId) return list;
+    const currentDays = getListDays(list);
+    if (currentDays.length <= 1) return list;
+    const targetDay = currentDays.find((d) => d.id === dayId);
+    if (!targetDay || targetDay.templeIds.length > 0) return list;
+    changed = true;
+    const nextDays = currentDays.filter((d) => d.id !== dayId);
+    return {
+      ...list,
+      days: nextDays,
+      templeIds: nextDays.flatMap((d) => d.templeIds),
+      updatedAt: now,
+    };
+  });
+  return changed ? { ...state, lists: nextLists, updatedAt: now } : state;
+}
+
+export function moveStopToDayInState(
+  state: SavedPlacesStateV2,
+  templeIdRaw: string,
+  targetDayId: string,
+  targetIndex?: number,
+  listId?: string,
+  now = new Date().toISOString(),
+): SavedPlacesStateV2 {
+  const eq = getEquivalentIds(templeIdRaw, state.aliases);
+  if (eq.size === 0) return state;
+  const targetListId = listId || state.activeListId;
+  let changed = false;
+
+  const nextLists = state.lists.map((list) => {
+    if (list.id !== targetListId) return list;
+    const currentDays = getListDays(list);
+    const destDayIdx = currentDays.findIndex((d) => d.id === targetDayId);
+    if (destDayIdx === -1) return list;
+
+    let srcDayIdx = -1;
+    let srcStopIdx = -1;
+    let matchedId = "";
+    for (let dIdx = 0; dIdx < currentDays.length; dIdx++) {
+      const idx = currentDays[dIdx].templeIds.findIndex((id) => eq.has(id));
+      if (idx !== -1) {
+        srcDayIdx = dIdx;
+        srcStopIdx = idx;
+        matchedId = currentDays[dIdx].templeIds[idx];
+        break;
+      }
+    }
+    if (srcDayIdx === -1 || !matchedId) return list;
+
+    const nextDays = currentDays.map((d) => ({
+      ...d,
+      templeIds: [...d.templeIds],
+    }));
+
+    nextDays[srcDayIdx].templeIds.splice(srcStopIdx, 1);
+    const destStops = nextDays[destDayIdx].templeIds;
+    const insertAt =
+      typeof targetIndex === "number" && Number.isFinite(targetIndex)
+        ? Math.max(0, Math.min(Math.trunc(targetIndex), destStops.length))
+        : destStops.length;
+
+    if (srcDayIdx === destDayIdx && insertAt === srcStopIdx) {
+      return list;
+    }
+
+    destStops.splice(insertAt, 0, matchedId);
+    changed = true;
+    return {
+      ...list,
+      days: nextDays,
+      templeIds: nextDays.flatMap((d) => d.templeIds),
+      updatedAt: now,
+    };
+  });
+
+  return changed ? { ...state, lists: nextLists, updatedAt: now } : state;
+}
+
+export function reorderStopInDaysInState(
+  state: SavedPlacesStateV2,
+  sourceDayId: string,
+  fromIndex: number,
+  targetDayId: string,
+  toIndex: number,
+  listId?: string,
+  now = new Date().toISOString(),
+): SavedPlacesStateV2 {
+  const targetListId = listId || state.activeListId;
+  let changed = false;
+
+  const nextLists = state.lists.map((list) => {
+    if (list.id !== targetListId) return list;
+    const currentDays = getListDays(list);
+    const srcDayIdx = currentDays.findIndex((d) => d.id === sourceDayId);
+    const destDayIdx = currentDays.findIndex((d) => d.id === targetDayId);
+    if (srcDayIdx === -1 || destDayIdx === -1) return list;
+
+    const srcStops = currentDays[srcDayIdx].templeIds;
+    if (fromIndex < 0 || fromIndex >= srcStops.length) return list;
+    if (srcDayIdx === destDayIdx && fromIndex === toIndex) return list;
+
+    const nextDays = currentDays.map((d) => ({
+      ...d,
+      templeIds: [...d.templeIds],
+    }));
+    const [moved] = nextDays[srcDayIdx].templeIds.splice(fromIndex, 1);
+    const destStops = nextDays[destDayIdx].templeIds;
+    const clampedTo = Math.max(
+      0,
+      Math.min(Math.trunc(toIndex), destStops.length),
+    );
+    if (srcDayIdx === destDayIdx && clampedTo === fromIndex) return list;
+
+    destStops.splice(clampedTo, 0, moved);
+    changed = true;
+    return {
+      ...list,
+      days: nextDays,
+      templeIds: nextDays.flatMap((d) => d.templeIds),
+      updatedAt: now,
+    };
   });
 
   return changed ? { ...state, lists: nextLists, updatedAt: now } : state;
@@ -727,6 +1081,7 @@ export function createListInState(
     id: generateListId(name, existingIds),
     name,
     templeIds: [],
+    days: [createDefaultDay([])],
     visited: {},
     createdAt: now,
     updatedAt: now,
@@ -796,26 +1151,6 @@ export function moveTempleToListInState(
   return next;
 }
 
-/** Haversine great-circle distance in km. */
-export function haversineDistanceKm(
-  lat1: number,
-  lon1: number,
-  lat2: number,
-  lon2: number,
-): number {
-  const R = 6371;
-  const dLat = ((lat2 - lat1) * Math.PI) / 180;
-  const dLon = ((lon2 - lon1) * Math.PI) / 180;
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos((lat1 * Math.PI) / 180) *
-      Math.cos((lat2 * Math.PI) / 180) *
-      Math.sin(dLon / 2) *
-      Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-  return R * c;
-}
-
 /** Computes total sequential road-estimated distance (1.25x geodesic) across stops with coordinates. */
 export function calculateRouteDistanceKm(
   temples: Array<{ coordinates?: { lat: number; lng: number } | null }>,
@@ -833,16 +1168,74 @@ export function calculateRouteDistanceKm(
   for (let i = 0; i < withCoords.length - 1; i++) {
     const p1 = withCoords[i].coordinates;
     const p2 = withCoords[i + 1].coordinates;
-    total += Math.round(
-      haversineDistanceKm(p1.lat, p1.lng, p2.lat, p2.lng) * 1.25,
-    );
+    total += Math.round(haversineKm(p1, p2) * 1.25);
   }
   return total;
+}
+
+interface ResolvedExportDay {
+  id: string;
+  dayNumber: number;
+  title: string;
+  temples: ExportableTemple[];
+}
+
+function resolveExportDays(
+  temples: ExportableTemple[],
+  days?: ReadonlyArray<SavedTripDay>,
+): ResolvedExportDay[] {
+  if (!days || days.length === 0) {
+    return [
+      {
+        id: "day-1",
+        dayNumber: 1,
+        title: "Day 1",
+        temples,
+      },
+    ];
+  }
+
+  const byKey = new Map<string, ExportableTemple>();
+  for (const t of temples) {
+    if (t.id) byKey.set(t.id, t);
+    if (t.slug) byKey.set(t.slug, t);
+  }
+
+  const assigned = new Set<string>();
+  const resolved: ResolvedExportDay[] = days.map((day, idx) => {
+    const dayTemples: ExportableTemple[] = [];
+    for (const id of day.templeIds) {
+      const match = byKey.get(id);
+      const dedupeKey = match?.id || match?.slug;
+      if (match && dedupeKey && !assigned.has(dedupeKey)) {
+        assigned.add(dedupeKey);
+        dayTemples.push(match);
+      }
+    }
+    return {
+      id: day.id || `day-${idx + 1}`,
+      dayNumber: idx + 1,
+      title: day.title?.trim() || `Day ${idx + 1}`,
+      temples: dayTemples,
+    };
+  });
+
+  // Ensure any temples not matched to a day are still included in Day 1.
+  for (const t of temples) {
+    const dedupeKey = t.id || t.slug;
+    if (dedupeKey && !assigned.has(dedupeKey)) {
+      assigned.add(dedupeKey);
+      resolved[0].temples.push(t);
+    }
+  }
+
+  return resolved;
 }
 
 export function buildItineraryJson(params: {
   listName: string;
   temples: ExportableTemple[];
+  days?: ReadonlyArray<SavedTripDay>;
   isVisited: (templeId: string, aliasSlug?: string) => boolean;
   getNote: (templeId: string, aliasSlug?: string) => string;
   generatedAt?: string;
@@ -850,26 +1243,86 @@ export function buildItineraryJson(params: {
   const {
     listName,
     temples,
+    days,
     isVisited,
     getNote,
     generatedAt = new Date().toISOString(),
   } = params;
-  const estimatedDistanceKm = calculateRouteDistanceKm(temples);
-  const waypoints = temples.map((t, idx) => ({
-    stop: idx + 1,
-    id: t.id,
-    slug: t.slug,
-    name: t.name,
-    nameTe: t.nameTe || "",
-    deity: t.deity,
-    district: t.districtName,
-    locality: t.locality,
-    coordinates: t.coordinates || null,
-    timings: t.timings || "6:00 AM - 8:30 PM",
-    dressCode: t.dressCode || "Traditional attire recommended",
-    visited: isVisited(t.id, t.slug),
-    notes: getNote(t.id, t.slug),
-  }));
+  const resolvedDays = resolveExportDays(temples, days);
+  const orderedTemples = resolvedDays.flatMap((d) => d.temples);
+  const estimatedDistanceKm = calculateRouteDistanceKm(orderedTemples);
+
+  const waypoints: Array<{
+    stop: number;
+    dayId: string;
+    dayTitle: string;
+    id: string;
+    slug: string;
+    name: string;
+    nameTe: string;
+    deity: string;
+    district: string;
+    locality: string;
+    coordinates: { lat: number; lng: number } | null;
+    timings: string;
+    dressCode: string;
+    visited: boolean;
+    notes: string;
+  }> = [];
+
+  let globalStop = 0;
+  const exportedDays = resolvedDays.map((day) => {
+    const dayStops = day.temples.map((t, dayIdx) => {
+      globalStop += 1;
+      const wp = {
+        stop: globalStop,
+        dayStop: dayIdx + 1,
+        dayId: day.id,
+        dayTitle: day.title,
+        id: t.id,
+        slug: t.slug,
+        name: t.name,
+        nameTe: t.nameTe || "",
+        deity: t.deity,
+        district: t.districtName,
+        locality: t.locality,
+        coordinates: t.coordinates || null,
+        timings: t.timings || "6:00 AM - 8:30 PM",
+        dressCode: t.dressCode || "Traditional attire recommended",
+        visited: isVisited(t.id, t.slug),
+        notes: getNote(t.id, t.slug),
+      };
+      waypoints.push({
+        stop: wp.stop,
+        dayId: wp.dayId,
+        dayTitle: wp.dayTitle,
+        id: wp.id,
+        slug: wp.slug,
+        name: wp.name,
+        nameTe: wp.nameTe,
+        deity: wp.deity,
+        district: wp.district,
+        locality: wp.locality,
+        coordinates: wp.coordinates,
+        timings: wp.timings,
+        dressCode: wp.dressCode,
+        visited: wp.visited,
+        notes: wp.notes,
+      });
+      return wp;
+    });
+
+    return {
+      id: day.id,
+      dayNumber: day.dayNumber,
+      title: day.title,
+      stopCount: dayStops.length,
+      visitedCount: dayStops.filter((s) => s.visited).length,
+      estimatedDistanceKm: calculateRouteDistanceKm(day.temples),
+      stops: dayStops,
+    };
+  });
+
   const visitedCount = waypoints.filter((w) => w.visited).length;
 
   return {
@@ -878,7 +1331,9 @@ export function buildItineraryJson(params: {
     generatedAt,
     totalTemples: waypoints.length,
     visitedCount,
+    dayCount: exportedDays.length,
     estimatedDistanceKm,
+    days: exportedDays,
     waypoints,
   };
 }
@@ -886,42 +1341,60 @@ export function buildItineraryJson(params: {
 export function buildItineraryMarkdown(params: {
   listName: string;
   temples: ExportableTemple[];
+  days?: ReadonlyArray<SavedTripDay>;
   isVisited: (templeId: string, aliasSlug?: string) => boolean;
   getNote: (templeId: string, aliasSlug?: string) => string;
   dateLabel?: string;
 }): string {
-  const { listName, temples, isVisited, getNote, dateLabel } = params;
+  const { listName, temples, days, isVisited, getNote, dateLabel } = params;
   const title = listName || "Bharat Kshetra Sacred Pilgrimage Itinerary";
-  const estimatedDistanceKm = calculateRouteDistanceKm(temples);
-  const visitedCount = temples.filter((t) => isVisited(t.id, t.slug)).length;
+  const resolvedDays = resolveExportDays(temples, days);
+  const orderedTemples = resolvedDays.flatMap((d) => d.temples);
+  const estimatedDistanceKm = calculateRouteDistanceKm(orderedTemples);
+  const visitedCount = orderedTemples.filter((t) =>
+    isVisited(t.id, t.slug),
+  ).length;
   const formattedDate =
     dateLabel || new Date().toLocaleDateString("en-IN", { dateStyle: "full" });
 
   let md = `# ${title}\n\n`;
   md += `*Generated on ${formattedDate}*\n\n`;
-  md += `**Total Sacred Stops**: ${temples.length} | **Visited**: ${visitedCount} of ${temples.length} | **Estimated Travel Distance**: ~${estimatedDistanceKm} km\n\n---\n\n`;
+  md += `**Total Sacred Stops**: ${orderedTemples.length} | **Visited**: ${visitedCount} of ${orderedTemples.length} | **Days**: ${resolvedDays.length} | **Estimated Travel Distance**: ~${estimatedDistanceKm} km\n\n---\n\n`;
 
-  temples.forEach((t, index) => {
-    const visited = isVisited(t.id, t.slug);
-    const note = getNote(t.id, t.slug);
-    const teSuffix = t.nameTe ? ` (${t.nameTe})` : "";
-    md += `### ${index + 1}. ${t.name}${teSuffix}\n`;
-    md += `- **Status**: ${visited ? "[x] Visited" : "[ ] Want to Visit"}\n`;
-    md += `- **Primary Deity**: ${t.deity}\n`;
-    md += `- **Location**: ${t.locality}, ${t.districtName} District\n`;
-    if (t.tradition || t.century) {
-      md += `- **Tradition & Era**: ${[t.tradition, t.century].filter(Boolean).join(" · ")}\n`;
+  let globalIndex = 0;
+  resolvedDays.forEach((day) => {
+    const dayDist = calculateRouteDistanceKm(day.temples);
+    const stopLabel = day.temples.length === 1 ? "Stop" : "Stops";
+    md += `## ${day.title} (${day.temples.length} ${stopLabel} · ~${dayDist} km)\n\n`;
+
+    if (day.temples.length === 0) {
+      md += `*No shrines assigned to this day yet.*\n\n`;
+      return;
     }
-    if (t.timings) {
-      md += `- **Visiting Hours**: ${t.timings}\n`;
-    }
-    if (t.dressCode) {
-      md += `- **Dress Code**: ${t.dressCode}\n`;
-    }
-    if (note) {
-      md += `- **Pilgrim Notes**: ${note}\n`;
-    }
-    md += `\n`;
+
+    day.temples.forEach((t) => {
+      globalIndex += 1;
+      const visited = isVisited(t.id, t.slug);
+      const note = getNote(t.id, t.slug);
+      const teSuffix = t.nameTe ? ` (${t.nameTe})` : "";
+      md += `### ${globalIndex}. ${t.name}${teSuffix}\n`;
+      md += `- **Status**: ${visited ? "[x] Visited" : "[ ] Want to Visit"}\n`;
+      md += `- **Primary Deity**: ${t.deity}\n`;
+      md += `- **Location**: ${t.locality}, ${t.districtName} District\n`;
+      if (t.tradition || t.century) {
+        md += `- **Tradition & Era**: ${[t.tradition, t.century].filter(Boolean).join(" · ")}\n`;
+      }
+      if (t.timings) {
+        md += `- **Visiting Hours**: ${t.timings}\n`;
+      }
+      if (t.dressCode) {
+        md += `- **Dress Code**: ${t.dressCode}\n`;
+      }
+      if (note) {
+        md += `- **Pilgrim Notes**: ${note}\n`;
+      }
+      md += `\n`;
+    });
   });
 
   md += `---\n*Documented with care by Bharat Kshetra: The Living Temple Atlas.*`;

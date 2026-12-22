@@ -1,3 +1,56 @@
+# [1.7.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.6.0...v1.7.0) (2026-12-22)
+
+
+### Bug Fixes
+
+* **data:** drop off-topic shared quotes and orphaned claim evidence from wave merges ([f7c6bbc](https://github.com/noumenallabs/BharatKshetra/commit/f7c6bbc73dd513cf71c05e43d38dd98d85a7ccd6))
+* **data:** restore 20 wave records whose quotes are not on their source pages ([9f226c0](https://github.com/noumenallabs/BharatKshetra/commit/9f226c0c9f5c10bc35548599082e8e8e7200bf98))
+
+
+### Features
+
+* **data:** consolidate enrichment waves 1–10 at record level ([#137](https://github.com/noumenallabs/BharatKshetra/issues/137)) ([c23bc33](https://github.com/noumenallabs/BharatKshetra/commit/c23bc33014e7feae396806a9476d30a7001173ba)), closes [#136](https://github.com/noumenallabs/BharatKshetra/issues/136)
+* **data:** ground 412 existing temples across Wave 9 (geosearch + official/wiki sources) ([b7c3d93](https://github.com/noumenallabs/BharatKshetra/commit/b7c3d937758e5a976fd124fd64b21685752f12b4))
+* **data:** ground 520 existing temples across Wave 3 (AP, TS, KA, MH) ([db925b9](https://github.com/noumenallabs/BharatKshetra/commit/db925b98f2158f09c911a43b8bb42760c31af17b))
+* **data:** ground 558 existing temples across Wave 7 (Indic Wikipedia: KL, WB, MH, OD, AS, GJ, RJ, UP + 11 states) ([67a1be7](https://github.com/noumenallabs/BharatKshetra/commit/67a1be712a579a28e773220745169cff02015bbe))
+* **data:** ground 563 existing temples across Wave 1 (23 states/UTs + swarm-verified) ([3dd8397](https://github.com/noumenallabs/BharatKshetra/commit/3dd8397cfd0ef834bfb90cd7f2556ab135f28284))
+* **data:** ground 568 existing temples across Wave 2 (GJ, MP, OD, RJ, UP) ([044845e](https://github.com/noumenallabs/BharatKshetra/commit/044845ea81ba05be28756af119fb1ea4b4a022fc))
+* **data:** ground 572 existing temples across Wave 8 (Indic Wikipedia & alternate quotes across 27 files) ([ba93b04](https://github.com/noumenallabs/BharatKshetra/commit/ba93b0413bd55601f54e7469aae0796893be23c9))
+* **data:** ground 592 existing temples across Wave 6 (Indic Wikipedia: TN, TS, AP, KA) ([24bb9ee](https://github.com/noumenallabs/BharatKshetra/commit/24bb9ee2470de5b82c2249627e9b904d4131b90e))
+* **data:** ground 609 existing temples across Wave 5 (Kerala) ([b81ada1](https://github.com/noumenallabs/BharatKshetra/commit/b81ada1307efea758a6c8e4abce639e04f245e59))
+* **data:** ground 68 temples and add 166 Wikidata Indic names across Wave 10 ([6485917](https://github.com/noumenallabs/BharatKshetra/commit/64859175d285892b8e4c317c30532cbe4b4e2d3d))
+* **data:** ground 768 existing temples across Wave 4 (WB, TN) ([acc12e2](https://github.com/noumenallabs/BharatKshetra/commit/acc12e2e2f9497e0b17fd5cace22ccad894eb468))
+
+# [1.6.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.5.0...v1.6.0) (2026-12-22)
+
+
+### Bug Fixes
+
+* **a11y:** use role="group" on IndiaSurveyMap when pins contain links ([f4db8d5](https://github.com/noumenallabs/BharatKshetra/commit/f4db8d5cd5e6c9545d3d5bd113a31e17fbd588a7))
+* **admin:** add close button, backdrop, and Escape dismissal to mobile drawer ([811a9d1](https://github.com/noumenallabs/BharatKshetra/commit/811a9d106ae3ecb5b9495723f0d0e53baa7de1e1))
+* reconcile consolidated merges (format, token test fixture) ([68825c9](https://github.com/noumenallabs/BharatKshetra/commit/68825c9cf90682c11330dbcfe6da172a4777d68d))
+* **ui:** align public chrome, focus, and empty states with Gazetteer spec ([84f4070](https://github.com/noumenallabs/BharatKshetra/commit/84f4070dcb40c527f580465ebc8519e9d16f9d04))
+
+
+### Features
+
+* **a11y:** establish forced-colors CSS contract and Playwright suite ([b9340be](https://github.com/noumenallabs/BharatKshetra/commit/b9340be60e577bd7c645e1e7cf7ad598f8fbb2a8))
+* add cached nearby temples section on temple page and atlas drawer ([3471471](https://github.com/noumenallabs/BharatKshetra/commit/34714714bc5a38aaf00f028600a192e18780cf6d))
+* add IST live open-now status across all views and explore filter ([9d56f59](https://github.com/noumenallabs/BharatKshetra/commit/9d56f592757b94c903fef877c3609e1d0b1a9de2))
+* add print stylesheet and hide chrome on itineraries ([ca8962f](https://github.com/noumenallabs/BharatKshetra/commit/ca8962f6daa3cebc09a8e00506c41c2aff7cdbff))
+* **admin:** add server-side catalog filters and dedicated admin stats endpoint ([b93b4b5](https://github.com/noumenallabs/BharatKshetra/commit/b93b4b536823fe1ac9197c2a392edd77c4722bfc))
+* **atlas:** render active pilgrimage circuits as an overlay on /?c=<slug> ([b74e04f](https://github.com/noumenallabs/BharatKshetra/commit/b74e04f64bd74e5ad445a20022361f53152053f5))
+* consolidate open code PRs [#72](https://github.com/noumenallabs/BharatKshetra/issues/72)–[#98](https://github.com/noumenallabs/BharatKshetra/issues/98) into one branch ([#122](https://github.com/noumenallabs/BharatKshetra/issues/122)) ([2347c9b](https://github.com/noumenallabs/BharatKshetra/commit/2347c9b9c4c385f2d332c353c003a582262a993e))
+* **corrections:** add public status lookup, recent tracker, and missing-temple intake ([d601a12](https://github.com/noumenallabs/BharatKshetra/commit/d601a1241cb446156f607814ddacebbb5dc1dabe))
+* **data:** consolidated grounded temple seeds and circuits ([#126](https://github.com/noumenallabs/BharatKshetra/issues/126)) ([221b5bb](https://github.com/noumenallabs/BharatKshetra/commit/221b5bb7bc7773777ad775682a65723567c405c7)), closes [#119](https://github.com/noumenallabs/BharatKshetra/issues/119) [#120](https://github.com/noumenallabs/BharatKshetra/issues/120) [#121](https://github.com/noumenallabs/BharatKshetra/issues/121)
+* **i18n:** port remaining Telugu UI localization and localize nearby temples ([#123](https://github.com/noumenallabs/BharatKshetra/issues/123)) ([64b06c9](https://github.com/noumenallabs/BharatKshetra/commit/64b06c97492eec26f888ed37576ba160b99052db))
+* **i18n:** resolve locale cookie and query param in SSR canonical temple pages ([f624b68](https://github.com/noumenallabs/BharatKshetra/commit/f624b6816de12a96cd1c0adb5175886dc278ca35))
+* **motion:** standardize Gazetteer motion tokens and CI reduced-motion guardrails ([a0fed1d](https://github.com/noumenallabs/BharatKshetra/commit/a0fed1d68349d57ed5b5711e50023c17dbb4864f))
+* **saved:** add synchronized route map and persisted multi-day itinerary buckets ([afe910e](https://github.com/noumenallabs/BharatKshetra/commit/afe910e1f94b0bd381039d8335c67e8c19a2f017))
+* **search:** add recent searches, focus suggestions, and tradition/state filters ([247a8a2](https://github.com/noumenallabs/BharatKshetra/commit/247a8a264739df8b06c5aa18afef4470ec6a0d52))
+* **ui:** add Gazetteer primitives, dev design lab, and undefined-token checks ([f33bf57](https://github.com/noumenallabs/BharatKshetra/commit/f33bf57fa4d9daee7dc50192f988798c493c8a90))
+* **ui:** wire fluid type tokens, 680px editorial measure, and tabular numerals ([12fdffa](https://github.com/noumenallabs/BharatKshetra/commit/12fdffa2ab2e8707a0e7389eab0f1b57995eaf12))
+
 # [1.5.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.4.0...v1.5.0) (2026-12-20)
 
 

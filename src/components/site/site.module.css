@@ -71,9 +71,9 @@
   cursor: pointer;
   flex-shrink: 0;
   transition:
-    background 150ms ease-out,
-    color 150ms ease-out,
-    border-color 150ms ease-out;
+    background-color var(--duration-fast) var(--ease-atlas),
+    color var(--duration-fast) var(--ease-atlas),
+    border-color var(--duration-fast) var(--ease-atlas);
 }
 
 .searchToggle:hover,
@@ -109,9 +109,9 @@
   cursor: pointer;
   flex-shrink: 0;
   transition:
-    background 150ms ease-out,
-    color 150ms ease-out,
-    border-color 150ms ease-out;
+    background-color var(--duration-fast) var(--ease-atlas),
+    color var(--duration-fast) var(--ease-atlas),
+    border-color var(--duration-fast) var(--ease-atlas);
 }
 
 .infoButton:hover {
@@ -149,7 +149,7 @@
   color: var(--bk-ink);
   font: 500 13px/1.3 var(--font-sans);
   text-decoration: none;
-  transition: background 150ms ease-out;
+  transition: background-color var(--duration-fast) var(--ease-atlas);
 }
 
 .infoItem:hover {
@@ -190,7 +190,7 @@
   font: 500 14px/1 var(--font-sans);
   text-decoration: none;
   cursor: pointer;
-  transition: color 160ms ease-out;
+  transition: color var(--duration-fast) var(--ease-atlas);
 }
 
 .navLink:hover {
@@ -217,10 +217,11 @@
 .lang {
   display: inline-flex;
   align-items: center;
-  height: 32px;
+  min-height: var(--touch-target-min);
   border: 1px solid var(--bk-hairline);
   border-radius: 4px;
   background: var(--bk-paper);
+  overflow: hidden;
 }
 
 .langOption {
@@ -229,6 +230,7 @@
   height: 100%;
   padding: 0 8px;
   border: 0;
+  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--bk-ink-muted);
   font: 500 13px/1 var(--font-sans);
@@ -246,8 +248,8 @@
 }
 
 .langOption[aria-pressed="true"] {
-  color: var(--bk-ink);
-  box-shadow: inset 0 -2px 0 var(--bk-kumkum);
+  background: var(--bk-ink);
+  color: var(--bk-paper);
 }
 
 .langOption:focus-visible {
@@ -359,18 +361,67 @@
   font: 500 12px/1.2 var(--font-sans);
 }
 
+.groupHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 14px 4px;
+}
+
+.groupHeader .groupLabel {
+  padding: 0;
+}
+
+.groupClear {
+  padding: 2px 4px;
+  border: 0;
+  background: transparent;
+  color: var(--bk-ink-muted);
+  font: 500 12px/1.2 var(--font-sans);
+  cursor: pointer;
+}
+
+.groupClear:hover,
+.groupClear:focus-visible {
+  color: var(--bk-ink);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.optionRemove {
+  flex-shrink: 0;
+  display: inline-grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--bk-ink-muted);
+  cursor: pointer;
+}
+
+.optionRemove:hover,
+.optionRemove:focus-visible {
+  background: var(--bk-paper);
+  color: var(--bk-ink);
+}
+
 .option {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 8px 14px;
+  padding: 8px 14px 8px 11px;
+  border-left: 3px solid transparent;
   color: var(--bk-ink);
   cursor: pointer;
 }
 
 .option[aria-selected="true"] {
   background: var(--bk-paper-sunk);
-  box-shadow: inset 3px 0 0 var(--bk-kumkum);
+  border-left-color: var(--bk-kumkum);
 }
 
 .optionIcon {
@@ -450,6 +501,7 @@
   padding: 0 10px;
   border: 0;
   border-left: 1px solid var(--bk-hairline);
+  border-bottom: 2px solid transparent;
   background: transparent;
   color: var(--bk-ink);
   font: 500 14px/1 var(--font-sans);
@@ -457,7 +509,7 @@
 }
 
 .filtersButton[aria-expanded="true"] {
-  box-shadow: inset 0 -2px 0 var(--bk-kumkum);
+  border-bottom-color: var(--bk-kumkum);
 }
 
 .filtersButton:focus-visible {
@@ -470,6 +522,7 @@
   display: inline-grid;
   place-items: center;
   padding: 0 6px;
+  border: 1px solid transparent;
   border-radius: 10px;
   background: var(--bk-kumkum);
   color: var(--bk-paper-raised);
@@ -720,6 +773,7 @@
     justify-content: center;
     gap: 3px;
     border: 0;
+    border-top: 2px solid transparent;
     background: transparent;
     color: var(--bk-ink-muted);
     font: 500 12px/1 var(--font-sans);
@@ -745,11 +799,58 @@
     display: grid;
     place-items: center;
     padding: 0 4px;
+    border: 1px solid transparent;
     border-radius: 8px;
     background: var(--bk-kumkum);
     color: var(--bk-paper-raised);
     font: 600 10px/1 var(--font-sans);
     font-variant-numeric: tabular-nums;
+  }
+}
+
+@media (forced-colors: active) {
+  .langOption[aria-pressed="true"] {
+    border-bottom-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    color: CanvasText;
+  }
+
+  .field:focus-within {
+    border-color: Highlight;
+  }
+
+  .input:focus,
+  .input:focus-visible {
+    outline: var(--focus-ring-width) solid Highlight;
+    outline-offset: -2px;
+  }
+
+  .option[aria-selected="true"] {
+    border-left-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    color: CanvasText;
+  }
+
+  .filtersButton[aria-expanded="true"] {
+    border-bottom-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    color: CanvasText;
+  }
+
+  .filtersCount,
+  .tabBadge {
+    border-color: ButtonBorder;
+  }
+
+  .tab[aria-current="page"],
+  .tab[aria-pressed="true"] {
+    border-top-color: Highlight;
+    outline: 2px solid Highlight;
+    outline-offset: -2px;
+    color: Highlight;
   }
 }
 
@@ -782,5 +883,13 @@
   .infoButton,
   .infoItem {
     transition: none;
+  }
+}
+
+@media print {
+  .header,
+  .tabs,
+  .tabsSpacer {
+    display: none !important;
   }
 }

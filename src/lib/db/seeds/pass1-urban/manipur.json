@@ -13,10 +13,26 @@
     "latitude": 24.7978,
     "longitude": 93.9485,
     "summary_en": "Manipur's largest Vaishnava temple adjacent to the former Sana Konung royal palace, crowned with twin golden domes.",
-    "historical_claim": "Originally built in 1846 under Maharaja Nara Singh and rebuilt in 1876 by Maharaja Chandrakirti Singh.",
+    "historical_claim": "Maharaja Nara Singh (1844 – 50 AD) of the Manipur kingdom commissioned the temple on 16 January 1846 and dedicated it to Shree Govindaji, which was their royal deity.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shree_Govindajee_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Maharaja Nara Singh (1844 – 50 AD) of the Manipur kingdom commissioned the temple on 16 January 1846 and dedicated it to Shree Govindaji, which was their royal deity.",
+        "source_url": "https://en.wikipedia.org/wiki/Shree_Govindajee_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "8e1c77fb38f0cda42a84ea7129b18720ce3e2cf13b94eba4d8f1bc3fbb700c21"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Maharaja Nara Singh (1844 – 50 AD) of the Manipur kingdom commissioned the temple on 16 January 1846 and dedicated it to Shree Govindaji, which was their royal deity.",
+        "source_url": "https://en.wikipedia.org/wiki/Shree_Govindajee_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8e1c77fb38f0cda42a84ea7129b18720ce3e2cf13b94eba4d8f1bc3fbb700c21"
+      }
+    ]
   },
   {
     "slug": "shri-bijoy-govindajee-temple-imphal",
@@ -32,10 +48,19 @@
     "latitude": 24.80167,
     "longitude": 93.92111,
     "summary_en": "Historic royal Vaishnava temple in Sagolband, Imphal West, famed for the annual Heikru Hidongba ceremonial boat race on its moat.",
-    "historical_claim": "Worship of Bijoy Govinda and the Sagolband Heikru Hidongba festival began in 1779 CE under Maharaja Bhagyachandra.",
+    "historical_claim": "The Temple was a part of the project for Development of Spiritual Circuit in Manipur, which covered the Shri Shri Govindajee Temple, Shri Bijoy Govindajee Temple, Shri Gopinath Temple, Shri Bungshibodon Temple and the Kaina Temple under Swadesh Darshan Scheme, 2016-2017.",
     "evidence_level": "B",
     "source_url": "https://imphaleast.nic.in/tourist-place/shree-shree-govindajee-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Temple was a part of the project for Development of Spiritual Circuit in Manipur, which covered the Shri Shri Govindajee Temple, Shri Bijoy Govindajee Temple, Shri Gopinath Temple, Shri Bungshibodon Temple and the Kaina Temple under Swadesh Darshan Scheme, 2016-2017.",
+        "source_url": "https://imphaleast.nic.in/tourist-place/shree-shree-govindajee-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a462953f5ee100d77765f749f0c0ec4ad2b8530443e0a0dcdbd46f237f3214db"
+      }
+    ]
   },
   {
     "slug": "mahabali-hanuman-temple-imphal",
@@ -70,10 +95,19 @@
     "latitude": 24.805045,
     "longitude": 94.035433,
     "summary_en": "Perched atop the sacred Nongmaiching (Selloi Langmai) mountain in Imphal East, Lainingthou Sanamahi Kiyong is a prominent hilltop shrine dedicated to Lainingthou Sanamahi. Offering panoramic views of the Imphal valley, it serves as a major pilgrimage center during Sajibu Nongma Panba and annual festivals.",
-    "historical_claim": "Established in 2006 CE on the traditionally revered Nongmaiching hill, the shrine serves as a contemporary center of Meitei Sanamahi devotion.",
-    "evidence_level": "B",
+    "historical_claim": "The Sanamahi Kiyong was previously planned to be inaugurated on 16 May 2019.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lainingthou_Sanamahi_Kiyong",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Sanamahi Kiyong was previously planned to be inaugurated on 16 May 2019.",
+        "source_url": "https://en.wikipedia.org/wiki/Lainingthou_Sanamahi_Kiyong",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "44d42c7ce07dc997951cf9fcbd4139f3caa01d7b22e700195e2edd03efabe117"
+      }
+    ]
   },
   {
     "slug": "vishnu-temple-bishnupur",
@@ -108,10 +142,19 @@
     "latitude": 24.497501,
     "longitude": 93.7791,
     "summary_en": "Located in historic Moirang near Loktak Lake, the Ebudhou Thangjing Temple is the principal sacred seat of Lord Thangjing, the ancestral guardian deity of the Moirang principality. Every year the temple hosts the vibrant Moirang Lai Haraoba festival featuring traditional Maibi dances and sacred music.",
-    "historical_claim": "Meitei royal chronicles (Moirang Ningthourol Lambuba) record ancient royal patronage of the Thangjing shrine as the spiritual center of historic Moirang.",
-    "evidence_level": "B",
+    "historical_claim": "Ancient Meitei literature records that the rulers of the Moirang clan (Moirang Yek Salai ) derived their sovereign legitimacy directly from their role as chief patrons of the deity Thangjing.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Thangjing_Temple,_Moirang",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ancient Meitei literature records that the rulers of the Moirang clan (Moirang Yek Salai ) derived their sovereign legitimacy directly from their role as chief patrons of the deity Thangjing.",
+        "source_url": "https://en.wikipedia.org/wiki/Thangjing_Temple,_Moirang",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "545469cee5544f6fcdd268843d1cc9e25e4690d68b42bc8b89a3ad4c009bcd44"
+      }
+    ]
   },
   {
     "slug": "houleima-imagi-khubam-manipur",
@@ -184,10 +227,26 @@
     "latitude": 24.808,
     "longitude": 93.941,
     "summary_en": "Situated inside the historic Kangla Fort beside Nungseng Eekon in Imphal, the Pakhangba Temple enshrines Lord Pakhangba, the revered primordial dragon-deity of Manipur. Its distinctive curved Manipuri roof and serene sacred precinct make it a major cultural and spiritual landmark.",
-    "historical_claim": "Standing at the ancient royal seat of Kangla, the modern Pakhangba Laishang was reconstructed on the traditional sacred site and consecrated in 2010 CE.",
-    "evidence_level": "B",
+    "historical_claim": "The recently constructed Iputhou Pakhangba Laisang temple is an example of Meitei architecture.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pakhangba_Temple,_Kangla",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The recently constructed Iputhou Pakhangba Laisang temple is an example of Meitei architecture .",
+        "source_url": "https://en.wikipedia.org/wiki/Pakhangba_Temple,_Kangla",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "e5f741160be037bb094e4b50898b7365936da74be8e9c5b7123232e408f18e4b"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The recently constructed Iputhou Pakhangba Laisang temple is an example of Meitei architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Pakhangba_Temple,_Kangla",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e5f741160be037bb094e4b50898b7365936da74be8e9c5b7123232e408f18e4b"
+      }
+    ]
   },
   {
     "slug": "ibudhou-pureiromba-imphal-west",
@@ -203,10 +262,19 @@
     "latitude": 24.758113,
     "longitude": 93.979455,
     "summary_en": "Ibudhou Pureiromba is a traditional Meitei Umang Lai shrine in the Imphal area dedicated to Pureiromba, the ancestral deity of the Angom clan and giver of rain and agricultural prosperity. The shrine hosts annual Lai Haraoba ritual celebrations.",
-    "historical_claim": "In Meitei religious history, Pureiromba is venerated as one of the major Umang Lai deities and the ancestral guardian of the Angom clan.",
+    "historical_claim": "There are pantheons dedicated to God Pureiromba and his son Chinsongba in the village of Andro, Imphal East in Manipur.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Pureiromba",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There are pantheons dedicated to God Pureiromba and his son Chinsongba in the village of Andro, Imphal East in Manipur.",
+        "source_url": "https://en.wikipedia.org/wiki/Pureiromba",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "64ced51b8f20977a022ca1c5b796055b92748d0e1d1aa32dc9100b66ca883368"
+      }
+    ]
   },
   {
     "slug": "bir-tikendrajit-temple-imphal-west",
@@ -298,10 +366,26 @@
     "latitude": 24.7349,
     "longitude": 93.9167,
     "summary_en": "Perched atop the scenic Heibok Ching hillock in Imphal West, Hiyangthang Lairembi Temple is one of Manipur's most celebrated syncretic shrines, revered simultaneously as Goddess Irai Leima in Sanamahism and Goddess Durga in Hindu Shakta tradition. Thousands of pilgrims ascend the hill annually during Durga Puja (Bor) and Lai Haraoba.",
-    "historical_claim": "Manipur historical accounts document the temple's evolution into a major Shakta-Meitei pilgrimage seat during the reign of King Garib Niwaz in the 18th century CE.",
-    "evidence_level": "B",
+    "historical_claim": "The worship of Goddess Hiyangthang Lairembi (alias Irai Leima ) was started by the reign of King Senbi Kiyamba (1467-1508 AD) in Manipur.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Hiyangthang_Lairembi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The worship of Goddess Hiyangthang Lairembi (alias Irai Leima ) was started by the reign of King Senbi Kiyamba (1467-1508 AD) in Manipur .",
+        "source_url": "https://en.wikipedia.org/wiki/Hiyangthang_Lairembi_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "8294cf9adc3d57e1a4cfb305e97bc64fd140fb906bf26f0e25b53f3e6c440a89"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The worship of Goddess Hiyangthang Lairembi (alias Irai Leima ) was started by the reign of King Senbi Kiyamba (1467-1508 AD) in Manipur.",
+        "source_url": "https://en.wikipedia.org/wiki/Hiyangthang_Lairembi_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8294cf9adc3d57e1a4cfb305e97bc64fd140fb906bf26f0e25b53f3e6c440a89"
+      }
+    ]
   },
   {
     "slug": "kaina-shree-govindajee-temple-thoubal",
@@ -336,10 +420,19 @@
     "latitude": 24.7986,
     "longitude": 93.9392,
     "summary_en": "Sanamahi Temple (Sanamahi Sanglen) is a historic shrine dedicated to Lainingthou Sanamahi, situated near Kangla Palace within the 1st Manipur Rifles Ground in Imphal West. Raised on an octagonal base with a distinctive pitched roof, it is one of the most important traditional Kanglei temples in Manipur.",
-    "historical_claim": "Historical records document that the present temple structure was reconstructed in 1891 CE during the reign of Maharaja Kulachandra Singh of the princely state of Manipur.",
+    "historical_claim": "It was reconstructed during the reign of king Kulachandra Singh of Manipur (princely state) in 1891 AD.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sanamahi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was reconstructed during the reign of king Kulachandra Singh of Manipur (princely state) in 1891 AD.",
+        "source_url": "https://en.wikipedia.org/wiki/Sanamahi_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "51ac93ef8cd48d2fba0e5cdb9a20abf75047caa664322f2fc42f85bc959170b7"
+      }
+    ]
   },
   {
     "slug": "iskcon-radha-krishnachandra-manimandir-imphal-west",
