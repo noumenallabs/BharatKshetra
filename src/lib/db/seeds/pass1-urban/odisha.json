@@ -1856,10 +1856,18 @@
     "latitude": 19.85458,
     "longitude": 86.059211,
     "summary_en": "Situated where the Kusabhadra River meets the Bay of Bengal about 5 km southwest of Konark, Ramachandi Temple is revered as the presiding Shakti deity of the Konark region. Its serene coastal setting and association with the legend of Kalapahada make it an important stop on the Puri–Konark marine pilgrimage route.",
-    "historical_claim": "Local tradition and temple architecture place the present shrine in the 17th century CE, preserving an older coastal Chandi cult linked to medieval Konark.",
-    "evidence_level": "C",
+    "historical_claim": "Local legend recounts that during the 17th century, Kalapahad approached Ramachandi temple after destroying the Sun temple.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ramachandi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kalapahad , the rebel Hindu Brahmin youth who got converted to Islam, vowed to destroy all the temples of Hindu worship during the 17th century. After destroying the Sun temple, Kalapahad approached Ramachandi temple to destroy it.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramachandi_Temple",
+        "retrieved_at": "2026-12-20T09:16:49Z"
+      }
+    ]
   },
   {
     "slug": "kunti-temple-gajapati",
@@ -1894,10 +1902,18 @@
     "latitude": 19.792792,
     "longitude": 85.645114,
     "summary_en": "Alarnatha Mandira at Brahmagiri near Puri is a historic Vaishnava temple enshrining a four-armed black-chlorite image of Lord Vishnu with Mahalakshmi. During the fortnight of Anasara after Snana Yatra, when Lord Jagannath is secluded in Puri, tens of thousands of devotees throng Alarnatha for darshan and its famed kheer prasad.",
-    "historical_claim": "Temple inscriptions and Vaishnava hagiographies link Alarnatha to the 12th-century Eastern Ganga era and Sri Chaitanya Mahaprabhu's 16th-century stay at Brahmagiri.",
-    "evidence_level": "B",
+    "historical_claim": "The temple is associated with the visit of saint Ramanujacharya to Odisha and with Chaitanya Mahaprabhu during his stay in Puri.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Alarnatha_Mandira",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is associated with the visit of the saint Ramanujacharya to Odisha . [ 1 ] Chaitanya Mahaprabhu during his stay in Puri used to see the deity form of Jagannath daily.",
+        "source_url": "https://en.wikipedia.org/wiki/Alarnatha_Mandira",
+        "retrieved_at": "2026-12-20T09:16:50Z"
+      }
+    ]
   },
   {
     "slug": "kakatpur-mangala-temple-puri",
@@ -2445,10 +2461,18 @@
     "latitude": 20.032038,
     "longitude": 85.085007,
     "summary_en": "Ladoo Baba Temple in Saranakul, Nayagarh district, is a prominent Shaiva pilgrimage center dedicated to Shiva worshipped as Laddukeshwar. Its architecture blends Kalinga and Dravidian elements, and notably its temple rituals have traditionally been conducted by non-Brahmin priests. Mahashivaratri is the principal festival, attracting large congregations from southern Odisha.",
-    "historical_claim": "Architectural and regional accounts attribute the temple to the medieval period, noting its distinctive fusion of Kalinga and Dravidian stylistic idioms.",
-    "evidence_level": "C",
+    "historical_claim": "Dating back to medieval times, the temple displays a fusion of Kalinga and Dravidian temple architecture.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Laddu_Baba_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple dating back to medieval times shows a fusion of Kalinga and Dravidian temple architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Laddu_Baba_Temple",
+        "retrieved_at": "2026-12-20T09:16:50Z"
+      }
+    ]
   },
   {
     "slug": "chari-sambhu-temple-boudh",
@@ -2464,10 +2488,18 @@
     "latitude": 20.874982,
     "longitude": 84.20538,
     "summary_en": "Chari Sambhu Temple, also known as the Gandharadi Twin Temples, stands on the bank of the Mahanadi River at Gandharadi village in Boudh district. Famous for its identically proportioned twin Kalinga shrines dedicated to Nilamadhava (Vishnu) and Siddheswar (Shiva), the complex represents an early synthesis of Vaishnava and Shaiva worship in Odisha.",
-    "historical_claim": "Historical and architectural evidence attributes the twin temples at Gandharadi to the 9th-century CE patronage of the Bhanja rulers of Khinjali Mandala.",
-    "evidence_level": "B",
+    "historical_claim": "These temples were developed under the support of the Bhanja leaders of Khinjali mandala in the ninth century AD.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chari_Sambhu_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "These temples were developed under the support of the Bhanja leaders of Khinjali mandala in ninth century AD.",
+        "source_url": "https://en.wikipedia.org/wiki/Chari_Sambhu_Temple",
+        "retrieved_at": "2026-12-20T09:16:51Z"
+      }
+    ]
   },
   {
     "slug": "mahavinayak-temple-jajpur",
@@ -2749,10 +2781,18 @@
     "latitude": 20.228814,
     "longitude": 85.827492,
     "summary_en": "Kalika Siva Temple is a west-facing sandstone Shiva shrine located near the northern embankment of Manikarnika Tank, just beyond the southern compound wall of Kapilesvara Siva Temple in Old Town, Bhubaneswar. Its sanctum enshrines a Shiva linga set within a circular yonipitha.",
-    "historical_claim": "Heritage documentation of Old Town Bhubaneswar dates the sandstone Kalika Siva Temple to approximately the 10th–11th century CE.",
-    "evidence_level": "C",
+    "historical_claim": "The sandstone temple was built around the 10th / 11th Century A.D.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kalika_Siva_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is made of sandstone . It was built around 10th / 11th Century A.D.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalika_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:51Z"
+      }
+    ]
   },
   {
     "slug": "isanesvara-siva-temple-bhubaneswar",
@@ -2787,10 +2827,18 @@
     "latitude": 20.244722,
     "longitude": 85.835,
     "summary_en": "Patalesvara Siva Temple – II is a partially buried historic Shiva shrine situated along Talabazar Road between Kedar Gouri Temple and Lingaraja Temple in Old Town, Bhubaneswar. Its sunken sanctum and weathered stonework reflect centuries of urban continuity in Ekamra Kshetra.",
-    "historical_claim": "Architectural surveys of Bhubaneswar's Old Town date Patalesvara Siva Temple – II to the 10th–11th century CE.",
-    "evidence_level": "C",
+    "historical_claim": "Patalesvara Siva Temple – II in Bhubaneswar dates back to the 10th/11th century.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Patalesvara_Siva_Temple_%E2%80%93_II",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Patalesvara Siva Temple – II is a Shiva temple located in Bhubaneswar , Orissa , India. This temple dates back to the 10th/11th century and is partly buried and broken.",
+        "source_url": "https://en.wikipedia.org/wiki/Patalesvara_Siva_Temple_%E2%80%93_II",
+        "retrieved_at": "2026-12-20T09:16:52Z"
+      }
+    ]
   },
   {
     "slug": "mangala-temple-bhubaneswar",
@@ -3034,10 +3082,18 @@
     "latitude": 20.684194,
     "longitude": 86.645972,
     "summary_en": "Lakhmi Varaha Temple is a documented Hindu temple dedicated to Vishnu in Kendrapara district, Odisha.",
-    "historical_claim": "Documented Hindu temple in Kendrapara district, Odisha with Wikipedia and Wikidata (Q6479573) records.",
-    "evidence_level": "B",
+    "historical_claim": "Created by the family of the king of Aul and completed in 1550.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lakhmi_Varaha_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Creator Created By the family of king of Aul. Completed 1550",
+        "source_url": "https://en.wikipedia.org/wiki/Lakhmi_Varaha_Temple",
+        "retrieved_at": "2026-12-20T09:16:52Z"
+      }
+    ]
   },
   {
     "slug": "baladevjew-temple-kendrapara",
@@ -3110,10 +3166,18 @@
     "latitude": 20.240475,
     "longitude": 85.832355,
     "summary_en": "Bharati Matha Temple is a historic three-storeyed Shaiva monastery and temple complex located in Old Town, Bhubaneswar. Dating to the 11th century CE, the matha served as a prominent Hindu pilgrimage and monastic centre and continues to function as a living religious institution.",
-    "historical_claim": "Architectural documentation attributes the three-storeyed Bharati Matha complex to the 11th century CE during Bhubaneswar's medieval temple-building era.",
-    "evidence_level": "C",
+    "historical_claim": "Bharati Matha Temple in Bhubaneswar is a three-storeyed Hindu monastery and temple built in the 11th century AD.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bharati_Matha_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bharati Matha Temple is a temple of the Hindu God Siva in Bhubaneswar , Orissa , India , The temple is a Hindu monastery with three stories which was built in the 11th century AD.",
+        "source_url": "https://en.wikipedia.org/wiki/Bharati_Matha_Temple",
+        "retrieved_at": "2026-12-20T09:16:53Z"
+      }
+    ]
   },
   {
     "slug": "muktesvara-deula-bhubaneswar",
@@ -4307,10 +4371,18 @@
     "latitude": 20.230747,
     "longitude": 85.816043,
     "summary_en": "Aisanyesvara Siva Temple is an east-facing 13th-century Shiva shrine located in Sriram Nagar near the western compound wall of Lingaraja Temple in Old Town, Bhubaneswar. Enshrining a Shiva linga in a circular yonipitha, it remains a living shrine celebrating Shivaratri, Jalabhisheka, Rudrabhisheka, and Sankranti.",
-    "historical_claim": "Architectural surveys of Old Town Bhubaneswar date Aisanyesvara Siva Temple to the 13th century CE during the Eastern Ganga era.",
-    "evidence_level": "C",
+    "historical_claim": "Aisanyesvara Siva Temple in Bhubaneswar is a 13th-century Hindu temple dedicated to Shiva.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Aisanyesvara_Siva_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Aisanyesvara Siva Temple is a 13th-century Hindu temple dedicated to Shiva [ 1 ] located in Bhubaneswar , the capital of Odisha , India .",
+        "source_url": "https://en.wikipedia.org/wiki/Aisanyesvara_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:54Z"
+      }
+    ]
   },
   {
     "slug": "chausathi-jogini-temple-khordha",
@@ -5390,10 +5462,18 @@
     "latitude": 19.958432,
     "longitude": 85.46835,
     "summary_en": "Maa Ugratara Temple at Mulajharigarh village near Bhusandapur in Khordha district is a revered Tantric Shakti shrine dedicated to Goddess Ugratara, one of the ten Mahavidyas. Situated about 65 kilometres from Bhubaneswar near Chilika, the sanctum houses a striking four-armed, three-eyed icon of the goddess holding a sword, dagger, blue lotus, and cup.",
-    "historical_claim": "Historical tradition identifies Goddess Ugratara as a tutelary deity of the Eastern Ganga kings of Kalinga, with iconography corresponding to the 11th-century Tantric text Sadhanamala.",
-    "evidence_level": "C",
+    "historical_claim": "Goddess Ugratara was the tutelary deity of the Eastern Ganga dynasty kings of Kalinga.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Ugra_Tara",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Goddess Ugratara is the tutelary deity of Eastern Ganga dynasty kings of erstwhile Kalinga dynasty.",
+        "source_url": "https://en.wikipedia.org/wiki/Maa_Ugra_Tara",
+        "retrieved_at": "2026-12-20T09:16:55Z"
+      }
+    ]
   },
   {
     "slug": "maa-barunei-temple-khordha",
@@ -5789,10 +5869,18 @@
     "latitude": 18.89611,
     "longitude": 84.12083,
     "summary_en": "Devagiri Hill Shiva Temple crowns a 120-meter flat-topped hill near K. Singpur in Rayagada district, reached by ascending 476 stone steps. The summit enshrines a revered Panchamukhi (five-faced) Shiva Linga, Ashta Lingas, a cave shrine, and five perennial sacred water pools named Ganga, Yamuna, Saraswati, Bhargavi, and Indradyumna, drawing major crowds on Maha Shivaratri.",
-    "historical_claim": "Features an undeciphered ancient rock inscription alongside cave shrines and perennial hilltop pools attesting to the site's antiquity in Rayagada district.",
-    "evidence_level": "C",
+    "historical_claim": "Features an undeciphered inscription that speaks to the antiquity of the place.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Devagiri_Hill",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There is one still undeciphered inscription which speaks of the antiquity of the place.",
+        "source_url": "https://en.wikipedia.org/wiki/Devagiri_Hill",
+        "retrieved_at": "2026-12-20T09:16:56Z"
+      }
+    ]
   },
   {
     "slug": "charchika-temple-banki",
@@ -6210,6 +6298,1257 @@
     "historical_claim": "Established in the 19th century around the samadhi of Mahima Gosain, Joranda Gadi is historically documented as the principal pilgrimage seat of Odisha's indigenous Mahima Dharma reform movement.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Joranda_Gadi",
+    "official_url": null
+  },
+  {
+    "slug": "sukutesvara-temple-bhubaneswar",
+    "name_en": "Sukutesvara Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.2408,
+    "longitude": 85.8367,
+    "summary_en": "A Pidha Deul Shiva shrine in Old Town, Bhubaneswar, enshrining a lingam on a circular yonipitha behind the Lingaraja market complex.",
+    "historical_claim": "According to local tradition, the temple was constructed during the heyday of the Kesharis.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Sukutesvara_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to local tradition the temple was constructed during the hey day of the Kesharis.",
+        "source_url": "https://en.wikipedia.org/wiki/Sukutesvara_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "swarnadhisvara-siva-temple-bhubaneswar",
+    "name_en": "Swarnadhisvara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.2447,
+    "longitude": 85.8358,
+    "summary_en": "An east-facing laterite Shiva temple in Kalinga style standing along the road between Lingaraj Temple and Kedar Gouri in Bhubaneswar.",
+    "historical_claim": "Built in the 13th century during the Late Ganga period.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Swarnadhisvara_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in the Late Ganga period in the 13th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Swarnadhisvara_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "lokanath-siva-temple-bhubaneswar",
+    "name_en": "Lokanath Siva Temple, Bhubaneswar",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.256111,
+    "longitude": 85.838333,
+    "summary_en": "A sandstone Pidha Deul shrine dedicated to Shiva on Tala Bazar Road near the eastern edge of Bindusagar Tank in Old Town, Bhubaneswar.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Lokanath_Siva_Temple",
+    "official_url": null
+  },
+  {
+    "slug": "bharateswar-temple-bhubaneswar",
+    "name_en": "Bharateswar Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 20.233333,
+    "longitude": 85.816667,
+    "summary_en": "One of Odisha's earliest surviving Kalinga-style sandstone shrines, this Rekha Vimana temple to Shiva stands opposite the Ramesvara Temple in Bhubaneswar.",
+    "historical_claim": "Constructed in the later half of the 6th century CE during the Sailodbhava rule.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Bharateswar_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was constructed in the later half of 6th century CE during the Sailodbhava rule.",
+        "source_url": "https://en.wikipedia.org/wiki/Bharateswar_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "visvanath-siva-temple-kotitirthesvara-bhubaneswar",
+    "name_en": "Visvanath Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.2467,
+    "longitude": 85.8578,
+    "summary_en": "A west-facing Rekha-order shrine in the Kotitirthesvara temple precinct of Bhubaneswar, maintained by the Kotitirthesvara Thakura Development Committee.",
+    "historical_claim": "Renovated by Orissa State Archaeology during the 10th and 11th Finance Commission Awards.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Visvanath_Siva_Temple,_Bhubaneswar",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Orissa State Archaeology renovated it during the 10th and 11th Finance Commission Awards.",
+        "source_url": "https://en.wikipedia.org/wiki/Visvanath_Siva_Temple,_Bhubaneswar",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "manibhadresvara-siva-temple-1-bhubaneswar",
+    "name_en": "Manibhadresvara Siva Temple – I",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.2408,
+    "longitude": 85.8367,
+    "summary_en": "A north-facing laterite Pidha Vimana shrine dedicated to Shiva on the eastern embankment of Bindusagar tank in Bhubaneswar.",
+    "historical_claim": "Built around the 14th century A.D. in Bhubaneswar.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Manibhadresvara_Siva_Temple_%E2%80%93_I",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Manibhadresvara Siva temple is located in Bhubaneswar , Orissa , India. It was built around 14th century A.D.",
+        "source_url": "https://en.wikipedia.org/wiki/Manibhadresvara_Siva_Temple_%E2%80%93_I",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "manibhadresvara-temple-2-bhubaneswar",
+    "name_en": "Manibhadresvara Temple – II",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.2408,
+    "longitude": 85.8367,
+    "summary_en": "An east-facing grey sandstone Rekha Deul shrine in Kalinga style standing on Rath Road between Mausima Temple and Badheibanka Chowk in Bhubaneswar.",
+    "historical_claim": "Architectural features indicate the temple was formed in the 8th century.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Manibhadresvara_Temple_%E2%80%93_II",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Its architectural features indicate that it was formed in the 8th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Manibhadresvara_Temple_%E2%80%93_II",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "tirthesvara-siva-temple-bhubaneswar",
+    "name_en": "Tirthesvara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.2433,
+    "longitude": 85.8361,
+    "summary_en": "A living west-facing Shiva temple on Talabazar Road in Old Town, Bhubaneswar, featuring a Rekha Deul vimana and a later Pidha Deul jagamohana.",
+    "historical_claim": "Believed to have been established in the 14th century A.D. during the Ganga period based on its architectural features.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Tirthesvara_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The architectural features of the temple resembles with the Ganga period so it is believed that it was established in the 14th century A.D.",
+        "source_url": "https://en.wikipedia.org/wiki/Tirthesvara_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "visvanatha-shiva-temple-bhubaneswar",
+    "name_en": "Visvanatha Shiva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Visvanatha (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.2431,
+    "longitude": 85.8344,
+    "summary_en": "A living west-facing shrine under the Lingaraja temple administration in Bhubaneswar, enshrining a Shiva lingam brought from Kasi.",
+    "historical_claim": "Built in the 19th century as a modern construction.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Visvanatha_Shiva_Temple,_Bhubaneswar",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in the 19th century and is of modern construction.",
+        "source_url": "https://en.wikipedia.org/wiki/Visvanatha_Shiva_Temple,_Bhubaneswar",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "labesvara-siva-temple-bhubaneswar",
+    "name_en": "Labesvara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.256111,
+    "longitude": 85.838333,
+    "summary_en": "Also known as Hanumantesvara, this sandstone Shiva temple in Kalinga architectural style is situated near Bhubaneswar in Odisha.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Labesvara_Siva_Temple",
+    "official_url": null
+  },
+  {
+    "slug": "siddhesvara-siva-temple-bhubaneswar",
+    "name_en": "Siddhesvara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Kapilesvara, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.264722,
+    "longitude": 85.861111,
+    "summary_en": "An east-facing renovated sandstone Pidha-order Shiva shrine maintained by the Kapilesvara Temple Trust Board in Kapilesvara village, Old Town, Bhubaneswar.",
+    "historical_claim": "Built in the 15th century AD inside the Kapilesvara temple precinct in Old Town, Bhubaneswar.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Siddhesvara_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Siddhesvara Siva Temple is located inside the Kapilesvara temple precinct, Kapilesvara village, Old Town, Bhubaneswar. It was built in the 15th century AD.",
+        "source_url": "https://en.wikipedia.org/wiki/Siddhesvara_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "bata-mahadeva-temple-bhubaneswar",
+    "name_en": "Bata Mahadeva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Bata Mahadeva (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.245833,
+    "longitude": 85.837222,
+    "summary_en": "A north-facing Pidha Deula Shiva temple standing in the middle of Bindusagar road near Lingaraja Temple in Bhubaneswar, used for ancestral pinda offerings.",
+    "historical_claim": "Built in the 15th or 16th century CE based on its architectural features.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Bata_Mahadeva",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Judging from its architectural features, it was built in the 15th or 16th century CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Bata_Mahadeva",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "harihara-deula-gandharadi",
+    "name_en": "Harihara Deula",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "boudh",
+    "locality_en": "Gandharadi",
+    "presiding_deity": "Shiva and Vishnu",
+    "tradition": "smarta",
+    "setting": "river",
+    "prominence": "standard",
+    "latitude": 20.875234,
+    "longitude": 84.205334,
+    "summary_en": "Twin temples dedicated to Shiva and Vishnu on the bank of the Mahanadi River at Gandharadi village in Boudh district, protected by the Archaeological Survey of India.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Harihara_Deula",
+    "official_url": null
+  },
+  {
+    "slug": "yameshwar-temple-bhubaneswar",
+    "name_en": "Yameshwar Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Jameshwar Patna, Bhubaneswar",
+    "presiding_deity": "Shiva and Yama",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 20.2404,
+    "longitude": 85.8315,
+    "summary_en": "Dedicated to Shiva and Yama, this sandstone temple in Jameshwar Patna near Bharati Matha features a Rekha Deula vimana, a Pidha Deula jagamohana, and a detached mandapa.",
+    "historical_claim": "Built in the 13th or 14th century during the rule of the Eastern Ganga dynasty.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Yameshwar_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in the 13th or 14th century, [ 1 ] during the rule of the Eastern Ganga dynasty .",
+        "source_url": "https://en.wikipedia.org/wiki/Yameshwar_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "nilkantheswar-shiva-temple-bhubaneswar",
+    "name_en": "Nilkantheswar Shiva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Bindusagar, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.242389,
+    "longitude": 85.833806,
+    "summary_en": "Standing on the western embankment of the Bindusagar tank in Bhubaneswar, this east-facing sandstone pidha deul enshrines a chlorite Shiva lingam on a circular yoni pitha.",
+    "historical_claim": "The original temple was constructed during the 10th century, as indicated by its Parsvadevata sculpture of Kartikeya.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Nilkantheswar_Shiva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The original temple was constructed during the 10th Century, as indicated by the Parsvadevata-like Kartikeya holding a cock in his upper left hand.",
+        "source_url": "https://en.wikipedia.org/wiki/Nilkantheswar_Shiva_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "paradaresvara-siva-temple-bhubaneswar",
+    "name_en": "Paradaresvara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.253056,
+    "longitude": 85.843333,
+    "summary_en": "Situated within the Gosagaresvar temple precinct off Ratha Road in Old Town, Bhubaneswar, this east-facing laterite rekha deul houses a circular yonipitha inside its cella.",
+    "historical_claim": "A 13th-century AD temple whose architectural features suggest construction during the Ganga period.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Paradaresvara_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Paradaresvara Siva Temple is a 13th-century AD temple in Bhubaneswar , Odisha . The time period of its construction is estimated from its architectural features and it suggests that the temple must belong to the ganga period.",
+        "source_url": "https://en.wikipedia.org/wiki/Paradaresvara_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "patalesvara-siva-temple-i-bhubaneswar",
+    "name_en": "Patalesvara Siva Temple – I",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.246667,
+    "longitude": 85.857778,
+    "summary_en": "Partially buried inside a residential compound off Kedara-Gouri Road in Old Town, Bhubaneswar, this grey sandstone and laterite rekha deul displays carved doorjambs and a navagraha lintel.",
+    "historical_claim": "Dates back to the 13th century and belongs to the Ganga era.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Patalesvara_Siva_Temple_%E2%80%93_I",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple dates back to 13th century, and belongs to the Ganga era.",
+        "source_url": "https://en.wikipedia.org/wiki/Patalesvara_Siva_Temple_%E2%80%93_I",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "bhrukutesvar-siva-temple-bhubaneswar",
+    "name_en": "Bhrukutesvar Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Yamesvara Patna, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.238333,
+    "longitude": 85.833611,
+    "summary_en": "A north-facing laterite pidha deul in Yamesvara Patna, Old Town, Bhubaneswar, standing without a frontal porch and enshrining a Shiva linga on a circular yonipitha.",
+    "historical_claim": "Local tradition attributes the temple to the Kesaris (Somavamsis).",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Bhrukutesvar_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the local people, this temple was built by the Kesaris (Somavamsis).",
+        "source_url": "https://en.wikipedia.org/wiki/Bhrukutesvar_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "ghanteswara-siva-temple-bhubaneswar",
+    "name_en": "Ghanteswara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Kapileswara Precinct, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.264722,
+    "longitude": 85.861111,
+    "summary_en": "Located inside the Kapileswara precinct of Bhubaneswar, this compact west-facing laterite pidha deul is triratha in plan and houses a Shiva lingam on a square yonipitha.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Ghanteswara_Siva_Temple",
+    "official_url": null
+  },
+  {
+    "slug": "byamokesvara-temple-bhubaneswar",
+    "name_en": "Byamokesvara Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.238099,
+    "longitude": 85.834673,
+    "summary_en": "Also known as Suresvara Mahadeva Temple, this sunken Kalinga-style sandstone shrine stands opposite Lingaraja Temple's eastern gateway in Old Town, Bhubaneswar.",
+    "historical_claim": "A recently recovered temple that had been buried, built in the 10th century AD.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Byamokesvara_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is a recently recovered temple that had been buried. It was built in 10th century AD.",
+        "source_url": "https://en.wikipedia.org/wiki/Byamokesvara_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "somesvara-siva-temple-bhubaneswar",
+    "name_en": "Somesvara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Kharakhia Vaidyanath Sahi, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.235,
+    "longitude": 85.833333,
+    "summary_en": "Set inside the Kharakhia Baidyanath temple precinct south of Lingaraja Temple in Old Town, Bhubaneswar, this west-facing living shrine pairs a rekha vimana with a pidha jagamohana.",
+    "historical_claim": "Dated to the 10th/11th century A.D. based on architectural features such as trianga bada and fourfold pabhaga mouldings.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Somesvara_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Approximate date [ edit ] 10th/11th century A.D. Source of Information [ edit ] Architectural features like trianga bada and fourfold pabhaga mouldings, kani being absent.",
+        "source_url": "https://en.wikipedia.org/wiki/Somesvara_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "markandeshwar-siva-temple-bhubaneswar",
+    "name_en": "Markandeshwar Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Kharakhia Vaidyanath Sahi, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.235,
+    "longitude": 85.833333,
+    "summary_en": "An east-facing Kalinga-style shrine behind Somesvara Temple in the Kharakhia Vaidyanath precinct of Old Town, Bhubaneswar, containing a Shiva lingam on a circular yoni pitha.",
+    "historical_claim": "Constructed by the Kesaris to commemorate the visit of sage Markandeya.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Markandeshwar_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Markandesvara Siva Temple was constructed by Kesaris to commemorate the visit of sage Markandeya , same as the Samesvara Siva temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Markandeshwar_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "patalesvara-siva-temple-iii-bhubaneswar",
+    "name_en": "Patalesvara Siva Temple – III",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Mandir Chowk, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.240556,
+    "longitude": 85.834722,
+    "summary_en": "Positioned beside Lingaraja Temple's eastern gateway at Mandir Chowk in Old Town, Bhubaneswar, this east-facing sandstone pidha deul is reached by seventeen steps descending to its subterranean sanctum.",
+    "historical_claim": "The temple dates to the 13th century AD.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Patalesvara_Siva_Temple_%E2%80%93_III",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple dates to the 13th century AD.",
+        "source_url": "https://en.wikipedia.org/wiki/Patalesvara_Siva_Temple_%E2%80%93_III",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "budha-deula-bhubaneswar",
+    "name_en": "Budha Deula",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Badu Sahi, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.245556,
+    "longitude": 85.834444,
+    "summary_en": "Located in Badu Sahi near Bindusagar tank in Old Town, Bhubaneswar, this east-facing Shiva shrine houses multiple Shiva lingas with circular yonipithas recovered from the tank.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Budha_Deula",
+    "official_url": null
+  },
+  {
+    "slug": "sanisvara-siva-temple-bhubaneswar",
+    "name_en": "Sanisvara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Kapilaprasad, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.253056,
+    "longitude": 85.843333,
+    "summary_en": "An east-facing pidha deul in the Gosagaresvara precinct south of Paradaresvara Siva Temple in Bhubaneswar, housing a circular yoni pitha within its sanctum.",
+    "historical_claim": "Associated by local legend with Ganga rule around the 14th-15th century CE.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Sanisvara_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the local legend, during Ganga's rule around the 14th-15th Century CE , Lord Siva once killed a calf inadvertently.",
+        "source_url": "https://en.wikipedia.org/wiki/Sanisvara_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "mangalesvara-siva-temple-bhubaneswar",
+    "name_en": "Mangalesvara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.243889,
+    "longitude": 85.843889,
+    "summary_en": "An east-facing Kalinga-style Shiva shrine on the southern embankment of the Papanasini tank in Bhubaneswar, where festivals such as Sivaratri, Sankranti, and Jalabhiseka are observed.",
+    "historical_claim": "Architectural features suggest that the temple was built in the 14th century AD.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Mangalesvara_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Taranisen Batu is the priest of this temple and its architectural features suggest that it was built in the 14th century AD.",
+        "source_url": "https://en.wikipedia.org/wiki/Mangalesvara_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "chandrasekhara-mahadeva-temple-patia",
+    "name_en": "Chandrasekhara Mahadeva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Patia, Bhubaneswar",
+    "presiding_deity": "Chandrasekhara Mahadeva (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.349722,
+    "longitude": 85.835278,
+    "summary_en": "Located in Patia in Bhubaneswar, this Kalinga-style temple enshrines a Shiva lingam within a circular yoni pitha and hosts rituals such as Badaosa and Sankranti.",
+    "historical_claim": "Inferred from its architectural features and building materials, the temple dates back to approximately the 19th century A.D.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Chandrasekhara_Mahadeva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple dates back to approximately 19th century A.D. This is inferred from the architectural features and building materials.",
+        "source_url": "https://en.wikipedia.org/wiki/Chandrasekhara_Mahadeva_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "ladu-baba-temple-bhubaneswar",
+    "name_en": "Ladu Baba Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Badu Sahi, Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.244167,
+    "longitude": 85.833889,
+    "summary_en": "Standing in Badu Sahi of Old Town, Bhubaneswar, this east-facing rekha-order Kalinga temple is associated with Shiva and features a four-armed Ganesha image in its western niche.",
+    "historical_claim": "Built in the 13th century AD, the temple was formerly known as Kainchi Temple.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Ladu_Baba_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in the 13th century AD and was formerly known as Kainchi Temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Ladu_Baba_Temple",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "hanuman-temple-kedara-gouri-bhubaneswar",
+    "name_en": "Hanuman Temple, Kedara-Gouri",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.240086,
+    "longitude": 85.835044,
+    "summary_en": "Situated inside the Kedara-Gouri temple precinct in Old Town, Bhubaneswar, this laterite pidha-order shrine houses a two-armed image of Hanuman and is maintained by the Kedara-Gouri Trust Board.",
+    "historical_claim": "Architectural features indicate that the temple was built in the 15th or 16th century A.D.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Hanuman_Temple,_Kedara-Gouri",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Architectural features indicate that the temple was built in the 15th or 16th century A.D.",
+        "source_url": "https://en.wikipedia.org/wiki/Hanuman_Temple,_Kedara-Gouri",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "bhandara-ghara-shrine-kapilesvara",
+    "name_en": "Bhandara Ghara Shrine",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Kapilesvara, Old Town, Bhubaneswar",
+    "presiding_deity": "Vishnu and Shiva (chalanti pratima)",
+    "tradition": "smarta",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.229072,
+    "longitude": 85.827511,
+    "summary_en": "An east-facing pidha-order living shrine in the Kapilesvara temple precinct of Bhubaneswar that keeps the chalanti pratima of Vishnu and Shiva for festive processions.",
+    "historical_claim": "Built around the 16th century A.D., the shrine enshrines the movable deities of Vishnu and Shiva.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Bhandara_Ghara_Shrine",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It enshrines the chalanti pratima (movable deities) of Vishnu and Shiva . These deities are taken on procession on various festive occasions for public viewing. It was built around 16th century A.D.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhandara_Ghara_Shrine",
+        "retrieved_at": "2026-12-20T09:16:44Z"
+      }
+    ]
+  },
+  {
+    "slug": "mahakala-mahakali-temple-bhubaneswar",
+    "name_en": "Mahakala-Mahakali Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Hatasahi, Old Town, Bhubaneswar",
+    "presiding_deity": "Mahakala and Mahakali (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.240556,
+    "longitude": 85.834722,
+    "summary_en": "An open-to-sky sandstone shrine set four metres below road level near the eastern compound wall of Lingaraja Temple in Old Town, Bhubaneswar, enshrining two Shiva lingams known as Mahakala and Mahakali.",
+    "historical_claim": "Mahakala-Mahakali Temple was built around the 11th century A.D.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Mahakala-Mahakali_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mahakala-Mahakali Temple was built around 11th century A.D.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahakala-Mahakali_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "lokanatha-siva-temple-bhubaneswar",
+    "name_en": "Lokanatha Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Lokanatha Siva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.240556,
+    "longitude": 85.834722,
+    "summary_en": "Also known as Amunha Deula, this north-facing sandstone shrine near Lingaraja Temple in Old Town, Bhubaneswar, was excavated by Debala Mitra in 1972 and is regarded as a miniature prototype of Lingaraja.",
+    "historical_claim": "Architectural features suggest it was built in the Somavamsi Period during the 11th Century A.D.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Lokanatha_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Architectural features suggests that it was built in the Somavamsi Period during the 11th Century A.D.",
+        "source_url": "https://en.wikipedia.org/wiki/Lokanatha_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "champakesvara-siva-temple-bhubaneswar",
+    "name_en": "Champakesvara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Ambika Sahi, Old Town, Bhubaneswar",
+    "presiding_deity": "Champakesvara (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.246667,
+    "longitude": 85.857778,
+    "summary_en": "A laterite Shiva temple in Ambika Sahi along Kotitirthesvara lane in Old Town, Bhubaneswar, where local belief holds the enshrined lingam to be patalaphuta and the precinct an abode of nagas.",
+    "historical_claim": "Dating back to the 13th century A.D., the temple held significance during the Ganga period.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Champakesvara_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple dates back to 13th century A.D. The temple has a lot of significance in the past as well as today. It was of significance during the Ganga period.",
+        "source_url": "https://en.wikipedia.org/wiki/Champakesvara_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "nilakantha-siva-temple-bhubaneswar",
+    "name_en": "Nilakantha Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Kharakhia Vaidyanath Sahi, Old Town, Bhubaneswar",
+    "presiding_deity": "Nilakantha Siva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.235,
+    "longitude": 85.833333,
+    "summary_en": "Situated in the Kharakhia Baidyanatha temple precinct of Old Town, Bhubaneswar, this west-facing living laterite temple houses a Shiva lingam within a circular yoni pitha below the chandrasila.",
+    "historical_claim": "Built of laterite using dry masonry methods, the west-facing temple dates to about the 11th century AD.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Nilakantha_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It dates to about the 11th century AD, and faces west. It is built of laterite using dry masonry methods.",
+        "source_url": "https://en.wikipedia.org/wiki/Nilakantha_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "kedareswar-temple-bhubaneswar",
+    "name_en": "Kedareswar Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Kedareshwar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 20.242331,
+    "longitude": 85.840201,
+    "summary_en": "One of Bhubaneswar's eight Astasambhu shrines, Kedareswar Temple is the main south-facing pancharatha Shiva temple of the Kedara-Gouri precinct just south of Mukteswar Temple.",
+    "historical_claim": "Local legend attributes the raising of Kedareshawr or Kedargouri Temple to King Lalatendu Keshari of Utkal.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Kedareswar_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The king of Utkal , Lalatendu Keshari, knowing this raised a temple named Kedareshawr or Kedargouri Temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Kedareswar_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "chakreshvari-siva-temple-bhubaneswar",
+    "name_en": "Chakreshvari Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Rajarani Colony, Bhubaneswar",
+    "presiding_deity": "Chakresvara (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.2408,
+    "longitude": 85.8367,
+    "summary_en": "Located near Chakresvara tank on Hatiasuni lane in Rajarani Colony, Bhubaneswar, this living Kalinga-style Shiva shrine hosts festivals including Shivaratri, Diwali, and Sankranti.",
+    "historical_claim": "Completed in the 10-11th century A.D., Chakresvara Shiva temple is a living Hindu temple at Hatiasuni lane, Rajarani Colony, Bhubaneswar.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Chakreshvari_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Completed 10-11th century A.D. Chakresvara Shiva temple is a living Hindu temple built in 10-11 AD dedicated to Lord Shiva at Hatiasuni lane, Rajarani Colony, Bhubaneswar of Odisha, India .",
+        "source_url": "https://en.wikipedia.org/wiki/Chakreshvari_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "arjunesvara-siva-temple-bhubaneswar",
+    "name_en": "Arjunesvara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.244722,
+    "longitude": 85.835,
+    "summary_en": "An abandoned west-facing Kalinga-style shrine on the southern embankment of Bindusagar tank in Bhubaneswar, situated behind Bhabani Sankara temple near Sari Deul.",
+    "historical_claim": "Architectural features such as its saptaratha plan suggest the temple was built in the 12th-13th Century A.D.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Arjunesvara_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Architectural features like saptaratha on plan suggests that this temple was built in the 12th-13th Century A.D.",
+        "source_url": "https://en.wikipedia.org/wiki/Arjunesvara_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "papanasini-siva-temple-bhubaneswar",
+    "name_en": "Papanasini Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Badheibanka Chowk, Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.243889,
+    "longitude": 85.843889,
+    "summary_en": "A south-facing laterite pidha deul in the Papanasini precinct at Badheibanka Chowk in Old Town, Bhubaneswar, built with dry masonry and now standing with an empty sanctum.",
+    "historical_claim": "Completed in the 11th century, Papanasini Siva Temple is an abandoned Hindu temple in Bhubaneswar, Odisha.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Papanasini_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Completed 11th century Elevation 14 m (46 ft) Papanasini Siva Temple is an abandoned Hindu temple located in Bhubaneswar , Odisha , India.",
+        "source_url": "https://en.wikipedia.org/wiki/Papanasini_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "suka-temple-bhubaneswar",
+    "name_en": "Suka Temple",
+    "name_local": "ଶୁକ ଦେଉଳ",
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.2408,
+    "longitude": 85.8367,
+    "summary_en": "An abandoned west-facing Kalingan rekha deul on Sankarananda Street near Bindusagar tank in Old Town, Bhubaneswar, whose exterior carvings indicate an original dedication to Shiva.",
+    "historical_claim": "Dated to the 13th century A.D. during Ganga rule.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Suka_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Precise date: 13th century A.D. Approximate date: Ganga rule",
+        "source_url": "https://en.wikipedia.org/wiki/Suka_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "subarnesvara-siva-temple-bhubaneswar",
+    "name_en": "Subarnesvara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.2408,
+    "longitude": 85.8367,
+    "summary_en": "Standing on the left bank of the Lingaraja west canal in Bhubaneswar, this east-facing Kalingan rekha deul enshrines a Shiva lingam on a circular yonipitha alongside a Sahasra Lingam.",
+    "historical_claim": "Established approximately in the 10th century CE during the Somavaṃshi rule in the region.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Subarnesvara_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was established approximately in 10th century CE during the Somavaṃshi rule in the region.",
+        "source_url": "https://en.wikipedia.org/wiki/Subarnesvara_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "laxmi-narayan-temple-kapileswar-bhubaneswar",
+    "name_en": "Laxmi Narayan Temple, Kapileswar",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Kapileswar, Bhubaneswar",
+    "presiding_deity": "Laxmi-Narayana",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.264722,
+    "longitude": 85.861111,
+    "summary_en": "Located within the Kapileswar temple precinct in Bhubaneswar, this compact pidha-order Vaishnava shrine houses a four-armed Narayana seated in padmasana with Laxmi on his left lap.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Laxmi_Narayan_Temple",
+    "official_url": null
+  },
+  {
+    "slug": "mahishamardini-temple-sergarh",
+    "name_en": "Mahishamardini Temple, Sergarh",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "balasore",
+    "locality_en": "Sergarh",
+    "presiding_deity": "Mahishamardini (Durga)",
+    "tradition": "shakta",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 21.436529,
+    "longitude": 86.828227,
+    "summary_en": "A west-facing laterite and chlorite rekha deul at Sergarh in Balasore district dedicated to eight-armed Durga slaying Mahishasura, with Navaratri and Dussehra as its primary festivals.",
+    "historical_claim": "Dated to the 11th century AD during Somavamsi rule, with renovations carried out in the 19th century.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Mahishamardini_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple can be dated back to 11th century AD, during Somavamsi rule. The temple was renovated during the 19th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahishamardini_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "narasimha-temple-puri",
+    "name_en": "Narasimha Temple, Puri",
+    "name_local": "Narasinha Deuḷa",
+    "state_slug": "odisha",
+    "district_slug": "puri",
+    "locality_en": "Puri",
+    "presiding_deity": "Narasimha",
+    "tradition": "narasimha",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 19.817503,
+    "longitude": 85.84,
+    "summary_en": "Situated between Gundicha Temple and the Indradyumna tank in Puri, this west-facing temple enshrines two icons of Narasimha—Shanta Narasimha in front and Ugra Narasimha behind.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Narasimha_Temple,_Puri",
+    "official_url": null
+  },
+  {
+    "slug": "narasimha-temple-bhubaneswar",
+    "name_en": "Narasimha Temple, Bhubaneswar",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Narasimha",
+    "tradition": "narasimha",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.253056,
+    "longitude": 85.843333,
+    "summary_en": "Set inside the Gosagaresvara precinct in Bhubaneswar, this west-facing pidha-order temple houses a four-armed seated image of Narasimha holding a conch and discus.",
+    "historical_claim": "Built in the 14th–15th century in Bhubaneswar, Odisha.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Narasimha_Temple,_Bhubaneswar",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Narasimha Temple is a 14th–15th-century Hindu temple in Bhubaneswar city of the Indian state of Odisha .",
+        "source_url": "https://en.wikipedia.org/wiki/Narasimha_Temple,_Bhubaneswar",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "somabara-mandapa-vishnu-temple-bhubaneswar",
+    "name_en": "Somabara Mandapa Vishnu Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Kapilesvara, Old Town, Bhubaneswar",
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.264722,
+    "longitude": 85.861111,
+    "summary_en": "An east-facing laterite pidha shrine in the Kapilesvara Temple precinct of Old Town, Bhubaneswar, enshrining two images of Vishnu together with Jagannatha, Balabhadra, Subhadra, and Buddha.",
+    "historical_claim": "Built in the 15th century AD within the Kapilesvara Temple precinct in Old Town, Bhubaneswar.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Somabara_Mandapa_(Vishnu_Temple)",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Vishnu Temple is located within the Kapilesvara Temple precinct Kapilesvara village, Old Town, Bhubaneswar . It was built in the 15th century AD.",
+        "source_url": "https://en.wikipedia.org/wiki/Somabara_Mandapa_(Vishnu_Temple)",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "sundaresvara-siva-temple-bhubaneswar",
+    "name_en": "Sundaresvara Siva Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Sundarpada, Old Town, Bhubaneswar",
+    "presiding_deity": "Sundaresvara (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 20.2408,
+    "longitude": 85.8367,
+    "summary_en": "Located along the road from Lingaraja temple to Sundarpada in Old Town, Bhubaneswar, this sunken west-facing rekha deul honours Shiva as Sundaresvara.",
+    "historical_claim": "Dated from its architectural features and building materials to approximately the 13th century CE.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Sundaresvara_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Based on architectural features and building materials it dates from approximately the 13th Century CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Sundaresvara_Siva_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "chhatia-bata-jagannath-temple-jajpur",
+    "name_en": "Chhatia Bata Jagannath Temple",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "jajpur",
+    "locality_en": "Chhatia",
+    "presiding_deity": "Jagannath",
+    "tradition": "vaishnava",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 20.85,
+    "longitude": 86.3333,
+    "summary_en": "Also known as Chhatia Bata Dhama, this Vaishnava temple in Chhatia village of Jajpur district is dedicated to Jagannath and linked in local tradition with Kalki, the avatar of Vishnu.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Chhatia_Bata",
+    "official_url": null
+  },
+  {
+    "slug": "jagannath-temple-rayagada",
+    "name_en": "Jagannath Temple, Rayagada",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "rayagada",
+    "locality_en": "Rayagada",
+    "presiding_deity": "Jagannath",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 19.160034,
+    "longitude": 83.40779,
+    "summary_en": "Known as Sradhha Shrikhetra, this Kalinga-style temple on the southern side of Rayagada enshrines Jagannath, Balabhadra, and Subhadra and celebrates Rath Yatra as its chief festival.",
+    "historical_claim": "The present temple structure was built in 2007, with its inauguration on June 20, 2007 honoured by the Gajapati Raja of Puri.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Rayagada",
+    "official_url": "http://www.jagannath.nic.in/?q=node/186",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present structure of the temple, with a new look, has been built in 2007. The Gajapati Raja of Puri honoured the inaugural function of the new Temple on June 20, 2007.",
+        "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Rayagada",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "siddheshwar-temple-cuttack",
+    "name_en": "Siddheshwar Temple, Cuttack",
+    "name_local": null,
+    "state_slug": "odisha",
+    "district_slug": "cuttack",
+    "locality_en": "Cuttack",
+    "presiding_deity": "Siddheshwar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 20.480211,
+    "longitude": 85.784333,
+    "summary_en": "Siddheshwar Temple is a Shaiva shrine in Cuttack district, Odisha, dedicated to Lord Shiva as Siddheshwar.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q15725340",
     "official_url": null
   }
 ]
