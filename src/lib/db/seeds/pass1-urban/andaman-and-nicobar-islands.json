@@ -109,5 +109,24 @@
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Port_Blair",
     "official_url": null
+  },
+  {
+    "slug": "samaddar-s-maa-kali-temple-north-and-middle-andaman",
+    "name_en": "Samaddar's Maa Kali Temple",
+    "name_local": null,
+    "state_slug": "andaman-and-nicobar-islands",
+    "district_slug": "north-and-middle-andaman",
+    "locality_en": "Tugapur",
+    "presiding_deity": "Devi (Shakti)",
+    "tradition": "shakta",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 12.838809,
+    "longitude": 92.85286,
+    "summary_en": "Hindu shrine in Tugapur, North and Middle Andaman.",
+    "historical_claim": null,
+    "evidence_level": "C",
+    "source_url": "https://www.openstreetmap.org/way/987939889",
+    "official_url": null
   }
 ]
