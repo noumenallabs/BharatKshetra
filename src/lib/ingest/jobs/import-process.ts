@@ -19,7 +19,9 @@ import {
   type MatchCandidate,
   type ExistingEntity,
 } from "../entity-matcher";
-import { logStructured } from "@/lib/observability/telemetry";
+import { createModuleLogger } from "@/lib/logger";
+
+const log = createModuleLogger("ingest:import-process");
 
 // ── Distributed India Ingest Processor ──────────────────────────────────────
 // Staging in `raw_records` -> Dual-Pillar Admission -> Entity Resolution -> Cluster/Draft
@@ -45,7 +47,7 @@ export async function handleImportProcess(payload: {
 
   for (const stateSlug of states) {
     if (isCircuitOpen(connector.id, stateSlug)) {
-      logStructured("WARN", "ingest skip: circuit open", { connector: connector.id, stateSlug, traceId });
+      log.warn({ connector: connector.id, stateSlug, traceId }, "ingest skip: circuit open");
       continue;
     }
 
@@ -70,13 +72,16 @@ export async function handleImportProcess(payload: {
     try {
       for await (const raw of connector.fetch(watermark, stateSlug as any, session)) {
         if (!isLicenseAllowed(connector, raw.license)) {
-          logStructured("WARN", "ingest skip: license not allowlisted", {
-            connector: connector.id,
-            stateSlug,
-            license: raw.license,
-            externalId: raw.externalId,
-            traceId,
-          });
+          log.warn(
+            {
+              connector: connector.id,
+              stateSlug,
+              license: raw.license,
+              externalId: raw.externalId,
+              traceId,
+            },
+            "ingest skip: license not allowlisted"
+          );
           continue;
         }
 
@@ -94,13 +99,16 @@ export async function handleImportProcess(payload: {
         } catch (e: any) {
           failedInState++;
           failedTotal++;
-          logStructured("ERROR", "ingest per-record failed (routing to DLQ)", {
-            connector: connector.id,
-            stateSlug,
-            externalId: raw.externalId,
-            error: String(e?.message || e),
-            traceId,
-          });
+          log.error(
+            {
+              connector: connector.id,
+              stateSlug,
+              externalId: raw.externalId,
+              error: String(e?.message || e),
+              traceId,
+            },
+            "ingest per-record failed (routing to DLQ)"
+          );
 
           // Route to Ingest Dead Letter Queue (DLQ)
           await routeToDeadLetterQueue(connector.id, raw, e, traceId);
@@ -112,13 +120,16 @@ export async function handleImportProcess(payload: {
         }
 
         if (processedInState >= max) {
-          logStructured("INFO", "ingest maxPerTick reached", {
-            connector: connector.id,
-            stateSlug,
-            count: processedInState,
-            max,
-            traceId,
-          });
+          log.info(
+            {
+              connector: connector.id,
+              stateSlug,
+              count: processedInState,
+              max,
+              traceId,
+            },
+            "ingest maxPerTick reached"
+          );
           break;
         }
 
@@ -137,22 +148,28 @@ export async function handleImportProcess(payload: {
         { count: processedInState, failed: failedInState, stateSlug, traceId },
         stateSlug
       );
-      logStructured("INFO", "ingest state tick done", {
-        connector: connector.id,
-        stateSlug,
-        processed: processedInState,
-        failed: failedInState,
-        traceId,
-      });
+      log.info(
+        {
+          connector: connector.id,
+          stateSlug,
+          processed: processedInState,
+          failed: failedInState,
+          traceId,
+        },
+        "ingest state tick done"
+      );
       recordSuccess(connector.id, stateSlug);
     } catch (e: any) {
       recordFailure(connector.id, stateSlug);
-      logStructured("ERROR", "ingest state tick failed", {
-        connector: connector.id,
-        stateSlug,
-        error: String(e?.message || e),
-        traceId,
-      });
+      log.error(
+        {
+          connector: connector.id,
+          stateSlug,
+          error: String(e?.message || e),
+          traceId,
+        },
+        "ingest state tick failed"
+      );
       // An explicitly requested single-state run fails visibly; a periodic
       // multi-state sweep continues with the remaining states (the failure is
       // recorded above and retried on the next schedule).
@@ -257,12 +274,15 @@ async function processSingleRawRecord(
   // too, and are not shrines (shrine-scope.ts).
   const outOfScope = nonHinduFaith(admissionCandidate.name, patch.nameTe) ?? nonShrineKind(admissionCandidate.name);
   if (outOfScope) {
-    logStructured("INFO", "ingest scope: out-of-scope site kept in raw vault", {
-      connector: connector.id,
-      externalId: raw.externalId,
-      scope: outOfScope,
-      traceId,
-    });
+    log.info(
+      {
+        connector: connector.id,
+        externalId: raw.externalId,
+        scope: outOfScope,
+        traceId,
+      },
+      "ingest scope: out-of-scope site kept in raw vault"
+    );
     return;
   }
 
@@ -271,13 +291,16 @@ async function processSingleRawRecord(
     return;
   }
   if (quarantined) {
-    logStructured("WARN", "ingest quarantine: drafting for evidence review", {
-      connector: connector.id,
-      externalId: raw.externalId,
-      stateSlug,
-      reasons: evalResult.reasons,
-      traceId,
-    });
+    log.warn(
+      {
+        connector: connector.id,
+        externalId: raw.externalId,
+        stateSlug,
+        reasons: evalResult.reasons,
+        traceId,
+      },
+      "ingest quarantine: drafting for evidence review"
+    );
   }
 
   // ── Step 2b: Coordinate gate ─────────────────────────────────────────────
@@ -290,12 +313,15 @@ async function processSingleRawRecord(
     Number.isFinite(patch.longitude) &&
     !(patch.latitude === 0 && patch.longitude === 0);
   if (!hasCoords) {
-    logStructured("WARN", "ingest skip: no coordinates — staged in raw vault only", {
-      connector: connector.id,
-      externalId: raw.externalId,
-      stateSlug,
-      traceId,
-    });
+    log.warn(
+      {
+        connector: connector.id,
+        externalId: raw.externalId,
+        stateSlug,
+        traceId,
+      },
+      "ingest skip: no coordinates — staged in raw vault only"
+    );
     return;
   }
 
@@ -365,15 +391,18 @@ async function processSingleRawRecord(
       }
       if (coarse && (coarse.tier === "conflict" || coarse.tier === "review")) {
         coarseConflictNote = coarse.reasons.join("; ");
-        logStructured("WARN", "ingest possible duplicate (coarse tier)", {
-          connector: connector.id,
-          externalId: raw.externalId,
-          candidate: patch.nameEn,
-          tier: coarse.tier,
-          matchedEntityId: coarse.matchedEntityId,
-          distanceMeters: coarse.distanceMeters,
-          traceId,
-        });
+        log.warn(
+          {
+            connector: connector.id,
+            externalId: raw.externalId,
+            candidate: patch.nameEn,
+            tier: coarse.tier,
+            matchedEntityId: coarse.matchedEntityId,
+            distanceMeters: coarse.distanceMeters,
+            traceId,
+          },
+          "ingest possible duplicate (coarse tier)"
+        );
       }
     } catch {
       // Second-chance lookup is advisory; a DB hiccup here must never block ingest.
@@ -581,7 +610,7 @@ async function processSingleRawRecord(
     for (const slug of settingSlugs) {
       const settingId = bySlug.get(slug);
       if (!settingId) {
-        logStructured("WARN", "ingest unknown setting slug skipped", { connector: connector.id, externalId: raw.externalId, slug, traceId });
+        log.warn({ connector: connector.id, externalId: raw.externalId, slug, traceId }, "ingest unknown setting slug skipped");
         continue;
       }
       await db
@@ -615,7 +644,7 @@ async function processSingleRawRecord(
       const canonical = TRADITION_ALIASES[rawSlug] || rawSlug;
       const traditionId = tradBySlug.get(canonical);
       if (!traditionId) {
-        logStructured("WARN", "ingest unknown tradition slug skipped", { connector: connector.id, externalId: raw.externalId, slug: rawSlug, traceId });
+        log.warn({ connector: connector.id, externalId: raw.externalId, slug: rawSlug, traceId }, "ingest unknown tradition slug skipped");
         continue;
       }
       await db
@@ -634,12 +663,15 @@ async function processSingleRawRecord(
   try {
     await enrichMedia(db, connector, raw, templeId, patch.nameEn);
   } catch (err: any) {
-    logStructured("WARN", "ingest media enrichment skipped", {
-      connector: connector.id,
-      externalId: raw.externalId,
-      error: String(err?.message || err),
-      traceId,
-    });
+    log.warn(
+      {
+        connector: connector.id,
+        externalId: raw.externalId,
+        error: String(err?.message || err),
+        traceId,
+      },
+      "ingest media enrichment skipped"
+    );
   }
 }
 

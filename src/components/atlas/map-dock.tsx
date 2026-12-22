@@ -36,7 +36,9 @@ export function MapDock({
     <div
       className={`${styles.mapDock}${desktopStacked ? ` ${styles.mapDockStacked}` : ""}`}
     >
-      <div className={styles.summary}>
+      <div
+        className={`${styles.summary}${showChoropleth ? ` ${styles.summaryWithDivider}` : ""}`}
+      >
         <div className={styles.summaryItem}>
           <Map size={17} />
           <span>

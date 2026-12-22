@@ -25,6 +25,8 @@ export interface AtlasUrlState {
   architecture: string[];
   /** Visit features. Not in spec 4.2; kept so the existing filter survives a reload. */
   facilities: string[];
+  /** Live IST open-now filter. */
+  openNow?: boolean;
   /** Era: one year or a span. Parked in the spec; read and written back unchanged. */
   era: string | null;
   layers: string[];
@@ -40,6 +42,7 @@ export const EMPTY_ATLAS_STATE: AtlasUrlState = {
   settings: [],
   architecture: [],
   facilities: [],
+  openNow: false,
   era: null,
   layers: [],
   place: null,
@@ -187,12 +190,18 @@ export function parseAtlasState(source: ParamSource): AtlasUrlState {
   const viewRaw = (firstValue(all, "v") ?? "").trim();
   const view = VIEW_RE.test(viewRaw) ? viewRaw : null;
 
+  const openRaw = (firstValue(all, "open") ?? firstValue(all, "openNow") ?? "")
+    .trim()
+    .toLowerCase();
+  const openNow = openRaw === "1" || openRaw === "true";
+
   return {
     camera,
     traditions,
     settings: list(firstValue(all, "s")),
     architecture: list(firstValue(all, "a")),
     facilities: list(firstValue(all, "f")),
+    openNow,
     era,
     layers: list(firstValue(all, "l")),
     place,
@@ -217,6 +226,7 @@ export function serializeAtlasState(state: AtlasUrlState): string {
   push("s", state.settings);
   push("a", state.architecture);
   push("f", state.facilities);
+  if (state.openNow) parts.push("open=1");
   if (state.era) parts.push(`y=${encodeURIComponent(state.era)}`);
   push("l", state.layers);
   if (state.place) parts.push(`p=${encodeURIComponent(state.place)}`);
@@ -234,10 +244,12 @@ export function filterQuery(state: AtlasUrlState): string {
     settings: state.settings,
     architecture: state.architecture,
     facilities: state.facilities,
+    openNow: Boolean(state.openNow),
   });
 }
 
-type FilterKey = "traditions" | "settings" | "architecture" | "facilities";
+type FilterKey =
+  "traditions" | "settings" | "architecture" | "facilities" | "openNow";
 
 export function activeFilterCount(
   state: Pick<AtlasUrlState, FilterKey>,
@@ -246,7 +258,8 @@ export function activeFilterCount(
     state.traditions.length +
     state.settings.length +
     state.architecture.length +
-    state.facilities.length
+    state.facilities.length +
+    (state.openNow ? 1 : 0)
   );
 }
 
@@ -258,6 +271,7 @@ export function isHistoryStep(a: AtlasUrlState, b: AtlasUrlState): boolean {
     a.place !== b.place ||
     a.circuit !== b.circuit ||
     a.view !== b.view ||
+    Boolean(a.openNow) !== Boolean(b.openNow) ||
     !same(a.traditions, b.traditions) ||
     !same(a.settings, b.settings) ||
     !same(a.architecture, b.architecture) ||

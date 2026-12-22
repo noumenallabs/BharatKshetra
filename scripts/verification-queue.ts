@@ -7,23 +7,7 @@
  *   pnpm tsx scripts/verification-queue.ts --limit 50 --include-drafts --state tamil-nadu
  *   pnpm tsx scripts/verification-queue.ts --backfill   # (re)build metrics for all temples
  */
-function loadEnvLocal(): void {
-  try {
-    const fs = require("fs");
-    const path = require("path");
-    const p = path.join(process.cwd(), ".env.local");
-    if (!fs.existsSync(p)) return;
-    for (const line of fs.readFileSync(p, "utf8").split("\n")) {
-      const m = line.match(/^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*(.*)\s*$/);
-      if (m && !process.env[m[1]]) {
-        let v = m[2];
-        if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) v = v.slice(1, -1);
-        process.env[m[1]] = v;
-      }
-    }
-  } catch { /* ignore */ }
-}
-loadEnvLocal();
+import "./lib/load-env";
 
 import { verificationService } from "../src/lib/verification/service";
 import { getDb, sql } from "../src/lib/db";

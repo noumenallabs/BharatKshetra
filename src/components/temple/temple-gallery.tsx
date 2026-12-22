@@ -2,18 +2,30 @@
 
 import { useState, useEffect, useRef, useCallback } from "react";
 import { Glyph } from "@/components/glyphs/glyph";
+import { useOptionalLanguage } from "@/context/LanguageContext";
+import { translate } from "@/lib/i18n/dictionary";
 import {
   formatMediaLicense,
   type TempleMediaItem,
 } from "@/lib/domain/temple-detail";
+import type { Language } from "@/types";
 import "./temple-gallery.css";
 
 interface TempleGalleryProps {
   media: TempleMediaItem[];
   templeName: string;
+  locale?: Language;
 }
 
-export function TempleGallery({ media, templeName }: TempleGalleryProps) {
+export function TempleGallery({
+  media,
+  templeName,
+  locale,
+}: TempleGalleryProps) {
+  const { language } = useOptionalLanguage();
+  const activeLocale: Language =
+    typeof window === "undefined" ? (locale ?? language) : language;
+  const isTe = activeLocale === "te";
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
   const dialogRef = useRef<HTMLDivElement | null>(null);
   const closeBtnRef = useRef<HTMLButtonElement | null>(null);
@@ -101,10 +113,23 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
     ? formatMediaLicense(activeItem.license)
     : null;
 
+  const viewPhotoLabel = translate("gallery_view_photo", activeLocale);
+  const viewAllPhotosLabel = `${translate("gallery_view_all_prefix", activeLocale)} ${count} ${translate("gallery_view_all_suffix", activeLocale)}`;
+  const closeGalleryLabel = translate("gallery_close", activeLocale);
+  const prevPhotoLabel = translate("gallery_prev_photo", activeLocale);
+  const nextPhotoLabel = translate("gallery_next_photo", activeLocale);
+  const licensePrefix = translate("gallery_license_prefix", activeLocale);
+  const thumbnailsLabel = translate("gallery_thumbnails_aria", activeLocale);
+
   return (
     <section
       className="tp-gallery"
-      aria-label={`Photographic survey of ${templeName}`}
+      lang={isTe ? "te" : undefined}
+      aria-label={
+        isTe
+          ? `${templeName} ఫోటో గ్యాలరీ`
+          : `Photographic survey of ${templeName}`
+      }
     >
       <div
         className={`tp-gallery-grid${thumbs.length > 0 ? " has-thumbs" : ""}`}
@@ -113,7 +138,11 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
           type="button"
           className="tp-gallery-primary-btn"
           onClick={() => openLightbox(0)}
-          aria-label={`Open photograph 1 of ${count}: ${primary.alt}`}
+          aria-label={
+            isTe
+              ? `${count} లో 1వ ఫోటో తెరవండి: ${primary.alt}`
+              : `Open photograph 1 of ${count}: ${primary.alt}`
+          }
         >
           <img
             className="tp-gallery-primary-img"
@@ -121,7 +150,9 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
             alt={primary.alt}
           />
           {thumbs.length === 0 && (
-            <span className="tp-gallery-count">View photo</span>
+            <span className="tp-gallery-count" lang={isTe ? "te" : undefined}>
+              {viewPhotoLabel}
+            </span>
           )}
         </button>
 
@@ -136,7 +167,11 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
                   type="button"
                   className="tp-gallery-thumb-btn"
                   onClick={() => openLightbox(photoIndex)}
-                  aria-label={`Open photograph ${photoIndex + 1} of ${count}: ${item.alt}`}
+                  aria-label={
+                    isTe
+                      ? `${count} లో ${photoIndex + 1}వ ఫోటో తెరవండి: ${item.alt}`
+                      : `Open photograph ${photoIndex + 1} of ${count}: ${item.alt}`
+                  }
                 >
                   <img
                     className="tp-gallery-thumb-img"
@@ -145,8 +180,11 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
                     loading="lazy"
                   />
                   {isLastThumb && (
-                    <span className="tp-gallery-count">
-                      View all {count} photos
+                    <span
+                      className="tp-gallery-count"
+                      lang={isTe ? "te" : undefined}
+                    >
+                      {viewAllPhotosLabel}
                     </span>
                   )}
                 </button>
@@ -171,7 +209,12 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
           className="tp-lightbox"
           role="dialog"
           aria-modal="true"
-          aria-label={`${templeName} photo gallery lightbox`}
+          lang={isTe ? "te" : undefined}
+          aria-label={
+            isTe
+              ? `${templeName} ఫోటో గ్యాలరీ`
+              : `${templeName} photo gallery lightbox`
+          }
           onKeyDown={handleKeyDown}
           onClick={(e) => {
             if (e.target === e.currentTarget) closeLightbox();
@@ -187,7 +230,7 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
                 type="button"
                 className="tp-lightbox-close"
                 onClick={closeLightbox}
-                aria-label="Close photo gallery"
+                aria-label={closeGalleryLabel}
               >
                 <Glyph name="close" size={18} />
               </button>
@@ -199,7 +242,7 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
                   type="button"
                   className="tp-lightbox-nav prev"
                   onClick={showPrev}
-                  aria-label="Previous photograph"
+                  aria-label={prevPhotoLabel}
                 >
                   <Glyph name="back" size={18} />
                 </button>
@@ -216,7 +259,7 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
                   type="button"
                   className="tp-lightbox-nav next"
                   onClick={showNext}
-                  aria-label="Next photograph"
+                  aria-label={nextPhotoLabel}
                 >
                   <Glyph name="arrow" size={18} />
                 </button>
@@ -228,7 +271,9 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
                 {activeItem.caption || activeItem.alt}
               </p>
               {activeLicense && (
-                <p className="tp-lightbox-attr">License: {activeLicense}</p>
+                <p className="tp-lightbox-attr" lang={isTe ? "te" : undefined}>
+                  {licensePrefix} {activeLicense}
+                </p>
               )}
             </div>
 
@@ -236,7 +281,7 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
               <div
                 className="tp-lightbox-strip"
                 role="tablist"
-                aria-label="Gallery thumbnails"
+                aria-label={thumbnailsLabel}
               >
                 {media.map((item, i) => (
                   <button
@@ -244,7 +289,11 @@ export function TempleGallery({ media, templeName }: TempleGalleryProps) {
                     type="button"
                     role="tab"
                     aria-selected={i === activeIndex}
-                    aria-label={`View photograph ${i + 1}: ${item.alt}`}
+                    aria-label={
+                      isTe
+                        ? `ఫోటో ${i + 1} చూడండి: ${item.alt}`
+                        : `View photograph ${i + 1}: ${item.alt}`
+                    }
                     className={`tp-lightbox-mini${i === activeIndex ? " active" : ""}`}
                     onClick={() => setActiveIndex(i)}
                   >

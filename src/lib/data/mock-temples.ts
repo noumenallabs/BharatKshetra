@@ -1,4 +1,4 @@
-export interface TempleDetail {
+interface TempleDetail {
   id: string;
   slug: string;
   name: string;
@@ -37,7 +37,7 @@ export interface TempleDetail {
   imageUrl?: string;
 }
 
-export const SETTING_ICONS: Record<string, "mountain" | "waves" | "building-2" | "trees"> = {
+const SETTING_ICONS: Record<string, "mountain" | "waves" | "building-2" | "trees"> = {
   Hill: "mountain",
   River: "waves",
   Coast: "waves",
@@ -45,7 +45,7 @@ export const SETTING_ICONS: Record<string, "mountain" | "waves" | "building-2" |
   Forest: "trees",
 };
 
-export const DEITY_TE: Record<string, string> = {
+const DEITY_TE: Record<string, string> = {
   Vishnu: "విష్ణు",
   Shiva: "శివ",
   Shakti: "శక్తి",
@@ -55,14 +55,6 @@ export const DEITY_TE: Record<string, string> = {
   Ganapati: "గణపతి",
   Hanuman: "హనుమాన్",
   Subrahmanya: "సుబ్రహ్మణ్య",
-};
-
-export const SETTING_TE: Record<string, string> = {
-  Hill: "కొండ",
-  River: "నది",
-  Coast: "తీరం",
-  Town: "పట్టణం",
-  Forest: "అడవి",
 };
 
 const DISTRICT_TEMPLE_RAW: Array<{
@@ -1959,7 +1951,7 @@ const DISTRICT_TEMPLE_RAW: Array<{
   }
 ];
 
-export function getAllMockTemples(): Record<string, TempleDetail> {
+function getAllMockTemples(): Record<string, TempleDetail> {
   const result: Record<string, TempleDetail> = {};
 
   for (const d of DISTRICT_TEMPLE_RAW) {
@@ -2036,18 +2028,3 @@ export function getAllMockTemples(): Record<string, TempleDetail> {
 }
 
 export const ALL_MOCK_TEMPLES = getAllMockTemples();
-
-const ALIAS_IDS = new Set(["tirumala", "nandyal-srisailam-temple"]);
-
-export function getTemplesForDistrict(districtSlug: string): TempleDetail[] {
-  const seen = new Set<string>();
-  const out: TempleDetail[] = [];
-  for (const t of Object.values(ALL_MOCK_TEMPLES)) {
-    if (t.districtSlug !== districtSlug) continue;
-    if (ALIAS_IDS.has(t.id)) continue;
-    if (seen.has(t.id)) continue;
-    seen.add(t.id);
-    out.push(t);
-  }
-  return out;
-}
