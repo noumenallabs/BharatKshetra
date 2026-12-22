@@ -694,7 +694,6 @@
 @media (max-width: 767px) {
   .drawer {
     position: fixed !important;
-    z-index: 160 !important;
     top: auto !important;
     left: 0 !important;
     right: 0 !important;

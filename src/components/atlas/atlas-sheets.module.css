@@ -364,7 +364,6 @@
   .sheet,
   .savedSheet {
     position: fixed !important;
-    z-index: 150 !important;
     top: auto !important;
     left: 0 !important;
     right: 0 !important;

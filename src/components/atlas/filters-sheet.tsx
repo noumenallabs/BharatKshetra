@@ -154,6 +154,7 @@ export function FiltersSheet({
             <label className={styles.check}>
               <input
                 type="checkbox"
+                className={styles.checkInput}
                 checked={Boolean(filters.openNow)}
                 onChange={(e) => onOpenNowChange(e.target.checked)}
               />

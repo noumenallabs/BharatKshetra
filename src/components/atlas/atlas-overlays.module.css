@@ -470,7 +470,8 @@
     top: auto;
     bottom: calc(206px + env(safe-area-inset-bottom, 0px));
     right: 12px;
-    z-index: 30;
+    /* Under the explore sheet (25), so raising the sheet covers the buttons, not the reverse. */
+    z-index: 20;
     border-radius: var(--radius-sm);
     background: var(--color-surface);
     border: 1px solid var(--color-border);

@@ -637,6 +637,12 @@ export function AtlasMap({
   // A temple selected by the page address on load keeps the overview framing; one the reader picks
   // later is flown to even when it is already somewhere in view.
   const initialSelectedTempleRef = useRef<string | null>(selectedTemple ?? null);
+  // The flight to a picked temple, while it is in the air. On phones picking a temple also resizes
+  // the sheet, and that padding change would otherwise cancel the flight and leave the map behind.
+  const selectionFlightRef = useRef<{
+    center: [number, number];
+    zoom: number;
+  } | null>(null);
   // A pin click already sets its district; skip the district fly so the temple stays in frame.
   const skipDistrictFlyRef = useRef<string | null>(null);
   const [webglSupported, setWebglSupported] = useState<boolean>(true);
@@ -973,6 +979,22 @@ export function AtlasMap({
     };
   }, []);
 
+  const flyToSelection = useCallback(
+    (map: any, flight: { center: [number, number]; zoom: number }) => {
+      map.flyTo({
+        ...flight,
+        duration: motionMs(600),
+        padding: paddingRef.current,
+      });
+      // Set after flyTo: starting a flight ends the previous one, whose moveend clears the ref.
+      selectionFlightRef.current = flight;
+      map.once("moveend", () => {
+        selectionFlightRef.current = null;
+      });
+    },
+    [],
+  );
+
   // Padding changes ease the camera so content re-centres in the visible area
   useEffect(() => {
     paddingRef.current = {
@@ -984,6 +1006,11 @@ export function AtlasMap({
     const map = mapRef.current;
     if (!map || !mapReady) return;
     try {
+      const flight = selectionFlightRef.current;
+      if (flight) {
+        flyToSelection(map, flight);
+        return;
+      }
       const currentCircuit = activeCircuitRef.current;
       const untouchedCircuit =
         currentCircuit &&
@@ -1013,7 +1040,15 @@ export function AtlasMap({
         map.easeTo({ padding: paddingRef.current, duration: motionMs(250) });
       }
     } catch {}
-  }, [padTop, padRight, padBottom, padLeft, mapReady, fitCircuitCamera]);
+  }, [
+    padTop,
+    padRight,
+    padBottom,
+    padLeft,
+    mapReady,
+    fitCircuitCamera,
+    flyToSelection,
+  ]);
 
   // Locate me: watch position, follow while active, detach on user gesture
   const showLocateMessage = useCallback((msg: string) => {
@@ -2586,11 +2621,9 @@ export function AtlasMap({
       return;
 
     try {
-      map.flyTo({
+      flyToSelection(map, {
         center: coords,
         zoom: Math.max(map.getZoom(), 12.5),
-        duration: motionMs(600),
-        padding: p,
       });
     } catch {
       // map destroyed mid-flight — nothing to frame
@@ -2603,6 +2636,7 @@ export function AtlasMap({
     fallbackMode,
     webglSupported,
     mapError,
+    flyToSelection,
   ]);
 
   // Keep live PostGIS MVT vector tiles synchronized when stateSlug or filters change,

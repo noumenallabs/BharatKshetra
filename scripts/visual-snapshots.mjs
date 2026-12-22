@@ -51,6 +51,12 @@ const SHOTS = [
     sizes: ["desktop", "phone"],
     map: true,
     step: async (page) => {
+      // On a phone the list starts below the fold: raise the sheet as a reader would.
+      const expand = page.getByRole("button", { name: "Expand list" });
+      if (await expand.isVisible()) {
+        await expand.click();
+        await page.waitForTimeout(800);
+      }
       const row = page.locator(".explore-sheet li button").first();
       if (await row.count()) await row.click();
       await page.waitForTimeout(4000);
