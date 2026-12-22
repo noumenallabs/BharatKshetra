@@ -1,3 +1,26 @@
+# [1.7.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.6.0...v1.7.0) (2026-12-22)
+
+
+### Bug Fixes
+
+* **data:** drop off-topic shared quotes and orphaned claim evidence from wave merges ([f7c6bbc](https://github.com/noumenallabs/BharatKshetra/commit/f7c6bbc73dd513cf71c05e43d38dd98d85a7ccd6))
+* **data:** restore 20 wave records whose quotes are not on their source pages ([9f226c0](https://github.com/noumenallabs/BharatKshetra/commit/9f226c0c9f5c10bc35548599082e8e8e7200bf98))
+
+
+### Features
+
+* **data:** consolidate enrichment waves 1–10 at record level ([#137](https://github.com/noumenallabs/BharatKshetra/issues/137)) ([c23bc33](https://github.com/noumenallabs/BharatKshetra/commit/c23bc33014e7feae396806a9476d30a7001173ba)), closes [#136](https://github.com/noumenallabs/BharatKshetra/issues/136)
+* **data:** ground 412 existing temples across Wave 9 (geosearch + official/wiki sources) ([b7c3d93](https://github.com/noumenallabs/BharatKshetra/commit/b7c3d937758e5a976fd124fd64b21685752f12b4))
+* **data:** ground 520 existing temples across Wave 3 (AP, TS, KA, MH) ([db925b9](https://github.com/noumenallabs/BharatKshetra/commit/db925b98f2158f09c911a43b8bb42760c31af17b))
+* **data:** ground 558 existing temples across Wave 7 (Indic Wikipedia: KL, WB, MH, OD, AS, GJ, RJ, UP + 11 states) ([67a1be7](https://github.com/noumenallabs/BharatKshetra/commit/67a1be712a579a28e773220745169cff02015bbe))
+* **data:** ground 563 existing temples across Wave 1 (23 states/UTs + swarm-verified) ([3dd8397](https://github.com/noumenallabs/BharatKshetra/commit/3dd8397cfd0ef834bfb90cd7f2556ab135f28284))
+* **data:** ground 568 existing temples across Wave 2 (GJ, MP, OD, RJ, UP) ([044845e](https://github.com/noumenallabs/BharatKshetra/commit/044845ea81ba05be28756af119fb1ea4b4a022fc))
+* **data:** ground 572 existing temples across Wave 8 (Indic Wikipedia & alternate quotes across 27 files) ([ba93b04](https://github.com/noumenallabs/BharatKshetra/commit/ba93b0413bd55601f54e7469aae0796893be23c9))
+* **data:** ground 592 existing temples across Wave 6 (Indic Wikipedia: TN, TS, AP, KA) ([24bb9ee](https://github.com/noumenallabs/BharatKshetra/commit/24bb9ee2470de5b82c2249627e9b904d4131b90e))
+* **data:** ground 609 existing temples across Wave 5 (Kerala) ([b81ada1](https://github.com/noumenallabs/BharatKshetra/commit/b81ada1307efea758a6c8e4abce639e04f245e59))
+* **data:** ground 68 temples and add 166 Wikidata Indic names across Wave 10 ([6485917](https://github.com/noumenallabs/BharatKshetra/commit/64859175d285892b8e4c317c30532cbe4b4e2d3d))
+* **data:** ground 768 existing temples across Wave 4 (WB, TN) ([acc12e2](https://github.com/noumenallabs/BharatKshetra/commit/acc12e2e2f9497e0b17fd5cace22ccad894eb468))
+
 # [1.6.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.5.0...v1.6.0) (2026-12-22)
 
 
