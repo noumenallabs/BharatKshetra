@@ -1,7 +1,13 @@
 "use client";
 
 import { Challenge } from "./challenge";
-import React, { useState, useEffect, use, useRef } from "react";
+import { CORRECTIONS_TABS_COPY } from "./copy";
+import { TrackStatusPanel } from "./track-status-panel";
+import {
+  MissingTempleForm,
+  type MissingTempleReceiptPayload,
+} from "./missing-temple-form";
+import React, { useState, useEffect, use, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { useLanguage } from "@/context/LanguageContext";
 import {
@@ -14,27 +20,38 @@ import {
   Copy,
   Check,
   Clock,
+  Search,
 } from "lucide-react";
 import { Combobox } from "@/components/ui/combobox";
 import {
   CORRECTION_CATEGORY_LABELS,
   type CorrectionCategory,
+  type RecentSubmissionItem,
   clearCorrectionDraft,
+  clearRecentSubmissions,
   formatWaitDuration,
   getCorrectionDraftKey,
   loadCorrectionDraft,
+  loadRecentSubmissions,
   parseCorrectionCategory,
   parseRetryAfterSeconds,
   saveCorrectionDraft,
+  saveRecentSubmission,
 } from "@/lib/corrections-helpers";
+
+type WorkspaceTab = "correction" | "missing" | "track";
 
 interface CorrectionsPageProps {
   searchParams?: Promise<{
     templeId?: string;
     temple?: string;
     category?: string;
+    tab?: string;
+    ref?: string;
   }>;
 }
+
+const emptySubscribe = () => () => {};
 
 interface TempleSuggestion {
   id: string;
@@ -77,9 +94,20 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
     resolvedParams?.category,
     "sthala_purana",
   );
+  const initialTab: WorkspaceTab =
+    resolvedParams?.tab === "missing"
+      ? "missing"
+      : resolvedParams?.tab === "track" || resolvedParams?.ref
+        ? "track"
+        : "correction";
   const draftKey = getCorrectionDraftKey(initialTempleId || initialTempleSlug);
 
   const { language } = useLanguage();
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(initialTab);
+  const [trackedRefId, setTrackedRefId] = useState(resolvedParams?.ref || "");
+  const [recentSubmissions, setRecentSubmissions] = useState<
+    RecentSubmissionItem[]
+  >([]);
   const [templeId, setTempleId] = useState(initialTempleId);
   const [templeSlug, setTempleSlug] = useState(initialTempleSlug);
   const [templeStateSlug, setTempleStateSlug] = useState("");
@@ -96,8 +124,13 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   const [consentGiven, setConsentGiven] = useState(false);
   const [attempt, setAttempt] = useState(0);
 
-  const [draftHydrated, setDraftHydrated] = useState(false);
-  const hadSavedDraftRef = useRef(false);
+  const isHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const [hydratedDraftKey, setHydratedDraftKey] = useState<string | null>(null);
+  const [hadSavedDraft, setHadSavedDraft] = useState(false);
 
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [fieldErrors, setFieldErrors] = useState<FieldErrors>({});
@@ -109,13 +142,14 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   const [receipt, setReceipt] = useState<SubmissionReceipt | null>(null);
   const [copiedRef, setCopiedRef] = useState(false);
 
-  // Restore draft from sessionStorage on mount
-  useEffect(() => {
+  // Restore draft from sessionStorage and recent submissions from localStorage once post-hydration
+  if (isHydrated && hydratedDraftKey !== draftKey) {
+    setHydratedDraftKey(draftKey);
     const storage =
       typeof window !== "undefined" ? window.sessionStorage : null;
     const saved = loadCorrectionDraft(storage, draftKey);
     if (saved) {
-      hadSavedDraftRef.current = true;
+      setHadSavedDraft(true);
       if (saved.templeId) setTempleId(saved.templeId);
       if (saved.templeName) setTempleName(saved.templeName);
       if (saved.templeSlug) setTempleSlug(saved.templeSlug);
@@ -126,8 +160,11 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       if (saved.proposedChanges) setProposedChanges(saved.proposedChanges);
       if (saved.sourceReferences) setSourceReferences(saved.sourceReferences);
     }
-    setDraftHydrated(true);
-  }, [draftKey]);
+    const local = typeof window !== "undefined" ? window.localStorage : null;
+    setRecentSubmissions(loadRecentSubmissions(local));
+  }
+
+  const draftHydrated = isHydrated && hydratedDraftKey === draftKey;
 
   // Auto-save form inputs to sessionStorage (excluding spam challenge tokens)
   useEffect(() => {
@@ -137,7 +174,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       email.trim() ||
       proposedChanges.trim() ||
       sourceReferences.trim() ||
-      hadSavedDraftRef.current ||
+      hadSavedDraft ||
       (!initialTempleId && templeName.trim()),
     );
     if (!hasUserInput) return;
@@ -156,6 +193,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
     });
   }, [
     draftHydrated,
+    hadSavedDraft,
     receipt,
     draftKey,
     initialTempleId,
@@ -203,11 +241,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
   // Debounced live search
   useEffect(() => {
     const q = templeName.trim();
-    if (q.length < 2) {
-      setSuggestions([]);
-      return;
-    }
-    if (!showSuggestions) {
+    if (q.length < 2 || !showSuggestions) {
       return;
     }
     const ctrl = new AbortController();
@@ -355,7 +389,7 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
         const storage =
           typeof window !== "undefined" ? window.sessionStorage : null;
         clearCorrectionDraft(storage, draftKey);
-        hadSavedDraftRef.current = false;
+        setHadSavedDraft(false);
 
         const returnedId = String(data.id || "");
         const returnedRequestId = String(
@@ -368,6 +402,19 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
           templeStateSlug && resolvedSlug
             ? `/${encodeURIComponent(templeStateSlug)}/temples/${encodeURIComponent(resolvedSlug)}`
             : null;
+
+        const local =
+          typeof window !== "undefined" ? window.localStorage : null;
+        if (returnedId) {
+          setRecentSubmissions(
+            saveRecentSubmission(local, {
+              id: returnedId,
+              templeName: payload.templeName,
+              category,
+              submittedAt: new Date().toISOString(),
+            }),
+          );
+        }
 
         setReceipt({
           id: returnedId,
@@ -401,6 +448,50 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       setIsSubmitting(false);
       setAttempt((value) => value + 1);
     }
+  };
+
+  const handleMissingTempleSuccess = (payload: MissingTempleReceiptPayload) => {
+    const local = typeof window !== "undefined" ? window.localStorage : null;
+    if (payload.id) {
+      setRecentSubmissions(
+        saveRecentSubmission(local, {
+          id: payload.id,
+          templeName: payload.templeName,
+          category: "missing_temple",
+          submittedAt: new Date().toISOString(),
+        }),
+      );
+    }
+    setReceipt({
+      id: payload.id,
+      requestId: payload.requestId,
+      templeName: payload.templeName,
+      templeHref: null,
+      category: "missing_temple",
+      submittedBy: payload.submittedBy,
+      proposedChanges: payload.proposedChanges,
+      sourceReferences: payload.sourceReferences,
+    });
+    setCopiedRef(false);
+  };
+
+  const handleCheckReceiptStatus = (refId: string) => {
+    setTrackedRefId(refId);
+    setReceipt(null);
+    setCopiedRef(false);
+    setActiveTab("track");
+  };
+
+  const handleClearRecentHistory = () => {
+    const local = typeof window !== "undefined" ? window.localStorage : null;
+    clearRecentSubmissions(local);
+    setRecentSubmissions([]);
+  };
+
+  const handleTabChange = (nextTab: WorkspaceTab) => {
+    setActiveTab(nextTab);
+    setReceipt(null);
+    setCopiedRef(false);
   };
 
   return (
@@ -463,193 +554,218 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
       <section className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div className="lg:col-span-8">
-            {receipt ? (
-              /* Confirmation Receipt Card (matches approved Stitch design) */
+            <div
+              className="rounded-sm border shadow-xs overflow-hidden"
+              style={{
+                backgroundColor: "var(--color-surface)",
+                borderColor: "var(--color-border)",
+              }}
+            >
+              {/* Three-Tab Navigation Bar */}
               <div
-                data-testid="correction-receipt"
-                role="region"
-                aria-label="Correction submission receipt"
-                className="p-6 sm:p-8 rounded-sm border shadow-xs"
+                role="tablist"
+                aria-label={CORRECTIONS_TABS_COPY[language].tablistLabel}
+                className="flex items-center border-b px-4 sm:px-6 overflow-x-auto"
                 style={{
                   backgroundColor: "var(--color-surface)",
                   borderColor: "var(--color-border)",
                 }}
               >
-                <div className="flex items-start gap-3.5 mb-6">
+                <button
+                  id="tab-correction"
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === "correction"}
+                  aria-controls="tabpanel-correction"
+                  data-testid="tab-correction"
+                  onClick={() => handleTabChange("correction")}
+                  className="min-h-[44px] py-3 px-1 mr-6 text-sm font-medium border-b-2 whitespace-nowrap transition-colors"
+                  style={{
+                    color:
+                      activeTab === "correction"
+                        ? "var(--color-text-primary)"
+                        : "var(--color-text-muted)",
+                    borderBottomColor:
+                      activeTab === "correction"
+                        ? "var(--color-accent)"
+                        : "transparent",
+                  }}
+                >
+                  <span lang={language === "te" ? "te" : undefined}>
+                    {CORRECTIONS_TABS_COPY[language].correction}
+                  </span>
+                </button>
+                <button
+                  id="tab-missing"
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === "missing"}
+                  aria-controls="tabpanel-missing"
+                  data-testid="tab-missing"
+                  onClick={() => handleTabChange("missing")}
+                  className="min-h-[44px] py-3 px-1 mr-6 text-sm font-medium border-b-2 whitespace-nowrap transition-colors"
+                  style={{
+                    color:
+                      activeTab === "missing"
+                        ? "var(--color-text-primary)"
+                        : "var(--color-text-muted)",
+                    borderBottomColor:
+                      activeTab === "missing"
+                        ? "var(--color-accent)"
+                        : "transparent",
+                  }}
+                >
+                  <span lang={language === "te" ? "te" : undefined}>
+                    {CORRECTIONS_TABS_COPY[language].missing}
+                  </span>
+                </button>
+                <button
+                  id="tab-track"
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === "track"}
+                  aria-controls="tabpanel-track"
+                  data-testid="tab-track"
+                  onClick={() => handleTabChange("track")}
+                  className="min-h-[44px] py-3 px-1 text-sm font-medium border-b-2 whitespace-nowrap transition-colors"
+                  style={{
+                    color:
+                      activeTab === "track"
+                        ? "var(--color-text-primary)"
+                        : "var(--color-text-muted)",
+                    borderBottomColor:
+                      activeTab === "track"
+                        ? "var(--color-accent)"
+                        : "transparent",
+                  }}
+                >
+                  <span lang={language === "te" ? "te" : undefined}>
+                    {CORRECTIONS_TABS_COPY[language].track}
+                  </span>
+                </button>
+              </div>
+
+              {activeTab === "track" ? (
+                <TrackStatusPanel
+                  language={language}
+                  initialReferenceId={trackedRefId}
+                  recentSubmissions={recentSubmissions}
+                  onClearHistory={handleClearRecentHistory}
+                />
+              ) : receipt ? (
+                /* Confirmation Receipt Card (matches approved Stitch design) */
+                <div
+                  data-testid="correction-receipt"
+                  role="region"
+                  aria-label="Correction submission receipt"
+                  className="p-6 sm:p-8"
+                >
+                  <div className="flex items-start gap-3.5 mb-6">
+                    <div
+                      className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-0.5 border"
+                      style={{
+                        backgroundColor: "var(--color-surface-sunk)",
+                        borderColor: "var(--color-border)",
+                      }}
+                    >
+                      <CheckCircle2
+                        size={20}
+                        style={{ color: "var(--color-ev-inscription)" }}
+                        aria-hidden="true"
+                      />
+                    </div>
+                    <div>
+                      <h2
+                        className="text-2xl font-normal tracking-tight"
+                        style={{
+                          color: "var(--color-text-primary)",
+                          fontFamily: "var(--font-display)",
+                        }}
+                      >
+                        Correction Submitted for Review
+                      </h2>
+                      <p
+                        className="text-sm mt-1"
+                        style={{ color: "var(--color-text-muted)" }}
+                      >
+                        Status: Queued for editorial review (within 3 business
+                        days)
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Archival Reference ID Box */}
                   <div
-                    className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 mt-0.5 border"
+                    className="rounded-sm border px-5 py-4 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
                     style={{
                       backgroundColor: "var(--color-surface-sunk)",
                       borderColor: "var(--color-border)",
                     }}
                   >
-                    <CheckCircle2
-                      size={20}
-                      style={{ color: "var(--color-ev-inscription)" }}
-                      aria-hidden="true"
-                    />
-                  </div>
-                  <div>
-                    <h2
-                      className="text-2xl font-normal tracking-tight"
-                      style={{
-                        color: "var(--color-text-primary)",
-                        fontFamily: "var(--font-display)",
-                      }}
-                    >
-                      Correction Submitted for Review
-                    </h2>
-                    <p
-                      className="text-sm mt-1"
-                      style={{ color: "var(--color-text-muted)" }}
-                    >
-                      Status: Queued for editorial review (within 3 business
-                      days)
-                    </p>
-                  </div>
-                </div>
-
-                {/* Archival Reference ID Box */}
-                <div
-                  className="rounded-sm border px-5 py-4 mb-6 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3"
-                  style={{
-                    backgroundColor: "var(--color-surface-sunk)",
-                    borderColor: "var(--color-border)",
-                  }}
-                >
-                  <div className="min-w-0">
-                    <span
-                      className="block text-xs font-semibold uppercase tracking-wider"
-                      style={{ color: "var(--color-text-muted)" }}
-                    >
-                      Archival Reference ID
-                    </span>
-                    <span
-                      id="correction-reference-id"
-                      data-testid="receipt-reference-id"
-                      className="block text-base sm:text-lg font-semibold tabular-nums tracking-wide break-all mt-0.5"
-                      style={{
-                        color: "var(--color-text-primary)",
-                        fontFamily: "var(--font-mono)",
-                      }}
-                    >
-                      {receipt.id}
-                    </span>
-                    {receipt.requestId && (
+                    <div className="min-w-0">
                       <span
-                        data-testid="receipt-request-id"
-                        className="block text-xs tabular-nums mt-1 break-all"
+                        className="block text-xs font-semibold uppercase tracking-wider"
                         style={{ color: "var(--color-text-muted)" }}
                       >
-                        Request ID: {receipt.requestId}
+                        Archival Reference ID
                       </span>
-                    )}
+                      <span
+                        id="correction-reference-id"
+                        data-testid="receipt-reference-id"
+                        className="block text-base sm:text-lg font-semibold tabular-nums tracking-wide break-all mt-0.5"
+                        style={{
+                          color: "var(--color-text-primary)",
+                          fontFamily: "var(--font-mono)",
+                        }}
+                      >
+                        {receipt.id}
+                      </span>
+                      {receipt.requestId && (
+                        <span
+                          data-testid="receipt-request-id"
+                          className="block text-xs tabular-nums mt-1 break-all"
+                          style={{ color: "var(--color-text-muted)" }}
+                        >
+                          Request ID: {receipt.requestId}
+                        </span>
+                      )}
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyReferenceId(receipt.id)}
+                      className="inline-flex items-center justify-center gap-2 px-3.5 py-2 text-sm font-semibold rounded-sm border shrink-0 transition-colors hover:opacity-90"
+                      style={{
+                        backgroundColor: "var(--color-surface)",
+                        borderColor: "var(--color-border-hover)",
+                        color: "var(--color-text-primary)",
+                      }}
+                    >
+                      {copiedRef ? (
+                        <Check
+                          size={16}
+                          style={{ color: "var(--color-ev-scholarship)" }}
+                        />
+                      ) : (
+                        <Copy
+                          size={16}
+                          style={{ color: "var(--color-text-muted)" }}
+                        />
+                      )}
+                      <span aria-live="polite">
+                        {copiedRef ? "Copied" : "Copy Reference ID"}
+                      </span>
+                    </button>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => handleCopyReferenceId(receipt.id)}
-                    className="inline-flex items-center justify-center gap-2 px-3.5 py-2 text-sm font-semibold rounded-sm border shrink-0 transition-colors hover:opacity-90"
-                    style={{
-                      backgroundColor: "var(--color-surface)",
-                      borderColor: "var(--color-border-hover)",
-                      color: "var(--color-text-primary)",
-                    }}
-                  >
-                    {copiedRef ? (
-                      <Check
-                        size={16}
-                        style={{ color: "var(--color-ev-scholarship)" }}
-                      />
-                    ) : (
-                      <Copy
-                        size={16}
-                        style={{ color: "var(--color-text-muted)" }}
-                      />
-                    )}
-                    <span aria-live="polite">
-                      {copiedRef ? "Copied" : "Copy Reference ID"}
-                    </span>
-                  </button>
-                </div>
 
-                {/* Ruled Submission Summary */}
-                <div
-                  className="border-t"
-                  style={{ borderColor: "var(--color-border)" }}
-                >
-                  <dl
-                    className="divide-y"
+                  {/* Ruled Submission Summary */}
+                  <div
+                    className="border-t"
                     style={{ borderColor: "var(--color-border)" }}
                   >
-                    <div
-                      className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2"
+                    <dl
+                      className="divide-y"
                       style={{ borderColor: "var(--color-border)" }}
                     >
-                      <dt
-                        className="sm:col-span-4 text-sm font-semibold"
-                        style={{ color: "var(--color-text-muted)" }}
-                      >
-                        Temple
-                      </dt>
-                      <dd
-                        className="sm:col-span-8 text-sm sm:text-base font-medium"
-                        style={{ color: "var(--color-text-primary)" }}
-                      >
-                        {receipt.templeName}
-                      </dd>
-                    </div>
-                    <div
-                      className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2"
-                      style={{ borderColor: "var(--color-border)" }}
-                    >
-                      <dt
-                        className="sm:col-span-4 text-sm font-semibold"
-                        style={{ color: "var(--color-text-muted)" }}
-                      >
-                        Category
-                      </dt>
-                      <dd
-                        className="sm:col-span-8 text-sm sm:text-base"
-                        style={{ color: "var(--color-text-primary)" }}
-                      >
-                        {CORRECTION_CATEGORY_LABELS[receipt.category]}
-                      </dd>
-                    </div>
-                    <div
-                      className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2"
-                      style={{ borderColor: "var(--color-border)" }}
-                    >
-                      <dt
-                        className="sm:col-span-4 text-sm font-semibold"
-                        style={{ color: "var(--color-text-muted)" }}
-                      >
-                        Submitted By
-                      </dt>
-                      <dd
-                        className="sm:col-span-8 text-sm sm:text-base"
-                        style={{ color: "var(--color-text-primary)" }}
-                      >
-                        {receipt.submittedBy}
-                      </dd>
-                    </div>
-                    <div
-                      className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2"
-                      style={{ borderColor: "var(--color-border)" }}
-                    >
-                      <dt
-                        className="sm:col-span-4 text-sm font-semibold"
-                        style={{ color: "var(--color-text-muted)" }}
-                      >
-                        Proposed Correction
-                      </dt>
-                      <dd
-                        className="sm:col-span-8 text-sm sm:text-base whitespace-pre-wrap"
-                        style={{ color: "var(--color-text-primary)" }}
-                      >
-                        {receipt.proposedChanges}
-                      </dd>
-                    </div>
-                    {receipt.sourceReferences && (
                       <div
                         className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2"
                         style={{ borderColor: "var(--color-border)" }}
@@ -658,470 +774,567 @@ function CorrectionsPage({ searchParams }: CorrectionsPageProps) {
                           className="sm:col-span-4 text-sm font-semibold"
                           style={{ color: "var(--color-text-muted)" }}
                         >
-                          Source Citations
+                          Temple
                         </dt>
                         <dd
-                          className="sm:col-span-8 text-sm sm:text-base break-words"
+                          className="sm:col-span-8 text-sm sm:text-base font-medium"
                           style={{ color: "var(--color-text-primary)" }}
                         >
-                          {receipt.sourceReferences}
+                          {receipt.templeName}
                         </dd>
                       </div>
-                    )}
-                  </dl>
-                </div>
-
-                {/* Action Buttons */}
-                <div
-                  className="mt-6 pt-5 border-t flex flex-wrap items-center gap-3"
-                  style={{ borderColor: "var(--color-border)" }}
-                >
-                  <Link
-                    href={receipt.templeHref || "/"}
-                    className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-sm transition-opacity hover:opacity-90"
-                    style={{
-                      backgroundColor: "var(--color-accent)",
-                      color: "var(--color-surface)",
-                    }}
-                  >
-                    {receipt.templeHref ? "Back to temple" : "Back to atlas"}
-                  </Link>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setReceipt(null);
-                      setCopiedRef(false);
-                    }}
-                    className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-sm border transition-colors hover:bg-[var(--color-surface-sunk)]"
-                    style={{
-                      borderColor: "var(--color-border-hover)",
-                      color: "var(--color-text-primary)",
-                      backgroundColor: "transparent",
-                    }}
-                  >
-                    Submit another correction
-                  </button>
-                </div>
-              </div>
-            ) : (
-              /* Submission Form */
-              <form
-                onSubmit={handleSubmit}
-                noValidate
-                className="p-6 sm:p-8 rounded-sm border shadow-xs space-y-5"
-                style={{
-                  backgroundColor: "var(--color-surface)",
-                  borderColor: "var(--color-border)",
-                }}
-              >
-                {retryAfterSec > 0 && (
-                  <div
-                    role="alert"
-                    data-testid="rate-limit-banner"
-                    className="p-4 rounded-sm border flex items-start gap-3 text-sm leading-relaxed"
-                    style={{
-                      backgroundColor: "var(--color-status-unverified-wash)",
-                      borderColor: "var(--color-status-unverified)",
-                      color: "var(--color-text-primary)",
-                    }}
-                  >
-                    <Clock
-                      size={18}
-                      className="shrink-0 mt-0.5"
-                      style={{ color: "var(--color-ev-tradition)" }}
-                      aria-hidden="true"
-                    />
-                    <div className="space-y-1">
-                      <p className="font-semibold">
-                        Submission rate limit reached — please wait{" "}
-                        <span className="tabular-nums">
-                          {formatWaitDuration(retryAfterSec)}
-                        </span>{" "}
-                        before trying again.
-                      </p>
-                      <p style={{ color: "var(--color-text-muted)" }}>
-                        All of your typed form details have been kept intact.
-                      </p>
-                    </div>
-                  </div>
-                )}
-
-                {statusMessage && statusMessage.type === "error" && (
-                  <div
-                    role="alert"
-                    className="p-4 rounded-sm border flex items-start gap-3 text-sm leading-relaxed"
-                    style={{
-                      backgroundColor: "var(--color-accent-soft)",
-                      borderColor: "var(--color-accent)",
-                      color: "var(--color-text-primary)",
-                    }}
-                  >
-                    <AlertCircle
-                      size={18}
-                      className="shrink-0 mt-0.5"
-                      style={{ color: "var(--color-accent)" }}
-                    />
-                    <p>{statusMessage.text}</p>
-                  </div>
-                )}
-
-                {/* Searchable Temple Combobox */}
-                <div className="space-y-1.5 relative">
-                  <label
-                    htmlFor="temple-search-input"
-                    className="block text-xs font-bold uppercase tracking-wider"
-                    style={{ color: "var(--color-text-primary)" }}
-                  >
-                    Search or Enter Temple Name{" "}
-                    <span style={{ color: "var(--color-accent)" }}>*</span>
-                  </label>
-                  <Combobox<TempleSuggestion>
-                    id="temple-search-input"
-                    value={templeName}
-                    onValueChange={(nextValue) => {
-                      setTempleName(nextValue);
-                      setTempleId("");
-                      setTempleSlug("");
-                      setTempleStateSlug("");
-                      clearFieldError("templeName");
-                    }}
-                    items={suggestions}
-                    getItemKey={(s) => s.id}
-                    open={showSuggestions}
-                    onOpenChange={setShowSuggestions}
-                    loading={searchingTemples}
-                    loadingText="Searching catalog…"
-                    placeholder="Search temple name"
-                    required
-                    listboxLabel="Temple suggestions"
-                    onSelect={(s) => {
-                      setTempleId(s.id);
-                      setTempleSlug(s.slug);
-                      if (s.stateSlug) setTempleStateSlug(s.stateSlug);
-                      setTempleName(s.name);
-                      setShowSuggestions(false);
-                      setSuggestions([]);
-                      clearFieldError("templeName");
-                    }}
-                    renderItem={(s) => (
-                      <>
-                        <div className="text-sm font-semibold text-text-primary">
-                          {s.name}
+                      <div
+                        className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2"
+                        style={{ borderColor: "var(--color-border)" }}
+                      >
+                        <dt
+                          className="sm:col-span-4 text-sm font-semibold"
+                          style={{ color: "var(--color-text-muted)" }}
+                        >
+                          Category
+                        </dt>
+                        <dd
+                          className="sm:col-span-8 text-sm sm:text-base"
+                          style={{ color: "var(--color-text-primary)" }}
+                        >
+                          {CORRECTION_CATEGORY_LABELS[receipt.category]}
+                        </dd>
+                      </div>
+                      <div
+                        className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2"
+                        style={{ borderColor: "var(--color-border)" }}
+                      >
+                        <dt
+                          className="sm:col-span-4 text-sm font-semibold"
+                          style={{ color: "var(--color-text-muted)" }}
+                        >
+                          Submitted By
+                        </dt>
+                        <dd
+                          className="sm:col-span-8 text-sm sm:text-base"
+                          style={{ color: "var(--color-text-primary)" }}
+                        >
+                          {receipt.submittedBy}
+                        </dd>
+                      </div>
+                      <div
+                        className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2"
+                        style={{ borderColor: "var(--color-border)" }}
+                      >
+                        <dt
+                          className="sm:col-span-4 text-sm font-semibold"
+                          style={{ color: "var(--color-text-muted)" }}
+                        >
+                          Proposed Correction
+                        </dt>
+                        <dd
+                          className="sm:col-span-8 min-w-0 text-sm sm:text-base whitespace-pre-wrap break-words"
+                          style={{ color: "var(--color-text-primary)" }}
+                        >
+                          {receipt.proposedChanges}
+                        </dd>
+                      </div>
+                      {receipt.sourceReferences && (
+                        <div
+                          className="py-3.5 grid grid-cols-1 sm:grid-cols-12 gap-2"
+                          style={{ borderColor: "var(--color-border)" }}
+                        >
+                          <dt
+                            className="sm:col-span-4 text-sm font-semibold"
+                            style={{ color: "var(--color-text-muted)" }}
+                          >
+                            Source Citations
+                          </dt>
+                          <dd
+                            className="sm:col-span-8 min-w-0 text-sm sm:text-base break-words"
+                            style={{ color: "var(--color-text-primary)" }}
+                          >
+                            {receipt.sourceReferences}
+                          </dd>
                         </div>
-                        {s.district && (
-                          <div className="text-xs text-text-muted">
-                            {s.district}
-                          </div>
-                        )}
-                      </>
-                    )}
-                  />
-                  {fieldErrors.templeName && (
-                    <p
-                      id="templeName-error"
-                      role="alert"
-                      className="text-xs font-medium"
-                      style={{ color: "var(--color-accent)" }}
-                    >
-                      {fieldErrors.templeName}
-                    </p>
-                  )}
-                </div>
+                      )}
+                    </dl>
+                  </div>
 
-                {/* Submitter Name & Email */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                  <div className="space-y-1.5">
+                  {/* Action Buttons */}
+                  <div
+                    className="mt-6 pt-5 border-t flex flex-wrap items-center gap-3"
+                    style={{ borderColor: "var(--color-border)" }}
+                  >
+                    {receipt.id && (
+                      <button
+                        type="button"
+                        data-testid="receipt-check-status"
+                        onClick={() => handleCheckReceiptStatus(receipt.id)}
+                        className="min-h-[44px] inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold rounded-sm transition-opacity hover:opacity-90"
+                        style={{
+                          backgroundColor: "var(--color-accent)",
+                          color: "var(--color-surface)",
+                        }}
+                      >
+                        <Search size={15} aria-hidden="true" />
+                        <span lang={language === "te" ? "te" : undefined}>
+                          {CORRECTIONS_TABS_COPY[language].checkStatus}
+                        </span>
+                      </button>
+                    )}
+                    <Link
+                      href={receipt.templeHref || "/"}
+                      className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-sm border transition-colors hover:bg-[var(--color-surface-alt)]"
+                      style={{
+                        borderColor: "var(--color-border-hover)",
+                        color: "var(--color-text-primary)",
+                        backgroundColor: "transparent",
+                      }}
+                    >
+                      {receipt.templeHref ? "Back to temple" : "Back to atlas"}
+                    </Link>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setReceipt(null);
+                        setCopiedRef(false);
+                      }}
+                      className="min-h-[44px] inline-flex items-center justify-center px-5 py-2.5 text-sm font-semibold rounded-sm border transition-colors hover:bg-[var(--color-surface-alt)]"
+                      style={{
+                        borderColor: "var(--color-border-hover)",
+                        color: "var(--color-text-primary)",
+                        backgroundColor: "transparent",
+                      }}
+                    >
+                      <span lang={language === "te" ? "te" : undefined}>
+                        {receipt.category === "missing_temple"
+                          ? CORRECTIONS_TABS_COPY[language].suggestAnotherTemple
+                          : CORRECTIONS_TABS_COPY[language]
+                              .submitAnotherCorrection}
+                      </span>
+                    </button>
+                  </div>
+                </div>
+              ) : activeTab === "missing" ? (
+                <MissingTempleForm
+                  language={language}
+                  onSuccess={handleMissingTempleSuccess}
+                />
+              ) : (
+                /* Submission Form */
+                <form
+                  id="tabpanel-correction"
+                  role="tabpanel"
+                  aria-labelledby="tab-correction"
+                  onSubmit={handleSubmit}
+                  noValidate
+                  className="p-6 sm:p-8 space-y-5"
+                >
+                  {retryAfterSec > 0 && (
+                    <div
+                      role="alert"
+                      data-testid="rate-limit-banner"
+                      className="p-4 rounded-sm border flex items-start gap-3 text-sm leading-relaxed"
+                      style={{
+                        backgroundColor: "var(--color-status-unverified-wash)",
+                        borderColor: "var(--color-status-unverified)",
+                        color: "var(--color-text-primary)",
+                      }}
+                    >
+                      <Clock
+                        size={18}
+                        className="shrink-0 mt-0.5"
+                        style={{ color: "var(--color-ev-tradition)" }}
+                        aria-hidden="true"
+                      />
+                      <div className="space-y-1">
+                        <p className="font-semibold">
+                          Submission rate limit reached — please wait{" "}
+                          <span className="tabular-nums">
+                            {formatWaitDuration(retryAfterSec)}
+                          </span>{" "}
+                          before trying again.
+                        </p>
+                        <p style={{ color: "var(--color-text-muted)" }}>
+                          All of your typed form details have been kept intact.
+                        </p>
+                      </div>
+                    </div>
+                  )}
+
+                  {statusMessage && statusMessage.type === "error" && (
+                    <div
+                      role="alert"
+                      className="p-4 rounded-sm border flex items-start gap-3 text-sm leading-relaxed"
+                      style={{
+                        backgroundColor: "var(--color-accent-soft)",
+                        borderColor: "var(--color-accent)",
+                        color: "var(--color-text-primary)",
+                      }}
+                    >
+                      <AlertCircle
+                        size={18}
+                        className="shrink-0 mt-0.5"
+                        style={{ color: "var(--color-accent)" }}
+                      />
+                      <p>{statusMessage.text}</p>
+                    </div>
+                  )}
+
+                  {/* Searchable Temple Combobox */}
+                  <div className="space-y-1.5 relative">
                     <label
-                      htmlFor="reporter-name"
+                      htmlFor="temple-search-input"
                       className="block text-xs font-bold uppercase tracking-wider"
                       style={{ color: "var(--color-text-primary)" }}
                     >
-                      Your Name{" "}
+                      Search or Enter Temple Name{" "}
                       <span style={{ color: "var(--color-accent)" }}>*</span>
                     </label>
-                    <input
-                      id="reporter-name"
-                      type="text"
-                      value={submittedBy}
-                      onChange={(e) => {
-                        setSubmittedBy(e.target.value);
-                        clearFieldError("submittedBy");
+                    <Combobox<TempleSuggestion>
+                      id="temple-search-input"
+                      value={templeName}
+                      onValueChange={(nextValue) => {
+                        setTempleName(nextValue);
+                        setTempleId("");
+                        setTempleSlug("");
+                        setTempleStateSlug("");
+                        clearFieldError("templeName");
                       }}
-                      placeholder="e.g. Dr. K. Ramanathan"
+                      items={templeName.trim().length >= 2 ? suggestions : []}
+                      getItemKey={(s) => s.id}
+                      open={showSuggestions}
+                      onOpenChange={setShowSuggestions}
+                      loading={searchingTemples}
+                      loadingText="Searching catalog…"
+                      placeholder="Search temple name"
                       required
-                      aria-invalid={Boolean(fieldErrors.submittedBy)}
+                      listboxLabel="Temple suggestions"
+                      onSelect={(s) => {
+                        setTempleId(s.id);
+                        setTempleSlug(s.slug);
+                        if (s.stateSlug) setTempleStateSlug(s.stateSlug);
+                        setTempleName(s.name);
+                        setShowSuggestions(false);
+                        setSuggestions([]);
+                        clearFieldError("templeName");
+                      }}
+                      renderItem={(s) => (
+                        <>
+                          <div className="text-sm font-semibold text-text-primary">
+                            {s.name}
+                          </div>
+                          {s.district && (
+                            <div className="text-xs text-text-muted">
+                              {s.district}
+                            </div>
+                          )}
+                        </>
+                      )}
+                    />
+                    {fieldErrors.templeName && (
+                      <p
+                        id="templeName-error"
+                        role="alert"
+                        className="text-xs font-medium"
+                        style={{ color: "var(--color-accent)" }}
+                      >
+                        {fieldErrors.templeName}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Submitter Name & Email */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="reporter-name"
+                        className="block text-xs font-bold uppercase tracking-wider"
+                        style={{ color: "var(--color-text-primary)" }}
+                      >
+                        Your Name{" "}
+                        <span style={{ color: "var(--color-accent)" }}>*</span>
+                      </label>
+                      <input
+                        id="reporter-name"
+                        type="text"
+                        value={submittedBy}
+                        onChange={(e) => {
+                          setSubmittedBy(e.target.value);
+                          clearFieldError("submittedBy");
+                        }}
+                        placeholder="e.g. Dr. K. Ramanathan"
+                        required
+                        aria-invalid={Boolean(fieldErrors.submittedBy)}
+                        aria-describedby={
+                          fieldErrors.submittedBy
+                            ? "submittedBy-error"
+                            : undefined
+                        }
+                        className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border bg-transparent"
+                        style={{
+                          borderColor: fieldErrors.submittedBy
+                            ? "var(--color-accent)"
+                            : "var(--color-border)",
+                        }}
+                      />
+                      {fieldErrors.submittedBy && (
+                        <p
+                          id="submittedBy-error"
+                          role="alert"
+                          className="text-xs font-medium"
+                          style={{ color: "var(--color-accent)" }}
+                        >
+                          {fieldErrors.submittedBy}
+                        </p>
+                      )}
+                    </div>
+
+                    <div className="space-y-1.5">
+                      <label
+                        htmlFor="reporter-email"
+                        className="block text-xs font-bold uppercase tracking-wider"
+                        style={{ color: "var(--color-text-primary)" }}
+                      >
+                        Email Address{" "}
+                        <span style={{ color: "var(--color-accent)" }}>*</span>
+                      </label>
+                      <input
+                        id="reporter-email"
+                        type="email"
+                        value={email}
+                        onChange={(e) => {
+                          setEmail(e.target.value);
+                          clearFieldError("email");
+                        }}
+                        placeholder="name@institution.edu"
+                        required
+                        aria-invalid={Boolean(fieldErrors.email)}
+                        aria-describedby={
+                          fieldErrors.email ? "email-error" : undefined
+                        }
+                        className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border bg-transparent"
+                        style={{
+                          borderColor: fieldErrors.email
+                            ? "var(--color-accent)"
+                            : "var(--color-border)",
+                        }}
+                      />
+                      {fieldErrors.email && (
+                        <p
+                          id="email-error"
+                          role="alert"
+                          className="text-xs font-medium"
+                          style={{ color: "var(--color-accent)" }}
+                        >
+                          {fieldErrors.email}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  {/* Category of Correction */}
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="correction-category"
+                      className="block text-xs font-bold uppercase tracking-wider"
+                      style={{ color: "var(--color-text-primary)" }}
+                    >
+                      Correction Category{" "}
+                      <span style={{ color: "var(--color-accent)" }}>*</span>
+                    </label>
+                    <select
+                      id="correction-category"
+                      value={category}
+                      onChange={(e) => {
+                        setCategory(parseCorrectionCategory(e.target.value));
+                        clearFieldError("category");
+                      }}
+                      aria-invalid={Boolean(fieldErrors.category)}
                       aria-describedby={
-                        fieldErrors.submittedBy
-                          ? "submittedBy-error"
+                        fieldErrors.category ? "category-error" : undefined
+                      }
+                      className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border bg-transparent"
+                      style={{
+                        borderColor: fieldErrors.category
+                          ? "var(--color-accent)"
+                          : "var(--color-border)",
+                      }}
+                    >
+                      <option value="sthala_purana">
+                        {CORRECTION_CATEGORY_LABELS.sthala_purana}
+                      </option>
+                      <option value="epigraphy">
+                        {CORRECTION_CATEGORY_LABELS.epigraphy}
+                      </option>
+                      <option value="logistics">
+                        {CORRECTION_CATEGORY_LABELS.logistics}
+                      </option>
+                      <option value="architecture">
+                        {CORRECTION_CATEGORY_LABELS.architecture}
+                      </option>
+                      <option value="coordinates">
+                        {CORRECTION_CATEGORY_LABELS.coordinates}
+                      </option>
+                      <option value="other">
+                        {CORRECTION_CATEGORY_LABELS.other}
+                      </option>
+                    </select>
+                    {fieldErrors.category && (
+                      <p
+                        id="category-error"
+                        role="alert"
+                        className="text-xs font-medium"
+                        style={{ color: "var(--color-accent)" }}
+                      >
+                        {fieldErrors.category}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Proposed Changes */}
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="proposed-changes"
+                      className="block text-xs font-bold uppercase tracking-wider"
+                      style={{ color: "var(--color-text-primary)" }}
+                    >
+                      Proposed Changes / Field Evidence{" "}
+                      <span style={{ color: "var(--color-accent)" }}>*</span>
+                    </label>
+                    <textarea
+                      id="proposed-changes"
+                      rows={4}
+                      value={proposedChanges}
+                      onChange={(e) => {
+                        setProposedChanges(e.target.value);
+                        clearFieldError("proposedChanges");
+                      }}
+                      placeholder="Clearly describe the correction, pointing out specific dates, inscriptions, or updated ritual hours..."
+                      required
+                      aria-invalid={Boolean(fieldErrors.proposedChanges)}
+                      aria-describedby={
+                        fieldErrors.proposedChanges
+                          ? "proposedChanges-error"
+                          : undefined
+                      }
+                      className="w-full px-3 py-2.5 text-base rounded-sm border bg-transparent"
+                      style={{
+                        borderColor: fieldErrors.proposedChanges
+                          ? "var(--color-accent)"
+                          : "var(--color-border)",
+                      }}
+                    />
+                    {fieldErrors.proposedChanges && (
+                      <p
+                        id="proposedChanges-error"
+                        role="alert"
+                        className="text-xs font-medium"
+                        style={{ color: "var(--color-accent)" }}
+                      >
+                        {fieldErrors.proposedChanges}
+                      </p>
+                    )}
+                  </div>
+
+                  {/* Source References & Citations */}
+                  <div className="space-y-1.5">
+                    <label
+                      htmlFor="source-references"
+                      className="block text-xs font-bold uppercase tracking-wider"
+                      style={{ color: "var(--color-text-primary)" }}
+                    >
+                      Source Citation / Book / Reference URL
+                    </label>
+                    <input
+                      id="source-references"
+                      type="text"
+                      value={sourceReferences}
+                      onChange={(e) => {
+                        setSourceReferences(e.target.value);
+                        clearFieldError("sourceReferences");
+                      }}
+                      placeholder="Book, inscription, or source URL"
+                      aria-invalid={Boolean(fieldErrors.sourceReferences)}
+                      aria-describedby={
+                        fieldErrors.sourceReferences
+                          ? "sourceReferences-error"
                           : undefined
                       }
                       className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border bg-transparent"
                       style={{
-                        borderColor: fieldErrors.submittedBy
+                        borderColor: fieldErrors.sourceReferences
                           ? "var(--color-accent)"
                           : "var(--color-border)",
                       }}
                     />
-                    {fieldErrors.submittedBy && (
+                    {fieldErrors.sourceReferences && (
                       <p
-                        id="submittedBy-error"
+                        id="sourceReferences-error"
                         role="alert"
                         className="text-xs font-medium"
                         style={{ color: "var(--color-accent)" }}
                       >
-                        {fieldErrors.submittedBy}
+                        {fieldErrors.sourceReferences}
                       </p>
                     )}
                   </div>
 
-                  <div className="space-y-1.5">
-                    <label
-                      htmlFor="reporter-email"
-                      className="block text-xs font-bold uppercase tracking-wider"
-                      style={{ color: "var(--color-text-primary)" }}
-                    >
-                      Email Address{" "}
-                      <span style={{ color: "var(--color-accent)" }}>*</span>
-                    </label>
+                  {/* Consent check */}
+                  <div
+                    className="flex items-start gap-2.5 pt-1 text-sm"
+                    style={{ color: "var(--color-text-secondary)" }}
+                  >
                     <input
-                      id="reporter-email"
-                      type="email"
-                      value={email}
-                      onChange={(e) => {
-                        setEmail(e.target.value);
-                        clearFieldError("email");
-                      }}
-                      placeholder="name@institution.edu"
-                      required
-                      aria-invalid={Boolean(fieldErrors.email)}
-                      aria-describedby={
-                        fieldErrors.email ? "email-error" : undefined
-                      }
-                      className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border bg-transparent"
-                      style={{
-                        borderColor: fieldErrors.email
-                          ? "var(--color-accent)"
-                          : "var(--color-border)",
-                      }}
+                      type="checkbox"
+                      id="consent-check"
+                      checked={consentGiven}
+                      onChange={(e) => setConsentGiven(e.target.checked)}
+                      className="mt-1 h-4 w-4 rounded-xs"
                     />
-                    {fieldErrors.email && (
+                    <label htmlFor="consent-check" className="cursor-pointer">
+                      I confirm this observation is submitted in good faith
+                      under open cultural research ethics.
+                    </label>
+                  </div>
+
+                  {/* Spam check (Cloudflare Turnstile); renders nothing until keys are configured */}
+                  <div>
+                    <Challenge key={attempt} />
+                    {fieldErrors.captchaToken && (
                       <p
-                        id="email-error"
+                        id="captchaToken-error"
                         role="alert"
-                        className="text-xs font-medium"
+                        className="text-xs font-medium mt-1"
                         style={{ color: "var(--color-accent)" }}
                       >
-                        {fieldErrors.email}
+                        {fieldErrors.captchaToken}
                       </p>
                     )}
                   </div>
-                </div>
 
-                {/* Category of Correction */}
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="correction-category"
-                    className="block text-xs font-bold uppercase tracking-wider"
-                    style={{ color: "var(--color-text-primary)" }}
-                  >
-                    Correction Category{" "}
-                    <span style={{ color: "var(--color-accent)" }}>*</span>
-                  </label>
-                  <select
-                    id="correction-category"
-                    value={category}
-                    onChange={(e) => {
-                      setCategory(parseCorrectionCategory(e.target.value));
-                      clearFieldError("category");
-                    }}
-                    aria-invalid={Boolean(fieldErrors.category)}
-                    aria-describedby={
-                      fieldErrors.category ? "category-error" : undefined
-                    }
-                    className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border bg-transparent"
-                    style={{
-                      borderColor: fieldErrors.category
-                        ? "var(--color-accent)"
-                        : "var(--color-border)",
-                    }}
-                  >
-                    <option value="sthala_purana">
-                      {CORRECTION_CATEGORY_LABELS.sthala_purana}
-                    </option>
-                    <option value="epigraphy">
-                      {CORRECTION_CATEGORY_LABELS.epigraphy}
-                    </option>
-                    <option value="logistics">
-                      {CORRECTION_CATEGORY_LABELS.logistics}
-                    </option>
-                    <option value="architecture">
-                      {CORRECTION_CATEGORY_LABELS.architecture}
-                    </option>
-                    <option value="coordinates">
-                      {CORRECTION_CATEGORY_LABELS.coordinates}
-                    </option>
-                    <option value="other">
-                      {CORRECTION_CATEGORY_LABELS.other}
-                    </option>
-                  </select>
-                  {fieldErrors.category && (
-                    <p
-                      id="category-error"
-                      role="alert"
-                      className="text-xs font-medium"
-                      style={{ color: "var(--color-accent)" }}
+                  {/* Submit Button */}
+                  <div className="pt-2">
+                    <button
+                      type="submit"
+                      disabled={
+                        isSubmitting || !consentGiven || retryAfterSec > 0
+                      }
+                      className="w-full min-h-[46px] flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold rounded-sm shadow-xs transition-opacity hover:opacity-95 disabled:opacity-50"
+                      style={{
+                        backgroundColor: "var(--color-accent)",
+                        color: "var(--color-surface)",
+                      }}
                     >
-                      {fieldErrors.category}
-                    </p>
-                  )}
-                </div>
-
-                {/* Proposed Changes */}
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="proposed-changes"
-                    className="block text-xs font-bold uppercase tracking-wider"
-                    style={{ color: "var(--color-text-primary)" }}
-                  >
-                    Proposed Changes / Field Evidence{" "}
-                    <span style={{ color: "var(--color-accent)" }}>*</span>
-                  </label>
-                  <textarea
-                    id="proposed-changes"
-                    rows={4}
-                    value={proposedChanges}
-                    onChange={(e) => {
-                      setProposedChanges(e.target.value);
-                      clearFieldError("proposedChanges");
-                    }}
-                    placeholder="Clearly describe the correction, pointing out specific dates, inscriptions, or updated ritual hours..."
-                    required
-                    aria-invalid={Boolean(fieldErrors.proposedChanges)}
-                    aria-describedby={
-                      fieldErrors.proposedChanges
-                        ? "proposedChanges-error"
-                        : undefined
-                    }
-                    className="w-full px-3 py-2.5 text-base rounded-sm border bg-transparent"
-                    style={{
-                      borderColor: fieldErrors.proposedChanges
-                        ? "var(--color-accent)"
-                        : "var(--color-border)",
-                    }}
-                  />
-                  {fieldErrors.proposedChanges && (
-                    <p
-                      id="proposedChanges-error"
-                      role="alert"
-                      className="text-xs font-medium"
-                      style={{ color: "var(--color-accent)" }}
-                    >
-                      {fieldErrors.proposedChanges}
-                    </p>
-                  )}
-                </div>
-
-                {/* Source References & Citations */}
-                <div className="space-y-1.5">
-                  <label
-                    htmlFor="source-references"
-                    className="block text-xs font-bold uppercase tracking-wider"
-                    style={{ color: "var(--color-text-primary)" }}
-                  >
-                    Source Citation / Book / Reference URL
-                  </label>
-                  <input
-                    id="source-references"
-                    type="text"
-                    value={sourceReferences}
-                    onChange={(e) => {
-                      setSourceReferences(e.target.value);
-                      clearFieldError("sourceReferences");
-                    }}
-                    placeholder="Book, inscription, or source URL"
-                    aria-invalid={Boolean(fieldErrors.sourceReferences)}
-                    aria-describedby={
-                      fieldErrors.sourceReferences
-                        ? "sourceReferences-error"
-                        : undefined
-                    }
-                    className="w-full min-h-[44px] px-3 py-2.5 text-base rounded-sm border bg-transparent"
-                    style={{
-                      borderColor: fieldErrors.sourceReferences
-                        ? "var(--color-accent)"
-                        : "var(--color-border)",
-                    }}
-                  />
-                  {fieldErrors.sourceReferences && (
-                    <p
-                      id="sourceReferences-error"
-                      role="alert"
-                      className="text-xs font-medium"
-                      style={{ color: "var(--color-accent)" }}
-                    >
-                      {fieldErrors.sourceReferences}
-                    </p>
-                  )}
-                </div>
-
-                {/* Consent check */}
-                <div
-                  className="flex items-start gap-2.5 pt-1 text-sm"
-                  style={{ color: "var(--color-text-secondary)" }}
-                >
-                  <input
-                    type="checkbox"
-                    id="consent-check"
-                    checked={consentGiven}
-                    onChange={(e) => setConsentGiven(e.target.checked)}
-                    className="mt-1 h-4 w-4 rounded-xs"
-                  />
-                  <label htmlFor="consent-check" className="cursor-pointer">
-                    I confirm this observation is submitted in good faith under
-                    open cultural research ethics.
-                  </label>
-                </div>
-
-                {/* Spam check (Cloudflare Turnstile); renders nothing until keys are configured */}
-                <div>
-                  <Challenge key={attempt} />
-                  {fieldErrors.captchaToken && (
-                    <p
-                      id="captchaToken-error"
-                      role="alert"
-                      className="text-xs font-medium mt-1"
-                      style={{ color: "var(--color-accent)" }}
-                    >
-                      {fieldErrors.captchaToken}
-                    </p>
-                  )}
-                </div>
-
-                {/* Submit Button */}
-                <div className="pt-2">
-                  <button
-                    type="submit"
-                    disabled={
-                      isSubmitting || !consentGiven || retryAfterSec > 0
-                    }
-                    className="w-full min-h-[46px] flex items-center justify-center gap-2 px-5 py-3 text-sm font-bold rounded-sm shadow-xs transition-all hover:opacity-95 disabled:opacity-50"
-                    style={{
-                      backgroundColor: "var(--color-accent)",
-                      color: "var(--color-surface)",
-                    }}
-                  >
-                    <Send size={16} />
-                    <span>
-                      {isSubmitting
-                        ? "Submitting to Editorial Queue..."
-                        : retryAfterSec > 0
-                          ? `Try again in ${formatWaitDuration(retryAfterSec)}`
-                          : "Submit Correction for Review"}
-                    </span>
-                  </button>
-                </div>
-              </form>
-            )}
+                      <Send size={16} />
+                      <span>
+                        {isSubmitting
+                          ? "Submitting to Editorial Queue..."
+                          : retryAfterSec > 0
+                            ? `Try again in ${formatWaitDuration(retryAfterSec)}`
+                            : "Submit Correction for Review"}
+                      </span>
+                    </button>
+                  </div>
+                </form>
+              )}
+            </div>
           </div>
 
           {/* Right Sidebar: Editorial Triage Protocol & Evidence Requirements */}

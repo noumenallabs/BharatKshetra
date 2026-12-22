@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import { useLanguage } from "@/context/LanguageContext";
 import {
   resolveBilingualHeading,
@@ -18,6 +20,7 @@ export function CircuitsList({
 }: {
   routes: NationwideRouteItem[] | null;
 }) {
+  const router = useRouter();
   const { language, t } = useLanguage();
   const te = language === "te";
 
@@ -34,11 +37,42 @@ export function CircuitsList({
       </p>
 
       {routes === null ? (
-        <p role="alert" className="mt-8">
-          {t("circuits_unavailable")}
-        </p>
+        <InlineFeedbackBanner
+          variant="error"
+          message={t("circuits_unavailable")}
+          retryLabel={t("circuits_try_again")}
+          onRetry={() => router.refresh()}
+          className="mt-8 max-w-2xl p-5 sm:p-6"
+          secondaryAction={
+            <Link
+              href="/"
+              lang={te ? "te" : undefined}
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-text-primary underline underline-offset-4 hover:text-accent"
+            >
+              {t("circuits_back_to_atlas")}
+            </Link>
+          }
+        />
       ) : routes.length === 0 ? (
-        <p className="mt-8">{t("circuits_empty")}</p>
+        <div
+          className="mt-8 max-w-2xl rounded-none border border-border bg-surface p-6"
+          lang={te ? "te" : undefined}
+        >
+          <p className="m-0 font-medium text-text-primary">
+            {t("circuits_empty")}
+          </p>
+          <p className="mt-2 mb-0 text-sm text-text-muted">
+            {t("circuits_empty_guidance")}
+          </p>
+          <div className="mt-4">
+            <Link
+              href="/"
+              className="inline-flex min-h-[44px] items-center text-sm font-medium text-text-primary underline underline-offset-4 hover:text-accent"
+            >
+              {t("circuits_back_to_atlas")}
+            </Link>
+          </div>
+        </div>
       ) : (
         <ol className="mt-8 grid gap-4">
           {routes.map((route) => {
@@ -99,7 +133,7 @@ export function CircuitsList({
                   <dt className="text-[var(--color-text-muted)]">
                     {t("circuits_shrines")}
                   </dt>
-                  <dd>{route.stopCount}</dd>
+                  <dd className="tabular-nums">{route.stopCount}</dd>
                   <dt className="text-[var(--color-text-muted)]">
                     {t("circuits_span")}
                   </dt>
@@ -109,7 +143,9 @@ export function CircuitsList({
                       <dt className="text-[var(--color-text-muted)]">
                         {t("circuits_duration")}
                       </dt>
-                      <dd>{route.suggestedDuration}</dd>
+                      <dd className="tabular-nums">
+                        {route.suggestedDuration}
+                      </dd>
                     </>
                   )}
                   <dt className="text-[var(--color-text-muted)]">

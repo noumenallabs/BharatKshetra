@@ -8,6 +8,9 @@
  *   3. No retired legacy CSS variables (--color-bk-*, --color-jasmine-*, --color-kumkum, etc.)
  *      or retired legacy Tailwind color classes (bg-bk-*, text-kumkum, etc.)
  *   4. No inline <style dangerouslySetInnerHTML={...}> blocks in components
+ *   5. No unscoped transition: all / transition-all declarations
+ *   6. No retired --ease-* motion tokens (--ease-sanctum-out, --ease-sanctum-in,
+ *      --ease-consecration, --ease-blossom)
  */
 
 import fs from "node:fs";
@@ -35,12 +38,62 @@ const LEGACY_TW_CLASS_RE =
 
 const INLINE_STYLE_TAG_RE = /<style\b[^>]*dangerouslySetInnerHTML/;
 
+const TRANSITION_ALL_CSS_RE = /\btransition\s*[:=]\s*["']?all\b/gi;
+
+const TRANSITION_ALL_TW_RE = /\btransition-all\b/g;
+
+const RETIRED_EASE_VAR_RE =
+  /--ease-(?:sanctum-out|sanctum-in|consecration|blossom)\b/g;
+const COLOR_VAR_DECL_RE = /(--color-[a-z0-9-]+)\s*:/g;
+const COLOR_VAR_REF_RE = /\bvar\(\s*(--color-[a-z0-9-]+)\b/g;
+
+const SCRIPT_DIR = path.dirname(fileURLToPath(import.meta.url));
+const DEFAULT_GLOBALS_CSS_PATH = path.resolve(
+  SCRIPT_DIR,
+  "../src/app/globals.css",
+);
+
+/**
+ * Parse every declared `--color-*` custom property from CSS text (e.g. `src/app/globals.css`).
+ * @param {string} cssContent
+ * @returns {Set<string>}
+ */
+export function parseDefinedColorTokens(cssContent) {
+  const tokens = new Set();
+  for (const match of cssContent.matchAll(COLOR_VAR_DECL_RE)) {
+    tokens.add(match[1]);
+  }
+  return tokens;
+}
+
+/**
+ * Load declared `--color-*` tokens from a globals.css file.
+ * @param {string} [globalsCssPath]
+ * @returns {Set<string>}
+ */
+export function loadDefinedColorTokens(
+  globalsCssPath = DEFAULT_GLOBALS_CSS_PATH,
+) {
+  if (!fs.existsSync(globalsCssPath)) {
+    return new Set();
+  }
+  return parseDefinedColorTokens(fs.readFileSync(globalsCssPath, "utf8"));
+}
+
+export const DEFINED_COLOR_TOKENS = loadDefinedColorTokens();
+
+function isLegacyCssVar(token) {
+  LEGACY_CSS_VAR_RE.lastIndex = 0;
+  return LEGACY_CSS_VAR_RE.test(token);
+}
+
 /**
  * Scan a single file's contents and return an array of violation objects.
  * @param {string} relPath POSIX relative path (e.g. "src/app/page.tsx")
  * @param {string} content File text
+ * @param {{ definedColorTokens?: Set<string> }} [options]
  */
-export function scanFile(relPath, content) {
+export function scanFile(relPath, content, options = {}) {
   const normalized = relPath.replace(/\\/g, "/");
   const ext = path.extname(normalized);
   const violations = [];
@@ -48,6 +101,7 @@ export function scanFile(relPath, content) {
 
   const allowHex = ALLOWED_HEX_FILES.has(normalized);
   const isCodeFile = ext !== ".css";
+  const definedColorTokens = options.definedColorTokens ?? DEFINED_COLOR_TOKENS;
 
   for (let i = 0; i < lines.length; i += 1) {
     const line = lines[i];
@@ -87,6 +141,21 @@ export function scanFile(relPath, content) {
       });
     }
 
+    if (definedColorTokens.size > 0) {
+      for (const match of line.matchAll(COLOR_VAR_REF_RE)) {
+        const varName = match[1];
+        if (!definedColorTokens.has(varName) && !isLegacyCssVar(varName)) {
+          violations.push({
+            file: normalized,
+            line: lineNum,
+            rule: "no-undefined-css-var",
+            token: varName,
+            message: `Undefined CSS color variable "${varName}" is not declared in src/app/globals.css`,
+          });
+        }
+      }
+    }
+
     if (isCodeFile) {
       for (const match of line.matchAll(LEGACY_TW_CLASS_RE)) {
         violations.push({
@@ -108,6 +177,38 @@ export function scanFile(relPath, content) {
             "Inline <style dangerouslySetInnerHTML> is forbidden; use a CSS Module",
         });
       }
+
+      for (const match of line.matchAll(TRANSITION_ALL_TW_RE)) {
+        violations.push({
+          file: normalized,
+          line: lineNum,
+          rule: "no-transition-all",
+          token: match[0],
+          message:
+            'Unscoped "transition-all" utility is forbidden; transition explicit properties instead',
+        });
+      }
+    }
+
+    for (const match of line.matchAll(TRANSITION_ALL_CSS_RE)) {
+      violations.push({
+        file: normalized,
+        line: lineNum,
+        rule: "no-transition-all",
+        token: match[0],
+        message:
+          'Unscoped "transition: all" is forbidden; transition explicit properties with Gazetteer motion tokens',
+      });
+    }
+
+    for (const match of line.matchAll(RETIRED_EASE_VAR_RE)) {
+      violations.push({
+        file: normalized,
+        line: lineNum,
+        rule: "no-retired-ease-token",
+        token: match[0],
+        message: `Retired easing token "${match[0]}" is forbidden; use var(--ease-atlas)`,
+      });
     }
   }
 
@@ -127,6 +228,11 @@ export function scanDirectory(rootDir, srcSubdir = "src") {
     return violations;
   }
 
+  const rootGlobalsPath = path.join(rootDir, "src/app/globals.css");
+  const definedColorTokens = fs.existsSync(rootGlobalsPath)
+    ? loadDefinedColorTokens(rootGlobalsPath)
+    : DEFINED_COLOR_TOKENS;
+
   function walk(dir) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const fullPath = path.join(dir, entry.name);
@@ -139,7 +245,7 @@ export function scanDirectory(rootDir, srcSubdir = "src") {
       ) {
         const relPath = path.relative(rootDir, fullPath).replace(/\\/g, "/");
         const content = fs.readFileSync(fullPath, "utf8");
-        violations.push(...scanFile(relPath, content));
+        violations.push(...scanFile(relPath, content, { definedColorTokens }));
       }
     }
   }

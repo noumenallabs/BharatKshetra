@@ -332,10 +332,19 @@ export function IndiaSurveyMap({
       ))
     : null;
 
+  const hasInteractivePins =
+    singles.some((p) => Boolean(p.pin.href)) ||
+    groups.some((c) => {
+      const firstHref = c.members[0]?.pin.href;
+      return (
+        Boolean(firstHref) && c.members.every((m) => m.pin.href === firstHref)
+      );
+    });
+
   return (
     <svg
       viewBox={`0 0 ${MAP_W} ${MAP_H}`}
-      role="img"
+      role={hasInteractivePins ? "group" : "img"}
       aria-label={title ?? "Map of India"}
       className={
         className ? `block h-auto w-full ${className}` : "block h-auto w-full"

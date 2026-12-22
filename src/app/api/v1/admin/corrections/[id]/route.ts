@@ -1,11 +1,9 @@
 import { NextResponse } from "next/server";
 import { createModuleLogger } from "@/lib/logger";
-function tagSentry(_requestId: string) {}
-function captureSentry(_err: unknown) {}
-function getTraceHeaders(req: Request): Record<string,string>{ const h: Record<string,string>={}; const tp=req.headers.get("traceparent"); if(tp) h["traceparent"]=tp; const bg=req.headers.get("baggage"); if(bg) h["baggage"]=bg; return h; }
+import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
 import { adminCatalogService } from "@/lib/services/admin_catalog_service";
 import { updateCorrectionSchema } from "@/lib/validations";
-import { requireAdminSession, requirePermission, getRequestIdForGuard } from "@/lib/auth/guards";
+import { requireAdminSession, requirePermission } from "@/lib/auth/guards";
 
 export async function GET(
   request: Request,
@@ -17,10 +15,9 @@ export async function GET(
   const perm = requirePermission(auth.session, "correction:triage", request);
   if (perm) return perm.response;
 
-  const requestId = getRequestIdForGuard(request);
+  const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:admin:[id]", { requestId });
-  tagSentry(requestId);
   const _start = Date.now();
   try {
     const { id } = await context.params;
@@ -48,7 +45,6 @@ export async function GET(
     );
   } catch (err) {
     log.error({ err, route: "GET /api/v1/admin/corrections/:id", statusCode: 500, durationMs: Date.now()-_start }, "handler failed");
-    try{ captureSentry(err); }catch{}
     return NextResponse.json(
       {
         success: false,
@@ -73,10 +69,9 @@ export async function PATCH(
   const perm = requirePermission(auth.session, neededPerm as any, request);
   if (perm) return perm.response;
 
-  const requestId = getRequestIdForGuard(request);
+  const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:admin:[id]", { requestId });
-  tagSentry(requestId);
   const _start = Date.now();
   try {
     const { id } = await context.params;
@@ -113,7 +108,7 @@ export async function PATCH(
       { headers: { "x-request-id": requestId, ...traceHeaders } }
     );
   } catch (error: any) {
-    try{ log.error({ err: error, route: "PATCH /api/v1/admin/corrections/:id", statusCode: error?.status ?? 500, durationMs: Date.now()-_start }, "handler failed"); captureSentry(error); }catch{}
+    try{ log.error({ err: error, route: "PATCH /api/v1/admin/corrections/:id", statusCode: error?.status ?? 500, durationMs: Date.now()-_start }, "handler failed"); }catch{}
     const isNotFound = error instanceof Error && error.message.includes("not found");
     return NextResponse.json(
       {

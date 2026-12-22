@@ -9,6 +9,7 @@
  *    and routes them to parent-child sub-shrine hierarchy.
  */
 
+import { haversineKm } from "../geo/distance";
 import { generateIndicSoundMatrixKey, indicPhoneticMatch } from "./indic-phonetics";
 
 export interface MatchCandidate {
@@ -361,8 +362,6 @@ export function findCoarseDuplicate(
   return buildCoarseDuplicateResult(candTokens, candKey, best.entity, best.entTokenCount, best.distance);
 }
 
-// Earth's mean radius in meters (WGS84 spherical approximation)
-const EARTH_RADIUS_METERS = 6371008.8;
 const CLUSTER_DISTANCE_THRESHOLD_METERS = 250;
 
 /**
@@ -374,18 +373,8 @@ export function calculateGeodesicDistanceMeters(
   lat2: number,
   lon2: number
 ): number {
-  const toRad = (deg: number) => (deg * Math.PI) / 180;
-  const dLat = toRad(lat2 - lat1);
-  const dLon = toRad(lon2 - lon1);
-  const phi1 = toRad(lat1);
-  const phi2 = toRad(lat2);
-
-  const a =
-    Math.sin(dLat / 2) * Math.sin(dLat / 2) +
-    Math.cos(phi1) * Math.cos(phi2) * Math.sin(dLon / 2) * Math.sin(dLon / 2);
-  const c = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
-
-  return Math.round(EARTH_RADIUS_METERS * c * 10) / 10;
+  const meters = haversineKm({ lat: lat1, lng: lon1 }, { lat: lat2, lng: lon2 }) * 1000;
+  return Math.round(meters * 10) / 10;
 }
 
 /**

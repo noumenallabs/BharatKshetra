@@ -1,21 +1,8 @@
 import { NextResponse } from "next/server";
 import { getAdminSession, type AdminSession } from "@/server/auth/auth-config";
 import { hasPermission, type Permission, type AdminRole } from "@/server/auth/roles";
-import { createUuidV7 } from "@/lib/db";
+import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
 import { createModuleLogger } from "@/lib/logger";
-
-function getRequestId(request?: Request): string {
-  return request?.headers.get("x-request-id") || createUuidV7();
-}
-
-function getTraceHeaders(request?: Request): Record<string, string> {
-  const h: Record<string, string> = {};
-  const tp = request?.headers.get("traceparent");
-  if (tp) h["traceparent"] = tp;
-  const bg = request?.headers.get("baggage");
-  if (bg) h["baggage"] = bg;
-  return h;
-}
 
 function tagTelemetry(_requestId: string): void {
   // Telemetry correlation is handled via structured Pino logs and x-request-id headers.
@@ -168,8 +155,4 @@ export function canGrantRole(
   // Only administrators can manage users
   if (!hasPermission(actor.user.role, "users:manage")) return false;
   return true;
-}
-
-export function getRequestIdForGuard(request?: Request): string {
-  return getRequestId(request);
 }

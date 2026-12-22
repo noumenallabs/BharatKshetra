@@ -40,10 +40,18 @@
     "latitude": 22.5813,
     "longitude": 88.3657,
     "summary_en": "Historic North Kolkata Shakta shrine on Bidhan Sarani venerating Goddess Kali as Maa Siddheshwari in a clay icon.",
-    "historical_claim": "Founded in 1703 by Tantric ascetic Uday Narayan Brahmachari on a cremation ground near the Sutanuti forest trails.",
-    "evidence_level": "B",
+    "historical_claim": "The temple was built in 1703 by a tantrik Uday Narayan Brahmachari on a shmashana.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Thanthania_Kalibari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in 1703 by a tantrik Uday Narayan Brahmachari on a shmashana .",
+        "source_url": "https://en.wikipedia.org/wiki/Thanthania_Kalibari",
+        "retrieved_at": "2026-12-20T09:17:34Z"
+      }
+    ]
   },
   {
     "slug": "birla-mandir-kolkata",
@@ -59,10 +67,18 @@
     "latitude": 22.5306,
     "longitude": 88.365,
     "summary_en": "Monumental white marble and sandstone temple in Ballygunge inspired by Rajasthani Nagara architecture and dedicated to Radha Krishna.",
-    "historical_claim": "Construction began in 1970 under Sompura artisans and the temple was consecrated on 21 February 1996.",
+    "historical_claim": "Construction of the temple began in 1970, took 26 years to complete, and was supervised by the Sompuras.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Birla_Mandir,_Kolkata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The construction of the temple began in 1970. It took 26 years to complete the entire structure. The construction was supervised by the Sompuras .",
+        "source_url": "https://en.wikipedia.org/wiki/Birla_Mandir,_Kolkata",
+        "retrieved_at": "2026-12-20T09:17:35Z"
+      }
+    ]
   },
   {
     "slug": "belur-math-howrah",
@@ -1339,10 +1355,18 @@
     "latitude": 23.058468,
     "longitude": 88.516945,
     "summary_en": "Palpara Temple is a celebrated 17th-century char-chala terracotta Kali temple located in the Palpara neighborhood of Chakdaha in Nadia district, West Bengal. Renowned for its fine Bengal terracotta facade panels and curved chala roof, it is preserved as a major architectural landmark of Nadia.",
-    "historical_claim": "The temple is protected by the Archaeological Survey of India as a Monument of National Importance (N-WB-132), dated to the 17th century.",
+    "historical_claim": "Palpara Temple is a 17th-century terracotta Kali temple under the supervision of the Archaeological Survey of India (ASI).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Palpara",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Palpara is famous for its 17th-century terracotta Kali temple, also popularly known as \"Palpara Temple\", which is now under the supervision of Archaeological Survey of India (ASI).",
+        "source_url": "https://en.wikipedia.org/wiki/Palpara",
+        "retrieved_at": "2026-12-20T09:17:35Z"
+      }
+    ]
   },
   {
     "slug": "durlabha-kali-temple-bardhaman",
@@ -1377,10 +1401,18 @@
     "latitude": 22.7382,
     "longitude": 87.5189,
     "summary_en": "Shantinath Shiva Temple at Mitrasenpur in Chandrakona, Paschim Medinipur district, is a celebrated nava-ratna (nine-pinnacled) Bengal brick temple dedicated to Lord Shiva. Its two-tiered ratna superstructure features four octagonal ridged lower turrets surmounted by five upper pancharatna pinnacles.",
-    "historical_claim": "Built in 1828 at Mitrasenpur, the temple was documented by architectural historian David J. McCutchion as a prime West Bengal nava-ratna with ridged turrets.",
-    "evidence_level": "C",
+    "historical_claim": "Shantinath Shiva Temple is a nava-ratna temple built in 1828 at Mitrasenpur, Chandrakona in Paschim Medinipur district, West Bengal.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shantinath_Shiva_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shantinath Shiva Temple is a nava-ratna temple, built in 1828 at Mitrasenpur, Chandrakona in Ghatal subdivision of Paschim Medinipur district in West Bengal , India .",
+        "source_url": "https://en.wikipedia.org/wiki/Shantinath_Shiva_Temple",
+        "retrieved_at": "2026-12-20T09:17:36Z"
+      }
+    ]
   },
   {
     "slug": "parvatinatha-temple-chandrakona",
@@ -11986,10 +12018,18 @@
     "latitude": 23.036949,
     "longitude": 87.461922,
     "summary_en": "Gokulchand Temple at Gokulnagar in Bankura district is the largest laterite stone pancharatna temple in Bankura, dedicated to Lord Krishna as Gokulchand. Standing within a broad laterite enclosure with a curved Bengali roof and five ornate towers, it reflects the architectural peak of Malla-era Vaishnava patronage.",
-    "historical_claim": "Protected by the Archaeological Survey of India, the temple was built in 1643 CE during the reign of Malla King Raghunath Singha Dev.",
+    "historical_claim": "According to the ASI information board at the temple, it was built in 1643 during the reign of the Malla king Raghunath Singha.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Gokulchand_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the ASI information board at the temple, it was built in 1643, during the reign of the Malla king, Raghunath Singha .",
+        "source_url": "https://en.wikipedia.org/wiki/Gokulchand_temple",
+        "retrieved_at": "2026-12-20T09:17:36Z"
+      }
+    ]
   },
   {
     "slug": "charchala-shiva-temple-of-mitra-family-jamalpur-community-development-bl",
@@ -18456,10 +18496,18 @@
     "latitude": 22.736111,
     "longitude": 88.127222,
     "summary_en": "Rampara Kalibari is a historic Shakta temple in Rampara village of Jangipara CD block, Hooghly district, about 35 km from Kolkata. Enshrining a wooden idol of Siddheshwari Kali alongside Panchanan, the walled compound also includes a Jagannath shrine, a courtyard, a temple pond, and a ceremonial rath, drawing large crowds during annual Kali Puja.",
-    "historical_claim": "Built by the Nandy family of Rampara, with local tradition cited on Wikipedia holding that the wooden idol of Siddheshwari Kali is over 500 years old.",
-    "evidence_level": "C",
+    "historical_claim": "The temple was built by the Nandy family of Rampara, devotees of Goddess Kali.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Rampara_Kalibari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built by Nandy family of Rampara, great devotees of Goddess Kali.",
+        "source_url": "https://en.wikipedia.org/wiki/Rampara_Kalibari",
+        "retrieved_at": "2026-12-20T09:17:38Z"
+      }
+    ]
   },
   {
     "slug": "antpur-radhagovindjiu-temple-jangipara-community-development-block",
@@ -18608,10 +18656,18 @@
     "latitude": 22.506123,
     "longitude": 88.339798,
     "summary_en": "Radhakanta Temple is a documented Hindu temple dedicated to Krishna in Ward No. 81, Kolkata Municipal Corporation, West Bengal.",
-    "historical_claim": "Wikidata records temple inception circa 1796 CE (Q58693169).",
-    "evidence_level": "B",
+    "historical_claim": "Built between 1796 and 1807 by Babu Ramnath Mondal of the Bawali Raj family in Chetla along the old Adi Ganga.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Radhakanta_Temple%2C_Chetla",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Radhanath Temple in Chetla , India built between 1796 and 1807 by Babu Ramnath Mondal of the Bawali Raj family , is one of the most prominent heritage temples along the old Adi Ganga .",
+        "source_url": "https://en.wikipedia.org/wiki/Radhakanta_Temple%2C_Chetla",
+        "retrieved_at": "2026-12-20T09:17:37Z"
+      }
+    ]
   },
   {
     "slug": "mahanirvan-math-ward-no-85-kolkata-municipal-corporation",
@@ -19680,10 +19736,18 @@
     "latitude": 27.047764,
     "longitude": 88.267958,
     "summary_en": "Perched atop Observatory Hill in Darjeeling, Mahakal Temple is a revered hilltop shrine dedicated to Lord Shiva (Mahakal), enshrined as three gold-plated lingams representing Brahma, Vishnu, and Maheshwar. Celebrated for its syncretic harmony, Hindu priests and Buddhist monks perform rituals side by side amid fluttering prayer flags.",
-    "historical_claim": "Historical accounts record that the temple stands on the site of the Dorje-Ling Buddhist monastery built in 1765 CE, with the present Mahakal shrine established in 1782 CE by Lama Dorjey Rinzing.",
-    "evidence_level": "C",
+    "historical_claim": "Built in 1782 by Lama Dorjey Rinzing atop Observatory Hill as an amalgamation of Hindu and Buddhist religions.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahakal_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in 1782 by Lama Dorjey Rinzing and is perched atop the Observatory Hill and is an amalgamation of Hindu and Buddhist religions.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahakal_temple",
+        "retrieved_at": "2026-12-20T09:17:39Z"
+      }
+    ]
   },
   {
     "slug": "christ-church-bardhaman-bardhaman",
@@ -20380,10 +20444,18 @@
     "latitude": 22.454186,
     "longitude": 86.881556,
     "summary_en": "Kanak Durga Temple is a revered Shakta shrine situated amidst the sacred grove of Chilkigarh on the bank of the Dulung River, about 14 km from Jhargram town in West Bengal. Major festivals including Durga Puja and Ashtami draw large numbers of devotees from Jhargram and neighboring Odisha.",
-    "historical_claim": "Local history attributes the temple's founding to feudal ruler Gopinath Singh of Chilkigarh, with hereditary priestly service maintained by descendants of Ramchandra Sarangi.",
-    "evidence_level": "C",
+    "historical_claim": "Built by Gopinath Singh, the feudal king of Chilakigarh, who crafted the idol using his wife's bangles.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kanak_Durga_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "History says that the feudal king of Chilakigarh, Gopinath Singh, built this temple. Following a divine dream, he crafted the idol using his wife's bangles.",
+        "source_url": "https://en.wikipedia.org/wiki/Kanak_Durga_Temple",
+        "retrieved_at": "2026-12-20T09:17:40Z"
+      }
+    ]
   },
   {
     "slug": "patitpabani-durga-temple-ward-no-79-kolkata-municipal-corporation",
@@ -27437,10 +27509,18 @@
     "latitude": 22.42688,
     "longitude": 88.412244,
     "summary_en": "Bipadtarini Chandibari on S.B. Das Road in Rajpur Sonarpur, South 24 Parganas district, is one of the foremost shrines dedicated to Goddess Bipadtarini, a protective form of Maa Durga. Housing a four-armed dark-complexioned lion-mounted murti bearing a kharga and trishul, the temple attracts thousands of devotees across Bengal, especially during the annual Bipadtarini Brata.",
-    "historical_claim": "Established by the matri-sadhak Baba Dulal (Dulal Chandra Das) following spiritual initiation and swapnadesh, shaping the modern observance of Bipadtarini worship in South 24 Parganas.",
-    "evidence_level": "C",
+    "historical_claim": "Established by the matri-sadhak Dulal Chandra Das, who installed an idol of Maa Bipattarini Chandi in his house.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bipadtarini_Chandibari,_Rajpur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Born as Dulal Chandra Das to father Sadhan Chandra Das and mother Basantakumari Das, he took interest in spirituality from a very young age. With time, he became a well known matri-sadhak and later, established a idol of Maa Bipattarini Chandi in his house.",
+        "source_url": "https://en.wikipedia.org/wiki/Bipadtarini_Chandibari,_Rajpur",
+        "retrieved_at": "2026-12-20T09:17:40Z"
+      }
+    ]
   },
   {
     "slug": "jhagrai-chandi-temple-baital-bankura",
@@ -29646,10 +29726,18 @@
     "latitude": 22.86,
     "longitude": 87.36,
     "summary_en": "Krishnarai Jiu Temple is a historic Vaishnava shrine situated at Bagri near Garhbeta on the left bank of the Shilabati River in Paschim Medinipur district, West Bengal. The sanctum enshrines a black basalt image of Lord Krishna alongside an ashtadhatu image of Radha Rani, worshipped according to traditional Puranic rites.",
-    "historical_claim": "According to regional history cited on Wikipedia, the temple dates to the late 14th century when Bagri ruler Raja Gajapati Singha built the shrine and endowed 52 acres of land after his minister Mukundaram Batabyal brought the Krishna idol from Puri.",
-    "evidence_level": "C",
+    "historical_claim": "Dates to the late 14th century when Bagri king Raja Gajapati Singha constructed the temple and granted 52 acres of land after his minister Mukundaram Batabyal brought a Krishna idol from Puri.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Krishnarai_Jiu_Temple,_Bagri",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The history of the establishment of the temple goes back to the late 14th century when Mukundaram Batabyal, the Minister of Raja Gajapati Singha, the king of Bagri brought a Krishna idol from Puri and began to worship it. Raja Gajapati Singha then constructed a temple for the Lord and gave 52 acres of land to Mukundaram.",
+        "source_url": "https://en.wikipedia.org/wiki/Krishnarai_Jiu_Temple,_Bagri",
+        "retrieved_at": "2026-12-20T09:17:43Z"
+      }
+    ]
   },
   {
     "slug": "jagdish-mandir-kurseong-darjeeling",
@@ -29741,10 +29829,18 @@
     "latitude": 22.5832,
     "longitude": 88.2356,
     "summary_en": "The Annapurna and Fourteen Shiva Temples Complex forms the sacred precinct of the historic Andul Rajbari in Andul, Howrah district. Featuring a principal temple dedicated to Goddess Annapurna accompanied by fourteen smaller Shiva shrines, the complex reflects nineteenth-century Bengali zamindari temple architecture.",
-    "historical_claim": "Associated with the heritage Andul Rajbari palace complex constructed in 1830–1834 under Raja Rajnarayan Bahadur as documented on Wikipedia and Wikimedia Commons.",
-    "evidence_level": "C",
+    "historical_claim": "Part of the palace complex built by Raja Rajnarayan Bahadur during 1830-34 by the Granville Macleod Company.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Andul_rajbari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Raja Rajnarayan Bahadur built the palace during the period of 1830-34 and it was made by the Granville Macleod Company.",
+        "source_url": "https://en.wikipedia.org/wiki/Andul_rajbari",
+        "retrieved_at": "2026-12-20T09:17:43Z"
+      }
+    ]
   },
   {
     "slug": "pute-kali-mandir-burrabazar-kolkata",

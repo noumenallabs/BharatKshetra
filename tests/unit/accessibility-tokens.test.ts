@@ -116,4 +116,34 @@ describe("centralized kumkum focus ring and 44px touch target tokens", () => {
       /\.mapTool\s*\{[^}]*width:\s*var\(--touch-target-min\);/,
     );
   });
+
+  it("defines Gazetteer motion duration/easing tokens and enforces reduced-motion guards in globals.css", () => {
+    const css = read("src/app/globals.css");
+
+    // Gazetteer §3.6 motion tokens
+    assert.match(css, /--duration-fast:\s*150ms;/);
+    assert.match(css, /--duration-sheet:\s*250ms;/);
+    assert.match(
+      css,
+      /--ease-atlas:\s*cubic-bezier\(0\.16,\s*1,\s*0\.3,\s*1\);/,
+    );
+
+    // Retired unused --ease-* tokens must not remain
+    assert.doesNotMatch(css, /--ease-sanctum-out\b/);
+    assert.doesNotMatch(css, /--ease-sanctum-in\b/);
+    assert.doesNotMatch(css, /--ease-consecration\b/);
+    assert.doesNotMatch(css, /--ease-blossom\b/);
+
+    // Global reduced-motion rule clamps iteration count to 1
+    assert.match(
+      css,
+      /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?animation-iteration-count:\s*1\s*!important;/,
+    );
+
+    // .saved-skeleton-shimmer stops animating and renders static parchment under reduced motion
+    assert.match(
+      css,
+      /@media\s*\(prefers-reduced-motion:\s*reduce\)\s*\{[\s\S]*?\.saved-skeleton-shimmer\s*\{[^}]*animation:\s*none;[^}]*background:\s*var\(--bk-paper-sunk\);/,
+    );
+  });
 });
