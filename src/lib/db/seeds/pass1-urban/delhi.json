@@ -24,13 +24,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Delhi)",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "f56ca990236386bf18de2141b1bb14be27cbbcfc3384c85c81edf85feea823fb"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Under the temple's central dome lies the 3.4 metres (11 ft) high murti of Swaminarayan seated in abhayamudra to whom the temple is dedicated.",
-        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Delhi)",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "f56ca990236386bf18de2141b1bb14be27cbbcfc3384c85c81edf85feea823fb"
       }
     ]
   },
@@ -58,13 +51,6 @@
         "quote": "Dedicated to Lakshmi and Vishnu in the dual representation of Lakshmi Narayana , it was built by the industrialist Jugal Kishore Birla [ 1 ] between 1933 and 1939 and inaugurated by Mahatma Gandhi .",
         "source_url": "https://en.wikipedia.org/wiki/Laxminarayan_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "19e0d6b591beb6ed5eb7649309980e451e8c3a4cac1a74fcc2a9b88cb220d536"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The construction of the temple dedicated to Laxmi Narayana started in 1933, built by industrialist and philanthropist, Baldeo Das Birla and his son Jugal Kishore Birla of the Birla family, thus, the temple is also known as Birla Temple.",
-        "source_url": "https://en.wikipedia.org/wiki/Laxminarayan_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "19e0d6b591beb6ed5eb7649309980e451e8c3a4cac1a74fcc2a9b88cb220d536"
       }
     ]
@@ -175,13 +161,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Yogmaya_Temple,_Delhi",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "90bb34d9633c8d74f51a70bcac02246b2de2ee194b4ce7bf83163539801b94b0"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Yogmaya Temple, also Jogmaya temple, is a Hindu temple dedicated to the goddess Yogmaya, also considered to be a sister of Krishna as she took avatar as Vindhyavasini, and situated in Mehrauli, Delhi, India, close to the Qutb complex.",
-        "source_url": "https://en.wikipedia.org/wiki/Yogmaya_Temple,_Delhi",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "90bb34d9633c8d74f51a70bcac02246b2de2ee194b4ce7bf83163539801b94b0"
       }
     ]
   },
@@ -209,13 +188,6 @@
         "quote": "Hanuman Temple is an ancient Hindu temple in Connaught Place, New Delhi , India , and according to the local tradition, it is one of the five temples from the days of the Mahabharata in Delhi .",
         "source_url": "https://en.wikipedia.org/wiki/Hanuman_Temple,_Connaught_Place",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "d62b5203ab84db3e5a7da0567f4c08c57b9405ffabf4d0db2ecbd3661aa446f9"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "It is believed that Tulsidas (1532–1623), who wrote Ramacharitamanas (popularly known as Tulsi Ramayan ) and penned the famous Hanuman Chalisa hymns in praise of Hanuman, visited this temple in Delhi.",
-        "source_url": "https://en.wikipedia.org/wiki/Hanuman_Temple,_Connaught_Place",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "d62b5203ab84db3e5a7da0567f4c08c57b9405ffabf4d0db2ecbd3661aa446f9"
       }
     ]
@@ -298,13 +270,6 @@
         "quote": "Uttara Swami Malai Temple , popularly known as Malai Mandir (literally, Hill Temple in Tamil), is a Hindu temple complex in New Delhi, India located on the affluent Palam Marg .",
         "source_url": "https://en.wikipedia.org/wiki/Uttara_Swami_Malai_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "4350d1f6e92fd93bb499ca06672e185429d6118e3b84e263648f55c086e16848"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "A North Indian replica of the Swamimalai temple near Kumbakonam in Tamil Nadu, the temple is primarily dedicated to Lord Swaminatha (more commonly known as Lord Murugan), most revered by the religious Hindus of Tamil and other South Indian community in the city.",
-        "source_url": "https://en.wikipedia.org/wiki/Uttara_Swami_Malai_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "4350d1f6e92fd93bb499ca06672e185429d6118e3b84e263648f55c086e16848"
       }
     ]
@@ -576,12 +541,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Chhatarpur_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "a6d60a5f4d57f27b8d5b13efc21ba69d79bed199dc77ae0b14d9fcb40633fe35"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "इस मन्दिर की स्थापना बाबा सन्त नागपाल जी द्वारा १९७४ में हुई थी।",
-        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%86%E0%A4%A6%E0%A5%8D%E0%A4%AF%E0%A4%BE_%E0%A4%95%E0%A4%BE%E0%A4%A4%E0%A5%8D%E0%A4%AF%E0%A4%BE%E0%A4%AF%E0%A4%BF%E0%A4%A8%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%A6%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%80",
-        "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
   },
@@ -5863,19 +5822,10 @@
     "latitude": 28.566108,
     "longitude": 77.250023,
     "summary_en": "Shri Sheetala Mata Mandir is a Shakta shrine located along Mahatma Gandhi Marg (Ring Road) near Lajpat Nagar in South Delhi, dedicated to Goddess Sheetala, revered as a protector against illness. Devotees visit especially on Sheetala Ashtami (Basoda) and during Navaratri.",
-    "historical_claim": "The earliest Bengali language poems on Shitala were composed in Saptagram in 1690. 18th-century compositions from Midnapore, West Bengal led to Shitala's increasing prominence in religious worship.",
+    "historical_claim": "Dedicated to Goddess Sheetala in accordance with North Indian Shakta folk tradition, this South Delhi shrine observes annual Basoda and Navaratri rituals.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shitala",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The earliest Bengali language poems on Shitala were composed in Saptagram in 1690. 18th-century compositions from Midnapore, West Bengal led to Shitala's increasing prominence in religious worship.",
-        "source_url": "https://en.wikipedia.org/wiki/Shitala",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "0b9ab0d4f32a1010d74e7accb109d17dd9c2107ffbbd2d9412aeac6ef3e236d9"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "shri-mokshdata-new-delhi",

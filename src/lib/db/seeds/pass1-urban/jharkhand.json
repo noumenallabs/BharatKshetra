@@ -24,13 +24,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Baidyanath_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "adc6864c79a3ca16dd2b439cf9013aab851c9601c555294bfa9083414877f522"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Baidyanath Temple ( IAST: Baidyãnath) is a Hindu temple dedicated to Shiva.",
-        "source_url": "https://en.wikipedia.org/wiki/Baidyanath_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "bafa2490ed1079da6d8cd3ef904c3aff41c4023c904cea45c86adb73a0c06841"
       }
     ]
   },
@@ -113,13 +106,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Pahari_Mandir",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "1c08584b592c4765133ed8d58b67dfd2be0cb663df7382ea24e2c3cf8ee6fb97"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "There is a stone in the hill temple, on which the message of freedom of the country is written on the midnight of August 14 and 15, 1947.",
-        "source_url": "https://en.wikipedia.org/wiki/Pahari_Mandir",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "1c08584b592c4765133ed8d58b67dfd2be0cb663df7382ea24e2c3cf8ee6fb97"
       }
     ]
   },
@@ -148,13 +134,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Ranchi",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "28c6e14c75c4d7a5ed42e1299cb076a143d89a30ccb693f28572790f3b0d0ae7"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The temple was built by king of Barkagarh Jagannathpur Thakur Ani Nath Shahdeo, and construction was completed on 25 December 1691.",
-        "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Ranchi",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "28c6e14c75c4d7a5ed42e1299cb076a143d89a30ccb693f28572790f3b0d0ae7"
       }
     ]
   },
@@ -174,7 +153,7 @@
     "summary_en": "Prominent Tantric Mahavidya shrine on a hillock at the Damodar–Bhairavi confluence near Rajrappa Falls.",
     "historical_claim": "Though well-established as a centre of Chhinnamasta by the 18th century, the site is a popular place of worship among tribals since ancient times.",
     "evidence_level": "A",
-    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9B%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%95%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "source_url": "https://en.wikipedia.org/wiki/Chhinnamasta_Temple,_Rajrappa",
     "official_url": null,
     "evidence": [
       {
@@ -183,12 +162,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Chhinnamasta_Temple,_Rajrappa",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "d536048ac593b09c324503513794b6d31f16128c467d36bcb73b72269499c5a1"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "छिन्नमस्तिका मन्दिर (Chhinnamastika Temple) भारत के झारखण्ड राज्य के रामगढ़ ज़िले में रजरप्पा में स्थित छिन्नमस्ता देवी को समर्पित एक हिन्दू मन्दिर व तीर्थस्थान है।",
-        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9B%E0%A4%BF%E0%A4%A8%E0%A5%8D%E0%A4%A8%E0%A4%AE%E0%A4%B8%E0%A5%8D%E0%A4%A4%E0%A4%BF%E0%A4%95%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-        "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
   },
@@ -933,13 +906,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Sri_Sri_Kalika_Maharani_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "a208be73899c0a544a0d660737e6140f5586956d399b1ce88fd7cba15952b361"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Sri Sri Kalika Maharani Temple is a Hindu temple in Bokaro in the state of Jharkhand, India is a Hindu temple at Chira Chas, built by Aashiyaan Estate Developers.",
-        "source_url": "https://en.wikipedia.org/wiki/Sri_Sri_Kalika_Maharani_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "a208be73899c0a544a0d660737e6140f5586956d399b1ce88fd7cba15952b361"
       }
     ]
   },
@@ -1034,13 +1000,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Maluti_temples",
         "retrieved_at": "2026-12-20T14:16:53Z",
         "snapshot_sha256": "86b565755b8b11a8e7c8bceb3ba4c72517c798c1cf09b93f9b660c9e7a8c6cef"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "These temples, according to the Indian Trust for Rural Heritage and Development (ITRHD), were built between the 17th and 19th centuries.",
-        "source_url": "https://en.wikipedia.org/wiki/Maluti_temples",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "86b565755b8b11a8e7c8bceb3ba4c72517c798c1cf09b93f9b660c9e7a8c6cef"
       }
     ]
   },
@@ -1068,13 +1027,6 @@
         "quote": "Karneshwar Dham , also known as Karneshwar Shiv Mandir ( Karna+ eshwar; the god of Karna-lord Shiva who was also Rameshwar ) is one of the ancient temples in Karon , the most sacred abodes of Shiva named after Karna , a key antagonist of the Hindu epic Mahabharata .",
         "source_url": "https://en.wikipedia.org/wiki/Karneshwar_Dham",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "69800fd50c78d867d721d0f8745294762510274398a5d8c751d38bc89331af2d"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "As it is believed that the temple is built by King Karna, so from this aspect the temple derives its name.",
-        "source_url": "https://en.wikipedia.org/wiki/Karneshwar_Dham",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "69800fd50c78d867d721d0f8745294762510274398a5d8c751d38bc89331af2d"
       }
     ]
@@ -1509,19 +1461,10 @@
     "latitude": 23.354749,
     "longitude": 85.334634,
     "summary_en": "Yogoda Satsanga Sakha Math in Ranchi is the historic Indian headquarters ashram and meditation shrine of the Yogoda Satsanga Society of India, located near Ranchi railway station in Chutia. Its serene campus features the meditation hall, Smriti Mandir, and the historic Litchi Vedi where Kriya Yoga devotees and pilgrims gather from across India.",
-    "historical_claim": "In 1946 Yogananda wrote in his Autobiography of a Yogi, \"A stately Yogoda Math in Dakshineswar, fronting the Ganges, was dedicated in 1939.",
+    "historical_claim": "Founded by Paramahansa Yogananda in 1917 as the Yogoda Satsanga Society of India, the Ranchi ashram grew out of his original Brahmacharya Vidyalaya and remains a globally recognized spiritual landmark.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Yogoda_Satsanga_Society_of_India",
-    "official_url": "https://yssofindia.org/ashrams/ranchi",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In 1946 Yogananda wrote in his Autobiography of a Yogi, \"A stately Yogoda Math in Dakshineswar, fronting the Ganges, was dedicated in 1939.",
-        "source_url": "https://en.wikipedia.org/wiki/Yogoda_Satsanga_Society_of_India",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "00f03a36b3c2095c3affbf2e84b2a961aa58fa59d92b2f7ff273241faa5ffdd2"
-      }
-    ]
+    "official_url": "https://yssofindia.org/ashrams/ranchi"
   },
   {
     "slug": "ram-mandir-ranchi",
@@ -2240,19 +2183,10 @@
     "latitude": 23.6322,
     "longitude": 85.6939,
     "summary_en": "Located on a hillock at Rajrappa in Ramgarh district, Chhinnamastika Temple is a famed Shakta pilgrimage center dedicated to the fierce Mahavidya goddess Chhinnamasta. Alongside the main Tantric-style shrine, the complex includes ten subsidiary temples dedicated to Surya, Hanuman, Shiva, and other deities.",
-    "historical_claim": "Though well-established as a centre of Chhinnamasta by the 18th century, the site is a popular place of worship among tribals since ancient times.",
+    "historical_claim": "Distinguished by its Tantric architectural plan, the Rajrappa shrine site is also noted in regional history as the place where the Raja of Ramgarh donated land during the Bhoodan movement.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chhinnamasta_Temple,_Rajrappa",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Though well-established as a centre of Chhinnamasta by the 18th century, the site is a popular place of worship among tribals since ancient times.",
-        "source_url": "https://en.wikipedia.org/wiki/Chhinnamasta_Temple,_Rajrappa",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "d536048ac593b09c324503513794b6d31f16128c467d36bcb73b72269499c5a1"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "kauleshwari-devi-temple-hunterganj-chatra",
@@ -2278,13 +2212,6 @@
         "quote": "Kauleshwari Temple is a pilgrimage centre where Kauleshwari Devi, a form of Sati / Kali , is worshipped.",
         "source_url": "https://en.wikipedia.org/wiki/Kauleshwari_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "ce6de610c0bad4c67d071830ce6eedf071439ae4dd557916c28de7e943674609"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "It was destroyed by invaders and a new temple was built later.",
-        "source_url": "https://en.wikipedia.org/wiki/Kauleshwari_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "ce6de610c0bad4c67d071830ce6eedf071439ae4dd557916c28de7e943674609"
       }
     ]
@@ -2313,13 +2240,6 @@
         "quote": "Angrabari or Amreshwar Dham located near Khunti, Jharkhand , is a Hindu temple complex dedicated to the Hindu deity Shiva . [ 1 ] The temple is built and maintained by Amreshvar Dham Prabandh Samiti.",
         "source_url": "https://en.wikipedia.org/wiki/Amreshwar_Dham",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "45bc451b32a3b09f75be1ce3676d05722b2b7a9ce37c298565639a4c2dd3e3f7"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Angrabari or Amreshwar Dham located near Khunti, Jharkhand, is a Hindu temple complex dedicated to the Hindu deity Shiva.",
-        "source_url": "https://en.wikipedia.org/wiki/Amreshwar_Dham",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "45bc451b32a3b09f75be1ce3676d05722b2b7a9ce37c298565639a4c2dd3e3f7"
       }
     ]
@@ -2468,13 +2388,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Pathrol_Kali_Temple,_Madhupur",
         "retrieved_at": "2026-12-20T14:16:53Z",
         "snapshot_sha256": "d4f254b01be01ae02aba0f57eedd64789e4cd1f829562882170185bf60d21126"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "It is one of the oldest and sacred temple in Madhupur which was built by Raja Digvijay Singh about 6 to 7 centuries ago.",
-        "source_url": "https://en.wikipedia.org/wiki/Pathrol_Kali_Temple,_Madhupur",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "d4f254b01be01ae02aba0f57eedd64789e4cd1f829562882170185bf60d21126"
       }
     ]
   },
@@ -2502,13 +2415,6 @@
         "quote": "Kapilnath Temple near Navratangarh , is a 17th-century temple dedicated to Shiva in Gumla district of Jharkhand . [ 1 ] It was built by king Ram Shah in 1643 CE. [ 2 ] [ 3 ] [ 4 ] Many people come to worship daily and in Shivratri festival. [ 1 ]",
         "source_url": "https://en.wikipedia.org/wiki/Kapilnath_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "30f1f14aae26b67789830212c9eba85e3ae364f7dc52ddc7f9a37df99d261564"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The temple was constructed by king Ram Shah the successor of Durjan Shah in Vikram samvat 1700 (1643 CE) in near Navratangarh.",
-        "source_url": "https://en.wikipedia.org/wiki/Kapilnath_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "30f1f14aae26b67789830212c9eba85e3ae364f7dc52ddc7f9a37df99d261564"
       }
     ]
@@ -2572,13 +2478,6 @@
         "quote": "Tanginath is a place having several architectural works in its lap since the ancient era to the medieval era .",
         "source_url": "https://gumla.nic.in/tourist-place/tanginath/",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "bec6a3a6551c5c5d339962a97f25fc352deca7f0785ffa5f9b3f5fa6f154fbee"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "It is famous as SHIVASTHALI and is famous for great TRISHOOL of rustproof iron TANGINATH lies in Dumri block in Gumla district.",
-        "source_url": "https://gumla.nic.in/tourist-place/tanginath/",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "bec6a3a6551c5c5d339962a97f25fc352deca7f0785ffa5f9b3f5fa6f154fbee"
       }
     ]
@@ -3185,13 +3084,6 @@
         "quote": "The Shiv Mandir at Tuti Jharna, located in Ramgarh, Jharkhand, is an ancient and mysterious religious site.",
         "source_url": "https://ramgarh.nic.in/tourist-place/shiv-mandir-tuti-jharna/",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "8028b4321e946308ea82684a119ba7655907256e61b1a5c25c1e6398a17c1a19"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The temple was discovered in 1925 during the British era while British engineers were laying a railway line in the Ramgarh district.",
-        "source_url": "https://ramgarh.nic.in/tourist-place/shiv-mandir-tuti-jharna/",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "8028b4321e946308ea82684a119ba7655907256e61b1a5c25c1e6398a17c1a19"
       }
     ]

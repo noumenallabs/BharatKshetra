@@ -24,13 +24,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Mansa_Devi_Temple,_Haridwar",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "d1ed255ffede76dd19a171b6959bb17bb176d04a89aa1036c5179f5fe2824da1"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The temple is known for being the holy abode of Mansa Devi, a form of Shakti and is said to have emerged from the mind of the Lord Shiva.",
-        "source_url": "https://en.wikipedia.org/wiki/Mansa_Devi_Temple,_Haridwar",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "d1ed255ffede76dd19a171b6959bb17bb176d04a89aa1036c5179f5fe2824da1"
       }
     ]
   },
@@ -129,13 +122,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Daksheswar_Mahadev_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "50b705e372862938499e44d8a3e10d126377b82d331857862a61d4a3d4769f41"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The present temple was built by Queen Dhankaur in 1810 and rebuilt in 1962.",
-        "source_url": "https://en.wikipedia.org/wiki/Daksheswar_Mahadev_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "50b705e372862938499e44d8a3e10d126377b82d331857862a61d4a3d4769f41"
       }
     ]
   },
@@ -226,13 +212,6 @@
         "quote": "Every year during Mahashivratri, a fair is held in Tapkeshwar Mahadev temple for over a week.",
         "source_url": "https://en.wikipedia.org/wiki/Tapkeshwar_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "d564440179bbd0a8047ee88619c4dad510b9dfbffbeb0a042dae8cb2b6dcc337"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The temple is on the bank of the Tons River, built on top of a natural cave, which holds the temple's main shivalinga.",
-        "source_url": "https://en.wikipedia.org/wiki/Tapkeshwar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "d564440179bbd0a8047ee88619c4dad510b9dfbffbeb0a042dae8cb2b6dcc337"
       }
     ]
@@ -373,13 +352,6 @@
         "quote": "Tungnath Temple ( IAST :tuņgnāth) is one of the highest Shiva temples in the world [ 1 ] and is the highest of the five Panch Kedar temples located in the Rudraprayag district , in the Indian state of Uttarakhand .",
         "source_url": "https://en.wikipedia.org/wiki/Tungnath",
         "retrieved_at": "2026-12-20T14:16:53Z",
-        "snapshot_sha256": "88cfae9570a4ec3f57dbc638393596fda4a00a73c8c6837d32cc223b2c8545de"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The Panch Kedar Temples are constructed in the North-Indian Himalayan Temple \"Katyuri\" architecture with the Kedarnath, Tungnath and Madhyamaheshwar temples looking similar.",
-        "source_url": "https://en.wikipedia.org/wiki/Tungnath",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "88cfae9570a4ec3f57dbc638393596fda4a00a73c8c6837d32cc223b2c8545de"
       }
     ]
@@ -692,13 +664,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Surkanda_Devi",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "94a9f8d18ddff47fc0dc251a10362aab322c730d08f68d0ba17b8d521781423b"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "According to Hindu mythology, Sati, the daughter of King Daksha and consort of Shiva, self-immolated during a sacrificial ritual ( yajna ) conducted by her father after he insulted Shiva.",
-        "source_url": "https://en.wikipedia.org/wiki/Surkanda_Devi",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "94a9f8d18ddff47fc0dc251a10362aab322c730d08f68d0ba17b8d521781423b"
       }
     ]
   },
@@ -727,13 +692,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Chandrabadani_Devi",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "56ed6888380889c3d27547bdf2991d7f927a6ca4bd886d8b4dfb0c3b6869e6c9"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Chandrabadani is a Siddhpeeth temple located on the border of Devaprayag and Pratapnagar tehsils.",
-        "source_url": "https://en.wikipedia.org/wiki/Chandrabadani_Devi",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "56ed6888380889c3d27547bdf2991d7f927a6ca4bd886d8b4dfb0c3b6869e6c9"
       }
     ]
   },
@@ -761,13 +719,6 @@
         "quote": "The hill temple of Kalinka is situated in Bironkhal block of Pauri Garhwal district , Uttarakhand in northern India.",
         "source_url": "https://en.wikipedia.org/wiki/Kalinka_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "6f1ea1d9a318db01f1e468a6ab3eb2404e3f802cd50917e27afe2e35ccbf65a4"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The temple complex lies close to the border with the Almora district and is dedicated to Goddess Kali.",
-        "source_url": "https://en.wikipedia.org/wiki/Kalinka_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "6f1ea1d9a318db01f1e468a6ab3eb2404e3f802cd50917e27afe2e35ccbf65a4"
       }
     ]
@@ -843,13 +794,6 @@
         "quote": "The earliest evidence of structural activity at Lakhamandal goes back to circa 5th-8th century CE, on the basis of bricks structure noticed below stones build the pyramidal structure.",
         "source_url": "https://en.wikipedia.org/wiki/Lakhamandal",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "e3d2225f9f8e2965e6236b75a85aa213e9e1aad2001d0a9fa376184b40c7c824"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "This NAGARA style temple of Lord Shiva was built in circa 12th - 13th century CE.",
-        "source_url": "https://en.wikipedia.org/wiki/Lakhamandal",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "e3d2225f9f8e2965e6236b75a85aa213e9e1aad2001d0a9fa376184b40c7c824"
       }
     ]
@@ -1062,13 +1006,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Garjiya_Devi",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "283f3f7d2258fa37dd555e7505a08be472bd19c4fd270cf5798eeb864d9dea6f"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Garjiya Mata Temple is a Hindu shrine dedicated to the Goddess Garjiya, believed to be the reincarnation of Goddess Parvati.",
-        "source_url": "https://en.wikipedia.org/wiki/Garjiya_Devi",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "283f3f7d2258fa37dd555e7505a08be472bd19c4fd270cf5798eeb864d9dea6f"
       }
     ]
   },
@@ -1188,13 +1125,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Madhyamaheshwar",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "16db3d8365c0846e29a560c64dce1415de494055d65326b22968b5203a508a91"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The Panch Kedar Temples are constructed in the North-Indian Himalayan Temple architecture with the Kedarnath, Tungnath and Madhyamaheshwar temples looking similar.",
-        "source_url": "https://en.wikipedia.org/wiki/Madhyamaheshwar",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "16db3d8365c0846e29a560c64dce1415de494055d65326b22968b5203a508a91"
       }
     ]
   },
@@ -1277,13 +1207,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Kedarnath_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "12d03dd1523675365ba7ec6913ecb5e339b434829c4af498adb12d532b0d51c8"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "One of the earliest references to Kedarnath occurs in the Skanda Purana (c. 7th-8th century), which contains a story describing the origin of the Ganges river.",
-        "source_url": "https://en.wikipedia.org/wiki/Kedarnath_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "12d03dd1523675365ba7ec6913ecb5e339b434829c4af498adb12d532b0d51c8"
       }
     ]
   },
@@ -1349,13 +1272,6 @@
         "quote": "Each year on 15 June a large mela (fair) known as Kainchi Dham Mela is organised to commemorate the foundation day of the temple in 1964.",
         "source_url": "https://en.wikipedia.org/wiki/Kainchi_Dham",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "294dfca234c7c0c059ff74df0793e00ecda2419773ccd024b49b7cc75f2b0600"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The complex includes a temple dedicated to Hanuman, which was consecrated on 15 June 1964, and Kainchi subsequently became the principal ashram of Neem Karoli Baba, in his later years.",
-        "source_url": "https://en.wikipedia.org/wiki/Kainchi_Dham",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "294dfca234c7c0c059ff74df0793e00ecda2419773ccd024b49b7cc75f2b0600"
       }
     ]
@@ -1554,13 +1470,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Baleshwar_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "9d273d31eff482c5313531fbc609b5469555b5d92a72c61d46c0abc41e74222f"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "It is believed to have been built in 13th century AD (1390 AD) by Garud Gyan Chand.",
-        "source_url": "https://en.wikipedia.org/wiki/Baleshwar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "9d273d31eff482c5313531fbc609b5469555b5d92a72c61d46c0abc41e74222f"
       }
     ]
   },
@@ -1653,13 +1562,6 @@
         "quote": "The Rudranath Temple is believed to be established by the Pandavas , of the Hindu epic Mahabharata .",
         "source_url": "https://en.wikipedia.org/wiki/Rudranath",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "97a1e1e7832de31625be3e2ee5398fff5c20bdfb22675654ff1bd64274a171ee"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Rudranath Temple ( Sanskrit: रुद्रनाथ ) is a Hindu temple dedicated to Shiva, located in the Garhwal Himalayan mountains in Uttarakhand, India.",
-        "source_url": "https://en.wikipedia.org/wiki/Rudranath",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "97a1e1e7832de31625be3e2ee5398fff5c20bdfb22675654ff1bd64274a171ee"
       }
     ]
@@ -1913,13 +1815,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Mahasu_Devta_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "6e92621020b93f151bd78d2791d316311556c96fb009c92ba751559f15fa5343"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The original mulaprasada (main shrine) dates to the 9th–10th century CE.",
-        "source_url": "https://en.wikipedia.org/wiki/Mahasu_Devta_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "6e92621020b93f151bd78d2791d316311556c96fb009c92ba751559f15fa5343"
       }
     ]
   },
@@ -1985,13 +1880,6 @@
         "quote": "Baijnath Temple Complex is a cluster of 18 Hindu temples which are situated in the town of Baijnath in Uttarakhand , India.",
         "source_url": "https://en.wikipedia.org/wiki/Baijnath_Temple_Complex",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "f156967bc460bf9d3a6c34f29facbb0c7a86dc6f2fcb4db792247278aa425680"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Several inscriptions dating back to 1202 CE have been found in the Temple complex.",
-        "source_url": "https://en.wikipedia.org/wiki/Baijnath_Temple_Complex",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "f156967bc460bf9d3a6c34f29facbb0c7a86dc6f2fcb4db792247278aa425680"
       }
     ]
@@ -2199,13 +2087,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Dhari_Devi",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "779d4cec77deb04797befcf4da79b80f0ca84a7d208036138d3746a56965beb7"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "On June 16, 2013 the original temple of the goddess was removed and shifted to the concrete platform at a height of about 611 metres from the Alaknanda river, to give way to the construction of the 330 MW Alaknanda Hydro Electric Dam built by Alaknanda Hydro Power Company Ltd (AHPCL), a subsidiary of infrastructure major.",
-        "source_url": "https://en.wikipedia.org/wiki/Dhari_Devi",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "779d4cec77deb04797befcf4da79b80f0ca84a7d208036138d3746a56965beb7"
       }
     ]
   },
@@ -2336,13 +2217,6 @@
         "quote": "Bindeshwar Mahadev Temple , also known as Binsar Devta or simply Binsar , is an ancient Hindu rock temple dedicated to Lord Shiva , worshipped as Bindeshwar , a popular deity in this region .",
         "source_url": "https://en.wikipedia.org/wiki/Binsar_Mahadev",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "9ff7008f18e334ede7021a7ef26657d63edc5370a5c6cdd39857a9d8d364c29e"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The temple is believed to have been constructed by Maharaja Prithu in memory of his father, Bindu in the 9th/10th century.",
-        "source_url": "https://en.wikipedia.org/wiki/Binsar_Mahadev",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "9ff7008f18e334ede7021a7ef26657d63edc5370a5c6cdd39857a9d8d364c29e"
       }
     ]
@@ -2808,15 +2682,7 @@
     "historical_claim": "Dedicated in the regional Garhwali Shakta tradition honoring Surkanda Devi, one of the revered Siddhpeeths of the Dehradun–Tehri hill belt.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Surkanda_Devi",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "source_url": "https://en.wikipedia.org/wiki/Surkanda_Devi",
-        "quote": "According to Hindu mythology, Sati, the daughter of King Daksha and consort of Shiva, self-immolated during a sacrificial ritual ( yajna ) conducted by her father after he insulted Shiva.",
-        "retrieved_at": "2026-12-21T18:14:47Z"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "pahalwan-baba-temple-dehradun",
@@ -3851,13 +3717,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Purnagiri_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "105c5b52b13a8483355fb09be6e8c96c998e722ef88476dad558815b779dddb0"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The 1816 Treaty of Sugauli established the Kali (Sharda) River as the border with Nepal and placed the Purnagiri area under British Kumaon.",
-        "source_url": "https://en.wikipedia.org/wiki/Purnagiri_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "105c5b52b13a8483355fb09be6e8c96c998e722ef88476dad558815b779dddb0"
       }
     ]
   },
@@ -4192,13 +4051,6 @@
         "quote": "BadhanGarhi name made by Two words combination one is Badhan and another one is Garhi, where Badhan Name meaning is Maa kali and Lord Shiva Temple and Garhi Mean Peak or height.",
         "source_url": "https://en.wikipedia.org/wiki/Badhangarhi_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "8d1e80be250adde183044a199e476dd9fc68adbefd5216b8003287cd94e37eec"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Similarly, in the war of 1670 Baz Bahadur Chand invaded Badhangarh in the Pindar valley and to commemorate his victory, he took away the idol of the Goddess Nanda Devi which was established in the Badhangarhi temple and enshrined that in a temple at the old fort of Almora, which G.W.",
-        "source_url": "https://en.wikipedia.org/wiki/Badhangarhi_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "8d1e80be250adde183044a199e476dd9fc68adbefd5216b8003287cd94e37eec"
       }
     ]

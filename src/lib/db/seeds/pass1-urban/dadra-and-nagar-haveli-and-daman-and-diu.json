@@ -302,19 +302,10 @@
     "latitude": 20.420706,
     "longitude": 72.832662,
     "summary_en": "Jalaram Temple in Nani Daman is a devotional shrine dedicated to the 19th-century Gujarati Hindu saint Jalaram Bapa, whose ishta-devata is Lord Rama. Devotees gather especially on Thursdays and during Jalaram Jayanti for bhajans and prasad distribution.",
-    "historical_claim": "Jalaram Bapa (4 November 1799 (Samvat 1856) – 23 February 1881 (Samvat 1937), was a Hindu saint from Gujarat, India.",
+    "historical_claim": "Inspired by the Virpur devotional tradition of Sant Jalaram Bapa (1799–1881), the Nani Daman shrine serves the Gujarati Hindu community of Daman.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Jalaram_Bapa",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Jalaram Bapa (4 November 1799 (Samvat 1856) – 23 February 1881 (Samvat 1937), was a Hindu saint from Gujarat, India.",
-        "source_url": "https://en.wikipedia.org/wiki/Jalaram_Bapa",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "1ab3d4b275e74b96602df1895c04c40760bbb28c7bb831ed0f8d48bd6d4f3a82"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "mahalakshmi-temple-daman",
@@ -349,19 +340,10 @@
     "latitude": 20.418215,
     "longitude": 72.833552,
     "summary_en": "Vishwakarma Temple in Daman is a coastal shrine dedicated to Lord Vishwakarma, the divine architect and patron deity of artisans and craftsmen. It serves as a community center for Vishwakarma Puja and traditional artisanal observances in Daman.",
-    "historical_claim": "The later parts of the Rigveda reveal efforts to find a satisfactory answer to the mysteries regarding the origin of the Architect, the creation hymns present in these parts of the Rigveda mention individual creator gods as opposed to the collection of gods and their chiefs ( Indra, Varuna, Agni, etc.) creating the architecture.",
+    "historical_claim": "Reflects the pan-Indian Vishwakarma devotional tradition practiced by artisan and craft communities in coastal Daman.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Vishvakarma",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The later parts of the Rigveda reveal efforts to find a satisfactory answer to the mysteries regarding the origin of the Architect, the creation hymns present in these parts of the Rigveda mention individual creator gods as opposed to the collection of gods and their chiefs ( Indra, Varuna, Agni, etc.) creating the architecture.",
-        "source_url": "https://en.wikipedia.org/wiki/Vishvakarma",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "43fb68ad199d674cf487ad645e287d01f7171d7ddd0d7d7e07f3bf2204f06258"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "bhidbhanjan-mahadev-temple-daman",

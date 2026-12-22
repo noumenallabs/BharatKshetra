@@ -106,13 +106,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Lainingthou_Sanamahi_Kiyong",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "44d42c7ce07dc997951cf9fcbd4139f3caa01d7b22e700195e2edd03efabe117"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "As of March 2012, the construction cost reached ₹ 2 crore (equivalent to ₹ 4.1 crore or US$440,000 in 2026) and the then estimation of net cost was around ₹ 3 crore (equivalent to ₹ 6.2 crore or US$660,000 in 2026).",
-        "source_url": "https://en.wikipedia.org/wiki/Lainingthou_Sanamahi_Kiyong",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "44d42c7ce07dc997951cf9fcbd4139f3caa01d7b22e700195e2edd03efabe117"
       }
     ]
   },
@@ -159,13 +152,6 @@
         "quote": "Ancient Meitei literature records that the rulers of the Moirang clan (Moirang Yek Salai ) derived their sovereign legitimacy directly from their role as chief patrons of the deity Thangjing.",
         "source_url": "https://en.wikipedia.org/wiki/Thangjing_Temple,_Moirang",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "545469cee5544f6fcdd268843d1cc9e25e4690d68b42bc8b89a3ad4c009bcd44"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The Temple of Thangjing preserves and displays the royal attires of the 12th-century kings of the Moirang dynasty.",
-        "source_url": "https://en.wikipedia.org/wiki/Thangjing_Temple,_Moirang",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "545469cee5544f6fcdd268843d1cc9e25e4690d68b42bc8b89a3ad4c009bcd44"
       }
     ]

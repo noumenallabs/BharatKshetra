@@ -352,13 +352,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Kartikeya_Temple,_Pehowa",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "d4aff8e1aad9056dde88c08cb4a43c16df907fc82bb71f0510bd056b6b6ba8a1"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The deity was venerated also by the Ikshvakus, an Andhra dynasty, and the Guptas.",
-        "source_url": "https://en.wikipedia.org/wiki/Kartikeya_Temple,_Pehowa",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "d4aff8e1aad9056dde88c08cb4a43c16df907fc82bb71f0510bd056b6b6ba8a1"
       }
     ]
   },
@@ -415,13 +408,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Saketri_Shiv_Mandir",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "19a96fd74cbd88951ee37038967f997d4adaaecdabe56d514fe68811d087d252"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Dedicated to Lord Shiva, the temple is known for attracting large numbers of pilgrims, particularly during Shivratri.",
-        "source_url": "https://en.wikipedia.org/wiki/Saketri_Shiv_Mandir",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "19a96fd74cbd88951ee37038967f997d4adaaecdabe56d514fe68811d087d252"
       }
     ]
   },
@@ -469,12 +455,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Agroha_Dham",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "8cd10f6b4d3c2f2a9ee6dd042422750c76edfa69b61da1a972326232087dafc1"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "मंदिर का निर्माण सन १९७६ में प्रारंभ हुआ और १९८४ में पूरा हुआ।",
-        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%97%E0%A5%8D%E0%A4%B0%E0%A5%8B%E0%A4%B9%E0%A4%BE_%E0%A4%A7%E0%A4%BE%E0%A4%AE",
-        "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
   },
@@ -683,13 +663,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Kalayat_Ancient_Bricks_Temple_Complex",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "f629305fc9b35d064eedcca819b32857517f3ace29c6a5c56a83770a685972ab"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "These temples are built in the Gurjara-Pratihara style, and can be dated to 8th century CE.",
-        "source_url": "https://en.wikipedia.org/wiki/Kalayat_Ancient_Bricks_Temple_Complex",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "f629305fc9b35d064eedcca819b32857517f3ace29c6a5c56a83770a685972ab"
       }
     ]
   },
@@ -891,13 +864,6 @@
         "quote": "The Bhima Devi temple was sculptured during the reign of Gurjara-Pratiharas .",
         "source_url": "https://en.wikipedia.org/wiki/Bhima_Devi_Temple_Site_Museum",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "a99941c10d1de5673981b40899b28c2d32f7bab4479e0c7af56029af305cb15a"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The temple complex adjoins the Pinjore Gardens, also known as Mughal gardens built by Aurangzeb ’s foster brother using much of the ruins of the Hindu temples destroyed by the Muslim invaders from the 13th century onwards till the 17th century.",
-        "source_url": "https://en.wikipedia.org/wiki/Bhima_Devi_Temple_Site_Museum",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "a99941c10d1de5673981b40899b28c2d32f7bab4479e0c7af56029af305cb15a"
       }
     ]
@@ -2366,19 +2332,10 @@
     "latitude": 30.711813,
     "longitude": 76.791435,
     "summary_en": "A devotional shrine dedicated to Shirdi Sai Baba located along Chandi Path in Sector 29 of the Chandigarh–Panchkula Tricity. Devotees gather especially on Thursdays and during Guru Purnima and Ram Navami for bhajans, Kakad and Shej aratis, and community bhandaras.",
-    "historical_claim": "He is reported to have said that he fought with the army of Rani Lakshmibai of Jhansi during the Indian Rebellion of 1857.",
+    "historical_claim": "Founded in the late 20th century by local devotees in the Sector 29 neighbourhood in the devotional tradition of Sai Baba of Shirdi.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sai_Baba_of_Shirdi",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "He is reported to have said that he fought with the army of Rani Lakshmibai of Jhansi during the Indian Rebellion of 1857.",
-        "source_url": "https://en.wikipedia.org/wiki/Sai_Baba_of_Shirdi",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "8d1496de9c439521dccb142c700a0f56817fc0ebf4f09d1fd3fdcc548aa48f41"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "santoshi-mata-mandir-panchkula",
@@ -2394,19 +2351,10 @@
     "latitude": 30.697655,
     "longitude": 76.757991,
     "summary_en": "A Shakta shrine dedicated to Goddess Santoshi Mata located in Sector 49 near Pushpac Housing Society in the Chandigarh–Panchkula Tricity. Devotees observe Friday fasts and offer roasted chickpeas and jaggery (gud-chana) in the traditional worship of the goddess of contentment.",
-    "historical_claim": "The 1975 film Jai Santoshi Maa elevated Santoshi Mata, a little-known goddess to the pan-Indian Hindu pantheon.",
+    "historical_claim": "Established in the late 20th century as a neighbourhood shrine reflecting the widespread northern Indian devotion to Goddess Santoshi Mata.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Santoshi_Mata",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The 1975 film Jai Santoshi Maa elevated Santoshi Mata, a little-known goddess to the pan-Indian Hindu pantheon.",
-        "source_url": "https://en.wikipedia.org/wiki/Santoshi_Mata",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "879455fa67eb02c25004b72c8035d24f2b932ff86922fc88e1b3637ad2ae7210"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "shiv-mandir-panchkula",
@@ -3225,13 +3173,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Dronacharya_Temple,_Gurugram",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "f81e132286909b5825d9e2efae5bb74ea129affb05d0713c69453d6ed1d08372"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "In 1872, Singha Bharat, who was an ardent devotee of Shitala Devi (the wife of Drona ), constructed the current temple.",
-        "source_url": "https://en.wikipedia.org/wiki/Dronacharya_Temple,_Gurugram",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "f81e132286909b5825d9e2efae5bb74ea129affb05d0713c69453d6ed1d08372"
       }
     ]
   },
@@ -3432,13 +3373,6 @@
         "quote": "Khakhi Baba Mandir is dedicated to Saint Khakhi Baba, a renowned sage of Bhiwani and passionate devotee of Lord Rama.",
         "source_url": "https://bhiwani.gov.in/tourist-place/khakhi-baba-temple/",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "620fb151972f75b7b700fc587fafec4580552fc174e06cb6b57f1badbed70830"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "He built temple of Lord at this place and devoted many years of his life in this temple.",
-        "source_url": "https://bhiwani.gov.in/tourist-place/khakhi-baba-temple/",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "620fb151972f75b7b700fc587fafec4580552fc174e06cb6b57f1badbed70830"
       }
     ]

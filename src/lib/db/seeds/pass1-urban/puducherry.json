@@ -24,13 +24,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Manakula_Vinayagar_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "a091b8f8703214a1bc6e5fa4c751b4b5cddcf3cdea406fcc5d4eabd198663ef8"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The Manakula Vinayagar Temple, in Puducherry, is a temple, dedicated to the Hindu god Ganesha.",
-        "source_url": "https://en.wikipedia.org/wiki/Manakula_Vinayagar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "a091b8f8703214a1bc6e5fa4c751b4b5cddcf3cdea406fcc5d4eabd198663ef8"
       }
     ]
   },
@@ -59,13 +52,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Vedapureeswarar_Temple,_Pondicherry",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "24ec73d67d4f7e38323d91cf9b49b4797ed88747f572e9d4fe6770867fa9dfac"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Constructed in the Dravidian style of architecture, the temple is destroyed by French troops and Indian subcontinental peoples in religious riots between Hindus and Christians in 1748 CE.",
-        "source_url": "https://en.wikipedia.org/wiki/Vedapureeswarar_Temple,_Pondicherry",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "24ec73d67d4f7e38323d91cf9b49b4797ed88747f572e9d4fe6770867fa9dfac"
       }
     ]
   },
@@ -93,13 +79,6 @@
         "quote": "Dharbaranyeswarar Temple , also known as Tirunallar Saniswaran Temple , is a Hindu temple to the deity Shiva , in Thirunallar village of the Karaikal district, in the Union territory of Puducherry, southeastern India.",
         "source_url": "https://en.wikipedia.org/wiki/Tirunallar_Dharbaranyeswarar_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "6203733852af8035cece43b62352e25c3cc21bd12f69e6fb90423a66d6e30799"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The present masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Vijayanagar rulers.",
-        "source_url": "https://en.wikipedia.org/wiki/Tirunallar_Dharbaranyeswarar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "6203733852af8035cece43b62352e25c3cc21bd12f69e6fb90423a66d6e30799"
       }
     ]
@@ -2549,13 +2528,6 @@
         "quote": "Aayiram Kaliamman Temple is an ancient temple in Tirumalairayanpattinam (T.R.Pattinam).",
         "source_url": "https://en.wikipedia.org/wiki/Aayiram_Kaliamman_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "b5dcf5572a853375b6ff1a753ad9bb1a6a7dfe091434efc7dc21bde8e7ba163e"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The palm leaf inscription indicated that this deity has to be worshipped with 1000 items daily.",
-        "source_url": "https://en.wikipedia.org/wiki/Aayiram_Kaliamman_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "b5dcf5572a853375b6ff1a753ad9bb1a6a7dfe091434efc7dc21bde8e7ba163e"
       }
     ]

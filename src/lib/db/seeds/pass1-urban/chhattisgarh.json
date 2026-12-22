@@ -115,13 +115,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "44e246bf1bb03cde114679b5af50fb7303d359c838bafa6d685c2880e58419ab"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Built in the 12–13th century, the temple is dedicated to the Goddess Mahamaya.",
-        "source_url": "https://en.wikipedia.org/wiki/Mahamaya_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "44e246bf1bb03cde114679b5af50fb7303d359c838bafa6d685c2880e58419ab"
       }
     ]
   },
@@ -149,13 +142,6 @@
         "quote": "Rajiv Lochan Temple is a temple located in Rajim , in the Indian state of Chhattisgarh . [ 1 ] It is dated to the 8th century CE.",
         "source_url": "https://en.wikipedia.org/wiki/Rajiv_Lochan_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "498f9cb3cb1e45dc162d42a4f1ee12f69f992b6441b5c227604b3a7950733938"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The second inscription, dated 1145 CE refers to a temple built by the mythical king Jagat Pal.",
-        "source_url": "https://en.wikipedia.org/wiki/Rajiv_Lochan_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "498f9cb3cb1e45dc162d42a4f1ee12f69f992b6441b5c227604b3a7950733938"
       }
     ]
@@ -231,13 +217,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Danteshwari_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "746e7616ea660244c4e8685b85e7c2a35160e3a1d5660a4e35d2f2d2dd5a8922"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The Danteshwari temple was built in the 14th Century.",
-        "source_url": "https://en.wikipedia.org/wiki/Danteshwari_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "746e7616ea660244c4e8685b85e7c2a35160e3a1d5660a4e35d2f2d2dd5a8922"
       }
     ]
   },
@@ -284,13 +263,6 @@
         "quote": "Bhoramdeo temple, built of stone, and dated to the 11th century, [ 7 ] which is older than the Khajuraho Group of temples [ 8 ] is considered an \"outstanding structure\".",
         "source_url": "https://en.wikipedia.org/wiki/Bhoramdeo_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "5ab87155846565d23eec3039894898228d32b836344592c03450a0546a8ddb0f"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "It was built in 1349 during the reign of Ramchandra Deo of the Naga dynasty of Kawardha and has a unique Shiva Linga erected over 16 pillars.",
-        "source_url": "https://en.wikipedia.org/wiki/Bhoramdeo_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "5ab87155846565d23eec3039894898228d32b836344592c03450a0546a8ddb0f"
       }
     ]
@@ -405,13 +377,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Dhumnath_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "7375001f9bb6e767dce3842d1412d95aa3d094c9d61f758c3c306aadc478fde3"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "It features a curvilinear shikhara (temple tower) in the Nagara style.",
-        "source_url": "https://en.wikipedia.org/wiki/Dhumnath_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "7375001f9bb6e767dce3842d1412d95aa3d094c9d61f758c3c306aadc478fde3"
       }
     ]
   },
@@ -496,13 +461,6 @@
         "quote": "Indal Deul Temple (also known as Andal Deul Temple ) is a Hindu temple in Kharod , Chhattisgarh.",
         "source_url": "https://en.wikipedia.org/wiki/Indal_Deul_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "593f71561b9c3fd4124692029b10a1cb02a7dae7baadc990790bfe0e8b79c566"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The temple is a 7th-century brick and stucco structure, likely built by Maharaja Indrabala of the Panduvamshis of Dakshina Kosala.",
-        "source_url": "https://en.wikipedia.org/wiki/Indal_Deul_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "593f71561b9c3fd4124692029b10a1cb02a7dae7baadc990790bfe0e8b79c566"
       }
     ]
@@ -607,13 +565,6 @@
         "quote": "Mama Bhanja Temple is a temple in Barsur, Chhattisgarh .",
         "source_url": "https://en.wikipedia.org/wiki/Mama_Bhanja_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "786fc937418bac5d7c59acaa69f0aea58003853965d74f60ef8189d9e116c327"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The temple is dedicated to God Shiva.",
-        "source_url": "https://en.wikipedia.org/wiki/Mama_Bhanja_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "786fc937418bac5d7c59acaa69f0aea58003853965d74f60ef8189d9e116c327"
       }
     ]
@@ -1095,12 +1046,6 @@
         "source_url": "https://rajnandgaon.nic.in/en/tourist-place/maa-bamleshwari-temple/",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "d986640eb1519fc040d09c70dacfcba29676772b367be5eefd55e42bd6f35b42"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "लोकमतानुसार अब २२०० वर्ष पूर्व डोंगरगढ प्राचीन नाम कामाख्या नगरी में राजा वीरसेन का शासन था जो कि निःसंतान थे।",
-        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%AE%E0%A5%8D%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-        "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
   },
@@ -1174,13 +1119,6 @@
         "quote": "Mahadev Temple is a Hindu temple to Shiva , located in Deobaloda in the Indian state of Chhattisgarh , built in the Kalchuri era. [ 1 ] The temple is a protected monument under the Archaeological Survey of India .",
         "source_url": "https://en.wikipedia.org/wiki/Mahadev_Temple%2C_Deobaloda",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "78b951df658da07a9ce2f748ed52a7e23b0205c4bc32a6acd71661510920d052"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "It is an ancient temple built by Kalchuris during the 13th century CE.",
-        "source_url": "https://en.wikipedia.org/wiki/Mahadev_Temple%2C_Deobaloda",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "78b951df658da07a9ce2f748ed52a7e23b0205c4bc32a6acd71661510920d052"
       }
     ]
@@ -1343,13 +1281,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Ramachandra_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "1f547f2adcf0d104768a4fca8382fc5d53c4c497c717643f99a60b5a4a9c1c3d"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Alexander Cunningham states, in his 1884 report that the temple had been built by Govind Lal, a merchant about 250 or 400 years ago.",
-        "source_url": "https://en.wikipedia.org/wiki/Ramachandra_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "1f547f2adcf0d104768a4fca8382fc5d53c4c497c717643f99a60b5a4a9c1c3d"
       }
     ]
   },
@@ -1404,13 +1335,6 @@
         "quote": "Madwa Mahal Temple is a temple in Chhattisgarh .",
         "source_url": "https://en.wikipedia.org/wiki/Madwa_Mahal_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "3d3841f0ffbd7472661e09a5c99036963f67cc5087225ed78ec0352098dbfc47"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "According to an inscription within the mandapa, the temple is dated to 1349 CE.",
-        "source_url": "https://en.wikipedia.org/wiki/Madwa_Mahal_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "3d3841f0ffbd7472661e09a5c99036963f67cc5087225ed78ec0352098dbfc47"
       }
     ]
@@ -1496,13 +1420,6 @@
         "quote": "Siddheshwar Temple is a temple located in Palari, in the Indian state of Chhattisgarh .",
         "source_url": "https://en.wikipedia.org/wiki/Siddheshwar_Mandir%2C_Palari",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "d878132568cfecfc9271d9b7279a9e92f18d2a76b59f7b6a2990aea94a6db020"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "From the style of its architecture, it is inferred that this temple was constructed about fifty years after the Lakshmana Temple at Sirpur, which is dated 595–605.",
-        "source_url": "https://en.wikipedia.org/wiki/Siddheshwar_Mandir%2C_Palari",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "d878132568cfecfc9271d9b7279a9e92f18d2a76b59f7b6a2990aea94a6db020"
       }
     ]
@@ -3235,13 +3152,6 @@
         "quote": "In 2020, the Chief minister of Chhattisgarh, Shri Bhupesh Baghel, laid the foundation stone for the expansion of the temple few days before the foundation stone of the Ram temple in Ayodhya was laid. [ 3 ] He said that the ancient Mata Kaushalya temple will be given a magnificent look while keeping its original form intact. [ 2 ]",
         "source_url": "https://en.wikipedia.org/wiki/Mata_Kaushalya_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "ae592ea4625d3dc9ec86a5dd910e92e4eec6337020b6dbcc0ea1d15b5f82d4f7"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Mata Kaushalya temple is a Hindu temple, dedicated to Mata Kaushalya, mother of Lord Ram.",
-        "source_url": "https://en.wikipedia.org/wiki/Mata_Kaushalya_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "ae592ea4625d3dc9ec86a5dd910e92e4eec6337020b6dbcc0ea1d15b5f82d4f7"
       }
     ]

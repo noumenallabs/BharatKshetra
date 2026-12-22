@@ -24,13 +24,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Hanuman_Tok",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "428bd285889cc3924742224671bf08b15586493b560570277d2935317939e2d2"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "In 1950, a bureaucrat, Appaji Pant, built the temple over the stone.",
-        "source_url": "https://en.wikipedia.org/wiki/Hanuman_Tok",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "428bd285889cc3924742224671bf08b15586493b560570277d2935317939e2d2"
       }
     ]
   },
@@ -112,13 +105,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Shri_Viswa_Vinayaka_Mandir_Rhenock",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "02be2c099f0007e59ba4d933af28b4c025b3a3443133da1d02cd1984e354b0df"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The mandir has been constructed on land where previously the Radha Krishna Mandir stood.",
-        "source_url": "https://en.wikipedia.org/wiki/Shri_Viswa_Vinayaka_Mandir_Rhenock",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "02be2c099f0007e59ba4d933af28b4c025b3a3443133da1d02cd1984e354b0df"
       }
     ]
   },
@@ -193,13 +179,6 @@
         "quote": "Thakurbari Temple ( Nepali : ठाकुरबारी मन्दिर ) is a Hindu temple located in Gangtok , Sikkim , India , in the heart of the town.",
         "source_url": "https://en.wikipedia.org/wiki/Thakurbari_Temple,_Gangtok",
         "retrieved_at": "2026-12-20T14:15:35Z",
-        "snapshot_sha256": "15377900bb05f9cacc9b3b3adbc02e9675da521b409f2dfa1029447a517de4a9"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "It is one of the oldest Hindu temples in Sikkim built on land donated by the erstwhile Chogyal of Sikkim in 1935.",
-        "source_url": "https://en.wikipedia.org/wiki/Thakurbari_Temple,_Gangtok",
-        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "15377900bb05f9cacc9b3b3adbc02e9675da521b409f2dfa1029447a517de4a9"
       }
     ]

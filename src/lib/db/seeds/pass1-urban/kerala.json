@@ -347,13 +347,6 @@
         "quote": "The Rama idol is believed to be worshipped by Shri Krishna at Dwarka . After Krishna's ascension to heaven, this idol was immersed into the sea. Years later, a fishermen found the idol while fishing.",
         "source_url": "https://en.wikipedia.org/wiki/Thriprayar_Temple",
         "retrieved_at": "2026-12-20T09:16:45Z"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Thirupurayar pronounced as 'Triprayar' during the course of time (decades Or centuries) This canal later developed as Inland Water Route in end of 18th Century.",
-        "source_url": "https://en.wikipedia.org/wiki/Thriprayar_Temple",
-        "retrieved_at": "2026-12-21T17:05:33Z",
-        "snapshot_sha256": "2cc3005af7af58df2bb7db5cf0ddb49ac5d3e7c94bb1b0ed9cd65cde32b9bd1e"
       }
     ]
   },
@@ -409,13 +402,6 @@
         "quote": "Even today, all Kalaripayattu artists seek the blessings of the deity before their debut due to the association of Lokanarkavu Temple with legendary hero thacholi othenan.",
         "source_url": "https://en.wikipedia.org/wiki/Lokanarkavu_Temple",
         "retrieved_at": "2026-12-20T09:16:45Z"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Lokanarkavu Temple is an ancient Hindu temple dedicated to goddess Durga devi situated in Memunda, 4 km from Vatakara, in Kozhikode District of Kerala state of south India.",
-        "source_url": "https://en.wikipedia.org/wiki/Lokanarkavu_Temple",
-        "retrieved_at": "2026-12-21T17:05:33Z",
-        "snapshot_sha256": "6a1ea2d288b30d74476aece32d7ad0b07535d9ffdfed326ff6acc129d6c2aa78"
       }
     ]
   },
@@ -2291,12 +2277,6 @@
         "quote": "The Seetha Devi temple of Pulpally was constructed by Sri Pazhassi Raja in the 18th century. He managed the temple for many years. The meetings and discussions with his army chieftains were held in the courtyard of this temple.",
         "source_url": "https://en.wikipedia.org/wiki/Seetha_Devi_Temple",
         "retrieved_at": "2026-12-20T09:16:48Z"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "The Seetha Devi temple of Pulpally was constructed by Sri Pazhassi Raja in the 18th century.",
-        "source_url": "https://en.wikipedia.org/wiki/Seetha_Devi_Temple",
-        "retrieved_at": "2026-12-21T17:21:58Z"
       }
     ]
   },
@@ -3956,13 +3936,6 @@
         "quote": "The temple was built in 1981 by late Mr. N Reghunatha Menon, a prominent and pious person who lived in the town of Kalamassery.",
         "source_url": "https://en.wikipedia.org/wiki/Kalamassery_Mahaganapathy_Temple",
         "retrieved_at": "2026-12-20T09:16:49Z"
-      },
-      {
-        "field": "historical_claim",
-        "quote": "Kalamassery Mahaganapathy Temple ( Malayalam: കളമശ്ശേരി മഹാഗണപതി ക്ഷേത്രം ) is a Hindu temple in North Kalamassery dedicated to Ganapathy (Ganesha).",
-        "source_url": "https://en.wikipedia.org/wiki/Kalamassery_Mahaganapathy_Temple",
-        "retrieved_at": "2026-12-21T17:05:33Z",
-        "snapshot_sha256": "e166bf111d7c1c0b2fd892e0b64413bd2b5b1dca5b9e4d5245a01ec4d66487fe"
       }
     ]
   },
@@ -54394,18 +54367,10 @@
     "latitude": 11.853116,
     "longitude": 75.42173,
     "summary_en": "Chalakkunnu Muthappan Temple in Kannur is a traditional Madappura dedicated to Sree Muthappan, the beloved folk-Shaiva deity of North Malabar worshipped in the dual forms of Thiruvappan and Vellattam. Open to all devotees without caste distinction, it hosts Muthappan Theyyam rituals and offerings of payampuli and tea.",
-    "historical_claim": "As such, Madappuras, the shrines dedicated to Muthappan, do not contain idol forms or structures such as the kodimaram (temple flagstaff), which are commonly found in conventional Hindu temples.",
+    "historical_claim": "Belonging to North Malabar's distinctive Muthappan Madappura tradition centred on Parassinikkadavu, the shrine upholds hereditary Thiyya-officiated Theyyam worship.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Muthappan",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "As such, Madappuras, the shrines dedicated to Muthappan, do not contain idol forms or structures such as the kodimaram (temple flagstaff), which are commonly found in conventional Hindu temples.",
-        "source_url": "https://en.wikipedia.org/wiki/Muthappan",
-        "retrieved_at": "2026-12-21T17:21:58Z"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "swami-madam-kannur",
@@ -56523,15 +56488,7 @@
     "historical_claim": "Situated in Irinave within the heartland of North Malabar's Muthappan cult, the temple maintains traditional Madappura customs and Theyyam performances.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Muthappan",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "source_url": "https://en.wikipedia.org/wiki/Muthappan",
-        "quote": "As such, Madappuras, the shrines dedicated to Muthappan, do not contain idol forms or structures such as the kodimaram (temple flagstaff), which are commonly found in conventional Hindu temples.",
-        "retrieved_at": "2026-12-21T18:14:47Z"
-      }
-    ]
+    "official_url": null
   },
   {
     "slug": "irinave-cheerbakkavu-kannur",
