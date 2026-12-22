@@ -324,5 +324,24 @@
         "snapshot_sha256": "7b8cf4d6c2e81f4f67765ef9df37701ba24944cc3bc489ec922424c5f55e9119"
       }
     ]
+  },
+  {
+    "slug": "shiva-south-sikkim",
+    "name_en": "Shiva",
+    "name_local": null,
+    "state_slug": "sikkim",
+    "district_slug": "south-sikkim",
+    "locality_en": "South Sikkim",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 27.152829,
+    "longitude": 88.341025,
+    "summary_en": "Shiva shrine in South Sikkim, Sikkim.",
+    "historical_claim": null,
+    "evidence_level": "C",
+    "source_url": "https://www.openstreetmap.org/way/478551464",
+    "official_url": null
   }
 ]
