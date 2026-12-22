@@ -56,6 +56,7 @@ interface SearchResult {
   slug: string;
   titleEn: string;
   titleTe?: string | null;
+  titleLocalLang?: string | null;
   subtitle: string;
   districtName?: string;
   deity?: string;
@@ -82,6 +83,8 @@ interface ApiSearchItem {
   title?: string;
   titleEn?: string;
   titleTe?: string | null;
+  titleLocal?: string | null;
+  titleLocalLang?: string | null;
   subtitle?: string;
   districtName?: string;
   districtSlug?: string;
@@ -173,13 +176,17 @@ function mapApiItems(items: ApiSearchItem[]): SearchResult[] {
           : kind === "state"
             ? "state"
             : "district";
+    const titleLocal = it.titleLocal ?? it.titleTe ?? null;
+    const titleLocalLang =
+      it.titleLocalLang ?? (titleLocal && it.titleTe ? "te" : null);
     return [
       {
         type,
         id: it.id,
         slug: it.slug,
         titleEn: it.title ?? it.titleEn ?? it.slug,
-        titleTe: it.titleTe ?? null,
+        titleTe: titleLocal,
+        titleLocalLang,
         subtitle: it.subtitle ?? it.districtName ?? "",
         districtName: it.districtName,
         deity: it.deity,
@@ -1061,6 +1068,7 @@ function SearchContent() {
                   item.titleEn,
                   item.titleTe,
                   locale,
+                  item.titleLocalLang,
                 );
                 const typeBadgeLabel =
                   item.type === "temple"
@@ -1151,9 +1159,15 @@ function SearchContent() {
                             <span
                               lang={itemHeading.secondaryLang ?? undefined}
                               className={
-                                itemHeading.secondaryLang === "te"
-                                  ? "font-sacred text-[13.5px] font-normal text-accent ml-1.5"
-                                  : "font-sans text-[13.5px] font-normal text-text-muted ml-1.5"
+                                itemHeading.secondaryLang === "en"
+                                  ? "font-sans text-[13.5px] font-normal text-text-muted ml-1.5"
+                                  : "text-[13.5px] font-normal text-accent ml-1.5"
+                              }
+                              style={
+                                itemHeading.secondaryLang &&
+                                itemHeading.secondaryLang !== "en"
+                                  ? { fontFamily: "var(--font-native)" }
+                                  : undefined
                               }
                             >
                               ({itemHeading.secondary})

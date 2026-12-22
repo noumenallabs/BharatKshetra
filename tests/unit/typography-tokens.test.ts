@@ -158,7 +158,7 @@ describe("Gazetteer typography tokens and native weight guardrails", () => {
     );
   });
 
-  it('applies lang="te" on Telugu headings and subtitles across circuit, saved, and search views', () => {
+  it('applies lang="te" on Telugu headings and dynamic or Telugu lang on subtitles across circuit, saved, and search views', () => {
     for (const rel of [
       "src/components/circuits/route-view.tsx",
       "src/app/saved/page.tsx",

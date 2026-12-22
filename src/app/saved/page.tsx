@@ -59,6 +59,7 @@ import {
   type CircuitMapStop,
 } from "@/components/circuits/circuit-route-map";
 import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
+import { detectLocalLang } from "@/lib/i18n/local-script";
 
 export interface TempleDetail {
   id: string;
@@ -66,6 +67,7 @@ export interface TempleDetail {
   stateSlug: string;
   name: string;
   nameTe: string | null;
+  nameLocalLang?: string | null;
   locality: string;
   localityTe?: string | null;
   districtName: string;
@@ -103,13 +105,20 @@ function normalizeTemple(
     raw?.title ??
     raw?.slug ??
     "Unknown Temple";
-  const nameTe = raw?.name?.local ?? raw?.name_te ?? raw?.nameTe ?? null;
+  const nameTe =
+    raw?.name?.local ?? raw?.name_local ?? raw?.name_te ?? raw?.nameTe ?? null;
   const districtName =
     raw?.district?.name ?? raw?.districtName ?? raw?.district_name ?? "India";
   const districtSlug =
     raw?.district?.slug ?? raw?.districtSlug ?? raw?.district_slug ?? "unknown";
   const stateSlug =
     raw?.state?.slug ?? raw?.stateSlug ?? raw?.state_slug ?? "andhra-pradesh";
+  const nameLocalLang = nameTe
+    ? (raw?.name?.localLang ??
+      raw?.name_local_lang ??
+      raw?.nameLocalLang ??
+      detectLocalLang(nameTe, stateSlug))
+    : null;
   const locality =
     raw?.locality?.en ?? raw?.locality_en ?? raw?.locality ?? districtName;
   const lat =
@@ -140,6 +149,7 @@ function normalizeTemple(
     stateSlug,
     name,
     nameTe,
+    nameLocalLang,
     locality,
     localityTe: raw?.locality?.te ?? raw?.locality_te ?? null,
     districtName,
@@ -555,7 +565,10 @@ function SavedPlacesContent() {
         )
         .map(({ temple, globalStopNumber }) => ({
           order: globalStopNumber,
-          name: locale === "en" ? temple.name : temple.nameTe || temple.name,
+          name:
+            locale === "te" && temple.nameLocalLang === "te" && temple.nameTe
+              ? temple.nameTe
+              : temple.name,
           lat: temple.lat as number,
           lng: temple.lng as number,
         })),
@@ -1650,10 +1663,12 @@ function SavedPlacesContent() {
                               className="truncate font-semibold"
                               style={{ color: "var(--color-text-primary)" }}
                             >
-                              {locale === "en"
-                                ? selectedStopSummary.temple.name
-                                : selectedStopSummary.temple.nameTe ||
-                                  selectedStopSummary.temple.name}
+                              {locale === "te" &&
+                              selectedStopSummary.temple.nameLocalLang ===
+                                "te" &&
+                              selectedStopSummary.temple.nameTe
+                                ? selectedStopSummary.temple.nameTe
+                                : selectedStopSummary.temple.name}
                             </div>
                             <div
                               className="truncate text-[11px]"
@@ -2028,6 +2043,7 @@ function SavedPlacesContent() {
                                     temple.name,
                                     temple.nameTe,
                                     locale,
+                                    temple.nameLocalLang,
                                   );
                                   const cardLocality =
                                     locale === "te" && temple.localityTe
@@ -2255,6 +2271,12 @@ function SavedPlacesContent() {
                                                         : "text-sm"
                                                     }
                                                     style={{
+                                                      fontFamily:
+                                                        templeHeading.secondaryLang &&
+                                                        templeHeading.secondaryLang !==
+                                                          "en"
+                                                          ? "var(--font-native)"
+                                                          : undefined,
                                                       color:
                                                         "var(--color-text-secondary)",
                                                     }}

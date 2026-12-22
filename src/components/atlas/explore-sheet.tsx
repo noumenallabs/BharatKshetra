@@ -37,6 +37,7 @@ import {
   type ScheduleExceptionInput,
   type ScheduleWindowInput,
 } from "@/lib/visit/freshness";
+import { detectLocalLang } from "@/lib/i18n/local-script";
 import styles from "./explore-sheet.module.css";
 
 export type SheetSnap = "peek" | "half" | "full";
@@ -55,6 +56,7 @@ export interface ExploreTemple {
   slug: string;
   name: string;
   nameTe: string | null;
+  nameLocalLang: string | null;
   locality: string;
   tradition: string;
   traditionSlug: string | null;
@@ -287,11 +289,24 @@ function normalizeTemple(
         }
       : null;
 
+  const stateSlugVal =
+    typeof (raw.state?.slug ?? raw.stateSlug) === "string"
+      ? String(raw.state?.slug ?? raw.stateSlug)
+      : null;
+  const localName: string | null =
+    raw.name?.local ?? raw.name_local ?? raw.name_te ?? null;
+  const localLang: string | null = localName
+    ? (raw.name?.localLang ??
+      raw.name_local_lang ??
+      detectLocalLang(localName, stateSlugVal))
+    : null;
+
   return {
     id: String(raw.id),
     slug: String(raw.slug ?? raw.id),
     name,
-    nameTe: raw.name?.local ?? raw.name_te ?? null,
+    nameTe: localName,
+    nameLocalLang: localLang,
     locality: String(raw.locality?.en ?? raw.locality ?? raw.locality_en ?? ""),
     tradition: tradition.toLowerCase() === "unknown" ? "" : tradition,
     traditionSlug: raw.traditionSlug ?? primaryTrad?.slug ?? null,
@@ -303,10 +318,7 @@ function normalizeTemple(
     districtNameTe: raw.district?.localName ?? raw.district?.name_te ?? null,
     lat: toCoord(loc.latitude ?? raw.latitude ?? raw.lat),
     lng: toCoord(loc.longitude ?? raw.longitude ?? raw.lng),
-    stateSlug:
-      typeof (raw.state?.slug ?? raw.stateSlug) === "string"
-        ? String(raw.state?.slug ?? raw.stateSlug)
-        : null,
+    stateSlug: stateSlugVal,
     evidenceTier,
     scheduleStatus,
     schedule,
@@ -795,8 +807,10 @@ export function ExploreSheet({
   const evidenceLine = selected?.evidenceTier
     ? EVIDENCE_LINES[selected.evidenceTier]
     : null;
+  const isTeluguLocal = (t: ExploreTemple) =>
+    Boolean(t.nameTe) && t.nameLocalLang === "te";
   const displayName = (t: ExploreTemple) =>
-    te && t.nameTe ? t.nameTe : t.name;
+    te && isTeluguLocal(t) ? t.nameTe! : t.name;
   const displayDistrict = (t: ExploreTemple) =>
     te && t.districtNameTe ? t.districtNameTe : t.districtName;
 
@@ -890,8 +904,11 @@ export function ExploreSheet({
         </span>
       </div>
       <h2 className={styles.cardName}>{displayName(selected)}</h2>
-      {locale === "en" && selected.nameTe && (
-        <p className={styles.cardNative} lang="te">
+      {selected.nameTe && !(te && isTeluguLocal(selected)) && (
+        <p
+          className={styles.cardNative}
+          lang={selected.nameLocalLang || undefined}
+        >
           {selected.nameTe}
         </p>
       )}
@@ -1215,8 +1232,11 @@ export function ExploreSheet({
                 />
                 <span className={styles.rowBody}>
                   <span className={styles.rowName}>{displayName(t)}</span>
-                  {locale === "en" && t.nameTe && (
-                    <span className={styles.rowNative} lang="te">
+                  {t.nameTe && !(te && isTeluguLocal(t)) && (
+                    <span
+                      className={styles.rowNative}
+                      lang={t.nameLocalLang || undefined}
+                    >
                       {t.nameTe}
                     </span>
                   )}

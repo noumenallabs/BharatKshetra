@@ -54,6 +54,7 @@ import {
   normalizeNearbyTemplesResponse,
 } from "@/lib/domain/nearby-temples";
 import { formatDistance } from "@/lib/geo/distance";
+import { detectLocalLang } from "@/lib/i18n/local-script";
 import styles from "./temple-drawer.module.css";
 
 const TAB_CORRECTION_CATEGORY: Record<
@@ -117,6 +118,7 @@ interface DrawerTemple {
   lng: number | null;
   name: string;
   nameTe: string | null;
+  nameLocalLang: string | null;
   locality: string;
   districtName: string;
   districtSlug: string;
@@ -325,19 +327,25 @@ export function TempleDrawer({
 
     const latVal = data.location?.latitude ?? data.latitude ?? data.lat;
     const lngVal = data.location?.longitude ?? data.longitude ?? data.lng;
+    const resolvedStateSlug = String(
+      data.state?.slug || data.stateSlug || data.state_slug || "andhra-pradesh",
+    );
+    const localName: string | null =
+      data.name?.local || data.name_local || data.name_te || null;
+    const localLang: string | null = localName
+      ? (data.name?.localLang ??
+        data.name_local_lang ??
+        detectLocalLang(localName, resolvedStateSlug))
+      : null;
     const mapped: DrawerTemple = {
       id: String(data.id),
       slug: String(data.slug || data.canonical_slug || data.id),
-      stateSlug: String(
-        data.state?.slug ||
-          data.stateSlug ||
-          data.state_slug ||
-          "andhra-pradesh",
-      ),
+      stateSlug: resolvedStateSlug,
       lat: typeof latVal === "number" ? latVal : null,
       lng: typeof lngVal === "number" ? lngVal : null,
       name: primaryName,
-      nameTe: data.name?.local || data.name_te || null,
+      nameTe: localName,
+      nameLocalLang: localLang,
       locality: String(
         data.locality?.en || data.locality_en || data.locality || "",
       ),
@@ -727,20 +735,24 @@ export function TempleDrawer({
             {locationLabel && <small>{locationLabel}</small>}
             <SheetDialogTitle asChild>
               <h2>
-                {locale === "en" ? (
-                  temple.name
-                ) : temple.nameTe ? (
+                {locale === "te" &&
+                temple.nameLocalLang === "te" &&
+                temple.nameTe ? (
                   <TeluguText>{temple.nameTe}</TeluguText>
                 ) : (
                   temple.name
                 )}
               </h2>
             </SheetDialogTitle>
-            {locale === "en" && temple.nameTe && (
-              <span className={styles.nameNative} lang="te">
-                {temple.nameTe}
-              </span>
-            )}
+            {temple.nameTe &&
+              !(locale === "te" && temple.nameLocalLang === "te") && (
+                <span
+                  className={styles.nameNative}
+                  lang={temple.nameLocalLang || undefined}
+                >
+                  {temple.nameTe}
+                </span>
+              )}
             <p lang={te ? "te" : undefined}>
               {hasKnownDeity
                 ? `${locale === "en" ? temple.deity : (temple.deityTe ?? temple.deity)} · ${temple.setting}`

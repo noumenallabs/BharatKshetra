@@ -201,4 +201,20 @@ describe("legacy temple → place sync (v014)", () => {
         assert.strictEqual(rows[0].l, license, url);
       }
     }));
+
+  it("syncs non-Telugu name_local and name_local_lang into place_names with ISO 15924 script (v019)", () =>
+    inTx(async (c) => {
+      const t = await anyTemple(c);
+      await c.query(
+        "UPDATE temples SET name_local = $2, name_local_lang = $3 WHERE id = $1",
+        [t.id, "श्री सिद्धिविनायक मंदिर", "mr"],
+      );
+      const names = await c.query(
+        "SELECT locale, script, text FROM place_names WHERE place_id = $1 AND locale = 'mr'",
+        [t.id],
+      );
+      assert.deepStrictEqual(names.rows, [
+        { locale: "mr", script: "Deva", text: "श्री सिद्धिविनायक मंदिर" },
+      ]);
+    }));
 });

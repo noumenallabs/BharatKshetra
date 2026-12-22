@@ -1014,28 +1014,33 @@ export function translate(
 
 export interface BilingualHeading {
   primary: string;
-  primaryLang: Language;
+  primaryLang: string;
   secondary: string | null;
-  secondaryLang: Language | null;
+  secondaryLang: string | null;
 }
 
 /**
  * Resolves primary and secondary script headings for a bilingual entity so the
  * active heading is never repeated verbatim on the secondary line.
+ * When `localLang` is provided for a non-Telugu regional script, English stays
+ * primary even in `locale === "te"` and the regional script renders as the
+ * secondary line with its BCP-47 language tag.
  */
 export function resolveBilingualHeading(
   en: string,
-  te: string | null | undefined,
+  local: string | null | undefined,
   locale: Language,
+  localLang: string | null | undefined = "te",
 ): BilingualHeading {
   const cleanEn = (en ?? "").trim();
-  const cleanTe = (te ?? "").trim();
+  const cleanLocal = (local ?? "").trim();
+  const resolvedLocalLang = (localLang ?? "").trim() || "te";
 
-  if (locale === "te") {
-    if (cleanTe) {
-      const secondary = cleanEn && cleanEn !== cleanTe ? cleanEn : null;
+  if (locale === "te" && resolvedLocalLang === "te") {
+    if (cleanLocal) {
+      const secondary = cleanEn && cleanEn !== cleanLocal ? cleanEn : null;
       return {
-        primary: cleanTe,
+        primary: cleanLocal,
         primaryLang: "te",
         secondary,
         secondaryLang: secondary ? "en" : null,
@@ -1049,12 +1054,12 @@ export function resolveBilingualHeading(
     };
   }
 
-  const secondary = cleanTe && cleanTe !== cleanEn ? cleanTe : null;
+  const secondary = cleanLocal && cleanLocal !== cleanEn ? cleanLocal : null;
   return {
-    primary: cleanEn || cleanTe,
-    primaryLang: cleanEn ? "en" : "te",
+    primary: cleanEn || cleanLocal,
+    primaryLang: cleanEn ? "en" : resolvedLocalLang,
     secondary,
-    secondaryLang: secondary ? "te" : null,
+    secondaryLang: secondary ? resolvedLocalLang : null,
   };
 }
 

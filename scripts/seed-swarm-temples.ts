@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { v5 as uuidv5 } from "uuid";
 import { getDb, closeDb, SEED } from "../src/lib/db";
+import { detectLocalLang } from "../src/lib/i18n/local-script";
 
 const SEED_NS = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
 
@@ -198,9 +199,13 @@ export async function seedSwarmTemples() {
 
     // 2. Temple record
     const templeId = deterministicUuid(`temple:${t.state_slug}:${t.slug}`);
+    const nameLocal = t.name_local?.trim() || null;
+    const nameLocalLang = nameLocal
+      ? detectLocalLang(nameLocal, t.state_slug)
+      : null;
     const isTeluguState =
       t.state_slug === "andhra-pradesh" || t.state_slug === "telangana";
-    const nameTe = isTeluguState && t.name_local ? t.name_local : null;
+    const nameTe = isTeluguState && nameLocal ? nameLocal : null;
     const geohash = `u${t.latitude.toFixed(4)}${t.longitude.toFixed(4)}`.slice(0, 12);
 
     await db
@@ -216,6 +221,8 @@ export async function seedSwarmTemples() {
         name_en_status: "verified",
         name_te: nameTe,
         name_te_status: nameTe ? "verified" : "draft",
+        name_local: nameLocal,
+        name_local_lang: nameLocalLang,
         locality_en: t.locality_en,
         locality_en_status: "verified",
         locality_te: null,
@@ -235,6 +242,8 @@ export async function seedSwarmTemples() {
           prominence: t.prominence || "standard",
           name_en: t.name_en,
           name_te: nameTe,
+          name_local: nameLocal,
+          name_local_lang: nameLocalLang,
           locality_en: t.locality_en,
           summary_en: t.summary_en.slice(0, 2000),
           latitude: t.latitude,

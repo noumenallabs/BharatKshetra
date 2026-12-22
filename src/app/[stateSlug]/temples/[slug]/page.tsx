@@ -41,7 +41,12 @@ export async function generateMetadata({
       };
     }
     const detail = mapPublishedToDetail(published, locale);
-    const heading = resolveBilingualHeading(detail.name, detail.nameTe, locale);
+    const heading = resolveBilingualHeading(
+      detail.name,
+      detail.nameTe,
+      locale,
+      detail.nameLocalLang,
+    );
     const primary = heading.primary || slug;
     const secondary = locale === "en" ? heading.secondary : null;
     const districtName =
