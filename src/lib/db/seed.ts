@@ -311,6 +311,8 @@ export async function seed(dbOverride?: Kysely<DB>) {
         name_en_status: "verified",
         name_te: t.name?.te || null,
         name_te_status: t.name?.te ? "verified" : "draft",
+        name_local: t.name?.te || null,
+        name_local_lang: t.name?.te ? "te" : null,
         locality_en: localityEn,
         locality_en_status: "verified",
         locality_te: null,
@@ -325,6 +327,8 @@ export async function seed(dbOverride?: Kysely<DB>) {
         oc.columns(["state_id", "canonical_slug"]).doUpdateSet({
           name_en: nameEn,
           name_te: t.name?.te || null,
+          name_local: t.name?.te || null,
+          name_local_lang: t.name?.te ? "te" : null,
           locality_en: localityEn,
           summary_en: summaryEn,
           latitude: lat,

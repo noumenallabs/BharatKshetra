@@ -173,7 +173,12 @@ export function CanonicalTempleView({
     ? (clean(temple.deityTe) ?? clean(temple.deity))
     : clean(temple.deity);
   const settingLabel = translateSetting(temple.setting, locale);
-  const heading = resolveBilingualHeading(temple.name, temple.nameTe, locale);
+  const heading = resolveBilingualHeading(
+    temple.name,
+    temple.nameTe,
+    locale,
+    temple.nameLocalLang,
+  );
 
   const hasCoords =
     typeof temple.lat === "number" &&

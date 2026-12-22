@@ -6,6 +6,7 @@ import type { UrbanTempleRecord } from "./validate-seed-pass";
 import { deriveEvidenceTier } from "../src/lib/ingest/evidence-tier";
 import { nonHinduFaith } from "../src/lib/ingest/faith-scope";
 import { nonShrineKind } from "../src/lib/ingest/shrine-scope";
+import { detectLocalLang } from "../src/lib/i18n/local-script";
 
 const SEED_NS = "6ba7b810-9dad-11d1-80b4-00c04fd430c8";
 
@@ -269,9 +270,13 @@ export async function seedPass1Urban() {
       .execute();
 
     const templeId = deterministicUuid(`temple:${t.state_slug}:${t.slug}`);
+    const nameLocal = t.name_local?.trim() || null;
+    const nameLocalLang = nameLocal
+      ? detectLocalLang(nameLocal, t.state_slug)
+      : null;
     const isTeluguState =
       t.state_slug === "andhra-pradesh" || t.state_slug === "telangana";
-    const nameTe = isTeluguState && t.name_local ? t.name_local : null;
+    const nameTe = isTeluguState && nameLocal ? nameLocal : null;
     // Community pins publish name + location only; their summary states provenance, not facts.
     const summary =
       tier.tier === "community_attributed"
@@ -293,6 +298,8 @@ export async function seedPass1Urban() {
         name_en_status: "raw",
         name_te: nameTe,
         name_te_status: nameTe ? "raw" : "draft",
+        name_local: nameLocal,
+        name_local_lang: nameLocalLang,
         locality_en: t.locality_en,
         locality_en_status: "raw",
         locality_te: null,
@@ -311,6 +318,8 @@ export async function seedPass1Urban() {
           prominence: t.prominence || "standard",
           name_en: t.name_en,
           name_te: nameTe,
+          name_local: nameLocal,
+          name_local_lang: nameLocalLang,
           locality_en: t.locality_en,
           summary_en: summary,
           latitude: t.latitude,

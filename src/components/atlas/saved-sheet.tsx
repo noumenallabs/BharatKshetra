@@ -7,6 +7,7 @@ import { SheetDialog, SheetDialogTitle } from "@/components/ui/sheet-dialog";
 import { TeluguText } from "@/components/ui/telugu-text";
 import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
+import { detectLocalLang } from "@/lib/i18n/local-script";
 import styles from "./atlas-sheets.module.css";
 
 interface SavedSheetProps {
@@ -23,6 +24,7 @@ interface SavedTemple {
   slug: string;
   name: string;
   nameTe: string | null;
+  nameLocalLang: string | null;
   locality: string;
   districtName: string;
   districtSlug: string;
@@ -71,13 +73,24 @@ export function SavedSheet({
           const t: any = j.data || j;
           const data = t.temple || t;
           if (!data || !data.id) return null;
+          const localName: string | null =
+            data.name?.local || data.name_local || data.name_te || null;
+          const localLang: string | null = localName
+            ? (data.name?.localLang ??
+              data.name_local_lang ??
+              detectLocalLang(
+                localName,
+                data.state?.slug || data.stateSlug || null,
+              ))
+            : null;
           return {
             id: String(data.id),
             slug: String(data.slug || data.canonical_slug || data.id),
             name: String(
               data.name?.primary || data.name_en || data.slug || data.id,
             ),
-            nameTe: data.name?.local || data.name_te || null,
+            nameTe: localName,
+            nameLocalLang: localLang,
             locality: String(
               data.locality?.en || data.locality_en || data.locality || "",
             ),
@@ -209,7 +222,7 @@ export function SavedSheet({
               >
                 <span className={styles.savedRowBody}>
                   <strong className={styles.savedRowTitle}>
-                    {te && t.nameTe ? (
+                    {te && t.nameLocalLang === "te" && t.nameTe ? (
                       <TeluguText>{t.nameTe}</TeluguText>
                     ) : (
                       t.name

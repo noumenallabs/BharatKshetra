@@ -20,6 +20,7 @@ const templeSummarySchema = z.object({
   name: z.object({
     primary: z.string(),
     local: z.string().nullable(),
+    localLang: z.string().nullable().optional(),
   }),
   district: z.object({
     id: z.string().uuid(),

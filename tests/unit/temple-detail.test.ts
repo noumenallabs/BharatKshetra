@@ -750,6 +750,52 @@ describe("CanonicalTempleView SSR output", () => {
     assert.match(singleEn, /Photographic survey of Simhachalam/);
   });
 
+  it("renders non-Telugu local-script subtitles with dynamic BCP-47 lang attributes in en and te locales", () => {
+    const cases: Array<[string, string, string, string]> = [
+      ["maharashtra", "Siddhivinayak Temple", "श्री सिद्धिविनायक मंदिर", "mr"],
+      ["tamil-nadu", "Meenakshi Amman Temple", "மீனாட்சி அம்மன் கோவில்", "ta"],
+      ["kerala", "Padmanabhaswamy Temple", "ശ്രീ പത്മനാഭസ്വാമി ക്ഷേത്രം", "ml"],
+      [
+        "karnataka",
+        "Chamundeshwari Temple",
+        "ಶ್ರೀ ಚಾಮುಂಡೇಶ್ವರಿ ದೇವಸ್ಥಾನ",
+        "kn",
+      ],
+      ["west-bengal", "Kalighat Temple", "কালীঘাট মন্দির", "bn"],
+    ];
+
+    for (const [stateSlug, primary, local, localLang] of cases) {
+      const detail = mapPublishedToDetail(
+        buildPublishedFixture({
+          state: { slug: stateSlug, name: stateSlug },
+          name: { primary, local, localLang },
+        }),
+      );
+      assert.strictEqual(detail.nameTe, local);
+      assert.strictEqual(detail.nameLocalLang, localLang);
+
+      for (const locale of ["en", "te"] as const) {
+        const html = renderToStaticMarkup(
+          React.createElement(
+            SavedPlacesProvider,
+            null,
+            React.createElement(CanonicalTempleView, {
+              temple: detail,
+              stateSlug,
+              locale,
+            }),
+          ),
+        );
+        assert.match(html, new RegExp(`lang="${localLang}"`));
+        assert.doesNotMatch(
+          html,
+          new RegExp(`lang="te"[^>]*>${local}`),
+          `non-Telugu subtitle must not carry hardcoded lang="te" (${localLang}, locale=${locale})`,
+        );
+      }
+    }
+  });
+
   it("preserves English name and overview alongside Telugu fields and shows English-only prose notes when Telugu prose is missing", () => {
     const published = buildPublishedFixture({
       name: {
