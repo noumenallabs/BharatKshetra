@@ -24,6 +24,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Manakula_Vinayagar_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "a091b8f8703214a1bc6e5fa4c751b4b5cddcf3cdea406fcc5d4eabd198663ef8"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The Manakula Vinayagar Temple, in Puducherry, is a temple, dedicated to the Hindu god Ganesha.",
+        "source_url": "https://en.wikipedia.org/wiki/Manakula_Vinayagar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a091b8f8703214a1bc6e5fa4c751b4b5cddcf3cdea406fcc5d4eabd198663ef8"
       }
     ]
   },
@@ -52,6 +59,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Vedapureeswarar_Temple,_Pondicherry",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "24ec73d67d4f7e38323d91cf9b49b4797ed88747f572e9d4fe6770867fa9dfac"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Constructed in the Dravidian style of architecture, the temple is destroyed by French troops and Indian subcontinental peoples in religious riots between Hindus and Christians in 1748 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Vedapureeswarar_Temple,_Pondicherry",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "24ec73d67d4f7e38323d91cf9b49b4797ed88747f572e9d4fe6770867fa9dfac"
       }
     ]
   },
@@ -79,6 +93,13 @@
         "quote": "Dharbaranyeswarar Temple , also known as Tirunallar Saniswaran Temple , is a Hindu temple to the deity Shiva , in Thirunallar village of the Karaikal district, in the Union territory of Puducherry, southeastern India.",
         "source_url": "https://en.wikipedia.org/wiki/Tirunallar_Dharbaranyeswarar_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "6203733852af8035cece43b62352e25c3cc21bd12f69e6fb90423a66d6e30799"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The present masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Vijayanagar rulers.",
+        "source_url": "https://en.wikipedia.org/wiki/Tirunallar_Dharbaranyeswarar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "6203733852af8035cece43b62352e25c3cc21bd12f69e6fb90423a66d6e30799"
       }
     ]
@@ -249,10 +270,19 @@
     "latitude": 11.911262,
     "longitude": 79.760664,
     "summary_en": "Our Lady of Lourdes Shrine is a documented Hindu temple dedicated to Our Lady of Lourdes in Villianur, Puducherry.",
-    "historical_claim": "Documented Hindu temple in Villianur, Puducherry with Wikipedia and Wikidata (Q4302697) records.",
+    "historical_claim": "In 1956, a home and school for orphans were established in the name of Our Lady of Lourdes.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Lourdes_Shrine%2C_Villianur",
-    "official_url": "http://www.villianurshrine.in/"
+    "official_url": "http://www.villianurshrine.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1956, a home and school for orphans were established in the name of Our Lady of Lourdes.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Lourdes_Shrine%2C_Villianur",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d77cd3705547089caf5b180702780949a7a4fb7adc0d7cda057ece8465990455"
+      }
+    ]
   },
   {
     "slug": "our-lady-of-angels-church-karaikal-karaikal",
@@ -306,10 +336,19 @@
     "latitude": 10.932778,
     "longitude": 79.829444,
     "summary_en": "Revered Paadal Petra Sthalam located at Koilpathu (ancient Tiruttelicheri) on the outskirts of Karaikal in Puducherry. Dedicated to Shiva as Parvatheeswarar with consort Parvathi Ammai, the temple is celebrated in the 7th-century Tamil Shaiva canon Tevaram.",
-    "historical_claim": "Glorified in the 7th-century Tevaram hymns of Thirugnanasambandar as one of the 275 Paadal Petra Sthalams of the Shaiva canon.",
+    "historical_claim": "It is one of the shrines of the 275 Paadal Petra Sthalams - Shiva Sthalams glorified in the early medieval Tevaram poems by Tamil Saivite Nayanar Tirugnanasambandar.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Tiruttelicheri_Parvatheeswarar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the shrines of the 275 Paadal Petra Sthalams - Shiva Sthalams glorified in the early medieval Tevaram poems by Tamil Saivite Nayanar Tirugnanasambandar.",
+        "source_url": "https://en.wikipedia.org/wiki/Tiruttelicheri_Parvatheeswarar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "784a19fc67441ffd25b8c9d27745da9189b7f8744d576ab4836988e21b3a7aa6"
+      }
+    ]
   },
   {
     "slug": "nithyakalyana-perumal-temple-karaikal-puducherry",
@@ -325,10 +364,19 @@
     "latitude": 10.9231,
     "longitude": 79.8324,
     "summary_en": "Nithyakalyana Perumal Temple, Karaikal is a documented Hindu temple dedicated to Vishnu in Puducherry, Puducherry.",
-    "historical_claim": "Documented Hindu temple in Puducherry, Puducherry with Wikipedia and Wikidata (Q26258394) records.",
+    "historical_claim": "Nithyakalyana Perumal Temple is one of three famous temples in the port city of Karaikal, Puducherry, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Nithyakalyana_Perumal_Temple%2C_Karaikal",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Nithyakalyana Perumal Temple is one of three famous temples in the port city of Karaikal, Puducherry, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Nithyakalyana_Perumal_Temple%2C_Karaikal",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4643469b2a153de2be8ae13446b362045189157b4e4130f376d024e228860df1"
+      }
+    ]
   },
   {
     "slug": "kameeswarar-temple-puducherry",
@@ -363,10 +411,19 @@
     "latitude": 10.919167,
     "longitude": 79.818889,
     "summary_en": "Celebrated Paadal Petra Sthalam at Dharmapuram near Karaikal, dedicated to Shiva as Yazhmoorinathar and consort Thenamirthavalli. Associated in Shaiva tradition with Thirugnanasambandar and Thiruneelakanta Yazhpanar, the temple features a traditional Dravidian sanctum and prakaram.",
-    "historical_claim": "Revered in the 7th-century Tevaram hymns of Thirugnanasambandar and linked in Tamil hagiography to the musical miracle of Thiruneelakanta Yazhpanar.",
+    "historical_claim": "It is one of the shrines of the 275 Paadal Petra Sthalams - Shiva Sthalams glorified in the early medieval Tevaram poems by the Tamil Saivite Nayanar Tirugnanasambandar.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Yazhmoorinathar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the shrines of the 275 Paadal Petra Sthalams - Shiva Sthalams glorified in the early medieval Tevaram poems by the Tamil Saivite Nayanar Tirugnanasambandar.",
+        "source_url": "https://en.wikipedia.org/wiki/Yazhmoorinathar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "957276a843202154e28f77e0f983e7eaa42f3319499e8c76c959374e489c4fae"
+      }
+    ]
   },
   {
     "slug": "tirunallar-saniswaran-temple-karaikal",
@@ -2339,10 +2396,19 @@
     "latitude": 10.984,
     "longitude": 79.839,
     "summary_en": "Celebrated Paadal Petra Sthalam located at Thiruvettakudy north of Kottucheri in Karaikal district, dedicated to Lord Shiva as Sundaresvarar (Thirumeniazhagar) and consort Shantha Nayaki. Associated with the legend of Shiva appearing as a hunter to Arjuna, the temple features distinct hunter-form iconography of Shiva and Murugan.",
-    "historical_claim": "Glorified in the 7th-century Tevaram hymns of Thirugnanasambandar as one of the 275 Paadal Petra Sthalams and officially listed among Karaikal district's four Tevaram shrines.",
+    "historical_claim": "It is one of the shrines of the 275 Paadal Petra Sthalams - Shiva Sthalams glorified in the early medieval Tevaram poems by Tamil Saivite Nayanar Tirugnanasambandar.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sundaresvarar_Temple,_Tiruvettakkudi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the shrines of the 275 Paadal Petra Sthalams - Shiva Sthalams glorified in the early medieval Tevaram poems by Tamil Saivite Nayanar Tirugnanasambandar.",
+        "source_url": "https://en.wikipedia.org/wiki/Sundaresvarar_Temple,_Tiruvettakkudi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "de567ce855e13df1e58da6ca136b826e1d518125e64f9876a65060585e616920"
+      }
+    ]
   },
   {
     "slug": "rajacholeesvarar-temple-thirumalairayanpattinam",
@@ -2368,6 +2434,13 @@
         "quote": "Rajacholeesvarar Temple is a Hindu temple dedicated to the deity Shiva , located at Thirumalairayanpattinam in Karaikal district , in Puducherry , India. [ 1 ] [ 2 ] [ 3 ]",
         "source_url": "https://en.wikipedia.org/wiki/Rajacholeesvarar_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "335d20d714804fa093eb850ca4ba203055c2cdebb5b9955ac3a4a6627619b973"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Rajacholeesvarar Temple is a Hindu temple dedicated to the deity Shiva, located at Thirumalairayanpattinam in Karaikal district, in Puducherry, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Rajacholeesvarar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "335d20d714804fa093eb850ca4ba203055c2cdebb5b9955ac3a4a6627619b973"
       }
     ]
@@ -2397,6 +2470,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Aayiram_Kaliamman_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "b5dcf5572a853375b6ff1a753ad9bb1a6a7dfe091434efc7dc21bde8e7ba163e"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The palm leaf inscription indicated that this deity has to be worshipped with 1000 items daily.",
+        "source_url": "https://en.wikipedia.org/wiki/Aayiram_Kaliamman_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b5dcf5572a853375b6ff1a753ad9bb1a6a7dfe091434efc7dc21bde8e7ba163e"
       }
     ]
   },
@@ -2414,10 +2494,19 @@
     "latitude": 16.7333,
     "longitude": 82.2167,
     "summary_en": "Historic Vaishnava temple in Yanam on the banks of the Gautami Godavari River, famous for its distinctive moustached icon of Lord Venkateswara known as Meesala Venkanna. The shrine preserves medieval stone sculptures and remains the principal heritage temple of the Yanam enclave.",
-    "historical_claim": "Officially documented by the Yanam District Administration as a 15th-century temple built by the rulers of Rajamahendravaram (Rajahmundry).",
+    "historical_claim": "The speciality of the Temple is the Swamy Idol is having big mustaches like the Lord Sathyanarayana Swamy of Annavaram.This temple was built by the kings of Rajamahendravaram, now called as “Rajahmundry” in 15th Century.",
     "evidence_level": "B",
     "source_url": "https://yanam.gov.in/tourist-place/meesala-venkanna-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The speciality of the Temple is the Swamy Idol is having big mustaches like the Lord Sathyanarayana Swamy of Annavaram.This temple was built by the kings of Rajamahendravaram, now called as “Rajahmundry” in 15th Century.",
+        "source_url": "https://yanam.gov.in/tourist-place/meesala-venkanna-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "da63ba4eb572b9c9186c2f9dbccf48db2ec11ba3b20349f0f105f09be20c41c8"
+      }
+    ]
   },
   {
     "slug": "bhadrakaliamman-temple-ambagarathur",
@@ -2471,10 +2560,19 @@
     "latitude": 11.69985,
     "longitude": 75.539613,
     "summary_en": "Historic Shakta temple in Puthalam, Mahe enclave of Puducherry Union Territory, dedicated to Goddess Bhagavathy. It is celebrated for its annual March festival featuring traditional North Malabar ritual art forms of Thirayattam and Theyyam.",
-    "historical_claim": "Officially documented by the Mahe District Administration (mahe.gov.in) as an ancient Bhagavathy temple whose local legends link to historic conflicts between French and Indian forces.",
+    "historical_claim": "Sri Puthalam Bhagavathy Temple in Mahe is a historic one.",
     "evidence_level": "B",
     "source_url": "https://mahe.gov.in/tourist-place/tp-puthalam-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sri Puthalam Bhagavathy Temple in Mahe is a historic one.",
+        "source_url": "https://mahe.gov.in/tourist-place/tp-puthalam-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a177d01f8ddca52fcd17d002b36f1f04e56eb170506b983c5c6f5c1ca40216eb"
+      }
+    ]
   },
   {
     "slug": "pachaivazhi-amman-mannathaswamy-temple-ariyankuppam-puducherry",

@@ -24,6 +24,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Baidyanath_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "adc6864c79a3ca16dd2b439cf9013aab851c9601c555294bfa9083414877f522"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Baidyanath Temple ( IAST: Baidyãnath) is a Hindu temple dedicated to Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Baidyanath_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bafa2490ed1079da6d8cd3ef904c3aff41c4023c904cea45c86adb73a0c06841"
       }
     ]
   },
@@ -51,6 +58,13 @@
         "quote": "The Naulakha temple was built by Rani Charushila, who belonged to the Ghosh family, a Bengali royal family of Pathuriaghata in Kolkata .",
         "source_url": "https://en.wikipedia.org/wiki/Naulakha_Temple,_Deoghar",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "1de526d15473e6eea3b6abcb9bd12afe051881e3cb9d8a71d53bfd6fcdade603"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The Naulakha temple was built by Rani Charushila, who belonged to the Ghosh family, a Bengali royal family of Pathuriaghata in Kolkata.",
+        "source_url": "https://en.wikipedia.org/wiki/Naulakha_Temple,_Deoghar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "1de526d15473e6eea3b6abcb9bd12afe051881e3cb9d8a71d53bfd6fcdade603"
       }
     ]
@@ -99,6 +113,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Pahari_Mandir",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "1c08584b592c4765133ed8d58b67dfd2be0cb663df7382ea24e2c3cf8ee6fb97"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "There is a stone in the hill temple, on which the message of freedom of the country is written on the midnight of August 14 and 15, 1947.",
+        "source_url": "https://en.wikipedia.org/wiki/Pahari_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1c08584b592c4765133ed8d58b67dfd2be0cb663df7382ea24e2c3cf8ee6fb97"
       }
     ]
   },
@@ -126,6 +147,13 @@
         "quote": "Jagannath Temple is a Hindu temple in Ranchi, Jharkhand , dedicated to the deity Jagannath . [ 1 ] [ 2 ] The original temple was built in 1691, and was rebuilt after collapsing in the 1990s.",
         "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Ranchi",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "28c6e14c75c4d7a5ed42e1299cb076a143d89a30ccb693f28572790f3b0d0ae7"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built by king of Barkagarh Jagannathpur Thakur Ani Nath Shahdeo, and construction was completed on 25 December 1691.",
+        "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Ranchi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "28c6e14c75c4d7a5ed42e1299cb076a143d89a30ccb693f28572790f3b0d0ae7"
       }
     ]
@@ -172,10 +200,19 @@
     "latitude": 24.27879,
     "longitude": 85.11633,
     "summary_en": "Historic Hindu-Buddhist-Jain heritage complex on the Mahane River enshrining Bhadrakali alongside a 1,008-linga shrine.",
-    "historical_claim": "Dates to the 9th–10th century CE and preserves a stone inscription from the reign of Pratihara king Mahendrapala (c. 885–910 CE).",
+    "historical_claim": "It is only half a km. away from Bhdrakali complex of Itkhori block headquarters; situated on the bank of river Mahanad (Mahane) surrounded by hill and forest.",
     "evidence_level": "A",
     "source_url": "https://chatra.nic.in/tourist-place/bhaduli-maa-bhadrakali/",
-    "official_url": "https://chatra.nic.in/tourist-place/bhaduli-maa-bhadrakali/"
+    "official_url": "https://chatra.nic.in/tourist-place/bhaduli-maa-bhadrakali/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is only half a km. away from Bhdrakali complex of Itkhori block headquarters; situated on the bank of river Mahanad (Mahane) surrounded by hill and forest.",
+        "source_url": "https://chatra.nic.in/tourist-place/bhaduli-maa-bhadrakali/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8e96ccc1ddf5ab3523b7fa10728209c0327685d92d823d1c5a188e197c5a8013"
+      }
+    ]
   },
   {
     "slug": "dewri-mandir-tamar-ranchi",
@@ -191,10 +228,19 @@
     "latitude": 23.04611,
     "longitude": 85.68278,
     "summary_en": "Ancient mortarless stone shrine in Tamar near Ranchi housing a 16-armed Goddess Dewri worshipped by both tribal Pahans and Brahmin priests.",
-    "historical_claim": "Interlocking stone temple dates to the 10th–12th century CE and enshrines a roughly 700-year-old 16-armed idol of Maa Dewri.",
+    "historical_claim": "It is said that the ancient temple was built during 16th to 20th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Dewri_Temple",
-    "official_url": "https://tourism.jharkhand.gov.in/how-to-reach/97/6"
+    "official_url": "https://tourism.jharkhand.gov.in/how-to-reach/97/6",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is said that the ancient temple was built during 16th to 20th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Maa_Dewri_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9346e5accecfd4adfad353e5d6666b12f18d8451807af653723f8de95cf8e6ef"
+      }
+    ]
   },
   {
     "slug": "maa-bhuvaneshwari-temple-telco-jamshedpur",
@@ -210,10 +256,19 @@
     "latitude": 22.77834,
     "longitude": 86.25923,
     "summary_en": "Dravidian-style hilltop Shakta temple in Jamshedpur's Telco Colony featuring a 64-foot five-tiered Rajagopuram overlooking the city.",
-    "historical_claim": "Founded in 1978 by Swami Rangarajan on Bhuvangiri Hill, with the main temple complex completed in 1990.",
+    "historical_claim": "This temple was founded in 1978 by Swami Rangarajan and follows the typical Dravidian style of architecture.",
     "evidence_level": "B",
     "source_url": "https://www.incredibleindia.gov.in/en/jharkhand/jamshedpur/bhuvaneshwari-temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple was founded in 1978 by Swami Rangarajan and follows the typical Dravidian style of architecture.",
+        "source_url": "https://www.incredibleindia.gov.in/en/jharkhand/jamshedpur/bhuvaneshwari-temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "80113afc15c8f689efd437160bf9db38c2c4b16b0d120291b94a1af9aa2168b1"
+      }
+    ]
   },
   {
     "slug": "jharkhand-dham-jharkhand",
@@ -742,10 +797,19 @@
     "latitude": 23.9611,
     "longitude": 86.1371,
     "summary_en": "Shikharji is a jain pilgrimage centre and hill forest in Jharkhand, India.",
-    "historical_claim": "Documented Hindu temple in North Chotanagpur division, Jharkhand with Wikipedia and Wikidata (Q155776) records.",
+    "historical_claim": "The current structure of temples at Shikharji was re-built by Jagat Seth Mahtabchand (father of the Kushalchand mentioned before) in 1768 CE.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Shikharji",
-    "official_url": "http://giridih.nic.in/Tourist.htm"
+    "official_url": "http://giridih.nic.in/Tourist.htm",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The current structure of temples at Shikharji was re-built by Jagat Seth Mahtabchand (father of the Kushalchand mentioned before) in 1768 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Shikharji",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "da6c267d3e1b406c99a6a3c14b1c35e2b3f6899d6adb6e30e14f8f5bb2519b31"
+      }
+    ]
   },
   {
     "slug": "harihar-dham-giridih",
@@ -761,10 +825,19 @@
     "latitude": 24.07,
     "longitude": 85.821111,
     "summary_en": "Harihar Dham at Bagodar on the Grand Trunk Road (NH-19) in Giridih district is a famed Shaiva pilgrimage complex distinguished by its monumental 65-foot-tall Shiva lingam-shaped temple structure. Spread over 25 acres beside a river, it attracts thousands of devotees during Shravana Purnima and is also a popular site for Hindu weddings.",
-    "historical_claim": "Completed over nearly three decades in the late 20th century, Harihar Dham is documented by Jharkhand Tourism as one of the largest Shiva-lingam temple edifices in India.",
+    "historical_claim": "Harihar Dham temple, commonly known as Harihar Dham located in Bagodar, Giridih, of Indian state of Jharkhand has the distinction of having Shivalinga.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Harihar_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Harihar Dham temple, commonly known as Harihar Dham located in Bagodar, Giridih, of Indian state of Jharkhand has the distinction of having Shivalinga.",
+        "source_url": "https://en.wikipedia.org/wiki/Harihar_Dham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c0e29d33f87730bb0d471a04618462a41f8488a92fe4a0f12866d2b64f14ef30"
+      }
+    ]
   },
   {
     "slug": "gayatri-gyan-mandir-mahuda-dhanbad",
@@ -780,10 +853,19 @@
     "latitude": 23.748671,
     "longitude": 86.26389,
     "summary_en": "Gayatri Gyan Mandir is a prominent Hindu temple dedicated to Goddess Gayatri situated at Washery Colony near Mahuda Junction railway station in Baghmara block, Dhanbad district. Adjacent to Mahuda Bazaar and a nearby Mahadeo shrine, the temple serves as a regional center for Gayatri Mantra recitation, yajnas, and seasonal festivals.",
-    "historical_claim": "Documented in regional gazetteer and Wikipedia listings as a key spiritual center of the Mahuda coal-washery township in Dhanbad district.",
+    "historical_claim": "Gayatri Gyan Mandir is a Hindu temple located at Washery Colony, near Mahuda Junction railway station, Mahuda, Dhanbad, Jharkhand, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gayatri_Gyan_Mandir,_Mahuda",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Gayatri Gyan Mandir is a Hindu temple located at Washery Colony, near Mahuda Junction railway station, Mahuda, Dhanbad, Jharkhand, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Gayatri_Gyan_Mandir,_Mahuda",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e3ac073a511de3158f96c6d6df1982fbe3534bdcb7d880edad1d052412a800d1"
+      }
+    ]
   },
   {
     "slug": "basilica-of-the-divine-motherhood-of-our-lady-jharkhand",
@@ -829,6 +911,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Sri_Sri_Kalika_Maharani_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "a208be73899c0a544a0d660737e6140f5586956d399b1ce88fd7cba15952b361"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Sri Sri Kalika Maharani Temple is a Hindu temple in Bokaro in the state of Jharkhand, India is a Hindu temple at Chira Chas, built by Aashiyaan Estate Developers.",
+        "source_url": "https://en.wikipedia.org/wiki/Sri_Sri_Kalika_Maharani_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a208be73899c0a544a0d660737e6140f5586956d399b1ce88fd7cba15952b361"
       }
     ]
   },
@@ -846,10 +935,19 @@
     "latitude": 23.750591,
     "longitude": 86.269419,
     "summary_en": "Rani Sati Mandir at Mahuda in Dhanbad district is a well-known local Shakti shrine dedicated to Rani Sati Dadi, revered by devotees from the Dhanbad–Bokaro coal belt. The temple hosts devotional bhajans and annual Bhadrapada Amavasya celebrations.",
-    "historical_claim": "Established by local merchant and devotee communities in the Mahuda area of Dhanbad district during the 20th century.",
+    "historical_claim": "Rani Sati Mandir is located at Mahuda area in Dhanbad District, Jharkhand, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Rani_Sati_Mandir_Mahuda",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Rani Sati Mandir is located at Mahuda area in Dhanbad District, Jharkhand, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Rani_Sati_Mandir_Mahuda",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1f3b620d8f81581455cf42cc7e1edf05a65b4c82394d761398730ae0637123de"
+      }
+    ]
   },
   {
     "slug": "christ-church-ranchi-ranchi",
@@ -914,6 +1012,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Maluti_temples",
         "retrieved_at": "2026-12-20T14:16:53Z",
         "snapshot_sha256": "86b565755b8b11a8e7c8bceb3ba4c72517c798c1cf09b93f9b660c9e7a8c6cef"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "These temples, according to the Indian Trust for Rural Heritage and Development (ITRHD), were built between the 17th and 19th centuries.",
+        "source_url": "https://en.wikipedia.org/wiki/Maluti_temples",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "86b565755b8b11a8e7c8bceb3ba4c72517c798c1cf09b93f9b660c9e7a8c6cef"
       }
     ]
   },
@@ -941,6 +1046,13 @@
         "quote": "Karneshwar Dham , also known as Karneshwar Shiv Mandir ( Karna+ eshwar; the god of Karna-lord Shiva who was also Rameshwar ) is one of the ancient temples in Karon , the most sacred abodes of Shiva named after Karna , a key antagonist of the Hindu epic Mahabharata .",
         "source_url": "https://en.wikipedia.org/wiki/Karneshwar_Dham",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "69800fd50c78d867d721d0f8745294762510274398a5d8c751d38bc89331af2d"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "As it is believed that the temple is built by King Karna, so from this aspect the temple derives its name.",
+        "source_url": "https://en.wikipedia.org/wiki/Karneshwar_Dham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "69800fd50c78d867d721d0f8745294762510274398a5d8c751d38bc89331af2d"
       }
     ]
@@ -978,10 +1090,19 @@
     "latitude": 23.146389,
     "longitude": 85.694167,
     "summary_en": "The Haradih Temple Complex is a centrally protected group of ancient stone and brick temples situated on an elevated mound near the Kanchi River in Bundu block, Ranchi district. The main shrine houses an intact 1.20-meter black-stone image of sixteen-armed Mahishasuramardini Durga, flanked by two standing dilapidated granite rekha temples retaining their bada, gandi, and mastaka elements.",
-    "historical_claim": "First documented by former ASI Director General A. Ghosh in 1944, the early medieval temple ruins at Haradih were declared a Monument of National Importance (N-JH-9) by the Archaeological Survey of India in 2014.",
+    "historical_claim": "The surface study on the site reveals the plinth of the many stone as well as brick temples, out of which two dilapidated temples are still standing.",
     "evidence_level": "A",
     "source_url": "https://www.asiranchicircle.in/Attractions-Of-ASI/Haradih.html",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The surface study on the site reveals the plinth of the many stone as well as brick temples, out of which two dilapidated temples are still standing.",
+        "source_url": "https://www.asiranchicircle.in/Attractions-Of-ASI/Haradih.html",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "50834853607507c891d973dfd329838f2e3e278345a4e80c2cd7ccbf7ee4c7b7"
+      }
+    ]
   },
   {
     "slug": "benisagar-temple-complex-west-singhbhum",
@@ -1358,10 +1479,19 @@
     "latitude": 23.354749,
     "longitude": 85.334634,
     "summary_en": "Yogoda Satsanga Sakha Math in Ranchi is the historic Indian headquarters ashram and meditation shrine of the Yogoda Satsanga Society of India, located near Ranchi railway station in Chutia. Its serene campus features the meditation hall, Smriti Mandir, and the historic Litchi Vedi where Kriya Yoga devotees and pilgrims gather from across India.",
-    "historical_claim": "Founded by Paramahansa Yogananda in 1917 as the Yogoda Satsanga Society of India, the Ranchi ashram grew out of his original Brahmacharya Vidyalaya and remains a globally recognized spiritual landmark.",
+    "historical_claim": "In 1946 Yogananda wrote in his Autobiography of a Yogi, \"A stately Yogoda Math in Dakshineswar, fronting the Ganges, was dedicated in 1939.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Yogoda_Satsanga_Society_of_India",
-    "official_url": "https://yssofindia.org/ashrams/ranchi"
+    "official_url": "https://yssofindia.org/ashrams/ranchi",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1946 Yogananda wrote in his Autobiography of a Yogi, \"A stately Yogoda Math in Dakshineswar, fronting the Ganges, was dedicated in 1939.",
+        "source_url": "https://en.wikipedia.org/wiki/Yogoda_Satsanga_Society_of_India",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "00f03a36b3c2095c3affbf2e84b2a961aa58fa59d92b2f7ff273241faa5ffdd2"
+      }
+    ]
   },
   {
     "slug": "ram-mandir-ranchi",
@@ -2080,10 +2210,19 @@
     "latitude": 23.6322,
     "longitude": 85.6939,
     "summary_en": "Located on a hillock at Rajrappa in Ramgarh district, Chhinnamastika Temple is a famed Shakta pilgrimage center dedicated to the fierce Mahavidya goddess Chhinnamasta. Alongside the main Tantric-style shrine, the complex includes ten subsidiary temples dedicated to Surya, Hanuman, Shiva, and other deities.",
-    "historical_claim": "Distinguished by its Tantric architectural plan, the Rajrappa shrine site is also noted in regional history as the place where the Raja of Ramgarh donated land during the Bhoodan movement.",
+    "historical_claim": "Though well-established as a centre of Chhinnamasta by the 18th century, the site is a popular place of worship among tribals since ancient times.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chhinnamasta_Temple,_Rajrappa",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Though well-established as a centre of Chhinnamasta by the 18th century, the site is a popular place of worship among tribals since ancient times.",
+        "source_url": "https://en.wikipedia.org/wiki/Chhinnamasta_Temple,_Rajrappa",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d536048ac593b09c324503513794b6d31f16128c467d36bcb73b72269499c5a1"
+      }
+    ]
   },
   {
     "slug": "kauleshwari-devi-temple-hunterganj-chatra",
@@ -2109,6 +2248,13 @@
         "quote": "Kauleshwari Temple is a pilgrimage centre where Kauleshwari Devi, a form of Sati / Kali , is worshipped.",
         "source_url": "https://en.wikipedia.org/wiki/Kauleshwari_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "ce6de610c0bad4c67d071830ce6eedf071439ae4dd557916c28de7e943674609"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "It was destroyed by invaders and a new temple was built later.",
+        "source_url": "https://en.wikipedia.org/wiki/Kauleshwari_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "ce6de610c0bad4c67d071830ce6eedf071439ae4dd557916c28de7e943674609"
       }
     ]
@@ -2138,6 +2284,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Amreshwar_Dham",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "45bc451b32a3b09f75be1ce3676d05722b2b7a9ce37c298565639a4c2dd3e3f7"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Angrabari or Amreshwar Dham located near Khunti, Jharkhand, is a Hindu temple complex dedicated to the Hindu deity Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Amreshwar_Dham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "45bc451b32a3b09f75be1ce3676d05722b2b7a9ce37c298565639a4c2dd3e3f7"
       }
     ]
   },
@@ -2155,10 +2308,19 @@
     "latitude": 24.499,
     "longitude": 86.837,
     "summary_en": "Rising 2,470 feet about 15 km east of Baidyanath Dham in Deoghar district, Trikut Hill (Trikutachal) features three dramatic peaks associated with Brahma, Vishnu, and Maheshwar, and houses the revered Trikutachal Mahadev Shiva temple and the hermitage of Sage Dayananda. It is a major stop for Deoghar pilgrims and the source of the Mayurakshi River.",
-    "historical_claim": "Mentioned in regional Purana-mahatmya traditions of Baidyanath Kshetra and documented by Jharkhand Tourism as a historic Shaiva hill pilgrimage site of Deoghar.",
+    "historical_claim": "A ropeway previously facilitated access to the summit to the top of the hill, but operations were halted following a cable car accident in April 2022 that resulted in three fatalities.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Trikut_Hill",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A ropeway previously facilitated access to the summit to the top of the hill, but operations were halted following a cable car accident in April 2022 that resulted in three fatalities.",
+        "source_url": "https://en.wikipedia.org/wiki/Trikut_Hill",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "519142e3ebe2981e75d5a7422fe71c83454281bf505a4df88071caa45395f2b5"
+      }
+    ]
   },
   {
     "slug": "lilori-sthan-mandir-katras-dhanbad",
@@ -2185,6 +2347,13 @@
         "source_url": "https://dhanbad.nic.in/tourist-place/lilori-mandir-gangapur/",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "035b14a47d27e0d152509dd94f0411b5936acc9e53f4826e1008a0e70dd53e35"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to Maa Lilori, the temple is an important place of worship for devotees from Katras, Baghmara and neighbouring areas.",
+        "source_url": "https://dhanbad.nic.in/tourist-place/lilori-mandir-gangapur/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "035b14a47d27e0d152509dd94f0411b5936acc9e53f4826e1008a0e70dd53e35"
       }
     ]
   },
@@ -2202,10 +2371,19 @@
     "latitude": 23.704991,
     "longitude": 86.264717,
     "summary_en": "Chechaka Dham, also revered as Chechakeshwar Dham or Mini Baba Dham, is a major Shaiva pilgrimage site located at Kumhari in Chas block, about 20 km from Bokaro district headquarters. Its distinctive Shiva lingam is traditionally regarded as tripartite, symbolizing Brahma, Vishnu, and Maheshwara, and attracts devotees from across the region during Shravan and Mahashivratri.",
-    "historical_claim": "Documented by the Bokaro District Administration as a prominent religious destination, local tradition traces the shrine's name to an ancient sages' ashram near the village of Chechka.",
+    "historical_claim": "Chechaka Dham is known as a major religious site of Bokaro district.",
     "evidence_level": "B",
     "source_url": "https://bokaro.nic.in/tourist-place/chechaka-dham/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Chechaka Dham is known as a major religious site of Bokaro district.",
+        "source_url": "https://bokaro.nic.in/tourist-place/chechaka-dham/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b7ecefd28f0a54c226c7e8374c7874fcfe3fe7f767a89ecce1429aea279c8597"
+      }
+    ]
   },
   {
     "slug": "banaso-temple-jarangdih-bokaro",
@@ -2221,10 +2399,19 @@
     "latitude": 23.773324,
     "longitude": 85.92146,
     "summary_en": "Maa Banaso Temple is a well-known Shakta pilgrimage shrine located at Jarangdih in Bermo block of Bokaro district, about 55 km from the district headquarters. Situated beside a sacred bel tree venerated as the abode of the goddess, the temple draws devotees throughout the year for wish-fulfilling prayers and Navratri observances.",
-    "historical_claim": "Recorded by the Bokaro District Administration, local oral tradition holds that the shrine was established after a farmer's spade struck a sacred stone from which milk flowed, leading villagers to consecrate it as Maa Banaso.",
+    "historical_claim": "After which the small stone was considered as the incarnation of the goddess and the temple was built at the same place.",
     "evidence_level": "B",
     "source_url": "https://bokaro.nic.in/tourist-place/banaso-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "After which the small stone was considered as the incarnation of the goddess and the temple was built at the same place.",
+        "source_url": "https://bokaro.nic.in/tourist-place/banaso-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ea7bd2efac5753f59535255ada40f8926a4b6b1fea71945b88670ed680ab7696"
+      }
+    ]
   },
   {
     "slug": "pathrol-kali-temple-madhupur-deoghar",
@@ -2250,6 +2437,13 @@
         "quote": "Maa Pathrol Kali Temple ( Hindi : माँ पथरोल काली ) is a hindu temple located in Madhupur, Deoghar in the Santhal Parganas division of the state of Jharkhand , India .",
         "source_url": "https://en.wikipedia.org/wiki/Pathrol_Kali_Temple,_Madhupur",
         "retrieved_at": "2026-12-20T14:16:53Z",
+        "snapshot_sha256": "d4f254b01be01ae02aba0f57eedd64789e4cd1f829562882170185bf60d21126"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the oldest and sacred temple in Madhupur which was built by Raja Digvijay Singh about 6 to 7 centuries ago.",
+        "source_url": "https://en.wikipedia.org/wiki/Pathrol_Kali_Temple,_Madhupur",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "d4f254b01be01ae02aba0f57eedd64789e4cd1f829562882170185bf60d21126"
       }
     ]
@@ -2279,6 +2473,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Kapilnath_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "30f1f14aae26b67789830212c9eba85e3ae364f7dc52ddc7f9a37df99d261564"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The temple was constructed by king Ram Shah the successor of Durjan Shah in Vikram samvat 1700 (1643 CE) in near Navratangarh.",
+        "source_url": "https://en.wikipedia.org/wiki/Kapilnath_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "30f1f14aae26b67789830212c9eba85e3ae364f7dc52ddc7f9a37df99d261564"
       }
     ]
   },
@@ -2306,6 +2507,13 @@
         "quote": "It is commonly believed that people traveling through the dense forest in ancient times worshipped the Rankini temple for their protection and welfare.",
         "source_url": "https://jamshedpur.nic.in/tourist-place/rankini-mandir/",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "7dd1cf7caeccb1260963f79d2657339c45ffdf68d4780735ff33c0338407e24c"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "It is commonly believed that people traveling through the dense forest in ancient times worshipped the Rankini temple for their protection and welfare.",
+        "source_url": "https://jamshedpur.nic.in/tourist-place/rankini-mandir/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "7dd1cf7caeccb1260963f79d2657339c45ffdf68d4780735ff33c0338407e24c"
       }
     ]
@@ -2335,6 +2543,13 @@
         "source_url": "https://gumla.nic.in/tourist-place/tanginath/",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "bec6a3a6551c5c5d339962a97f25fc352deca7f0785ffa5f9b3f5fa6f154fbee"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "It is famous as SHIVASTHALI and is famous for great TRISHOOL of rustproof iron TANGINATH lies in Dumri block in Gumla district.",
+        "source_url": "https://gumla.nic.in/tourist-place/tanginath/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bec6a3a6551c5c5d339962a97f25fc352deca7f0785ffa5f9b3f5fa6f154fbee"
       }
     ]
   },
@@ -2363,6 +2578,13 @@
         "source_url": "https://gumla.nic.in/tourist-place/hapamuni/",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "17ad6bdf2628bf9894468bed1fa7cceef4617fb65740a55874f7570362477ceb"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "MAHAMAYA temple that is the identity of this village was constructed by GAJGHAT RAY,22nd king of NAGA dynasty and the son of RAJA MOHAN RAY.",
+        "source_url": "https://gumla.nic.in/tourist-place/hapamuni/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "17ad6bdf2628bf9894468bed1fa7cceef4617fb65740a55874f7570362477ceb"
       }
     ]
   },
@@ -2380,10 +2602,19 @@
     "latitude": 23.12511,
     "longitude": 84.468678,
     "summary_en": "Anjan Dham is a revered hilltop Hindu pilgrimage center located in Anjan village, about 18 km from Gumla town via Toto in Gumla district, Jharkhand. Celebrated in regional tradition as the birthplace of Lord Hanuman, the hilltop shrine near Anjani Gufa (cave) enshrines a sacred idol of Mother Anjani cradling infant Hanuman in her lap.",
-    "historical_claim": "Documented by the Gumla District Administration as a site of religious and archaeological significance, with ancient sculptures recovered from Anjan preserved at the Patna Museum.",
+    "historical_claim": "It is known as the birth place of MAHAVEER HANUMAN",
     "evidence_level": "B",
     "source_url": "https://gumla.nic.in/tourist-place/anjan/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is known as the birth place of MAHAVEER HANUMAN",
+        "source_url": "https://gumla.nic.in/tourist-place/anjan/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bc087af817e0fb2e9b781483965bd734620109270826bb5f8bc23b0cd8b4a656"
+      }
+    ]
   },
   {
     "slug": "banshidhar-temple-nagar-untari-garhwa",
@@ -2399,10 +2630,19 @@
     "latitude": 24.28,
     "longitude": 83.5,
     "summary_en": "Shri Banshidhar Temple is a renowned Vaishnava temple located in Nagar Untari, about 39 km west of Garhwa district headquarters in Jharkhand. Famous across Jharkhand and neighboring states for its centuries-old golden idol of Lord Krishna (traditionally reckoned at 32 maunds of gold) alongside Radha, the temple complex is also closely linked with the hilltop Raja Pahari Shiva temple nearby.",
-    "historical_claim": "Documented by the Garhwa District Administration as a historic Radha-Krishna shrine famed for its centuries-old golden Banshidhar idol at Nagar Untari.",
+    "historical_claim": "This place is famous for Baba Bansidhar and Raja Pahari.",
     "evidence_level": "B",
     "source_url": "https://garhwa.nic.in/tourist-place/vanshidhar/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This place is famous for Baba Bansidhar and Raja Pahari.",
+        "source_url": "https://garhwa.nic.in/tourist-place/vanshidhar/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ac00f2e32efead38169f373845db8e98e94c654d5464d6eda1e00e48c8e25505"
+      }
+    ]
   },
   {
     "slug": "ugratara-temple-nagar-chandwa-latehar",
@@ -2418,10 +2658,19 @@
     "latitude": 23.739337,
     "longitude": 84.754303,
     "summary_en": "Maa Nagar Bhagwati Ugratara Temple is an acclaimed Shakta shrine and revered Tantra Shakti Peeth situated along NH-99 about 10 km from Chandwa town in Latehar district, Jharkhand. Nestled at the foot of scenic forested hills, the temple enshrines Goddess Ugratara alongside Goddess Lakshmi and draws over a hundred thousand pilgrims annually, particularly during Navaratri.",
-    "historical_claim": "According to Latehar District Administration records, the ancient shrine carries historical associations with Tori ruler Pitambar Nath Shahi—who recovered the idols of Ugratara and Lakshmi near Mankeri—and Queen Ahilyabai.",
+    "historical_claim": "Nestled at the base of lush, picturesque hills, the shrine is one of the region’s most important spiritual landmarks, carrying centuries of legend and devotion.",
     "evidence_level": "B",
     "source_url": "https://latehar.nic.in/tourist-place/maa-ugratara-mandir-chandwa/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Nestled at the base of lush, picturesque hills, the shrine is one of the region’s most important spiritual landmarks, carrying centuries of legend and devotion.",
+        "source_url": "https://latehar.nic.in/tourist-place/maa-ugratara-mandir-chandwa/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "50594a8d486445933ce32dd7d83706babe19bcfa16ab8c6871575186dbed3467"
+      }
+    ]
   },
   {
     "slug": "baba-bhooteshwar-mandir-baharagora-east-singhbhum",
@@ -2437,10 +2686,19 @@
     "latitude": 22.27152,
     "longitude": 86.72111,
     "summary_en": "Baba Bhooteshwar Mandir is an important Shaiva temple located in Gada village of Baharagora block in East Singhbhum district, Jharkhand, roughly 95 km from Jamshedpur. Dedicated to Lord Shiva with a sacred bathing pond nearby, the shrine is especially renowned for its vibrant annual Gajan festival and rigorous devotional austerities performed by Bhoktas.",
-    "historical_claim": "Recognized by the East Singhbhum District Administration as a major traditional Shaiva pilgrimage center of Baharagora celebrated for its annual Gajan festival.",
+    "historical_claim": "The temple is dedicated to Shiva and the Bhoktas put nails in their tounges as part of the difficult rituals.",
     "evidence_level": "B",
     "source_url": "https://jamshedpur.nic.in/tourist-place/bhooteshwar-mandir/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Shiva and the Bhoktas put nails in their tounges as part of the difficult rituals.",
+        "source_url": "https://jamshedpur.nic.in/tourist-place/bhooteshwar-mandir/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7faab0c2ce6fcdcded911b66a80fe301bf43672a96418fbce6f660edffd38640"
+      }
+    ]
   },
   {
     "slug": "ram-lakhan-tungri-kasmar-bokaro",
@@ -2456,10 +2714,19 @@
     "latitude": 23.558814,
     "longitude": 85.949775,
     "summary_en": "Ram Lakhan Tungri is a hilltop Rama shrine in Kasmar block of Bokaro district, revered locally as a site where Lord Rama, Sita, and Lakshmana rested during their fourteen-year exile. The hill features sacred footprint impressions known as Pakaha Dahake and hosts grand Ram Navami celebrations marked by towering Mahaviri flags.",
-    "historical_claim": "Officially listed by the Bokaro district administration as a regional religious heritage site associated with Ramayana exile traditions in Kasmar.",
+    "historical_claim": "Ram Lakhan Tungri: In the Treta Yug, some moments were spent by Purushottam Shri Ram and Mother Sita during the 14 years of exile.",
     "evidence_level": "B",
     "source_url": "https://bokaro.nic.in/tourist-place/ram-lakhan-tungri/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ram Lakhan Tungri: In the Treta Yug, some moments were spent by Purushottam Shri Ram and Mother Sita during the 14 years of exile.",
+        "source_url": "https://bokaro.nic.in/tourist-place/ram-lakhan-tungri/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bda7d1b7d11032a36a09cda23201dbe46f6e6353944f7c6f45500529f24ce405"
+      }
+    ]
   },
   {
     "slug": "baba-chutonath-temple-dumka",
@@ -2494,10 +2761,19 @@
     "latitude": 24.467409,
     "longitude": 85.526559,
     "summary_en": "Jharna Kund Dham is a scenic Shaiva pilgrimage site situated about 9.6 km from Koderma along the Ranchi–Patna highway, surrounded by wooded hills and natural springs. Devotees visit in large numbers to worship the sacred Shivalinga enshrined amidst the natural landscape, especially during Shravana and Maha Shivaratri.",
-    "historical_claim": "Officially catalogued by the Koderma district administration as a prominent religious and natural pilgrimage destination.",
+    "historical_claim": "Domuhani Dham, dedicated to Lord Shiva in the Chandwara block at the confluence of two rivers, has also been given the status of a tourist spot.",
     "evidence_level": "B",
     "source_url": "https://koderma.nic.in/tourist-place/jharna-kund-dham/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Domuhani Dham, dedicated to Lord Shiva in the Chandwara block at the confluence of two rivers, has also been given the status of a tourist spot.",
+        "source_url": "https://koderma.nic.in/tourist-place/jharna-kund-dham/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ae8fa84ed5230dee4d566fd65a92020b659c2f0a8c94be4d20c8bef42aa619c8"
+      }
+    ]
   },
   {
     "slug": "puto-dham-chandwara-koderma",
@@ -2513,10 +2789,19 @@
     "latitude": 24.416394,
     "longitude": 85.456337,
     "summary_en": "Puto Dham, also known as Mahadev Dham, is a revered rural Shiva temple situated in Puto village of Chandwara block in Koderma district. The shrine attracts large gatherings of Shaiva devotees from across Koderma and neighboring districts during the sacred month of Shravana and on Maha Shivaratri.",
-    "historical_claim": "Documented by the Koderma district administration as an important rural Shaiva pilgrimage centre in Chandwara block.",
+    "historical_claim": "It is called Puto Dham or Mahadev Dham.",
     "evidence_level": "B",
     "source_url": "https://koderma.nic.in/tourist-place/puto-dham/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is called Puto Dham or Mahadev Dham.",
+        "source_url": "https://koderma.nic.in/tourist-place/puto-dham/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "28030a9651d7095ab9038de301d5f68556584bdc5267ed694deb961dd96a2269"
+      }
+    ]
   },
   {
     "slug": "radha-krishna-mandir-koderma",
@@ -2532,10 +2817,19 @@
     "latitude": 24.448186,
     "longitude": 85.560591,
     "summary_en": "Radha Krishna Mandir in Koderma is a distinctive Vaishnava temple situated in the middle of a picturesque lake along the national highway, accessed via a long causeway leading to the sanctum. Dedicated to Radha and Krishna, it serves as both a tranquil devotional sanctuary and a major landmark of Koderma town.",
-    "historical_claim": "Listed by the Koderma district administration as a prominent Vaishnava religious landmark in central Koderma.",
+    "historical_claim": "The Radha Krishna templeis 3km from Koderma Railway station and 04km from DC Office and can be visited using auto or walking.",
     "evidence_level": "B",
     "source_url": "https://koderma.nic.in/tourist-place/radhakrishna-mandir/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Radha Krishna templeis 3km from Koderma Railway station and 04km from DC Office and can be visited using auto or walking.",
+        "source_url": "https://koderma.nic.in/tourist-place/radhakrishna-mandir/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "3a11cd2889e8e76592d4e2cb97cf22064dc7f91e603c460b99dc3b0f57b79350"
+      }
+    ]
   },
   {
     "slug": "bhairo-baba-pahari-simdega",
@@ -2551,10 +2845,19 @@
     "latitude": 22.672911,
     "longitude": 84.579941,
     "summary_en": "Bhairo Baba Pahari is a revered natural cave shrine located in the hamlet of Phulwatangar in Simdega block of Simdega district. Dedicated to Lord Bhairava (Bhairo Baba), the hillside cave sanctuary is held in deep local devotion as a wish-fulfilling pilgrimage site drawing worshippers from across southwestern Jharkhand.",
-    "historical_claim": "Officially documented by the Simdega district administration as a noted Hindu cave pilgrimage shrine in Phulwatangar.",
+    "historical_claim": "If you are planning to reach Bhairo Baba Pahari through the air route then the nearest airport is in Ranchi.",
     "evidence_level": "B",
     "source_url": "https://simdega.nic.in/tourist-place/bhairo-baba-pahari/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "If you are planning to reach Bhairo Baba Pahari through the air route then the nearest airport is in Ranchi.",
+        "source_url": "https://simdega.nic.in/tourist-place/bhairo-baba-pahari/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "893c17e9d2b40685629d994fa402cc06a0f1e712d5edf95c8da65f0f1601675a"
+      }
+    ]
   },
   {
     "slug": "shri-shri-ramraj-mandir-chitahidham-dhanbad",
@@ -2570,10 +2873,19 @@
     "latitude": 23.796859,
     "longitude": 86.254082,
     "summary_en": "Shri Shri Ramraj Mandir at Chitahidham in Tundu under Baghmara block of Dhanbad district is a prominent pilgrimage complex popularly called Mini Ayodhya. Known for its marble craftsmanship and expansive compound, the temple enshrines Lord Rama, Goddess Sita, and Lakshmana alongside subsidiary shrines to Hanuman, Shiva-Parvati, Ganesha, Radha-Krishna, Vishnu, and Brahma, and hosts an annual nine-day Mahayagya and fair.",
-    "historical_claim": "According to the Dhanbad District Administration portal citing temple records, the original shrine is over a century old, was renovated during 2016–17, and the reconstructed complex opened to devotees on 10 February 2019.",
+    "historical_claim": "The principal shrine houses the deities of Lord Ram, Goddess Sita and Lakshman, while the complex also includes shrines dedicated to Lord Hanuman, Lord Shiva, Goddess Parvati, Lord Ganesha, Radha-Krishna, Lord Vishnu and Lord Brahma.",
     "evidence_level": "B",
     "source_url": "https://dhanbad.nic.in/tourist-place/shri-shri-ramraj-mandir-chitahidham/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The principal shrine houses the deities of Lord Ram, Goddess Sita and Lakshman, while the complex also includes shrines dedicated to Lord Hanuman, Lord Shiva, Goddess Parvati, Lord Ganesha, Radha-Krishna, Lord Vishnu and Lord Brahma.",
+        "source_url": "https://dhanbad.nic.in/tourist-place/shri-shri-ramraj-mandir-chitahidham/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "80b1459025f1b5c3e6e426d38de56353e5cf50b2c685b62a4438b92f9f5caebe"
+      }
+    ]
   },
   {
     "slug": "buddha-baba-shiv-mandir-jhinjhi-pahari-dhanbad",
@@ -2589,10 +2901,19 @@
     "latitude": 23.818342,
     "longitude": 86.304442,
     "summary_en": "Shri Shri Buddha Baba Shiv Mandir is an ancient stone Shaiva temple located at Jhin Jhi Pahari in the Baghmara area of Dhanbad district, Jharkhand. Rising approximately 28 feet high with a two-level stone structure and a carved stone entrance, the temple houses a sacred Shivalinga and draws large congregations of devotees during Maha Shivaratri and Shravan.",
-    "historical_claim": "Per the Dhanbad District Administration portal, the Jharkhand Art and Culture Department dates the temple to the 11th–12th century CE, while an Archaeological Survey of India (ASI) survey report dates it to the 9th–10th century CE.",
+    "historical_claim": "The temple houses a sacred Shivalinga and attracts devotees, particularly during Maha Shivaratri and other religious occasions dedicated to Lord Shiva.",
     "evidence_level": "B",
     "source_url": "https://dhanbad.nic.in/tourist-place/shri-shri-buddha-baba-shiv-mandir-jhin-jhi-pahari/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple houses a sacred Shivalinga and attracts devotees, particularly during Maha Shivaratri and other religious occasions dedicated to Lord Shiva.",
+        "source_url": "https://dhanbad.nic.in/tourist-place/shri-shri-buddha-baba-shiv-mandir-jhin-jhi-pahari/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "61afd1d0b759bdd08780c195400f84300fece5fbcb75056b421bdd21235480a8"
+      }
+    ]
   },
   {
     "slug": "van-kali-mandir-govindpur-dhanbad",
@@ -2627,10 +2948,19 @@
     "latitude": 23.773595,
     "longitude": 86.332441,
     "summary_en": "Shree Shree 108 Gauri Shankar Dham is a prominent Shaiva temple complex situated at Tata Sijua No. 12 (Shiv Mandir Basti), about 18 km from Dhanbad district headquarters in Jharkhand. Enshrining Lord Shiva and Goddess Parvati along with Hanuman, Ganesha, and Radha-Krishna, the complex hosts Maha Shivaratri, Shravan, Chadak Puja, Gram Puja, Haribol Puja, and an annual fair held from 28 November to 6 December.",
-    "historical_claim": "Documented by the Dhanbad District Administration as a major regional Shaiva shrine managed by the Shakti Gram Vikas Sangh in the Sijua colliery belt.",
+    "historical_claim": "Dedicated to Lord Shiva and Goddess Parvati, the temple is an important place of worship for devotees from the surrounding localities.",
     "evidence_level": "B",
     "source_url": "https://dhanbad.nic.in/tourist-place/shree-shree-108-gauri-shankar-dham-dhanbad/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to Lord Shiva and Goddess Parvati, the temple is an important place of worship for devotees from the surrounding localities.",
+        "source_url": "https://dhanbad.nic.in/tourist-place/shree-shree-108-gauri-shankar-dham-dhanbad/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "35b9bf2744b2c79ce6566f5065218a758f6e3cbb396ba0c920935398f846ca0c"
+      }
+    ]
   },
   {
     "slug": "kalyaneshwari-temple-chasnala-dhanbad",
@@ -2646,10 +2976,19 @@
     "latitude": 23.664156,
     "longitude": 86.450142,
     "summary_en": "Kalyaneshwari Temple is a regional Shakta shrine located at Ojha Basti in Chasnala under Jharia block, about 15 km from Dhanbad district headquarters in Jharkhand. Dedicated to Goddess Kali in her Kalyaneshwari form, the temple serves devotees from Chasnala and neighboring colliery settlements year-round, with heightened worship during Kali Puja and Navaratri.",
-    "historical_claim": "Listed on the official Dhanbad District Administration tourism portal as an established Shakta place of worship in Ojha Basti, Chasnala.",
+    "historical_claim": "Dedicated to Goddess Kali, the temple serves as a place of worship for devotees from Chasnala and nearby areas.",
     "evidence_level": "B",
     "source_url": "https://dhanbad.nic.in/tourist-place/kalyaneshwari-temple-chasnala/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to Goddess Kali, the temple serves as a place of worship for devotees from Chasnala and nearby areas.",
+        "source_url": "https://dhanbad.nic.in/tourist-place/kalyaneshwari-temple-chasnala/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e780c7d5bcf834eb7716679ac6a46bc4cbb6802460abb84b27d3d96aeef03371"
+      }
+    ]
   },
   {
     "slug": "durga-pahari-temple-kasmar-bokaro",
@@ -2665,10 +3004,19 @@
     "latitude": 23.62831,
     "longitude": 86.082745,
     "summary_en": "Durga Pahari Temple is a hill-based Shakta shrine situated in Durgapur Panchayat of Kasmar block, approximately 37 km from Bokaro district headquarters in Jharkhand. Associated with the ruins of a historical fort and Rani Pokhar pond at the foothills, the site attracts local devotees who offer traditional Shakta prayers both on the hill and at the sacred stone below.",
-    "historical_claim": "According to the Bokaro District Administration portal, local tradition links the foothills of Durga Pahari to the fort of King Durga Prasad Dev and his battle with Raja Dalel Singh of Ramgarh.",
+    "historical_claim": "According to the belief of the people, there was once a fort of a king named Durga Prasad Dev on the foothills of this hill.",
     "evidence_level": "B",
     "source_url": "https://bokaro.nic.in/tourist-place/durga-hills/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the belief of the people, there was once a fort of a king named Durga Prasad Dev on the foothills of this hill.",
+        "source_url": "https://bokaro.nic.in/tourist-place/durga-hills/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "03fef303f0c7a60067e88cd6c854b78603fb72ced157a2fa51a60faf74020d6f"
+      }
+    ]
   },
   {
     "slug": "bhairav-sthan-bhojudih-bokaro",
@@ -2684,10 +3032,19 @@
     "latitude": 23.6284,
     "longitude": 86.440154,
     "summary_en": "Bhairav Sthan (Bhairav Nath Sthan) near Bhojudih in Chandankiyari block of Bokaro district is an ancient Shaiva shrine housing black stone idols of Hindu deities and a perennial sacred spring. Local Mahabharata tradition links the site to the Pandavas and Mata Kunti during their exile.",
-    "historical_claim": "According to the Bokaro district gazetteer portal, archaeological stylistic assessment dates the black-stone idols and temple remains at Bhairav Sthan to between the 8th and 12th centuries CE.",
+    "historical_claim": "The date of the idols made of black cist stone of the gods and goddesses kept in the holy temple of Bhairav Sthan has been determined by the archaeologists after investigating on the basis of the construction style of this temple, it has been said to be built between 8th to 12th century.",
     "evidence_level": "B",
     "source_url": "https://bokaro.nic.in/tourist-place/bhairav-place/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The date of the idols made of black cist stone of the gods and goddesses kept in the holy temple of Bhairav Sthan has been determined by the archaeologists after investigating on the basis of the construction style of this temple, it has been said to be built between 8th to 12th century.",
+        "source_url": "https://bokaro.nic.in/tourist-place/bhairav-place/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "08e9ce9dbe3bf4963ae4a3561ebcaf8a5dbe3648ea7f2a5475df68e09ee86f2e"
+      }
+    ]
   },
   {
     "slug": "jagannath-temple-sector-4-bokaro",
@@ -2760,10 +3117,19 @@
     "latitude": 23.617318,
     "longitude": 85.544512,
     "summary_en": "The ancient Shiva temple at Kaitha along NH-23 near Ramgarh town is a two-story historic Shaiva monument housing twin Shivlings worshipped together alongside shrines to Lord Hanuman and other deities. Its distinctive dome and cave-like chamber blend Bengali and Rajput architectural traditions, complemented by a perennial sacred pond.",
-    "historical_claim": "According to the Ramgarh district administration portal, local tradition attributes the temple's construction to circa 1670 CE under King Dalel Singh of the Padma Kingdom.",
+    "historical_claim": "Local belief holds that the temple is around 350 years old, having been commissioned in 1670 AD by King Dalel Singh of the Padma Kingdom.",
     "evidence_level": "B",
     "source_url": "https://ramgarh.nic.in/tourist-place/prachin-shiv-mandir/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Local belief holds that the temple is around 350 years old, having been commissioned in 1670 AD by King Dalel Singh of the Padma Kingdom.",
+        "source_url": "https://ramgarh.nic.in/tourist-place/prachin-shiv-mandir/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d685645ccfa287645b360d0a76ff5c2655ca0535616619541b178d940f007e76"
+      }
+    ]
   },
   {
     "slug": "shiv-mandir-tuti-jharna-ramgarh",
@@ -2789,6 +3155,13 @@
         "quote": "The Shiv Mandir at Tuti Jharna, located in Ramgarh, Jharkhand, is an ancient and mysterious religious site.",
         "source_url": "https://ramgarh.nic.in/tourist-place/shiv-mandir-tuti-jharna/",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "8028b4321e946308ea82684a119ba7655907256e61b1a5c25c1e6398a17c1a19"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The temple was discovered in 1925 during the British era while British engineers were laying a railway line in the Ramgarh district.",
+        "source_url": "https://ramgarh.nic.in/tourist-place/shiv-mandir-tuti-jharna/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "8028b4321e946308ea82684a119ba7655907256e61b1a5c25c1e6398a17c1a19"
       }
     ]
@@ -2817,6 +3190,13 @@
         "quote": "Bindudham , also known as Binduwasni Mandir , is a Hindu Temple , is located at Barharwa in Sahibganj District of Indian state Jharkhand and dedicated to the Maha Durga ( Kali ), Maha Lakshmi and Maha Saraswati ( Tridevi ) in the form of Shakta pitha .",
         "source_url": "https://en.wikipedia.org/wiki/Bindudham",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "1babc20725b2e4f4dba71a1857e1c81988ffb70ea7a1f8bfe48a0c77cb790ec3"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Bindudham, also known as Binduwasni Mandir, is a Hindu Temple, is located at Barharwa in Sahibganj District of Indian state Jharkhand and dedicated to the Maha Durga ( Kali ), Maha Lakshmi and Maha Saraswati ( Tridevi ) in the form of Shakta pitha.",
+        "source_url": "https://en.wikipedia.org/wiki/Bindudham",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "1babc20725b2e4f4dba71a1857e1c81988ffb70ea7a1f8bfe48a0c77cb790ec3"
       }
     ]
