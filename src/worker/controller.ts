@@ -1,4 +1,4 @@
-import { logStructured } from "../lib/observability/telemetry";
+import { createModuleLogger } from "../lib/logger";
 
 export interface WorkerJob {
   id: string;
@@ -123,6 +123,14 @@ function errorMessage(err: unknown): string {
   return String(err);
 }
 
+const controllerLog = createModuleLogger("worker:controller");
+
+const defaultWorkerLogger: WorkerLogger = (level, message, context = {}) => {
+  if (level === "ERROR") controllerLog.error(context, message);
+  else if (level === "WARN") controllerLog.warn(context, message);
+  else controllerLog.info(context, message);
+};
+
 export function createWorkerController(
   options: WorkerControllerOptions,
 ): WorkerController {
@@ -138,7 +146,7 @@ export function createWorkerController(
       clearTimeout: (handle) => globalThis.clearTimeout(handle),
     },
     now = () => Date.now(),
-    log = logStructured,
+    log = defaultWorkerLogger,
     onExit,
   } = options;
 

@@ -13,10 +13,19 @@
     "latitude": 31.6228,
     "longitude": 74.8631,
     "summary_en": "Iconic silver-domed Hindu temple complex set in a sacred sarovar in Amritsar, dedicated to Goddess Durga alongside Lakshmi and Vishnu.",
-    "historical_claim": "Rebuilt in 1921 by Guru Harsai Mal Kapoor in Golden Temple style; earlier shrine recorded in the 1893 Amritsar Gazetteer.",
+    "historical_claim": "Although it is believed that Durgiana Mandir was built in 1921, the temple existed before it was rebuilt in 1921. It is confirmed by record in Amritsar District Gazetteer of 1893, which spoke about the Durgiana Sarovar and \"Devi dwara\" surrounding it which was visited by Hindu pilgrims.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Durgiana_Temple",
-    "official_url": "https://www.durgianamandir.in/"
+    "official_url": "https://www.durgianamandir.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Although it is believed that Durgiana Mandir was built in 1921, the temple existed before it was rebuilt in 1921. [ citation needed ] It is confirmed by record in Amritsar District Gazetteer of 1893, which spoke about the Durgiana Sarovar and \"Devi dwara\" surrounding it which was visited by Hindu pilgrims. [ 4 ]",
+        "source_url": "https://en.wikipedia.org/wiki/Durgiana_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "c7815b7709fb2a25470f78bc341b355b66f41845486a441d815c439048fe6617"
+      }
+    ]
   },
   {
     "slug": "bhagwan-valmiki-tirath-amritsar",
@@ -51,10 +60,19 @@
     "latitude": 31.3436,
     "longitude": 75.5831,
     "summary_en": "Revered Shakti Peetha in Jalandhar built around a sacred masonry tank, featuring shrines to Durga, Kali, and an Amarnath model.",
-    "historical_claim": "Constructed around a 200-year-old sacred tank in the early 19th century, with renovation attributed to Mohan Lal Chopra.",
-    "evidence_level": "B",
+    "historical_claim": "Devi Talab Mandir is a Hindu temple, located in Jalandhar, Punjab, India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Devi_Talab_Mandir",
-    "official_url": "https://shreedevitalabmandir.org/"
+    "official_url": "https://shreedevitalabmandir.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Devi Talab Mandir is a Hindu temple , located in Jalandhar , Punjab , India .",
+        "source_url": "https://en.wikipedia.org/wiki/Devi_Talab_Mandir",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "f64f845306d6dc86a20787efd21d5dab5d9c8ad4cf5b2f44085fcae2d38cdec4"
+      }
+    ]
   },
   {
     "slug": "kali-devi-temple-patiala",
@@ -70,10 +88,19 @@
     "latitude": 30.3362,
     "longitude": 76.3942,
     "summary_en": "Grand royal Shakta temple opposite Baradari Gardens in Patiala housing a six-foot Kali murti and an older Raj Rajeshwari shrine.",
-    "historical_claim": "Commissioned in 1936 and completed in 1938 by Maharaja Bhupinder Singh of Patiala, who brought the murti from Bengal.",
+    "historical_claim": "It was built by the Maharaja of Patiala in 1936. The Maharaja was inspired to build the temple and bring the six-foot-tall statues of Maa Kali and Paawan Jyot from Bengal to Patiala.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Kali_Devi_Temple,_Patiala",
-    "official_url": "https://mandirkalidevijipatiala.org/"
+    "official_url": "https://mandirkalidevijipatiala.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built by the Maharaja of Patiala in 1936. [ 2 ] The Maharaja was inspired to build the temple and bring the six-foot-tall statues of Maa Kali and Paawan Jyot from Bengal to Patiala.",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Kali_Devi_Temple,_Patiala",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "d5784659a5bd32a6a838e1369f990857bcaa1afeb35e66e2fb8b8eee24d1df1b"
+      }
+    ]
   },
   {
     "slug": "maiser-khana-bathinda",
@@ -108,10 +135,19 @@
     "latitude": 32.4251,
     "longitude": 75.733,
     "summary_en": "Hilltop Shiva temple and rock-cut cave complex overlooking the Ravi River near Pathankot, traditionally linked to the Pandavas.",
-    "historical_claim": "Documented in Punjab district heritage records (2020) as a rock-cut cave shrine along the Ravi hosting the Baisakhi fair.",
-    "evidence_level": "C",
+    "historical_claim": "Mukteshwar Mahadev Temple, also known as Mukesaran Mandir, is a shrine to Shiva and man-made cave complex located near Pathankot City, Punjab, India. on Shahpur Kandi Dam road.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mukteshwar_Mahadev_Temple",
-    "official_url": "https://pathankot.nic.in/tourist-place/mukteshwar-temple/"
+    "official_url": "https://pathankot.nic.in/tourist-place/mukteshwar-temple/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mukteshwar Mahadev Temple , also known as Mukesaran Mandir, is a shrine to Shiva and man-made cave complex located near Pathankot City , Punjab, India. on Shahpur Kandi Dam road.",
+        "source_url": "https://en.wikipedia.org/wiki/Mukteshwar_Mahadev_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "54f57906d7ae8238891d8b20ee7b1abfb85f34366a6a701260efd2feee73695b"
+      }
+    ]
   },
   {
     "slug": "panch-mandir-kapurthala",
@@ -222,10 +258,19 @@
     "latitude": 30.5378,
     "longitude": 76.5811,
     "summary_en": "Shri Shanaleshwara Swayambhu Temple in Nalas village near Rajpura, Patiala district, is a historic Shaiva pilgrimage shrine centered on a self-manifested (swayambhu) Shiva Lingam. It attracts large gatherings of devotees from Punjab and Haryana during Maha Shivaratri and Shravan fairs.",
-    "historical_claim": "Regional tradition traces the discovery of the swayambhu Shiva Lingam in Nalas village to the late medieval era, with subsequent patronage by local rulers and devotees.",
-    "evidence_level": "C",
+    "historical_claim": "Shanaleshwara Swayambhu Temple ( Sanskrit: श्री शानालेश्वर स्वयंभू मन्दिर ) dedicated to the worship of Lord Shiva. \"Shanaleshwara\" means, the sign that is worshiped as Lord Shiva.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shanaleshwara_Swayambhu_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shanaleshwara Swayambhu Temple ( Sanskrit : श्री शानालेश्वर स्वयंभू मन्दिर ) dedicated to the worship of Lord Shiva . [ 1 ] \"Shanaleshwara\" means, the sign that is worshiped as Lord Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Shanaleshwara_Swayambhu_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "7895df199ea923b715fedf7642a45230c9835a731079dfd79a1f55f993855c1b"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sri-ber-sahib-sultanpur-lodhi",
@@ -1305,10 +1350,19 @@
     "latitude": 31.307839,
     "longitude": 75.581958,
     "summary_en": "Geeta Mandir is a major Vaishnava temple located on Model Town Main Road near Nikku Park in Jalandhar, Punjab. Centered on a sanctum dedicated to Shri Radha Krishna surrounded by around ten subsidiary shrines, it is one of the most visited Hindu temples in Jalandhar after Devi Talab Mandir and draws massive crowds during Krishna Janmashtami and Ram Navami.",
-    "historical_claim": "Documented on Wikipedia as one of Jalandhar's principal urban Krishna temples, noted for its distinctive architecture and annual Janmashtami festivities.",
-    "evidence_level": "C",
+    "historical_claim": "The Geeta Mandir is a Hindu temple located at Model Town, Jalandhar, city of Punjab, India. It is dedicated to Lord Krishna.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Geeta_Mandir_Jalandhar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Geeta Mandir is a Hindu temple located at Model Town, Jalandhar , city of Punjab, India . [ 1 ] It is dedicated to Lord Krishna .",
+        "source_url": "https://en.wikipedia.org/wiki/Geeta_Mandir_Jalandhar",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "3538412f3996b760067ca1a9b4e7cfe4832893de5cfd0001b7a0f48eeba06b01"
+      }
+    ]
   },
   {
     "slug": "vinay-mandir-jalandhar",
@@ -2008,10 +2062,19 @@
     "latitude": 32.0571,
     "longitude": 75.5023,
     "summary_en": "Pandori Dham, formally known as Thakurdwara Bhagwan Narainji, is a historic Vaishnava pilgrimage center of the Ramanandi Sampradaya in Pandori Mahantan village, Gurdaspur district, Punjab. Recognized as one of the fifty-two traditional Vaishnava dvaras (gaddis) of the Indian subcontinent, the shrine is celebrated for its grand annual Baisakhi fair and historic Pahari-era patronage.",
-    "historical_claim": "According to Ramanandi tradition documented on Wikipedia, the gaddi was founded by saint Shri Bhagwanji (a disciple of Krishnadas Payahari of Galta Dham) and his successor Shri Narainji, winning patronage from Rajput hill states including Nurpur, Jammu, Guler, Basohli, and Chamba.",
-    "evidence_level": "C",
+    "historical_claim": "Thakurdwara Bhagwan Narainji (popularly known as Pandori Dham ) is a historical Hindu temple belonging to Ramanandi Sampradaya, located in the village Pandori Mahantan in Gurdaspur district of Punjab in India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pandori_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Thakurdwara Bhagwan Narainji (popularly known as Pandori Dham [ note 1 ] [ 1 ] [ 2 ] ) is a historical Hindu temple belonging to Ramanandi Sampradaya , [ 3 ] located in the village Pandori Mahantan [ 4 ] in Gurdaspur district of Punjab in India .",
+        "source_url": "https://en.wikipedia.org/wiki/Pandori_Dham",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "abb7feff38e0648c6c39c3159dead4cda33489bc939ed2d61efe2b94fb20450f"
+      }
+    ]
   },
   {
     "slug": "kamahi-devi-temple-hoshiarpur",
@@ -2084,10 +2147,19 @@
     "latitude": 30.24173,
     "longitude": 75.84983,
     "summary_en": "Maha Kali Devi Mandir (also listed as Kali Mata Temple, Sangrur) is a revered Shakta temple located on Patiala Gate Market Road in the heart of Sangrur, Punjab. Featuring traditional and modern architectural elements with wall paintings, subsidiary shrines to various Hindu deities, and a community langar hall, it draws large crowds during Navaratri.",
-    "historical_claim": "Documented by the District Sangrur official portal (sangrur.nic.in) as a historic temple and by Wikipedia's Sangrur entry as having been built in 1867 on Patiala Gate Market Road.",
-    "evidence_level": "B",
+    "historical_claim": "The Kali Mata Temple in Sangrur, Punjab, is a revered shrine dedicated to Goddess Kali, a manifestation of the divine feminine.",
+    "evidence_level": "A",
     "source_url": "https://sangrur.nic.in/tourist-place/kali-mata-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Kali Mata Temple in Sangrur, Punjab, is a revered shrine dedicated to Goddess Kali, a manifestation of the divine feminine.",
+        "source_url": "https://sangrur.nic.in/tourist-place/kali-mata-temple/",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "f74126e4d02e94982ce98de565390763c4b4d1aa5cf38988404aaef65bf22ab5"
+      }
+    ]
   },
   {
     "slug": "mansa-devi-temple-dholbaha-hoshiarpur",
@@ -2160,10 +2232,19 @@
     "latitude": 30.918665,
     "longitude": 75.840076,
     "summary_en": "ISKCON Ludhiana (Sri Sri Jagannath Temple) in Civil City is Ludhiana's main Gaudiya Vaishnava temple centre affiliated with the International Society for Krishna Consciousness. The temple hosts daily darshan, Bhagavad Gita classes, youth forums, and major annual festivals including Jagannath Rath Yatra, Janmashtami, and Govardhana Puja.",
-    "historical_claim": "According to the official ISKCON Centres directory, ISKCON Ludhiana was inaugurated on 12 August 2003 by Gopal Krishna Goswami Maharaj in a building donated by devotee Ajay Bhandari.",
-    "evidence_level": "C",
+    "historical_claim": "ISKCON Ludhiana was inaugurated on 12 August 2003 by His Holiness Gopal Krishna Goswami Maharaj.",
+    "evidence_level": "A",
     "source_url": "https://centres.iskcon.org/centre/iskcon-ludhiana/",
-    "official_url": "https://www.iskconludhiana.com/"
+    "official_url": "https://www.iskconludhiana.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ISKCON Ludhiana was inaugurated on 12 August 2003 by His Holiness Gopal Krishna Goswami Maharaj.",
+        "source_url": "https://centres.iskcon.org/centre/iskcon-ludhiana/",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "f50f97cdb6f4ca8c22bf297a4c299c676c182a46b3d6afcf26ecd2bd5ad8da0b"
+      }
+    ]
   },
   {
     "slug": "iskcon-sri-gaur-nitai-mandir-amritsar",

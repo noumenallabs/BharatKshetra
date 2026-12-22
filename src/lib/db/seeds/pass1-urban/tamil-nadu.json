@@ -13,17 +13,16 @@
     "latitude": 13.05395,
     "longitude": 80.27675,
     "summary_en": "One of Chennai's oldest temples and a Divya Desam enshrining five forms of Vishnu within a single Dravidian complex.",
-    "historical_claim": "The Parthasarathy Temple is a 6th-century Hindu Vaishnavite temple dedicated to Vishnu in Chennai, India.",
+    "historical_claim": "A 6th-century Hindu Vaishnavite temple dedicated to Vishnu in Chennai.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Parthasarathy_Temple,_Chennai",
     "official_url": "http://www.sriparthasarathytemple.tnhrce.in",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The Parthasarathy Temple is a 6th-century Hindu Vaishnavite temple dedicated to Vishnu in Chennai, India.",
+        "quote": "The Parthasarathy Temple is a 6th-century Hindu Vaishnavite temple dedicated to Vishnu in Chennai , India .",
         "source_url": "https://en.wikipedia.org/wiki/Parthasarathy_Temple,_Chennai",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "c794e5cbe247cc1f06ffa75cddf7aa601a09097345214eb6df6fe2425508c6d7"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -41,17 +40,16 @@
     "latitude": 13.1609,
     "longitude": 80.2992,
     "summary_en": "Historic Paadal Petra Sthalam in northern Chennai housing an anthill Shiva lingam and forming part of the Tondaimandalam Shakti triad.",
-    "historical_claim": "Thyagaraja Temple (also called as Vadivudai Amman Temple ) is a Hindu temple dedicated to Hindu god Shiva.",
+    "historical_claim": "In existence from the Pallava period of the 7th century and widely expanded by Chola kings during the 11th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Thyagaraja_Temple,_Tiruvottiyur",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Thyagaraja Temple (also called as Vadivudai Amman Temple ) is a Hindu temple dedicated to Hindu god Shiva.",
+        "quote": "The temple has been in vogue from the Pallava times of the 7th century and widely expanded by Chola kings during the 11th century.",
         "source_url": "https://en.wikipedia.org/wiki/Thyagaraja_Temple,_Tiruvottiyur",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "b239189aa744791063e4c3b5e81b8d9f27cf34ada954bfc18543e25b8649d83d"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -69,17 +67,16 @@
     "latitude": 13.05278,
     "longitude": 80.21361,
     "summary_en": "Chennai's most visited Murugan shrine featuring a standing deity modeled after Palani and a rajagopuram depicting 108 Bharatanatyam poses.",
-    "historical_claim": "The temple was built on the same site as the thatched hut around 1890.",
-    "evidence_level": "B",
+    "historical_claim": "Built in the late 19th century by Murugan devotee Annaswami Nayakar.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vadapalani_Andavar_Temple",
     "official_url": "http://www.vadapalaniandavartemple.tnhrce.in",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple was built on the same site as the thatched hut around 1890.",
+        "quote": "The temple was built in the late 19th century by an ardent devotee of Murugan, Annaswami Nayakar.",
         "source_url": "https://en.wikipedia.org/wiki/Vadapalani_Andavar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "c111a2c07d1836dc7f4d22e7b52b4a3509202678508f5342f574e2584d7569e1"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -97,7 +94,7 @@
     "latitude": 12.98556,
     "longitude": 80.26139,
     "summary_en": "Paadal Petra Sthalam in southern Chennai honoring Shiva as the divine healer who taught medicinal herbs to Sage Agastya.",
-    "historical_claim": "The masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Vijayanagar rulers.",
+    "historical_claim": "Masonry structure built during the Chola dynasty in the 9th century, with later expansions attributed to Vijayanagar rulers.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Marundeeswarar_Temple",
     "official_url": null,
@@ -106,8 +103,7 @@
         "field": "historical_claim",
         "quote": "The masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Vijayanagar rulers.",
         "source_url": "https://en.wikipedia.org/wiki/Marundeeswarar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "5e7b4fb94deed72625f87924a82935e6edf475269620c84d4107e1244439a790"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -153,17 +149,16 @@
     "latitude": 12.8192,
     "longitude": 79.72445,
     "summary_en": "Grand Divya Desam atop Hastagiri in Vishnu Kanchi, famous for its hundred-pillared hall, monolithic stone chains, and Atthi Varadar.",
-    "historical_claim": "Varadharaja Perumal Temple, also called Hastagiri, Attiyuran, Attigiri, Perarulalan Perumal temple, Kanchi koil, Thirukatchi, or Perumal koil is a Hindu temple dedicated to Vishnu located in the city of Kanchipuram, Tamil Nadu, India.",
+    "historical_claim": "Built in Dravidian architecture and completed in the 10th century by the Chola Kings, with later contributions from the Nayaks of Thanjavur.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Varadharaja_Perumal_Temple,_Kanchipuram",
     "official_url": "http://kanchivaradarajartemple.com/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Varadharaja Perumal Temple, also called Hastagiri, Attiyuran, Attigiri, Perarulalan Perumal temple, Kanchi koil, Thirukatchi, or Perumal koil is a Hindu temple dedicated to Vishnu located in the city of Kanchipuram, Tamil Nadu, India.",
+        "quote": "Architecture Type Dravidian architecture Creator Chola Kings, later Nayaks of Thanjavur Completed 10th century",
         "source_url": "https://en.wikipedia.org/wiki/Varadharaja_Perumal_Temple,_Kanchipuram",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "1d3705b20b4f6b8509a682197ed525611a25a3d87441afecd100788380c25068"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -181,17 +176,16 @@
     "latitude": 12.840684,
     "longitude": 79.703238,
     "summary_en": "Focal Shakti Peetha of Kanchipuram enshrining Goddess Kamakshi in padmasana inside the gold-plated Gayatri Mandapam.",
-    "historical_claim": "From 1739 to 1781 it was enshrined in the Tiruvarur temple, and in 1783 the Kamakshi Amman temple was built for the idol.",
+    "historical_claim": "Founded in the 5th-8th century CE by the Pallava kings.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kamakshi_Amman_Temple",
     "official_url": "https://kanchikamakshi.org/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "From 1739 to 1781 it was enshrined in the Tiruvarur temple, and in 1783 the Kamakshi Amman temple was built for the idol.",
+        "quote": "It was founded in the 5th-8th century CE by the Pallava kings,",
         "source_url": "https://en.wikipedia.org/wiki/Kamakshi_Amman_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "72e751e7acdf2a3e7cbf697957111d357fa63aa7cf6fe28ed9831b1c6fdb3d0f"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -209,17 +203,16 @@
     "latitude": 12.83917,
     "longitude": 79.705,
     "summary_en": "Enshrines a 30-foot image of Vishnu as Trivikrama and uniquely encloses four of the 108 Divya Desams within its precincts.",
-    "historical_claim": "Ulagalandha Perumal Temple is a temple dedicated to Vishnu located in Kanchipuram, Tamil Nadu, India.",
+    "historical_claim": "Earliest inscription dates to 846 CE during the regime of Nandivarman III (846–869 CE).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ulagalantha_Perumal_Temple,_Kanchipuram",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Ulagalandha Perumal Temple is a temple dedicated to Vishnu located in Kanchipuram, Tamil Nadu, India.",
+        "quote": "The earliest inscription is from 846 CE during the regime of Nandivarman III (846–869 CE).",
         "source_url": "https://en.wikipedia.org/wiki/Ulagalantha_Perumal_Temple,_Kanchipuram",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "2a55b9438d41f90e76c64c4446da0d9d85f2c0e1175ecec50e61f785cd07f42b"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -237,7 +230,7 @@
     "latitude": 12.920648,
     "longitude": 79.127923,
     "summary_en": "Inside Vellore Fort's granite ramparts, celebrated as a masterpiece of late Vijayanagara sculpture with an ornate Kalyana Mandapam.",
-    "historical_claim": "The temple was built during the reign of the Vijayanagaran Emperor Sadasivadeva Maharaya (1540–1572 CE).",
+    "historical_claim": "Built during the reign of the Vijayanagaran Emperor Sadasivadeva Maharaya (1540–1572 CE).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jalakandeswarar_Temple,_Vellore",
     "official_url": null,
@@ -246,8 +239,7 @@
         "field": "historical_claim",
         "quote": "The temple was built during the reign of the Vijayanagaran Emperor Sadasivadeva Maharaya (1540–1572 CE).",
         "source_url": "https://en.wikipedia.org/wiki/Jalakandeswarar_Temple,_Vellore",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "9b14cef968b08ba27c4988511d3570f2f2737c452314cb232aae57628596bc83"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -265,17 +257,16 @@
     "latitude": 12.873267,
     "longitude": 79.08842,
     "summary_en": "Set at the center of a 100-acre star-shaped Sri Chakra pathway near Vellore, with its vimana and ardha mandapam clad in pure gold foil.",
-    "historical_claim": "The temple is located on 40 hectares (100 acres) of land and has been constructed by the Vellore-based charitable trust, Sri Narayani Peedam, headed by its spiritual leader Sri Sakthi Amma also known as 'Narayani Amma'.",
+    "historical_claim": "Consecration (Maha Kumbhabhishekam) of the temple and its chief deity, Lakshmi, was held on 24 August 2007.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sri_Lakshmi_Narayani_Golden_Temple",
     "official_url": "http://www.sripuram.org",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple is located on 40 hectares (100 acres) of land and has been constructed by the Vellore-based charitable trust, Sri Narayani Peedam, headed by its spiritual leader Sri Sakthi Amma also known as 'Narayani Amma'.",
+        "quote": "The Maha Kumbhabhishekam or consecration of the temple and its chief deity, Lakshmi or Maha Lakshmi, the Hindu goddess of wealth, was held on 24 August 2007",
         "source_url": "https://en.wikipedia.org/wiki/Sri_Lakshmi_Narayani_Golden_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "21497937b1d1d3f775b58fb6292f7f58a3e653dfbb5248e05de4222b1e1f7798"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -331,17 +322,16 @@
     "latitude": 11.74846,
     "longitude": 79.74828,
     "summary_en": "Ancient Nadunadu Paadal Petra Sthalam in central Cuddalore closely associated with Saint Appar and known for its grand temple chariots.",
-    "historical_claim": "It was constructed during the Pallava and Medieval Chola periods.",
+    "historical_claim": "Constructed during the Pallava and Medieval Chola periods; the Saivite saint Appar is believed to have adopted Saivism at this temple.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pataleeswarar_Temple,_Cuddalore",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "It was constructed during the Pallava and Medieval Chola periods.",
+        "quote": "It was constructed during the Pallava and Medieval Chola periods. The Saivite saint Appar is believed to have adopted Saivism at this temple.",
         "source_url": "https://en.wikipedia.org/wiki/Pataleeswarar_Temple,_Cuddalore",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "fc6e5c15eac78c0ff25ff9e880ceb38b9331b99c87c6f9e076f98a56a72b8f1a"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -387,17 +377,16 @@
     "latitude": 10.82861,
     "longitude": 78.69694,
     "summary_en": "Built midway up Tiruchirappalli Rockfort, this Paadal Petra Sthalam incorporates rock-cut caves alongside expansive pillared halls.",
-    "historical_claim": "The major complex in the temple is believed to be built during the 8th century by the Pandyan Empire.",
+    "historical_claim": "Originally built by the Pallavas, with the major complex believed to be built during the 8th century by the Pandyan Empire and later reconstructed by the Madurai Nayaks and Vijayanagara rulers.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Thayumanaswami_Temple,_Rockfort",
     "official_url": "http://trichyrockfort.tnhrce.in",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The major complex in the temple is believed to be built during the 8th century by the Pandyan Empire.",
+        "quote": "Originally built by the Pallavas, it was later reconstructed by the Madurai Nayaks and Vijayanagara rulers. The major complex in the temple is believed to be built during the 8th century by the Pandyan Empire .",
         "source_url": "https://en.wikipedia.org/wiki/Thayumanaswami_Temple,_Rockfort",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "f3ae367c5c66d4ba561da6db0e122652db01c8cd938faf0b0e7ab986a6039b7e"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -415,8 +404,8 @@
     "latitude": 10.9185,
     "longitude": 78.7389,
     "summary_en": "One of Tamil Nadu's foremost Shakta pilgrimage centers, housing a Mariamman murti fashioned from clay and medicinal herbs beneath a gilded vimana.",
-    "historical_claim": "In the early 18th century, King Vijayaraya Chakravarti II built the present day form of the temple.",
-    "evidence_level": "B",
+    "historical_claim": "Built in its present form in the early 18th century by King Vijayaraya Chakravarti II.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mariamman_Temple,_Samayapuram",
     "official_url": "http://www.samayapurammariammantemple.tnhrce.in",
     "evidence": [
@@ -424,8 +413,7 @@
         "field": "historical_claim",
         "quote": "In the early 18th century, King Vijayaraya Chakravarti II built the present day form of the temple.",
         "source_url": "https://en.wikipedia.org/wiki/Mariamman_Temple,_Samayapuram",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "721a378cc2c1b6b5aa962a3d24b1dadeb63c9731b38af19b994d40c72a80de64"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -471,7 +459,7 @@
     "latitude": 10.95833,
     "longitude": 79.37111,
     "summary_en": "Largest Shiva temple in Kumbakonam anchoring the twelve-yearly Mahamaham festival, featuring a nine-tiered rajagopuram.",
-    "historical_claim": "The masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Vijayanagara rulers of the Thanjavur Nayaks of the 16th century.",
+    "historical_claim": "Masonry structure built during the Chola dynasty in the 9th century, with later expansions attributed to Vijayanagara rulers of the Thanjavur Nayaks in the 16th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Adi_Kumbeswarar_Temple,_Kumbakonam",
     "official_url": null,
@@ -480,8 +468,7 @@
         "field": "historical_claim",
         "quote": "The masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Vijayanagara rulers of the Thanjavur Nayaks of the 16th century.",
         "source_url": "https://en.wikipedia.org/wiki/Adi_Kumbeswarar_Temple,_Kumbakonam",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "50f2db2037b67069f1d1a970f9a7b98f29e0c144fed843d2d33bbadabed0cae4"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -499,17 +486,16 @@
     "latitude": 10.95944,
     "longitude": 79.37472,
     "summary_en": "Major Divya Desam and Pancharanga Kshetram in Kumbakonam featuring a 173-foot eleven-tiered rajagopuram and chariot-shaped sanctum.",
-    "historical_claim": "The Sharngapani Temple, also known as Thirukudanthai or Kumbakonam koyil, is a Hindu temple dedicated to Vishnu, located in Kumbakonam, Tamil Nadu, India.",
+    "historical_claim": "Believed to be of significant antiquity with contributions from the Medieval Cholas, Vijayanagara Empire, and Madurai Nayaks.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sarangapani_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The Sharngapani Temple, also known as Thirukudanthai or Kumbakonam koyil, is a Hindu temple dedicated to Vishnu, located in Kumbakonam, Tamil Nadu, India.",
+        "quote": "The temple is believed to be of significant antiquity with contributions at different times from Medieval Cholas , Vijayanagara Empire and Madurai Nayaks .",
         "source_url": "https://en.wikipedia.org/wiki/Sarangapani_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "1e87d3a69ba20aa3f296ee24283b96f08da40d8218868a968d753000b46cc23e"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -527,17 +513,16 @@
     "latitude": 10.958748,
     "longitude": 79.378659,
     "summary_en": "Celebrated Paadal Petra Sthalam in Kumbakonam noted for early Chola granite sculptures and Chithirai solar alignment.",
-    "historical_claim": "The oldest parts of the present masonry structure were built during the Chola dynasty in the 9th century, while later expansions, including the towering gopuram gatehouses, are attributed to later periods, up to the Thanjavur Nayaks during the 16th century.",
+    "historical_claim": "Constructed by Aditya Chola during the 9th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nageswaraswamy_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The oldest parts of the present masonry structure were built during the Chola dynasty in the 9th century, while later expansions, including the towering gopuram gatehouses, are attributed to later periods, up to the Thanjavur Nayaks during the 16th century.",
+        "quote": "Aditya Chola constructed this temple during the 9th century.",
         "source_url": "https://en.wikipedia.org/wiki/Nageswaraswamy_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "a1ff6a0647e7068d4ebed9ecebec73016a84e554ad5fd5b48ee997cd39b61485"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -555,17 +540,16 @@
     "latitude": 9.914397,
     "longitude": 78.114108,
     "summary_en": "Divya Desam in central Madurai renowned for its Ashtanga Vimana housing Vishnu in seated, standing, and reclining postures across three stacked sanctums.",
-    "historical_claim": "The temple is originally believed to be built by the Pandyas, with later additions by the Vijayanagara Empire and Madurai Nayaks kings who commissioned pillared halls and major shrines of the temple during the 16th century.",
+    "historical_claim": "An 8th-century inscription records the donation of granite stones for the Ardha Mandapa, and the temple was expanded during the rule of the Madurai Nayaks in the 16th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Koodal_Azhagar_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple is originally believed to be built by the Pandyas, with later additions by the Vijayanagara Empire and Madurai Nayaks kings who commissioned pillared halls and major shrines of the temple during the 16th century.",
+        "quote": "An inscription from the 8th century indicates the donation of granite stones for the construction of Ardha Mandapa . The temple was expanded during the rule of Madurai Nayaks in the 16th century.",
         "source_url": "https://en.wikipedia.org/wiki/Koodal_Azhagar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "6867c53796e9f638fb72642a934e0498d728db442fd736294c7ea5796f95cb7f"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -583,17 +567,16 @@
     "latitude": 9.8798,
     "longitude": 78.0711,
     "summary_en": "First of the six Arupadai Veedu abodes of Murugan, excavated into the Thiruparankundram hillock on the southwestern edge of Madurai.",
-    "historical_claim": "The original temple was built by the Pandyas during the 6th century CE.",
+    "historical_claim": "Rock-cut temple built into a hillock, with the original temple built by the Pandyas during the 6th century CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Subramaniya_Swamy_Temple,_Thiruparankundram",
     "official_url": "https://hrce.tn.gov.in",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The original temple was built by the Pandyas during the 6th century CE.",
+        "quote": "The temple follows rock-cut architecture and is built into a hillock. The original temple was built by the Pandyas during the 6th century CE.",
         "source_url": "https://en.wikipedia.org/wiki/Subramaniya_Swamy_Temple,_Thiruparankundram",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "52db92eeb0eb0358cbf627139d955a14daa289c474c8cfc9d3bca12e757fc1e4"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -611,17 +594,16 @@
     "latitude": 10.094069,
     "longitude": 78.223445,
     "summary_en": "Sixth of the Arupadai Veedu abodes of Murugan perched atop the wooded Alagar Hills northeast of Madurai.",
-    "historical_claim": "It is dedicated to Murugan, and is one of the six abodes of Murugan ( Arupadaiveedu ).",
-    "evidence_level": "B",
+    "historical_claim": "Mentioned in the Sangam literature Tirumurukāṟṟuppaṭai by Nakkeerar and post-Sangam literature such as Cilappatikaram by Ilango Adigal.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Murugan_Temple,_Pazhamudircholai",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "It is dedicated to Murugan, and is one of the six abodes of Murugan ( Arupadaiveedu ).",
+        "quote": "The temple is mentioned in the Sangam literature Tirumurukāṟṟuppaṭai by Nakkeerar , and post Sangam literature such as Cilappatikaram by Ilango Adigal .",
         "source_url": "https://en.wikipedia.org/wiki/Murugan_Temple,_Pazhamudircholai",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "af7341595cf7a50b82d47bbacb643e73bf41cd3c573570dba59244c74285d5ab"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -658,17 +640,16 @@
     "latitude": 10.97583,
     "longitude": 76.91472,
     "summary_en": "Ancient Shaiva shrine on the Noyyal River in western Coimbatore, renowned for its Kanaka Sabhai sculptures.",
-    "historical_claim": "The temple was built by the Chola emperor Karikala in the 2nd century CE.",
-    "evidence_level": "B",
+    "historical_claim": "Built by the Chola emperor Karikala in the 2nd century CE, with further contributions by the Imperial Cholas in the late 10th and early 11th centuries.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Perur_Pateeswarar_Temple,_Coimbatore",
     "official_url": "http://www.perurpatteeswarar.tnhrce.in/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple was built by the Chola emperor Karikala in the 2nd century CE.",
+        "quote": "The temple was built by the Chola emperor Karikala in the 2nd century CE. Further contributions were made by Imperial Cholas in late 10th & early 11th centuries.",
         "source_url": "https://en.wikipedia.org/wiki/Perur_Pateeswarar_Temple,_Coimbatore",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "36d651f2b339d1b840e91e2b2fbe8238e84f43d18a93a268c89a4783c185e03b"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -705,8 +686,8 @@
     "latitude": 10.990213,
     "longitude": 76.962868,
     "summary_en": "Guardian goddess shrine in Coimbatore's historic Town Hall core hosting the annual Therotta Thiruvizha car festival.",
-    "historical_claim": "The temple was built during 11th century by the descendants of chieftain \"Kovan\".",
-    "evidence_level": "B",
+    "historical_claim": "Built during the 11th century by the descendants of chieftain Kovan.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Arulmigu_Koniamman_Temple",
     "official_url": null,
     "evidence": [
@@ -714,8 +695,7 @@
         "field": "historical_claim",
         "quote": "The temple was built during 11th century by the descendants of chieftain \"Kovan\".",
         "source_url": "https://en.wikipedia.org/wiki/Arulmigu_Koniamman_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "842a2f01b814675126aeacf577e731ce9e5e98f706f53fdae53bf96d184c011e"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -733,17 +713,16 @@
     "latitude": 10.91667,
     "longitude": 76.98333,
     "summary_en": "Prominent Ganapatya shrine in southern Coimbatore housing a monumental six-foot-tall idol of Ganesha.",
-    "historical_claim": "It is said that when the idol of Vinayaga measuring 6 feet high and 3 feet in diameter was being transported from Madurai in a cart for installation at Perur Pateeswarar Temple, the axle of the cart broke and it got seated in (eachanari) the place where the temple was constructed.",
-    "evidence_level": "C",
+    "historical_claim": "Tradition recounts that the temple was constructed after the axle broke on a cart transporting the 6 feet high Vinayaga idol from Madurai for installation at Perur Pateeswarar Temple.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Eachanari_Vinayagar_Temple",
     "official_url": "http://www.eachanarivinayagar.tnhrce.in",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "It is said that when the idol of Vinayaga measuring 6 feet high and 3 feet in diameter was being transported from Madurai in a cart for installation at Perur Pateeswarar Temple, the axle of the cart broke and it got seated in (eachanari) the place where the temple was constructed.",
+        "quote": "It is said that when the idol of Vinayaga measuring 6 feet high and 3 feet in diameter was being transported from Madurai in a cart for installation at Perur Pateeswarar Temple , the axle of the cart broke and it got seated in (eachanari) the place where the temple was constructed.",
         "source_url": "https://en.wikipedia.org/wiki/Eachanari_Vinayagar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "34394491d3ac4ae59a1ecc828df722a594be48451b02d140aaa9a82a688d3629"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -780,17 +759,16 @@
     "latitude": 10.57557,
     "longitude": 76.934849,
     "summary_en": "Revered Shakta shrine near Pollachi enshrining Goddess Masani Amman in a rare 15-foot-long reclining posture.",
-    "historical_claim": "At the confluence of the Aliyar River and the Uppar stream, the temple is built on grassland near the Anaimalai Hills and enshrines the sleeping Goddess Masani Amman as the presiding deity.",
-    "evidence_level": "C",
+    "historical_claim": "Constructed in Dravidian architecture and completed before 1000 CE.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Masani_Amman",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "At the confluence of the Aliyar River and the Uppar stream, the temple is built on grassland near the Anaimalai Hills and enshrines the sleeping Goddess Masani Amman as the presiding deity.",
+        "quote": "Architecture Type Dravidian architecture Completed before 1000 CE",
         "source_url": "https://en.wikipedia.org/wiki/Masani_Amman",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "6fbf6281d40c137639e5ff37ff5327714ee5b2f861acdda3de84772dfe004f37"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -808,17 +786,16 @@
     "latitude": 9.16,
     "longitude": 77.55,
     "summary_en": "Enshrines the syncretic Harihara form of Sankaranarayanar uniting Shiva and Vishnu alongside Gomathi Amman, famous for Aadi Thapasu.",
-    "historical_claim": "Sankara Narayanasamy Temple is a Hindu temple dedicated to Shiva located at Sankarankovil, in the state of Tamil Nadu in India.",
-    "evidence_level": "B",
+    "historical_claim": "Built by Ukkira Pandiyan in the 10th century CE.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sankara_Narayanasamy_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Sankara Narayanasamy Temple is a Hindu temple dedicated to Shiva located at Sankarankovil, in the state of Tamil Nadu in India.",
+        "quote": "The temple was built by Ukkira Pandiyan in 10th century CE.",
         "source_url": "https://en.wikipedia.org/wiki/Sankara_Narayanasamy_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "91d4b0e1436600cdd17b606cef3c7b75ec10ab1dd9976c6f0decd87a1db3ce77"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -836,17 +813,16 @@
     "latitude": 8.95667,
     "longitude": 77.3075,
     "summary_en": "Anchor monument of Tenkasi near the Western Ghats, conceived as the Kasi of the South with a towering rajagopuram.",
-    "historical_claim": "Tenkasi was established during the early 13th century CE.",
-    "evidence_level": "B",
+    "historical_claim": "Believed to have been built by Pandyan ruler Parakrama Pandyan during the 13th century, with later additions from the Madurai Nayaks.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kasi_Viswanathar_Temple,_Tenkasi",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Tenkasi was established during the early 13th century CE.",
+        "quote": "Constructed in the Tamil style of architecture, the temple is believed to have been built by Pandyan ruler Parakrama Pandyan during the 13th century, with later additions from Madurai Nayaks .",
         "source_url": "https://en.wikipedia.org/wiki/Kasi_Viswanathar_Temple,_Tenkasi",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "1e90300936d398aa76f409c2c684bbb23c17657468170ac3c0e316e4ea10b52e"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -864,17 +840,16 @@
     "latitude": 8.49583,
     "longitude": 78.12917,
     "summary_en": "Second of the six Arupadai Veedu abodes and the only coastal one, standing directly on the Laccadive Sea shore in Thoothukudi district.",
-    "historical_claim": "Subramanya Swamy Temple is a Hindu temple dedicated to Hindu god Murugan, located in Thoothukudi district, Tamil Nadu.",
+    "historical_claim": "Occupied by the Dutch East India Company from 1646 to 1648 CE during their war with the Portuguese.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Subramaniya_Swamy_Temple,_Tiruchendur",
     "official_url": "https://tiruchendurmurugan.hrce.tn.gov.in",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Subramanya Swamy Temple is a Hindu temple dedicated to Hindu god Murugan, located in Thoothukudi district, Tamil Nadu.",
+        "quote": "The temple complex at Tiruchendur was occupied by the Dutch East India Company from 1646 to 1648 CE, during the course of their war with the Portuguese .",
         "source_url": "https://en.wikipedia.org/wiki/Subramaniya_Swamy_Temple,_Tiruchendur",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "a761b1dbf67799539a03483adabe3b7d2db3ebe86d34b8530d1c4468c8303d55"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -892,17 +867,16 @@
     "latitude": 8.631167,
     "longitude": 77.909611,
     "summary_en": "Foremost of the nine Nava Tirupati Divya Desam shrines along the Thamirabarani River, featuring a 110-foot rajagopuram.",
-    "historical_claim": "Thiruvengadamudayan hall houses rare life size sculptures commissioned during the 16th century.",
+    "historical_claim": "Glorified in the Nalayira Divya Prabandham, the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Srivaikuntanathan_Perumal_temple",
     "official_url": "http://navathirupathitemples.tnhrce.in/kallapiran.html",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Thiruvengadamudayan hall houses rare life size sculptures commissioned during the 16th century.",
+        "quote": "Constructed in the Tamil style of architecture , the temple is glorified in the Nalayira Divya Prabandham , the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries CE.",
         "source_url": "https://en.wikipedia.org/wiki/Srivaikuntanathan_Perumal_temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "3b408132f7a268e016ecc984279daf27c4c283d7e63d3be8e84cb09b3bced478"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -920,17 +894,16 @@
     "latitude": 9.14944,
     "longitude": 77.70306,
     "summary_en": "Rock-cut Murugan shrine carved into the Kalugumalai granite hillock beside the 8th-century Vettuvan Koil monolith.",
-    "historical_claim": "Constructed in the Dravidian style of architecture, the temple is believed to have been expanded during the 18th century with the images excavated from Kalugumalai.",
+    "historical_claim": "Core temple features rock-cut architecture exemplary of early Pandyan Art and is believed to have been expanded during the 18th century with images excavated from Kalugumalai.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kalugasalamoorthy_temple",
     "official_url": "http://kalugumalaitemple.tnhrce.in",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Constructed in the Dravidian style of architecture, the temple is believed to have been expanded during the 18th century with the images excavated from Kalugumalai.",
+        "quote": "Constructed in the Dravidian style of architecture , the temple is believed to have been expanded during the 18th century with the images excavated from Kalugumalai. The core temple has a rock-cut architecture exemplary of early Pandyan Art.",
         "source_url": "https://en.wikipedia.org/wiki/Kalugasalamoorthy_temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "6820e18a2526aafacb3f592cd0482cbcba95b7e4794bb43d15da629af8767963"
+        "retrieved_at": "2026-12-20T09:11:55Z"
       }
     ]
   },
@@ -967,7 +940,7 @@
     "latitude": 8.15472,
     "longitude": 77.46528,
     "summary_en": "Uniquely venerates the Trimurti in a single lingam, celebrated for its 144-foot gopuram, musical pillars, and colossal Hanuman shrine.",
-    "historical_claim": "The present masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Thirumalai Nayak and the Travancore Maharajas.",
+    "historical_claim": "The present masonry structure was built during the Chola dynasty in the 9th century, with later expansions attributed to Thirumalai Nayak and the Travancore Maharajas.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Thanumalayan_Temple",
     "official_url": null,
@@ -976,8 +949,7 @@
         "field": "historical_claim",
         "quote": "The present masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Thirumalai Nayak and the Travancore Maharajas.",
         "source_url": "https://en.wikipedia.org/wiki/Thanumalayan_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "5fb136966123452486a9730121df4194e0db5437e7de7c907e012a0e2918293d"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -995,17 +967,16 @@
     "latitude": 8.187617,
     "longitude": 77.43313,
     "summary_en": "Giving Nagercoil its name, enshrining a five-headed serpent deity in a traditional sand-floored sanctum alongside early Jaina and Hindu reliefs.",
-    "historical_claim": "The present day main sanctum is dedicated to the Nagaraja – the king of serpents.",
+    "historical_claim": "Dating is uncertain but likely pre-12th-century; originally a Jain temple prior to its conversion into a Hindu temple.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nagaraja_Temple,_Nagercoil",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The present day main sanctum is dedicated to the Nagaraja – the king of serpents.",
+        "quote": "Its dating is uncertain but likely pre-12th-century. This was originally a Jain temple, prior to its conversion into Hindu temple.",
         "source_url": "https://en.wikipedia.org/wiki/Nagaraja_Temple,_Nagercoil",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "96f963bec6e21740300978fa8c3f74c98b559135639b6bc05f0869bbf46d3336"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1023,17 +994,16 @@
     "latitude": 9.508306,
     "longitude": 77.630389,
     "summary_en": "Divya Desam and birthplace of Alvar saints Periyalvar and Andal; its towering rajagopuram serves as Tamil Nadu's official state emblem.",
-    "historical_claim": "The view that the Andal temple was built during the 14th century is highly debated.",
+    "historical_claim": "Attributed to the Chola, Pandya, and Vijayanagara Kings in Tamil architecture.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Srivilliputhur_Andal_Temple",
     "official_url": "http://srivilliputhurandaltemple.tnhrce.in",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The view that the Andal temple was built during the 14th century is highly debated.",
+        "quote": "Architecture Type Tamil architecture Creator Chola , Pandya , and Vijayanagara Kings",
         "source_url": "https://en.wikipedia.org/wiki/Srivilliputhur_Andal_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "17552c53f8017ebc25d03b81706bec4738c3d022bf7b56549364cfae296223bf"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1051,17 +1021,16 @@
     "latitude": 10.119167,
     "longitude": 78.667778,
     "summary_en": "Early rock-cut Ganesha shrine excavated into a granite hillock featuring a six-foot, two-armed Valampuri Vinayagar bas-relief.",
-    "historical_claim": "The temple is one of the nine ancestral Hindu temples of the Nagarathars, its importance established in their tradition in Kali year 3815 (714 CE).",
+    "historical_claim": "A 7th-century-CE rock-cut cave shrine at Pillaiyarpatti, significantly expanded over later centuries.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Karpaka_Vinayakar_Temple",
     "official_url": "https://www.pillaiyarpattitemple.com",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple is one of the nine ancestral Hindu temples of the Nagarathars, its importance established in their tradition in Kali year 3815 (714 CE).",
+        "quote": "Karpaka Vinayaka Temple or Pillaiyarpatti Pillaiyar Temple is a 7th-century-CE rock-cut cave shrine, significantly expanded over the later centuries.",
         "source_url": "https://en.wikipedia.org/wiki/Karpaka_Vinayakar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "6a9e5ae1259560ceb769f1a41f535a0376b4ebf5aaf340eaa00eeb44180a5100"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1079,17 +1048,16 @@
     "latitude": 8.610556,
     "longitude": 78.001389,
     "summary_en": "One of the 108 Divya Desams and part of the Nava Tirupathi group of nine Vishnu temples on the southern bank of the Thamiraparani River at Thenthiruperai. Associated with the planet Shukra (Venus), the temple showcases Pandya-Vijayanagara Dravidian architecture and annual Panguni festivals.",
-    "historical_claim": "The Makara Nedunkuḻaikathar Temple is one of the Nava Tirupathi, nine Hindu temples dedicated to Vishnu located Thenthiruperai along Tiruchendur - Tirunelveli route, Tamil Nadu, India in the southern bank of Thamiraparani river.",
+    "historical_claim": "Constructed in the Dravidian style of architecture and glorified in the Nalayira Divya Prabandham canon of the Alvar saints from the 6th–9th centuries CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Makara_Nedunkuzhaikathar_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The Makara Nedunkuḻaikathar Temple is one of the Nava Tirupathi, nine Hindu temples dedicated to Vishnu located Thenthiruperai along Tiruchendur - Tirunelveli route, Tamil Nadu, India in the southern bank of Thamiraparani river.",
+        "quote": "Constructed in the Dravidian style of architecture , the temple is glorified in the Nalayira Divya Prabandham , the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries CE.",
         "source_url": "https://en.wikipedia.org/wiki/Makara_Nedunkuzhaikathar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "ab6ac65b94c585c0229ec636454ce1366b6d04f7b09b416ea91f0afbe533ed50"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1135,7 +1103,7 @@
     "latitude": 10.994444,
     "longitude": 79.450278,
     "summary_en": "Grand Paadal Petra Sthalam and one of the seven major Shaiva shrines of Tamil Nadu, located at Thiruvidaimarudur near Kumbakonam. Enshrining Shiva as the Jyothirmayalingam with vast concentric prakarams and towering gopurams, it serves as the central focal shrine of the Sapta Parivara temple network.",
-    "historical_claim": "The oldest parts of the present masonry structure were built during the Chola dynasty in the 9th century, while later expansions, including the towering gopuram gatehouses, are attributed to later periods, up to the Thanjavur Nayaks during the 16th century.",
+    "historical_claim": "The oldest parts of the masonry structure were built during the Chola dynasty in the 9th century, with later expansions up to the Thanjavur Nayaks in the 16th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahalingeswarar_Temple,_Thiruvidaimarudur",
     "official_url": null,
@@ -1144,8 +1112,7 @@
         "field": "historical_claim",
         "quote": "The oldest parts of the present masonry structure were built during the Chola dynasty in the 9th century, while later expansions, including the towering gopuram gatehouses, are attributed to later periods, up to the Thanjavur Nayaks during the 16th century.",
         "source_url": "https://en.wikipedia.org/wiki/Mahalingeswarar_Temple,_Thiruvidaimarudur",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "ff8685ec71e015266ce7ac8c37096e96bb23bf345f9fde10a644dd0639dd3944"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1210,17 +1177,16 @@
     "latitude": 11.412142,
     "longitude": 76.712728,
     "summary_en": "Located near the main market in the hill town of Ooty (Udhagamandalam) in the Nilgiris, the Mariamman Temple is a revered Shakta shrine dedicated jointly to Mariamman, the goddess of rain, and Kaliamman. Devotees gather especially on Tuesdays, and the grand Ooty Mariamman Temple Festival is celebrated every April.",
-    "historical_claim": "Then the people understood that the sisters were divine forms and built a temple for Goddess Kaliamman and Mariamman together.",
-    "evidence_level": "C",
+    "historical_claim": "Local legend states that people built the temple for Goddess Kaliamman and Mariamman together after two divine sisters disappeared in a flash of light near a tree.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mariamman_temple%2C_Ooty",
     "official_url": "http://ootymariammantemple.com/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Then the people understood that the sisters were divine forms and built a temple for Goddess Kaliamman and Mariamman together.",
+        "quote": "A lightning or flash of light appeared near the tree and the sisters disappeared. Then the people understood that the sisters were divine forms and built a temple for Goddess Kaliamman and Mariamman together.",
         "source_url": "https://en.wikipedia.org/wiki/Mariamman_temple%2C_Ooty",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "3e1ada242fe35118d2158994a6d36aaf7eef7466750c3ec63b28797b6aa21489"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1266,8 +1232,8 @@
     "latitude": 12.761944,
     "longitude": 80.004167,
     "summary_en": "Padalathri Narasimhar Temple, popularly known as Singaperumal Koil in Chengalpattu district near Chennai, is a rock-cut Vaishnava shrine dedicated to Lord Narasimha and Lakshmi as Ahobilavalli. Classified among the 108 Abhimana Kshethrams and administered by the Tamil Nadu HR&CE Department, it is revered in the Brahmanda Purana.",
-    "historical_claim": "The temple was built by the Pallavas during the 8th century.",
-    "evidence_level": "C",
+    "historical_claim": "Built by the Pallavas during the 8th century.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Padalathri_Narasimhar_Temple",
     "official_url": null,
     "evidence": [
@@ -1275,8 +1241,7 @@
         "field": "historical_claim",
         "quote": "The temple was built by the Pallavas during the 8th century.",
         "source_url": "https://en.wikipedia.org/wiki/Padalathri_Narasimhar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "23347bbbd3dbe2737056dd5ecc89d67cc74145a0a8933e9324bd92566feda7cb"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1294,17 +1259,16 @@
     "latitude": 8.538961,
     "longitude": 77.54566,
     "summary_en": "Kulashekharanatha Mahalingam Temple is the ancient Shiva temple of Pathai village near Kalakkad in Tirunelveli district, set at the foothills of the Western Ghats on the banks of the Pachaiyar River. Shiva is worshipped here as Kulashekharanatha Mahalingam alongside his consort Sugandha Kuntalambika (Mattuvarkuzhali).",
-    "historical_claim": "The village has temples dedicated to Lord Vasudeva, Lord Kulashekhara Mahalingam and Goddess Kulashekhara Nangai apart from many smaller shrines.",
-    "evidence_level": "C",
+    "historical_claim": "An inscription near the entrance after the Nandi Mantapa records a Kumbhabhishekam consecration performed on 31 January 1971 AD by the citizens of Pathai village.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kulashekharanatha_Mahalingam_Temple,_Pathai",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The village has temples dedicated to Lord Vasudeva, Lord Kulashekhara Mahalingam and Goddess Kulashekhara Nangai apart from many smaller shrines.",
+        "quote": "The latest inscription near the entrance after the Nandi Mantapa informs of the Consecration or the Kumbhabhishekam done on 31 January 1971 AD by the citizens of Pathai village.",
         "source_url": "https://en.wikipedia.org/wiki/Kulashekharanatha_Mahalingam_Temple,_Pathai",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "eb57e90d5a870f08d77ed411ac9c3f1ef293f0241cded64a0eff8904f0ee6c68"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1313,19 +1277,27 @@
     "name_en": "Pandava Thoothar Perumal Temple",
     "name_local": "திருப்பாடகம் பாண்டவதூதப் பெருமாள் திருக்கோயில்",
     "state_slug": "tamil-nadu",
-    "district_slug": "tamil-nadu",
-    "locality_en": "Tamil Nadu",
+    "district_slug": "kanchipuram",
+    "locality_en": "Kanchipuram",
     "presiding_deity": "Pandava Thoothar Perumal (Krishna) and Rukmini",
     "tradition": "vaishnava",
     "setting": "town",
     "prominence": "flagship",
-    "latitude": 12.49,
-    "longitude": 79.43,
+    "latitude": 12.8425,
+    "longitude": 79.696944,
     "summary_en": "Pandava Thoothar Perumal Temple (Thirupadagam) in Kanchipuram is one of the 108 Divya Desams, dedicated to Krishna in his Vishwaroopa form as the emissary of the Pandavas. Enclosed by granite walls with a four-tiered rajagopuram and two sacred water bodies, it is counted among the three oldest temples in Kanchipuram.",
-    "historical_claim": "Extolled in the 6th–9th century Nalayira Divya Prabandham, the temple is attributed to late 8th-century Pallava origins with Chola inscriptions of Rajadhiraja Chola (1018–1054 CE) and Kulothunga Chola I (1070–1120 CE) and later Vijayanagara additions.",
-    "evidence_level": "C",
+    "historical_claim": "Believed to have been built by the Pallavas in the late 8th century CE, with later contributions from Medieval Cholas and Vijayanagara kings.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pandava_Thoothar_Perumal_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is believed to have been built by the Pallavas of the late 8th century CE with later contributions from Medieval Cholas and Vijayanagara kings .",
+        "source_url": "https://en.wikipedia.org/wiki/Pandava_Thoothar_Perumal_Temple",
+        "retrieved_at": "2026-12-20T09:11:56Z"
+      }
+    ]
   },
   {
     "slug": "parasuramalingeswarar-temple-tamil-nadu",
@@ -1369,17 +1341,16 @@
     "latitude": 11.109444,
     "longitude": 79.647222,
     "summary_en": "Parimala Ranganatha Perumal Temple is a documented Hindu temple dedicated to Vishnu in Tamil Nadu, Tamil Nadu.",
-    "historical_claim": "Parimala Ranganathar Perumal Temples also known as Tiruindaloor Parimala Ranganathar Temple, is a Hindu temple dedicated to the deity Vishnu.",
-    "evidence_level": "B",
+    "historical_claim": "An ancient temple with historical contributions from the Medieval Cholas, Vijayanagara Empire, and Madurai Nayaks.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Parimala_Ranganatha_Perumal_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Parimala Ranganathar Perumal Temples also known as Tiruindaloor Parimala Ranganathar Temple, is a Hindu temple dedicated to the deity Vishnu.",
+        "quote": "The temple is believed to be of significant antiquity with contributions at different times from Medieval Cholas , Vijayanagara Empire and Madurai Nayaks .",
         "source_url": "https://en.wikipedia.org/wiki/Parimala_Ranganatha_Perumal_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "53bcdbb82e75a4cbb7d022fde477d0b5b0177a107ab4011f5cf17d0e690b354a"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1397,8 +1368,8 @@
     "latitude": 11.116667,
     "longitude": 79.516667,
     "summary_en": "Pasupatiswarar Temple in Pandanallur, Thiruvidaimarudur taluk of Thanjavur district, is a prominent Paadal Petra Sthalam dedicated to Shiva as Pasupatheeswarar and Parvati as Mangalambika. Featuring a three-tiered gopuram and administered by the Tamil Nadu HR&CE Department, the temple is associated with the legend of Parvati playing with a ball and worshipping Shiva in the form of a cow.",
-    "historical_claim": "The oldest parts of the present masonry structure were built during the Chola dynasty during the 11th century, while later expansions, are attributed to later periods.",
-    "evidence_level": "C",
+    "historical_claim": "The oldest parts of the present masonry structure were built during the Chola dynasty in the 11th century, with later expansions attributed to subsequent periods.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pasupatiswarar_Temple",
     "official_url": null,
     "evidence": [
@@ -1406,8 +1377,7 @@
         "field": "historical_claim",
         "quote": "The oldest parts of the present masonry structure were built during the Chola dynasty during the 11th century, while later expansions, are attributed to later periods.",
         "source_url": "https://en.wikipedia.org/wiki/Pasupatiswarar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "ad7701672200c68fdad35fe99681c85c42da890699105f9c162dbb13ce6b2a6a"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1453,17 +1423,16 @@
     "latitude": 10.933333,
     "longitude": 79.283333,
     "summary_en": "Palaivananathar Temple is an ancient Shaiva shrine located in Papanasam in Thanjavur district, Tamil Nadu, covering about one acre with a five-tiered entrance gopuram. Dedicated to Shiva as Papanasanathar and Parvati as Thavalavennayagal, the temple is revered as a Paadal Petra Sthalam in the 7th-century Tevaram hymns.",
-    "historical_claim": "The original complex is believed to have been built by Cholas, while the present masonry structure was built by Vijayanagar kings during the 16th century.",
-    "evidence_level": "C",
+    "historical_claim": "The original complex is believed to have been built by the Cholas, while the present masonry structure was built by Vijayanagar kings in the 16th century.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Palaivananathar_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The original complex is believed to have been built by Cholas, while the present masonry structure was built by Vijayanagar kings during the 16th century.",
+        "quote": "The original complex is believed to have been built by Cholas , while the present masonry structure was built by Vijayanagar kings during the 16th century.",
         "source_url": "https://en.wikipedia.org/wiki/Palaivananathar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "31962a06022710e08928af89c98bc5957b02b6f92b3315c63981bc2a44716c41"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1481,17 +1450,16 @@
     "latitude": 11.08283,
     "longitude": 79.4375,
     "summary_en": "Palunkanda Nathar Temple is an ancient Shaiva shrine in the village of Thiruvaipadi near Thiruppanandal in Thanjavur district. It is closely linked to the life of Chandeshvara Nayanar, one of the 63 Shaiva Nayanars, who as a young cowherd is said to have fashioned a shivalinga here and performed abhishekam with milk.",
-    "historical_claim": "According to legend, Chandesvara Nayanar was employed as a cowherd at Thiruvaipadi where he constructed a shivalinga and did pooja to the linga by offering the milk obtained from the cows.",
-    "evidence_level": "C",
+    "historical_claim": "Praised in hymns composed by the Saivite saint Thirunavukkarasar in the Thevaram.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Palunkanda_Nathar_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "According to legend, Chandesvara Nayanar was employed as a cowherd at Thiruvaipadi where he constructed a shivalinga and did pooja to the linga by offering the milk obtained from the cows.",
+        "quote": "Hymns in praise of the temple were composed by the Saivite saint Thirunavukkarasar in the Thevaram .",
         "source_url": "https://en.wikipedia.org/wiki/Palunkanda_Nathar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "5c04b9d948a384656d4a6474d83de7235dcc7375fb6f83038b881904665b01ea"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1509,17 +1477,16 @@
     "latitude": 10.757222,
     "longitude": 79.763333,
     "summary_en": "Loganatha Perumal Temple at Thirukkannangudi near Sikkal in Nagapattinam district, Tamil Nadu, is one of the 108 Divya Desams glorified in the Nalayira Divya Prabandham. Enclosed by a granite wall with a five-tiered rajagopuram, the temple worships Vishnu as Loganatha Perumal and Lakshmi as Loganayagi, with Panguni Brahmotsavam as its foremost annual festival.",
-    "historical_claim": "The temple is believed to have been built by the Medieval Cholas of the late 9th century CE, with later contributions from Vijayanagara kings and Madurai Nayaks.",
-    "evidence_level": "B",
+    "historical_claim": "Attributed to the Medieval Cholas of the late 9th century CE, with later contributions from Vijayanagara kings and Madurai Nayaks.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Loganatha_Perumal_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple is believed to have been built by the Medieval Cholas of the late 9th century CE, with later contributions from Vijayanagara kings and Madurai Nayaks.",
+        "quote": "The temple is believed to have been built by the Medieval Cholas of the late 9th century CE, with later contributions from Vijayanagara kings and Madurai Nayaks .",
         "source_url": "https://en.wikipedia.org/wiki/Loganatha_Perumal_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "93d826aac5f03b8e47db7474627366cbd1bf6f811d0169f0dfb994f1ae545891"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1537,17 +1504,16 @@
     "latitude": 8.329722,
     "longitude": 77.265833,
     "summary_en": "Adikesava Perumal Temple is a documented Hindu temple dedicated to Vishnu in Tamil Nadu, Tamil Nadu.",
-    "historical_claim": "As per the stone inscriptions which dates back to 779 KE the temple is established in the Treta yuga.",
-    "evidence_level": "B",
+    "historical_claim": "Composite columns of Virabhadra holding a sword and horn were added to the temple by the Vijayanagara kings in the early 1500s.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Adikesava_Perumal_Temple%2C_Thiruvattar",
     "official_url": "http://www.sriadikesava.org/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "As per the stone inscriptions which dates back to 779 KE the temple is established in the Treta yuga.",
+        "quote": "The composite columns of Virabhadra , holding a sword and a horn, are found be additions by the Vijayanagara kings in the early 1500s.",
         "source_url": "https://en.wikipedia.org/wiki/Adikesava_Perumal_Temple%2C_Thiruvattar",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "5d3353528fcd2f6648673b2966cbfe187e071799b9701ec3a7af7388cfbe3c73"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1565,17 +1531,16 @@
     "latitude": 12.6067,
     "longitude": 80.0625,
     "summary_en": "Iconic hilltop Paadal Petra Sthalam in Thirukazhukundram (Pakshi Theertham), paired with the sprawling Bhaktavatsaleswarar foothills temple and the sacred Sanku Theertham tank. Reached by a flight of stone steps up Vedagiri hill, the shrine is famed for Pallava-Chola stonework and the 12-year Sanghabhishekam.",
-    "historical_claim": "The Vedagiriswarar Temple is a Hindu temple dedicated to the god Shiva, located in Tirukalukundram (also known as Thirukazhukundram), Tamil Nadu, India.",
+    "historical_claim": "Classified among the 275 Paadal Petra Sthalams, visited and praised in hymns by the four poet-saints Appar, Sundarar, Manickavasagar, and Thirugnanasamandhar.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vedagiriswarar_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The Vedagiriswarar Temple is a Hindu temple dedicated to the god Shiva, located in Tirukalukundram (also known as Thirukazhukundram), Tamil Nadu, India.",
+        "quote": "It is one of the 275 shrines known as Paadal Petra Sthalams . The four poet-saints (commonly called as Naalvar) Appar , Sundarar , Manickavasagar and Thirugnanasamandhar had visited the temple complex and composed hymns in praise of Vedagiriswarar .",
         "source_url": "https://en.wikipedia.org/wiki/Vedagiriswarar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "ad9e7a7f32e138700be25eba356d3576c504772a36bba4553c0223f929f8d624"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1612,17 +1577,16 @@
     "latitude": 10.883333,
     "longitude": 79.1,
     "summary_en": "Neyyadiappar Temple at Thillaisthanam (Thiruneithanam) in Thanjavur district, Tamil Nadu, is a celebrated Paadal Petra Sthalam and one of the seven Saptasthanam temples associated with Thiruvaiyaru. Featuring a five-tiered gopuram and multiple shrines, it is dedicated to Shiva as Neyyadiappar and Parvati as Piraisoodi Amman.",
-    "historical_claim": "The temple is believed to have been built by Aditya Chola I during 9th century CE and with significant additions from later Chola kings and by the ruling kings of Thanjavur Nayaks.",
-    "evidence_level": "B",
+    "historical_claim": "Believed to have been built by Aditya Chola I in the 9th century CE, with significant additions by later Chola kings and the Thanjavur Nayaks.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Neyyadiappar_Temple,_Tillaistanam",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple is believed to have been built by Aditya Chola I during 9th century CE and with significant additions from later Chola kings and by the ruling kings of Thanjavur Nayaks.",
+        "quote": "The temple is believed to have been built by Aditya Chola I during 9th century CE and with significant additions from later Chola kings and by the ruling kings of Thanjavur Nayaks .",
         "source_url": "https://en.wikipedia.org/wiki/Neyyadiappar_Temple,_Tillaistanam",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "378a9dcfab634cda68a332282e4cdda0e948e09af425a3c93844c0e4221eace8"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1640,8 +1604,8 @@
     "latitude": 9.96682,
     "longitude": 78.1889,
     "summary_en": "Narasingam Yoga Narasimha Perumal Temple is a Pandya rock-cut cave shrine located at the foot of the Yanaimalai hills, 8 km from Madurai. The presiding image of Yoga Narasimha is sculpted directly out of the living rock face, fronted by a mandapam and a separate stone shrine for Goddess Narasingavalli.",
-    "historical_claim": "This temple was constructed in 770 CE by Madurakavi alias Marankaari who was the minister of the Madurai King Parantaka Nedunjadaiyan.",
-    "evidence_level": "C",
+    "historical_claim": "Constructed in 770 CE by Madurakavi alias Marankaari, minister of Madurai King Parantaka Nedunjadaiyan.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Narasingam_Yoga_Narasimha_Perumal_Temple",
     "official_url": null,
     "evidence": [
@@ -1649,8 +1613,7 @@
         "field": "historical_claim",
         "quote": "This temple was constructed in 770 CE by Madurakavi alias Marankaari who was the minister of the Madurai King Parantaka Nedunjadaiyan.",
         "source_url": "https://en.wikipedia.org/wiki/Narasingam_Yoga_Narasimha_Perumal_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "be68a0e938348c1ee412746586e199e8e649a3bacfb3cb18c8f2574222b0046f"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1668,17 +1631,16 @@
     "latitude": 11.1351,
     "longitude": 79.8353,
     "summary_en": "Famed Navagraha Sthalam dedicated to the shadow planet Ketu, situated at Keelaperumpallam near Poompuhar in Mayiladuthurai district. While Shiva is worshipped as Naganathaswamy in the main sanctum with consort Soundaranayagi, pilgrims throng the shrine for Ketu parikaram rituals.",
-    "historical_claim": "The original complex is believed to have been built by Cholas, while the present masonry structure was built during the Nayak during the 16th century.",
-    "evidence_level": "B",
+    "historical_claim": "The original temple complex is attributed to the Cholas, while the present masonry structure was built during the Nayak period in the 16th century.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nagannathaswamy_Temple,_Keelaperumpallam",
     "official_url": "http://kethutemple.org/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The original complex is believed to have been built by Cholas, while the present masonry structure was built during the Nayak during the 16th century.",
+        "quote": "The original complex is believed to have been built by Cholas , while the present masonry structure was built during the Nayak during the 16th century.",
         "source_url": "https://en.wikipedia.org/wiki/Nagannathaswamy_Temple,_Keelaperumpallam",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "7bb8751e91a14c9d2d3a28e5185e6b0ecf189d1335ca632fdfbc731b86b52f1a"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1696,17 +1658,16 @@
     "latitude": 10.962083,
     "longitude": 79.593972,
     "summary_en": "Celebrated Paadal Petra Sthalam in Thirupampuram, Tiruvarur district, revered as a premier Rahu-Ketu parikaram shrine where Adisesha is believed to have worshipped Shiva. The Dravidian temple complex includes a five-tiered rajagopuram and finely carved Chola granite shrines.",
-    "historical_claim": "It is one of the shrines of the 275 Paadal Petra Sthalams - Shiva Sthalams glorified in the early medieval Tevaram poems by Tamil Saivite Nayanar Tirugnanasambandar Sundarar and Appar.",
+    "historical_claim": "One of the 275 Paadal Petra Sthalams glorified in the early medieval Tevaram poems by Tamil Saivite Nayanar Tirugnanasambandar, Sundarar, and Appar.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Paampuranathar_Temple,_Thirupampuram",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "It is one of the shrines of the 275 Paadal Petra Sthalams - Shiva Sthalams glorified in the early medieval Tevaram poems by Tamil Saivite Nayanar Tirugnanasambandar Sundarar and Appar.",
+        "quote": "It is one of the shrines of the 275 Paadal Petra Sthalams - Shiva Sthalams glorified in the early medieval Tevaram poems by Tamil Saivite Nayanar Tirugnanasambandar Sundarar and Appar .",
         "source_url": "https://en.wikipedia.org/wiki/Paampuranathar_Temple,_Thirupampuram",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "61daebd9e9adae7a7d65d526cdb63a33626e5449ce7d8ad3487fff6f76471738"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1724,8 +1685,8 @@
     "latitude": 10.930256,
     "longitude": 79.429517,
     "summary_en": "Padikasu Nathar Temple, also known as Swarnapureeswarar Temple, is a Paadal Petra Sthalam at Azhagaputhur in Thanjavur district, Tamil Nadu, praised by the 8th-century saint Sundarar and linked to Pugalthunai Nayanar. Built in Dravidian architecture with a three-tiered gopuram and two precincts, it worships Shiva as Padikasunathar and Parvati as Soundaranayagi.",
-    "historical_claim": "The present masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Thanjavur Nayaks during the 16th century.",
-    "evidence_level": "B",
+    "historical_claim": "The present masonry structure was built during the Chola dynasty in the 9th century, with later expansions attributed to the Thanjavur Nayaks in the 16th century.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Padikasu_Nathar_Temple",
     "official_url": null,
     "evidence": [
@@ -1733,8 +1694,7 @@
         "field": "historical_claim",
         "quote": "The present masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Thanjavur Nayaks during the 16th century.",
         "source_url": "https://en.wikipedia.org/wiki/Padikasu_Nathar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "bdd8a71bcf3a212ac7d3671fb6bdbe5b1f1c0239b3128c8392d31b19420b5884"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1780,17 +1740,16 @@
     "latitude": 10.770278,
     "longitude": 79.840556,
     "summary_en": "Kayarohanaswami Temple, Nagapattinam is a the Lord Shiva temple that has brought Tamil Nadu to a standstill.",
-    "historical_claim": "The temple has been in existence from the 6th century CE and has been praised by the Nayanmars Appar, Sambandar and Sundarar.",
-    "evidence_level": "B",
+    "historical_claim": "In existence since the 6th century CE and praised in hymns by the Nayanmars Appar, Sambandar, and Sundarar.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kayarohanaswami_Temple%2C_Nagapattinam",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple has been in existence from the 6th century CE and has been praised by the Nayanmars Appar, Sambandar and Sundarar.",
+        "quote": "The temple has been in existence from the 6th century CE and has been praised by the Nayanmars Appar , Sambandar and Sundarar .",
         "source_url": "https://en.wikipedia.org/wiki/Kayarohanaswami_Temple%2C_Nagapattinam",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "0c4e01eade3bc1ef3cdfd5b5bfa878d5e29f1611d56ea3a4b9ee56bce98fbab5"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1808,17 +1767,16 @@
     "latitude": 10.860047,
     "longitude": 78.698014,
     "summary_en": "Kattu Narasimhaperumal Temple, Srirangam is a documented Hindu temple dedicated to Lakshmi Narasimha in Tamil Nadu, Tamil Nadu.",
-    "historical_claim": "The Temple entrance arch was built as ordained by Sri Kaattazhgaiyasingar and dedicated in the presence of Sriman Sriranga Narayana Jeeyar of Srirangam temple (Periakoil Jeeyar).",
-    "evidence_level": "B",
+    "historical_claim": "Built in the ninth century CE by the Pandyan King Vallabadevan, a devotee of Sri Periazhwar.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kattu_Narasimhaperumal_Temple%2C_Srirangam",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The Temple entrance arch was built as ordained by Sri Kaattazhgaiyasingar and dedicated in the presence of Sriman Sriranga Narayana Jeeyar of Srirangam temple (Periakoil Jeeyar).",
+        "quote": "The temple was built by the Pandyan King Vallabadevan who was a devotee of Sri Periazhwar in the ninth century CE.",
         "source_url": "https://en.wikipedia.org/wiki/Kattu_Narasimhaperumal_Temple%2C_Srirangam",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "4907de6f2b3a825be35936a2ac441862c66d1aff683b20c356518df50f5c7f70"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1864,17 +1822,16 @@
     "latitude": 13.021001,
     "longitude": 80.220251,
     "summary_en": "Kamakshi Amman Temple, Saidapet is a documented Hindu temple dedicated to Devi (Shakti) in Tamil Nadu, Tamil Nadu.",
-    "historical_claim": "Saidapet Kamakshi Amman Temple is a Hindu temple in Chennai, Tamil Nadu, India.",
-    "evidence_level": "B",
+    "historical_claim": "Located near the Saidapet railway station, the temple is believed to be more than 300 years old.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kamakshi_Amman_Temple%2C_Saidapet",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Saidapet Kamakshi Amman Temple is a Hindu temple in Chennai, Tamil Nadu, India.",
+        "quote": "The temple is located near the Saidapet railway station and is believed to be more than 300 years old.",
         "source_url": "https://en.wikipedia.org/wiki/Kamakshi_Amman_Temple%2C_Saidapet",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "65d62167007f446e73a78dc9cc8e11f063b8f12879d248285b8b1b44e239e842"
+        "retrieved_at": "2026-12-20T09:11:56Z"
       }
     ]
   },
@@ -1976,17 +1933,16 @@
     "latitude": 11.150361,
     "longitude": 79.119931,
     "summary_en": "Kaliyuga Varadaraja Perumal Temple is a documented Hindu temple dedicated to Vishnu in Tamil Nadu, Tamil Nadu.",
-    "historical_claim": "The Presiding deity is about 8000 years old while the temple is approximately 500 years old, built by a cowherd on the spot of a 12-foot tall post believed to have miraculous powers.",
-    "evidence_level": "B",
+    "historical_claim": "The temple features Dravidian architecture from the Vijayanagara period.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kaliyuga_Varadaraja_Perumal_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The Presiding deity is about 8000 years old while the temple is approximately 500 years old, built by a cowherd on the spot of a 12-foot tall post believed to have miraculous powers.",
+        "quote": "The temple houses some excellent Dravidian architecture of the Vijayanagara period.",
         "source_url": "https://en.wikipedia.org/wiki/Kaliyuga_Varadaraja_Perumal_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "cef362da757dc361a3ef72f6b1001fdebd0b9c7e05853cadfd7674d1cee0c931"
+        "retrieved_at": "2026-12-20T09:11:57Z"
       }
     ]
   },
@@ -2351,17 +2307,16 @@
     "latitude": 11.222222,
     "longitude": 78.164167,
     "summary_en": "Narasimhaswamy Temple in Namakkal is a celebrated rock-cut cave temple carved into the western face of the Namakkal hillock, dedicated to Lord Narasimha and his consort Namagiri Thayar. Administered by the Tamil Nadu HR&CE Department, it combines early rock-cut sanctum architecture with later Dravidian structural halls.",
-    "historical_claim": "The temple is believed to be built during the 6th century CE by the Pandya or Satyaputra kings in rock-cut architecture.",
-    "evidence_level": "C",
+    "historical_claim": "Based on architectural features, historians believe the temple was built between the 6th and 8th centuries by the Adiyaman kings.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Narasimhaswamy_Temple,_Namakkal",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple is believed to be built during the 6th century CE by the Pandya or Satyaputra kings in rock-cut architecture.",
+        "quote": "Based on the architectural features, historians believe that the temple was built between the 6th and 8th centuries by the Adiyaman kings.",
         "source_url": "https://en.wikipedia.org/wiki/Narasimhaswamy_Temple,_Namakkal",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "d33fde3938ef11d90e0319ad20cc7629ad8c0a9e9ba4ea7eeb91bb4f45544d75"
+        "retrieved_at": "2026-12-20T09:11:58Z"
       }
     ]
   },
@@ -2492,7 +2447,7 @@
     "latitude": 13.116667,
     "longitude": 80.116667,
     "summary_en": "Historic Paadal Petra Sthalam in Thirumullaivoyal on the western outskirts of Chennai, where Shiva's lingam is permanently coated in sandalwood paste except on Chitra Pournami. The temple also houses a famous Cholapureeswarar shrine and towering Erukku (Calotropis) wooden pillars.",
-    "historical_claim": "The temple is believed to have been built by Cholas during 9th century CE and with significant additions from later Chola kings and by the subsequent ruling empires.",
+    "historical_claim": "Believed to have been built by the Cholas in the 9th century CE, with significant additions by later Chola kings and subsequent ruling empires.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Masilamaniswara_Temple,_Thirumullaivoyal",
     "official_url": null,
@@ -2501,8 +2456,7 @@
         "field": "historical_claim",
         "quote": "The temple is believed to have been built by Cholas during 9th century CE and with significant additions from later Chola kings and by the subsequent ruling empires.",
         "source_url": "https://en.wikipedia.org/wiki/Masilamaniswara_Temple,_Thirumullaivoyal",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "8098fd6fc8388d4f45832c546bd624cc1519339d9111eaa0d9f2d6f42b42ace4"
+        "retrieved_at": "2026-12-20T09:11:57Z"
       }
     ]
   },
@@ -2857,17 +2811,16 @@
     "latitude": 9.802571,
     "longitude": 77.335706,
     "summary_en": "Kalahastiswamy Temple is a historic Shaiva temple situated in the town of Uthamapalayam in Theni district, Tamil Nadu. Dedicated to Lord Shiva as Kalahastiswamy, the temple is noted for its traditional Dravidian stonework and surviving murals in its mandapas.",
-    "historical_claim": "Dedicated to the god Shiva, the temple is believed to have been constructed by three warring kings who came to a compromise.",
-    "evidence_level": "C",
+    "historical_claim": "The temple preserves paintings dating to the Madurai Nayak period.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kalahastiswamy_Temple,_Uthamapalayam",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Dedicated to the god Shiva, the temple is believed to have been constructed by three warring kings who came to a compromise.",
+        "quote": "The temple has paintings dating to the Madurai Nayak period.",
         "source_url": "https://en.wikipedia.org/wiki/Kalahastiswamy_Temple,_Uthamapalayam",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "75359e394e57edf353250dd9b23eab9784841d0f6caf35742252e469487a5d8a"
+        "retrieved_at": "2026-12-20T09:11:59Z"
       }
     ]
   },
@@ -2885,8 +2838,8 @@
     "latitude": 11.030499,
     "longitude": 79.297731,
     "summary_en": "Situated on the north bank of the Kollidam River in Govindaputtur, Ariyalur district, the Ganga Jadadisvarar Temple is a historic Chola-era Shiva shrine classified as a Vaippu Sthalam. The presiding deity is praised in the Tevaram hymns of the 7th-century Shaiva saints Appar and Sambandar.",
-    "historical_claim": "The present temple building was built by Uttama Chola by his officer Ambalavan Paluvur Nakkan in 980 AD.",
-    "evidence_level": "C",
+    "historical_claim": "The present temple building was built in 980 AD under Uttama Chola by his officer Ambalavan Paluvur Nakkan.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ganga_Jadadisvarar_Temple",
     "official_url": null,
     "evidence": [
@@ -2894,8 +2847,7 @@
         "field": "historical_claim",
         "quote": "The present temple building was built by Uttama Chola by his officer Ambalavan Paluvur Nakkan in 980 AD.",
         "source_url": "https://en.wikipedia.org/wiki/Ganga_Jadadisvarar_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "9ccebc5c30499c17f27d2c0b169f3c7fdc743b3b57eee22a2c9d3260431f17fb"
+        "retrieved_at": "2026-12-20T09:11:58Z"
       }
     ]
   },
@@ -3287,17 +3239,16 @@
     "latitude": 13.030556,
     "longitude": 80.270556,
     "summary_en": "Adikesava Perumal temple, Mylapore is a documented Hindu temple dedicated to Vishnu in Tamil Nadu, Tamil Nadu.",
-    "historical_claim": "Adi Kesava Temple is dedicated to Hindu god Vishnu located in Mylapore, Chennai, in the South Indian state of Tamil Nadu.",
-    "evidence_level": "B",
+    "historical_claim": "The temple is believed to be the birthplace of Peyalvar, one of the twelve Alvar saints of the 6th-9th century CE.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Adikesava_Perumal_temple%2C_Mylapore",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Adi Kesava Temple is dedicated to Hindu god Vishnu located in Mylapore, Chennai, in the South Indian state of Tamil Nadu.",
+        "quote": "The temple is believed to be the birthplace of Peyalvar , one of the twelve Alvar saints of the 6th-9th century CE.",
         "source_url": "https://en.wikipedia.org/wiki/Adikesava_Perumal_temple%2C_Mylapore",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "c2e752bc55fda9a85b96ca583a046c91e4cb7662211c11052592e3c76afca9f4"
+        "retrieved_at": "2026-12-20T09:12:00Z"
       }
     ]
   },
@@ -3343,17 +3294,16 @@
     "latitude": 9.708186,
     "longitude": 78.946802,
     "summary_en": "Venerated Shaiva shrine at Tiruvetriyur in Sivaganga district, famed for Goddess Bagampiriyal Amman and Shiva worshipped as Vanmeekanathar. Maintained historically under the Sivaganga Devasthanam, it attracts devotees from across southern Tamil Nadu seeking healing and blessings.",
-    "historical_claim": "It is one of the shrines of the Vaippu Sthalams sung by Tamil Saivite Nayanar Sambandar and Sundarar.",
-    "evidence_level": "B",
+    "historical_claim": "Revered as one of the Vaippu Sthalams sung by Tamil Saivite Nayanar saints Sambandar and Sundarar.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vanmeekanathar_Temple,_Tiruvetriyur",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "It is one of the shrines of the Vaippu Sthalams sung by Tamil Saivite Nayanar Sambandar and Sundarar.",
+        "quote": "It is one of the shrines of the Vaippu Sthalams sung by Tamil Saivite Nayanar Sambandar and Sundarar .",
         "source_url": "https://en.wikipedia.org/wiki/Vanmeekanathar_Temple,_Tiruvetriyur",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "8f1b50c744213e86b3f11f60b8c94103cd1e7a4906abe33fcc75796a738117d3"
+        "retrieved_at": "2026-12-20T09:11:59Z"
       }
     ]
   },
@@ -4325,17 +4275,16 @@
     "latitude": 10.756651,
     "longitude": 79.798685,
     "summary_en": "Sikkal Singaravelan Temple in Sikkal near Nagapattinam is a celebrated Murugan shrine housed within the ancient Sikkal Navaneetheswarar Temple complex. Notable for enshrining both Shiva and Vishnu deities within the same traditional compound, it is widely revered as a premier Murugan pilgrimage site in the Kaveri delta.",
-    "historical_claim": "Sikkal Singara Velar Temple is one of the most popular Hindu temples dedicated to Lord Muruga and a contender for the not unofficial seventh Padaiveedu of Muruga, along with the popular Arupadaiveedu (six abodes of Lord Muruga).",
-    "evidence_level": "C",
+    "historical_claim": "According to temple lore, Lord Murugan received his Vel from his divine mother at Sikkal to kill the asura Soorapadman in Sri Lanka.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sikkal_Singaravelan_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Sikkal Singara Velar Temple is one of the most popular Hindu temples dedicated to Lord Muruga and a contender for the not unofficial seventh Padaiveedu of Muruga, along with the popular Arupadaiveedu (six abodes of Lord Muruga).",
+        "quote": "It is also said that Lord Murugan had got his Vel (weapon) from his divine mother at Sikkal, to kill the asura , Soorapadman in Sri Lanka.",
         "source_url": "https://en.wikipedia.org/wiki/Sikkal_Singaravelan_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "bc8721e434cb44b14c2652598dbb32b5f23e12c73353d910e13e3e9f1f1bc91a"
+        "retrieved_at": "2026-12-20T09:12:02Z"
       }
     ]
   },
@@ -4391,17 +4340,16 @@
     "latitude": 13.03,
     "longitude": 80.1675,
     "summary_en": "Sethu Kshetram is a Hindu temple complex situated at Porur along the Mount-Poonamallee Road in Chennai, within the W. S. Industries campus. The complex features prominent shrines dedicated to Lord Ganapathi and Lord Ayyappan, serving local devotees and employees with regular daily worship.",
-    "historical_claim": "The complex originated as a Ganapati temple built for the employees of W.",
-    "evidence_level": "C",
+    "historical_claim": "The complex originated as a Ganapati temple built for the employees of W. S. in 1964, with its foundation stone laid by the Shankaracharya of Sringeri.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sethu_Kshetram",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The complex originated as a Ganapati temple built for the employees of W.",
+        "quote": "The complex originated as a Ganapati temple built for the employees of W. S. in 1964. The foundation stone was laid by the Shankaracharya of Sringeri .",
         "source_url": "https://en.wikipedia.org/wiki/Sethu_Kshetram",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "e00f69ce7f954841cec7995b9546f31cfdcdb907fec8853afff60dc4d3bcc1fb"
+        "retrieved_at": "2026-12-20T09:12:01Z"
       }
     ]
   },
@@ -44277,6 +44225,1121 @@
     "historical_claim": "Noted in Vellore municipal and Wikipedia geographical records for Shenbakkam (Zone-4 headquarters of Vellore Municipal Corporation) as a landmark Swayambu Vinayagar shrine.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shenbakkam",
+    "official_url": null
+  },
+  {
+    "slug": "sathyamurthi-perumal-temple-thirumayam",
+    "name_en": "Sathyamurthi Perumal Temple, Thirumayam",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "pudukkottai",
+    "locality_en": "Thirumayam",
+    "presiding_deity": "Sathyamurthi Perumal (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 10.2469,
+    "longitude": 78.752,
+    "summary_en": "Situated in Thirumayam in Pudukkottai district, this Divya Desam temple combines rock-cut and Dravidian architecture and is maintained by the Archaeological Survey of India as a protected monument.",
+    "historical_claim": "A temple inscription records contributions by Perumbidugu Perumdevi, mother of Sattan Maran, a vassal of Pallava king Nandivarman II (731-796 CE).",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Sathyamurthi_Perumal_Temple,_Thirumayam",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "An inscription in the temple indicates contributions to the temple by Perumbidugu Perumdevi, mother of Sattan Maran, a contemporary and vassal of Pallava king Nandivarman II (731-796 CE).",
+        "source_url": "https://en.wikipedia.org/wiki/Sathyamurthi_Perumal_Temple,_Thirumayam",
+        "retrieved_at": "2026-12-20T09:11:54Z"
+      }
+    ]
+  },
+  {
+    "slug": "ashtamsa-varadha-anjaneyar-temple-peelamedu",
+    "name_en": "Ashtamsa Varadha Anjaneyar Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "coimbatore",
+    "locality_en": "Peelamedu, Coimbatore",
+    "presiding_deity": "Anjaneyar (Hanuman)",
+    "tradition": "hanuman",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 11.0211,
+    "longitude": 76.9969,
+    "summary_en": "Located in Peelamedu, Coimbatore, this west-facing Hanuman temple enshrines a Salagrama stone idol decorated in distinct alankaram styles each day.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Ashtamsa_Varadha_Anjaneyar_Temple",
+    "official_url": null
+  },
+  {
+    "slug": "theneeswarar-temple-vellalore",
+    "name_en": "Theneeswarar Temple",
+    "name_local": "தேனீஸ்வரர் திருக்கோயில்",
+    "state_slug": "tamil-nadu",
+    "district_slug": "coimbatore",
+    "locality_en": "Vellalore",
+    "presiding_deity": "Theneeswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 10.9758,
+    "longitude": 76.9147,
+    "summary_en": "Dedicated to Shiva and also known as Sri Sivakama Sundari Ambal Samedha Sri Theneeswarar Temple, this Dravidian-style shrine stands in Vellalore near Coimbatore.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Theneeswarar_Temple",
+    "official_url": null
+  },
+  {
+    "slug": "aravindalochanar-temple-thirutholavallimangalam",
+    "name_en": "Aravindalochanar Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "thoothukudi",
+    "locality_en": "Thirutholavallimangalam",
+    "presiding_deity": "Aravindalochanar (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "river",
+    "prominence": "standard",
+    "latitude": 8.611944,
+    "longitude": 77.971944,
+    "summary_en": "Standing adjacent to the Devapiran shrine in Thirutholavallimangalam, this Nava Tirupati temple in Thoothukudi district is dedicated to Vishnu as Aravindalochanar and features a flat rajagopuram.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Aravindalochanar_temple",
+    "official_url": null
+  },
+  {
+    "slug": "thiruvaragunamangai-perumal-temple-natham",
+    "name_en": "Thiruvaragunamangai Perumal Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "thoothukudi",
+    "locality_en": "Natham",
+    "presiding_deity": "Vijayasana Perumal (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "river",
+    "prominence": "standard",
+    "latitude": 8.63694,
+    "longitude": 77.9239,
+    "summary_en": "Also called Vijayasana Perumal Temple, this Divya Desam shrine at Natham along the Thamiraparani river is the second of the nine Nava Tirupati temples in Thoothukudi district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Thiruvaragunamangai_Perumal_Temple",
+    "official_url": null
+  },
+  {
+    "slug": "pasupatheeswarar-temple-aavoor",
+    "name_en": "Pasupatheeswarar Temple, Aavoor",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "thanjavur",
+    "locality_en": "Aavoor",
+    "presiding_deity": "Pasupatheeswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 10.483333,
+    "longitude": 78.683333,
+    "summary_en": "Built as an elevated madakoil in the village of Aavoor south of Kumbakonam, this Shiva temple in Thanjavur district features a three-storied gopuram and is praised in the Tevaram.",
+    "historical_claim": "The masonry structure was built during the 9th century under the Chola dynasty, with later expansions attributed to the Thanjavur Nayaks in the 16th century.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Pasupatheeswarar_Temple,_Aavoor",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The masonry structure was built during the Chola dynasty in the 9th century, while later expansions are attributed to Thanjavur Nayaks during the 16th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Pasupatheeswarar_Temple,_Aavoor",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "tirumeeyachur-mehanadhar-temple",
+    "name_en": "Tirumeeyachur Mehanadhar Temple",
+    "name_local": "திருமீயச்சூர் மேகநாதர் கோயில்",
+    "state_slug": "tamil-nadu",
+    "district_slug": "tiruvarur",
+    "locality_en": "Thirumeeyachur",
+    "presiding_deity": "Meganathaswami (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 10.962778,
+    "longitude": 79.647222,
+    "summary_en": "Dravidian-style Shiva shrine at Thirumeeyachur in Tiruvarur district where Meganathaswami is worshipped alongside Lalithambika, traditionally associated with the composition of the Lalita Sahasranama.",
+    "historical_claim": "Glorified in the early medieval Tevaram poems by Tamil Saivite Nayanar Tirugnanasambandar as one of the 275 Paadal Petra Sthalams.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Tirumeeyachur_Mehanadhar_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the shrines of the 275 Paadal Petra Sthalams - Shiva Sthalams glorified in the early medieval Tevaram poems by Tamil Saivite Nayanar Tirugnanasambandar .",
+        "source_url": "https://en.wikipedia.org/wiki/Tirumeeyachur_Mehanadhar_Temple",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "govindaraja-perumal-temple-chidambaram",
+    "name_en": "Govindaraja Perumal Temple, Chidambaram",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "cuddalore",
+    "locality_en": "Chidambaram",
+    "presiding_deity": "Govindaraja Perumal (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 11.399444,
+    "longitude": 79.693333,
+    "summary_en": "Also called Thiruchitrakoodam, this Vaishnava Divya Desam sits within Chidambaram's Thillai Nataraja Temple complex in Cuddalore district, enshrining Govindaraja Perumal and Pundarikavalli Thayar.",
+    "historical_claim": "The temple as it stands now dates mainly to the 12th and 13th centuries, with later additions in similar style.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Govindaraja_Perumal_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple as it stands now is mainly of the 12th and 13th centuries, with later additions in similar style.",
+        "source_url": "https://en.wikipedia.org/wiki/Govindaraja_Perumal_Temple",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "andarkoil-swarnapureewarar-temple",
+    "name_en": "Andarkoil Swarnapureewarar Temple",
+    "name_local": "ஆண்டார்கோயில் சொர்ணபுரீசுவரர் கோயில்",
+    "state_slug": "tamil-nadu",
+    "district_slug": "tiruvarur",
+    "locality_en": "Andankoil",
+    "presiding_deity": "Swarnapureewarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 10.930218,
+    "longitude": 79.429894,
+    "summary_en": "Situated in Andankoil village of Valangaiman taluk in Tiruvarur district, this Dravidian-style Shiva shrine is linked in local legend to King Muchkunda's minister Kandadevar.",
+    "historical_claim": "Counted among the 275 Paadal Petra Sthalams, with praises sung by the Saivite saint Thirunavukkarasar in his Thevaram.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Andarkoil_Swarnapureewarar_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the shrines of the 275 Paadal Petra Sthalams . The Saivite saint Thirunavukkarasar sang praises of the temple in his Thevaram .",
+        "source_url": "https://en.wikipedia.org/wiki/Andarkoil_Swarnapureewarar_Temple",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "vedarajan-temple-thirunagari",
+    "name_en": "Vedarajan Temple, Thirunagari",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "mayiladuthurai",
+    "locality_en": "Thirunagari",
+    "presiding_deity": "Vedarajan (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 11.226111,
+    "longitude": 79.800556,
+    "summary_en": "A granite-walled Vaishnava Divya Desam in Thirunagari, Mayiladuthurai district, featuring a seven-tiered rajagopuram and shrines to Vedarajan and Amruthavalli at the traditional birthplace of Thirumangai Alvar.",
+    "historical_claim": "Originally believed to have been built by the Cholas, with 16th-century pillared halls and major shrines commissioned by Vijayanagara and Thanjavur Nayak kings.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Vedarajan_temple,_Thirunagari",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is originally believed to have been built by the Cholas , with later additions by the Vijayanagara and Thanjavur Nayak kings who commissioned pillared halls and major shrines of the temple during the 16th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Vedarajan_temple,_Thirunagari",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "someswarar-temple-kumbakonam",
+    "name_en": "Someswarar Temple, Kumbakonam",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "thanjavur",
+    "locality_en": "Kumbakonam",
+    "presiding_deity": "Someswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 10.983333,
+    "longitude": 79.366667,
+    "summary_en": "Covering two acres near Sarangapani temple in Kumbakonam, Thanjavur district, this Shiva temple has a five-tiered western gopuram and honours Someswarar and Somasundari.",
+    "historical_claim": "Revered in the 7th century Tamil Saiva canonical work Tevaram written by the nayanars and classified as a Paadal Petra Sthalam.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Someswarar_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The presiding deity is revered in the 7th century Tamil Saiva canonical work, the Tevaram , written by Tamil saint poets known as the nayanars and classified as Paadal Petra Sthalam .",
+        "source_url": "https://en.wikipedia.org/wiki/Someswarar_Temple",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "moovar-koil-kodumbalur",
+    "name_en": "Moovar Koil, Kodumbalur",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "pudukkottai",
+    "locality_en": "Kodumbalur",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 10.541667,
+    "longitude": 78.519167,
+    "summary_en": "Protected by the Archaeological Survey of India in Kodumbalur, Pudukkottai district, this early Chola stone complex retains two surviving west-facing shrines and the lotus-moulded plinth of a third.",
+    "historical_claim": "Constructed by the Chola feudatory and Irukkuvel chieftain Boothi Vikramakesari as recorded in its inscription.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Moovar_Koil",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "These temples were constructed by the Chola feudatory and Irukkuvel chieftain Boothi Vikramakesari as per the inscription.",
+        "source_url": "https://en.wikipedia.org/wiki/Moovar_Koil",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "vahisvaramudayar-temple-malayadipatti",
+    "name_en": "Vahisvaramudayar Temple, Malayadipatti",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "pudukkottai",
+    "locality_en": "Malayadippatti",
+    "presiding_deity": "Vahisvaramudayar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "cave",
+    "prominence": "local",
+    "latitude": 10.653889,
+    "longitude": 78.896944,
+    "summary_en": "A rock-cut twin cave temple in Malayadippatti, Kulathur taluk of Pudukkottai district, dedicating its Shiva sanctum to Vahisvaramudayar and goddess Periyanlayaki beside a Vishnu cave shrine.",
+    "historical_claim": "Built around 730 C.E. by Kuvaavan Satthan (Vitel Vidugu Muttharayan), according to an inscription of Nandivarma Pallava (775-826 C.E.).",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Vahisvaramudayar_Temple,_Malayadipatti",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In this temple inscription of Nandivarma Pallava, 775-826 C.E., is found. From this inscription it is learnt that this temple was built around 730 C.E. by Kuvaavan Satthan who is also known as Vitel Vidugu Muttharayan.",
+        "source_url": "https://en.wikipedia.org/wiki/Vahisvaramudayar_Temple,_Malayadipatti",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "vaimoornathar-temple-tiruvaimur",
+    "name_en": "Vaimoornathar Temple, Tiruvaimur",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "tiruvarur",
+    "locality_en": "Tiruvaimur",
+    "presiding_deity": "Vaimoornathar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 10.6167,
+    "longitude": 79.7167,
+    "summary_en": "Set in Tiruvaimur in Tiruvarur district's Kaveri delta, this Dravidian Shiva shrine belongs to the Saptha Vidangam group linked to Thyagarajar's Kamala Natanam processional dance.",
+    "historical_claim": "Revered in the hymns of the 7th-century-CE Tamil saivite poets Appar and Campantar and classified as Paadal Petra Sthalam (No:124).",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Vaimoornathar_Temple,_Tiruvaimur",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is revered in the hymns of 7th-century-CE Tamil saivite poets, Appar and Campantar and is classified as Paadal Petra Sthalam (No:124).",
+        "source_url": "https://en.wikipedia.org/wiki/Vaimoornathar_Temple,_Tiruvaimur",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "pereyil-jagadeeswarar-temple",
+    "name_en": "Pereyil Jagadeeswarar Temple",
+    "name_local": "பேரெயில் ஜகதீஸ்வரர் கோயில்",
+    "state_slug": "tamil-nadu",
+    "district_slug": "tiruvarur",
+    "locality_en": "Tirukollampudur",
+    "presiding_deity": "Jagadeeswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 10.8146,
+    "longitude": 79.46,
+    "summary_en": "Located at Tirukollampudur in Tiruvarur district, historically known as Pereyil, this temple enshrines Shiva as Vilvaranyeswarar alongside consort Jagan Nayaki.",
+    "historical_claim": "Glorified in the early medieval Tevaram poems by Tamil Saivite Nayanar Tirunavukkarasar as one of the 275 Paadal Petra Sthalams.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Pereyil_Jagadeeswarar_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the shrines of the 275 Paadal Petra Sthalams - Shiva Sthalams glorified in the early medieval Tevaram poems by Tamil Saivite Nayanar Tirunavukkarasar .",
+        "source_url": "https://en.wikipedia.org/wiki/Pereyil_Jagadeeswarar_Temple",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "soundararajaperumal-temple-nagapattinam",
+    "name_en": "Soundararajaperumal Temple, Nagapattinam",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "nagapattinam",
+    "locality_en": "Nagapattinam",
+    "presiding_deity": "Soundararaja Perumal (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 10.770278,
+    "longitude": 79.840556,
+    "summary_en": "Enclosed by a granite wall with a five-tiered rajagopuram in Nagapattinam, this Divya Desam honours Vishnu as Soundararaja Perumal and Soundaravalli beside the Odambokki distributary.",
+    "historical_claim": "Believed to have been built by the Medieval Cholas of the late 8th century CE, with later contributions from the Thanjavur Nayaks.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Soundararajaperumal_Temple,_Nagapattinam",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is believed to have been built by the Medieval Cholas of the late 8th century CE, with later contributions at different times from Thanjavur Nayaks .",
+        "source_url": "https://en.wikipedia.org/wiki/Soundararajaperumal_Temple,_Nagapattinam",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "sayavaneswarar-temple-sayavanam",
+    "name_en": "Sayavaneswarar Temple",
+    "name_local": "சாயாவனேஸ்வரர் கோயில்",
+    "state_slug": "tamil-nadu",
+    "district_slug": "mayiladuthurai",
+    "locality_en": "Sayavanam",
+    "presiding_deity": "Sayavaneswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 11.130556,
+    "longitude": 79.79,
+    "summary_en": "Sayavaneswarar Temple in Sayavanam (Thirusaikkadu) near Poompuhar is a Dravidian-style Shiva shrine sung by the Saivite Nayanmars and counted among six Kasi-equivalent temples along the Cauvery.",
+    "historical_claim": "Dates from the time of the Medieval Cholas.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Sayavaneswarar_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple dates from the time of the Medieval Cholas .",
+        "source_url": "https://en.wikipedia.org/wiki/Sayavaneswarar_Temple",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "shore-temple-mamallapuram",
+    "name_en": "Shore Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "chengalpattu",
+    "locality_en": "Mamallapuram",
+    "presiding_deity": "Shiva and Vishnu",
+    "tradition": "shaiva",
+    "setting": "coast",
+    "prominence": "flagship",
+    "latitude": 12.616389,
+    "longitude": 80.198611,
+    "summary_en": "Overlooking the Bay of Bengal at Mahabalipuram, this granite structural temple complex ranks among the oldest stone temples of Southern India and belongs to a UNESCO World Heritage Site.",
+    "historical_claim": "Built with blocks of granite in the 8th century AD during the reign of Narasimhavarman II of the Pallava dynasty.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Shore_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is a structural temple, built with blocks of granite , dating from the 8th century AD. At the time of its creation, the site was a busy port during the reign of Narasimhavarman II of the Indian Pallava dynasty .",
+        "source_url": "https://en.wikipedia.org/wiki/Shore_Temple",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "korukkai-veeratteswarar-temple",
+    "name_en": "Korukkai Veeratteswarar Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "mayiladuthurai",
+    "locality_en": "Korukkai",
+    "presiding_deity": "Veerateeswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 11.155278,
+    "longitude": 79.6125,
+    "summary_en": "A west-facing Paadal Petra Sthalam in Korukkai village of Mayiladuthurai district, where Shiva as Veerateeswarar is revered as one of the eight Ashta Veeratanam sites linked to the Kamadahana legend.",
+    "historical_claim": "The present masonry structure was built during the Chola dynasty in the 9th century, with later expansions attributed to the Thanjavur Nayaks.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Korukkai_Veeratteswarar_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present masonry structure was built during the Chola dynasty during the 9th century, while later expansions are attributed to Thanjavur Nayaks .",
+        "source_url": "https://en.wikipedia.org/wiki/Korukkai_Veeratteswarar_Temple",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "thirumanimadam-thirunangur",
+    "name_en": "Thirumanimadam",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "mayiladuthurai",
+    "locality_en": "Thirunangur",
+    "presiding_deity": "Narayanan Perumal (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 11.1775,
+    "longitude": 79.7792,
+    "summary_en": "Also called Narayanan Perumal Temple, this Divya Desam in Thirunangur near Sirkazhi features a five-tiered rajagopuram and an elevated sanctum enshrining a standing east-facing Vishnu.",
+    "historical_claim": "Contains inscriptions from the 10th-century Chola and Nayakkar periods.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Thirumanimadam",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Inscriptions from 10th-century Chola and Nayakkar periods are seen in the temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Thirumanimadam",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "mahishasuramardini-mandapa-mamallapuram",
+    "name_en": "Mahishasuramardini Mandapa",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "chengalpattu",
+    "locality_en": "Mamallapuram",
+    "presiding_deity": "Durga, Vishnu, and Shiva",
+    "tradition": "shakta",
+    "setting": "cave",
+    "prominence": "flagship",
+    "latitude": 12.6167,
+    "longitude": 80.1917,
+    "summary_en": "Carved into a hilltop near the lighthouse in Mamallapuram, this three-chambered rock-cut cave temple showcases reliefs of Durga slaying Mahishasura, reclining Vishnu, and Somaskanda.",
+    "historical_claim": "Dated to the period of Pallava king Narasimhavarman Mahamalla (630–668 AD).",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Mahishasuramardini_Mandapa",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The cave is dated to the period of king Narasimhavarman Mahamalla (630–668 AD) of the Pallava dynasty, after whom the town is also named.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahishasuramardini_Mandapa",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "ambal-brahmapureeswarar-temple",
+    "name_en": "Ambal Brahmapureeswarar Temple",
+    "name_local": "அம்பல் பிரமபுரீசுவரர் கோயில்",
+    "state_slug": "tamil-nadu",
+    "district_slug": "tiruvarur",
+    "locality_en": "Ambal",
+    "presiding_deity": "Brahmapureeswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 10.916974,
+    "longitude": 79.680834,
+    "summary_en": "Situated at Ambal (Koilpatthu) in Tiruvarur district, this Paadal Petra Sthalam worships Shiva as Brahmapureeswarar with Parvati as Poonguzhalammai behind a three-tiered rajagopuram.",
+    "historical_claim": "Revered in the 7th century Tamil Saiva canon Tevaram and believed to be the last of the sixty maadakoil built by Kochengat Chola.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Ambal_Brahmapureeswarar_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ampal Brahmapureeswarar is revered in the 7th century Tamil Saiva canonical work Tevaram and classified as Paadal Petra Sthalam , the 275 temples revered in the canon. The temple is believed to be the last among the sixty maadakoil built by Kochengat Chola .",
+        "source_url": "https://en.wikipedia.org/wiki/Ambal_Brahmapureeswarar_Temple",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "thiruthetriyambalam-thirunangur",
+    "name_en": "Thiruthetriyambalam",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "mayiladuthurai",
+    "locality_en": "Thirunangur",
+    "presiding_deity": "Palli Konda Perumal (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 11.17639,
+    "longitude": 79.77722,
+    "summary_en": "Known also as Palli Konda Perumal Temple, this single-prakaram Vaishnava Divya Desam near Tirunangur enshrines a reclining east-facing Vishnu alongside a parallel shrine for his consort.",
+    "historical_claim": "Glorified in the Nalayira Divya Prabandham, the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries CE.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Thiruthetriyambalam",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Constructed in the Dravidian style of architecture , the temple is glorified in the Nalayira Divya Prabandham , the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Thiruthetriyambalam",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "chokkeeswarar-temple-kanchipuram",
+    "name_en": "Chokkeeswarar Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "kanchipuram",
+    "locality_en": "Kanchipuram",
+    "presiding_deity": "Chokkeeswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 12.840699,
+    "longitude": 79.704061,
+    "summary_en": "Also known as Kousikeswarar Temple, this Shiva shrine in Kanchipuram is designated a protected monument by the Archaeological Survey of India.",
+    "historical_claim": "Built by the Cholas in the 9th century CE.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Chokkeeswarar_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built by Cholas in the 9th century CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Chokkeeswarar_Temple",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "thiruvaikunda-vinnagaram-thirunangur",
+    "name_en": "Thiruvaikunda Vinnagaram",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "mayiladuthurai",
+    "locality_en": "Thirunangur",
+    "presiding_deity": "Vaikunta Nathan Perumal (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 11.1775,
+    "longitude": 79.7792,
+    "summary_en": "Part of the eleven Thirunangur Tirupathis near Sirkazhi, Vaikunta Nathan Perumal Temple houses Vishnu as Vaikuntanathan with Vaikuntavalli in a single-shrine complex fronted by an axial Garuda Mandapa.",
+    "historical_claim": "Glorified in the Nalayira Divya Prabandham, the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries CE.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Thiruvaikunda_Vinnagaram",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Constructed in the Dravidian style of architecture , the temple is glorified in the Nalayira Divya Prabandham , the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Thiruvaikunda_Vinnagaram",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "uthrapathiswaraswamy-temple-thiruchengattankudi",
+    "name_en": "Uthrapathiswaraswamy Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "nagapattinam",
+    "locality_en": "Thiruchengattankudi",
+    "presiding_deity": "Uthrapathiswaraswamy (Shiva) and Ganesha",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 10.863333,
+    "longitude": 79.722222,
+    "summary_en": "Located in Thiruchengattankudi in Nagapattinam district, this Shiva temple is widely noted for its human-headed Ganesha shrine and a secondary shrine housing the Vatapi Ganapati icon.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://en.wikipedia.org/wiki/Uthrapathiswaraswamy_Temple",
+    "official_url": null
+  },
+  {
+    "slug": "thiruchsemponsey-thirunangur",
+    "name_en": "Thiruchsemponsey",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "mayiladuthurai",
+    "locality_en": "Thirunangur",
+    "presiding_deity": "Perarulaalan Perumal (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 11.17833,
+    "longitude": 79.77944,
+    "summary_en": "In the village of Thirunangur near Sirkazhi, Perarulaalan Perumal Temple is a compact Divya Desam shrine where Vishnu stands facing east alongside his consort Allimalar Nachiyar.",
+    "historical_claim": "Glorified in the Nalayira Divya Prabandham, the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries AD.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Thiruchsemponsey",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Constructed in the Dravidian style of architecture , the temple is glorified in the Nalayira Divya Prabandham , the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries AD.",
+        "source_url": "https://en.wikipedia.org/wiki/Thiruchsemponsey",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "thiruvanpurushothamam-thirunangur",
+    "name_en": "Thiruvanpurushothamam",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "mayiladuthurai",
+    "locality_en": "Thirunangur",
+    "presiding_deity": "Purushottama Perumal (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 11.1775,
+    "longitude": 79.7792,
+    "summary_en": "Surrounded by paddy fields in Thirunangur near Sirkazhi, Purushotama Perumal Temple is a single-sanctum Divya Desam crowned by a three-tiered vimana and enclosed within rectangular walls.",
+    "historical_claim": "Glorified in the Nalayira Divya Prabandham, the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries CE.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Thiruvanpurushothamam",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Constructed in the Dravidian style of architecture , the temple is glorified in the Nalayira Divya Prabandham , the early medieval Tamil canon of the Alvar saints from the 6th–9th centuries CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Thiruvanpurushothamam",
+        "retrieved_at": "2026-12-20T09:11:55Z"
+      }
+    ]
+  },
+  {
+    "slug": "avinashi-karivarataraja-perumal-temple",
+    "name_en": "Avinashi Karivarataraja Perumal Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "tiruppur",
+    "locality_en": "Avinashi",
+    "presiding_deity": "Karivarataraja Perumal (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 11.189,
+    "longitude": 77.2688,
+    "summary_en": "Vaishnava shrine in Avinashi, Tiruppur district, venerating Lord Vishnu as Karivarataraja Perumal.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q19803794",
+    "official_url": null
+  },
+  {
+    "slug": "madanagopala-swamy-temple-madurai",
+    "name_en": "Madanagopala Swamy Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "madurai",
+    "locality_en": "Madurai",
+    "presiding_deity": "Madanagopala Swamy (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 9.915198,
+    "longitude": 78.114183,
+    "summary_en": "Dedicated to Vishnu as Madanagopala Swamy, this Vaishnava temple serves devotees in the city of Madurai.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q25551085",
+    "official_url": null
+  },
+  {
+    "slug": "kalatheeswarar-temple-uthamapalayam",
+    "name_en": "Kalatheeswarar Temple, Uthamapalayam",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "theni",
+    "locality_en": "Uthamapalayam",
+    "presiding_deity": "Kalatheeswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 9.802677,
+    "longitude": 77.335751,
+    "summary_en": "Located in Uthamapalayam of Theni district, this Shaiva temple honours Shiva in his form as Kalatheeswarar.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q12976872",
+    "official_url": null
+  },
+  {
+    "slug": "muchukundesvara-temple-kodumbalur",
+    "name_en": "Muchukundesvara Temple, Kodumbalur",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "pudukkottai",
+    "locality_en": "Kodumbalur",
+    "presiding_deity": "Muchukundesvara (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 10.544444,
+    "longitude": 78.512222,
+    "summary_en": "Shaiva temple dedicated to Muchukundesvara alongside a fronting temple tank in Pudukkottai district, Tamil Nadu.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q97480364",
+    "official_url": null
+  },
+  {
+    "slug": "sikkanathaswamy-temple-kudumiyanmalai",
+    "name_en": "Sikkanathaswamy Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "pudukkottai",
+    "locality_en": "Kudumiyanmalai",
+    "presiding_deity": "Sikkanathaswamy (Shiva)",
+    "tradition": "shaiva",
+    "setting": "hill",
+    "prominence": "standard",
+    "latitude": 10.416389,
+    "longitude": 78.659444,
+    "summary_en": "Hillside Shaiva shrine venerating Sikkanathaswamy at Kudumiyanmalai within Pudukkottai district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q97480376",
+    "official_url": null
+  },
+  {
+    "slug": "parakkalakottai-pothu-aavudayar-temple",
+    "name_en": "Parakkalakottai Pothu Aavudayar Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "thanjavur",
+    "locality_en": "Parakkalakottai",
+    "presiding_deity": "Pothu Aavudayar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 10.386455,
+    "longitude": 79.426292,
+    "summary_en": "Village Shiva shrine known as Pothu Aavudayar Temple situated in Parakkalakottai, Thanjavur district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q31368453",
+    "official_url": null
+  },
+  {
+    "slug": "siva-temple-pudukkottai-q97481045",
+    "name_en": "Siva Temple, Pudukkottai",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "pudukkottai",
+    "locality_en": "Pudukkottai",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 10.643333,
+    "longitude": 78.865556,
+    "summary_en": "Rural Hindu shrine dedicated to Lord Shiva in Pudukkottai district, catalogued on Wikidata as Siva Temple.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q97481045",
+    "official_url": null
+  },
+  {
+    "slug": "thanthoneeswarar-temple-pudukkottai",
+    "name_en": "Thanthoneeswarar Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "pudukkottai",
+    "locality_en": "Pudukkottai",
+    "presiding_deity": "Thanthoneeswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 10.3667,
+    "longitude": 78.85,
+    "summary_en": "Thanthoneeswarar Temple is a local Shaiva shrine located in Pudukkottai district of central Tamil Nadu.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q16901469",
+    "official_url": null
+  },
+  {
+    "slug": "kumbakonam-mookambikai-temple",
+    "name_en": "Kumbakonam Mookambikai Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "thanjavur",
+    "locality_en": "Kumbakonam",
+    "presiding_deity": "Mookambikai (Shakti)",
+    "tradition": "shakta",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 10.958415,
+    "longitude": 79.36974,
+    "summary_en": "Town shrine in Kumbakonam, Thanjavur district, where Goddess Mookambikai is worshipped in the Shakta tradition.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q25552277",
+    "official_url": null
+  },
+  {
+    "slug": "airavatesa-temple-darasuram",
+    "name_en": "Airavatesa Temple, Darasuram",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "thanjavur",
+    "locality_en": "Darasuram",
+    "presiding_deity": "Airavatesa (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "flagship",
+    "latitude": 10.948412,
+    "longitude": 79.356583,
+    "summary_en": "Major Shaiva temple venerating Airavatesa in Darasuram near Kumbakonam in Thanjavur district, Tamil Nadu.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q25553407",
+    "official_url": null
+  },
+  {
+    "slug": "lokanatha-perumal-temple-thirukannankudi",
+    "name_en": "Lokanatha Perumal Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "nagapattinam",
+    "locality_en": "Thirukannankudi",
+    "presiding_deity": "Lokanatha Perumal (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 10.757222,
+    "longitude": 79.763333,
+    "summary_en": "Situated in Thirukannankudi of Nagapattinam district, this Vaishnava shrine is dedicated to Vishnu as Lokanatha Perumal.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q20558283",
+    "official_url": null
+  },
+  {
+    "slug": "hosur-kalikambal-kamateshwarar-temple",
+    "name_en": "Hosur Kalikambal Kamateshwarar Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "krishnagiri",
+    "locality_en": "Hosur",
+    "presiding_deity": "Kalikambal and Kamateshwarar",
+    "tradition": "shakta",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 12.726976,
+    "longitude": 77.837122,
+    "summary_en": "Local Hindu shrine in Hosur, Krishnagiri district, dedicated to Goddess Kalikambal and Lord Kamateshwarar.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q25551325",
+    "official_url": null
+  },
+  {
+    "slug": "thanjavur-vettai-maarka-sanjeevi-anjaneyar-temple",
+    "name_en": "Thanjavur Vettai Maarka Sanjeevi Anjaneyar Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "thanjavur",
+    "locality_en": "Thanjavur",
+    "presiding_deity": "Sanjeevi Anjaneyar (Hanuman)",
+    "tradition": "hanuman",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 10.790147,
+    "longitude": 79.134757,
+    "summary_en": "Hanuman temple in Thanjavur venerating Vettai Maarka Sanjeevi Anjaneyar within the historic town.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q31367826",
+    "official_url": null
+  },
+  {
+    "slug": "dharmapuri-sitaramadasa-anjaneya-temple",
+    "name_en": "Dharmapuri Sitaramadasa Anjaneya Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "dharmapuri",
+    "locality_en": "Dharmapuri",
+    "presiding_deity": "Anjaneya (Hanuman)",
+    "tradition": "hanuman",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 12.132754,
+    "longitude": 78.163375,
+    "summary_en": "Neighbourhood shrine in Dharmapuri town devoted to Lord Anjaneya, situated in Dharmapuri district of northern Tamil Nadu.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q31367895",
+    "official_url": null
+  },
+  {
+    "slug": "thanjavur-manikundra-perumal-temple",
+    "name_en": "Thanjavur Manikundra Perumal Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "thanjavur",
+    "locality_en": "Thanjavur",
+    "presiding_deity": "Manikundra Perumal (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 10.817825,
+    "longitude": 79.133566,
+    "summary_en": "Vaishnava temple in Thanjavur dedicated to Manikundra Perumal, a form of Lord Vishnu.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q31368108",
+    "official_url": null
+  },
+  {
+    "slug": "thavaleswarar-temple-kanchipuram",
+    "name_en": "Thavaleswarar Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "kanchipuram",
+    "locality_en": "Kanchipuram",
+    "presiding_deity": "Thavaleswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 12.84981,
+    "longitude": 79.694385,
+    "summary_en": "Shaiva shrine dedicated to Lord Thavaleswarar located in the temple town of Kanchipuram.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q25553359",
+    "official_url": null
+  },
+  {
+    "slug": "kanchipuram-amareswarar-temple",
+    "name_en": "Kanchipuram Amareswarar Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "kanchipuram",
+    "locality_en": "Kanchipuram",
+    "presiding_deity": "Amareswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 12.847411,
+    "longitude": 79.700046,
+    "summary_en": "Dedicated to Lord Shiva as Amareswarar, this Hindu shrine stands in Kanchipuram district, Tamil Nadu.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q25553233",
+    "official_url": null
+  },
+  {
+    "slug": "piravatheeswarar-temple-kanchipuram",
+    "name_en": "Piravatheeswarar Temple, Kanchipuram",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "kanchipuram",
+    "locality_en": "Kanchipuram",
+    "presiding_deity": "Piravatheeswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 12.845278,
+    "longitude": 79.706111,
+    "summary_en": "Piravatheeswarar Temple is a Shaiva shrine in Kanchipuram dedicated to Shiva worshipped as Piravatheeswarar.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q25553364",
+    "official_url": null
+  },
+  {
+    "slug": "sri-visalakshi-sametha-viswanathar-temple-mayiladuthurai",
+    "name_en": "Sri Visalakshi Sametha Viswanathar Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "mayiladuthurai",
+    "locality_en": "Mayiladuthurai",
+    "presiding_deity": "Viswanathar (Shiva) and Visalakshi",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 11.2333,
+    "longitude": 79.7333,
+    "summary_en": "Dedicated to Shiva as Viswanathar alongside goddess Visalakshi, this local Hindu temple stands in Tamil Nadu.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q7586340",
+    "official_url": null
+  },
+  {
+    "slug": "tiruvottiyur-agatheeswarar-temple-chennai",
+    "name_en": "Tiruvottiyur Agatheeswarar Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "chennai",
+    "locality_en": "Tiruvottiyur, Chennai",
+    "presiding_deity": "Agatheeswarar (Shiva)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 13.16097,
+    "longitude": 80.299372,
+    "summary_en": "Located in Tiruvottiyur taluk of Chennai, this neighborhood temple honors Shiva in his form as Agatheeswarar.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q16308580",
+    "official_url": null
+  },
+  {
+    "slug": "choleswara-temple-vellore",
+    "name_en": "Choleswara Temple",
+    "name_local": null,
+    "state_slug": "tamil-nadu",
+    "district_slug": "vellore",
+    "locality_en": "Vellore district",
+    "presiding_deity": "Choleswara (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 13.063889,
+    "longitude": 79.284444,
+    "summary_en": "Choleswara Temple is a Shiva shrine situated in Vellore district of northern Tamil Nadu.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q97481262",
     "official_url": null
   }
 ]

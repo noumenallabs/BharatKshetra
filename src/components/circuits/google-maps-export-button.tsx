@@ -53,7 +53,8 @@ export function GoogleMapsExportButton({
     fontWeight: 600,
     lineHeight: 1.2,
     textDecoration: "none",
-    transition: "background-color 0.15s ease, border-color 0.15s ease",
+    transition:
+      "background-color var(--duration-fast) var(--ease-atlas), border-color var(--duration-fast) var(--ease-atlas)",
     width: fullWidth ? "100%" : undefined,
     whiteSpace: "nowrap",
   };
@@ -68,7 +69,7 @@ export function GoogleMapsExportButton({
         style={{
           ...baseButtonStyle,
           border: "1px solid var(--color-border)",
-          background: "var(--color-surface-sunk)",
+          background: "var(--color-surface-alt)",
           color: "var(--color-text-muted)",
           cursor: "not-allowed",
           opacity: 0.75,
@@ -129,7 +130,7 @@ export function GoogleMapsExportButton({
           aria-hidden="true"
           style={{
             transform: menuOpen ? "rotate(180deg)" : "none",
-            transition: "transform 0.15s ease",
+            transition: "transform var(--duration-fast) var(--ease-atlas)",
           }}
         />
       </button>

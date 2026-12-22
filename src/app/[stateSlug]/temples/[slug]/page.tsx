@@ -1,51 +1,119 @@
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { getTempleCached } from "@/lib/services/public-catalog-service.cached";
+import {
+  getTempleCached,
+  listNearbyTemplesCached,
+} from "@/lib/services/public-catalog-service.cached";
 import { CanonicalTempleView } from "@/components/temple/temple-view";
 import { mapPublishedToDetail } from "@/lib/domain/temple-detail";
+import { resolveBilingualHeading, translate } from "@/lib/i18n/dictionary";
+import {
+  resolveServerLocale,
+  type LocaleSearchParams,
+} from "@/lib/i18n/server-locale";
+import {
+  DEFAULT_NEARBY_LIMIT,
+  type NearbyTemple,
+} from "@/lib/domain/nearby-temples";
 
-export const revalidate = 300;
-
+// Dynamic per-request SSR for locale cookie & ?lang= resolution.
+// Database reads remain cached for 300s per (state, slug, locale) via getTempleCached.
 interface DynamicTemplePageProps {
   params: Promise<{ stateSlug: string; slug: string }>;
+  searchParams?: Promise<LocaleSearchParams>;
 }
 
 export async function generateMetadata({
   params,
+  searchParams,
 }: DynamicTemplePageProps): Promise<Metadata> {
-  const { stateSlug, slug } = await params;
+  const [{ stateSlug, slug }, locale] = await Promise.all([
+    params,
+    resolveServerLocale(searchParams),
+  ]);
+  const notFoundTitle = translate("temple_not_found_title", locale);
 
   try {
-    const published = await getTempleCached(stateSlug, slug, "en");
+    const published = await getTempleCached(stateSlug, slug, locale);
     if (!published) {
-      return { title: "Temple Not Found — Bharat Kshetra" };
+      return {
+        title: locale === "te" ? { absolute: notFoundTitle } : notFoundTitle,
+      };
     }
-    const temple = published as any;
-    const primary = temple?.name?.primary || temple?.name_en || slug;
-    const districtName = temple?.district?.name || "";
-    const overview = temple?.overview?.summary || temple?.summary_en || "";
-    const nameLocal = temple?.name?.local || "";
+    const detail = mapPublishedToDetail(published, locale);
+    const heading = resolveBilingualHeading(detail.name, detail.nameTe, locale);
+    const primary = heading.primary || slug;
+    const secondary = locale === "en" ? heading.secondary : null;
+    const districtName =
+      locale === "te"
+        ? detail.districtNameTe || detail.districtName || ""
+        : detail.districtName || "";
+    const brand = translate("app_name", locale);
+    const fullTitle = districtName
+      ? `${primary}${secondary ? ` (${secondary})` : ""} — ${districtName} | ${brand}`
+      : `${primary} | ${brand}`;
+    const publishedRecord = published as {
+      summary?: { en?: string; te?: string };
+    };
+    const localizedSummary =
+      locale === "te"
+        ? publishedRecord.summary?.te
+        : publishedRecord.summary?.en;
+    const overview =
+      (locale === "te"
+        ? detail.overviewTe || detail.overview
+        : detail.overview) || "";
     return {
-      title: districtName
-        ? `${primary}${nameLocal ? ` (${nameLocal})` : ""} — ${districtName} | Bharat Kshetra`
-        : `${primary} | Bharat Kshetra`,
-      description: temple.summary?.en ?? overview.slice(0, 160),
+      title: locale === "te" ? { absolute: fullTitle } : fullTitle,
+      description: localizedSummary ?? overview.slice(0, 160),
     };
   } catch {
-    return { title: "Temple Not Found — Bharat Kshetra" };
+    return {
+      title: locale === "te" ? { absolute: notFoundTitle } : notFoundTitle,
+    };
   }
 }
 
 export default async function StateTempleCanonicalPage({
   params,
+  searchParams,
 }: DynamicTemplePageProps) {
-  const { stateSlug, slug } = await params;
+  const [{ stateSlug, slug }, locale] = await Promise.all([
+    params,
+    resolveServerLocale(searchParams),
+  ]);
 
-  const published = await getTempleCached(stateSlug, slug, "en");
+  const published = await getTempleCached(stateSlug, slug, locale);
   if (!published) {
     notFound();
   }
 
-  const detail = mapPublishedToDetail(published);
-  return <CanonicalTempleView temple={detail} stateSlug={stateSlug} />;
+  const detail = mapPublishedToDetail(published, locale);
+  let nearbyTemples: NearbyTemple[] = [];
+  if (
+    typeof detail.lat === "number" &&
+    Number.isFinite(detail.lat) &&
+    typeof detail.lng === "number" &&
+    Number.isFinite(detail.lng)
+  ) {
+    try {
+      nearbyTemples = await listNearbyTemplesCached(
+        detail.id,
+        detail.lat,
+        detail.lng,
+        DEFAULT_NEARBY_LIMIT,
+      );
+    } catch {
+      nearbyTemples = [];
+    }
+  }
+
+  return (
+    <CanonicalTempleView
+      temple={detail}
+      stateSlug={stateSlug}
+      locale={locale}
+      nearbyTemples={nearbyTemples}
+    />
+  );
 }
