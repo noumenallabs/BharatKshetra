@@ -189,6 +189,7 @@ export function CanonicalTempleView({
   const locality = isTe
     ? (clean(temple.localityTe) ?? clean(temple.locality))
     : clean(temple.locality);
+  const hasTeluguOverview = Boolean(clean(temple.overviewTe));
   const overviewText = isTe
     ? (clean(temple.overviewTe) ?? clean(temple.overview))
     : clean(temple.overview);
@@ -205,19 +206,23 @@ export function CanonicalTempleView({
               typeof n.lng === "number" &&
               Number.isFinite(n.lng),
           )
-          .map((n) => ({
-            id: n.id,
-            lat: n.lat,
-            lng: n.lng,
-            label: `${n.name} (${formatDistance(n.distanceKm)} straight-line)`,
-            href: n.canonicalUrl,
-            selected: false,
-          })),
+          .map((n) => {
+            const nearbyDisplayName =
+              isTe && clean(n.nameTe) ? clean(n.nameTe)! : n.name;
+            return {
+              id: n.id,
+              lat: n.lat,
+              lng: n.lng,
+              label: `${nearbyDisplayName} (${formatDistance(n.distanceKm)} ${t("temple_nearby_straight_line")})`,
+              href: n.canonicalUrl,
+              selected: false,
+            };
+          }),
         {
           id: temple.id,
           lat,
           lng,
-          label: temple.name,
+          label: heading.primary,
           selected: true,
           major: true,
         },
@@ -253,6 +258,20 @@ export function CanonicalTempleView({
   const isScheduleWarn =
     visit.scheduleStatus === "stale" || visit.scheduleStatus === "disputed";
   const populatedVisitRows = buildPopulatedVisitRows(visit);
+  const visitProseValues = [
+    visit.notes,
+    visit.bestWindow,
+    visit.etiquette,
+    visit.accessibility,
+    visit.transport,
+  ]
+    .map(clean)
+    .filter((v): v is string => Boolean(v));
+  const hasEnglishOnlyVisitProse =
+    isTe &&
+    visitProseValues.some(
+      (v) => /[A-Za-z]/.test(v) && !/[\u0C00-\u0C7F]/.test(v),
+    );
 
   const visitRows: Array<{
     label: string;
@@ -404,7 +423,19 @@ export function CanonicalTempleView({
                   {t("temple_community_overview_note")}
                 </p>
               ) : overviewText ? (
-                <p className={styles.overview}>{overviewText}</p>
+                <>
+                  {isTe && !hasTeluguOverview && (
+                    <p className={styles.note}>
+                      {t("temple_overview_english_only_note")}
+                    </p>
+                  )}
+                  <p
+                    className={styles.overview}
+                    lang={isTe && !hasTeluguOverview ? "en" : undefined}
+                  >
+                    {overviewText}
+                  </p>
+                </>
               ) : (
                 <p className={styles.note}>
                   {t("temple_overview_not_written")}
@@ -602,6 +633,11 @@ export function CanonicalTempleView({
                   {t("temple_visit_unverified_banner")}
                 </p>
               )}
+              {hasEnglishOnlyVisitProse && (
+                <p className={styles.note} style={{ marginBottom: 16 }}>
+                  {t("temple_visit_english_only_note")}
+                </p>
+              )}
               <dl className={styles.dl}>
                 {visitRows.map((row) => {
                   const val = clean(row.value);
@@ -734,10 +770,10 @@ export function CanonicalTempleView({
                       id="tp-nearby"
                       className={`${styles.h2} ${styles.nearbyHeading}`}
                     >
-                      Nearby temples
+                      {t("temple_nearby_heading")}
                     </h2>
                     <span className={styles.nearbySub}>
-                      Straight-line distances
+                      {t("temple_nearby_sub")}
                     </span>
                   </div>
                   {exploreNearbyHref && (
@@ -745,7 +781,7 @@ export function CanonicalTempleView({
                       href={exploreNearbyHref}
                       className={styles.nearbyMapLink}
                     >
-                      <span>Explore nearby on map</span>
+                      <span>{t("temple_nearby_explore_map")}</span>
                       <Glyph name="arrow" size={16} />
                     </Link>
                   )}
@@ -755,19 +791,34 @@ export function CanonicalTempleView({
                   <div className={styles.nearbyGrid}>
                     {nearbyTemples.map((item) => {
                       const distanceLabel = formatDistance(item.distanceKm);
-                      const subtitle = [item.tradition, item.districtName]
+                      const nearbyHeading = resolveBilingualHeading(
+                        item.name,
+                        item.nameTe,
+                        locale,
+                      );
+                      const nearbyDistrict = isTe
+                        ? (clean(item.districtNameTe) ?? item.districtName)
+                        : item.districtName;
+                      const subtitle = [item.tradition, nearbyDistrict]
                         .filter(Boolean)
                         .join(" · ");
                       return (
                         <article key={item.id} className={styles.nearbyCard}>
                           <div className={styles.nearbyCardHead}>
                             <div className={styles.nearbyCardInfo}>
-                              <h3 className={styles.nearbyCardTitle}>
+                              <h3
+                                className={styles.nearbyCardTitle}
+                                lang={
+                                  nearbyHeading.primaryLang === "te"
+                                    ? "te"
+                                    : undefined
+                                }
+                              >
                                 <Link
                                   href={item.canonicalUrl}
                                   className={styles.nearbyTitleLink}
                                 >
-                                  {item.name}
+                                  {nearbyHeading.primary}
                                 </Link>
                               </h3>
                               {subtitle && (
@@ -779,15 +830,15 @@ export function CanonicalTempleView({
                             <NearbySaveButton
                               templeId={item.id}
                               templeSlug={item.slug}
-                              templeName={item.name}
+                              templeName={nearbyHeading.primary}
                             />
                           </div>
                           <div className={styles.nearbyCardFoot}>
                             {distanceLabel && (
                               <span
                                 className={styles.distanceBadge}
-                                aria-label={`${distanceLabel} straight-line distance`}
-                                title="Straight-line distance"
+                                aria-label={`${distanceLabel} ${t("temple_nearby_straight_line_aria")}`}
+                                title={t("temple_nearby_straight_line_title")}
                               >
                                 {distanceLabel}
                               </span>
@@ -796,7 +847,7 @@ export function CanonicalTempleView({
                               href={item.canonicalUrl}
                               className={styles.nearbyEntryLink}
                             >
-                              View entry
+                              {t("temple_nearby_view_entry")}
                             </Link>
                           </div>
                         </article>
@@ -805,16 +856,15 @@ export function CanonicalTempleView({
                   </div>
                 ) : (
                   <div className={styles.nearbyEmpty}>
-                    <p className={styles.note}>
-                      No other published temples were found within 150 km of
-                      this location yet.
-                    </p>
+                    <p className={styles.note}>{t("temple_nearby_empty")}</p>
                     <div className={styles.linkRow}>
                       <Link
                         className={styles.link}
                         href={`/${stateSlug}/districts/${temple.districtSlug}`}
                       >
-                        More temples in {temple.districtName}
+                        {isTe
+                          ? `${districtName} ${t("temple_more_in_district_prefix")}`
+                          : `${t("temple_more_in_district_prefix")} ${districtName}`}
                       </Link>
                     </div>
                   </div>

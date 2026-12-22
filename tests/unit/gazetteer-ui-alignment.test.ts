@@ -114,7 +114,9 @@ describe("Gazetteer spec alignment across public UI components", () => {
     );
 
     const search = readSource("src/app/search/page.tsx");
-    assert.match(search, /"Search temples, deities, or circuits"/);
+    assert.match(search, /t\("search_placeholder"\)/);
+    const dictionary = readSource("src/lib/i18n/dictionary.ts");
+    assert.match(dictionary, /"Search temples, deities, or circuits"/);
 
     const corrections = readSource("src/app/corrections/page.tsx");
     assert.match(corrections, /placeholder="Search temple name"/);
