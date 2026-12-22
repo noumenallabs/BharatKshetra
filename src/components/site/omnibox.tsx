@@ -142,13 +142,11 @@ export function Omnibox({
   useEffect(() => {
     const q = query.trim();
     if (!q) {
-      setHits([]);
-      setStatus("idle");
       return;
     }
     const ctrl = new AbortController();
-    setStatus("loading");
     const timer = setTimeout(() => {
+      setStatus("loading");
       fetch(
         `/api/v1/search?q=${encodeURIComponent(q)}&limit=20&locale=${language}`,
         {
@@ -188,6 +186,13 @@ export function Omnibox({
     };
   }, [query, language]);
 
+  const trimmedQuery = query.trim();
+  const effectiveHits = useMemo(
+    () => (trimmedQuery ? hits : []),
+    [trimmedQuery, hits],
+  );
+  const effectiveStatus = trimmedQuery ? status : "idle";
+
   // Close when focus or a click leaves the box.
   useEffect(() => {
     const onDown = (e: MouseEvent) => {
@@ -218,7 +223,10 @@ export function Omnibox({
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  const groups = useMemo(() => groupHits(hits, PER_GROUP), [hits]);
+  const groups = useMemo(
+    () => groupHits(effectiveHits, PER_GROUP),
+    [effectiveHits],
+  );
   const flat = useMemo(() => groups.flatMap((g) => g.items), [groups]);
 
   type ZeroQueryOption =
@@ -657,7 +665,9 @@ export function Omnibox({
               })
             )}
           </div>
-          {!isZeroQuery && status === "loading" && flat.length === 0 ? (
+          {!isZeroQuery &&
+          effectiveStatus === "loading" &&
+          flat.length === 0 ? (
             <p
               lang={te ? "te" : undefined}
               className={styles.status}
@@ -666,7 +676,7 @@ export function Omnibox({
               {te ? "వెతుకుతోంది…" : "Searching…"}
             </p>
           ) : null}
-          {!isZeroQuery && status === "done" && flat.length === 0 ? (
+          {!isZeroQuery && effectiveStatus === "done" && flat.length === 0 ? (
             <p
               lang={te ? "te" : undefined}
               className={styles.status}
@@ -677,7 +687,7 @@ export function Omnibox({
                 : "Nothing found. Try another name or spelling."}
             </p>
           ) : null}
-          {!isZeroQuery && status === "error" ? (
+          {!isZeroQuery && effectiveStatus === "error" ? (
             <p
               lang={te ? "te" : undefined}
               className={styles.status}

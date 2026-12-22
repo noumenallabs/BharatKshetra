@@ -300,11 +300,13 @@ function SearchContent() {
     useState<string>(initialTradition);
   const [selectedState, setSelectedState] = useState<string>(initialState);
   const [recentSearches, setRecentSearches] = useState<RecentSearchItem[]>([]);
-  const [liveResults, setLiveResults] = useState<SearchResult[] | null>(null);
-  const [nextCursor, setNextCursor] = useState<string | null>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [rawLiveResults, setLiveResults] = useState<SearchResult[] | null>(
+    null,
+  );
+  const [rawNextCursor, setNextCursor] = useState<string | null>(null);
+  const [rawIsLoading, setIsLoading] = useState(false);
   const [isLoadingMore, setIsLoadingMore] = useState(false);
-  const [liveError, setLiveError] = useState<string | null>(null);
+  const [rawLiveError, setLiveError] = useState<string | null>(null);
   const [retryCount, setRetryCount] = useState(0);
   const routeSearchItems = useRouteSearchItems(t("search_shrines_suffix"));
   const stateOptions = useStatesList();
@@ -320,19 +322,17 @@ function SearchContent() {
     };
   }, []);
 
+  const hasSearchCriteria =
+    query.trim().length >= 1 ||
+    selectedSetting !== "all" ||
+    selectedTradition !== "all" ||
+    selectedState !== "all";
+
   useEffect(() => {
-    const q = query.trim();
-    const hasFilter =
-      selectedSetting !== "all" ||
-      selectedTradition !== "all" ||
-      selectedState !== "all";
-    if (q.length < 1 && !hasFilter) {
-      setLiveResults(null);
-      setNextCursor(null);
-      setIsLoading(false);
-      setLiveError(null);
+    if (!hasSearchCriteria) {
       return;
     }
+    const q = query.trim();
     const ctrl = new AbortController();
     const timer = setTimeout(() => {
       setIsLoading(true);
@@ -384,6 +384,11 @@ function SearchContent() {
     selectedState,
     retryCount,
   ]);
+
+  const liveResults = hasSearchCriteria ? rawLiveResults : null;
+  const nextCursor = hasSearchCriteria ? rawNextCursor : null;
+  const isLoading = hasSearchCriteria ? rawIsLoading : false;
+  const liveError = hasSearchCriteria ? rawLiveError : null;
 
   const handleLoadMore = useCallback(() => {
     if (!nextCursor || isLoadingMore) return;
@@ -441,7 +446,11 @@ function SearchContent() {
     selectedState,
   ]);
 
-  useEffect(() => {
+  const searchParamsKey = searchParams.toString();
+  const [prevSearchParamsKey, setPrevSearchParamsKey] =
+    useState(searchParamsKey);
+  if (prevSearchParamsKey !== searchParamsKey) {
+    setPrevSearchParamsKey(searchParamsKey);
     const q = searchParams.get("q");
     if (q !== null && q !== query) {
       setQuery(q);
@@ -464,8 +473,7 @@ function SearchContent() {
     if (st !== selectedState) {
       setSelectedState(st);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [searchParams]);
+  }
 
   useEffect(() => {
     const timeout = setTimeout(() => {
