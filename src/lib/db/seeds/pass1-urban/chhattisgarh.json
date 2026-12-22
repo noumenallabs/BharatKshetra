@@ -1367,10 +1367,18 @@
     "latitude": 22.743333,
     "longitude": 83.960278,
     "summary_en": "Cathedral of Our Lady of the Rosary is a church in Chhattisgarh, India.",
-    "historical_claim": "Wikidata records temple inception circa 1979 CE (Q28419591).",
+    "historical_claim": "It was inaugurated on 27 October 1979.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Rosary_Cathedral%2C_Jashpur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was inaugurated on 27 October 1979.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Rosary_Cathedral%2C_Jashpur",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "madwa-mahal-chaura-kabirdham-kawardha",
@@ -3190,10 +3198,18 @@
     "latitude": 21.73,
     "longitude": 82.58,
     "summary_en": "Historic Vaishnava pilgrimage temple at the Triveni confluence of the Mahanadi, Shivnath, and Jonk rivers in Shivrinarayan. Revered along Chhattisgarh's Ram Van Gaman Path as the site where ascetic Shabari offered ber berries to Rama.",
-    "historical_claim": "Anchored by the 8th-century Shivrinarayan Math and medieval Kalachuri-era carvings, the complex houses the Nar-Narayan and Keshav Narayan temples alongside the Chandrachud Shiva shrine.",
+    "historical_claim": "शिवरीनारायण (Shivrinarayan) भारत के छत्तीसगढ़ राज्य के जांजगीर-चाम्पा ज़िले में स्थित एक नगर है।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Shivrinarayan",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A4%BF%E0%A4%B5%E0%A4%B0%E0%A5%80%E0%A4%A8%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%A3",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "शिवरीनारायण (Shivrinarayan) भारत के छत्तीसगढ़ राज्य के जांजगीर-चाम्पा ज़िले में स्थित एक नगर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A4%BF%E0%A4%B5%E0%A4%B0%E0%A5%80%E0%A4%A8%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%A3",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "mata-kaushalya-temple-chandkhuri-raipur",

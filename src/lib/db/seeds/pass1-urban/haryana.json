@@ -204,10 +204,18 @@
     "latitude": 29.7062,
     "longitude": 76.9873,
     "summary_en": "Cantonment Church Tower is a church in Haryana , India.",
-    "historical_claim": "Documented Hindu temple in Haryana, Haryana with Wikipedia and Wikidata (Q18110850) records.",
+    "historical_claim": "It was built to meet the challenge of rising power of the Sikh military in the region.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Cantonment_Church_Tower",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built to meet the challenge of rising power of the Sikh military in the region.",
+        "source_url": "https://en.wikipedia.org/wiki/Cantonment_Church_Tower",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sri-manji-sahib-ambala-ambala",
@@ -748,10 +756,18 @@
     "latitude": 29.709,
     "longitude": 77.0105,
     "summary_en": "Immaculate Heart Church, is a documented Hindu temple dedicated to Immaculate Heart of Mary in Karnal, Haryana.",
-    "historical_claim": "Wikidata records temple inception circa 1961 CE (Q18125900).",
+    "historical_claim": "John Burke (B.A., L.L.D., D.D.), Bishop of Shimla on 26 August 1962.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Immaculate_Heart_Church%2C_Karnal",
-    "official_url": "http://www.simlachandigarhdiocese.com/"
+    "official_url": "http://www.simlachandigarhdiocese.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "John Burke (B.A., L.L.D., D.D.), Bishop of Shimla on 26 August 1962.",
+        "source_url": "https://en.wikipedia.org/wiki/Immaculate_Heart_Church%2C_Karnal",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "seventh-day-adventist-church-nilokheri-nilokheri",
@@ -767,10 +783,18 @@
     "latitude": 29.83,
     "longitude": 76.92,
     "summary_en": "Seventh-day Adventist Church, Nilokheri is a documented Hindu temple dedicated to Hindu Deities in Nilokheri, Haryana.",
-    "historical_claim": "Documented Hindu temple in Nilokheri, Haryana with Wikipedia and Wikidata (Q18210205) records.",
+    "historical_claim": "There are 50 families and a total of 250 people in the parish.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Seventh-day_Adventist_Church%2C_Nilokheri",
-    "official_url": "http://www.simlachandigarhdiocese.com/"
+    "official_url": "http://www.simlachandigarhdiocese.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There are 50 families and a total of 250 people in the parish.",
+        "source_url": "https://en.wikipedia.org/wiki/Seventh-day_Adventist_Church%2C_Nilokheri",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-thomas-church-hisar-hisar",
@@ -786,10 +810,18 @@
     "latitude": 29.148611,
     "longitude": 75.723611,
     "summary_en": "St. Thomas Church, Hisar is a documented Hindu temple dedicated to Thomas the Apostle in Hisar, Haryana.",
-    "historical_claim": "Wikidata records temple inception circa 1864 CE (Q7591928).",
+    "historical_claim": "The port was destroyed in 1341 due to a massive flood that realigned the coasts.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Church%2C_Hisar",
-    "official_url": "http://dioceseofdelhi.org/"
+    "official_url": "http://dioceseofdelhi.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The port was destroyed in 1341 due to a massive flood that realigned the coasts.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Church%2C_Hisar",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "nada-sahib-panchkula",
@@ -3740,10 +3772,18 @@
     "latitude": 29.406,
     "longitude": 76.6704,
     "summary_en": "Nagakshetra Tirtha and Temple in Safidon is a revered pilgrimage site within the 48 Kos Parikrama of Kurukshetra, situated near the historic 18th-century Jind state fort. Devotees visit the sacred tank and shrine for Naga worship and ancestral rites.",
-    "historical_claim": "Documented by the Jind district administration and Puranic tradition as ancient Sarpadaman (or Sarpadevi) mentioned in the Mahabharata and Vamana Purana, where King Janamejaya is traditionally believed to have performed the Sarpa Satra sacrifice.",
+    "historical_claim": "There are three ancient temples and tirthas of Negesvara Mahadeva, Nagadamni Devi and Nagashetra.",
     "evidence_level": "B",
     "source_url": "https://jind.gov.in/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There are three ancient temples and tirthas of Negesvara Mahadeva, Nagadamni Devi and Nagashetra.",
+        "source_url": "https://jind.gov.in/places-of-interest/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "panchwati-mandir-palwal",

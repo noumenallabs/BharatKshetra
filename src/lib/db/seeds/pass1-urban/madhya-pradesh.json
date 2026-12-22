@@ -284,10 +284,18 @@
     "latitude": 25.3501,
     "longitude": 78.6401,
     "summary_en": "Monumental 16th-century Bundela temple in Orchha renowned for its fortress-like multi-storied structure and towering 344-foot vimana.",
-    "historical_claim": "Constructed in the 16th century by the Bundela rulers of Orchha during the Mughal era to enshrine Rama.",
+    "historical_claim": "यह एक पवित्र हिंदू तीर्थ स्थल है और नियमित रूप से बड़ी संख्या में भक्तों का स्वागत करता है और इसे आमतौर पर ओरछा मंदिर के रूप में भी जाना जाता है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Chaturbhuj_Temple_(Orchha)",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "यह एक पवित्र हिंदू तीर्थ स्थल है और नियमित रूप से बड़ी संख्या में भक्तों का स्वागत करता है और इसे आमतौर पर ओरछा मंदिर के रूप में भी जाना जाता है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%B0%E0%A4%BE%E0%A4%9C%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "annapurna-temple-indore",
@@ -965,10 +973,18 @@
     "latitude": 22.560547,
     "longitude": 75.760394,
     "summary_en": "Christ Church, Dr.Ambedkar Nagar is a church in Dr.Ambedkar Nagar, Indore.",
-    "historical_claim": "Documented Hindu temple in Indore district, Madhya Pradesh with Wikipedia and Wikidata (Q108937406) records.",
+    "historical_claim": "In its final (present) form, there is a white marble altar at the East end of the building which was installed in 1881, in keeping with the reformed Protestant traditions of the time.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Mhow",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In its final (present) form, there is a white marble altar at the East end of the building which was installed in 1881, in keeping with the reformed Protestant traditions of the time.",
+        "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Mhow",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sahib-guna-madhya-pradesh-guna",
@@ -1003,10 +1019,18 @@
     "latitude": 22.679167,
     "longitude": 81.759722,
     "summary_en": "Sarvodaya Jain temple is a jain temple in Amarkantak.",
-    "historical_claim": "Documented Hindu temple in Madhya Pradesh, Madhya Pradesh with Wikipedia and Wikidata (Q105087102) records.",
+    "historical_claim": "The temple construction started under the guidance of Acharya Vidyasagar in 2006.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Sarvodaya_Jain_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple construction started under the guidance of Acharya Vidyasagar in 2006.",
+        "source_url": "https://en.wikipedia.org/wiki/Sarvodaya_Jain_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sri-guru-granth-sahib-guru-singh-sabha-narmadapuram-narmadapura",
@@ -2112,10 +2136,18 @@
     "latitude": 23.21,
     "longitude": 75.778889,
     "summary_en": "Ram Janardan Temple in Ujjain comprises twin Vaishnava shrines dedicated to Lord Rama and Lord Vishnu (Janardana) beside a sacred stone tank. The temple complex is famed for its 18th-century Maratha-style wall paintings and sculpted medieval icons preserved along its courtyard.",
-    "historical_claim": "Constructed in the 17th century CE by Mirza Raja Jai Singh of Amber and later renovated during the Maratha period, the temple is a state-protected heritage monument in Ujjain.",
+    "historical_claim": "On the west to Ankpaat behind the Sandipani Ashram there is Vishnusagar and Shri RamJanardan Mandir situates near to this.",
     "evidence_level": "B",
     "source_url": "https://ujjain.nic.in/en/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On the west to Ankpaat behind the Sandipani Ashram there is Vishnusagar and Shri RamJanardan Mandir situates near to this.",
+        "source_url": "https://ujjain.nic.in/en/places-of-interest/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "chamunda-temple-ujjain",
@@ -4733,10 +4765,18 @@
     "latitude": 24.438361,
     "longitude": 80.775556,
     "summary_en": "Pataini Devi Jain Temple is a documented Hindu temple dedicated to Devi (Shakti) in Satna district, Madhya Pradesh.",
-    "historical_claim": "Documented Hindu temple in Satna district, Madhya Pradesh catalogued in Wikidata (Q97101391).",
+    "historical_claim": "The temple houses a 10th or 11th century inscription detailing the name of the residing deities.",
     "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97101391",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Pataini_temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple houses a 10th or 11th century inscription detailing the name of the residing deities.",
+        "source_url": "https://en.wikipedia.org/wiki/Pataini_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gola-math-satna",
@@ -6047,10 +6087,18 @@
     "latitude": 23.896944,
     "longitude": 82.498611,
     "summary_en": "Jaljalia Mada Caves form part of the celebrated rock-cut Mada cave complex in Mada tehsil of Singrauli district, about 32 km from Waidhan. The complex includes a cave temple enshrining images of Shiva and a goddess alongside an underground natural water pool, with a small shrine to Sita (Sita Kuti) nearby.",
-    "historical_claim": "Protected as State Protected Monument S-MP-526 and documented by the Singrauli district administration and MP Directorate of Archaeology as 7th–8th century CE rock-cut cave shrines.",
+    "historical_claim": "The most interesting aspect is that the pool cave has an unidentified source of water and was probably used as a bathing pool in ancient times.",
     "evidence_level": "B",
     "source_url": "https://singrauli.nic.in/en/tourist-place/mada-caves/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The most interesting aspect is that the pool cave has an unidentified source of water and was probably used as a bathing pool in ancient times.",
+        "source_url": "https://singrauli.nic.in/en/tourist-place/mada-caves/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-data-bandi-chhor-sahib-qila-gwalior-gwalior",

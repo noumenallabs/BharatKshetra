@@ -763,10 +763,18 @@
     "latitude": 26.017912,
     "longitude": 89.99434,
     "summary_en": "Gurdwara Sri Guru Tegh Bahadur Sahib is a documented Hindu temple dedicated to Hindu Deities in Dhubri district, Assam.",
-    "historical_claim": "Documented Hindu temple in Dhubri district, Assam with Wikipedia and Wikidata (Q5619983) records.",
+    "historical_claim": "The first Sikh guru, Guru Nanak Dev, visited this place in 1505 AD and met Srimanta Sankardeva on his way when he traveled from Dhaka to Assam.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Sri_Guru_Tegh_Bahadur_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The first Sikh guru, Guru Nanak Dev, visited this place in 1505 AD and met Srimanta Sankardeva on his way when he traveled from Dhaka to Assam.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Sri_Guru_Tegh_Bahadur_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "two-small-temples-of-cachari-ruins-cachar",
@@ -782,10 +790,18 @@
     "latitude": 24.93572,
     "longitude": 92.931286,
     "summary_en": "The Two Small Temples form part of the historic Cachari Ruins complex at Khaspur, about 20 km from Silchar in Cachar district, Assam. Standing alongside the Ranachandi Temple, Baradwari, Singh Darwaza, and Snan Mandir, these brick shrines reflect the distinctive Bengali-influenced royal temple architecture of the late medieval Dimasa Kachari capital.",
-    "historical_claim": "Protected by the Archaeological Survey of India (Guwahati Circle) as components (f) and (g) of Monument of National Importance N-AS-8 (Cachari Ruins), the Khaspur complex served as the royal seat of the Koch and Dimasa Kachari kings in the 17th–18th centuries.",
+    "historical_claim": "The two swivel guns belonging to the Mughal Nawwara",
     "evidence_level": "A",
     "source_url": "https://asiguwahaticircle.gov.in/assam.html",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The two swivel guns belonging to the Mughal Nawwara",
+        "source_url": "https://asiguwahaticircle.gov.in/assam.html",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "the-snan-mandir-of-cachari-ruins-cachar",
@@ -801,10 +817,18 @@
     "latitude": 24.936923,
     "longitude": 92.929665,
     "summary_en": "The Snan Mandir is a protected brick pavilion shrine within the Cachari Ruins at Khaspur in Cachar district, Assam, associated with ceremonial ritual bathing and royal worship of the Dimasa Kachari court. Located near the Ranachandi Temple and Singh Darwaza, it showcases the lime-plastered brick masonry and curved roof forms of Barak Valley heritage.",
-    "historical_claim": "Listed by the Archaeological Survey of India (Guwahati Circle) as component (b) of Monument of National Importance N-AS-8 (Cachari Ruins), the Snan Mandir dates to the 17th–18th century Koch-Dimasa capital period at Khaspur.",
+    "historical_claim": "2½ yards in length situated to the north-east corner of the ruins",
     "evidence_level": "A",
     "source_url": "https://asiguwahaticircle.gov.in/assam.html",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "2½ yards in length situated to the north-east corner of the ruins",
+        "source_url": "https://asiguwahaticircle.gov.in/assam.html",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "raidongia-doul-dibrugarh",
@@ -1124,10 +1148,18 @@
     "latitude": 26.813224,
     "longitude": 94.731252,
     "summary_en": "Piyali Phukanar Doul is a state-protected Ahom-era brick temple site at Geleki in Sivasagar district, Assam. Originally comprising two brick-built temples dedicated to Shiva and Vishnu within a brick enclosure wall with a torana, one surviving shrine and early stone sculptures remain preserved at the site.",
-    "historical_claim": "Protected by the Directorate of Archaeology, Government of Assam (Monument S-AS-81), the complex is attributed to the historic Rangachila Duarah family of Geleki, to which the anti-colonial martyr Piyali Phukan belonged.",
+    "historical_claim": "(46) Vasudev Doul, Kalabari, Sonitpur District: Vasudev Doul is a brick-built Visnu temple belonging to the Ahom period.",
     "evidence_level": "B",
     "source_url": "https://archaeology.assam.gov.in/information-and-services/list-protected-archaeological-sites-and-monuments",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "(46) Vasudev Doul, Kalabari, Sonitpur District: Vasudev Doul is a brick-built Visnu temple belonging to the Ahom period.",
+        "source_url": "https://archaeology.assam.gov.in/information-and-services/list-protected-archaeological-sites-and-monuments",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gorokhiya-doul-sivasagar",
@@ -1143,10 +1175,18 @@
     "latitude": 26.933941,
     "longitude": 94.726716,
     "summary_en": "Gorokhiya Doul (also known as Mai Doul, Maheswara Ghar, or Puja Sil) is an early Ahom-era brick Shiva temple located at Nazira on the south bank of the Dikhou River opposite Garhgaon in Sivasagar district. Built on a compact octagonal plan rising to an 8-meter stunted inverted-funnel shikhara, it enshrines a Shiva linga set on a stone slab.",
-    "historical_claim": "Documented by the Directorate of Archaeology, Government of Assam (State Protected Monument S-AS-80), the temple was erected during the reign of Ahom king Swargadeo Pratap Singha (1603–1641/1648 CE) and represents the earliest surviving phase of Ahom brick temple architecture.",
+    "historical_claim": "(47) Garhdoul Archaeological Site, Kalugaon, Sonitpur District: The remains of a fortified area having brick ruins of temples characterises the Garhdoul Archaeological site.",
     "evidence_level": "B",
     "source_url": "https://archaeology.assam.gov.in/information-and-services/list-protected-archaeological-sites-and-monuments",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "(47) Garhdoul Archaeological Site, Kalugaon, Sonitpur District: The remains of a fortified area having brick ruins of temples characterises the Garhdoul Archaeological site.",
+        "source_url": "https://archaeology.assam.gov.in/information-and-services/list-protected-archaeological-sites-and-monuments",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "fakuwa-doul-sivasagar",
@@ -2052,10 +2092,18 @@
     "latitude": 26.16597,
     "longitude": 91.709973,
     "summary_en": "Bagalamukhi Temple (Maa Bagala Mandir) is a revered Tantric Shakta shrine situated on the south-eastern side of the main Kamakhya Temple atop Nilachal Hill in Guwahati. Dedicated to Devi Bagalamukhi—the eighth of the ten Dasa Mahavidyas, also worshipped here as Srikamakhya—it forms an integral part of the sacred Kamakhya pilgrimage circuit.",
-    "historical_claim": "Part of the historic Kamakhya Temples complex on Nilachal Hill documented in Shakta-Tantric traditions and managed within the Kamakhya peetha, where seven of the ten Mahavidyas occupy individual subsidiary temples.",
+    "historical_claim": "The Kamakhya is an important Sakta centre according to many ancient texts because it is the place where Sati’s Yoni fell on the Earth, and hence her Aadi Peetha and strongly associated with Mahavidyas",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kamakhya_Temple",
-    "official_url": "https://kamakhya.org/dashamahavidyas-of-kamakhya/"
+    "official_url": "https://kamakhya.org/dashamahavidyas-of-kamakhya/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Kamakhya is an important Sakta centre according to many ancient texts because it is the place where Sati’s Yoni fell on the Earth, and hence her Aadi Peetha and strongly associated with Mahavidyas",
+        "source_url": "https://kamakhya.org/dashamahavidyas-of-kamakhya/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ganesh-mandir-kamrup-metropolitan-kamrup-metropolitan",
@@ -3729,10 +3777,18 @@
     "latitude": 25.31844,
     "longitude": 93.12999,
     "summary_en": "The Rock-cut Temple at Maibang—locally known as Ek Patthar Ghar or Longthai ni Noh ('Stone House')—is a monolithic Hindu shrine carved from a single massive boulder on the bank of the Mahur River in Dima Hasao district, Assam. Revered in connection with Goddess Ranachandi, the tutelary deity of the Dimasa rulers, it is the signature heritage monument of Maibang.",
-    "historical_claim": "Protected by the Archaeological Survey of India (Guwahati Circle) as Monument of National Importance N-AS-15, the monolithic shrine belongs to the 16th–18th century period when Maibang served as the capital of the Dimasa Kachari Kingdom.",
+    "historical_claim": "The rock on the bank of the Brahmaputra about 2 miles below Tezpur and the inscription thereon.",
     "evidence_level": "A",
     "source_url": "https://asiguwahaticircle.gov.in/assam.html",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The rock on the bank of the Brahmaputra about 2 miles below Tezpur and the inscription thereon.",
+        "source_url": "https://asiguwahaticircle.gov.in/assam.html",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "parihareswar-devalaya-bajali",

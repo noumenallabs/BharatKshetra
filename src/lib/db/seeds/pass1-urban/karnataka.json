@@ -341,10 +341,18 @@
     "latitude": 12.886017,
     "longitude": 74.855761,
     "summary_en": "At the foot of Kadri Hills in Mangaluru, reflecting Vajrayana, Nath Panth, and Shaiva heritage with natural spring ponds and ancient bronzes.",
-    "historical_claim": "Houses a five-foot bronze Lokeshwara image bearing a pedestal inscription dated 968 CE (or 1068 CE) by Alupa King Kundavarman.",
+    "historical_claim": "ಕದ್ರಿ ಮಂಜುನಾಥ ದೇವಸ್ಥಾನ ವು ಕರ್ನಾಟಕ ರಾಜ್ಯದ ಮಂಗಳೂರು ನಗರದಲ್ಲಿರುವ ಐತಿಹಾಸಿಕ ದೇವಸ್ಥಾನವಾಗಿದೆ.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Kadri_Manjunath_Temple",
-    "official_url": null
+    "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%95%E0%B2%A6%E0%B3%8D%E0%B2%B0%E0%B2%BF_%E0%B2%AE%E0%B2%82%E0%B2%9C%E0%B3%81%E0%B2%A8%E0%B2%BE%E0%B2%A5_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಕದ್ರಿ ಮಂಜುನಾಥ ದೇವಸ್ಥಾನ ವು ಕರ್ನಾಟಕ ರಾಜ್ಯದ ಮಂಗಳೂರು ನಗರದಲ್ಲಿರುವ ಐತಿಹಾಸಿಕ ದೇವಸ್ಥಾನವಾಗಿದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%95%E0%B2%A6%E0%B3%8D%E0%B2%B0%E0%B2%BF_%E0%B2%AE%E0%B2%82%E0%B2%9C%E0%B3%81%E0%B2%A8%E0%B2%BE%E0%B2%A5_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "mangaladevi-temple-mangaluru",
@@ -462,10 +470,18 @@
     "latitude": 15.754,
     "longitude": 75.16,
     "summary_en": "Major Shakti pilgrimage center atop Yellammanna Gudda overlooking the Malaprabha valley near Saundatti.",
-    "historical_claim": "Hilltop occupation dates to 8th–11th century Rashtrakuta and Chalukya eras; current temple completed in 1514 CE by Bomappa Naik.",
+    "historical_claim": "ರೇಣುಕಾ ದೇವಸ್ಥಾನ ಎಂದೂ ಕರೆಯಲ್ಪಡುವ ಯಲ್ಲಮ್ಮ ದೇವಸ್ಥಾನ ರೇಣುಕಾ ದೇವಿಯ ದೇವಾಲಯವಾಗಿದೆ.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Yellamma_Temple,_Saundatti",
-    "official_url": null
+    "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AF%E0%B2%B2%E0%B3%8D%E0%B2%B2%E0%B2%AE%E0%B3%8D%E0%B2%AE_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%BF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8_%E0%B2%B8%E0%B2%B5%E0%B2%A6%E0%B2%A4%E0%B3%8D%E0%B2%A4%E0%B2%BF",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ರೇಣುಕಾ ದೇವಸ್ಥಾನ ಎಂದೂ ಕರೆಯಲ್ಪಡುವ ಯಲ್ಲಮ್ಮ ದೇವಸ್ಥಾನ ರೇಣುಕಾ ದೇವಿಯ ದೇವಾಲಯವಾಗಿದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AF%E0%B2%B2%E0%B3%8D%E0%B2%B2%E0%B2%AE%E0%B3%8D%E0%B2%AE_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%BF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8_%E0%B2%B8%E0%B2%B5%E0%B2%A6%E0%B2%A4%E0%B3%8D%E0%B2%A4%E0%B2%BF",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sharana-basaveshwara-temple-kalaburagi",
@@ -956,10 +972,18 @@
     "latitude": 12.8721,
     "longitude": 74.8434,
     "summary_en": "Adoration Monastery of the Sisters of St-Clare is a documented Hindu temple dedicated to Hindu Deities in Karnataka, Karnataka.",
-    "historical_claim": "Documented Hindu temple in Karnataka, Karnataka catalogued in Wikidata (Q4684619).",
+    "historical_claim": "On 14 Sept 2008, the 2008 attacks on Christians in southern Karnataka broke out here, quickly followed by some 13 others within one hour.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Adoration_Monastery_of_the_Sisters_of_St-Clare",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On 14 Sept 2008, the 2008 attacks on Christians in southern Karnataka broke out here, quickly followed by some 13 others within one hour.",
+        "source_url": "https://en.wikipedia.org/wiki/Adoration_Monastery_of_the_Sisters_of_St-Clare",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ganesha-temple-idagunji-karnataka",
@@ -4488,10 +4512,18 @@
     "latitude": 12.987836,
     "longitude": 77.574957,
     "summary_en": "Sri Krishna Devasthana is a Vaishnava neighbourhood temple situated in Nehru Nagar near Seshadripuram in central Bengaluru. Dedicated to Lord Krishna, the shrine conducts daily archana, Ekadashi bhajans, and annual Krishna Janmashtami festivities for local residents.",
-    "historical_claim": "Serves the residential community of Nehru Nagar and adjacent Seshadripuram, an older central Bengaluru extension named after Mysore Dewan K. Seshadri Iyer.",
+    "historical_claim": "Founded in 1954 by Ramakrishna Prabhu, it ran for seven decades as a family business and primarily served Udupi-style cuisine, as well as dishes from interior Karnataka and from North India.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Seshadripuram",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/New_Krishna_Bhavan",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Founded in 1954 by Ramakrishna Prabhu, it ran for seven decades as a family business and primarily served Udupi-style cuisine, as well as dishes from interior Karnataka and from North India.",
+        "source_url": "https://en.wikipedia.org/wiki/New_Krishna_Bhavan",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "vasavi-temple-bengaluru-urban",
@@ -12364,10 +12396,18 @@
     "latitude": 15.154248,
     "longitude": 76.940026,
     "summary_en": "Sri Ramakrishna Ashrama (Ramakrishna Mission, Ballari) is a branch centre of the Ramakrishna Math and Mission located on Sri Ramakrishna Vivekananda Road in Gandhi Nagar, Ballari. Alongside daily worship and arati in its prayer hall, the centre conducts Vedanta discourses and philanthropic activities.",
-    "historical_claim": "Officially listed by Belur Math headquarters as an affiliated branch centre of the Ramakrishna Mission serving Ballari district in Karnataka.",
+    "historical_claim": "Branch Centres: As of 1 May 2026, the Ramakrishna Math and the Ramakrishna Mission have 296 branch centres all over the world.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ramakrishna_Mission",
-    "official_url": "https://belurmath.org/branch-centres/"
+    "official_url": "https://belurmath.org/branch-centres/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Branch Centres: As of 1 May 2026, the Ramakrishna Math and the Ramakrishna Mission have 296 branch centres all over the world.",
+        "source_url": "https://belurmath.org/branch-centres/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "maramma-temple-ballari",
@@ -14431,7 +14471,7 @@
     "summary_en": "Sri Gunja Narasimhaswamy Temple at Tirumakudalu Narasipura in Mysuru district stands near the sacred Triveni Sangama confluence of the Kaveri, Kapila, and mythical Spatika rivers. Celebrated in the Skanda Purana as a Trimakuta Kshetra and host to South India's triennial Kumbha Mela, the temple features a tall Vijayanagara-style gopura and pillared mandapas.",
     "historical_claim": "Dates to the 16th century under the Vijayanagara Empire, built in Dravidian style.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Thirumakudalu_Narasipura",
+    "source_url": "https://en.wikipedia.org/wiki/Gunja_Narasimha_Swamy_Temple%2C_Tirumakudal_Narasipura",
     "official_url": null,
     "evidence": [
       {
@@ -14439,6 +14479,12 @@
         "quote": "The temple dates back to about the 16th rule of the Vijayanagara Empire and is built in typical dravidian style with an imposing gopura (tower) over the entrance gate ( mahadwara )",
         "source_url": "https://en.wikipedia.org/wiki/Gunja_Narasimha_Swamy_Temple,_Tirumakudal_Narasipura",
         "retrieved_at": "2026-12-20T09:03:11Z"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Sculptures in the temple include those of the Hindu god Narasimha (holding a gunja berry and stalk) and the demon King Hiranyakashipu.",
+        "source_url": "https://en.wikipedia.org/wiki/Gunja_Narasimha_Swamy_Temple%2C_Tirumakudal_Narasipura",
+        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },

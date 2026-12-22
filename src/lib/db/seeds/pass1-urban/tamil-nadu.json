@@ -3419,10 +3419,18 @@
     "latitude": 9.288312,
     "longitude": 79.311937,
     "summary_en": "Gurudwara Guru Nanak Dham is a gurdwara inTamilnadu at Rameshwaram.",
-    "historical_claim": "Documented Hindu temple in Tamil Nadu, Tamil Nadu with Wikipedia and Wikidata (Q5620476) records.",
+    "historical_claim": "You can help Wikipedia by adding missing information.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Guru_Nanak_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "You can help Wikipedia by adding missing information.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Guru_Nanak_Dham",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kalikambal-temple-tamil-nadu",
@@ -6056,10 +6064,18 @@
     "latitude": 11.108485,
     "longitude": 77.182178,
     "summary_en": "Basilica of Our Lady of the Holy Rosary, Karumathampatti is a church building in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Karumathampatti, Tamil Nadu with Wikipedia and Wikidata (Q83476628) records.",
+    "historical_claim": "It is visited by huge numbers of people in order to venerate Our Lady of the Rosary and to pray for favours.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_the_Holy_Rosary%2C_Karumathampatti",
-    "official_url": "https://holyrosarybasilica.org"
+    "official_url": "https://holyrosarybasilica.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is visited by huge numbers of people in order to venerate Our Lady of the Rosary and to pray for favours.",
+        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_the_Holy_Rosary%2C_Karumathampatti",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "betrayaswamy-temple-tamil-nadu",
@@ -6510,10 +6526,18 @@
     "latitude": 10.804167,
     "longitude": 79.135,
     "summary_en": "Adisvaraswamy Jain Temple, Thanjavur is a jain Temple in Thanjavur, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Thanjavur district, Tamil Nadu with Wikipedia and Wikidata (Q19805154) records.",
+    "historical_claim": "There are also Jain temples in Kumbakonam, Mannargudi, Deepankudi and other places in Tamil Nadu.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Adisvaraswamy_Jain_Temple%2C_Thanjavur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There are also Jain temples in Kumbakonam, Mannargudi, Deepankudi and other places in Tamil Nadu.",
+        "source_url": "https://en.wikipedia.org/wiki/Adisvaraswamy_Jain_Temple%2C_Thanjavur",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sogathur-yoganarasimha-swami-temple-sogathur-gram-panchayat",
@@ -6802,10 +6826,18 @@
     "latitude": 10.673833,
     "longitude": 79.438778,
     "summary_en": "Mannargudi Mallinatha Swamy Jain Temple is a hindu Temple in Mannargudi, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Mannargudi taluk, Tamil Nadu with Wikipedia and Wikidata (Q19809635) records.",
+    "historical_claim": "This is an ancient temple built during the reign of the Chola dynasty in the twelfth century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mallinathaswamy_Jain_Temple%2C_Mannargudi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This is an ancient temple built during the reign of the Chola dynasty in the twelfth century.",
+        "source_url": "https://en.wikipedia.org/wiki/Mallinathaswamy_Jain_Temple%2C_Mannargudi",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kumbakonam-brahma-temple-tamil-nadu",
@@ -13585,10 +13617,18 @@
     "latitude": 10.75524,
     "longitude": 79.803264,
     "summary_en": "Poravachery Kandasamy Temple is a revered Murugan shrine situated in Poravachery village along the Nagapattinam–Tiruvarur road, about 4 km from Nagapattinam and 1 km from Sikkal. The presiding deity Lord Kandasamy graces devotees with consorts Valli and Deivanai, drawing pilgrims throughout Skanda Sashti, Thaipusam, and Krittikai festivals.",
-    "historical_claim": "Documented in Tamil Wikipedia and regional temple gazetteers as a 19th-century Murugan shrine whose icon is traditionally held to have been sculpted by the same master artisan who carved the Murugan images at Ettukudi, Engan, and Sikkal.",
+    "historical_claim": "பொரவச்சேரி கந்தசுவாமி கோயில் தமிழ்நாட்டில் நாகப்பட்டினம் மாவட்டம், பொரவச்சேரி என்னும் ஊரில் அமைந்துள்ள முருகன் கோயிலாகும்.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AF%8A%E0%AE%B0%E0%AE%B5%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AF%87%E0%AE%B0%E0%AE%BF_%E0%AE%95%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%9A%E0%AE%BE%E0%AE%AE%E0%AE%BF_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "பொரவச்சேரி கந்தசுவாமி கோயில் தமிழ்நாட்டில் நாகப்பட்டினம் மாவட்டம், பொரவச்சேரி என்னும் ஊரில் அமைந்துள்ள முருகன் கோயிலாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AF%8A%E0%AE%B0%E0%AE%B5%E0%AE%9A%E0%AF%8D%E0%AE%9A%E0%AF%87%E0%AE%B0%E0%AE%BF_%E0%AE%95%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%9A%E0%AE%BE%E0%AE%AE%E0%AE%BF_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "thiruvidaimarudur-risipureeswarar-temple-thiruvidaimarudur-block",
@@ -15812,10 +15852,18 @@
     "latitude": 11.249444,
     "longitude": 77.502917,
     "summary_en": "Jain temple, Mettupudur is a chandrapraba Tirtankarar Temple, Jain temples in the state of Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Erode district, Tamil Nadu with Wikipedia and Wikidata (Q97481101) records.",
+    "historical_claim": "விஜயமங்கலம் சமணகோவில், தமிழ்நாட்டின் ஈரோடு மாவட்டம், பெருந்துறை வட்டம் விஜயமங்கலம் கிராமத்தில் அமைந்துள்ள சமணக் கோவிலாகும்.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Vijayamangalam_Jain_temple",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%BF%E0%AE%9C%E0%AE%AF%E0%AE%AE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B2%E0%AE%AE%E0%AF%8D_%E0%AE%9A%E0%AE%AE%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "விஜயமங்கலம் சமணகோவில், தமிழ்நாட்டின் ஈரோடு மாவட்டம், பெருந்துறை வட்டம் விஜயமங்கலம் கிராமத்தில் அமைந்துள்ள சமணக் கோவிலாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%BF%E0%AE%9C%E0%AE%AF%E0%AE%AE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B2%E0%AE%AE%E0%AF%8D_%E0%AE%9A%E0%AE%AE%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "atcheeswarar-temple-kanchipuram",
@@ -16429,10 +16477,18 @@
     "latitude": 12.831093,
     "longitude": 79.680805,
     "summary_en": "Chandraprabha Temple is a documented Hindu temple dedicated to Hindu Deities in Kanchipuram district, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Kanchipuram district, Tamil Nadu catalogued in Wikidata (Q97144380).",
+    "historical_claim": "திராவிட கட்டிடக்கலையில் கட்டப்பட்ட இந்த கோயிலானது பல்லவ மன்னர் சிம்மவிஷ்ணுவால் கி.பி 556 ஆம் ஆண்டில் கட்டப்பட்டது.",
     "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97144380",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%88%E0%AE%B2%E0%AF%8B%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%AF%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "திராவிட கட்டிடக்கலையில் கட்டப்பட்ட இந்த கோயிலானது பல்லவ மன்னர் சிம்மவிஷ்ணுவால் கி.பி 556 ஆம் ஆண்டில் கட்டப்பட்டது.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%88%E0%AE%B2%E0%AF%8B%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%AF%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sivankoil-raja-raja-choleshwar-mahadevar-temple-kanchipuram",
@@ -16653,10 +16709,18 @@
     "latitude": 12.615255,
     "longitude": 79.758267,
     "summary_en": "Vaikunda Perumal Temple in Uthiramerur is a historic Dravidian Vishnu temple dedicated to Vaikunda Perumal and his consort Anandavalli. Maintained as a protected heritage monument by the Archaeological Survey of India, it is world-renowned for its stone inscriptions detailing the kudavolai system of local village self-governance.",
-    "historical_claim": "Originally built by the Pallavas and expanded by the Cholas, the temple walls preserve famous 10th-century inscriptions of Parantaka Chola I (907–955 CE) documenting democratic village assembly elections.",
+    "historical_claim": "The temple was originally called Vellai Vishnugraham (place for the fair deity) and the presiding deity was called Vellaimurthi Embiran, Vellaimurthy Alvar, Rajendra Chola Vinnagar Alvar and Sokka Perumal.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Vaikunda_Perumal_Temple,_Uthiramerur",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Sundaravarada_Perumal_temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was originally called Vellai Vishnugraham (place for the fair deity) and the presiding deity was called Vellaimurthi Embiran, Vellaimurthy Alvar, Rajendra Chola Vinnagar Alvar and Sokka Perumal.",
+        "source_url": "https://en.wikipedia.org/wiki/Sundaravarada_Perumal_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "jvaraharesvara-temple-kanchipuram",
@@ -16727,10 +16791,18 @@
     "latitude": 12.837103,
     "longitude": 79.709816,
     "summary_en": "Vaikunta Perumal Temple (Tiru Parameswara Vinnagaram) in Kanchipuram is one of the 108 Divya Desams revered in the Nalayira Divya Prabandham. Renowned for its rare three-tiered sandstone vimana housing standing, seated, and reclining forms of Vishnu, it is a landmark of Pallava Dravidian architecture.",
-    "historical_claim": "Constructed in the 8th century CE by Pallava emperor Nandivarman II Pallavamalla and protected by the Archaeological Survey of India (monument N-TN-C151), with cloister panels depicting Pallava dynastic history.",
+    "historical_claim": "It is one of the 108 Divya Desams dedicated to Vishnu, who is worshipped as Ulagalantha Perumal, and his consort Lakshmi as Amuthavalli.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Tiru_Parameswara_Vinnagaram",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Ulagalantha_Perumal_Temple%2C_Kanchipuram",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the 108 Divya Desams dedicated to Vishnu, who is worshipped as Ulagalantha Perumal, and his consort Lakshmi as Amuthavalli.",
+        "source_url": "https://en.wikipedia.org/wiki/Ulagalantha_Perumal_Temple%2C_Kanchipuram",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "bhagavati-temple-and-jaina-bas-relief-kanniyakumari",
@@ -17156,10 +17228,18 @@
     "latitude": 8.263502,
     "longitude": 77.288212,
     "summary_en": "St. Mary's Basilica is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Kanniyakumari district, Tamil Nadu with Wikipedia and Wikidata (Q111949899) records.",
+    "historical_claim": "The formal elevation ceremony which was to be held on 20 April 2021 was postponed due to restrictions related to the second wave of the COVID-19 pandemic in India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Basilica%2C_Mulagumoodu",
-    "official_url": "https://www.mulagumoodubasilica.org/"
+    "official_url": "https://www.mulagumoodubasilica.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The formal elevation ceremony which was to be held on 20 April 2021 was postponed due to restrictions related to the second wave of the COVID-19 pandemic in India.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Basilica%2C_Mulagumoodu",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kurathiyarai-vishnu-cave-temple-kanyakumari-kanniyakumari",
@@ -17277,10 +17357,18 @@
     "latitude": 8.322589,
     "longitude": 77.225177,
     "summary_en": "Sacred Heart Church, Pacode is a church in Kanyakumari district, Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Kanniyakumari district, Tamil Nadu catalogued in Wikidata (Q67779274).",
+    "historical_claim": "கிபி 1930 ஆம் ஆண்டு கொல்லம் மறை மாவட்டத்திலிருந்து பிரிந்து கோட்டார் மறை மாவட்டம் உதயமான காலத்தில், பாகோடு பகுதியில் உள்ள சிலரின் முயற்சியால், இப்பகுதியில் கத்தோலிக்க திருச்சபை வளரத் தொடங்கியது.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q67779274",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%87%E0%AE%AF%E0%AF%87%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81_%E0%AE%87%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AE%AF_%E0%AE%86%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D%2C_%E0%AE%AA%E0%AE%BE%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "கிபி 1930 ஆம் ஆண்டு கொல்லம் மறை மாவட்டத்திலிருந்து பிரிந்து கோட்டார் மறை மாவட்டம் உதயமான காலத்தில், பாகோடு பகுதியில் உள்ள சிலரின் முயற்சியால், இப்பகுதியில் கத்தோலிக்க திருச்சபை வளரத் தொடங்கியது.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%87%E0%AE%AF%E0%AF%87%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81_%E0%AE%87%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AE%AF_%E0%AE%86%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D%2C_%E0%AE%AA%E0%AE%BE%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "alappancode-easwara-kala-bhoothathan-temple-kanniyakumari",
@@ -18652,10 +18740,18 @@
     "latitude": 10.785556,
     "longitude": 79.131111,
     "summary_en": "Schwartz Church is a documented Hindu temple dedicated to Hindu Deities in Thanjavur district, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Thanjavur district, Tamil Nadu with Wikipedia and Wikidata (Q7433162) records.",
+    "historical_claim": "John Flaxman an Italian sculptor who lived in London has sculpted this statue in 1807 on the request of King Serfoji II.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Schwartz_Church",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "John Flaxman an Italian sculptor who lived in London has sculpted this statue in 1807 on the request of King Serfoji II.",
+        "source_url": "https://en.wikipedia.org/wiki/Schwartz_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "vedapuriswarar-temple-thiruvedhikudi-thanjavur",
@@ -20455,10 +20551,18 @@
     "latitude": 10.826944,
     "longitude": 78.6925,
     "summary_en": "Our Lady of Lourdes Church, Tiruchirapalli is a documented Hindu temple dedicated to Our Lady of Lourdes in Tiruchirappalli district, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Tiruchirappalli district, Tamil Nadu with Wikipedia and Wikidata (Q7110853) records.",
+    "historical_claim": "The foundation was laid during 1895 and the construction completed by 1903 when it was thrown open to public.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Lourdes_Church%2C_Tiruchirappalli",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The foundation was laid during 1895 and the construction completed by 1903 when it was thrown open to public.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Lourdes_Church%2C_Tiruchirappalli",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "vekkali-amman-temple-tiruchirappalli",
@@ -21642,10 +21746,18 @@
     "latitude": 12.124444,
     "longitude": 79.492222,
     "summary_en": "A celebrated Chola-era Vaishnava temple dedicated to Sri Alagiya Narasimha Perumal at Ennayiram in Vikravandi taluk of Viluppuram district. Renowned in South Indian epigraphy for its detailed royal Chola stone inscriptions, the temple stands as a premier heritage monument of medieval Tamil scholarship and patronage.",
-    "historical_claim": "Protected by the Archaeological Survey of India (N-TN-C233); Chola-era stone inscriptions at Ennayiram dating from the 11th century CE document royal endowments and the village's historic Vedic college.",
+    "historical_claim": "கடல் மட்டத்திலிருந்து சுமார் 105 மீட்டர் உயரத்தில், 12°07′29″N 79°29′32″E ﻿ / ﻿ 12.1246°N 79.4921°E ﻿ / 12.1246; 79.4921 என்ற புவியியல் ஆள்கூறுகள் கொண்டு எண்ணாயிரம் அழகிய நரசிங்க பெருமாள் கோயில் அமைந்துள்ளது.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_Monuments_of_National_Importance_in_Chennai_circle",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%8E%E0%AE%A3%E0%AF%8D%E0%AE%A3%E0%AE%BE%E0%AE%AF%E0%AE%BF%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%85%E0%AE%B4%E0%AE%95%E0%AE%BF%E0%AE%AF_%E0%AE%A8%E0%AE%B0%E0%AE%9A%E0%AE%BF%E0%AE%99%E0%AF%8D%E0%AE%95_%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%BE%E0%AE%B3%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "கடல் மட்டத்திலிருந்து சுமார் 105 மீட்டர் உயரத்தில், 12°07′29″N 79°29′32″E ﻿ / ﻿ 12.1246°N 79.4921°E ﻿ / 12.1246; 79.4921 என்ற புவியியல் ஆள்கூறுகள் கொண்டு எண்ணாயிரம் அழகிய நரசிங்க பெருமாள் கோயில் அமைந்துள்ளது.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%8E%E0%AE%A3%E0%AF%8D%E0%AE%A3%E0%AE%BE%E0%AE%AF%E0%AE%BF%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%85%E0%AE%B4%E0%AE%95%E0%AE%BF%E0%AE%AF_%E0%AE%A8%E0%AE%B0%E0%AE%9A%E0%AE%BF%E0%AE%99%E0%AF%8D%E0%AE%95_%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%BE%E0%AE%B3%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "pattabhirama-temple-and-12-pillared-mandapa-viluppuram",
@@ -22295,10 +22407,18 @@
     "latitude": 12.865556,
     "longitude": 79.279722,
     "summary_en": "Jain caves, Vilapakkam is a documented Hindu temple dedicated to Hindu Deities in Ranipet district, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Ranipet district, Tamil Nadu catalogued in Wikidata (Q97481284).",
+    "historical_claim": "விளாப்பாக்கம் குடைவரை என்பது, இந்திய ஒன்றியம், தமிழ்நாட்டின், இராணிப்பேட்டை மாவட்டத்தில், விளாப்பாக்கம் என்னும் ஊரில் அமைந்துள்ள குடைவரை ஆகும்.",
     "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97481284",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%BF%E0%AE%B3%E0%AE%BE%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AF%88%E0%AE%B5%E0%AE%B0%E0%AF%88",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "விளாப்பாக்கம் குடைவரை என்பது, இந்திய ஒன்றியம், தமிழ்நாட்டின், இராணிப்பேட்டை மாவட்டத்தில், விளாப்பாக்கம் என்னும் ஊரில் அமைந்துள்ள குடைவரை ஆகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%BF%E0%AE%B3%E0%AE%BE%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AF%88%E0%AE%B5%E0%AE%B0%E0%AF%88",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "vannivedu-agatheeswarar-temple-ranipet",
@@ -22519,10 +22639,18 @@
     "latitude": 12.059968,
     "longitude": 78.123783,
     "summary_en": "St. Francis Xavier Church, Kovilur is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Kovilur, Dharamapuri, Tamil Nadu with Wikipedia and Wikidata (Q110442832) records.",
+    "historical_claim": "Thirion Francis Joseph's 29-year period serving this parish (between 1856 and 1885).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier_Church%2C_Kovilur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Thirion Francis Joseph's 29-year period serving this parish (between 1856 and 1885).",
+        "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier_Church%2C_Kovilur",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-andrew-s-church-chennai-chennai",
@@ -22538,10 +22666,18 @@
     "latitude": 13.0798,
     "longitude": 80.2637,
     "summary_en": "St. Andrew's Church, Chennai is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Chennai, Tamil Nadu with Wikipedia and Wikidata (Q189141) records.",
+    "historical_claim": "An architectural marvel, the dome has a framework of brick supported by an annular arch and is filled in by pottery cones.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Andrew's_Church%2C_Chennai",
-    "official_url": "http://www.thekirk.in/"
+    "official_url": "http://www.thekirk.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "An architectural marvel, the dome has a framework of brick supported by an annular arch and is filled in by pottery cones.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Andrew's_Church%2C_Chennai",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "nallur-sundara-varadharaja-perumal-temple-tiruvannamalai",
@@ -22640,10 +22776,18 @@
     "latitude": 8.17,
     "longitude": 77.43,
     "summary_en": "CSI Home Church, Nagercoil is a documented Hindu temple dedicated to Hindu Deities in Nagercoil, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Nagercoil, Tamil Nadu with Wikipedia and Wikidata (Q15206615) records.",
+    "historical_claim": "This helped in the Theological Education for about two Centuries.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/CSI_Home_Church%2C_Nagercoil",
-    "official_url": "http://www.csihomechurch.org/"
+    "official_url": "http://www.csihomechurch.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This helped in the Theological Education for about two Centuries.",
+        "source_url": "https://en.wikipedia.org/wiki/CSI_Home_Church%2C_Nagercoil",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kaliamman-temple-kattuputhur",
@@ -22846,10 +22990,18 @@
     "latitude": 10.737626,
     "longitude": 77.543507,
     "summary_en": "C.S.I Ellis Memorial Church is a documented Hindu temple dedicated to Hindu Deities in Dharapuram, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Dharapuram, Tamil Nadu with Wikipedia and Wikidata (Q15206498) records.",
+    "historical_claim": "Reverend Ellis (also known as J.J.) built the C.S.I.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/CSI_Ellis_Memorial_Church",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Reverend Ellis (also known as J.J.) built the C.S.I.",
+        "source_url": "https://en.wikipedia.org/wiki/CSI_Ellis_Memorial_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "our-lady-of-presentation-church-mathapuram-vilavancode",
@@ -22865,10 +23017,18 @@
     "latitude": 8.252413,
     "longitude": 77.205234,
     "summary_en": "Our Lady of Presentation Church, Mathapuram is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Vilavancode, Tamil Nadu with Wikipedia and Wikidata (Q117286443) records.",
+    "historical_claim": "In 1978, the bishop of Changanacherry diocese Mar.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Presentation_Church%2C_Mathapuram",
-    "official_url": "https://olpresentationchurch.org"
+    "official_url": "https://olpresentationchurch.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1978, the bishop of Changanacherry diocese Mar.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Presentation_Church%2C_Mathapuram",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ninra-narayana-perumal-temple-virudhunagar",
@@ -23023,10 +23183,18 @@
     "latitude": 12.438664,
     "longitude": 78.966398,
     "summary_en": "Perched atop the 4,560-foot Parvathamalai hill in Kalasapakkam taluk of Tiruvannamalai district, the Mallikarjunaswamy Temple is one of Tamil Nadu's premier Siddhar hill shrines, reachable via a steep rock-cut trek from Kadaladi or Thenmahadevamangalam. Known also as Thenkailayam and Naviramalai, the summit draws thousands of pilgrims on full-moon nights.",
-    "historical_claim": "The Sangam-era Tamil poem Malaipadukadam by Perunkausikanar celebrates this peak as Naviramalai under the chieftain Nannan and refers to the hilltop shrine of Shiva.",
+    "historical_claim": "பர்வத மலை என்பது, தமிழ்நாட்டின், திருவண்ணாமலை மாவட்டத்தில் கலசப்பாக்கம் வட்டத்தில் கடலாடி, தென்மகாதேவமங்கலம் (தென்மாதிமங்கலம்) கிராமங்களை ஒட்டி 5500 ஏக்கர் பரப்பளவில் அமைந்துள்ள 4560 உயரமுள்ள ஒரு மலை ஆகும்.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%B0%E0%AF%8D%E0%AE%B5%E0%AE%A4_%E0%AE%AE%E0%AE%B2%E0%AF%88",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "பர்வத மலை என்பது, தமிழ்நாட்டின், திருவண்ணாமலை மாவட்டத்தில் கலசப்பாக்கம் வட்டத்தில் கடலாடி, தென்மகாதேவமங்கலம் (தென்மாதிமங்கலம்) கிராமங்களை ஒட்டி 5500 ஏக்கர் பரப்பளவில் அமைந்துள்ள 4560 உயரமுள்ள ஒரு மலை ஆகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%B0%E0%AF%8D%E0%AE%B5%E0%AE%A4_%E0%AE%AE%E0%AE%B2%E0%AF%88",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "tirumalai-tamil-nadu-tiruvannamalai",
@@ -23097,10 +23265,18 @@
     "latitude": 13.089694,
     "longitude": 80.287389,
     "summary_en": "St.Mary's Co-Cathedral is a documented Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Chennai, Tamil Nadu with Wikipedia and Wikidata (Q7586666) records.",
+    "historical_claim": "Constructed by Capuchins in 1658, it is one of the oldest churches in the former British India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Co-Cathedral%2C_Chennai",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Constructed by Capuchins in 1658, it is one of the oldest churches in the former British India.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Co-Cathedral%2C_Chennai",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "zion-church-chintadripet-chennai",
@@ -23116,10 +23292,18 @@
     "latitude": 13.075194,
     "longitude": 80.271917,
     "summary_en": "Zion Church, Chintadripet is a documented Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Chennai, Tamil Nadu with Wikipedia and Wikidata (Q55638257) records.",
+    "historical_claim": "The original structure was built in Gothic architecture in 1847 by US missionaries.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Zion_Church%2C_Chintadripet",
-    "official_url": "http://www.csizionchurch.com/"
+    "official_url": "http://www.csizionchurch.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The original structure was built in Gothic architecture in 1847 by US missionaries.",
+        "source_url": "https://en.wikipedia.org/wiki/Zion_Church%2C_Chintadripet",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "mizpah-church-chennai",
@@ -23135,10 +23319,18 @@
     "latitude": 13.088611,
     "longitude": 80.288333,
     "summary_en": "Mizpah church is a documented Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Chennai, Tamil Nadu with Wikipedia and Wikidata (Q30307003) records.",
+    "historical_claim": "In 1842, her jurisdiction was described as \" Presidency of Madras; Ceylon \".",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mizpah_church",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1842, her jurisdiction was described as \" Presidency of Madras; Ceylon \".",
+        "source_url": "https://en.wikipedia.org/wiki/Mizpah_church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "wesley-church-egmore-chennai",
@@ -23154,10 +23346,18 @@
     "latitude": 13.079444,
     "longitude": 80.256667,
     "summary_en": "Wesley Church, Egmore is a documented Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Chennai, Tamil Nadu with Wikipedia and Wikidata (Q24939047) records.",
+    "historical_claim": "Balipeedam, Dwajasthambam and Garudaazhwaar shrine are found facing the sanctum.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Wesley_Church%2C_Egmore",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Srinivasa_Perumal_Temple%2C_Egmore",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Balipeedam, Dwajasthambam and Garudaazhwaar shrine are found facing the sanctum.",
+        "source_url": "https://en.wikipedia.org/wiki/Srinivasa_Perumal_Temple%2C_Egmore",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-anne-s-church-nesapakkam-chennai",
@@ -23173,10 +23373,18 @@
     "latitude": 13.035998,
     "longitude": 80.190278,
     "summary_en": "St.Anne's Church Nesapakkam is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Chennai, Tamil Nadu with Wikipedia and Wikidata (Q24895645) records.",
+    "historical_claim": "Thomas, who is believed to have preached in the area between 52 and 70 CE.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Anne's_Church%2C_Chennai",
-    "official_url": "http://www.stanneschurchchennai.com"
+    "official_url": "http://www.stanneschurchchennai.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Thomas, who is believed to have preached in the area between 52 and 70 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Anne's_Church%2C_Chennai",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-peter-s-church-royapuram-chennai",
@@ -23192,10 +23400,18 @@
     "latitude": 13.108333,
     "longitude": 80.295556,
     "summary_en": "St. Peter's Church, Royapuram is a documented Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Chennai, Tamil Nadu with Wikipedia and Wikidata (Q24939035) records.",
+    "historical_claim": "The community then purchased a plot of land in Royapuram, where the community by then had established itself to a significant extent.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Peter's_Church%2C_Royapuram",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Royapuram_fire_temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The community then purchased a plot of land in Royapuram, where the community by then had established itself to a significant extent.",
+        "source_url": "https://en.wikipedia.org/wiki/Royapuram_fire_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-thomas-garrison-church-chennai",
@@ -23211,10 +23427,18 @@
     "latitude": 13.002222,
     "longitude": 80.196667,
     "summary_en": "St. Thomas Garrison Church is a documented Hindu temple dedicated to Thomas the Apostle in Chennai, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Chennai, Tamil Nadu with Wikipedia and Wikidata (Q24939064) records.",
+    "historical_claim": "The compound was built with bricks, mortar and limestone.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Garrison_Church",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The compound was built with bricks, mortar and limestone.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Garrison_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "monolithic-rock-cut-temple-ranipet",
@@ -23268,10 +23492,18 @@
     "latitude": 13.0787,
     "longitude": 80.2866,
     "summary_en": "St. Mary's Church, Chennai is a documented Hindu temple dedicated to Mary in Chennai, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Chennai, Tamil Nadu with Wikipedia and Wikidata (Q3595679) records.",
+    "historical_claim": "From 1639, when Madras was founded, until 1678, when Streynsham Master was appointed the English East India Company 's Agent at Madras, religious services were conducted in the dining-room of the Factory House.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Chennai",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "From 1639, when Madras was founded, until 1678, when Streynsham Master was appointed the English East India Company 's Agent at Madras, religious services were conducted in the dining-room of the Factory House.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Chennai",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "pallavaneswarar-temple-mayiladuthurai",
@@ -23370,10 +23602,18 @@
     "latitude": 13.122191,
     "longitude": 80.240214,
     "summary_en": "St. Theresa Church, Perambur is a documented Hindu temple dedicated to Hindu Deities in Perambur, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Perambur, Tamil Nadu with Wikipedia and Wikidata (Q7402226) records.",
+    "historical_claim": "She was born at Alençon, France, 2 January 1873; died at Lisieux 30 September 1897.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Theresa_Church%2C_Perambur",
-    "official_url": "http://stteresachurch.blogspot.com"
+    "official_url": "http://stteresachurch.blogspot.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "She was born at Alençon, France, 2 January 1873; died at Lisieux 30 September 1897.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Theresa_Church%2C_Perambur",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "deepanayakaswamy-jain-temple-deepankudi-deepangudi",
@@ -23389,10 +23629,18 @@
     "latitude": 10.8296,
     "longitude": 79.5582,
     "summary_en": "Deepanayakaswamy Jain Temple, Deepankudi is a documented Hindu temple dedicated to Hindu Deities in Deepangudi, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Deepangudi, Tamil Nadu with Wikipedia and Wikidata (Q19807854) records.",
+    "historical_claim": "In the first part of the inscription one Nandhian has been referred.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Deepanayakaswamy_Jain_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In the first part of the inscription one Nandhian has been referred.",
+        "source_url": "https://en.wikipedia.org/wiki/Deepanayakaswamy_Jain_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "thirumalapadi-siva-temple-ariyalur-taluk",
@@ -23519,10 +23767,18 @@
     "latitude": 11.6757,
     "longitude": 78.1561,
     "summary_en": "CSI Immanuel Church is a documented Hindu temple dedicated to Hindu Deities in Salem, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Salem, Tamil Nadu with Wikipedia and Wikidata (Q28180096) records.",
+    "historical_claim": "John Michael Lechler (1804–1861), the Apostle of Salem, a German Missionary of the London Missionary Society came to Salem from Coimbatore to take change of the Salem Mission work.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/CSI_Immanuel_Church%2C_Salem",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "John Michael Lechler (1804–1861), the Apostle of Salem, a German Missionary of the London Missionary Society came to Salem from Coimbatore to take change of the Salem Mission work.",
+        "source_url": "https://en.wikipedia.org/wiki/CSI_Immanuel_Church%2C_Salem",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "christ-church-salem-salem",
@@ -23538,10 +23794,18 @@
     "latitude": 11.655857,
     "longitude": 78.155463,
     "summary_en": "Christ Church, Salem is a documented Hindu temple dedicated to Hindu Deities in Salem, Tamil Nadu.",
-    "historical_claim": "Wikidata records temple inception circa 1875 CE (Q22000685).",
+    "historical_claim": "The rest of the funds amounting to Rs. 4512 (including Rs. 1897) was granted by the Government of Madras.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Salem",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The rest of the funds amounting to Rs. 4512 (including Rs. 1897) was granted by the Government of Madras.",
+        "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Salem",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "velamma-valasu-gopineswarar-temple-salem",
@@ -23631,10 +23895,18 @@
     "latitude": 13.033333,
     "longitude": 80.25,
     "summary_en": "Church of Our Lady of Light, Chennai is a documented Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Chennai, Tamil Nadu with Wikipedia and Wikidata (Q5116974) records.",
+    "historical_claim": "இது பொதுவாக உள்ளூர் வட்டத்தில் போர்த்துக்கீசியத்தில் உள்ள பெயரான நோசா சென்ஹோரா டா லஸ் (Nossa Senhora da Luz) என்பதை ஒட்டி லஸ் சர்ச் என்று அழைக்கப்படுகிறது.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Light_Church%2C_Chennai",
-    "official_url": "https://luzchurch.co.in/"
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%BF%E0%AE%B0%E0%AE%95%E0%AE%BE%E0%AE%9A_%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BE_%E0%AE%86%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D",
+    "official_url": "https://luzchurch.co.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "இது பொதுவாக உள்ளூர் வட்டத்தில் போர்த்துக்கீசியத்தில் உள்ள பெயரான நோசா சென்ஹோரா டா லஸ் (Nossa Senhora da Luz) என்பதை ஒட்டி லஸ் சர்ச் என்று அழைக்கப்படுகிறது.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%BF%E0%AE%B0%E0%AE%95%E0%AE%BE%E0%AE%9A_%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BE_%E0%AE%86%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "mayiladuthurai-vatharanyaswarar-temple-mayiladuthurai",
@@ -23807,10 +24079,18 @@
     "latitude": 8.223333,
     "longitude": 77.336667,
     "summary_en": "St. Antony's Church, Chemmanvilai is a documented Hindu temple dedicated to Hindu Deities in Chemmanvilai, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Chemmanvilai, Tamil Nadu with Wikipedia and Wikidata (Q17021536) records.",
+    "historical_claim": "The first annual festival was held on 11 April 1943.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Antony's_Church%2C_Chemmanvilai",
-    "official_url": "http://www.Saintantonychurch.com/"
+    "official_url": "http://www.Saintantonychurch.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The first annual festival was held on 11 April 1943.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Antony's_Church%2C_Chemmanvilai",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sangameswarar-temple-kooduthurai",
@@ -23900,10 +24180,18 @@
     "latitude": 8.943056,
     "longitude": 77.685278,
     "summary_en": "Saint Paul Church, Mela Ilandaikulam is a documented Hindu temple dedicated to Hindu Deities in Mela Ilandaikulam, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Mela Ilandaikulam, Tamil Nadu with Wikipedia and Wikidata (Q7402038) records.",
+    "historical_claim": "The second day a gospel meeting follows; school children's art shows play an important role.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Saint_Paul_Church%2C_Mela_Ilandaikulam",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The second day a gospel meeting follows; school children's art shows play an important role.",
+        "source_url": "https://en.wikipedia.org/wiki/Saint_Paul_Church%2C_Mela_Ilandaikulam",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sivayoginathar-temple-thiruvisanallur",
@@ -23947,10 +24235,18 @@
     "latitude": 10.861111,
     "longitude": 78.938333,
     "summary_en": "Poondi Madha Basilica is a documented Hindu temple dedicated to Hindu Deities in Poondi, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Poondi, Tamil Nadu with Wikipedia and Wikidata (Q7228714) records.",
+    "historical_claim": "The present structure of the shrine has a mixture of Gothic and French architectural styles.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Lourdes%2C_Poondi",
-    "official_url": "https://poondimadhabasilica.org"
+    "official_url": "https://poondimadhabasilica.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present structure of the shrine has a mixture of Gothic and French architectural styles.",
+        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Lourdes%2C_Poondi",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "amirthakadeswarar-temple-melakadambur",
@@ -24013,10 +24309,18 @@
     "latitude": 11.338701,
     "longitude": 77.726119,
     "summary_en": "Brough Memorial Church is a church in Madurai, Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Erode, Tamil Nadu with Wikipedia and Wikidata (Q123817661) records.",
+    "historical_claim": "Antony Watson Brough, a missionary from South Wales in Australia.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Brough_Memorial_Church",
-    "official_url": "https://www.broughmemorialchurch.org"
+    "official_url": "https://www.broughmemorialchurch.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Antony Watson Brough, a missionary from South Wales in Australia.",
+        "source_url": "https://en.wikipedia.org/wiki/Brough_Memorial_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sivasailam-temple-sivasailam",
@@ -24160,10 +24464,18 @@
     "latitude": 8.799444,
     "longitude": 78.156389,
     "summary_en": "Basilica of Our Lady of Snows, Thoothukudi is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Thoothukudi, Tamil Nadu with Wikipedia and Wikidata (Q7110967) records.",
+    "historical_claim": "The site is known for Portuguese architecture and Portuguese prayers and now it is recognised as a Tamil Nadu notable pilgrim site.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Snows%2C_Thoothukudi",
-    "official_url": "http://www.snowsbasilica.com/"
+    "official_url": "http://www.snowsbasilica.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The site is known for Portuguese architecture and Portuguese prayers and now it is recognised as a Tamil Nadu notable pilgrim site.",
+        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Snows%2C_Thoothukudi",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kaalipatti-kanthasamy-temple-namakkal",
@@ -24206,10 +24518,18 @@
     "latitude": 11.414687,
     "longitude": 76.702056,
     "summary_en": "St. Stephen's Church, Udhagamandalam is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Ooty, Tamil Nadu with Wikipedia and Wikidata (Q7591741) records.",
+    "historical_claim": "அப்பொழுது சென்னை மாகாண ஆளுநராய் இருந்த ஸ்டீபன் ரும்போல்ட் லஷிங்க்டன் (Stephen Rumbold Lushington) என்பார் ஆங்கிலேயர்களுக்கு மட்டும் ஒரு தேவாலயம் வேண்டும் என்று நினைத்ததன் விளைவாக 1829 ஆம் ஆண்டு ஏப்ரல் 23இல் இதற்கான அடிக்கல்லை நாட்டினார்.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Stephen's_Church%2C_Udhagamandalam",
-    "official_url": "http://www.ststephenschurchooty.co.in"
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AF%82%E0%AE%AF_%E0%AE%B8%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%B5%E0%AE%BE%E0%AE%A9%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%86%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D%2C_%E0%AE%8A%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF",
+    "official_url": "http://www.ststephenschurchooty.co.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "அப்பொழுது சென்னை மாகாண ஆளுநராய் இருந்த ஸ்டீபன் ரும்போல்ட் லஷிங்க்டன் (Stephen Rumbold Lushington) என்பார் ஆங்கிலேயர்களுக்கு மட்டும் ஒரு தேவாலயம் வேண்டும் என்று நினைத்ததன் விளைவாக 1829 ஆம் ஆண்டு ஏப்ரல் 23இல் இதற்கான அடிக்கல்லை நாட்டினார்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AF%82%E0%AE%AF_%E0%AE%B8%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%B5%E0%AE%BE%E0%AE%A9%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%86%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D%2C_%E0%AE%8A%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-stephen-s-church-kombuthurai-thoothukudi",
@@ -24225,10 +24545,18 @@
     "latitude": 8.58063,
     "longitude": 78.1328,
     "summary_en": "St. Stephen's Church, Kombuthurai is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Thoothukudi, Tamil Nadu with Wikipedia and Wikidata (Q7591740) records.",
+    "historical_claim": "Francis Xavier in pearl fishery coast occurred in 1542, when St.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Stephen's_Church%2C_Kombuthurai",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Francis Xavier in pearl fishery coast occurred in 1542, when St.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Stephen's_Church%2C_Kombuthurai",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "theeyathur-sahasralakshmeeswarar-temple-theeyadur",
@@ -24373,10 +24701,18 @@
     "latitude": 10.68031,
     "longitude": 79.84962,
     "summary_en": "Basilica of Our Lady of Good Health is a church in Tamil Nadu, India.",
-    "historical_claim": "Wikidata records temple inception circa 1962 CE (Q3038877).",
+    "historical_claim": "Right over the center of the ancient main altar was the miraculous image of Our Lady of Good Health.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Good_Health%2C_Velankanni",
-    "official_url": "http://www.vailankannishrine.net/"
+    "official_url": "http://www.vailankannishrine.net/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Right over the center of the ancient main altar was the miraculous image of Our Lady of Good Health.",
+        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Good_Health%2C_Velankanni",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "chakrapani-temple-kudanthaiyan",
@@ -24529,10 +24865,18 @@
     "latitude": 8.085558,
     "longitude": 77.552356,
     "summary_en": "Our Lady of Ransom Church, Kanyakumari is a church in Kanyakumari, India.",
-    "historical_claim": "Documented Hindu temple in Kanniyakumari, Tamil Nadu with Wikipedia and Wikidata (Q7110954) records.",
+    "historical_claim": "According to the census in 2011, the Kanyakumari district comprises 48.74% of Christians in Tamil Nadu.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Ransom_Church%2C_Kanyakumari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the census in 2011, the Kanyakumari district comprises 48.74% of Christians in Tamil Nadu.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Ransom_Church%2C_Kanyakumari",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "thakkeshwarar-temple-kanchipuram-kanchipuram",
@@ -24893,10 +25237,18 @@
     "latitude": 12.5256,
     "longitude": 78.2156,
     "summary_en": "Our Lady of Fatima Church, Krishnagiri is a roman Catholic church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Krishnagiri, Tamil Nadu with Wikipedia and Wikidata (Q56291067) records.",
+    "historical_claim": "During the 18th century, Krishnagiri served as the military headquarters of Bharamahal, which was a part of the Mysore Kingdom.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Fatima_Church%2C_Krishnagiri",
-    "official_url": "http://www.fathimashrine.com"
+    "official_url": "http://www.fathimashrine.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "During the 18th century, Krishnagiri served as the military headquarters of Bharamahal, which was a part of the Mysore Kingdom.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Fatima_Church%2C_Krishnagiri",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kalugumalai-jain-beds-kalugumalai",
@@ -24996,10 +25348,18 @@
     "latitude": 11.740278,
     "longitude": 78.962778,
     "summary_en": "Our Lady of Rosary Church, Kallakurichi is a documented Hindu temple dedicated to Hindu Deities in Kallakurichi, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Kallakurichi, Tamil Nadu with Wikipedia and Wikidata (Q16962210) records.",
+    "historical_claim": "He is still remembered for the schools, Convents, Churches constructed by him in and around Kallakurichi taluk along with S.V.S.Rathinam a Philontherapist.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Rosary_Church%2C_Kallakurichi",
-    "official_url": "http://www.ourladyofrosarychurch.blogspot.in"
+    "official_url": "http://www.ourladyofrosarychurch.blogspot.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "He is still remembered for the schools, Convents, Churches constructed by him in and around Kallakurichi taluk along with S.V.S.Rathinam a Philontherapist.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Rosary_Church%2C_Kallakurichi",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "tettupatti-raja-kaliamman-temple-kannivadi",
@@ -25089,10 +25449,18 @@
     "latitude": 8.1574,
     "longitude": 77.5034,
     "summary_en": "Ringeltaube Vethamonikam Memorial Church, Mylaudy is a documented Hindu temple dedicated to Hindu Deities in Myladi, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Myladi, Tamil Nadu with Wikipedia and Wikidata (Q104845438) records.",
+    "historical_claim": "In the early 19th century, at the request of Kholf Iyer, German missionary William Tobias Ringeltaube —originally from Poland, then under Prussian control—arrived in the Travancore region.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ringeltaube_Vethamonikam_Memorial_Church%2C_Mylaudy",
-    "official_url": "http://www.csimylaudy.com"
+    "official_url": "http://www.csimylaudy.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In the early 19th century, at the request of Kholf Iyer, German missionary William Tobias Ringeltaube —originally from Poland, then under Prussian control—arrived in the Travancore region.",
+        "source_url": "https://en.wikipedia.org/wiki/Ringeltaube_Vethamonikam_Memorial_Church%2C_Mylaudy",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kariya-siddhi-ganapathi-temple-natham",
@@ -25163,10 +25531,18 @@
     "latitude": 12.69695,
     "longitude": 77.8069,
     "summary_en": "Our Lady of Good Health Church, Mathigiri is a roman Catholic Church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Mathigiri, Tamil Nadu with Wikipedia and Wikidata (Q122964019) records.",
+    "historical_claim": "However, when the Salem Diocese was newly established in 1930, Mathigiri parish came under its jurisdiction.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Good_Health_Church%2C_Mathigiri",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "However, when the Salem Diocese was newly established in 1930, Mathigiri parish came under its jurisdiction.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Good_Health_Church%2C_Mathigiri",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "keelathur-nadiyamman-temple-alangudi",
@@ -25237,10 +25613,18 @@
     "latitude": 11.025833,
     "longitude": 79.854722,
     "summary_en": "Zion Church, Tharangambadi is a church in Nagapattinam district, India.",
-    "historical_claim": "Documented Hindu temple in Tharangambadi, Tamil Nadu with Wikipedia and Wikidata (Q24939314) records.",
+    "historical_claim": "Two of them, namely, Bartholomäus Ziegenbalg and Heinrich Plütschua came to Tranquebar on 9 July 1706 and established the Tranquebar Mission.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Zion_Church%2C_Tharangambadi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Two of them, namely, Bartholomäus Ziegenbalg and Heinrich Plütschua came to Tranquebar on 9 July 1706 and established the Tranquebar Mission.",
+        "source_url": "https://en.wikipedia.org/wiki/Zion_Church%2C_Tharangambadi",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "new-jerusalem-church-tranquebar-tharangambadi",
@@ -25256,10 +25640,18 @@
     "latitude": 11.027166,
     "longitude": 79.854276,
     "summary_en": "New Jerusalem Church, Tranquebar is a church in Tamil Nadu, India.",
-    "historical_claim": "Wikidata records temple inception circa 1718 CE (Q20990690).",
+    "historical_claim": "In 1620, the village of Tranquebar was acquired for the Danish Crown, by the Danish Admiral Ove Gjedde, by signing an agreement with the Raghunatha Nayak of the Tanjore Nayak Kingdom on behalf of the King of Denmark.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/New_Jerusalem_Church%2C_Tranquebar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1620, the village of Tranquebar was acquired for the Danish Crown, by the Danish Admiral Ove Gjedde, by signing an agreement with the Raghunatha Nayak of the Tanjore Nayak Kingdom on behalf of the King of Denmark.",
+        "source_url": "https://en.wikipedia.org/wiki/New_Jerusalem_Church%2C_Tranquebar",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "csi-church-of-christ-the-king-adambakkam",
@@ -25350,10 +25742,18 @@
     "latitude": 12.173,
     "longitude": 78.138302,
     "summary_en": "Queen of Angels Church, Kadagathur is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Kadagathur, Dharamapuri, Tamil Nadu with Wikipedia and Wikidata (Q110643907) records.",
+    "historical_claim": "During the investigation conducted by Pondicherry Bishop Laouënan MEP in 1873, it was reported that there were 400 Catholics in and around Kadagathur, along with 300 Catholics around Savadiyur (present Palacode).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Queen_of_Angels_Church%2C_Kadagathur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "During the investigation conducted by Pondicherry Bishop Laouënan MEP in 1873, it was reported that there were 400 Catholics in and around Kadagathur, along with 300 Catholics around Savadiyur (present Palacode).",
+        "source_url": "https://en.wikipedia.org/wiki/Queen_of_Angels_Church%2C_Kadagathur",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-francis-xavier-church-kethanahalli-kethanahalli-dharmapuri",
@@ -25369,10 +25769,18 @@
     "latitude": 12.32333,
     "longitude": 78.14237,
     "summary_en": "St. Francis Xavier Church, Kethanahalli is a roman Catholic Church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Kethanahalli, Dharmapuri, Tamil Nadu with Wikipedia and Wikidata (Q111937499) records.",
+    "historical_claim": "In 1930 the place became a substation of Kadagathur St.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier_Church%2C_Kethanahalli",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1930 the place became a substation of Kadagathur St.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier_Church%2C_Kethanahalli",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "vinnarasi-madha-church-gopasandiram-gopasandiram-thally",
@@ -25388,10 +25796,18 @@
     "latitude": 12.61663,
     "longitude": 77.66008,
     "summary_en": "Vinnarasi Madha Church, Gopasandiram is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Gopasandiram, Thally, Tamil Nadu with Wikipedia and Wikidata (Q120069000) records.",
+    "historical_claim": "During the tenure of Madagondapalli parish priest J.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Vinnarasi_Madha_Church%2C_Gopasandiram",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "During the tenure of Madagondapalli parish priest J.",
+        "source_url": "https://en.wikipedia.org/wiki/Vinnarasi_Madha_Church%2C_Gopasandiram",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-joseph-church-kathanpallam-kathanpallam",
@@ -25407,10 +25823,18 @@
     "latitude": 12.5405,
     "longitude": 78.2933,
     "summary_en": "St. Joseph Church, Kathanpallam is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Kathanpallam, Tamil Nadu with Wikipedia and Wikidata (Q122181740) records.",
+    "historical_claim": "Until 1937, deceased Catholics from Katanpallam were interred in the Elathagiri cemetery.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Joseph_Church%2C_Kathanpallam",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Until 1937, deceased Catholics from Katanpallam were interred in the Elathagiri cemetery.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Joseph_Church%2C_Kathanpallam",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "our-lady-of-mount-carmel-church-b-pallipatti-b-pallipatti",
@@ -25426,10 +25850,18 @@
     "latitude": 11.94809,
     "longitude": 78.2798,
     "summary_en": "Our Lady of Mount Carmel Church, B Pallipatti is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in B Pallipatti, Tamil Nadu with Wikipedia and Wikidata (Q111941666) records.",
+    "historical_claim": "As an act of commemoration of the 100th anniversary of the apparition of Our Lady of Lourdes in 1958, Parish Priest Fr.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Mount_Carmel_Church%2C_B_Pallipatti",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As an act of commemoration of the 100th anniversary of the apparition of Our Lady of Lourdes in 1958, Parish Priest Fr.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Mount_Carmel_Church%2C_B_Pallipatti",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-antony-s-church-sundampatti-sundampatti-krishnagiri",
@@ -25445,10 +25877,18 @@
     "latitude": 12.536463,
     "longitude": 78.269463,
     "summary_en": "St. Antony's Church, Sundampatti is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Sundampatti, Krishnagiri district, Tamil Nadu with Wikipedia and Wikidata (Q110442526) records.",
+    "historical_claim": "Catholics settled in Sundampatti between 1930 and 1940.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Antony's_Church%2C_Sundampatti",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Catholics settled in Sundampatti between 1930 and 1940.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Antony's_Church%2C_Sundampatti",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ettezhuthu-perumal-temple-senthimanagalam-branch-post-office",
@@ -28206,10 +28646,18 @@
     "latitude": 13.110708,
     "longitude": 80.245457,
     "summary_en": "Ayyappan Temple, Perambur is a prominent Hindu temple situated on Anandavelu Street in the Perambur neighborhood of northern Chennai. Dedicated to Lord Ayyappan with sub-shrines for Guruvayurappan, Malikappurathamma, Shiva, Ganapathy, Murugan, Hanuman, and Nagaraja, it is well known for its annual Vijayadashami Vidyarambham ceremony, Mandala Vilakku, and Aaraattu festivals.",
-    "historical_claim": "Documented in Wikipedia as a notable Perambur shrine following Kerala-style Ayyappan liturgical traditions including Vidyarambham, Pallivetta, and Mandala Vilakku.",
+    "historical_claim": "இக்கோயிலானது, கேரள பாரம்பரிய பாணி கட்டிடக்கலையில் கட்டப்பட்டுள்ளது.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Ayyappan_Temple,_Perambur",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AF%82%E0%AE%B0%E0%AF%8D_%E0%AE%90%E0%AE%AF%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "இக்கோயிலானது, கேரள பாரம்பரிய பாணி கட்டிடக்கலையில் கட்டப்பட்டுள்ளது.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AF%82%E0%AE%B0%E0%AF%8D_%E0%AE%90%E0%AE%AF%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "rajaganapathy-pillayar-koil-chennai",
@@ -28702,10 +29150,18 @@
     "latitude": 12.965472,
     "longitude": 80.196038,
     "summary_en": "Sri Ponniamman Koil is a neighborhood Shakta shrine in Madipakkam, southern Chennai, dedicated to Goddess Ponniamman, a traditional guardian deity of the Tondaimandalam region. Worshipped by local residents alongside Madipakkam's Ayyappan, Oppiliappan, and Vedapureeswarar temples, it hosts Aadi month celebrations and weekly Friday prayers.",
-    "historical_claim": "Tamil Wikipedia's Madipakkam entry notes the Ponniamman temple among the key established Hindu temples of the Madipakkam neighbourhood.",
+    "historical_claim": "2001 இந்திய மக்கள்தொகைக் கணக்கெடுப்பு அடிப்படையில், 14,940 மக்கள் இங்கு வசிக்கின்றார்கள்.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%9F%E0%AE%BF%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "2001 இந்திய மக்கள்தொகைக் கணக்கெடுப்பு அடிப்படையில், 14,940 மக்கள் இங்கு வசிக்கின்றார்கள்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%9F%E0%AE%BF%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "lord-perumal-and-anjaneyar-temple-chennai",
@@ -32648,10 +33104,18 @@
     "latitude": 12.82446,
     "longitude": 79.70517,
     "summary_en": "Deepaprakasa Perumal Temple, locally called Vilakoli Perumal Kovil or Tiruththanka (Tooppul) in Kanchipuram, is one of the 108 Divya Desams dedicated to Vishnu and his consort Maragathavalli. Enclosed by granite walls with a two-tiered rajagopuram, it is also venerated as the birthplace (Avatara Sthalam) of philosopher-saint Vedanta Desika.",
-    "historical_claim": "Glorified in the 6th–9th century Nalayira Divya Prabandham and expanded under Medieval Chola and Vijayanagara patronage, with wall inscriptions dating to Rajaraja Chola III (1223 CE).",
+    "historical_claim": "Tiruvekkaa Temple or Yathothkari Perumal Temple (locally called Sonnavannam Seitha Perumall ) is a Hindu temple located in Kanchipuram in the South Indian state of Tamil Nadu and dedicated to the Hindu god Vishnu.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Tiruththanka",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Yathothkari_Perumal_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Tiruvekkaa Temple or Yathothkari Perumal Temple (locally called Sonnavannam Seitha Perumall ) is a Hindu temple located in Kanchipuram in the South Indian state of Tamil Nadu and dedicated to the Hindu god Vishnu.",
+        "source_url": "https://en.wikipedia.org/wiki/Yathothkari_Perumal_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sri-adhikesava-perumal-temple-kanchipuram",
@@ -33288,10 +33752,18 @@
     "latitude": 12.83556,
     "longitude": 79.70056,
     "summary_en": "Bhathrakali Amman Temple on Bathrakaliamman Koil Street in central Kanchipuram is a Shakta temple dedicated to Goddess Bhadrakali, an auspicious yet fierce protector form of Kali. The temple lends its name to the surrounding street and draws neighbourhood devotees for Rahukalam pujas, Aadi Fridays, and Navaratri.",
-    "historical_claim": "Giving its name to Bathrakaliamman Koil Street in central Kanchipuram, the shrine is an established neighbourhood Shakta temple within the city's historic core.",
+    "historical_claim": "According to Babu, it was built by the Chola's in the 14th century.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_Hindu_temples_in_Kanchipuram",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Kamakshi_Amman_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to Babu, it was built by the Chola's in the 14th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Kamakshi_Amman_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kanniamman-temple-kanchipuram",
@@ -34276,10 +34748,18 @@
     "latitude": 12.84444,
     "longitude": 79.70841,
     "summary_en": "Melmaruvathur Amman Temple is an urban Hindu temple dedicated to Devi (Shakti) in Kanchipuram, Tamil Nadu.",
-    "historical_claim": "Mapped urban Hindu temple in Kanchipuram, Tamil Nadu verified via OpenStreetMap (node/5471056030).",
+    "historical_claim": "According to this legend, after the fall of the Vijayanagar Empire in 1565 the statue had been carried throughout South India by attendants, seeking a permanent temple.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/5471056030",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Kamakshi_Amman_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to this legend, after the fall of the Vijayanagar Empire in 1565 the statue had been carried throughout South India by attendants, seeking a permanent temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Kamakshi_Amman_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "yogeswarar-temple-kanchipuram",
@@ -34455,10 +34935,18 @@
     "latitude": 12.818353,
     "longitude": 79.712924,
     "summary_en": "Vyasa Santhaleeswarar Temple (Sarnthasayam) is an ancient Shiva temple located along the bank of the Vegavathi River in Kanchipuram. According to sacred tradition, the Shivalinga here was consecrated and worshipped by Sage Vyasa.",
-    "historical_claim": "Features a dedicated chapter (padalam) in the Kanchi Puranam describing its riverside setting on the Vegavathi and traditional consecration by Sage Vyasa.",
+    "historical_claim": "காஞ்சிபுரம் சாந்தாலீசுவரர் கோயில் (சார்ந்தாசயம்) என்று அறியப்படும் இது, காஞ்சிபுரத்திலுள்ள சிவன் கோயில்களில் ஒன்றாகும்.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%9A%E0%AE%BE%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%BE%E0%AE%B2%E0%AF%80%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "காஞ்சிபுரம் சாந்தாலீசுவரர் கோயில் (சார்ந்தாசயம்) என்று அறியப்படும் இது, காஞ்சிபுரத்திலுள்ள சிவன் கோயில்களில் ஒன்றாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%9A%E0%AE%BE%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AE%BE%E0%AE%B2%E0%AF%80%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "haribhajanai-koyil-kanchipuram",
@@ -34726,10 +35214,18 @@
     "latitude": 12.835,
     "longitude": 79.69889,
     "summary_en": "Aagaya Kaniamman Temple is a historic Shakta shrine situated in the Pillaiyarpalayam–Pallavar Medu quarter of Kanchipuram. Dedicated to Goddess Aagaya Kanniamman, the temple is administered under the HR&CE Department and celebrates Aadi Thiruvizha and Vinayagar Chaturthi with local processions.",
-    "historical_claim": "Dated in Tamil Nadu HR&CE temple registers to the 16th century as an established village-guardian Amman shrine of Pillaiyarpalayam.",
+    "historical_claim": "பிள்ளையார்பாளையம் ஆகாயகன்னியம்மன் கோயில் தமிழ்நாட்டில் காஞ்சிபுரம் மாவட்டம், பிள்ளையார்பாளையம் என்னும் ஊரில் அமைந்துள்ள அம்மன் கோயிலாகும்.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%BF%E0%AE%B3%E0%AF%8D%E0%AE%B3%E0%AF%88%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%B3%E0%AF%88%E0%AE%AF%E0%AE%AE%E0%AF%8D_%E0%AE%86%E0%AE%95%E0%AE%BE%E0%AE%AF%E0%AE%95%E0%AE%A9%E0%AF%8D%E0%AE%A9%E0%AE%BF%E0%AE%AF%E0%AE%AE%E0%AF%8D%E0%AE%AE%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "பிள்ளையார்பாளையம் ஆகாயகன்னியம்மன் கோயில் தமிழ்நாட்டில் காஞ்சிபுரம் மாவட்டம், பிள்ளையார்பாளையம் என்னும் ஊரில் அமைந்துள்ள அம்மன் கோயிலாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%BF%E0%AE%B3%E0%AF%8D%E0%AE%B3%E0%AF%88%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%B3%E0%AF%88%E0%AE%AF%E0%AE%AE%E0%AF%8D_%E0%AE%86%E0%AE%95%E0%AE%BE%E0%AE%AF%E0%AE%95%E0%AE%A9%E0%AF%8D%E0%AE%A9%E0%AE%BF%E0%AE%AF%E0%AE%AE%E0%AF%8D%E0%AE%AE%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "chennakeswarar-temple-kanchipuram",
@@ -34970,10 +35466,18 @@
     "latitude": 12.82167,
     "longitude": 79.70583,
     "summary_en": "Sree Selva Vinayakar Temple is an urban Hindu temple dedicated to Ganesha in Kanchipuram, Tamil Nadu.",
-    "historical_claim": "Mapped urban Hindu temple in Kanchipuram, Tamil Nadu verified via OpenStreetMap (node/5471058731).",
+    "historical_claim": "திருவேளுக்கை - ஆழ்வார்களால் மங்களாசாசனம் செய்யப்பெற்ற (பாடப்பட்ட) 108 வைணவத் திருத்தலங்களில் ஒன்றாகும்.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/5471058731",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AF%87%E0%AE%B3%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%88_%E0%AE%85%E0%AE%B4%E0%AE%95%E0%AE%BF%E0%AE%AF_%E0%AE%9A%E0%AE%BF%E0%AE%99%E0%AF%8D%E0%AE%95_%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%BE%E0%AE%B3%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "திருவேளுக்கை - ஆழ்வார்களால் மங்களாசாசனம் செய்யப்பெற்ற (பாடப்பட்ட) 108 வைணவத் திருத்தலங்களில் ஒன்றாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AF%87%E0%AE%B3%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%88_%E0%AE%85%E0%AE%B4%E0%AE%95%E0%AE%BF%E0%AE%AF_%E0%AE%9A%E0%AE%BF%E0%AE%99%E0%AF%8D%E0%AE%95_%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%BE%E0%AE%B3%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "selvavinayagar-temple-kanchipuram",
@@ -35027,10 +35531,18 @@
     "latitude": 12.82119,
     "longitude": 79.71828,
     "summary_en": "Venkatesa Perumal Street is an urban Hindu temple dedicated to Venkateswara (Vishnu) in Kanchipuram, Tamil Nadu.",
-    "historical_claim": "Mapped urban Hindu temple in Kanchipuram, Tamil Nadu verified via OpenStreetMap (node/5471058738).",
+    "historical_claim": "It is one of the 108 Divya Desams dedicated to Vishnu, who is worshipped as Yathothkari Perumal, and his consort Lakshmi as Komalavalli.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/5471058738",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Yathothkari_Perumal_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the 108 Divya Desams dedicated to Vishnu, who is worshipped as Yathothkari Perumal, and his consort Lakshmi as Komalavalli.",
+        "source_url": "https://en.wikipedia.org/wiki/Yathothkari_Perumal_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "tirukkacchi-nampi-kanchipuram",
@@ -36726,10 +37238,18 @@
     "latitude": 9.910563,
     "longitude": 78.160042,
     "summary_en": "Arulmigu Veeraraghava Perumal Temple in Vandiyur, Madurai, is a revered Vaishnava temple closely integrated with Madurai's celebrated Chithirai Thiruvizha. The sanctum enshrines Veeraraghava Perumal as the presiding deity with Kallazhagar and Andal Nachiyar as processional icons, and the shrine hosts key rituals during Kallazhagar's ceremonial journey along the Vaigai river.",
-    "historical_claim": "Documented in Tamil Vaishnava festival traditions and Tamil Wikipedia as a historic Vandiyur shrine receiving first ceremonial honours during the annual Chithirai Kallazhagar festival, including the Thenur Mandapam Manduka Moksham ritual.",
+    "historical_claim": "வண்டியூர் வீரராகவப்பெருமாள் கோவில் என்பது மதுரை மாவட்டம் வண்டியூரில் அமைந்துள்ள பெருமாள் கோவிலாகும்.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AE%BF%E0%AE%AF%E0%AF%82%E0%AE%B0%E0%AF%8D_%E0%AE%B5%E0%AF%80%E0%AE%B0%E0%AE%B0%E0%AE%BE%E0%AE%95%E0%AE%B5%E0%AE%AA%E0%AF%8D_%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%BE%E0%AE%B3%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "வண்டியூர் வீரராகவப்பெருமாள் கோவில் என்பது மதுரை மாவட்டம் வண்டியூரில் அமைந்துள்ள பெருமாள் கோவிலாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%A3%E0%AF%8D%E0%AE%9F%E0%AE%BF%E0%AE%AF%E0%AF%82%E0%AE%B0%E0%AF%8D_%E0%AE%B5%E0%AF%80%E0%AE%B0%E0%AE%B0%E0%AE%BE%E0%AE%95%E0%AE%B5%E0%AE%AA%E0%AF%8D_%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%BE%E0%AE%B3%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sri-murugan-temple-madurai",
@@ -37680,10 +38200,18 @@
     "latitude": 11.000392,
     "longitude": 76.996995,
     "summary_en": "Vazhampuri Vinayagar Temple is an urban Ganapatya shrine situated in the Puliakulam–Meena Estate residential quarter of central Coimbatore. Dedicated to Lord Ganesha in his right-curved trunk (Valampuri) form, the shrine hosts daily puja and Sankatahara Chaturthi observances.",
-    "historical_claim": "Mapped in OpenStreetMap (node/4280078504) as Vazhampuri Vinayagar Temple situated approximately 610 meters from Arulmigu Munthi Vinayagar Temple near Meena Estate in Coimbatore.",
+    "historical_claim": "The present temple was opened in 1982",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Meena_Estate",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Arulmigu_Munthi_Vinayagar_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present temple was opened in 1982",
+        "source_url": "https://en.wikipedia.org/wiki/Arulmigu_Munthi_Vinayagar_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "renugadevi-kovil-coimbatore",
@@ -38296,10 +38824,18 @@
     "latitude": 10.9044,
     "longitude": 76.932544,
     "summary_en": "Dharmalingeswara Temple sits atop Dharmalingamalai hill near Madukkarai in Coimbatore district, offering sweeping views of the Palghat Gap and surrounding Western Ghats foothills. Accessible via a scenic flight of stone steps, the hilltop Shaiva shrine draws large crowds on Maha Shivaratri, Pradosham, and full-moon girivalam nights.",
-    "historical_claim": "Regional Kongu Nadu tradition associates the hilltop Dharmalingeswara shrine at Madukkarai with Yudhishthira (Dharma) of the Pandavas, who is believed to have worshipped Lord Shiva here during exile.",
+    "historical_claim": "கடல் மட்டத்திலிருந்து சுமார் 558 மீட்டர் உயரத்தில் அமைந்துள்ள தர்மலிங்கமலை தர்மலிங்கேசுவரர் கோயிலின் புவியியல் ஆள்கூறுகள், 10°54′16″N 76°55′57″E ﻿ / ﻿ 10.904575°N 76.932585°E ﻿ / 10.904575; 76.932585 ஆகும்.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Madukkarai",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%B0%E0%AF%8D%E0%AE%AE%E0%AE%B2%E0%AE%BF%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AE%B2%E0%AF%88_%E0%AE%A4%E0%AE%B0%E0%AF%8D%E0%AE%AE%E0%AE%B2%E0%AE%BF%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "கடல் மட்டத்திலிருந்து சுமார் 558 மீட்டர் உயரத்தில் அமைந்துள்ள தர்மலிங்கமலை தர்மலிங்கேசுவரர் கோயிலின் புவியியல் ஆள்கூறுகள், 10°54′16″N 76°55′57″E ﻿ / ﻿ 10.904575°N 76.932585°E ﻿ / 10.904575; 76.932585 ஆகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%B0%E0%AF%8D%E0%AE%AE%E0%AE%B2%E0%AE%BF%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AE%B2%E0%AF%88_%E0%AE%A4%E0%AE%B0%E0%AF%8D%E0%AE%AE%E0%AE%B2%E0%AE%BF%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AF%87%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "arulmigu-gnana-vinayagar-temple-coimbatore",
@@ -39431,10 +39967,18 @@
     "latitude": 11.027026,
     "longitude": 79.472921,
     "summary_en": "Mangalambike Temple is an urban Hindu temple dedicated to Devi (Shakti) in Kumbakonam, Tamil Nadu.",
-    "historical_claim": "Mapped urban Hindu temple in Kumbakonam, Tamil Nadu verified via OpenStreetMap (way/374954654).",
+    "historical_claim": "திருமங்கலக்குடி பிராணநாதேசுவரர் கோயில் என்ற சிவன் கோயில் பாடல் பெற்ற தலங்களுள் ஒன்றாகும்.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/374954654",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B2%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AE%BF_%E0%AE%AA%E0%AE%BF%E0%AE%B0%E0%AE%BE%E0%AE%A3%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AF%87%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "திருமங்கலக்குடி பிராணநாதேசுவரர் கோயில் என்ற சிவன் கோயில் பாடல் பெற்ற தலங்களுள் ஒன்றாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%AE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B2%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AE%BF_%E0%AE%AA%E0%AE%BF%E0%AE%B0%E0%AE%BE%E0%AE%A3%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AF%87%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sri-saranatha-perumal-koil-thirucherai-thanjavur",
@@ -45586,10 +46130,18 @@
     "latitude": 12.887156,
     "longitude": 80.019896,
     "summary_en": "Thazhuvakozhundheeswarar Temple in Melpadappai, Kanchipuram district, is a historic Shaiva temple revered as a Tevaram Vaippu Sthalam where Shiva is worshipped alongside his south-facing consort Kamakshi. The complex features a three-tier rajagopuram, a mango sthala vriksham, the Sivapushkarani temple tank, and a shrine to Vetri Vinayagar. Remarkably, the rays of the sun fall directly upon the presiding lingam during the first seven days of September each year.",
-    "historical_claim": "Tamil Wikipedia records Melpadappai Thazhuvakozhundheeswarar Temple as a Tevaram Vaippu Sthalam referenced in the hymns of 7th-century Shaiva saint Tirugnana Sambandar on his journey toward Vriddhachalam.",
+    "historical_claim": "மேல்படப்பை தழுவக்கொழுந்தீசுவரர் கோயில் தமிழ்நாட்டில் காஞ்சீபுரம் மாவட்டத்தில் உள்ள சிவன் கோயிலாகும்.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AF%87%E0%AE%B2%E0%AF%8D%E0%AE%AA%E0%AE%9F%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%88_%E0%AE%A4%E0%AE%B4%E0%AF%81%E0%AE%B5%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%8A%E0%AE%B4%E0%AF%81%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AF%80%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "மேல்படப்பை தழுவக்கொழுந்தீசுவரர் கோயில் தமிழ்நாட்டில் காஞ்சீபுரம் மாவட்டத்தில் உள்ள சிவன் கோயிலாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AF%87%E0%AE%B2%E0%AF%8D%E0%AE%AA%E0%AE%9F%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%88_%E0%AE%A4%E0%AE%B4%E0%AF%81%E0%AE%B5%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%8A%E0%AE%B4%E0%AF%81%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AF%80%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "veeratteswarar-temple-keelpadappai",
@@ -48215,10 +48767,18 @@
     "latitude": 9.5784,
     "longitude": 78.4883,
     "summary_en": "Attala Chokkanathar Temple at Melaperungarai in Ramanathapuram district is a distinctive Shaiva temple dedicated to Attala Chokkanathar and Goddess Angayarkanni, named for the eight elephant sculptures supporting its sanctum vimana. Worship follows the Karanagama tradition, with subsidiary shrines for Pradosha Nayanar, Maha Vishnu, Dakshinamurthy, Murugan, Yoga Bhairavar, and Navagrahas.",
-    "historical_claim": "Documented in Tamil Shaiva tradition as the sacred site where Shiva imparted moral instruction to the blackbird (Karikkuruvi), notable for its eight-elephant vimana architecture.",
+    "historical_claim": "கடல் மட்டத்திலிருந்து சுமார் 104 மீட்டர் உயரத்தில் அமைந்துள்ள அட்டாள சொக்கநாதர் கோயிலின் புவியியல் ஆள்கூறுகள், 9°34′42″N 78°29′18″E ﻿ / ﻿ 9.5784°N 78.4883°E ﻿ / 9.5784; 78.4883 ஆகும்.",
     "evidence_level": "C",
     "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AF%87%E0%AE%B2%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AF%81%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B0%E0%AF%88_%E0%AE%85%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BE%E0%AE%B3_%E0%AE%9A%E0%AF%8A%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "கடல் மட்டத்திலிருந்து சுமார் 104 மீட்டர் உயரத்தில் அமைந்துள்ள அட்டாள சொக்கநாதர் கோயிலின் புவியியல் ஆள்கூறுகள், 9°34′42″N 78°29′18″E ﻿ / ﻿ 9.5784°N 78.4883°E ﻿ / 9.5784; 78.4883 ஆகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AF%87%E0%AE%B2%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%86%E0%AE%B0%E0%AF%81%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B0%E0%AF%88_%E0%AE%85%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BE%E0%AE%B3_%E0%AE%9A%E0%AF%8A%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "meenakshi-sundareswarar-temple-ammankurichi",

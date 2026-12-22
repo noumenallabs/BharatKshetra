@@ -124,10 +124,18 @@
     "latitude": 20.714544,
     "longitude": 70.990672,
     "summary_en": "St. Paul's Church is a documented Hindu temple dedicated to Paul the Apostle in Diu district, Dadra and Nagar Haveli and Daman and Diu.",
-    "historical_claim": "Wikidata records temple inception circa 1807 CE (Q7591040).",
+    "historical_claim": "The front elevation or facade is also said to be the most detailed of all Portuguese churches built in India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Paul's_Church%2C_Diu",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The front elevation or facade is also said to be the most detailed of all Portuguese churches built in India.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Paul's_Church%2C_Diu",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-our-lady-of-the-sea-daman",

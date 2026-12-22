@@ -1035,10 +1035,18 @@
     "latitude": 9.978,
     "longitude": 76.4747,
     "summary_en": "St. Peter and St. Paul's Church, Kolenchery is a church buildings in India.",
-    "historical_claim": "Documented Hindu temple in Kerala, Kerala with Wikipedia and Wikidata (Q6427203) records.",
+    "historical_claim": "From 1991 this diocese is under the auspicious leadership of Mathews Mar Severios.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Peter_and_St._Paul's_Church%2C_Kolenchery",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "From 1991 this diocese is under the auspicious leadership of Mathews Mar Severios.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Peter_and_St._Paul's_Church%2C_Kolenchery",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "mahadeva-temple-kalanjoor-kerala",
@@ -1443,10 +1451,18 @@
     "latitude": 9.68556,
     "longitude": 76.7778,
     "summary_en": "Aruvithura St. George's Syro-Malabar Catholic Forane Church is a syro-Malabar Catholic church at Aruvithura Kerala.",
-    "historical_claim": "Documented Hindu temple in Aruvithura, Kerala with Wikipedia and Wikidata (Q19882117) records.",
+    "historical_claim": "The ancient churches were constructed and maintained by the prominent families in the area until the 16th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Aruvithura_Church",
-    "official_url": "http://www.aruvithurapally.com"
+    "official_url": "http://www.aruvithurapally.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The ancient churches were constructed and maintained by the prominent families in the area until the 16th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Aruvithura_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "neendoor-subrahmanya-swami-temple-kerala",
@@ -2425,10 +2441,18 @@
     "latitude": 9.456199,
     "longitude": 76.523731,
     "summary_en": "Vazhapalli Vayppoor Kalari Sri Maha Shivaparvati Temple is a historic shrine located south of Thiruvengidapuram in Vazhappally, Changanassery, Kottayam district. The sanctum enshrines Mahadeva (Shiva) and Parvati Devi together as the presiding deities.",
-    "historical_claim": "Regional historical tradition identifies the temple site as the former martial-arts kalari seat of the Vayppoor Kaimal, who trained the Thekkumkur rulers, later reconsecrated as a public Hindu temple during the tenure of P. K. Divakara Kaimal.",
+    "historical_claim": "The temple is believed to be constructed by the first Chera king of Kodungallur.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q13114645",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Vazhappally_Maha_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is believed to be constructed by the first Chera king of Kodungallur.",
+        "source_url": "https://en.wikipedia.org/wiki/Vazhappally_Maha_Siva_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "manakadavu-mahavishnu-temple-kannur",
@@ -3121,10 +3145,18 @@
     "latitude": 9.863758,
     "longitude": 76.381891,
     "summary_en": "St. John The Baptist Jacobite Syrian Church, South Parur is a documented Hindu temple dedicated to Hindu Deities in Kerala, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kerala, Kerala with Wikipedia and Wikidata (Q7588917) records.",
+    "historical_claim": "This area is landmarked by the busy Kottayam -Ernakulam Road (Vaikom Road).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._John_the_Baptist_Church%2C_South_Parur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This area is landmarked by the busy Kottayam -Ernakulam Road (Vaikom Road).",
+        "source_url": "https://en.wikipedia.org/wiki/St._John_the_Baptist_Church%2C_South_Parur",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-joseph-chappel-americankettu-north-west-kerala",
@@ -3168,10 +3200,18 @@
     "latitude": 9.280534,
     "longitude": 76.487491,
     "summary_en": "St. Thomas Mar Thoma Church, Pallipad is a documented Hindu temple dedicated to Hindu Deities in Kerala, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kerala, Kerala with Wikipedia and Wikidata (Q7591967) records.",
+    "historical_claim": "Called \"Pallipad Valia Pally\", the current structure was built in 1933.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Mar_Thoma_Church%2C_Pallipad",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Called \"Pallipad Valia Pally\", the current structure was built in 1933.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Mar_Thoma_Church%2C_Pallipad",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sreenarayanapuram-temple-kerala",
@@ -3326,10 +3366,18 @@
     "latitude": 10.197689,
     "longitude": 76.397027,
     "summary_en": "St. Jude Church is a documented Hindu temple dedicated to Hindu Deities in Kerala, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kerala, Kerala with Wikipedia and Wikidata (Q7589406) records.",
+    "historical_claim": "Jude is the patron saint of desperate cases and lost causes.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Jude_Church%2C_Kidangoor",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Jude is the patron saint of desperate cases and lost causes.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Jude_Church%2C_Kidangoor",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sri-chirakkakavu-bhagavthi-temple-kannur",
@@ -3483,10 +3531,18 @@
     "latitude": 10.981126,
     "longitude": 76.223532,
     "summary_en": "Alayakkad Narasimhaswamy Temple is an ancient Vaishnava shrine situated at Alayakkad in Perinthalmanna, Malappuram district, dedicated to Narasimha. The temple complex also houses subsidiary shrines dedicated to Ganesha, Shiva, Ayyappan, Bhagavathy, and Naga deities.",
-    "historical_claim": "Local tradition and Malayalam Wikipedia records describe Alayakkad as an ancient Narasimha shrine of the Perinthalmanna region.",
+    "historical_claim": "മലപ്പുറം ജില്ലയിലെ പെരിന്തൽമണ്ണയിൽ അളയക്കാട് സ്ഥിതി ചെയ്യുന്ന പുരാതനമായ ഒരു ക്ഷേത്രമാണ് ശ്രീ അളയക്കാട് നരസിംഹസ്വാമിക്ഷേത്രം.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%85%E0%B4%B3%E0%B4%AF%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%BE%E0%B4%9F%E0%B5%8D%E2%80%8C_%E0%B4%A8%E0%B4%B0%E0%B4%B8%E0%B4%BF%E0%B4%82%E0%B4%B9%E0%B4%B8%E0%B5%8D%E0%B4%B5%E0%B4%BE%E0%B4%AE%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "മലപ്പുറം ജില്ലയിലെ പെരിന്തൽമണ്ണയിൽ അളയക്കാട് സ്ഥിതി ചെയ്യുന്ന പുരാതനമായ ഒരു ക്ഷേത്രമാണ് ശ്രീ അളയക്കാട് നരസിംഹസ്വാമിക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%85%E0%B4%B3%E0%B4%AF%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%BE%E0%B4%9F%E0%B5%8D%E2%80%8C_%E0%B4%A8%E0%B4%B0%E0%B4%B8%E0%B4%BF%E0%B4%82%E0%B4%B9%E0%B4%B8%E0%B5%8D%E0%B4%B5%E0%B4%BE%E0%B4%AE%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kalarivathukkal-bhagavathy-temple-kannur",
@@ -3584,10 +3640,18 @@
     "latitude": 10.685278,
     "longitude": 76.420278,
     "summary_en": "Pazhayannur Bhagavathi temple is a a Lord Vishnu and Bhagavathi temple located in Pazhayannur, Thrissur district, Kerala, India.",
-    "historical_claim": "Documented Hindu temple in Thrissur district, Kerala catalogued in Wikidata (Q13113150).",
+    "historical_claim": "തൃശ്ശൂർ ജില്ലയിൽ തലപ്പിള്ളി താലൂക്കിൽ പഴയന്നൂരിൽ സ്ഥിതിചെയ്യുന്ന ഒരു ക്ഷേത്രമാണ് ശ്രീ പഴയന്നൂർ ഭഗവതിക്ഷേത്രം.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q13113150",
-    "official_url": null
+    "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%B4%E0%B4%AF%E0%B4%A8%E0%B5%8D%E0%B4%A8%E0%B5%82%E0%B5%BC_%E0%B4%AD%E0%B4%97%E0%B4%B5%E0%B4%A4%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "തൃശ്ശൂർ ജില്ലയിൽ തലപ്പിള്ളി താലൂക്കിൽ പഴയന്നൂരിൽ സ്ഥിതിചെയ്യുന്ന ഒരു ക്ഷേത്രമാണ് ശ്രീ പഴയന്നൂർ ഭഗവതിക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%B4%E0%B4%AF%E0%B4%A8%E0%B5%8D%E0%B4%A8%E0%B5%82%E0%B5%BC_%E0%B4%AD%E0%B4%97%E0%B4%B5%E0%B4%A4%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kuzhur-sri-subrahmanyaswamy-temple-thrissur",
@@ -4368,10 +4432,18 @@
     "latitude": 10.711667,
     "longitude": 76.5875,
     "summary_en": "Azhakotha Mahadeva temple, Kulavanmokku is a one of the important Shiva temples in Palakkad, Kulavanmokku, Kerala, India.",
-    "historical_claim": "Documented Hindu temple in Palakkad district, Kerala catalogued in Wikidata (Q13110142).",
+    "historical_claim": "പാലക്കാട്‌ പട്ടണത്തിൽ നിന്നും ഏകദേശം 12 കിലോമീറ്റർ തെക്കുമാറി പാലക്കാട്‌ - തൃശ്ശൂർ റൂട്ടിൽ ( ദേശീയപാത-544 ) കുഴൽമന്ദത്തുനിന്ന് രണ്ടു കിലോമീറ്റർ പടിഞ്ഞാറുഭാഗത്തായാണ് ഈ ക്ഷേത്രം സ്ഥിതിചെയ്യുന്നത്.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q13110142",
-    "official_url": null
+    "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%85%E0%B4%B4%E0%B4%95%E0%B5%8A%E0%B4%A4%E0%B5%8D%E0%B4%A4_%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%A6%E0%B5%87%E0%B4%B5_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "പാലക്കാട്‌ പട്ടണത്തിൽ നിന്നും ഏകദേശം 12 കിലോമീറ്റർ തെക്കുമാറി പാലക്കാട്‌ - തൃശ്ശൂർ റൂട്ടിൽ ( ദേശീയപാത-544 ) കുഴൽമന്ദത്തുനിന്ന് രണ്ടു കിലോമീറ്റർ പടിഞ്ഞാറുഭാഗത്തായാണ് ഈ ക്ഷേത്രം സ്ഥിതിചെയ്യുന്നത്.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%85%E0%B4%B4%E0%B4%95%E0%B5%8A%E0%B4%A4%E0%B5%8D%E0%B4%A4_%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%A6%E0%B5%87%E0%B4%B5_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "thirunarayanapuram-temple-thiruvananthapuram",
@@ -5170,10 +5242,18 @@
     "latitude": 9.91444,
     "longitude": 76.3725,
     "summary_en": "St Mary’s Cathedral of Kandanad is a documented Hindu temple dedicated to Hindu Deities in Kerala, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kerala, Kerala with Wikipedia and Wikidata (Q16900487) records.",
+    "historical_claim": "Kandanad was an important port city in the 14th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Orthodox_Syrian_Cathedral%2C_Kandanad",
-    "official_url": "http://www.kandanadwest.org/parish1.php?albun=24"
+    "official_url": "http://www.kandanadwest.org/parish1.php?albun=24",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kandanad was an important port city in the 14th century.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Orthodox_Syrian_Cathedral%2C_Kandanad",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "chali-narayanapuram-temple-alappuzha",
@@ -5352,10 +5432,18 @@
     "latitude": 9.963219,
     "longitude": 76.251562,
     "summary_en": "St George Orthodox Koonan Kurishu Old Syrian Church is a syrian Church in Mattancherry, Kerala.",
-    "historical_claim": "Documented Hindu temple in Mattancherry, Kerala with Wikipedia and Wikidata (Q48725060) records.",
+    "historical_claim": "Maliankara, Paloor, Kokamangalam, Kottakayal, churches founded by St.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_George_Orthodox_Koonan_Kurishu_Old_Syrian_Church",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Maliankara, Paloor, Kokamangalam, Kottakayal, churches founded by St.",
+        "source_url": "https://en.wikipedia.org/wiki/St_George_Orthodox_Koonan_Kurishu_Old_Syrian_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-ignatius-jacobite-syrian-church-kanjiramattom",
@@ -5371,10 +5459,18 @@
     "latitude": 9.855985,
     "longitude": 76.399616,
     "summary_en": "St Ignatius Jacobite Syrian Church is a syrian Church in Kanjiramattom, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kanjiramattom, Kerala with Wikipedia and Wikidata (Q55633833) records.",
+    "historical_claim": "The diocese was created after the Mulanthuruthy Synod in 1876.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_Ignatius_Jacobite_Syrian_Church%2C_Kanjiramattom",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The diocese was created after the Mulanthuruthy Synod in 1876.",
+        "source_url": "https://en.wikipedia.org/wiki/St_Ignatius_Jacobite_Syrian_Church%2C_Kanjiramattom",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "vadeshwaram-temple-kannur",
@@ -5445,10 +5541,18 @@
     "latitude": 9.276297,
     "longitude": 76.53784,
     "summary_en": "Karazhma Devi Temple (Kararma Devi Kshetam) is a traditional Devi shrine situated in the Chennithala–Thripperumthura panchayat of Alappuzha district, east of the Mavelikkara–Thiruvalla road. It is counted among the major historic Hindu temples of Chennithala village and is administered by the Travancore Devaswom Board.",
-    "historical_claim": "Administered by the Travancore Devaswom Board and documented in both Malayalam and English Wikipedia accounts of Chennithala as one of the village's principal Devi shrines.",
+    "historical_claim": "ആലപ്പുഴ ജില്ലയിൽ ചെന്നിത്തല-തൃപ്പെരുന്തുറ പഞ്ചായത്തിൽ മാവേലിക്കര-തിരുവല്ല പാതക്ക് കിഴക്കായി കാരാഴ്മ ദേവിക്ഷേത്രം സ്ഥിതിചെയ്യുന്നു.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%95%E0%B4%BE%E0%B4%B0%E0%B4%BE%E0%B4%B4%E0%B5%8D%E0%B4%AE_%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ആലപ്പുഴ ജില്ലയിൽ ചെന്നിത്തല-തൃപ്പെരുന്തുറ പഞ്ചായത്തിൽ മാവേലിക്കര-തിരുവല്ല പാതക്ക് കിഴക്കായി കാരാഴ്മ ദേവിക്ഷേത്രം സ്ഥിതിചെയ്യുന്നു.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%95%E0%B4%BE%E0%B4%B0%E0%B4%BE%E0%B4%B4%E0%B5%8D%E0%B4%AE_%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "umbarnadu-sree-dharma-shasta-temple-alappuzha",
@@ -5880,10 +5984,18 @@
     "latitude": 10.473831,
     "longitude": 76.162679,
     "summary_en": "Manakkodi Ayyappa Swaami Kshethram is a scenic Dharma Sastha shrine situated in Manakkodi village of Arimpur panchayat, about eight kilometres west of Thrissur town. Positioned on the edge of the Manakkodi kole wetlands and backwaters, the temple is surrounded by water on three sides for nearly six months each year and houses a self-manifested (swayambhu) idol of Lord Ayyappa.",
-    "historical_claim": "Regional tradition identifies the Manakkodi Ayyappa idol as a swayambhu consecration serving the historic kole wetland settlement of Arimpur.",
+    "historical_claim": "തൃശ്ശൂർ പട്ടണത്തിന് പടിഞ്ഞാറുമാറി ഏതാണ്ട് 8 കിലോമീറ്ററോളം അകലെ മനക്കൊടി ഗ്രാമത്തിന് തെക്കേ അറ്റത്തായിട്ടാണ് പ്രശസ്തവും പുരാതനവുമായ ശ്രീ അയ്യപ്പസ്വാമിക്ഷേത്രം സ്ഥിതിചെയ്യുന്നത്.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AE%E0%B4%A8%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%8A%E0%B4%9F%E0%B4%BF_%E0%B4%85%E0%B4%AF%E0%B5%8D%E0%B4%AF%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B4%B8%E0%B5%8D%E0%B4%B5%E0%B4%BE%E0%B4%AE%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "തൃശ്ശൂർ പട്ടണത്തിന് പടിഞ്ഞാറുമാറി ഏതാണ്ട് 8 കിലോമീറ്ററോളം അകലെ മനക്കൊടി ഗ്രാമത്തിന് തെക്കേ അറ്റത്തായിട്ടാണ് പ്രശസ്തവും പുരാതനവുമായ ശ്രീ അയ്യപ്പസ്വാമിക്ഷേത്രം സ്ഥിതിചെയ്യുന്നത്.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AE%E0%B4%A8%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%8A%E0%B4%9F%E0%B4%BF_%E0%B4%85%E0%B4%AF%E0%B5%8D%E0%B4%AF%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B4%B8%E0%B5%8D%E0%B4%B5%E0%B4%BE%E0%B4%AE%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "vazhapally-changzhimutam-bhagavathy-temple-kottayam",
@@ -5899,10 +6011,18 @@
     "latitude": 9.456219,
     "longitude": 76.526334,
     "summary_en": "Vazhapally Changazhimuttam Bhagavathy Temple is a traditional Shakta shrine dedicated to Goddess Vanadurga, situated about half a kilometer west of the Vazhappally Maha Siva Temple in Changanassery, Kottayam district. It forms part of the cluster of historic Devi shrines surrounding the ancient Vazhappally temple complex.",
-    "historical_claim": "Recorded in Malayalam temple literature as an old Vanadurga shrine associated with the Vazhappally temple settlement in Changanassery.",
+    "historical_claim": "The famous Copper scripts (Vazhappally Inscription) was recovered from one of this mattu \"Thalavana Mutt\".",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q16136363",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Vazhappally_Maha_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The famous Copper scripts (Vazhappally Inscription) was recovered from one of this mattu \"Thalavana Mutt\".",
+        "source_url": "https://en.wikipedia.org/wiki/Vazhappally_Maha_Siva_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kondayoor-subrahmanyaswamy-temple-thrissur",
@@ -6296,10 +6416,18 @@
     "latitude": 10.762601,
     "longitude": 76.039311,
     "summary_en": "Asuramahakalan Temple is an ancient Hindu shrine situated at Kakkidipuram in Alamcode panchayat, Ponnani taluk, Malappuram district. Major annual observances include the Thalappoli Mahotsavam on the first Wednesday of Makaram, Akhanda Namajapam during Mandalakalam, Mahanavami, Vijayadashami, and Karkidakam Ramayana recitation.",
-    "historical_claim": "Described in Malayalam Wikipedia as an ancient regional Hindu shrine in Alamcode panchayat, Ponnani taluk, with established annual Thalappoli and Mandalakalam traditions.",
+    "historical_claim": "മലപ്പുറം ജില്ലയിലെ പൊന്നാനി താലൂക്കിലെ ആലങ്കോട് പഞ്ചായത്തിലെ കക്കിടിപ്പുറത്തു സ്ഥിതിചെയ്യുന്ന പുരാതനമായ ഒരു പ്രധാന ഹൈന്ദവക്ഷേത്രമാണ് അസുര മഹാകാളൻ ക്ഷേത്രം.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%85%E0%B4%B8%E0%B5%81%E0%B4%B0%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%95%E0%B4%BE%E0%B4%B3%E0%B5%BB_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "മലപ്പുറം ജില്ലയിലെ പൊന്നാനി താലൂക്കിലെ ആലങ്കോട് പഞ്ചായത്തിലെ കക്കിടിപ്പുറത്തു സ്ഥിതിചെയ്യുന്ന പുരാതനമായ ഒരു പ്രധാന ഹൈന്ദവക്ഷേത്രമാണ് അസുര മഹാകാളൻ ക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%85%E0%B4%B8%E0%B5%81%E0%B4%B0%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%95%E0%B4%BE%E0%B4%B3%E0%B5%BB_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "aadimoolam-shree-naagaraja-kshethram-alappuzha",
@@ -6588,10 +6716,18 @@
     "latitude": 9.2723,
     "longitude": 76.8537,
     "summary_en": "Bethel Marthoma Church is a documented Hindu temple dedicated to Hindu Deities in Kerala, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kerala, Kerala with Wikipedia and Wikidata (Q4897912) records.",
+    "historical_claim": "This is one of the oldest churches in Chengara established in AD 1978.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bethel_Marthoma_Church%2C_Chengara",
-    "official_url": "http://www.marthoma.in"
+    "official_url": "http://www.marthoma.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This is one of the oldest churches in Chengara established in AD 1978.",
+        "source_url": "https://en.wikipedia.org/wiki/Bethel_Marthoma_Church%2C_Chengara",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "aneekkara-poomala-bhagavathi-temple-kerala",
@@ -9164,10 +9300,18 @@
     "latitude": 12.048381,
     "longitude": 75.332744,
     "summary_en": "Padavil Shri Muthappan Madapura is a traditional Muthappan shrine located on the banks of the Kuppam River in Pariyaram panchayat near Taliparamba in Kannur district, Kerala. Dedicated to Sree Muthappan, the folk deity widely revered across North Malabar, the madappura hosts ritual Theyyam worship and community offerings.",
-    "historical_claim": "Documented in Malayalam Wikipedia as a riverside Muthappan madappura serving the Pariyaram and Taliparamba region of Kannur district.",
+    "historical_claim": "കേരളത്തിലെ ഒരു മുത്തപ്പൻ ക്ഷേത്രമാണ്‌ പടവിൽ ശ്രീ മുത്തപ്പൻ മടപ്പുര.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%9F%E0%B4%B5%E0%B4%BF%E0%B5%BD_%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80_%E0%B4%AE%E0%B5%81%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%BB_%E0%B4%AE%E0%B4%9F%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%81%E0%B4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "കേരളത്തിലെ ഒരു മുത്തപ്പൻ ക്ഷേത്രമാണ്‌ പടവിൽ ശ്രീ മുത്തപ്പൻ മടപ്പുര.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%9F%E0%B4%B5%E0%B4%BF%E0%B5%BD_%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80_%E0%B4%AE%E0%B5%81%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%BB_%E0%B4%AE%E0%B4%9F%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%81%E0%B4%B0",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "palan-pulayan-temple-pathanamthitta",
@@ -9460,10 +9604,18 @@
     "latitude": 10.165978,
     "longitude": 76.43525,
     "summary_en": "St. George Church, Kalady is a christian church in Kalady, Ernakulam district of Kerala.",
-    "historical_claim": "Documented Hindu temple in Kerala, Kerala with Wikipedia and Wikidata (Q24935841) records.",
+    "historical_claim": "Twenty priests and about seventy nuns work here, as well as in different missions around the world.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._George's_Church%2C_Kalady",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Twenty priests and about seventy nuns work here, as well as in different missions around the world.",
+        "source_url": "https://en.wikipedia.org/wiki/St._George's_Church%2C_Kalady",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "karat-shiva-temple-kerala",
@@ -9951,10 +10103,18 @@
     "latitude": 9.495101,
     "longitude": 76.321468,
     "summary_en": "Jain temple, Alleppey is a documented Hindu temple dedicated to Hindu Deities in Kerala, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kerala, Kerala with Wikipedia and Wikidata (Q24942449) records.",
+    "historical_claim": "The temple was built by members of the forty two Jain families brought from the Kutch district of Gujarat.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Jain_temple%2C_Alappuzha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built by members of the forty two Jain families brought from the Kutch district of Gujarat.",
+        "source_url": "https://en.wikipedia.org/wiki/Jain_temple%2C_Alappuzha",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "pattupurackal-bhagavathy-temple-kerala",
@@ -10720,10 +10880,18 @@
     "latitude": 9.68273,
     "longitude": 76.3752,
     "summary_en": "Kokkamangalam St. Thomas Church is a historic church in Kokkamangalam, Alappuzha district, Kerala, India.",
-    "historical_claim": "Documented Hindu temple in Alappuzha district, Kerala with Wikipedia and Wikidata (Q3595847) records.",
+    "historical_claim": "Thomas enshrined here was brought from Ortona in Italy by Pope John Paul II in November 1999.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Church%2C_Kokkamangalam",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Thomas enshrined here was brought from Ortona in Italy by Pope John Paul II in November 1999.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Church%2C_Kokkamangalam",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "chammanad-devi-temple-alappuzha",
@@ -10924,10 +11092,18 @@
     "latitude": 9.367,
     "longitude": 76.4755,
     "summary_en": "St.George Forane Church, Edathua is a church in Alappuzha, India.",
-    "historical_claim": "Documented Hindu temple in Alappuzha district, Kerala with Wikipedia and Wikidata (Q13110673) records.",
+    "historical_claim": "It is one of the pilgrimage centre in Kerala located at Edathua on the bank of Pamba River in Alappuzha District, Kerala.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._George_Forane_Church%2C_Edathua",
-    "official_url": "http://www.edathuachurch.in/"
+    "official_url": "http://www.edathuachurch.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the pilgrimage centre in Kerala located at Edathua on the bank of Pamba River in Alappuzha District, Kerala.",
+        "source_url": "https://en.wikipedia.org/wiki/St._George_Forane_Church%2C_Edathua",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-antony-s-church-paduvapuram-alappuzha",
@@ -11110,10 +11286,18 @@
     "latitude": 9.275833,
     "longitude": 76.586667,
     "summary_en": "Cheriyanad Sree Balasubrahmanya Swamy Temple is a Kaumara shrine located in Cheriyanad near Chengannur in Alappuzha district. Dedicated to Lord Balasubrahmanya, the temple follows Kerala tantric temple customs and celebrates Thaipooyam and annual utsavam.",
-    "historical_claim": "Recorded in Wikidata and Malayalam Wikipedia as Cheriyanad Sree Balasubrahmanya Swamy Kshetram, a historic Subrahmanya temple in Alappuzha district.",
+    "historical_claim": "കോഴഞ്ചേരി - മാവേലിക്കര പാതയിൽ ചെങ്ങന്നൂരിനും മാവേലിക്കരയ്ക്കും മധ്യേ പ്രധാനപാതയിലുള്ള പടനിലം ജങ്ഷനിൽ റോഡിനു പടിഞ്ഞാറുവശത്ത് ഈ ക്ഷേത്രം സ്ഥിതി ചെയ്യുന്നു.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q13112034",
-    "official_url": null
+    "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%9A%E0%B5%86%E0%B4%B1%E0%B4%BF%E0%B4%AF%E0%B4%A8%E0%B4%BE%E0%B4%9F%E0%B5%8D_%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80%E0%B4%AC%E0%B4%BE%E0%B4%B2%E0%B4%B8%E0%B5%81%E0%B4%AC%E0%B5%8D%E0%B4%B0%E0%B4%B9%E0%B5%8D%E0%B4%AE%E0%B4%A3%E0%B5%8D%E0%B4%AF%E0%B4%B8%E0%B5%8D%E0%B4%B5%E0%B4%BE%E0%B4%AE%E0%B5%80%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "കോഴഞ്ചേരി - മാവേലിക്കര പാതയിൽ ചെങ്ങന്നൂരിനും മാവേലിക്കരയ്ക്കും മധ്യേ പ്രധാനപാതയിലുള്ള പടനിലം ജങ്ഷനിൽ റോഡിനു പടിഞ്ഞാറുവശത്ത് ഈ ക്ഷേത്രം സ്ഥിതി ചെയ്യുന്നു.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%9A%E0%B5%86%E0%B4%B1%E0%B4%BF%E0%B4%AF%E0%B4%A8%E0%B4%BE%E0%B4%9F%E0%B5%8D_%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80%E0%B4%AC%E0%B4%BE%E0%B4%B2%E0%B4%B8%E0%B5%81%E0%B4%AC%E0%B5%8D%E0%B4%B0%E0%B4%B9%E0%B5%8D%E0%B4%AE%E0%B4%A3%E0%B5%8D%E0%B4%AF%E0%B4%B8%E0%B5%8D%E0%B4%B5%E0%B4%BE%E0%B4%AE%E0%B5%80%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "nalpathaneeswaram-sree-mahadeva-temple-alappuzha",
@@ -11269,10 +11453,18 @@
     "latitude": 9.231824,
     "longitude": 76.636461,
     "summary_en": "St. Bursouma's Orthodox Church is a christian church building in India.",
-    "historical_claim": "Documented Hindu temple in Alappuzha district, Kerala with Wikipedia and Wikidata (Q7587382) records.",
+    "historical_claim": "The parish was established in 1912, one of the first Malankara Orthodox Syrian churches established in the name of Mar Bursouma.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Bursouma's_Church%2C_Attuva",
-    "official_url": "http://www.stbursoumaschurch.com"
+    "official_url": "http://www.stbursoumaschurch.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The parish was established in 1912, one of the first Malankara Orthodox Syrian churches established in the name of Mar Bursouma.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Bursouma's_Church%2C_Attuva",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-mary-s-orthodox-cathedral-puthencavu-alappuzha",
@@ -11288,10 +11480,18 @@
     "latitude": 9.32068,
     "longitude": 76.6325,
     "summary_en": "St. Mary's Orthodox Cathedral, Puthencavu is a documented Hindu temple dedicated to Hindu Deities in Alappuzha district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Alappuzha district, Kerala with Wikipedia and Wikidata (Q7590373) records.",
+    "historical_claim": "Mary in 1793 ( malayalam year 969 Vrishchikam 19 ) by Mar Thoma VI.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Orthodox_Cathedral%2C_Puthencavu",
-    "official_url": "http://www.puthencavucathedral.com"
+    "official_url": "http://www.puthencavucathedral.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mary in 1793 ( malayalam year 969 Vrishchikam 19 ) by Mar Thoma VI.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Orthodox_Cathedral%2C_Puthencavu",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "old-syrian-church-chengannur-alappuzha",
@@ -11307,10 +11507,18 @@
     "latitude": 9.322683,
     "longitude": 76.605567,
     "summary_en": "Old Syrian Church, Chengannur is a documented Hindu temple dedicated to Hindu Deities in Alappuzha district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Alappuzha district, Kerala with Wikipedia and Wikidata (Q7156992) records.",
+    "historical_claim": "The temple is approached through a temple tower, built in Kerala style, and by passing a golden flagstaff, both of which are axial to the central shrine.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Old_Syrian_Church%2C_Chengannur",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Chengannur_Mahadeva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is approached through a temple tower, built in Kerala style, and by passing a golden flagstaff, both of which are axial to the central shrine.",
+        "source_url": "https://en.wikipedia.org/wiki/Chengannur_Mahadeva_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ramapuram-alappuzha-alappuzha",
@@ -11540,10 +11748,18 @@
     "latitude": 9.343044,
     "longitude": 76.5275,
     "summary_en": "Niranam Church is a documented Hindu temple dedicated to Hindu Deities in Pathanamthitta district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Pathanamthitta district, Kerala with Wikipedia and Wikidata (Q7039882) records.",
+    "historical_claim": "This temple is a classic example of the Dravidian style of architecture.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Niranam",
-    "official_url": "http://niranamchurch.com/"
+    "source_url": "https://en.wikipedia.org/wiki/Niranam_Thrikkapaleeswaram_Dakshinamurthy_Temple",
+    "official_url": "http://niranamchurch.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple is a classic example of the Dravidian style of architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Niranam_Thrikkapaleeswaram_Dakshinamurthy_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "parumala-church-st-peters-st-paul-orthodox-church-parumala-pathanamthitt",
@@ -11559,10 +11775,18 @@
     "latitude": 9.3247,
     "longitude": 76.5369,
     "summary_en": "Parumala Church(St Peters & St Paul Orthodox Church, Parumala) is a parish church of the Malankara Orthodox Syrian Church.",
-    "historical_claim": "Wikidata records temple inception circa 1895 CE (Q7141209).",
+    "historical_claim": "The temples of Lord Shiva are of great significance when inspecting temple architecture.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Peter_and_St._Paul's_Church%2C_Parumala",
-    "official_url": "http://www.parumalachurch.org"
+    "source_url": "https://en.wikipedia.org/wiki/Parumala_Valiya_Panayannarkavu_Devi_Temple",
+    "official_url": "http://www.parumalachurch.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temples of Lord Shiva are of great significance when inspecting temple architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Parumala_Valiya_Panayannarkavu_Devi_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sri-rama-temple-ramapuram-malappuram",
@@ -12209,10 +12433,18 @@
     "latitude": 9.456111,
     "longitude": 76.398333,
     "summary_en": "St. Joseph's Syro-Malabar Catholic Church, Chennamkary is a documented Hindu temple dedicated to Hindu Deities in Alappuzha district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Alappuzha district, Kerala with Wikipedia and Wikidata (Q28419194) records.",
+    "historical_claim": "Joseph in India and Asia was founded in Chennamkari in 1836 vide the decree of Pope Gregory XVI which was sent through H.E.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Joseph's_Church%2C_Chennamkary",
-    "official_url": "http://www.smcim.org/church/chennamkary/http://www.smcim.org/church/chennamkary"
+    "official_url": "http://www.smcim.org/church/chennamkary/http://www.smcim.org/church/chennamkary",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Joseph in India and Asia was founded in Chennamkari in 1836 vide the decree of Pope Gregory XVI which was sent through H.E.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Joseph's_Church%2C_Chennamkary",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "anaprampal-dharmasastha-temple-alappuzha",
@@ -12821,10 +13053,18 @@
     "latitude": 9.52032,
     "longitude": 76.318521,
     "summary_en": "St. Thomas Church, Thumpoly is a documented Hindu temple dedicated to Hindu Deities in Alappuzha district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Alappuzha district, Kerala with Wikipedia and Wikidata (Q108913326) records.",
+    "historical_claim": "Thumpolypally is the site of the first statue of Mary, mother of Jesus (enshrined c. 1580 ), to be venerated in India by local communities.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Church%2C_Thumpoly",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Thumpolypally is the site of the first statue of Mary, mother of Jesus (enshrined c. 1580 ), to be venerated in India by local communities.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Church%2C_Thumpoly",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "thirunvaya-siva-temple-malappuram",
@@ -12922,10 +13162,18 @@
     "latitude": 10.103,
     "longitude": 76.3572,
     "summary_en": "St. Mary's Church Thrikkunnathu is a documented Hindu temple dedicated to Hindu Deities in Aluva, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 1932 CE (Q55633797).",
+    "historical_claim": "The western side of the building was extended in 1964.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church_Thrikkunnathu",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The western side of the building was extended in 1964.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church_Thrikkunnathu",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-mary-s-church-angamaly-angamaly",
@@ -12941,10 +13189,18 @@
     "latitude": 10.1906,
     "longitude": 76.3828,
     "summary_en": "St. Mary's Church, Angamaly is a documented Hindu temple dedicated to Hindu Deities in Angamaly, Kerala.",
-    "historical_claim": "Documented Hindu temple in Angamaly, Kerala with Wikipedia and Wikidata (Q107176627) records.",
+    "historical_claim": "Anquetil Du Perron, who visited Malabar in the eighteenth century, gives the following list and description of churches in Angamaly in the country of the Velutha Thavali ruler:",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Jacobite_Soonoro_Cathedral%2C_Angamaly",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Anquetil Du Perron, who visited Malabar in the eighteenth century, gives the following list and description of churches in Angamaly in the country of the Velutha Thavali ruler:",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Jacobite_Soonoro_Cathedral%2C_Angamaly",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "aluvamkudi-sree-mahadeva-temple-pathanamthitta",
@@ -13265,10 +13521,18 @@
     "latitude": 9.754559,
     "longitude": 76.56467,
     "summary_en": "Marth Mariyam Major Archiepiscopal Church is a documented Hindu temple dedicated to Mary in Kottayam district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kottayam district, Kerala with Wikipedia and Wikidata (Q2320627) records.",
+    "historical_claim": "Christians have lived in Kuravilangad since the 1st century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Marth_Mariam_Syro-Malabar_Church%2C_Kuravilangad",
-    "official_url": "http://kuravilangadpally.com/"
+    "official_url": "http://kuravilangadpally.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Christians have lived in Kuravilangad since the 1st century.",
+        "source_url": "https://en.wikipedia.org/wiki/Marth_Mariam_Syro-Malabar_Church%2C_Kuravilangad",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "panamattom-devi-temple-kottayam",
@@ -13515,10 +13779,18 @@
     "latitude": 9.597535,
     "longitude": 76.510115,
     "summary_en": "St. Mary's Orthodox Church, Kottayam is a documented Hindu temple dedicated to Hindu Deities in Kottayam district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kottayam district, Kerala with Wikipedia and Wikidata (Q6434314) records.",
+    "historical_claim": "It is said that two worship places were not permitted in a single village and thus the king had to divide the village into two so that both the churches could exist.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Orthodox_Church%2C_Kottayam",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is said that two worship places were not permitted in a single village and thus the king had to divide the village into two so that both the churches could exist.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Orthodox_Church%2C_Kottayam",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "manarcad-church-manarcaud",
@@ -13534,10 +13806,18 @@
     "latitude": 9.599722,
     "longitude": 76.584444,
     "summary_en": "Manarcad Church is a documented Hindu temple dedicated to Mary in Manarcaud, Kerala.",
-    "historical_claim": "Documented Hindu temple in Manarcaud, Kerala with Wikipedia and Wikidata (Q6746960) records.",
+    "historical_claim": "It is the home to one of the holiest relics among the 1064 Malankara churches, a small piece of Mother Mary 's belt, called the Holy Soonoro.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Jacobite_Syrian_Cathedral%2C_Manarcad",
-    "official_url": "http://manarcadstmaryschurch.org/"
+    "official_url": "http://manarcadstmaryschurch.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is the home to one of the holiest relics among the 1064 Malankara churches, a small piece of Mother Mary 's belt, called the Holy Soonoro.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Jacobite_Syrian_Cathedral%2C_Manarcad",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "thalikkunu-shiva-temple-kozhikode",
@@ -13637,10 +13917,18 @@
     "latitude": 9.551944,
     "longitude": 76.567222,
     "summary_en": "St. George Orthodox Church, Puthuppally is a documented Hindu temple dedicated to Hindu Deities in Kottayam district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kottayam district, Kerala with Wikipedia and Wikidata (Q13113312) records.",
+    "historical_claim": "The procession passes through Kuttenchirapaddy, Nilackal pallypaddy and reaches the \"Kurisin Thotty\" at Puthuppally junction, where prayers are held, reaches Puthuppally pally at about 9 PM and ends with prayers and blessing.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._George_Orthodox_Church%2C_Puthuppally",
-    "official_url": "http://www.puthuppallypally.in/"
+    "official_url": "http://www.puthuppallypally.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The procession passes through Kuttenchirapaddy, Nilackal pallypaddy and reaches the \"Kurisin Thotty\" at Puthuppally junction, where prayers are held, reaches Puthuppally pally at about 9 PM and ends with prayers and blessing.",
+        "source_url": "https://en.wikipedia.org/wiki/St._George_Orthodox_Church%2C_Puthuppally",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "thaliyil-mahadeva-temple-kottayam",
@@ -13806,10 +14094,18 @@
     "latitude": 9.796354,
     "longitude": 76.660023,
     "summary_en": "Ramapuram Church is a church building in Kottayam district, India.",
-    "historical_claim": "Documented Hindu temple in Kottayam district, Kerala with Wikipedia and Wikidata (Q20583197) records.",
+    "historical_claim": "In 2009, the final notification of the Kerala government came declaring both the churches as monuments.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Saint_Augustine's_Forane_Church%2C_Ramapuram",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 2009, the final notification of the Kerala government came declaring both the churches as monuments.",
+        "source_url": "https://en.wikipedia.org/wiki/Saint_Augustine's_Forane_Church%2C_Ramapuram",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "puliyannoor-mahadeva-temple-kottayam-kottayam",
@@ -13983,10 +14279,18 @@
     "latitude": 9.667222,
     "longitude": 76.538056,
     "summary_en": "St. Mary's Church Athirampuzha is a church building in Kottayam district, India.",
-    "historical_claim": "Wikidata records temple inception circa 835 CE (Q13115153).",
+    "historical_claim": "Mary is built in the American architectural style.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Forane_Church%2C_Athirampuzha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mary is built in the American architectural style.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Forane_Church%2C_Athirampuzha",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kumaranalloor-karthyayani-devi-temple-kottayam",
@@ -14056,10 +14360,18 @@
     "latitude": 9.651389,
     "longitude": 76.422778,
     "summary_en": "St. Mary's Church, Vechoor is a documented Hindu temple dedicated to Hindu Deities in Kottayam district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kottayam district, Kerala with Wikipedia and Wikidata (Q16137641) records.",
+    "historical_claim": "Mary believed to be a true copy of St.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Vechoor",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mary believed to be a true copy of St.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Vechoor",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ramapuram-sree-rama-temple-kottayam",
@@ -14565,10 +14877,18 @@
     "latitude": 9.951614,
     "longitude": 76.357798,
     "summary_en": "Karingachira Church is a documented Hindu temple dedicated to Hindu Deities in Kochi, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kochi, Kerala with Wikipedia and Wikidata (Q6371037) records.",
+    "historical_claim": "The Katthanar ( Vicar ) of Karingachira was considered the representative of the Nasarani community of the erstwhile Cochin State.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._George_Jacobite_Syrian_Cathedral%2C_Karingachira",
-    "official_url": "http://www.stgeorgecathedral.in"
+    "official_url": "http://www.stgeorgecathedral.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Katthanar ( Vicar ) of Karingachira was considered the representative of the Nasarani community of the erstwhile Cochin State.",
+        "source_url": "https://en.wikipedia.org/wiki/St._George_Jacobite_Syrian_Cathedral%2C_Karingachira",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kadamattom-church-ernakulam",
@@ -14584,10 +14904,18 @@
     "latitude": 9.9775,
     "longitude": 76.49833,
     "summary_en": "Kadamattom Church is a documented Hindu temple dedicated to Hindu Deities in Ernakulam district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Ernakulam district, Kerala with Wikipedia and Wikidata (Q6345066) records.",
+    "historical_claim": "In 2002 this Diocese divided into Two Kandanad (E) and Kandanad (W).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._George_Orthodox_Syrian_Church%2C_Kadamattom",
-    "official_url": "http://kadamattompally.in/"
+    "official_url": "http://kadamattompally.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 2002 this Diocese divided into Two Kandanad (E) and Kandanad (W).",
+        "source_url": "https://en.wikipedia.org/wiki/St._George_Orthodox_Syrian_Church%2C_Kadamattom",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-francis-church-ernakulam",
@@ -14603,10 +14931,18 @@
     "latitude": 9.965927,
     "longitude": 76.241078,
     "summary_en": "St. Francis Church is a documented Hindu temple dedicated to Hindu Deities in Ernakulam district, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 1503 CE (Q3595372).",
+    "historical_claim": "Francisco de Almeida, the Portuguese viceroy, was allowed, in 1506, by the Raja of Cochin to reconstruct wooden buildings in stone and masonry.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Church_of_Saint_Francis%2C_Kochi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Francisco de Almeida, the Portuguese viceroy, was allowed, in 1506, by the Raja of Cochin to reconstruct wooden buildings in stone and masonry.",
+        "source_url": "https://en.wikipedia.org/wiki/Church_of_Saint_Francis%2C_Kochi",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "cherai-gowreeshwara-temple-ernakulam",
@@ -14669,10 +15005,18 @@
     "latitude": 9.878,
     "longitude": 76.487,
     "summary_en": "Rajadhiraja St. Mary's Jacobite Syrian Cathedral is a documented Hindu temple dedicated to Hindu Deities in Piravom, Kerala.",
-    "historical_claim": "Documented Hindu temple in Piravom, Kerala with Wikipedia and Wikidata (Q3183197) records.",
+    "historical_claim": "It is a pilgrimage center for Syrian Christians in Kerala.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Orthodox_Syrian_Cathedral%2C_Piravom",
-    "official_url": "https://www.piravomvaliyapally.org/"
+    "official_url": "https://www.piravomvaliyapally.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is a pilgrimage center for Syrian Christians in Kerala.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Orthodox_Syrian_Cathedral%2C_Piravom",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "dakshina-mookambika-temple-north-paravur-ernakulam",
@@ -14716,10 +15060,18 @@
     "latitude": 10.167483,
     "longitude": 76.182809,
     "summary_en": "Basilica of Our Lady of Snow, Pallippuram is a documented Hindu temple dedicated to Hindu Deities in Ernakulam district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Ernakulam district, Kerala with Wikipedia and Wikidata (Q4867363) records.",
+    "historical_claim": "The Portuguese built a fort at Pallipuram as a watchtower in 1503.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Snows%2C_Pallippuram",
-    "official_url": "https://www.manjumathabasilica.org"
+    "official_url": "https://www.manjumathabasilica.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Portuguese built a fort at Pallipuram as a watchtower in 1503.",
+        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Snows%2C_Pallippuram",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "vasudevapuram-krishna-temple-kottayam",
@@ -14810,10 +15162,18 @@
     "latitude": 9.95167,
     "longitude": 76.3386,
     "summary_en": "Thamaramkulangara Sree Dharma Sastha Temple is a well-known Ayyappa shrine located in the historic royal town of Thrippunithura in Kochi, Ernakulam district. Situated in a traditional Kerala temple compound, it draws devotees from across Greater Kochi, especially during the Mandala-Makaravilakku pilgrimage season. Local tradition links the consecrated presence of Dharma Sastha here with the famous Chamravattom Sastha temple in Malappuram district.",
-    "historical_claim": "Local oral tradition and Kerala temple accounts associate the deity's consecration at Thrippunithura with the ancient Chamravattom Sastha shrine.",
+    "historical_claim": "ഐതിഹ്യമനുസരിച്ച് ഈ ക്ഷേത്രത്തിലെ പ്രതിഷ്ഠ മലപ്പുറം ജില്ലയിലെ പ്രസിദ്ധമായ ചമ്രവട്ടം ക്ഷേത്രത്തിലെ പ്രതിഷ്ഠ തന്നെയാണ്.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Thamaramkulangara_Sree_Dharma_Sastha_Temple",
-    "official_url": null
+    "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%A4%E0%B4%BE%E0%B4%AE%E0%B4%B0%E0%B4%82%E0%B4%95%E0%B5%81%E0%B4%B3%E0%B4%99%E0%B5%8D%E0%B4%99%E0%B4%B0_%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80_%E0%B4%A7%E0%B5%BC%E0%B4%AE%E0%B4%B6%E0%B4%BE%E0%B4%B8%E0%B5%8D%E0%B4%A4%E0%B4%BE_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ഐതിഹ്യമനുസരിച്ച് ഈ ക്ഷേത്രത്തിലെ പ്രതിഷ്ഠ മലപ്പുറം ജില്ലയിലെ പ്രസിദ്ധമായ ചമ്രവട്ടം ക്ഷേത്രത്തിലെ പ്രതിഷ്ഠ തന്നെയാണ്.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%A4%E0%B4%BE%E0%B4%AE%E0%B4%B0%E0%B4%82%E0%B4%95%E0%B5%81%E0%B4%B3%E0%B4%99%E0%B5%8D%E0%B4%99%E0%B4%B0_%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80_%E0%B4%A7%E0%B5%BC%E0%B4%AE%E0%B4%B6%E0%B4%BE%E0%B4%B8%E0%B5%8D%E0%B4%A4%E0%B4%BE_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-george-s-syro-malabar-church-puthenpally-ernakulam",
@@ -15097,10 +15457,18 @@
     "latitude": 10.0219,
     "longitude": 76.3053,
     "summary_en": "St. George's Catholic Forane Church is a syro-Malabar church in Kochi, India.",
-    "historical_claim": "Wikidata records temple inception circa 2015 CE (Q13110366).",
+    "historical_claim": "It is considered as Asia's largest shrine dedicated to Saint George, about five million people visit it every year.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._George's_Syro-Malabar_Forane_Church%2C_Edappally",
-    "official_url": "http://www.edappallystgeorge.org/"
+    "official_url": "http://www.edappallystgeorge.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is considered as Asia's largest shrine dedicated to Saint George, about five million people visit it every year.",
+        "source_url": "https://en.wikipedia.org/wiki/St._George's_Syro-Malabar_Forane_Church%2C_Edappally",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "nandanar-temple-munthur-ernakulam",
@@ -15143,10 +15511,18 @@
     "latitude": 9.875556,
     "longitude": 76.264444,
     "summary_en": "Kannamaly Church, Ernakulam is a church building in Ernakulam district, India.",
-    "historical_claim": "Documented Hindu temple in Ernakulam district, Kerala with Wikipedia and Wikidata (Q13110939) records.",
+    "historical_claim": "This changed in 1873, when Kannamaly was established as an independent parish.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_Antony's_Forane_Church%2C_Kannamaly",
-    "official_url": "https://kannamalychurch.com/"
+    "official_url": "https://kannamalychurch.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This changed in 1873, when Kannamaly was established as an independent parish.",
+        "source_url": "https://en.wikipedia.org/wiki/St_Antony's_Forane_Church%2C_Kannamaly",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "aaameda-temple-ernakulam",
@@ -15317,10 +15693,18 @@
     "latitude": 9.954722,
     "longitude": 76.567935,
     "summary_en": "St. Mary's Church, Marady is a documented Hindu temple dedicated to Hindu Deities in Muvattupuzha, Kerala.",
-    "historical_claim": "Documented Hindu temple in Muvattupuzha, Kerala with Wikipedia and Wikidata (Q53936889) records.",
+    "historical_claim": "The construction was completed on 1867 (1042 ME) as a result of the collective activity of 70 families in Marady and nearby.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Marady",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The construction was completed on 1867 (1042 ME) as a result of the collective activity of 70 families in Marady and nearby.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Marady",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "neduvelil-bhagavati-temple-ernakulam",
@@ -15690,10 +16074,18 @@
     "latitude": 8.970278,
     "longitude": 76.669722,
     "summary_en": "St Antony's Church, Kanjiracode is a documented Hindu temple dedicated to Hindu Deities in Kollam district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kollam district, Kerala with Wikipedia and Wikidata (Q17020697) records.",
+    "historical_claim": "Antony's was originally built and blessed in the name of Saint Lucia by the administrator of Cochin diocese.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_Antony's_Church%2C_Kanjiracode",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Antony's was originally built and blessed in the name of Saint Lucia by the administrator of Cochin diocese.",
+        "source_url": "https://en.wikipedia.org/wiki/St_Antony's_Church%2C_Kanjiracode",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "valiya-koonambaikulam-temple-kollam",
@@ -15737,10 +16129,18 @@
     "latitude": 8.995333,
     "longitude": 76.523219,
     "summary_en": "Kovilthottam Church is a documented Hindu temple dedicated to Andrew the Apostle in Kollam district, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 1779 CE (Q6434889).",
+    "historical_claim": "It was rebuilt in 1779 by the Franciscan missionary Father Yovakim de Santiago.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_Andrew's_Church%2C_Kovilthottam",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was rebuilt in 1779 by the Franciscan missionary Father Yovakim de Santiago.",
+        "source_url": "https://en.wikipedia.org/wiki/St_Andrew's_Church%2C_Kovilthottam",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kottukal-cave-temple-kollam",
@@ -15840,10 +16240,18 @@
     "latitude": 9.002222,
     "longitude": 76.634444,
     "summary_en": "St. Elijah Orthodox Syrian Church, Koduvila is a documented Hindu temple dedicated to Hindu Deities in Kollam district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kollam district, Kerala with Wikipedia and Wikidata (Q7593025) records.",
+    "historical_claim": "Its construction is a blend of ancient and modern architecture, with the installation of the main door on 13 September 2009 by Zachariah Mar Anthonios.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Elijah_Orthodox_Syrian_Church%2C_Koduvila",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Its construction is a blend of ancient and modern architecture, with the installation of the main door on 13 September 2009 by Zachariah Mar Anthonios.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Elijah_Orthodox_Syrian_Church%2C_Koduvila",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "pulimukham-devi-temple-kollam",
@@ -16368,10 +16776,18 @@
     "latitude": 8.9815,
     "longitude": 76.60858,
     "summary_en": "Dutch Church, Munroe Island is a documented Hindu temple dedicated to Hindu Deities in Kollam district, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 1878 CE (Q23018895).",
+    "historical_claim": "It is a good example for the communal harmony existing in Munroe Island in God's own Country (Kerala).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Dutch_Church%2C_Munroe_Island",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is a good example for the communal harmony existing in Munroe Island in God's own Country (Kerala).",
+        "source_url": "https://en.wikipedia.org/wiki/Dutch_Church%2C_Munroe_Island",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kulathupuzha-sastha-temple-kollam",
@@ -17017,10 +17433,18 @@
     "latitude": 10.265226,
     "longitude": 76.346026,
     "summary_en": "St. Mary's Syro-Malabar Catholic Church, Koratty is a documented Hindu temple dedicated to Hindu Deities in Thrissur district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Thrissur district, Kerala with Wikipedia and Wikidata (Q6431444) records.",
+    "historical_claim": "But the Thampuratty (the queen), the ruler of the Koratty Swaroopam, bravely led Kaimal's army and won the battle, as she was so shook by the death of Kochu Vareeth.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Syro-Malabar_Catholic_Church%2C_Koratty",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "But the Thampuratty (the queen), the ruler of the Koratty Swaroopam, bravely led Kaimal's army and won the battle, as she was so shook by the death of Kochu Vareeth.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Syro-Malabar_Catholic_Church%2C_Koratty",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-antony-s-church-pazhuvil-thrissur",
@@ -17036,10 +17460,18 @@
     "latitude": 10.416967,
     "longitude": 76.156884,
     "summary_en": "St. Antony's Church, Pazhuvil is a syro-Malabar church in Thrissur, Kerala.",
-    "historical_claim": "Wikidata records temple inception in the 10th century CE (Q7157002).",
+    "historical_claim": "The origin of Thattil family in Thrissur is linked with one of the army Chief of The King of Kochi.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Antony's_Church%2C_Pazhuvil",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The origin of Thattil family in Thrissur is linked with one of the army Chief of The King of Kochi.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Antony's_Church%2C_Pazhuvil",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "trithala-maha-siva-temple-palakkad",
@@ -17214,10 +17646,18 @@
     "latitude": 10.5825,
     "longitude": 76.0319,
     "summary_en": "St. Thomas Syro-Malabar Catholic Church, Palayur is a documented Hindu temple dedicated to Hindu Deities in Thrissur district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Thrissur district, Kerala with Wikipedia and Wikidata (Q7591995) records.",
+    "historical_claim": "It is part of the Ēḻarappaḷḷikaḷ (seven major churches) that he established in India, the others being at Cranganore, Kokkamangalam, Kottakkavu, Kollam, Niranam, Chayal (Nilackal).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Syro-Malabar_Church%2C_Palayur",
-    "official_url": "https://stthomaschurchpalayoor.com/"
+    "official_url": "https://stthomaschurchpalayoor.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is part of the Ēḻarappaḷḷikaḷ (seven major churches) that he established in India, the others being at Cranganore, Kokkamangalam, Kottakkavu, Kollam, Niranam, Chayal (Nilackal).",
+        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Syro-Malabar_Church%2C_Palayur",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sringapuram-mahadeva-temple-thrissur",
@@ -17261,10 +17701,18 @@
     "latitude": 10.199246,
     "longitude": 76.237349,
     "summary_en": "St Thoma's Church, Thuruthur is a documented Hindu temple dedicated to Hindu Deities in Thrissur district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Thrissur district, Kerala with Wikipedia and Wikidata (Q7595518) records.",
+    "historical_claim": "Thuruthur is a small hill also known as Mount Sinai by the early Jews who came to Crangannore from the Middle East for the spice trade.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_Thomas'_Church%2C_Thuruthur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Thuruthur is a small hill also known as Mount Sinai by the early Jews who came to Crangannore from the Middle East for the spice trade.",
+        "source_url": "https://en.wikipedia.org/wiki/St_Thomas'_Church%2C_Thuruthur",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "jain-temple-kidanganad-wayanad",
@@ -17280,10 +17728,18 @@
     "latitude": 11.660196,
     "longitude": 76.250588,
     "summary_en": "Jain Temple, Kidanganad is a 13th to 14th-century Jain temple.",
-    "historical_claim": "Wikidata records temple inception in the 15th century CE (Q13113602).",
+    "historical_claim": "The temple was an important Jain center until, the temple was invaded and later used it to keep his battery (ammunition store) by Tipu Sultan, of Kingdom of Mysore, in the 18th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Jain_Temple%2C_Kidanganad",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was an important Jain center until, the temple was invaded and later used it to keep his battery (ammunition store) by Tipu Sultan, of Kingdom of Mysore, in the 18th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Jain_Temple%2C_Kidanganad",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-joseph-s-church-kodakkara-thrissur",
@@ -17345,10 +17801,18 @@
     "latitude": 10.268611,
     "longitude": 76.296667,
     "summary_en": "St. Francis Xavier's Church, Sampaloor is a documented Hindu temple dedicated to Francis Xavier in Thrissur district, Kerala.",
-    "historical_claim": "Documented Hindu temple in Thrissur district, Kerala with Wikipedia and Wikidata (Q20584149) records.",
+    "historical_claim": "It is situated along Palayamparambu Road, at Sampaloor, Mala in Thrissur district of the south Indian state of Kerala.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier's_Church%2C_Sampaloor",
-    "official_url": "https://sampaloorchurch.org"
+    "official_url": "https://sampaloorchurch.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is situated along Palayamparambu Road, at Sampaloor, Mala in Thrissur district of the south Indian state of Kerala.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier's_Church%2C_Sampaloor",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "thruppekkulam-shiva-kshethram-thrissur",
@@ -19121,10 +19585,18 @@
     "latitude": 9.6611,
     "longitude": 76.3004,
     "summary_en": "St. Andrew's Basilica, Arthunkal is a documented Hindu temple dedicated to Hindu Deities in Arthungal, Kerala.",
-    "historical_claim": "Documented Hindu temple in Arthungal, Kerala with Wikipedia and Wikidata (Q13110190) records.",
+    "historical_claim": "It was constructed by Portuguese missionaries in the 16th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Andrew's_Basilica%2C_Arthunkal",
-    "official_url": "http://www.arthunkalbasilica.com/"
+    "official_url": "http://www.arthunkalbasilica.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was constructed by Portuguese missionaries in the 16th century.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Andrew's_Basilica%2C_Arthunkal",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-marys-jacobite-syrian-cathedral-kuruppampady-kothamangalam",
@@ -19140,10 +19612,18 @@
     "latitude": 10.111,
     "longitude": 76.5218,
     "summary_en": "St. Marys Jacobite Syrian Cathedral, Kuruppampady is a documented Hindu temple dedicated to Hindu Deities in Kothamangalam, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kothamangalam, Kerala with Wikipedia and Wikidata (Q7590572) records.",
+    "historical_claim": "Gheevarghese Cor Episcopa, Athumkal, in his book \"Kuruppampady palliyude Charithram\" - page 23).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Jacobite_Syrian_Cathedral%2C_Kuruppampady",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Gheevarghese Cor Episcopa, Athumkal, in his book \"Kuruppampady palliyude Charithram\" - page 23).",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Jacobite_Syrian_Cathedral%2C_Kuruppampady",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "jagannath-temple-thalassery-kannur",
@@ -19187,10 +19667,18 @@
     "latitude": 11.7475,
     "longitude": 75.485833,
     "summary_en": "St John's Anglican Church, Thalassery is a church building in Kannur district, India.",
-    "historical_claim": "Wikidata records temple inception circa 1869 CE (Q13115157).",
+    "historical_claim": "A small group of GSBs migrated from Goa settled in Tellichery (Thalassery) in the latter half of 17th century and early part of 18th century.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q13115157",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Sri_Lakshmi_Narasimha_Temple%2C_Thalassery",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A small group of GSBs migrated from Goa settled in Tellichery (Thalassery) in the latter half of 17th century and early part of 18th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Sri_Lakshmi_Narasimha_Temple%2C_Thalassery",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kadachira-sri-thrikkapalam-siva-temple-kannur",
@@ -19752,10 +20240,18 @@
     "latitude": 10.598221,
     "longitude": 76.091494,
     "summary_en": "St. Thomas Church Mattom is a syro-Malabar church in Thrissur, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 140 CE (Q122154282).",
+    "historical_claim": "Founded in 140 A.D., it is one of the oldest churches in India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Forane_Church%2C_Mattom",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Founded in 140 A.D., it is one of the oldest churches in India.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Forane_Church%2C_Mattom",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "thali-siva-temple-varavur-thrissur",
@@ -19959,10 +20455,18 @@
     "latitude": 8.50921,
     "longitude": 76.95229,
     "summary_en": "Mateer Memorial Church is a documented Hindu temple dedicated to Hindu Deities in Thiruvananthapuram, Kerala.",
-    "historical_claim": "Documented Hindu temple in Thiruvananthapuram, Kerala with Wikipedia and Wikidata (Q6786368) records.",
+    "historical_claim": "Samuel Mateer went to England in 1891 on leave, and died in Hastings on 24 December 1893.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mateer_Memorial_Church",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Samuel Mateer went to England in 1891 on leave, and died in Hastings on 24 December 1893.",
+        "source_url": "https://en.wikipedia.org/wiki/Mateer_Memorial_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-mary-queen-of-peace-basilica-thiruvananthapuram",
@@ -19978,10 +20482,18 @@
     "latitude": 8.503,
     "longitude": 76.95,
     "summary_en": "St. Mary, Queen of Peace Basilica is a church in Kerala, Republic of India.",
-    "historical_claim": "Documented Hindu temple in Thiruvananthapuram, Kerala with Wikipedia and Wikidata (Q7590460) records.",
+    "historical_claim": "Kerala Minister for Law, Sports and Youth Affairs M.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary%2C_Queen_of_Peace_Basilica",
-    "official_url": "http://www.malankaracatholicchurch.net"
+    "official_url": "http://www.malankaracatholicchurch.net",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kerala Minister for Law, Sports and Youth Affairs M.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary%2C_Queen_of_Peace_Basilica",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-theresa-of-lisieux-catholic-church-vellayambalam-thiruvananthapuram",
@@ -19997,10 +20509,18 @@
     "latitude": 8.51358,
     "longitude": 76.962164,
     "summary_en": "St. Theresa of Lisieux Catholic Church, Vellayambalam is a documented Hindu temple dedicated to Hindu Deities in Thiruvananthapuram, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 2004 CE (Q7591847).",
+    "historical_claim": "Gladin also has the duties of being the Judicial Vicar, Archdiocese of Trivandrum.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Theresa_of_Lisieux_Catholic_Church%2C_Vellayambalam",
-    "official_url": "http://www.vellayambalamparish.org/"
+    "official_url": "http://www.vellayambalamparish.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Gladin also has the duties of being the Judicial Vicar, Archdiocese of Trivandrum.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Theresa_of_Lisieux_Catholic_Church%2C_Vellayambalam",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-xavier-s-church-peyad-thiruvananthapuram",
@@ -20016,10 +20536,18 @@
     "latitude": 8.511944,
     "longitude": 77.011389,
     "summary_en": "St. Xavier's Church, Peyad is a documented Hindu temple dedicated to Hindu Deities in Thiruvananthapuram, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 2006 CE (Q7592170).",
+    "historical_claim": "Rev.Fr.John Damisien, the father of Neyyattinkara mission, founded in 1901, founded Kundamanbhagam Mission which was under control of the parish of Palayam.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Xavier's_Church%2C_Peyad",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Rev.Fr.John Damisien, the father of Neyyattinkara mission, founded in 1901, founded Kundamanbhagam Mission which was under control of the parish of Palayam.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Xavier's_Church%2C_Peyad",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-joseph-s-syro-malabar-catholic-church-meenkunnam-meenkunnam",
@@ -20035,10 +20563,18 @@
     "latitude": 9.928889,
     "longitude": 76.576667,
     "summary_en": "St. Joseph's Syro-Malabar Catholic Church, Meenkunnam is a church in Muvattupuzha, India.",
-    "historical_claim": "Documented Hindu temple in Meenkunnam, Kerala with Wikipedia and Wikidata (Q18210394) records.",
+    "historical_claim": "It was founded by Venerable Mar Varghese Payyappilly Palakkappilly in 1921.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Joseph's_Syro-Malabar_Church%2C_Meenkunnam",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was founded by Venerable Mar Varghese Payyappilly Palakkappilly in 1921.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Joseph's_Syro-Malabar_Church%2C_Meenkunnam",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "njettayil-annapoorneswari-temple-thanneermukkom-grama-panchayat",
@@ -20073,10 +20609,18 @@
     "latitude": 11.659272,
     "longitude": 76.167622,
     "summary_en": "St. Marys Church Meenangadi is a documented Hindu temple dedicated to Hindu Deities in Meenangadi Grama Panchayat, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 1991 CE (Q17010924).",
+    "historical_claim": "In 1958, a caucus excluded some parishioners from holy sacraments and forced them to move to other parishes for their sacraments.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Meenangadi",
-    "official_url": "http://www.stmaryssoonorochurch.com/"
+    "official_url": "http://www.stmaryssoonorochurch.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1958, a caucus excluded some parishioners from holy sacraments and forced them to move to other parishes for their sacraments.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Meenangadi",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "madakkattu-temple-vechoor-grama-panchayat",
@@ -20187,10 +20731,18 @@
     "latitude": 12.152761,
     "longitude": 75.20976,
     "summary_en": "Chamakkavu at Vellur near Payyannur in Kannur district is a historic sacred grove (kavu) dedicated to Chamakkavilamma, revered as the presiding deity of the village's Theyyam rituals and identified with Madayikkavilamma (Thiruvarkkattamma). Once spanning over eleven acres of dense sacred woodland, it remains an active centre of North Malabar Shakta and Theyyam worship.",
-    "historical_claim": "Local historical tradition dates Chamakkavu to around 400 years ago, linking its foundation to the Periyattu Tharavadu and the 500-year-old Vellur Nalpathiradi Kalari.",
+    "historical_claim": "കണ്ണൂർ ജില്ലയിലെ പയ്യന്നൂരിനടുത്തുള്ള വെള്ളൂർ ഗ്രാമത്തിൽ സ്ഥിതി ചെയ്യുന്ന ഒരു പ്രസിദ്ധ കാവാണു് ചാമക്കാവു്.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%9A%E0%B4%BE%E0%B4%AE%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%BE%E0%B4%B5%E0%B5%8D",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "കണ്ണൂർ ജില്ലയിലെ പയ്യന്നൂരിനടുത്തുള്ള വെള്ളൂർ ഗ്രാമത്തിൽ സ്ഥിതി ചെയ്യുന്ന ഒരു പ്രസിദ്ധ കാവാണു് ചാമക്കാവു്.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%9A%E0%B4%BE%E0%B4%AE%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%BE%E0%B4%B5%E0%B5%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "cherakulangara-temple-vechoor-grama-panchayat",
@@ -20396,10 +20948,18 @@
     "latitude": 9.42067,
     "longitude": 76.9664,
     "summary_en": "Mar Thoma Sleeha Church Thulappally is a documented Hindu temple dedicated to Thomas the Apostle in Thulappally, Kerala.",
-    "historical_claim": "Documented Hindu temple in Thulappally, Kerala with Wikipedia and Wikidata (Q18127828) records.",
+    "historical_claim": "Unit of the parish the people of Pampavalley made the longest Rubberized Road in Asia, two large bridges across the rivers Pampa and Azhuta, built many small bridges etc.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mar_Thoma_Sleeha_Syro-Malabar_Church%2C_Thulappally",
-    "official_url": "http://www.smcim.org/church/nilackal/"
+    "official_url": "http://www.smcim.org/church/nilackal/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Unit of the parish the people of Pampavalley made the longest Rubberized Road in Asia, two large bridges across the rivers Pampa and Azhuta, built many small bridges etc.",
+        "source_url": "https://en.wikipedia.org/wiki/Mar_Thoma_Sleeha_Syro-Malabar_Church%2C_Thulappally",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "koottummel-temple-vaikom-taluk",
@@ -20434,10 +20994,18 @@
     "latitude": 10.0479,
     "longitude": 76.2625,
     "summary_en": "St. Francis Xavier's Church, Pizhala is a documented Hindu temple dedicated to Hindu Deities in Pizhala, Kerala.",
-    "historical_claim": "Documented Hindu temple in Pizhala, Kerala with Wikipedia and Wikidata (Q18515480) records.",
+    "historical_claim": "Joseph Moonjappilly was the vicar during this period",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier's_Church%2C_Pizhala",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Joseph Moonjappilly was the vicar during this period",
+        "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier's_Church%2C_Pizhala",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "pallom-st-paul-s-church-pallam-block-panchayat",
@@ -20472,10 +21040,18 @@
     "latitude": 10.521,
     "longitude": 76.218,
     "summary_en": "Our Lady of Dolours Basilica is a documented Hindu temple dedicated to Hindu Deities in Thrissur, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 1925 CE (Q3595219).",
+    "historical_claim": "Supported by pillars on all four sides, the dome is decorated externally with ornamental architectural elements and stained-glass windows.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Dolours%2C_Thrissur",
-    "official_url": "http://www.doloursbasilica.com"
+    "official_url": "http://www.doloursbasilica.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Supported by pillars on all four sides, the dome is decorated externally with ornamental architectural elements and stained-glass windows.",
+        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Dolours%2C_Thrissur",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sacred-heart-forane-church-kozhikode",
@@ -20491,10 +21067,18 @@
     "latitude": 11.363777,
     "longitude": 76.009386,
     "summary_en": "Sacred Heart Forane Church is a documented Hindu temple dedicated to Hindu Deities in Kozhikode, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 1944 CE (Q129845).",
+    "historical_claim": "It is a foranes in the Diocese of Thamarassery, constituting 14 parishes.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Sacred_Heart_Forane_Church%2C_Thiruvambady",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is a foranes in the Diocese of Thamarassery, constituting 14 parishes.",
+        "source_url": "https://en.wikipedia.org/wiki/Sacred_Heart_Forane_Church%2C_Thiruvambady",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "amalotbhava-mata-church-pullichira-kollam",
@@ -20849,10 +21433,18 @@
     "latitude": 10.183333,
     "longitude": 76.5,
     "summary_en": "Saint Thomas Syro-Malabar Catholic Church, Malayattoor is a documented Hindu temple dedicated to Thomas the Apostle in Malayattoor, Kerala.",
-    "historical_claim": "Documented Hindu temple in Malayattoor, Kerala with Wikipedia and Wikidata (Q1886791) records.",
+    "historical_claim": "Thomas is believed to have landed at Kodungallur (Cranganore) in Kerala in AD 52.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Syro-Malabar_Church%2C_Malayattoor",
-    "official_url": "https://www.malayattoorkurisumudy.in/"
+    "official_url": "https://www.malayattoorkurisumudy.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Thomas is believed to have landed at Kodungallur (Cranganore) in Kerala in AD 52.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Syro-Malabar_Church%2C_Malayattoor",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-thomas-marthoma-church-kozhencherry-taluk",
@@ -20868,10 +21460,18 @@
     "latitude": 9.338164,
     "longitude": 76.707659,
     "summary_en": "St. Thomas Marthoma Church is a documented Hindu temple dedicated to Thomas the Apostle in Kozhencherry Taluk, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kozhencherry Taluk, Kerala with Wikipedia and Wikidata (Q7591968) records.",
+    "historical_claim": "Thomas High school, Kozhencherry was established in the year 1910.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Marthoma_Church%2C_Kozhencherry",
-    "official_url": "http://www.kozhencherrymtc.org/"
+    "official_url": "http://www.kozhencherrymtc.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Thomas High school, Kozhencherry was established in the year 1910.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Marthoma_Church%2C_Kozhencherry",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "manjanikkara-dayara-omallur",
@@ -20906,10 +21506,18 @@
     "latitude": 9.094582,
     "longitude": 76.688264,
     "summary_en": "Kadampanad Church is a documented Hindu temple dedicated to Thomas the Apostle in Kadampanadu, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kadampanadu, Kerala with Wikipedia and Wikidata (Q19892321) records.",
+    "historical_claim": "This temple is located at an altitude of about 50.72 m above the mean sea level with the geographic coordinates of 9°05′34.5″N 76°40′57.2″E ﻿ / ﻿ 9.092917°N 76.682556°E ﻿ / 9.092917; 76.682556 in Kadampanad.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Orthodox_Cathedral%2C_Kadampanad",
-    "official_url": "http://www.kadampanadstthomascathedral.com"
+    "source_url": "https://en.wikipedia.org/wiki/Kadampanad_Bhagavathy_Temple",
+    "official_url": "http://www.kadampanadstthomascathedral.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This temple is located at an altitude of about 50.72 m above the mean sea level with the geographic coordinates of 9°05′34.5″N 76°40′57.2″E ﻿ / ﻿ 9.092917°N 76.682556°E ﻿ / 9.092917; 76.682556 in Kadampanad.",
+        "source_url": "https://en.wikipedia.org/wiki/Kadampanad_Bhagavathy_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-mary-s-syro-malabar-catholic-church-arakuzha-arakuzha",
@@ -20925,10 +21533,18 @@
     "latitude": 9.9286,
     "longitude": 76.608,
     "summary_en": "St. Mary's Syro-Malabar Catholic Church, Arakuzha is a documented Hindu temple dedicated to Hindu Deities in Arakuzha, Kerala.",
-    "historical_claim": "Documented Hindu temple in Arakuzha, Kerala with Wikipedia and Wikidata (Q7590438) records.",
+    "historical_claim": "These Nasrani Christians of Arakuzha have more than 1500 years of recorded history.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Syro-Malabar_Major_Archiepiscopal_Church%2C_Arakuzha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "These Nasrani Christians of Arakuzha have more than 1500 years of recorded history.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Syro-Malabar_Major_Archiepiscopal_Church%2C_Arakuzha",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kottakkavu-mar-thoma-syro-malabar-pilgrim-church-north-paravur-north-par",
@@ -20944,10 +21560,18 @@
     "latitude": 10.150875,
     "longitude": 76.217969,
     "summary_en": "Kottakkavu Mar Thoma Syro-Malabar Pilgrim Church, North Paravur is a church in North Paravur, India.",
-    "historical_claim": "Documented Hindu temple in North Paravur, Kerala with Wikipedia and Wikidata (Q19892931) records.",
+    "historical_claim": "Mar Sabor and Mar Proth came from Persia to Malankara in the 9th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kottakkavu_Mar_Thoma_Syro-Malabar_Church%2C_North_Paravur",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mar Sabor and Mar Proth came from Persia to Malankara in the 9th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Kottakkavu_Mar_Thoma_Syro-Malabar_Church%2C_North_Paravur",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-mary-s-orthodox-church-kallooppara-kallooppara",
@@ -20963,10 +21587,18 @@
     "latitude": 9.395911,
     "longitude": 76.6362,
     "summary_en": "St Mary's Orthodox Church, Kallooppara is a documented Hindu temple dedicated to Mary in Kallooppara, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kallooppara, Kerala with Wikipedia and Wikidata (Q7594512) records.",
+    "historical_claim": "One day the ruling king of Edappally was resting in the Elangalloor Maddom and he saw some people travelling on a small boat, singing melodious hymns and chanting prayers.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_Mary's_Orthodox_Church%2C_Kallooppara",
-    "official_url": "http://www.kalloopparapally.com"
+    "official_url": "http://www.kalloopparapally.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "One day the ruling king of Edappally was resting in the Elangalloor Maddom and he saw some people travelling on a small boat, singing melodious hymns and chanting prayers.",
+        "source_url": "https://en.wikipedia.org/wiki/St_Mary's_Orthodox_Church%2C_Kallooppara",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kumaramangalam-kumarakom",
@@ -21036,10 +21668,18 @@
     "latitude": 9.40917,
     "longitude": 76.4111,
     "summary_en": "St. Mary's Syro-Malabar Catholic Forane Church, Champakulam is a documented Hindu temple dedicated to Hindu Deities in Champakulam, Kerala.",
-    "historical_claim": "Documented Hindu temple in Champakulam, Kerala with Wikipedia and Wikidata (Q7590440) records.",
+    "historical_claim": "Mary's Theological Center was inaugurated in 2011 as well.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Basilica_of_St._Mary%2C_Champakulam",
-    "official_url": "http://champakulampally.com/"
+    "official_url": "http://champakulampally.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mary's Theological Center was inaugurated in 2011 as well.",
+        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_St._Mary%2C_Champakulam",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-george-forane-church-kallody-wayanad-kallody",
@@ -21055,10 +21695,18 @@
     "latitude": 11.765556,
     "longitude": 75.961389,
     "summary_en": "St. George Forane Church Kallody, Wayanad is a church in Wayanad District, India.",
-    "historical_claim": "Documented Hindu temple in Kallody, Kerala with Wikipedia and Wikidata (Q19898474) records.",
+    "historical_claim": "As part of it the forane office cum rectory was blessed on 8 June 2019 by bishop of diocese of Mananthavady, Mar.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._George_Forane_Church_Kallody%2C_Wayanad",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As part of it the forane office cum rectory was blessed on 8 June 2019 by bishop of diocese of Mananthavady, Mar.",
+        "source_url": "https://en.wikipedia.org/wiki/St._George_Forane_Church_Kallody%2C_Wayanad",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "nilakkal-st-thomas-church-angamoozhy",
@@ -21093,10 +21741,18 @@
     "latitude": 10.572509,
     "longitude": 76.07286,
     "summary_en": "St. Sebastian's Church, Chittattukara is a documented Hindu temple dedicated to Saint Sebastian in Chittatukara, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 1770 CE (Q30645736).",
+    "historical_claim": "In ancient times there were forests around Chittatukara.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Sebastian's_Church%2C_Chittattukara",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In ancient times there were forests around Chittatukara.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Sebastian's_Church%2C_Chittattukara",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "padanilam-parabrahma-temple-padanilam",
@@ -21140,10 +21796,18 @@
     "latitude": 11.998,
     "longitude": 75.7262,
     "summary_en": "St. Mary's Forane Church Edoor is a documented Hindu temple dedicated to Mary in Edoor, Kerala.",
-    "historical_claim": "Documented Hindu temple in Edoor, Kerala with Wikipedia and Wikidata (Q16516889) records.",
+    "historical_claim": "Mary's LP School, established in 1946, holds the distinction of being the oldest school in the area.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Forane_Church%2C_Edoor",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mary's LP School, established in 1946, holds the distinction of being the oldest school in the area.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Forane_Church%2C_Edoor",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "manapullikavu-palakkad",
@@ -21206,10 +21870,18 @@
     "latitude": 9.579098,
     "longitude": 77.034446,
     "summary_en": "Our Lady of Good Health Church, Pattumala is a documented Hindu temple dedicated to Hindu Deities in Pattumala, Kerala.",
-    "historical_claim": "Documented Hindu temple in Pattumala, Kerala with Wikipedia and Wikidata (Q7148680) records.",
+    "historical_claim": "All these add to the architectural excellence.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Good_Health_Church%2C_Pattumala",
-    "official_url": "http://www.pattumalamatha.com"
+    "official_url": "http://www.pattumalamatha.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "All these add to the architectural excellence.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Good_Health_Church%2C_Pattumala",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-louis-church-mundamveli-mattancherry",
@@ -21225,10 +21897,18 @@
     "latitude": 9.92341,
     "longitude": 76.25614,
     "summary_en": "St. Louis Church, Mundamveli is a roman Catholic church in Kochi.",
-    "historical_claim": "Documented Hindu temple in Mattancherry, Kerala with Wikipedia and Wikidata (Q7594024) records.",
+    "historical_claim": "It is 9 km from the Ernakulam Junction railway station.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_Louis_Church%2C_Mundamveli",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is 9 km from the Ernakulam Junction railway station.",
+        "source_url": "https://en.wikipedia.org/wiki/St_Louis_Church%2C_Mundamveli",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "marankulangara-devi-temple-kalavoor",
@@ -21404,10 +22084,18 @@
     "latitude": 10.484,
     "longitude": 76.235,
     "summary_en": "St. Anthony's Syro-Malabar Catholic Forane Church is a documented Hindu temple dedicated to Hindu Deities in Ollur, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 1718 CE (Q7587075).",
+    "historical_claim": "In 1959 Catholics took to the streets of Kerala to protest against the first Communist Government in the state headed by E.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Saint_Antony's_Syro-Malabar_Church%2C_Ollur",
-    "official_url": "http://www.smcim.org/ollur/index.htm/St."
+    "official_url": "http://www.smcim.org/ollur/index.htm/St.",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1959 Catholics took to the streets of Kerala to protest against the first Communist Government in the state headed by E.",
+        "source_url": "https://en.wikipedia.org/wiki/Saint_Antony's_Syro-Malabar_Church%2C_Ollur",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-francis-xavier-s-church-vayalar",
@@ -21499,10 +22187,18 @@
     "latitude": 10.0024,
     "longitude": 76.6001,
     "summary_en": "St. Mary's Jacobite Syrian Cathedral Church, Karakunnam is a documented Hindu temple dedicated to Hindu Deities in Karakunnam, Kerala.",
-    "historical_claim": "Documented Hindu temple in Karakunnam, Kerala with Wikipedia and Wikidata (Q132644644) records.",
+    "historical_claim": "The original laterite cross was replaced with a stone cross made from rock in the 15th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Jacobite_Syrian_Cathedral_Church%2C_Karakunnam",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The original laterite cross was replaced with a stone cross made from rock in the 15th century.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Jacobite_Syrian_Cathedral_Church%2C_Karakunnam",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kundathil-dharmashastha-temple-vayalar-grama-panchayat",
@@ -21613,10 +22309,18 @@
     "latitude": 9.856,
     "longitude": 76.4023,
     "summary_en": "St. Ignatius Orthodox Syrian Church, Kanjiramattom is a documented Hindu temple dedicated to Hindu Deities in Kanjiramattom, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kanjiramattom, Kerala with Wikipedia and Wikidata (Q107176485) records.",
+    "historical_claim": "In the time of 1992, there were 38 parishes and eight chapels.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Ignatius_Orthodox_Syrian_Church%2C_Kanjiramattom",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In the time of 1992, there were 38 parishes and eight chapels.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Ignatius_Orthodox_Syrian_Church%2C_Kanjiramattom",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sacred-heart-church-vayalar",
@@ -21811,10 +22515,18 @@
     "latitude": 9.97374,
     "longitude": 76.242889,
     "summary_en": "Church of Our Lady of Hope is a documented Hindu temple dedicated to Mary in Vypin, Kerala.",
-    "historical_claim": "Documented Hindu temple in Vypin, Kerala with Wikipedia and Wikidata (Q5116971) records.",
+    "historical_claim": "It is one of the oldest churches in Kochi, built by the Portuguese in 1605 A.D.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_Hope",
-    "official_url": "http://www.dioceseofcochin.org/parish/our-lady-hope-church-estd-1605"
+    "official_url": "http://www.dioceseofcochin.org/parish/our-lady-hope-church-estd-1605",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the oldest churches in Kochi, built by the Portuguese in 1605 A.D.",
+        "source_url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_Hope",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-casimir-s-church-kadavoor-kollam",
@@ -21868,10 +22580,18 @@
     "latitude": 8.881111,
     "longitude": 76.5675,
     "summary_en": "Port Kollam Church is a documented Hindu temple dedicated to Hindu Deities in Kollam, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kollam, Kerala with Wikipedia and Wikidata (Q113480466) records.",
+    "historical_claim": "Tradition holds that in AD 52, Thomas the Apostle travelled to Kerala's coast.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Port_Kollam_Church",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Tradition holds that in AD 52, Thomas the Apostle travelled to Kerala's coast.",
+        "source_url": "https://en.wikipedia.org/wiki/Port_Kollam_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sree-umiyamkunnummal-paradevatha-kuttichathan-kshetram-vadakara-kakkuni",
@@ -22189,10 +22909,18 @@
     "latitude": 9.412,
     "longitude": 76.41,
     "summary_en": "St. Mary's Forane Church, Pulinkunnoo is a documented Hindu temple dedicated to Mary in Pulinkunnoo, Kerala.",
-    "historical_claim": "Documented Hindu temple in Pulinkunnoo, Kerala with Wikipedia and Wikidata (Q127502503) records.",
+    "historical_claim": "After 1500 AD, King of Chembakassery (present-day Ambalapuzha ) conquered the Pulinkunnoo area and annexed it to his kingdom.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Forane_Church%2C_Pulinkunnoo",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "After 1500 AD, King of Chembakassery (present-day Ambalapuzha ) conquered the Pulinkunnoo area and annexed it to his kingdom.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Forane_Church%2C_Pulinkunnoo",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-martin-de-porres-church-cherthala-taluk",
@@ -22265,10 +22993,18 @@
     "latitude": 10.14156,
     "longitude": 76.362014,
     "summary_en": "Little Flower Church, Kaprassery is a documented Hindu temple dedicated to Hindu Deities in Kaprassery, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 1976 CE (Q6650046).",
+    "historical_claim": "It is dedicated to Saint Thérèse of Lisieux.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Little_Flower_Church%2C_Kaprassery",
-    "official_url": "http://www.lfck.in/"
+    "official_url": "http://www.lfck.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is dedicated to Saint Thérèse of Lisieux.",
+        "source_url": "https://en.wikipedia.org/wiki/Little_Flower_Church%2C_Kaprassery",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-mary-s-orthodox-church-avaneeswaram-avaneeswaram",
@@ -22284,10 +23020,18 @@
     "latitude": 9.0401,
     "longitude": 76.8545,
     "summary_en": "St. Mary's Orthodox Church, Avaneeswaram is a church in Avaneeswaram, Kollam District, Kerala, India.",
-    "historical_claim": "Documented Hindu temple in Avaneeswaram, Kerala with Wikipedia and Wikidata (Q55633798) records.",
+    "historical_claim": "In 1974 completed the construction started worship.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Orthodox_Church%2C_Avaneeswaram",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1974 completed the construction started worship.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Orthodox_Church%2C_Avaneeswaram",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "padmapuram-adithya-temple-cherthala-taluk",
@@ -22729,10 +23473,18 @@
     "latitude": 9.980613,
     "longitude": 76.581004,
     "summary_en": "Holy Magi Syro-Malabar Catholic Forane Church, Muvattupuzha is a documented Hindu temple dedicated to Hindu Deities in Muvattupuzha, Kerala.",
-    "historical_claim": "Documented Hindu temple in Muvattupuzha, Kerala with Wikipedia and Wikidata (Q5885718) records.",
+    "historical_claim": "In the first quarter of 19th century after circuit to the northern region the king's administrators were returning to south in ‘Manchal’ accompanied by the pedestrian forces.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Holy_Magi_Syro-Malabar_Forane_Church%2C_Muvattupuzha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In the first quarter of 19th century after circuit to the northern region the king's administrators were returning to south in ‘Manchal’ accompanied by the pedestrian forces.",
+        "source_url": "https://en.wikipedia.org/wiki/Holy_Magi_Syro-Malabar_Forane_Church%2C_Muvattupuzha",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-mary-s-forane-church-chalakudy-chalakudy",
@@ -22748,10 +23500,18 @@
     "latitude": 10.3025,
     "longitude": 76.339444,
     "summary_en": "St. Mary's Forane Church, Chalakudy is a documented Hindu temple dedicated to Mary in Chalakudy, Kerala.",
-    "historical_claim": "Documented Hindu temple in Chalakudy, Kerala with Wikipedia and Wikidata (Q13111917) records.",
+    "historical_claim": "In 1937, the parish was elevated to the status of a Forane.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Syro-Malabar_Forane_Church%2C_Chalakudy",
-    "official_url": "http://www.marianpilgrimcentre.com"
+    "official_url": "http://www.marianpilgrimcentre.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1937, the parish was elevated to the status of a Forane.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Syro-Malabar_Forane_Church%2C_Chalakudy",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "basilica-of-our-lady-of-lourdes-chemperi-chemperi",
@@ -22805,10 +23565,18 @@
     "latitude": 10.080944,
     "longitude": 77.061583,
     "summary_en": "C.S.I.Christ Church, Munnar is a documented Hindu temple dedicated to Hindu Deities in Munnar, Kerala.",
-    "historical_claim": "Wikidata records temple inception circa 1910 CE (Q141368656).",
+    "historical_claim": "It is closely associated with the development of the town as a centre of tea plantations.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/CSI_Christ_Church%2C_Munnar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is closely associated with the development of the town as a centre of tea plantations.",
+        "source_url": "https://en.wikipedia.org/wiki/CSI_Christ_Church%2C_Munnar",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "pisharikkal-bhagavathy-temple-chalakudy-chalakudy",
@@ -22824,10 +23592,18 @@
     "latitude": 10.301274,
     "longitude": 76.319962,
     "summary_en": "Pisharikkal Bhagavathy Temple in Chalakudy, Thrissur district, is a traditional Shakta shrine dedicated to Goddess Bhagavathy. It serves as an active local temple in Chalakudy following classical Kerala worship customs and annual festival observances.",
-    "historical_claim": "Documented in Wikidata and Malayalam Wikipedia as Chalakudy Pisharikkal Bhagavathy Kshetram, a traditional Devi shrine in Thrissur district.",
+    "historical_claim": "കേരളത്തിലെ തൃശ്ശൂർ ജില്ലയിൽ ചാലക്കുടിയിൽ സ്ഥിതി ചെയ്യുന്ന പിഷാരിക്കൽ ഭഗവതിക്ഷേത്രത്തിൽ രണ്ടു ശ്രീകോവിലുകളിലായി വനദുർഗ്ഗയും ഭദ്രകാളിയും ഉപാസിക്കപെടുന്നു.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q13113291",
-    "official_url": null
+    "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%9A%E0%B4%BE%E0%B4%B2%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%81%E0%B4%9F%E0%B4%BF_%E0%B4%AA%E0%B4%BF%E0%B4%B7%E0%B4%BE%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B5%8D%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%BD_%E0%B4%AD%E0%B4%97%E0%B4%B5%E0%B4%A4%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "കേരളത്തിലെ തൃശ്ശൂർ ജില്ലയിൽ ചാലക്കുടിയിൽ സ്ഥിതി ചെയ്യുന്ന പിഷാരിക്കൽ ഭഗവതിക്ഷേത്രത്തിൽ രണ്ടു ശ്രീകോവിലുകളിലായി വനദുർഗ്ഗയും ഭദ്രകാളിയും ഉപാസിക്കപെടുന്നു.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%9A%E0%B4%BE%E0%B4%B2%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%81%E0%B4%9F%E0%B4%BF_%E0%B4%AA%E0%B4%BF%E0%B4%B7%E0%B4%BE%E0%B4%B0%E0%B4%BF%E0%B4%AF%E0%B5%8D%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%BD_%E0%B4%AD%E0%B4%97%E0%B4%B5%E0%B4%A4%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "mount-carmel-church-munnar",
@@ -22843,10 +23619,18 @@
     "latitude": 10.087917,
     "longitude": 77.059722,
     "summary_en": "Mount Carmel Church is a church in Munnar, Kerala, India.",
-    "historical_claim": "Documented Hindu temple in Munnar, Kerala with Wikipedia and Wikidata (Q125447742) records.",
+    "historical_claim": "On 5 February 1943, the Munnar community was raised to the status of a parish.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mount_Carmel_Church%2C_Munnar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On 5 February 1943, the Munnar community was raised to the status of a parish.",
+        "source_url": "https://en.wikipedia.org/wiki/Mount_Carmel_Church%2C_Munnar",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kadakkad-sree-bhadrakali-temple-pathanamthitta",
@@ -22890,10 +23674,18 @@
     "latitude": 9.3877,
     "longitude": 76.5286,
     "summary_en": "St Paul's Mar Thoma Church is a documented Hindu temple dedicated to Thomas the Apostle in Tiruvalla, Kerala.",
-    "historical_claim": "Documented Hindu temple in Tiruvalla, Kerala with Wikipedia and Wikidata (Q30643216) records.",
+    "historical_claim": "Kovoor Iype Thoma Kathanar served as its vicar from its founding until 1917.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_Paul's_Mar_Thoma_Church%2C_Chathenkary",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kovoor Iype Thoma Kathanar served as its vicar from its founding until 1917.",
+        "source_url": "https://en.wikipedia.org/wiki/St_Paul's_Mar_Thoma_Church%2C_Chathenkary",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "st-thomas-marthoma-church-kalamassery-kalamassery",
@@ -22909,10 +23701,18 @@
     "latitude": 10.054444,
     "longitude": 76.325556,
     "summary_en": "St. Thomas Marthoma Church Kalamassery is a documented Hindu temple dedicated to Hindu Deities in Kalamassery, Kerala.",
-    "historical_claim": "Documented Hindu temple in Kalamassery, Kerala with Wikipedia and Wikidata (Q26258309) records.",
+    "historical_claim": "The present strength of the parish is about 300 families and approximately 2000 members.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Church%2C_Kalamassery",
-    "official_url": "http://stthomasmtc.com"
+    "official_url": "http://stthomasmtc.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present strength of the parish is about 300 families and approximately 2000 members.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Church%2C_Kalamassery",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kannapuram-pookkotti-tharavadu-vayanattukulavan-kavu-kannapuram",
@@ -23260,10 +24060,18 @@
     "latitude": 11.2811,
     "longitude": 76.2332,
     "summary_en": "Little Flower Forane Church, Nilambur is a documented Hindu temple dedicated to Thérèse of Lisieux in Nilambur, Kerala.",
-    "historical_claim": "Documented Hindu temple in Nilambur, Kerala with Wikipedia and Wikidata (Q13598853) records.",
+    "historical_claim": "Biju Thuruthel is serving as vicar and Fr.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Little_Flower_Forane_Church%2C_Nilambur",
-    "official_url": "http://littleflowernilambur.in/"
+    "official_url": "http://littleflowernilambur.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Biju Thuruthel is serving as vicar and Fr.",
+        "source_url": "https://en.wikipedia.org/wiki/Little_Flower_Forane_Church%2C_Nilambur",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "aruvikkal-shiva-subrahmanya-temple-kuravilangad-grama-panchayat",
@@ -25073,10 +25881,18 @@
     "latitude": 8.5151,
     "longitude": 76.977934,
     "summary_en": "Keshavapuram Srikrishna Swamy Temple is a Vaishnava shrine located in the Maruthamkuzhi–Vattiyoorkavu residential corridor of eastern Thiruvananthapuram. Dedicated to Lord Krishna, the temple is one of the key Hindu shrines of Maruthamkuzhi alongside Udiyannoor Devi Temple, observing Ashtami Rohini and Vishu.",
-    "historical_claim": "Recorded in Malayalam Wikipedia's Maruthamkuzhi locality documentation as one of the principal traditional places of worship in the Maruthamkuzhi area of Thiruvananthapuram.",
+    "historical_claim": "കേരളത്തിൽ തിരുവനന്തപുരം നഗരസഭയുടെ പരിധിയിൽ വരുന്ന സ്ഥലമാണ് മരുതംകുഴി.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AE%E0%B4%B0%E0%B5%81%E0%B4%A4%E0%B4%82%E0%B4%95%E0%B5%81%E0%B4%B4%E0%B4%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "കേരളത്തിൽ തിരുവനന്തപുരം നഗരസഭയുടെ പരിധിയിൽ വരുന്ന സ്ഥലമാണ് മരുതംകുഴി.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AE%E0%B4%B0%E0%B5%81%E0%B4%A4%E0%B4%82%E0%B4%95%E0%B5%81%E0%B4%B4%E0%B4%BF",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "udiyannoor-temple-maruthankuzhy-thiruvananthapuram",
@@ -25204,10 +26020,18 @@
     "latitude": 8.49996,
     "longitude": 76.94789,
     "summary_en": "Ujjaini Mahakali Amman Temple is a central urban Shakta shrine situated in the Palayam area of Thiruvananthapuram near the Kerala Government Secretariat. Dedicated to Goddess Ujjaini Mahakali, it draws daily devotees from the surrounding commercial and residential neighborhoods, especially on Tuesdays, Fridays, and during Navaratri.",
-    "historical_claim": "Recorded in OpenStreetMap (node/7480315384) in the Palayam quarter of Thiruvananthapuram, reflecting the city's historic Tamil-Malayali Amman worship tradition; no epigraphical founding date is recorded.",
+    "historical_claim": "Gandhari amman is the principal deity in this temple.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Palayam,_Thiruvananthapuram",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Gandhari_Amman_Kovil",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Gandhari amman is the principal deity in this temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Gandhari_Amman_Kovil",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "idiyadikode-devi-temple-thiruvananthapuram",
@@ -27411,10 +28235,18 @@
     "latitude": 8.485272,
     "longitude": 76.953086,
     "summary_en": "Chenthitta Amman Kovil is a prominent Devi temple located along Power House Road in the historic Chalai market precinct of Thiruvananthapuram. Dedicated to Goddess Amman (Bhadrakali), the temple draws large crowds from the trading community during its annual festival and Attukal Pongala season.",
-    "historical_claim": "Situated in Chalai, the historic market quarter laid out during Travancore rule, Chenthitta Amman Kovil has long been a major Amman shrine of old Thiruvananthapuram.",
+    "historical_claim": "There are other small temples of Ganesha, Muruga swamy, Naaga Devathas, Bhairavar, Navagrahas and Manthramurthi are located in this temple complex.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Chalai",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Gandhari_Amman_Kovil",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There are other small temples of Ganesha, Muruga swamy, Naaga Devathas, Bhairavar, Navagrahas and Manthramurthi are located in this temple complex.",
+        "source_url": "https://en.wikipedia.org/wiki/Gandhari_Amman_Kovil",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "manacaud-sastham-kovil-thiruvananthapuram",
@@ -28418,10 +29250,18 @@
     "latitude": 8.473303,
     "longitude": 76.942581,
     "summary_en": "Mukkolakkal Bhagawathi Temple at Sreevaraham in Thiruvananthapuram is a revered Shakti shrine dedicated to the Hindu mother goddess Bhagavathi. Located southeast of Sree Padmanabhaswamy Temple in the historic Fort neighborhood, it serves as an active center of Devi worship and annual festivals.",
-    "historical_claim": "Established in the traditional temple quarter of Sreevaraham in Thiruvananthapuram, documented in regional gazetteers of Kerala Hindu temples.",
+    "historical_claim": "Sreevaraham Lakshmi Varaha Temple, locally known as Sreevaraham Temple, is a Hindu temple in Sreevaraham, Thiruvananthapuram, near to the Padmanabhaswamy Temple.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Mukkolakkal_Bhagawathi_Temple",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Sreevaraham_Lakshmi_Varaha_Temple%2C_Thiruvananthapuram",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sreevaraham Lakshmi Varaha Temple, locally known as Sreevaraham Temple, is a Hindu temple in Sreevaraham, Thiruvananthapuram, near to the Padmanabhaswamy Temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Sreevaraham_Lakshmi_Varaha_Temple%2C_Thiruvananthapuram",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "karimchivila-nagar-kavu-durga-devi-temple-thiruvananthapuram",
@@ -29146,10 +29986,18 @@
     "latitude": 8.528515,
     "longitude": 76.971821,
     "summary_en": "Idakkulam Devi Temple is the most prominent Hindu shrine in Mannammoola, a residential locality near Peroorkada and Kudappanakunnu in Thiruvananthapuram. Dedicated to Goddess Devi, the temple anchors local religious life in Mannammoola with daily rituals and annual festival celebrations.",
-    "historical_claim": "Cited in Malayalam Wikipedia's Mannammoola locality article as the foremost traditional Devi temple among the shrines of Mannammoola, Thiruvananthapuram.",
+    "historical_claim": "ഇന്ത്യൻ സംസ്ഥാനമായ കേരളത്തിലെ തിരുവനന്തപുരത്തിന്റെ വടക്കുകിഴക്കൻ ഭാഗത്ത്, വട്ടിയൂർക്കാവിലേക്കുള്ള വഴിയിൽ പേരൂർക്കടയ്ക്കടുത്തുള്ള ഒരു ജനവാസപ്രദേശമാണ് മണ്ണാമ്മൂല.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AE%E0%B4%A3%E0%B5%8D%E0%B4%A3%E0%B4%BE%E0%B4%AE%E0%B5%8D%E0%B4%AE%E0%B5%82%E0%B4%B2",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ഇന്ത്യൻ സംസ്ഥാനമായ കേരളത്തിലെ തിരുവനന്തപുരത്തിന്റെ വടക്കുകിഴക്കൻ ഭാഗത്ത്, വട്ടിയൂർക്കാവിലേക്കുള്ള വഴിയിൽ പേരൂർക്കടയ്ക്കടുത്തുള്ള ഒരു ജനവാസപ്രദേശമാണ് മണ്ണാമ്മൂല.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AE%E0%B4%A3%E0%B5%8D%E0%B4%A3%E0%B4%BE%E0%B4%AE%E0%B5%8D%E0%B4%AE%E0%B5%82%E0%B4%B2",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "maadan-temple-thiruvananthapuram",
@@ -29184,10 +30032,18 @@
     "latitude": 8.494728,
     "longitude": 76.958126,
     "summary_en": "Thycaud Uchumaali Amman Kovil is a traditional Shakta shrine situated in Thycaud in central Thiruvananthapuram, dedicated to Goddess Uchumaali (Ujjaini Mahakali). The temple is especially lively during its annual festival, Navaratri, and Friday evening deeparadhana.",
-    "historical_claim": "Located in Thycaud, one of Thiruvananthapuram's older central wards, the shrine continues the regional Amman kovil worship tradition of southern Travancore.",
+    "historical_claim": "It is over 300 years old and is administered by Nair Service Society.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Thycaud",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Thycaud_Dharma_Sastha_Temple%2C_Thiruvananthapuram",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is over 300 years old and is administered by Nair Service Society.",
+        "source_url": "https://en.wikipedia.org/wiki/Thycaud_Dharma_Sastha_Temple%2C_Thiruvananthapuram",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ellipical-devi-thiruvananthapuram",
@@ -30349,10 +31205,18 @@
     "latitude": 8.616742,
     "longitude": 76.871279,
     "summary_en": "Located at Thiruvelloor in Andoorkonam panchayat of Thiruvananthapuram taluk, this Shiva temple is dedicated to Lord Mahadeva and serves as a spiritual centre for the surrounding rural community. Annual observances include traditional Shaiva rituals and Pongala offerings.",
-    "historical_claim": "Malayalam Wikipedia notes that Thiruvelloor Sree Mahadeva Temple belongs to the historic ritual lineage of the Munchira temples celebrated for the Shivalaya Ottam pilgrimage.",
+    "historical_claim": "ശിവാലയ ഓട്ടം കൊണ്ട് പ്രസിദ്ധമായ തമിഴ് നാട്ടിലെ മുഞ്ചിറ ക്ഷേത്രങ്ങളുടെ പരമ്പരയിൽപ്പെട്ട ക്ഷേത്രം.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%A4%E0%B4%BF%E0%B4%B0%E0%B5%81%E0%B4%B5%E0%B5%86%E0%B4%B3%E0%B5%8D%E0%B4%B3%E0%B5%82%E0%B5%BC_%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80_%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B5%BC%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ശിവാലയ ഓട്ടം കൊണ്ട് പ്രസിദ്ധമായ തമിഴ് നാട്ടിലെ മുഞ്ചിറ ക്ഷേത്രങ്ങളുടെ പരമ്പരയിൽപ്പെട്ട ക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%A4%E0%B4%BF%E0%B4%B0%E0%B5%81%E0%B4%B5%E0%B5%86%E0%B4%B3%E0%B5%8D%E0%B4%B3%E0%B5%82%E0%B5%BC_%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80_%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B5%BC%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "varthoor-yogiswara-temple-thiruvananthapuram",
@@ -35273,10 +36137,18 @@
     "latitude": 9.610476,
     "longitude": 76.54545,
     "summary_en": "Suryakaladi Mana is a celebrated ancestral Namboothiri heritage complex and Ganapathi shrine located on the northern bank of the Meenachil River in Kumaranalloor, Kottayam district. Its shrine is renowned across Kerala for the performance of elaborate Maha Ganapathi Homam rituals.",
-    "historical_claim": "Kerala literary tradition in Kottarathil Sankunni's Aithihyamala links the Suryakaladi lineage to ancient solar Tantric lore, while historical accounts credit Maharaja Swathi Thirunal with building the riverside mana.",
+    "historical_claim": "മീനച്ചിലാറിന്റെ കരയിലുള്ള ഈ മന പണികഴിപ്പിച്ചത് സ്വാതി തിരുനാൾ മഹാരാജാവാണ്.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q97260189",
-    "official_url": null
+    "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%B8%E0%B5%82%E0%B4%B0%E0%B5%8D%E0%B4%AF%E0%B4%95%E0%B4%BE%E0%B4%B2%E0%B4%9F%E0%B4%BF_%E0%B4%AE%E0%B4%A8",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "മീനച്ചിലാറിന്റെ കരയിലുള്ള ഈ മന പണികഴിപ്പിച്ചത് സ്വാതി തിരുനാൾ മഹാരാജാവാണ്.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%B8%E0%B5%82%E0%B4%B0%E0%B5%8D%E0%B4%AF%E0%B4%95%E0%B4%BE%E0%B4%B2%E0%B4%9F%E0%B4%BF_%E0%B4%AE%E0%B4%A8",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "nagaraja-temple-kottayam",
@@ -35498,10 +36370,18 @@
     "latitude": 9.579459,
     "longitude": 76.473949,
     "summary_en": "Thiruvarppu Sree Krishna Swamy Temple is a celebrated Vaishnava pilgrimage shrine located in Thiruvarppu village about seven kilometers west of Kottayam town. Renowned for its distinctive ritual schedule aligned with solar transits and the tradition of the ever-hungry Krishna, the sanctum opens before dawn and remains open even during eclipses.",
-    "historical_claim": "Kerala Vaishnava tradition links the consecrated idol at Thiruvarppu to the Pandavas' forest exile and records its later installation at Thiruvarppu, where daily worship follows ancient astronomical and Tantric rites.",
+    "historical_claim": "திருவார்ப்பு கிருஷ்ணர் கோயில் ( തിരുവാർപ്പ് ശ്രീകൃഷ്ണസ്വാമി ക്ഷേത്രം ) என்பது இந்தியாவின், கேரளத்தின் கோட்டயம் மாவட்டத்தின் திருவார்ப்பு கிராமத்தில் மீனச்சிலாற்றின் கரையில் அமைந்துள்ள பிரசித்தி பெற்ற ஒரு கிருஷ்ணர் கோயிலாகும்.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q105401485",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81_%E0%AE%95%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B7%E0%AF%8D%E0%AE%A3%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "திருவார்ப்பு கிருஷ்ணர் கோயில் ( തിരുവാർപ്പ് ശ്രീകൃഷ്ണസ്വാമി ക്ഷേത്രം ) என்பது இந்தியாவின், கேரளத்தின் கோட்டயம் மாவட்டத்தின் திருவார்ப்பு கிராமத்தில் மீனச்சிலாற்றின் கரையில் அமைந்துள்ள பிரசித்தி பெற்ற ஒரு கிருஷ்ணர் கோயிலாகும்.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B5%E0%AE%BE%E0%AE%B0%E0%AF%8D%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81_%E0%AE%95%E0%AE%BF%E0%AE%B0%E0%AF%81%E0%AE%B7%E0%AF%8D%E0%AE%A3%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "vadavathoor-temple-kottayam",
@@ -36612,10 +37492,18 @@
     "latitude": 9.661723,
     "longitude": 76.590931,
     "summary_en": "Kakkayam Sree Kirathamoorthy Temple is a Shaiva shrine located at Punnathura West near Ettumanoor in Kottayam district. Dedicated to Lord Shiva in his fierce hunter form as Kirathamoorthy, the temple preserves Kerala's traditional Kiratha worship rituals and annual observances.",
-    "historical_claim": "Listed in Malayalam Wikipedia's register of notable Kirathamoorthy temples in Kerala as Punnathura Kakkayam Kirathamoorthy Temple in Ettumanoor, Kottayam district.",
+    "historical_claim": "അർജുനന് പാശുപരാസ്ത്രം നൽകാനായി അവതരിച്ച കിരാത ശിവനെയാണ് വേട്ടേക്കരൻ അഥവാ കിരാതമൂർത്തി എന്ന് പറയുന്നത്.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%95%E0%B4%BF%E0%B4%B0%E0%B4%BE%E0%B4%A4%E0%B4%AE%E0%B5%82%E0%B5%BC%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "അർജുനന് പാശുപരാസ്ത്രം നൽകാനായി അവതരിച്ച കിരാത ശിവനെയാണ് വേട്ടേക്കരൻ അഥവാ കിരാതമൂർത്തി എന്ന് പറയുന്നത്.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%95%E0%B4%BF%E0%B4%B0%E0%B4%BE%E0%B4%A4%E0%B4%AE%E0%B5%82%E0%B5%BC%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%BF",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "peringallur-mahadeva-temple-kottayam",
@@ -40155,10 +41043,18 @@
     "latitude": 10.03759,
     "longitude": 76.276355,
     "summary_en": "Chittoor Retreat Centre is an urban Hindu temple dedicated to Hindu Deities in Kochi, Kerala.",
-    "historical_claim": "Mapped urban Hindu temple in Kochi, Kerala verified via OpenStreetMap (way/558716751).",
+    "historical_claim": "For centuries the temple was closely associated with the Kartha family of Cheranelloor Swaroopam and was later taken over by Rama Varma Maharaja of Cochin Royal Family.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/558716751",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Chittoor_Sree_Krishnaswamy_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "For centuries the temple was closely associated with the Kartha family of Cheranelloor Swaroopam and was later taken over by Rama Varma Maharaja of Cochin Royal Family.",
+        "source_url": "https://en.wikipedia.org/wiki/Chittoor_Sree_Krishnaswamy_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "pazhayannur-maha-vishnu-temple-ernakulam",
@@ -43723,10 +44619,18 @@
     "latitude": 9.942811,
     "longitude": 76.294462,
     "summary_en": "The Sudharma Sooryodaya Sabha Sree Subrahmanya Swami Temple in Thevara, Kochi, is a community-managed Kaumara shrine dedicated to Lord Subrahmanya. Located in southern mainland Kochi near the Venduruthy backwaters, it conducts regular pujas and annual Thaipooyam observances.",
-    "historical_claim": "Associated with the historic Sudharma Sooryodaya Sabha of Thevara, the institution is linked in historical biographies to the early twentieth-century social reform initiatives inspired by Pandit K. P. Karuppan in Cochin.",
+    "historical_claim": "• കേരളത്തിലെ ജാതി സമ്പ്രദായം • ഭാരതത്തിലെ ജാതി സമ്പ്രദായം • തൊട്ടുകൂടായ്‌മ • മുന്നാക്ക ജാതി",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%A3%E0%B5%8D%E0%B4%A1%E0%B4%BF%E0%B4%B1%E0%B5%8D%E0%B4%B1%E0%B5%8D_%E0%B4%95%E0%B5%86.%E0%B4%AA%E0%B4%BF._%E0%B4%95%E0%B4%B1%E0%B5%81%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%BB",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "• കേരളത്തിലെ ജാതി സമ്പ്രദായം • ഭാരതത്തിലെ ജാതി സമ്പ്രദായം • തൊട്ടുകൂടായ്‌മ • മുന്നാക്ക ജാതി",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%A3%E0%B5%8D%E0%B4%A1%E0%B4%BF%E0%B4%B1%E0%B5%8D%E0%B4%B1%E0%B5%8D_%E0%B4%95%E0%B5%86.%E0%B4%AA%E0%B4%BF._%E0%B4%95%E0%B4%B1%E0%B5%81%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%BB",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "manja-bhagavathy-temple-ernakulam",
@@ -44375,10 +45279,18 @@
     "latitude": 10.457367,
     "longitude": 76.241534,
     "summary_en": "Thaikkattussery Bhagavathy Temple is a traditional Devi shrine situated at Thaikkattussery in Thrissur district. The temple is notable for its participation among the assembly of invited deities at the historic Arattupuzha Pooram, one of the oldest temple festivals in central Kerala.",
-    "historical_claim": "Listed in Malayalam regional records of the Arattupuzha Pooram as one of the participating Bhagavathy shrines in the traditional Devamela assembly.",
+    "historical_claim": "2000-ഓളം വർഷം പഴക്കമുള്ള ഈ ആചാരം ഇടക്ക് വച്ച് നിലച്ചു പോയെങ്കിലും ആയിരത്തി നാനൂറ് വർഷത്തിലധികമായി വീണ്ടും നടത്തെപ്പെട്ടുവരുന്നതാണ്‌ എന്ന് പെരുവനം ക്ഷേത്രത്തിലെ ഗ്രന്ഥവരികളിൽ കാണുന്നത്.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%86%E0%B4%B1%E0%B4%BE%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B5%81%E0%B4%AA%E0%B5%81%E0%B4%B4_%E0%B4%AA%E0%B5%82%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "2000-ഓളം വർഷം പഴക്കമുള്ള ഈ ആചാരം ഇടക്ക് വച്ച് നിലച്ചു പോയെങ്കിലും ആയിരത്തി നാനൂറ് വർഷത്തിലധികമായി വീണ്ടും നടത്തെപ്പെട്ടുവരുന്നതാണ്‌ എന്ന് പെരുവനം ക്ഷേത്രത്തിലെ ഗ്രന്ഥവരികളിൽ കാണുന്നത്.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%86%E0%B4%B1%E0%B4%BE%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B5%81%E0%B4%AA%E0%B5%81%E0%B4%B4_%E0%B4%AA%E0%B5%82%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "edakkunni-devi-kshetram-thrissur",
@@ -49213,10 +50125,18 @@
     "latitude": 10.506671,
     "longitude": 76.282217,
     "summary_en": "Veembil Therothu Sivan Temple is an established Shaiva shrine situated in Moorkanikkara, Nadathara Grama Panchayat, Thrissur district, Kerala. Dedicated to Lord Shiva, the temple is administered under the Thrissur Group of the statutory Cochin Devaswom Board and serves as one of the main temples of Moorkanikkara village.",
-    "historical_claim": "Officially listed under the Thrissur Group of the Cochin Devaswom Board statutory register as Veembil Therothu Sivan Temple, Moorkanikara, Thrissur.",
+    "historical_claim": "In ancient days Murajapam was conducting daily in Kainoor Shiva Temple.",
     "evidence_level": "B",
-    "source_url": "https://www.cochindevaswomboard.org/thrissur.html",
-    "official_url": "https://www.cochindevaswomboard.org/thrissur.html"
+    "source_url": "https://en.wikipedia.org/wiki/Kainoor_Shiva_Temple",
+    "official_url": "https://www.cochindevaswomboard.org/thrissur.html",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In ancient days Murajapam was conducting daily in Kainoor Shiva Temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Kainoor_Shiva_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kodungalur-kavu-bagavathi-temple-thrissur",
@@ -49572,10 +50492,18 @@
     "latitude": 10.425373,
     "longitude": 76.130955,
     "summary_en": "Peringottukara Devasthanam Sree Vishnumaya Kuttichathan Temple is a well-known shrine in Peringottukara, Thrissur district, dedicated to Vishnumaya and Bhuvaneswari. It attracts pilgrims across Kerala for annual Thira Mahotsavam, Roopakalam, and traditional folk-tantric worship.",
-    "historical_claim": "Catalogued in Wikidata (Q142175358) as a major Vishnumaya Kuttichathan pilgrimage shrine in Peringottukara, Thrissur district.",
+    "historical_claim": "The main deity of the temple is shree Vishnumaya and 390 Kuttichathans.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q142175358",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Kanadikavu_Shree_Vishnumaya_Kuttichathan_Swamy_temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The main deity of the temple is shree Vishnumaya and 390 Kuttichathans.",
+        "source_url": "https://en.wikipedia.org/wiki/Kanadikavu_Shree_Vishnumaya_Kuttichathan_Swamy_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sree-mariyaman-kovil-thrissur",
@@ -51644,10 +52572,18 @@
     "latitude": 10.723016,
     "longitude": 76.587339,
     "summary_en": "Lakshmi Narayana Temple is a Vaishnava shrine situated in Kuzhalmandam in Alathur taluk of Palakkad district. Dedicated to Lord Vishnu in his Lakshmi Narayana aspect, the temple observes traditional Kerala Vaishnava rituals, Ekadashi vratham, and annual temple festivals.",
-    "historical_claim": "Listed in the Malabar Devaswom Board directory of public Hindu temples in Kuzhalmandam, Palakkad district.",
+    "historical_claim": "Agastheaswara Temple, Kaipamangalam Ayirur Mahavishnu Temple, Kaipamangalam Kozhuvilangu Temple, Pappinivattam Palliyilhagavathy Temple, Perinjanam Sri Narayanapuram Temple, Panangadu Thechikkovilyyappan Temple,henthrappinnni Thrippekkulamhagavathy Temple, Srinarayanapuram",
     "evidence_level": "B",
     "source_url": "https://templesinindiainfo.com/list-of-temples-maintained-by-malabar-devaswom-board-kerala/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Agastheaswara Temple, Kaipamangalam Ayirur Mahavishnu Temple, Kaipamangalam Kozhuvilangu Temple, Pappinivattam Palliyilhagavathy Temple, Perinjanam Sri Narayanapuram Temple, Panangadu Thechikkovilyyappan Temple,henthrappinnni Thrippekkulamhagavathy Temple, Srinarayanapuram",
+        "source_url": "https://templesinindiainfo.com/list-of-temples-maintained-by-malabar-devaswom-board-kerala/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kannaki-amman-temple-palakkad",
@@ -52940,10 +53876,18 @@
     "latitude": 10.784522,
     "longitude": 76.721888,
     "summary_en": "Kalandithara Parukkanchery Amma Temple is a Shakta shrine situated in Kalandithara near the Walayar river and Kanjikode in Palakkad district. Dedicated to Parukkanchery Bhagavathy, the temple is a focal point for local Devi worship and annual village festival traditions in the Pudussery–Pallatheri belt.",
-    "historical_claim": "Associated with the Parukkanchery Bhagavathy worship tradition of the Pallatheri–Pudussery belt recorded under the Malabar Devaswom Board.",
+    "historical_claim": "Endowement, Puthukode Valiyammakkavu Temple, Paruthippully Varadarajaperumal Temple, Kattussery Vilayannoor Gramam Temple, Vilayannur",
     "evidence_level": "C",
     "source_url": "https://templesinindiainfo.com/list-of-temples-maintained-by-malabar-devaswom-board-kerala/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Endowement, Puthukode Valiyammakkavu Temple, Paruthippully Varadarajaperumal Temple, Kattussery Vilayannoor Gramam Temple, Vilayannur",
+        "source_url": "https://templesinindiainfo.com/list-of-temples-maintained-by-malabar-devaswom-board-kerala/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "poosharimedu-temple-palakkad",
@@ -53841,10 +54785,18 @@
     "latitude": 11.831868,
     "longitude": 75.457583,
     "summary_en": "valiyamuttam temple,kadachira is an urban Hindu temple dedicated to Hindu Deities in Kannur, Kerala.",
-    "historical_claim": "Mapped urban Hindu temple in Kannur, Kerala verified via OpenStreetMap (node/8320789364).",
+    "historical_claim": "The temple is located in Kadachira; on the route of Kannur - Koothuparamba state high way, near to Peralassery junction.",
     "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/8320789364",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Kadachira_Sri_Thrikkapalam_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is located in Kadachira; on the route of Kannur - Koothuparamba state high way, near to Peralassery junction.",
+        "source_url": "https://en.wikipedia.org/wiki/Kadachira_Sri_Thrikkapalam_Siva_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "thrikkapalam-shiva-temple-kannur",
@@ -57146,10 +58098,18 @@
     "latitude": 10.595,
     "longitude": 76.0355,
     "summary_en": "Mammiyoor Sri Mahadeva Temple is a celebrated Shaiva pilgrimage shrine located just west of Guruvayur Sree Krishna Temple in Thrissur district. According to unbroken Kerala pilgrimage tradition, a visit to Guruvayur is considered complete only after worshipping Shiva and Parvati at Mammiyoor, which also preserves vibrant mural paintings and sub-shrines to Vishnu, Ganapathi, and Subrahmanya.",
-    "historical_claim": "Documented in Kerala temple chronicles and Guruvayur pilgrimage tradition as an ancient Shaiva shrine associated with the consecration legend of Guruvayurappan.",
+    "historical_claim": "The origin of Christians in Kerala dates back to AD 52 when St.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Mammiyoor_Temple",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Palayoor_Mahadeva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The origin of Christians in Kerala dates back to AD 52 when St.",
+        "source_url": "https://en.wikipedia.org/wiki/Palayoor_Mahadeva_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "payammal-shatrughna-swamy-temple-thrissur",
@@ -57999,10 +58959,18 @@
     "latitude": 12.200568,
     "longitude": 75.459718,
     "summary_en": "Arangam Mahadeva Temple in the highland town of Alakode in eastern Kannur district enshrines Shiva in the aspect of Kiratamurti, with sub-shrines for Parvathi, Ganapathi, Subrahmanya, Sastha, Krishna, and Naga deities. Its eight-day annual festival culminating in Makaram Thiruvathira Arattu and Maha Shivaratri are major regional celebrations.",
-    "historical_claim": "After lying in ruins for a long period, the ancient shrine was renovated by the Alakode Raja, a prominent leader of Travancore-to-Malabar migration, introducing Travancore-style ritual practices to the temple.",
+    "historical_claim": "ഉത്തരകേരളത്തിൽ കണ്ണൂർ ജില്ലയുടെ കിഴക്കുഭാഗത്തെ മലയോരപ്രദേശമായ ആലക്കോട്ട് സ്ഥിതിചെയ്യുന്ന പ്രസിദ്ധമായ ഒരു ക്ഷേത്രമാണ് അരങ്ങം മഹാദേവക്ഷേത്രം.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%85%E0%B4%B0%E0%B4%99%E0%B5%8D%E0%B4%99%E0%B4%82_%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ഉത്തരകേരളത്തിൽ കണ്ണൂർ ജില്ലയുടെ കിഴക്കുഭാഗത്തെ മലയോരപ്രദേശമായ ആലക്കോട്ട് സ്ഥിതിചെയ്യുന്ന പ്രസിദ്ധമായ ഒരു ക്ഷേത്രമാണ് അരങ്ങം മഹാദേവക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%85%E0%B4%B0%E0%B4%99%E0%B5%8D%E0%B4%99%E0%B4%82_%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "thaliyil-neelakanteswara-temple-nileshwaram-kasaragod",
@@ -58362,10 +59330,18 @@
     "latitude": 10.804272,
     "longitude": 76.354319,
     "summary_en": "Panamanna Sree Sankaranarayana Swamy Temple is a renowned mahakshetram in Panamanna under Ananganadi grama panchayat, Ottapalam taluk, Palakkad district. One of the rare Kerala temples dedicated to the syncretic deity Sankaranarayana, its swayambhu Shivalinga is worshipped with Vaishnava conceptions alongside sub-shrines for Ganapathi, Sastha, Naga deities, and Brahmarakshas, with a ten-day Kumbham festival.",
-    "historical_claim": "Administered by the Malabar Devaswom Board, this ancient Ottapalam taluk mahakshetram preserves traditional Kerala Shaiva-Vaishnava syncretic worship centered on a swayambhu linga.",
+    "historical_claim": "പാലക്കാട് ജില്ലയിൽ ഒറ്റപ്പാലം താലൂക്കിൽ അനങ്ങനടി ഗ്രാമപഞ്ചായത്തിൽ പനമണ്ണ ദേശത്ത് സ്ഥിതിചെയ്യുന്ന പ്രസിദ്ധമായ ഒരു ക്ഷേത്രമാണ് പനമണ്ണ ശ്രീ ശങ്കരനാരായണസ്വാമിക്ഷേത്രം.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%A8%E0%B4%AE%E0%B4%A3%E0%B5%8D%E0%B4%A3_%E0%B4%B6%E0%B4%99%E0%B5%8D%E0%B4%95%E0%B4%B0%E0%B4%A8%E0%B4%BE%E0%B4%B0%E0%B4%BE%E0%B4%AF%E0%B4%A3%E0%B4%B8%E0%B5%8D%E0%B4%B5%E0%B4%BE%E0%B4%AE%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "പാലക്കാട് ജില്ലയിൽ ഒറ്റപ്പാലം താലൂക്കിൽ അനങ്ങനടി ഗ്രാമപഞ്ചായത്തിൽ പനമണ്ണ ദേശത്ത് സ്ഥിതിചെയ്യുന്ന പ്രസിദ്ധമായ ഒരു ക്ഷേത്രമാണ് പനമണ്ണ ശ്രീ ശങ്കരനാരായണസ്വാമിക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%A8%E0%B4%AE%E0%B4%A3%E0%B5%8D%E0%B4%A3_%E0%B4%B6%E0%B4%99%E0%B5%8D%E0%B4%95%E0%B4%B0%E0%B4%A8%E0%B4%BE%E0%B4%B0%E0%B4%BE%E0%B4%AF%E0%B4%A3%E0%B4%B8%E0%B5%8D%E0%B4%B5%E0%B4%BE%E0%B4%AE%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "brahmeeswaran-temple-karimpuzha-palakkad",
@@ -58463,10 +59439,18 @@
     "latitude": 10.800734,
     "longitude": 76.18101,
     "summary_en": "Pattambi Padinjare Madom Guruvayoorappan Temple is a celebrated Vaishnava shrine on the banks of the Bharathapuzha near Pattambi bridge in Palakkad district. Modeled after the famous Guruvayur Temple, it features sub-shrines for Ganapathi, Ayyappan, Bhagavathy, Subrahmanya, and Naga deities, and observes an eight-day Makara Sankranti festival, Ashtamirohini, and Guruvayur Ekadashi.",
-    "historical_claim": "Administered by the Malabar Devaswom Board, temple tradition recounts its founding by an elderly Namboodiri devotee of the Padinjare Madom family in Pattambi who could no longer walk 30 km to Guruvayur.",
+    "historical_claim": "കേരളത്തിൽ പാലക്കാട് ജില്ലയിലെ പട്ടാമ്പിയിൽ ഭാരതപ്പുഴയുടെ കരയിൽ സ്ഥിതിചെയ്യുന്ന ഒരു ക്ഷേത്രമാണ് പട്ടാമ്പി പടിഞ്ഞാറേ മഠം ഗുരുവായൂരപ്പൻ ക്ഷേത്രം.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B4%BE%E0%B4%AE%E0%B5%8D%E0%B4%AA%E0%B4%BF_%E0%B4%AA%E0%B4%9F%E0%B4%BF%E0%B4%9E%E0%B5%8D%E0%B4%9E%E0%B4%BE%E0%B4%B1%E0%B5%87_%E0%B4%AE%E0%B4%A0%E0%B4%82_%E0%B4%97%E0%B5%81%E0%B4%B0%E0%B5%81%E0%B4%B5%E0%B4%BE%E0%B4%AF%E0%B5%82%E0%B4%B0%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%BB_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "കേരളത്തിൽ പാലക്കാട് ജില്ലയിലെ പട്ടാമ്പിയിൽ ഭാരതപ്പുഴയുടെ കരയിൽ സ്ഥിതിചെയ്യുന്ന ഒരു ക്ഷേത്രമാണ് പട്ടാമ്പി പടിഞ്ഞാറേ മഠം ഗുരുവായൂരപ്പൻ ക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%9F%E0%B5%8D%E0%B4%9F%E0%B4%BE%E0%B4%AE%E0%B5%8D%E0%B4%AA%E0%B4%BF_%E0%B4%AA%E0%B4%9F%E0%B4%BF%E0%B4%9E%E0%B5%8D%E0%B4%9E%E0%B4%BE%E0%B4%B1%E0%B5%87_%E0%B4%AE%E0%B4%A0%E0%B4%82_%E0%B4%97%E0%B5%81%E0%B4%B0%E0%B5%81%E0%B4%B5%E0%B4%BE%E0%B4%AF%E0%B5%82%E0%B4%B0%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%BB_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "parasuvaikkal-bhagavathy-temple-thiruvananthapuram",
@@ -58482,10 +59466,18 @@
     "latitude": 8.3648,
     "longitude": 77.1375,
     "summary_en": "Parasuvaikkal Bhagavathy Temple is an ancient Devi shrine situated near Parassala in Thiruvananthapuram district, dedicated to Goddess Durga in her serene satvika aspect. Closely linked ritually to the Parassala Mahadeva Temple, its annual festival features ceremonial processions bringing sacred ornaments from Parassala, alongside sub-shrines for Chempakamoottil Bhagavathy, Ganapathi, and Nagas.",
-    "historical_claim": "Administered by the Travancore Devaswom Board, the temple maintains historic ceremonial ties with the ancient Parassala Mahadeva Temple of southern Travancore.",
+    "historical_claim": "തിരുവനന്തപുരം ജില്ലയിലെ പാറശാലയ്ക്ക് സമീപം പരശുവയ്ക്കലിൽ സ്ഥിതി ചെയ്യുന്ന പുരാതനമായ ഒരു ദേവീക്ഷേത്രമാണ് പരശുവയ്ക്കൽ ഭഗവതി ക്ഷേത്രം.",
     "evidence_level": "B",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%B0%E0%B4%B6%E0%B5%81%E0%B4%B5%E0%B4%AF%E0%B5%8D%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%BD_%E0%B4%AD%E0%B4%97%E0%B4%B5%E0%B4%A4%E0%B4%BF_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "തിരുവനന്തപുരം ജില്ലയിലെ പാറശാലയ്ക്ക് സമീപം പരശുവയ്ക്കലിൽ സ്ഥിതി ചെയ്യുന്ന പുരാതനമായ ഒരു ദേവീക്ഷേത്രമാണ് പരശുവയ്ക്കൽ ഭഗവതി ക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%B0%E0%B4%B6%E0%B5%81%E0%B4%B5%E0%B4%AF%E0%B5%8D%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%BD_%E0%B4%AD%E0%B4%97%E0%B4%B5%E0%B4%A4%E0%B4%BF_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "thuppanathu-kavu-devi-temple-thiruvananthapuram",
@@ -58567,10 +59559,18 @@
     "latitude": 10.292463,
     "longitude": 76.225822,
     "summary_en": "Anakkal Sree Dhanwanthari Murthy Temple at Manakkalappady in Vellangallur panchayat of Thrissur district is one of Kerala's notable shrines dedicated to Lord Dhanwanthari, the Vaishnava deity of Ayurveda and healing. Devotees seek remedies for ailments here, and Pathamudayam in Dhanu is celebrated alongside sub-shrines for Ganapathi, Ayyappan, and Nagas.",
-    "historical_claim": "Regional Nalambalam lore reveres Anakkal Dhanwanthari as the divine physician of the four Nalambalam deities, recounting a legend in which he cured Koodalmanikyam Bharata at Irinjalakuda.",
+    "historical_claim": "കേരളത്തിലെ ഒരു പ്രധാനപെട്ട ധന്വന്തരിമൂർത്തിക്ഷേത്രം ആണ് ആനയ്ക്കൽ ശ്രീ ധന്വന്തരിമൂർത്തി ക്ഷേത്രം.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%86%E0%B4%A8%E0%B4%AF%E0%B5%8D%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%BD_%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80_%E0%B4%A7%E0%B4%A8%E0%B5%8D%E0%B4%B5%E0%B4%A8%E0%B5%8D%E0%B4%A4%E0%B4%B0%E0%B4%BF%E0%B4%AE%E0%B5%82%E0%B5%BC%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "കേരളത്തിലെ ഒരു പ്രധാനപെട്ട ധന്വന്തരിമൂർത്തിക്ഷേത്രം ആണ് ആനയ്ക്കൽ ശ്രീ ധന്വന്തരിമൂർത്തി ക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%86%E0%B4%A8%E0%B4%AF%E0%B5%8D%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%BD_%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80_%E0%B4%A7%E0%B4%A8%E0%B5%8D%E0%B4%B5%E0%B4%A8%E0%B5%8D%E0%B4%A4%E0%B4%B0%E0%B4%BF%E0%B4%AE%E0%B5%82%E0%B5%BC%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "varavoor-keezhthali-mahadeva-temple-thrissur",
@@ -58824,10 +59824,18 @@
     "latitude": 10.114025,
     "longitude": 76.352556,
     "summary_en": "Aluva Sree Krishna Swamy Temple is a prominent riverside Vaishnava shrine situated along the banks of the Periyar River in Aluva town, Ernakulam district. Located near the famous Aluva Manappuram Mahadeva Temple, it is a major center for Ashtami Rohini, Vishu, and daily Krishna worship in Aluva.",
-    "historical_claim": "Listed in Malayalam Wikipedia's gazetteer of Aluva among the town's principal historic temples along the Periyar riverbank.",
+    "historical_claim": "കേരളത്തിലെ എറണാകുളം ജില്ലയിൽ സ്ഥിതി ചെയ്യുന്ന വ്യവസായ നഗരമാണ് ആലുവ.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%86%E0%B4%B2%E0%B5%81%E0%B4%B5",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "കേരളത്തിലെ എറണാകുളം ജില്ലയിൽ സ്ഥിതി ചെയ്യുന്ന വ്യവസായ നഗരമാണ് ആലുവ.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%86%E0%B4%B2%E0%B5%81%E0%B4%B5",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "arayankavu-bhagavathy-temple-ernakulam",
@@ -59352,10 +60360,18 @@
     "latitude": 11.408645,
     "longitude": 75.713675,
     "summary_en": "Poyilkavu Vana Durga Devi Temple is an ecologically and spiritually celebrated coastal Devi temple located at Poyilkavu in Chengottukavu Panchayat of Koyilandy taluk, Kozhikode district. The shrine is nestled inside an approximately fifteen-acre virgin coastal sacred grove (kavu) near Poyilkavu Beach, revered for both its Durga worship and biodiversity.",
-    "historical_claim": "Listed in Malayalam Wikipedia's Kozhikode temple registry and the Poyilkavu village profile, which documents its fifteen-acre virgin coastal sacred grove dedicated to Goddess Durga.",
+    "historical_claim": "കോഴിക്കോട്‌ ജില്ലയിൽ കൊയിലാണ്ടി താലൂക്കിലും പന്തലായനി ബ്ലോക്കിലുമായി കടലോരത്ത്‌ സ്ഥിതി ചെയ്യുന്ന ഒരു ഗ്രാമമാണ്‌ പൊയിൽക്കാവ്‌.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B5%8A%E0%B4%AF%E0%B4%BF%E0%B5%BD%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%BE%E0%B4%B5%E0%B5%8D%E2%80%8C",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "കോഴിക്കോട്‌ ജില്ലയിൽ കൊയിലാണ്ടി താലൂക്കിലും പന്തലായനി ബ്ലോക്കിലുമായി കടലോരത്ത്‌ സ്ഥിതി ചെയ്യുന്ന ഒരു ഗ്രാമമാണ്‌ പൊയിൽക്കാവ്‌.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B5%8A%E0%B4%AF%E0%B4%BF%E0%B5%BD%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%BE%E0%B4%B5%E0%B5%8D%E2%80%8C",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ollur-shiva-temple-methottuthazham-kozhikode",
@@ -59512,10 +60528,18 @@
     "latitude": 9.060833,
     "longitude": 76.721944,
     "summary_en": "Attuvassery Rudhira Bhayankari Devi Temple is a revered Shakta shrine in Kulakkada panchayat, Kollam district, situated near the Kallada River. The presiding deity is Rudhira Mahakali, a fierce aspect of Bhadrakali worshipped here in a benevolent maternal form embodying Mahakali, Mahalakshmi, and Mahasaraswati.",
-    "historical_claim": "Local folk tradition documented in Malayalam Wikipedia connects Attuvassery and neighboring Aivarkala across the Kallada River to Mahabharata legends of the Pandavas' exile.",
+    "historical_claim": "പരാശക്തിയായ ഭദ്രകാളിയുടെ ഉഗ്രഭാവമായ \"രുധിര മഹാകാളിയാണ് \"പ്രതിഷ്ഠ.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%86%E0%B4%B1%E0%B5%8D%E0%B4%B1%E0%B5%81%E0%B4%B5%E0%B4%BE%E0%B4%B6%E0%B5%8D%E0%B4%B6%E0%B5%87%E0%B4%B0%E0%B4%BF_%E0%B4%B0%E0%B5%81%E0%B4%A7%E0%B4%BF%E0%B4%B0_%E0%B4%AD%E0%B4%AF%E0%B4%99%E0%B5%8D%E0%B4%95%E0%B4%B0%E0%B4%BF_%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B4%BF_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "പരാശക്തിയായ ഭദ്രകാളിയുടെ ഉഗ്രഭാവമായ \"രുധിര മഹാകാളിയാണ് \"പ്രതിഷ്ഠ.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%86%E0%B4%B1%E0%B5%8D%E0%B4%B1%E0%B5%81%E0%B4%B5%E0%B4%BE%E0%B4%B6%E0%B5%8D%E0%B4%B6%E0%B5%87%E0%B4%B0%E0%B4%BF_%E0%B4%B0%E0%B5%81%E0%B4%A7%E0%B4%BF%E0%B4%B0_%E0%B4%AD%E0%B4%AF%E0%B4%99%E0%B5%8D%E0%B4%95%E0%B4%B0%E0%B4%BF_%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B4%BF_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "rayiranellur-malayil-bhagavathy-temple-palakkad",
@@ -60154,10 +61178,18 @@
     "latitude": 10.577484,
     "longitude": 76.08007,
     "summary_en": "Brahmakulam Shiva Temple is an ancient Shaiva shrine located in Brahmakulam of Chavakkad taluk, approximately five kilometres southeast of Guruvayur in Thrissur district. Preserving traditional Kerala temple rituals, it is revered as one of the historic Shiva temples of the Guruvayur–Chavakkad region.",
-    "historical_claim": "Recorded in Malayalam Wikipedia and Wikidata (Q31696776) as an ancient Shiva temple in Chavakkad taluk southeast of Guruvayur.",
+    "historical_claim": "തൃശ്ശൂർ ജില്ലയിൽ ചാവക്കാട് താലൂക്കിൽ ക്ഷേത്രനഗരമായ ഗുരുവായൂരിൽ നിന്ന് ഏകദേശം അഞ്ച് കിലോമീറ്റർ തെക്കുകിഴക്കുമാറി സ്ഥിതിചെയ്യുന്ന പുരാതനമായ ഒരു ശിവക്ഷേത്രമാണ് ബ്രഹ്മകുളം ശിവക്ഷേത്രം.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AC%E0%B5%8D%E0%B4%B0%E0%B4%B9%E0%B5%8D%E0%B4%AE%E0%B4%95%E0%B5%81%E0%B4%B3%E0%B4%82_%E0%B4%B6%E0%B4%BF%E0%B4%B5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "തൃശ്ശൂർ ജില്ലയിൽ ചാവക്കാട് താലൂക്കിൽ ക്ഷേത്രനഗരമായ ഗുരുവായൂരിൽ നിന്ന് ഏകദേശം അഞ്ച് കിലോമീറ്റർ തെക്കുകിഴക്കുമാറി സ്ഥിതിചെയ്യുന്ന പുരാതനമായ ഒരു ശിവക്ഷേത്രമാണ് ബ്രഹ്മകുളം ശിവക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AC%E0%B5%8D%E0%B4%B0%E0%B4%B9%E0%B5%8D%E0%B4%AE%E0%B4%95%E0%B5%81%E0%B4%B3%E0%B4%82_%E0%B4%B6%E0%B4%BF%E0%B4%B5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "purappillikavu-bhagavathy-temple-thrissur",
@@ -61825,10 +62857,18 @@
     "latitude": 11.880255,
     "longitude": 75.839269,
     "summary_en": "Anayamkavu Durga Devi Temple is an ancient forest-fringe Shakta shrine situated at Vellunni along the Kelakam–Malayampadi road in Kanichar Gramapanchayat, Kannur district. Dedicated to Goddess Durga (also revered as Parvati), the temple is closely linked with the pilgrimage traditions of the nearby Kottiyoor Vysakha Mahotsavam.",
-    "historical_claim": "Malayalam Wikipedia records that its name derives from 'Anamukhanamman Kavu' (grove of Ganesha's mother) and notes its traditional pilgrimage link with Kottiyoor Shiva Temple.",
+    "historical_claim": "കണ്ണൂർ ജില്ലയിൽ കണിച്ചാർ ഗ്രാമപഞ്ചായത്തിൽ കേളകത്ത് നിന്നും മലയാംപടിയിലേക്കുള്ള റോഡിൽ വെള്ളുന്നി എന്ന സ്ഥലത്താണ് ഈ ക്ഷേത്രം സ്ഥിതി ചെയ്യുന്നത്.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%86%E0%B4%A8%E0%B4%AF%E0%B4%82%E0%B4%95%E0%B4%BE%E0%B4%B5%E0%B5%8D_%E0%B4%A6%E0%B5%81%E0%B5%BC%E0%B4%97%E0%B5%8D%E0%B4%97%E0%B4%BE%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B5%80%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "കണ്ണൂർ ജില്ലയിൽ കണിച്ചാർ ഗ്രാമപഞ്ചായത്തിൽ കേളകത്ത് നിന്നും മലയാംപടിയിലേക്കുള്ള റോഡിൽ വെള്ളുന്നി എന്ന സ്ഥലത്താണ് ഈ ക്ഷേത്രം സ്ഥിതി ചെയ്യുന്നത്.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%86%E0%B4%A8%E0%B4%AF%E0%B4%82%E0%B4%95%E0%B4%BE%E0%B4%B5%E0%B5%8D_%E0%B4%A6%E0%B5%81%E0%B5%BC%E0%B4%97%E0%B5%8D%E0%B4%97%E0%B4%BE%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B5%80%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kundenkavu-mahavishnu-temple-kannur",
@@ -62348,10 +63388,18 @@
     "latitude": 10.9971,
     "longitude": 76.457739,
     "summary_en": "Arakkurussi Udayarkunnu Bhagavathy Temple is a prominent Shakta shrine perched on a hillock in Mannarkkad, Palakkad district. It is the central venue of the renowned Mannarkkad Pooram, celebrated annually with the Valiya Arattu on the Pournami tithi in the Malayalam month of Kumbham. The festival draws large congregations from across the Mannarkkad region with traditional percussion ensembles and processions.",
-    "historical_claim": "Documented in regional festival records and Malayalam gazetteer accounts as the principal temple of the traditional Mannarkkad Pooram festival.",
+    "historical_claim": "മണ്ണാർക്കാട് പ്രദേശത്തെ ഒരു പ്രധാനപ്പെട്ട ഉത്സവമാണ് മണ്ണാർക്കാട് പൂരം.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AE%E0%B4%A3%E0%B5%8D%E0%B4%A3%E0%B4%BE%E0%B5%BC%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%BE%E0%B4%9F%E0%B5%8D_%E0%B4%AA%E0%B5%82%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "മണ്ണാർക്കാട് പ്രദേശത്തെ ഒരു പ്രധാനപ്പെട്ട ഉത്സവമാണ് മണ്ണാർക്കാട് പൂരം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AE%E0%B4%A3%E0%B5%8D%E0%B4%A3%E0%B4%BE%E0%B5%BC%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B4%BE%E0%B4%9F%E0%B5%8D_%E0%B4%AA%E0%B5%82%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "vaamala-ayyappa-temple-pallassana-palakkad",
@@ -63197,10 +64245,18 @@
     "latitude": 10.963408,
     "longitude": 76.476032,
     "summary_en": "Pallikkuruppu Maha Vishnu Temple is a renowned Vaishnava shrine situated in Pallikkuruppu within Mannarkkad municipality, Palakkad district. Uniquely in Kerala, Maha Vishnu is consecrated here in two equally prominent forms—Sri Rama and Narasimha—each with its own separate flagstaff, balikkal, and chief priest. Major annual observances include an eight-day festival culminating in the Punartham arattu in Dhanu, Guruvayur Ekadashi, and Ashtami Rohini.",
-    "historical_claim": "Documented in Kerala temple gazetteers and Malabar Devaswom Board records as a rare dual-sanctum Maha Vishnu temple in Mannarkkad taluk.",
+    "historical_claim": "പാലക്കാട് ജില്ലയിൽ മണ്ണാർക്കാട് താലൂക്കിൽ മണ്ണാർക്കാട് നഗരസഭയിൽ പള്ളിക്കുറുപ്പ് ദേശത്ത് സ്ഥിതിചെയ്യുന്ന പ്രസിദ്ധമായ ഒരു ക്ഷേത്രമാണ് പള്ളിക്കുറുപ്പ് മഹാവിഷ്ണുക്ഷേത്രം.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%B3%E0%B5%8D%E0%B4%B3%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%81%E0%B4%B1%E0%B5%81%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%8D_%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%B5%E0%B4%BF%E0%B4%B7%E0%B5%8D%E0%B4%A3%E0%B5%81%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "പാലക്കാട് ജില്ലയിൽ മണ്ണാർക്കാട് താലൂക്കിൽ മണ്ണാർക്കാട് നഗരസഭയിൽ പള്ളിക്കുറുപ്പ് ദേശത്ത് സ്ഥിതിചെയ്യുന്ന പ്രസിദ്ധമായ ഒരു ക്ഷേത്രമാണ് പള്ളിക്കുറുപ്പ് മഹാവിഷ്ണുക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%B3%E0%B5%8D%E0%B4%B3%E0%B4%BF%E0%B4%95%E0%B5%8D%E0%B4%95%E0%B5%81%E0%B4%B1%E0%B5%81%E0%B4%AA%E0%B5%8D%E0%B4%AA%E0%B5%8D_%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%B5%E0%B4%BF%E0%B4%B7%E0%B5%8D%E0%B4%A3%E0%B5%81%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "karalmanna-thirumullappully-mahadeva-temple-palakkad",
@@ -64159,10 +65215,18 @@
     "latitude": 11.931389,
     "longitude": 75.388611,
     "summary_en": "Valluvankadavu Sree Muthappan Temple is a traditional North Malabar madappura situated near the Kattampally–Valapattanam waterways in Kannur district, Kerala. Dedicated to Sree Muthappan, the shrine hosts Vellattam and Theyyam rituals along with traditional community offerings of boiled gram and toddy.",
-    "historical_claim": "Documented in Wikidata as a traditional Sree Muthappan shrine in Kannur district, the madappura reflects North Malabar's centuries-old Muthappan folk-Shaiva-Vaishnava tradition.",
+    "historical_claim": "கண்ணூர் மாவட்டத்தில் ஒவ்வொரு கிராமத்திலும் முத்தப்பன் கோயில்கள் உள்ளன.",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q7912464",
-    "official_url": null
+    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%B3%E0%AF%8D%E0%AE%B3%E0%AF%81%E0%AE%B5%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AE%9F%E0%AE%B5%E0%AF%81_%E0%AE%AE%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%A9%E0%AF%8D",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "கண்ணூர் மாவட்டத்தில் ஒவ்வொரு கிராமத்திலும் முத்தப்பன் கோயில்கள் உள்ளன.",
+        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%B3%E0%AF%8D%E0%AE%B3%E0%AF%81%E0%AE%B5%E0%AE%A9%E0%AF%8D_%E0%AE%95%E0%AE%9F%E0%AE%B5%E0%AF%81_%E0%AE%AE%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%A9%E0%AF%8D",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "govindapuram-krishna-temple-alappuzha",
@@ -64308,10 +65372,18 @@
     "latitude": 11.16167,
     "longitude": 76.24917,
     "summary_en": "Poroor Shiva Temple is an ancient east-facing Shaiva temple located in Poroor in the historic Ernad region of Malappuram district. Built atop an elevated plinth roughly six feet high, the temple preserves traditional Kerala architectural structures including a pathayappura (granary pavilion) and oottupura (dining hall).",
-    "historical_claim": "Documented in Malayalam Wikipedia as an ancient Ernad-region Shaiva temple in Poroor with traditional Kerala pathayappura and oottupura structures.",
+    "historical_claim": "മലപ്പുറം ജില്ലയിൽ പഴയ ഏറനാട് താലൂക്കിൽ പോരൂരിൽ ഈ പുരാതന ശിവക്ഷേത്രം സ്ഥിതിചെയ്യുന്നു.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B5%8B%E0%B4%B0%E0%B5%82%E0%B5%BC_%E0%B4%B6%E0%B4%BF%E0%B4%B5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "മലപ്പുറം ജില്ലയിൽ പഴയ ഏറനാട് താലൂക്കിൽ പോരൂരിൽ ഈ പുരാതന ശിവക്ഷേത്രം സ്ഥിതിചെയ്യുന്നു.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B5%8B%E0%B4%B0%E0%B5%82%E0%B5%BC_%E0%B4%B6%E0%B4%BF%E0%B4%B5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "chemmanthatta-mahavishnu-temple-thuvvur-malappuram",
@@ -64381,10 +65453,18 @@
     "latitude": 9.416157,
     "longitude": 77.068215,
     "summary_en": "Renowned riverside shrine on the banks of the Pamba River in Ranni Perunad within the Periyar Tiger Reserve, serving as the essential starting shrine for Sabarimala Ayyappa pilgrims before ascending Neelimala. Along with presiding deity Mahaganapathi, the complex houses shrines to Shiva, Parvati, Rama, Hanuman, and Nagaraja.",
-    "historical_claim": "Administered as part of the Sabarimala pilgrimage circuit in Pathanamthitta district, where devotees perform ritual bathing and pitru tarpanam in the Pamba River before offering prayers to Ganapathi.",
+    "historical_claim": "പത്തനംതിട്ട ജില്ലയിൽ റാന്നി താലൂക്കിൽ റാന്നി പെരുനാട് ഗ്രാമപഞ്ചായത്തിൽ പെരിയാർ കടുവ സംരക്ഷിത പ്രദേശത്തിന്റെ ഭാഗമായ പമ്പയിൽ, പമ്പാനദിയുടെ കരയിൽ സ്ഥിതിചെയ്യുന്ന ചെറുതും അതേ സമയം അതിപ്രസിദ്ധവുമായ ഒരു ക്ഷേത്രമാണ് പമ്പാ ഗണപതി ക്ഷേത്രം.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%AE%E0%B5%8D%E0%B4%AA%E0%B4%BE_%E0%B4%97%E0%B4%A3%E0%B4%AA%E0%B4%A4%E0%B4%BF_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "പത്തനംതിട്ട ജില്ലയിൽ റാന്നി താലൂക്കിൽ റാന്നി പെരുനാട് ഗ്രാമപഞ്ചായത്തിൽ പെരിയാർ കടുവ സംരക്ഷിത പ്രദേശത്തിന്റെ ഭാഗമായ പമ്പയിൽ, പമ്പാനദിയുടെ കരയിൽ സ്ഥിതിചെയ്യുന്ന ചെറുതും അതേ സമയം അതിപ്രസിദ്ധവുമായ ഒരു ക്ഷേത്രമാണ് പമ്പാ ഗണപതി ക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%AE%E0%B5%8D%E0%B4%AA%E0%B4%BE_%E0%B4%97%E0%B4%A3%E0%B4%AA%E0%B4%A4%E0%B4%BF_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sekharipuram-dhanwanthari-temple-palakkad",
@@ -64617,10 +65697,18 @@
     "latitude": 8.493952,
     "longitude": 77.012894,
     "summary_en": "Pazhaveedu Sree Durga Bhagavathy Temple is a traditional Shakta shrine located in Vilavoorkkal Grama Panchayat of Kattakada taluk, Thiruvananthapuram district. Dedicated to Goddess Durga Devi as presiding deity, the temple complex also houses sub-shrines for Ganesha, Naga deities, Bhadrakali, Krishna, and regional guardian spirits.",
-    "historical_claim": "Documented in Malayalam Wikipedia and Wikidata as an established Durga Bhagavathy temple in Vilavoorkkal panchayat incorporating both classical Kerala deities and southern Travancore thekkathil shrines.",
+    "historical_claim": "￼ പഴവീട് ശ്രീ ദുർഗ്ഗാ ഭഗവതി ക്ഷേത്രം തിരുവനന്തപുരം ജില്ലയിലെ കാട്ടാക്കട താലൂക്കിൽ നേമം ബ്ലോക്ക് പഞ്ചായത്തിൽ വിളവൂർക്കൽ ഗ്രാമ പഞ്ചായത്തിൽ സ്ഥിതി ചെയ്യുന്നു ശ്രീദുർഗ്ഗാ ദേവിയാണ് പ്രധാന പ്രതിഷ്ഠ ഉപദേവതകൾ ശ്രീ ഗണപതി ഭഗവാൻ.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%B4%E0%B4%B5%E0%B5%80%E0%B4%9F%E0%B5%8D_%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80_%E0%B4%A6%E0%B5%81%E0%B5%BC%E0%B4%97%E0%B5%8D%E0%B4%97%E0%B4%BE_%E0%B4%AD%E0%B4%97%E0%B4%B5%E0%B4%A4%E0%B4%BF_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "￼ പഴവീട് ശ്രീ ദുർഗ്ഗാ ഭഗവതി ക്ഷേത്രം തിരുവനന്തപുരം ജില്ലയിലെ കാട്ടാക്കട താലൂക്കിൽ നേമം ബ്ലോക്ക് പഞ്ചായത്തിൽ വിളവൂർക്കൽ ഗ്രാമ പഞ്ചായത്തിൽ സ്ഥിതി ചെയ്യുന്നു ശ്രീദുർഗ്ഗാ ദേവിയാണ് പ്രധാന പ്രതിഷ്ഠ ഉപദേവതകൾ ശ്രീ ഗണപതി ഭഗവാൻ.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AA%E0%B4%B4%E0%B4%B5%E0%B5%80%E0%B4%9F%E0%B5%8D_%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80_%E0%B4%A6%E0%B5%81%E0%B5%BC%E0%B4%97%E0%B5%8D%E0%B4%97%E0%B4%BE_%E0%B4%AD%E0%B4%97%E0%B4%B5%E0%B4%A4%E0%B4%BF_%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kizhakkumkara-chempakathinmoodu-devi-temple-thiruvananthapuram",
@@ -65648,10 +66736,18 @@
     "latitude": 10.875032,
     "longitude": 76.470653,
     "summary_en": "Prominent Shaiva temple situated in a lush tree-canopied grove at Pulappatta in Kadampazhipuram panchayat, Ottapalam taluk, Palakkad district. Lord Shiva is uniquely worshipped here in two forms—Kirathamoorthi and Parvathi-sametha—alongside equally revered Naga deities and sub-shrines for Ganapathy, Sastha with Poorna-Pushkala, Subrahmanya, and Vettakkorumakan.",
-    "historical_claim": "Documented in Malayalam Wikipedia and Wikidata (Q130550248) as an established Shaiva shrine at Pulappatta in Ottapalam taluk revered for its dual Shiva manifestations and sacred-grove setting.",
+    "historical_claim": "പാലക്കാട് ജില്ലയിൽ ഒറ്റപ്പാലം താലൂക്കിൽ കടമ്പഴിപ്പുറം ഗ്രാമപഞ്ചായത്തിൽ പുലാപ്പറ്റ ദേശത്ത് സ്ഥിതിചെയ്യുന്ന ഒരു പ്രമുഖക്ഷേത്രമാണ് ശ്രീ മോക്ഷത്ത് മഹാദേവക്ഷേത്രം.",
     "evidence_level": "C",
     "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AE%E0%B5%8B%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B5%8D_%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "പാലക്കാട് ജില്ലയിൽ ഒറ്റപ്പാലം താലൂക്കിൽ കടമ്പഴിപ്പുറം ഗ്രാമപഞ്ചായത്തിൽ പുലാപ്പറ്റ ദേശത്ത് സ്ഥിതിചെയ്യുന്ന ഒരു പ്രമുഖക്ഷേത്രമാണ് ശ്രീ മോക്ഷത്ത് മഹാദേവക്ഷേത്രം.",
+        "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%AE%E0%B5%8B%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B4%A4%E0%B5%8D%E0%B4%A4%E0%B5%8D_%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "vakkalakkavu-vanadurga-temple-palakkad",
@@ -65884,10 +66980,18 @@
     "latitude": 10.22245,
     "longitude": 76.195067,
     "summary_en": "Karoor Madam Shiva Temple is a traditional Shaiva shrine located in Kodungallur, southwestern Thrissur district, within the ancient temple landscape of Kodungallur. Dedicated to Lord Shiva, the temple serves local devotees with daily abhishekam rituals, Pradosham worship, and Mahashivaratri celebrations.",
-    "historical_claim": "Mapped in OpenStreetMap (way/901970917) as Karoor Madam Shiva Temple in Kodungallur, Thrissur district, Kerala.",
+    "historical_claim": "The existence of temple was mentioned in Sangam Literature as one of the major temples under Chera Dynasty.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Kodungallur",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Raviswarapuram_Siva_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The existence of temple was mentioned in Sangam Literature as one of the major temples under Chera Dynasty.",
+        "source_url": "https://en.wikipedia.org/wiki/Raviswarapuram_Siva_Temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "chappara-sree-krishna-temple-kodungallur-thrissur",

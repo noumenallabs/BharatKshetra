@@ -737,10 +737,18 @@
     "latitude": 32.2471,
     "longitude": 76.3107,
     "summary_en": "St. John in the Wilderness Church is a church in Dharamshala, Himachal Pradesh, India.",
-    "historical_claim": "Documented Hindu temple in Kangra district, Himachal Pradesh with Wikipedia and Wikidata (Q7588934) records.",
+    "historical_claim": "It was built in 1852 and is located near Dharamshala, India, on the way to McLeod Ganj, at Forsyth Gunj.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._John_in_the_Wilderness_Church_(Dharamshala)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in 1852 and is located near Dharamshala, India, on the way to McLeod Ganj, at Forsyth Gunj.",
+        "source_url": "https://en.wikipedia.org/wiki/St._John_in_the_Wilderness_Church_(Dharamshala)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "baijnath-temple-himachal-pradesh-kangra",
@@ -1259,10 +1267,18 @@
     "latitude": 30.435312,
     "longitude": 77.621938,
     "summary_en": "Gurdwara Paonta Sahib is a documented Hindu temple dedicated to Hindu Deities in Paonta Sahib, Himachal Pradesh.",
-    "historical_claim": "Documented Hindu temple in Paonta Sahib, Himachal Pradesh with Wikipedia and Wikidata (Q16640652) records.",
+    "historical_claim": "Sri Talab Asthan and Sri Dastar Asthan are the vital places inside the Sikh shrine.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Paonta_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sri Talab Asthan and Sri Dastar Asthan are the vital places inside the Sikh shrine.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Paonta_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "bhimakali-temple-sarahan",
@@ -1731,10 +1747,18 @@
     "latitude": 31.1043,
     "longitude": 77.17605,
     "summary_en": "Christ Church (Shimla) is a documented Hindu temple dedicated to Hindu Deities in Shimla, Himachal Pradesh.",
-    "historical_claim": "Documented Hindu temple in Shimla, Himachal Pradesh with Wikipedia and Wikidata (Q5108761) records.",
+    "historical_claim": "He built the first house and the estate known as Kennedy House in late 1820s.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Shimla",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "He built the first house and the estate known as Kennedy House in late 1820s.",
+        "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Shimla",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ranganatha-temples-bilaspur-himachal-pradesh-bilaspur",
@@ -1813,10 +1837,18 @@
     "latitude": 32.4428,
     "longitude": 76.5329,
     "summary_en": "The Chaurasi Temple Complex in Bharmour (ancient Brahmapura), Chamba district, is an extraordinary courtyard enclosing 84 shrines centered on the towering Manimahesh Shiva Temple and the wood-carved Lakshana Devi and Narasimha temples. It serves as the spiritual base for the annual Manimahesh Kailash Yatra and includes a rare shrine dedicated to Dharmaraja (Yama).",
-    "historical_claim": "Inscriptions of Raja Meru Varman (c. 700 CE) on the brass idols of Lakshana Devi, Ganesha, and Nandi attest to royal patronage of this 7th–10th century complex; key shrines are ASI-protected.",
+    "historical_claim": "It is said to have been built in the 7th century CE by Raja Meru Verman.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Bharmour",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Chaurasi_Temple_Bharmour",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is said to have been built in the 7th century CE by Raja Meru Verman.",
+        "source_url": "https://en.wikipedia.org/wiki/Chaurasi_Temple_Bharmour",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sankat-mochan-temple-shimla",
@@ -2479,9 +2511,17 @@
     "latitude": 31.45,
     "longitude": 77.63306,
     "summary_en": "Shraikoti Mata Temple perched on a high Himalayan ridge above Rampur Bushahr in Shimla district is a revered Shakta hilltop shrine commanding panoramic views of the Satluj valley and the Shrikhand range. Pilgrims trek to the temple during Navaratri and summer fairs to offer prayers to Goddess Shraikoti.",
-    "historical_claim": "Associated with the historic Bushahr kingdom centered at Rampur Bushahr, the hilltop shrine is a documented regional Shakti pilgrimage site of upper Shimla district.",
+    "historical_claim": "रामपुर (Rampur), जिसे रामपुर बुशहर (Rampur Bushahr) भी कहा जाता है, भारत के हिमाचल प्रदेश राज्य के शिमला ज़िले में स्थित एक नगर है।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Rampur_Bushahr",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%AA%E0%A5%81%E0%A4%B0%2C_%E0%A4%B9%E0%A4%BF%E0%A4%AE%E0%A4%BE%E0%A4%9A%E0%A4%B2_%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "रामपुर (Rampur), जिसे रामपुर बुशहर (Rampur Bushahr) भी कहा जाता है, भारत के हिमाचल प्रदेश राज्य के शिमला ज़िले में स्थित एक नगर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%AA%E0%A5%81%E0%A4%B0%2C_%E0%A4%B9%E0%A4%BF%E0%A4%AE%E0%A4%BE%E0%A4%9A%E0%A4%B2_%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%A6%E0%A5%87%E0%A4%B6",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   }
 ]

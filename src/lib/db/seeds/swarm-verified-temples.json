@@ -41,10 +41,18 @@
     "latitude": 16.529,
     "longitude": 81.9222,
     "summary_en": "Situated on the banks of the Vainateya Godavari in the Konaseema delta, this prominent Vaishnava shrine is widely known as the 'Second Tirupati of Konaseema.' Pilgrims traditionally bathe in the river and visit the older Kalyana Venkateswara shrine before offering worship at the main Bala Balaji sanctum.",
-    "historical_claim": "The modern Bala Balaji Devasthanam was established in 1966 CE by local coconut merchant and devotee Molleti Ramaswamy alongside an older Venkateswara shrine, and is administered by the Andhra Pradesh Endowments Department.",
+    "historical_claim": "Little wonder there fore if Appanapalli has established itself as a Center of unfailing cultural heritage of our mother land.The founder of the present Bala Balaji Devasthanam is Sri Molleti Ramaswamy an ardent devotee of the Lord of the Seven hills.",
     "evidence_level": "C",
     "source_url": "https://eastgodavari.ap.gov.in/temples/sri-bala-balaji-devasthanam-appanapalli/",
-    "official_url": "https://eastgodavari.ap.gov.in/temples/sri-bala-balaji-devasthanam-appanapalli/"
+    "official_url": "https://eastgodavari.ap.gov.in/temples/sri-bala-balaji-devasthanam-appanapalli/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Little wonder there fore if Appanapalli has established itself as a Center of unfailing cultural heritage of our mother land.The founder of the present Bala Balaji Devasthanam is Sri Molleti Ramaswamy an ardent devotee of the Lord of the Seven hills.",
+        "source_url": "https://eastgodavari.ap.gov.in/temples/sri-bala-balaji-devasthanam-appanapalli/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kakinada-pithapuram-puruhutika-devi-temple",
@@ -200,10 +208,18 @@
     "latitude": 16.6715,
     "longitude": 82.168,
     "summary_en": "Located in I. Polavaram mandal of Konaseema, this Shaiva temple is dedicated to Lord Veereswara (Veerabhadra) and his consort Bhadrakali. It is uniquely famed across Coastal Andhra for performing Nitya Kalyanam (celestial wedding) for the presiding deities every single night.",
-    "historical_claim": "Documented by the district administration and managed under the Andhra Pradesh Endowments Department, the Muramalla shrine maintains a long-standing institutional tradition of nightly Nitya Kalyanam and annual Maha Shivaratri festivals.",
+    "historical_claim": "Sri Bhadrakalisametha Sri Veereswaraswamy vari temple situated in Muramalla village of I.Polavaram mandal is a historical place in the District where the Nityakalyanam is performed to the Lord daily and nearly hundreds of pilgrims visit the temple and perform their pujas.",
     "evidence_level": "C",
     "source_url": "https://eastgodavari.ap.gov.in/sree-bhadrakali-sametha-veereswara-swami-temple-muramulla/",
-    "official_url": "https://www.sriveereswaraswamytemple.com/"
+    "official_url": "https://www.sriveereswaraswamytemple.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sri Bhadrakalisametha Sri Veereswaraswamy vari temple situated in Muramalla village of I.Polavaram mandal is a historical place in the District where the Nityakalyanam is performed to the Lord daily and nearly hundreds of pilgrims visit the temple and perform their pujas.",
+        "source_url": "https://eastgodavari.ap.gov.in/sree-bhadrakali-sametha-veereswara-swami-temple-muramulla/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "konaseema-vadapalli-venkateswara-swamy-temple",
@@ -564,10 +580,18 @@
     "latitude": 13.697663,
     "longitude": 78.628016,
     "summary_en": "Located in Tarigonda in Annamayya district, this historic Narasimha shrine is closely associated with the 18th-century Telugu saint-poetess Matrusri Tarigonda Vengamamba (1730–1817), who composed the Tarigonda Nrusimha Satakam here. The temple is managed under the umbrella of Tirumala Tirupati Devasthanams.",
-    "historical_claim": "Three temple inscriptions survive on site, the earliest dated 1559 CE during the reign of Vijayanagara emperor Sadasivadeva Maharaya recording tax remissions, followed by 1846 CE and 1862 CE records of pavilion additions.",
+    "historical_claim": "An idol of Anjaneya Swamy is located behind Lord Sri Lakshmi Venkateswara Swamy here.",
     "evidence_level": "A",
     "source_url": "https://ebooks.tirumala.org/downloads/matrusri_tarigonda_vengamambaenglish.pdf",
-    "official_url": "https://www.tirumala.org/MoreTemples.aspx"
+    "official_url": "https://www.tirumala.org/MoreTemples.aspx",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "An idol of Anjaneya Swamy is located behind Lord Sri Lakshmi Venkateswara Swamy here.",
+        "source_url": "https://www.tirumala.org/MoreTemples.aspx",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "nandalur-soumyanatha-swamy-temple",
