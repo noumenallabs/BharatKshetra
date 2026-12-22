@@ -52,8 +52,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Tara_Devi_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "98f52f3139350a54b292fc361c6aada3f81685744513f60c5816cc51aa96411d"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Tara_Devi_Temple",
+        "quote": "The temple is open for visit from 7 AM to 6:30 PM on all days.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open for visit from 7 AM to 6:30 PM on all days."
   },
   {
     "slug": "kali-bari-temple-shimla",
@@ -513,33 +520,6 @@
     ]
   },
   {
-    "slug": "gurdwara-tirgarhi-sahib-himachal-pradesh",
-    "name_en": "Gurdwara Tirgarhi Sahib",
-    "name_local": "ਗੁਰਦੁਆਰਾ ਤੀਰਗੜ੍ਹੀ ਸਾਹਿਬ",
-    "state_slug": "himachal-pradesh",
-    "district_slug": "himachal-pradesh",
-    "locality_en": "Himachal Pradesh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 30.482778,
-    "longitude": 77.725833,
-    "summary_en": "Gurdwara Tirgarhi Sahib is a documented Hindu temple dedicated to Hindu Deities in Himachal Pradesh, Himachal Pradesh.",
-    "historical_claim": "Documented Hindu temple in Himachal Pradesh, Himachal Pradesh catalogued in Wikidata (Q25623040).",
-    "evidence_level": "C",
-    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%A4%E0%A9%80%E0%A8%B0%E0%A8%97%E0%A9%9C%E0%A9%8D%E0%A8%B9%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%A4%E0%A9%80%E0%A8%B0%E0%A8%97%E0%A9%9C%E0%A9%8D%E0%A8%B9%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
-        "quote": "ਸ਼੍ਰੀ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਸਾਹਿਬ ਜੀ ਦੇ ਇੱਥੋ ਤੀਰ ਚਲਾਉਣ ਦੇ ਕਾਰਨ ਹੀ ਇਸ ਅਸਥਾਨ ਨੂੰ ਤੀਰਗੜ੍ਹੀ ਆਖਿਆ ਜਾਂਦਾ ਹੈ।",
-        "retrieved_at": "2026-12-21T18:14:47Z"
-      }
-    ]
-  },
-  {
     "slug": "maa-simsa-temple-mandi",
     "name_en": "Maa Simsa temple",
     "name_local": "माँ सिमसा मंदिर",
@@ -639,52 +619,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Shri_Mahaveer_Hanuman_Mandir_Khushala",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "a1adad96d1a28f0869055fcc671bdcdca2400ea14f407d692921ec02e874d662"
-      }
-    ]
-  },
-  {
-    "slug": "nechung-monastery-dharamsala-himachal-pradesh",
-    "name_en": "Nechung monastery Dharamsala",
-    "name_local": null,
-    "state_slug": "himachal-pradesh",
-    "district_slug": "himachal-pradesh",
-    "locality_en": "Himachal Pradesh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 32.225511,
-    "longitude": 76.324787,
-    "summary_en": "Nechung monastery Dharamsala is a nechung monastery in Dharamsala, India.",
-    "historical_claim": "Wikidata records temple inception circa 1997 CE (Q50568993).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q50568993",
-    "official_url": null
-  },
-  {
-    "slug": "st-john-in-the-wilderness-church-kangra",
-    "name_en": "St. John in the Wilderness Church",
-    "name_local": "सेंट जॉन इन द विल्डरनेस चर्च",
-    "state_slug": "himachal-pradesh",
-    "district_slug": "kangra",
-    "locality_en": "Kangra district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 32.2471,
-    "longitude": 76.3107,
-    "summary_en": "St. John in the Wilderness Church is a church in Dharamshala, Himachal Pradesh, India.",
-    "historical_claim": "It was built in 1852 and is located near Dharamshala, India, on the way to McLeod Ganj, at Forsyth Gunj.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._John_in_the_Wilderness_Church_(Dharamshala)",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was built in 1852 and is located near Dharamshala, India, on the way to McLeod Ganj, at Forsyth Gunj.",
-        "source_url": "https://en.wikipedia.org/wiki/St._John_in_the_Wilderness_Church_(Dharamshala)",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -1158,33 +1092,6 @@
     ]
   },
   {
-    "slug": "gurdwara-paonta-sahib-paonta-sahib",
-    "name_en": "Gurdwara Paonta Sahib",
-    "name_local": "गुरद्वारा पाओंटा साहिब",
-    "state_slug": "himachal-pradesh",
-    "district_slug": "paonta-sahib",
-    "locality_en": "Paonta Sahib",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 30.435312,
-    "longitude": 77.621938,
-    "summary_en": "Gurdwara Paonta Sahib is a documented Hindu temple dedicated to Hindu Deities in Paonta Sahib, Himachal Pradesh.",
-    "historical_claim": "Sri Talab Asthan and Sri Dastar Asthan are the vital places inside the Sikh shrine.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Paonta_Sahib",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Sri Talab Asthan and Sri Dastar Asthan are the vital places inside the Sikh shrine.",
-        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Paonta_Sahib",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "bhimakali-temple-sarahan",
     "name_en": "Bhimakali Temple",
     "name_local": "श्री भीमाकाली मंदिर, सराहन",
@@ -1257,7 +1164,7 @@
     "historical_claim": "It was during this time that the temple of Maa Kamaksha was built at this place ( Jaidevi ) and the idol was consecrated.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kamaksha_Temple",
-    "official_url": null,
+    "official_url": "https://www.jaidevi.in/",
     "evidence": [
       {
         "field": "historical_claim",
@@ -1502,25 +1409,6 @@
     "official_url": null
   },
   {
-    "slug": "nyingmapa-monastery-and-buddhist-temple-manali-kullu",
-    "name_en": "Nyingmapa Monastery and Buddhist Temple, Manali",
-    "name_local": null,
-    "state_slug": "himachal-pradesh",
-    "district_slug": "kullu",
-    "locality_en": "Kullu district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 32.150556,
-    "longitude": 77.161111,
-    "summary_en": "Nyingmapa Monastery and Buddhist Temple, Manali is a tibetan Buddhist center in Pangan, Himachal Pradesh.",
-    "historical_claim": "Documented Hindu temple in Kullu district, Himachal Pradesh catalogued in Wikidata (Q124283334).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q124283334",
-    "official_url": null
-  },
-  {
     "slug": "pancha-pandava-temple-nirmand-kullu",
     "name_en": "Pancha Pandava Temple, Nirmand",
     "name_local": "पंच पांडव मंदिर, निरमंड",
@@ -1620,33 +1508,6 @@
         "source_url": "https://commons.wikimedia.org/wiki/Category:Shanghchul_Mahadev_Temple,_Shangarh",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "739bf264074d5eda3e7854f885689d87eb261492b0a49f6a5b78f27de1f26801"
-      }
-    ]
-  },
-  {
-    "slug": "christ-church-shimla-shimla",
-    "name_en": "Christ Church (Shimla)",
-    "name_local": "क्राइस्ट चर्च (शिमला)",
-    "state_slug": "himachal-pradesh",
-    "district_slug": "shimla",
-    "locality_en": "Shimla",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 31.1043,
-    "longitude": 77.17605,
-    "summary_en": "Christ Church (Shimla) is a documented Hindu temple dedicated to Hindu Deities in Shimla, Himachal Pradesh.",
-    "historical_claim": "He built the first house and the estate known as Kennedy House in late 1820s.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Shimla",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "He built the first house and the estate known as Kennedy House in late 1820s.",
-        "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Shimla",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -1898,7 +1759,7 @@
     "historical_claim": "According to Hindu legend, Rama, guided by Hanuman, worshipped goddess Bagalamukhi here to gain victory over the demon king Ravana. The goddess granted Rama the divine weapon Brahmastra, symbolising the triumph of good over evil.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bagalamukhi_Temple,_Himachal_Pradesh",
-    "official_url": null,
+    "official_url": "https://maabaglamukhiofficial.org/",
     "evidence": [
       {
         "field": "historical_claim",
@@ -2394,8 +2255,8 @@
     "state_slug": "himachal-pradesh",
     "district_slug": "shimla",
     "locality_en": "Shimla",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "standard",
     "latitude": 31.101121,
@@ -3856,8 +3717,8 @@
     "state_slug": "himachal-pradesh",
     "district_slug": "kangra",
     "locality_en": "Kangra",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 31.875669,
@@ -4151,7 +4012,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/583535454",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "24/7",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/583535454",
+        "quote": "name Mahakali Tamrakoot Durga Bhagwati Mandir opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "maheshwari-temple-mandi",

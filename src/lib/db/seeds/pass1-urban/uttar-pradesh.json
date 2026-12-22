@@ -636,7 +636,7 @@
     "historical_claim": "The Birla family undertook construction of Shri Vishwanath Mandir with the foundation laid in March 1931 and completion in 1966.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Vishwanath_Mandir",
-    "official_url": null,
+    "official_url": "https://www.bhu.ac.in/Site/UnitHomeTemplate/1_3316_5937_Sri-Vishwanath-Temple-Home",
     "evidence": [
       {
         "field": "historical_claim",
@@ -1231,33 +1231,6 @@
     ]
   },
   {
-    "slug": "st-thomas-orthodox-syrian-church-prayagraj-uttar-pradesh",
-    "name_en": "St. Thomas Orthodox Syrian Church, Prayagraj",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "uttar-pradesh",
-    "locality_en": "Uttar Pradesh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 25.45889,
-    "longitude": 81.8163,
-    "summary_en": "St. Thomas Orthodox Syrian Church, Prayagraj is a syrian Orthodox church in north India.",
-    "historical_claim": "Designed by British military engineer Horace Barnet, the structure is often regarded as a marvel of British military engineering.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Orthodox_Syrian_Church%2C_Prayagraj",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Designed by British military engineer Horace Barnet, the structure is often regarded as a marvel of British military engineering.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Orthodox_Syrian_Church%2C_Prayagraj",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "neelkanth-temple-kalinjar-uttar-pradesh",
     "name_en": "Neelkanth Temple, Kalinjar",
     "name_local": "नीलकंठ मंदिर, कालिंजर",
@@ -1314,33 +1287,6 @@
     ]
   },
   {
-    "slug": "chandrawati-jain-temple-uttar-pradesh",
-    "name_en": "Chandrawati Jain temple",
-    "name_local": "चंद्रावती जैन मंदिर",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "uttar-pradesh",
-    "locality_en": "Uttar Pradesh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 25.465583,
-    "longitude": 83.129639,
-    "summary_en": "Chandrawati Jain temple is a jain temple in the state of Uttar Pradesh.",
-    "historical_claim": "Archaeological investigations have established that Chandrawati occupies an ancient settlement on the left bank of the Ganges, near its confluence with the Gomti River.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Chandrawati_Jain_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Archaeological investigations have established that Chandrawati occupies an ancient settlement on the left bank of the Ganges, near its confluence with the Gomti River.",
-        "source_url": "https://en.wikipedia.org/wiki/Chandrawati_Jain_temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "chandrika-devi-temple-lucknow-uttar-pradesh",
     "name_en": "Chandrika Devi Temple, Lucknow",
     "name_local": "माँ चंद्रिका देवी मंदिर, लखनऊ",
@@ -1364,34 +1310,6 @@
         "quote": "यह मंदिर 300 साल पुराना हैं और देवी दुर्गा का एक रूप चंद्रिका देवी के नाम से प्रसिद्ध हैं।",
         "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%95%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%B2%E0%A4%96%E0%A4%A8%E0%A4%8A",
         "retrieved_at": "2026-12-21T17:31:37Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-jude-s-shrine-jhansi-uttar-pradesh",
-    "name_en": "St. Jude's Shrine, Jhansi",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "uttar-pradesh",
-    "locality_en": "Uttar Pradesh",
-    "presiding_deity": "Jude the Apostle",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 25.44222,
-    "longitude": 78.56666,
-    "summary_en": "St. Jude's Shrine, Jhansi is a church in Uttar Pradesh, India.",
-    "historical_claim": "The Latin Rite shrine is devoted to St.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Jude's_Shrine%2C_Jhansi",
-    "official_url": "http://shrine.jhansidiocese.org",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The Latin Rite shrine is devoted to St.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Jude's_Shrine%2C_Jhansi",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "44fd963f27eebd1b25443dbf373303313d0d9ae0cc2d7219de652a4dd1fb12f1"
       }
     ]
   },
@@ -1601,272 +1519,6 @@
     "official_url": null
   },
   {
-    "slug": "gurdwara-sahib-khutar-uttar-pradesh",
-    "name_en": "Gurdwara Sahib Khutar",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਖੁਟਾਰ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "uttar-pradesh",
-    "locality_en": "Uttar Pradesh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 28.217062,
-    "longitude": 80.268062,
-    "summary_en": "Gurdwara Sahib Khutar is a gurdwara in Khutar Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Uttar Pradesh, Uttar Pradesh catalogued in Wikidata (Q65768751).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65768751",
-    "official_url": null
-  },
-  {
-    "slug": "sadar-gurdwara-lucknow-uttar-pradesh",
-    "name_en": "Sadar Gurdwara Lucknow",
-    "name_local": "ਸਦਰ ਗੁਰਦਵਾਰਾ ਲਖਨਊ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "uttar-pradesh",
-    "locality_en": "Uttar Pradesh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 26.824562,
-    "longitude": 80.946562,
-    "summary_en": "Sadar Gurdwara Lucknow is a documented Hindu temple dedicated to Hindu Deities in Uttar Pradesh, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Uttar Pradesh, Uttar Pradesh catalogued in Wikidata (Q65194277).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65194277",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sahib-ranjit-nagar-kanpur-kanpur-nagar",
-    "name_en": "Gurdwara Sahib Ranjit Nagar Kanpur",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਰਣਜੀਤ ਨਗਰ ਕਾਨਪੁਰ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "kanpur-nagar",
-    "locality_en": "Kanpur Nagar District",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 26.465438,
-    "longitude": 80.305687,
-    "summary_en": "Gurdwara Sahib Ranjit Nagar Kanpur is a documented Hindu temple dedicated to Hindu Deities in Kanpur Nagar District, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Kanpur Nagar District, Uttar Pradesh catalogued in Wikidata (Q65555687).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65555687",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sikh-sangat-pritam-nagar-uttar-pradesh",
-    "name_en": "Gurdwara Sikh Sangat Pritam Nagar",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸਿੱਖ ਸੰਗਤ ਪ੍ਰੀਤਮ ਨਗਰ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "uttar-pradesh",
-    "locality_en": "Uttar Pradesh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 25.452063,
-    "longitude": 81.781437,
-    "summary_en": "Gurdwara Sikh Sangat Pritam Nagar is a gurdwara in Pritam Nagar Allahabad U.P.",
-    "historical_claim": "Documented Hindu temple in Uttar Pradesh, Uttar Pradesh catalogued in Wikidata (Q65449221).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65449221",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-brahamkund-ayodhya-uttar-pradesh",
-    "name_en": "Gurdwara Brahamkund Ayodhya",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਬ੍ਰਹਮ ਕੁੰਡ ਅਯੋਧਿਆ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "uttar-pradesh",
-    "locality_en": "Uttar Pradesh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 26.796563,
-    "longitude": 82.191063,
-    "summary_en": "Gurdwara Brahamkund Ayodhya is a documented Hindu temple dedicated to Hindu Deities in Uttar Pradesh, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Uttar Pradesh, Uttar Pradesh catalogued in Wikidata (Q65210366).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65210366",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-nanaksar-sahib-barapura-u-p-pilibhit",
-    "name_en": "Gurdwara Nanaksar Sahib Barapura u.p.",
-    "name_local": "ਗੁਰਦੁਆਰਾ ਨਾਨਕਸਰ ਸਾਹਿਬ ਬੜਾਪੁਰਾ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "pilibhit",
-    "locality_en": "Pilibhit district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 28.788437,
-    "longitude": 79.720812,
-    "summary_en": "Gurdwara Nanaksar Sahib Barapura u.p. is a gurdwara in district Pilibhit U.P.",
-    "historical_claim": "Documented Hindu temple in Pilibhit district, Uttar Pradesh catalogued in Wikidata (Q65551314).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65551314",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-dhampur-uttar-pradesh",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Dhampur",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਧਾਮਪੁਰ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "uttar-pradesh",
-    "locality_en": "Uttar Pradesh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 29.309562,
-    "longitude": 78.507312,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Dhampur is a documented Hindu temple dedicated to Hindu Deities in Uttar Pradesh, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Uttar Pradesh, Uttar Pradesh catalogued in Wikidata (Q65935182).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65935182",
-    "official_url": null
-  },
-  {
-    "slug": "thapar-nagar-gurdwara-meerut-meerut",
-    "name_en": "Thapar Nagar Gurdwara Meerut",
-    "name_local": "ਥਾਪਰ ਨਗਰ ਗੁਰਦੁਆਰਾ ਮੇਰਠ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "meerut",
-    "locality_en": "Meerut district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 28.989687,
-    "longitude": 77.704687,
-    "summary_en": "Thapar Nagar Gurdwara Meerut is a documented Hindu temple dedicated to Hindu Deities in Meerut district, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Meerut district, Uttar Pradesh catalogued in Wikidata (Q65587395).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65587395",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-ahiyaganj-lucknow-uttar-pradesh",
-    "name_en": "Gurdwara Ahiyaganj Lucknow",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਅਹੀਆਗੰਜ ਲਖਨਊ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "uttar-pradesh",
-    "locality_en": "Uttar Pradesh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 26.854563,
-    "longitude": 80.913562,
-    "summary_en": "Gurdwara Ahiyaganj Lucknow is a documented Hindu temple dedicated to Hindu Deities in Uttar Pradesh, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Uttar Pradesh, Uttar Pradesh catalogued in Wikidata (Q65249479).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65249479",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-guru-nanak-satsang-sabha-izzat-nagar-bareilly-bareilly",
-    "name_en": "Gurdwara Guru Nanak Satsang Sabha Izzat Nagar Bareilly",
-    "name_local": "ਗੁਰੂ ਨਾਨਾਕ ਸਤਸੰਗ ਸਭਾ ਇਜ਼ਤ ਨਗਰ ਬਰੇਲੀ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "bareilly",
-    "locality_en": "Bareilly district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 28.409937,
-    "longitude": 79.426937,
-    "summary_en": "Gurdwara Guru Nanak Satsang Sabha Izzat Nagar Bareilly is a documented Hindu temple dedicated to Hindu Deities in Bareilly district, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Bareilly district, Uttar Pradesh catalogued in Wikidata (Q65768079).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65768079",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-singh-sabha-lakhimpur-kheri-lakhimpur-kheri",
-    "name_en": "Gurdwara Singh Sabha Lakhimpur Kheri",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਸਿੰਘ ਸਭਾ ਲਖੀਮਪੁਰ ਖੇਰੀ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "lakhimpur-kheri",
-    "locality_en": "Lakhimpur Kheri district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 27.954187,
-    "longitude": 80.778312,
-    "summary_en": "Gurdwara Singh Sabha Lakhimpur Kheri is a gurdwara in Lakhimpur Kheri Uttar Pardesh.",
-    "historical_claim": "Documented Hindu temple in Lakhimpur Kheri district, Uttar Pradesh catalogued in Wikidata (Q65515778).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65515778",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-puramufti-prayagraj-barabanki",
-    "name_en": "Gurdwara Sri Guru  Singh Sabha Puramufti, Prayagraj",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਪੂਰਾਮੁਫਤੀ ਪ੍ਰਯਾਗਰਾਜ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "barabanki",
-    "locality_en": "Barabanki district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 25.476688,
-    "longitude": 81.677562,
-    "summary_en": "Gurdwara Sri Guru  Singh Sabha Puramufti, Prayagraj is a documented Hindu temple dedicated to Hindu Deities in Barabanki district, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Barabanki district, Uttar Pradesh catalogued in Wikidata (Q65556218).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65556218",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-pakki-sangat-uttar-pradesh",
-    "name_en": "Gurdwara Pakki Sangat",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਪੱਕੀ ਸੰਗਤ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "uttar-pradesh",
-    "locality_en": "Uttar Pradesh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 25.432937,
-    "longitude": 81.835062,
-    "summary_en": "Gurdwara Pakki Sangat is a this is historic Gurdwara in Paryagraj ( Allahabad) where Gurū Teg Bahadur stayed for six months on his eastward journey to Assam.",
-    "historical_claim": "Documented Hindu temple in Uttar Pradesh, Uttar Pradesh catalogued in Wikidata (Q65118619).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65118619",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sahib-old-kavi-nagar-ghaziabad",
-    "name_en": "Gurdwara Sahib Old Kavi Nagar",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਪੁਰਾਣਾ ਕਵੀ ਨਗਰ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "ghaziabad",
-    "locality_en": "Ghaziabad district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 28.670813,
-    "longitude": 77.445937,
-    "summary_en": "Gurdwara Sahib Old Kavi Nagar is a gurdwara in OLD Kavi Nagar , Ghaziabad.",
-    "historical_claim": "Documented Hindu temple in Ghaziabad district, Uttar Pradesh catalogued in Wikidata (Q65969601).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65969601",
-    "official_url": null
-  },
-  {
     "slug": "sri-aastik-swami-mandir-raebareli-uttar-pradesh",
     "name_en": "Sri Aastik Swami Mandir, Raebareli",
     "name_local": "श्री आस्तिक स्वामी मंदिर",
@@ -1895,139 +1547,6 @@
     ]
   },
   {
-    "slug": "gurdwara-bhai-banno-ji-kanpur-kanpur-nagar",
-    "name_en": "Gurdwara Bhai Banno Ji Kanpur",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਭਾਈ ਬੰਨੋ ਜੀ ਕਾਨਪੁਰ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "kanpur-nagar",
-    "locality_en": "Kanpur Nagar District",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 26.465937,
-    "longitude": 80.320062,
-    "summary_en": "Gurdwara Bhai Banno Ji Kanpur is a name Bhai Banno Ji , because Gurū Granth Sahib volume attributed to Bhai Banno Ji Beer Sahib is preserved in this Gurdwara in Jawahar Nagar Kanpur.",
-    "historical_claim": "Documented Hindu temple in Kanpur Nagar District, Uttar Pradesh catalogued in Wikidata (Q65555666).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65555666",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-manji-sahib-agra-agra",
-    "name_en": "Gurdwara Manji Sahib Agra",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਮੰਜੀ ਸਾਹਿਬ ਆਗਰਾ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "agra",
-    "locality_en": "Agra district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 27.210938,
-    "longitude": 77.966187,
-    "summary_en": "Gurdwara Manji Sahib Agra is a documented Hindu temple dedicated to Hindu Deities in Agra district, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Agra district, Uttar Pradesh catalogued in Wikidata (Q66104958).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66104958",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-manak-nagar-lucknow",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Manak Nagar",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਮਾਲਕ ਨਗਰ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "lucknow",
-    "locality_en": "Lucknow district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 26.822563,
-    "longitude": 80.887062,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Manak Nagar is a gurdwara in Manak Nagar RDSO Lucknow.",
-    "historical_claim": "Documented Hindu temple in Lucknow district, Uttar Pradesh catalogued in Wikidata (Q65455335).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65455335",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-singh-sabha-sitapur-sitapur",
-    "name_en": "Gurdwara Singh Sabha Sitapur",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸਿੰਘ ਸਭਾ ਸੀਤਾਪੁਰ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "sitapur",
-    "locality_en": "Sitapur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 27.570687,
-    "longitude": 80.679437,
-    "summary_en": "Gurdwara Singh Sabha Sitapur is a documented Hindu temple dedicated to Hindu Deities in Sitapur, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Sitapur, Uttar Pradesh catalogued in Wikidata (Q65549021).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65549021",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-nanak-bag-bijnor",
-    "name_en": "Gurdwara sri Guru Nanak Bag",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਬਾਗ਼",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "bijnor",
-    "locality_en": "Bijnor district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 29.289687,
-    "longitude": 78.285938,
-    "summary_en": "Gurdwara sri Guru Nanak Bag is a historic Gurdwara in Haldour district Bijnor Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Bijnor district, Uttar Pradesh catalogued in Wikidata (Q65561502).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65561502",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sangatpura-rampur-kalan-shahjahanpur",
-    "name_en": "Gurdwara Sangatpura Rampur Kalan",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸੰਗਤਪੁਰਾ ਰਾਮਪੁਰ ਕਲਾਂ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "shahjahanpur",
-    "locality_en": "Shahjahanpur district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 28.168687,
-    "longitude": 80.229312,
-    "summary_en": "Gurdwara Sangatpura Rampur Kalan is a documented Hindu temple dedicated to Hindu Deities in Shahjahanpur district, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Shahjahanpur district, Uttar Pradesh catalogued in Wikidata (Q65769553).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65769553",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-shri-guru-singh-sabha-numaish-camp-muzaffarnagar-muzaffarnagar",
-    "name_en": "Gurdwara Shri Guru Singh Sabha Numaish Camp Muzaffarnagar",
-    "name_local": "ਗੁਰਦੁਆਰਾ ਸ਼੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਨੁਮਾਇਸ਼ ਕੈਂਪ ਮੁਜ਼ੱਫਰਨਗਰ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "muzaffarnagar",
-    "locality_en": "Muzaffarnagar district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 29.455063,
-    "longitude": 77.698437,
-    "summary_en": "Gurdwara Shri Guru Singh Sabha Numaish Camp Muzaffarnagar is a documented Hindu temple dedicated to Hindu Deities in Muzaffarnagar district, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Muzaffarnagar district, Uttar Pradesh catalogued in Wikidata (Q65588529).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65588529",
-    "official_url": null
-  },
-  {
     "slug": "makhauda-dham-uttar-pradesh",
     "name_en": "Makhauda Dham",
     "name_local": "मखौड़ा धाम",
@@ -2052,34 +1571,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Makhauda_Dham",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "55cc384c6a6fbd7d11fcde67076dbbb6f11b41bc3c82364c73b09d500b0c7e77"
-      }
-    ]
-  },
-  {
-    "slug": "parshvanath-jain-temples-varanasi-uttar-pradesh",
-    "name_en": "Parshvanath Jain temples, Varanasi",
-    "name_local": "पार्श्वनाथ जैन मंदिर, वाराणसी",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "uttar-pradesh",
-    "locality_en": "Uttar Pradesh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 25.299528,
-    "longitude": 82.999944,
-    "summary_en": "Parshvanath Jain temples, Varanasi is a jain Temple in Varanasi, Uttar Pradesh.",
-    "historical_claim": "According to Jain literature, Varanasi was ruled by King Aśvasena, the father of Parshvanatha, in 9th century.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Parshvanath_Jain_temples%2C_Varanasi",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "According to Jain literature, Varanasi was ruled by King Aśvasena, the father of Parshvanatha, in 9th century.",
-        "source_url": "https://en.wikipedia.org/wiki/Parshvanath_Jain_temples%2C_Varanasi",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "c0204ceae5e55427c10cd97760ec80e8fcd06458694acc3f0fa25614cfc34716"
       }
     ]
   },
@@ -2125,10 +1616,18 @@
     "latitude": 25.59172,
     "longitude": 83.070256,
     "summary_en": "Maa Kaali & Bhagwan Shankar Temple is a dual Shakta-Shaiva shrine located in Bisauri village of eastern Uttar Pradesh. Enshrining both Goddess Kali and Lord Shiva, the temple serves as a focal centre for village worship during Navaratri, Maha Shivaratri, and Shravan Mondays.",
-    "historical_claim": "Documented in Wikipedia and Wikidata (Q55621613) as a community-maintained Hindu temple in Bisauri uniting Shakta and Shaiva devotional traditions.",
+    "historical_claim": "Maa Kaali and Bhagwan Shankar Temple is an ancient Hindu temple.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Kaali_%26_Bhagwan_Shankar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Maa_Kaali_%26_Bhagwan_Shankar_Temple",
+        "quote": "Maa Kaali and Bhagwan Shankar Temple is an ancient Hindu temple.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "baba-gangeshwarnath-dham-bhadohi",
@@ -2183,33 +1682,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Shobhnath_temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "24c7d78adfb895488b55e9c24b2fae8ab0a4609d2f42b47712eccecf7a53bc71"
-      }
-    ]
-  },
-  {
-    "slug": "vahelna-jain-temple-vahelna",
-    "name_en": "Vahelna Jain temple",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "vahelna",
-    "locality_en": "Vahelna",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 29.428556,
-    "longitude": 77.688056,
-    "summary_en": "Vahelna Jain temple is a documented Hindu temple dedicated to Hindu Deities in Vahelna, Uttar Pradesh.",
-    "historical_claim": "Shri 1008 Parshvnath Digamber Jain Atishye Kshetra popularly known as Vahelna Jain Mandir is a major historical & religious place for Jains.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Vahelna_Jain_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Shri 1008 Parshvnath Digamber Jain Atishye Kshetra popularly known as Vahelna Jain Mandir is a major historical & religious place for Jains.",
-        "source_url": "https://en.wikipedia.org/wiki/Vahelna_Jain_temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -2305,25 +1777,6 @@
         "snapshot_sha256": "ec9526b8973803919e34c91d5fa015b98cb5fd177fef12718e8af659d1136665"
       }
     ]
-  },
-  {
-    "slug": "gurdwara-mai-than-agra-agra",
-    "name_en": "Gurdwara Mai Than Agra",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਮਾਈ ਥਾਨ ਆਗਰਾ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "agra",
-    "locality_en": "Agra district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 27.191812,
-    "longitude": 78.012187,
-    "summary_en": "Gurdwara Mai Than Agra is a documented Hindu temple dedicated to Hindu Deities in Agra district, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Agra district, Uttar Pradesh catalogued in Wikidata (Q16640646).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q16640646",
-    "official_url": null
   },
   {
     "slug": "bada-gaon-temple-bada-gaon",
@@ -2700,33 +2153,6 @@
     "official_url": null
   },
   {
-    "slug": "basilica-of-our-lady-of-graces-meerut",
-    "name_en": "Basilica of Our Lady of Graces",
-    "name_local": "आवर लेडी ऑफ़ ग्रेसेज़ बेसिलिका",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "meerut",
-    "locality_en": "Meerut district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 29.1458,
-    "longitude": 77.6103,
-    "summary_en": "Basilica of Our Lady of Graces is a documented Hindu temple dedicated to Hindu Deities in Meerut district, Uttar Pradesh.",
-    "historical_claim": "Samru converted to Roman Catholicism in 1781 and adopted the name Joanna Nobilis.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Graces",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Samru converted to Roman Catholicism in 1781 and adopted the name Joanna Nobilis.",
-        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Graces",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "bhakti-mandir-pratapgarh",
     "name_en": "Bhakti Mandir",
     "name_local": "भक्ति मंदिर मानगढ़",
@@ -2770,7 +2196,7 @@
     "historical_claim": "The temple belongs to Radha Vallabh Sampradaya and was constructed in 16th century under the guidance of Vrindavan saint Hith Harivansha Mahaprabhu.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Radha_Vallabh_Temple,_Vrindavan",
-    "official_url": null,
+    "official_url": "https://www.radhavallabhmandir.com/index.php",
     "evidence": [
       {
         "field": "historical_claim",
@@ -2915,25 +2341,6 @@
     "official_url": null
   },
   {
-    "slug": "two-small-temples-one-of-which-is-sacred-to-the-mother-of-mahavira-lalit",
-    "name_en": "Two small temples, one of which is sacred to the mother of Mahavira",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "lalitpur",
-    "locality_en": "Lalitpur district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 24.252764,
-    "longitude": 78.697292,
-    "summary_en": "Two small temples, one of which is sacred to the mother of Mahavira is a documented Hindu temple dedicated to Hindu Deities in Lalitpur district, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Lalitpur district, Uttar Pradesh catalogued in Wikidata (Q97705670).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97705670",
-    "official_url": null
-  },
-  {
     "slug": "vishnu-temple-known-as-phandaria-lalitpur",
     "name_en": "Vishnu temple known as Phandaria",
     "name_local": "फंडरिया विष्णु मंदिर, चाँदपुर",
@@ -3026,44 +2433,6 @@
     "historical_claim": "ASI Monument N-UP-L240 dates to the 12th century and preserves medieval inscriptions inside the mandapas recording Prithviraj Chauhan (c. 1166–1192) as well as pilgrim and donative records.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Madanpur,_Lalitpur,_India",
-    "official_url": null
-  },
-  {
-    "slug": "jain-temple-lalitpur",
-    "name_en": "Jain temple",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "lalitpur",
-    "locality_en": "Lalitpur district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 24.490769,
-    "longitude": 78.3279,
-    "summary_en": "Jain temple is a documented Hindu temple dedicated to Hindu Deities in Lalitpur district, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Lalitpur district, Uttar Pradesh catalogued in Wikidata (Q97705618).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97705618",
-    "official_url": null
-  },
-  {
-    "slug": "jain-temple-and-a-torana-or-gateway-lalitpur",
-    "name_en": "Jain Temple and a Torana or Gateway",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "lalitpur",
-    "locality_en": "Lalitpur district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 24.824703,
-    "longitude": 78.325053,
-    "summary_en": "Jain Temple and a Torana or Gateway is a documented Hindu temple dedicated to Hindu Deities in Lalitpur district, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Lalitpur district, Uttar Pradesh catalogued in Wikidata (Q97705681).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97705681",
     "official_url": null
   },
   {
@@ -3178,25 +2547,6 @@
     "historical_claim": "Protected by the Archaeological Survey of India as a Monument of National Importance (ASI No. N-UP-L242) at Markhera, Lalitpur district.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/List_of_Monuments_of_National_Importance_in_Lalitpur_district,_India",
-    "official_url": null
-  },
-  {
-    "slug": "jain-temples-lalitpur",
-    "name_en": "Jain temples",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "lalitpur",
-    "locality_en": "Lalitpur district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 24.426822,
-    "longitude": 78.388819,
-    "summary_en": "Jain temples is a documented Hindu temple dedicated to Hindu Deities in Lalitpur district, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Lalitpur district, Uttar Pradesh catalogued in Wikidata (Q97705649).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97705649",
     "official_url": null
   },
   {
@@ -3453,33 +2803,6 @@
     ]
   },
   {
-    "slug": "akbar-s-church-agra",
-    "name_en": "Akbar's Church",
-    "name_local": "अकबर का गिरजाघर",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "agra",
-    "locality_en": "Agra",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 27.197342,
-    "longitude": 78.010397,
-    "summary_en": "Akbar's Church is a documented Hindu temple dedicated to Hindu Deities in Agra, Uttar Pradesh.",
-    "historical_claim": "Mughal Emperor Akbar the Great invited Jesuit priests from Portuguese Goa so that he could learn more about Christianity.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Akbar's_Church",
-    "official_url": "http://www.agraarchdiocese.com",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Mughal Emperor Akbar the Great invited Jesuit priests from Portuguese Goa so that he could learn more about Christianity.",
-        "source_url": "https://en.wikipedia.org/wiki/Akbar's_Church",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "shiva-temple-at-tikaitrai-kanpur-nagar",
     "name_en": "Shiva Temple at Tikaitrai",
     "name_local": "टिकैतराय शिव मंदिर",
@@ -3497,33 +2820,6 @@
     "evidence_level": "A",
     "source_url": "https://www.wikidata.org/wiki/Q97124181",
     "official_url": null
-  },
-  {
-    "slug": "all-saints-garrison-church-lucknow-lucknow",
-    "name_en": "All Saints Garrison Church, Lucknow",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "lucknow",
-    "locality_en": "Lucknow",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 26.811111,
-    "longitude": 80.955,
-    "summary_en": "All Saints Garrison Church, Lucknow is a church building in Lucknow, India.",
-    "historical_claim": "The tower was constructed a little shorter than it was originally intended and the side walls were also reduced in thickness and height, so that some savings could be done.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/All_Saints_Garrison_Church%2C_Lucknow",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The tower was constructed a little shorter than it was originally intended and the side walls were also reduced in thickness and height, so that some savings could be done.",
-        "source_url": "https://en.wikipedia.org/wiki/All_Saints_Garrison_Church%2C_Lucknow",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
   },
   {
     "slug": "jarai-ka-math-jhansi",
@@ -3549,60 +2845,6 @@
         "quote": "Jarai-ka-Math was built by the Gurjara-Pratihara ruler Mihira Bhoja . The temple dates backs to approximately 860 AD, this red sandstone temple is a pancharata shrine of the Panchayatan type, in which the main temple is surrounded by four subsidiary shrines at the four corners. Declared a protected monument by the Archaeological Survey of India in 1928, the temple is an excellent example of early Gurjara-Pratihara architecture.",
         "source_url": "https://en.wikipedia.org/wiki/Jarai-ka-Math",
         "retrieved_at": "2026-12-20T09:18:15Z"
-      }
-    ]
-  },
-  {
-    "slug": "kanpur-memorial-church-kanpur",
-    "name_en": "Kanpur Memorial Church",
-    "name_local": "कानपुर मैमोरियल चर्च",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "kanpur",
-    "locality_en": "Kanpur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 26.4506,
-    "longitude": 80.3693,
-    "summary_en": "Kanpur Memorial Church is a documented Hindu temple dedicated to Hindu Deities in Kanpur, Uttar Pradesh.",
-    "historical_claim": "It was completed and consecrated in 1876 to commemorate fallen British soldiers during the Siege of Cawnpore in 1857.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Kanpur_Memorial_Church",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was completed and consecrated in 1876 to commemorate fallen British soldiers during the Siege of Cawnpore in 1857.",
-        "source_url": "https://en.wikipedia.org/wiki/Kanpur_Memorial_Church",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "christ-church-lucknow-lucknow",
-    "name_en": "Christ Church, Lucknow",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "lucknow",
-    "locality_en": "Lucknow",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 26.845,
-    "longitude": 80.9475,
-    "summary_en": "Christ Church, Lucknow is a church building in Lucknow, India.",
-    "historical_claim": "This was followed by another built in Calcutta in 1770, the St.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Lucknow",
-    "official_url": "http://www.ccclucknow.com/Default.aspx",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "This was followed by another built in Calcutta in 1770, the St.",
-        "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Lucknow",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -3635,33 +2877,6 @@
     ]
   },
   {
-    "slug": "st-john-s-church-meerut-meerut",
-    "name_en": "St. John's Church, Meerut",
-    "name_local": "सेंट जॉन्स चर्च, मेरठ",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "meerut",
-    "locality_en": "Meerut",
-    "presiding_deity": "Reginald Heber",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 29.012625,
-    "longitude": 77.708895,
-    "summary_en": "St. John's Church, Meerut is a documented Hindu temple dedicated to Reginald Heber in Meerut, Uttar Pradesh.",
-    "historical_claim": "The parish was founded in 1819 to serve the military garrison stationed locally.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._John's_Church%2C_Meerut",
-    "official_url": "http://www.stjohnschurchmeerut.org",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The parish was founded in 1819 to serve the military garrison stationed locally.",
-        "source_url": "https://en.wikipedia.org/wiki/St._John's_Church%2C_Meerut",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "iskcon-temple-vrindavan-vrindavan",
     "name_en": "ISKCON Temple, Vrindavan",
     "name_local": "श्री कृष्ण बलराम मंदिर, वृन्दावन",
@@ -3685,33 +2900,6 @@
         "quote": "A. C. Bhaktivedanta Swami Prabhupada , founder– acharya of the International Society for Krishna Consciousness , inaugurated the Krishna Balaram Mandir and installed deities ( murtis ) of Krishna – Balaram , Radha – Shyamasundar , the gopis Lalita Devi and Vishakha Devi, and Gaura – Nitai on Ram Navami (April 20) 1975.",
         "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Vrindavan",
         "retrieved_at": "2026-12-20T09:18:14Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-mary-s-church-noida-noida",
-    "name_en": "St. Mary's Church, Noida",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "noida",
-    "locality_en": "Noida",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 28.5849,
-    "longitude": 77.3603,
-    "summary_en": "St. Mary's Church, Noida is a documented Hindu temple dedicated to Hindu Deities in Noida, Uttar Pradesh.",
-    "historical_claim": "Catholics searching for jobs were living in the industrial city of Noida since its constitution in 1976 by the UP Industrial Development Act.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Noida",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Catholics searching for jobs were living in the industrial city of Noida since its constitution in 1976 by the UP Industrial Development Act.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Noida",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -3799,89 +2987,6 @@
     ]
   },
   {
-    "slug": "sacred-heart-church-mathura",
-    "name_en": "Sacred Heart Church",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "mathura",
-    "locality_en": "Mathura",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 27.484361,
-    "longitude": 77.694528,
-    "summary_en": "Sacred Heart Church is a documented Hindu temple dedicated to Hindu Deities in Mathura, Uttar Pradesh.",
-    "historical_claim": "Growse initially proposed to design the dome based on the spire of the Hindu temple Madan Mohan, at Brindaban, but fearing opposition, changed his plan and designed it in the Russian style instead.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Sacred_Heart_Catholic_Church%2C_Mathura",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Growse initially proposed to design the dome based on the spire of the Hindu temple Madan Mohan, at Brindaban, but fearing opposition, changed his plan and designed it in the Russian style instead.",
-        "source_url": "https://en.wikipedia.org/wiki/Sacred_Heart_Catholic_Church%2C_Mathura",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "digamber-jain-bada-mandir-hastinapur-hastinapur",
-    "name_en": "Digamber Jain Bada Mandir Hastinapur",
-    "name_local": "श्री दिगम्बर जैन प्राचीन बड़ा मंदिर, हस्तिनापुर",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "hastinapur",
-    "locality_en": "Hastinapur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 29.161306,
-    "longitude": 78.006556,
-    "summary_en": "Digamber Jain Bada Mandir Hastinapur is a jain temple complex in Hastinapur, Uttar Pradesh, India.",
-    "historical_claim": "The 40 acre temple complex encloses a centrally located Mukhya Shikhara surrounded by a group of Jain temples dedicated to various tīrthaṅkara, mostly built in the late 20th century.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Digamber_Jain_Bada_Mandir_Hastinapur",
-    "official_url": "https://web.archive.org/web/20210227221356/http://jainbaramandirhtr.com/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The 40 acre temple complex encloses a centrally located Mukhya Shikhara surrounded by a group of Jain temples dedicated to various tīrthaṅkara, mostly built in the late 20th century.",
-        "source_url": "https://en.wikipedia.org/wiki/Digamber_Jain_Bada_Mandir_Hastinapur",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "ff76189a41823d86782ad11c8c57e3d1fcc15cc13cf7c6038b7234e9dbdb9413"
-      }
-    ]
-  },
-  {
-    "slug": "sarnath-jain-tirth-sarnath",
-    "name_en": "Sarnath Jain Tirth",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "sarnath",
-    "locality_en": "Sarnath",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 25.380556,
-    "longitude": 83.023889,
-    "summary_en": "Sarnath Jain Tirth is a jain temple in the state of Uttar Pradesh.",
-    "historical_claim": "The present temple was constructed in 1824, although Jain pilgrimage traditions and textual references indicate a Jain presence at Sarnath considerably earlier.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Sarnath_Jain_Tirth",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The present temple was constructed in 1824, although Jain pilgrimage traditions and textual references indicate a Jain presence at Sarnath considerably earlier.",
-        "source_url": "https://en.wikipedia.org/wiki/Sarnath_Jain_Tirth",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "10fb63b85069ca9d8291c73a8f47df2600628e67789f9f423f8cd4e85903b07f"
-      }
-    ]
-  },
-  {
     "slug": "daan-ghati-govardhan",
     "name_en": "Daan-Ghati",
     "name_local": "दान घाटी मंदिर, गोवर्धन",
@@ -3908,25 +3013,6 @@
         "snapshot_sha256": "c3d44585344f62c152e6ed572308638b8c11d6b9ae7b325a74c674dcb8473cae"
       }
     ]
-  },
-  {
-    "slug": "mulagandha-kuti-vihar-sarnath",
-    "name_en": "Mulagandha Kuti Vihar",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "sarnath",
-    "locality_en": "Sarnath",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 25.380678,
-    "longitude": 83.026649,
-    "summary_en": "Mulagandha Kuti Vihar is a documented Hindu temple dedicated to Hindu Deities in Sarnath, Uttar Pradesh.",
-    "historical_claim": "Documented Hindu temple in Sarnath, Uttar Pradesh catalogued in Wikidata (Q119398331).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q119398331",
-    "official_url": null
   },
   {
     "slug": "ved-mata-gaytri-mandir-kushinagar",
@@ -4797,25 +3883,6 @@
     ]
   },
   {
-    "slug": "sri-adhinath-barath-bagubali-digamber-jain-mandir-ayodhya",
-    "name_en": "Sri Adhinath -Barath Bagubali Digamber Jain Mandir",
-    "name_local": "श्री आदिनाथ भरथ बगुबली दिगंबर जैन मंदिर",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "ayodhya",
-    "locality_en": "Ayodhya",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 26.797647,
-    "longitude": 82.194155,
-    "summary_en": "Sri Adhinath -Barath Bagubali Digamber Jain Mandir is an urban Hindu temple dedicated to Hindu Deities in Ayodhya, Uttar Pradesh.",
-    "historical_claim": "Mapped urban Hindu temple in Ayodhya, Uttar Pradesh verified via OpenStreetMap (way/835879300).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/835879300",
-    "official_url": null
-  },
-  {
     "slug": "ved-mandir-ayodhya",
     "name_en": "Ved Mandir",
     "name_local": "वेद मंदिर",
@@ -4832,71 +3899,6 @@
     "historical_claim": "According to local Ayodhya religious records, Ved Mandir functions as a traditional Vaishnava temple and seat of Vedic instruction in the Ramkot quarter.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ayodhya",
-    "official_url": null
-  },
-  {
-    "slug": "ayodhya-shwetambar-jain-temple-ayodhya",
-    "name_en": "Ayodhya Shwetambar Jain Temple",
-    "name_local": "अयोध्या श्वेताम्बर जैन मंदिर",
-    "state_slug": "uttar-pradesh",
-    "district_slug": "ayodhya",
-    "locality_en": "Ayodhya",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 26.799895,
-    "longitude": 82.193309,
-    "summary_en": "Ayodhya Shwetambar Jain Temple is an urban Hindu temple dedicated to Hindu Deities in Ayodhya, Uttar Pradesh.",
-    "historical_claim": "Mapped urban Hindu temple in Ayodhya, Uttar Pradesh verified via OpenStreetMap (way/835879304).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/835879304",
-    "official_url": null
-  },
-  {
-    "slug": "sri-abinandha-jain-mandhir-ayodhya",
-    "name_en": "Sri Abinandha Jain Mandhir",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "ayodhya",
-    "locality_en": "Ayodhya",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 26.800517,
-    "longitude": 82.195655,
-    "summary_en": "Sri Abinandha Jain Mandhir is an urban Hindu temple dedicated to Hindu Deities in Ayodhya, Uttar Pradesh.",
-    "historical_claim": "Ram Mandir Dhwajarohan (Devanagari: राम मंदिर ध्वजारोहण) or Ram Mandir Flag Hoisting was the ceremonial raising of the sacred flag ( Dharma Dhwaj ) on November 25, 2025, atop the 161-foot (49 m) gold-plated spire of the Shri Ram Janmabhoomi Mandir.",
-    "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Ram_Mandir_Dhwajarohan",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Ram Mandir Dhwajarohan (Devanagari: राम मंदिर ध्वजारोहण) or Ram Mandir Flag Hoisting was the ceremonial raising of the sacred flag ( Dharma Dhwaj ) on November 25, 2025, atop the 161-foot (49 m) gold-plated spire of the Shri Ram Janmabhoomi Mandir.",
-        "source_url": "https://en.wikipedia.org/wiki/Ram_Mandir_Dhwajarohan",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "sri-ananthanathar-jain-temple-ayodhya",
-    "name_en": "Sri Ananthanathar Jain Temple",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "ayodhya",
-    "locality_en": "Ayodhya",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 26.804002,
-    "longitude": 82.192823,
-    "summary_en": "Sri Ananthanathar Jain Temple is an urban Hindu temple dedicated to Hindu Deities in Ayodhya, Uttar Pradesh.",
-    "historical_claim": "Mapped urban Hindu temple in Ayodhya, Uttar Pradesh verified via OpenStreetMap (way/835879315).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/835879315",
     "official_url": null
   },
   {
@@ -5309,7 +4311,7 @@
   {
     "slug": "prayag-prayagraj",
     "name_en": "PRAYAG प्रयाग",
-    "name_local": null,
+    "name_local": "PRAYAG प्रयाग",
     "state_slug": "uttar-pradesh",
     "district_slug": "prayagraj",
     "locality_en": "Prayagraj",
@@ -6147,8 +5149,8 @@
     "state_slug": "uttar-pradesh",
     "district_slug": "lucknow",
     "locality_en": "Lucknow",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "local",
     "latitude": 26.836716,
@@ -6318,8 +5320,8 @@
     "state_slug": "uttar-pradesh",
     "district_slug": "lucknow",
     "locality_en": "Lucknow",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "local",
     "latitude": 26.777154,
@@ -6787,25 +5789,6 @@
     "official_url": "https://rkmkanpur.org/"
   },
   {
-    "slug": "geeta-nagar-gurudwara-kanpur-nagar",
-    "name_en": "Geeta Nagar Gurudwara",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "kanpur-nagar",
-    "locality_en": "Kanpur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 26.48427,
-    "longitude": 80.290921,
-    "summary_en": "Geeta Nagar Gurudwara is an urban Hindu temple dedicated to Hindu Deities in Kanpur, Uttar Pradesh.",
-    "historical_claim": "Mapped urban Hindu temple in Kanpur, Uttar Pradesh verified via OpenStreetMap (node/4792206893).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/4792206893",
-    "official_url": null
-  },
-  {
     "slug": "sankat-mochan-hanuman-temple-kanpur-nagar",
     "name_en": "Sankat Mochan Hanuman Temple",
     "name_local": "संकट मोचन हनुमान मंदिर",
@@ -6934,8 +5917,8 @@
     "state_slug": "uttar-pradesh",
     "district_slug": "kanpur-nagar",
     "locality_en": "Kanpur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "local",
     "latitude": 26.433999,
@@ -7696,25 +6679,6 @@
     "official_url": null
   },
   {
-    "slug": "jain-mandir-agra",
-    "name_en": "Jain Mandir",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "agra",
-    "locality_en": "Agra",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 27.199888,
-    "longitude": 77.962347,
-    "summary_en": "Jain Mandir is an urban Hindu temple dedicated to Hindu Deities in Agra, Uttar Pradesh.",
-    "historical_claim": "Mapped urban Hindu temple in Agra, Uttar Pradesh verified via OpenStreetMap (node/3756853503).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/3756853503",
-    "official_url": null
-  },
-  {
     "slug": "dauji-ka-mandir-agra",
     "name_en": "Dauji Ka Mandir",
     "name_local": "दाऊजी का मंदिर",
@@ -8092,25 +7056,6 @@
     "historical_claim": "Local Agra Shaiva tradition regards Balkeshwar Mahadev as an ancient shrine originally situated in a bel (wood-apple) grove along the Yamuna, forming one of the city's four cardinal Shiva temples.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Agra",
-    "official_url": null
-  },
-  {
-    "slug": "mhaveer-jain-mandir-dadawadi-agra",
-    "name_en": "Mhaveer Jain Mandir (Dadawadi)",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "agra",
-    "locality_en": "Agra",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 27.172636,
-    "longitude": 77.977523,
-    "summary_en": "Mhaveer Jain Mandir (Dadawadi) is an urban Hindu temple dedicated to Hindu Deities in Agra, Uttar Pradesh.",
-    "historical_claim": "Mapped urban Hindu temple in Agra, Uttar Pradesh verified via OpenStreetMap (way/303430403).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/303430403",
     "official_url": null
   },
   {
@@ -9145,8 +8090,8 @@
     "state_slug": "uttar-pradesh",
     "district_slug": "jhansi",
     "locality_en": "Jhansi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 25.456071,
@@ -9315,7 +8260,7 @@
     "historical_claim": "Shakumbhari Devi Temple, also known as Siddhpeeth Shri Shakumbhari Devi Temple, is a Hindu temple dedicated to Shakumbhari, a form of Parvati associated with nourishment, vegetation and fertility.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Siddhpeeth_Shri_Shakumbhari_Devi,_Saharanpur",
-    "official_url": null,
+    "official_url": "https://matashakumbharidevi.in/",
     "evidence": [
       {
         "field": "historical_claim",
@@ -10523,10 +9468,18 @@
     "latitude": 26.20365,
     "longitude": 81.73119,
     "summary_en": "Mata Mawai Dham is a widely visited Shakta temple dedicated to Goddess Durga in Jethu Mawai village near Gauriganj on the Raebareli–Sultanpur road in Amethi district. Devotees gather in large numbers throughout the year, with major regional congregations during the Chaitra and Sharada Navratri festivals.",
-    "historical_claim": "Documented as a contemporary Shakta pilgrimage center established in the late 20th century in Jethu Mawai village near Gauriganj, Mata Mawai Dham has grown into one of Amethi district's prominent Durga shrines.",
+    "historical_claim": "Mata Mawai Dham is a Hindu temple of Goddess Durga Ji located in Mawai Village, Raibareli - Sultanpur Road, near Amethi district headquarter Gauriganj in Uttar Pradesh, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Mata_Mawai_Dham",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Mata_Mawai_Dham",
+        "quote": "Mata Mawai Dham is a Hindu temple of Goddess Durga Ji located in Mawai Village, Raibareli - Sultanpur Road, near Amethi district headquarter Gauriganj in Uttar Pradesh, India.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "sahasra-linga-temple-chandpur-lalitpur",
@@ -12904,8 +11857,8 @@
     "state_slug": "uttar-pradesh",
     "district_slug": "sonbhadra",
     "locality_en": "Robertsganj",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 24.688621,
@@ -13427,7 +12380,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/6618487298",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "24/7",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/6618487298",
+        "quote": "name Halauna Baba Mandir opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "hanuman-ji-and-durga-maa-temple-firozabad",
@@ -13816,8 +12778,8 @@
     "state_slug": "uttar-pradesh",
     "district_slug": "kushinagar",
     "locality_en": "Kushinagar",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 26.720191,
@@ -14101,8 +13063,8 @@
     "state_slug": "uttar-pradesh",
     "district_slug": "shahjahanpur",
     "locality_en": "Shahjahanpur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "local",
     "latitude": 28.064326,
@@ -15412,8 +14374,8 @@
     "state_slug": "uttar-pradesh",
     "district_slug": "aligarh",
     "locality_en": "Aligarh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 28.025874,
@@ -15906,8 +14868,8 @@
     "state_slug": "uttar-pradesh",
     "district_slug": "sitapur",
     "locality_en": "Sitapur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "local",
     "latitude": 27.279216,
