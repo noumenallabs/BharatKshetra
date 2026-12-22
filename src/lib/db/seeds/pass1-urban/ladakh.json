@@ -83,5 +83,24 @@
         "snapshot_sha256": "5f15c22d88071660fa042284fb1742de83e680eb879962a282b7071230c7728c"
       }
     ]
+  },
+  {
+    "slug": "platue-nath-baba-mandir-kargil",
+    "name_en": "Platue Nath Baba Mandir",
+    "name_local": null,
+    "state_slug": "ladakh",
+    "district_slug": "kargil",
+    "locality_en": "Kargil",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 34.524006,
+    "longitude": 76.142608,
+    "summary_en": "Shiva shrine in Kargil, Ladakh.",
+    "historical_claim": null,
+    "evidence_level": "C",
+    "source_url": "https://www.openstreetmap.org/node/12465668181",
+    "official_url": null
   }
 ]
