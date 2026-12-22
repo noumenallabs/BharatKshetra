@@ -2,23 +2,24 @@
 
 import React, { useState, useMemo } from "react";
 import { useAdmin } from "@/lib/admin/admin-context";
-import { AdminModal, NotSavedNotice } from "@/app/admin/ui";
+import {
+  AdminFilterBar,
+  AdminModal,
+  AdminModalForm,
+  AdminPageHeader,
+  adminPrimaryButtonClass,
+  Card,
+  Field,
+  fieldInputClass,
+  fieldSelectClass,
+  fieldTextareaClass,
+  filterSelectClass,
+  NotSavedNotice,
+  Pill,
+} from "@/app/admin/ui";
 import { AdminSourceCitation } from "@/lib/admin/admin-data";
 import { ConfirmDialog } from "@/components/feedback/ConfirmDialog";
-import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
-import {
-  BookOpen,
-  Plus,
-  Edit2,
-  Trash2,
-  Search,
-  ExternalLink,
-  Save,
-  ShieldCheck,
-  FileText,
-  Bookmark,
-  Scroll,
-} from "lucide-react";
+import { BookOpen, Plus, Edit2, Trash2, ExternalLink } from "lucide-react";
 
 export default function AdminSourcesPage() {
   const { sources, addSource, updateSource, deleteSource } = useAdmin();
@@ -144,75 +145,59 @@ export default function AdminSourcesPage() {
   return (
     <div className="max-w-[1200px]">
       {/* Header */}
-      <div className="flex justify-between items-center mb-6 flex-wrap gap-4">
-        <div>
-          <h1 className="font-telugu text-[28px] font-normal mb-1 text-text-primary">
-            Sources & Inscription Registry
-          </h1>
-          <p className="text-text-muted text-[13px] m-0">
-            Master bibliography of epigraphical volumes (Epigraphia Indica,
-            South Indian Inscriptions), Mackenzie Kaifiyats, gazetteers, and
-            puranic manuscripts.
-          </p>
+      <AdminPageHeader
+        title="Sources & Inscription Registry"
+        subtitle="Master bibliography of epigraphical volumes (Epigraphia Indica, South Indian Inscriptions), Mackenzie Kaifiyats, gazetteers, and puranic manuscripts."
+        notice={
           <NotSavedNotice>
-            Source edits aren't saved to the server yet. They stay in this tab
-            and are lost when you reload.
+            Source edits aren&apos;t saved to the server yet. They stay in this
+            tab and are lost when you reload.
           </NotSavedNotice>
-        </div>
-
-        <button
-          onClick={openCreateModal}
-          className="flex items-center gap-2 px-4.5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer shadow-sm transition-colors"
-        >
-          <Plus size={16} />
-          <span>Add Source Citation</span>
-        </button>
-      </div>
+        }
+        action={
+          <button onClick={openCreateModal} className={adminPrimaryButtonClass}>
+            <Plus size={16} />
+            <span>Add Source Citation</span>
+          </button>
+        }
+      />
 
       {/* Filter Row */}
-      <div className="bg-surface border border-border rounded-md px-4.5 py-3.5 mb-6 flex gap-3 flex-wrap items-center justify-between">
-        <div className="flex gap-3 flex-[1_1_320px] flex-wrap">
-          <div className="flex-[1_1_240px] flex items-center gap-2 bg-surface-alt border border-border rounded-sm px-3">
-            <Search size={16} className="text-text-muted shrink-0" />
-            <input
-              type="text"
-              placeholder="Search source title, inscriber, reference number..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full py-2 bg-transparent border-0 outline-none text-[13px] text-text-primary"
-            />
-          </div>
+      <AdminFilterBar
+        searchValue={searchQuery}
+        onSearchChange={setSearchQuery}
+        searchPlaceholder="Search source title, inscriber, reference number..."
+        trailing={
+          <span>
+            Showing <strong>{filteredSources.length}</strong> sources
+          </span>
+        }
+      >
+        <select
+          value={selectedType}
+          onChange={(e) => setSelectedType(e.target.value)}
+          className={filterSelectClass}
+        >
+          <option value="all">All Source Types</option>
+          <option value="epigraphical">Epigraphical Corpus</option>
+          <option value="literary">Classical Literary Text</option>
+          <option value="gazetteer">British Gazetteer</option>
+          <option value="field_survey">Field Survey / Kaifiyat</option>
+          <option value="scholarly_work">Scholarly Academic Work</option>
+        </select>
 
-          <select
-            value={selectedType}
-            onChange={(e) => setSelectedType(e.target.value)}
-            className="px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-          >
-            <option value="all">All Source Types</option>
-            <option value="epigraphical">Epigraphical Corpus</option>
-            <option value="literary">Classical Literary Text</option>
-            <option value="gazetteer">British Gazetteer</option>
-            <option value="field_survey">Field Survey / Kaifiyat</option>
-            <option value="scholarly_work">Scholarly Academic Work</option>
-          </select>
-
-          <select
-            value={selectedQuality}
-            onChange={(e) => setSelectedQuality(e.target.value)}
-            className="px-3 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-          >
-            <option value="all">All Quality Levels</option>
-            <option value="A">Level A (Primary / Epigraphic)</option>
-            <option value="B">Level B (Scholarly Secondary)</option>
-            <option value="C">Level C (Field Survey)</option>
-            <option value="D">Level D (Unverified)</option>
-          </select>
-        </div>
-
-        <div className="text-xs text-text-muted">
-          Showing <strong>{filteredSources.length}</strong> sources
-        </div>
-      </div>
+        <select
+          value={selectedQuality}
+          onChange={(e) => setSelectedQuality(e.target.value)}
+          className={filterSelectClass}
+        >
+          <option value="all">All Quality Levels</option>
+          <option value="A">Level A (Primary / Epigraphic)</option>
+          <option value="B">Level B (Scholarly Secondary)</option>
+          <option value="C">Level C (Field Survey)</option>
+          <option value="D">Level D (Unverified)</option>
+        </select>
+      </AdminFilterBar>
 
       {/* Sources Grid */}
       <div className="grid grid-cols-[repeat(auto-fill,minmax(360px,1fr))] gap-4">
@@ -220,17 +205,19 @@ export default function AdminSourcesPage() {
           const qStyle = qualityBadges[source.qualityLevel] || qualityBadges.A;
 
           return (
-            <div
+            <Card
               key={source.id}
-              className="bg-surface border border-border rounded-md p-4.5 flex flex-col justify-between gap-3 shadow-2xs"
+              padding="none"
+              className="rounded-md p-4.5 flex flex-col justify-between gap-3 shadow-2xs"
             >
               <div>
                 <div className="flex justify-between items-start gap-2 mb-2">
-                  <span
-                    className={`px-2 py-0.5 rounded-full text-[11px] font-bold border ${qStyle.className}`}
+                  <Pill
+                    variant="custom"
+                    className={`font-bold ${qStyle.className}`}
                   >
                     {qStyle.label}
-                  </span>
+                  </Pill>
 
                   <div className="flex gap-1">
                     <button
@@ -258,7 +245,7 @@ export default function AdminSourcesPage() {
                 </div>
 
                 <p className="text-[12.5px] leading-snug text-text-muted mb-2.5">
-                  "{source.excerpt}"
+                  &ldquo;{source.excerpt}&rdquo;
                 </p>
               </div>
 
@@ -277,7 +264,7 @@ export default function AdminSourcesPage() {
                   </a>
                 )}
               </div>
-            </div>
+            </Card>
           );
         })}
       </div>
@@ -293,22 +280,15 @@ export default function AdminSourcesPage() {
         description="Register authoritative primary corpus records and historical references"
         maxWidth={680}
       >
-        <form
+        <AdminModalForm
           onSubmit={handleSave}
           noValidate
-          className="flex-1 overflow-y-auto p-6 flex flex-col gap-4"
+          error={formError}
+          onDismissError={() => setFormError(null)}
+          onCancel={() => setIsModalOpen(false)}
+          submitLabel="Save Source Citation"
         >
-          {formError && (
-            <InlineFeedbackBanner
-              variant="error"
-              message={formError}
-              onDismiss={() => setFormError(null)}
-            />
-          )}
-          <div>
-            <label className="block text-xs font-bold mb-1.5 text-text-primary">
-              Source Title *
-            </label>
+          <Field label="Source Title" required>
             <input
               type="text"
               required
@@ -317,15 +297,12 @@ export default function AdminSourcesPage() {
                 setFormData({ ...formData, title: e.target.value })
               }
               placeholder="e.g. Epigraphia Indica Vol. XXVI"
-              className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              className={fieldInputClass}
             />
-          </div>
+          </Field>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Author / Inscriber / Institution
-              </label>
+            <Field label="Author / Inscriber / Institution">
               <input
                 type="text"
                 value={formData.authorOrInscriber || ""}
@@ -336,14 +313,11 @@ export default function AdminSourcesPage() {
                   })
                 }
                 placeholder="e.g. Archaeological Survey of India"
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldInputClass}
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Year / Period of Record
-              </label>
+            <Field label="Year / Period of Record">
               <input
                 type="text"
                 value={formData.yearOrPeriod || ""}
@@ -351,20 +325,17 @@ export default function AdminSourcesPage() {
                   setFormData({ ...formData, yearOrPeriod: e.target.value })
                 }
                 placeholder="e.g. 1098 CE / 1941 CE"
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldInputClass}
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Source Type
-              </label>
+            <Field label="Source Type">
               <select
                 value={formData.type}
                 onChange={(e) =>
                   setFormData({ ...formData, type: e.target.value as any })
                 }
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldSelectClass}
               >
                 <option value="epigraphical">Epigraphical</option>
                 <option value="literary">Literary</option>
@@ -372,12 +343,9 @@ export default function AdminSourcesPage() {
                 <option value="field_survey">Field Survey</option>
                 <option value="scholarly_work">Scholarly Work</option>
               </select>
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Evidence Quality Level
-              </label>
+            <Field label="Evidence Quality Level">
               <select
                 value={formData.qualityLevel}
                 onChange={(e) =>
@@ -386,7 +354,7 @@ export default function AdminSourcesPage() {
                     qualityLevel: e.target.value as any,
                   })
                 }
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldSelectClass}
               >
                 <option value="A">
                   Level A (Primary / Epigraphic Edition)
@@ -395,14 +363,11 @@ export default function AdminSourcesPage() {
                 <option value="C">Level C (Field Survey / Journalistic)</option>
                 <option value="D">Level D (Unverified Local Lore)</option>
               </select>
-            </div>
+            </Field>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Reference Number / Code *
-              </label>
+            <Field label="Reference Number / Code" required>
               <input
                 type="text"
                 required
@@ -411,14 +376,11 @@ export default function AdminSourcesPage() {
                   setFormData({ ...formData, referenceNumber: e.target.value })
                 }
                 placeholder="e.g. ASI-EI-VOL-XXVI-P62"
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldInputClass}
               />
-            </div>
+            </Field>
 
-            <div>
-              <label className="block text-xs font-bold mb-1.5 text-text-primary">
-                Archive URL
-              </label>
+            <Field label="Archive URL">
               <input
                 type="url"
                 value={formData.url || ""}
@@ -426,15 +388,12 @@ export default function AdminSourcesPage() {
                   setFormData({ ...formData, url: e.target.value })
                 }
                 placeholder="https://..."
-                className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+                className={fieldInputClass}
               />
-            </div>
+            </Field>
           </div>
 
-          <div>
-            <label className="block text-xs font-bold mb-1.5 text-text-primary">
-              Source Excerpt / Abstract
-            </label>
+          <Field label="Source Excerpt / Abstract">
             <textarea
               rows={3}
               value={formData.excerpt || ""}
@@ -442,28 +401,10 @@ export default function AdminSourcesPage() {
                 setFormData({ ...formData, excerpt: e.target.value })
               }
               placeholder="Key quotation, inscription translation summary, or critical findings..."
-              className="w-full px-3 py-2 rounded-sm border border-border bg-surface text-text-primary text-[13px]"
+              className={fieldTextareaClass}
             />
-          </div>
-
-          <div className="mt-4 pt-4 border-t border-border flex justify-end gap-2.5">
-            <button
-              type="button"
-              onClick={() => setIsModalOpen(false)}
-              className="px-4 py-2 bg-surface-alt border border-border rounded-sm text-[13px] text-text-primary cursor-pointer"
-            >
-              Cancel
-            </button>
-
-            <button
-              type="submit"
-              className="px-5 py-2 bg-accent hover:bg-accent-strong text-surface border-0 rounded-sm text-[13px] font-semibold cursor-pointer flex items-center gap-1.5"
-            >
-              <Save size={15} />
-              <span>Save Source Citation</span>
-            </button>
-          </div>
-        </form>
+          </Field>
+        </AdminModalForm>
       </AdminModal>
 
       {/* Delete Modal */}

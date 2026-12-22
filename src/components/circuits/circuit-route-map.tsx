@@ -17,6 +17,12 @@ interface CircuitRouteMapProps {
   totalStopCount: number;
   selectedStopOrder: number | null;
   onSelectStop: (order: number) => void;
+  title?: string;
+  height?: number;
+  hideHeader?: boolean;
+  noMarginBottom?: boolean;
+  emptyMessage?: string;
+  ariaLabel?: string;
 }
 
 const ROUTE_SOURCE_ID = "circuit-route-line";
@@ -77,13 +83,15 @@ function FallbackSvgMap({
   stops,
   selectedStopOrder,
   onSelectStop,
+  height = 320,
 }: {
   stops: CircuitMapStop[];
   selectedStopOrder: number | null;
   onSelectStop: (order: number) => void;
+  height?: number;
 }) {
   const width = 900;
-  const height = 320;
+  const viewHeight = 320;
   const padX = 72;
   const padY = 54;
 
@@ -105,8 +113,8 @@ function FallbackSvgMap({
           : padX + ((stop.lng - minLng) / spanLng) * (width - padX * 2);
       const y =
         stops.length === 1
-          ? height / 2
-          : padY + ((maxLat - stop.lat) / spanLat) * (height - padY * 2);
+          ? viewHeight / 2
+          : padY + ((maxLat - stop.lat) / spanLat) * (viewHeight - padY * 2);
       return { ...stop, x, y };
     });
   }, [stops]);
@@ -118,7 +126,7 @@ function FallbackSvgMap({
       style={{
         position: "relative",
         width: "100%",
-        height: 320,
+        height,
         background: palette.paperSunk,
         overflow: "hidden",
       }}
@@ -126,16 +134,17 @@ function FallbackSvgMap({
       <svg
         role="img"
         aria-label={`Circuit route map showing ${stops.length} mapped shrines`}
-        viewBox={`0 0 ${width} ${height}`}
+        viewBox={`0 0 ${width} ${viewHeight}`}
+        preserveAspectRatio="xMidYMid meet"
         style={{ width: "100%", height: "100%", display: "block" }}
       >
         <g stroke={palette.hairline} strokeDasharray="3 3" strokeWidth="0.75">
           <line x1="0" x2={width} y1="80" y2="80" />
           <line x1="0" x2={width} y1="160" y2="160" />
           <line x1="0" x2={width} y1="240" y2="240" />
-          <line x1="225" x2="225" y1="0" y2={height} />
-          <line x1="450" x2="450" y1="0" y2={height} />
-          <line x1="675" x2="675" y1="0" y2={height} />
+          <line x1="225" x2="225" y1="0" y2={viewHeight} />
+          <line x1="450" x2="450" y1="0" y2={viewHeight} />
+          <line x1="675" x2="675" y1="0" y2={viewHeight} />
         </g>
 
         {projected.length >= 2 && (
@@ -210,6 +219,12 @@ export function CircuitRouteMap({
   totalStopCount,
   selectedStopOrder,
   onSelectStop,
+  title = "Circuit Route Map",
+  height = 320,
+  hideHeader = false,
+  noMarginBottom = false,
+  emptyMessage = "Verified coordinates are not yet available for the stops on this circuit. Individual shrine directions remain available below.",
+  ariaLabel = "Circuit Route Map",
 }: CircuitRouteMapProps) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const mapRef = useRef<any>(null);
@@ -378,7 +393,8 @@ export function CircuitRouteMap({
           badge.style.fontSize = "12px";
           badge.style.fontWeight = "700";
           badge.style.fontVariantNumeric = "tabular-nums";
-          badge.style.transition = "width 0.15s ease, height 0.15s ease";
+          badge.style.transition =
+            "width var(--duration-fast) var(--ease-atlas), height var(--duration-fast) var(--ease-atlas)";
 
           const label = document.createElement("span");
           const shortName =
@@ -458,53 +474,55 @@ export function CircuitRouteMap({
 
   return (
     <section
-      aria-label="Circuit Route Map"
+      aria-label={ariaLabel}
       style={{
         background: "var(--color-surface)",
-        border: "1px solid var(--color-border)",
-        borderRadius: 8,
+        border: hideHeader ? "none" : "1px solid var(--color-border)",
+        borderRadius: hideHeader ? 0 : 8,
         overflow: "hidden",
-        marginBottom: 32,
-        boxShadow: "0 4px 16px rgba(51, 40, 32, 0.05)",
+        marginBottom: noMarginBottom ? 0 : 32,
+        boxShadow: hideHeader ? "none" : "0 4px 16px rgba(51, 40, 32, 0.05)",
       }}
     >
-      <div
-        style={{
-          padding: "14px 24px",
-          borderBottom: "1px solid var(--color-border)",
-          background: "var(--color-canvas)",
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          flexWrap: "wrap",
-          gap: 10,
-        }}
-      >
-        <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
-          <MapIcon size={18} color="var(--color-accent)" aria-hidden="true" />
-          <h2
-            style={{
-              fontFamily: "var(--font-display), serif",
-              fontSize: 19,
-              fontWeight: 400,
-              margin: 0,
-              color: "var(--color-text-primary)",
-            }}
-          >
-            Circuit Route Map
-          </h2>
-        </div>
-        <span
+      {!hideHeader && (
+        <div
           style={{
-            fontSize: 12.5,
-            fontWeight: 600,
-            color: "var(--color-text-muted)",
-            fontVariantNumeric: "tabular-nums",
+            padding: "14px 24px",
+            borderBottom: "1px solid var(--color-border)",
+            background: "var(--color-canvas)",
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "space-between",
+            flexWrap: "wrap",
+            gap: 10,
           }}
         >
-          {countLabel}
-        </span>
-      </div>
+          <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+            <MapIcon size={18} color="var(--color-accent)" aria-hidden="true" />
+            <h2
+              style={{
+                fontFamily: "var(--font-display), serif",
+                fontSize: 19,
+                fontWeight: 400,
+                margin: 0,
+                color: "var(--color-text-primary)",
+              }}
+            >
+              {title}
+            </h2>
+          </div>
+          <span
+            style={{
+              fontSize: 12.5,
+              fontWeight: 600,
+              color: "var(--color-text-muted)",
+              fontVariantNumeric: "tabular-nums",
+            }}
+          >
+            {countLabel}
+          </span>
+        </div>
+      )}
 
       {stops.length === 0 ? (
         <div
@@ -514,23 +532,27 @@ export function CircuitRouteMap({
             background: palette.paperSunk,
             color: "var(--color-text-muted)",
             fontSize: 13.5,
+            minHeight: Math.min(height, 220),
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
           }}
         >
-          Verified coordinates are not yet available for the stops on this
-          circuit. Individual shrine directions remain available below.
+          {emptyMessage}
         </div>
       ) : useFallbackSvg ? (
         <FallbackSvgMap
           stops={stops}
           selectedStopOrder={selectedStopOrder}
           onSelectStop={onSelectStop}
+          height={height}
         />
       ) : (
         <div
           style={{
             position: "relative",
             width: "100%",
-            height: 320,
+            height,
             background: palette.paperSunk,
           }}
         >

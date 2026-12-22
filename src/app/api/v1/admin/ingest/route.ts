@@ -1,9 +1,7 @@
 import { NextResponse } from "next/server";
 import { createModuleLogger } from "@/lib/logger";
-function tagSentry(requestId: string){ try{ const S=eval("require")("@sentry/nextjs") as any; S.setTag?.("requestId",requestId); S.setContext?.("request",{id:requestId}); }catch{} }
-function captureSentry(err: unknown){ try{ const S=eval("require")("@sentry/nextjs") as any; S.captureException?.(err);}catch{} }
-function getTraceHeaders(req: Request): Record<string,string>{ const h: Record<string,string>={}; const tp=req.headers.get("traceparent"); if(tp) h["traceparent"]=tp; const bg=req.headers.get("baggage"); if(bg) h["baggage"]=bg; return h; }
-import { requireAdminSession, requirePermission, getRequestIdForGuard } from "@/lib/auth/guards";
+import { getRequestId, getTraceHeaders } from "@/lib/api/request-context";
+import { requireAdminSession, requirePermission } from "@/lib/auth/guards";
 import { listConnectors } from "@/lib/ingest/registry";
 import { getDb } from "@/lib/db";
 import "@/lib/ingest/connectors/osm";
@@ -27,10 +25,9 @@ export async function GET(request: Request) {
   if ("response" in auth) return auth.response;
   const perm = requirePermission(auth.session, "audit:view", request);
   if (perm) return perm.response;
-  const requestId = getRequestIdForGuard(request);
+  const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:admin:ingest", { requestId });
-  tagSentry(requestId);
   const _start = Date.now();
   const url = new URL(request.url);
   const connectorFilter = url.searchParams.get("connector");
@@ -94,10 +91,9 @@ export async function POST(request: Request) {
   if ("response" in auth) return auth.response;
   const perm = requirePermission(auth.session, "config:manage", request);
   if (perm) return perm.response;
-  const requestId = getRequestIdForGuard(request);
+  const requestId = getRequestId(request);
   const traceHeaders = getTraceHeaders(request);
   const log = createModuleLogger("api:admin:ingest", { requestId });
-  tagSentry(requestId);
   const _start = Date.now();
   const { checkRateLimit, clientIpFromRequest, rateLimitHeaders } = await import("@/lib/security/rate-limit");
   const ip = clientIpFromRequest(request);
@@ -133,7 +129,7 @@ export async function POST(request: Request) {
     log.info({ route: "POST /api/v1/admin/ingest", statusCode: 200, durationMs: Date.now()-_start, count: jobs.length }, "ingest triggered");
     return NextResponse.json({ success:true, data:{ jobIds: jobs, count: jobs.length }}, { headers: { "x-request-id": requestId, ...rateLimitHeaders(rl.remaining,10,rl.resetAt), ...traceHeaders }});
   } catch (e:any) {
-    try{ log.error({ err: e, route: "POST /api/v1/admin/ingest", statusCode: 500, durationMs: Date.now()-_start }, "handler failed"); captureSentry(e); }catch{}
+    try{ log.error({ err: e, route: "POST /api/v1/admin/ingest", statusCode: 500, durationMs: Date.now()-_start }, "handler failed"); }catch{}
     return NextResponse.json({ error:{ code:"INTERNAL_ERROR", message: e?.message||"failed", requestId }}, { status:500, headers:{ "x-request-id": requestId, ...traceHeaders }});
   }
 }

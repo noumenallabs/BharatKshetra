@@ -13,17 +13,16 @@
     "latitude": 26.92883,
     "longitude": 75.82395,
     "summary_en": "Situated within the Jai Niwas Garden of Jaipur's City Palace complex, Govind Dev Ji Temple is the principal Gaudiya Vaishnava shrine of the city and reveres Krishna as the patron ruler of Jaipur. Its distinctive shikhara-less Rajasthani hall of red sandstone and marble aligns directly with the Chandra Mahal palace.",
-    "historical_claim": "He built the first permanent Govind Dev temple in Vrindavan around 1535 at the yogapitha, the ritual centre of the town understood in Gaudiya theology as the meeting place of Krishna and Radha.",
+    "historical_claim": "Established in the 18th century by Maharaja Jai Singh II, the founder of Jaipur, who brought the deities from Vrindavan.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Govind_Dev_Ji_Temple",
     "official_url": "https://mandirshrigovinddevjijaipur.org/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "He built the first permanent Govind Dev temple in Vrindavan around 1535 at the yogapitha, the ritual centre of the town understood in Gaudiya theology as the meeting place of Krishna and Radha.",
+        "quote": "The temple was established in the 18th century by Maharaja Jai Singh II , the founder of Jaipur, who brought the deities from Vrindavan .",
         "source_url": "https://en.wikipedia.org/wiki/Govind_Dev_Ji_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "f87777a7d4e9347c6893f59f9faf06514254d1c0b64bc13341e46e1d7f53905f"
+        "retrieved_at": "2026-12-20T09:17:46Z"
       }
     ]
   },
@@ -78,8 +77,7 @@
         "field": "historical_claim",
         "quote": "The idol was brought by Raja Man Singh I of Amber from Jessore (now in Bangladesh) in 1604 CE.",
         "source_url": "https://en.wikipedia.org/wiki/Shila_Devi",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "831ccaefa169c68d3e0bfd82874562bdff91c0976c4e2fe3336dfab9951f1dec"
+        "retrieved_at": "2026-12-20T09:17:46Z"
       }
     ]
   },
@@ -160,10 +158,9 @@
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "According to the 15th-century text Ekalinga Mahatmya, the original temple at Eklingji was constructed by the 8th century ruler Bappa Rawal.",
+        "quote": "According to the 15th-century text Ekalinga Mahatmya , the original temple at Eklingji was constructed by the 8th century ruler Bappa Rawal .",
         "source_url": "https://en.wikipedia.org/wiki/Eklingji",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "d3037597c00047c5b111db107bde83aed96266eaa7b108f5968f4718b2dc0a64"
+        "retrieved_at": "2026-12-20T09:17:46Z"
       }
     ]
   },
@@ -210,7 +207,7 @@
     "longitude": 75.4033,
     "summary_en": "Located in Khatoo town of Sikar district, Khatu Shyam Temple is one of northern India's most heavily visited pilgrimage shrines, dedicated to the Mahabharata warrior Barbarika worshipped as a manifestation of Krishna in Kali Yuga. Built in white Makrana marble, the shrine draws massive congregations during the annual Phalgun Mela and Nishaan Yatras.",
     "historical_claim": "According to tradition, the first temple was built in 1027 CE, and the present structure dates largely from a renovation in 1720.",
-    "evidence_level": "B",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Khatu_Shyam_Temple",
     "official_url": "https://khatu-shyam.in/",
     "evidence": [
@@ -218,8 +215,7 @@
         "field": "historical_claim",
         "quote": "According to tradition, the first temple was built in 1027 CE, and the present structure dates largely from a renovation in 1720.",
         "source_url": "https://en.wikipedia.org/wiki/Khatu_Shyam_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "8d2fb1f86d8150ad785db3d43ffa40e32fbc1b21ce464decb8b38794e1840a73"
+        "retrieved_at": "2026-12-20T09:17:46Z"
       }
     ]
   },
@@ -237,17 +233,16 @@
     "latitude": 27.79056,
     "longitude": 73.34083,
     "summary_en": "Situated in Deshnoke south of Bikaner, Karni Mata Temple is dedicated to the 15th-century Charan mystic and tutelary goddess of the Bikaner royal house. Celebrated for its intricately carved marble facade, silver gates, and thousands of sacred rats (kabas) protected within the precinct, it is a major Shakta pilgrimage center.",
-    "historical_claim": "The temple was originally constituted around 1530, after the mahaprayan of Karni Mata.",
-    "evidence_level": "B",
+    "historical_claim": "Originally constituted around 1530 after the mahaprayan of Karni Mata, beginning with a domed inner sanctum and expanding over the following centuries.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Karni_Mata_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple was originally constituted around 1530, after the mahaprayan of Karni Mata.",
+        "quote": "The temple was originally constituted around 1530, after the mahaprayan of Karni Mata. It initially began with the inner sanctum covered by the dome and grew in size with constructions being added by the devotees through the following centuries.",
         "source_url": "https://en.wikipedia.org/wiki/Karni_Mata_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "045bc6403b6b6d6b1ef849022745a1451a1b8dbfb0f7c5645fa294c4d1ef7e6b"
+        "retrieved_at": "2026-12-20T09:17:46Z"
       }
     ]
   },
@@ -518,7 +513,7 @@
     "latitude": 27.0075,
     "longitude": 76.60528,
     "summary_en": "ASI-protected Gurjara-Pratihara panchayatana temple opposite Chand Baori stepwell in Abhaneri, celebrated for its finely carved stone terraces.",
-    "historical_claim": "The analysis of its architectural and sculptural style suggests it was built in the early 9th century, shortly after the adjoining Chand Baori stepwell was constructed.",
+    "historical_claim": "Architectural and sculptural analysis suggests it was built in the early 9th century, shortly after the adjoining Chand Baori stepwell.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Harshat_Mata_Temple",
     "official_url": null,
@@ -527,8 +522,7 @@
         "field": "historical_claim",
         "quote": "The analysis of its architectural and sculptural style suggests it was built in the early 9th century, shortly after the adjoining Chand Baori stepwell was constructed.",
         "source_url": "https://en.wikipedia.org/wiki/Harshat_Mata_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "12cda193d9cfc6a31d9fcab7d0ba43d932722b62dd6cd1d590bc859a2e5faef7"
+        "retrieved_at": "2026-12-20T09:17:47Z"
       }
     ]
   },
@@ -1396,17 +1390,16 @@
     "latitude": 25.891263,
     "longitude": 73.198696,
     "summary_en": "Located near Chotila village on the Pali–Jodhpur highway, Om Banna Dham (popularly known as Bullet Baba Temple) is a unique Rajasthani folk shrine devoted to Om Singh Rathore and his 350cc Royal Enfield Bullet motorcycle. Hundreds of travelers and devotees stop daily to offer prayers, incense, and red threads for safe journeys along the highway.",
-    "historical_claim": "This came to be seen as a miracle by local population, and they began to worship the \"Bullet Bike.\" News of the miracle motorcycle spread to nearby villages, and later they built a temple to worship it.",
-    "evidence_level": "C",
+    "historical_claim": "Commemorates Om Banna (Om Singh Rathore), who died on 5 May 1988 near Chotila in Pali after his motorcycle hit a tree.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Om_Banna",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "This came to be seen as a miracle by local population, and they began to worship the \"Bullet Bike.\" News of the miracle motorcycle spread to nearby villages, and later they built a temple to worship it.",
+        "quote": "On 5 May 1988, Om Banna (formerly known as Om Singh Rathore; banna is an honorary word used for Rajput youth) [ 4 ] was travelling from the town of Bangdi near Sanderao of Pali, to Chotila, when he lost control of his motorcycle and hit a tree. He died on spot whereas the motorcycle fell into a nearby ditch.",
         "source_url": "https://en.wikipedia.org/wiki/Om_Banna",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "2d20314a0f051bc84e7cb29512f9f80fbfccd811016fe027a9293fca127a4989"
+        "retrieved_at": "2026-12-20T09:17:48Z"
       }
     ]
   },
@@ -2494,17 +2487,16 @@
     "latitude": 26.988856,
     "longitude": 75.851183,
     "summary_en": "Jagat Shiromani Temple in Amer near Jaipur is an exquisitely carved marble-and-sandstone Vaishnava temple renowned for its soaring ornate torana archway, Garuda pavilion, and intricately sculpted pillared mandapa. The sanctum uniquely enshrines Krishna alongside saint-poetess Meera Bai.",
-    "historical_claim": "The statue was saved from rulers of Amer during the Mughal war with Mewar state who wanted to destroy the idol but it was brought safely to Amer.",
+    "historical_claim": "Constructed between 1599 and 1608 AD by Queen Kanakwati, wife of King Man Singh I, in memory of their son Jagat Singh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jagat_Shiromani_Temple,_Amer",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The statue was saved from rulers of Amer during the Mughal war with Mewar state who wanted to destroy the idol but it was brought safely to Amer.",
+        "quote": "It was constructed between 1599 and 1608 AD by Queen Kanakwati, [ 2 ] who was the wife of King Man Singh I The temple was built in the memory of their son Jagat Singh.",
         "source_url": "https://en.wikipedia.org/wiki/Jagat_Shiromani_Temple,_Amer",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "e18d203405ada071418c51391b29c3b6c475ae75acec1778c7d3b50fa55d9c1c"
+        "retrieved_at": "2026-12-20T09:17:49Z"
       }
     ]
   },
@@ -3515,17 +3507,16 @@
     "latitude": 24.585278,
     "longitude": 73.678056,
     "summary_en": "Shri Ambamata Temple is one of Udaipur's most venerated Shakta shrines, set on an elevated platform in the historic Ambamata quarter overlooking the city. Dedicated to Goddess Amba Mata, the temple is a bustling center of daily devotion and festive Navaratri celebrations in Mewar.",
-    "historical_claim": "Ambamata Temple is constructed on a 20-foot (6.1 m) high platform enclosed within a tall compound wall.",
-    "evidence_level": "B",
+    "historical_claim": "Constructed by Maharana Raj Singh of Udaipur.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ambamata_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Ambamata Temple is constructed on a 20-foot (6.1 m) high platform enclosed within a tall compound wall.",
+        "quote": "This temple was constructed by Maharana Raj Singh of Udaipur.",
         "source_url": "https://en.wikipedia.org/wiki/Ambamata_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "b5ea70c7d2b6ec33e79dcdd3ca363d72facfd32b668a2a3dcd7e6dc03157bb9e"
+        "retrieved_at": "2026-12-20T09:17:50Z"
       }
     ]
   },
@@ -3722,17 +3713,16 @@
     "latitude": 25.333333,
     "longitude": 76.624167,
     "summary_en": "Bhand Deva (Bhand Devara) Temple sits beside a serene lake inside the Ramgarh meteor impact crater in Baran district, celebrated as the 'Mini Khajuraho of Rajasthan' for its exuberant sandstone sculptures. Dedicated to Lord Shiva, the Nagara-style temple features richly carved mithuna friezes, deities, and two hilltop Devi cave shrines.",
-    "historical_claim": "Bhand Deva Temple or Bhand Devara Temple, also known as Little Khajuraho as the 18th century main Hindu temple is built in the style of Khajuraho Group of Monuments, is a temple complex with one main shiva temple and two cave temples further uphill.",
+    "historical_claim": "According to site inscriptions, built in the 10th century by Raja Malaya Verma of the Nag dynasty of Malwa and renovated in 1162 A.D. by Raja Trisna Verma of the Med dynasty.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhand_Deva_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Bhand Deva Temple or Bhand Devara Temple, also known as Little Khajuraho as the 18th century main Hindu temple is built in the style of Khajuraho Group of Monuments, is a temple complex with one main shiva temple and two cave temples further uphill.",
+        "quote": "As the inscriptions state, it was built in the 10th century by Raja Malaya Verma of Nag dynasty of Malwa as a memorial of his victory over his enemies and as a tribute showing his gratitude to Lord Shiva whom he held in esteem. With the passage of time in 1162 A.D., the edifice was renovated by Raja Trisna Verma of Med dynasty.",
         "source_url": "https://en.wikipedia.org/wiki/Bhand_Deva_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "1e963800cbdbcd7f813e3d316a94b8534329c3821f243169c3a30ec503f91289"
+        "retrieved_at": "2026-12-20T09:17:50Z"
       }
     ]
   },
@@ -7701,17 +7691,16 @@
     "latitude": 25.340909,
     "longitude": 74.646676,
     "summary_en": "Teja Ji Mandir in Bhilwara is a traditional folk-deity shrine dedicated to Veer Tejaji, revered across Rajasthan as a protector of cattle and a healer of snakebites. Local devotees observe Tejaji Dashami in the month of Bhadrapada with folk hymns and offerings. The temple represents the enduring rural-urban folk heritage of Mewar.",
-    "historical_claim": "Teja died on Bhadrapada Shukla Dashmi Saturday, V.S. 1160, or 28 August 1103 at the age of 29.",
-    "evidence_level": "C",
+    "historical_claim": "Dedicated to Veer Teja (29 January 1074 - 28 August 1103), also known as Tejaji, a warrior, social reformer, cow protector, and folk-deity in Rajasthan.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Veer_Teja",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Teja died on Bhadrapada Shukla Dashmi Saturday, V.S. 1160, or 28 August 1103 at the age of 29.",
+        "quote": "Veer Teja (29 January 1074 - 28 August 1103) [ 1 ] also known as Tejaji Maharaj , or simply Tejaji , was a great warrior, social reformer, cow protector and folk-deity in Rajasthan .",
         "source_url": "https://en.wikipedia.org/wiki/Veer_Teja",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "3dfdba56676d57d0adf8fa2456214e57af54fd9fbc53c4fcb03468bca6130e56"
+        "retrieved_at": "2026-12-20T09:17:53Z"
       }
     ]
   },
@@ -8532,17 +8521,16 @@
     "latitude": 26.178417,
     "longitude": 73.704722,
     "summary_en": "Shri Aai Mata Temple at Bilara in Jodhpur district is the principal pilgrimage seat of Aai Mata, revered across Marwar and the Seervi community as an incarnation of Goddess Ambe Maa. Famous for its eternal flame (Akhand Jyoti) traditionally believed to emit saffron-colored soot, the fortified Bader temple complex draws devotees throughout the year.",
-    "historical_claim": "Shri Aai Mata Ji temple in Narlai is located at Aai mata road, Narlai, Rajasthan 306703, India",
-    "evidence_level": "C",
+    "historical_claim": "Dedicated to Shri Aai Mata ji (1472 to 1561 in Vikram Samvat, or 1415 to 1504 in the Gregorian calendar), believed to be an incarnation of Ambe Maa.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Aai_Mata",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Shri Aai Mata Ji temple in Narlai is located at Aai mata road, Narlai, Rajasthan 306703, India",
+        "quote": "Shri Aai Mata ji (Hindi Pronunciation: श्री आई माता जी; 1472 to 1561 in Vikram Samvat [ 1 ] or 1415 to 1504 in Gregorian calendar ) is believed to be an incarnation of the goddess , Ambe Maa",
         "source_url": "https://en.wikipedia.org/wiki/Aai_Mata",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "2e5b40c9a7aa12a07c94b48a3894704e792be959020e7b12e4bee20274e871e2"
+        "retrieved_at": "2026-12-20T09:17:54Z"
       }
     ]
   },
@@ -8664,10 +8652,18 @@
     "latitude": 26.051085,
     "longitude": 76.136133,
     "summary_en": "Chauth Mata Temple stands atop a prominent hill in Chauth Ka Barwara in Sawai Madhopur district, accessed by a steep flight of stone steps. Dedicated to Goddess Chauth Mata, the white-marble shrine is a major pilgrimage center across Rajasthan, especially during Sankashti Chaturthi, Karwa Chauth, and Navratri.",
-    "historical_claim": "Regional historical accounts attribute the founding of the hilltop Chauth Mata Temple at Chauth Ka Barwara to Maharaja Bhim Singh in the 15th century.",
-    "evidence_level": "C",
+    "historical_claim": "One of the oldest temples of Rajasthan, built by Bhim Singh of Marwar, who brought the Chauth Mata idol from a nearby village.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chauth_Mata_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This is one of the oldest temple of Rajasthan. This was built by Bhim Singh of Marwar , brought the Chauth Mata idol from a nearby village.",
+        "source_url": "https://en.wikipedia.org/wiki/Chauth_Mata_Temple",
+        "retrieved_at": "2026-12-20T09:17:53Z"
+      }
+    ]
   },
   {
     "slug": "parshuram-mahadev-temple-pali",
@@ -9114,17 +9110,16 @@
     "latitude": 27.31928,
     "longitude": 76.43608,
     "summary_en": "Pandupole Hanuman Temple is a renowned Hindu shrine nestled deep inside the Sariska Tiger Reserve in Alwar district beside a rocky gorge and a 35-foot seasonal waterfall. Dedicated to a reclining image of Lord Hanuman, it attracts thousands of pilgrims on Tuesdays, Saturdays, and during the annual Bhadrapada fair.",
-    "historical_claim": "Pandupole is a tourist spot in the Sariska Tiger Reserve ( Alwar district, Rajasthan ), and it has an ancient mythical connotation attached to it.",
-    "evidence_level": "C",
+    "historical_claim": "Identified as the ancient site where Bhima of the Pandavas vanquished Hidimbb and where legend holds that the Pandava brothers took refuge during their exile.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pandupole",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Pandupole is a tourist spot in the Sariska Tiger Reserve ( Alwar district, Rajasthan ), and it has an ancient mythical connotation attached to it.",
+        "quote": "Pandupole was the ancient site where the strongest among the Pandavas , Bhima, vanquished the giant demon Hidimbb and in return for this victory earned the hand of his sister, Hidimba . It also has a cascading spring emerging from hard and compact rocks. Legend has it that the Pandava brother took refuge here during their exile.",
         "source_url": "https://en.wikipedia.org/wiki/Pandupole",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "ddd79ca02a3c1ea046bad797abc78116638928577e3d1f361894505e2110f47b"
+        "retrieved_at": "2026-12-20T09:17:55Z"
       }
     ]
   },
@@ -9246,17 +9241,16 @@
     "latitude": 25.29,
     "longitude": 73.49,
     "summary_en": "Sonana Khetlaji Temple is a famous Marwar pilgrimage shrine in Sonana village of Desuri tehsil, Pali district, surrounded by rose gardens. Devotees of diverse backgrounds visit to offer gratitude for marriages and childbirth, presenting traditional churma prasad that is consumed within the temple precincts.",
-    "historical_claim": "Shri Sonana Khetlaji temple was found approximately 800 years ago.",
-    "evidence_level": "C",
+    "historical_claim": "Shri Sonana Khetlaji temple was founded approximately 800 years ago and demonstrates ancient Rajput architecture.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sonana_Khetlaji",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "Shri Sonana Khetlaji temple was found approximately 800 years ago.",
+        "quote": "Shri Sonana Khetlaji temple was found approximately 800 years ago. The temple demonstrates the beautiful art of the ancient Rajput architecture.",
         "source_url": "https://en.wikipedia.org/wiki/Sonana_Khetlaji",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "ff336e74fc2b7592a5831d6fdeb29c449ce23e3758ed4ab4392f0b5ecab688cf"
+        "retrieved_at": "2026-12-20T09:17:54Z"
       }
     ]
   },
@@ -10152,17 +10146,16 @@
     "latitude": 25.06826,
     "longitude": 75.71438,
     "summary_en": "Geparnath Mahadev Temple is a scenic Hindu shrine dedicated to Lord Shiva located in a rocky gorge near Kota in Rajasthan. A natural stream of water flows continuously over the Shivalinga for abhisheka, and the temple draws large numbers of pilgrims during the annual Maha Shivaratri festival.",
-    "historical_claim": "The temple is traditionally believed to have been commissioned in the 16th century by the wife of Raja Bhoj.",
-    "evidence_level": "C",
+    "historical_claim": "Traditionally believed to have been commissioned in the 16th century by the wife of Raja Bhoj.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Geparnath_Mahadev_Temple",
     "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "The temple is traditionally believed to have been commissioned in the 16th century by the wife of Raja Bhoj.",
+        "quote": "The temple is traditionally believed to have been commissioned in the 16th century by the wife of Raja Bhoj .",
         "source_url": "https://en.wikipedia.org/wiki/Geparnath_Mahadev_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "57796da5a39d8802940d89a2ade0e7107dfda7490f3365f29697f44e2265d62b"
+        "retrieved_at": "2026-12-20T09:17:56Z"
       }
     ]
   },
@@ -10486,6 +10479,25 @@
     "historical_claim": "Mapped in OpenStreetMap (node/10902452517) as an active Hindu Shakta shrine in the Mount Abu hill region of Sirohi district.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Mount_Abu",
+    "official_url": null
+  },
+  {
+    "slug": "ganesh-temple-alwar",
+    "name_en": "Ganesh Temple",
+    "name_local": null,
+    "state_slug": "rajasthan",
+    "district_slug": "alwar",
+    "locality_en": "Alwar district",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 27.095361,
+    "longitude": 76.287639,
+    "summary_en": "Dedicated to Ganesha, this local shrine stands in Alwar district of Rajasthan.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q109302039",
     "official_url": null
   }
 ]

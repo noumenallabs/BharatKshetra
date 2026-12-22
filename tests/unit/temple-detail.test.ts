@@ -14,6 +14,7 @@ import {
   normalizeTempleVisit,
 } from "@/lib/domain/temple-detail";
 import { CanonicalTempleView } from "@/components/temple/temple-view";
+import { TempleGallery } from "@/components/temple/temple-gallery";
 import { SavedPlacesProvider } from "@/context/SavedPlacesContext";
 
 function buildPublishedFixture(overrides: Record<string, any> = {}) {
@@ -505,5 +506,295 @@ describe("CanonicalTempleView SSR output", () => {
     assert.strictEqual(detail.deity, "Vaishnava");
     assert.strictEqual(detail.visit.scheduleStatus, "stale");
     assert.match(detail.visit.scheduleNotice ?? "", /confirm locally/i);
+  });
+
+  it("preserves weeklyWindows, expiresAt, exceptions, and timezone on verified visits and omits them for community_attributed", () => {
+    const detail = mapPublishedToDetail(
+      buildPublishedFixture({
+        schedule: {
+          ...buildPublishedFixture().schedule,
+          exceptions: [
+            {
+              startsAt: "2026-11-20T06:00:00+05:30",
+              endsAt: "2026-11-20T12:00:00+05:30",
+              status: "closed",
+            },
+          ],
+        },
+      }),
+      { now: new Date("2026-11-15T06:00:00.000Z") },
+    );
+
+    assert.strictEqual(detail.visit.timezone, "Asia/Kolkata");
+    assert.strictEqual(detail.visit.expiresAt, "2027-02-12T06:00:00.000Z");
+    assert.strictEqual(detail.visit.weeklyWindows?.length, 5);
+    assert.strictEqual(detail.visit.exceptions?.length, 1);
+    assert.strictEqual(detail.visit.exceptions?.[0].status, "closed");
+
+    const community = mapPublishedToDetail(
+      buildPublishedFixture({ evidenceTier: "community_attributed" }),
+      { now: new Date("2026-11-15T06:00:00.000Z") },
+    );
+    assert.strictEqual(community.visit.scheduleStatus, "unknown");
+    assert.strictEqual(community.visit.weeklyWindows, undefined);
+    assert.strictEqual(community.visit.expiresAt, null);
+    assert.deepStrictEqual(community.visit.exceptions, []);
+  });
+
+  it("localizes CLAIM_KIND_LABELS, sourceStatus, and fallbacks in Telugu", () => {
+    const governedDetail = mapPublishedToDetail(
+      buildPublishedFixture({
+        locale: "te",
+        claims: [
+          { kind: "inscription", text: "శాసన ఆధారం", confidence: "high" },
+          {
+            kind: "official_record",
+            text: "అధికారిక ఆధారం",
+            confidence: "medium",
+          },
+          {
+            kind: "scholarly_interpretation",
+            text: "విద్వాంసుల అభిప్రాయం",
+            confidence: "medium",
+          },
+          { kind: "oral_tradition", text: "స్థల పురాణం", confidence: "low" },
+          { kind: "custom_unknown", text: "ఇతర ఆధారం", confidence: "low" },
+        ],
+      }),
+      "te",
+    );
+
+    assert.strictEqual(governedDetail.history[0].label, "శాసనం");
+    assert.strictEqual(governedDetail.history[1].label, "అధికారిక రికార్డు");
+    assert.strictEqual(governedDetail.history[2].label, "విద్వాంసుల వివరణ");
+    assert.strictEqual(governedDetail.history[3].label, "మౌఖిక సంప్రదాయం");
+    assert.strictEqual(governedDetail.history[4].label, "చారిత్రక రికార్డు");
+    assert.strictEqual(
+      governedDetail.sourceStatus,
+      "నమోదైన 5 చారిత్రక రికార్డులు ఆధారంగా",
+    );
+
+    const communityDetail = mapPublishedToDetail(
+      buildPublishedFixture({
+        locale: "te",
+        evidenceTier: "community_attributed",
+      }),
+      "te",
+    );
+    assert.strictEqual(
+      communityDetail.sourceStatus,
+      "సంఘం సూచించిన స్థానం — ఇంకా సంపాదకీయ సమీక్ష జరగలేదు",
+    );
+
+    const sourceAttributedDetail = mapPublishedToDetail(
+      buildPublishedFixture({
+        locale: "te",
+        evidenceTier: "source_attributed",
+        claims: [
+          {
+            kind: "inscription",
+            text: "శాసనం",
+            confidence: "high",
+            sources: [{ id: "s1", title: "SII Vol. IV" }],
+          },
+        ],
+      }),
+      "te",
+    );
+    assert.strictEqual(
+      sourceAttributedDetail.sourceStatus,
+      "పేర్కొన్న 1 ఆధారం ఆధారంగా — సంపాదకీయ సమీక్ష కొనసాగుతోంది",
+    );
+
+    const minimalFallback = mapPublishedToDetail(
+      { id: "min-1", slug: "min-temple", locale: "te", claims: [] },
+      "te",
+    );
+    assert.strictEqual(minimalFallback.name, "తెలియని ఆలయం");
+    assert.strictEqual(minimalFallback.districtName, "భారతదేశం");
+    assert.strictEqual(minimalFallback.deity, "హిందూ పుణ్యక్షేత్రం");
+    assert.strictEqual(
+      minimalFallback.sourceStatus,
+      "చారిత్రక ఆధారాల సంకలనం కొనసాగుతోంది",
+    );
+  });
+
+  it("renders Telugu SSR markup with lang=te, localized headings, evidence lanes, visit labels, facilities, and gallery", () => {
+    const teFixture = buildPublishedFixture({
+      locale: "te",
+      name: {
+        primary: "శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+        local: "శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+      },
+      overview: {
+        summary: "తూర్పు కనుమలలో ఉన్న ప్రసిద్ధ కొండ నరసింహ క్షేత్రం.",
+      },
+      claims: [
+        {
+          id: "claim-te-1",
+          kind: "inscription",
+          periodLabel: "11వ శతాబ్దం",
+          text: "కులోత్తుంగ చోళ శాసనం దేవాలయ దానాలు పేర్కొంటుంది.",
+          confidence: "high",
+          disputed: true,
+          disputeNote: "కాలక్రమంపై విద్వాంసుల మధ్య భిన్నాభిప్రాయాలు ఉన్నాయి.",
+          sources: [
+            {
+              id: "src-te-1",
+              title: "South Indian Inscriptions Vol. VI",
+              author: "ASI",
+              url: "https://example.org/sii-6",
+            },
+          ],
+        },
+      ],
+      facilities: [
+        {
+          id: "fac-te-1",
+          slug: "step_free_approach",
+          name: "మెట్లు లేని దారి",
+          status: "available",
+        },
+        {
+          id: "fac-te-2",
+          slug: "wheelchair_assistance",
+          name: "వీల్‌చైర్ సహాయం",
+          status: "limited",
+        },
+      ],
+    });
+
+    const detail = mapPublishedToDetail(teFixture, "te");
+    const html = renderToStaticMarkup(
+      React.createElement(
+        SavedPlacesProvider,
+        null,
+        React.createElement(CanonicalTempleView, {
+          temple: detail,
+          stateSlug: "andhra-pradesh",
+          locale: "te",
+        }),
+      ),
+    );
+
+    assert.match(html, /lang="te"/);
+    assert.match(html, />పటం<\/a>/);
+    assert.match(html, />ఆంధ్రప్రదేశ్<\/a>/);
+    assert.match(html, /విశాఖపట్నం జిల్లా/);
+    assert.match(html, /మార్గం చూడండి/);
+    assert.match(html, /సంక్షిప్త వివరాలు/);
+    assert.match(html, /సమగ్ర పరిచయం/);
+    assert.match(html, /ఆధారాలు/);
+    assert.match(html, /శాసనం &amp; అధికారిక రికార్డు/);
+    assert.match(html, /వివాదాస్పద గమనిక/);
+    assert.match(html, /ఆధారం:/);
+    assert.match(html, /అధిక విశ్వసనీయత/);
+    assert.match(html, /సందర్శన వివరాలు/);
+    assert.match(html, /ఉదయం దర్శన వేళలు/);
+    assert.match(html, /సాయంత్రం దర్శన వేళలు/);
+    assert.match(html, /అందుబాటులో ఉంది/);
+    assert.match(html, /పరిమితంగా ఉంది/);
+    assert.match(html, /ఉత్సవాలు/);
+    assert.match(html, /సంబంధిత యాత్రా పథాలు/);
+    assert.match(html, /మజిలీ 2/);
+    assert.match(html, /మూలాలు/);
+    assert.match(html, /ఆధారం చూడండి/);
+    assert.match(html, /సవరణ సూచించండి/);
+    assert.match(html, /విశాఖపట్నం జిల్లాలో మరిన్ని ఆలయాలు/);
+    assert.match(html, /మొత్తం 2 ఫోటోలు చూడండి/);
+
+    // Ensure Telugu primary name is not duplicated as a secondary native subtitle
+    const nameOccurrences = html.match(
+      /శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం/g,
+    );
+    assert.ok(nameOccurrences && nameOccurrences.length >= 1);
+    assert.doesNotMatch(html, /<p class="[^"]*native[^"]*">/);
+  });
+
+  it("localizes TempleGallery single-photo and multi-photo controls", () => {
+    const singleTe = renderToStaticMarkup(
+      React.createElement(TempleGallery, {
+        templeName: "సింహాచలం",
+        locale: "te",
+        media: [
+          {
+            id: "m1",
+            url: "https://example.org/one.jpg",
+            alt: "తూర్పు గోపురం",
+            caption: "తూర్పు గోపురం",
+            license: "cc_by_sa",
+          },
+        ],
+      }),
+    );
+    assert.match(singleTe, /lang="te"/);
+    assert.match(singleTe, /ఫోటో చూడండి/);
+    assert.match(singleTe, /సింహాచలం ఫోటో గ్యాలరీ/);
+
+    const singleEn = renderToStaticMarkup(
+      React.createElement(TempleGallery, {
+        templeName: "Simhachalam",
+        locale: "en",
+        media: [
+          {
+            id: "m1",
+            url: "https://example.org/one.jpg",
+            alt: "Eastern gopuram",
+            caption: "Eastern gopuram",
+            license: "cc_by_sa",
+          },
+        ],
+      }),
+    );
+    assert.match(singleEn, /View photo/);
+    assert.match(singleEn, /Photographic survey of Simhachalam/);
+  });
+
+  it("preserves English name and overview alongside Telugu fields and shows English-only prose notes when Telugu prose is missing", () => {
+    const published = buildPublishedFixture({
+      name: {
+        primary: "శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+        en: "Sri Varaha Lakshmi Narasimha Swamy Temple",
+        local: "శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+      },
+      overview: {
+        summary: "Hilltop Vaishnava shrine near Visakhapatnam.",
+        summaryEn: "Hilltop Vaishnava shrine near Visakhapatnam.",
+        summaryTe: null,
+      },
+      visitInfo: {
+        bestTimeToVisit: "Early morning before 08:00 IST.",
+      },
+    });
+
+    const detail = mapPublishedToDetail(published, "te");
+    assert.strictEqual(
+      detail.name,
+      "Sri Varaha Lakshmi Narasimha Swamy Temple",
+    );
+    assert.strictEqual(
+      detail.nameTe,
+      "శ్రీ వరాహ లక్ష్మీ నరసింహ స్వామి దేవాలయం",
+    );
+    assert.strictEqual(detail.overviewTe, null);
+
+    const html = renderToStaticMarkup(
+      React.createElement(
+        SavedPlacesProvider,
+        null,
+        React.createElement(CanonicalTempleView, {
+          temple: detail,
+          stateSlug: "andhra-pradesh",
+          locale: "te",
+        }),
+      ),
+    );
+
+    assert.match(
+      html,
+      /ఈ ఆలయ సమగ్ర పరిచయం ప్రస్తుతం ఆంగ్లంలో మాత్రమే అందుబాటులో ఉంది\./,
+    );
+    assert.match(html, /సందర్శన సూచనలు ప్రస్తుతం ఆంగ్లంలో నమోదు చేయబడ్డాయి\./);
+    assert.match(html, /Sri Varaha Lakshmi Narasimha Swamy Temple/);
   });
 });

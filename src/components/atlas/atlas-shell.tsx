@@ -8,6 +8,7 @@ import {
   useMemo,
   useEffect,
   useRef,
+  useSyncExternalStore,
   startTransition,
 } from "react";
 import { useRouter } from "next/navigation";
@@ -36,7 +37,7 @@ import {
 } from "./explore-sheet";
 import { MapDock } from "./map-dock";
 import { RouteBand, type SacredRoute } from "./route-band";
-import type { DistrictWithCount } from "@/lib/queries/public";
+import type { DistrictSummaryRow } from "@/lib/repositories/geography-repository";
 import { useSavedPlaces } from "@/context/SavedPlacesContext";
 import { IndiaSurveyMap, type SurveyPin } from "./india-survey-map";
 import type { MapPadding, MapViewport, UserLocation } from "./atlas-map";
@@ -45,6 +46,11 @@ import {
   type StateOption as IndiaStateOption,
 } from "@/lib/atlas/india-states";
 import { extractTempleCoords, getExploreTempleKey } from "@/lib/atlas/map-sync";
+import {
+  parseCircuitOverlayPayload,
+  type CircuitOverlayState,
+} from "@/lib/atlas/circuit-overlay";
+import { CircuitBanner } from "./circuit-banner";
 
 const FiltersSheet = dynamic(
   () => import("./filters-sheet").then((m) => m.FiltersSheet),
@@ -78,7 +84,7 @@ function districtHref(
 // Survey-map pins for districts that have published temples and a usable centroid.
 // Mirrors the mapping in atlas-map.tsx DistrictList.
 function districtSurveyPins(
-  districts: DistrictWithCount[],
+  districts: DistrictSummaryRow[],
   stateSlug: string,
 ): SurveyPin[] {
   return districts.flatMap((d) => {
@@ -152,7 +158,7 @@ interface AtlasShellProps {
   stateSlug?: string;
   districtCount: number;
   templeCount: number;
-  districts: DistrictWithCount[];
+  districts: DistrictSummaryRow[];
   initialDistrictSlug?: string | null;
   /** The view read from the page address on the server (spec 4.2). */
   initialUrlState?: AtlasUrlState;
@@ -165,8 +171,11 @@ function filtersFromUrl(state: AtlasUrlState): AtlasFilters {
     tradition: state.traditions,
     setting: state.settings,
     facility: state.facilities,
+    openNow: Boolean(state.openNow),
   };
 }
+
+const emptySubscribe = () => () => {};
 
 function isRealState(slug: string): boolean {
   return Boolean(slug) && slug !== "all" && slug !== "pan-india";
@@ -201,11 +210,30 @@ export function AtlasShell({
   const [selectedTemple, setSelectedTemple] = useState<string | null>(
     initialUrlState.place,
   );
+  const [activeCircuitSlug, setActiveCircuitSlug] = useState<string | null>(
+    initialUrlState.circuit,
+  );
+  const [circuitOverlayState, setCircuitOverlayState] =
+    useState<CircuitOverlayState>(() =>
+      initialUrlState.circuit
+        ? { status: "loading", slug: initialUrlState.circuit }
+        : { status: "idle" },
+    );
+  const [circuitRetryNonce, setCircuitRetryNonce] = useState(0);
+  const [preserveCameraOnCircuitLoad, setPreserveCameraOnCircuitLoad] =
+    useState<boolean>(initialUrlState.camera !== null);
+  const [mapFallbackMode, setMapFallbackMode] = useState(false);
+  const [circuitBannerHeight, setCircuitBannerHeight] = useState(0);
   const [selectedTempleCoords, setSelectedTempleCoords] = useState<
     [number, number] | null
   >(null);
   const [hoveredTemple, setHoveredTemple] = useState<string | null>(null);
-  const [urlHydrated, setUrlHydrated] = useState(false);
+  const urlHydrated = useSyncExternalStore(
+    emptySubscribe,
+    () => true,
+    () => false,
+  );
+  const [didSyncInitialUrl, setDidSyncInitialUrl] = useState(false);
   const [showFilters, setShowFilters] = useState(false);
   const [showSaved, setShowSaved] = useState(false);
   // Details drawer is separate from selection: selecting shows the sheet card, Details opens the drawer.
@@ -224,7 +252,7 @@ export function AtlasShell({
   const [filters, setFilters] = useState<AtlasFilters>(() =>
     filtersFromUrl(initialUrlState),
   );
-  // Params this phase reads and writes back unchanged (architecture, era, layers, circuit, view).
+  // Params this phase reads and writes back unchanged (architecture, era, layers, view).
   const passThroughRef = useRef(initialUrlState);
   const [initialCamera] = useState<MapCamera | null>(initialUrlState.camera);
   // What the shell last wrote to the address; null means "whatever the address says now".
@@ -248,38 +276,138 @@ export function AtlasShell({
     [removeSave],
   );
 
-  // Read the address on mount and on back/forward. The server already parsed the same params, so
-  // this only matters for history steps and for links from before the revamp (?district=).
-  useEffect(() => {
-    const syncFromLocation = () => {
-      const params = new URLSearchParams(window.location.search);
-      const state = parseAtlasState(params);
-      passThroughRef.current = state;
-      lastWrittenRef.current = null;
-      setSelectedDistrict(
-        districtFromPath(window.location.pathname) ||
-          params.get("district") ||
-          null,
-      );
+  // Reconcile client-only URL state (?district=, #near-me) once post-hydration during render
+  // so SSR and initial hydration match, without calling setState synchronously inside useEffect.
+  if (urlHydrated && !didSyncInitialUrl) {
+    setDidSyncInitialUrl(true);
+    const params = new URLSearchParams(window.location.search);
+    const state = parseAtlasState(params);
+    const nextDistrict =
+      districtFromPath(window.location.pathname) ||
+      params.get("district") ||
+      null;
+    if (nextDistrict !== selectedDistrict) {
+      setSelectedDistrict(nextDistrict);
+    }
+    if (state.place !== selectedTemple) {
       setSelectedTemple(state.place);
-      setSelectedTempleCoords(null);
-      setHoveredTemple(null);
-      setFilters(filtersFromUrl(state));
-      setDetailsOpen(false);
-    };
-    syncFromLocation();
+    }
+    if (state.circuit !== activeCircuitSlug) {
+      setActiveCircuitSlug(state.circuit);
+    }
+    if ((state.camera !== null) !== preserveCameraOnCircuitLoad) {
+      setPreserveCameraOnCircuitLoad(state.camera !== null);
+    }
+    setFilters(filtersFromUrl(state));
     if (window.location.hash === "#near-me") {
       setLocateRequest((n) => n + 1);
+    }
+  }
+
+  // Sync passThroughRef, tidy #near-me hash, and listen to back/forward history steps.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    passThroughRef.current = parseAtlasState(params);
+    lastWrittenRef.current = null;
+    if (window.location.hash === "#near-me") {
       window.history.replaceState(
         window.history.state,
         "",
         `${window.location.pathname}${window.location.search}`,
       );
     }
-    setUrlHydrated(true);
+    const syncFromLocation = () => {
+      const nextParams = new URLSearchParams(window.location.search);
+      const state = parseAtlasState(nextParams);
+      passThroughRef.current = state;
+      lastWrittenRef.current = null;
+      setSelectedDistrict(
+        districtFromPath(window.location.pathname) ||
+          nextParams.get("district") ||
+          null,
+      );
+      setSelectedTemple(state.place);
+      setActiveCircuitSlug(state.circuit);
+      setPreserveCameraOnCircuitLoad(state.camera !== null);
+      setSelectedTempleCoords(null);
+      setHoveredTemple(null);
+      setFilters(filtersFromUrl(state));
+      setDetailsOpen(false);
+    };
     window.addEventListener("popstate", syncFromLocation);
     return () => window.removeEventListener("popstate", syncFromLocation);
   }, []);
+
+  // Fetch active circuit details and ordered stops with abort handling on slug change or unmount.
+  useEffect(() => {
+    if (!activeCircuitSlug) return;
+    const controller = new AbortController();
+
+    fetch(`/api/v1/routes/${encodeURIComponent(activeCircuitSlug)}`, {
+      headers: { accept: "application/json" },
+      signal: controller.signal,
+    })
+      .then(async (res) => {
+        if (!res.ok) {
+          if (res.status === 404) {
+            setCircuitOverlayState({
+              status: "error",
+              slug: activeCircuitSlug,
+              errorKind: "not-found",
+              message: `Sacred route '${activeCircuitSlug}' was not found.`,
+            });
+            return;
+          }
+          throw new Error(`HTTP ${res.status}`);
+        }
+        const json = await res.json();
+        if (controller.signal.aborted) return;
+        const parsed = parseCircuitOverlayPayload(json, activeCircuitSlug);
+        if (!parsed) {
+          setCircuitOverlayState({
+            status: "error",
+            slug: activeCircuitSlug,
+            errorKind: "network",
+            message: "Invalid circuit payload.",
+          });
+          return;
+        }
+        setCircuitOverlayState({
+          status: "ready",
+          slug: activeCircuitSlug,
+          circuit: parsed,
+        });
+      })
+      .catch((err) => {
+        if (
+          controller.signal.aborted ||
+          (err instanceof DOMException && err.name === "AbortError")
+        ) {
+          return;
+        }
+        setCircuitOverlayState({
+          status: "error",
+          slug: activeCircuitSlug,
+          errorKind: "network",
+          message: err instanceof Error ? err.message : "Network error",
+        });
+      });
+
+    return () => {
+      controller.abort();
+    };
+  }, [activeCircuitSlug, circuitRetryNonce]);
+
+  const effectiveCircuitOverlayState = useMemo<CircuitOverlayState>(() => {
+    if (!activeCircuitSlug) return { status: "idle" };
+    if (
+      circuitOverlayState.status !== "idle" &&
+      circuitOverlayState.slug === activeCircuitSlug
+    ) {
+      return circuitOverlayState;
+    }
+    return { status: "loading", slug: activeCircuitSlug };
+  }, [activeCircuitSlug, circuitOverlayState]);
 
   // Keep the address in step with the view (spec 4.2). A new place, filter or district is a history
   // step; panning only replaces the entry, 400 ms after the camera settles.
@@ -305,7 +433,9 @@ export function AtlasShell({
       traditions: filters.tradition,
       settings: filters.setting,
       facilities: filters.facility,
+      openNow: Boolean(filters.openNow),
       place: selectedTemple,
+      circuit: activeCircuitSlug,
     };
     const query = serializeAtlasState(next);
     const url = `${path}${query ? `?${query}` : ""}`;
@@ -336,6 +466,7 @@ export function AtlasShell({
     urlHydrated,
     selectedDistrict,
     selectedTemple,
+    activeCircuitSlug,
     filters,
     cameraKey,
     stateSlug,
@@ -393,6 +524,19 @@ export function AtlasShell({
     });
   }, []);
 
+  // Nearby temple clicked inside TempleDrawer: switch drawer in place & highlight on map.
+  const handleSwitchDrawerTemple = useCallback(
+    (templeSlug: string, coords?: [number, number] | null) => {
+      startTransition(() => {
+        setSelectedTemple(templeSlug);
+        setSelectedTempleCoords(coords ?? null);
+        setHoveredTemple(null);
+        setDetailsOpen(true);
+      });
+    },
+    [],
+  );
+
   // Saved sheet: the user asked for this temple, so open its details.
   const handleSelectDistrictAndTemple = useCallback(
     (districtSlug: string, templeId: string) => {
@@ -422,6 +566,20 @@ export function AtlasShell({
       setDetailsOpen(false);
     });
   }, []);
+
+  const handleDismissCircuit = useCallback(() => {
+    // Ensure dismissing the circuit always pushes a history step so browser Back restores it.
+    firstWriteRef.current = false;
+    setPreserveCameraOnCircuitLoad(false);
+    setActiveCircuitSlug(null);
+  }, []);
+
+  const handleRetryCircuit = useCallback(() => {
+    if (activeCircuitSlug) {
+      setCircuitOverlayState({ status: "loading", slug: activeCircuitSlug });
+    }
+    setCircuitRetryNonce((n) => n + 1);
+  }, [activeCircuitSlug]);
 
   const handleToggleFilters = useCallback(() => {
     setShowFilters((v) => !v);
@@ -483,7 +641,10 @@ export function AtlasShell({
   );
 
   const activeFilterCount =
-    filters.tradition.length + filters.setting.length + filters.facility.length;
+    filters.tradition.length +
+    filters.setting.length +
+    filters.facility.length +
+    (filters.openNow ? 1 : 0);
   // The tabs give way to the explore sheet at full height and while a temple is selected.
   const tabBarHidden = selectedTemple !== null || sheetSnap === "full";
   const isDesktop = useIsDesktop();
@@ -513,13 +674,17 @@ export function AtlasShell({
   const mapPadding = useMemo<MapPadding>(
     // On phones the search bar (and the filter tokens under it) float over the map's top edge.
     // On desktop the filter tokens live inside the left ExploreSheet header.
-    () => ({
-      top: sheetWidth > 0 ? 0 : showTokens ? 112 : 72,
-      right: 0,
-      bottom: sheetHeight + bottomStackPx,
-      left: sheetWidth,
-    }),
-    [sheetHeight, sheetWidth, bottomStackPx, showTokens],
+    () => {
+      const baseTop = sheetWidth > 0 ? 0 : showTokens ? 112 : 72;
+      const bannerTop = circuitBannerHeight > 0 ? circuitBannerHeight + 16 : 0;
+      return {
+        top: baseTop + bannerTop,
+        right: 0,
+        bottom: sheetHeight + bottomStackPx,
+        left: sheetWidth,
+      };
+    },
+    [sheetHeight, sheetWidth, bottomStackPx, showTokens, circuitBannerHeight],
   );
 
   const handleRouteSelect = useCallback(
@@ -547,8 +712,16 @@ export function AtlasShell({
     [],
   );
 
+  const handleOpenNowChange = useCallback((openNow: boolean) => {
+    setFilters((prev) => ({ ...prev, openNow }));
+  }, []);
+
+  const handleRemoveOpenNow = useCallback(() => {
+    setFilters((prev) => ({ ...prev, openNow: false }));
+  }, []);
+
   const handleClearFilters = useCallback(() => {
-    setFilters({ tradition: [], setting: [], facility: [] });
+    setFilters({ tradition: [], setting: [], facility: [], openNow: false });
   }, []);
 
   // A state switch keeps the filters (spec 8.3) and drops the place and camera.
@@ -560,6 +733,7 @@ export function AtlasShell({
         traditions: filters.tradition,
         settings: filters.setting,
         facilities: filters.facility,
+        openNow: Boolean(filters.openNow),
       });
       const path = slug === "all" ? "/" : `/${slug}`;
       router.push(`${path}${query ? `?${query}` : ""}`);
@@ -612,8 +786,21 @@ export function AtlasShell({
             className={styles.atlasTokens}
             filters={filters}
             onRemove={handleFilterChange}
+            onRemoveOpenNow={handleRemoveOpenNow}
             onClear={handleClearFilters}
             locale={locale}
+          />
+        )}
+
+        {activeCircuitSlug && (
+          <CircuitBanner
+            state={effectiveCircuitOverlayState}
+            locale={locale}
+            mapFallbackMode={mapFallbackMode}
+            hasFilterTokens={showTokens}
+            onDismiss={handleDismissCircuit}
+            onRetry={handleRetryCircuit}
+            onHeightChange={setCircuitBannerHeight}
           />
         )}
 
@@ -622,6 +809,7 @@ export function AtlasShell({
             open={showFilters}
             filters={filters}
             onFilterChange={handleFilterChange}
+            onOpenNowChange={handleOpenNowChange}
             onClear={handleClearFilters}
             onClose={() => setShowFilters(false)}
             locale={locale}
@@ -724,6 +912,13 @@ export function AtlasShell({
           padding={mapPadding}
           initialCamera={initialCamera}
           locateRequest={locateRequest}
+          activeCircuit={
+            effectiveCircuitOverlayState.status === "ready"
+              ? effectiveCircuitOverlayState.circuit
+              : null
+          }
+          preserveCameraOnCircuitLoad={preserveCameraOnCircuitLoad}
+          onMapFallbackChange={setMapFallbackMode}
         />
 
         <ExploreSheet
@@ -749,6 +944,7 @@ export function AtlasShell({
           onHover={setHoveredTemple}
           onOpenDetails={handleOpenDetails}
           onRemoveFilter={handleFilterChange}
+          onRemoveOpenNow={handleRemoveOpenNow}
           onClearFilters={handleClearFilters}
           onSummaryChange={setExploreSummary}
           onHeightChange={setSheetHeight}
@@ -807,6 +1003,7 @@ export function AtlasShell({
             locale={locale}
             savedTempleIds={savedTempleIds}
             onToggleSave={handleToggleSave}
+            onSelectTemple={handleSwitchDrawerTemple}
           />
         )}
       </div>
