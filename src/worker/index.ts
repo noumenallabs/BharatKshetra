@@ -1,4 +1,4 @@
-import { logStructured } from "../lib/observability/telemetry";
+import { createModuleLogger } from "../lib/logger";
 import { getDb, createUuidV7 } from "../lib/db";
 import {
   backoffMs,
@@ -20,18 +20,20 @@ export {
   type WorkerStore,
 };
 
+const log = createModuleLogger("worker");
+
 const registry: Record<string, JobHandler> = {
   "media:derivatives": async (payload, job) => {
-    logStructured("INFO", "media:derivatives", { payload, traceId: job.id });
+    log.info({ payload, traceId: job.id }, "media:derivatives");
   },
   "media:malware_scan": async (payload, job) => {
-    logStructured("INFO", "media:malware_scan", { payload, traceId: job.id });
+    log.info({ payload, traceId: job.id }, "media:malware_scan");
   },
   "search:rebuild": async (payload, job) => {
-    logStructured("INFO", "search:rebuild", { payload, traceId: job.id });
+    log.info({ payload, traceId: job.id }, "search:rebuild");
   },
   "schedule:expire": async (payload, job) => {
-    logStructured("INFO", "schedule:expire", { payload, traceId: job.id });
+    log.info({ payload, traceId: job.id }, "schedule:expire");
     const db = getDb();
     const res: any = await db
       .updateTable("temple_schedules")
@@ -39,19 +41,19 @@ const registry: Record<string, JobHandler> = {
       .where("expires_at", "<", new Date().toISOString() as any)
       .where("verification_status", "=", "verified")
       .executeTakeFirst();
-    logStructured("INFO", "schedule:expire done", { updated: (res as any)?.numUpdatedRows ?? 0, traceId: job.id });
+    log.info({ updated: (res as any)?.numUpdatedRows ?? 0, traceId: job.id }, "schedule:expire done");
   },
   "freshness:remind": async (payload, job) => {
-    logStructured("INFO", "freshness:remind", { payload, traceId: job.id });
+    log.info({ payload, traceId: job.id }, "freshness:remind");
   },
   "cdn:invalidate": async (payload, job) => {
-    logStructured("INFO", "cdn:invalidate", { payload, traceId: job.id });
+    log.info({ payload, traceId: job.id }, "cdn:invalidate");
   },
   "sitemap:generate": async (_payload, job) => {
-    logStructured("INFO", "sitemap:generate", { traceId: job.id });
+    log.info({ traceId: job.id }, "sitemap:generate");
   },
   "pii:purge": async (_payload, job) => {
-    logStructured("INFO", "pii:purge — deleting correction emails >180 days closed", { traceId: job.id });
+    log.info({ traceId: job.id }, "pii:purge — deleting correction emails >180 days closed");
     const db = getDb();
     const res: any = await db
       .updateTable("correction_submissions")
@@ -60,12 +62,12 @@ const registry: Record<string, JobHandler> = {
       .where("created_at", "<", new Date(Date.now() - 180 * 24 * 60 * 60 * 1000).toISOString() as any)
       .where("contact_email", "is not", null as any)
       .executeTakeFirst();
-    logStructured("INFO", "pii:purge done", { purged: (res as any)?.numUpdatedRows ?? 0, traceId: job.id });
+    log.info({ purged: (res as any)?.numUpdatedRows ?? 0, traceId: job.id }, "pii:purge done");
   },
   "link:check": async (_payload, job) => {
     const { handleLinkCheck } = await import("../lib/ingest/jobs/link-check");
     await handleLinkCheck();
-    logStructured("INFO", "link:check done", { traceId: job.id });
+    log.info({ traceId: job.id }, "link:check done");
   },
   "import:process": async (payload: { connector: string; stateSlug?: string | null }, job) => {
     const { handleImportProcess } = await import("../lib/ingest/jobs/import-process");
@@ -81,7 +83,7 @@ const registry: Record<string, JobHandler> = {
       limitPerTier: payload?.limitPerTier ?? 200,
       tiers: payload?.tiers as any,
     });
-    logStructured("INFO", "admission:publish done", { ...res, failures: res.failures.slice(0, 10), traceId: job.id });
+    log.info({ ...res, failures: res.failures.slice(0, 10), traceId: job.id }, "admission:publish done");
   },
   "pipeline:nightly": async (_payload, job) => {
     // Nightly review pipeline: rescore + auto-advance every machine-passing
@@ -96,15 +98,18 @@ const registry: Record<string, JobHandler> = {
     const admissionRes = await runAutoAdmission(states, { apply: true });
     const { runStateActivation } = await import("../lib/editorial/state-activation");
     const activationRes = await runStateActivation({ apply: true });
-    logStructured("INFO", "pipeline:nightly done", {
-      ...advanceRes,
-      admission: { candidates: admissionRes.candidates, published: admissionRes.published, failures: admissionRes.failures.length },
-      activation: activationRes,
-      traceId: job.id,
-    });
+    log.info(
+      {
+        ...advanceRes,
+        admission: { candidates: admissionRes.candidates, published: admissionRes.published, failures: admissionRes.failures.length },
+        activation: activationRes,
+        traceId: job.id,
+      },
+      "pipeline:nightly done"
+    );
     await enqueueJob("pipeline:nightly", {}, { scheduledAt: new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString() });
   },
-  "import:watermark": async (_payload, job) => { logStructured("INFO", "import:watermark tick", { traceId: job.id }); },
+  "import:watermark": async (_payload, job) => { log.info({ traceId: job.id }, "import:watermark tick"); },
 };
 
 export async function reapStaleLocks(): Promise<void> {
@@ -112,7 +117,7 @@ export async function reapStaleLocks(): Promise<void> {
   try {
     db = getDb();
   } catch (e: any) {
-    logStructured("ERROR", "Worker reaper: DB unavailable", { error: String(e?.message || e) });
+    log.error({ error: String(e?.message || e) }, "Worker reaper: DB unavailable");
     return;
   }
 
@@ -131,7 +136,7 @@ export async function claimNextJob(): Promise<WorkerJob | null> {
   try {
     db = getDb();
   } catch (e: any) {
-    logStructured("ERROR", "Worker tick: DB unavailable", { error: String(e?.message || e) });
+    log.error({ error: String(e?.message || e) }, "Worker tick: DB unavailable");
     return null;
   }
 
@@ -201,12 +206,15 @@ export async function runWorker(): Promise<WorkerController> {
     onExit: (code) => process.exit(code),
   });
 
-  logStructured("INFO", "Bharat Kshetra Background Worker started (bounded queue poll, decoupled stale-lock reaper, graceful drain)", {
-    pollIntervalMs: config.pollIntervalMs,
-    maxConcurrency: config.maxConcurrency,
-    reaperIntervalMs: config.reaperIntervalMs,
-    shutdownTimeoutMs: config.shutdownTimeoutMs,
-  });
+  log.info(
+    {
+      pollIntervalMs: config.pollIntervalMs,
+      maxConcurrency: config.maxConcurrency,
+      reaperIntervalMs: config.reaperIntervalMs,
+      shutdownTimeoutMs: config.shutdownTimeoutMs,
+    },
+    "Bharat Kshetra Background Worker started (bounded queue poll, decoupled stale-lock reaper, graceful drain)"
+  );
 
   controller.start();
 
@@ -234,7 +242,7 @@ export async function enqueueJob(jobType: string, payload: any, opts?: { schedul
       scheduled_at: (opts?.scheduledAt ?? new Date().toISOString()) as any,
     } as any)
     .execute();
-  logStructured("INFO", "Job enqueued", { jobId: id, jobType, traceId: id });
+  log.info({ jobId: id, jobType, traceId: id }, "Job enqueued");
   return id;
 }
 
@@ -244,7 +252,7 @@ const isDirectWorkerEntrypoint =
 
 if (isDirectWorkerEntrypoint) {
   runWorker().catch((err) => {
-    logStructured("ERROR", "Worker startup failed", { error: err instanceof Error ? err.message : String(err) });
+    log.error({ error: err instanceof Error ? err.message : String(err) }, "Worker startup failed");
     process.exit(1);
   });
 }

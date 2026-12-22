@@ -241,10 +241,18 @@
     "latitude": 10.414159,
     "longitude": 76.115486,
     "summary_en": "Riverfront temple on the Karuvannur River, foremost shrine of Kerala's Nalambalam circuit and presiding deity of Arattupuzha Pooram.",
-    "historical_claim": "Originally under the Zamorins of Calicut before passing under Dutch, Mysore, Cochin, and Cochin Devaswom Board administration.",
-    "evidence_level": "B",
+    "historical_claim": "According to temple tradition, the Rama idol was worshipped by Shri Krishna at Dwarka, immersed into the sea after Krishna's ascension, and later found by fishermen.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Thriprayar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Rama idol is believed to be worshipped by Shri Krishna at Dwarka . After Krishna's ascension to heaven, this idol was immersed into the sea. Years later, a fishermen found the idol while fishing.",
+        "source_url": "https://en.wikipedia.org/wiki/Thriprayar_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
   },
   {
     "slug": "tali-mahakshetram-kozhikode",
@@ -279,10 +287,18 @@
     "latitude": 11.598081,
     "longitude": 75.619655,
     "summary_en": "Historic Shakta shrine near Vatakara deeply interwoven with North Malabar's Kalarippayattu martial heritage and Vadakkan Pattukal ballads.",
-    "historical_claim": "Immortalized in medieval Vadakkan Pattukal ballads as the tutelary shrine of Malabar martial heroes like Thacholi Othenan.",
-    "evidence_level": "C",
+    "historical_claim": "Lokanarkavu Temple is associated with the legendary hero Thacholi Othenan, and Kalaripayattu artists seek the deity's blessings here before their debut.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Lokanarkavu_Temple",
-    "official_url": "https://lokanarkavutemple.org/"
+    "official_url": "https://lokanarkavutemple.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Even today, all Kalaripayattu artists seek the blessings of the deity before their debut due to the association of Lokanarkavu Temple with legendary hero thacholi othenan.",
+        "source_url": "https://en.wikipedia.org/wiki/Lokanarkavu_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
   },
   {
     "slug": "kottarakkara-sree-mahaganapathi-temple",
@@ -1606,10 +1622,18 @@
     "latitude": 11.792815,
     "longitude": 76.166121,
     "summary_en": "Sree Seetha Devi Lava Kusa Temple at Pulpally in Wayanad district is one of the rarest temples in India dedicated to Goddess Sita alongside her twin sons Lava and Kusha with active daily worship. Set beside one of the largest temple ponds in Wayanad, the shrine is deeply linked to regional Ramayana geography including the nearby Valmiki Ashramam and Chedattinkavu.",
-    "historical_claim": "Local Ramayana tradition identifies Pulpally with Sage Valmiki's hermitage where Sita sheltered and raised Lava and Kusha, while historical accounts also note the temple as a favored shrine of Pazhassi Raja.",
-    "evidence_level": "C",
+    "historical_claim": "The Seetha Devi temple of Pulpally was constructed by Sri Pazhassi Raja in the 18th century, who managed it for many years and held meetings with his army chieftains in its courtyard.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Seetha_Devi_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Seetha Devi temple of Pulpally was constructed by Sri Pazhassi Raja in the 18th century. He managed the temple for many years. The meetings and discussions with his army chieftains were held in the courtyard of this temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Seetha_Devi_Temple",
+        "retrieved_at": "2026-12-20T09:16:48Z"
+      }
+    ]
   },
   {
     "slug": "puthoorppilli-sreekrishnaswami-temple-ernakulam",
@@ -2813,10 +2837,18 @@
     "latitude": 10.0638,
     "longitude": 76.3226,
     "summary_en": "Kalamassery Mahaganapathy Temple is a popular Ganesha shrine in North Kalamassery, Ernakulam district, housing shrines for Ganapathy, Subrahmanya, and the Navagrahas. Managed by the Mahaganapathy Temple Trust, it hosts regular festivals and community rituals throughout the year.",
-    "historical_claim": "Founded in 1981 by N. Reghunatha Menon, the temple underwent expansion and traditional architectural renovation beginning in 2000 under the Mahaganapathy Temple Trust.",
-    "evidence_level": "C",
+    "historical_claim": "The temple was built in 1981 by N Reghunatha Menon in the town of Kalamassery.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kalamassery_Mahaganapathy_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in 1981 by late Mr. N Reghunatha Menon, a prominent and pious person who lived in the town of Kalamassery.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalamassery_Mahaganapathy_Temple",
+        "retrieved_at": "2026-12-20T09:16:49Z"
+      }
+    ]
   },
   {
     "slug": "pavithreshvaram-malanada-kshethram-kollam",
@@ -58025,6 +58057,109 @@
     "historical_claim": "Recorded in OpenStreetMap (way/802797891) as an active Hindu Bhagavathy temple near Thrissilery and Kattikulam in Wayanad district.",
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/way/802797891",
+    "official_url": null
+  },
+  {
+    "slug": "kalkulathukkav-bhagavathy-temple-kottayam",
+    "name_en": "Kalkulathukkav Bhagavathy Temple",
+    "name_local": null,
+    "state_slug": "kerala",
+    "district_slug": "kottayam",
+    "locality_en": "Kottayam",
+    "presiding_deity": "Bhagavathy",
+    "tradition": "shakta",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 9.457055,
+    "longitude": 76.524285,
+    "summary_en": "A neighborhood Shakta shrine in Kottayam district, Kerala, dedicated to Goddess Bhagavathy.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q13111759",
+    "official_url": null
+  },
+  {
+    "slug": "thirunavaya-navamukunda-temple-malappuram",
+    "name_en": "Thirunavaya Navamukunda Temple",
+    "name_local": null,
+    "state_slug": "kerala",
+    "district_slug": "malappuram",
+    "locality_en": "Tirunavaya",
+    "presiding_deity": "Navamukunda (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "river",
+    "prominence": "flagship",
+    "latitude": 10.8639,
+    "longitude": 75.9822,
+    "summary_en": "Overlooking the northern bank of the Bharatappuzha river in Malappuram district, this Divya Desam temple honors Vishnu as Navamukunda Perumal and is renowned for ancestral bali tarpana rites.",
+    "historical_claim": "Served as the venue of the Mamankams, a festival celebrated once every 12 years from at least the 8th century CE.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Thirunavaya_Navamukunda_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was the venue of the Mamankams , a festival celebrated once in 12 years from at least the 8th century CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Thirunavaya_Navamukunda_Temple",
+        "retrieved_at": "2026-12-20T09:16:45Z"
+      }
+    ]
+  },
+  {
+    "slug": "gurusikaman-shiva-temple-alappuzha",
+    "name_en": "Gurusikaman Shiva Temple",
+    "name_local": null,
+    "state_slug": "kerala",
+    "district_slug": "alappuzha",
+    "locality_en": "Alappuzha",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 9.170036,
+    "longitude": 76.524609,
+    "summary_en": "Gurusikaman Shiva Temple is a local Shaiva shrine located in Alappuzha district, Kerala.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q20578208",
+    "official_url": null
+  },
+  {
+    "slug": "kokothamangalam-mayanarayana-temple-alappuzha",
+    "name_en": "Kokothamangalam Mayanarayana Temple",
+    "name_local": null,
+    "state_slug": "kerala",
+    "district_slug": "alappuzha",
+    "locality_en": "Kokothamangalam, Cherthala",
+    "presiding_deity": "Mayanarayana (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 9.681925,
+    "longitude": 76.374684,
+    "summary_en": "Dedicated to Mayanarayana, this Vaishnava temple serves devotees in Kokothamangalam within Cherthala taluk of Alappuzha district.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q123013541",
+    "official_url": null
+  },
+  {
+    "slug": "ramnath-shanteri-kamakshi-devastan-ernakulam",
+    "name_en": "Ramnath Shanteri Kamakshi Devastan",
+    "name_local": null,
+    "state_slug": "kerala",
+    "district_slug": "ernakulam",
+    "locality_en": "Ernakulam",
+    "presiding_deity": "Ramnath Shanteri Kamakshi",
+    "tradition": "shakta",
+    "setting": "town",
+    "prominence": "local",
+    "latitude": 9.957123,
+    "longitude": 76.249247,
+    "summary_en": "Situated in Ernakulam district, Ramnath Shanteri Kamakshi Devastan is a neighbourhood Hindu shrine honouring Ramnath and Shanteri Kamakshi.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q122802698",
     "official_url": null
   }
 ]

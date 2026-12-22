@@ -13,10 +13,19 @@
     "latitude": 28.6125,
     "longitude": 77.2772,
     "summary_en": "Monumental BAPS carved pink sandstone and marble temple complex showcasing traditional Hindu art and devotion in East Delhi.",
-    "historical_claim": "Consecrated and inaugurated on 6 November 2005 by Pramukh Swami Maharaj in the presence of President A. P. J. Abdul Kalam.",
+    "historical_claim": "Swaminarayan Akshardham is a Hindu temple and campus in Delhi, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Delhi)",
-    "official_url": "https://akshardham.com/"
+    "official_url": "https://akshardham.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Swaminarayan Akshardham is a Hindu temple and campus in Delhi , India .",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Akshardham_(Delhi)",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "f56ca990236386bf18de2141b1bb14be27cbbcfc3384c85c81edf85feea823fb"
+      }
+    ]
   },
   {
     "slug": "laxminarayan-birla-mandir-delhi",
@@ -32,10 +41,19 @@
     "latitude": 28.6327,
     "longitude": 77.1989,
     "summary_en": "Iconic Nagara-style temple dedicated to Lakshmi and Vishnu, renowned as New Delhi's first major twentieth-century Hindu shrine.",
-    "historical_claim": "Built between 1933 and 1939 by Baldeo Das and Jugal Kishore Birla and inaugurated by Mahatma Gandhi on condition of universal caste entry.",
+    "historical_claim": "Dedicated to Lakshmi and Vishnu in the dual representation of Lakshmi Narayana, it was built by the industrialist Jugal Kishore Birla between 1933 and 1939 and inaugurated by Mahatma Gandhi.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Laxminarayan_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to Lakshmi and Vishnu in the dual representation of Lakshmi Narayana , it was built by the industrialist Jugal Kishore Birla [ 1 ] between 1933 and 1939 and inaugurated by Mahatma Gandhi .",
+        "source_url": "https://en.wikipedia.org/wiki/Laxminarayan_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "19e0d6b591beb6ed5eb7649309980e451e8c3a4cac1a74fcc2a9b88cb220d536"
+      }
+    ]
   },
   {
     "slug": "kalkaji-mandir-delhi",
@@ -116,10 +134,19 @@
     "latitude": 28.525,
     "longitude": 77.1825,
     "summary_en": "Ancient pre-Sultanate Devi shrine near the Qutb complex central to Delhi's interfaith Phool Walon Ki Sair festival.",
-    "historical_claim": "Mehrauli is cited as Yoginipura in 12th-century Jain texts; the present temple was rebuilt in 1827 by Lala Sethmal under Akbar II.",
+    "historical_claim": "The temple rebuilt in 1827 is a simple but contemporary structure with an entrance hall and a sanctum sanctorum that houses the main Idol of Yogmaya made of black stone placed in a marble well of 2 ft (0.6 m) width and 1 ft (0.3 m) depth.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Yogmaya_Temple,_Delhi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple rebuilt in 1827 is a simple but contemporary structure with an entrance hall and a sanctum sanctorum that houses the main Idol of Yogmaya made of black stone placed in a marble well of 2 ft (0.6 m) width and 1 ft (0.3 m) depth.",
+        "source_url": "https://en.wikipedia.org/wiki/Yogmaya_Temple,_Delhi",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "90bb34d9633c8d74f51a70bcac02246b2de2ee194b4ce7bf83163539801b94b0"
+      }
+    ]
   },
   {
     "slug": "hanuman-mandir-connaught-place",
@@ -135,10 +162,19 @@
     "latitude": 28.63,
     "longitude": 77.215,
     "summary_en": "Historic Bala Hanuman shrine on Baba Kharak Singh Marg known for its self-manifested idol and crescent-topped shikhara.",
-    "historical_claim": "The present temple structure was reconstructed in 1724 CE by Maharaja Sawai Jai Singh II of Amber alongside Jantar Mantar.",
+    "historical_claim": "Hanuman Temple is an ancient Hindu temple in Connaught Place, New Delhi, India, and according to the local tradition, it is one of the five temples from the days of the Mahabharata in Delhi.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Hanuman_Temple,_Connaught_Place",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Hanuman Temple is an ancient Hindu temple in Connaught Place, New Delhi , India , and according to the local tradition, it is one of the five temples from the days of the Mahabharata in Delhi .",
+        "source_url": "https://en.wikipedia.org/wiki/Hanuman_Temple,_Connaught_Place",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "d62b5203ab84db3e5a7da0567f4c08c57b9405ffabf4d0db2ecbd3661aa446f9"
+      }
+    ]
   },
   {
     "slug": "gauri-shankar-temple-chandni-chowk",
@@ -173,10 +209,19 @@
     "latitude": 28.5581,
     "longitude": 77.2433,
     "summary_en": "Modernist hilltop Vaishnava temple and Vedic cultural complex housing the Astounding Bhagavad Gita in East of Kailash.",
-    "historical_claim": "Designed by architect Achyut Kanvinde and inaugurated on 5 April 1998 by Prime Minister Atal Bihari Vajpayee.",
+    "historical_claim": "Sri Sri Radha Parthasarathi Mandir, generally known as the ISKCON Temple Delhi, is a Hindu temple dedicated to Krishna and Radha in the form of Radha Parthasarathi.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Delhi",
-    "official_url": "https://www.iskcondelhi.com/"
+    "official_url": "https://www.iskcondelhi.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sri Sri Radha Parthasarathi Mandir , generally known as the ISKCON Temple Delhi, is a Hindu temple dedicated to Krishna and Radha in the form of Radha Parthasarathi .",
+        "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Delhi",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "861f878e54ab1a88f7d22abcc132902de2e01280a1653bee8c98b070364c08a5"
+      }
+    ]
   },
   {
     "slug": "uttara-swamimalai-malai-mandir-delhi",
@@ -192,10 +237,19 @@
     "latitude": 28.5675,
     "longitude": 77.1656,
     "summary_en": "Chola-style granite hilltop shrine dedicated to Lord Murugan serving Delhi's South Indian and broader Hindu communities.",
-    "historical_claim": "Foundation laid on 8 September 1965 under PM Lal Bahadur Shastri; main Swaminatha shrine consecrated on 7 June 1973.",
+    "historical_claim": "Uttara Swami Malai Temple, popularly known as Malai Mandir (literally, Hill Temple in Tamil), is a Hindu temple complex in New Delhi, India located on the affluent Palam Marg.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Uttara_Swami_Malai_Temple",
-    "official_url": "https://malaimandir.org.in/"
+    "official_url": "https://malaimandir.org.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Uttara Swami Malai Temple , popularly known as Malai Mandir (literally, Hill Temple in Tamil), is a Hindu temple complex in New Delhi, India located on the affluent Palam Marg .",
+        "source_url": "https://en.wikipedia.org/wiki/Uttara_Swami_Malai_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "4350d1f6e92fd93bb499ca06672e185429d6118e3b84e263648f55c086e16848"
+      }
+    ]
   },
   {
     "slug": "st-sebastian-s-church-delhi",
@@ -444,10 +498,19 @@
     "latitude": 28.49438,
     "longitude": 77.18415,
     "summary_en": "Shri Adya Katyayani Shaktipeeth, popularly known as Chhatarpur Temple, is a sprawling 70-acre marble temple complex in South Delhi dedicated to Goddess Katyayani. Combining North and South Indian architectural styles across more than twenty shrines, it draws massive crowds during Navaratri.",
-    "historical_claim": "Founded in 1974 by Sant Shri Nagpal Ji (Baba Nagpal), the complex grew into one of the largest Hindu temple precincts in India.",
-    "evidence_level": "B",
+    "historical_claim": "The entire complex of the temple is spread over a wide area of 28 hectares (70 acres). It is located in Chhatarpur, on the southwestern of Delhi.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chhatarpur_Temple",
-    "official_url": "https://www.chhattarpurmandir.org/"
+    "official_url": "https://www.chhattarpurmandir.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The entire complex of the temple is spread over a wide area of 28 hectares (70 acres) . [ 1 ] It is located in Chhatarpur, [ 2 ] on the southwestern of Delhi .",
+        "source_url": "https://en.wikipedia.org/wiki/Chhatarpur_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "a6d60a5f4d57f27b8d5b13efc21ba69d79bed199dc77ae0b14d9fcb40633fe35"
+      }
+    ]
   },
   {
     "slug": "gurdwara-dam-dama-sahib-delhi",
@@ -547,10 +610,19 @@
     "latitude": 28.662652,
     "longitude": 77.242431,
     "summary_en": "Nili Chhatri Mandir is an ancient Shiva temple situated in the Yamuna Bazar area of Old Delhi near Salimgarh Fort and Nigambodh Ghat along the banks of the Yamuna River. Named after its distinctive blue-tiled dome, it remains a revered Shaiva shrine attracting devotees on Mondays and Maha Shivaratri.",
-    "historical_claim": "Local tradition attributes the founding of Nili Chhatri Mandir and the adjacent Nigambodh Ghat to Yudhishthira of the Mahabharata, who is said to have performed an Ashvamedha Yajna here.",
-    "evidence_level": "C",
+    "historical_claim": "Nili Chhatri Temple (Neeli Chhatri) is an ancient Hindu temple in Old Delhi, India dedicated to Shiva.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nili_Chhatri",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Nili Chhatri Temple (Neeli Chhatri) is an ancient Hindu temple in Old Delhi, India dedicated to Shiva .",
+        "source_url": "https://en.wikipedia.org/wiki/Nili_Chhatri",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "45d40dc773b5247cf7a840c529b29ad947e0ab757abf86cf6dc17516d5d3e55a"
+      }
+    ]
   },
   {
     "slug": "shani-mandir-new-delhi",
@@ -4184,10 +4256,19 @@
     "latitude": 28.553345,
     "longitude": 77.199965,
     "summary_en": "Shri Jagannath Temple in Hauz Khas, New Delhi, is a prominent Kalinga-style shrine built by the Odia community and dedicated to Lord Jagannath along with Balabhadra and Subhadra. It is renowned for its vibrant annual Rath Yatra procession that draws thousands of devotees from across the National Capital Region.",
-    "historical_claim": "Established in the late 1960s by the Shri Neelachal Seva Sangha of Delhi's Odia community, modeled on the architectural and ritual traditions of Puri.",
-    "evidence_level": "C",
+    "historical_claim": "The Jagannath Temple in Delhi, India is a modern temple built by the Odia community of Delhi dedicated to the Hindu God Jagannath.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Delhi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Jagannath Temple in Delhi , India is a modern temple built by the Odia community of Delhi dedicated to the Hindu God Jagannath .",
+        "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Delhi",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "01bfde623462bcd9bc0769e10d56e32ac468cd6e2bf8650147db3a7f57c0a2cc"
+      }
+    ]
   },
   {
     "slug": "gulabi-shiv-mandir-new-delhi",
@@ -6396,10 +6477,19 @@
     "latitude": 28.630331,
     "longitude": 77.197245,
     "summary_en": "New Delhi Kali Bari is a historic Hindu temple dedicated to Goddess Kali and a premier center of Bengali culture situated on Mandir Marg beside the Laxminarayan (Birla) Mandir in New Delhi. Modeled after the Kalighat Kali Temple of Kolkata, it features a library, guest house, and community hall, and hosts one of the capital's oldest and most traditional Durga Puja celebrations.",
-    "historical_claim": "Established in the 1930s on one acre allotted on Mandir Marg for Delhi's Bengali community, with its managing committee formalized in 1935 under Subhas Chandra Bose as its first president.",
-    "evidence_level": "C",
+    "historical_claim": "New Delhi Kali Bari is a Hindu temple dedicated to Goddess Kali and the center for Bengali culture in New Delhi, India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/New_Delhi_Kali_Bari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "New Delhi Kali Bari is a Hindu temple dedicated to Goddess Kali and the center for Bengali culture in New Delhi , India.",
+        "source_url": "https://en.wikipedia.org/wiki/New_Delhi_Kali_Bari",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "f9c2b46ba1e2fcbe8ea6366d9b3f2f6a8ac17ab61e9c26993f0bbe3a9422d487"
+      }
+    ]
   },
   {
     "slug": "shani-dham-temple-asola",
@@ -6415,10 +6505,19 @@
     "latitude": 28.460434,
     "longitude": 77.190823,
     "summary_en": "Shani Dham Temple is a prominent shrine dedicated to Lord Shani located along Sant Shri Nagpal Marg in Fatehpur Beri, Asola, on the southern edge of Delhi. Divided into eastern and western precincts, the complex houses a monumental natural-rock statue of Lord Shani alongside shrines to other deities and draws thousands of worshippers on Saturdays and Shani Amavasya.",
-    "historical_claim": "The temple's monumental rock-carved idol of Lord Shani was formally unveiled on 31 May 2003, as recorded in published news reports and Wikipedia.",
-    "evidence_level": "C",
+    "historical_claim": "Shani Dham Temple is a temple dedicated to the Hindu deity Shani.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shani_Dham_Temple",
-    "official_url": "https://www.shanidham.org/"
+    "official_url": "https://www.shanidham.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shani Dham Temple is a temple dedicated to the Hindu deity Shani .",
+        "source_url": "https://en.wikipedia.org/wiki/Shani_Dham_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "a89a896af8ab578a04c3af5655744528b3ca82a3a04307717b4b0869232c83f5"
+      }
+    ]
   },
   {
     "slug": "prachin-bhairav-mandir-govindpuri",

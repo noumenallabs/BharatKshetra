@@ -8,6 +8,7 @@ import React, {
   useMemo,
   useEffect,
 } from "react";
+import { useRouter } from "next/navigation";
 import { Language } from "@/types";
 import {
   DICTIONARY,
@@ -16,6 +17,14 @@ import {
 } from "@/lib/i18n/dictionary";
 
 export { DICTIONARY, type TranslationKey };
+
+function useOptionalRouter() {
+  try {
+    return useRouter();
+  } catch {
+    return null;
+  }
+}
 
 interface LanguageContextType {
   language: Language;
@@ -53,6 +62,7 @@ function readInitialClientLanguage(): Language {
 }
 
 export function LanguageProvider({ children }: { children: React.ReactNode }) {
+  const router = useOptionalRouter();
   const [language, setLanguageState] = useState<Language>(
     readInitialClientLanguage,
   );
@@ -63,34 +73,43 @@ export function LanguageProvider({ children }: { children: React.ReactNode }) {
     }
   }, [language]);
 
-  const setLanguage = useCallback((lang: Language) => {
-    setLanguageState(lang);
-    if (typeof document !== "undefined") {
-      document.documentElement.lang = lang;
-    }
-    try {
-      document.cookie = `bharatkshetra.locale=${lang}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
-      localStorage.setItem("bharatkshetra.locale", lang);
-    } catch {
-      // Ignore
-    }
-  }, []);
-
-  const toggleLanguage = useCallback(() => {
-    setLanguageState((prev) => {
-      const next: Language = prev === "en" ? "te" : "en";
+  const setLanguage = useCallback(
+    (lang: Language) => {
+      setLanguageState(lang);
       if (typeof document !== "undefined") {
-        document.documentElement.lang = next;
+        document.documentElement.lang = lang;
       }
       try {
-        document.cookie = `bharatkshetra.locale=${next}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
-        localStorage.setItem("bharatkshetra.locale", next);
+        document.cookie = `bharatkshetra.locale=${lang}; max-age=${180 * 24 * 60 * 60}; path=/; SameSite=Lax`;
+        localStorage.setItem("bharatkshetra.locale", lang);
       } catch {
         // Ignore
       }
-      return next;
-    });
-  }, []);
+      if (router) {
+        try {
+          if (typeof window !== "undefined" && window.location?.search) {
+            const url = new URL(window.location.href);
+            const currentParam = url.searchParams.get("lang");
+            if (currentParam && currentParam !== lang) {
+              url.searchParams.set("lang", lang);
+              router.replace(`${url.pathname}${url.search}${url.hash}`, {
+                scroll: false,
+              });
+              return;
+            }
+          }
+        } catch {
+          // Fall back to router.refresh()
+        }
+        router.refresh();
+      }
+    },
+    [router],
+  );
+
+  const toggleLanguage = useCallback(() => {
+    setLanguage(language === "en" ? "te" : "en");
+  }, [language, setLanguage]);
 
   const t = useCallback(
     (key: TranslationKey | (string & {}), fallback?: string): string => {

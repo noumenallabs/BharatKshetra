@@ -108,10 +108,18 @@
     "latitude": 18.96333,
     "longitude": 72.93139,
     "summary_en": "Elephanta Caves on Gharapuri Island in Mumbai Harbour comprise a UNESCO World Heritage complex of rock-cut basalt temples predominantly dedicated to Shiva. The main cave (Cave 1) is celebrated for its monumental Trimurti Sadashiva, Nataraja, and Yogishvara high-relief panels.",
-    "historical_claim": "Excavated between the 5th and 7th centuries CE (commonly dated to c. 550 CE) and inscribed as a UNESCO World Heritage Site in 1987.",
+    "historical_claim": "Most commonly placed between the 5th and 7th centuries, with many scholars considering them to have been completed by about 550 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Elephanta_Caves",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "They are most commonly placed between the 5th and 7th centuries. Many scholars consider them to have been completed by about 550 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Elephanta_Caves",
+        "retrieved_at": "2026-12-20T09:17:59Z"
+      }
+    ]
   },
   {
     "slug": "kopineshwar-mandir-thane",
@@ -412,10 +420,18 @@
     "latitude": 16.615898,
     "longitude": 74.685138,
     "summary_en": "Located on the bank of the Krishna River near the Karnataka border, Kopeshwar Temple at Khidrapur is one of Maharashtra's finest medieval stone temples. It is celebrated for its open-to-the-sky circular Swargamandapa supported by richly carved pillars and a base ringed by sculpted elephants.",
-    "historical_claim": "Built in the 12th century CE (between 1109 and 1178 CE) under the patronage of Shilahara king Gandaraditya.",
+    "historical_claim": "Kopeshwar Temple was built in the 12th century by Shilahara king Gandaraditya between 1109 and 1178 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kopeshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in the 12th century by Shilahara king Gandaraditya between 1109 and 1178 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Kopeshwar_Temple",
+        "retrieved_at": "2026-12-20T09:17:59Z"
+      }
+    ]
   },
   {
     "slug": "vitthal-rukmini-temple-pandharpur",
@@ -450,10 +466,18 @@
     "latitude": 20.024972,
     "longitude": 75.169917,
     "summary_en": "Situated in Verul near the Ellora Caves, Grishneshwar is revered as the twelfth of the twelve Jyotirlinga shrines of Shiva. Built in red volcanic stone in a Maratha-Hemadpanthi architectural idiom, it is a nationally protected heritage site and a major Shaiva pilgrimage destination in Marathwada.",
-    "historical_claim": "After repeated destructions during the 13th–14th centuries and Mughal-Maratha conflicts, the shrine was first restored in the 16th century by Maloji Bhosale and reconstructed in its current form in the 18th century under Queen Ahilyabai Holkar.",
+    "historical_claim": "Maloji Bhosale first restored the temple in the 16th century, and it was rebuilt in 1729 under the sponsorship of queen Gautama Bai Holkar of Indore.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ghrishneshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Maloji Bhosale (grandfather of Shivaji ) first restored it in the 16th century and rebuilt it to its current form in the year 1729, under the sponsorship of queen Gautama Bai Holkar of Indore, after the fall of the Mughal Empire .",
+        "source_url": "https://en.wikipedia.org/wiki/Ghrishneshwar_Temple",
+        "retrieved_at": "2026-12-20T09:17:59Z"
+      }
+    ]
   },
   {
     "slug": "bhadra-maruti-temple-khuldabad",
@@ -488,10 +512,18 @@
     "latitude": 18.011386,
     "longitude": 76.125641,
     "summary_en": "Perched on Yamunachala Hill in the Balaghat Range, Shree Tulja Bhavani Temple is one of Maharashtra's foremost Shakti Peethas and the family deity (kuladevata) of the Bhosale clan of Chhatrapati Shivaji Maharaj. Entered through the monumental Raje Shahaji Mahadwar, the Hemadpanthi complex hosts massive pilgrimages during Navaratri and Dussehra.",
-    "historical_claim": "Built in 1169 CE (12th century) in the Hemadpanthi style by Mahamandaleshwara Maradadeva of the Kadamba dynasty, and registered as a public trust under the Bombay Public Trusts Act in 1962.",
+    "historical_claim": "Tulja Bhavani Temple was built in the 12th century CE by Mahamandaleshwara Māradadeva of the Kadamb dynasty.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Tulja_Bhavani_Temple",
-    "official_url": "https://shrituljabhavani.org/en"
+    "official_url": "https://shrituljabhavani.org/en",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in 12th century CE by Mahamandaleshwara Māradadeva of the Kadamb dynasty.",
+        "source_url": "https://en.wikipedia.org/wiki/Tulja_Bhavani_Temple",
+        "retrieved_at": "2026-12-20T09:17:59Z"
+      }
+    ]
   },
   {
     "slug": "parli-vaijnath-jyotirlinga-beed",
@@ -659,10 +691,18 @@
     "latitude": 20.7964,
     "longitude": 76.6875,
     "summary_en": "Known popularly as the Pandharpur of Vidarbha, the Shri Sant Gajanan Maharaj Temple in Shegaon enshrines the samadhi of the revered saint of Buldhana district. Managed by Vidarbha's largest temple trust, the spotless complex draws millions of pilgrims from across Maharashtra and central India.",
-    "historical_claim": "Built over the samadhi site of Sant Gajanan Maharaj, who attained mahasamadhi in Shegaon on 8 September 1910, and administered by the registered public trust Shri Gajanan Maharaj Sansthan.",
+    "historical_claim": "Sant Gajanan Maharaj lived during the late 19th century and early 20th century, spending most of his life in Shegaon, where he achieved Samadhi on September 8, 1910.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Gajanan_Maharaj_Temples",
-    "official_url": "https://www.gajananmaharaj.org/"
+    "official_url": "https://www.gajananmaharaj.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Maharaj lived during the late 19th century and early 20th century, spending most of his life in Shegaon , where he achieved Samadhi on September 8, 1910.",
+        "source_url": "https://en.wikipedia.org/wiki/Gajanan_Maharaj_Temples",
+        "retrieved_at": "2026-12-20T09:18:00Z"
+      }
+    ]
   },
   {
     "slug": "daitya-sudan-temple-lonar",
@@ -982,10 +1022,18 @@
     "latitude": 18.24,
     "longitude": 76.82,
     "summary_en": "Siddheshwar and Ratneshwar Temple is a historic Shaiva shrine located about 2 kilometres from Latur city in Maharashtra's Marathwada region. Revered as a major spiritual landmark of Latur, the temple hosts a large annual pilgrimage fair during Mahashivratri.",
-    "historical_claim": "Local tradition and district historical accounts attribute the temple's construction to King Tamradhwaja, reflecting Latur's ancient heritage as Ratnapur.",
-    "evidence_level": "C",
+    "historical_claim": "Siddheshwar and Ratneshwar Temple near Latur was built by King Tamradwaj.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Siddheshwar_%26_Ratneshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Siddheshwar, and Ratneshwar Temple is situated about 2 kilometres (1.2 mi) from Latur City of Maharashtra, India . The temple was built by King Tamradwaj.",
+        "source_url": "https://en.wikipedia.org/wiki/Siddheshwar_%26_Ratneshwar_Temple",
+        "retrieved_at": "2026-12-20T09:18:01Z"
+      }
+    ]
   },
   {
     "slug": "siddhivinayak-temple-siddhatek-maharashtra",
@@ -2092,10 +2140,18 @@
     "latitude": 19.244066,
     "longitude": 73.166368,
     "summary_en": "Birla Mandir at Shahad near Kalyan in Thane district is an ornate white-marble temple dedicated to Lord Vithoba (Vitthal) and Rukmini, surrounded by manicured gardens along the Kalyan–Murbad highway. Its gleaming Nagara-style shikharas and tranquil pillared halls make it one of the most visited modern temples in the Mumbai Metropolitan Region.",
-    "historical_claim": "Commissioned and built in the mid-20th century by the Birla family (Century Rayon) as part of the nationwide series of Birla Mandirs dedicated to classical Indian temple artistry.",
-    "evidence_level": "C",
+    "historical_claim": "Built by the industrialist Birla family as part of their mandirs dedicated to various Hindu gods.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Birla_Mandir,_Shahad",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is built by industrialist Birla family , they have built mandirs at many place dedicated to various Hindu gods.",
+        "source_url": "https://en.wikipedia.org/wiki/Birla_Mandir,_Shahad",
+        "retrieved_at": "2026-12-20T09:18:01Z"
+      }
+    ]
   },
   {
     "slug": "khidkaleshwar-mandir-thane",
@@ -2111,10 +2167,18 @@
     "latitude": 19.155711,
     "longitude": 73.063819,
     "summary_en": "Khidkaleshwar Mandir (Khidkali Temple) is an ancient Shiva temple situated on the banks of Khidkali Lake near Dombivli in Thane district. Alongside the main Shiva sanctum, the temple complex houses shrines to Ganesha, Hanuman, and Dattatreya, drawing large numbers of devotees on Mahashivaratri and Shravan Mondays.",
-    "historical_claim": "The present stone temple structure is attributed to a 17th-century rebuilding, while local legend links the site's origin to Yudhishthira and the Pandavas during their forest exile.",
-    "evidence_level": "C",
+    "historical_claim": "The present temple structure was probably rebuilt in the 17th century.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Khidkaleshwar_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present temple structure was probably rebuilt in the 17th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Khidkaleshwar_Mandir",
+        "retrieved_at": "2026-12-20T09:18:02Z"
+      }
+    ]
   },
   {
     "slug": "vajreshwari-temple-thane",
@@ -2472,10 +2536,18 @@
     "latitude": 19.392984,
     "longitude": 73.793522,
     "summary_en": "An ancient hill-fort Shaiva complex atop Harishchandragad in the Western Ghats of Ahilyanagar district, featuring the stone Harishchandreshwar Temple with a central tower and four porches alongside the rock-cut Kedareshwar Cave shrine and water cisterns. The site is revered by Shaiva devotees and Natha yogi traditions.",
-    "historical_claim": "Protected by the Archaeological Survey of India (N-MH-A12); James Burgess tentatively dated the main temple to the 10th century CE in his 1883 archaeological report, and rock-cut caves bear inscriptions naming Natha yogis.",
+    "historical_claim": "The caves and temples at Harishchandragad are dated to the medieval period, and in an 1883 archaeological report James Burgess tentatively dated the main temple to the 10th century.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Harishchandragad",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The caves and temples at Harishchandragad are generally dated to the medieval period. In an archaeological report published in 1883, James Burgess tentatively dated the main temple to the 10th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Harishchandragad",
+        "retrieved_at": "2026-12-20T09:18:01Z"
+      }
+    ]
   },
   {
     "slug": "sidhhanath-temple-kharsundi-sangli",
@@ -2738,10 +2810,18 @@
     "latitude": 18.319444,
     "longitude": 76.141667,
     "summary_en": "The Trivikrama Temple at Ter (ancient Tagara) in Dharashiv district is one of India's oldest surviving structural brick Hindu temples, notable for its rare apsidal (chaitya-hall) plan and barrel-vaulted roof. The shrine houses a large stone image of Vishnu in his cosmic Trivikrama-Vamana form.",
-    "historical_claim": "Dated by architectural historians to the Satavahana–Vakataka transition (circa 2nd–5th century CE), originally debated as a Buddhist chaitya before scholars demonstrated its early Hindu structural use; protected by the Archaeological Survey of India.",
+    "historical_claim": "The temple was likely built under the Satavahanas in the 2nd or 3rd century CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Trivikrama_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It would have been built under the Satavahanas , in the 2nd or 3rd century CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Trivikrama_Temple",
+        "retrieved_at": "2026-12-20T09:18:01Z"
+      }
+    ]
   },
   {
     "slug": "gajpanth-nashik",
@@ -2776,10 +2856,18 @@
     "latitude": 17.631111,
     "longitude": 74.7875,
     "summary_en": "Shri Siddhanath Temple at Mhaswad on the banks of the Manganga River in Satara district is dedicated to Lord Siddhanath, a protective kshetrapala form of Shiva revered across western Maharashtra. The temple is renowned for its grand annual Mhaswad Rath Yatra in Margashirsha, featuring a monumental ceremonial chariot procession.",
-    "historical_claim": "Built in medieval stone architecture with Yadava and Maratha-era additions, the shrine serves as the principal seat of the Siddhanath-Jogeshwari cult in the Man-Desh region.",
-    "evidence_level": "B",
+    "historical_claim": "Built in the 11th century by Chalukya rulers, with the other half of the temple later built in 1738 by Chalukya descendant Dubal of Karad.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Siddhanath_Temple,_Mhaswad",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In the 11th century, Chalukya rulers built this temple as it was considered to be their ancestor’s god, later in 1738 Chalukya descendant Dubal of Karad built other half of temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Siddhanath_Temple,_Mhaswad",
+        "retrieved_at": "2026-12-20T09:18:01Z"
+      }
+    ]
   },
   {
     "slug": "yamai-temple-satara",
@@ -2795,10 +2883,18 @@
     "latitude": 17.542043,
     "longitude": 74.33162,
     "summary_en": "Shri Yamai Devi Temple crowns Moolpeeth Hill above the historic town of Aundh in Satara district, serving as the revered kuldevi of numerous Maharashtrian families and the former Pant Pratinidhi rulers of Aundh. The hill complex features a tall gold-plated kalasha, ornate Maratha-period deepamalas, and houses the nearby Shri Bhavani Museum.",
-    "historical_claim": "Patronized for centuries by the Pant Pratinidhi rulers of Aundh State, who constructed the stone steps, fortification walls, and traditional temple complex atop Moolpeeth Hill.",
-    "evidence_level": "B",
+    "historical_claim": "The town and the temple have been associated with the Pant Pratinidhi family for many centuries.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Yamai_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The town and the temple has been associated with the Pant Pratinidhi family for many centuries.",
+        "source_url": "https://en.wikipedia.org/wiki/Yamai_Temple",
+        "retrieved_at": "2026-12-20T09:18:01Z"
+      }
+    ]
   },
   {
     "slug": "mandhardevi-kalubai-temple-satara",
@@ -3593,10 +3689,18 @@
     "latitude": 18.435982,
     "longitude": 74.24114,
     "summary_en": "Bhuleshwar Temple stands atop a hill near Malshiras and Yawat east of Pune, built from black basalt in a distinctive fusion of Yadava-era temple sculpture and later Maratha-period dome additions. Renowned for its delicate narrative friezes of the Ramayana and Mahabharata and a rare female-form Ganesha (Vinayaki) sculpture, it is a major Shaiva heritage monument.",
-    "historical_claim": "Originally constructed in the 13th century under the Seuna (Yadava) rulers on an older fortified hilltop (Daulatmangal Fort) and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "The temple was restored during the period of 1230 CE under the Yadava rulers.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhuleshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was restored (Jirnodhar in Marathi language) during the period of 1230 CE during Yadava Rulers .",
+        "source_url": "https://en.wikipedia.org/wiki/Bhuleshwar_Temple",
+        "retrieved_at": "2026-12-20T09:18:02Z"
+      }
+    ]
   },
   {
     "slug": "temple-of-the-mahakali-chandrapur",
@@ -3916,10 +4020,18 @@
     "latitude": 16.7,
     "longitude": 74.684722,
     "summary_en": "Kopeshwar Temple at Khidrapur on the banks of the Krishna River in Kolhapur district is an ornate 12th-century stone Shaiva temple famous for its open-to-sky circular Swargamandapa, elephant-frieze exterior, and twin lingas representing Shiva (Kopeshwar) and Vishnu (Dhopeshwar). Uniquely, the temple has no Nandi pavilion at the entrance, connecting it to the Daksha Yajna legend of Shiva's wrath.",
-    "historical_claim": "Epigraphic and architectural evidence attributes the temple's construction and patronage to the 12th-century Shilahara king Gandaraditya (c. 1109–1178 CE) with later Yadava additions, and it is protected as a monument of national importance.",
+    "historical_claim": "Built in the 12th century by Shilahara king Gandaraditya between 1109 and 1178 CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kopeshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in the 12th century by Shilahara king Gandaraditya between 1109 and 1178 CE.",
+        "source_url": "https://en.wikipedia.org/wiki/Kopeshwar_Temple",
+        "retrieved_at": "2026-12-20T09:18:02Z"
+      }
+    ]
   },
   {
     "slug": "gokulaeshwar-temple-parbhani",
@@ -4418,10 +4530,18 @@
     "latitude": 21.399078,
     "longitude": 79.330789,
     "summary_en": "Situated atop the fortified western summit of Ramagiri hill northeast of Nagpur, the Ram Temples Complex at Ramtek comprises the principal shrines of Rama, Lakshmana, and Hanuman accessed through the historic Varaha, Singhpur, Bhairava, and Gokula gateways. The shrines feature gently curving shikharas and domed mandapas overlooking the town from the Ram Jharoka viewpoint, drawing major pilgrimage gatherings during Ram Navami.",
-    "historical_claim": "Epigraphic and architectural evidence shows Ramtek hill developed as a major religious sanctuary from the 5th-century Vakataka period, underwent major rebuilding under the Yadavas, and was extensively renovated by Raghuji I Bhonsle of Nagpur in the 18th century.",
+    "historical_claim": "Built in the Hemadpanti style and dated to the Yadava period, likely replacing older structures from as early as the Vakataka period.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ramtek",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temples themselves, though, are generally built in the Hemadpanti style and can be dated to the Yadava period, although they were probably built to replace older structures that may have been present as early as the Vakataka period.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramtek",
+        "retrieved_at": "2026-12-20T09:18:02Z"
+      }
+    ]
   },
   {
     "slug": "rudra-narasimha-temple-ramtek-nagpur",
@@ -4437,10 +4557,18 @@
     "latitude": 21.397602,
     "longitude": 79.333942,
     "summary_en": "Located about 100 metres north of the Kevala Narasimha Temple on the slopes of Ramtek hill, the Rudra Narasimha Temple is a compact red sandstone shrine dedicated to Vishnu's lion-man incarnation. Together with the neighbouring Kevala Narasimha shrine, it forms the core of the classical Vakataka Vaishnava architectural ensemble at Ramagiri.",
-    "historical_claim": "Architectural and art-historical scholarship dates the Rudra Narasimha Temple to the 5th-century Vakataka period, likely slightly earlier than the adjacent Kevala Narasimha shrine.",
+    "historical_claim": "The Rudra Narasimha temple is similar in style to the Kevala Narasimha temple and is probably slightly older.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ramtek",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Rudra Narasimha temple is similar in style to the Kevala Narasimha temple, and is probably slightly older.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramtek",
+        "retrieved_at": "2026-12-20T09:18:02Z"
+      }
+    ]
   },
   {
     "slug": "kevala-narasimha-temple-ramtek-nagpur",
@@ -4475,10 +4603,18 @@
     "latitude": 19.25,
     "longitude": 76.45,
     "summary_en": "Sri Sai Janmasthan Temple in Pathri town of Parbhani district is a major devotional shrine dedicated to Sai Baba of Shirdi, located in the town traditionally associated by many devotees with his early life. The complex hosts daily aartis, bhajans, and annual Gurupurnima and Ram Navami celebrations drawing pilgrims from across Marathwada.",
-    "historical_claim": "Established in the late 20th century in Pathri, the temple commemorates the regional tradition identifying Pathri in Parbhani district as the birthplace of Sai Baba, a claim documented in Maharashtra heritage and civic records.",
-    "evidence_level": "C",
+    "historical_claim": "Construction of the temple on the site of Sai Baba's house started in 1994, and the temple was inaugurated to the public in 1999.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sri_Sai_Janmasthan_Temple,_Pathri",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A committee purchased land for temple on site of Sai Baba's house and construction of the temple was started in 1994. In 1999 the temple was inaugurated to the public.",
+        "source_url": "https://en.wikipedia.org/wiki/Sri_Sai_Janmasthan_Temple,_Pathri",
+        "retrieved_at": "2026-12-20T09:18:03Z"
+      }
+    ]
   },
   {
     "slug": "veerabhadra-devasthan-vadhav-raigad",
@@ -14010,10 +14146,18 @@
     "latitude": 18.626316,
     "longitude": 73.778442,
     "summary_en": "Situated on the banks of the Pavana River in Chinchwad, this revered Ganapatya shrine houses the sanjeevan samadhi of Sant Morya Gosavi alongside a sacred Ganesha temple. It is a major pilgrimage destination for Ganesha devotees across Maharashtra, especially during Ganesh Chaturthi and Morya Gosavi's annual Punyatithi festival.",
-    "historical_claim": "Historical records and Chinchwad Deosthan Trust archives document Peshwa-era endowments to the Chinchwad shrine, which commemorates the Ganapatya saint Morya Gosavi (variously dated between the 14th and 17th centuries).",
-    "evidence_level": "B",
+    "historical_claim": "An inscription at the memorial temple records that its construction was started in 1658-9.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Morya_Gosavi",
-    "official_url": "https://www.chinchwaddeosthan.org/"
+    "official_url": "https://www.chinchwaddeosthan.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "His memorial temple has an inscription records that it was started in 1658-9.",
+        "source_url": "https://en.wikipedia.org/wiki/Morya_Gosavi",
+        "retrieved_at": "2026-12-20T09:18:07Z"
+      }
+    ]
   },
   {
     "slug": "swami-samarth-mandir-pune",
@@ -21686,10 +21830,18 @@
     "latitude": 18.78333,
     "longitude": 73.47056,
     "summary_en": "Shri Ekvira Aai Temple stands atop Karla Hill immediately beside the ancient Karla Caves near Lonavala, serving as the supreme kuldevi shrine of the Koli, Agri, and CKP communities of Konkan and Mumbai. Reached via a steep stone stairway up the Sahyadri escarpment, it hosts massive pilgrimages during Chaitra and Ashwin Navaratri.",
-    "historical_claim": "Revered in regional Shakta tradition for centuries alongside the 2nd-century BCE–5th-century CE Karla rock-cut caves, with the present shrine complex maintained by the Shree Ekvira Devasthan Trust.",
-    "evidence_level": "B",
+    "historical_claim": "The temple complex originally consisted of three similar west-facing shrines in a row, with the central and southern shrines preserved in full and the rest preserved only on plan.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ekvira",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple-complex originally consisted of three similar shrines built in a row all facing west. Of these, the central and the southern shrines are preserved in full, and the rest of the structures are preserved only on plan.",
+        "source_url": "https://en.wikipedia.org/wiki/Ekvira",
+        "retrieved_at": "2026-12-20T09:18:08Z"
+      }
+    ]
   },
   {
     "slug": "narsobawadi-datta-temple-kolhapur",
@@ -26551,5 +26703,59 @@
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Budhgaon",
     "official_url": null
+  },
+  {
+    "slug": "mankeshwar-temple-zodage-nashik",
+    "name_en": "Mankeshwar Temple, Zodage",
+    "name_local": "माणकेश्वर मंदिर",
+    "state_slug": "maharashtra",
+    "district_slug": "nashik",
+    "locality_en": "Zodage",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 20.657631,
+    "longitude": 74.673651,
+    "summary_en": "Standing beside the Mumbai-Agra National Highway in Zodage village of Nashik district, Mankeshwar Temple is a carved basalt Shaiva shrine built in the Bhumij and Hemadpanthi architectural style.",
+    "historical_claim": "It is believed that the temple was built by the Yadavas or the Shilaharas under Chalukya suzerainty.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Mankeshwar_temple,_Zodage",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is believed that the temple was built by the Yadavas or the Shilaharas under Chalukya suzerainty.",
+        "source_url": "https://en.wikipedia.org/wiki/Mankeshwar_temple,_Zodage",
+        "retrieved_at": "2026-12-20T09:17:57Z"
+      }
+    ]
+  },
+  {
+    "slug": "siddheshwar-temple-toka-ahilyanagar",
+    "name_en": "Siddheshwar Temple, Toka",
+    "name_local": null,
+    "state_slug": "maharashtra",
+    "district_slug": "ahilyanagar",
+    "locality_en": "Toka",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "standard",
+    "latitude": 19.622279,
+    "longitude": 75.014081,
+    "summary_en": "Located in Toka village of Ahilyanagar district, the Siddheshwar temple complex is a Shaiva shrine noted for its carved Nandi, Dashavatara plaque, and epic wall sculptures alongside a smaller Vishnu temple.",
+    "historical_claim": "The Shri Siddheshwar temple complex in Toka village is an example of Yadava architecture from the 12th-13th century in the Marathwada region, with later temples built during the Peshwa period.",
+    "evidence_level": "A",
+    "source_url": "https://en.wikipedia.org/wiki/Siddheshwar_Temple,_Toka",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Shri Siddheshwar temple complex in Toka village is another finest example of Yadava architecture during 12th-13th century in Marathwada region. After the establishment of the Marathi state, new temples were built during the Peshwa period.",
+        "source_url": "https://en.wikipedia.org/wiki/Siddheshwar_Temple,_Toka",
+        "retrieved_at": "2026-12-20T09:17:57Z"
+      }
+    ]
   }
 ]

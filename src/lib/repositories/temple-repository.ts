@@ -1,7 +1,18 @@
 import { getDb, sql } from "../db";
-import { stDistanceMeters } from "../db/spatial";
+import {
+  stDistanceMeters,
+  stDWithinMeters,
+  validateCoordinates,
+} from "../db/spatial";
+import {
+  DEFAULT_NEARBY_LIMIT,
+  DEFAULT_NEARBY_RADIUS_METERS,
+  type NearbyTemple,
+} from "../domain/nearby-temples";
 import type { PointAccuracy, TempleSummary } from "../domain/schemas";
+import { isUuid } from "../validations";
 import { inPublicProjection } from "./public-gate";
+import { hasFacility, hasSetting, hasTradition } from "./temple-filters";
 
 export interface NearPoint {
   lat: number;
@@ -55,6 +66,8 @@ export interface TempleFilterParams {
   search?: string;
   /** Reference point for distance ordering. Required when sort === "distance". */
   near?: NearPoint;
+  /** When true, return only temples with verified, non-expired schedules currently open in Asia/Kolkata (IST). */
+  openNow?: boolean;
 }
 
 export class TempleRepository {
@@ -103,11 +116,15 @@ export class TempleRepository {
         "t.prominence",
         "t.evidence_tier as evidenceTier",
         "t.last_reviewed_at as lastReviewedAt",
+        "sch.timezone as scheduleTimezone",
+        "sch.verified_at as scheduleVerifiedAt",
+        "sch.expires_at as scheduleExpiresAt",
       ])
       .select(
         sql<string>`CASE 
           WHEN sch.verification_status = 'verified' THEN 'verified' 
           WHEN sch.verification_status = 'stale' THEN 'stale' 
+          WHEN sch.verification_status = 'disputed' THEN 'disputed'
           ELSE 'unknown' 
         END`.as("scheduleStatus"),
       )
@@ -126,12 +143,9 @@ export class TempleRepository {
 
     // District filter — guard uuid comparison to avoid invalid input syntax for type uuid
     if (params.districtSlug) {
-      const isUuid =
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-          params.districtSlug!,
-        );
+      const slugIsUuid = isUuid(params.districtSlug);
       query = query.where((eb) =>
-        isUuid
+        slugIsUuid
           ? eb.or([
               eb("d.slug", "=", params.districtSlug!),
               eb("d.id", "=", params.districtSlug!),
@@ -140,11 +154,7 @@ export class TempleRepository {
       );
     }
     if (params.districtId) {
-      const isUuidDistrictId =
-        /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-          params.districtId,
-        );
-      if (!isUuidDistrictId) {
+      if (!isUuid(params.districtId)) {
         throw Object.assign(new Error("districtId must be a UUID"), {
           status: 400,
         });
@@ -163,15 +173,7 @@ export class TempleRepository {
         ? params.tradition
         : [params.tradition];
       if (trads.length > 0) {
-        query = query.where((eb) =>
-          eb.exists(
-            eb
-              .selectFrom("temple_traditions as tt")
-              .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
-              .whereRef("tt.temple_id", "=", "t.id")
-              .where("tr.slug", "in", trads),
-          ),
-        );
+        query = query.where(hasTradition("t.id", trads));
       }
     }
 
@@ -181,15 +183,7 @@ export class TempleRepository {
         ? params.setting
         : [params.setting];
       if (sets.length > 0) {
-        query = query.where((eb) =>
-          eb.exists(
-            eb
-              .selectFrom("temple_settings as ts")
-              .innerJoin("settings as s", "s.id", "ts.setting_id")
-              .whereRef("ts.temple_id", "=", "t.id")
-              .where("s.slug", "in", sets),
-          ),
-        );
+        query = query.where(hasSetting("t.id", sets));
       }
     }
 
@@ -199,16 +193,7 @@ export class TempleRepository {
         ? params.facility
         : [params.facility];
       if (facs.length > 0) {
-        query = query.where((eb) =>
-          eb.exists(
-            eb
-              .selectFrom("temple_facilities as tf")
-              .innerJoin("facility_types as ft", "ft.id", "tf.facility_id")
-              .whereRef("tf.temple_id", "=", "t.id")
-              .where("ft.slug", "in", facs)
-              .where("tf.status", "in", ["available", "limited"]),
-          ),
-        );
+        query = query.where(hasFacility("t.id", facs));
       }
     }
 
@@ -237,6 +222,59 @@ export class TempleRepository {
       query = query.where(
         sql<boolean>`t.location && ST_MakeEnvelope(${minLng}, ${minLat}, ${maxLng}, ${maxLat}, 4326)`,
       );
+    }
+
+    // IST live open-now filter: only verified, non-expired, non-community schedules
+    // with an active Asia/Kolkata window and no active closed exception.
+    if (params.openNow) {
+      query = query
+        .where("t.evidence_tier", "!=", "community_attributed")
+        .where("sch.verification_status", "=", "verified")
+        .where(sql<boolean>`sch.expires_at > now()`)
+        .where(
+          sql<boolean>`EXISTS (
+            SELECT 1 FROM schedule_windows sw
+            WHERE sw.schedule_temple_id = t.id
+              AND sw.label != 'office'
+              AND sw.opens_at ~ '^[0-9]{1,2}:[0-9]{2}'
+              AND sw.closes_at ~ '^[0-9]{1,2}:[0-9]{2}'
+              AND (
+                CASE
+                  WHEN (split_part(sw.closes_at, ':', 1)::int * 60 + split_part(sw.closes_at, ':', 2)::int) = 0
+                       AND (split_part(sw.opens_at, ':', 1)::int * 60 + split_part(sw.opens_at, ':', 2)::int) > 0
+                    THEN sw.day_of_week = EXTRACT(ISODOW FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int
+                         AND (EXTRACT(HOUR FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int * 60 + EXTRACT(MINUTE FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int)
+                             >= (split_part(sw.opens_at, ':', 1)::int * 60 + split_part(sw.opens_at, ':', 2)::int)
+                  WHEN (split_part(sw.closes_at, ':', 1)::int * 60 + split_part(sw.closes_at, ':', 2)::int)
+                       < (split_part(sw.opens_at, ':', 1)::int * 60 + split_part(sw.opens_at, ':', 2)::int)
+                    THEN (
+                      sw.day_of_week = EXTRACT(ISODOW FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int
+                      AND (EXTRACT(HOUR FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int * 60 + EXTRACT(MINUTE FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int)
+                          >= (split_part(sw.opens_at, ':', 1)::int * 60 + split_part(sw.opens_at, ':', 2)::int)
+                    ) OR (
+                      sw.day_of_week = CASE WHEN EXTRACT(ISODOW FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int = 1 THEN 7 ELSE EXTRACT(ISODOW FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int - 1 END
+                      AND (EXTRACT(HOUR FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int * 60 + EXTRACT(MINUTE FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int)
+                          < (split_part(sw.closes_at, ':', 1)::int * 60 + split_part(sw.closes_at, ':', 2)::int)
+                    )
+                  ELSE
+                    sw.day_of_week = EXTRACT(ISODOW FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int
+                    AND (EXTRACT(HOUR FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int * 60 + EXTRACT(MINUTE FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int)
+                        >= (split_part(sw.opens_at, ':', 1)::int * 60 + split_part(sw.opens_at, ':', 2)::int)
+                    AND (EXTRACT(HOUR FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int * 60 + EXTRACT(MINUTE FROM (now() AT TIME ZONE 'Asia/Kolkata'))::int)
+                        < (split_part(sw.closes_at, ':', 1)::int * 60 + split_part(sw.closes_at, ':', 2)::int)
+                END
+              )
+          )`,
+        )
+        .where(
+          sql<boolean>`NOT EXISTS (
+            SELECT 1 FROM schedule_exceptions se
+            WHERE se.schedule_temple_id = t.id
+              AND se.status = 'closed'
+              AND now() >= se.starts_at
+              AND now() <= se.ends_at
+          )`,
+        );
     }
 
     // Cursor pagination.
@@ -314,8 +352,15 @@ export class TempleRepository {
     const itemsToReturn = hasMore ? rows.slice(0, limit) : rows;
     const templeIds = itemsToReturn.map((r) => r.id);
 
-    // Batch fetch traditions, settings, facilities, and primary media
-    const [traditions, settings, mediaList, facilities] = await Promise.all([
+    // Batch fetch traditions, settings, facilities, primary media, and schedule windows/exceptions
+    const [
+      traditions,
+      settings,
+      mediaList,
+      facilities,
+      scheduleWindowsList,
+      scheduleExceptionsList,
+    ] = await Promise.all([
       templeIds.length > 0
         ? db
             .selectFrom("temple_traditions as tt")
@@ -370,6 +415,33 @@ export class TempleRepository {
             .where("tf.status", "in", ["available", "limited"])
             .execute()
         : [],
+      templeIds.length > 0
+        ? db
+            .selectFrom("schedule_windows")
+            .select([
+              "schedule_temple_id as templeId",
+              "day_of_week as dayOfWeek",
+              "opens_at as opensAt",
+              "closes_at as closesAt",
+              "label",
+            ])
+            .where("schedule_temple_id", "in", templeIds)
+            .orderBy("day_of_week", "asc")
+            .execute()
+        : [],
+      templeIds.length > 0
+        ? db
+            .selectFrom("schedule_exceptions")
+            .select([
+              "schedule_temple_id as templeId",
+              "starts_at as startsAt",
+              "ends_at as endsAt",
+              "status",
+            ])
+            .where("schedule_temple_id", "in", templeIds)
+            .where(sql<boolean>`ends_at >= now()`)
+            .execute()
+        : [],
     ]);
 
     const items: Array<TempleSummary & { distanceKm?: number }> =
@@ -389,6 +461,43 @@ export class TempleRepository {
           .filter((f) => f.templeId === r.id)
           .map((f) => f.slug);
         const primaryMedia = mediaList.find((m) => m.templeId === r.id);
+        const templeWindows = scheduleWindowsList
+          .filter((w) => w.templeId === r.id)
+          .map((w) => ({
+            dayOfWeek: w.dayOfWeek,
+            opensAt: w.opensAt,
+            closesAt: w.closesAt,
+            label: w.label,
+          }));
+        const toIsoTimestamp = (v: unknown): string | null => {
+          if (!v) return null;
+          if (v instanceof Date) return v.toISOString();
+          return String(v);
+        };
+        const templeExceptions = scheduleExceptionsList
+          .filter((ex) => ex.templeId === r.id)
+          .map((ex) => ({
+            startsAt: toIsoTimestamp(ex.startsAt) ?? "",
+            endsAt: toIsoTimestamp(ex.endsAt) ?? "",
+            status: ex.status,
+          }))
+          .filter((ex) => Boolean(ex.startsAt && ex.endsAt));
+        const scheduleStatus =
+          (r.scheduleStatus as "verified" | "stale" | "disputed" | "unknown") ||
+          "unknown";
+        const hasSchedule =
+          r.evidenceTier !== "community_attributed" &&
+          (scheduleStatus !== "unknown" || templeWindows.length > 0);
+        const schedule = hasSchedule
+          ? {
+              timezone: r.scheduleTimezone || "Asia/Kolkata",
+              verificationStatus: scheduleStatus,
+              verifiedAt: toIsoTimestamp(r.scheduleVerifiedAt),
+              expiresAt: toIsoTimestamp(r.scheduleExpiresAt),
+              weekly: templeWindows,
+              exceptions: templeExceptions,
+            }
+          : null;
 
         // distanceKm only when `near` was supplied (rounded to 2 decimals, great-circle).
         const distanceKm =
@@ -436,8 +545,9 @@ export class TempleRepository {
                 alt: primaryMedia.altText,
               }
             : null,
-          scheduleStatus:
-            (r.scheduleStatus as "verified" | "stale" | "unknown") || "unknown",
+          scheduleStatus,
+          schedule,
+          evidenceTier: r.evidenceTier,
           sourceStatus:
             ((r as any).sourceStatus as
               | "reviewed"
@@ -470,6 +580,120 @@ export class TempleRepository {
   }
 
   /**
+   * List up to `limit` published temples nearest to a reference coordinate across all states,
+   * excluding the current temple and capping results to `radiusMeters`.
+   */
+  async listNearbyTemples(params: {
+    excludeTempleId: string;
+    lat: number;
+    lng: number;
+    limit?: number;
+    radiusMeters?: number;
+    locale?: "en" | "te";
+  }): Promise<NearbyTemple[]> {
+    const { excludeTempleId, lat, lng } = params;
+    if (!validateCoordinates(lng, lat)) {
+      return [];
+    }
+
+    const limit = Math.min(
+      Math.max(params.limit ?? DEFAULT_NEARBY_LIMIT, 1),
+      20,
+    );
+    const radiusMeters =
+      typeof params.radiusMeters === "number" &&
+      Number.isFinite(params.radiusMeters) &&
+      params.radiusMeters > 0
+        ? params.radiusMeters
+        : DEFAULT_NEARBY_RADIUS_METERS;
+
+    const db = getDb();
+    const distanceExpr = stDistanceMeters("t.location", lng, lat);
+    const isUuidExclude =
+      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
+        excludeTempleId,
+      );
+
+    let query = db
+      .selectFrom("temples as t")
+      .innerJoin("districts as d", "d.id", "t.district_id")
+      .innerJoin("states as st", "st.id", "t.state_id")
+      .select([
+        "t.id",
+        "t.canonical_slug as slug",
+        "st.slug as stateSlug",
+        "t.name_en as nameEn",
+        "t.name_te as nameTe",
+        "d.name_en as districtName",
+        "d.slug as districtSlug",
+        "d.name_te as districtNameTe",
+        "t.latitude",
+        "t.longitude",
+      ])
+      .select(sql<number>`${distanceExpr}`.as("distanceM"))
+      .where("t.status", "=", "published")
+      .where(inPublicProjection("t.id"))
+      .where(sql<boolean>`t.location IS NOT NULL`)
+      .where(stDWithinMeters("t.location", lng, lat, radiusMeters));
+
+    if (excludeTempleId) {
+      query = isUuidExclude
+        ? query.where("t.id", "!=", excludeTempleId)
+        : query.where("t.canonical_slug", "!=", excludeTempleId);
+    }
+
+    const rows = await query
+      .orderBy(distanceExpr, "asc")
+      .orderBy("t.id", "asc")
+      .limit(limit)
+      .execute();
+
+    if (rows.length === 0) {
+      return [];
+    }
+
+    const templeIds = rows.map((r) => r.id);
+    const traditions = await db
+      .selectFrom("temple_traditions as tt")
+      .innerJoin("traditions as tr", "tr.id", "tt.tradition_id")
+      .select([
+        "tt.temple_id as templeId",
+        "tr.name_en as nameEn",
+        "tt.is_primary as isPrimary",
+      ])
+      .where("tt.temple_id", "in", templeIds)
+      .execute();
+
+    return rows.map((r) => {
+      const primaryTradObj =
+        traditions.find((t) => t.templeId === r.id && t.isPrimary) ||
+        traditions.find((t) => t.templeId === r.id) ||
+        null;
+      const rawTrad = primaryTradObj?.nameEn?.trim() || null;
+      const tradition =
+        rawTrad && rawTrad.toLowerCase() !== "unknown" ? rawTrad : null;
+      const distanceM = typeof r.distanceM === "number" ? r.distanceM : 0;
+      const distanceKm = Math.max(0, Math.round(distanceM / 10) / 100);
+
+      return {
+        id: r.id,
+        slug: r.slug,
+        stateSlug: r.stateSlug,
+        name: params.locale === "te" && r.nameTe ? r.nameTe : r.nameEn,
+        nameTe: r.nameTe,
+        tradition,
+        districtName: r.districtName,
+        districtSlug: r.districtSlug,
+        districtNameTe: r.districtNameTe,
+        canonicalUrl: `/${r.stateSlug}/temples/${r.slug}`,
+        distanceKm,
+        lat: typeof r.latitude === "number" ? r.latitude : null,
+        lng: typeof r.longitude === "number" ? r.longitude : null,
+      };
+    });
+  }
+
+  /**
    * Fetch full published temple profile with all relations (Appendix B)
    */
   async getPublishedTempleBySlug(
@@ -480,10 +704,7 @@ export class TempleRepository {
     const db = getDb();
 
     // 1. Fetch base temple record (Fail-closed: published only)
-    const isSlugUuid =
-      /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(
-        slug,
-      );
+    const isSlugUuid = isUuid(slug);
     const temple = await db
       .selectFrom("temples as t")
       .innerJoin("districts as d", "d.id", "t.district_id")
@@ -687,6 +908,7 @@ export class TempleRepository {
       name: {
         primary:
           locale === "te" && temple.name_te ? temple.name_te : temple.name_en,
+        en: temple.name_en,
         local: temple.name_te,
         alternates: alternateNames.map((an) => ({
           locale: an.locale,
@@ -736,6 +958,8 @@ export class TempleRepository {
           locale === "te" && temple.summary_te
             ? temple.summary_te
             : temple.summary_en,
+        summaryEn: temple.summary_en,
+        summaryTe: temple.summary_te,
         status: temple.summary_en_status || "reviewed",
       },
       claims: claims.map((c) => ({

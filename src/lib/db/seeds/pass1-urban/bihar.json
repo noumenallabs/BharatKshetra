@@ -32,10 +32,18 @@
     "latitude": 25.60531,
     "longitude": 85.20629,
     "summary_en": "Revered Shakta pitha in old Patna enshrining black-stone images of Mahakali, Mahalakshmi, and Mahasaraswati.",
-    "historical_claim": "Surveyor Francis Buchanan documented Patna's Patan Devi shrines in the early 19th century as key civic goddess temples.",
-    "evidence_level": "B",
+    "historical_claim": "Badi Patan Devi temple was founded by Shri Badrinath Chaudhary, an inspector of the British era.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Patan_Devi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Badi Patan Devi temple was founded by Shri Badrinath Chaudhary, a famous inspector of British era.",
+        "source_url": "https://en.wikipedia.org/wiki/Patan_Devi",
+        "retrieved_at": "2026-12-20T09:18:30Z"
+      }
+    ]
   },
   {
     "slug": "vishnupad-temple-gaya",
@@ -51,10 +59,18 @@
     "latitude": 24.7777,
     "longitude": 85.0079,
     "summary_en": "Major Vaishnava pilgrimage shrine on the Phalgu River enshrining a 40-cm basalt footprint of Vishnu for Shraddha rites.",
-    "historical_claim": "The present gray-granite pyramidal temple was rebuilt in 1787 by Queen Ahilyabai Holkar of Indore.",
+    "historical_claim": "The present structure was rebuilt in 1787 by Devi Ahilya Bai Holkar, the ruler of Indore, on the banks of the Falgu river.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present day structure was rebuilt by Devi Ahilya Bai Holkar , the ruler of Indore , in 1787, on the banks of the Falgu river .",
+        "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
+        "retrieved_at": "2026-12-20T09:18:30Z"
+      }
+    ]
   },
   {
     "slug": "mangla-gauri-gaya",
@@ -555,10 +571,18 @@
     "latitude": 25.608056,
     "longitude": 85.134444,
     "summary_en": "Sri Sri Radha Banke Bihari Temple on Budh Marg, popularly known as ISKCON Patna, is Bihar's first ISKCON temple and Patna's largest modern Hindu temple complex. Built in gleaming Makrana marble with 84 carved pillars, it enshrines Radha-Banke Bihari, Rama Darbar, and Gaura-Nitai and hosts grand Janmashtami and Rath Yatra festivals.",
-    "historical_claim": "Constructed by the International Society for Krishna Consciousness over a decade, the grand marble temple was formally inaugurated in May 2022.",
-    "evidence_level": "B",
+    "historical_claim": "The temple complex was developed in phases between 2010 and 2023, and inaugurated on 3 May 2022.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Patna",
-    "official_url": "http://iskconpatna.com"
+    "official_url": "http://iskconpatna.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple complex was developed in phases between 2010 and 2023, with the temple inaugurated on 3 May 2022.",
+        "source_url": "https://en.wikipedia.org/wiki/ISKCON_Temple,_Patna",
+        "retrieved_at": "2026-12-20T09:18:31Z"
+      }
+    ]
   },
   {
     "slug": "virat-angkor-wat-ram-mandir-east-champaran",
@@ -574,10 +598,18 @@
     "latitude": 26.365,
     "longitude": 84.873,
     "summary_en": "Virat Angkor Wat Ram Mandir is a documented Hindu temple dedicated to Rama in East Champaran District, Bihar.",
-    "historical_claim": "Documented Hindu temple in East Champaran District, Bihar with Wikipedia and Wikidata (Q7933660) records.",
-    "evidence_level": "B",
+    "historical_claim": "On November 13, 2013, Bihar chief minister Nitish Kumar unveiled a model of the temple.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Viraat_Ramayan_Mandir",
-    "official_url": "http://viraatramayanmandir.net"
+    "official_url": "http://viraatramayanmandir.net",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On November 13, 2013, Bihar chief minister Nitish Kumar unveiled a model of the temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Viraat_Ramayan_Mandir",
+        "retrieved_at": "2026-12-20T09:18:31Z"
+      }
+    ]
   },
   {
     "slug": "colgong-rock-temple-bhagalpur",
@@ -612,10 +644,18 @@
     "latitude": 24.93,
     "longitude": 84.77,
     "summary_en": "Koncheswar Mahadev Temple at Konch in Gaya district is a remarkable early medieval brick Shaiva temple crowned by a soaring curvilinear Nagara shikhara reminiscent of the Mahabodhi Temple at Bodh Gaya. Its sanctum houses a large Shiva lingam, and its premises preserve finely carved Pala-era black-basalt sculptures.",
-    "historical_claim": "Surveyed by Alexander Cunningham in the 19th century and protected as a heritage monument, architectural evidence dates the Konch brick temple to the 8th century CE during the Pala period.",
+    "historical_claim": "The temple is datable to circa 14th century CE.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Koncheswar_Mahadev",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is datable to circa 14th century ce.",
+        "source_url": "https://en.wikipedia.org/wiki/Koncheswar_Mahadev",
+        "retrieved_at": "2026-12-20T09:18:31Z"
+      }
+    ]
   },
   {
     "slug": "mahabodhi-chinese-temple-gaya",
@@ -677,10 +717,18 @@
     "latitude": 24.6103,
     "longitude": 85.0092,
     "summary_en": "Vishnupad Temple is a premier Vaishnava pilgrimage shrine on the banks of the Phalgu River in Gaya, Bihar, housing the 40-centimeter Dharmasila basalt footprint revered as Lord Vishnu's footprint. Managed traditionally by the Gayawal Tirth Purohits, it is the focal center for Shraddha and Pitru Paksha rites.",
-    "historical_claim": "While the original foundation date is unknown and Vaishnava saints including Madhvacharya, Chaitanya Mahaprabhu, and Vallabhacharya visited the site, the present black-stone structure was rebuilt in 1787 CE by Rani Ahilyabai Holkar of Indore.",
-    "evidence_level": "C",
+    "historical_claim": "The present structure was rebuilt in 1787 by Devi Ahilya Bai Holkar, the ruler of Indore, on the banks of the Falgu river.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present day structure was rebuilt by Devi Ahilya Bai Holkar , the ruler of Indore , in 1787, on the banks of the Falgu river .",
+        "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
+        "retrieved_at": "2026-12-20T09:18:31Z"
+      }
+    ]
   },
   {
     "slug": "chandika-sthan-munger",
@@ -829,10 +877,18 @@
     "latitude": 26.284027,
     "longitude": 86.827749,
     "summary_en": "Vishnu Temple at Ganpatganj, also called Vishnudham Temple and Sri Varadraja Perumal Devasthanam, is a large Vaishnava temple complex spread across 15 acres along National Highway 131 in Supaul district, Bihar. It attracts pilgrims from across the Kosi and Mithila regions for daily darshan and Vaishnava festivals.",
-    "historical_claim": "Documented on Wikipedia and the Supaul district portal (supaul.nic.in), with its foundation stone laid in 2004 by Dr. Pawan Kumar Mallik of the Sri Varadraja Perumal Devasthanam Trust and construction completed in 2014.",
-    "evidence_level": "B",
+    "historical_claim": "Dr. Pawan Kumar Mallik, founder of the Sri Varadraja Perumal Devasthanam Trust, laid the foundation stone of the Vishnu temple in 2004, and construction was completed in 2014.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vishnu_Temple,_Ganpatganj",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Dr. Pawan Kumar Mallik, founder of the Sri Varadraja Perumal Devasthanam Trust and a popular surgeon in Supaul district, laid the foundation stone of the Vishnu temple in 2004, and construction was completed in 2014.",
+        "source_url": "https://en.wikipedia.org/wiki/Vishnu_Temple,_Ganpatganj",
+        "retrieved_at": "2026-12-20T09:18:32Z"
+      }
+    ]
   },
   {
     "slug": "lal-keshwar-shiv-temple-vaishali",
@@ -1304,10 +1360,18 @@
     "latitude": 26.3125,
     "longitude": 85.8145,
     "summary_en": "Historic Ramayana-circuit temple in Kamtaul, Darbhanga district, marking the traditional site of Maharishi Gautama's ashram where Lord Rama liberated Ahalya. It hosts major annual pilgrimages on Ram Navami and Vivah Panchami.",
-    "historical_claim": "The present structural temple was constructed between 1662 and 1682 CE during the reigns of Darbhanga rulers Maharaja Chhatra Singh and Maharaja Rudra Singh.",
+    "historical_claim": "The temple in its present structural form was built between 1662 and 1682 during the rule of Maharaja Chhatra Singh and Maharaja Rudra Singh.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ahalya_Sthan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple, in its present structural form was built between 1662 and 1682 during the rule of Maharaja Chhatra Singh and Maharaja Rudra Singh.",
+        "source_url": "https://en.wikipedia.org/wiki/Ahalya_Sthan",
+        "retrieved_at": "2026-12-20T09:18:33Z"
+      }
+    ]
   },
   {
     "slug": "prak-bodhi-temple-gaya",
@@ -1855,10 +1919,18 @@
     "latitude": 24.777327,
     "longitude": 85.009347,
     "summary_en": "Shri Vishnupad Temple is Gaya's foremost Vaishnava pilgrimage shrine on the banks of the Phalgu River, enshrining a 40-centimetre footprint of Lord Vishnu incised in basalt known as Dharmasila. It is the primary centre for Shraddha and Pind Daan ancestral rites in India, crowned by a tall octagonal shikhara and a 50-kilogram gold flag.",
-    "historical_claim": "Documented on Gaya district's official portal and Wikipedia as a major ancient Pind Daan tirtha whose present stone temple structure was rebuilt in the late 18th century under Queen Ahilyabai Holkar of Indore.",
-    "evidence_level": "B",
+    "historical_claim": "The present structure was rebuilt in 1787 by Devi Ahilya Bai Holkar, the ruler of Indore, on the banks of the Falgu river.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present day structure was rebuilt by Devi Ahilya Bai Holkar , the ruler of Indore , in 1787, on the banks of the Falgu river .",
+        "source_url": "https://en.wikipedia.org/wiki/Vishnupad_Temple",
+        "retrieved_at": "2026-12-20T09:18:33Z"
+      }
+    ]
   },
   {
     "slug": "shiv-mandri-gaya",
@@ -2121,10 +2193,18 @@
     "latitude": 25.24,
     "longitude": 86.58,
     "summary_en": "Shri Shri 1008 Siya-Ram Bhakt Mahavir Balaji Mandir at Karharia in Banka district is a noted Hanuman temple serving the Anga region of eastern Bihar. Devotees gather especially on Tuesdays, Saturdays, Hanuman Jayanti, and Ram Navami.",
-    "historical_claim": "Established and maintained by local Vaishnava-Hanuman devotee communities in Karharia, Banka district as a regional devotional centre.",
-    "evidence_level": "C",
+    "historical_claim": "The temple's first mahant was Shri Ganesh Puri ji Maharaj.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahavir_Balaji_Temple_Karharia",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple's first mahant was Shri Ganesh Puri ji Maharaj.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahavir_Balaji_Temple_Karharia",
+        "retrieved_at": "2026-12-20T09:18:33Z"
+      }
+    ]
   },
   {
     "slug": "mahendra-nath-temple-mehdar-siwan",
@@ -2710,10 +2790,18 @@
     "latitude": 26.2564,
     "longitude": 86.2909,
     "summary_en": "Dhaneshwar Nath Mahadev Mandir, also known as Gaurishankar Mahadev Sthan, is a historic Shiva temple in Belarahi village of the Jhanjharpur subdivision, Madhubani district, Bihar. Locally revered as Baba Dhaneshwar Nath, the shrine hosts major gatherings during Mahashivaratri and the month of Shravan.",
-    "historical_claim": "According to Wikipedia, the present temple structure at Belarahi in Jhanjharpur subdivision was constructed in 1844 CE.",
-    "evidence_level": "C",
+    "historical_claim": "Its present architecture was built in the year 1844.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dhaneshwar_Nath_Mahadev_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Its present architecture was built in the year 1844.",
+        "source_url": "https://en.wikipedia.org/wiki/Dhaneshwar_Nath_Mahadev_Mandir",
+        "retrieved_at": "2026-12-20T09:18:35Z"
+      }
+    ]
   },
   {
     "slug": "amneswarnath-mahadev-mandir-sitamarhi",
@@ -2881,10 +2969,18 @@
     "latitude": 26.5367,
     "longitude": 85.6181,
     "summary_en": "Swami Bodhayan Mandir is a Hindu temple and Sanskrit gurukul complex in Bongaon village of Bajpatti block, Sitamarhi district, Bihar, venerated as the traditional birthplace of Vedic sage Baudhayana, author of the Baudhayana Sutras. The expansive complex features an ancient banyan tree (Bodhayansar) and the adjacent Baudhayan Sarovar.",
-    "historical_claim": "The temple foundation was laid by saint Devraha Baba in 1956 CE after Sanskrit scholar Sarvabhaum Vasudevacharya identified Bongaon as Bodhayana Tapobhumi.",
-    "evidence_level": "C",
+    "historical_claim": "The foundation of the temple was laid by Devraha Baba in 1956 after Sanskrit scholar Sarvabhaum Vasudevacharya identified the place as the birthplace of Bhagwan Bodhayan.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Swami_Bodhayan_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The foundation of the temple was laid by Devraha Baba in 1956. A lake, named Baudhayan Sarovar, was also constructed near the temple. The place was identified as the birthplace of Bhagwan Bodhayan by the Sanskrit scholar Sarvabhaum Vasudevacharya.",
+        "source_url": "https://en.wikipedia.org/wiki/Swami_Bodhayan_Mandir",
+        "retrieved_at": "2026-12-20T09:18:35Z"
+      }
+    ]
   },
   {
     "slug": "choraut-mandir-sursand-sitamarhi",
@@ -3052,10 +3148,18 @@
     "latitude": 26.3117,
     "longitude": 85.7853,
     "summary_en": "Gautam Kund, situated near the ancient Gautam Ashram in Kamtaul of Darbhanga district, is a revered Mithila pilgrimage tank and shrine complex associated with Vedic sage Maharshi Gautama and the Ramayana. Known traditionally as Gautami Ganga, it draws thousands of Hindu pilgrims for sacred bathing on Maghi Purnima.",
-    "historical_claim": "Mithila regional tradition and Ramayana lore associate Gautam Kund near Kamtaul with the hermitage of Sage Gautama, where devotees gather annually on Maghi Purnima.",
-    "evidence_level": "C",
+    "historical_claim": "Gautam Kund near the ancient Gautam Ashram is associated with the Ramayana, and devotees gather at the lake for a sacred bath on Maghi Purnima.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Gautam_Kund",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A large number of devotees flock into the lake during the occasion of the Maghi Purnima for performing sacred bath in it. [ 1 ] [ 2 ] The Gautam Kund is associated with the epic Ramayana . It is near the ancient Gautam Ashram.",
+        "source_url": "https://en.wikipedia.org/wiki/Gautam_Kund",
+        "retrieved_at": "2026-12-20T09:18:36Z"
+      }
+    ]
   },
   {
     "slug": "urvija-kund-sitamarhi",
@@ -3071,10 +3175,18 @@
     "latitude": 26.5923,
     "longitude": 85.4839,
     "summary_en": "Urvija Kund is a sacred Ramayana pilgrimage tank and shrine site in Sitamarhi, Bihar, revered in Mithila tradition as the miraculous manifestation site of Goddess Sita (Janaki). Every Vaishakh Shukla Shashthi, saints and devotees begin the 19-day Sitamarhi Dham Parikrama Yatra from Urvija Kund with the Janaki Doli to celebrate Janaki Navami.",
-    "historical_claim": "Ramayana folklore and Sitamarhi pilgrimage tradition attribute the excavation of Urvija Kund to King Janaka, serving as the traditional starting point of the 19-day Sitamarhi Dham Parikrama Yatra.",
-    "evidence_level": "C",
+    "historical_claim": "By tradition, the 19-day Sitamarhi Dham Parikrama Yatra begins on Vaishakh Shukla Shashthi from Urvija Kund at Janaki Sthan with the Janaki Doli.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Urvija_Kund",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to tradition, on the Vaishakh Shukla Shashthi , a 19-day spiritual circumambulation known as Sitamarhi Dham Parikrama Yatra is started from Urvija Kund situated at Janaki Sthan with Janaki Doli, in which saints and devotees participate.",
+        "source_url": "https://en.wikipedia.org/wiki/Urvija_Kund",
+        "retrieved_at": "2026-12-20T09:18:36Z"
+      }
+    ]
   },
   {
     "slug": "ekadash-rudra-mahadev-mandir-madhubani",
