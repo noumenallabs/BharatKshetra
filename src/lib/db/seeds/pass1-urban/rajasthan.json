@@ -463,10 +463,18 @@
     "latitude": 26.7167,
     "longitude": 72.9167,
     "summary_en": "Hilltop Maru-Gurjara sandstone shrine in the Thar desert oasis of Osian dedicated to Sachiya Mata, revered by both Hindu and Oswal Jain communities.",
-    "historical_claim": "Built during the 8th to 12th century CE Gurjara-Pratihara period in Osian, which was raided by Muhammad of Ghor's forces in 1195.",
+    "historical_claim": "The clan of Oswals is said to have been established by Ratnaprabhasuri in this village.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Sachiya_Mata_Temple",
-    "official_url": "https://www.sachiyamataji.com/"
+    "official_url": "https://www.sachiyamataji.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The clan of Oswals is said to have been established by Ratnaprabhasuri in this village.",
+        "source_url": "https://en.wikipedia.org/wiki/Sachiya_Mata_Temple",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "meera-temple-chittorgarh",
@@ -713,10 +721,18 @@
     "latitude": 26.4877,
     "longitude": 74.5554,
     "summary_en": "Hilltop temple atop Ratnagiri Hill overlooking Pushkar Lake, dedicated to Goddess Savitri alongside idols of Gayatri and Saraswati.",
-    "historical_claim": "Rebuilt in 1687 CE on Ratnagiri Hill; a passenger ropeway to the summit temple was inaugurated in May 2016.",
+    "historical_claim": "Idols of both the wives of Lord Brahma named Savitri and Gayatri are established in this temple.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Savitri_Mata_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Idols of both the wives of Lord Brahma named Savitri and Gayatri are established in this temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Savitri_Mata_Mandir",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ranakpur-jain-temple-rajasthan",
@@ -901,10 +917,18 @@
     "latitude": 24.718056,
     "longitude": 74.38,
     "summary_en": "Sanwariaji Temple at Bhadsora in Chittorgarh district is one of the three interconnected Krishna shrines forming the revered Sanwaliya Ji pilgrimage circuit of Mewar. Situated about 5 km from Mandphiya, it attracts Vaishnava devotees from Rajasthan, Madhya Pradesh, and Gujarat.",
-    "historical_claim": "According to regional tradition, three black-stone idols of Lord Krishna were unearthed in 1840 CE at Bagund village after a dream by cowherd Bholaram, with one image consecrated here at Bhadsora.",
+    "historical_claim": "किंवदंती के अनुसार, वर्ष 1840 में भोलाराम नामक एक ग्वाला ने बागुंड गाँव के छापर में तीन दिव्य मूर्तियों को भूमिगत दफनाने का सपना देखा।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%BE%E0%A4%82%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE_%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "किंवदंती के अनुसार, वर्ष 1840 में भोलाराम नामक एक ग्वाला ने बागुंड गाँव के छापर में तीन दिव्य मूर्तियों को भूमिगत दफनाने का सपना देखा।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%BE%E0%A4%82%E0%A4%B5%E0%A4%B0%E0%A4%BF%E0%A4%AF%E0%A4%BE_%E0%A4%9C%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kunjal-mata-temple-rajasthan",
@@ -5655,10 +5679,18 @@
     "latitude": 26.913653,
     "longitude": 75.756173,
     "summary_en": "Jharkhand Mahadev Mandir in Vaishali Nagar, Jaipur, is a widely visited Shiva temple renowned for its distinctive South Indian-inspired gopuram entrance paired with a North Indian sanctum. Drawing large crowds during Shravana Mondays and Mahashivaratri, the complex also contains the samadhi of Govindnath Baba.",
-    "historical_claim": "Local temple records date the foundation of the site to 1918 when Babbu Seth constructed a well and pavilion, later developed into a Shiva shrine with the installation of the shivalinga under Govindnath Baba's blessings.",
+    "historical_claim": "झाड़खंड महादेव मंदिर का इतिहास 1918 में शुरू होता है, जब बब्बू सेठ ने इस स्थान पर एक कुआं, कोठरी और तिबारा बनवाया था।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9D%E0%A4%BE%E0%A4%B0%E0%A4%96%E0%A4%82%E0%A4%A1_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%9C%E0%A4%AF%E0%A4%AA%E0%A5%81%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "झाड़खंड महादेव मंदिर का इतिहास 1918 में शुरू होता है, जब बब्बू सेठ ने इस स्थान पर एक कुआं, कोठरी और तिबारा बनवाया था।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9D%E0%A4%BE%E0%A4%B0%E0%A4%96%E0%A4%82%E0%A4%A1_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%9C%E0%A4%AF%E0%A4%AA%E0%A5%81%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "tejaji-temple-jaipur",
@@ -5958,10 +5990,18 @@
     "latitude": 26.926523,
     "longitude": 75.809516,
     "summary_en": "Shri Chandpol Hanuman Mandir is a historic Hindu shrine dedicated to Lord Hanuman located near Chandpol Gate in the walled city of Jaipur, Rajasthan. Situated alongside the historic Balanandji ka Rasta quarter, it draws daily devotees and large Tuesday and Saturday congregations, especially during Hanuman Jayanti.",
-    "historical_claim": "Regional historical accounts cited on Hindi Wikipedia associate the Chandpol Hanuman shrine with the early Kachhwaha and walled-city heritage of Jaipur near the Ramanandi monastery of Swami Balanand.",
+    "historical_claim": "रामानन्दी सम्प्रदाय के महान संत बालानन्द ने धर्म और ढूंढाड़ को बचाने के लिए वैरागी वैष्णव संतों के लड़ाकू अखाड़ों का गठन किया था।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%AE%E0%A5%80_%E0%A4%AC%E0%A4%BE%E0%A4%B2%E0%A4%BE%E0%A4%A8%E0%A4%A8%E0%A5%8D%E0%A4%A6",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "रामानन्दी सम्प्रदाय के महान संत बालानन्द ने धर्म और ढूंढाड़ को बचाने के लिए वैरागी वैष्णव संतों के लड़ाकू अखाड़ों का गठन किया था।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%AE%E0%A5%80_%E0%A4%AC%E0%A4%BE%E0%A4%B2%E0%A4%BE%E0%A4%A8%E0%A4%A8%E0%A5%8D%E0%A4%A6",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shree-mahadev-mandir-jaipur",
@@ -6147,10 +6187,18 @@
     "latitude": 26.924352,
     "longitude": 75.826793,
     "summary_en": "Mandir Shri Goverdhan Nathji is a historic Vaishnava temple located in Jaipur's walled city near Hawa Mahal and Badi Chaupar, dedicated to Lord Krishna as Govardhan Nathji. Built in classic Jaipur haveli-temple style, it remains an active centre of Pushtimarg and Vaishnava devotion.",
-    "historical_claim": "Historical chronicles of Jaipur's Kachhwaha court record the Govardhan Nathji temple among the prominent walled-city shrines patronised by Maharaja Sawai Pratap Singh (r. 1778–1803).",
+    "historical_claim": "महाराजा पृथ्वीसिंह की निसंतान मृत्यु हो जाने के बाद उनके छोटे भाई प्रतापसिंह 16अप्रैल 1778 को शासक बने।सवाई प्रतापसिंह के शासन ग्रहण शान ग्रहण करने की कुछ समय बाद ही मुगल सेनापति नजफखा ने अक्टूबर 1780 मैं जयपुर पर आक्रमण कर उसे घेर दिया।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C%E0%A4%A8%E0%A4%BF%E0%A4%A7%E0%A4%BF",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "महाराजा पृथ्वीसिंह की निसंतान मृत्यु हो जाने के बाद उनके छोटे भाई प्रतापसिंह 16अप्रैल 1778 को शासक बने।सवाई प्रतापसिंह के शासन ग्रहण शान ग्रहण करने की कुछ समय बाद ही मुगल सेनापति नजफखा ने अक्टूबर 1780 मैं जयपुर पर आक्रमण कर उसे घेर दिया।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A5%8D%E0%A4%B0%E0%A4%9C%E0%A4%A8%E0%A4%BF%E0%A4%A7%E0%A4%BF",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shree-chintaharan-mahadev-mandir-jaipur",
@@ -8317,10 +8365,18 @@
     "latitude": 23.53,
     "longitude": 74.32,
     "summary_en": "Located in Umrai village near Talwara in Rajasthan's Vagad region, Tripura Sundari Temple (locally known as Tartai Mata) is a revered Shakta and Tantric pilgrimage center. Its sanctum enshrines a striking black-stone eighteen-armed image of the goddess alongside a sacred Shree Yantra.",
-    "historical_claim": "Traditionally regarded as pre-dating the Kushana period and historically venerated by rulers of Gujarat, Malwa, and Marwar including Solanki king Siddharaja Jayasimha, the temple was renovated by the Panchal community.",
+    "historical_claim": "राजस्थान में बांसवाड़ा से लगभग 14 किलोमीटर दूर तलवाड़ा ग्राम से मात्र 5 किलोमीटर की दूरी पर ऊंची रौल श्रृखलाओं के नीचे सघन हरियाली की गोद में उमराई के छोटे से ग्राम में माताबाढ़ी में प्रतिष्ठित है मां त्रिपुरा सुंदरी।",
     "evidence_level": "B",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%81%E0%A4%B0_%E0%A4%B8%E0%A5%81%E0%A4%82%E0%A4%A6%E0%A4%B0%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%AC%E0%A4%BE%E0%A4%82%E0%A4%B8%E0%A4%B5%E0%A4%BE%E0%A4%A1%E0%A4%BC%E0%A4%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "राजस्थान में बांसवाड़ा से लगभग 14 किलोमीटर दूर तलवाड़ा ग्राम से मात्र 5 किलोमीटर की दूरी पर ऊंची रौल श्रृखलाओं के नीचे सघन हरियाली की गोद में उमराई के छोटे से ग्राम में माताबाढ़ी में प्रतिष्ठित है मां त्रिपुरा सुंदरी।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A4%E0%A5%8D%E0%A4%B0%E0%A4%BF%E0%A4%AA%E0%A5%81%E0%A4%B0_%E0%A4%B8%E0%A5%81%E0%A4%82%E0%A4%A6%E0%A4%B0%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%AC%E0%A4%BE%E0%A4%82%E0%A4%B8%E0%A4%B5%E0%A4%BE%E0%A4%A1%E0%A4%BC%E0%A4%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "dwarkadhish-temple-kankroli",
@@ -8651,10 +8707,18 @@
     "latitude": 27.672127,
     "longitude": 75.389285,
     "summary_en": "Tirtharaj Lohargal is a revered pilgrimage valley in the Aravalli hills near Udaipurwati in Jhunjhunu district, centered on the ancient Surya Mandir and the sacred Surya Kund fed by a natural Gomukh mountain spring. Each year during Bhadrapada, thousands of pilgrims undertake the 24-kos Malketu Parikrama beginning on Goga Navami.",
-    "historical_claim": "Celebrated in Puranic and regional Mahabharata tradition as the sacred site where the Pandavas bathed after the Kurukshetra war and their iron weapons dissolved in the spring waters.",
+    "historical_claim": "झुन्झुनू जिले में अरावली पर्वत की शाखायें उदयपुरवाटी तहसील से प्रवेश कर खेतड़ी, सिंघाना तक निकलती हैं, जिसकी सबसे ऊँची चोटी 1051 मीटर लोहार्गल में है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B2%E0%A5%8B%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%B2",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "झुन्झुनू जिले में अरावली पर्वत की शाखायें उदयपुरवाटी तहसील से प्रवेश कर खेतड़ी, सिंघाना तक निकलती हैं, जिसकी सबसे ऊँची चोटी 1051 मीटर लोहार्गल में है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B2%E0%A5%8B%E0%A4%B9%E0%A4%BE%E0%A4%B0%E0%A5%8D%E0%A4%97%E0%A4%B2",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "khemi-sati-temple-jhunjhunu",
@@ -9313,10 +9377,18 @@
     "latitude": 26.77956,
     "longitude": 75.91206,
     "summary_en": "Jagdish Temple in Goner village near Jaipur is a revered Nagara-style Vaishnava temple dedicated to Lord Vishnu as Lakshmi-Jagdish Maharaj. Featuring a carved marble entrance, glass-inlaid mandapa, and a 79-foot shikhara, it is famous for its traditional malpua and kheer prasad and grand festivals on Jyeshtha Shukla Tritiya and Phalguna Shukla Ekadashi.",
-    "historical_claim": "According to local tradition recorded on Hindi Wikipedia, the shrine was founded after a Brahmin named Devdas discovered a four-armed Lakshmi-Narayana image in a field, with the temple structure attributed to the Kachwaha period.",
+    "historical_claim": "जगदीश मंदिर, गोनेर भारत के राजस्थान राज्य में स्थित एक प्राचीन हिंदू मंदिर है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9C%E0%A4%97%E0%A4%A6%E0%A5%80%E0%A4%B6_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%97%E0%A5%8B%E0%A4%A8%E0%A5%87%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "जगदीश मंदिर, गोनेर भारत के राजस्थान राज्य में स्थित एक प्राचीन हिंदू मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9C%E0%A4%97%E0%A4%A6%E0%A5%80%E0%A4%B6_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%97%E0%A5%8B%E0%A4%A8%E0%A5%87%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sonana-khetlaji-temple-pali",
@@ -9432,10 +9504,18 @@
     "latitude": 27.216479,
     "longitude": 77.495201,
     "summary_en": "Ganga Mandir (also known as Ganga Maharani Mandir) is one of Bharatpur's most celebrated Hindu temples, situated in the historic center of the city. Its sandstone architecture blends Rajput, Mughal, and South Indian stylistic elements with intricately carved walls and pillars. The sanctum enshrines a white marble image of Goddess Ganga accompanied by a large sculpture of a makara, her traditional vahana.",
-    "historical_claim": "According to regional historical accounts documented on Wikipedia, construction was initiated by Maharaja Balwant Singh of Bharatpur and took 91 years to complete.",
+    "historical_claim": "भरतपुर (Bharatpur) भारत के राजस्थान राज्य के भरतपुर ज़िले में स्थित एक नगर है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A4%AA%E0%A5%81%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "भरतपुर (Bharatpur) भारत के राजस्थान राज्य के भरतपुर ज़िले में स्थित एक नगर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A4%AA%E0%A5%81%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "keoladeo-shiva-temple-bharatpur",
@@ -9489,10 +9569,18 @@
     "latitude": 26.6,
     "longitude": 75.95,
     "summary_en": "Shitala Mata Temple at Chaksu (Seel Ki Doongri), about 40 km south of Jaipur along NH-52, is one of Rajasthan's most revered Shakta pilgrimage shrines dedicated to Goddess Shitala Mata. Every year on Sheetala Ashtami (Basoda) in the month of Chaitra, tens of thousands of devotees gather here for the famous Shitala Mata Fair and offer cold food (basoda) to the goddess.",
-    "historical_claim": "Documented on Hindi Wikipedia as a renowned Shitala Mata shrine in the ancient town of Chaksu (historically Champavati Nagar) in Jaipur district.",
+    "historical_claim": "चाकसू भारत के राजस्थान राज्य के जयपुर ज़िले में स्थित एक नगर पालिका है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9A%E0%A4%BE%E0%A4%95%E0%A4%B8%E0%A5%82",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "चाकसू भारत के राजस्थान राज्य के जयपुर ज़िले में स्थित एक नगर पालिका है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%9A%E0%A4%BE%E0%A4%95%E0%A4%B8%E0%A5%82",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ratanada-ganesh-temple-jodhpur",
@@ -9612,10 +9700,18 @@
     "latitude": 26.92975,
     "longitude": 75.81406,
     "summary_en": "Shri Radha Gopinath Ji Temple in Purani Basti is one of Jaipur's most revered historic Gaudiya Vaishnava temples, dedicated to Lord Krishna in his Gopinath form alongside Radha. Alongside Govind Dev Ji and Madan Mohan Ji, it preserves one of the original Vrindavan deities traditionally attributed to Krishna's great-grandson Vajranabha. Devotees throng the courtyard during daily jhanki darshans, Janmashtami, and Radhashtami.",
-    "historical_claim": "According to Gaudiya Vaishnava tradition documented on Hindi Wikipedia, the deity was rediscovered near Vansivat in Vrindavan by Paramananda Bhattacharya, served by Madhu Pandit Goswami, and relocated to Jaipur for protection during Aurangzeb's reign.",
+    "historical_claim": "श्री राधा गोपीनाथ जी मंदिर भारत के राजस्थान राज्य की राजधानी जयपुर में स्थित एक प्रमुख हिंदू मंदिर है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%A7%E0%A4%BE_%E0%A4%97%E0%A5%8B%E0%A4%AA%E0%A5%80%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%9C%E0%A4%AF%E0%A4%AA%E0%A5%81%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "श्री राधा गोपीनाथ जी मंदिर भारत के राजस्थान राज्य की राजधानी जयपुर में स्थित एक प्रमुख हिंदू मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B0%E0%A4%BE%E0%A4%A7%E0%A4%BE_%E0%A4%97%E0%A5%8B%E0%A4%AA%E0%A5%80%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%9C%E0%A4%AF%E0%A4%AA%E0%A5%81%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shri-duleshwar-mahadev-temple-mount-abu",
@@ -10206,10 +10302,18 @@
     "latitude": 25.005,
     "longitude": 72.54722,
     "summary_en": "Aapeshwar Mahadev Temple is a revered ancient Shiva temple in the town of Ramsin in Jalore district, Rajasthan. The sanctum enshrines a life-sized self-manifested (swayambhu) image of Lord Shiva and draws pilgrims from across Jalore and western Rajasthan, especially during Shravana and Maha Shivaratri.",
-    "historical_claim": "Local temple tradition documented on Wikipedia dates the discovery of the swayambhu Shiva image during ploughing to Vikram Samvat 1318 (c. 1261 CE).",
+    "historical_claim": "यहाँ शिव की एक आदमकद स्वयंभू मूर्ति स्थापित है, जो विक्रम संवत 1318 (लगभग 1261 ई.) में खेत जोतते समय मिली थी।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%86%E0%A4%AA%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "यहाँ शिव की एक आदमकद स्वयंभू मूर्ति स्थापित है, जो विक्रम संवत 1318 (लगभग 1261 ई.) में खेत जोतते समय मिली थी।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%86%E0%A4%AA%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "nimbaja-mata-temple-narta-jalore",

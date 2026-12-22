@@ -24,6 +24,12 @@
         "source_url": "https://en.wikipedia.org/wiki/Mangueshi_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "633c6547d044a9396889d07da890ee2d46d8ce1af85cd7ab640ba348357d5507"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Just a few years after it was built, this area fell into Portuguese authority in 1763.",
+        "source_url": "https://en.wikipedia.org/wiki/Mangueshi_Temple",
+        "retrieved_at": "2026-12-21T17:21:58Z"
       }
     ]
   },
@@ -1098,10 +1104,18 @@
     "latitude": 15.405146,
     "longitude": 73.983987,
     "summary_en": "Situated in the Nagueshi precinct of Bandora in Ponda, this shrine is dedicated to Shri Ravalnath (Roulu), one of Goa's most widely revered guardian deities associated with the protective aspect of Lord Shiva. Worshipped as a Kshetrapala protecting the locality from calamities and ailments, the temple participates in the vibrant festival cycle of the Nagueshi-Bandora area.",
-    "historical_claim": "Goan temple traditions and ethnographic records document Ravalnath as a principal Gramadevata and affiliate guardian deity in the Antruz (Ponda) region alongside ancient shrines such as Nagueshi.",
+    "historical_claim": "The earliest inscription referring to Ravalnath, called Ravaluba, is dated to the Hoysala period.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ravalnath",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The earliest inscription referring to Ravalnath, called Ravaluba, is dated to the Hoysala period.",
+        "source_url": "https://en.wikipedia.org/wiki/Ravalnath",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "vithoba-temple-north-goa",
@@ -1867,10 +1881,18 @@
     "latitude": 15.51244,
     "longitude": 73.959508,
     "summary_en": "Shri Shantadurga Verlenkarin Temple in the Marcel area of North Goa is dedicated to Goddess Shantadurga, the most widely revered form of Durga in Goa and an embodiment of the ancient Mother Goddess Santeri. The shrine preserves the traditional Goan devasthan worship customs and hosts Navaratri and annual zatra celebrations.",
-    "historical_claim": "Wikipedia documents Shantadurga (Santeri) as the most popular form of Goddess Durga in Goa, venerated across numerous village-specific shrines throughout the state.",
+    "historical_claim": "This is seen in some temples dedicated to Shantadurga.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This is seen in some temples dedicated to Shantadurga.",
+        "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shri-hanuman-temple-north-goa",

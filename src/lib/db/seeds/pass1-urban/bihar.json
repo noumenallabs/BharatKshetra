@@ -3245,10 +3245,18 @@
     "latitude": 25.326944,
     "longitude": 84.800556,
     "summary_en": "Prachin Shiv Mandir is a well-known historic Shiva temple situated in Bharatpura village of Patna district, Bihar. Devotees from surrounding villages gather every Monday and in large numbers during Mahashivaratri for bhajan sandhya, jalabhishek, and community bhandaras.",
-    "historical_claim": "Documented on Hindi Wikipedia with verified village coordinates in Bharatpura, Patna district, the shrine is locally revered as an ancient wish-fulfilling Shiva temple.",
+    "historical_claim": "पटना के भरतपुरा गांव में शिव जी का एक प्राचीन मंदिर स्थित है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%9A%E0%A5%80%E0%A4%A8_%E0%A4%B6%E0%A4%BF%E0%A4%B5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A4%BE_%E0%A4%AC%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "पटना के भरतपुरा गांव में शिव जी का एक प्राचीन मंदिर स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AA%E0%A5%8D%E0%A4%B0%E0%A4%BE%E0%A4%9A%E0%A5%80%E0%A4%A8_%E0%A4%B6%E0%A4%BF%E0%A4%B5_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%AD%E0%A4%B0%E0%A4%A4%E0%A4%AA%E0%A5%81%E0%A4%B0%E0%A4%BE_%E0%A4%AC%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kalyaneshwar-mahadev-mandir-madhubani",
@@ -3320,10 +3328,18 @@
     "latitude": 25.426417,
     "longitude": 86.997667,
     "summary_en": "Maa Jaleshwari Mandir is a revered Shakta pilgrimage shrine situated on the banks of the Kosi River in Bhawanpura, Bhagalpur district, Bihar. Dedicated to Maa Jaleshwari, a form of Goddess Durga venerated as the goddess of water, the temple draws devotees from across eastern Bihar during Navaratri and regional fairs.",
-    "historical_claim": "Documented on Hindi Wikipedia with verified coordinates on the Kosi riverbank at Bhawanpura, the shrine preserves a venerated riverside idol of Goddess Jaleshwari.",
+    "historical_claim": "माँ जलेश्वरी मंदिर एक शक्ति मंदिर है जो भारत के बिहार राज्य में भवनपुरा, भागलपुर में कोसी नदी के तट पर स्थित है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%BE%E0%A4%81_%E0%A4%9C%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "माँ जलेश्वरी मंदिर एक शक्ति मंदिर है जो भारत के बिहार राज्य में भवनपुरा, भागलपुर में कोसी नदी के तट पर स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%BE%E0%A4%81_%E0%A4%9C%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "dhaneshwar-nath-mahadev-mandir-madhubani",

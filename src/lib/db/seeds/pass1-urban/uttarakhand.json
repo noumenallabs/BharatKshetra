@@ -3554,10 +3554,18 @@
     "latitude": 30.085275,
     "longitude": 78.290574,
     "summary_en": "Sadhana Mandir Ashram is a serene spiritual retreat and temple complex set in landscaped gardens on the banks of the Ganga in Rishikesh. Devoted to meditation, Vedic study, and the Himalayan Yoga Tradition, it welcomes seekers from India and abroad for daily prayers, mantra practice, and silent retreats.",
-    "historical_claim": "Founded in 1966 on the banks of the Ganga in Rishikesh by Himalayan yoga master Swami Rama (1925–1996) under the Sadhana Mandir Trust.",
+    "historical_claim": "Swami Rama ( Svāmī Rāma; 1925 – 13 November 1996) was an Indian yoga guru.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swami_Rama",
-    "official_url": "https://sadhanamandir.org/"
+    "official_url": "https://sadhanamandir.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Swami Rama ( Svāmī Rāma; 1925 – 13 November 1996) was an Indian yoga guru.",
+        "source_url": "https://en.wikipedia.org/wiki/Swami_Rama",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "swami-rama-sadhaka-grama-dehradun",
@@ -4566,10 +4574,18 @@
     "latitude": 29.314514,
     "longitude": 80.078486,
     "summary_en": "Maa Hingla Devi Temple is an ancient hillside Shakta shrine located south of Champawat town, the early capital of the Chand rulers of Kumaon, in Champawat district, Uttarakhand. Set atop a forested peak surrounded by oak (banj), rhododendron (buransh), and kafal trees, the shrine is revered in local tradition as an Upa-Shakti Peetha where the goddess is worshipped as Maa Bhavani.",
-    "historical_claim": "Documented in Wikidata (Q142398746) and Kumaoni regional heritage records as an ancient hillside Shakta shrine overlooking historic Champawat, former capital of the Chand dynasty.",
+    "historical_claim": "माँ हिंगला देवी मंदिर भारत के उत्तराखण्ड राज्य के चम्पावत जिले में स्थित एक प्राचीन हिन्दू मंदिर है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%97%E0%A4%B2%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "माँ हिंगला देवी मंदिर भारत के उत्तराखण्ड राज्य के चम्पावत जिले में स्थित एक प्राचीन हिन्दू मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%97%E0%A4%B2%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "vishnuprayag-vishnu-temple-chamoli",

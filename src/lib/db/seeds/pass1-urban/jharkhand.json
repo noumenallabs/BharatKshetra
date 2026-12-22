@@ -1156,10 +1156,18 @@
     "latitude": 22.787157,
     "longitude": 86.22407,
     "summary_en": "Birla Mandir is a landmark Hindu temple site situated in Old Cable Town, Golmuri in Jamshedpur, East Singhbhum district of Jharkhand. Planned across a 5.5-acre campus and architecturally modeled after the famed Konark Sun Temple of Odisha, the grand structure remains an iconic heritage monument of Jamshedpur despite construction halting in 1990.",
-    "historical_claim": "Documented on Hindi Wikipedia and Wikidata (Q124302320), construction of the Konark-inspired temple was initiated by the Birla industrial group in Old Cable Town before work ceased in 1990.",
+    "historical_claim": "सन् १९९० में इस मंदिर का निर्माण कार्य बंद हो गया था, जिस कारण यह मंदिर आज भी पूरी तरह से तैयार नहीं है किंतु इसकी भव्यता आज भी झलकती है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%BF%E0%A4%B0%E0%A4%B2%E0%A4%BE_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_(%E0%A4%9C%E0%A4%AE%E0%A4%B6%E0%A5%87%E0%A4%A6%E0%A4%AA%E0%A5%81%E0%A4%B0)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "सन् १९९० में इस मंदिर का निर्माण कार्य बंद हो गया था, जिस कारण यह मंदिर आज भी पूरी तरह से तैयार नहीं है किंतु इसकी भव्यता आज भी झलकती है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%BF%E0%A4%B0%E0%A4%B2%E0%A4%BE_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_(%E0%A4%9C%E0%A4%AE%E0%A4%B6%E0%A5%87%E0%A4%A6%E0%A4%AA%E0%A5%81%E0%A4%B0)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kali-mandir-ranchi",

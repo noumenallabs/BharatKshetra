@@ -890,10 +890,18 @@
     "latitude": 31.926389,
     "longitude": 75.740278,
     "summary_en": "Gagan Ji Ka Tilla is a revered hill-top Shiva temple situated in Sahora village amidst the Shivalik Hills near Dasuya in Hoshiarpur district, Punjab. Devotees climb the forested hill shrine throughout the year, with large pilgrimages and daily community langar held during the sacred month of Shravana (Sawan) and Mahashivaratri.",
-    "historical_claim": "Documented on Hindi and Punjabi Wikipedia and Wikidata (Q131152219); local Mahabharata tradition links the swayambhu Shivalinga to the Pandavas' stay near ancient Viratanagari (modern Dasuya) during their exile.",
+    "historical_claim": "गगन जी का टीला, पंजाब के होशियारपुर की शिवालिक पहाड़ियों में सहोरा गांव में स्थित है, गगन जी का टीला शिव मंदिर का घर है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A4%97%E0%A4%A8_%E0%A4%9C%E0%A5%80_%E0%A4%95%E0%A4%BE_%E0%A4%9F%E0%A5%80%E0%A4%B2%E0%A4%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "गगन जी का टीला, पंजाब के होशियारपुर की शिवालिक पहाड़ियों में सहोरा गांव में स्थित है, गगन जी का टीला शिव मंदिर का घर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A4%97%E0%A4%A8_%E0%A4%9C%E0%A5%80_%E0%A4%95%E0%A4%BE_%E0%A4%9F%E0%A5%80%E0%A4%B2%E0%A4%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sahib-medical-college-amritsar-amritsar",

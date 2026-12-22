@@ -1711,10 +1711,18 @@
     "latitude": 21.3136,
     "longitude": 81.639125,
     "summary_en": "Banjari Mata Mandir at Rawabhata along Bilaspur Road in northern Raipur is one of the most visited Shakta pilgrimage shrines in the state capital. Dedicated to Goddess Banjari Mata, the temple complex attracts thousands of devotees during Chaitra and Sharadiya Navratri, when Jyoti Kalash lamps are lit in devotion.",
-    "historical_claim": "Worship of Banjari Mata in Raipur reflects a longstanding eastern and central Indian Shakta tradition venerated by regional communities across Chhattisgarh and western Odisha.",
+    "historical_claim": "The temple at Raipur is dedicated to Banjari Mata.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Banjari_(deity)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple at Raipur is dedicated to Banjari Mata.",
+        "source_url": "https://en.wikipedia.org/wiki/Banjari_(deity)",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "iskon-raipur",

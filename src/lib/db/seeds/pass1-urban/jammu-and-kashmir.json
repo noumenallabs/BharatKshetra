@@ -323,6 +323,12 @@
         "source_url": "https://en.wikipedia.org/wiki/Amarnath_Temple",
         "retrieved_at": "2026-12-20T14:16:53Z",
         "snapshot_sha256": "fc8eb7a605f225a5a9964acc561faafeee63b161011ea57b5877523e2e5ef7f6"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "In 2011, the number reached a peak of over 6.3 lakh (630,000).",
+        "source_url": "https://en.wikipedia.org/wiki/Amarnath_Temple",
+        "retrieved_at": "2026-12-21T17:21:58Z"
       }
     ]
   },

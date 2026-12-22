@@ -330,10 +330,18 @@
     "latitude": 26.996389,
     "longitude": 91.896944,
     "summary_en": "Kamarkuchi Than is a historic Vaishnava shrine located at Kamarkuchi, approximately two kilometers from Barpeta Satra in Assam. Revered within the Ekasarana Namadharma tradition, the than preserves community congregational worship and kirtan traditions associated with Srimanta Sankardev.",
-    "historical_claim": "According to Assamese Vaishnava tradition recorded in Assamese Wikipedia and local accounts, Mahapurush Srimanta Sankardev resided at Kamarkuchi for one year during his ministry in the Barpeta region.",
+    "historical_claim": "কমাৰকুছি থান বৰপেটা সত্ৰৰ পৰা মাত্ৰ দুই কিলোমিটাৰ নিলগত কমাৰকুছি নামে ঠাইত অৱস্থিত।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%95%E0%A6%AE%E0%A6%BE%E0%A7%B0%E0%A6%95%E0%A7%81%E0%A6%9B%E0%A6%BF_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "কমাৰকুছি থান বৰপেটা সত্ৰৰ পৰা মাত্ৰ দুই কিলোমিটাৰ নিলগত কমাৰকুছি নামে ঠাইত অৱস্থিত।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%95%E0%A6%AE%E0%A6%BE%E0%A7%B0%E0%A6%95%E0%A7%81%E0%A6%9B%E0%A6%BF_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "govinda-temple-hojai-hojai",
@@ -431,10 +439,18 @@
     "latitude": 27.410707,
     "longitude": 94.19512,
     "summary_en": "Podumoni Than is a popular Shakta shrine situated about 25 kilometers north of Lakhimpur town adjacent to the Dulung Reserve Forest in Assam. Attracting thousands of devotees annually, the temple celebrates its foundation day every year on September 4 under a local management committee.",
-    "historical_claim": "According to Assamese Wikipedia records, the shrine was first established in 1951 as Mahamaya Sri Sri Podumoni Aai Than and formally founded in 1952, with the original sanctum preserved beside the newer structure.",
+    "historical_claim": "পদুমণি থান লখিমপুৰ জিলা ৰ উত্তৰ দিশত লখিমপুৰ চহৰ পৰা ২৫ কিলোমিটাৰ নিলগত অৱস্থিত।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AA%E0%A6%A6%E0%A7%81%E0%A6%AE%E0%A6%A3%E0%A6%BF_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "পদুমণি থান লখিমপুৰ জিলা ৰ উত্তৰ দিশত লখিমপুৰ চহৰ পৰা ২৫ কিলোমিটাৰ নিলগত অৱস্থিত।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AA%E0%A6%A6%E0%A7%81%E0%A6%AE%E0%A6%A3%E0%A6%BF_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sri-guru-singh-sabha-gopinath-nagar-kamrup-metropolitan",
@@ -583,10 +599,18 @@
     "latitude": 27.4728,
     "longitude": 94.912,
     "summary_en": "Sri Sri Koli Aai Thaan is a historic Vaishnava sacred site located in Chengamari Habi village under Rajbheta Panchayat in Dibrugarh district. Dedicated to Koli Aai, daughter of the Dibaru Satradhikar, the than follows the aniconic Assamese Vaishnava tradition without image worship.",
-    "historical_claim": "Assamese historical tradition records that Koli Aai assumed spiritual leadership of the Dihing Satra lineage in the absence of a male heir, and this than was established in her memory.",
+    "historical_claim": "টাই-আহোম বুৰঞ্জী মতে স্বৰ্গদেউ গৌৰীনাথ সিংহ ৰ ৰাজত্বকালত ১৭৮৭ খ্ৰীষ্টাব্দত ডিবৰুমুখৰ অমৰা তলিত আহোম আৰু মটকৰ মাজত এখন ৰণ হৈছিল।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%95%E0%A6%B2%E0%A6%BF_%E0%A6%86%E0%A6%87_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "টাই-আহোম বুৰঞ্জী মতে স্বৰ্গদেউ গৌৰীনাথ সিংহ ৰ ৰাজত্বকালত ১৭৮৭ খ্ৰীষ্টাব্দত ডিবৰুমুখৰ অমৰা তলিত আহোম আৰু মটকৰ মাজত এখন ৰণ হৈছিল।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%95%E0%A6%B2%E0%A6%BF_%E0%A6%86%E0%A6%87_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "chatrakar-devalaya-kamrup-metropolitan",
@@ -602,10 +626,18 @@
     "latitude": 26.195596,
     "longitude": 91.758471,
     "summary_en": "Chatrakar Devalaya is a historic Ahom-era temple complex situated atop an umbrella-shaped (chatrakar) hillock in Uzan Bazar, Guwahati. The complex houses three shrines with Lord Vishnu in the center, Lord Shiva to the right, and Goddess Mangalchandi to the left.",
-    "historical_claim": "Historical accounts recorded in Assamese Wikipedia state that the main Shiva and Vishnu shrines were constructed under Ahom king Swargadeo Kamaleswar Singha, while the adjoining Mangalchandi Devi shrine was built by Kaliabhomora Barphukan.",
+    "historical_claim": "ছত্ৰাকাৰ দেৱালয় ( ইংৰাজী: Chatrakar Devalaya ) অসম ৰ গুৱাহাটী ৰ উজান বজাৰ ত অৱস্থিত মন্দিৰ।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%9B%E0%A6%A4%E0%A7%8D%E0%A7%B0%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A7%B0_%E0%A6%A6%E0%A7%87%E0%A7%B1%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ছত্ৰাকাৰ দেৱালয় ( ইংৰাজী: Chatrakar Devalaya ) অসম ৰ গুৱাহাটী ৰ উজান বজাৰ ত অৱস্থিত মন্দিৰ।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%9B%E0%A6%A4%E0%A7%8D%E0%A7%B0%E0%A6%BE%E0%A6%95%E0%A6%BE%E0%A7%B0_%E0%A6%A6%E0%A7%87%E0%A7%B1%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "bagheswari-temple-bongaigaon-bongaigaon",
@@ -811,10 +843,18 @@
     "latitude": 26.777678,
     "longitude": 94.265539,
     "summary_en": "Hatigarh Siva Dewalaya is an Ahom-era Shiva temple situated about five miles from Jorhat town, roughly 300 meters south of the Assam Trunk Road. Revered by local Shaiva devotees, the shrine preserves late-18th-century Ahom royal religious patronage in the Jorhat region.",
-    "historical_claim": "Historical records cited in Assamese Wikipedia state that the foundation of Hatigarh Siva Doul was laid in 1786–1787 by Prime Minister Purnananda Burhagohain under the patronage of Ahom king Swargadeo Gaurinath Singha.",
+    "historical_claim": "আহোম স্বৰ্গদেউ গৌৰীনাথ সিংহৰ (১৭৮০-৯৫) দিনত মোৱামৰীয়া বিদ্ৰোহ তলে তলে চলি থাকোঁতে ১৭৮২ চনত মন্ত্ৰী ঘনশ্যাম বুঢ়াগোহাঁইৰ মৃত্যু হয়।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%B9%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A6%97%E0%A6%A1%E0%A6%BC_%E0%A6%B6%E0%A6%BF%E0%A7%B1%E0%A6%A6%27%E0%A6%B2",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "আহোম স্বৰ্গদেউ গৌৰীনাথ সিংহৰ (১৭৮০-৯৫) দিনত মোৱামৰীয়া বিদ্ৰোহ তলে তলে চলি থাকোঁতে ১৭৮২ চনত মন্ত্ৰী ঘনশ্যাম বুঢ়াগোহাঁইৰ মৃত্যু হয়।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%B9%E0%A6%BE%E0%A6%A4%E0%A7%80%E0%A6%97%E0%A6%A1%E0%A6%BC_%E0%A6%B6%E0%A6%BF%E0%A7%B1%E0%A6%A6%27%E0%A6%B2",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "burhi-gosani-devalaya-jorhat-jorhat",
@@ -1058,10 +1098,18 @@
     "latitude": 26.959101,
     "longitude": 94.621792,
     "summary_en": "Fakuwa Doul is a distinctive terraced brick pyramid-style Ahom monument located near Joysagar Tank in Sivasagar district. Protected as an Assam State Monument, the structure stands within the historic Joysagar temple complex and is associated with royal memorial and Holi (Phakuwa) traditions.",
-    "historical_claim": "According to historical accounts cited in Assamese Wikipedia, Fakuwa Doul was constructed around 1703–1704 by Ahom king Swargadeo Rudra Singha in memory of his mother Joymoti Kunwari.",
+    "historical_claim": "১৭০৩–১৭০৪ চনৰ আশে-পাশে স্বৰ্গদেউ ৰুদ্ৰসিংহই তেওঁৰ মাতৃ জয়মতী কুঁৱৰীৰ স্মৃতিত ইয়াক নিৰ্মাণ কৰাইছিল।",
     "evidence_level": "B",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AB%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A7%B1%E0%A6%BE_%E0%A6%A6%E0%A7%8C%E0%A6%B2%2C_%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%B8%E0%A6%BE%E0%A6%97%E0%A7%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১৭০৩–১৭০৪ চনৰ আশে-পাশে স্বৰ্গদেউ ৰুদ্ৰসিংহই তেওঁৰ মাতৃ জয়মতী কুঁৱৰীৰ স্মৃতিত ইয়াক নিৰ্মাণ কৰাইছিল।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AB%E0%A6%BE%E0%A6%95%E0%A7%81%E0%A7%B1%E0%A6%BE_%E0%A6%A6%E0%A7%8C%E0%A6%B2%2C_%E0%A6%9C%E0%A6%AF%E0%A6%BC%E0%A6%B8%E0%A6%BE%E0%A6%97%E0%A7%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ramkhapith-devalaya-sivasagar",
@@ -1077,10 +1125,18 @@
     "latitude": 26.996417,
     "longitude": 94.469024,
     "summary_en": "Ramkhapith Devalaya (Deoshal) is an ancient Shakta shrine situated at Deoghoria near Dikhowmukh in Sivasagar district. Locally revered alongside Kamakhya and Tamreswari as a sacred Shakti seat of Assam, it draws devotees for traditional Devi worship.",
-    "historical_claim": "While not enumerated in the classical 51 Shakti Pithas of the Puranas, scholar Biswanarayan Shastri associated Ramkhapith with the Dikkaravasini Pitha tradition of the Kalika Purana.",
+    "historical_claim": "ৰামখা দেৱালয়খন এতিয়াও সকলোৱে জাগ্ৰত বুলিয়েই অভিহিত কৰে আৰু অশোকাষ্টমী, দুৰ্গাষ্টমী, শিৱৰাত্ৰি ইত্যাদিসমূহত যোৱা আঢ়ৈশ বছৰৰো অধিক কাল হাজাৰ হাজাৰ ভক্তই পূজা অৰ্চনা নিয়মিতভাৱে কৰি আছে৷",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A7%B0%E0%A6%BE%E0%A6%AE%E0%A6%96%E0%A6%BE%E0%A6%AA%E0%A7%80%E0%A6%A0_%E0%A6%A6%E0%A7%87%E0%A6%93%E0%A6%B6%E0%A6%BE%E0%A6%B2",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ৰামখা দেৱালয়খন এতিয়াও সকলোৱে জাগ্ৰত বুলিয়েই অভিহিত কৰে আৰু অশোকাষ্টমী, দুৰ্গাষ্টমী, শিৱৰাত্ৰি ইত্যাদিসমূহত যোৱা আঢ়ৈশ বছৰৰো অধিক কাল হাজাৰ হাজাৰ ভক্তই পূজা অৰ্চনা নিয়মিতভাৱে কৰি আছে৷",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A7%B0%E0%A6%BE%E0%A6%AE%E0%A6%96%E0%A6%BE%E0%A6%AA%E0%A7%80%E0%A6%A0_%E0%A6%A6%E0%A7%87%E0%A6%93%E0%A6%B6%E0%A6%BE%E0%A6%B2",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "vasudeva-doul-sonitpur",
@@ -1096,10 +1152,18 @@
     "latitude": 26.863,
     "longitude": 93.7541,
     "summary_en": "Vasudeva Doul is an ancient Vaishnava brick temple situated in the Kalabari area of Gohpur subdivision in the historic Sonitpur–Biswanath region of Assam. Recognized for its medieval architectural heritage, the temple is protected by the Assam State Archaeology department.",
-    "historical_claim": "Designated as an Assam State Protected Monument under archaeological register number S-AS-94, Vasudeva Doul preserves historic Vaishnava temple architecture of northern Assam.",
+    "historical_claim": "বাসুদেৱ দৌল ( ইংৰাজী: Vasudev Doul; বাসুদেৱ দ'ল হিচাপেও উচ্চাৰিত) অসম ৰ বিশ্বনাথ জিলা ৰ গহপুৰ মহকুমাৰ অন্তৰ্গত কলাবাৰী অঞ্চলত অৱস্থিত এটি প্ৰাচীন দৌল (বা মন্দিৰ)।",
     "evidence_level": "B",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%81%E0%A6%A6%E0%A7%87%E0%A7%B1_%E0%A6%A6%E0%A7%8C%E0%A6%B2",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "বাসুদেৱ দৌল ( ইংৰাজী: Vasudev Doul; বাসুদেৱ দ'ল হিচাপেও উচ্চাৰিত) অসম ৰ বিশ্বনাথ জিলা ৰ গহপুৰ মহকুমাৰ অন্তৰ্গত কলাবাৰী অঞ্চলত অৱস্থিত এটি প্ৰাচীন দৌল (বা মন্দিৰ)।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AC%E0%A6%BE%E0%A6%B8%E0%A7%81%E0%A6%A6%E0%A7%87%E0%A7%B1_%E0%A6%A6%E0%A7%8C%E0%A6%B2",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shree-shyam-mandir-guwahati-guwahati",
@@ -1359,10 +1423,18 @@
     "latitude": 26.958468,
     "longitude": 93.798458,
     "summary_en": "Maghnowa Doul, also known as Phulbari Doul, is a historic Shakta temple standing on the bank of Maghnowa Beel east of the Pichala River in Phulbari village near Narayanpur, Lakhimpur district. Once a major center of Goddess Kali worship, the brick temple preserves ancient stone sculptures from the pre-Ahom period.",
-    "historical_claim": "Pre-Ahom stone sculptures found at the site attest to its early construction prior to Ahom rule, while Ahom Swargadeos later patronized the shrine; during the Burmese invasions, priests hid the principal Kali vigraha, which was subsequently enshrined at Borkalika Than.",
+    "historical_claim": "দ’লত লাগি থকা বুলনি ঘৰৰ পাৰ প্ৰায় ১২৫ হাত দূৰত ইটাৰ বেৰত লাগি থকা বাট চ’ৰাসহ মন্দিৰ প্ৰাংগণত সোমাবলৈ এখন মাত্ৰ দুৱাৰ আছে।",
     "evidence_level": "B",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AE%E0%A6%BE%E0%A6%98%E0%A6%A8%E0%A7%8B%E0%A7%B1%E0%A6%BE_%E0%A6%A6%E2%80%99%E0%A6%B2",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "দ’লত লাগি থকা বুলনি ঘৰৰ পাৰ প্ৰায় ১২৫ হাত দূৰত ইটাৰ বেৰত লাগি থকা বাট চ’ৰাসহ মন্দিৰ প্ৰাংগণত সোমাবলৈ এখন মাত্ৰ দুৱাৰ আছে।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AE%E0%A6%BE%E0%A6%98%E0%A6%A8%E0%A7%8B%E0%A7%B1%E0%A6%BE_%E0%A6%A6%E2%80%99%E0%A6%B2",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "da-parbatia-sonitpur",
@@ -1397,10 +1469,18 @@
     "latitude": 26.36,
     "longitude": 92.29,
     "summary_en": "Gupteswar Devalaya, also known as Singri Temple, is an ancient Shiva shrine nestled at the foothills of Singri Hill on the bank of the Brahmaputra River, about 11 kilometers from Dhekiajuli and 45 kilometers from Tezpur in Sonitpur district. It is a major Shaiva pilgrimage destination in northern Assam, especially during Maha Shivaratri.",
-    "historical_claim": "Identified with the Sringataka sacred site mentioned in the Kalika Purana, the temple is traditionally attributed to divine architect Vishwakarma and was later renovated and patronized by Ahom Swargadeos.",
+    "historical_claim": "গুপ্তেশ্বৰ দেৱালয় বা গুপ্তেশ্বৰ মন্দিৰ ( ইংৰাজী: Gupteswar Temple ) হৈছে অসম ৰ শোণিতপুৰ জিলা ৰ পশ্চিম প্ৰান্তত ঢেকীয়াজুলি চহৰৰ অৱস্থিত হিন্দু ধৰ্ম ৰ এক দেৱালয়।",
     "evidence_level": "B",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%97%E0%A7%81%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A7%B0_%E0%A6%A6%E0%A7%87%E0%A7%B1%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "গুপ্তেশ্বৰ দেৱালয় বা গুপ্তেশ্বৰ মন্দিৰ ( ইংৰাজী: Gupteswar Temple ) হৈছে অসম ৰ শোণিতপুৰ জিলা ৰ পশ্চিম প্ৰান্তত ঢেকীয়াজুলি চহৰৰ অৱস্থিত হিন্দু ধৰ্ম ৰ এক দেৱালয়।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%97%E0%A7%81%E0%A6%AA%E0%A7%8D%E0%A6%A4%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A7%B0_%E0%A6%A6%E0%A7%87%E0%A7%B1%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gorokhiya-doul-jorhat",
@@ -1416,10 +1496,18 @@
     "latitude": 26.540272,
     "longitude": 90.976604,
     "summary_en": "Gorokhiya Doul is an ancient devalaya located at Baligaon, about five kilometers north of Jorhat town in Assam. Distinctive for combining a traditional Namghar and Manikut alongside a 14-to-15-foot-tall termite-mound doul, the shrine is deeply revered by local devotees as a living sacred site.",
-    "historical_claim": "Although not directly mentioned in Ahom Buranjis, local oral tradition attributes the shrine's origin to cowherd boys (gorokhiya) who worshipped at a sand mound on the grazing fields of Baligaon.",
+    "historical_claim": "গৰখীয়া দ'ল বা গৰখীয়া দৌল, যোৰহাট নগৰৰ উত্তৰে প্ৰায় পাঁচ কিলোমিটাৰ আঁতৰৰ বালিগাঁৱত অৱস্থিত এখন প্ৰাচীন দেৱালয়।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%97%E0%A7%B0%E0%A6%96%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%A6%27%E0%A6%B2",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "গৰখীয়া দ'ল বা গৰখীয়া দৌল, যোৰহাট নগৰৰ উত্তৰে প্ৰায় পাঁচ কিলোমিটাৰ আঁতৰৰ বালিগাঁৱত অৱস্থিত এখন প্ৰাচীন দেৱালয়।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%97%E0%A7%B0%E0%A6%96%E0%A7%80%E0%A6%AF%E0%A6%BC%E0%A6%BE_%E0%A6%A6%27%E0%A6%B2",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gaurisagar-devidol-sivasagar",
@@ -1729,10 +1817,18 @@
     "latitude": 26.175958,
     "longitude": 91.76182,
     "summary_en": "Sri Sri Tetris Koti Dev Mandir is a hillock shrine situated in the Odalbakra–Kahilipara area near Narakasur Hill in Guwahati, Kamrup Metropolitan district. Dedicated to the traditional thirty-three koti Hindu deities, the temple has served as a local devotional landmark since the late twentieth century.",
-    "historical_claim": "According to Assamese Wikipedia accounts, the temple was formally established in 1973 following local traditions linked to the rocky Narakasur Hill area of Odalbakra village in 1964.",
+    "historical_claim": "ইয়াৰে বেটেলিয়ান সকলেই ১৯৭৩ চনত এই মন্দিৰ স্থাপন কৰি দিছিল।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%A4%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A7%B0%E0%A6%BF%E0%A6%B6_%E0%A6%95%E0%A7%8C%E0%A6%9F%E0%A6%BF_%E0%A6%A6%E0%A7%87%E0%A7%B1_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A7%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ইয়াৰে বেটেলিয়ান সকলেই ১৯৭৩ চনত এই মন্দিৰ স্থাপন কৰি দিছিল।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%A4%E0%A7%87%E0%A6%A4%E0%A7%8D%E0%A7%B0%E0%A6%BF%E0%A6%B6_%E0%A6%95%E0%A7%8C%E0%A6%9F%E0%A6%BF_%E0%A6%A6%E0%A7%87%E0%A7%B1_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A7%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "bileswar-temple-nalbari",
@@ -1966,10 +2062,18 @@
     "latitude": 26.149991,
     "longitude": 91.673936,
     "summary_en": "Sundarbori Namghar is a neighborhood Vaishnava prayer hall in the Sundarbori–Jalukbari area of western Guwahati. Following the Ekasarana Nama Dharma of Srimanta Sankardev, it serves local families for congregational prayers, Bhaona, and seasonal Vaishnava festivals.",
-    "historical_claim": "Documented in urban surveys of western Guwahati, Sundarbori Namghar preserves traditional Assamese congregational kirtan and community governance.",
+    "historical_claim": "He established the first Naamghar at Bordowa in Nagaon district.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Namghar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "He established the first Naamghar at Bordowa in Nagaon district.",
+        "source_url": "https://en.wikipedia.org/wiki/Namghar",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "nizarapur-nam-ghar-kamrup-metropolitan",
@@ -3500,10 +3604,18 @@
     "latitude": 26.4801,
     "longitude": 91.18886,
     "summary_en": "Sri Sri Parihareswar Devalaya is one of Assam's oldest and most historically significant Shaiva shrines, located in Dubi village about three kilometers from Pathsala in Bajali (formerly Barpeta) district. Renowned for its archaeological heritage and unbroken Shaiva worship, the devalaya attracts pilgrims across lower Assam.",
-    "historical_claim": "The 7th-century Dubi copper plate inscription issued by Kamarupa king Kumara Bhaskaravarman provides epigraphic evidence for the antiquity and royal patronage of the Parihareswar sacred complex.",
+    "historical_claim": "গুৱাহাটীৰ পৰা ইয়াৰ দূৰত্ব ১০৩ কিলোমিটাৰ পশ্চিমে আৰু বৰপেটা নগৰৰ পৰা ৩৭ কিলোমিটাৰ পূৱত।",
     "evidence_level": "A",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%B6%E0%A7%8D%E0%A7%B0%E0%A7%80%E0%A6%B6%E0%A7%8D%E0%A7%B0%E0%A7%80%E0%A6%AA%E0%A7%B0%E0%A6%BF%E0%A6%B9%E0%A7%B0%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A7%B0_%E0%A6%A6%E0%A7%87%E0%A7%B1%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "গুৱাহাটীৰ পৰা ইয়াৰ দূৰত্ব ১০৩ কিলোমিটাৰ পশ্চিমে আৰু বৰপেটা নগৰৰ পৰা ৩৭ কিলোমিটাৰ পূৱত।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%B6%E0%A7%8D%E0%A7%B0%E0%A7%80%E0%A6%B6%E0%A7%8D%E0%A7%B0%E0%A7%80%E0%A6%AA%E0%A7%B0%E0%A6%BF%E0%A6%B9%E0%A7%B0%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A7%B0_%E0%A6%A6%E0%A7%87%E0%A7%B1%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "basudev-than-lakhimpur",
@@ -3547,10 +3659,18 @@
     "latitude": 26.975294,
     "longitude": 94.141458,
     "summary_en": "Garamur Satra is one of the four royal Satras (Chari Raj Satra) of Assam, located on the Brahmaputra river island of Majuli. Originally formed by the union of Bor Garamur and Soru Garamur satras, it is famed for its grand Raas Mahotsav performances and preservation of Sattriya monastic heritage.",
-    "historical_claim": "Founded by Satradhikar Sri Sri Jayaharideva near the embankment (garh) built by Ahom king Pratap Singha, Garamur Satra holds third rank among Assam's four royal satras.",
+    "historical_claim": "১৮৩৬ চনত ডেভিদ স্কট ৰ ইস্তহাৰত সন্মতি নিদি ইংৰাজৰ আনুগত্য স্বীকাৰ নকৰাত সত্ৰৰ ২৪০০০ পুৰা লাখেৰাজ ভূমি বৃত্তি পৰিত্যাগ কৰিব লগা হয়।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%AE%E0%A7%82%E0%A7%B0_%E0%A6%B8%E0%A6%A4%E0%A7%8D%E0%A7%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১৮৩৬ চনত ডেভিদ স্কট ৰ ইস্তহাৰত সন্মতি নিদি ইংৰাজৰ আনুগত্য স্বীকাৰ নকৰাত সত্ৰৰ ২৪০০০ পুৰা লাখেৰাজ ভূমি বৃত্তি পৰিত্যাগ কৰিব লগা হয়।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%97%E0%A6%A1%E0%A6%BC%E0%A6%AE%E0%A7%82%E0%A7%B0_%E0%A6%B8%E0%A6%A4%E0%A7%8D%E0%A7%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "kamalabari-satra-majuli",
@@ -3566,10 +3686,18 @@
     "latitude": 26.947458,
     "longitude": 94.19809,
     "summary_en": "Kamalabari Satra is an eminent Vaishnava monastic center on Majuli island renowned across India for nurturing Sattriya classical dance, Borgeet music, and Assamese literary art. Over time its lineage branched into Mul, Uttar, Madhya, and Natun Kamalabari satras while remaining a cornerstone of Ekasarana devotion.",
-    "historical_claim": "According to Assamese Vaishnava biographies, Kamalabari Satra was founded by Badula Padma Ata (Kamalakanta Ata), a foremost disciple of Mahapurush Madhavdev commissioned to propagate Ekasarana Dharma in Upper Assam.",
+    "historical_claim": "কমলাবাৰী সত্ৰ মহাপুৰুষ মাধৱদেৱ ৰ প্ৰিয় শিষ্য বদুলা আতা ই প্ৰতিষ্ঠা কৰিছিল।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%95%E0%A6%AE%E0%A6%B2%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A7%B0%E0%A7%80_%E0%A6%B8%E0%A6%A4%E0%A7%8D%E0%A7%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "কমলাবাৰী সত্ৰ মহাপুৰুষ মাধৱদেৱ ৰ প্ৰিয় শিষ্য বদুলা আতা ই প্ৰতিষ্ঠা কৰিছিল।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%95%E0%A6%AE%E0%A6%B2%E0%A6%BE%E0%A6%AC%E0%A6%BE%E0%A7%B0%E0%A7%80_%E0%A6%B8%E0%A6%A4%E0%A7%8D%E0%A7%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "samaguri-satra-majuli",
@@ -3585,10 +3713,18 @@
     "latitude": 26.961256,
     "longitude": 94.264233,
     "summary_en": "Samaguri Satra is a celebrated Vaishnava monastic institution on Majuli island, world-famous for its living tradition of handmade bamboo-and-clay mukha (theatrical masks) used in Bhaona performances. Named after the cham tree under which it was established, the satra blends daily Vaishnava worship with devotional performing arts.",
-    "historical_claim": "Assamese historical records state that Samaguri Satra was founded in 1663 CE (1585 Saka) by Sri Sri Chakrapani, grandson of Srimanta Sankardev, under the patronage of Ahom king Swargadeo Chakradhwaj Singha.",
+    "historical_claim": "১৫৮৫ শকৰ অৰ্থাৎ ১৬৬৩ চনৰ ফাগুন মাহৰ শুক্লা চতুৰ্দশী তিথিত আহোম স্বৰ্গদেউ চক্ৰধ্বজ সিংহ ৰ পৃষ্ঠপোষকতাত শ্ৰীমন্ত শঙ্কৰদেৱ ৰ নাতি শ্ৰী শ্ৰী চক্ৰপাণিয়ে এই সত্ৰখন স্থাপন কৰিছিল।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%9A%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A7%81%E0%A7%B0%E0%A6%BF_%E0%A6%B8%E0%A6%A4%E0%A7%8D%E0%A7%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "১৫৮৫ শকৰ অৰ্থাৎ ১৬৬৩ চনৰ ফাগুন মাহৰ শুক্লা চতুৰ্দশী তিথিত আহোম স্বৰ্গদেউ চক্ৰধ্বজ সিংহ ৰ পৃষ্ঠপোষকতাত শ্ৰীমন্ত শঙ্কৰদেৱ ৰ নাতি শ্ৰী শ্ৰী চক্ৰপাণিয়ে এই সত্ৰখন স্থাপন কৰিছিল।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%9A%E0%A6%BE%E0%A6%AE%E0%A6%97%E0%A7%81%E0%A7%B0%E0%A6%BF_%E0%A6%B8%E0%A6%A4%E0%A7%8D%E0%A7%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ghuguha-doul-dhemaji",
@@ -3604,10 +3740,18 @@
     "latitude": 27.37,
     "longitude": 94.47,
     "summary_en": "Ghuguha Doul is a medieval Ahom-era brick temple located in Ghuguha village near Gogamukh in Dhemaji district. Protected as an Assam State Monument (S-AS-9), the temple stands as an important architectural remnant of Ahom royal patronage on the northern bank of the Brahmaputra.",
-    "historical_claim": "According to the Directorate of Archaeology, Assam (State Monument S-AS-9), Ghuguha Doul was built by Ahom king Swargadeo Siva Singha (1714–1744) in memory of his queen Ambika Devi.",
+    "historical_claim": "অসম পুৰাতত্ত্ব বিভাগৰ অনুসৰি এই দৌল আহোম ৰজা শিৱসিংহই (১৭১৪-১৭৪৪) নিজৰ ৰাণী অম্বিকা দেৱীৰ কাৰণে নিৰ্মাণ কৰিছিল।",
     "evidence_level": "B",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%98%E0%A7%81%E0%A6%97%E0%A7%81%E0%A6%B9%E0%A6%BE_%E0%A6%A6%E0%A7%8C%E0%A6%B2",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "অসম পুৰাতত্ত্ব বিভাগৰ অনুসৰি এই দৌল আহোম ৰজা শিৱসিংহই (১৭১৪-১৭৪৪) নিজৰ ৰাণী অম্বিকা দেৱীৰ কাৰণে নিৰ্মাণ কৰিছিল।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%98%E0%A7%81%E0%A6%97%E0%A7%81%E0%A6%B9%E0%A6%BE_%E0%A6%A6%E0%A7%8C%E0%A6%B2",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-surya-pahar-goalpara",
@@ -3721,10 +3865,18 @@
     "latitude": 26.2965,
     "longitude": 91.02996,
     "summary_en": "Patbausi Satra is a premier historic Vaishnava monastery and prayer complex located about two kilometres from Barpeta Satra in Barpeta district. Deeply venerated in the Ekasarana Nama Dharma tradition, it preserves sacred manuscripts, a traditional kirtanghar, and shrines associated with the life and literary legacy of Mahapurush Srimanta Sankardev.",
-    "historical_claim": "Assamese Vaishnava chronicles (Charit Puthis) documented on Assamese Wikipedia record that Mahapurush Srimanta Sankardev resided at Patbausi Satra for roughly nineteen years in the 16th century and composed many of his foundational devotional scriptures there.",
+    "historical_claim": "পাটবাউসী সত্ৰ ( ইংৰাজী: Paatbauxi Satra ) পাটবাউসী সত্ৰ বৰপেটা সত্ৰ ৰ পৰা দুই কিলোমিটাৰ আঁতৰৰ এখন বৈষ্ণৱ সত্ৰ।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AA%E0%A6%BE%E0%A6%9F%E0%A6%AC%E0%A6%BE%E0%A6%89%E0%A6%B8%E0%A7%80_%E0%A6%B8%E0%A6%A4%E0%A7%8D%E0%A7%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "পাটবাউসী সত্ৰ ( ইংৰাজী: Paatbauxi Satra ) পাটবাউসী সত্ৰ বৰপেটা সত্ৰ ৰ পৰা দুই কিলোমিটাৰ আঁতৰৰ এখন বৈষ্ণৱ সত্ৰ।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AA%E0%A6%BE%E0%A6%9F%E0%A6%AC%E0%A6%BE%E0%A6%89%E0%A6%B8%E0%A7%80_%E0%A6%B8%E0%A6%A4%E0%A7%8D%E0%A7%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sundaridiya-satra-barpeta",
@@ -3759,10 +3911,18 @@
     "latitude": 26.7773,
     "longitude": 93.31504,
     "summary_en": "Gangmou Than is a historic Vaishnava sacred site situated near the confluence of the Borgang and Brahmaputra rivers in the Bihali region of Biswanath district (formerly undivided Sonitpur). Revered by followers of the Ekasarana Nama Dharma, the than hosts daily prayers, Sankardev Tithi observances, and annual Vaishnava gatherings.",
-    "historical_claim": "According to the Bordowa Guru Charit cited on Assamese Wikipedia, Mahapurush Srimanta Sankardev arrived at Gangmou around 1438 Saka (1516 CE) during his travels and established the sacred than for propagating Vaishnavism.",
+    "historical_claim": "বৰদোৱা গুৰু চৰিত ৰ মতে তেওঁ আনুমানিক ১৪৩৮ শক অৰ্থাৎ ১৫১৬ চনত গাংমৌ থানলৈ আহিছিল।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%97%E0%A6%BE%E0%A6%82%E2%80%8D%E0%A6%AE%E0%A7%8C_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "বৰদোৱা গুৰু চৰিত ৰ মতে তেওঁ আনুমানিক ১৪৩৮ শক অৰ্থাৎ ১৫১৬ চনত গাংমৌ থানলৈ আহিছিল।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%97%E0%A6%BE%E0%A6%82%E2%80%8D%E0%A6%AE%E0%A7%8C_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "dodan-than-goalpara",
@@ -3778,10 +3938,18 @@
     "latitude": 26.02303,
     "longitude": 90.40211,
     "summary_en": "Sri Sri Rishi Ashrit Dodan Than is a revered sacred shrine situated at Baida, about 18 km from Agia in Goalpara district. Dedicated to Lord Shiva (venerated as Rishi by the Rabha community) alongside remembrance of legendary hero-king Dodan, the site hosts the famous annual Dodan Mela from Phagun Shukla Maha Ashtami to Ekadashi.",
-    "historical_claim": "Assamese Wikipedia records that the Rabha community has celebrated the Dodan Mela at Baida as a major annual cultural-religious festival since 1971, transitioning historically from Shakta rites to Vaishnava-influenced worship of Shiva (Rishi).",
+    "historical_claim": "অসমত বাস কৰা চীন-তিব্বতীয় মূলৰ এটা জনগোষ্ঠী হ'ল ৰাভা জনগোষ্ঠী৷ জনশ্ৰুতি অনুসৰি ৰাভাসকলৰ আদি ৰজা দ'দান৷ প্ৰবল পৰাক্ৰমী এই দ'দান ৰজা হেনো প্ৰথমে বাণ ৰজাৰ সেনাপতি আছিল৷ অৱশ্যে কোনো কোনোৰ মতে দ'দান বাণ ৰজা ৰ ভাগিনীয়েক আছিল৷ আন কোনোৱে আকৌ বাণ ৰজাৰ জ্যেষ্ঠ পুত্ৰ ইন্দ্ৰদমনকেই দ'দান বুলিও বিশ্বাস কৰে৷",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%A6%27%E0%A6%A6%E0%A6%BE%E0%A6%A8_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "অসমত বাস কৰা চীন-তিব্বতীয় মূলৰ এটা জনগোষ্ঠী হ'ল ৰাভা জনগোষ্ঠী৷ জনশ্ৰুতি অনুসৰি ৰাভাসকলৰ আদি ৰজা দ'দান৷ প্ৰবল পৰাক্ৰমী এই দ'দান ৰজা হেনো প্ৰথমে বাণ ৰজাৰ সেনাপতি আছিল৷ অৱশ্যে কোনো কোনোৰ মতে দ'দান বাণ ৰজা ৰ ভাগিনীয়েক আছিল৷ আন কোনোৱে আকৌ বাণ ৰজাৰ জ্যেষ্ঠ পুত্ৰ ইন্দ্ৰদমনকেই দ'দান বুলিও বিশ্বাস কৰে৷",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%A6%27%E0%A6%A6%E0%A6%BE%E0%A6%A8_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ranachandi-temple-khaspur-cachar",
@@ -4081,10 +4249,18 @@
     "latitude": 26.07727,
     "longitude": 91.60871,
     "summary_en": "Sri Sri Burhi Gosani (Durga Devi) Mandir is a historic Shakta temple situated at Patgaon on the western outskirts of Guwahati in the Rani region of Kamrup, Assam. Dedicated to Goddess Durga as Burhi Gosani, the shrine preserves royal-era Shakta worship traditions and draws large congregations during annual Durga Puja.",
-    "historical_claim": "According to Assamese Wikipedia and local tradition, the present temple was established in 1920 continuing the royal worship initiated on Lara Pahar by Raja Paramananda Singha, the last ruler of the Rani kingdom.",
+    "historical_claim": "শ্ৰীশ্ৰীবুঢ়ী গোঁসানী (দুৰ্গাদেৱী) মন্দিৰ গুৱাহাটী মহানগৰৰ পশ্চিম দিশৰ পাৰ্শ্বৱৰ্তী পাটগাঁওত অৱস্থিত৷ ১৯২০ চনত স্থাপন কৰা এই মন্দিৰত ৰাণী অঞ্চলৰ সজ্জনপাৰাৰ ৰজাদিনীয়া পৰম্পৰাৰে পূজা অৰ্চনা কৰা হয়৷ ৰাণীৰাজ্যৰ শেষ ৰজা পৰমানন্দ সিংহই “লাৰা পাহাৰ’’ত শ্ৰীশ্ৰীবুঢ়ী গোঁসানীৰ পূজা আৰম্ভ কৰিছিল আৰু কালক্ৰমত এই ৰাইজৰ হাতলৈ আহে৷",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%B6%E0%A7%8D%E0%A7%B0%E0%A7%80%E0%A6%B6%E0%A7%8D%E0%A7%B0%E0%A7%80%E0%A6%AC%E0%A7%81%E0%A6%A2%E0%A6%BC%E0%A7%80_%E0%A6%97%E0%A7%8B%E0%A6%81%E0%A6%B8%E0%A6%BE%E0%A6%A8%E0%A7%80_(%E0%A6%A6%E0%A7%81%E0%A7%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A7%B1%E0%A7%80)_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A7%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "শ্ৰীশ্ৰীবুঢ়ী গোঁসানী (দুৰ্গাদেৱী) মন্দিৰ গুৱাহাটী মহানগৰৰ পশ্চিম দিশৰ পাৰ্শ্বৱৰ্তী পাটগাঁওত অৱস্থিত৷ ১৯২০ চনত স্থাপন কৰা এই মন্দিৰত ৰাণী অঞ্চলৰ সজ্জনপাৰাৰ ৰজাদিনীয়া পৰম্পৰাৰে পূজা অৰ্চনা কৰা হয়৷ ৰাণীৰাজ্যৰ শেষ ৰজা পৰমানন্দ সিংহই “লাৰা পাহাৰ’’ত শ্ৰীশ্ৰীবুঢ়ী গোঁসানীৰ পূজা আৰম্ভ কৰিছিল আৰু কালক্ৰমত এই ৰাইজৰ হাতলৈ আহে৷",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%B6%E0%A7%8D%E0%A7%B0%E0%A7%80%E0%A6%B6%E0%A7%8D%E0%A7%B0%E0%A7%80%E0%A6%AC%E0%A7%81%E0%A6%A2%E0%A6%BC%E0%A7%80_%E0%A6%97%E0%A7%8B%E0%A6%81%E0%A6%B8%E0%A6%BE%E0%A6%A8%E0%A7%80_(%E0%A6%A6%E0%A7%81%E0%A7%B0%E0%A7%8D%E0%A6%97%E0%A6%BE%E0%A6%A6%E0%A7%87%E0%A7%B1%E0%A7%80)_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A7%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "khowang-haldhibari-nagar-than-dibrugarh",
@@ -4138,10 +4314,18 @@
     "latitude": 27.34,
     "longitude": 94.423,
     "summary_en": "Manipuri Aai Gosani Than is a traditional Shakta shrine in the Bordoloni–Ghilamara borderlands of Dhemaji and Lakhimpur districts in Upper Assam. Venerating the Mother Goddess as Aai Gosani, the shrine maintains two historic branches and attracts regional devotees for seasonal offerings and community festivals.",
-    "historical_claim": "Documented on Assamese Wikipedia and Wikidata (Q125899461) as a historic two-branch Shakta than rooted in the Bordoloni area of Dhemaji district.",
+    "historical_claim": "তাৰে প্ৰাচীন শাখাটো, ধেমাজি জিলা ৰ বৰদলনি অঞ্চলৰ দেওবাৰী বাণ গাঁৱত অৱস্থিত।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AE%E0%A6%A3%E0%A6%BF%E0%A6%AA%E0%A7%81%E0%A7%B0%E0%A7%80_%E0%A6%86%E0%A6%87_%E0%A6%97%E0%A7%8B%E0%A6%B8%E0%A6%BE%E0%A6%81%E0%A6%A8%E0%A7%80_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "তাৰে প্ৰাচীন শাখাটো, ধেমাজি জিলা ৰ বৰদলনি অঞ্চলৰ দেওবাৰী বাণ গাঁৱত অৱস্থিত।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AE%E0%A6%A3%E0%A6%BF%E0%A6%AA%E0%A7%81%E0%A7%B0%E0%A7%80_%E0%A6%86%E0%A6%87_%E0%A6%97%E0%A7%8B%E0%A6%B8%E0%A6%BE%E0%A6%81%E0%A6%A8%E0%A7%80_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "howly-raas-mandir-barpeta",
@@ -4271,10 +4455,18 @@
     "latitude": 26.735886,
     "longitude": 92.913069,
     "summary_en": "Burhagosain Devalaya, also known as Nandikeshwar Devalaya, is a historic Shaiva temple at Nandikeshwar village near Jamugurihat in Sonitpur district, Assam. Revered throughout the Naduar region, the shrine attracts large numbers of pilgrims during Maha Shivaratri and traditional Assamese religious festivals.",
-    "historical_claim": "Assamese historical records attribute the construction of Burhagosain Devalaya at Nandikeshwar to the Ahom period under the patronage of Swargadeo Rudra Singha.",
+    "historical_claim": "পিছত ১৬৮৭ খ্ৰীষ্টাব্দত শিৱ সিংহ ই এই দেৱালয়খন পুনৰ নিৰ্মাণ কৰোৱায়।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AC%E0%A7%81%E0%A6%A2%E0%A6%BC%E0%A6%BE_%E0%A6%97%E0%A7%8B%E0%A6%81%E0%A6%B8%E0%A6%BE%E0%A6%87_%E0%A6%A6%E0%A7%87%E0%A7%B1%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "পিছত ১৬৮৭ খ্ৰীষ্টাব্দত শিৱ সিংহ ই এই দেৱালয়খন পুনৰ নিৰ্মাণ কৰোৱায়।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AC%E0%A7%81%E0%A6%A2%E0%A6%BC%E0%A6%BE_%E0%A6%97%E0%A7%8B%E0%A6%81%E0%A6%B8%E0%A6%BE%E0%A6%87_%E0%A6%A6%E0%A7%87%E0%A7%B1%E0%A6%BE%E0%A6%B2%E0%A6%AF%E0%A6%BC",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "bishwanath-sivalinga-rock-shrine-biswanath",
@@ -4356,10 +4548,18 @@
     "latitude": 26.949379,
     "longitude": 94.198971,
     "summary_en": "Sri Sri Bengenaati Satra is a prominent historic Ekasarana Vaishnava monastery located in central Majuli, the Brahmaputra river island of Assam. Belonging to the Purusha Samhati order, the satra preserves rare Ahom-era royal artifacts, manuscripts, and traditional Sattriya devotional practices.",
-    "historical_claim": "According to Assamese satra chronicles documented on Assamese Wikipedia, Bengenaati Satra of the Purusha Samhati was established in 1653 CE by Muraridev, grandson of Srimanta Sankardev's lineage.",
+    "historical_claim": "পুৰুষ সংহতিৰ অন্তৰ্গত এই সত্ৰখনি ১৬৫৩ খ্ৰীঃত মুৰাৰীদেৱে প্ৰতিষ্ঠা কৰিছিল।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AC%E0%A7%87%E0%A6%99%E0%A7%87%E0%A6%A8%E0%A6%BE%E0%A6%86%E0%A6%9F%E0%A7%80_%E0%A6%B8%E0%A6%A4%E0%A7%8D%E0%A7%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "পুৰুষ সংহতিৰ অন্তৰ্গত এই সত্ৰখনি ১৬৫৩ খ্ৰীঃত মুৰাৰীদেৱে প্ৰতিষ্ঠা কৰিছিল।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AC%E0%A7%87%E0%A6%99%E0%A7%87%E0%A6%A8%E0%A6%BE%E0%A6%86%E0%A6%9F%E0%A7%80_%E0%A6%B8%E0%A6%A4%E0%A7%8D%E0%A7%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "sri-sri-bhogpur-satra-majuli",
@@ -4375,10 +4575,18 @@
     "latitude": 26.95318,
     "longitude": 94.207155,
     "summary_en": "Sri Sri Bhogpur Satra is a historic Ekasarana Vaishnava monastic center situated in central Majuli river island, Assam. Spanning traditional namghar prayer halls and resident bhakat quarters, the satra maintains classical Assamese naam-prasanga, Bhaona theatre, and Raas festival traditions.",
-    "historical_claim": "According to Assamese satra tradition recorded on Assamese Wikipedia, Bhogpur Satra traces its founding to 1450 Saka (1528 CE) under Mahapurush Srimanta Sankardev.",
+    "historical_claim": "এই সত্ৰ প্ৰতিষ্ঠা কৰিছিল ১৪৫০শকত(ইংৰাজী ১৫২৮ চনত)মহাপুৰুষ শ্ৰীমন্ত শংকৰদেৱে।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AD%E0%A7%8B%E0%A6%97%E0%A6%AA%E0%A7%81%E0%A7%B0_%E0%A6%B8%E0%A6%A4%E0%A7%8D%E0%A7%B0",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "এই সত্ৰ প্ৰতিষ্ঠা কৰিছিল ১৪৫০শকত(ইংৰাজী ১৫২৮ চনত)মহাপুৰুষ শ্ৰীমন্ত শংকৰদেৱে।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AD%E0%A7%8B%E0%A6%97%E0%A6%AA%E0%A7%81%E0%A7%B0_%E0%A6%B8%E0%A6%A4%E0%A7%8D%E0%A7%B0",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "uttar-kamalabari-satra-majuli",
@@ -4432,10 +4640,18 @@
     "latitude": 26.039653,
     "longitude": 90.146135,
     "summary_en": "Bura-Buri Than is a revered riverside Shaiva–Shakta pilgrimage shrine on the southern bank of the Brahmaputra in eastern Dhubri district, Assam, near Jaleswar. Centered on two sacred boulders worshipped as Lord Mahadeva Shiva (Bura) and Goddess Parvati (Buri), the shrine hosts a major annual puja and mela on Chaitra Sankranti.",
-    "historical_claim": "Documented on Assamese Wikipedia and geocoded on Wikimedia Commons as an ancient folk-Puranic Shiva–Parvati shrine of undivided Goalpara (now eastern Dhubri district).",
+    "historical_claim": "উদ্ধৃতিৰ প্ৰয়োজনীয়তা এইবাবেই যে ৱিকিপিডিয়াত ব্যক্তিগত গৱেষণালব্ধ তথ্য গ্ৰহণযোগ্য নহয়, যদিহে ই কোনো নিৰ্ভৰযোগ্য উৎসৰ পৰা আহৰণ কৰা নহয়।",
     "evidence_level": "C",
     "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AC%E0%A7%81%E0%A6%A2%E0%A6%BC%E0%A6%BE-%E0%A6%AC%E0%A7%81%E0%A6%A2%E0%A6%BC%E0%A7%80_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "উদ্ধৃতিৰ প্ৰয়োজনীয়তা এইবাবেই যে ৱিকিপিডিয়াত ব্যক্তিগত গৱেষণালব্ধ তথ্য গ্ৰহণযোগ্য নহয়, যদিহে ই কোনো নিৰ্ভৰযোগ্য উৎসৰ পৰা আহৰণ কৰা নহয়।",
+        "source_url": "https://as.wikipedia.org/wiki/%E0%A6%AC%E0%A7%81%E0%A6%A2%E0%A6%BC%E0%A6%BE-%E0%A6%AC%E0%A7%81%E0%A6%A2%E0%A6%BC%E0%A7%80_%E0%A6%A5%E0%A6%BE%E0%A6%A8",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "ramakrishna-mission-ashrama-guwahati",
