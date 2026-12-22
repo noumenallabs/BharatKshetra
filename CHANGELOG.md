@@ -1,3 +1,10 @@
+# [1.8.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.7.0...v1.8.0) (2026-12-22)
+
+
+### Features
+
+* add name_local and name_local_lang across ingest, search, and UI ([#125](https://github.com/noumenallabs/BharatKshetra/issues/125)) ([9d585c2](https://github.com/noumenallabs/BharatKshetra/commit/9d585c2ae706bc9ae26f970f1471215ddd621257))
+
 # [1.7.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.6.0...v1.7.0) (2026-12-22)
 
 
