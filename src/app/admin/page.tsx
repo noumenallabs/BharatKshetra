@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo } from "react";
+import React from "react";
 import Link from "next/link";
 import { useAdmin } from "@/lib/admin/admin-context";
 import { InlineFeedbackBanner } from "@/components/feedback/InlineFeedbackBanner";
@@ -21,10 +21,12 @@ export default function AdminDashboardPage() {
   const {
     stats,
     auditLogs,
-    temples,
     allStates,
+    statsError,
+    statsLoading,
     templesError,
     templesLoading,
+    refreshStats,
     refreshTemples,
   } = useAdmin();
 
@@ -32,7 +34,7 @@ export default function AdminDashboardPage() {
     {
       label: "Total Temples",
       value: stats.totalTemples.toLocaleString("en-IN"),
-      subtext: `${stats.publishedTemples.toLocaleString("en-IN")} published • ${stats.draftTemples.toLocaleString("en-IN")} loaded drafts`,
+      subtext: `${stats.publishedTemples.toLocaleString("en-IN")} published • ${stats.draftTemples.toLocaleString("en-IN")} drafts`,
       icon: Landmark,
       iconClass: "text-accent",
       href: "/admin/temples",
@@ -99,28 +101,10 @@ export default function AdminDashboardPage() {
     },
   ];
 
-  // Pan-India state coverage summary derived from loaded catalog and states list
-  const stateCoverage = useMemo(() => {
-    const counts = new Map<string, { total: number; published: number }>();
-    for (const t of temples) {
-      const key = t.stateSlug || "unassigned";
-      const cur = counts.get(key) || { total: 0, published: 0 };
-      cur.total += 1;
-      if (t.status === "published") cur.published += 1;
-      counts.set(key, cur);
-    }
-
-    const nameBySlug = new Map(allStates.map((s) => [s.slug, s.name]));
-    return Array.from(counts.entries())
-      .map(([slug, c]) => ({
-        slug,
-        name: nameBySlug.get(slug) || slug.replace(/-/g, " "),
-        total: c.total,
-        published: c.published,
-      }))
-      .sort((a, b) => b.total - a.total)
-      .slice(0, 6);
-  }, [temples, allStates]);
+  // Pan-India state coverage ranked by database totals from /api/v1/admin/stats
+  const stateCoverage = stats.stateCoverage.slice(0, 6);
+  const dashboardError = statsError || templesError;
+  const dashboardLoading = statsLoading || templesLoading;
 
   const publishedPercent =
     stats.totalTemples > 0
@@ -178,12 +162,15 @@ export default function AdminDashboardPage() {
       </div>
 
       {/* Inline Server Load Error Banner */}
-      {templesError && (
+      {dashboardError && (
         <InlineFeedbackBanner
           variant="error"
-          message={`Unable to load live catalog metrics: ${templesError}`}
-          actionLabel={templesLoading ? "Retrying…" : "Retry"}
-          onAction={() => refreshTemples("all", "")}
+          message={`Unable to load live catalog metrics: ${dashboardError}`}
+          actionLabel={dashboardLoading ? "Retrying…" : "Retry"}
+          onAction={() => {
+            void refreshStats();
+            if (templesError) refreshTemples({});
+          }}
         />
       )}
 
@@ -342,7 +329,7 @@ export default function AdminDashboardPage() {
 
           {stateCoverage.length === 0 ? (
             <div className="p-6 text-center rounded-sm bg-surface-alt border border-border text-[13px] text-text-muted">
-              {templesLoading
+              {statsLoading
                 ? "Loading regional catalog breakdown…"
                 : "No state coverage data loaded yet."}
             </div>
@@ -351,7 +338,7 @@ export default function AdminDashboardPage() {
               {stateCoverage.map((st) => (
                 <Link
                   key={st.slug}
-                  href="/admin/temples"
+                  href={`/admin/temples?state=${encodeURIComponent(st.slug)}`}
                   className="flex items-center justify-between px-3.5 py-2.5 rounded-sm bg-surface-alt border border-border border-l-4 border-l-accent no-underline text-inherit hover:border-border-strong transition-colors"
                 >
                   <div>
@@ -359,11 +346,11 @@ export default function AdminDashboardPage() {
                       {st.name}
                     </strong>
                     <div className="text-[11px] text-text-muted">
-                      {st.published} published in current review page
+                      {st.published.toLocaleString("en-IN")} published
                     </div>
                   </div>
                   <span className="text-xs font-bold text-text-primary px-2.5 py-1 rounded-full bg-surface border border-border">
-                    {st.total} loaded
+                    {st.total.toLocaleString("en-IN")} temples
                   </span>
                 </Link>
               ))}

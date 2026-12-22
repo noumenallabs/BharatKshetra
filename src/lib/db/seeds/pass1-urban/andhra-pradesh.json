@@ -1609,10 +1609,18 @@
     "latitude": 16.541267,
     "longitude": 81.535086,
     "summary_en": "One of the five Pancharama Kshetras, located at Gunupudi in Bhimavaram and uniquely housing shrines for both Shiva (Someswara) and Annapurna on two levels beside a sacred temple tank (Chandra Pushkarini). Devotees revere the swayambhu Shiva Lingam for its traditional association with Chandra (the Moon god), said to shift hues with the lunar cycle. Maha Shivaratri and Devi Navaratri are celebrated grandly.",
-    "historical_claim": "Traditionally attributed to the Eastern Chalukya period (9th–10th century CE) under Chalukya Bhima I, with later architectural additions from medieval coastal Andhra dynasties.",
-    "evidence_level": "C",
+    "historical_claim": "Recognized as one of the five Pancharama Kshetras sacred to Shiva and listed among the centrally protected monuments of national importance.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Somarama",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Somarama is one of the five Pancharama Kshetras that are sacred to the Hindu god Shiva . The temple is located in Bhimavaram of West Godavari district in the Indian state of Andhra Pradesh . [ 1 ] It is one of the centrally protected monuments of national importance .",
+        "source_url": "https://en.wikipedia.org/wiki/Somarama",
+        "retrieved_at": "2026-12-20T09:16:47Z"
+      }
+    ]
   },
   {
     "slug": "amararama-amaravathi-mandal",
@@ -1704,10 +1712,18 @@
     "latitude": 13.56756,
     "longitude": 78.46317,
     "summary_en": "Perched atop a scenic hillock near Madanapalle and Punganur in Annamayya district, Sri Boyakonda Gangamma Temple is a major Shakti pilgrimage centre attracting devotees from Andhra Pradesh, Karnataka, and Tamil Nadu. Pilgrims traditionally consult the goddess through flower-oracle (pula prasad) rituals and celebrate annual jatara festivals with great devotion.",
-    "historical_claim": "Local historical tradition associates the hill shrine with Boya chieftains who sought the goddess's protection during medieval conflicts, and the temple is now managed by the Andhra Pradesh Endowments Department.",
-    "evidence_level": "C",
+    "historical_claim": "Taken over by the Endowments Department of Andhra Pradesh in 1990.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Boyakonda_Gangamma",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Gangamma temple was taken over by Endowments Department of Andhra Pradesh in 1990.",
+        "source_url": "https://en.wikipedia.org/wiki/Boyakonda_Gangamma",
+        "retrieved_at": "2026-12-20T09:16:47Z"
+      }
+    ]
   },
   {
     "slug": "kanaka-durga-temple-vijayawada",
@@ -1913,10 +1929,18 @@
     "latitude": 14.918394,
     "longitude": 78.01004,
     "summary_en": "Bugga Ramalingeswara temple is a shiva and Rama temples complex in Anantapur District, Andhra Pradesh.",
-    "historical_claim": "Documented Hindu temple in Tadpatri mandal, Andhra Pradesh with Wikipedia and Wikidata (Q17280929) records.",
-    "evidence_level": "B",
+    "historical_claim": "Built between 1490 and 1509 by Pemmasani Ramalinga Nayudu I, a chieftain of the Gutti-Gandikota region during the reign of the Vijayanagara Empire.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bugga_Ramalingeswara_Swamy_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built between 1490 and 1509 by Pemmasani Ramalinga Nayudu I , a chieftain of the Gutti - Gandikota region during the reign of the Vijayanagara Empire .",
+        "source_url": "https://en.wikipedia.org/wiki/Bugga_Ramalingeswara_Swamy_Temple",
+        "retrieved_at": "2026-12-20T09:16:48Z"
+      }
+    ]
   },
   {
     "slug": "talupulamma-lova-tuni-mandal",
@@ -2065,10 +2089,18 @@
     "latitude": 13.8018,
     "longitude": 77.6096,
     "summary_en": "Built atop the low tortoise-shaped Kurmasaila hillock at Lepakshi, this 16th-century Vijayanagara masterpiece is renowned for its exquisite ceiling murals, carved granite pillars including the famous hanging pillar, and a colossal monolithic Nagalinga. Nearby stands the monumental Lepakshi Nandi carved from a single granite boulder. The temple is on UNESCO's Tentative World Heritage List.",
-    "historical_claim": "Constructed in the 1530s under Vijayanagara emperor Achyuta Deva Raya by the brothers Virupanna and Viranna, as recorded in temple inscriptions and architectural accounts.",
+    "historical_claim": "Built in 1530 AD by brothers Virupanna and Viranna, courtiers under the Vijayanagar Empire during the reign of King Achyuta Deva Raya at Penukonda.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Veerabhadra_Temple,_Lepakshi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in 1530 AD (1540 AD is also mentioned [ 4 ] ) by Virupanna and Viranna, brothers who were courtiers under the Vijayanagar Empire during the reign of King Achyuta Deva Raya , at Penukonda .",
+        "source_url": "https://en.wikipedia.org/wiki/Veerabhadra_Temple,_Lepakshi",
+        "retrieved_at": "2026-12-20T09:16:48Z"
+      }
+    ]
   },
   {
     "slug": "parasuramesvara-temple-yerpedu-mandal",
@@ -7841,10 +7873,18 @@
     "latitude": 14.851,
     "longitude": 78.3837,
     "summary_en": "Ancient urban Vaishnava temple in Jammalamadugu near Proddatur, hosting subsidiary shrines for Anjaneya along with a Kalyana Mandapam and Goshala.",
-    "historical_claim": "Named after its traditional founder Narapuraiah and brought under Tirumala Tirupati Devasthanams administration in October 2008 following Pancharatra Agama rituals.",
+    "historical_claim": "According to temple history, the temple derives its name from Narapuraiah, a devotee of Venkateswara who constructed it.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Narapura_Venkateswara_Temple,_Jammalamadugu",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the temple history, the temple derives its name from Narapuraiah, a devotee of Venkateswara, who constructed this temple based on what he considered the deity's wishes.",
+        "source_url": "https://en.wikipedia.org/wiki/Narapura_Venkateswara_Temple,_Jammalamadugu",
+        "retrieved_at": "2026-12-20T09:16:49Z"
+      }
+    ]
   },
   {
     "slug": "vasavi-kanyaka-parameswari-temple-proddatur",
@@ -15197,6 +15237,139 @@
     "historical_claim": "Documented in Wikipedia as the traditional Kambagiri Swamy Hindu temple situated in Kunukuntla village of Owk mandal in Nandyal district, Andhra Pradesh.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kambagiri_Swamy_temple",
+    "official_url": null
+  },
+  {
+    "slug": "kamalasambnashwara-swamy-temple-ysr-kadapa",
+    "name_en": "Kamalasambnashwara Swamy Temple",
+    "name_local": null,
+    "state_slug": "andhra-pradesh",
+    "district_slug": "ysr-kadapa",
+    "locality_en": "YSR Kadapa",
+    "presiding_deity": "Kamalasambnashwara (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 14.595069,
+    "longitude": 78.760731,
+    "summary_en": "Kamalasambnashwara Swamy Temple is a Shaiva shrine in YSR Kadapa district of Andhra Pradesh.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q17350565",
+    "official_url": null
+  },
+  {
+    "slug": "trikoteswara-swamy-temple-ysr-kadapa",
+    "name_en": "Trikoteswara Swamy Temple",
+    "name_local": null,
+    "state_slug": "andhra-pradesh",
+    "district_slug": "ysr-kadapa",
+    "locality_en": "YSR Kadapa",
+    "presiding_deity": "Trikoteswara (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 14.595883,
+    "longitude": 78.756477,
+    "summary_en": "Dedicated to Shiva as Trikoteswara, this rural Hindu temple stands in YSR Kadapa district, Andhra Pradesh.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q17350664",
+    "official_url": null
+  },
+  {
+    "slug": "vaidhyanadha-swamy-temple-ysr-kadapa",
+    "name_en": "Vaidhyanadha Swamy Temple",
+    "name_local": null,
+    "state_slug": "andhra-pradesh",
+    "district_slug": "ysr-kadapa",
+    "locality_en": "YSR Kadapa",
+    "presiding_deity": "Vaidhyanadha (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 14.59572,
+    "longitude": 78.756716,
+    "summary_en": "Situated in YSR Kadapa district, Vaidhyanadha Swamy Temple is a local Shaiva place of worship in Andhra Pradesh.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q17350708",
+    "official_url": null
+  },
+  {
+    "slug": "vigneswara-swamy-temple-ysr-kadapa",
+    "name_en": "Vigneswara Swamy Temple",
+    "name_local": null,
+    "state_slug": "andhra-pradesh",
+    "district_slug": "ysr-kadapa",
+    "locality_en": "YSR Kadapa",
+    "presiding_deity": "Vigneswara (Ganesha)",
+    "tradition": "ganapatya",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 14.645448,
+    "longitude": 78.470308,
+    "summary_en": "A regional Ganapatya shrine honouring Vigneswara (Ganesha) in the YSR Kadapa district of Andhra Pradesh.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q17351012",
+    "official_url": null
+  },
+  {
+    "slug": "old-vishnu-temples-peddanudiyam",
+    "name_en": "Old Vishnu Temples, Peddanudiyam",
+    "name_local": null,
+    "state_slug": "andhra-pradesh",
+    "district_slug": "ysr-kadapa",
+    "locality_en": "Peddanudiyam",
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 15.014361,
+    "longitude": 78.449655,
+    "summary_en": "Peddanudiyam in YSR Kadapa district is home to these Vaishnava shrines dedicated to Vishnu.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q17351094",
+    "official_url": null
+  },
+  {
+    "slug": "bhimeshwara-swamy-temple-ysr-kadapa",
+    "name_en": "Bhimeshwara Swamy Temple",
+    "name_local": null,
+    "state_slug": "andhra-pradesh",
+    "district_slug": "ysr-kadapa",
+    "locality_en": "YSR Kadapa",
+    "presiding_deity": "Bhimeshwara (Shiva)",
+    "tradition": "shaiva",
+    "setting": "rural",
+    "prominence": "local",
+    "latitude": 14.595923,
+    "longitude": 78.756781,
+    "summary_en": "Worshippers visit Bhimeshwara Swamy Temple in YSR Kadapa district for darshan of Shiva as Bhimeshwara.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q17284858",
+    "official_url": null
+  },
+  {
+    "slug": "chennakesava-temple-pushpagiri",
+    "name_en": "Chennakesava Temple, Pushpagiri",
+    "name_local": null,
+    "state_slug": "andhra-pradesh",
+    "district_slug": "ysr-kadapa",
+    "locality_en": "Pushpagiri",
+    "presiding_deity": "Chennakesava (Vishnu)",
+    "tradition": "vaishnava",
+    "setting": "hill",
+    "prominence": "standard",
+    "latitude": 14.594358,
+    "longitude": 78.760824,
+    "summary_en": "Located at Pushpagiri in YSR Kadapa district, this Vaishnava temple is consecrated to Chennakesava, a form of Vishnu.",
+    "historical_claim": null,
+    "evidence_level": "B",
+    "source_url": "https://www.wikidata.org/wiki/Q117793116",
     "official_url": null
   }
 ]

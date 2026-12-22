@@ -10,6 +10,15 @@ import {
   type ReactNode,
 } from "react";
 
+import { GAZETTEER_INPUT_CLASS } from "./input";
+
+const DEFAULT_COMBOBOX_INPUT_CLASS = `${GAZETTEER_INPUT_CLASS} h-12 px-4 py-2.5`;
+const DEFAULT_COMBOBOX_LISTBOX_CLASS =
+  "absolute left-0 right-0 z-[var(--z-popover-dropdown)] mt-1.5 w-full max-h-72 overflow-y-auto rounded-[4px] border border-border bg-surface divide-y divide-border";
+const DEFAULT_COMBOBOX_OPTION_CLASS =
+  "min-h-[var(--touch-target-min)] px-4 py-2.5 cursor-pointer transition-colors duration-150 hover:bg-surface-alt";
+const DEFAULT_COMBOBOX_ACTIVE_OPTION_CLASS = "bg-surface-alt";
+
 export type ComboboxNavKey = "ArrowDown" | "ArrowUp" | "Home" | "End";
 
 /**
@@ -193,6 +202,32 @@ export function Combobox<T>({
     }
   };
 
+  const resolvedInputClass = [
+    DEFAULT_COMBOBOX_INPUT_CLASS,
+    leadingIcon ? "pl-10" : undefined,
+    inputClassName,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const resolvedListboxClass = [
+    DEFAULT_COMBOBOX_LISTBOX_CLASS,
+    listboxClassName,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  const resolvedOptionClass = [DEFAULT_COMBOBOX_OPTION_CLASS, optionClassName]
+    .filter(Boolean)
+    .join(" ");
+
+  const resolvedActiveOptionClass = [
+    DEFAULT_COMBOBOX_ACTIVE_OPTION_CLASS,
+    activeOptionClassName,
+  ]
+    .filter(Boolean)
+    .join(" ");
+
   return (
     <div
       className={className ? `relative ${className}` : "relative"}
@@ -221,7 +256,7 @@ export function Combobox<T>({
           onKeyDown={handleKeyDown}
           placeholder={placeholder}
           required={required}
-          className={inputClassName}
+          className={resolvedInputClass}
           style={inputStyle}
         />
       </div>
@@ -231,23 +266,19 @@ export function Combobox<T>({
           id={listboxId}
           role="listbox"
           aria-label={listboxLabel}
-          className={listboxClassName}
+          className={resolvedListboxClass}
           style={listboxStyle}
         >
           {loading ? (
-            <div
-              role="status"
-              className="px-3 py-2.5 text-sm"
-              style={{ color: "var(--color-text-secondary)" }}
-            >
+            <div role="status" className="px-4 py-2.5 text-sm text-text-muted">
               {loadingText}
             </div>
           ) : items.length > 0 ? (
             items.map((item, index) => {
               const active = index === resolvedActiveIndex;
               const optClass = [
-                optionClassName,
-                active ? activeOptionClassName : undefined,
+                resolvedOptionClass,
+                active ? resolvedActiveOptionClass : undefined,
               ]
                 .filter(Boolean)
                 .join(" ");
@@ -273,11 +304,7 @@ export function Combobox<T>({
               );
             })
           ) : emptyText ? (
-            <div
-              role="status"
-              className="px-3 py-2.5 text-sm"
-              style={{ color: "var(--color-text-secondary)" }}
-            >
+            <div role="status" className="px-4 py-2.5 text-sm text-text-muted">
               {emptyText}
             </div>
           ) : null}

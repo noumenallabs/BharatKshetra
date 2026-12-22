@@ -1,0 +1,48 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-sans);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.compact {
+  padding: 2px 8px;
+  font-size: 11.5px;
+  line-height: 1.35;
+}
+
+.open {
+  background: var(--color-status-verified-wash);
+  color: var(--color-status-verified);
+}
+
+.opensSoon {
+  background: var(--color-surface-alt);
+  color: var(--color-text-primary);
+  border: 1px solid var(--color-border);
+}
+
+.closed {
+  background: var(--color-surface-alt);
+  color: var(--color-text-secondary);
+}
+
+.caution {
+  background: var(--color-status-unverified-wash);
+  color: var(--color-accent-brass);
+}
+
+.unverified {
+  background: var(--color-surface-alt);
+  color: var(--color-text-muted);
+}

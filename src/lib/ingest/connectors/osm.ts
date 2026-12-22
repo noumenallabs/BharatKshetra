@@ -2,6 +2,9 @@ import type { Connector, RawRecord, NormalizedPatch, FetchSession } from "../con
 import { isLicenseAllowed } from "../registry";
 import { hasProcessed, payloadChecksum } from "../idempotency";
 import { requireIndiaState } from "../india-states";
+import { createModuleLogger } from "../../logger";
+
+const log = createModuleLogger("ingest:osm");
 
 // ── Overpass OSM Mirror Pool ────────────────────────────────────────────────
 const OVERPASS_MIRRORS = [
@@ -269,11 +272,13 @@ export const osmConnector: Connector = {
         // move on. Bounded loss, never silent, never a stall.
         cursor.truncated = true;
         try {
-          const { logStructured } = await import("../../observability/telemetry");
-          logStructured("WARN", "ingest osm cell truncated at max depth", {
-            connector: "osm",
-            bbox: cell.b,
-          });
+          log.warn(
+            {
+              connector: "osm",
+              bbox: cell.b,
+            },
+            "ingest osm cell truncated at max depth",
+          );
         } catch {}
         cursor.idx++;
         commit({ ...cursor });

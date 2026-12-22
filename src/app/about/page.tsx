@@ -42,9 +42,9 @@ function AboutPage() {
   return (
     <div className="w-full bg-canvas text-text-primary">
       {/* Header */}
-      <section className="w-full bg-surface border-b border-border py-12 md:py-16">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 text-xs font-semibold rounded-[4px] border border-border-hover bg-surface-alt text-accent">
+      <section className="w-full bg-surface border-b border-border py-12 md:py-14">
+        <div className="max-w-[680px] mx-auto px-4 sm:px-6 space-y-5">
+          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 text-caption font-medium rounded-[4px] border border-border-hover bg-accent-soft text-accent">
             <Landmark size={14} />
             <span lang={language === "te" ? "te" : undefined}>
               {language === "te"
@@ -55,7 +55,7 @@ function AboutPage() {
 
           <h1
             lang={language === "te" ? "te" : undefined}
-            className={`text-3xl sm:text-4xl md:text-5xl font-normal tracking-tight text-text-primary ${
+            className={`text-display font-normal tracking-[-0.015em] text-text-primary ${
               language === "te" ? "font-sacred" : "font-display"
             }`}
           >
@@ -66,7 +66,7 @@ function AboutPage() {
 
           <p
             lang={language === "te" ? "te" : undefined}
-            className="text-base sm:text-lg leading-relaxed text-text-muted"
+            className="text-lead leading-relaxed text-text-muted"
           >
             {language === "te"
               ? "భారతదేశ ఆలయ వారసత్వాన్ని భౌగోళిక విస్తృతి, శిలా శాసనాలు, శిల్పకళ మరియు జీవించే ఆచారాల ద్వారా స్పష్టంగా అర్థం చేసుకోవడానికి రూపొందించబడిన ఆధునిక సాంస్కృతిక వేదిక."
@@ -76,12 +76,14 @@ function AboutPage() {
       </section>
 
       {/* Main Content */}
-      <section className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12 text-sm leading-relaxed text-text-muted">
+      <section className="max-w-[680px] mx-auto px-4 sm:px-6 py-12 space-y-12 text-body-lg text-text-muted">
         {/* Mission Statement */}
-        <div className="space-y-4">
+        <div className="space-y-5">
           <h2
             lang={language === "te" ? "te" : undefined}
-            className="text-xl font-bold text-text-primary"
+            className={`text-h2 font-normal text-text-primary ${
+              language === "te" ? "font-sacred" : "font-display"
+            }`}
           >
             {language === "te"
               ? "మా లక్ష్యం (Our Mission)"
@@ -106,26 +108,28 @@ function AboutPage() {
         <div className="space-y-6">
           <h2
             lang={language === "te" ? "te" : undefined}
-            className="text-xl font-bold text-text-primary"
+            className={`text-h2 font-normal text-text-primary ${
+              language === "te" ? "font-sacred" : "font-display"
+            }`}
           >
             {language === "te"
               ? "ప్రాథమిక సూత్రాలు (Core Principles)"
               : "Foundational Principles"}
           </h2>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
             {principles.map((p, idx) => (
               <div
                 key={idx}
-                className="p-4 sm:p-5 rounded-none border border-border bg-surface space-y-2"
+                className="p-5 sm:p-6 rounded-none border border-border bg-surface space-y-2.5"
               >
                 <h3
                   lang={language === "te" ? "te" : undefined}
-                  className="font-bold text-sm text-text-primary"
+                  className="font-semibold text-body text-text-primary"
                 >
                   {language === "te" ? p.titleTe : p.title}
                 </h3>
-                <p className="text-xs leading-relaxed">{p.desc}</p>
+                <p className="text-body text-text-muted">{p.desc}</p>
               </div>
             ))}
           </div>
@@ -134,17 +138,19 @@ function AboutPage() {
         {/* Evidence & Sources Approach */}
         <div className="p-6 rounded-none border border-border-hover bg-surface-alt space-y-3">
           <div className="flex items-center gap-2">
-            <ScrollText size={18} className="text-accent" />
+            <ScrollText size={18} className="text-accent shrink-0" />
             <h3
               lang={language === "te" ? "te" : undefined}
-              className="font-bold text-base text-text-primary"
+              className={`text-h3 font-normal text-text-primary ${
+                language === "te" ? "font-sacred" : "font-display"
+              }`}
             >
               {language === "te"
                 ? "శాసన ఆధారాల ప్రాధాన్యత"
                 : "The Primacy of Epigraphy"}
             </h3>
           </div>
-          <p className="text-xs sm:text-sm leading-relaxed text-text-muted">
+          <p className="text-body-lg text-text-muted">
             Our historical claims are cross-referenced against authoritative
             compilations including the Archaeological Survey of India&apos;s{" "}
             <em>South Indian Inscriptions</em>, <em>Epigraphia Andhrica</em>,
@@ -155,7 +161,7 @@ function AboutPage() {
           <div className="pt-2">
             <Link
               href="/methodology"
-              className="inline-flex items-center gap-1 text-xs font-bold text-accent hover:text-accent-strong hover:underline"
+              className="inline-flex items-center gap-1 text-small font-semibold text-accent hover:text-accent-strong hover:underline"
             >
               <span>Read Full Academic Methodology →</span>
             </Link>
@@ -166,7 +172,9 @@ function AboutPage() {
         <div className="space-y-4">
           <h2
             lang={language === "te" ? "te" : undefined}
-            className="text-xl font-bold text-text-primary"
+            className={`text-h2 font-normal text-text-primary ${
+              language === "te" ? "font-sacred" : "font-display"
+            }`}
           >
             {language === "te"
               ? "పరిశోధనలో పాల్గొనండి"
@@ -183,7 +191,7 @@ function AboutPage() {
           <div className="pt-2">
             <Link
               href="/corrections"
-              className="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-bold rounded-[4px] bg-accent hover:bg-accent-strong text-surface transition-colors"
+              className="inline-flex items-center gap-2 px-4 py-2.5 text-small font-semibold rounded-[4px] bg-accent hover:bg-accent-strong text-surface transition-colors"
             >
               <HeartHandshake size={15} />
               <span>

@@ -86,6 +86,12 @@ paths:
           }
         - { name: bbox, in: query, schema: { type: string } }
         - {
+            name: openNow,
+            in: query,
+            description: "When true, returns only published temples whose verified, non-expired schedules have an active Asia/Kolkata (IST) opening window at request time.",
+            schema: { type: boolean },
+          }
+        - {
             name: near,
             in: query,
             description: "Reference point as decimal degrees 'lat,lng' (lat -90..90, lng -180..180), e.g. 16.074,78.8683. When present, each item gains distanceKm and the default ordering is distance ascending. Invalid values return a 400 VALIDATION_ERROR. Temples without a point location are excluded.",
@@ -174,6 +180,7 @@ paths:
               },
           }
         - { name: setting, in: query, schema: { type: string } }
+        - { name: tradition, in: query, schema: { type: string } }
         - { name: state, in: query, schema: { type: string } }
         - {
             name: cursor,
@@ -228,11 +235,58 @@ paths:
           }
         "400": { $ref: "#/components/responses/ValidationError" }
         "429": { $ref: "#/components/responses/RateLimited" }
+  /api/v1/admin/stats:
+    get:
+      summary: Catalog-wide editorial status counts and per-state coverage (admin, audit:view)
+      responses:
+        "200": { description: Catalog stats }
+        "401": { $ref: "#/components/responses/Unauthorized" }
+        "403": { $ref: "#/components/responses/Forbidden" }
+  /api/v1/corrections/{id}:
+    get:
+      summary: Get public review status of a correction or missing-temple submission
+      parameters:
+        - {
+            name: id,
+            in: path,
+            required: true,
+            schema: { type: string, format: uuid },
+          }
+      responses:
+        "200":
+          description: Public submission status (no contributor or reviewer PII)
+          headers: { x-request-id: { schema: { type: string } } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/CorrectionStatusResponse" }
+        "400": { $ref: "#/components/responses/ValidationError" }
+        "404": { $ref: "#/components/responses/NotFound" }
+        "429": { $ref: "#/components/responses/RateLimited" }
   /api/v1/admin/temples:
     get:
-      summary: List drafts (admin, audit:view)
+      summary: List temples with server-side filters and cursor pagination (admin, audit:view)
+      parameters:
+        - { name: stateSlug, in: query, schema: { type: string } }
+        - { name: districtSlug, in: query, schema: { type: string } }
+        - { name: status, in: query, schema: { type: string } }
+        - { name: deity, in: query, schema: { type: string } }
+        - { name: tradition, in: query, schema: { type: string } }
+        - { name: search, in: query, schema: { type: string } }
+        - {
+            name: sortBy,
+            in: query,
+            schema: { type: string, enum: [name, district, century, updated] },
+          }
+        - {
+            name: sortOrder,
+            in: query,
+            schema: { type: string, enum: [asc, desc] },
+          }
+        - { name: cursor, in: query, schema: { type: string } }
+        - { name: limit, in: query, schema: { type: integer, maximum: 500 } }
       responses:
         {
+          "200": { description: Filtered temple page },
           "401": { $ref: "#/components/responses/Unauthorized" },
           "403": { $ref: "#/components/responses/Forbidden" },
         }
@@ -402,11 +456,42 @@ components:
                 logistics,
                 architecture,
                 coordinates,
+                missing_temple,
                 other,
               ],
           }
         proposedChanges: { type: string, minLength: 10 }
         sourceReferences: { type: string }
+        missingTemple:
+          type: object
+          required: [state, district]
+          properties:
+            state: { type: string }
+            district: { type: string }
+            latitude: { type: number, minimum: -90, maximum: 90 }
+            longitude: { type: number, minimum: -180, maximum: 180 }
+            primaryDeity: { type: string }
+            photoReference:
+              type: object
+              required: [url, credit]
+              properties:
+                url: { type: string, format: uri }
+                license: { type: string, default: "CC BY-SA 4.0" }
+                credit: { type: string }
+    CorrectionStatusResponse:
+      type: object
+      required: [id, status, templeName, category, submittedAt, reviewedAt]
+      properties:
+        id: { type: string, format: uuid }
+        status:
+          type: string
+          enum: [pending, in_review, approved, rejected]
+        templeName: { type: string }
+        category: { type: string }
+        submittedAt: { type: string, format: date-time }
+        reviewedAt:
+          type: [string, "null"]
+          format: date-time
     PublishBody:
       type: object
       required: [reason]

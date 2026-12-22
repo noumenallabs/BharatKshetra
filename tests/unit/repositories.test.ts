@@ -1,6 +1,7 @@
 import { describe, it, before, after } from "node:test";
 import assert from "node:assert";
 import { getDb, closeDb } from "@/lib/db";
+import type { Filters } from "@/lib/domain/schemas";
 import { geographyRepository } from "@/lib/repositories/geography-repository";
 import { templeRepository } from "@/lib/repositories/temple-repository";
 import { publicCatalogService } from "@/lib/services/public-catalog-service";
@@ -135,6 +136,54 @@ describe("Repository read paths (seeded DB)", () => {
       "te"
     );
     assert.ok(te, "te locale resolves");
+  });
+
+  it("listDistricts and listPublishedTemples share tradition, setting, and facility filter parity", async (t) => {
+    if (needDb(t)) return;
+    if (!stateId) {
+      const s = (await geographyRepository.getStateBySlug("andhra-pradesh")) as { id: string };
+      stateId = s.id;
+    }
+
+    const filterCases: Filters[] = [
+      { tradition: ["shiva"], setting: [], facility: [] },
+      { tradition: [], setting: ["hill"], facility: [] },
+      { tradition: [], setting: [], facility: ["annadanam"] },
+      { tradition: ["shiva"], setting: ["hill"], facility: ["annadanam"] },
+    ];
+
+    for (const filters of filterCases) {
+      const [districts, temples] = await Promise.all([
+        geographyRepository.listDistricts(stateId, filters),
+        templeRepository.listPublishedTemples(stateId, {
+          ...filters,
+          limit: 100,
+        }),
+      ]);
+
+      assert.ok(Array.isArray(districts));
+      assert.ok(Array.isArray(temples.items));
+
+      const districtTotal = districts.reduce((sum, d) => sum + d.templeCount, 0);
+      assert.strictEqual(
+        districtTotal,
+        temples.total,
+        `district templeCount sum should match listPublishedTemples total for ${JSON.stringify(filters)}`
+      );
+
+      const matchedDistrictSlugs = new Set(
+        districts.filter((d) => d.hasMatch).map((d) => d.slug)
+      );
+      for (const temple of temples.items) {
+        const districtSlug = (temple as { districtSlug?: string }).districtSlug;
+        if (districtSlug) {
+          assert.ok(
+            matchedDistrictSlugs.has(districtSlug),
+            `district ${districtSlug} returned by listPublishedTemples should be marked hasMatch in listDistricts`
+          );
+        }
+      }
+    }
   });
 
   it("geography boundary GeoJSON + service listRoutes/getSavedTemples read paths", async (t) => {

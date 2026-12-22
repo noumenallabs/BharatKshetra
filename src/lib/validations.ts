@@ -1,5 +1,12 @@
 import { z } from "zod";
 
+const UUID_RE =
+  /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+export function isUuid(value: string): boolean {
+  return UUID_RE.test(value);
+}
+
 // Bilingual Text Schema
 export const bilingualTextSchema = z.object({
   en: z.string().min(1, "English text is required"),
@@ -84,13 +91,21 @@ export const settingIconEnum = z.enum([
   "compass",
 ]);
 
-export const templeStatusEnum = z.enum(["published", "draft", "review", "archived"]);
+export const templeStatusEnum = z.enum([
+  "published",
+  "draft",
+  "review",
+  "archived",
+]);
 export const templeProminenceEnum = z.enum(["flagship", "standard"]);
 
 // Create / Update Temple Schema
 export const templeSchema = z.object({
   id: z.string().optional(),
-  slug: z.string().min(1, "Slug is required").regex(/^[a-z0-9-]+$/, "Slug must be lowercase alphanumeric with hyphens"),
+  slug: z
+    .string()
+    .min(1, "Slug is required")
+    .regex(/^[a-z0-9-]+$/, "Slug must be lowercase alphanumeric with hyphens"),
   name: bilingualTextSchema,
   locality: bilingualTextSchema,
   primaryDeity: z.string().min(1, "Primary deity is required"),
@@ -109,11 +124,15 @@ export const templeSchema = z.object({
   setting: templeSettingEnum,
   settingIcon: settingIconEnum,
   coordinates: coordinatesSchema,
-  sthalaPurana: z.string().min(10, "Sthala purana must be at least 10 characters"),
+  sthalaPurana: z
+    .string()
+    .min(10, "Sthala purana must be at least 10 characters"),
   sthalaPuranaTe: z.string().optional(),
   overview: z.string().min(10, "Overview must be at least 10 characters"),
   overviewTe: z.string().optional(),
-  architecturalHighlights: z.array(z.string()).min(1, "At least one architectural highlight is required"),
+  architecturalHighlights: z
+    .array(z.string())
+    .min(1, "At least one architectural highlight is required"),
   epigraphicalRecords: z.array(epigraphicalRecordSchema).default([]),
   festivals: z.array(festivalSchema).default([]),
   logistics: logisticsSchema,
@@ -130,7 +149,11 @@ export const templeSchema = z.object({
 export const updateTempleSchema = templeSchema.partial().omit({ id: true });
 
 // District Schema
-export const geographicalRegionEnum = z.enum(["Coastal Andhra", "Rayalaseema", "Uttarandhra"]);
+export const geographicalRegionEnum = z.enum([
+  "Coastal Andhra",
+  "Rayalaseema",
+  "Uttarandhra",
+]);
 
 export const districtSchema = z.object({
   id: z.string().optional(),
@@ -171,7 +194,9 @@ export const pilgrimageRouteSchema = z.object({
   descriptionTe: z.string().optional(),
   theme: z.string().min(1),
   geographicSpan: z.string().min(1),
-  waypoints: z.array(routeWaypointSchema).min(2, "Routes require at least 2 waypoints"),
+  waypoints: z
+    .array(routeWaypointSchema)
+    .min(2, "Routes require at least 2 waypoints"),
   totalDistanceKm: z.number().positive(),
   estimatedDays: z.number().positive(),
   transportAdvice: z.string().optional(),
@@ -179,7 +204,9 @@ export const pilgrimageRouteSchema = z.object({
   isFeatured: z.boolean().optional().default(false),
 });
 
-export const updatePilgrimageRouteSchema = pilgrimageRouteSchema.partial().omit({ id: true });
+export const updatePilgrimageRouteSchema = pilgrimageRouteSchema
+  .partial()
+  .omit({ id: true });
 
 // Source Citation Schema
 export const sourceCitationTypeEnum = z.enum([
@@ -203,49 +230,85 @@ export const sourceCitationSchema = z.object({
 });
 
 // Correction Submission Schema
-export const correctionCategoryEnum = z.enum([
+const correctionCategoryEnum = z.enum([
   "sthala_purana",
   "epigraphy",
   "logistics",
   "architecture",
   "coordinates",
+  "missing_temple",
   "other",
 ]);
 
-export const correctionStatusEnum = z.enum(["pending", "approved", "rejected", "in_review"]);
+const correctionStatusEnum = z.enum([
+  "pending",
+  "approved",
+  "rejected",
+  "in_review",
+]);
 
-export const correctionSubmissionSchema = z.object({
-  consentGiven: z.boolean().optional(),
-  captchaToken: z.string().max(2048).optional(),
-  templeId: z.string().optional(),
-  templeSlug: z.string().optional(),
-  templeName: z.string().min(1, "Temple name is required"),
-  submittedBy: z.string().min(1, "Your name is required"),
-  email: z.string().email("Valid email address is required"),
-  category: correctionCategoryEnum,
-  proposedChanges: z.string().min(10, "Proposed changes must be at least 10 characters"),
-  sourceReferences: z.string().optional(),
+export const missingTemplePhotoReferenceSchema = z.object({
+  url: z.string().url("Photo reference must be a valid URL"),
+  license: z.string().min(1).default("CC BY-SA 4.0"),
+  credit: z
+    .string()
+    .min(
+      1,
+      "Photo credit / attribution is required when attaching a photo URL",
+    ),
 });
+
+export const missingTempleDetailsSchema = z.object({
+  state: z.string().min(1, "State is required"),
+  district: z.string().min(1, "District is required"),
+  latitude: z
+    .number()
+    .min(-90, "Latitude must be between -90 and 90")
+    .max(90, "Latitude must be between -90 and 90")
+    .optional(),
+  longitude: z
+    .number()
+    .min(-180, "Longitude must be between -180 and 180")
+    .max(180, "Longitude must be between -180 and 180")
+    .optional(),
+  primaryDeity: z.string().max(200).optional(),
+  photoReference: missingTemplePhotoReferenceSchema.optional(),
+});
+
+export const correctionSubmissionSchema = z
+  .object({
+    consentGiven: z.boolean().optional(),
+    captchaToken: z.string().max(2048).optional(),
+    templeId: z.string().optional(),
+    templeSlug: z.string().optional(),
+    templeName: z.string().min(1, "Temple name is required"),
+    submittedBy: z.string().min(1, "Your name is required"),
+    email: z.string().email("Valid email address is required"),
+    category: correctionCategoryEnum,
+    proposedChanges: z
+      .string()
+      .min(10, "Proposed changes must be at least 10 characters"),
+    sourceReferences: z.string().optional(),
+    missingTemple: missingTempleDetailsSchema.optional(),
+  })
+  .superRefine((data, ctx) => {
+    if (data.missingTemple) {
+      const hasLat = data.missingTemple.latitude !== undefined;
+      const hasLng = data.missingTemple.longitude !== undefined;
+      if (hasLat !== hasLng) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          path: ["missingTemple", hasLat ? "longitude" : "latitude"],
+          message:
+            "Provide both latitude and longitude together, or leave both blank.",
+        });
+      }
+    }
+  });
 
 export const updateCorrectionSchema = z.object({
   status: correctionStatusEnum,
   notes: z.string().optional(),
-});
-
-// Media Item Schema
-export const mediaItemSchema = z.object({
-  id: z.string().optional(),
-  title: z.string().min(1),
-  url: z.string().min(1),
-  type: z.enum(["photo", "floor_plan", "inscription_photo", "diagram"]),
-  templeId: z.string().optional(),
-  templeName: z.string().optional(),
-  districtSlug: z.string().optional(),
-  license: z.string().default("CC BY-SA 4.0"),
-  credit: z.string().min(1),
-  tags: z.array(z.string()).default([]),
-  width: z.number().optional(),
-  height: z.number().optional(),
 });
 
 export const templeFilterQuerySchema = z.object({
@@ -255,21 +318,53 @@ export const templeFilterQuerySchema = z.object({
   district: z.string().optional(),
   deity: z.string().optional(),
   tradition: z.preprocess(
-    (v) => (v === undefined || v === null ? undefined : Array.isArray(v) ? v : typeof v === "string" ? [v] : v),
-    z.array(z.string()).optional()
+    (v) =>
+      v === undefined || v === null
+        ? undefined
+        : Array.isArray(v)
+          ? v
+          : typeof v === "string"
+            ? [v]
+            : v,
+    z.array(z.string()).optional(),
   ),
   dynasty: z.string().optional(),
   architecture: z.string().optional(),
   tag: z.string().optional(),
   setting: z.preprocess(
-    (v) => (v === undefined || v === null ? undefined : Array.isArray(v) ? v : typeof v === "string" ? [v] : v),
-    z.array(z.string()).optional()
+    (v) =>
+      v === undefined || v === null
+        ? undefined
+        : Array.isArray(v)
+          ? v
+          : typeof v === "string"
+            ? [v]
+            : v,
+    z.array(z.string()).optional(),
   ),
   facility: z.preprocess(
-    (v) => (v === undefined || v === null ? undefined : Array.isArray(v) ? v : typeof v === "string" ? [v] : v),
-    z.array(z.string()).optional()
+    (v) =>
+      v === undefined || v === null
+        ? undefined
+        : Array.isArray(v)
+          ? v
+          : typeof v === "string"
+            ? [v]
+            : v,
+    z.array(z.string()).optional(),
   ),
   bbox: z.string().optional(),
+  openNow: z.preprocess(
+    (v) =>
+      v === undefined || v === null || v === ""
+        ? undefined
+        : v === true || v === "true"
+          ? true
+          : v === false || v === "false"
+            ? false
+            : v,
+    z.boolean().optional(),
+  ),
   cursor: z.string().optional(),
   status: templeStatusEnum.optional(),
   prominence: templeProminenceEnum.optional(),
@@ -278,18 +373,18 @@ export const templeFilterQuerySchema = z.object({
     .transform((val) => val === "true")
     .optional(),
   sort: z
-    .enum(["name", "recently-reviewed", "prominence", "centuryCe", "district", "recent", "distance"])
+    .enum([
+      "name",
+      "recently-reviewed",
+      "prominence",
+      "centuryCe",
+      "district",
+      "recent",
+      "distance",
+    ])
     .optional()
     .default("name"),
   order: z.enum(["asc", "desc"]).optional().default("asc"),
   page: z.coerce.number().int().min(1).optional().default(1),
   limit: z.coerce.number().int().min(1).max(100).optional().default(20),
-});
-
-export const searchQuerySchema = z.object({
-  state: z.string().optional(),
-  stateSlug: z.string().optional(),
-  q: z.string().min(1, "Search query 'q' cannot be empty"),
-  locale: z.enum(["en", "te"]).optional().default("en"),
-  limit: z.coerce.number().int().min(1).max(50).optional().default(10),
 });

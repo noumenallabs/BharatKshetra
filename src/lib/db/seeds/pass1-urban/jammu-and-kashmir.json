@@ -51,10 +51,19 @@
     "latitude": 32.7304,
     "longitude": 74.8623,
     "summary_en": "Sprawling seven-shrine Dogra temple complex in central Jammu dedicated to Lord Rama, with gold-plated spires and Ramayana murals.",
-    "historical_claim": "Construction began in 1835 under Maharaja Gulab Singh and was completed by his son Maharaja Ranbir Singh in 1860.",
+    "historical_claim": "Raghunath Temple was constructed by the first Dogra ruler Maharaja Gulab Singh in the year 1835 and later his son Maharaja Ranbir Singh got it completed in the year 1860 during Dogra rule. The temple has many gods in its complex of shrines, but the presiding deity is Rama – also known as Raghunath, an Avatar of Vishnu.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Raghunath_Temple",
-    "official_url": "https://jammu.nic.in/tourist-place/raghunath-temple-jammu/"
+    "official_url": "https://jammu.nic.in/tourist-place/raghunath-temple-jammu/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Raghunath Temple was constructed by the first Dogra ruler Maharaja Gulab Singh in the year 1835 and later his son Maharaja Ranbir Singh got it completed in the year 1860 during Dogra rule. [ 1 ] The temple has many gods in its complex of shrines, but the presiding deity is Rama – also known as Raghunath, an Avatar of Vishnu .",
+        "source_url": "https://en.wikipedia.org/wiki/Raghunath_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "bef5e59ab3fd4c0c992086b79b1fdb11ae3865e699490ad64a11481302887da1"
+      }
+    ]
   },
   {
     "slug": "ranbireshwar-temple-jammu",
@@ -70,10 +79,19 @@
     "latitude": 32.7348,
     "longitude": 74.8643,
     "summary_en": "Monumental Dogra-era Shiva temple in Jammu enshrining an 8-foot black-stone lingam, 12 crystal lingams, and myriad Narmada lingams.",
-    "historical_claim": "Built in 1883 by Dogra ruler Maharaja Ranbir Singh overlooking the Parade Ground and Secretariat in Jammu.",
-    "evidence_level": "B",
+    "historical_claim": "The biggest Shiva temple in north India, Ranbireshwar Temple is one of the prime attractions in the picturesque Jammu city.",
+    "evidence_level": "A",
     "source_url": "https://www.jktdc.co.in/Ranbireshwar-Temple.aspx",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The biggest Shiva temple in north India, Ranbireshwar Temple is one of the prime attractions in the picturesque Jammu city.",
+        "source_url": "https://www.jktdc.co.in/Ranbireshwar-Temple.aspx",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "8d2d3463a878081202aec60b89f1779647984d16e5c96d953b8bb330b53b89fb"
+      }
+    ]
   },
   {
     "slug": "bawe-wali-mata-bahu-fort-jammu",
@@ -146,10 +164,19 @@
     "latitude": 34.0789,
     "longitude": 74.8436,
     "summary_en": "ASI-protected stone Shiva temple crowning Gopadri Hill 300 m above Srinagar, revered as Kashmir's oldest surviving temple site.",
-    "historical_claim": "Recorded as Jyeshteshwara in Kalhana's 12th-century Rajatarangini; stone steps were added by Maharaja Gulab Singh (1792–1857).",
+    "historical_claim": "Shankaracharya Temple or Jyeshteshwara Temple is a Hindu temple situated on top of the Zabarwan Range in Srinagar in the Kashmir Valley of the union territory of Jammu and Kashmir, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shankaracharya_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shankaracharya Temple or Jyeshteshwara Temple is a Hindu temple situated on top of the Zabarwan Range in Srinagar in the Kashmir Valley of the union territory of Jammu and Kashmir , India.",
+        "source_url": "https://en.wikipedia.org/wiki/Shankaracharya_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "8caaae84864d2af72bab592b576c8a228c3e089fdf921af98ed8636318f602ab"
+      }
+    ]
   },
   {
     "slug": "kheer-bhawani-tullamulla-ganderbal",
@@ -184,10 +211,19 @@
     "latitude": 33.7456,
     "longitude": 75.2203,
     "summary_en": "Monumental ASI-protected stone ruins of Kashmir's premier ancient Sun temple overlooking the Lidder Valley plateau at Mattan.",
-    "historical_claim": "Commissioned in the 8th century CE by Karkota emperor Lalitaditya Muktapida and destroyed under Sikandar Shah Miri (1389–1413).",
+    "historical_claim": "It dates back to the eighth century CE and was dedicated to Surya, the solar deity in Hinduism; Surya is also known by the Sanskrit -language synonym Martand ( मार्तण्ड, Mārtaṇḍa ).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Martand_Sun_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It dates back to the eighth century CE and was dedicated to Surya , the solar deity in Hinduism ; Surya is also known by the Sanskrit -language synonym Martand ( मार्तण्ड , Mārtaṇḍa ).",
+        "source_url": "https://en.wikipedia.org/wiki/Martand_Sun_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "bd7891fd52692a44c12901d8a08b0682b8bb2e43de548999c70708a36aaf7f62"
+      }
+    ]
   },
   {
     "slug": "amarnath-cave-anantnag",
@@ -203,16 +239,17 @@
     "latitude": 34.2149,
     "longitude": 75.5008,
     "summary_en": "High-altitude Himalayan cave shrine at 3,888 m in Anantnag where a natural ice stalagmite Shivling forms each summer.",
-    "historical_claim": "In 2011, the number reached a peak of over 6.3 lakh (630,000).",
+    "historical_claim": "Amarnath Temple is a Hindu shrine located in the Pahalgam tehsil of Anantnag district of Jammu and Kashmir, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Amarnath_Temple",
     "official_url": "https://jksasb.nic.in/",
     "evidence": [
       {
         "field": "historical_claim",
-        "quote": "In 2011, the number reached a peak of over 6.3 lakh (630,000).",
+        "quote": "Amarnath Temple is a Hindu shrine located in the Pahalgam tehsil of Anantnag district of Jammu and Kashmir, India.",
         "source_url": "https://en.wikipedia.org/wiki/Amarnath_Temple",
-        "retrieved_at": "2026-12-21T17:21:58Z"
+        "retrieved_at": "2026-12-20T14:16:53Z",
+        "snapshot_sha256": "fc8eb7a605f225a5a9964acc561faafeee63b161011ea57b5877523e2e5ef7f6"
       }
     ]
   },
@@ -287,10 +324,19 @@
     "latitude": 34.056444,
     "longitude": 74.860917,
     "summary_en": "Pandrethan Shiva Temple in Srinagar is an exquisitely preserved 8th–9th century Sarvatobhadra-style stone shrine standing at the centre of a spring-fed square water tank. Celebrated for its pyramidal roof, trefoil-arched doorways on all four sides, and a richly carved lotus-and-vidyadhara ceiling, it is a masterpiece of classical Kashmiri architecture.",
-    "historical_claim": "Historically linked to ancient Puranadhisthana and dated by art historians and ASI surveys to the 8th–10th century CE; protected as a Monument of National Importance.",
+    "historical_claim": "The present building of the Shiva temple, the only ancient remnant from Pandrethan to survive, was built sometime in the 8th–9th century CE. The temple was originally part of a much larger complex.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pandrethan_Shiva_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present building of the Shiva temple, the only ancient remnant from Pandrethan to survive, was built sometime in the 8th–9th century CE. [ 11 ] [ 12 ] [ 13 ] The temple was originally part of a much larger complex.",
+        "source_url": "https://en.wikipedia.org/wiki/Pandrethan_Shiva_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "69edf4e6060914114934d56a98f34fe40ac2a09db2f9f5e34debaca1f8c8eefa"
+      }
+    ]
   },
   {
     "slug": "ancient-temple-at-hari-parvat-srinagar",
@@ -420,10 +466,19 @@
     "latitude": 34.08568,
     "longitude": 74.80545,
     "summary_en": "Raghunath Temple in Fateh Kadal, Srinagar, is a prominent historic Vaishnava temple overlooking the Jhelum River. Featuring distinctive Dogra-Kashmiri shikharas and a spacious courtyard, it served for generations as a major spiritual center for Kashmiri Pandits in old Srinagar.",
-    "historical_claim": "Construction was initiated in 1835 by Maharaja Gulab Singh and completed in 1860 by his son Maharaja Ranbir Singh of the Dogra dynasty.",
-    "evidence_level": "B",
+    "historical_claim": "Raghunath Temple, Srinagar ( Urdu pronunciation: [ rəɡʱuːnɑːt̪ʰ mənd̪ɪr ]; Kashmiri pronunciation: [ rɔɡnaːt̪ʰ mand̪ar ] ) is a Hindu temple located in Srinagar in the union territory of Jammu and Kashmir.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Raghunath_Temple,_Srinagar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Raghunath Temple, Srinagar ( Urdu pronunciation: [ rəɡʱuːnɑːt̪ʰ mənd̪ɪr ] ; Kashmiri pronunciation: [ rɔɡnaːt̪ʰ mand̪ar ] ) is a Hindu temple located in Srinagar in the union territory of Jammu and Kashmir .",
+        "source_url": "https://en.wikipedia.org/wiki/Raghunath_Temple,_Srinagar",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "03e8853c3f912c878abf387e8409df452952fa32c8534727afda3b987b17339f"
+      }
+    ]
   },
   {
     "slug": "vichar-nag-srinagar",
@@ -439,10 +494,19 @@
     "latitude": 34.134422,
     "longitude": 74.805495,
     "summary_en": "Vichar Nag is an ancient sacred spring and Shaiva temple located in the Nowshera area of Srinagar, to the east of Anchar Lake. Historically celebrated as a center of Kashmiri Shaivism, pilgrimage, and Sanskrit learning, the shrine holds enduring spiritual importance for Kashmiri Pandits.",
-    "historical_claim": "Vichar Nag is referenced multiple times in historical chronicles of Kashmir, including Kalhana's 12th-century Rajatarangini.",
-    "evidence_level": "C",
+    "historical_claim": "Vichar Nag is an ancient spring and Shiva Hindu temple in Srinagar, in the Indian union territory of Jammu and Kashmir. It is situated in the east of Anchar Lake and has historically been associated with religious activity, pilgrimage, and learning.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vichar_Nag",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Vichar Nag [ a ] is an ancient spring and Shiva Hindu temple in Srinagar , in the Indian union territory of Jammu and Kashmir . [ 1 ] It is situated in the east of Anchar Lake and has historically been associated with religious activity, pilgrimage, and learning.",
+        "source_url": "https://en.wikipedia.org/wiki/Vichar_Nag",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "725e29b4a36bad789e0f5a85c4cc9d56e1d32b031c85f435e4368d607de9e48d"
+      }
+    ]
   },
   {
     "slug": "shiva-temple-narastan-pulwama",
@@ -553,10 +617,19 @@
     "latitude": 33.992291,
     "longitude": 74.99359,
     "summary_en": "Early medieval stone temple standing in the center of the natural spring pond Sanz Haer Nag (Sanyasar Nag) in Ladhoo village, Pulwama district, 18 km from Srinagar. Externally square and internally circular with a southwest-facing arched pediment entrance, the monument and spring are maintained by the ASI Srinagar Circle.",
-    "historical_claim": "Datable to circa 8th century CE and protected as ASI Monument of National Importance N-JK-30; while locally attributed to Shiva, Surya, or Jeevanath, ASI records retain the neutral title due to lack of epigraphic proof.",
+    "historical_claim": "Thus, the monument remained entitled as 'The Ancient Temple, Ladhoo ' in the documents of Archaeological Survey of India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ancient_Temple,_Ladhoo",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Thus, the monument remained entitled as 'The Ancient Temple, Ladhoo [ 2 ] ' in the documents of Archaeological Survey of India .",
+        "source_url": "https://en.wikipedia.org/wiki/Ancient_Temple,_Ladhoo",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "50b26a93aa1b40760a2462e6737c19d64bb17a7f61c63f63b00d73500215261b"
+      }
+    ]
   },
   {
     "slug": "gurdwara-guru-nanak-dev-ji-avantipora-awantipora",
@@ -743,10 +816,19 @@
     "latitude": 33.771944,
     "longitude": 75.213056,
     "summary_en": "Bumzuva (Bhaumajo) Cave and Temple in the Lidder Valley of Anantnag district features a rare monolithic-style stone temple built inside a natural limestone cliff cavern overlooking the Lidder River. Adjacent shrines and ancient masonry walls attest to its importance along the historic route toward Pahalgam and Amarnath.",
-    "historical_claim": "Dated by archaeological surveys to the 6th–8th century CE, making the cave shrine one of the earliest surviving structural stone temples in Kashmir; protected by the ASI.",
+    "historical_claim": "Bumzuva cave and temple are a group of Hindu temples and man-made caves in the village of Bumazuv in the Lidder Valley of Anantnag district in Jammu and Kashmir, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bumzuva_Cave_and_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bumzuva cave and temple are a group of Hindu temples and man-made caves in the village of Bumazuv [ 1 ] in the Lidder Valley of Anantnag district in Jammu and Kashmir , India.",
+        "source_url": "https://en.wikipedia.org/wiki/Bumzuva_Cave_and_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "058bc567922265763cde45ff628bb8ed860731c99a55d8e5c2a215bf636fc356"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sri-mattan-sahib-mattan-anantnag",
@@ -1598,10 +1680,19 @@
     "latitude": 32.6533,
     "longitude": 75.588,
     "summary_en": "Sukrala Mata Mandir, perched on a wooded hillock near Billawar in Kathua district, is a prominent Shakti shrine of the Duggar region dedicated to Goddess Mal Devi, regarded as a manifestation of Sharada Devi. Pilgrims ascend a flight of marble steps to worship the sacred shila (stone) beneath a brass lion-mounted image, especially during Navaratri.",
-    "historical_claim": "Built in the late 18th century by Raja Madho Singh of Chamba (a devotee of the goddess) on an earlier hillock shrine revered across Billawar and Basohli.",
-    "evidence_level": "B",
+    "historical_claim": "Sukrala Mata Mandir is a revered Hindu temple dedicated to the goddess Sukrala Mata (also known as Mal Mata), a form of Sharada Devi, worshipped in the Duggar region.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Sukrala_Mata_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sukrala Mata Mandir is a revered Hindu temple dedicated to the goddess Sukrala Mata (also known as Mal Mata), a form of Sharada Devi, [ 1 ] worshipped in the Duggar region .",
+        "source_url": "https://en.wikipedia.org/wiki/Sukrala_Mata_Mandir",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "58d603d428f3bf2d0be2acbc449ba7124f31cbf92444f151ea30933851becb3d"
+      }
+    ]
   },
   {
     "slug": "purmandal-temple-complex-samba",
@@ -1636,10 +1727,19 @@
     "latitude": 33.027,
     "longitude": 74.871,
     "summary_en": "Baba Dhansar is a scenic Shaiva pilgrimage shrine located at Karua Jheel near Katra in Reasi district, famed for its cascading waterfalls, spring-fed pool, and natural limestone cave housing a stalagmite Shiva Lingam. It is a major devotional stop for pilgrims visiting Vaishno Devi and Shiv Khori, especially during Maha Shivaratri.",
-    "historical_claim": "Associated in regional Dogra folklore with the sage Baba Dhansar (son of Vasudeva) and Lord Shiva's journey to Amarnath, maintaining continuous local worship and annual fairs.",
-    "evidence_level": "C",
+    "historical_claim": "It is believed that Baba Dhansar prayed to Lord Shiva for help.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Baba_Dhansar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is believed that Baba Dhansar prayed to Lord Shiva for help.",
+        "source_url": "https://en.wikipedia.org/wiki/Baba_Dhansar",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "64598aa58bfd140095c1dd4c2b73bbf1b68d179896f007f746726fe07d68eca6"
+      }
+    ]
   },
   {
     "slug": "mamaleshwar-temple-pahalgam-anantnag",
@@ -1655,10 +1755,19 @@
     "latitude": 34.009771,
     "longitude": 75.311833,
     "summary_en": "Mamaleshwar Temple (Mamal Temple) is an ancient Kashmiri stone Shiva shrine situated on the banks of the Lidder River in Pahalgam at an elevation of 2,200 metres. Housing a central Shiva Lingam and a two-faced Nandi sculpture beside a sacred spring basin, it is revered in legend as the site where Ganesha guarded Parvati's doorway.",
-    "historical_claim": "Designated as a State Protected Monument in Jammu and Kashmir (S-JK-4); local tradition attributes its origins to the early medieval period, with renovations linked to King Jayasimha in the 12th century.",
+    "historical_claim": "Mamal Temple or Mamaleshwar Temple is a Hindu temple, located in Pahalgam town in Kashmir Valley.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mamal_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mamal Temple or Mamaleshwar Temple is a Hindu temple , located in Pahalgam town in Kashmir Valley .",
+        "source_url": "https://en.wikipedia.org/wiki/Mamal_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "59515d87db80f68c7cedad94032404a8d9509313b228024cc80da413858f9c1f"
+      }
+    ]
   },
   {
     "slug": "jwala-ji-temple-khrew-pulwama",
@@ -1674,10 +1783,19 @@
     "latitude": 34.021722,
     "longitude": 74.994889,
     "summary_en": "Jwala Ji Temple (Jwalamukhi Mandir) perched on a hillock in the town of Khrew in Pulwama district is one of the most revered Shakta shrines of the Kashmir Valley. Dedicated to Goddess Jwala Ji, the Kul Devi of numerous Kashmiri Pandit families, it hosts the annual Jwalamukhi Fair in the month of Ashadha.",
-    "historical_claim": "Documented in Kashmiri Hindu pilgrimage traditions and Geological Survey of India records (1962) as a longstanding hill shrine of Goddess Jwala Ji at Khrew.",
-    "evidence_level": "C",
+    "historical_claim": "Legend has it that before the temple was built, the divine presence of Jwala Devi appeared as a radiant light (Jyoti) at this sacred site.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Jwala_Ji_Temple_(Kashmir)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Legend has it that before the temple was built, the divine presence of Jwala Devi appeared as a radiant light (Jyoti) at this sacred site.",
+        "source_url": "https://en.wikipedia.org/wiki/Jwala_Ji_Temple_(Kashmir)",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "82ce882ce047f2769cf9de7a504b76de42af951a94609454f256e6df683a39f6"
+      }
+    ]
   },
   {
     "slug": "trilochannanath-temple-basohli-kathua",
@@ -1826,10 +1944,19 @@
     "latitude": 32.972,
     "longitude": 74.8949,
     "summary_en": "Shakta temple situated in the Siwalik Hills about 4 km outside Katra in Reasi district, reached via a short detour from the Jammu–Katra highway. It is venerated as an essential stop for pilgrims undertaking the traditional Vaishno Devi pilgrimage circuit.",
-    "historical_claim": "In Vaishno Devi pilgrimage tradition, Deva Mai serves as the second sacred darshan after Kol Kandoli Temple in Nagrota and before Charan Paduka and Ardhkuwari.",
-    "evidence_level": "C",
+    "historical_claim": "Deva Mai (also known as Deva Maai ) is a Hindu temple dedicated to the Divine Mother, about 4 kilometres outside Katra in the Reasi district of Jammu and Kashmir, India.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Deva_Mai_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Deva Mai (also known as Deva Maai ) is a Hindu temple dedicated to the Divine Mother, about 4 kilometres outside Katra in the Reasi district of Jammu and Kashmir, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Deva_Mai_Temple",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "4c502cc90dd165df51e16daad9637e6b802552b851678575c20ea838626b6685"
+      }
+    ]
   },
   {
     "slug": "verinag-temple-anantnag",
@@ -1921,10 +2048,19 @@
     "latitude": 33.2495,
     "longitude": 75.839,
     "summary_en": "Mata Sarthal Devi Mandir at Sarthal in Kishtwar district is one of the foremost Shakta pilgrimage shrines of the Chenab valley, dedicated to eighteen-armed Goddess Durga (Ashtadashabhuja Mata). Managed by the Dharmarth Trust, the temple hosts the annual Sarthal Yatra every July, when thousands of devotees offer ceremonial tridents (trishuls) at the mountain shrine.",
-    "historical_claim": "According to regional chronicles and Dharmarth Trust tradition, the black-stone idol was carved during the reign of Raja Agar Dev of Kishtwar and the temple was later renovated by Maharaja Hari Singh.",
-    "evidence_level": "C",
+    "historical_claim": "The ancient Asthdash Buja Mata (Mother with 18 arms) black stone Idol of Mata Sarthal Devi was stolen in 1990-1991 from the temple.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mata_Sarthal_Devi_Mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The ancient Asthdash Buja Mata (Mother with 18 arms) black stone Idol of Mata Sarthal Devi was stolen in 1990-1991 from the temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Mata_Sarthal_Devi_Mandir",
+        "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "af03898de528540c91799355479451dcc4512b7ac9ac89cd9a363dd8e9a9e1f8"
+      }
+    ]
   },
   {
     "slug": "shri-buddha-amarnath-temple-poonch",

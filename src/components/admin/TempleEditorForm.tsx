@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import { AdminMutationResult, useAdmin } from "@/lib/admin/admin-context";
 import { AdminTemple } from "@/lib/admin/admin-data";
 import {
@@ -128,19 +128,6 @@ export function TempleEditorForm({
   const [highlightInput, setHighlightInput] = useState("");
   const [sourceInput, setSourceInput] = useState("");
   const [tagInput, setTagInput] = useState("");
-
-  // Sync form when switching edited temple or opening create mode
-  useEffect(() => {
-    setErrorBanner(null);
-    setFieldErrors({});
-    setActiveTab("general");
-    if (mode === "edit" && initialTemple) {
-      setFormData(JSON.parse(JSON.stringify(initialTemple)));
-    } else if (mode === "create") {
-      setFormData(buildDefaultFormData(defaultStateSlug, districts));
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mode, initialTemple?.id, initialTemple?.slug, defaultStateSlug]);
 
   const statesOptions = useMemo(() => {
     if (allStates.length > 0) return allStates;

@@ -5,14 +5,6 @@ import * as Dialog from "@radix-ui/react-dialog";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 import { X } from "lucide-react";
 
-export {
-  SheetDialog,
-  SheetDialogTitle,
-  SheetDialogDescription,
-  SheetDialogClose,
-  type SheetDialogProps,
-} from "./sheet-dialog";
-
 /**
  * Captures the element that held focus before a controlled Radix Dialog opens
  * (when no Dialog.Trigger is used) and restores focus to it on close.
@@ -53,11 +45,7 @@ function useControlledFocusReturn(open: boolean) {
   return { handleCloseAutoFocus };
 }
 
-export const AdminModalTitle = Dialog.Title;
-export const AdminModalDescription = Dialog.Description;
-export const AdminModalClose = Dialog.Close;
-
-export interface AdminModalProps {
+interface AdminModalProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   /** Accessible dialog title. Rendered in the header unless hideHeader is true. */

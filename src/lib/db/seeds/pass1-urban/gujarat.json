@@ -13,10 +13,18 @@
     "latitude": 23.03,
     "longitude": 72.591,
     "summary_en": "The first temple of the Swaminarayan Sampraday and the headquarters of the NarNarayan Dev Gadi, built on the instructions of Swaminarayan in the walled city of Ahmedabad. Constructed with intricately carved Burma teak and stone from Himmatnagar and Dhrangadhra, it enshrines Nar Narayan Dev, Radha Krishna Dev, and Harikrishna Maharaj.",
-    "historical_claim": "Foundation laid in Vikram Samvat 1876 (1819 CE) and completed on 24 February 1822 under the direction of Swaminarayan.",
+    "historical_claim": "Built under the leadership of Anandanand Swami on Swaminarayan's assignment and inaugurated by Swaminarayan on 24 February 1822 in the presence of 50,000 people.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Temple,_Ahmedabad",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Swaminarayan assigned Anandanand Swami, one of his disciples, to lead the construction of the mandir. [ 4 ] On 24 February 1822, Swaminarayan inaugurated the mandir in the presence of 50,000 people.",
+        "source_url": "https://en.wikipedia.org/wiki/Swaminarayan_Temple,_Ahmedabad",
+        "retrieved_at": "2026-12-20T09:18:20Z"
+      }
+    ]
   },
   {
     "slug": "bhadrakali-temple-ahmedabad",
@@ -70,10 +78,18 @@
     "latitude": 23.06778,
     "longitude": 72.60389,
     "summary_en": "Located inside the Ahmedabad Cantonment in Shahibaug, Shree Camp Hanuman Temple is among the largest Hanuman shrines in Gujarat and houses a revered swayambhu murti of Hanuman. Managed by the Shri Hanumanji Mandir Camp Trust Ahmedabad, it draws both civilian devotees and armed forces personnel.",
-    "historical_claim": "Handed over by its original custodians in 1952 to establish the registered charitable trust Shri Hanumanji Mandir Camp Trust Ahmedabad.",
-    "evidence_level": "B",
+    "historical_claim": "An almost 250-year-old temple reportedly founded by Pandit Gajanan Prasad, a devoted follower of Lord Hanuman.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Camp_Hanuman_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The almost 250 year old temple [ 3 ] was reportedly founded by Pandit Gajanan Prasad, a devoted follower of Lord Hanuman.",
+        "source_url": "https://en.wikipedia.org/wiki/Camp_Hanuman_Temple",
+        "retrieved_at": "2026-12-20T09:18:21Z"
+      }
+    ]
   },
   {
     "slug": "swaminarayan-akshardham-gandhinagar",
@@ -686,10 +702,18 @@
     "latitude": 23.035664,
     "longitude": 72.481719,
     "summary_en": "Ahmedabad Kali Bari on Kali Bari Road off S. G. Highway in West Ahmedabad is a prominent Shakta temple and cultural centre for Gujarat's Bengali community. Built in traditional Bengali kutir (hut) architectural style across 2,000 square yards, its sanctum enshrines a replica of the Dakshineswar Kali murti alongside shrines to Shiva, Rama-Sita, Hanuman, and Krishna.",
-    "historical_claim": "Established in 2014 by the Bengal Cultural Association of Ahmedabad, the organization behind the temple has hosted Ahmedabad's annual Durga Puja celebrations for over 85 years.",
-    "evidence_level": "C",
+    "historical_claim": "Built in 2014 by the Bengal Cultural Association of Ahmedabad, one of the oldest Bengali community organizations in Gujarat.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Ahmedabad_Kali_Bari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built in 2014 by the Bengal Cultural Association of Ahmedabad , one of the oldest Bengali community organizations in Gujarat .",
+        "source_url": "https://en.wikipedia.org/wiki/Ahmedabad_Kali_Bari",
+        "retrieved_at": "2026-12-20T09:18:21Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sri-guru-singh-sabha-nadiad-kheda",
@@ -2176,10 +2200,18 @@
     "latitude": 23.687222,
     "longitude": 73.389444,
     "summary_en": "Shamlaji Temple is a major Vaishnava pilgrimage center on the banks of the Meshvo River in Aravalli district, surrounded by wooded hills. Also known as Dholi Dhajawala for its fluttering white silk flag, the temple enshrines a dark-stone Trivikrama form of Vishnu holding a prominent mace (Gadadhara) and hosts a famous annual Kartik Purnima fair.",
-    "historical_claim": "Protected as Gujarat State Monument S-GJ-341; architectural and sculptural evidence indicates origins in the 11th-century Chaulukya period with the extant structure dating to the 15th–16th centuries CE and a Garuda base inscription dated 1584.",
-    "evidence_level": "B",
+    "historical_claim": "Dedicated to Shamlaji, a form of Vishnu, the temple was perhaps started in the 11th century in Chaulukya style while the present structure dates from the 15th-16th centuries.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shamlaji",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present temple dedicated to Shamlaji, a form of Vishnu was perhaps started in the 11th century in Chaulukya style , [ 2 ] [ 3 ] but the present structure dates from the 15th-16th centuries.",
+        "source_url": "https://en.wikipedia.org/wiki/Shamlaji",
+        "retrieved_at": "2026-12-20T09:18:23Z"
+      }
+    ]
   },
   {
     "slug": "amba-mata-temple-mehsana",
@@ -3142,10 +3174,18 @@
     "latitude": 22.26456,
     "longitude": 69.252885,
     "summary_en": "The Pindara Group of Temples near the Gulf of Kutch coast in Devbhumi Dwarka district—locally revered as Durvasa Rishi Ashram and Pindtarak Tirtha—comprises five early stone shrines arranged beside a sacred kund. Pilgrims perform ancestral pind-daan rituals here in continuation of traditions linked to the Mahabharata.",
-    "historical_claim": "Dated to the 7th–10th century CE Maitraka–Saindhava period and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "The temples at Pindara in Kalyanpur Taluka of Devbhoomi Dwarka district belong to the Maitraka-Saindhava period (7th to 10th century).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Pindara_Group_of_Temples",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temples at Pindara , locally known as Durvasa Rishi Ashram , in Kalyanpur Taluka of Devbhoomi Dwarka district , Gujarat , India belongs to Maitraka - Saindhava period (7th to 10th century).",
+        "source_url": "https://en.wikipedia.org/wiki/Pindara_Group_of_Temples",
+        "retrieved_at": "2026-12-20T09:18:23Z"
+      }
+    ]
   },
   {
     "slug": "shitalamata-temple-piludra-mehsana-taluka",
@@ -3396,7 +3436,7 @@
   },
   {
     "slug": "ranak-devi-s-temple-wadhwan-taluka",
-    "name_en": "Ranak Devi's Temple",
+    "name_en": "Ranakdevi's Temple",
     "name_local": "રાણકદેવીનું મંદિર, વઢવાણ",
     "state_slug": "gujarat",
     "district_slug": "wadhwan-taluka",
@@ -3408,10 +3448,18 @@
     "latitude": 22.713611,
     "longitude": 71.676111,
     "summary_en": "Ranakdevi's Temple on the banks of the Bhogavo River in Wadhwan, Surendranagar district, is a finely preserved stone shrine built in the post-Maitraka and early Nagara Maru-Gurjara idiom. Standing on a moulded platform with a curvilinear Latina shikhara, it is locally venerated in memory of Queen Ranakdevi of Junagadh.",
-    "historical_claim": "Dated by architectural historians to the 9th–10th century CE under the Chapa rulers of Wadhwan and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "A 9th- or 10th-century Hindu temple in Wadhwan, Surendranagar district, built in the post-Maitraka and early Nagara phase of Māru-Gurjara architecture.",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Ranakdevi's_Temple",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Ranakdevi%27s_Temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Ranakdevi's Temple is a 9th- or 10th-century Hindu temple dedicated to Ranakdevi located in Wadhwan in Surendranagar district of Gujarat , India. [ 1 ] It is built in post- Maitraka and early Nagara phase of Māru-Gurjara architecture style.",
+        "source_url": "https://en.wikipedia.org/wiki/Ranakdevi%27s_Temple",
+        "retrieved_at": "2026-12-20T09:18:19Z"
+      }
+    ]
   },
   {
     "slug": "rudra-mahalaya-temple-desar-halol-taluka",
@@ -3492,10 +3540,18 @@
     "latitude": 22.028611,
     "longitude": 69.928889,
     "summary_en": "Gop Temple at Zinavari in Jamjodhpur taluka of Jamnagar district is the oldest surviving structural stone temple in Gujarat. Featuring a distinctive stepped pyramidal phamsana roof with arched chaitya-dormer niches, it marks a pivotal link between Gupta-era architecture and the later Saurashtra Maitraka temple tradition.",
-    "historical_claim": "Dated to the late 6th century CE during the Maitraka dynasty of Vallabhi and protected as a Monument of National Importance by the Archaeological Survey of India.",
+    "historical_claim": "Most probably dated to the last quarter of the 6th century (Maitraka period) to the first half of the 7th century, and designated a Monument of National Importance (N-GJ-133) by the Archeological Survey of India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Gop_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The most probable date considered now is the last quarter of 6th century ( Maitraka period) to the first half of the 7th century. [ 9 ] The temple is a protected monument by Archeological Survey of India and is designated as a Monument of National Importance (N-GJ-133).",
+        "source_url": "https://en.wikipedia.org/wiki/Gop_Temple",
+        "retrieved_at": "2026-12-20T09:18:24Z"
+      }
+    ]
   },
   {
     "slug": "navlakha-temple-sejakpar-sayla-taluka",
@@ -4005,10 +4061,18 @@
     "latitude": 23.737194,
     "longitude": 73.198917,
     "summary_en": "Bhavnath Temple at Mau village in Bhiloda taluka of Aravalli district is an ancient Shaiva complex situated near the Hathmati and Indrasi river reservoir, about 6 km from Bhiloda. The site includes a shrine to Shiva, a shrine to Avan Rishi (son of Bhrigu), and the sacred Bhrigukund reservoir, hosting major fairs on Mahashivratri and the last Monday of Shraavana.",
-    "historical_claim": "An inscription associated with the Mau Bhavnath Temple complex attests to an antiquity of approximately 1,300 years in north-eastern Gujarat.",
+    "historical_claim": "Situated 6 km away from Bhiloda and about 1300 years old as acknowledged from an inscription.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhavnath_Temple,_Mau",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is situated 6 km away from Bhiloda and is about 1300 years old acknowledged from an inscription.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhavnath_Temple,_Mau",
+        "retrieved_at": "2026-12-20T09:18:24Z"
+      }
+    ]
   },
   {
     "slug": "palitana-temples-palitana",
@@ -6534,10 +6598,18 @@
     "latitude": 21.5167,
     "longitude": 70.4652,
     "summary_en": "Five-domed historic Swaminarayan temple in central Junagadh housing shrines to Ranchhodrai, Trikamrai, Radha Ramana Dev, and Siddheshwar Mahadev.",
-    "historical_claim": "Commissioned by Bhagwan Swaminarayan on land donated by Darbar Hemantsinh (Jinabhai) of Panchala, its foundation was laid in May 1826 and consecrated by Swaminarayan on 1 May 1828 with Gunatitanand Swami appointed its first mahant.",
+    "historical_claim": "Land for the temple was donated by King Hemantsinh (Jinabhai, Darbar of Panchala); Gunatitanand Swami laid the foundation stone on May 10, 1826, and Swaminarayan installed Shri Ranchhodrai and Trikamrai on May 1, 1828.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Swaminarayan_Mandir,_Junagadh",
-    "official_url": "https://www.swaminarayanmandirjunagadh.com/"
+    "official_url": "https://www.swaminarayanmandirjunagadh.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The land for the temple was donated by King Hemantsinh (Jinabhai, Darbar of Panchala), and memories of him have been maintained here. [ 4 ] The foundation stone was laid by Gunatitanand Swami in the presence of Gopalanand Swami and other senior paramhansas on May 10, 1826, A.D. [ 5 ] Construction was supervised by Brahmanand Swami . The prana pratishta , or the installation of the deities, lasted for two full days with the festivities of the auspicious events. On May 1, 1828, A.D., Swaminarayan himself installed Shri Ranchhodrai and Trikamrai in the inner sanctum .",
+        "source_url": "https://en.wikipedia.org/wiki/Shri_Swaminarayan_Mandir,_Junagadh",
+        "retrieved_at": "2026-12-20T09:18:26Z"
+      }
+    ]
   },
   {
     "slug": "narsinh-mehta-no-choro-junagadh",
@@ -8716,10 +8788,18 @@
     "latitude": 23.984588,
     "longitude": 73.222549,
     "summary_en": "Sharneshwar Shiva Temple is a celebrated 15th-century ruined stone Shaiva monument nestled in the deciduous Polo (Vijaynagar) Forest along the Harnav River in Sabarkantha district. Featuring finely carved pillars, a torana entrance, and sculptural panels in western Indian style, it is the centerpiece Hindu shrine of the Polo monuments.",
-    "historical_claim": "Dated to the 15th century under the Idar and Marwar Rathore period in the abandoned valley settlement of Polo near Abhapur, Sabarkantha.",
-    "evidence_level": "C",
+    "historical_claim": "A 15th-century three-storeyed temple dedicated to Shiva located in Abhapur, enclosed by a fortified wall with gates in the east and west.",
+    "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Polo_Forest",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The 15th-century Sharaneshwar temple dedicated to Shiva is located in Abhapur. It is a three-storeyed temple with fortified wall around it having gates in east and west.",
+        "source_url": "https://en.wikipedia.org/wiki/Polo_Forest",
+        "retrieved_at": "2026-12-20T09:18:27Z"
+      }
+    ]
   },
   {
     "slug": "ambika-mataji-temple-khedbrahma-sabarkantha",
