@@ -69,10 +69,19 @@
     "latitude": 27.68824,
     "longitude": 94.67852,
     "summary_en": "Hillside Shakta pilgrimage shrine and sacred waterfall kund near Likabali, revered as the site where Goddess Sati's head fell.",
-    "historical_claim": "Linked to the Kalika Purana Sati legend, with nearby 10th–12th century stone temple ruins in the Siang foothills.",
+    "historical_claim": "This place is believed to be associated with the legend of Parvati (Sati) mentioned in the 8th century Kalika Purana.",
     "evidence_level": "B",
     "source_url": "https://ecoheritage.cpreec.org/akashiganga/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This place is believed to be associated with the legend of Parvati (Sati) mentioned in the 8th century Kalika Purana.",
+        "source_url": "https://ecoheritage.cpreec.org/akashiganga/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6123f6bf28512b8b1f625a187630ade29f617da16e4aa5d8f8aef140008962e1"
+      }
+    ]
   },
   {
     "slug": "hanuman-mandir-ganga-market-papum-pare",
@@ -126,9 +135,18 @@
     "latitude": 27.5386,
     "longitude": 93.8186,
     "summary_en": "Located amid the verdant Kardo Forest about 4 km from Hapoli in Ziro Valley, Siddheshwar Nath Temple enshrines a remarkable 25-foot-tall natural rock Shivalinga—celebrated as one of the tallest natural Shivalingas in the world. A perennial stream of water flows continuously from the base of the formation alongside natural rock outlines revered as Parvati and Ganesha.",
-    "historical_claim": "Documented by the Lower Subansiri district administration (lowersubansiri.nic.in) after the natural Shivalinga was discovered in Kardo Forest in 2004 CE.",
+    "historical_claim": "At kardo forest a miraculous Shiva Lingam of Sidheshwar Nath Temple can be seen also the image of Goddess Parvati and Lord Ganesha with trunk turning leftward. it is also said that the goddess of water, the Ganga lives with Lord Shiva.",
     "evidence_level": "B",
     "source_url": "https://lowersubansiri.nic.in/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "At kardo forest a miraculous Shiva Lingam of Sidheshwar Nath Temple can be seen also the image of Goddess Parvati and Lord Ganesha with trunk turning leftward. it is also said that the goddess of water, the Ganga lives with Lord Shiva.",
+        "source_url": "https://lowersubansiri.nic.in/places-of-interest/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "279b2404ab5bb6cac6458c2907ca78ab5d76cc10a07978b8e876fcdaac26a12c"
+      }
+    ]
   }
 ]

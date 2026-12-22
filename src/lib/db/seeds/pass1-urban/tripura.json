@@ -41,10 +41,18 @@
     "latitude": 23.5415,
     "longitude": 91.5043,
     "summary_en": "ASI-protected Bengali charchala temple overlooking the Gomati River beside old royal palace ruins in Udaipur.",
-    "historical_claim": "Built between 1660 and 1675 CE by Maharaja Govinda Manikya and immortalized in Rabindranath Tagore's Rajarshi.",
+    "historical_claim": "ভুবনেশ্বরী মন্দির হলো ভারতের ত্রিপুরা র রাজনগরে অবস্থিত একটি হিন্দু মন্দির।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Bhubaneswari_Temple",
-    "official_url": null
+    "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AD%E0%A7%81%E0%A6%AC%E0%A6%A8%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ভুবনেশ্বরী মন্দির হলো ভারতের ত্রিপুরা র রাজনগরে অবস্থিত একটি হিন্দু মন্দির।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%AD%E0%A7%81%E0%A6%AC%E0%A6%A8%E0%A7%87%E0%A6%B6%E0%A7%8D%E0%A6%AC%E0%A6%B0%E0%A7%80_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "chaturdasha-devata-temple-agartala",
@@ -126,6 +134,13 @@
         "quote": "Built by the Maharaja of Tripura of the Manikya Dynasty in the 19th century, the Jagannath temple is situated in the Ujjayanta Palace grounds and is dedicated to the Hindu Gods Jagannath , Balabhadra and Subhadra .",
         "source_url": "https://en.wikipedia.org/wiki/Agartala_Jagannath_Mandir",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "1eec1cde8f410eb2ba98afcb9722bd8dc97bb596e4d77a701206f56a886d169a"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Built by the Maharaja of Tripura of the Manikya Dynasty in the 19th century, the Jagannath temple is situated in the Ujjayanta Palace grounds and is dedicated to the Hindu Gods Jagannath, Balabhadra and Subhadra.",
+        "source_url": "https://en.wikipedia.org/wiki/Agartala_Jagannath_Mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "1eec1cde8f410eb2ba98afcb9722bd8dc97bb596e4d77a701206f56a886d169a"
       }
     ]
@@ -229,10 +244,19 @@
     "latitude": 23.542,
     "longitude": 91.6057,
     "summary_en": "Chabimura (also known as Devtamura) is a dramatic riverside sacred rock-art site along the steep forested cliffs of the Gomati River near Amarpur. Its towering cliff panels feature colossal rock-cut reliefs of Mahishasuramardini Durga, Shiva, Vishnu, and Kartikeya accessible by boat along the river gorge.",
-    "historical_claim": "Archaeological studies and Tripura state tourism records date the monumental rock-cut Hindu sculptures of Chabimura to the 15th–16th centuries CE.",
+    "historical_claim": "The carvings images date back to 15-16th centuries.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Chabimura",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The carvings images date back to 15-16th centuries.",
+        "source_url": "https://en.wikipedia.org/wiki/Chabimura",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "620d9d27f94c46c6085d7116930ae30e0d3c2b6b5d2c4c079de367cdb3f48119"
+      }
+    ]
   },
   {
     "slug": "umamaheshwar-temple-agartala",

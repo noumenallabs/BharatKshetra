@@ -52,6 +52,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Chandi_Devi_Temple,_Haridwar",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "e33e26d1af706853e722ff33288e4a2afc2d5e816d20df9fce44df6b58d9e9a0"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Chandi Devi Temple was built in 1929 by Suchat Singh in his reign as the King of Kashmir.",
+        "source_url": "https://en.wikipedia.org/wiki/Chandi_Devi_Temple,_Haridwar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e33e26d1af706853e722ff33288e4a2afc2d5e816d20df9fce44df6b58d9e9a0"
       }
     ]
   },
@@ -79,6 +86,13 @@
         "quote": "Maya Devi Temple, Haridwar ( Hindi : माया देवी मंदिर, हरिद्वार) is a Hindu temple dedicated to goddess Maya in the holy city of Haridwar of Uttarakhand state in India .",
         "source_url": "https://en.wikipedia.org/wiki/Maya_Devi_Temple,_Haridwar",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "0a70b396e6e29a8843bb562e327da0519c7cdc11e70a2e1546853ba652fedc22"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Maya Devi Temple, Haridwar ( Hindi: माया देवी मंदिर, हरिद्वार) is a Hindu temple dedicated to goddess Maya in the holy city of Haridwar of Uttarakhand state in India.",
+        "source_url": "https://en.wikipedia.org/wiki/Maya_Devi_Temple,_Haridwar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "0a70b396e6e29a8843bb562e327da0519c7cdc11e70a2e1546853ba652fedc22"
       }
     ]
@@ -136,6 +150,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Nilkanth_Mahadev",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "9e1635377878d0bc070fec8c7cfbe2466ec19e4c4db0eae68bb3fc776efcad41"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Neelkanth Mahadev Temple is a Hindu temple dedicated to Nilkanth, an aspect of Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Nilkanth_Mahadev",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9e1635377878d0bc070fec8c7cfbe2466ec19e4c4db0eae68bb3fc776efcad41"
       }
     ]
   },
@@ -153,10 +174,19 @@
     "latitude": 30.1083,
     "longitude": 78.2972,
     "summary_en": "Oldest temple in Rishikesh, enshrining a black shaligram image of Hrishikesh Narayana near Triveni Ghat.",
-    "historical_claim": "Renovated by Adi Shankaracharya in the early 9th century CE and rebuilt following Timur's 1398 CE invasion.",
+    "historical_claim": "The temple's story unfolds like an epic saga, with its main edifice attributed to the visionary Adi Guru Shankaracharya in the 12th century, as chronicled in the hallowed pages of Kedarkhand.",
     "evidence_level": "B",
     "source_url": "https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh/bharat-mandir",
-    "official_url": "https://shribharatmandir.org/"
+    "official_url": "https://shribharatmandir.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple's story unfolds like an epic saga, with its main edifice attributed to the visionary Adi Guru Shankaracharya in the 12th century, as chronicled in the hallowed pages of Kedarkhand.",
+        "source_url": "https://www.incredibleindia.gov.in/en/uttarakhand/rishikesh/bharat-mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "61759f6d603f0100ea75e7fc1057caaa121748ee5d31edc197cd65e1e8f986b5"
+      }
+    ]
   },
   {
     "slug": "tapkeshwar-mahadev-temple-dehradun",
@@ -200,10 +230,19 @@
     "latitude": 29.3956,
     "longitude": 79.4542,
     "summary_en": "Revered Shakti Peetha on the northern shore of Naini Lake where Goddess Naina Devi is worshipped as two symbolic eyes.",
-    "historical_claim": "Original 15th-century lakeside shrine was destroyed in the September 1880 Nainital landslide and rebuilt in 1883.",
+    "historical_claim": "Naina Devi temple is located at the northern end of the lake.",
     "evidence_level": "B",
     "source_url": "https://nainital.nic.in/history/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Naina Devi temple is located at the northern end of the lake.",
+        "source_url": "https://nainital.nic.in/history/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "74635f63a54437b32f8b648d2c0f23676815c369f8ae18ac87188c9f5d03ab60"
+      }
+    ]
   },
   {
     "slug": "jageshwar-dham-almora",
@@ -276,10 +315,18 @@
     "latitude": 29.837,
     "longitude": 79.7725,
     "summary_en": "Ancient Nagara-style Shiva temple at the Saryu-Gomati river confluence that gives the town of Bageshwar its name.",
-    "historical_claim": "Present Nagara structure was rebuilt by Chand ruler Laxmi Chand in 1602 CE (some sources cite 1450) over 7th-century origins.",
+    "historical_claim": "It has an elevation of 1004 m above mean sea level.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bagnath_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It has an elevation of 1004 m above mean sea level.",
+        "source_url": "https://en.wikipedia.org/wiki/Bagnath_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "tungnath-temple-rudraprayag",
@@ -323,10 +370,18 @@
     "latitude": 30.6524,
     "longitude": 78.9824,
     "summary_en": "Himalayan Vishnu temple famed for its perpetual Akhand Dhuni flame and tradition as the wedding site of Shiva and Parvati.",
-    "historical_claim": "Present Kedarnath-style stone shrine is attributed to 8th-century CE Adi Shankaracharya.",
+    "historical_claim": "హిమాలయ శిఖరాల రమణీయ దృశ్యాల మధ్య, సముద్ర మట్టానికి 1,980 మీటర్ల (6,500 అడుగుల) ఎత్తులో ఈ ఆలయం నెలకొని ఉంది.",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Triyuginarayan_Temple",
-    "official_url": null
+    "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A4%E0%B1%8D%E0%B0%B0%E0%B0%BF%E0%B0%AF%E0%B1%81%E0%B0%97%E0%B1%80_%E0%B0%A8%E0%B0%BE%E0%B0%B0%E0%B0%BE%E0%B0%AF%E0%B0%A3%E0%B1%8D_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "హిమాలయ శిఖరాల రమణీయ దృశ్యాల మధ్య, సముద్ర మట్టానికి 1,980 మీటర్ల (6,500 అడుగుల) ఎత్తులో ఈ ఆలయం నెలకొని ఉంది.",
+        "source_url": "https://te.wikipedia.org/wiki/%E0%B0%A4%E0%B1%8D%E0%B0%B0%E0%B0%BF%E0%B0%AF%E0%B1%81%E0%B0%97%E0%B1%80_%E0%B0%A8%E0%B0%BE%E0%B0%B0%E0%B0%BE%E0%B0%AF%E0%B0%A3%E0%B1%8D_%E0%B0%86%E0%B0%B2%E0%B0%AF%E0%B0%82",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "narsingh-temple-joshimath",
@@ -361,10 +416,19 @@
     "latitude": 30.7288,
     "longitude": 78.4418,
     "summary_en": "Principal Shiva shrine of Uttarkashi along the Bhagirathi River, facing the monumental Shakti Temple trident.",
-    "historical_claim": "Rebuilt in 1857 CE by Maharani Khaneti, queen of Tehri Garhwal ruler Sudarshan Shah, over an ancient shrine site.",
+    "historical_claim": "Every evening, visitors are greeted by the sound of bells, and the chanting of mantras by pundits at the puja.Within the courtyard of the Vishwanath temple, and to the front of it, is the Shakti Temple, dedicated to the goddess of strength.",
     "evidence_level": "B",
     "source_url": "https://uttarkashi.nic.in/vishwanath-temple/",
-    "official_url": "https://uttarkashi.nic.in/vishwanath-temple/"
+    "official_url": "https://uttarkashi.nic.in/vishwanath-temple/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Every evening, visitors are greeted by the sound of bells, and the chanting of mantras by pundits at the puja.Within the courtyard of the Vishwanath temple, and to the front of it, is the Shakti Temple, dedicated to the goddess of strength.",
+        "source_url": "https://uttarkashi.nic.in/vishwanath-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a2d92f4adf3a082284bb3a941873c37aec2e7ffd97f5dae9f4b6a8a0d2136e3c"
+      }
+    ]
   },
   {
     "slug": "gangotri-temple-uttarkashi",
@@ -407,7 +471,7 @@
   {
     "slug": "gurdwara-sri-harkrishan-sahib-patel-nagar-dehradun",
     "name_en": "Gurdwara Sri Harkrishan Sahib Patel Nagar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਪਟੇਲ ਨਗਰ",
     "state_slug": "uttarakhand",
     "district_slug": "dehradun",
     "locality_en": "Dehradun district",
@@ -426,7 +490,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-aurangabad-tanda-haridwar",
     "name_en": "Gurdwara Sri Guru Singh Sabha Aurangabad Tanda",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਔਰੰਗਾਬਾਦ ਟਾਂਡਾ",
     "state_slug": "uttarakhand",
     "district_slug": "haridwar",
     "locality_en": "Haridwar district",
@@ -445,7 +509,7 @@
   {
     "slug": "gurdwara-guru-nanak-niwas-dehradun-dehradun",
     "name_en": "Gurdwara Guru Nanak Niwas Dehradun",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਾਕ ਨਿਵਾਸ ਦੇਹਰਾਦੂਨ",
     "state_slug": "uttarakhand",
     "district_slug": "dehradun",
     "locality_en": "Dehradun district",
@@ -464,7 +528,7 @@
   {
     "slug": "gurdwara-chhevin-patshahi-nanak-mata-udham-singh-nagar",
     "name_en": "Gurdwara Chhevin Patshahi Nanak Mata",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਛੇਵੀਂ ਪਾਤਸ਼ਾਹੀ ਨਾਨਕ ਮਤਾ",
     "state_slug": "uttarakhand",
     "district_slug": "udham-singh-nagar",
     "locality_en": "Udham Singh Nagar district",
@@ -483,7 +547,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-dehradun-dehradun",
     "name_en": "Gurdwara Sri Guru Singh Sabha Dehradun",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਡੇਹਰਾਦੂਨ",
     "state_slug": "uttarakhand",
     "district_slug": "dehradun",
     "locality_en": "Dehradun district",
@@ -502,7 +566,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-roorkee-haridwar",
     "name_en": "Gurdwara Sri Guru Singh Sabha Roorkee",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਰੁੜਕੀ",
     "state_slug": "uttarakhand",
     "district_slug": "haridwar",
     "locality_en": "Haridwar district",
@@ -521,7 +585,7 @@
   {
     "slug": "gurdwara-sri-nankana-sahib-kashipur-udham-singh-nagar",
     "name_en": "Gurdwara Sri Nankana Sahib Kashipur",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਨਨਕਾਣਾ ਸਾਹਿਬ ਕਾਸ਼ੀਪੁਰ",
     "state_slug": "uttarakhand",
     "district_slug": "udham-singh-nagar",
     "locality_en": "Udham Singh Nagar district",
@@ -540,7 +604,7 @@
   {
     "slug": "gurdwara-gobind-nagar-racecourse-dehradun",
     "name_en": "Gurdwara Gobind Nagar Racecourse",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੋਬਿੰਦ ਨਗਰ ਰੇਸ-ਕੋਰਸ",
     "state_slug": "uttarakhand",
     "district_slug": "dehradun",
     "locality_en": "Dehradun district",
@@ -559,7 +623,7 @@
   {
     "slug": "gurdwara-sri-guru-singh-sabha-jawalapur-haridwar",
     "name_en": "Gurdwara Sri Guru Singh Sabha Jawalapur",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਜਵਾਲਾਪੁਰ",
     "state_slug": "uttarakhand",
     "district_slug": "haridwar",
     "locality_en": "Haridwar district",
@@ -692,10 +756,19 @@
     "latitude": 29.623889,
     "longitude": 79.023056,
     "summary_en": "Kamanda Mahadev is a revered hill shrine dedicated to Lord Shiva in the Garhwal Himalayas of Uttarakhand. Set amidst forested ridges, the temple draws regional pilgrims throughout the year and sees heightened worship during Maha Shivaratri and the holy month of Shravana.",
-    "historical_claim": "Documented in regional Garhwal gazetteer records and Wikipedia as a traditional hill Shaiva shrine serving nearby mountain villages.",
+    "historical_claim": "On 21 April 1815, the British established their rule over the eastern half of the Garhwal region, lying east of the Alaknanda and Mandakini rivers, which became known as British Garhwal and Doon of Dehradoon.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kamanda_Mahadev",
-    "official_url": null
+    "official_url": "http://pauri.nic.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "On 21 April 1815, the British established their rule over the eastern half of the Garhwal region, lying east of the Alaknanda and Mandakini rivers, which became known as British Garhwal and Doon of Dehradoon.",
+        "source_url": "https://en.wikipedia.org/wiki/Kamanda_Mahadev",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f085bd228cfe57008ed5ed30488539355191f16ac6925b694bb0221c65d03d25"
+      }
+    ]
   },
   {
     "slug": "lakhamandal-temple-ruins-and-images-uttarakhand",
@@ -739,10 +812,18 @@
     "latitude": 30.479881,
     "longitude": 79.283445,
     "summary_en": "Anusuya Devi Temple is a revered Himalayan shrine dedicated to Sati Anusuya, wife of Sage Atri, located in the forested hills near Mandal in Chamoli district. Reached by a scenic mountain trek, the temple is especially visited by devotees during the annual Dattatreya Jayanti fair seeking blessings for progeny.",
-    "historical_claim": "Venerated in Garhwal Himalayan pilgrimage tradition as the sacred hermitage and shrine of Sati Anusuya in Chamoli.",
+    "historical_claim": "सती माता अनसूइया मन्दिर भारत के उत्तराखण्ड राज्य के चमोली जिले के मण्डल नामक स्थान में स्थित है।",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q12455275",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%A4%E0%A5%80_%E0%A4%85%E0%A4%A8%E0%A4%B8%E0%A5%82%E0%A4%87%E0%A4%AF%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%BE%E0%A4%96%E0%A4%A3%E0%A5%8D%E0%A4%A1",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "सती माता अनसूइया मन्दिर भारत के उत्तराखण्ड राज्य के चमोली जिले के मण्डल नामक स्थान में स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%A4%E0%A5%80_%E0%A4%85%E0%A4%A8%E0%A4%B8%E0%A5%82%E0%A4%87%E0%A4%AF%E0%A4%BE_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%BE%E0%A4%96%E0%A4%A3%E0%A5%8D%E0%A4%A1",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kalpeshwar-temple-uttarakhand-chamoli",
@@ -769,6 +850,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Kalpeshwar",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "99346b0b4a09af18a194751182bff76b2ebb4ea407acd500ae94e4a772442a0b"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Kalpeshwar ( Sanskrit: कल्पेश्वर ) is a Hindu temple dedicated to Shiva located at an elevation of 2,200 m (7,217.8 ft) in the Urgam valley in the Garhwal region of Uttarakhand state in India.",
+        "source_url": "https://en.wikipedia.org/wiki/Kalpeshwar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "99346b0b4a09af18a194751182bff76b2ebb4ea407acd500ae94e4a772442a0b"
       }
     ]
   },
@@ -786,10 +874,19 @@
     "latitude": 30.415972,
     "longitude": 79.314083,
     "summary_en": "Vaitarani Kund and Temples is a historic stepped water tank and stone shrine complex in Gopeshwar, Chamoli district, located near the Gopinath Temple. Pilgrims traditionally perform ancestral rites (pind daan) and ritual ablutions at the sacred kund before worshipping at the surrounding small stone shrines.",
-    "historical_claim": "Listed among the State Protected Monuments of Uttarakhand, the Vaitarani Kund and its accompanying stone temples date to the pre-12th century medieval period of Garhwal.",
+    "historical_claim": "Gopinath Temple is an ancient Hindu temple dedicated to Shiva in Gopeshwar, Chamoli District, Uttarakhand, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/List_of_State_Protected_Monuments_in_Uttarakhand",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Gopinath Temple is an ancient Hindu temple dedicated to Shiva in Gopeshwar, Chamoli District, Uttarakhand, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Gopinath_Temple,_Gopeshwar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "080724ef99625edeef1cb06e72c691b201cf265d96ff56bde23b360185dacbbc"
+      }
+    ]
   },
   {
     "slug": "govind-group-of-temples-simli-chamoli",
@@ -824,10 +921,18 @@
     "latitude": 30.413833,
     "longitude": 79.315944,
     "summary_en": "Gopinath Temple in Gopeshwar is one of the grandest medieval stone Shiva temples in Garhwal, distinguished by its soaring Nagara shikhara and spacious courtyard. It serves as the winter abode of the Utsav Murti of Rudranath and houses a celebrated five-meter-tall iron trident (trishul) standing in the temple precincts.",
-    "historical_claim": "Protected by the Archaeological Survey of India, the temple's earliest fabric dates to the 9th–11th century Katyuri era, while its courtyard iron trishul bears a 12th-century Sanskrit inscription of King Ashokachalla of Nepal.",
+    "historical_claim": "गोपीनाथ मंदिर एक हिन्दू मंदिर है जो भारत के उत्तराखण्ड राज्य के चमोली जिले के गोपेश्वर में स्थित है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Gopinath_Mandir,_Gopeshwar",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A5%8B%E0%A4%AA%E0%A5%80%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%BE%E0%A4%96%E0%A4%A3%E0%A5%8D%E0%A4%A1",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "गोपीनाथ मंदिर एक हिन्दू मंदिर है जो भारत के उत्तराखण्ड राज्य के चमोली जिले के गोपेश्वर में स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A5%8B%E0%A4%AA%E0%A5%80%E0%A4%A8%E0%A4%BE%E0%A4%A5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%89%E0%A4%A4%E0%A5%8D%E0%A4%A4%E0%A4%B0%E0%A4%BE%E0%A4%96%E0%A4%A3%E0%A5%8D%E0%A4%A1",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "kulsari-temple-chamoli",
@@ -862,10 +967,19 @@
     "latitude": 30.7447,
     "longitude": 79.4229,
     "summary_en": "Sapta Badri is a sacred circuit of seven Himalayan Hindu temples dedicated to Lord Vishnu in the Garhwal Himalayas of Uttarakhand, led by the primary Badrinath (Badri Vishal) shrine at 3,133 meters. The circuit includes Badrinath, Adi Badri, Vriddha Badri, Bhavishya Badri, Yogadhyan Badri, Ardha Badri, and Dhyan Badri, drawing Vaishnava pilgrims across the Alaknanda and Dhauliganga valleys.",
-    "historical_claim": "Rooted in Puranic Vaishnava pilgrimage traditions of Badarikashrama and historically consolidated under the Himalayan matha lineage associated with Adi Shankaracharya.",
+    "historical_claim": "Though the Badrinath temple is believed to date to the Vedic period, the current structure was built in the 8th century AD by Adi Shankaracharya.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Sapta_Badri",
-    "official_url": "https://badrinath-kedarnath.gov.in/"
+    "official_url": "https://badrinath-kedarnath.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Though the Badrinath temple is believed to date to the Vedic period, the current structure was built in the 8th century AD by Adi Shankaracharya.",
+        "source_url": "https://en.wikipedia.org/wiki/Sapta_Badri",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ef5b1028c61c2c13899c13bdd676f2d0a65641ea1afe8e4d84710db06e15fbff"
+      }
+    ]
   },
   {
     "slug": "garjiya-devi-temple-uttarakhand",
@@ -920,6 +1034,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Umra_Narayan",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "c3e9a906841af32f2d575bc780b6743b6bd8ed255b57bcc29d43b55e7a84232f"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Umra Narayan is a Hindu temple dedicated to Vishnu.",
+        "source_url": "https://en.wikipedia.org/wiki/Umra_Narayan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c3e9a906841af32f2d575bc780b6743b6bd8ed255b57bcc29d43b55e7a84232f"
       }
     ]
   },
@@ -937,10 +1058,19 @@
     "latitude": 29.781331,
     "longitude": 79.088581,
     "summary_en": "Gujrugarhi (Gujdu Garh) is a historic hilltop fort and sacred temple complex perched at 2,400 meters on the Deeba Range in Patti Gujdu of Nainidanda block, Pauri Garhwal. Surrounded by oak and rhododendron forests with panoramic views from the Yamunotri peaks to Trisul, the site is reached via a 4 km trek from Kingorikhal and includes ancient stone structures and caves.",
-    "historical_claim": "Traditionally counted among the historic 52 Garhs (hill forts) of the Garhwal Kingdom, the centuries-old hilltop temple and defensive remains also saw strategic activity during the Gorkha period.",
+    "historical_claim": "Kingorikhal lies at an average altitude of 1840 metres (6104 ft) on Ramnagar-Sonfkhal-Saraikhet road.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gujrugarhi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Kingorikhal lies at an average altitude of 1840 metres (6104 ft) on Ramnagar-Sonfkhal-Saraikhet road.",
+        "source_url": "https://en.wikipedia.org/wiki/Gujrugarhi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "979414b9e10c32428dabda5adae949188e2d41105df290e9a022be7b779f2a7f"
+      }
+    ]
   },
   {
     "slug": "gauri-kund-uttarakhand",
@@ -956,10 +1086,19 @@
     "latitude": 30.653611,
     "longitude": 79.026111,
     "summary_en": "Gauri Kund Temple in Rudraprayag district sits at 1,982 metres at the trailhead for the Kedarnath pilgrimage and is dedicated to Goddess Parvati (Gauri). Pilgrims bathe in the adjacent natural geothermal spring before offering prayers at the Gauri shrine and commencing the mountain ascent to Kedarnath.",
-    "historical_claim": "Revered in Puranic tradition as the site of Goddess Parvati's penance to win Lord Shiva, forming an integral part of the ancient Kedarnath pilgrimage route.",
+    "historical_claim": "Anekadhangavadeswarar is revered in the 7th century Tamil Saiva canonical work, the Tevaram, written by Tamil saint poets known as the nayanars and classified as Paadal Petra Sthalam, the 275 temples reverred in the canon.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gauri_Kund",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Anekadhangavadeswarar is revered in the 7th century Tamil Saiva canonical work, the Tevaram, written by Tamil saint poets known as the nayanars and classified as Paadal Petra Sthalam, the 275 temples reverred in the canon.",
+        "source_url": "https://en.wikipedia.org/wiki/Gauri_Kund",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a3948ac1920a81194dba8137a8773df81539ec467367fe2a033a45924b3a34d8"
+      }
+    ]
   },
   {
     "slug": "madhyamaheshwar-uttarakhand",
@@ -1003,10 +1142,18 @@
     "latitude": 30.401688,
     "longitude": 78.026027,
     "summary_en": "Santola Devi Temple is a documented Hindu temple dedicated to Devi (Shakti) in Uttarakhand, Uttarakhand.",
-    "historical_claim": "Documented Hindu temple in Uttarakhand, Uttarakhand catalogued in Wikidata (Q2774286).",
+    "historical_claim": "यह मंदिर लोगों के विश्वास का प्रतीक है और इसका बहुत सांस्कृतिक और धार्मिक महत्व है।",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q2774286",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%82%E0%A4%A4%E0%A5%8B%E0%A4%B2%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "यह मंदिर लोगों के विश्वास का प्रतीक है और इसका बहुत सांस्कृतिक और धार्मिक महत्व है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B8%E0%A4%82%E0%A4%A4%E0%A5%8B%E0%A4%B2%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-nanak-mata-sahib-uttarakhand",
@@ -1022,10 +1169,18 @@
     "latitude": 28.947937,
     "longitude": 79.810688,
     "summary_en": "Gurdwara Nanak Mata Sahib is a human settlement in India.",
-    "historical_claim": "Documented Hindu temple in Uttarakhand, Uttarakhand with Wikipedia and Wikidata (Q5619969) records.",
+    "historical_claim": "It is on the bank of Deoha stream, which is dammed into a reservoir named Nanak Sagar.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Nanakmatta_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is on the bank of Deoha stream, which is dammed into a reservoir named Nanak Sagar.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Nanakmatta_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "kedarnath-temple-rudraprayag-rudraprayag",
@@ -1135,10 +1290,19 @@
     "latitude": 31.0167,
     "longitude": 78.45,
     "summary_en": "Yamunotri Temple, perched at 3,291 metres in the Garhwal Himalayas of Uttarkashi district, is the westernmost shrine of Uttarakhand's Chota Char Dham pilgrimage and marks the sacred source of the Yamuna River. Housing a black marble murti of Goddess Yamuna alongside thermal hot springs such as Surya Kund, the temple opens annually from Akshaya Tritiya to Bhai Dooj.",
-    "historical_claim": "Originally constructed in 1839 by Maharaja Pratap Shah of Tehri Garhwal and reconstructed in the late 19th century by Maharani Guleria of Jaipur after earthquake damage.",
+    "historical_claim": "It is dedicated to Yamuna and has a black marble idol of her.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Yamunotri_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is dedicated to Yamuna and has a black marble idol of her.",
+        "source_url": "https://en.wikipedia.org/wiki/Yamunotri_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "46d14132b89efb52e28fec3d6b1f1667a0dc01ca96a7e91c8707b525402fa76f"
+      }
+    ]
   },
   {
     "slug": "adi-badri-temples-chamoli",
@@ -1154,10 +1318,19 @@
     "latitude": 30.156111,
     "longitude": 79.226444,
     "summary_en": "Adi Badri in Chamoli district is a serene cluster of ancient stone shrines belonging to the Sapta Badri circuit, centered on a main temple housing a black-stone standing image of Lord Vishnu (Narayana). Set along the Karnaprayag–Ranikhet route, fourteen of the original sixteen shrines survive under Archaeological Survey of India care.",
-    "historical_claim": "Dated by archaeological and ASI studies to the 8th–11th century CE Katyuri period, with tradition linking the sanctification of the Sapta Badri sites to Adi Shankaracharya.",
+    "historical_claim": "Though the Badrinath temple is believed to date to the Vedic period, the current structure was built in the 8th century AD by Adi Shankaracharya.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Adi_Badri_(Uttarakhand)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Though the Badrinath temple is believed to date to the Vedic period, the current structure was built in the 8th century AD by Adi Shankaracharya.",
+        "source_url": "https://en.wikipedia.org/wiki/Adi_Badri_(Uttarakhand)",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ea17173f9c74945285023a2dd65e8f7f4f0155b9dea9eb120373b0a488d54097"
+      }
+    ]
   },
   {
     "slug": "raj-rajeshwari-temple-ranihat-uttarakhand-tehri-garhwal",
@@ -1192,10 +1365,19 @@
     "latitude": 30.488889,
     "longitude": 79.217222,
     "summary_en": "Tungnath Temple in Rudraprayag district is the highest Shiva temple in the world at an elevation of roughly 3,680 meters and the third of the five Panch Kedar shrines. Reached by a steep trek from Chopta, its compact grey-stone Nagara sanctum enshrines the arms (bahu) of Lord Shiva and is managed by the Badrinath-Kedarnath Temple Committee.",
-    "historical_claim": "Attributed in Himalayan tradition to Arjuna of the Pandavas and dated architecturally to the 9th–10th century Katyuri-style North Indian stone tradition, Tungnath is also linked with Adi Shankaracharya's pilgrimage circuit.",
+    "historical_claim": "The Panch Kedar Temples are constructed in the North-Indian Himalayan Temple \"Katyuri\" architecture with the Kedarnath, Tungnath and Madhyamaheshwar temples looking similar.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Tungnath",
-    "official_url": "https://badrinath-kedarnath.gov.in/"
+    "official_url": "https://badrinath-kedarnath.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Panch Kedar Temples are constructed in the North-Indian Himalayan Temple \"Katyuri\" architecture with the Kedarnath, Tungnath and Madhyamaheshwar temples looking similar.",
+        "source_url": "https://en.wikipedia.org/wiki/Tungnath",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "88cfae9570a4ec3f57dbc638393596fda4a00a73c8c6837d32cc223b2c8545de"
+      }
+    ]
   },
   {
     "slug": "basukedar-group-of-temples-uttarakhand-rudraprayag",
@@ -1230,10 +1412,19 @@
     "latitude": 30.518333,
     "longitude": 79.095556,
     "summary_en": "Omkareshwar Temple at Ukhimath in Rudraprayag district is a major Himalayan Shaiva sanctuary that serves as the winter seat of both Kedarnath and Madhyamaheshwar. From November to April, the ceremonial dolis of the deities are enshrined here for daily worship, making Ukhimath a vibrant pilgrimage center throughout winter.",
-    "historical_claim": "Traditional accounts associate Ukhimath with the wedding of Usha and Aniruddha, while the stone temple complex and Rawal priesthood lineage of the Badrinath-Kedarnath Temple Committee reflect centuries of documented Shaiva administration.",
+    "historical_claim": "It is situated at an elevation of about 1311 metres above sea level and lies approximately 41 kilometres from Rudraprayag.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ukhimath",
-    "official_url": "https://badrinath-kedarnath.gov.in/"
+    "official_url": "https://badrinath-kedarnath.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is situated at an elevation of about 1311 metres above sea level and lies approximately 41 kilometres from Rudraprayag.",
+        "source_url": "https://en.wikipedia.org/wiki/Ukhimath",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "131c14d56ebb3101318cc9370a671e86490d1bc51813aae6c39dc11edddab4f6"
+      }
+    ]
   },
   {
     "slug": "mahasu-temple-pujeli-uttarkashi",
@@ -1296,10 +1487,18 @@
     "latitude": 30.732194,
     "longitude": 77.873889,
     "summary_en": "A traditional Himalayan wooden temple in Mohana dedicated to Chalda Mahasu Devta, the itinerant form of Lord Mahasu (an aspect of Shiva) revered across the Jaunsar-Bawar and Uttarkashi mountain belt. Built in characteristic deodar timber-and-stone Kath-Kuni architecture, the shrine hosts vibrant community gatherings and folk processions of the Jaunsari people.",
-    "historical_claim": "Part of the centuries-old Mahasu Devta worship tradition centered on Hanol in the Tons valley, documented in Wikidata (Q124042117) as a historic wooden temple of the Himalayan Jaunsari community.",
+    "historical_claim": "According to legend, Mahasu Devta were four brothers who came from Kashmir.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Mahasu_Devta_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to legend, Mahasu Devta were four brothers who came from Kashmir.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahasu_Devta_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "lakshmi-narayan-group-of-temples-sumari-rudraprayag",
@@ -1381,10 +1580,18 @@
     "latitude": 29.12,
     "longitude": 78.57,
     "summary_en": "Shree Moteshwar Mahadev, also known as Shree Bheem Shankar Mahadev, is a major ancient Shiva temple in Kashipur (historic Govishana) of Udham Singh Nagar district. Local Shaiva tradition venerates its prominent Shivling as the Bheem Shankar Jyotirlinga, attracting large congregations on Mahashivaratri and during Shravana.",
-    "historical_claim": "Associated with the ancient historic settlement of Govishana (Kashipur) and local tradition identifying the site with ancient Dakini and Ujjanak.",
+    "historical_claim": "मोटेश्वर महादेव मंदिर भारत के उत्तरी राज्य उत्तराखण्ड के उधमसिंह नगर जिले के काशीपुर तहसील में स्थित एक मन्दिर है।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Moteshwar_Mahadev",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A5%8B%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "मोटेश्वर महादेव मंदिर भारत के उत्तरी राज्य उत्तराखण्ड के उधमसिंह नगर जिले के काशीपुर तहसील में स्थित एक मन्दिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A5%8B%E0%A4%9F%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0_%E0%A4%AE%E0%A4%B9%E0%A4%BE%E0%A4%A6%E0%A5%87%E0%A4%B5_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "mrityunjaya-temple-almora",
@@ -1438,10 +1645,18 @@
     "latitude": 30.519361,
     "longitude": 79.318361,
     "summary_en": "Rudranath Temple is a high-altitude natural rock shrine located amid alpine rhododendron meadows in Chamoli district and revered as the fourth of the sacred Panch Kedar temples. Here Lord Shiva is worshipped in his Neelkanth Mahadev aspect as a natural stone face (ekanan), with the deity's winter seat shifted to Gopinath Temple in Gopeshwar during the snowbound months.",
-    "historical_claim": "Associated in Himalayan tradition with the Pandavas of the Mahabharata, Rudranath has been a documented Shaiva pilgrimage shrine in Garhwal for centuries and is administered in connection with the traditional Panch Kedar circuit.",
+    "historical_claim": "The Rudranath Temple is believed to be established by the Pandavas, of the Hindu epic Mahabharata.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Rudranath",
-    "official_url": "https://badrinath-kedarnath.gov.in/"
+    "official_url": "https://badrinath-kedarnath.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Rudranath Temple is believed to be established by the Pandavas, of the Hindu epic Mahabharata.",
+        "source_url": "https://en.wikipedia.org/wiki/Rudranath",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "jamdagni-temple-thaan-uttarkashi",
@@ -1476,10 +1691,19 @@
     "latitude": 23.39439,
     "longitude": 79.446859,
     "summary_en": "St. John in the Wilderness (Nainital) is a church in Nainital, India.",
-    "historical_claim": "Documented Hindu temple in Nainital district, Uttarakhand with Wikipedia and Wikidata (Q67906755) records.",
+    "historical_claim": "Built in a Gothic style, it was inaugurated on 2 April 1848.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._John_in_the_Wilderness_Church_(Nainital)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Built in a Gothic style, it was inaugurated on 2 April 1848.",
+        "source_url": "https://en.wikipedia.org/wiki/St._John_in_the_Wilderness_Church_(Nainital)",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e1cf80fbf33b12ff750197780a3d1b10651d8da7cd23de942859ee36ceaa1eef"
+      }
+    ]
   },
   {
     "slug": "kacheri-group-of-temples-almora",
@@ -1552,10 +1776,19 @@
     "latitude": 29.836667,
     "longitude": 79.8225,
     "summary_en": "Bagnath Temple is an ancient Hindu shrine dedicated to Lord Shiva situated in Bageshwar at the sacred confluence of the Sarayu and Gomati rivers. Festooned with bronze and brass bells and adorned with stone carvings, it is the principal temple of Bageshwar district and draws massive crowds on Mahashivaratri and Uttarayani.",
-    "historical_claim": "Recorded in regional Kumaoni history as the ancient riverside Shiva shrine from which the town of Bageshwar derives its name.",
+    "historical_claim": "Bagnath Temple ( Kumaoni: बागनाथ थान) is an ancient shrine dedicated to Shiva, situated in the Bageshwar city at the confluence of Sarayu and Gomati rivers.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bagnath_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bagnath Temple ( Kumaoni: बागनाथ थान) is an ancient shrine dedicated to Shiva, situated in the Bageshwar city at the confluence of Sarayu and Gomati rivers.",
+        "source_url": "https://en.wikipedia.org/wiki/Bagnath_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "02f3098c4550158dc1efe14a20bf19166790f0d3b3d89f384dece44574a6c7dd"
+      }
+    ]
   },
   {
     "slug": "mahasu-devta-temple-hanol-dehradun",
@@ -1687,7 +1920,7 @@
     "historical_claim": "Protected by the Archaeological Survey of India, the Ratan Deo temple group is dated to the 11th–13th century CE under Katyuri patronage in Dwarahat.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Dwarahat",
-    "official_url": null
+    "official_url": "http://almora.nic.in/"
   },
   {
     "slug": "bandeo-temple-dwarahat-almora",
@@ -1722,10 +1955,19 @@
     "latitude": 30.220278,
     "longitude": 78.860278,
     "summary_en": "The Devalgarh Group of Temples sits on a scenic mountain ridge in Pauri Garhwal district at the historic seat of the early Garhwal kingdom. Encompassing the Raj Rajeshwari, Gauri Devi, and Satyanath shrines, the complex features carved stone architecture and royal wooden-and-stone sanctum traditions.",
-    "historical_claim": "Protected as a State Monument of Uttarakhand, Devalgarh was established as the capital of Garhwal by Raja Ajay Pal in the early 16th century CE, incorporating earlier 12th-century stone temples and the royal kuldevi shrine of Raj Rajeshwari.",
+    "historical_claim": "The Katyuri kings comprised the first historical dynasty, which ruled over unified Uttarakhand from 800 to 1100 and left records in the form of inscriptions and temples.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Devalgarh",
-    "official_url": null
+    "official_url": "http://pauri.nic.in",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Katyuri kings comprised the first historical dynasty, which ruled over unified Uttarakhand from 800 to 1100 and left records in the form of inscriptions and temples.",
+        "source_url": "https://en.wikipedia.org/wiki/Devalgarh",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8ffa6c893c9cce5c9121abf0361f8713b962a0aaac193acdb742404d80adcdda"
+      }
+    ]
   },
   {
     "slug": "shivalaya-pauri-garhwal",
@@ -1760,10 +2002,19 @@
     "latitude": 30.3181,
     "longitude": 78.0318,
     "summary_en": "Guru Ram Rai Darbar Sahib is a sikh place of worship in Dehradun, India.",
-    "historical_claim": "Documented Hindu temple in Dehradun district, Uttarakhand with Wikipedia and Wikidata (Q97011294) records.",
+    "historical_claim": "The temple site was founded by Baba Ram Rai in the mid-17th century after he was banished by the orthodox Sikh sect for mistranslating a word in the Adi Granth in front of the Mughal emperor Aurangzeb.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Guru_Ram_Rai_Darbar_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple site was founded by Baba Ram Rai in the mid-17th century after he was banished by the orthodox Sikh sect for mistranslating a word in the Adi Granth in front of the Mughal emperor Aurangzeb.",
+        "source_url": "https://en.wikipedia.org/wiki/Guru_Ram_Rai_Darbar_Sahib",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a09cee8ce4735d5b19f2b1ceea67daddffc59f5368ff0848963709c3cd1fbbac"
+      }
+    ]
   },
   {
     "slug": "bhimeshwar-mahadev-temple-bhimtal",
@@ -1798,10 +2049,18 @@
     "latitude": 30.460833,
     "longitude": 78.095556,
     "summary_en": "St. Paul's Church, Landour is a church in Uttarakhand, India.",
-    "historical_claim": "Documented Hindu temple in Landour, Uttarakhand with Wikipedia and Wikidata (Q7591046) records.",
+    "historical_claim": "W.J.Jay was the chaplain during this period (1856—1857) and regular services were held uninterrupted.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Paul's_Church%2C_Landour",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "W.J.Jay was the chaplain during this period (1856—1857) and regular services were held uninterrupted.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Paul's_Church%2C_Landour",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "dhari-devi-srinagar",
@@ -1845,10 +2104,18 @@
     "latitude": 29.95583,
     "longitude": 78.170586,
     "summary_en": "Gurdwara Gyan Godri Sahib is a ancient religious site in Uttarakhand, India.",
-    "historical_claim": "Wikidata records temple inception circa 1935 CE (Q85764892).",
+    "historical_claim": "According to Municipal Corporation Haridwar records of 1935, it was on the site that became The Bharat Scouts and Guides office at the market in Subhash Ghat of Har Ki Pauri.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Gyan_Godri_Sahib",
-    "official_url": "https://gyangodrigurudwara.org/"
+    "official_url": "https://gyangodrigurudwara.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to Municipal Corporation Haridwar records of 1935, it was on the site that became The Bharat Scouts and Guides office at the market in Subhash Ghat of Har Ki Pauri.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Gyan_Godri_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shiv-temple-group-paithani-pauri-garhwal",
@@ -1910,7 +2177,7 @@
   {
     "slug": "gurdwara-guru-amardas-sahib-ji-kankhal-haridwar-kankhal",
     "name_en": "Gurdwara Guru Amardas Sahib Ji ,Kankhal Haridwar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਅਮਰਦਾਸ ਸਾਹਿਬ ਜੀ ,ਕੰਨਖਲ ਹਰਦਵਾਰ",
     "state_slug": "uttarakhand",
     "district_slug": "kankhal",
     "locality_en": "Kankhal",
@@ -1968,10 +2235,19 @@
     "latitude": 30.379804,
     "longitude": 78.087451,
     "summary_en": "Sai Darbar Temple (Sai Mandir), situated about 8 km from the Clock Tower along Rajpur Road in Dehradun, is a widely visited devotional shrine dedicated to Sai Baba of Shirdi. Framed by the foothills ascending toward Mussoorie, it draws large crowds on Thursdays for arati, bhajans, and prasad.",
-    "historical_claim": "Listed by the Dehradun District Administration among the city's prominent cultural and spiritual landmarks along Rajpur Road.",
+    "historical_claim": "Its water is said to cure skin infections and possess other medicinal properties",
     "evidence_level": "B",
     "source_url": "https://dehradun.nic.in/tourist-place/rishikesh/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Its water is said to cure skin infections and possess other medicinal properties",
+        "source_url": "https://dehradun.nic.in/tourist-place/rishikesh/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bd9cdb20a5f6cd0dee444a4e94d6dfd8f04b159b51109c70b6a3c8cd1b14f177"
+      }
+    ]
   },
   {
     "slug": "shiv-mandir-dehradun",
@@ -2006,10 +2282,18 @@
     "latitude": 30.401771,
     "longitude": 78.03046,
     "summary_en": "Santala Devi Temple is a popular hilltop Shakta shrine located above Jaitunwala and Punjabiwala on the outskirts of Dehradun, reached via a scenic forest trek. Devotees visit especially on Saturdays and during Navaratri to seek the blessings of Goddess Santala Devi, an embodiment of Shakti.",
-    "historical_claim": "Local Dehradun tradition venerates Santala Devi and her brother as devout figures who attained divine stone form at this hilltop sanctuary during the Mughal-era conflicts in the Doon Valley.",
+    "historical_claim": "When the Mughal forces found and attacked them, the siblings fought bravely but soon realized they could not win.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Dehradun",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Santala_devi_temple",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "When the Mughal forces found and attacked them, the siblings fought bravely but soon realized they could not win.",
+        "source_url": "https://en.wikipedia.org/wiki/Santala_devi_temple",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shiv-mandir-dehradun-dehradun",
@@ -2367,10 +2651,19 @@
     "latitude": 30.383101,
     "longitude": 78.130843,
     "summary_en": "Shiv Mandir at Sahastradhara sits beside the famous sulphur springs and limestone caves along the Baldi River, about 11 km from Dehradun city. Pilgrims combine ritual bathing in the mineral-rich waters with worship of the Shivalinga, especially during Maha Shivaratri and Shravana.",
-    "historical_claim": "The Dehradun District Administration portal notes Sahastradhara's centuries-old limestone cave formations and perennial sulphur springs along the Baldi River as a prominent pilgrimage and natural heritage site.",
+    "historical_claim": "Tapkeshwar Shiv Temple is an ancient place of worship and is situated on the banks of a rivulet, in the Garhi Cantt.",
     "evidence_level": "B",
     "source_url": "https://dehradun.nic.in/tourist-place/rishikesh/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Tapkeshwar Shiv Temple is an ancient place of worship and is situated on the banks of a rivulet, in the Garhi Cantt.",
+        "source_url": "https://dehradun.nic.in/tourist-place/rishikesh/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bd9cdb20a5f6cd0dee444a4e94d6dfd8f04b159b51109c70b6a3c8cd1b14f177"
+      }
+    ]
   },
   {
     "slug": "surkhand-devi-mandir-dehradun",
@@ -2937,10 +3230,18 @@
     "latitude": 30.125008,
     "longitude": 78.321311,
     "summary_en": "Abhiram Shri Baba Mast Ram Babaji Tapasthali is a Vaishnava shrine and meditation seat in the Swarg Ashram belt of Rishikesh along the eastern bank of the Ganges. Dedicated to Lord Rama and the ascetic lineage of Baba Mast Ram, it hosts daily Ramayana recitations, bhajans, and seasonal pilgrimage gatherings.",
-    "historical_claim": "Local monastic tradition in Rishikesh remembers the site as a tapasthali (seat of austerity) associated with the ascetic Baba Mast Ram within the historic Swarg Ashram sacred corridor.",
+    "historical_claim": "There are many Hindu ashrams and religious centers established on both sides of the Ganges.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Rishikesh",
-    "official_url": null
+    "source_url": "https://en.wikipedia.org/wiki/Ram_Jhula",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There are many Hindu ashrams and religious centers established on both sides of the Ganges.",
+        "source_url": "https://en.wikipedia.org/wiki/Ram_Jhula",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sita-ram-dham-dehradun",
@@ -3127,10 +3428,19 @@
     "latitude": 30.118689,
     "longitude": 78.313508,
     "summary_en": "Parmarth Niketan is a major Hindu ashram and temple complex located along the sacred banks of the Ganga in Rishikesh, Uttarakhand. Known globally for its daily evening Ganga Aarti at the riverside ghat and its iconic Shiva murti, it hosts spiritual retreats, Vedic studies, and the International Yoga Festival.",
-    "historical_claim": "Established in Rishikesh as a riverside spiritual institution and pilgrimage centre on the banks of the Ganga in Uttarakhand.",
+    "historical_claim": "Parmarth Niketan is also the headquarters of the Swami Shukdevanand Trust, a non-profit, religious/spiritual organization dedicated to religion, spirituality and culture, founded in 1942 by Pujya Swami Shukdevanandji Maharaj and registered in 1962 under the Societies Registration Act.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Parmarth_Niketan",
-    "official_url": "http://www.parmarth.com"
+    "official_url": "http://www.parmarth.com",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Parmarth Niketan is also the headquarters of the Swami Shukdevanand Trust, a non-profit, religious/spiritual organization dedicated to religion, spirituality and culture, founded in 1942 by Pujya Swami Shukdevanandji Maharaj and registered in 1962 under the Societies Registration Act.",
+        "source_url": "https://en.wikipedia.org/wiki/Parmarth_Niketan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d7277f748600f9c6c83a1a145da48a25088bc85f475ebcee9b7ce652d0e9e29b"
+      }
+    ]
   },
   {
     "slug": "gita-ashram-dehradun",
@@ -3222,10 +3532,18 @@
     "latitude": 30.085275,
     "longitude": 78.290574,
     "summary_en": "Sadhana Mandir Ashram is a serene spiritual retreat and temple complex set in landscaped gardens on the banks of the Ganga in Rishikesh. Devoted to meditation, Vedic study, and the Himalayan Yoga Tradition, it welcomes seekers from India and abroad for daily prayers, mantra practice, and silent retreats.",
-    "historical_claim": "Founded in 1966 on the banks of the Ganga in Rishikesh by Himalayan yoga master Swami Rama (1925–1996) under the Sadhana Mandir Trust.",
+    "historical_claim": "Swami Rama ( Svāmī Rāma; 1925 – 13 November 1996) was an Indian yoga guru.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swami_Rama",
-    "official_url": "https://sadhanamandir.org/"
+    "official_url": "https://sadhanamandir.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Swami Rama ( Svāmī Rāma; 1925 – 13 November 1996) was an Indian yoga guru.",
+        "source_url": "https://en.wikipedia.org/wiki/Swami_Rama",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "swami-rama-sadhaka-grama-dehradun",
@@ -3241,10 +3559,18 @@
     "latitude": 30.071371,
     "longitude": 78.277196,
     "summary_en": "Swami Rama Sadhaka Grama is a meditation ashram, yajnashala, and spiritual study center situated in Virpur Khurd near Rishikesh. Preserving the teachings of the Himalayan Yoga Tradition, the complex hosts daily fire rituals, meditation sessions, Sanskrit and scriptural study, and seasonal retreats.",
-    "historical_claim": "Established in the lineage of Swami Rama by his senior disciple Swami Veda Bharati as the international headquarters of the Association of Himalayan Yoga Meditation Societies International (AHYMSIN).",
+    "historical_claim": "[ R 1 ] [ R 3 ] Swami Rama founded other teaching and service organizations, including a large medical facility, in Dehradun in Uttarakhand in the north of India, to serve millions of poor people in the nearby mountains who had little access to health care.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Swami_Rama",
-    "official_url": "https://www.sadhakagrama.org/"
+    "official_url": "https://www.sadhakagrama.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "[ R 1 ] [ R 3 ] Swami Rama founded other teaching and service organizations, including a large medical facility, in Dehradun in Uttarakhand in the north of India, to serve millions of poor people in the nearby mountains who had little access to health care.",
+        "source_url": "https://en.wikipedia.org/wiki/Swami_Rama",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sri-satiyanarayanam-mandir-dehradun",
@@ -3298,10 +3624,18 @@
     "latitude": 29.616951,
     "longitude": 79.701471,
     "summary_en": "Chitai Golu Devta Temple near Almora is the most celebrated shrine of Golu Devta, the revered Kumaoni deity of justice considered an incarnation of Shiva as Gaur Bhairav. Devotees from across Uttarakhand hang thousands of brass bells and written petitions on stamp paper across the temple courtyard seeking justice and fulfillment of vows.",
-    "historical_claim": "According to Kumaoni oral and historical tradition, Golu Devta was a historical Katyuri prince of Champawat deified for his righteous rule, with the Chitai shrine expanded under Chand dynasty patronage.",
+    "historical_claim": "The most popular story about Golu talks about a local king who, while hunting, sent his servants to look for water.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Golu_Devata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The most popular story about Golu talks about a local king who, while hunting, sent his servants to look for water.",
+        "source_url": "https://en.wikipedia.org/wiki/Golu_Devata",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "dana-golu-devta-temple-almora",
@@ -3317,10 +3651,18 @@
     "latitude": 29.615713,
     "longitude": 79.696291,
     "summary_en": "Dana Golu Devta Temple in Almora is dedicated to Golu Devta (Goljyu), the revered Kumaoni deity worshipped as the God of Justice (Nyay ke Devta). Devotees across Kumaon offer brass bells and written petitions seeking fair judgement, and invoke the deity through traditional Jagar rituals.",
-    "historical_claim": "Regional Kumaoni oral and devotional tradition venerates Golu Devta as a righteous historic prince and manifestation of Shiva across Almora and surrounding hills.",
+    "historical_claim": "When the king heard about this, he punished the guilty queens and crowned the boy, who went on to be known as Golu devta.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Golu_Devata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "When the king heard about this, he punished the guilty queens and crowned the boy, who went on to be known as Golu devta.",
+        "source_url": "https://en.wikipedia.org/wiki/Golu_Devata",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shiv-temple-kasar-devi-almora",
@@ -3336,10 +3678,19 @@
     "latitude": 29.642552,
     "longitude": 79.661229,
     "summary_en": "A hilltop Shiva shrine located within the revered Kasar Devi temple complex on Crank's Ridge along Binsar Road near Almora in Kumaon. Set amid pine and deodar forests overlooking the Hawalbagh valley and Himalayan peaks, it is visited by pilgrims alongside the main Kasar Devi sanctum, especially during Maha Shivaratri and the annual Kartik Purnima fair.",
-    "historical_claim": "Part of the historic Kasar Devi sacred ridge whose shrine tradition dates back to the 2nd century CE and was famously visited by Swami Vivekananda in the 1890s.",
+    "historical_claim": "The village is mainly known for the Kasar Devi temple, the 2nd century shrine dedicated to Kasar Devi, a form of Goddess Durga.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kasar_Devi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The village is mainly known for the Kasar Devi temple, the 2nd century shrine dedicated to Kasar Devi, a form of Goddess Durga.",
+        "source_url": "https://en.wikipedia.org/wiki/Kasar_Devi",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "026f686b0e742bfa6e324984d7eef6cad0cdf956a31b66727025ed7c12d259f7"
+      }
+    ]
   },
   {
     "slug": "purnagiri-temple-champawat",
@@ -3383,10 +3734,18 @@
     "latitude": 30.5639,
     "longitude": 79.0851,
     "summary_en": "Kalimath Temple, set on the banks of the Saraswati River in Rudraprayag district along the Kedarnath valley, is one of Uttarakhand's most sacred Siddha Peethas dedicated to Goddess Kali. Uniquely, no idol is installed in the sanctum; instead, devotees worship a sacred silver-covered Sri Yantra (Shakti Peeth), accompanied by shrines to Mahalakshmi, Mahasaraswati, and Gauri Shankar.",
-    "historical_claim": "Celebrated in the Devi Bhagavata and Skanda Purana as the site where Goddess Kali vanquished Raktabija; administered by the Shri Badrinath Kedarnath Temple Committee.",
+    "historical_claim": "कालीमठ (Kalimath) भारत के उत्तराखण्ड राज्य के रुद्रप्रयाग ज़िले में स्थित एक गाँव है।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Kalimath",
-    "official_url": "https://badrinath-kedarnath.gov.in/"
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A5%80%E0%A4%AE%E0%A4%A0",
+    "official_url": "https://badrinath-kedarnath.gov.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "कालीमठ (Kalimath) भारत के उत्तराखण्ड राज्य के रुद्रप्रयाग ज़िले में स्थित एक गाँव है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%95%E0%A4%BE%E0%A4%B2%E0%A5%80%E0%A4%AE%E0%A4%A0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "vishwanath-temple-guptkashi",
@@ -3451,6 +3810,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Patal_Bhuvaneshwar",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "dbb48c1a290a242e282d7208ebbb01e41f5f444f82cb281e65b9be1ebec1bdf0"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Built by the flow of water, Patal Bhuvaneshwar is not just one cave, rather a series of caves within caves.",
+        "source_url": "https://en.wikipedia.org/wiki/Patal_Bhuvaneshwar",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "dbb48c1a290a242e282d7208ebbb01e41f5f444f82cb281e65b9be1ebec1bdf0"
       }
     ]
   },
@@ -3506,10 +3872,19 @@
     "latitude": 29.8394,
     "longitude": 78.7756,
     "summary_en": "Tarkeshwar Mahadev Temple is an ancient Shaiva Siddha Peetha surrounded by towering deodar, pine, and oak forests near Lansdowne in Pauri Garhwal district. Renowned for its peaceful woodland setting, sacred water kund, and thousands of votive bells offered by devotees, it is a major center of worship during Mahashivaratri.",
-    "historical_claim": "Local Puranic tradition links the site to the demon Tarakasura's penance and Lord Shiva's subsequent repose beneath deodar trees, with the temple revered as one of the ancient Siddha Peethas of Garhwal.",
+    "historical_claim": "A temple dedicated to Goddess Shakti lies adjacent to the main temple.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Tarkeshwar_Mahadev",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A temple dedicated to Goddess Shakti lies adjacent to the main temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Tarkeshwar_Mahadev",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "f4539357d4193c0c8218911918dc2569bcd3de9feff81fa33c8504a06c4b414f"
+      }
+    ]
   },
   {
     "slug": "kamleshwar-mahadev-temple-pauri-garhwal",
@@ -3610,10 +3985,19 @@
     "latitude": 30.555366,
     "longitude": 79.560674,
     "summary_en": "Jyotir Math (Uttaramnaya Sri Jyotish Peetham) in Joshimath, Chamoli district, is the northern cardinal monastic peetha and temple complex of the Advaita Vedanta tradition in the Garhwal Himalayas. Situated at 1,875 metres elevation near the sacred Kalpavriksha tree and Badrinath pilgrimage route, it serves as a premier seat of Shankaracharya learning and worship.",
-    "historical_claim": "Revered in Hindu monastic tradition as one of the four cardinal peethas (Uttaramnaya Matha) established by Adi Shankara to preserve Advaita Vedanta and Vedic scholarship.",
+    "historical_claim": "Uttarāmnāya Śrī Jyotish Pītham or JyotirMath is one amongst the four cardinal pīthams believed by its tradition to be established by the Ādi Śaṅkara 2500 years ago to preserve Hinduism and Advaita Vedānta, the doctrine of nonduality.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Jyotir_Math",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Uttarāmnāya Śrī Jyotish Pītham or JyotirMath is one amongst the four cardinal pīthams believed by its tradition to be established by the Ādi Śaṅkara 2500 years ago to preserve Hinduism and Advaita Vedānta, the doctrine of nonduality.",
+        "source_url": "https://en.wikipedia.org/wiki/Jyotir_Math",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ac9309cc0adcc0119d0330b97be86fa002ea85cb9a2366309e81fa218e1d66af"
+      }
+    ]
   },
   {
     "slug": "maa-balsundari-temple-kashipur",
@@ -3629,10 +4013,19 @@
     "latitude": 29.2,
     "longitude": 78.98,
     "summary_en": "Maa Balsundari Temple, widely known as Chaiti Mandir, is a celebrated Shakti shrine in Kashipur of Udham Singh Nagar district. Every year during Chaitra Navaratri in March–April, the temple hosts the renowned Chaiti Mela, drawing thousands of pilgrims from across Uttarakhand and northern India.",
-    "historical_claim": "Documented in regional Kumaon–Tarai heritage as the historic Shakti shrine of Kashipur associated with the annual Chaiti Navaratri fair.",
+    "historical_claim": "Bal Sundari Mandir, also known as Chaiti Mandir, is a temple located in Kashipur.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Maa_Balsundari",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bal Sundari Mandir, also known as Chaiti Mandir, is a temple located in Kashipur.",
+        "source_url": "https://en.wikipedia.org/wiki/Maa_Balsundari",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "aecb77764f1c3d1d62b311c61b3a030657970e1714a57f964c67758c8846bd9c"
+      }
+    ]
   },
   {
     "slug": "badhangarhi-temple-chamoli",
@@ -3809,10 +4202,19 @@
     "latitude": 29.3672,
     "longitude": 79.4622,
     "summary_en": "Hanuman Garhi is a famous hilltop temple complex in Nainital perched at an altitude of 1,951 metres, about 3.5 km from Tallital along the Haldwani road. Dedicated to Lord Hanuman depicted opening his chest to reveal Rama and Sita, the complex also houses shrines to Rama and Shiva and is renowned for panoramic sunset views over the Kumaon hills.",
-    "historical_claim": "According to the Nainital District Administration and Wikipedia, the temple complex was established around 1950 at the instance of saint Neem Karoli Baba, with the large Hanuman murti installed in 1953 and the Shiva shrine added in 1957.",
+    "historical_claim": "At the instance of Neem Karoli Baba around 1950 these temples were built.",
     "evidence_level": "B",
     "source_url": "https://nainital.nic.in/tourist-place/hanuman-garhi/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "At the instance of Neem Karoli Baba around 1950 these temples were built.",
+        "source_url": "https://nainital.nic.in/tourist-place/hanuman-garhi/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1ab3d0b7a83f848a9e986d9dc7e9d60d2b6e73a85fd2c25a64d089a7a0137d6d"
+      }
+    ]
   },
   {
     "slug": "maa-daat-kali-temple-dehradun",
@@ -3847,10 +4249,19 @@
     "latitude": 29.990721,
     "longitude": 78.191072,
     "summary_en": "Gayatriteerth Shantikunj is a major Hindu spiritual centre and temple complex dedicated to Goddess Gayatri along the Haridwar-Rishikesh highway, 6 km north of Haridwar railway station. Serving as the global headquarters of the All World Gayatri Pariwar, it houses the Gayatri Mata Mandir, an eternal Akhand Deep, and yagyashalas for daily Vedic fire rituals.",
-    "historical_claim": "Established in 1971 by Pandit Shriram Sharma Acharya and Bhagwati Devi Sharma under the Shri Vedmata Gayatri Trust, as documented in Wikipedia and official trust records.",
+    "historical_claim": "Shantikunj was established in 1971 by Shriram Sharma and Bhagwati Devi Sharma on a small piece of land.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Shantikunj",
-    "official_url": "https://www.awgp.org/"
+    "official_url": "https://www.awgp.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Shantikunj was established in 1971 by Shriram Sharma and Bhagwati Devi Sharma on a small piece of land.",
+        "source_url": "https://en.wikipedia.org/wiki/Shantikunj",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "86b7a5ae5e14128d1ba47b84c993a644fd82823c7525e10ee5ed0e28ab3ff36c"
+      }
+    ]
   },
   {
     "slug": "gangolihat-group-of-temples-pithoragarh",
@@ -3942,10 +4353,19 @@
     "latitude": 29.932766,
     "longitude": 78.147352,
     "summary_en": "The Ramakrishna Mission Sevashrama Temple in historic Kankhal, Haridwar is a serene monastic shrine dedicated to Sri Ramakrishna Paramahamsa, Sarada Devi, and Swami Vivekananda. Situated within the charitable hospital and monastic campus, it hosts daily worship, vesper arati, and major Ramakrishna Order festivals.",
-    "historical_claim": "Established in 1901 in Kankhal by Swami Kalyanananda, a direct monastic disciple of Swami Vivekananda, the centre is one of the earliest branches of the Ramakrishna Mission in northern India.",
+    "historical_claim": "It was established in 1901 by Swami Kalyanananda, one of the direct monastic disciples of Swami Vivekananda.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ramakrishna_Mission_Sevashrama,_Kankhal",
-    "official_url": null
+    "official_url": "http://www.rkmkankhal.org",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was established in 1901 by Swami Kalyanananda, one of the direct monastic disciples of Swami Vivekananda.",
+        "source_url": "https://en.wikipedia.org/wiki/Ramakrishna_Mission_Sevashrama,_Kankhal",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "664843b32f6f2645300ce854a7446834922f9307e98d6897101baa6b011638ba"
+      }
+    ]
   },
   {
     "slug": "somnath-dham-sapt-sarovar-haridwar",
@@ -4037,10 +4457,19 @@
     "latitude": 30.4799,
     "longitude": 77.95219,
     "summary_en": "Bhadraj Temple stands atop a prominent ridge about 15 km west of Mussoorie in Dehradun district, offering sweeping views of the Doon Valley, Chakrata ranges, and the Yamuna Valley. Dedicated to Lord Balarama (Balbhadra), elder brother of Krishna, the hilltop shrine is reached by a scenic forest trek from Clouds End via Dudhli village and hosts a vibrant annual monsoon fair.",
-    "historical_claim": "Documented by the Dehradun District Administration and regional Garhwal tradition as an important hilltop shrine to Lord Balarama overlooking the Yamuna Valley.",
+    "historical_claim": "Bhadraj Temple is dedicated to Lord Bal Bhadra, brother of Lord Krishna.",
     "evidence_level": "B",
     "source_url": "https://dehradun.nic.in/tourist-place/mussoorie/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bhadraj Temple is dedicated to Lord Bal Bhadra, brother of Lord Krishna.",
+        "source_url": "https://dehradun.nic.in/tourist-place/mussoorie/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9b6126d4bb400322ece46c510e7d100a27982cb62eba9194cd22d1a1b26a90e6"
+      }
+    ]
   },
   {
     "slug": "jwalaji-temple-benog-hill-mussoorie",
@@ -4075,10 +4504,19 @@
     "latitude": 30.28194,
     "longitude": 77.97833,
     "summary_en": "Chandrabani Temple, also known as Gautam Kund, lies about 7 km from central Dehradun along the Dehradun-Delhi road amidst the Shivalik foothills. Sacred to Maharshi Gautam, his consort Ahilya, and their daughter Anjani, the temple complex centres on a sacred spring tank where devotees bathe and offer prayers during major festivals.",
-    "historical_claim": "Documented by the Dehradun District Administration as a traditional pilgrimage site associated in Hindu lore with the hermitage of Sage Gautam and the manifestation of Goddess Ganga.",
+    "historical_claim": "Situated 7 Kms from Dehradun on the Dehradun-Delhi road is the famous temple of Chandrabani(Gautam Kund).",
     "evidence_level": "B",
     "source_url": "https://dehradun.nic.in/tourist-place/rishikesh/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Situated 7 Kms from Dehradun on the Dehradun-Delhi road is the famous temple of Chandrabani(Gautam Kund).",
+        "source_url": "https://dehradun.nic.in/tourist-place/rishikesh/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bd9cdb20a5f6cd0dee444a4e94d6dfd8f04b159b51109c70b6a3c8cd1b14f177"
+      }
+    ]
   },
   {
     "slug": "sheetla-devi-temple-ranibagh-nainital",
@@ -4132,10 +4570,18 @@
     "latitude": 29.314514,
     "longitude": 80.078486,
     "summary_en": "Maa Hingla Devi Temple is an ancient hillside Shakta shrine located south of Champawat town, the early capital of the Chand rulers of Kumaon, in Champawat district, Uttarakhand. Set atop a forested peak surrounded by oak (banj), rhododendron (buransh), and kafal trees, the shrine is revered in local tradition as an Upa-Shakti Peetha where the goddess is worshipped as Maa Bhavani.",
-    "historical_claim": "Documented in Wikidata (Q142398746) and Kumaoni regional heritage records as an ancient hillside Shakta shrine overlooking historic Champawat, former capital of the Chand dynasty.",
+    "historical_claim": "माँ हिंगला देवी मंदिर भारत के उत्तराखण्ड राज्य के चम्पावत जिले में स्थित एक प्राचीन हिन्दू मंदिर है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%97%E0%A4%B2%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "माँ हिंगला देवी मंदिर भारत के उत्तराखण्ड राज्य के चम्पावत जिले में स्थित एक प्राचीन हिन्दू मंदिर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%97%E0%A4%B2%E0%A4%BE_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "vishnuprayag-vishnu-temple-chamoli",

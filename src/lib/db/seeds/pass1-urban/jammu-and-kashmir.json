@@ -13,10 +13,19 @@
     "latitude": 33.0299,
     "longitude": 74.9482,
     "summary_en": "Mountain cave shrine in the Trikuta Hills at 1,585 m dedicated to Mata Vaishno Devi, among India's most visited pilgrimage sites.",
-    "historical_claim": "Governance passed to the Shri Mata Vaishno Devi Shrine Board in August 1986; 9.52 million pilgrims visited in 2023.",
+    "historical_claim": "The Vaishno Devi temple was in existence by 1846, when Maharaja Gulab Singh established the Dharmarth Trust to manage several temples in his territory; the Vaishno Devi temple was part of this trust.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Vaishno_Devi_Temple",
-    "official_url": "https://www.maavaishnodevi.org/"
+    "official_url": "https://www.maavaishnodevi.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Vaishno Devi temple was in existence by 1846, when Maharaja Gulab Singh established the Dharmarth Trust to manage several temples in his territory; the Vaishno Devi temple was part of this trust.",
+        "source_url": "https://en.wikipedia.org/wiki/Vaishno_Devi_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "cd8810fc5d1d8ea9ddfe77a6e610a2b49464deb2e6121942b15b3787abdc20dc"
+      }
+    ]
   },
   {
     "slug": "shiv-khori-reasi",
@@ -32,10 +41,19 @@
     "latitude": 33.17,
     "longitude": 74.6,
     "summary_en": "Natural 200-meter-long limestone cave shrine in the Shivalik hills of Reasi housing a self-manifested stalagmite Shiva lingam.",
-    "historical_claim": "Managed by the Shri Shiv Khori Shrine Board formed in December 2003 and codified by the 2008 J&K Shrine Act.",
+    "historical_claim": "People have to traverse about 3 km on foot on a track recently constructed by the Shiv Khori Shrine Board, Ransoo duly headed by the Divisional Commissioner Jammu as chairman and District Development Commissioner, Reasi as vice-chairman.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shiv_Khori",
-    "official_url": "https://www.shivkhori.in/"
+    "official_url": "https://www.shivkhori.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "People have to traverse about 3 km on foot on a track recently constructed by the Shiv Khori Shrine Board, Ransoo duly headed by the Divisional Commissioner Jammu as chairman and District Development Commissioner, Reasi as vice-chairman.",
+        "source_url": "https://en.wikipedia.org/wiki/Shiv_Khori",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "16dd25aa31b5a06e72d293c4b902d3617d57e822a4fdf2c18b2ce5f5487f2518"
+      }
+    ]
   },
   {
     "slug": "raghunath-temple-jammu",
@@ -107,10 +125,18 @@
     "latitude": 32.7261,
     "longitude": 74.8803,
     "summary_en": "Revered Mahakali shrine inside historic Bahu Fort perched on a sandstone ridge overlooking the Tawi River in Jammu.",
-    "historical_claim": "Ancient hilltop fort-shrine attributed to Raja Bahu Lochan and renovated under 19th-century Dogra rulers.",
+    "historical_claim": "The present Bave Wali Mata mandir was built shortly after the coronation of Maharaja Gulab Singh in 1822.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Bahu_Fort",
-    "official_url": "https://jammu.nic.in/tourist-place/bahu-fort-jammu/"
+    "official_url": "https://jammu.nic.in/tourist-place/bahu-fort-jammu/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The present Bave Wali Mata mandir was built shortly after the coronation of Maharaja Gulab Singh in 1822.",
+        "source_url": "https://jammu.nic.in/tourist-place/bahu-fort-jammu/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "krimchi-temples-udhampur",
@@ -126,10 +152,19 @@
     "latitude": 32.9651,
     "longitude": 75.1196,
     "summary_en": "ASI-protected cluster of seven early medieval sandstone Nagara temples beside the Birunala stream near Udhampur.",
-    "historical_claim": "Dated by the Archaeological Survey of India (monument N-JK-67) to the 8th–9th centuries CE in Gurjara-Pratihara style.",
+    "historical_claim": "As the temples were built in 8th century, these temple complex reflect the profoundness of Indo-Greek architecture.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Krimchi_temples",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As the temples were built in 8th century, these temple complex reflect the profoundness of Indo-Greek architecture.",
+        "source_url": "https://en.wikipedia.org/wiki/Krimchi_temples",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "9e3129d0b19cd131477aa3e59e04011eec4834e4ea9c1dc8b83bcd379aaaf576"
+      }
+    ]
   },
   {
     "slug": "sudh-mahadev-udhampur",
@@ -145,10 +180,19 @@
     "latitude": 33.025,
     "longitude": 75.3639,
     "summary_en": "Mountain Shiva shrine at 1,225 m near Patnitop beside the Devak stream, housing a black-marble Shivling and an ancient iron trishul.",
-    "historical_claim": "Documented in 20th-century Jammu heritage records for its weathered inscribed iron trishul and sacred Devak origin.",
+    "historical_claim": "A few kilometers further ahead of Sudh Mahadev is Mantalai(1450 meters) surrounded by lush deodar forests.",
     "evidence_level": "C",
     "source_url": "https://udhampur.nic.in/tourist-place/sudh-mahadev-and-mantalai/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "A few kilometers further ahead of Sudh Mahadev is Mantalai(1450 meters) surrounded by lush deodar forests.",
+        "source_url": "https://udhampur.nic.in/tourist-place/sudh-mahadev-and-mantalai/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6ba5a286f33d79a253fac243a4c6ce20637f1a4bf927bacec8ab0a1562be61aa"
+      }
+    ]
   },
   {
     "slug": "shankaracharya-temple-srinagar",
@@ -192,10 +236,19 @@
     "latitude": 34.2211,
     "longitude": 74.73,
     "summary_en": "Marble shrine built over a color-changing sacred spring in Tullamulla, revered as the patron kuladevi of Kashmiri Pandits.",
-    "historical_claim": "Mentioned in Kalhana's 12th-century Rajatarangini; current marble shrine was built under Maharaja Pratap Singh in the 1910s.",
+    "historical_claim": "It is dedicated to the Hindu goddess Kheer Bhavani constructed over a sacred spring.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kheer_Bhawani_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is dedicated to the Hindu goddess Kheer Bhavani constructed over a sacred spring.",
+        "source_url": "https://en.wikipedia.org/wiki/Kheer_Bhawani_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "806663acf2af9170b6f827cdbfafcc00648bb02809537cb1f5aa7903df0b550a"
+      }
+    ]
   },
   {
     "slug": "martand-sun-temple-anantnag",
@@ -221,6 +274,13 @@
         "quote": "It dates back to the eighth century CE and was dedicated to Surya , the solar deity in Hinduism ; Surya is also known by the Sanskrit -language synonym Martand ( मार्तण्ड , Mārtaṇḍa ).",
         "source_url": "https://en.wikipedia.org/wiki/Martand_Sun_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "bd7891fd52692a44c12901d8a08b0682b8bb2e43de548999c70708a36aaf7f62"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "It dates back to the eighth century CE and was dedicated to Surya, the solar deity in Hinduism; Surya is also known by the Sanskrit -language synonym Martand ( मार्तण्ड, Mārtaṇḍa ).",
+        "source_url": "https://en.wikipedia.org/wiki/Martand_Sun_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "bd7891fd52692a44c12901d8a08b0682b8bb2e43de548999c70708a36aaf7f62"
       }
     ]
@@ -305,10 +365,19 @@
     "latitude": 34.157778,
     "longitude": 74.556917,
     "summary_en": "Ninth-century stone temple dedicated to Shiva at Pattan in Baramulla district, built in the classic Kashmiri architectural style comparable to the Shankaracharya Temple. Now preserved in a ruined state as a heritage monument where active worship is no longer conducted.",
-    "historical_claim": "Constructed by King Shankaravarman of the Utpala dynasty (reigned 883–902 CE) and designated by the Archaeological Survey of India as Monument of National Importance N-JK-10.",
+    "historical_claim": "The temple was built by king Shankaravarman of the Utpala dynasty of Kashmir, who ruled between 883 and 902 AD.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Shankaragaurishvara_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was built by king Shankaravarman of the Utpala dynasty of Kashmir, who ruled between 883 and 902 AD.",
+        "source_url": "https://en.wikipedia.org/wiki/Shankaragaurishvara_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b033de7c28e7c116e501d740db90220e7d3190b944ee4e4ea6ad0db6dea0c706"
+      }
+    ]
   },
   {
     "slug": "pandrethan-temple-srinagar-district-srinagar",
@@ -352,10 +421,19 @@
     "latitude": 34.108677,
     "longitude": 74.8163,
     "summary_en": "The Ancient Temple at Hari Parvat stands on the sacred slopes of Hari Parbat (Koh-i-Maran), the prominent hill overlooking Srinagar and Dal Lake. Revered in Kashmiri Hindu tradition as the seat of Goddess Sharika (an eighteen-armed form of Shakti), the hill has been a major Shakta pilgrimage center for centuries.",
-    "historical_claim": "Listed by the Archaeological Survey of India as a Monument of National Importance (N-JK-40) at Hari Parbat, Srinagar, a hill historically documented in Kalhana's Rajatarangini.",
+    "historical_claim": "The first fortifications on the site were constructed by the Mughal emperor Akbar in 1590 who built an outer wall for the fort as part of his plans for a new capital at the site of modern-day Srinagar city in Kashmir.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Hari_Parbat",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The first fortifications on the site were constructed by the Mughal emperor Akbar in 1590 who built an outer wall for the fort as part of his plans for a new capital at the site of modern-day Srinagar city in Kashmir.",
+        "source_url": "https://en.wikipedia.org/wiki/Hari_Parbat",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b5b1a62377cd54a4af2086fd68239100403ca2c830d0b0099f8c8d99cb71b116"
+      }
+    ]
   },
   {
     "slug": "ancient-temple-of-fatehgarh-baramulla",
@@ -398,7 +476,7 @@
   {
     "slug": "gurdwara-chhevin-patshahi-srinagar-srinagar",
     "name_en": "Gurdwara Chhevin Patshahi Srinagar",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਛੇਵੀਂ ਪਾਤਸ਼ਾਹੀ ਸ੍ਰੀਨਗਰ",
     "state_slug": "jammu-and-kashmir",
     "district_slug": "srinagar",
     "locality_en": "Srinagar district",
@@ -417,7 +495,7 @@
   {
     "slug": "gurdwara-guru-nanak-dev-ji-bijbehara-srinagar",
     "name_en": "Gurdwara Guru Nanak Dev Ji Bijbehara",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਬੀਜਬੇਹਾਰਾ",
     "state_slug": "jammu-and-kashmir",
     "district_slug": "srinagar",
     "locality_en": "Srinagar district",
@@ -560,10 +638,19 @@
     "latitude": 32.731,
     "longitude": 74.8638,
     "summary_en": "Raghunath Temple is a documented Hindu temple dedicated to Rama in Jammu district, Jammu and Kashmir.",
-    "historical_claim": "Documented Hindu temple in Jammu district, Jammu and Kashmir with Wikipedia and Wikidata (Q7283020) records.",
+    "historical_claim": "Raghunath Temple was constructed by the first Dogra ruler Maharaja Gulab Singh in the year 1835 and later his son Maharaja Ranbir Singh got it completed in the year 1860 during Dogra rule.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Raghunath_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Raghunath Temple was constructed by the first Dogra ruler Maharaja Gulab Singh in the year 1835 and later his son Maharaja Ranbir Singh got it completed in the year 1860 during Dogra rule.",
+        "source_url": "https://en.wikipedia.org/wiki/Raghunath_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "bef5e59ab3fd4c0c992086b79b1fdb11ae3865e699490ad64a11481302887da1"
+      }
+    ]
   },
   {
     "slug": "amarnath-temple-anantnag",
@@ -579,15 +666,23 @@
     "latitude": 34.216667,
     "longitude": 75.516667,
     "summary_en": "Amarnath Cave Temple, situated at an elevation of 3,888 metres in the Kashmir Himalayas of Anantnag district, is one of Hinduism's holiest Shaiva shrines. Each summer during Shravan, a natural stalagmite ice Shiva Lingam forms inside the 40-metre-high limestone cave, drawing hundreds of thousands of pilgrims on the annual Amarnath Yatra.",
-    "historical_claim": "Mentioned in Kalhana's 12th-century Rajatarangini and the Nilamata Purana as a premier tirtha of Kashmir; managed today by the Shri Amarnathji Shrine Board.",
+    "historical_claim": "জম্মু ও কাশ্মীরের রাজধানী শ্রীনগর ১৪১ কিলোমিটার দূরে অবস্থিত এই তীর্থে যেতে পহেলগাও শহর অতিক্রম করতে হয়।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Amarnath_Temple",
-    "official_url": "https://jksasb.nic.in/"
+    "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A6%AE%E0%A6%B0%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+    "official_url": "https://jksasb.nic.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "জম্মু ও কাশ্মীরের রাজধানী শ্রীনগর ১৪১ কিলোমিটার দূরে অবস্থিত এই তীর্থে যেতে পহেলগাও শহর অতিক্রম করতে হয়।",
+        "source_url": "https://bn.wikipedia.org/wiki/%E0%A6%85%E0%A6%AE%E0%A6%B0%E0%A6%A8%E0%A6%BE%E0%A6%A5_%E0%A6%AE%E0%A6%A8%E0%A7%8D%E0%A6%A6%E0%A6%BF%E0%A6%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-shadimarg-chhatti-patshahi-kalampora",
     "name_en": "Gurdwara Shadimarg Chhatti Patshahi",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ਼ਾਦੀਮਾਰਗ ਛੱਟੀ ਪਾਤਸ਼ਾਹੀ",
     "state_slug": "jammu-and-kashmir",
     "district_slug": "kalampora",
     "locality_en": "Kalampora",
@@ -634,7 +729,7 @@
   {
     "slug": "gurdwara-guru-nanak-dev-ji-avantipora-awantipora",
     "name_en": "Gurdwara Guru Nanak Dev Ji Avantipora",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਅਵੰਤੀਪੋਰਾ",
     "state_slug": "jammu-and-kashmir",
     "district_slug": "awantipora",
     "locality_en": "Awantipora",
@@ -683,10 +778,18 @@
     "latitude": 34.0536,
     "longitude": 74.3898,
     "summary_en": "St Mary's Church is a church in Gulmarg, Baramulla district, India.",
-    "historical_claim": "Documented Hindu temple in Gulmarg, Jammu and Kashmir with Wikipedia and Wikidata (Q124166229) records.",
+    "historical_claim": "St Mary's was closed for years but was renovated and reopened in 2003, holding its first Christmas service for 14 years.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_Mary's_Church%2C_Gulmarg",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "St Mary's was closed for years but was renovated and reopened in 2003, holding its first Christmas service for 14 years.",
+        "source_url": "https://en.wikipedia.org/wiki/St_Mary's_Church%2C_Gulmarg",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ancient-temples-kala-dera-i-and-ii-thalora-udhampur",
@@ -778,10 +881,19 @@
     "latitude": 34.352778,
     "longitude": 74.976111,
     "summary_en": "The Wangath Temple Complex at Naranag in Ganderbal district is a dramatic cluster of ancient grey-granite Shaiva shrines nestled in the Sind Valley at the base of Mount Haramukh. Comprising two main temple enclosures beside a sacred spring, it was historically a major stop on the pilgrimage to Gangabal Lake.",
-    "historical_claim": "Built in stages during the 8th century CE under Karkota ruler Lalitaditya Muktapida and later kings as recorded in Kalhana's Rajatarangini; protected by the ASI.",
+    "historical_claim": "It was built by Lalitaditya Muktapida of the Karkota dynasty in the 8th century CE, and is now in ruins.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Wangath_temple_complex",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built by Lalitaditya Muktapida of the Karkota dynasty in the 8th century CE, and is now in ruins.",
+        "source_url": "https://en.wikipedia.org/wiki/Wangath_temple_complex",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "1dd901e586972b2fc0621c4dbf6bab689d7d53c1737ec1f92db92d312c5e3376"
+      }
+    ]
   },
   {
     "slug": "shiv-temple-billawar-kathua",
@@ -833,7 +945,7 @@
   {
     "slug": "gurdwara-sri-mattan-sahib-mattan-anantnag",
     "name_en": "Gurdwara Sri Mattan Sahib,Mattan",
-    "name_local": null,
+    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਮਟਨ ਸਾਹਿਬ , ਮਟਨ",
     "state_slug": "jammu-and-kashmir",
     "district_slug": "anantnag",
     "locality_en": "Anantnag district",
@@ -901,10 +1013,18 @@
     "latitude": 33.923207,
     "longitude": 75.012829,
     "summary_en": "Avantiswami Temple at Awantipora on the banks of the Jhelum River in Pulwama district is an iconic ruined stone temple complex renowned for its richly carved colonnaded peristyle and monumental gateway. Its sculptures depict Vishnu as Vaikuntha Chaturmurti, royal donor portraits, and intricate Kashmiri stone reliefs.",
-    "historical_claim": "Built in the 9th century CE (855–883 CE) by King Avantivarman, founder of the Utpala dynasty of Kashmir, as recorded in Kalhana's Rajatarangini; protected by the ASI.",
+    "historical_claim": "इस नगर की स्थापना का श्रेय उत्पल वंश के पहले राजा, अवंती वर्मन (855-883 ईसवी) को दिया जाता है।",
     "evidence_level": "A",
-    "source_url": "https://en.wikipedia.org/wiki/Avantiswami_Temple",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%B5%E0%A4%82%E0%A4%A4%E0%A5%80_%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%AE%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "इस नगर की स्थापना का श्रेय उत्पल वंश के पहले राजा, अवंती वर्मन (855-883 ईसवी) को दिया जाता है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%B5%E0%A4%82%E0%A4%A4%E0%A5%80_%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%AE%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "st-luke-s-church-srinagar-srinagar",
@@ -920,10 +1040,18 @@
     "latitude": 34.077863,
     "longitude": 74.830569,
     "summary_en": "St. Luke's Church, Srinagar is a church in Jammu and Kashmir, India.",
-    "historical_claim": "Documented Hindu temple in Srinagar, Jammu and Kashmir with Wikipedia and Wikidata (Q110281303) records.",
+    "historical_claim": "It was transferred to the Government of Jammu and Kashmir in the 1960s.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Luke's_Church%2C_Srinagar",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was transferred to the Government of Jammu and Kashmir in the 1960s.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Luke's_Church%2C_Srinagar",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "ishwar-ashram-srinagar",
@@ -1129,10 +1257,19 @@
     "latitude": 34.078082,
     "longitude": 74.872572,
     "summary_en": "Zeashta Devi Shrine, known locally as Zeathyar, is an ancient Kashmiri Hindu temple nestled in the Zabarwan foothills overlooking Dal Lake in Srinagar. Surrounded by natural springs and centuries-old chinar trees, it is deeply venerated by Kashmiri Pandits, who gather here in large numbers on Jyeshtha Ashtami.",
-    "historical_claim": "Referenced in the Nilamata Purana and Kalhana's Rajatarangini as an ancient sacred site (Jyeshtharudra/Jyeshtha Devi) of the Kashmir Valley.",
+    "historical_claim": "Primarily dedicated to a form of Shakti, Jyeshta/Zeashta Devi (not to be confused with Jyeshta ), this temple has been held in high reverence by Kashmiri Pandits since ancient times.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Zeashta_Devi_Shrine",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Primarily dedicated to a form of Shakti, Jyeshta/Zeashta Devi (not to be confused with Jyeshta ), this temple has been held in high reverence by Kashmiri Pandits since ancient times.",
+        "source_url": "https://en.wikipedia.org/wiki/Zeashta_Devi_Shrine",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "3727f70e2af3b73d686f7134a7c4529107132ff6a3d0726c03953c84cb41d1ef"
+      }
+    ]
   },
   {
     "slug": "mata-roopa-bhawani-temple-srinagar",
@@ -1148,10 +1285,19 @@
     "latitude": 34.082127,
     "longitude": 74.882234,
     "summary_en": "Mata Roopa Bhawani Temple at Chashme Sahibi in Srinagar commemorates the revered 17th-century Kashmiri Hindu mystic, yogini, and poet-saint Mata Rupa Bhawani (Alakheshwari). Devotees gather at the shrine to honor her spiritual legacy and observe her jayanti and nirvana anniversaries.",
-    "historical_claim": "Associated with the 17th-century Kashmiri saint Mata Rupa Bhawani (c. 1621–1721), who performed solitary sadhana at Chashme Sahibi in Srinagar.",
+    "historical_claim": "Mata Rupa Bhawani (c. 1621 – c. 1721 birth name: Alakheswari ) was a Kashmiri poet.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Rupa_Bhawani",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mata Rupa Bhawani (c. 1621 – c. 1721 birth name: Alakheswari ) was a Kashmiri poet.",
+        "source_url": "https://en.wikipedia.org/wiki/Rupa_Bhawani",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "a8f521041e4f8669894826b1e7dfacdd288dea6f3e33123f6fabac953c64d0ac"
+      }
+    ]
   },
   {
     "slug": "dewan-mandir-srinagar",
@@ -1357,10 +1503,18 @@
     "latitude": 32.730397,
     "longitude": 74.890532,
     "summary_en": "Maha Maya Temple stands on a forested ridge facing Bahu Fort amidst the Mahamaya City Forest along the Jammu Bye-Pass Road. Enshrining a sacred pindi manifestation of the Mother Goddess, the hilltop shrine offers sweeping panoramic views of the surrounding forests and Jammu city.",
-    "historical_claim": "According to Jammu District Administration gazetteer records, the temple is attributed to Maharaja Ranbir Singh of Jammu (r. 1857–1885).",
+    "historical_claim": "Located on the ridge facing the Bahu Fort in the midst of the City Forest on the bye Pass road is the Mahamaya Temple.",
     "evidence_level": "B",
     "source_url": "https://jammu.nic.in/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Located on the ridge facing the Bahu Fort in the midst of the City Forest on the bye Pass road is the Mahamaya Temple.",
+        "source_url": "https://jammu.nic.in/places-of-interest/",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "laxmi-narayan-temple-jammu",
@@ -1395,10 +1549,19 @@
     "latitude": 32.777369,
     "longitude": 74.843053,
     "summary_en": "Aap Shambhu Temple at Sathrian in the Roop Nagar area of Jammu enshrines a self-manifested (Svayambhu) stone Shiva Lingam revered across the Duggar region. The temple draws large congregations of devotees throughout the year and witnesses especially heavy pilgrimage during Mahashivratri.",
-    "historical_claim": "According to local tradition recorded by the Jammu District Administration, grazing cows and buffaloes spontaneously poured milk over the self-manifested stone lingam when the area was dense forest.",
+    "historical_claim": "While Jammu is famous as the City of Temples on account of numerous temples – old and new – which dot the landscape, the City however also has a fair number of shrines of other faiths.",
     "evidence_level": "B",
     "source_url": "https://jammu.nic.in/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "While Jammu is famous as the City of Temples on account of numerous temples – old and new – which dot the landscape, the City however also has a fair number of shrines of other faiths.",
+        "source_url": "https://jammu.nic.in/places-of-interest/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "45b41d71526cb8c7168ad304c0ba5d9511b796cfffcd968f396d92bbe9d50c1a"
+      }
+    ]
   },
   {
     "slug": "shiv-temple-mohalla-masha-jammu",
@@ -1830,10 +1993,18 @@
     "latitude": 33.7,
     "longitude": 75.33,
     "summary_en": "Shiva Bhagwati Temple at Akingam in Anantnag district is a revered Shakta shrine of the Kashmir Valley dedicated to Jagad Amba Shiva Bhagwati. Nestled in a scenic rural setting near Achabal and Kokernag, it remains an important pilgrimage site for Kashmiri Pandits honoring the Mother Goddess.",
-    "historical_claim": "Recognized in Kashmiri Hindu shrine directories and regional heritage lists as a traditional Shakta tirtha of Anantnag district.",
+    "historical_claim": "यह अकिनगाम के मुख्य चौक से 250 मीटर दूर, गाँव के ऊपर, एक देवदार व मर्ग (घासभूमि) से घिरे हुए स्थान में स्थित है।",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Shiva_Bhagwati_Temple_Akingam",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A4%BF%E0%A4%B5_%E0%A4%AD%E0%A4%97%E0%A4%B5%E0%A4%A4%E0%A5%80_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%85%E0%A4%95%E0%A4%BF%E0%A4%A8%E0%A4%97%E0%A4%BE%E0%A4%AE",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "यह अकिनगाम के मुख्य चौक से 250 मीटर दूर, गाँव के ऊपर, एक देवदार व मर्ग (घासभूमि) से घिरे हुए स्थान में स्थित है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%B6%E0%A4%BF%E0%A4%B5_%E0%A4%AD%E0%A4%97%E0%A4%B5%E0%A4%A4%E0%A5%80_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0,_%E0%A4%85%E0%A4%95%E0%A4%BF%E0%A4%A8%E0%A4%97%E0%A4%BE%E0%A4%AE",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "maa-sharda-devi-temple-teetwal-kupwara",
@@ -1868,10 +2039,19 @@
     "latitude": 32.5645,
     "longitude": 75.0925,
     "summary_en": "Revered Shakta shrine located along the National Highway about 3 km from Samba town in Jammu and Kashmir. Popular with devotees from across the Jammu region, the temple draws large gatherings during Navaratri and seasonal festivals.",
-    "historical_claim": "According to local tradition recorded by the Samba District Administration, Goddess Sati's little finger (chichi) fell at this spot following Daksha's yajna.",
+    "historical_claim": "The mandir is exactly 3 kms from Samba",
     "evidence_level": "B",
     "source_url": "https://samba.gov.in/tourist-place/chichi-mata/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The mandir is exactly 3 kms from Samba",
+        "source_url": "https://samba.gov.in/tourist-place/chichi-mata/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "613fc89433c5c5834c47250652ef629ca56ce22696fb32db50353175b4f102b9"
+      }
+    ]
   },
   {
     "slug": "shri-narsingh-dev-ji-temple-ghagwal-samba",
@@ -1887,10 +2067,19 @@
     "latitude": 32.4549,
     "longitude": 75.2727,
     "summary_en": "Centuries-old Vaishnava temple dedicated to Lord Narasimha located 300 metres off the National Highway at Ghagwal in Samba district. It attracts thousands of pilgrims from the Jammu plains during Navaratri and major Vaishnava festivals.",
-    "historical_claim": "Recognized by the Samba District Administration as a centuries-old temple of Lord Vishnu (Narsingh Dev Ji) and a principal pilgrimage landmark of Ghagwal.",
+    "historical_claim": "Developed and hosted by National Informatics Centre, Ministry of Electronics & Information Technology, Government of India",
     "evidence_level": "B",
     "source_url": "https://samba.gov.in/tourist-place/shri-narsingh-dev-ji-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Developed and hosted by National Informatics Centre, Ministry of Electronics & Information Technology, Government of India",
+        "source_url": "https://samba.gov.in/tourist-place/shri-narsingh-dev-ji-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "e1e2774d4c0a4e578d0fddbd1aa5b04b3bb744eacbfcd5f4358c3511b7739e72"
+      }
+    ]
   },
   {
     "slug": "utterbehni-temple-complex-samba",
@@ -1955,6 +2144,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Deva_Mai_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "4c502cc90dd165df51e16daad9637e6b802552b851678575c20ea838626b6685"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Deva Mai (also known as Deva Maai ) is a Hindu temple dedicated to the Divine Mother, about 4 kilometres outside Katra in the Reasi district of Jammu and Kashmir, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Deva_Mai_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4c502cc90dd165df51e16daad9637e6b802552b851678575c20ea838626b6685"
       }
     ]
   },
@@ -2010,10 +2206,19 @@
     "latitude": 32.6961,
     "longitude": 75.1468,
     "summary_en": "The Sheshnag Shrine stands on the eastern bank of the sacred Mansar Lake in Samba district, Jammu and Kashmir, surrounded by forest-clad hills. Featuring a sacred boulder draped with iron chains symbolizing lesser serpents attending Shesha, the mount of Vishnu, the shrine is visited by newlyweds performing three circumambulations of the lake and families holding mundan ceremonies.",
-    "historical_claim": "Documented in Jammu heritage accounts and Wikipedia's Mansar Lake gazetteer as an ancient lakeside pilgrimage shrine sharing the traditional sanctity of Lake Manasarovar alongside nearby Shiva, Narasimha, and Durga temples.",
+    "historical_claim": "Mansar Lake is a lake located in Mansar in the Samba district in the Indian union territory of Jammu and Kashmir.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Mansar_Lake",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mansar Lake is a lake located in Mansar in the Samba district in the Indian union territory of Jammu and Kashmir.",
+        "source_url": "https://en.wikipedia.org/wiki/Mansar_Lake",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "535a9c1aec2c86f4f42405e0deb60a0feadbb05243cf6bdcec8fe82d18cb017c"
+      }
+    ]
   },
   {
     "slug": "alpaneshwar-mahadev-temple-mantalai-udhampur",

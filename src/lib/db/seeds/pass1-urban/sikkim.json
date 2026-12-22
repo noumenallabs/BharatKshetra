@@ -71,6 +71,12 @@
         "source_url": "https://en.wikipedia.org/wiki/Kirateshwar_Mahadev_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "6836da5b0b63aa0982e7023dcf2f995c321f976ffb9db332f22a92686a877daa"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "The temple is also known as Kirateshwar Mahadev Thaan by the Kirati people or simply known as Shiv Mandir.",
+        "source_url": "https://en.wikipedia.org/wiki/Kirateshwar_Mahadev_Temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
   },
@@ -135,10 +141,19 @@
     "latitude": 27.45,
     "longitude": 88.45,
     "summary_en": "Kirateshwar Mahadev Temple at Legship in Gyalshing district stands along the banks of the River Rangeet and is one of Sikkim's foremost Hindu pilgrimage sites. Revered by Hindus and the Kirati community alike, the complex also includes shrines to Rama and Durga and draws large gatherings during Bala Chaturdashi and Maha Shivaratri.",
-    "historical_claim": "Local Mahabharata tradition identifies this riverside site as the spot where Lord Shiva appeared to Arjuna as the hunter Kirateshwar and blessed him before the Kurukshetra war.",
+    "historical_claim": "There are other temples dedicated to Lord Rama and Durga can be found here making it an important pilgrimage destination for Hindus.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kirateshwar_Mahadev_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There are other temples dedicated to Lord Rama and Durga can be found here making it an important pilgrimage destination for Hindus.",
+        "source_url": "https://en.wikipedia.org/wiki/Kirateshwar_Mahadev_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "6836da5b0b63aa0982e7023dcf2f995c321f976ffb9db332f22a92686a877daa"
+      }
+    ]
   },
   {
     "slug": "thakurbari-temple-gangtok",
@@ -296,9 +311,18 @@
     "latitude": 27.1867,
     "longitude": 88.6766,
     "summary_en": "Perched on a hilltop overlooking the emerald Lampokhari (Aritar Lake) in Pakyong district, Mankhim (Mangkhim) is the principal traditional temple of the Kirat Rai community in Sikkim. Twice a year, devotees gather here for the Sakewa festival celebrating nature and ancestral blessings amid sweeping views of Kanchenjunga.",
-    "historical_claim": "Documented on Wikipedia as the central Kirat Rai sacred shrine at Aritar in East Sikkim (now Pakyong district).",
+    "historical_claim": "Mankhim or Mangkhim is the temple of the Kirat ( Rai ), one of the ethnolinguistic groups of Nepal and the Indian state of Sikkim, located at Aritar, Sikkim, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mankhim",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mankhim or Mangkhim is the temple of the Kirat ( Rai ), one of the ethnolinguistic groups of Nepal and the Indian state of Sikkim, located at Aritar, Sikkim, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Mankhim",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7b8cf4d6c2e81f4f67765ef9df37701ba24944cc3bc489ec922424c5f55e9119"
+      }
+    ]
   }
 ]

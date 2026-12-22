@@ -118,6 +118,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Mahalasa_Narayani_Temple,_Mardol",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "b3aaf2d895b631d9e43abe627a688d5af47d8759d854a8eb49dec21ffda8bf95"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Mahalasa Narayani Temple is a Hindu temple dedicated to the goddess Mohini as Mahalasa, located in Mardol, Ponda, in the Indian state of Goa.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahalasa_Narayani_Temple,_Mardol",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b3aaf2d895b631d9e43abe627a688d5af47d8759d854a8eb49dec21ffda8bf95"
       }
     ]
   },
@@ -192,10 +199,19 @@
     "latitude": 15.43907,
     "longitude": 74.25256,
     "summary_en": "ASI-protected basalt Shiva shrine deep in the Western Ghats forest, preserving Goa's sole surviving Kadamba-style stone temple architecture.",
-    "historical_claim": "Built in the 12th-13th century CE in Kadamba-Yadava style from Deccan basalt and designated ASI Monument N-GA-21.",
+    "historical_claim": "Mahadeva Temple, Tambdi Surla is a 13th-century Hindu temple in the Kadamba style dedicated to Lord Shiva, one of the main deities in Hinduism, and is an active place of Hindu worship.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mahadev_Temple,_Tambdi_Surla",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mahadeva Temple, Tambdi Surla is a 13th-century Hindu temple in the Kadamba style dedicated to Lord Shiva, one of the main deities in Hinduism, and is an active place of Hindu worship.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahadev_Temple,_Tambdi_Surla",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d3daae2c5b047dc8e42bb881e00d09ad2bcd7b52695ca6ee981d749b0f171f68"
+      }
+    ]
   },
   {
     "slug": "mallikarjuna-canacona",
@@ -211,10 +227,19 @@
     "latitude": 15.02213,
     "longitude": 74.07682,
     "summary_en": "Ancient valley-set Shiva shrine in Canacona known for its carved wooden pillars, metallic-masked Nirakar linga, and Shisharani festival.",
-    "historical_claim": "Constructed in the mid-16th century by Kshatriya Samaj ancestors and refurbished in 1778 per its temple plaque.",
+    "historical_claim": "The temple is believed to be constructed during the middle of the 16th century, as per the writing on a plaque near the temple dome, by ancestors of the Kshatriya samaj.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Mallikarjuna_Temple,_Goa",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is believed to be constructed during the middle of the 16th century, as per the writing on a plaque near the temple dome, by ancestors of the Kshatriya samaj.",
+        "source_url": "https://en.wikipedia.org/wiki/Mallikarjuna_Temple,_Goa",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "175a49b3c058e537cbe7dc75504ed3b4bd352ddb4910b47eabd9b3f1042ce482"
+      }
+    ]
   },
   {
     "slug": "damodar-zambaulim",
@@ -240,6 +265,13 @@
         "quote": "At the time of the Portuguese conquest, Margao was in a flourishing condition and contained many well constructed buildings, such as the Damodar temple.",
         "source_url": "https://en.wikipedia.org/wiki/Damodar_Sansthaan",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "b797a9644f617c1bcbb3501b625f5f4bc859f1611b0828b855511c491b29828b"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "At the time of the Portuguese conquest, Margao was in a flourishing condition and contained many well constructed buildings, such as the Damodar temple.",
+        "source_url": "https://en.wikipedia.org/wiki/Damodar_Sansthaan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "b797a9644f617c1bcbb3501b625f5f4bc859f1611b0828b855511c491b29828b"
       }
     ]
@@ -268,6 +300,13 @@
         "quote": "Saptakoteshwar Temple is a Hindu temple , dedicated to Lord shiva at Narve in Goa , India, is considered to be one of the six great sites of temples of Shiva in the Konkan area. [ 1 ]",
         "source_url": "https://en.wikipedia.org/wiki/Saptakoteshwar_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
+        "snapshot_sha256": "182e42547b3e5436c86fa0f7465d08de8409f38cb5e51334508e082cd4b85c8a"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Saptakoteshwar Temple is a Hindu temple, dedicated to Lord shiva at Narve in Goa, India, is considered to be one of the six great sites of temples of Shiva in the Konkan area.",
+        "source_url": "https://en.wikipedia.org/wiki/Saptakoteshwar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "182e42547b3e5436c86fa0f7465d08de8409f38cb5e51334508e082cd4b85c8a"
       }
     ]
@@ -324,10 +363,18 @@
     "latitude": 15.527453,
     "longitude": 73.877886,
     "summary_en": "Chapel of St. Jerome is a documented Hindu temple dedicated to Jerome in North Goa district, Goa.",
-    "historical_claim": "Documented Hindu temple in North Goa district, Goa with Wikipedia and Wikidata (Q28179799) records.",
+    "historical_claim": "Jerome, which serves as a panel to the altar; there is above the altar the following inscription \"TO JESUS THE REDEEMER -YEAR 1901\".",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chapel_of_St._Jerome_(Chor%C3%A3o_Island)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Jerome, which serves as a panel to the altar; there is above the altar the following inscription \"TO JESUS THE REDEEMER -YEAR 1901\".",
+        "source_url": "https://en.wikipedia.org/wiki/Chapel_of_St._Jerome_(Chor%C3%A3o_Island)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-st-cajetan-north-goa",
@@ -343,10 +390,18 @@
     "latitude": 15.505669,
     "longitude": 73.915111,
     "summary_en": "Church of St. Cajetan is a church in Velha Goa, India.",
-    "historical_claim": "Wikidata records temple inception circa 1656 CE (Q20053751).",
+    "historical_claim": "Three Italian priests of the Theatine order arrived in India to preach Christianity in 1639.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Cajetan_Church",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Three Italian priests of the Theatine order arrived in India to preach Christianity in 1639.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Cajetan_Church",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-st-francis-of-assisi-north-goa",
@@ -362,10 +417,18 @@
     "latitude": 15.503169,
     "longitude": 73.911379,
     "summary_en": "Church of St. Francis of Assisi is a church and cloister in Velha Goa, India.",
-    "historical_claim": "Wikidata records temple inception circa 1661 CE (Q5117224).",
+    "historical_claim": "Francis of Assisi was built in 1661 by the Portuguese in the Portuguese Viceroyalty of India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Church_and_Convent_of_St._Francis_of_Assisi",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Francis of Assisi was built in 1661 by the Portuguese in the Portuguese Viceroyalty of India.",
+        "source_url": "https://en.wikipedia.org/wiki/Church_and_Convent_of_St._Francis_of_Assisi",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-our-lady-of-the-snows-north-goa",
@@ -400,10 +463,18 @@
     "latitude": 15.59,
     "longitude": 73.764,
     "summary_en": "St. Michael's Church, Anjuna is a documented Hindu temple dedicated to Hindu Deities in North Goa district, Goa.",
-    "historical_claim": "Wikidata records temple inception circa 1613 CE (Q7590657).",
+    "historical_claim": "It was built in 1613, to serve Goan Catholics in early colonial Portuguese India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St._Michael's_Church%2C_Anjuna",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It was built in 1613, to serve Goan Catholics in early colonial Portuguese India.",
+        "source_url": "https://en.wikipedia.org/wiki/St._Michael's_Church%2C_Anjuna",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "chapel-of-sacra-familia-north-goa",
@@ -419,10 +490,18 @@
     "latitude": 15.557,
     "longitude": 73.885,
     "summary_en": "Chapel of Sacra Familia is a documented Hindu temple dedicated to Holy Family in North Goa district, Goa.",
-    "historical_claim": "Documented Hindu temple in North Goa district, Goa with Wikipedia and Wikidata (Q30600531) records.",
+    "historical_claim": "The Capela da Sagrada Família, Pandavaddo, Chorão was built on a plot gifted by John Pereira and funded by Fr.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chapel_of_Sacra_Familia_(Chor%C3%A3o_Island)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Capela da Sagrada Família, Pandavaddo, Chorão was built on a plot gifted by John Pereira and funded by Fr.",
+        "source_url": "https://en.wikipedia.org/wiki/Chapel_of_Sacra_Familia_(Chor%C3%A3o_Island)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-our-lady-of-the-rosary-north-goa",
@@ -438,10 +517,18 @@
     "latitude": 15.501743,
     "longitude": 73.904946,
     "summary_en": "Church of Our Lady of the Rosary is a documented Hindu temple dedicated to Hindu Deities in North Goa district, Goa.",
-    "historical_claim": "Wikidata records temple inception circa 1543 CE (Q20047855).",
+    "historical_claim": "The main altar is dedicated to Our Lady of Rosary, with the influence of Gothic style seen in the rib vault of the Manueline style portico.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_the_Rosary%2C_Goa",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The main altar is dedicated to Our Lady of Rosary, with the influence of Gothic style seen in the rib vault of the Manueline style portico.",
+        "source_url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_the_Rosary%2C_Goa",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "sharvani-devasthan-north-goa",
@@ -468,6 +555,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Sharvani_Devasthan",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "7921d7bd3ee800c3b3b489fff6551bd4a53727053d6717d7911bcc5500ad109f"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Sharvani Devasthan is the temple of Shri Devi Sharvani (Sharavani) and Vetoba (Vetal).",
+        "source_url": "https://en.wikipedia.org/wiki/Sharvani_Devasthan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7921d7bd3ee800c3b3b489fff6551bd4a53727053d6717d7911bcc5500ad109f"
       }
     ]
   },
@@ -485,10 +579,18 @@
     "latitude": 15.523254,
     "longitude": 73.868947,
     "summary_en": "Our Lady of Grace Church is a documented Hindu temple dedicated to Hindu Deities in North Goa district, Goa.",
-    "historical_claim": "Documented Hindu temple in North Goa district, Goa with Wikipedia and Wikidata (Q28179369) records.",
+    "historical_claim": "Bernard Coutinho (1598–1648), who retained this position for 50 years.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Grace_Church_(Chor%C3%A3o_Island)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bernard Coutinho (1598–1648), who retained this position for 50 years.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Grace_Church_(Chor%C3%A3o_Island)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "capela-de-nossa-senhora-da-saude-north-goa",
@@ -504,10 +606,19 @@
     "latitude": 15.549121,
     "longitude": 73.891882,
     "summary_en": "Capela de Nossa Senhora da Saúde is a documented Hindu temple dedicated to Our Lady of Good Health in North Goa district, Goa.",
-    "historical_claim": "Documented Hindu temple in North Goa district, Goa with Wikipedia and Wikidata (Q28179737) records.",
+    "historical_claim": "The main altar is dedicated to the patroness, Nossa Senhora da Saúde, and the lateral ones to St.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Capela_de_Nossa_Senhora_da_Sa%C3%BAde",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The main altar is dedicated to the patroness, Nossa Senhora da Saúde, and the lateral ones to St.",
+        "source_url": "https://en.wikipedia.org/wiki/Capela_de_Nossa_Senhora_da_Sa%C3%BAde",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d0527626cf641a442ad86a6cf3ef22d2b5d483394709a72e03a3c5cf22890852"
+      }
+    ]
   },
   {
     "slug": "church-of-st-augustine-goa-north-goa",
@@ -542,10 +653,18 @@
     "latitude": 15.51631,
     "longitude": 73.983,
     "summary_en": "Shri Mangueshi Temple in Priol, Ponda taluka is one of the largest and most frequently visited Hindu temples in Goa, dedicated to Lord Shiva worshipped as Shri Manguesh. Renowned for its seven-storey octagonal deepastambha, water tank, and whitewashed Goan-Maratha architecture, it is the principal kuldeva of many Saraswat Brahmin families.",
-    "historical_claim": "Temple chronicles and historical accounts record that the original linga was shifted from Kushasthali (Cortalim) to Priol in the 16th century following Portuguese colonial demolitions in Salcete, with the present structure expanded during the Maratha period.",
+    "historical_claim": "ಶ್ರೀ ಮಂಗೇಶಿ ದೇವಸ್ಥಾನ ವು ಗೋವಾದ ಪೋಂಡ ತಾಲ್ಲೂಕಿನ ಪ್ರಿಯೋಲ್ ಬಳಿ ಇರುವ ಮಂಗೇಶಿ ಹಳ್ಳಿಯಲ್ಲಿದೆ.",
     "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Mangueshi_Temple",
-    "official_url": "https://shrimangesh.com/"
+    "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AE%E0%B2%82%E0%B2%97%E0%B3%87%E0%B2%B6%E0%B2%BF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+    "official_url": "https://shrimangesh.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ಶ್ರೀ ಮಂಗೇಶಿ ದೇವಸ್ಥಾನ ವು ಗೋವಾದ ಪೋಂಡ ತಾಲ್ಲೂಕಿನ ಪ್ರಿಯೋಲ್ ಬಳಿ ಇರುವ ಮಂಗೇಶಿ ಹಳ್ಳಿಯಲ್ಲಿದೆ.",
+        "source_url": "https://kn.wikipedia.org/wiki/%E0%B2%AE%E0%B2%82%E0%B2%97%E0%B3%87%E0%B2%B6%E0%B2%BF_%E0%B2%A6%E0%B3%87%E0%B2%B5%E0%B2%B8%E0%B3%8D%E0%B2%A5%E0%B2%BE%E0%B2%A8",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "st-bartholomew-s-church-north-goa",
@@ -561,10 +680,18 @@
     "latitude": 15.548,
     "longitude": 73.879,
     "summary_en": "St Bartholomew's Church is a documented Hindu temple dedicated to Bartholomew the Apostle in North Goa district, Goa.",
-    "historical_claim": "Documented Hindu temple in North Goa district, Goa with Wikipedia and Wikidata (Q28179735) records.",
+    "historical_claim": "Bartholomeu was built in the year 1569 by the religious of the Society of Jesus and handed over to the diocesan clergy in 1597.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/St_Bartholomew's_Church_(Chor%C3%A3o_Island)",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bartholomeu was built in the year 1569 by the religious of the Society of Jesus and handed over to the diocesan clergy in 1597.",
+        "source_url": "https://en.wikipedia.org/wiki/St_Bartholomew's_Church_(Chor%C3%A3o_Island)",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-the-saviour-of-the-world-loutulim",
@@ -618,10 +745,18 @@
     "latitude": 15.360411,
     "longitude": 73.900309,
     "summary_en": "Three Kings Chapel, Goa is a roman Catholic chapel in Goa, India.",
-    "historical_claim": "Documented Hindu temple in Goa, Goa with Wikipedia and Wikidata (Q139309114) records.",
+    "historical_claim": "However, consumed by guilt or facing the wrath of the local subjects, the third king subsequently committed suicide by consuming the remaining poison.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Three_Kings_Chapel",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "However, consumed by guilt or facing the wrath of the local subjects, the third king subsequently committed suicide by consuming the remaining poison.",
+        "source_url": "https://en.wikipedia.org/wiki/Three_Kings_Chapel",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "navdurga-temple-madkai-madkai",
@@ -648,6 +783,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Navdurga_Temple,_Madkai",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "ab0a1b459e74c7abb9847b2eaaa2aeb560cdd88454bd33e6ee1a2573051ff424"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to the goddess Navdurga, the deity is venerated across two major locations, Madkai and Kundaim, following historical migrations and administrative splits within the community.",
+        "source_url": "https://en.wikipedia.org/wiki/Navdurga_Temple,_Madkai",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "ab0a1b459e74c7abb9847b2eaaa2aeb560cdd88454bd33e6ee1a2573051ff424"
       }
     ]
   },
@@ -665,10 +807,18 @@
     "latitude": 15.498333,
     "longitude": 73.829444,
     "summary_en": "Our Lady of the Immaculate Conception Church is a documented Hindu temple dedicated to Hindu Deities in Panaji, Goa.",
-    "historical_claim": "Wikidata records temple inception circa 1609 CE (Q7111015).",
+    "historical_claim": "The site was once the location of a colonial port landing where ships sailing from Lisbon made first call, and where sailors disembarked before proceeding further inland to Ela (now Old Goa) – the capital of Goa until the 19th century.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Immaculate_Conception_Church%2C_Goa",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The site was once the location of a colonial port landing where ships sailing from Lisbon made first call, and where sailors disembarked before proceeding further inland to Ela (now Old Goa) – the capital of Goa until the 19th century.",
+        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Immaculate_Conception_Church%2C_Goa",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "saint-sebastian-s-chapel-panaji",
@@ -703,10 +853,19 @@
     "latitude": 15.50772,
     "longitude": 73.803124,
     "summary_en": "Shri Shantadurga Temple is one of Goa's most revered Shakta shrines, dedicated to Goddess Shantadurga, the peaceful form of Durga who mediated between Shiva and Vishnu. Noted for its Indo-Portuguese architectural blend with red-tiled roofs, domed shikhara, and stately deepastambha, the shrine serves as the kuldevi of numerous Gaud Saraswat Brahmin families.",
-    "historical_claim": "Historical records and temple tradition trace the deity's relocation from Keloshi (Quelossim) to Kavlem in the 1560s during Portuguese temple demolitions, with the Saunsthan marking its 450th anniversary in December 2016.",
+    "historical_claim": "The temple is dedicated to Shantadurga, the goddess who mediates between Vishnu and Shiva.",
     "evidence_level": "B",
     "source_url": "https://goatourism.gov.in/shri-shantadurga-temple/",
-    "official_url": "https://shreeshantadurga.com/"
+    "official_url": "https://shreeshantadurga.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Shantadurga, the goddess who mediates between Vishnu and Shiva.",
+        "source_url": "https://en.wikipedia.org/wiki/Shanta_Durga_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "326a4e0908564566d68a80cc7dc24d1785b0f563731c71f01b0624727ea6a80e"
+      }
+    ]
   },
   {
     "slug": "shree-betal-temple-goa",
@@ -750,10 +909,18 @@
     "latitude": 15.28164,
     "longitude": 73.95914,
     "summary_en": "Holy Spirit Church, Margao is a roman Catholic church in Margao, Goa, India.",
-    "historical_claim": "Wikidata records temple inception circa 1675 CE (Q55600252).",
+    "historical_claim": "The structure incorporates architectural and religious features such as bell towers, pulpits, a crucifix, a modern altar, and various other altars.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Holy_Spirit_Church%2C_Margao",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The structure incorporates architectural and religious features such as bell towers, pulpits, a crucifix, a modern altar, and various other altars.",
+        "source_url": "https://en.wikipedia.org/wiki/Holy_Spirit_Church%2C_Margao",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "shantadurga-kalangutkarin-temple-goa",
@@ -797,10 +964,18 @@
     "latitude": 15.504363,
     "longitude": 73.923347,
     "summary_en": "Chapel of our Lady of the Mount is a documented Hindu temple dedicated to Hindu Deities in Tiswadi taluk, Goa.",
-    "historical_claim": "Documented Hindu temple in Tiswadi taluk, Goa with Wikipedia and Wikidata (Q28041245) records.",
+    "historical_claim": "It is one of the oldest churches in the city and was built between 1510 and 1519.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Chapel_of_Our_Lady_of_the_Mount",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is one of the oldest churches in the city and was built between 1510 and 1519.",
+        "source_url": "https://en.wikipedia.org/wiki/Chapel_of_Our_Lady_of_the_Mount",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "church-of-st-peter-tiswadi-taluk",
@@ -835,10 +1010,18 @@
     "latitude": 15.4781,
     "longitude": 73.8914,
     "summary_en": "Church of St. Anne, Talaulim is a documented Hindu temple dedicated to Hindu Deities in Tiswadi taluk, Goa.",
-    "historical_claim": "Documented Hindu temple in Tiswadi taluk, Goa with Wikipedia and Wikidata (Q5117203) records.",
+    "historical_claim": "Anne began in 1577 by Monsignor Francisco de Rego (1681–1689).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Church_of_St._Anne%2C_Talaulim",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Anne began in 1577 by Monsignor Francisco de Rego (1681–1689).",
+        "source_url": "https://en.wikipedia.org/wiki/Church_of_St._Anne%2C_Talaulim",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "saint-francis-of-assisi-church-colvale-colvale",
@@ -1006,10 +1189,18 @@
     "latitude": 15.405146,
     "longitude": 73.983987,
     "summary_en": "Situated in the Nagueshi precinct of Bandora in Ponda, this shrine is dedicated to Shri Ravalnath (Roulu), one of Goa's most widely revered guardian deities associated with the protective aspect of Lord Shiva. Worshipped as a Kshetrapala protecting the locality from calamities and ailments, the temple participates in the vibrant festival cycle of the Nagueshi-Bandora area.",
-    "historical_claim": "Goan temple traditions and ethnographic records document Ravalnath as a principal Gramadevata and affiliate guardian deity in the Antruz (Ponda) region alongside ancient shrines such as Nagueshi.",
+    "historical_claim": "The earliest inscription referring to Ravalnath, called Ravaluba, is dated to the Hoysala period.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ravalnath",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The earliest inscription referring to Ravalnath, called Ravaluba, is dated to the Hoysala period.",
+        "source_url": "https://en.wikipedia.org/wiki/Ravalnath",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "vithoba-temple-north-goa",
@@ -1462,10 +1653,19 @@
     "latitude": 15.467281,
     "longitude": 73.997974,
     "summary_en": "Shri Vijayadurga Devi Sansthan at Keri (Kerim) in Ponda taluka is a prominent Shakta temple dedicated to Goddess Vijayadurga, locally revered as Vaijari. Set amid lush greenery, the shrine forms part of the historic Sancoale (Shankhavali) Panchayasthan and serves as the kuldevi for numerous Konkani Saraswat and Karhade Brahmin families.",
-    "historical_claim": "According to Goan historical accounts and temple tradition, the deity was shifted from Sancoale after the 1567 destruction of temples in Salcete by Portuguese Captain Diogo Rodrigues, eventually being consecrated at Keri in Ponda.",
+    "historical_claim": "Hence a temple in her honour was built which was called Vijay Shantadurga or Vijayadurga.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Vijayadurga",
-    "official_url": "https://shrivijayadurga.org/"
+    "official_url": "https://shrivijayadurga.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Hence a temple in her honour was built which was called Vijay Shantadurga or Vijayadurga.",
+        "source_url": "https://en.wikipedia.org/wiki/Vijayadurga",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "8348fe73ef4ff7c3a2592b084e247fccec24f69d318138cd3f5533c9b8b45a10"
+      }
+    ]
   },
   {
     "slug": "saibaba-temple-north-goa",
@@ -1671,10 +1871,18 @@
     "latitude": 15.526004,
     "longitude": 74.002753,
     "summary_en": "Shri Betal Temple in the Amona-Navelim belt of Bicholim taluka, North Goa, is dedicated to Betal (Vetoba), a warrior Bhairava form of Lord Shiva widely venerated as a Kshetrapala and Gramadevata across Goa and the Konkan. During village festivals, the deity is traditionally honoured with processions and community rituals.",
-    "historical_claim": "Wikipedia documents Betal as an indigenous Shaiva protector deity (Gramadevata) of Goa and notes the historic Shri Betal worship tradition of Amona in Bicholim taluka.",
+    "historical_claim": "The temple is dedicated to Purvas Vetal, the warrior god.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shree_Betal_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple is dedicated to Purvas Vetal, the warrior god.",
+        "source_url": "https://en.wikipedia.org/wiki/Shree_Betal_temple",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shri-laxminarayan-temple-north-goa",
@@ -1766,10 +1974,18 @@
     "latitude": 15.51244,
     "longitude": 73.959508,
     "summary_en": "Shri Shantadurga Verlenkarin Temple in the Marcel area of North Goa is dedicated to Goddess Shantadurga, the most widely revered form of Durga in Goa and an embodiment of the ancient Mother Goddess Santeri. The shrine preserves the traditional Goan devasthan worship customs and hosts Navaratri and annual zatra celebrations.",
-    "historical_claim": "Wikipedia documents Shantadurga (Santeri) as the most popular form of Goddess Durga in Goa, venerated across numerous village-specific shrines throughout the state.",
+    "historical_claim": "This is seen in some temples dedicated to Shantadurga.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This is seen in some temples dedicated to Shantadurga.",
+        "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "shri-hanuman-temple-north-goa",
@@ -1823,10 +2039,19 @@
     "latitude": 15.550362,
     "longitude": 74.02626,
     "summary_en": "Shree Rudreshwar Devasthan is a revered Shaiva temple situated in Harvale within the Sankhali area of Bicholim taluka, North Goa, at a scenic site locally known as Agar Devolakadle Thol near the Harvalem waterfall. Dedicated to Lord Rudreshwar, the shrine is a prominent centre for ancestral rites and Maha Shivaratri observances in Goa.",
-    "historical_claim": "According to the temple's constitutional regulations cited on Wikipedia, the shrine was established by the Naik Bhandari community with 1,833 registered hereditary mahajans across 42 Goan villages.",
+    "historical_claim": "However, records from the temple's constitutional regulations indicate that the shrine was established and constructed in ancient times by the Naik Bhandari community.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Rudreshwar_Devasthan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "However, records from the temple's constitutional regulations indicate that the shrine was established and constructed in ancient times by the Naik Bhandari community.",
+        "source_url": "https://en.wikipedia.org/wiki/Rudreshwar_Devasthan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "7d7bd80e67ee366355776b7a13cb2b400b52037e573ef45f8c4e5c72531cc849"
+      }
+    ]
   },
   {
     "slug": "shri-tirupati-balaji-temple-north-goa",
@@ -1937,10 +2162,18 @@
     "latitude": 15.488217,
     "longitude": 73.96519,
     "summary_en": "Shri Ravalnath Temple at Adcolna in the Ponda-North Goa region is dedicated to Ravalnath (locally known as Roulu), a guardian aspect of Lord Shiva associated with Ruru Bhairava. Worshipped as a Kshetrapala and Gramadevata across Goan villages, Ravalnath is invoked for protection against natural calamities and ailments.",
-    "historical_claim": "Wikipedia records Ravalnath as one of the principal traditional village guardian deities (Gramadevata) of Goa and coastal Konkan, venerated as either a primary or affiliate deity in Goan temples.",
+    "historical_claim": "In another inscription from Goa, Ravalnath is referred to as Ravaloba as well as Ravaleshwar.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ravalnath",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In another inscription from Goa, Ravalnath is referred to as Ravaloba as well as Ravaleshwar.",
+        "source_url": "https://en.wikipedia.org/wiki/Ravalnath",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shri-mahapurush-temple-north-goa",
@@ -2051,10 +2284,18 @@
     "latitude": 15.536517,
     "longitude": 73.987356,
     "summary_en": "Shri Satteri Shantadurga Temple in North Goa honours the syncretic Goan Mother Goddess Sateri-Shantadurga, combining the ancient earth-mother veneration of Santeri (often symbolized by an anthill) with the Puranic form of Shantadurga. It serves as an active village devasthan for local families.",
-    "historical_claim": "As noted in Wikipedia's article on Shantadurga, Goddess Santeri is worshipped in almost every village of Goa and Sindhudurg and is closely identified with Shantadurga.",
+    "historical_claim": "Though in few shrines dedicated to Shantadurga, an ant hill is found inside the sanctum in place a stone, metal image of the deity or a Kalasha is consecrated.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Though in few shrines dedicated to Shantadurga, an ant hill is found inside the sanctum in place a stone, metal image of the deity or a Kalasha is consecrated.",
+        "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shree-ravalnath-temple-north-goa",
@@ -2070,10 +2311,18 @@
     "latitude": 15.535106,
     "longitude": 73.961124,
     "summary_en": "Shree Ravalnath Temple in the Tonca-Naroa vicinity of North Goa is a local Shaiva shrine dedicated to Lord Ravalnath, revered throughout Goa as a protective Kshetrapala deity. The shrine serves the surrounding village community for daily worship, Shigmo rituals, and annual zatra observances.",
-    "historical_claim": "According to Wikipedia's documentation of Ravalnath worship in Goa, shrines to this Bhairava-associated guardian deity form an integral layer of traditional Goan village temple institutions.",
+    "historical_claim": "However, references to Ravalnath are not found either in Silaharas or Kadamba inscriptions.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ravalnath",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "However, references to Ravalnath are not found either in Silaharas or Kadamba inscriptions.",
+        "source_url": "https://en.wikipedia.org/wiki/Ravalnath",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "sateri-temple-north-goa",
@@ -2203,10 +2452,18 @@
     "latitude": 15.359731,
     "longitude": 73.945165,
     "summary_en": "Shri Mahalasa Narayani Devalaya at Verna marks the sacred heritage associated with Goddess Mahalasa, revered as the Mohini incarnation of Lord Vishnu. Worshipped by Gaud Saraswat Brahmins and Vaishnavas across Goa and coastal Karnataka, the deity is iconographically depicted with four hands holding a trishula, sword, severed head, and drinking bowl.",
-    "historical_claim": "Historical accounts record that Verna (Varunapuri) was the original seat of Shri Mahalasa Narayani prior to the 16th-century Portuguese demolition of Salcete temples, when the principal idol was shifted to Mardol.",
+    "historical_claim": "Mahalsa's older temple in Old Mardol or Velham or Verna, Salcette was destroyed by the Portuguese in 1567, though the icon of the Mahalasa was rescued.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Mahalasa_Narayani_Temple,_Mardol",
-    "official_url": "https://www.mahalasa.org/"
+    "official_url": "https://www.mahalasa.org/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mahalsa's older temple in Old Mardol or Velham or Verna, Salcette was destroyed by the Portuguese in 1567, though the icon of the Mahalasa was rescued.",
+        "source_url": "https://en.wikipedia.org/wiki/Mahalasa_Narayani_Temple,_Mardol",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "ganapati-panchayatan-saunsthan-north-goa",
@@ -2716,10 +2973,18 @@
     "latitude": 15.513408,
     "longitude": 73.829714,
     "summary_en": "Located in Ram Nagar at Alto Betim in Bardez taluka across the Mandovi River from Panaji, this temple is dedicated to Goddess Shantadurga, Goa's most widely revered form of Devi. Navaratri, Kojagiri Purnima, and annual jatra rituals bring together local devotees from Betim and Porvorim.",
-    "historical_claim": "Reflects the pan-Goan Shakta devotion to Shantadurga (Santeri) documented in Goan temple traditions and maintained by local Bardez communities.",
+    "historical_claim": "She is a form of the ancient Mother goddess known as Santeri.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "She is a form of the ancient Mother goddess known as Santeri.",
+        "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shree-siddhivanayak-mandir-north-goa",
@@ -3334,6 +3599,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Mandodari_Temple,_Betki",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "0c4e736e66b4af9d8dfe3dc9c7ca368917217d78a8658eb5a37cb5270d7bc33b"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Shree Mandodari Devasthan completed 102 years of its constitution in 2013 but is of far more ancient foundation.",
+        "source_url": "https://en.wikipedia.org/wiki/Mandodari_Temple,_Betki",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0c4e736e66b4af9d8dfe3dc9c7ca368917217d78a8658eb5a37cb5270d7bc33b"
       }
     ]
   },
@@ -3351,10 +3623,19 @@
     "latitude": 15.3885,
     "longitude": 73.96454,
     "summary_en": "Shri Madhav Govind Rameshwar Temple at Agapur (Agasthipur) in Ponda taluka is a rare Goan trikutachala (triple-shrined) temple uniting Vaishnava and Shaiva worship under one sacred roof. The three sanctums enshrine Madhav (Krishna), Govind, and Lord Rameshwar (Shiva), reflecting Goa's historic Panchayatana harmony.",
-    "historical_claim": "Rooted in the pre-Portuguese Ponda hinterland traditions of Goa, preserving a rare trikutachala deity arrangement in traditional Goan temple architecture.",
+    "historical_claim": "The Madhav, Govind, Rameshwar Temple is located at Agapur (Agasthipur) village, in Ponda taluk, Goa State, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Madhav_Govind_Rameshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Madhav, Govind, Rameshwar Temple is located at Agapur (Agasthipur) village, in Ponda taluk, Goa State, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Madhav_Govind_Rameshwar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d7e4a4f4e98660bf8f1d6375d2dbb045cc3ec6461bef07c746b04141635cc748"
+      }
+    ]
   },
   {
     "slug": "shantadurga-kunkallikarin-temple-fatorpa",
@@ -3400,6 +3681,13 @@
         "source_url": "https://goatourism.gov.in/shri-brahma-temple/",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "f24daf4f3537f02a139e4fb90a72dd5ed585bba65b325d9aa9c4f450b5a180fe"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "One of the rare temples in India dedicated to Lord Brahma, this shrine holds exceptional religious significance.",
+        "source_url": "https://goatourism.gov.in/shri-brahma-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5545aeabb5b3013164c2df0d7c417d06549d93153b42f2d393690f814d352ef3"
       }
     ]
   },
@@ -3417,10 +3705,19 @@
     "latitude": 15.44921,
     "longitude": 73.95507,
     "summary_en": "Shri Lakshmi Narayan Devasthan in Dasol Wada of Kundaim village, Ponda taluka is an elevated Goan temple complex dedicated to Shri Mahalakshmi (historically known as Adoskann) worshipped alongside Shri Narayan in a panchaloha sanctum ensemble. Accompanied by a subsidiary Ravalnath shrine, it observes bi-monthly Ashtami palakhi processions, Navaratri, and Kartik vanabhojan.",
-    "historical_claim": "Historical accounts trace the deity's relocation to Kundaim after Portuguese authorities demolished the original shrines of Mhalkumi, Narayan, and Ravalnath in Adoshi (Azoshi), Tiswadi in 1540.",
+    "historical_claim": "The settlement of Adoshi was originally established by the kulavi mahajans (founding families) of the Mahalakshmi goddess from Colva in the Salcete region, with the assistance of the local Gawda community.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narayan_Devasthan,_Kundaim",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The settlement of Adoshi was originally established by the kulavi mahajans (founding families) of the Mahalakshmi goddess from Colva in the Salcete region, with the assistance of the local Gawda community.",
+        "source_url": "https://en.wikipedia.org/wiki/Lakshmi_Narayan_Devasthan,_Kundaim",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0b94ab893879cad7e139c0dd09576a8d2ca886920836e7b5cf92babd3164a7af"
+      }
+    ]
   },
   {
     "slug": "navdurga-temple-kundaim",
@@ -3447,6 +3744,13 @@
         "source_url": "https://en.wikipedia.org/wiki/Navdurga_Temple,_Kundaim",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "cbf4e36463d1dd01c09bb78e150baa5f9e01e35f2d5c2cf92bef90df4d490790"
+      },
+      {
+        "field": "historical_claim",
+        "quote": "Dedicated to the goddess Navdurga, it was set up after separating from the Navdurga Temple, Madkai.",
+        "source_url": "https://en.wikipedia.org/wiki/Navdurga_Temple,_Kundaim",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "cbf4e36463d1dd01c09bb78e150baa5f9e01e35f2d5c2cf92bef90df4d490790"
       }
     ]
   },
@@ -3464,10 +3768,19 @@
     "latitude": 15.165,
     "longitude": 74.107,
     "summary_en": "Shri Vimleshwar Temple in Rivona village of Sanguem taluka is a historic Shaiva shrine enshrining a svayambhu (self-manifested) Shivalinga of Lord Vimleshwar. Affiliated with subsidiary deities Kamaleshwar, Mahalakshmi, Maruti, Purush, and Ravalnath, it celebrates Dussehra, Kalo, Pindikaotsav, Shigmo, and Maha Shivaratri.",
-    "historical_claim": "Documented in Rui Gomes Pereira's survey of Goan Hindu temples, the temple is managed by Goud Saraswat Brahmin (Prabhu Dessai) and Daivajna Brahmin (Rivonkar) mahajans of Rivona.",
+    "historical_claim": "Vimaleshwar is a form of Shiva and is worshiped in the form of a Shivalinga.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Vimleshwar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Vimaleshwar is a form of Shiva and is worshiped in the form of a Shivalinga.",
+        "source_url": "https://en.wikipedia.org/wiki/Vimleshwar_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "3fa3ec1332250225bd0d52a8ecd9adfe7f073d4088797a2ca37b6c9d67518834"
+      }
+    ]
   },
   {
     "slug": "shri-chandreshwar-bhootnath-temple-paroda",
@@ -3606,10 +3919,18 @@
     "latitude": 15.670385,
     "longitude": 73.842974,
     "summary_en": "Located in Dhargal in Pernem taluka of North Goa, Shri Shantadurga Dhargalkarin Temple is a prominent Shakta panchayatan shrine surrounded by subsidiary shrines of Ravalnath and Dandapani. The temple is renowned across northern Goa for its annual zatra, Navaratri celebrations, and traditional Goan temple architecture with a deepastambha.",
-    "historical_claim": "According to Goan temple tradition, the deity was originally consecrated in Colvale (Bardez) and relocated to Dhargal in Pernem taluka during the sixteenth-century Portuguese religious campaigns.",
+    "historical_claim": "The 17th-century Marathi Koṅkaṇa Mahātmya furnishes an exhaustive account of the conflict between the followers of the Vaisnavism (sect of Vishnu worshippers) and Shaivism (Shiva followers) in Goa.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The 17th-century Marathi Koṅkaṇa Mahātmya furnishes an exhaustive account of the conflict between the followers of the Vaisnavism (sect of Vishnu worshippers) and Shaivism (Shiva followers) in Goa.",
+        "source_url": "https://en.wikipedia.org/wiki/Shantadurga",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "shri-bhagwati-devi-parcem",
@@ -3720,10 +4041,19 @@
     "latitude": 15.4126,
     "longitude": 73.988227,
     "summary_en": "Shri Gopal Ganapati Temple stands atop the scenic Farmagudi plateau near Ponda in North Goa, showcasing a synthesis of classical and modern Indian temple architecture. Dedicated to Lord Ganesha as Gopal Ganapati, the temple attracts pilgrims from across Goa, especially during Ganesh Chaturthi and Anant Chaturdashi when a traditional Gudi is erected.",
-    "historical_claim": "According to the Government of Goa portal, a cowherd named Hapo discovered a stone Ganesha idol here and consecrated it in a coconut-frond mandapa before Goa's first Chief Minister, Dayanand Bandodkar, built the present temple and consecrated a metal-alloy idol on April 24, 1966.",
+    "historical_claim": "Website is best Viewed in 1366 x 560 Screen Resolution.",
     "evidence_level": "B",
     "source_url": "https://www.goa.gov.in/places/shri-gopal-ganapati-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Website is best Viewed in 1366 x 560 Screen Resolution.",
+        "source_url": "https://www.goa.gov.in/places/shri-gopal-ganapati-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "b5b5d6c6f8839524d0a9390ef7c7c4a527dba026f969fa1d2b344ad0da881c6c"
+      }
+    ]
   },
   {
     "slug": "shri-mahaganapati-temple-khandola",
@@ -3894,7 +4224,15 @@
     "historical_claim": "Established in the Dvaita Vedanta lineage of Jagadguru Madhvacharya with Narayanatirtha as its first pontiff and named after its third pontiff Jivottama Tirtha, the matha relocated from Madgao during Portuguese missionary persecution before settling at Partagali.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gokarna_Math",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Gokarna_Math",
+        "quote": "Shree Samsthana Gokarn Partagali Jeevottam Math (श्री संस्थान गोकर्ण पर्तगाळी जीवोत्तम मठ) or Partagali Math ( also known as Gokarna Matha, Partagali Jivottama Math ) is the first Gaud Saraswat Mathas of the Dvaita order, a system established by Jagadguru Madhvacharya in the 13th century AD.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "shri-gaudapadacharya-math-kavale-north-goa",
@@ -3910,10 +4248,19 @@
     "latitude": 15.392592,
     "longitude": 73.986019,
     "summary_en": "Shri Gaudapadacharya Math, popularly known as Kavale Math, is the oldest Smarta matha and temple institution of the Dakshinatya Gaud Saraswat Brahmin community, situated in Kavale, Ponda taluka, North Goa. Dedicated to the Advaita Smarta tradition with shrines for Bhavani Shankar and Kamakshi, it serves as a premier spiritual seat for Shaiva and Smarta devotees across Goa and the Konkan coast.",
-    "historical_claim": "Traditional hagiography attributes the founding of the matha to Acharya Gaudapada, the paramaguru of Adi Shankaracharya, in ancient Gomantak, with its present headquarters established at Kavale in Ponda.",
+    "historical_claim": "There is also a belief that Gauḍapāda himself established the Shri Gaudapadacharya matha when he lived in Gomantak (Goa).",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gaudapadacharya_Math",
-    "official_url": "http://www.shrikavalemath.org.in/"
+    "official_url": "http://www.shrikavalemath.org.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "There is also a belief that Gauḍapāda himself established the Shri Gaudapadacharya matha when he lived in Gomantak (Goa).",
+        "source_url": "https://en.wikipedia.org/wiki/Gaudapadacharya_Math",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "51555b0782b55a5f68350880529396c67e632ed9f4b5daa27e792bc1caf4dc5f"
+      }
+    ]
   },
   {
     "slug": "shri-shantadurga-chamundeshwari-kudtari-mahamaya-south-goa",

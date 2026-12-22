@@ -41,10 +41,19 @@
     "latitude": 31.6745,
     "longitude": 74.7555,
     "summary_en": "Pilgrimage complex west of Amritsar revered as Sage Valmiki's ashram where Sita sheltered and Lava and Kusha were born.",
-    "historical_claim": "Renovated panorama complex and an 8-foot gold-plated murti of Sage Valmiki were inaugurated on 1 December 2016.",
+    "historical_claim": "Bhagwan Valmiki Tirath Asthan, dedicated to Valmiki, is situated 11 km west of Amritsar on Amritsar Lopoke road.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhagwan_Valmiki_Tirath_Sthal",
-    "official_url": "https://amritsar.nic.in/tourist-place/ram-tirath/"
+    "official_url": "https://amritsar.nic.in/tourist-place/ram-tirath/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bhagwan Valmiki Tirath Asthan, dedicated to Valmiki, is situated 11 km west of Amritsar on Amritsar Lopoke road.",
+        "source_url": "https://en.wikipedia.org/wiki/Bhagwan_Valmiki_Tirath_Sthal",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "d263f90607cf3d517ed44620807d53b3eb10e67bfbe136195b61c21d9d803579"
+      }
+    ]
   },
   {
     "slug": "devi-talab-mandir-jalandhar",
@@ -163,10 +172,19 @@
     "latitude": 31.3828,
     "longitude": 75.383,
     "summary_en": "Historic five-shrine temple complex in Kapurthala designed so devotees can view all five sanctum idols directly from the entrance.",
-    "historical_claim": "Built during the early 19th-century reign of Sardar Fateh Singh of Kapurthala (r. 1801–1837).",
+    "historical_claim": "Built during the reign of Sardar Fateh Singh Ahluwalia, the temple's magnificence is its ethereal beauty, particularly during the day when the first rays illuminate the idol of the Sun God, and again at night when its sacred walls glow under the gentle moonlit nights.",
     "evidence_level": "B",
     "source_url": "https://www.incredibleindia.gov.in/en/punjab/kapurthala/panch-mandir",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Built during the reign of Sardar Fateh Singh Ahluwalia, the temple's magnificence is its ethereal beauty, particularly during the day when the first rays illuminate the idol of the Sun God, and again at night when its sacred walls glow under the gentle moonlit nights.",
+        "source_url": "https://www.incredibleindia.gov.in/en/punjab/kapurthala/panch-mandir",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "401a37cda1d5aa057a75afc38b517df3ca32039bcb8820fc537fae17d7d9dfcc"
+      }
+    ]
   },
   {
     "slug": "gurudwara-kandh-sahib-gurdaspur",
@@ -182,10 +200,18 @@
     "latitude": 31.806839,
     "longitude": 75.203981,
     "summary_en": "Gurudwara Kandh Sahib is a documented Hindu temple dedicated to Hindu Deities in Gurdaspur district, Punjab.",
-    "historical_claim": "Documented Hindu temple in Gurdaspur district, Punjab catalogued in Wikidata (Q114166085).",
+    "historical_claim": "ਗੁਰਦੁਆਰਾ ਕੰਧ ਸਾਹਿਬ ਗੁਰਦਾਸਪੁਰ ਜ਼ਿਲੇ ਦੇ ਸ਼ਹਿਰ ਬਟਾਲਾ ਵਿੱਚ ਸਥਿਤ ਹੈ।",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q114166085",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%95%E0%A9%B0%E0%A8%A7_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ਗੁਰਦੁਆਰਾ ਕੰਧ ਸਾਹਿਬ ਗੁਰਦਾਸਪੁਰ ਜ਼ਿਲੇ ਦੇ ਸ਼ਹਿਰ ਬਟਾਲਾ ਵਿੱਚ ਸਥਿਤ ਹੈ।",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%95%E0%A9%B0%E0%A8%A7_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-hazi-ratan-punjab",
@@ -203,8 +229,16 @@
     "summary_en": "Gurdwara Hazi Ratan is a documented Hindu temple dedicated to Hindu Deities in Punjab, Punjab.",
     "historical_claim": "Documented Hindu temple in Punjab, Punjab catalogued in Wikidata (Q60455708).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q60455708",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%B9%E0%A8%BE%E0%A8%9C%E0%A9%80_%E0%A8%B0%E0%A8%A4%E0%A8%A8",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%B9%E0%A8%BE%E0%A8%9C%E0%A9%80_%E0%A8%B0%E0%A8%A4%E0%A8%A8",
+        "quote": "ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਜੀ ਗੁਰੂ ਕਾਸ਼ੀ, ਤਖ਼ਤ ਸ੍ਰੀ ਦਮਦਮਾ ਸਾਹਿਬ ਤੋਂ ਇਸ ਅਸਥਾਨ ਤੇ 1706 ਵਿੱਚ ਪਧਾਰੇ ਅਤੇ ਮੁਸਲਮਾਨ ਫ਼ਕੀਰ ਹਾਜੀ ਰਤਨ (ਰਤਨ ਹਾਜੀ ਅਸਲ ਨਾਂ) ਦੇ ਮਕਬਰੇ ਵਿਖੇ ਠਹਿਰੇ।",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-achal-sahib-gurdaspur",
@@ -241,8 +275,16 @@
     "summary_en": "Gurdwara  Gangsar Sahib is a sikh temple in Jaito (Punjab) India.",
     "historical_claim": "Documented Hindu temple in Jaitu, Punjab catalogued in Wikidata (Q25623013).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q25623013",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%97%E0%A9%B0%E0%A8%97%E0%A8%B8%E0%A8%B0",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%97%E0%A9%B0%E0%A8%97%E0%A8%B8%E0%A8%B0",
+        "quote": "ਇਸ ਅਸਥਾਨ ਦੀ ਕਾਰ ਸੇਵਾ ਬਾਬਾ ਜੀਵਨ ਸਿੰਘ ਜੀ, ਦਲੀਪ ਸਿੰਘ ਜੀ ਨੇ ਸੰਨ 1950-55 ਵਿੱਚ ਸੰਗਤਾਂ ਦੇ ਸਹਿਯੋਗ ਨਾਲ ਕਰਵਾਈ।",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "shanaleshwara-swayambhu-temple-punjab",
@@ -286,10 +328,18 @@
     "latitude": 31.216519,
     "longitude": 75.185025,
     "summary_en": "Gurdwara Sri Ber Sahib is a documented Hindu temple dedicated to Guru Nanak in Sultanpur Lodhi, Punjab.",
-    "historical_claim": "Documented Hindu temple in Sultanpur Lodhi, Punjab with Wikipedia and Wikidata (Q16640631) records.",
+    "historical_claim": "According to the traditional janamsakhis (birth narratives) of Guru Nanak, in 1499 at the age of 30 he travelled to Kali Bein to bathe.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Sri_Ber_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "According to the traditional janamsakhis (birth narratives) of Guru Nanak, in 1499 at the age of 30 he travelled to Kali Bein to bathe.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Sri_Ber_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-shri-darbar-sahib-dera-baba-nanak-gurdaspur",
@@ -324,10 +374,18 @@
     "latitude": 30.347083,
     "longitude": 76.396083,
     "summary_en": "Gurdwara Dukh Nivaran Sahib is a building in Patiala, India.",
-    "historical_claim": "Documented Hindu temple in Patiala district, Punjab with Wikipedia and Wikidata (Q5619956) records.",
+    "historical_claim": "The Guru visited Lehal on Magh Sudi 5, 1728 Bikram (24 January 1672) and stayed under a banyan tree by the side of a pond.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Dukh_Nivaran_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Guru visited Lehal on Magh Sudi 5, 1728 Bikram (24 January 1672) and stayed under a banyan tree by the side of a pond.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Dukh_Nivaran_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-shri-guru-tegh-bahadur-sahib-patiala",
@@ -345,8 +403,16 @@
     "summary_en": "Gurdwara Shri Guru Tegh Bahadur Sahib is a gurdwara in Bahadurgarh, Patiala district.",
     "historical_claim": "Documented Hindu temple in Patiala district, Punjab catalogued in Wikidata (Q25624561).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q25624561",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AC%E0%A8%B9%E0%A8%BE%E0%A8%A6%E0%A8%B0%E0%A8%97%E0%A9%9C%E0%A9%8D%E0%A8%B9",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AC%E0%A8%B9%E0%A8%BE%E0%A8%A6%E0%A8%B0%E0%A8%97%E0%A9%9C%E0%A9%8D%E0%A8%B9",
+        "quote": "ਮਹਾਰਾਜਾ ਕਰਮ ਸਿੰਘ ਨੇ ਪਿੰਡ ਸੈਫਾਬਾਦ ਨੂੰ ਉਜਾੜ ਕੇ ਫੁਲਕੀਆਂ ਗਜ਼ਟ 1904 ਅਨੁਸਾਰ 1837 ਈਸਵੀ ਵਿੱਚ ਉੱਥੇ ਬਹਾਦਰਗੜ੍ਹ ਕਿਲ੍ਹਾ ਗੁਰਦੁਆਰਾ ਤੇਗ ਬਹਾਦਰ ਸਾਹਿਬ ਦੇ ਨਾਂ ’ਤੇ ਬਣਾਇਆ।",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "saragarhi-memorial-gurudwara-firozpur",
@@ -571,10 +637,18 @@
     "latitude": 30.645407,
     "longitude": 76.40462,
     "summary_en": "Gurdwara Jyoti Sarup is a gurudwara in Fatehgarh Sahib, Punjab, India.",
-    "historical_claim": "Documented Hindu temple in Fatehgarh Sahib District, Punjab with Wikipedia and Wikidata (Q5619963) records.",
+    "historical_claim": "The town experienced major historical events after the martyrdom of the two brothers in 1705, with frequent changes of control between the Sikhs and Mughals.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Shri_Jyoti_Saroop_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The town experienced major historical events after the martyrdom of the two brothers in 1705, with frequent changes of control between the Sikhs and Mughals.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Shri_Jyoti_Saroop_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-fatehgarh-sahib-fatehgarh-sahib",
@@ -590,10 +664,18 @@
     "latitude": 30.617385,
     "longitude": 76.388754,
     "summary_en": "Gurdwara Fatehgarh Sahib is a documented Hindu temple dedicated to Hindu Deities in Fatehgarh Sahib District, Punjab.",
-    "historical_claim": "Documented Hindu temple in Fatehgarh Sahib District, Punjab with Wikipedia and Wikidata (Q5619960) records.",
+    "historical_claim": "Sikhs captured the area and razed the fort built by Ferozshah Tughlaq to the ground.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Fatehgarh_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Sikhs captured the area and razed the fort built by Ferozshah Tughlaq to the ground.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Fatehgarh_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurudwara-naulakha-sahib-fatehgarh-sahib",
@@ -609,10 +691,18 @@
     "latitude": 30.53,
     "longitude": 76.4,
     "summary_en": "Gurudwara Naulakha Sahib is a situated in the village of Naulakha, Fatehgarh Sahib district in Punjab, India.",
-    "historical_claim": "Documented Hindu temple in Fatehgarh Sahib District, Punjab with Wikipedia and Wikidata (Q12059276) records.",
+    "historical_claim": "Later people came to catch a glimpse of the guru, and he blessed them and asked them to name the village Naulakha (\"nine lakh\").",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Naulakha_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Later people came to catch a glimpse of the guru, and he blessed them and asked them to name the village Naulakha (\"nine lakh\").",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Naulakha_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-likhansar-sahib-bathinda",
@@ -628,10 +718,18 @@
     "latitude": 29.987655,
     "longitude": 75.079316,
     "summary_en": "Gurdwara Likhansar Sahib is a gurudwara in Talwandi Sabo, Bathinda, India.",
-    "historical_claim": "Documented Hindu temple in Bathinda District, Punjab with Wikipedia and Wikidata (Q28180146) records.",
+    "historical_claim": "This is adjacent to Takht Sri Damdama Sahib.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Likhansar_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This is adjacent to Takht Sri Damdama Sahib.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Likhansar_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-parmeshar-dwar-sahib-patiala",
@@ -685,10 +783,18 @@
     "latitude": 30.727742,
     "longitude": 75.947494,
     "summary_en": "Gurdwara Karamsar Rara Sahib is a sikh temple in Rara Sahib, Pendjab, India.",
-    "historical_claim": "Documented Hindu temple in Ludhiana district, Punjab with Wikipedia and Wikidata (Q5619962) records.",
+    "historical_claim": "This Sikh institution was founded by Bhai Daya Singh, one of the original Panj Pyare, under the Hukam of Guru Gobind Singh Ji.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Karamsar_Rara_Sahib",
-    "official_url": "https://rarasahib.com/"
+    "official_url": "https://rarasahib.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "This Sikh institution was founded by Bhai Daya Singh, one of the original Panj Pyare, under the Hukam of Guru Gobind Singh Ji.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Karamsar_Rara_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-haa-da-naara-sahib-malerkotla",
@@ -780,10 +886,18 @@
     "latitude": 31.181941,
     "longitude": 76.57101,
     "summary_en": "Gurudwara Baba Gurditta Ji, Chandpur Rurki is a gurdwara in Chandpur Rurki, Punjab, India.",
-    "historical_claim": "Documented Hindu temple in Rupnagar district, Punjab with Wikipedia and Wikidata (Q5620472) records.",
+    "historical_claim": "Baba Gurditta (5 November 1613 – 15 March 1638, Gurmukhi: ਗੁਰਦਿੱਤਾ) was the son of Guru Hargobind (sixth Sikh guru), and the father of Guru Har Rai (seventh Sikh guru) of Sikhism.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Baba_Gurditta",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Baba Gurditta (5 November 1613 – 15 March 1638, Gurmukhi: ਗੁਰਦਿੱਤਾ) was the son of Guru Hargobind (sixth Sikh guru), and the father of Guru Har Rai (seventh Sikh guru) of Sikhism.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Baba_Gurditta",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-patalpuri-sahib-rupnagar",
@@ -799,10 +913,18 @@
     "latitude": 31.178062,
     "longitude": 76.563187,
     "summary_en": "Gurdwara Patalpuri Sahib is a documented Hindu temple dedicated to Hindu Deities in Rupnagar district, Punjab.",
-    "historical_claim": "Documented Hindu temple in Rupnagar district, Punjab with Wikipedia and Wikidata (Q16640655) records.",
+    "historical_claim": "As per Sikh lore, Guru Hargobind, sensing his end, commanded that a hut be constructed on the bank of the Sutlej at Kiratpur, with the hut being named Patalpuri.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Patalpuri_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "As per Sikh lore, Guru Hargobind, sensing his end, commanded that a hut be constructed on the bank of the Sutlej at Kiratpur, with the hut being named Patalpuri.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Patalpuri_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-jand-sahib-faridkot",
@@ -818,10 +940,18 @@
     "latitude": 30.689167,
     "longitude": 74.527222,
     "summary_en": "Gurdwara Jand Sahib is a sikh gurudwara temple in Faridkot district.",
-    "historical_claim": "Documented Hindu temple in Faridkot district, Punjab with Wikipedia and Wikidata (Q77210080) records.",
+    "historical_claim": "The Postal Code of Jand Sahib is 151212.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Jand_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Postal Code of Jand Sahib is 151212.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Jand_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gagan-ji-ka-tilla-hoshiarpur",
@@ -837,10 +967,18 @@
     "latitude": 31.926389,
     "longitude": 75.740278,
     "summary_en": "Gagan Ji Ka Tilla is a revered hill-top Shiva temple situated in Sahora village amidst the Shivalik Hills near Dasuya in Hoshiarpur district, Punjab. Devotees climb the forested hill shrine throughout the year, with large pilgrimages and daily community langar held during the sacred month of Shravana (Sawan) and Mahashivaratri.",
-    "historical_claim": "Documented on Hindi and Punjabi Wikipedia and Wikidata (Q131152219); local Mahabharata tradition links the swayambhu Shivalinga to the Pandavas' stay near ancient Viratanagari (modern Dasuya) during their exile.",
+    "historical_claim": "गगन जी का टीला, पंजाब के होशियारपुर की शिवालिक पहाड़ियों में सहोरा गांव में स्थित है, गगन जी का टीला शिव मंदिर का घर है।",
     "evidence_level": "C",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A4%97%E0%A4%A8_%E0%A4%9C%E0%A5%80_%E0%A4%95%E0%A4%BE_%E0%A4%9F%E0%A5%80%E0%A4%B2%E0%A4%BE",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "गगन जी का टीला, पंजाब के होशियारपुर की शिवालिक पहाड़ियों में सहोरा गांव में स्थित है, गगन जी का टीला शिव मंदिर का घर है।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%97%E0%A4%97%E0%A4%A8_%E0%A4%9C%E0%A5%80_%E0%A4%95%E0%A4%BE_%E0%A4%9F%E0%A5%80%E0%A4%B2%E0%A4%BE",
+        "retrieved_at": "2026-12-21T17:21:58Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sahib-medical-college-amritsar-amritsar",
@@ -894,10 +1032,19 @@
     "latitude": 31.62723,
     "longitude": 74.86741,
     "summary_en": "Shri Durgiana Temple, also known as Lakshmi Narayan Temple, is Amritsar's premier Hindu shrine, built in the middle of a sacred sarovar with gilded domes inspired by the architecture of Harmandir Sahib. The complex also houses the revered Bada Hanuman Temple and shrines to Shitala Mata and Satya Narayana.",
-    "historical_claim": "Rebuilt in its present marble-and-gold form in 1921 by Guru Harsai Mal Kapoor and inaugurated by Pandit Madan Mohan Malaviya in 1925 on the site of a 16th-century shrine.",
+    "historical_claim": "Although it is believed that Durgiana Mandir was built in 1921, the temple existed before it was rebuilt in 1921.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Durgiana_Temple",
-    "official_url": "https://www.durgianamandir.com/"
+    "official_url": "https://www.durgianamandir.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Although it is believed that Durgiana Mandir was built in 1921, the temple existed before it was rebuilt in 1921.",
+        "source_url": "https://en.wikipedia.org/wiki/Durgiana_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "c7815b7709fb2a25470f78bc341b355b66f41845486a441d815c439048fe6617"
+      }
+    ]
   },
   {
     "slug": "gurdwara-chhevin-patshahi-basti-shekh-jalandhar",
@@ -1029,8 +1176,16 @@
     "summary_en": "Gurdwara Tutti Gandhi Sahib is a gurdwara in Sri Muktsar Sahib, Punjab, India.",
     "historical_claim": "Documented Hindu temple in Sri Muktsar Sahib district, Punjab catalogued in Wikidata (Q31788541).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q31788541",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%9F%E0%A9%81%E0%A9%B1%E0%A8%9F%E0%A9%80_%E0%A8%97%E0%A9%B0%E0%A8%A2%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%9F%E0%A9%81%E0%A9%B1%E0%A8%9F%E0%A9%80_%E0%A8%97%E0%A9%B0%E0%A8%A2%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+        "quote": "ਗੁਰਦੁਆਰਾ ਟੁੱਟੀ ਗੰਢੀ ਸਾਹਿਬ, ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ ਦਾ ਇਤਿਹਾਸਿਕ ਗੁਰੂਦੁਆਰਾ ਹੈ।",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-qila-anandgarh-sahib-rupnagar",
@@ -1046,10 +1201,18 @@
     "latitude": 31.2317,
     "longitude": 76.5054,
     "summary_en": "Gurdwara Qila Anandgarh Sahib is a sikh gurdwara in Anandpur Sahib, India.",
-    "historical_claim": "Documented Hindu temple in Rupnagar district, Punjab with Wikipedia and Wikidata (Q127260108) records.",
+    "historical_claim": "It is the highest fort of Anandpur Sahib, which is located on the hill since ancient times.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Qila_Anandgarh_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "It is the highest fort of Anandpur Sahib, which is located on the hill since ancient times.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Qila_Anandgarh_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-sri-tarn-taran-sahib-tarn-taran",
@@ -1065,10 +1228,18 @@
     "latitude": 31.451708,
     "longitude": 74.925217,
     "summary_en": "Gurdwara Sri Tarn Taran Sahib is a gurudwara in the city of Tarn Taran Sahib, Punjab, India.",
-    "historical_claim": "Documented Hindu temple in Tarn Taran district, Punjab with Wikipedia and Wikidata (Q5619988) records.",
+    "historical_claim": "The foundation stone of Darbar Sahib was laid by Dhan Dhan Baba Buddha Ji, a famous Sikh saint (1506–1631).",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Sri_Tarn_Taran_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The foundation stone of Darbar Sahib was laid by Dhan Dhan Baba Buddha Ji, a famous Sikh saint (1506–1631).",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Sri_Tarn_Taran_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-nabha-sahib-sahibzada-ajit-singh-nagar",
@@ -1103,10 +1274,18 @@
     "latitude": 31.62,
     "longitude": 74.876667,
     "summary_en": "Harmandir Sahib is a sikh religious site in Amritsar, Punjab, India.",
-    "historical_claim": "Wikidata records temple inception circa 1589 CE (Q180422).",
+    "historical_claim": "ਇਹ ਗੁਰੂਦੁਆਰਾ ਚੌਥੇ ਪਾਤਸ਼ਾਹ ਗੁਰੂ ਰਾਮਦਾਸ ਦੁਆਰਾ 1577 ਈਸਵੀ ਵਿੱਚ ਬਣਵਾਏ ਗਏ ਸਰੋਵਰ ਦੇ ਦੁਆਲੇ ਬਣਾਇਆ ਗਿਆ ਹੈ।",
     "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Golden_Temple",
-    "official_url": "http://www.sgpc.net/"
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%B9%E0%A8%B0%E0%A8%BF%E0%A8%AE%E0%A9%B0%E0%A8%A6%E0%A8%B0_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+    "official_url": "http://www.sgpc.net/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ਇਹ ਗੁਰੂਦੁਆਰਾ ਚੌਥੇ ਪਾਤਸ਼ਾਹ ਗੁਰੂ ਰਾਮਦਾਸ ਦੁਆਰਾ 1577 ਈਸਵੀ ਵਿੱਚ ਬਣਵਾਏ ਗਏ ਸਰੋਵਰ ਦੇ ਦੁਆਲੇ ਬਣਾਇਆ ਗਿਆ ਹੈ।",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%B9%E0%A8%B0%E0%A8%BF%E0%A8%AE%E0%A9%B0%E0%A8%A6%E0%A8%B0_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "mata-lal-devi-mandir-amritsar",
@@ -1141,10 +1320,18 @@
     "latitude": 31.6086,
     "longitude": 74.8925,
     "summary_en": "Toot Sahib is a temple in Amritsar, Punjab, India.",
-    "historical_claim": "Documented Hindu temple in Amritsar, Punjab catalogued in Wikidata (Q7824234).",
+    "historical_claim": "ਗੁਰਦੁਆਰਾ ਸ਼੍ਰੀ ਤੂਤ ਸਾਹਿਬ, ਇੱਕ ਇਤਿਹਾਸਕ ਸਿੱਖ ਅਸਥਾਨ ਹੈ, ਜੋ ਪੰਜਾਬ ਦੇ ਅੰਮ੍ਰਿਤਸਰ ਸ਼ਹਿਰ ਵਿੱਚ ਸਥਿਤ ਹੈ।",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q7824234",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%A4%E0%A9%82%E0%A8%A4_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ਗੁਰਦੁਆਰਾ ਸ਼੍ਰੀ ਤੂਤ ਸਾਹਿਬ, ਇੱਕ ਇਤਿਹਾਸਕ ਸਿੱਖ ਅਸਥਾਨ ਹੈ, ਜੋ ਪੰਜਾਬ ਦੇ ਅੰਮ੍ਰਿਤਸਰ ਸ਼ਹਿਰ ਵਿੱਚ ਸਥਿਤ ਹੈ।",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%A4%E0%A9%82%E0%A8%A4_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-baba-gurbaksh-singh-ji-amritsar",
@@ -1179,10 +1366,18 @@
     "latitude": 31.617306,
     "longitude": 74.877111,
     "summary_en": "Gurdwara Baba Atal is a gurdwara in Amritsar, India.",
-    "historical_claim": "Documented Hindu temple in Amritsar, Punjab with Wikipedia and Wikidata (Q924374) records.",
+    "historical_claim": "After being admonished by his father for the miracle, Atal Rai retired himself to the bank of Kaulsar and died on 13 September 1628 with the aim of leaving this world.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Baba_Atal",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "After being admonished by his father for the miracle, Atal Rai retired himself to the bank of Kaulsar and died on 13 September 1628 with the aim of leaving this world.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Baba_Atal",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-baoli-sahib-goindwal-sahib-tarn-taran",
@@ -1198,10 +1393,18 @@
     "latitude": 31.364187,
     "longitude": 75.144688,
     "summary_en": "Gurdwara Baoli Sahib Goindwal Sahib is a documented Hindu temple dedicated to Hindu Deities in Tarn Taran district, Punjab.",
-    "historical_claim": "Documented Hindu temple in Tarn Taran district, Punjab catalogued in Wikidata (Q65768122).",
+    "historical_claim": "ਗੁਰਦੁਆਰਾ ਬਾਉਲੀ ਸਾਹਿਬ, ਪੰਜਾਬ ਦੇ ਤਰਨਤਾਰਨ ਜ਼ਿਲ੍ਹੇ ਦੇ ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਕਸਬੇ ਵਿੱਚ ਸਥਿਤ ਇੱਕ ਸਿੱਖ ਧਰਮ ਅਸਥਾਨ ਹੈ।",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65768122",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AC%E0%A8%BE%E0%A8%93%E0%A8%B2%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ਗੁਰਦੁਆਰਾ ਬਾਉਲੀ ਸਾਹਿਬ, ਪੰਜਾਬ ਦੇ ਤਰਨਤਾਰਨ ਜ਼ਿਲ੍ਹੇ ਦੇ ਗੋਇੰਦਵਾਲ ਸਾਹਿਬ ਕਸਬੇ ਵਿੱਚ ਸਥਿਤ ਇੱਕ ਸਿੱਖ ਧਰਮ ਅਸਥਾਨ ਹੈ।",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AC%E0%A8%BE%E0%A8%93%E0%A8%B2%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-dera-sahib-village-lohar-tarn-taran",
@@ -1238,8 +1441,16 @@
     "summary_en": "Gurdwara Shaheed Ganj Sahib is a gurdwara in Sri Muktsar Sahib, Punjab, India.",
     "historical_claim": "Documented Hindu temple in Sri Muktsar Sahib district, Punjab catalogued in Wikidata (Q142203073).",
     "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q142203073",
-    "official_url": null
+    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%B8%E0%A8%BC%E0%A8%B9%E0%A9%80%E0%A8%A6_%E0%A8%97%E0%A9%B0%E0%A8%9C_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC,_%E0%A8%B8%E0%A9%8D%E0%A8%B0%E0%A9%80_%E0%A8%AE%E0%A9%81%E0%A8%95%E0%A8%A4%E0%A8%B8%E0%A8%B0_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%B8%E0%A8%BC%E0%A8%B9%E0%A9%80%E0%A8%A6_%E0%A8%97%E0%A9%B0%E0%A8%9C_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC,_%E0%A8%B8%E0%A9%8D%E0%A8%B0%E0%A9%80_%E0%A8%AE%E0%A9%81%E0%A8%95%E0%A8%A4%E0%A8%B8%E0%A8%B0_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC",
+        "quote": "ਗੁਰਦੁਆਰਾ ਸ਼ਹੀਦ ਗੰਜ ਸਾਹਿਬ ਸ੍ਰੀ ਮੁਕਤਸਰ ਸਾਹਿਬ, ਪੰਜਾਬ, ਭਾਰਤ ਵਿੱਚ ਇੱਕ ਗੁਰਦੁਆਰਾ ਹੈ।",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "gurudwara-guptsar-sahib-chhattiana",
@@ -1255,10 +1466,18 @@
     "latitude": 30.3165,
     "longitude": 74.6755,
     "summary_en": "Gurudwara Guptsar Sahib is a gurdwara in Punjab, India.",
-    "historical_claim": "Documented Hindu temple in Chhattiana, Punjab with Wikipedia and Wikidata (Q5620474) records.",
+    "historical_claim": "The tenth Sikh guru, Guru Gobind Singh, visited the place after the Battle of Muktsar in 1705.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Guptsar_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The tenth Sikh guru, Guru Gobind Singh, visited the place after the Battle of Muktsar in 1705.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Guptsar_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gurdwara-baba-bakala-sahib-baba-bakala",
@@ -1274,10 +1493,18 @@
     "latitude": 31.555438,
     "longitude": 75.264062,
     "summary_en": "Gurdwara Baba Bakala Sahib is a documented Hindu temple dedicated to Hindu Deities in Baba Bakala, Punjab.",
-    "historical_claim": "Documented Hindu temple in Baba Bakala, Punjab with Wikipedia and Wikidata (Q30643652) records.",
+    "historical_claim": "In 1664, before dying in Delhi, the Guru at the time, Guru Har Krishan uttered \"Baba Bakale\" which the Sikhs at the time interpreted as meaning that the Guru's successor was to be found at the town of Bakala, close to Amritsar.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Baba_Bakala_Sahib",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "In 1664, before dying in Delhi, the Guru at the time, Guru Har Krishan uttered \"Baba Bakale\" which the Sikhs at the time interpreted as meaning that the Guru's successor was to be found at the town of Bakala, close to Amritsar.",
+        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Baba_Bakala_Sahib",
+        "retrieved_at": "2026-12-21T18:04:25Z"
+      }
+    ]
   },
   {
     "slug": "gopal-mandir-sri-krishna-temple-amritsar",
@@ -1967,10 +2194,19 @@
     "latitude": 30.886376,
     "longitude": 75.829934,
     "summary_en": "Shri Krishna Mandir in Model Town is one of Ludhiana's most widely visited Vaishnava temples. Dedicated to Lord Krishna, the spacious marble-clad complex hosts daily bhajan-kirtan and draws large congregations from across the city during Janmashtami, Holi, and Govardhan Puja.",
-    "historical_claim": "Highlighted in Wikivoyage's Ludhiana travel guide among Model Town's notable Hindu landmarks and mapped on Krishna Mandir Road in Ludhiana.",
+    "historical_claim": "Mata Mandir near Jagraon Bridge, Krishna Mandir in Model Town, Dandi Swami Mandir, Ved Mandir near Daresi Ground and Sheetala mandir near Municipal Corporation Office are worth seeing.",
     "evidence_level": "C",
     "source_url": "https://en.wikivoyage.org/wiki/Ludhiana",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Mata Mandir near Jagraon Bridge, Krishna Mandir in Model Town, Dandi Swami Mandir, Ved Mandir near Daresi Ground and Sheetala mandir near Municipal Corporation Office are worth seeing.",
+        "source_url": "https://en.wikivoyage.org/wiki/Ludhiana",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0e4127159c16262be29f12af1649a268582a9e8e3beed4d165e7a47887054b7a"
+      }
+    ]
   },
   {
     "slug": "mandir-sidh-baba-balak-nath-va-durga-mata-ludhiana",
@@ -2073,6 +2309,12 @@
         "source_url": "https://en.wikipedia.org/wiki/Pandori_Dham",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "abb7feff38e0648c6c39c3159dead4cda33489bc939ed2d61efe2b94fb20450f"
+      },
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Pandori_Dham",
+        "quote": "The Vaishnav establishment at Pandori Dham was founded by local Ramanandi saint Shri Bhagwanji who was a Dogra Khajuria Brahmin born at Kahnuwan town in Gurdaspur.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
       }
     ]
   },
@@ -2109,10 +2351,19 @@
     "latitude": 31.3837,
     "longitude": 76.3754,
     "summary_en": "Julfa Mata Temple is a well-known Hindu shrine located in the town of Nangal in Rupnagar district, Punjab. Dedicated to Goddess Julfa Mata, the complex also features a Shiva temple positioned to the right of the main entrance and serves as an active Shakta center for devotees in the Nangal–Bhakra region.",
-    "historical_claim": "Documented on Wikipedia as a notable Shakta temple in Nangal, Rupnagar district, featuring an adjoining Shiva shrine near its entrance.",
+    "historical_claim": "The Julfa Mata Temple is a Hindu temple in the town of Nangal, Rupnagar district, Punjab, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Julfa_Mata_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Julfa Mata Temple is a Hindu temple in the town of Nangal, Rupnagar district, Punjab, India.",
+        "source_url": "https://en.wikipedia.org/wiki/Julfa_Mata_Temple",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "dff9f91bac9d9c21f6882b2209f64b57f2f22b780fcc2c5f0fd47a88c796bbf6"
+      }
+    ]
   },
   {
     "slug": "suraj-kund-mandir-sangrur",
@@ -2128,10 +2379,19 @@
     "latitude": 30.134,
     "longitude": 75.821,
     "summary_en": "Suraj Kund Mandir is an ancient Sun temple site situated about 1.5 km east of Sunam in Sangrur district, Punjab. Associated in regional tradition with the ancient Saraswati river course and Surya worship, the historic tank and temple ruins remain a notable heritage landmark of the Malwa region.",
-    "historical_claim": "Documented on Wikipedia as a historic Sun temple (Suraj Kund) east of Sunam in Sangrur district, traditionally linked to early Surya worship and historical invasions.",
+    "historical_claim": "Suraj Kund Mandir was a large Sun temple, located to the east of Sunam city (dated to the Vedic period), about 1.5 kilometres (0.93 miles) away in the tahsil and sub division of the Sangrur District in the Indian state of Punjab, was destroyed by Timur or Mohammad Ghaznavi.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Suraj_Kund_Sunam",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Suraj Kund Mandir was a large Sun temple, located to the east of Sunam city (dated to the Vedic period), about 1.5 kilometres (0.93 miles) away in the tahsil and sub division of the Sangrur District in the Indian state of Punjab, was destroyed by Timur or Mohammad Ghaznavi.",
+        "source_url": "https://en.wikipedia.org/wiki/Suraj_Kund_Sunam",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "06db620025dce8f8f396591a9263727a4d868c58907550b31addfb607cda86d7"
+      }
+    ]
   },
   {
     "slug": "maha-kali-devi-mandir-sangrur",
@@ -2260,10 +2520,19 @@
     "latitude": 31.613956,
     "longitude": 74.8774,
     "summary_en": "ISKCON Amritsar (Sri Sri Gaur Nitai Mandir) is the principal Gaudiya Vaishnava centre of the International Society for Krishna Consciousness in Amritsar. Open daily for darshan and aarti, the temple conducts weekly Sunday feasts with kirtan, lectures, and prasadam, alongside Harinam sankirtan and major Vaishnava festivals such as Janmashtami and Kartik observances.",
-    "historical_claim": "Listed in the official ISKCON global centres directory at Moni Chowk in Katra Ahluwalia, Amritsar, the centre operates under the tradition founded by A. C. Bhaktivedanta Swami Prabhupada.",
+    "historical_claim": "ISKCON Centres is the official global centres directory of the International Society for Krishna Consciousness, and includes temples and other centers that are officially recognized as ISKCON Organizations.",
     "evidence_level": "C",
     "source_url": "https://centres.iskcon.org/centre/iskcon-amritsar/",
-    "official_url": "https://www.iskconamritsar.com/"
+    "official_url": "https://www.iskconamritsar.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ISKCON Centres is the official global centres directory of the International Society for Krishna Consciousness, and includes temples and other centers that are officially recognized as ISKCON Organizations.",
+        "source_url": "https://centres.iskcon.org/centre/iskcon-amritsar/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "15dff74ab6eee7687e40d4e0b23afcefc36d5a367fef7d8a14d634b74ff60594"
+      }
+    ]
   },
   {
     "slug": "shri-dhianpur-dham-gurdaspur",
@@ -2279,10 +2548,19 @@
     "latitude": 31.923203,
     "longitude": 75.071335,
     "summary_en": "Shri Dhianpur Dham (Lal Dwara) is the chief pilgrimage seat of the Bawa Lal Sampradaya, situated on a hillock in Dhianpur village about 20 km from Batala in Gurdaspur district. The sacred complex houses a Ram Mandir, the Vyas Gaddi, and the samadhis of 15th-century Hindu saint Bawa Lal Dayal and his successor Gurumukh Lal, drawing devotees from across Punjab and abroad.",
-    "historical_claim": "According to tradition recorded on Wikipedia's Bawa Lal Dayal article, Bawa Lal established his ashram at Dhianpur in 1495 CE and named the site after his disciple Dhiandas.",
+    "historical_claim": "Bawa Lal used to visit every year Rampur Haler in Hoshiarpur Dist in Punjab for Chaturmasa along with his disciples.On Shukla paksh tenth tithi of Kartik Month vikrami samvat 1712 He left his body here after immersing with eternal soul, uttering the words \" योग युक्ति कर राखूँ देह, फिर भी चीज पराई यह\".",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Bawa_Lal_Dayal",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Bawa Lal used to visit every year Rampur Haler in Hoshiarpur Dist in Punjab for Chaturmasa along with his disciples.On Shukla paksh tenth tithi of Kartik Month vikrami samvat 1712 He left his body here after immersing with eternal soul, uttering the words \" योग युक्ति कर राखूँ देह, फिर भी चीज पराई यह\".",
+        "source_url": "https://en.wikipedia.org/wiki/Bawa_Lal_Dayal",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "4650e357c87b1b2f14713315c347b2a6c372f5cc97225b6b5bb7ab831539176b"
+      }
+    ]
   },
   {
     "slug": "maha-kali-mandir-amritsar",
@@ -2336,10 +2614,19 @@
     "latitude": 31.6218,
     "longitude": 74.8835,
     "summary_en": "Veer Bhan Da Shivala is a historic 19th-century Shaiva temple located at Ghee Mandi Gate in old Amritsar, Punjab. Notable for its surviving mural art, the sanctum sanctorum preserves late-19th-century frescoes portraying the wedding of Shiva and Parvati, the descent of the Ganga from Shiva's locks, Hanuman, Durga, Bhairava, and Vishnu.",
-    "historical_claim": "According to Wikipedia and art-historical documentation, the shivala was built around 1841 during the Sikh Empire by Misr Veer Bhan, a Marwari trader, scholar, and Ayurvedic physician (with scholar Kanwarjit Singh Kang alternatively attributing its construction to Desa Singh).",
+    "historical_claim": "The temple was constructed by Misr Veer Bhan in 1841 during the Sikh Empire.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Veer_Bhan",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The temple was constructed by Misr Veer Bhan in 1841 during the Sikh Empire.",
+        "source_url": "https://en.wikipedia.org/wiki/Veer_Bhan",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "0464ca1a741719d337a7885b7e5a9725a9820fab74c5e60f03c9f3fc82e409ac"
+      }
+    ]
   },
   {
     "slug": "shri-hanuman-mandir-phillaur-jalandhar",
@@ -2412,10 +2699,19 @@
     "latitude": 31.325319,
     "longitude": 75.547089,
     "summary_en": "ISKCON Jalandhar (Sri Sri Radha Krishna Mandir) is a prominent Gaudiya Vaishnava temple located in Dilbagh Nagar near 120 Feet Road in Jalandhar. Part of the International Society for Krishna Consciousness founded by A. C. Bhaktivedanta Swami Prabhupada, the temple hosts daily Mangala Aarti, Bhagavad-gita classes, harinam sankirtan, and major celebrations for Janmashtami and Ratha Yatra.",
-    "historical_claim": "Established as the Jalandhar center of the International Society for Krishna Consciousness (founded 1966), verified through the temple's official website and location records.",
+    "historical_claim": "ISKCON Sri Sri Radha Krishna Mandir Dilbagh Nagar, Near 120 Feet Road, Jalandhar, Punjab",
     "evidence_level": "C",
     "source_url": "https://iskconjalandhar.com/en",
-    "official_url": "https://iskconjalandhar.com/en"
+    "official_url": "https://iskconjalandhar.com/en",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "ISKCON Sri Sri Radha Krishna Mandir Dilbagh Nagar, Near 120 Feet Road, Jalandhar, Punjab",
+        "source_url": "https://iskconjalandhar.com/en",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "fb9568a15137224e217f71335e8913ed2c2e918039ccddaa1dd6872a6d411f81"
+      }
+    ]
   },
   {
     "slug": "dham-talwandi-khurd-ludhiana",
@@ -2434,7 +2730,15 @@
     "historical_claim": "According to Wikipedia and institutional records, Dham Talwandi Khurd was established in 1905 by followers of the Garib Dassi tradition.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Dham_Talwandi_Khurd",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Dham_Talwandi_Khurd",
+        "quote": "SGB Children's Home was established under the patronage of Swami Shankera Nand jee Bhuriwale.",
+        "retrieved_at": "2026-12-21T18:14:47Z"
+      }
+    ]
   },
   {
     "slug": "geeta-bhawan-mandir-moga",
@@ -2450,10 +2754,19 @@
     "latitude": 30.808,
     "longitude": 75.174,
     "summary_en": "Shree Geeta Bhawan Mandir is a prominent Hindu temple situated in Vedant Nagar on the southern side of Moga city, about 3 km from the Moga bus stand. Noted in the official Moga district tourism portal, the temple holds daily aarti at 11:00 AM and 7:00 PM alongside weekly Sunday morning Balaji pujas and Tuesday evening Durga Maa worship.",
-    "historical_claim": "Listed as a principal religious landmark in the official Government of Punjab District Moga tourism portal.",
+    "historical_claim": "The Mandir has a daily Aarti at 11am and 7pm and has weekly Poojas for Balaji on Sunday mornings, and Durga Maa on Tuesday evenings.Geeta bhawan mandir, Moga is a perfect destination for a great time with your dear ones.",
     "evidence_level": "B",
     "source_url": "https://moga.nic.in/tourist-place/geeta-bhawan-temple/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "The Mandir has a daily Aarti at 11am and 7pm and has weekly Poojas for Balaji on Sunday mornings, and Durga Maa on Tuesday evenings.Geeta bhawan mandir, Moga is a perfect destination for a great time with your dear ones.",
+        "source_url": "https://moga.nic.in/tourist-place/geeta-bhawan-temple/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "278f7efbea13a79353fa0a75c5fbf287881cf98e13b0ad90c396053ed7db6762"
+      }
+    ]
   },
   {
     "slug": "jayanti-devi-temple-sahibzada-ajit-singh-nagar",
@@ -2640,10 +2953,19 @@
     "latitude": 29.9577,
     "longitude": 76.0486,
     "summary_en": "Shri Khatu Shyam Ji Temple (Patran Dham) is a notable modern Vaishnava temple in Pattran town of Patiala district dedicated to Khatu Shyam Ji. It attracts devotees from southern Punjab and neighboring Haryana, particularly on Ekadashi and during Phalguna Mela celebrations.",
-    "historical_claim": "Documented in Wikipedia's article on Pattran as a prominent contemporary Khatu Shyam Ji temple constructed in the town in the devotional lineage of Khatu in Rajasthan.",
+    "historical_claim": "Patran town is also famous for its newly built and beautiful Shri Khatu Shyam Ji temple (Patran Dham), which is the second temple constructed after the Khatu Mandir in Rajasthan.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Pattran",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Patran town is also famous for its newly built and beautiful Shri Khatu Shyam Ji temple (Patran Dham), which is the second temple constructed after the Khatu Mandir in Rajasthan.",
+        "source_url": "https://en.wikipedia.org/wiki/Pattran",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "5bee3155cc068d07c441a8a1a844ae7db4b0a82f9b7bbef60d0afb1f7a7a4703"
+      }
+    ]
   },
   {
     "slug": "dera-ramsar-temple-rahon-shaheed-bhagat-singh-nagar",
@@ -2697,10 +3019,18 @@
     "latitude": 30.375,
     "longitude": 76.150009,
     "summary_en": "Thakur Shri Satya Narayan Ji Mandir is a Vaishnava temple in Nabha, the historic former princely state capital in Patiala district. Dedicated to Lord Vishnu as Satyanarayana, the temple hosts regular katha recitals, Purnima prayers, and Janmashtami celebrations.",
-    "historical_claim": "Photographically documented with verified GPS coordinates in Nabha on Wikimedia Commons as an active Vaishnava temple in Patiala district.",
+    "historical_claim": "18-3-1980 में राजस्थान के शहर जयपुर से लाकर मंदिर में राधा कृष्ण और माँ नैना देवी जी की मूर्ती स्थापित हुई।",
     "evidence_level": "C",
-    "source_url": "https://commons.wikimedia.org/wiki/File:Thakur_Shri_Saty_Narayan_Ji.jpg",
-    "official_url": null
+    "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%A0%E0%A4%BE%E0%A4%95%E0%A5%81%E0%A4%B0_%E0%A4%B8%E0%A4%A4%E0%A5%8D%E0%A4%AF_%E0%A4%A8%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%A3_%E0%A4%9C%E0%A5%80",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "18-3-1980 में राजस्थान के शहर जयपुर से लाकर मंदिर में राधा कृष्ण और माँ नैना देवी जी की मूर्ती स्थापित हुई।",
+        "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0_%E0%A4%B6%E0%A5%8D%E0%A4%B0%E0%A5%80_%E0%A4%A0%E0%A4%BE%E0%A4%95%E0%A5%81%E0%A4%B0_%E0%A4%B8%E0%A4%A4%E0%A5%8D%E0%A4%AF_%E0%A4%A8%E0%A4%BE%E0%A4%B0%E0%A4%BE%E0%A4%AF%E0%A4%A3_%E0%A4%9C%E0%A5%80",
+        "retrieved_at": "2026-12-21T17:31:37Z"
+      }
+    ]
   },
   {
     "slug": "vishwakarma-temple-lohgarh-zirakpur-sahibzada-ajit-singh-nagar",
@@ -2811,10 +3141,19 @@
     "latitude": 31.338289,
     "longitude": 75.583596,
     "summary_en": "Annapurna Mandir, traditionally called the Temple of Gupha, is an old Shakta shrine situated in the Kot Kishan Chand–Kishanpura locality of Jalandhar, Punjab. Enshrining an image of Goddess Annapurna, the deity of nourishment and plenty, the temple forms part of Jalandhar's historic sacred cluster alongside Tulsi Mandir and Brahm Kund.",
-    "historical_claim": "Officially documented by the Jalandhar District Administration (jalandhar.nic.in) as a historic heritage shrine housing the image of Goddess Annapurna near Kot Kishan Chand and Brahm Kund.",
+    "historical_claim": "At some distance is the temple of Gupha, with the image of Annapurna, the goddess of plenty, installed in it.",
     "evidence_level": "B",
     "source_url": "https://jalandhar.nic.in/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "At some distance is the temple of Gupha, with the image of Annapurna, the goddess of plenty, installed in it.",
+        "source_url": "https://jalandhar.nic.in/places-of-interest/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "03efe4b149d304e7bdaf30417ec669e26ee4458e7c96c57bda30339632096477"
+      }
+    ]
   },
   {
     "slug": "brahma-kund-mandir-jalandhar",
@@ -2830,10 +3169,19 @@
     "latitude": 31.338008,
     "longitude": 75.586996,
     "summary_en": "Brahm Kund Mandir is a historic Hindu temple and sacred water-tank precinct situated in Kishanpura near Kot Kishan Chand in Old Jalandhar, Punjab. Associated with nearby shrines dedicated to Lord Shiva and Goddess Annapurna, the temple preserves traditional pilgrimage rituals, Shravan observances, and Mahashivaratri worship.",
-    "historical_claim": "Officially listed by the Jalandhar District Administration (jalandhar.nic.in) as part of Jalandhar's ancient sacred heritage precinct alongside the Gupha (Annapurna) temple and Shiva shrines.",
+    "historical_claim": "Also nearby lies the Brahm Kund and some temples dedicated to Shiva.",
     "evidence_level": "B",
     "source_url": "https://jalandhar.nic.in/places-of-interest/",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Also nearby lies the Brahm Kund and some temples dedicated to Shiva.",
+        "source_url": "https://jalandhar.nic.in/places-of-interest/",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "03efe4b149d304e7bdaf30417ec669e26ee4458e7c96c57bda30339632096477"
+      }
+    ]
   },
   {
     "slug": "shri-ved-mandir-daresi-ludhiana",
