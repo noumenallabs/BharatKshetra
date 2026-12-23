@@ -560,7 +560,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/9249953817",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "24/7",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/9249953817",
+        "quote": "name Sri Sri Jagannath Seva Mandir opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "uttar-para-kali-mandir-south-tripura",

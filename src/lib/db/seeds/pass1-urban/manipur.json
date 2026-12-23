@@ -296,25 +296,6 @@
     "official_url": null
   },
   {
-    "slug": "sikh-temple-imphal-west",
-    "name_en": "Sikh Temple",
-    "name_local": "Gurudwara",
-    "state_slug": "manipur",
-    "district_slug": "imphal-west",
-    "locality_en": "Imphal",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 24.810038,
-    "longitude": 93.935535,
-    "summary_en": "Sikh Temple is an urban Hindu temple dedicated to Hindu Deities in Imphal, Manipur.",
-    "historical_claim": "Mapped urban Hindu temple in Imphal, Manipur verified via OpenStreetMap (node/6915812285).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/6915812285",
-    "official_url": null
-  },
-  {
     "slug": "ebudhou-luwangpokpa-temple-imphal-west",
     "name_en": "Ebudhou Luwangpokpa Temple",
     "name_local": "ꯏꯕꯨꯙꯧ ꯂꯨꯋꯥꯡꯄꯣꯛꯄ ꯂꯥꯏꯁꯪ",
