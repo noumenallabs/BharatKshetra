@@ -1,3 +1,10 @@
+## [1.10.1](https://github.com/noumenallabs/BharatKshetra/compare/v1.10.0...v1.10.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **data:** stop defaulting tradition/setting in seed loaders and clear guessed seed values ([#151](https://github.com/noumenallabs/BharatKshetra/issues/151)) ([7d94462](https://github.com/noumenallabs/BharatKshetra/commit/7d94462641ebce1a712b397a1fd29dd9d865a378)), closes [#147](https://github.com/noumenallabs/BharatKshetra/issues/147) [#148](https://github.com/noumenallabs/BharatKshetra/issues/148) [#149](https://github.com/noumenallabs/BharatKshetra/issues/149)
+
 # [1.10.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.9.0...v1.10.0) (2026-12-23)
 
 
