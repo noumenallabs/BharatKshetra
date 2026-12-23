@@ -1,3 +1,10 @@
+## [1.10.2](https://github.com/noumenallabs/BharatKshetra/compare/v1.10.1...v1.10.2) (2026-12-23)
+
+
+### Bug Fixes
+
+* **data:** restore two Hindu shrines removed by the name filter ([#152](https://github.com/noumenallabs/BharatKshetra/issues/152)) ([c6b01ff](https://github.com/noumenallabs/BharatKshetra/commit/c6b01fff54d9d631c472d442197edb468a157ad2))
+
 ## [1.10.1](https://github.com/noumenallabs/BharatKshetra/compare/v1.10.0...v1.10.1) (2026-12-23)
 
 
