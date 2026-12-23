@@ -40,6 +40,7 @@ test("clear non-Hindu sites are out of scope", () => {
 test("names shared with Hindu usage stay in scope", () => {
   for (const name of [
     "Mahaveer Mandir",
+    "Dungeshwari Temple (Prak Bodhi)",
     "Shri Mahaveer Hanuman Mandir Khushala",
     "Hanuman Temple of Mahavir Pahari",
     "Kali Bari Mayur Vihar",

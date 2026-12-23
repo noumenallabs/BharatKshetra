@@ -85,7 +85,7 @@ const RULES: FaithRule[] = [
 // temple", "Bhagavati Temple and Jaina-bas Relief", "Hindu and Jain Caves"):
 // mixed or Hindu, so kept in scope for human review rather than archived.
 const HINDU_SIGNAL =
-  /\b(hindu|shiva|shiv|siva|shaiva|vishnu|vaishnava|bhagavati|bhagwati|devi|amman|perumal|narayana?|krishna|rama|ram mandir|hanuman|ganesha?|ganesa|ganapati|nandi|kalika|mahadeva?|murugan|subrahmanya|kali|durga|lakshmi|parvati|surya|linga|lingam)\b/;
+  /\b(hindu|shiva|shiv|siva|shaiva|vishnu|vaishnava|bhagavati|bhagwati|devi|dungeshwari|amman|perumal|narayana?|krishna|rama|ram mandir|hanuman|ganesha?|ganesa|ganapati|nandi|kalika|mahadeva?|murugan|subrahmanya|kali|durga|lakshmi|parvati|surya|linga|lingam)\b/;
 
 /**
  * Returns the non-Hindu faith a record clearly belongs to, judged from its

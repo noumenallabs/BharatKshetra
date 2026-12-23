@@ -1046,6 +1046,34 @@
     ]
   },
   {
+    "slug": "lingaraj-rest-house-odisha",
+    "name_en": "Lingaraj Rest House",
+    "name_local": "ଲିଙ୍ଗରାଜ ବିଶ୍ରାମ ଘର",
+    "state_slug": "odisha",
+    "district_slug": "khordha",
+    "locality_en": "Old Town, Bhubaneswar",
+    "presiding_deity": "Shiva (Lingaraja — ceremonial halting shrine)",
+    "tradition": "shaiva",
+    "setting": "town",
+    "prominence": "standard",
+    "latitude": 20.256111,
+    "longitude": 85.838333,
+    "summary_en": "Lingaraj Rest House, also called Lingaraja Bisrama Ghara, is a south-facing pidha deul on the western embankment of Bindu Sagar in Old Town, Bhubaneswar. It has no presiding deity of its own: it is the resting place of Lord Lingaraja during the Chandana Yatra, held in May each year. The Lingaraja Temple Administration maintains it.",
+    "historical_claim": "Lingaraja Rest House or Lingaraja Bisrama Ghara is a 14th century temple in Bhubaneswar.",
+    "evidence_level": "C",
+    "source_url": "https://en.wikipedia.org/wiki/Lingaraj_Rest_House",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "quote": "Lingaraja Rest House or Lingaraja Bisrama Ghara is a 14th century temple in Bhubaneswar.",
+        "source_url": "https://en.wikipedia.org/wiki/Lingaraj_Rest_House",
+        "retrieved_at": "2026-12-21T16:52:09Z",
+        "snapshot_sha256": "780494e8afe9e6da9dacc34fc5ace34aab430f6769c80856344f276508782221"
+      }
+    ]
+  },
+  {
     "slug": "manikeshwari-temple-odisha",
     "name_en": "Manikeshwari Temple",
     "name_local": "ମାଣିକେଶ୍ୱରୀ ମନ୍ଦିର",
