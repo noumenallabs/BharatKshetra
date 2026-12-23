@@ -21,7 +21,8 @@ test("facilities are not shrines", () => {
   for (const name of [
     "koya hotel and fast foods",
     "Hari Ghost Street",
-    "Lingaraj Rest House",
+    "Pilgrim Rest House",
+    "Lingaraj Guest House",
     "RAJ SCHOOL",
     "South Indian Bank Ayarkulam Branch",
     "Park Circus",
@@ -35,6 +36,9 @@ test("facilities are not shrines", () => {
 test("shrines and prayer houses stay in scope", () => {
   for (const name of [
     "Lake Pally Shiv Mandir",
+    "Lingaraj Rest House",
+    "Lingaraja Bisrama Ghara",
+    "Rasmancha of Mandal Family, Jagatballavpur",
     "64 Pally Durga Pujo",
     "Ananda Nagar Unnayan Samiti Namghar",
     "Hediabad Sarbajanin Harisobha",

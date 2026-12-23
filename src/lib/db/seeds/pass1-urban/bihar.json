@@ -1462,6 +1462,32 @@
     ]
   },
   {
+    "slug": "prak-bodhi-temple-gaya",
+    "name_en": "Dungeshwari Temple (Prak Bodhi)",
+    "name_local": "प्राग्बोधि (डुंगेश्वरी देवी) मंदिर",
+    "state_slug": "bihar",
+    "district_slug": "gaya",
+    "locality_en": "Gaya",
+    "presiding_deity": "Goddess Dungeshwari Devi",
+    "tradition": "shakta",
+    "setting": "cave",
+    "prominence": "standard",
+    "latitude": 24.736478,
+    "longitude": 85.043184,
+    "summary_en": "Dungeshwari Temple is a cave temple to the Hindu goddess Dungeshwari in the Dungeshwari Hills, along the Falgu river near Gaya. The caves, also called the Mahakala caves, hold both Hindu and Buddhist shrines, and the Buddha is believed to have spent six years here before going to Bodh Gaya.",
+    "evidence_level": "B",
+    "source_url": "https://tourism.bihar.gov.in/en/destinations/gaya/dungeshwari-mandir",
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "identity",
+        "quote": "One of the cave temples is dedicated to the Hindu goddess, Dungeshwari.",
+        "source_url": "https://tourism.bihar.gov.in/en/destinations/gaya/dungeshwari-mandir",
+        "retrieved_at": "2026-12-20T08:17:00Z"
+      }
+    ]
+  },
+  {
     "slug": "hanuman-gaya",
     "name_en": "Hanuman",
     "name_local": "हनुमान मंदिर, गया",
