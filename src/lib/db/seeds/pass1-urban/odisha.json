@@ -416,8 +416,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Tara_Tarini_Mandir",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "52d0c0a4bbe06d7fb99c84c2719cf7c9f4dd1cc0b96a264d2eb0a8ce186adffb"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Tara_Tarini_Mandir",
+        "quote": "The temple stays open from 5:30 AM to 10 PM for the darshan of the deities.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple stays open from 5:30 AM to 10 PM for the darshan of the deities."
   },
   {
     "slug": "samaleswari-temple-sambalpur",
@@ -601,7 +608,7 @@
     "historical_claim": "According to Odia and Devnagari inscriptions, the temple was built by Baijal Dev in the early 15th century AD.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Nrusinghanath_Temple",
-    "official_url": null,
+    "official_url": "https://www.nrusinghanathtemple.in",
     "evidence": [
       {
         "field": "historical_claim",
@@ -1035,61 +1042,6 @@
         "quote": "ଏହି ଲେଖାଟି ଧାମରେଈ/ଧାମରାଈ ଠାକୁରାଣୀଙ୍କ ବାବଦରେ, ଧାମରେଈ ମନ୍ଦିର ବିଷୟରେ ଜାଣିବାପାଇଁ ଧାମରେଈ ମନ୍ଦିର ଦେଖନ୍ତୁ",
         "source_url": "https://or.wikipedia.org/wiki/%E0%AC%A7%E0%AC%BE%E0%AC%AE%E0%AC%B0%E0%AC%BE%E0%AC%88",
         "retrieved_at": "2026-12-21T17:21:58Z"
-      }
-    ]
-  },
-  {
-    "slug": "lingaraj-rest-house-odisha",
-    "name_en": "Lingaraj Rest House",
-    "name_local": "ଲିଙ୍ଗରାଜ ବିଶ୍ରାମ ଘର",
-    "state_slug": "odisha",
-    "district_slug": "odisha",
-    "locality_en": "Odisha",
-    "presiding_deity": "Shiva (Lingaraja — ceremonial halting shrine)",
-    "tradition": "shaiva",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 20.256111,
-    "longitude": 85.838333,
-    "summary_en": "Lingaraja Rest House, locally known as Lingaraja Bisrama Ghara, is a south-facing Kalinga pidha deul on the western embankment of Bindu Sagar in Old Town, Bhubaneswar. Rather than housing a permanent presiding idol, the shrine serves as the ceremonial resting pavilion of Lord Lingaraja during the annual Chandana Yatra festival held in May. It stands along the heritage lane linking Kedara-Gouri Chowk to Vaital Deul.",
-    "historical_claim": "Lingaraja Rest House or Lingaraja Bisrama Ghara is a 14th century temple in Bhubaneswar.",
-    "evidence_level": "C",
-    "source_url": "https://en.wikipedia.org/wiki/Lingaraj_Rest_House",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Lingaraja Rest House or Lingaraja Bisrama Ghara is a 14th century temple in Bhubaneswar.",
-        "source_url": "https://en.wikipedia.org/wiki/Lingaraj_Rest_House",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "780494e8afe9e6da9dacc34fc5ace34aab430f6769c80856344f276508782221"
-      }
-    ]
-  },
-  {
-    "slug": "parsvanath-jain-temple-i-odisha",
-    "name_en": "Parsvanath Jain Temple-I",
-    "name_local": null,
-    "state_slug": "odisha",
-    "district_slug": "odisha",
-    "locality_en": "Odisha",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 20.270556,
-    "longitude": 85.785556,
-    "summary_en": "Parsvanath Jain Temple-I is a documented Hindu temple dedicated to Hindu Deities in Odisha, Odisha.",
-    "historical_claim": "Architectural features (plan and elevation): On plan, the temple sanctum chamber measures 4.60 square metres with R.C.C. flat roof.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Parsvanath_Jain_Temple-I",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Architectural features (plan and elevation): On plan, the temple sanctum chamber measures 4.60 square metres with R.C.C. flat roof.",
-        "source_url": "https://en.wikipedia.org/wiki/Parsvanath_Jain_Temple-I",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -1973,34 +1925,6 @@
     ]
   },
   {
-    "slug": "subai-jain-temples-odisha",
-    "name_en": "Subai Jain temples",
-    "name_local": null,
-    "state_slug": "odisha",
-    "district_slug": "odisha",
-    "locality_en": "Odisha",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 18.606389,
-    "longitude": 82.799444,
-    "summary_en": "Subai Jain temples is a documented Hindu temple dedicated to Hindu Deities in Odisha, Odisha.",
-    "historical_claim": "The same government publication states that researchers have suggested that the monument may have been constructed before 750 CE.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Subai_Jain_temples",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The same government publication states that researchers have suggested that the monument may have been constructed before 750 CE.",
-        "source_url": "https://en.wikipedia.org/wiki/Subai_Jain_temples",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "f613367b925dd5cf36610339975df13264a89ef8a8907fefd587eaa30679eaf6"
-      }
-    ]
-  },
-  {
     "slug": "buddhanath-temple-khordha",
     "name_en": "Buddhanath Temple",
     "name_local": "ବୁଦ୍ଧନାଥ ମନ୍ଦିର",
@@ -2132,44 +2056,6 @@
     ]
   },
   {
-    "slug": "gurdwara-bauli-math-sahib-puri",
-    "name_en": "Gurdwara Bauli Math Sahib",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਬਾਉਲ਼ੀ ਮਠ ਸਾਹਿਬ",
-    "state_slug": "odisha",
-    "district_slug": "puri",
-    "locality_en": "Puri district",
-    "presiding_deity": "Vishnu",
-    "tradition": "vaishnava",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 19.794063,
-    "longitude": 85.818563,
-    "summary_en": "Gurdwara Bauli Math Sahib is a gurdwara in Jagannath Puri Odissa.",
-    "historical_claim": "Documented Hindu temple in Puri district, Odisha catalogued in Wikidata (Q67513710).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q67513710",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-aarti-sahib-puri",
-    "name_en": "Gurdwara Aarti Sahib",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਆਰਤੀ ਸਾਹਿਬ",
-    "state_slug": "odisha",
-    "district_slug": "puri",
-    "locality_en": "Puri district",
-    "presiding_deity": "Vishnu",
-    "tradition": "vaishnava",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 19.790812,
-    "longitude": 85.806688,
-    "summary_en": "Gurdwara Aarti Sahib is a gurdwara in Jagannath Puri Odissa.",
-    "historical_claim": "Documented Hindu temple in Puri district, Odisha catalogued in Wikidata (Q67513411).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q67513411",
-    "official_url": null
-  },
-  {
     "slug": "chausathi-jogini-temple-ranipur-jharial-balangir",
     "name_en": "Chausath Yogini Temple, Ranipur-Jharial",
     "name_local": "ଚଉଷଠି ଯୋଗିନୀ ମନ୍ଦିର, ରାଣୀପୁର-ଝରିଆଲ",
@@ -2195,82 +2081,6 @@
         "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
-  },
-  {
-    "slug": "gurdwara-singh-sabha-bhubneshwar-bhubaneswar",
-    "name_en": "Gurdwara Singh Sabha Bhubneshwar",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸਿੰਘ ਸਭਾ ਭੁਬਨੇਸ਼ਵਰ",
-    "state_slug": "odisha",
-    "district_slug": "bhubaneswar",
-    "locality_en": "Bhubaneswar",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 20.274063,
-    "longitude": 85.842188,
-    "summary_en": "Gurdwara Singh Sabha Bhubneshwar is a documented Hindu temple dedicated to Hindu Deities in Bhubaneswar, Odisha.",
-    "historical_claim": "Documented Hindu temple in Bhubaneswar, Odisha catalogued in Wikidata (Q67842142).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q67842142",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-guru-nanak-datan-sahib-cuttack-cuttack",
-    "name_en": "Gurdwara Guru Nanak Datan Sahib Cuttack",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਕ ਦਾਤਾ ਸਾਹਿਬ ਕੱਟਕ",
-    "state_slug": "odisha",
-    "district_slug": "cuttack",
-    "locality_en": "Cuttack district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 31.473562,
-    "longitude": 74.907688,
-    "summary_en": "Gurdwara Guru Nanak Datan Sahib Cuttack is a documented Hindu temple dedicated to Hindu Deities in Cuttack district, Odisha.",
-    "historical_claim": "Documented Hindu temple in Cuttack district, Odisha catalogued in Wikidata (Q67840719).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q67840719",
-    "official_url": "http://www.gurdwaradatansahib.com/"
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-semiliguda-semiliguda",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Semiliguda",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ  ਸਭਾ  ਸੈਮਿਲੀਗੁੜਾ",
-    "state_slug": "odisha",
-    "district_slug": "semiliguda",
-    "locality_en": "Semiliguda",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 18.709313,
-    "longitude": 82.850438,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Semiliguda is a documented Hindu temple dedicated to Hindu Deities in Semiliguda, Odisha.",
-    "historical_claim": "Documented Hindu temple in Semiliguda, Odisha catalogued in Wikidata (Q67523176).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q67523176",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-rourkela-rourkela-municipal-corporation-ar",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Rourkela",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਰੌੜਕੇਲਾ",
-    "state_slug": "odisha",
-    "district_slug": "rourkela-municipal-corporation-area",
-    "locality_en": "Rourkela Municipal Corporation area",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 22.227438,
-    "longitude": 84.865062,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Rourkela is a documented Hindu temple dedicated to Hindu Deities in Rourkela Municipal Corporation area, Odisha.",
-    "historical_claim": "Documented Hindu temple in Rourkela Municipal Corporation area, Odisha catalogued in Wikidata (Q65589474).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65589474",
-    "official_url": null
   },
   {
     "slug": "bringesvara-mahadeva-temple-angul",
@@ -2401,63 +2211,6 @@
         "retrieved_at": "2026-12-21T17:21:58Z"
       }
     ]
-  },
-  {
-    "slug": "gurdwara-south-balanda-angul",
-    "name_en": "Gurdwara South Balanda",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਊਥ ਬਲੰਦਾ",
-    "state_slug": "odisha",
-    "district_slug": "angul",
-    "locality_en": "Angul district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 20.920438,
-    "longitude": 85.154187,
-    "summary_en": "Gurdwara South Balanda is a gurdwara in FCI colony Balanda Talcher Odisha In Angul district.",
-    "historical_claim": "Documented Hindu temple in Angul district, Odisha catalogued in Wikidata (Q67848703).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q67848703",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sahib-talcher-talcher-subdivision",
-    "name_en": "Gurdwara Sahib Talcher",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਤਾਲਚਰ",
-    "state_slug": "odisha",
-    "district_slug": "talcher-subdivision",
-    "locality_en": "Talcher subdivision",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 20.947563,
-    "longitude": 85.210313,
-    "summary_en": "Gurdwara Sahib Talcher is a documented Hindu temple dedicated to Hindu Deities in Talcher subdivision, Odisha.",
-    "historical_claim": "Documented Hindu temple in Talcher subdivision, Odisha catalogued in Wikidata (Q67848285).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q67848285",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-garposh-sambalpur",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Garposh",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਗਾਰਪੋਸ਼",
-    "state_slug": "odisha",
-    "district_slug": "sambalpur",
-    "locality_en": "Sambalpur district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 22.134188,
-    "longitude": 84.421813,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Garposh is a gurdwara in District Sambalpur Odisha established in 1892.",
-    "historical_claim": "Documented Hindu temple in Sambalpur district, Odisha catalogued in Wikidata (Q67847305).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q67847305",
-    "official_url": null
   },
   {
     "slug": "varahi-deula-puri",
@@ -2612,8 +2365,15 @@
         "quote": "The temple is associated with the visit of the saint Ramanujacharya to Odisha . [ 1 ] Chaitanya Mahaprabhu during his stay in Puri used to see the deity form of Jagannath daily.",
         "source_url": "https://en.wikipedia.org/wiki/Alarnatha_Mandira",
         "retrieved_at": "2026-12-20T09:16:50Z"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Alarnatha_Mandira",
+        "quote": "The temple opens at 6 AM and closes at 9:30PM.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple opens at 6 AM and closes at 9:30PM."
   },
   {
     "slug": "kakatpur-mangala-temple-puri",
@@ -4330,10 +4090,18 @@
     "latitude": 20.251667,
     "longitude": 85.8375,
     "summary_en": "Emara Matha is a historic Sri Vaishnava monastic shrine located in Old Town, Bhubaneswar, near the Bharateswar and Rameshwar temple precinct. Associated with the Embar Mutt lineage of Odisha, it reflects the medieval South Indian Sri Vaishnava monastic network connected to the region's temple culture.",
-    "historical_claim": "Documented under Wikidata Q5369224 in Old Town Bhubaneswar and linked to the historic Emar Matha (Embar Mutt) Sri Vaishnava monastic tradition of Odisha.",
+    "historical_claim": "Emar Matha or Embar Mutt (in Odia: ଏମାର ମଠ; in Tamil: எம்பார் மடம் ) was a sri vaishnavite matha or monastery located in the south-eastern ( agneya kona ) corner of the Jagannatha Temple in Puri, Odisha, outside the main Prakara near Kalikadevi Sahi.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Emar_Matha",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Emar_Matha",
+        "quote": "Emar Matha or Embar Mutt (in Odia: ଏମାର ମଠ; in Tamil: எம்பார் மடம் ) was a sri vaishnavite matha or monastery located in the south-eastern ( agneya kona ) corner of the Jagannatha Temple in Puri, Odisha, outside the main Prakara near Kalikadevi Sahi.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "dishisvara-siva-temple-bhubaneswar",
@@ -5991,25 +5759,6 @@
     "official_url": null
   },
   {
-    "slug": "parswanath-temple-cuttack",
-    "name_en": "Parswanath Temple",
-    "name_local": null,
-    "state_slug": "odisha",
-    "district_slug": "cuttack",
-    "locality_en": "Cuttack",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 20.485292,
-    "longitude": 85.845691,
-    "summary_en": "Parswanath Temple is an urban Hindu temple dedicated to Hindu Deities in Cuttack, Odisha.",
-    "historical_claim": "Mapped urban Hindu temple in Cuttack, Odisha verified via OpenStreetMap (node/13135690275).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/13135690275",
-    "official_url": null
-  },
-  {
     "slug": "mahaveer-temple-cuttack",
     "name_en": "Mahaveer Temple",
     "name_local": "ମହାବୀର ମନ୍ଦିର, କଟକ",
@@ -7021,7 +6770,7 @@
     "historical_claim": "A shrine of Bagh Devi has been built at the foot of the hill, near the road, to provide easier access for pilgrims who find the climb difficult.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Upper_Bagh_Devi_Temple",
-    "official_url": null,
+    "official_url": "https://maauparabagdevi.com",
     "evidence": [
       {
         "field": "historical_claim",
@@ -7586,7 +7335,7 @@
     "historical_claim": "The Math centre was founded by Swami Brahmananda (a monastic disciple of Sri Ramakrishna ) in 1919.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ramakrishna_Math_and_Mission,_Bhubaneswar",
-    "official_url": null,
+    "official_url": "http://www.rkmbbsr.org:8080/dynamicproj/Customer?id=00261",
     "evidence": [
       {
         "field": "historical_claim",
@@ -7956,15 +7705,23 @@
     "latitude": 20.256111,
     "longitude": 85.838333,
     "summary_en": "A sandstone Pidha Deul shrine dedicated to Shiva on Tala Bazar Road near the eastern edge of Bindusagar Tank in Old Town, Bhubaneswar.",
-    "historical_claim": null,
+    "historical_claim": "Present Name- Lokanath Siva Temple (15th century.) Address: Tala Bazar Road, Old Town, Bhubaneswar, Odisha, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Lokanath_Siva_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Lokanath_Siva_Temple",
+        "quote": "Present Name- Lokanath Siva Temple (15th century.) Address: Tala Bazar Road, Old Town, Bhubaneswar, Odisha, India.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "bharateswar-temple-bhubaneswar",
     "name_en": "Bharateswar Temple",
-    "name_local": null,
+    "name_local": "ଭରତେଶ୍ୱର ମନ୍ଦିର, ଭୁବନେଶ୍ୱର",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Old Town, Bhubaneswar",
@@ -8126,7 +7883,7 @@
   {
     "slug": "labesvara-siva-temple-bhubaneswar",
     "name_en": "Labesvara Siva Temple",
-    "name_local": null,
+    "name_local": "ଲବେଶ୍ୱର ଶିବ ମନ୍ଦିର",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Bhubaneswar",
@@ -8137,10 +7894,18 @@
     "latitude": 20.256111,
     "longitude": 85.838333,
     "summary_en": "Also known as Hanumantesvara, this sandstone Shiva temple in Kalinga architectural style is situated near Bhubaneswar in Odisha.",
-    "historical_claim": null,
+    "historical_claim": "Labesvara Siva Temple (Hanumantesvara) is a Hindu temple situated near Bhubaneswar, Odisha, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Labesvara_Siva_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Labesvara_Siva_Temple",
+        "quote": "Labesvara Siva Temple (Hanumantesvara) is a Hindu temple situated near Bhubaneswar, Odisha, India.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "siddhesvara-siva-temple-bhubaneswar",
@@ -8172,7 +7937,7 @@
   {
     "slug": "bata-mahadeva-temple-bhubaneswar",
     "name_en": "Bata Mahadeva Temple",
-    "name_local": null,
+    "name_local": "ବାଟ ମହାଦେବ, ଭୁବନେଶ୍ଵର",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Old Town, Bhubaneswar",
@@ -8218,7 +7983,7 @@
   {
     "slug": "yameshwar-temple-bhubaneswar",
     "name_en": "Yameshwar Temple",
-    "name_local": null,
+    "name_local": "ଯମେଶ୍ୱର ମନ୍ଦିର",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Jameshwar Patna, Bhubaneswar",
@@ -8326,7 +8091,7 @@
   {
     "slug": "bhrukutesvar-siva-temple-bhubaneswar",
     "name_en": "Bhrukutesvar Siva Temple",
-    "name_local": null,
+    "name_local": "ଭୃକ୍ତେଶ୍ୱର ଶିବ ମନ୍ଦିର",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Yamesvara Patna, Bhubaneswar",
@@ -8364,15 +8129,23 @@
     "latitude": 20.264722,
     "longitude": 85.861111,
     "summary_en": "Located inside the Kapileswara precinct of Bhubaneswar, this compact west-facing laterite pidha deul is triratha in plan and houses a Shiva lingam on a square yonipitha.",
-    "historical_claim": null,
+    "historical_claim": "Ghanteswara Siva Temple is located in the Kapileswara precinct.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ghanteswara_Siva_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Ghanteswara_Siva_Temple",
+        "quote": "Ghanteswara Siva Temple is located in the Kapileswara precinct.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "byamokesvara-temple-bhubaneswar",
     "name_en": "Byamokesvara Temple",
-    "name_local": null,
+    "name_local": "ବ୍ୟମୋକେଶ୍ୱର ମନ୍ଦିର",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Old Town, Bhubaneswar",
@@ -8480,7 +8253,7 @@
   {
     "slug": "budha-deula-bhubaneswar",
     "name_en": "Budha Deula",
-    "name_local": null,
+    "name_local": "ବୁଢ଼ା ଦେଉଳ",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Badu Sahi, Bhubaneswar",
@@ -8491,10 +8264,18 @@
     "latitude": 20.245556,
     "longitude": 85.834444,
     "summary_en": "Located in Badu Sahi near Bindusagar tank in Old Town, Bhubaneswar, this east-facing Shiva shrine houses multiple Shiva lingas with circular yonipithas recovered from the tank.",
-    "historical_claim": null,
+    "historical_claim": "The Budha Deula temple is an Indian is devoted to Lord Shiva.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Budha_Deula",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Budha_Deula",
+        "quote": "The Budha Deula temple is an Indian is devoted to Lord Shiva.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "sanisvara-siva-temple-bhubaneswar",
@@ -8526,7 +8307,7 @@
   {
     "slug": "mangalesvara-siva-temple-bhubaneswar",
     "name_en": "Mangalesvara Siva Temple",
-    "name_local": null,
+    "name_local": "ମଙ୍ଗଳେଶ୍ଵର ଶିବ ମନ୍ଦିର",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Bhubaneswar",
@@ -8553,7 +8334,7 @@
   {
     "slug": "chandrasekhara-mahadeva-temple-patia",
     "name_en": "Chandrasekhara Mahadeva Temple",
-    "name_local": null,
+    "name_local": "ଚନ୍ଦ୍ରଶେଖର ମହାଦେବ ମନ୍ଦିର",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Patia, Bhubaneswar",
@@ -8715,7 +8496,7 @@
   {
     "slug": "champakesvara-siva-temple-bhubaneswar",
     "name_en": "Champakesvara Siva Temple",
-    "name_local": null,
+    "name_local": "ଚମ୍ପକେଶ୍ୱର ଶିବ ମନ୍ଦିର",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Ambika Sahi, Old Town, Bhubaneswar",
@@ -8769,7 +8550,7 @@
   {
     "slug": "kedareswar-temple-bhubaneswar",
     "name_en": "Kedareswar Temple",
-    "name_local": null,
+    "name_local": "କେଦାରେଶ୍ଵର",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Old Town, Bhubaneswar",
@@ -8796,7 +8577,7 @@
   {
     "slug": "chakreshvari-siva-temple-bhubaneswar",
     "name_en": "Chakreshvari Siva Temple",
-    "name_local": null,
+    "name_local": "ଚକ୍ରେଶ୍ଵରୀ ଶିବ ମନ୍ଦିର",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Rajarani Colony, Bhubaneswar",
@@ -8850,7 +8631,7 @@
   {
     "slug": "papanasini-siva-temple-bhubaneswar",
     "name_en": "Papanasini Siva Temple",
-    "name_local": null,
+    "name_local": "ପାପନାଶିନୀ ଦେଉଳ",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Badheibanka Chowk, Old Town, Bhubaneswar",
@@ -8931,7 +8712,7 @@
   {
     "slug": "laxmi-narayan-temple-kapileswar-bhubaneswar",
     "name_en": "Laxmi Narayan Temple, Kapileswar",
-    "name_local": null,
+    "name_local": "ଲକ୍ଷ୍ମୀ ନାରାୟଣ ମନ୍ଦିର",
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Kapileswar, Bhubaneswar",
@@ -8988,10 +8769,18 @@
     "latitude": 19.817503,
     "longitude": 85.84,
     "summary_en": "Situated between Gundicha Temple and the Indradyumna tank in Puri, this west-facing temple enshrines two icons of Narasimha—Shanta Narasimha in front and Ugra Narasimha behind.",
-    "historical_claim": null,
+    "historical_claim": "Narasimha Temple ( Odia: Narasinha Deuḷa ) is situated in Puri, Odisha, India, to the western side of Gundicha Temple and to the east of the Indradyumna tank.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Narasimha_Temple,_Puri",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Narasimha_Temple,_Puri",
+        "quote": "Narasimha Temple ( Odia: Narasinha Deuḷa ) is situated in Puri, Odisha, India, to the western side of Gundicha Temple and to the east of the Indradyumna tank.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "narasimha-temple-bhubaneswar",
@@ -9077,7 +8866,7 @@
   {
     "slug": "chhatia-bata-jagannath-temple-jajpur",
     "name_en": "Chhatia Bata Jagannath Temple",
-    "name_local": null,
+    "name_local": "ଛତିଆ",
     "state_slug": "odisha",
     "district_slug": "jajpur",
     "locality_en": "Chhatia",
@@ -9096,7 +8885,7 @@
   {
     "slug": "jagannath-temple-rayagada",
     "name_en": "Jagannath Temple, Rayagada",
-    "name_local": null,
+    "name_local": "ଜଗନ୍ନାଥ ମନ୍ଦିର",
     "state_slug": "odisha",
     "district_slug": "rayagada",
     "locality_en": "Rayagada",
@@ -9123,7 +8912,7 @@
   {
     "slug": "siddheshwar-temple-cuttack",
     "name_en": "Siddheshwar Temple, Cuttack",
-    "name_local": null,
+    "name_local": "ସିଦ୍ଧେଶ୍ଵର ମନ୍ଦିର, କଟକ",
     "state_slug": "odisha",
     "district_slug": "cuttack",
     "locality_en": "Cuttack",
@@ -9934,8 +9723,8 @@
     "state_slug": "odisha",
     "district_slug": "nayagarh",
     "locality_en": "Fategarh",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": "town",
     "prominence": "local",
     "latitude": 20.295463,
@@ -9953,8 +9742,8 @@
     "state_slug": "odisha",
     "district_slug": "cuttack",
     "locality_en": "Cuttack",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": "town",
     "prominence": "local",
     "latitude": 20.404206,
@@ -10172,7 +9961,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/9099520918",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "Mo-Su 06:00-20:00",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/9099520918",
+        "quote": "name Jagannath Temple, Bandhbahal opening_hours Mo-Su 06:00-20:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "jagannath-temple-central-workshop-angul",
@@ -11787,7 +11585,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/11750667281",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "Mo-Su 06:00-21:00",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/11750667281",
+        "quote": "name Sameswar Mahadev Temple opening_hours Mo-Su 06:00-21:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "samlai-devi-temple-nuapada",
@@ -12062,8 +11869,8 @@
     "state_slug": "odisha",
     "district_slug": "ganjam",
     "locality_en": "Ganjam",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": "town",
     "prominence": "local",
     "latitude": 19.219993,
