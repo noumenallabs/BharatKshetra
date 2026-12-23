@@ -10,9 +10,9 @@ export interface UrbanTempleRecord {
   state_slug: string;
   district_slug: string;
   locality_en: string;
-  presiding_deity: string;
-  tradition: string;
-  setting: string;
+  presiding_deity?: string | null;
+  tradition?: string | null;
+  setting?: string | null;
   prominence: "flagship" | "standard" | "local";
   latitude: number;
   longitude: number;
@@ -49,7 +49,7 @@ function main() {
 
   const existingSwarmPath = path.resolve(
     process.cwd(),
-    "src/lib/db/seeds/swarm-verified-temples.json"
+    "src/lib/db/seeds/swarm-verified-temples.json",
   );
   const baseline: UrbanTempleRecord[] = fs.existsSync(existingSwarmPath)
     ? JSON.parse(fs.readFileSync(existingSwarmPath, "utf8"))
@@ -61,7 +61,13 @@ function main() {
     .sort();
 
   const seenSlugs = new Map<string, string>();
-  const allPoints: Array<{ key: string; name: string; lat: number; lng: number; source: string }> = [];
+  const allPoints: Array<{
+    key: string;
+    name: string;
+    lat: number;
+    lng: number;
+    source: string;
+  }> = [];
 
   for (const b of baseline) {
     const key = `${b.state_slug}:${b.slug}`;
@@ -115,8 +121,14 @@ function main() {
       if (!r.locality_en || r.locality_en.trim().length < 2) {
         errors.push(`${tag}: missing locality_en`);
       }
-      if (typeof r.latitude !== "number" || typeof r.longitude !== "number" || !isWithinIndia(r.latitude, r.longitude)) {
-        errors.push(`${tag}: coordinates out of India bounds (${r.latitude}, ${r.longitude})`);
+      if (
+        typeof r.latitude !== "number" ||
+        typeof r.longitude !== "number" ||
+        !isWithinIndia(r.latitude, r.longitude)
+      ) {
+        errors.push(
+          `${tag}: coordinates out of India bounds (${r.latitude}, ${r.longitude})`,
+        );
       }
       if (!VALID_EVIDENCE.has(r.evidence_level)) {
         errors.push(`${tag}: invalid evidence_level '${r.evidence_level}'`);
@@ -141,17 +153,24 @@ function main() {
 
       const key = `${r.state_slug}:${r.slug}`;
       if (seenSlugs.has(key)) {
-        errors.push(`${tag}: duplicate slug '${key}' (already in ${seenSlugs.get(key)})`);
+        errors.push(
+          `${tag}: duplicate slug '${key}' (already in ${seenSlugs.get(key)})`,
+        );
       } else {
         seenSlugs.set(key, file);
       }
 
       if (typeof r.latitude === "number" && typeof r.longitude === "number") {
         for (const p of allPoints) {
-          const dist = calculateGeodesicDistanceMeters(r.latitude, r.longitude, p.lat, p.lng);
+          const dist = calculateGeodesicDistanceMeters(
+            r.latitude,
+            r.longitude,
+            p.lat,
+            p.lng,
+          );
           if (dist < 150) {
             proximityWarnings.push(
-              `${tag} "${r.name_en}" is ${Math.round(dist)}m from ${p.key} "${p.name}" (${p.source})`
+              `${tag} "${r.name_en}" is ${Math.round(dist)}m from ${p.key} "${p.name}" (${p.source})`,
             );
           }
         }
@@ -168,7 +187,9 @@ function main() {
     }
   }
 
-  console.log(`Validated ${files.length} shard file(s), ${totalRecords} total records.`);
+  console.log(
+    `Validated ${files.length} shard file(s), ${totalRecords} total records.`,
+  );
   console.log("Counts by state:", JSON.stringify(countsByState, null, 2));
   if (proximityWarnings.length > 0) {
     console.log(`\nProximity warnings (<150m): ${proximityWarnings.length}`);
