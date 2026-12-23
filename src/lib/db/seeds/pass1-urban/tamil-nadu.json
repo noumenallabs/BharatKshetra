@@ -863,8 +863,15 @@
         "quote": "Constructed in the Tamil style of architecture, the temple is believed to have been built by Pandyan ruler Parakrama Pandyan during the 13th century, with later additions from Madurai Nayaks .",
         "source_url": "https://en.wikipedia.org/wiki/Kasi_Viswanathar_Temple,_Tenkasi",
         "retrieved_at": "2026-12-20T09:11:55Z"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Kasi_Viswanathar_Temple,_Tenkasi",
+        "quote": "The temple is open from 6 am - 12 pm and 4 - 8:30 pm on all days except during new moon days when it is open the full day.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6 am - 12 pm and 4 - 8:30 pm on all days except during new moon days when it is open the full day."
   },
   {
     "slug": "subramaniya-swamy-temple-tiruchendur",
@@ -1174,34 +1181,6 @@
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Group_of_Monuments_at_Mahabalipuram",
     "official_url": null
-  },
-  {
-    "slug": "mel-sithamur-jain-math-tamil-nadu",
-    "name_en": "Mel Sithamur Jain Math",
-    "name_local": "மேல்சித்தாமூர் சமண மடம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "tamil-nadu",
-    "locality_en": "Tamil Nadu",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 12.269722,
-    "longitude": 79.514167,
-    "summary_en": "Mel Sithamur Jain Math is a documented Hindu temple dedicated to Hindu Deities in Tamil Nadu, Tamil Nadu.",
-    "historical_claim": "The Tiruvannamalai and Villupuram areas have been an important centre of Jainism since ancient times.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Mel_Sithamur_Jain_Math",
-    "official_url": "http://jinakanchi.com/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The Tiruvannamalai and Villupuram areas have been an important centre of Jainism since ancient times.",
-        "source_url": "https://en.wikipedia.org/wiki/Mel_Sithamur_Jain_Math",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "dfe2d9884f2b8b2120695b8a7b312dc5d070edf299f372707221ef2c9654ba65"
-      }
-    ]
   },
   {
     "slug": "mariamman-temple-ooty-tamil-nadu",
@@ -3004,35 +2983,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Garbharakshambigai_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "1152856e850e2467e11c532b784168ecc4f4d70ed29e7f9e1c0d48daaef45d5d"
-      }
-    ]
-  },
-  {
-    "slug": "gurudwara-guru-nanak-dham-tamil-nadu",
-    "name_en": "Gurudwara Guru Nanak Dham",
-    "name_local": "குருநானக் தாம் குருத்துவாரா",
-    "state_slug": "tamil-nadu",
-    "district_slug": "tamil-nadu",
-    "locality_en": "Tamil Nadu",
-    "presiding_deity": "Guru Nanak",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 9.288312,
-    "longitude": 79.311937,
-    "summary_en": "Gurudwara Guru Nanak Dham is a gurdwara inTamilnadu at Rameshwaram.",
-    "historical_claim": "You can help Wikipedia by adding missing information.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Guru_Nanak_Dham",
-    "official_url": null,
-    "evidence": [
+      },
       {
-        "field": "historical_claim",
-        "quote": "You can help Wikipedia by adding missing information.",
-        "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Guru_Nanak_Dham",
-        "retrieved_at": "2026-12-21T18:04:25Z"
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Garbharakshambigai_Temple",
+        "quote": "The temple is open from 6 am - 1 pm and 4 pm - 8:00 pm on all days.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6 am - 1 pm and 4 pm - 8:00 pm on all days."
   },
   {
     "slug": "kalikambal-temple-tamil-nadu",
@@ -3801,7 +3760,7 @@
     "historical_claim": "Tiruttani is one of the Arupadaiveedu (six abodes), a set of Hindu temples dedicated to Murugan.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Subramaniya_Swamy_Temple,_Tiruttani",
-    "official_url": null,
+    "official_url": "https://www.tiruttanitemple.com",
     "evidence": [
       {
         "field": "historical_claim",
@@ -4199,8 +4158,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Dandeeswarar_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "930caeee5a44399212e5f6d2bed747b450020a6d67af47fd8c304e69cd60348d"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Dandeeswarar_Temple",
+        "quote": "The Temple poojas starts from about 6.30 am and go on up to 11.30 am and is open again from 4 pm to 8.30 pm daily.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The Temple poojas starts from about 6.30 am and go on up to 11.30 am and is open again from 4 pm to 8.30 pm daily."
   },
   {
     "slug": "koothanur-maha-saraswathi-temple-tamil-nadu",
@@ -4414,34 +4380,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Sattainathar_Temple,_Sirkazhi",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "3182ee2b1d05e2feb4e1a2552af581625a0b7df7c4e21f5017b40a299bcfa1eb"
-      }
-    ]
-  },
-  {
-    "slug": "royapuram-fire-temple-chennai-tamil-nadu",
-    "name_en": "Royapuram fire temple, Chennai",
-    "name_local": "தீ கோவில்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "tamil-nadu",
-    "locality_en": "Tamil Nadu",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 13.111313,
-    "longitude": 80.294636,
-    "summary_en": "Royapuram fire temple, Chennai is a documented Hindu temple dedicated to Hindu Deities in Tamil Nadu, Tamil Nadu.",
-    "historical_claim": "In 1985, a housing unit for the chief priest, styled in sympathy with the fire temple, was built within the temple campus.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Royapuram_fire_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In 1985, a housing unit for the chief priest, styled in sympathy with the fire temple, was built within the temple campus.",
-        "source_url": "https://en.wikipedia.org/wiki/Royapuram_fire_temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "c435582f9249ef5919cbd04f4ce8b27217e9e3ef1feee57cb06ad46ee9aeb36d"
       }
     ]
   },
@@ -4877,8 +4815,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Thiruporur_Kandaswamy_temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "ccf022dfb4c37c8f84a8a8ae52f1189b074d17ff01501326f9e3eaaf264306aa"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Thiruporur_Kandaswamy_temple",
+        "quote": "The temple is open from 6:30 am – 12:30 pm and 3.30 - 8 pm.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6:30 am – 12:30 pm and 3.30 - 8 pm."
   },
   {
     "slug": "kasi-viswanathar-temple-sivakasi-tamil-nadu",
@@ -5290,8 +5235,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Badrakali_Amman_temple,_Sivakasi",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "0ab1fb5e684c358f020eb658de546b407dfb8b07afa56fcd704c6519df332688"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Badrakali_Amman_temple,_Sivakasi",
+        "quote": "The temple is open from 6am - 12 pm and 5 - 8:30 pm on all days except during new moon days when it is open the full day.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6am - 12 pm and 5 - 8:30 pm on all days except during new moon days when it is open the full day."
   },
   {
     "slug": "sri-venkatesa-perumal-temple-melathiruppathi-mondipalayam-tamil-nadu",
@@ -5621,33 +5573,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Bannari_Mariamman_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "516d9755db2da555a9b5d9b7b1e89fa75538c848644a78c23207d0743971630a"
-      }
-    ]
-  },
-  {
-    "slug": "basilica-of-our-lady-of-the-holy-rosary-karumathampatti-karumathampatti",
-    "name_en": "Basilica of Our Lady of the Holy Rosary, Karumathampatti",
-    "name_local": "புனித ஜெபமாலை அன்னை பேராலயம் (கருமத்தம்பட்டி)",
-    "state_slug": "tamil-nadu",
-    "district_slug": "karumathampatti",
-    "locality_en": "Karumathampatti",
-    "presiding_deity": "Our Lady of the Rosary",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 11.108485,
-    "longitude": 77.182178,
-    "summary_en": "Basilica of Our Lady of the Holy Rosary, Karumathampatti is a church building in Tamil Nadu, India.",
-    "historical_claim": "It is visited by huge numbers of people in order to venerate Our Lady of the Rosary and to pray for favours.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_the_Holy_Rosary%2C_Karumathampatti",
-    "official_url": "https://holyrosarybasilica.org",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It is visited by huge numbers of people in order to venerate Our Lady of the Rosary and to pray for favours.",
-        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_the_Holy_Rosary%2C_Karumathampatti",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -6087,33 +6012,6 @@
     ]
   },
   {
-    "slug": "adisvaraswamy-jain-temple-thanjavur-thanjavur",
-    "name_en": "Adisvaraswamy Jain Temple, Thanjavur",
-    "name_local": "கரந்தை ஆதீஸ்வரசுவாமி ஜினாலயம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "thanjavur",
-    "locality_en": "Thanjavur district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 10.804167,
-    "longitude": 79.135,
-    "summary_en": "Adisvaraswamy Jain Temple, Thanjavur is a jain Temple in Thanjavur, Tamil Nadu.",
-    "historical_claim": "There are also Jain temples in Kumbakonam, Mannargudi, Deepankudi and other places in Tamil Nadu.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Adisvaraswamy_Jain_Temple%2C_Thanjavur",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "There are also Jain temples in Kumbakonam, Mannargudi, Deepankudi and other places in Tamil Nadu.",
-        "source_url": "https://en.wikipedia.org/wiki/Adisvaraswamy_Jain_Temple%2C_Thanjavur",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "sogathur-yoganarasimha-swami-temple-sogathur-gram-panchayat",
     "name_en": "Sogathur Yoganarasimha Swami Temple",
     "name_local": "சோகத்தூர் யோகநரசிம்ம சுவாமி திருக்கோயில்",
@@ -6383,33 +6281,6 @@
         "quote": "காசிவிசுவநாதர் கோயில், தமிழ்நாட்டில், மயிலாடுதுறை மாவட்டம், மயிலாடுதுறை, துலாக்கட்டத்தில் அமைந்துள்ள சிவன் கோயில் ஆகும்.",
         "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AF%81%E0%AE%B2%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AE%BE%E0%AE%9A%E0%AE%BF%E0%AE%B5%E0%AE%BF%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
         "retrieved_at": "2026-12-21T17:21:58Z"
-      }
-    ]
-  },
-  {
-    "slug": "mannargudi-mallinatha-swamy-jain-temple-mannargudi-taluk",
-    "name_en": "Mannargudi Mallinatha Swamy Jain Temple",
-    "name_local": "மன்னார்குடி மல்லிநாதசுவாமி ஜினாலயம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "mannargudi-taluk",
-    "locality_en": "Mannargudi taluk",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 10.673833,
-    "longitude": 79.438778,
-    "summary_en": "Mannargudi Mallinatha Swamy Jain Temple is a hindu Temple in Mannargudi, Tamil Nadu.",
-    "historical_claim": "This is an ancient temple built during the reign of the Chola dynasty in the twelfth century.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Mallinathaswamy_Jain_Temple%2C_Mannargudi",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "This is an ancient temple built during the reign of the Chola dynasty in the twelfth century.",
-        "source_url": "https://en.wikipedia.org/wiki/Mallinathaswamy_Jain_Temple%2C_Mannargudi",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -7125,25 +6996,6 @@
         "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
-  },
-  {
-    "slug": "st-matthias-church-vepery-tamil-nadu",
-    "name_en": "St. Matthias' Church, Vepery",
-    "name_local": "சி.எஸ்.ஐ. புனித மத்தியாசு தேவாலயம், வேப்பேரி",
-    "state_slug": "tamil-nadu",
-    "district_slug": "tamil-nadu",
-    "locality_en": "Tamil Nadu",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 13.087408,
-    "longitude": 80.261124,
-    "summary_en": "St. Matthias' Church, Vepery is a documented Hindu temple dedicated to Hindu Deities in Tamil Nadu, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Tamil Nadu, Tamil Nadu with Wikipedia and Wikidata (Q7590622) records.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Matthias'_Church%2C_Vepery",
-    "official_url": null
   },
   {
     "slug": "thenkurangaduthurai-temple-tamil-nadu",
@@ -8148,8 +8000,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Singamadai_Ayyanar_Temple,_Nalli",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "04b8c9bbdd2fd1f81d639b4e0f65f9ecba3e07de402899cbd183cd84bfe6db11"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Singamadai_Ayyanar_Temple,_Nalli",
+        "quote": "The temple, open from 7 AM to 5 PM, hosts a special pooja for Ayyanar at noon.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple, open from 7 AM to 5 PM, hosts a special pooja for Ayyanar at noon."
   },
   {
     "slug": "lakshmi-narasimha-temple-nangavalli-nangavalli-block",
@@ -8395,25 +8254,6 @@
         "snapshot_sha256": "0d5b6d53168c812e5526c8a3a01e02704c8c9cbfbc546a3512c93c1d16519cf9"
       }
     ]
-  },
-  {
-    "slug": "clarinda-church-palayamkottai-tamil-nadu",
-    "name_en": "Clarinda Church, Palayamkottai",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "tamil-nadu",
-    "locality_en": "Tamil Nadu",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 8.721288,
-    "longitude": 77.739726,
-    "summary_en": "Clarinda Church, Palayamkottai is a cSI church in Tamill Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Tamil Nadu, Tamil Nadu catalogued in Wikidata (Q111604671).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q111604671",
-    "official_url": null
   },
   {
     "slug": "kachi-anegathangavatham-kanchipuram",
@@ -11143,8 +10983,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Adhirangam_Ranganathaswamy_temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "f0b8eb7d004be86f477c404f4d6c1a2cc2ff1dcaedfcbe97f7c40df758aead41"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Adhirangam_Ranganathaswamy_temple",
+        "quote": "The temple is open from 6 am to 7:30 pm.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6 am to 7:30 pm."
   },
   {
     "slug": "subrahmanya-temple-perambur-tamil-nadu",
@@ -11282,8 +11129,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Othandeeswarar_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "42ff2928e7cdab2faa74d182e53cc1ced86426cf667e6e62ba9de88b61b0dfce"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Othandeeswarar_Temple",
+        "quote": "The temple is open from 6 am - 11:30 am and 4:30 - 8:00 pm on all days.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6 am - 11:30 am and 4:30 - 8:00 pm on all days."
   },
   {
     "slug": "rangai-gowder-street-maakaaliyamman-temple-coimbatore",
@@ -11337,8 +11191,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Brahmapureeswarar_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "93299b90612ec167695d089a1b8a5e9150a25c185874b1950fd2c30ed24f39c7"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Brahmapureeswarar_Temple",
+        "quote": "Open: 5:30 AM – 1:00 PM, 4:00 PM – 8:00 PM",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "Open: 5:30 AM – 1:00 PM, 4:00 PM – 8:00 PM"
   },
   {
     "slug": "thanjavur-bulokakrishnan-temple-thanjavur",
@@ -11445,33 +11306,6 @@
         "quote": "சேரன்மகாதேவி அம்மைநாதர் கோயில் என்பது தமிழ்நாடு, திருநெல்வேலி மாவட்டம், சேரன்மகாதேவியிலுள்ள ஒரு சிவாலயமாகும்.",
         "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%9A%E0%AF%87%E0%AE%B0%E0%AE%A9%E0%AF%8D%E0%AE%AE%E0%AE%95%E0%AE%BE%E0%AE%A4%E0%AF%87%E0%AE%B5%E0%AE%BF_%E0%AE%85%E0%AE%AE%E0%AF%8D%E0%AE%AE%E0%AF%88%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
         "retrieved_at": "2026-12-21T17:21:58Z"
-      }
-    ]
-  },
-  {
-    "slug": "parshva-jain-alayam-hosur-hosur",
-    "name_en": "Parshva Jain alayam Hosur",
-    "name_local": "பாரீசுவ ஜீனாலயம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "hosur",
-    "locality_en": "Hosur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 12.736812,
-    "longitude": 77.839735,
-    "summary_en": "Parshva Jain alayam Hosur is a hindu Temple in Hosur, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Hosur, Tamil Nadu catalogued in Wikidata (Q31367689).",
-    "evidence_level": "C",
-    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%80%E0%AE%9A%E0%AF%81%E0%AE%B5_%E0%AE%9C%E0%AF%80%E0%AE%A9%E0%AE%BE%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%BE%E0%AE%B0%E0%AF%80%E0%AE%9A%E0%AF%81%E0%AE%B5_%E0%AE%9C%E0%AF%80%E0%AE%A9%E0%AE%BE%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D",
-        "quote": "1127 ஆண்டைச் சேர்ந்த போசள மன்னன் விட்டுணுவர்தனன் காலத் தமிழ்க் கல்வெட்டு குறிப்பிடுகிறது.",
-        "retrieved_at": "2026-12-21T18:14:47Z"
       }
     ]
   },
@@ -13912,33 +13746,6 @@
     ]
   },
   {
-    "slug": "marambadi-st-anthony-s-church-dindigul",
-    "name_en": "Marambadi St. Anthony's church",
-    "name_local": "மாரம்பாடி புனித அந்தோனியார் கோவில்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "dindigul",
-    "locality_en": "Dindigul district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 10.484798,
-    "longitude": 77.981857,
-    "summary_en": "Marambadi St. Anthony's church is a church in Marambadi Kerala.",
-    "historical_claim": "Documented Hindu temple in Dindigul district, Tamil Nadu catalogued in Wikidata (Q25553725).",
-    "evidence_level": "C",
-    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%BE%E0%AE%B0%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%9F%E0%AE%BF_%E0%AE%AA%E0%AF%81%E0%AE%A9%E0%AE%BF%E0%AE%A4_%E0%AE%85%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AF%8B%E0%AE%A9%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AE%E0%AE%BE%E0%AE%B0%E0%AE%AE%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%9F%E0%AE%BF_%E0%AE%AA%E0%AF%81%E0%AE%A9%E0%AE%BF%E0%AE%A4_%E0%AE%85%E0%AE%A8%E0%AF%8D%E0%AE%A4%E0%AF%8B%E0%AE%A9%E0%AE%BF%E0%AE%AF%E0%AE%BE%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D",
-        "quote": "மாரம்பாடி புனித அந்தோணியாா் கோவில் தமிழ்நாடு, திண்டுக்கல் மாவட்டத்தில் வேடசந்தூர் வட்டம், மாரம்பாடி மறைமாவட்டத்தில் உள்ள ஒரு புனித வனத்து அந்தோனியார் கோயில் ஆகும்.",
-        "retrieved_at": "2026-12-21T18:14:47Z"
-      }
-    ]
-  },
-  {
     "slug": "soundararajaperumal-temple-thadikombu-dindigul",
     "name_en": "Soundararajaperumal Temple, Thadikombu",
     "name_local": "தாடிக்கொம்பு சௌந்தரராஜ பெருமாள் கோயில்",
@@ -15420,33 +15227,6 @@
     ]
   },
   {
-    "slug": "jain-temple-mettupudur-erode",
-    "name_en": "Jain temple, Mettupudur",
-    "name_local": "விஜயமங்கலம் சமணக்கோவில்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "erode",
-    "locality_en": "Erode district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 11.249444,
-    "longitude": 77.502917,
-    "summary_en": "Jain temple, Mettupudur is a chandrapraba Tirtankarar Temple, Jain temples in the state of Tamil Nadu.",
-    "historical_claim": "விஜயமங்கலம் சமணகோவில், தமிழ்நாட்டின் ஈரோடு மாவட்டம், பெருந்துறை வட்டம் விஜயமங்கலம் கிராமத்தில் அமைந்துள்ள சமணக் கோவிலாகும்.",
-    "evidence_level": "B",
-    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%BF%E0%AE%9C%E0%AE%AF%E0%AE%AE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B2%E0%AE%AE%E0%AF%8D_%E0%AE%9A%E0%AE%AE%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "விஜயமங்கலம் சமணகோவில், தமிழ்நாட்டின் ஈரோடு மாவட்டம், பெருந்துறை வட்டம் விஜயமங்கலம் கிராமத்தில் அமைந்துள்ள சமணக் கோவிலாகும்.",
-        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%BF%E0%AE%9C%E0%AE%AF%E0%AE%AE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B2%E0%AE%AE%E0%AF%8D_%E0%AE%9A%E0%AE%AE%E0%AE%A3%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%B5%E0%AE%BF%E0%AE%B2%E0%AF%8D",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "atcheeswarar-temple-kanchipuram",
     "name_en": "Atcheeswarar Temple",
     "name_local": "அச்சிறுபாக்கம் ஆட்சீசுவரர் கோயில்",
@@ -16033,34 +15813,7 @@
     "historical_claim": "The presiding deity is praised in the 7th-century CE Tamil Shaiva canonical hymns of the Tevaram, classifying the shrine among the 275 Paadal Petra Sthalams.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Kodumudi_Magudeswarar_Temple",
-    "official_url": null
-  },
-  {
-    "slug": "chandraprabha-temple-kanchipuram",
-    "name_en": "Chandraprabha Temple",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "kanchipuram",
-    "locality_en": "Kanchipuram district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 12.831093,
-    "longitude": 79.680805,
-    "summary_en": "Chandraprabha Temple is a documented Hindu temple dedicated to Hindu Deities in Kanchipuram district, Tamil Nadu.",
-    "historical_claim": "திராவிட கட்டிடக்கலையில் கட்டப்பட்ட இந்த கோயிலானது பல்லவ மன்னர் சிம்மவிஷ்ணுவால் கி.பி 556 ஆம் ஆண்டில் கட்டப்பட்டது.",
-    "evidence_level": "B",
-    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%88%E0%AE%B2%E0%AF%8B%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%AF%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "திராவிட கட்டிடக்கலையில் கட்டப்பட்ட இந்த கோயிலானது பல்லவ மன்னர் சிம்மவிஷ்ணுவால் கி.பி 556 ஆம் ஆண்டில் கட்டப்பட்டது.",
-        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%88%E0%AE%B2%E0%AF%8B%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%BF%E0%AE%AF%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
+    "official_url": "https://www.kodumudimagudeswarar.org"
   },
   {
     "slug": "sivankoil-raja-raja-choleshwar-mahadevar-temple-kanchipuram",
@@ -16613,10 +16366,18 @@
     "latitude": 11.04,
     "longitude": 79.58,
     "summary_en": "Therazhundur Vedapureeswarar Temple is an ancient Chola-era Shiva temple in Therazhundur in Mayiladuthurai district, where the presiding deity is worshipped as Vedapureeswarar alongside his consort Soundarambigai and an adjacent Madesvarar shrine. The temple preserves important medieval epigraphy and architectural heritage in the Kaveri delta.",
-    "historical_claim": "The Archaeological Survey of India has documented two 12th-century Tamil inscriptions engraved on the temple's door jamb dated to the 34th and 44th regnal years of Imperial Chola ruler Kulottunga Chola I.",
+    "historical_claim": "Therazhundur Vedapureeswarar Temple is a Hindu temple at Therazhundur in Mayiladuthurai district of Tamil Nadu, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Therazhundur_Vedapureeswarar_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Therazhundur_Vedapureeswarar_Temple",
+        "quote": "Therazhundur Vedapureeswarar Temple is a Hindu temple at Therazhundur in Mayiladuthurai district of Tamil Nadu, India.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "sthalasayana-perumal-temple-tirusirupuliyur-nagapattinam",
@@ -16671,8 +16432,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Swetharanyeswarar_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "2723e4958e27c5df7e1eceece145a16e50fb5e78e4a658413dc34a13f210e1c4"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Swetharanyeswarar_Temple",
+        "quote": "The temple is open from 6am - 12 pm and 4-8:30 pm.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6am - 12 pm and 4-8:30 pm."
   },
   {
     "slug": "agastheeswarar-temple-nagapattinam",
@@ -16778,33 +16546,6 @@
     "official_url": null
   },
   {
-    "slug": "st-mary-s-basilica-kanniyakumari",
-    "name_en": "St. Mary's Basilica",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "kanniyakumari",
-    "locality_en": "Kanniyakumari district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 8.263502,
-    "longitude": 77.288212,
-    "summary_en": "St. Mary's Basilica is a church in Tamil Nadu, India.",
-    "historical_claim": "The formal elevation ceremony which was to be held on 20 April 2021 was postponed due to restrictions related to the second wave of the COVID-19 pandemic in India.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Basilica%2C_Mulagumoodu",
-    "official_url": "https://www.mulagumoodubasilica.org/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The formal elevation ceremony which was to be held on 20 April 2021 was postponed due to restrictions related to the second wave of the COVID-19 pandemic in India.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Basilica%2C_Mulagumoodu",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "kurathiyarai-vishnu-cave-temple-kanyakumari-kanniyakumari",
     "name_en": "Kurathiyarai Vishnu Cave temple, Kanyakumari",
     "name_local": "குறத்தியறை விஷ்ணு குடைவரைக் கோயில்",
@@ -16907,33 +16648,6 @@
     ]
   },
   {
-    "slug": "sacred-heart-church-pacode-kanniyakumari",
-    "name_en": "Sacred Heart Church, Pacode",
-    "name_local": "இயேசுவின் திரு இருதய ஆலயம், பாகோடு",
-    "state_slug": "tamil-nadu",
-    "district_slug": "kanniyakumari",
-    "locality_en": "Kanniyakumari district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 8.322589,
-    "longitude": 77.225177,
-    "summary_en": "Sacred Heart Church, Pacode is a church in Kanyakumari district, Tamil Nadu, India.",
-    "historical_claim": "கிபி 1930 ஆம் ஆண்டு கொல்லம் மறை மாவட்டத்திலிருந்து பிரிந்து கோட்டார் மறை மாவட்டம் உதயமான காலத்தில், பாகோடு பகுதியில் உள்ள சிலரின் முயற்சியால், இப்பகுதியில் கத்தோலிக்க திருச்சபை வளரத் தொடங்கியது.",
-    "evidence_level": "C",
-    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%87%E0%AE%AF%E0%AF%87%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81_%E0%AE%87%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AE%AF_%E0%AE%86%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D%2C_%E0%AE%AA%E0%AE%BE%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "கிபி 1930 ஆம் ஆண்டு கொல்லம் மறை மாவட்டத்திலிருந்து பிரிந்து கோட்டார் மறை மாவட்டம் உதயமான காலத்தில், பாகோடு பகுதியில் உள்ள சிலரின் முயற்சியால், இப்பகுதியில் கத்தோலிக்க திருச்சபை வளரத் தொடங்கியது.",
-        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%87%E0%AE%AF%E0%AF%87%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%A4%E0%AE%BF%E0%AE%B0%E0%AF%81_%E0%AE%87%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AE%AF_%E0%AE%86%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D%2C_%E0%AE%AA%E0%AE%BE%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%81",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "alappancode-easwara-kala-bhoothathan-temple-kanniyakumari",
     "name_en": "Alappancode Easwara Kala Bhoothathan Temple",
     "name_local": "ஆலப்பன்கோடு ஈஸ்வரகால பூதத்தான் கோயில்",
@@ -16960,25 +16674,6 @@
         "snapshot_sha256": "bb2a3b80b6bffeaa6edad3c05c5723441622e2c29a995afef5828509da49e79c"
       }
     ]
-  },
-  {
-    "slug": "thiruvithamcode-arappally-thiruvithamcode",
-    "name_en": "Thiruvithamcode Arappally",
-    "name_local": "திருவிதாங்கோடு அரப்பள்ளி",
-    "state_slug": "tamil-nadu",
-    "district_slug": "thiruvithamcode",
-    "locality_en": "Thiruvithamcode",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 8.241711,
-    "longitude": 77.301931,
-    "summary_en": "Thiruvithamcode Arappally is a documented Hindu temple dedicated to Hindu Deities in Thiruvithamcode, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Thiruvithamcode, Tamil Nadu with Wikipedia and Wikidata (Q3569081) records.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Thiruvithamcode",
-    "official_url": null
   },
   {
     "slug": "varadaraja-perumal-temple-shoolagiri-krishnagiri",
@@ -17191,27 +16886,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Vallakottai_Subramaniyaswami_temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "910e5756d5235a2d927346847db031e9c47485a8fa502cbfd4bcdfb87489ec28"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Vallakottai_Subramaniyaswami_temple",
+        "quote": "The temple is open from 6:30 am – 12:00 pm and 5 - 8:30 pm.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
-  },
-  {
-    "slug": "csi-st-peter-s-church-nagapattinam",
-    "name_en": "CSI St. Peter's Church",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "nagapattinam",
-    "locality_en": "Nagapattinam district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 10.760925,
-    "longitude": 79.844987,
-    "summary_en": "CSI St. Peter's Church is a documented Hindu temple dedicated to Hindu Deities in Nagapattinam district, Tamil Nadu.",
-    "historical_claim": "Wikidata records temple inception circa 1774 CE (Q140364404).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q140364404",
-    "official_url": null
+    ],
+    "opening_hours": "The temple is open from 6:30 am – 12:00 pm and 5 - 8:30 pm."
   },
   {
     "slug": "thandayuthapani-temples-chettikulam-perambalur",
@@ -17391,44 +17074,6 @@
     ]
   },
   {
-    "slug": "jain-temple-site-pudukkottai",
-    "name_en": "Jain Temple Site",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "pudukkottai",
-    "locality_en": "Pudukkottai district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 10.556537,
-    "longitude": 78.822147,
-    "summary_en": "Jain Temple Site is a jain Temple Site, Mangathevanpatti.",
-    "historical_claim": "Documented Hindu temple in Pudukkottai district, Tamil Nadu catalogued in Wikidata (Q97480390).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97480390",
-    "official_url": null
-  },
-  {
-    "slug": "sittanavasal-rock-cut-jain-temple-pudukkottai",
-    "name_en": "Sittanavasal Rock-Cut Jain Temple",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "pudukkottai",
-    "locality_en": "Pudukkottai district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 10.455833,
-    "longitude": 78.725833,
-    "summary_en": "Sittanavasal Rock-Cut Jain Temple is a jain temple in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Pudukkottai district, Tamil Nadu catalogued in Wikidata (Q97480557).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97480557",
-    "official_url": null
-  },
-  {
     "slug": "two-rock-cut-siva-shrines-malakkoil-pudukkottai",
     "name_en": "Two Rock-Cut Siva Shrines Malakkoil",
     "name_local": "மலையக்கோயில் குடவரை சிவன் கோயில்கள்",
@@ -17500,25 +17145,6 @@
         "retrieved_at": "2026-12-21T17:21:58Z"
       }
     ]
-  },
-  {
-    "slug": "jain-idols-and-remains-of-the-jain-temple-pudukkottai",
-    "name_en": "Jain Idols And Remains Of The Jain Temple",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "pudukkottai",
-    "locality_en": "Pudukkottai district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 10.617442,
-    "longitude": 78.763057,
-    "summary_en": "Jain Idols And Remains Of The Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Pudukkottai district, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Pudukkottai district, Tamil Nadu catalogued in Wikidata (Q97480380).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97480380",
-    "official_url": null
   },
   {
     "slug": "remains-of-aivar-koil-pudukkottai",
@@ -17878,44 +17504,6 @@
     "official_url": null
   },
   {
-    "slug": "jain-image-stone-lion-and-foundations-of-a-jain-temple-pudukkottai",
-    "name_en": "Jain Image, Stone Lion And Foundations Of A Jain Temple",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "pudukkottai",
-    "locality_en": "Pudukkottai district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 10.672948,
-    "longitude": 78.839189,
-    "summary_en": "Jain Image, Stone Lion And Foundations Of A Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Pudukkottai district, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Pudukkottai district, Tamil Nadu catalogued in Wikidata (Q97480356).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97480356",
-    "official_url": null
-  },
-  {
-    "slug": "jain-tirthankara-idol-and-relics-of-old-jain-temple-pudukkottai",
-    "name_en": "Jain Tirthankara Idol And Relics Of Old Jain Temple",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "pudukkottai",
-    "locality_en": "Pudukkottai district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 10.455726,
-    "longitude": 78.773934,
-    "summary_en": "Jain Tirthankara Idol And Relics Of Old Jain Temple is a the Stone circles, Prehistoric burials, slabs Jain Tirthankara idol and the relics of the old Jain temple, Melur.",
-    "historical_claim": "Documented Hindu temple in Pudukkottai district, Tamil Nadu catalogued in Wikidata (Q97480398).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97480398",
-    "official_url": null
-  },
-  {
     "slug": "i-jain-tirthankara-image-ii-remains-of-the-temple-iii-ganesa-image-iv-na",
     "name_en": "(I) Jain Tirthankara Image (Ii) Remains Of The Temple (Iii) Ganesa Image (Iv) Nandi With Inscriptions",
     "name_local": null,
@@ -18055,25 +17643,6 @@
         "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
-  },
-  {
-    "slug": "ruined-jain-temple-pudukkottai",
-    "name_en": "Ruined Jain Temple",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "pudukkottai",
-    "locality_en": "Pudukkottai district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 10.662854,
-    "longitude": 78.816439,
-    "summary_en": "Ruined Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Pudukkottai district, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Pudukkottai district, Tamil Nadu catalogued in Wikidata (Q97480341).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97480341",
-    "official_url": null
   },
   {
     "slug": "siva-temple-thudaiyur-pudukkottai",
@@ -18286,33 +17855,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Kailasanathar_Temple,_Thingalur",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "1ad7ac912e1761a4682fa6615febe14945230e13162ec36939f6b44544eaf1bf"
-      }
-    ]
-  },
-  {
-    "slug": "schwartz-church-thanjavur",
-    "name_en": "Schwartz Church",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "thanjavur",
-    "locality_en": "Thanjavur district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 10.785556,
-    "longitude": 79.131111,
-    "summary_en": "Schwartz Church is a documented Hindu temple dedicated to Hindu Deities in Thanjavur district, Tamil Nadu.",
-    "historical_claim": "John Flaxman an Italian sculptor who lived in London has sculpted this statue in 1807 on the request of King Serfoji II.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Schwartz_Church",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "John Flaxman an Italian sculptor who lived in London has sculpted this statue in 1807 on the request of King Serfoji II.",
-        "source_url": "https://en.wikipedia.org/wiki/Schwartz_Church",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -18828,25 +18370,6 @@
         "retrieved_at": "2026-12-21T17:21:58Z"
       }
     ]
-  },
-  {
-    "slug": "jain-tirthankara-image-annavasal-pudukkottai",
-    "name_en": "Jain Tirthankara Image Annavasal",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "pudukkottai",
-    "locality_en": "Pudukkottai district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 10.464167,
-    "longitude": 78.696111,
-    "summary_en": "Jain Tirthankara Image Annavasal is a documented Hindu temple dedicated to Hindu Deities in Pudukkottai district, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Pudukkottai district, Tamil Nadu catalogued in Wikidata (Q138094759).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q138094759",
-    "official_url": null
   },
   {
     "slug": "thogur-karaimel-alagar-aiyanaar-temple-thanjavur",
@@ -19473,8 +18996,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Rajagopalaswamy_Temple,_Mannargudi",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "4f01b3ee7cb3e7d1d2c22fceea9fa45dff6368b359d4da078896f050a9d62984"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Rajagopalaswamy_Temple,_Mannargudi",
+        "quote": "The temple conducts Six Kaala Puja as part of the daily rituals, the timings are as follows: Vishwaroopam at 06:00 AM., Thiruvannathal at 08:00 am., Kalasanthi at 09:30 am., Uchikaalam at 11:30 AM., Sayaratsai at 06:00 PM., Thiruvarathanam at 07:30 PM and Arthajamam: 09:00 PM.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple conducts Six Kaala Puja as part of the daily rituals, the timings are as follows: Vishwaroopam at 06:00 AM., Thiruvannathal at 08:00 am., Kalasanthi at 09:30 am., Uchikaalam at 11:30 AM., Sayaratsai at 06:00 PM., Thiruvarathanam at 07:30 PM and Arthajamam: 09:00 PM."
   },
   {
     "slug": "thirukondeeswaram-pasupatheeswarar-temple-tiruvarur",
@@ -19834,25 +19364,6 @@
     ]
   },
   {
-    "slug": "csi-holy-trinity-church-thoothukudi",
-    "name_en": "CSI Holy Trinity Church",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "thoothukudi",
-    "locality_en": "Thoothukudi district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 8.80347,
-    "longitude": 78.158413,
-    "summary_en": "CSI Holy Trinity Church is a documented Hindu temple dedicated to Hindu Deities in Thoothukudi district, Tamil Nadu.",
-    "historical_claim": "Wikidata records temple inception circa 1750 CE (Q140593663).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q140593663",
-    "official_url": null
-  },
-  {
     "slug": "theerthathotti-chitraputra-nayanar-temple-theni",
     "name_en": "Theerthathotti Chitraputra Nayanar Temple",
     "name_local": "தீர்த்தத்தொட்டி சித்திர புத்திர நாயனார் கோயில்",
@@ -20101,33 +19612,6 @@
     ]
   },
   {
-    "slug": "our-lady-of-lourdes-church-tiruchirapalli-tiruchirappalli",
-    "name_en": "Our Lady of Lourdes Church, Tiruchirapalli",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "tiruchirappalli",
-    "locality_en": "Tiruchirappalli district",
-    "presiding_deity": "Our Lady of Lourdes",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 10.826944,
-    "longitude": 78.6925,
-    "summary_en": "Our Lady of Lourdes Church, Tiruchirapalli is a documented Hindu temple dedicated to Our Lady of Lourdes in Tiruchirappalli district, Tamil Nadu.",
-    "historical_claim": "The foundation was laid during 1895 and the construction completed by 1903 when it was thrown open to public.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Lourdes_Church%2C_Tiruchirappalli",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The foundation was laid during 1895 and the construction completed by 1903 when it was thrown open to public.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Lourdes_Church%2C_Tiruchirappalli",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "vekkali-amman-temple-tiruchirappalli",
     "name_en": "Vekkali Amman Temple",
     "name_local": "உறையூர் வெக்காளியம்மன் கோயில்",
@@ -20264,8 +19748,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Shanmughanathar_Temple,_Kunnakudi",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "db66c5806888886efbf2bbdeef3cb6ce6dc72d07ea08390f20d43eb4601c4093"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Shanmughanathar_Temple,_Kunnakudi",
+        "quote": "The temple is open from 6:00 am – 12:00 am and 4 - 8:00 pm.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6:00 am – 12:00 am and 4 - 8:00 pm."
   },
   {
     "slug": "tiruppukkozhiyur-tiruppur",
@@ -20442,8 +19933,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Pushpavaneswarar_temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "9f6eac76632002aceae01daaabbce4c5cbabdba29dc4b6ffeae5c8ad448a60b5"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Pushpavaneswarar_temple",
+        "quote": "The temple is open from 6am - 1 pm and 4 - 8:30 pm on all days.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6am - 1 pm and 4 - 8:30 pm on all days."
   },
   {
     "slug": "erumbeeswarar-temple-tiruchirappalli",
@@ -20526,8 +20024,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Sathya_Vageeswarar_Temple,_Kalakkad",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "038dc0b21db35a5d93db76d7f9a8004970c6394bba734cb6a860fe91059ba1d8"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Sathya_Vageeswarar_Temple,_Kalakkad",
+        "quote": "The temple is open from 6 am - 10.30 am and 5.30pm-8 pm on all days except during festival days when it is open the full day.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6 am - 10.30 am and 5.30pm-8 pm on all days except during festival days when it is open the full day."
   },
   {
     "slug": "adinatha-perumal-temple-thoothukudi",
@@ -21002,7 +20507,7 @@
     "historical_claim": "Arulmigu Uthanda Velayudhaswamy temple (Arulmigu Uttaṇṭa vēlāyudhasāmy tirukkōvil) is a historic 9th century old Hindu temple located on the Uthiyur Hills near Uthiyur in the Tiruppur district, Tamil Nadu, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Uthanda_Velayudhaswamy_temple,_Uthiyur",
-    "official_url": null,
+    "official_url": "https://hrce.tn.gov.in/hrcehome/index_temple.php?tid=10204",
     "evidence": [
       {
         "field": "historical_claim",
@@ -21506,8 +21011,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Veerateeswarar_Temple%2C_Thirukovilur",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "0f93d8981d28cb789888822b31fa4cd9b0ab1682a87f1badab1d12e9953529fe"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Veerateeswarar_Temple%2C_Thirukovilur",
+        "quote": "The temple is open from 6 am - 12 pm and 4-8:30 pm on all days except during new moon days when it is open the full day.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6 am - 12 pm and 4-8:30 pm on all days except during new moon days when it is open the full day."
   },
   {
     "slug": "irumbai-mahaleswarar-temple-viluppuram",
@@ -21789,25 +21301,6 @@
     ]
   },
   {
-    "slug": "rock-cut-jain-temple-tiruvannamalai",
-    "name_en": "Rock Cut Jain Temple",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "tiruvannamalai",
-    "locality_en": "Tiruvannamalai district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 12.434239,
-    "longitude": 79.465592,
-    "summary_en": "Rock Cut Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Tiruvannamalai district, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Tiruvannamalai district, Tamil Nadu catalogued in Wikidata (Q97481242).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97481242",
-    "official_url": null
-  },
-  {
     "slug": "chandramouliswara-temple-tiruvannamalai",
     "name_en": "Chandramouliswara Temple",
     "name_local": "நாட்டேரி சந்திரமௌலீஸ்வரர் கோயில்",
@@ -21955,33 +21448,6 @@
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/List_of_Monuments_of_National_Importance_in_Chennai_circle",
     "official_url": null
-  },
-  {
-    "slug": "jain-caves-vilapakkam-ranipet",
-    "name_en": "Jain caves, Vilapakkam",
-    "name_local": "விளாப்பாக்கம் குடைவரை",
-    "state_slug": "tamil-nadu",
-    "district_slug": "ranipet",
-    "locality_en": "Ranipet district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "cave",
-    "prominence": "flagship",
-    "latitude": 12.865556,
-    "longitude": 79.279722,
-    "summary_en": "Jain caves, Vilapakkam is a documented Hindu temple dedicated to Hindu Deities in Ranipet district, Tamil Nadu.",
-    "historical_claim": "விளாப்பாக்கம் குடைவரை என்பது, இந்திய ஒன்றியம், தமிழ்நாட்டின், இராணிப்பேட்டை மாவட்டத்தில், விளாப்பாக்கம் என்னும் ஊரில் அமைந்துள்ள குடைவரை ஆகும்.",
-    "evidence_level": "B",
-    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%BF%E0%AE%B3%E0%AE%BE%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AF%88%E0%AE%B5%E0%AE%B0%E0%AF%88",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "விளாப்பாக்கம் குடைவரை என்பது, இந்திய ஒன்றியம், தமிழ்நாட்டின், இராணிப்பேட்டை மாவட்டத்தில், விளாப்பாக்கம் என்னும் ஊரில் அமைந்துள்ள குடைவரை ஆகும்.",
-        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%B5%E0%AE%BF%E0%AE%B3%E0%AE%BE%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AE%BE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%AE%E0%AF%8D_%E0%AE%95%E0%AF%81%E0%AE%9F%E0%AF%88%E0%AE%B5%E0%AE%B0%E0%AF%88",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
   },
   {
     "slug": "vannivedu-agatheeswarar-temple-ranipet",
@@ -22189,60 +21655,6 @@
     "official_url": null
   },
   {
-    "slug": "st-francis-xavier-church-kovilur-kovilur-dharamapuri",
-    "name_en": "St. Francis Xavier Church, Kovilur",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "kovilur-dharamapuri",
-    "locality_en": "Kovilur, Dharamapuri",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 12.059968,
-    "longitude": 78.123783,
-    "summary_en": "St. Francis Xavier Church, Kovilur is a church in Tamil Nadu, India.",
-    "historical_claim": "Thirion Francis Joseph's 29-year period serving this parish (between 1856 and 1885).",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier_Church%2C_Kovilur",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Thirion Francis Joseph's 29-year period serving this parish (between 1856 and 1885).",
-        "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier_Church%2C_Kovilur",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-andrew-s-church-chennai-chennai",
-    "name_en": "St. Andrew's Church, Chennai",
-    "name_local": "புனித அந்திரேயா கோவில்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "chennai",
-    "locality_en": "Chennai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 13.0798,
-    "longitude": 80.2637,
-    "summary_en": "St. Andrew's Church, Chennai is a church in Tamil Nadu, India.",
-    "historical_claim": "An architectural marvel, the dome has a framework of brick supported by an annular arch and is filled in by pottery cones.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Andrew's_Church%2C_Chennai",
-    "official_url": "http://www.thekirk.in/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "An architectural marvel, the dome has a framework of brick supported by an annular arch and is filled in by pottery cones.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Andrew's_Church%2C_Chennai",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "nallur-sundara-varadharaja-perumal-temple-tiruvannamalai",
     "name_en": "Nallur Sundara Varadharaja Perumal Temple",
     "name_local": "நல்லூர் சுந்தரவரதராஜப்பெருமாள் கோயில்",
@@ -22322,33 +21734,6 @@
         "quote": "அருப்புக்கோட்டை மீனாட்சி சொக்கநாதர் கோயில் என்பது தமிழ்நாடு மாநிலத்தில் விருதுநகர் மாவட்டத்தின் அருப்புக்கோட்டை புறநகர்ப் பகுதியில் அமையப் பெற்றுள்ள ஒரு சிவன் கோயில் ஆகும்.",
         "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%85%E0%AE%B0%E0%AF%81%E0%AE%AA%E0%AF%8D%E0%AE%AA%E0%AF%81%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AF%8B%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AF%88_%E0%AE%AE%E0%AF%80%E0%AE%A9%E0%AE%BE%E0%AE%9F%E0%AF%8D%E0%AE%9A%E0%AE%BF_%E0%AE%9A%E0%AF%8A%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%A8%E0%AE%BE%E0%AE%A4%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
         "retrieved_at": "2026-12-21T17:31:37Z"
-      }
-    ]
-  },
-  {
-    "slug": "csi-home-church-nagercoil-nagercoil",
-    "name_en": "CSI Home Church, Nagercoil",
-    "name_local": "சி.எஸ்.ஐ . ஹோம் சர்ச், நாகர்கோவில்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "nagercoil",
-    "locality_en": "Nagercoil",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 8.17,
-    "longitude": 77.43,
-    "summary_en": "CSI Home Church, Nagercoil is a documented Hindu temple dedicated to Hindu Deities in Nagercoil, Tamil Nadu.",
-    "historical_claim": "This helped in the Theological Education for about two Centuries.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/CSI_Home_Church%2C_Nagercoil",
-    "official_url": "http://www.csihomechurch.org/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "This helped in the Theological Education for about two Centuries.",
-        "source_url": "https://en.wikipedia.org/wiki/CSI_Home_Church%2C_Nagercoil",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -22536,60 +21921,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Tholudur_Madhurantaka_Choleswarar",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "711677b92dbe9f3a50d0a6a64c8170b8c5733c47fe1ed80d9fb8876fc5bb2e3d"
-      }
-    ]
-  },
-  {
-    "slug": "c-s-i-ellis-memorial-church-dharapuram",
-    "name_en": "C.S.I Ellis Memorial Church",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "dharapuram",
-    "locality_en": "Dharapuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 10.737626,
-    "longitude": 77.543507,
-    "summary_en": "C.S.I Ellis Memorial Church is a documented Hindu temple dedicated to Hindu Deities in Dharapuram, Tamil Nadu.",
-    "historical_claim": "Reverend Ellis (also known as J.J.) built the C.S.I.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/CSI_Ellis_Memorial_Church",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Reverend Ellis (also known as J.J.) built the C.S.I.",
-        "source_url": "https://en.wikipedia.org/wiki/CSI_Ellis_Memorial_Church",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "our-lady-of-presentation-church-mathapuram-vilavancode",
-    "name_en": "Our Lady of Presentation Church, Mathapuram",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "vilavancode",
-    "locality_en": "Vilavancode",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 8.252413,
-    "longitude": 77.205234,
-    "summary_en": "Our Lady of Presentation Church, Mathapuram is a church in Tamil Nadu, India.",
-    "historical_claim": "In 1978, the bishop of Changanacherry diocese Mar.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Presentation_Church%2C_Mathapuram",
-    "official_url": "https://olpresentationchurch.org",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In 1978, the bishop of Changanacherry diocese Mar.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Presentation_Church%2C_Mathapuram",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -22815,195 +22146,6 @@
     ]
   },
   {
-    "slug": "st-mary-s-co-cathedral-chennai",
-    "name_en": "St.Mary's Co-Cathedral",
-    "name_local": "தூய மரியன்னை இணை பேராலயம், சென்னை",
-    "state_slug": "tamil-nadu",
-    "district_slug": "chennai",
-    "locality_en": "Chennai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 13.089694,
-    "longitude": 80.287389,
-    "summary_en": "St.Mary's Co-Cathedral is a documented Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "Constructed by Capuchins in 1658, it is one of the oldest churches in the former British India.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Co-Cathedral%2C_Chennai",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Constructed by Capuchins in 1658, it is one of the oldest churches in the former British India.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Co-Cathedral%2C_Chennai",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "zion-church-chintadripet-chennai",
-    "name_en": "Zion Church, Chintadripet",
-    "name_local": "சீயோன் தேவாலயம், சிந்தாதிரிப்பேட்டை, சென்னை",
-    "state_slug": "tamil-nadu",
-    "district_slug": "chennai",
-    "locality_en": "Chennai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 13.075194,
-    "longitude": 80.271917,
-    "summary_en": "Zion Church, Chintadripet is a documented Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "The original structure was built in Gothic architecture in 1847 by US missionaries.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Zion_Church%2C_Chintadripet",
-    "official_url": "http://www.csizionchurch.com/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The original structure was built in Gothic architecture in 1847 by US missionaries.",
-        "source_url": "https://en.wikipedia.org/wiki/Zion_Church%2C_Chintadripet",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "mizpah-church-chennai",
-    "name_en": "Mizpah church",
-    "name_local": "மிஸ்பா ஜெப கூடாரம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "chennai",
-    "locality_en": "Chennai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 13.088611,
-    "longitude": 80.288333,
-    "summary_en": "Mizpah church is a documented Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "In 1842, her jurisdiction was described as \" Presidency of Madras; Ceylon \".",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Mizpah_church",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In 1842, her jurisdiction was described as \" Presidency of Madras; Ceylon \".",
-        "source_url": "https://en.wikipedia.org/wiki/Mizpah_church",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "wesley-church-egmore-chennai",
-    "name_en": "Wesley Church, Egmore",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "chennai",
-    "locality_en": "Chennai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 13.079444,
-    "longitude": 80.256667,
-    "summary_en": "Wesley Church, Egmore is a documented Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "Balipeedam, Dwajasthambam and Garudaazhwaar shrine are found facing the sanctum.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Srinivasa_Perumal_Temple%2C_Egmore",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Balipeedam, Dwajasthambam and Garudaazhwaar shrine are found facing the sanctum.",
-        "source_url": "https://en.wikipedia.org/wiki/Srinivasa_Perumal_Temple%2C_Egmore",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-anne-s-church-nesapakkam-chennai",
-    "name_en": "St.Anne's Church Nesapakkam",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "chennai",
-    "locality_en": "Chennai",
-    "presiding_deity": "Saint Anne",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 13.035998,
-    "longitude": 80.190278,
-    "summary_en": "St.Anne's Church Nesapakkam is a church in Tamil Nadu, India.",
-    "historical_claim": "Thomas, who is believed to have preached in the area between 52 and 70 CE.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Anne's_Church%2C_Chennai",
-    "official_url": "http://www.stanneschurchchennai.com",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Thomas, who is believed to have preached in the area between 52 and 70 CE.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Anne's_Church%2C_Chennai",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-peter-s-church-royapuram-chennai",
-    "name_en": "St. Peter's Church, Royapuram",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "chennai",
-    "locality_en": "Chennai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 13.108333,
-    "longitude": 80.295556,
-    "summary_en": "St. Peter's Church, Royapuram is a documented Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "The community then purchased a plot of land in Royapuram, where the community by then had established itself to a significant extent.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Royapuram_fire_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The community then purchased a plot of land in Royapuram, where the community by then had established itself to a significant extent.",
-        "source_url": "https://en.wikipedia.org/wiki/Royapuram_fire_temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-thomas-garrison-church-chennai",
-    "name_en": "St. Thomas Garrison Church",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "chennai",
-    "locality_en": "Chennai",
-    "presiding_deity": "Thomas the Apostle",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 13.002222,
-    "longitude": 80.196667,
-    "summary_en": "St. Thomas Garrison Church is a documented Hindu temple dedicated to Thomas the Apostle in Chennai, Tamil Nadu.",
-    "historical_claim": "The compound was built with bricks, mortar and limestone.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Garrison_Church",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The compound was built with bricks, mortar and limestone.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Garrison_Church",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "monolithic-rock-cut-temple-ranipet",
     "name_en": "Monolithic Rock Cut Temple",
     "name_local": "மகேந்திரவாடி குடைவரைக் கோயில்",
@@ -23040,33 +22182,6 @@
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/List_of_State_Protected_Monuments_in_Tamil_Nadu",
     "official_url": null
-  },
-  {
-    "slug": "st-mary-s-church-chennai-chennai",
-    "name_en": "St. Mary's Church, Chennai",
-    "name_local": "புனித மேரி தேவாலயம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "chennai",
-    "locality_en": "Chennai",
-    "presiding_deity": "Mary",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 13.0787,
-    "longitude": 80.2866,
-    "summary_en": "St. Mary's Church, Chennai is a documented Hindu temple dedicated to Mary in Chennai, Tamil Nadu.",
-    "historical_claim": "From 1639, when Madras was founded, until 1678, when Streynsham Master was appointed the English East India Company 's Agent at Madras, religious services were conducted in the dining-room of the Factory House.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Chennai",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "From 1639, when Madras was founded, until 1678, when Streynsham Master was appointed the English East India Company 's Agent at Madras, religious services were conducted in the dining-room of the Factory House.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Chennai",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
   },
   {
     "slug": "pallavaneswarar-temple-mayiladuthurai",
@@ -23152,60 +22267,6 @@
     ]
   },
   {
-    "slug": "st-theresa-church-perambur-perambur",
-    "name_en": "St. Theresa Church, Perambur",
-    "name_local": "புனித தெரேசா ஆலயம், பெரம்பூர்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "perambur",
-    "locality_en": "Perambur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 13.122191,
-    "longitude": 80.240214,
-    "summary_en": "St. Theresa Church, Perambur is a documented Hindu temple dedicated to Hindu Deities in Perambur, Tamil Nadu.",
-    "historical_claim": "She was born at Alençon, France, 2 January 1873; died at Lisieux 30 September 1897.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Theresa_Church%2C_Perambur",
-    "official_url": "http://stteresachurch.blogspot.com",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "She was born at Alençon, France, 2 January 1873; died at Lisieux 30 September 1897.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Theresa_Church%2C_Perambur",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "deepanayakaswamy-jain-temple-deepankudi-deepangudi",
-    "name_en": "Deepanayakaswamy Jain Temple, Deepankudi",
-    "name_local": "தீபங்குடி தீபநாயகசுவாமி ஜினாலயம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "deepangudi",
-    "locality_en": "Deepangudi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 10.8296,
-    "longitude": 79.5582,
-    "summary_en": "Deepanayakaswamy Jain Temple, Deepankudi is a documented Hindu temple dedicated to Hindu Deities in Deepangudi, Tamil Nadu.",
-    "historical_claim": "In the first part of the inscription one Nandhian has been referred.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Deepanayakaswamy_Jain_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In the first part of the inscription one Nandhian has been referred.",
-        "source_url": "https://en.wikipedia.org/wiki/Deepanayakaswamy_Jain_Temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "thirumalapadi-siva-temple-ariyalur-taluk",
     "name_en": "Thirumalapadi Siva Temple",
     "name_local": "திருமழபாடி வைத்தியநாதர் கோயில்",
@@ -23261,34 +22322,6 @@
     ]
   },
   {
-    "slug": "st-joseph-shrine-panagudi-panagudi",
-    "name_en": "St. Joseph Shrine, Panagudi",
-    "name_local": "புனித சூசையப்பர் திருத்தலம், பணகுடி",
-    "state_slug": "tamil-nadu",
-    "district_slug": "panagudi",
-    "locality_en": "Panagudi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 8.316895,
-    "longitude": 77.577703,
-    "summary_en": "St. Joseph Shrine, Panagudi is a documented Hindu temple dedicated to Hindu Deities in Panagudi, Tamil Nadu.",
-    "historical_claim": "Panagudi was established as an independent parish on 24 December 1939.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Joseph_Shrine%2C_Panagudi",
-    "official_url": "http://stjosephshrine.blogspot.com",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Panagudi was established as an independent parish on 24 December 1939.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Joseph_Shrine%2C_Panagudi",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "3b0cc823dd8914b11eace4adbc3e4e8a04e5ddd0f6bb35761f9e8241c7e87491"
-      }
-    ]
-  },
-  {
     "slug": "arulmigu-koniamman-temple-coimbatore",
     "name_en": "Arulmigu Koniamman Temple",
     "name_local": "கோனியம்மன் கோயில்",
@@ -23313,60 +22346,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Arulmigu_Koniamman_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "842a2f01b814675126aeacf577e731ce9e5e98f706f53fdae53bf96d184c011e"
-      }
-    ]
-  },
-  {
-    "slug": "csi-immanuel-church-salem",
-    "name_en": "CSI Immanuel Church",
-    "name_local": "சி. எஸ். ஐ. இம்மானுவேல் தேவாலயம், சேலம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "salem",
-    "locality_en": "Salem",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 11.6757,
-    "longitude": 78.1561,
-    "summary_en": "CSI Immanuel Church is a documented Hindu temple dedicated to Hindu Deities in Salem, Tamil Nadu.",
-    "historical_claim": "John Michael Lechler (1804–1861), the Apostle of Salem, a German Missionary of the London Missionary Society came to Salem from Coimbatore to take change of the Salem Mission work.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/CSI_Immanuel_Church%2C_Salem",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "John Michael Lechler (1804–1861), the Apostle of Salem, a German Missionary of the London Missionary Society came to Salem from Coimbatore to take change of the Salem Mission work.",
-        "source_url": "https://en.wikipedia.org/wiki/CSI_Immanuel_Church%2C_Salem",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "christ-church-salem-salem",
-    "name_en": "Christ Church, Salem",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "salem",
-    "locality_en": "Salem",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 11.655857,
-    "longitude": 78.155463,
-    "summary_en": "Christ Church, Salem is a documented Hindu temple dedicated to Hindu Deities in Salem, Tamil Nadu.",
-    "historical_claim": "The rest of the funds amounting to Rs. 4512 (including Rs. 1897) was granted by the Government of Madras.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Salem",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The rest of the funds amounting to Rs. 4512 (including Rs. 1897) was granted by the Government of Madras.",
-        "source_url": "https://en.wikipedia.org/wiki/Christ_Church%2C_Salem",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -23398,25 +22377,6 @@
     ]
   },
   {
-    "slug": "st-catherine-church-eraviputhenthurai-eraviputhenthurai",
-    "name_en": "St. Catherine Church, Eraviputhenthurai",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "eraviputhenthurai",
-    "locality_en": "Eraviputhenthurai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 8.26571,
-    "longitude": 77.13523,
-    "summary_en": "St. Catherine Church, Eraviputhenthurai is a church in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Eraviputhenthurai, Tamil Nadu catalogued in Wikidata (Q129261613).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q129261613",
-    "official_url": null
-  },
-  {
     "slug": "rudrakodisvarar-temple-sempankudi-mayiladuthurai",
     "name_en": "Rudrakodisvarar Temple, Sempankudi",
     "name_local": "செம்பன்குடி ருத்ரகோடீஸ்வரர் கோயில்",
@@ -23441,33 +22401,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Rudrakodisvarar_Temple,_Sempankudi",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "e968547e318a5b0677f7d6be1960d02c33ab452343587456a7f125be03097887"
-      }
-    ]
-  },
-  {
-    "slug": "church-of-our-lady-of-light-chennai-chennai",
-    "name_en": "Church of Our Lady of Light, Chennai",
-    "name_local": "பிரகாச மாதா ஆலயம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "chennai",
-    "locality_en": "Chennai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 13.033333,
-    "longitude": 80.25,
-    "summary_en": "Church of Our Lady of Light, Chennai is a documented Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "இது பொதுவாக உள்ளூர் வட்டத்தில் போர்த்துக்கீசியத்தில் உள்ள பெயரான நோசா சென்ஹோரா டா லஸ் (Nossa Senhora da Luz) என்பதை ஒட்டி லஸ் சர்ச் என்று அழைக்கப்படுகிறது.",
-    "evidence_level": "B",
-    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%BF%E0%AE%B0%E0%AE%95%E0%AE%BE%E0%AE%9A_%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BE_%E0%AE%86%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D",
-    "official_url": "https://luzchurch.co.in/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "இது பொதுவாக உள்ளூர் வட்டத்தில் போர்த்துக்கீசியத்தில் உள்ள பெயரான நோசா சென்ஹோரா டா லஸ் (Nossa Senhora da Luz) என்பதை ஒட்டி லஸ் சர்ச் என்று அழைக்கப்படுகிறது.",
-        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%AA%E0%AE%BF%E0%AE%B0%E0%AE%95%E0%AE%BE%E0%AE%9A_%E0%AE%AE%E0%AE%BE%E0%AE%A4%E0%AE%BE_%E0%AE%86%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -23555,25 +22488,6 @@
     ]
   },
   {
-    "slug": "annai-velankanni-church-burliar-burliar",
-    "name_en": "Annai Velankanni Church, Burliar",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "burliar",
-    "locality_en": "Burliar",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 11.344222,
-    "longitude": 76.848667,
-    "summary_en": "Annai Velankanni Church, Burliar is a roman Catholic church in south India.",
-    "historical_claim": "Documented Hindu temple in Burliar, Tamil Nadu catalogued in Wikidata (Q124540803).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q124540803",
-    "official_url": null
-  },
-  {
     "slug": "dharmapuri-paravasudeva-perumal-temple-dharmapuri",
     "name_en": "Dharmapuri Paravasudeva Perumal Temple",
     "name_local": "தருமபுரி பரவாசுதேவப் பெருமாள் கோயில்",
@@ -23625,33 +22539,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Thenupuriswarar_Temple%2C_Patteeswaram",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "9a871768ace212712f0fdf342229a6eab484d72e6136c478cd18eb05c0c0ac9f"
-      }
-    ]
-  },
-  {
-    "slug": "st-antony-s-church-chemmanvilai-chemmanvilai",
-    "name_en": "St. Antony's Church, Chemmanvilai",
-    "name_local": "புனித அந்தோணியார் தேவாலயம்,செம்மான்விளை",
-    "state_slug": "tamil-nadu",
-    "district_slug": "chemmanvilai",
-    "locality_en": "Chemmanvilai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 8.223333,
-    "longitude": 77.336667,
-    "summary_en": "St. Antony's Church, Chemmanvilai is a documented Hindu temple dedicated to Hindu Deities in Chemmanvilai, Tamil Nadu.",
-    "historical_claim": "The first annual festival was held on 11 April 1943.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Antony's_Church%2C_Chemmanvilai",
-    "official_url": "http://www.Saintantonychurch.com/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The first annual festival was held on 11 April 1943.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Antony's_Church%2C_Chemmanvilai",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -23711,52 +22598,6 @@
     ]
   },
   {
-    "slug": "our-lady-of-snows-kallikulam",
-    "name_en": "Our Lady of Snows",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "kallikulam",
-    "locality_en": "Kallikulam",
-    "presiding_deity": "Mary",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 8.353056,
-    "longitude": 77.663056,
-    "summary_en": "Our Lady of Snows is a documented Hindu temple dedicated to Mary in Kallikulam, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Kallikulam, Tamil Nadu with Wikipedia and Wikidata (Q4302519) records.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Snows%2C_Kallikulam",
-    "official_url": "http://www.panimatha.com"
-  },
-  {
-    "slug": "saint-paul-church-mela-ilandaikulam-mela-ilandaikulam",
-    "name_en": "Saint Paul Church, Mela Ilandaikulam",
-    "name_local": "தூய பவுல் தேவாலயம், மேல இலந்தைகுளம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "mela-ilandaikulam",
-    "locality_en": "Mela Ilandaikulam",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 8.943056,
-    "longitude": 77.685278,
-    "summary_en": "Saint Paul Church, Mela Ilandaikulam is a documented Hindu temple dedicated to Hindu Deities in Mela Ilandaikulam, Tamil Nadu.",
-    "historical_claim": "The second day a gospel meeting follows; school children's art shows play an important role.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Saint_Paul_Church%2C_Mela_Ilandaikulam",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The second day a gospel meeting follows; school children's art shows play an important role.",
-        "source_url": "https://en.wikipedia.org/wiki/Saint_Paul_Church%2C_Mela_Ilandaikulam",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "sivayoginathar-temple-thiruvisanallur",
     "name_en": "Sivayoginathar Temple",
     "name_local": "திருவியலூர்",
@@ -23785,33 +22626,6 @@
     ]
   },
   {
-    "slug": "poondi-madha-basilica-poondi",
-    "name_en": "Poondi Madha Basilica",
-    "name_local": "பூண்டி மாதா பேராலயம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "poondi",
-    "locality_en": "Poondi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 10.861111,
-    "longitude": 78.938333,
-    "summary_en": "Poondi Madha Basilica is a documented Hindu temple dedicated to Hindu Deities in Poondi, Tamil Nadu.",
-    "historical_claim": "The present structure of the shrine has a mixture of Gothic and French architectural styles.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Lourdes%2C_Poondi",
-    "official_url": "https://poondimadhabasilica.org",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The present structure of the shrine has a mixture of Gothic and French architectural styles.",
-        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Lourdes%2C_Poondi",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "amirthakadeswarar-temple-melakadambur",
     "name_en": "Amirthakadeswarar Temple",
     "name_local": "மேலக்கடம்பூர் அமிர்தகடேஸ்வரர் கோயில்",
@@ -23836,52 +22650,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Mela_Kadambur_Amirthakadeswarar_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "84e7399d1d35d683639c24c1d0b0cb645c4f5a5aabcfd8eb253023780375db9b"
-      }
-    ]
-  },
-  {
-    "slug": "csi-lechler-memorial-church-salem",
-    "name_en": "CSI Lechler Memorial Church",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "salem",
-    "locality_en": "Salem",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 11.65263,
-    "longitude": 78.15234,
-    "summary_en": "CSI Lechler Memorial Church is a documented Hindu temple dedicated to Hindu Deities in Salem, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Salem, Tamil Nadu catalogued in Wikidata (Q124069705).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q124069705",
-    "official_url": null
-  },
-  {
-    "slug": "brough-memorial-church-erode",
-    "name_en": "Brough Memorial Church",
-    "name_local": "பிரப் நினைவாலயம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "erode",
-    "locality_en": "Erode",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 11.338701,
-    "longitude": 77.726119,
-    "summary_en": "Brough Memorial Church is a church in Madurai, Tamil Nadu, India.",
-    "historical_claim": "Antony Watson Brough, a missionary from South Wales in Australia.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Brough_Memorial_Church",
-    "official_url": "https://www.broughmemorialchurch.org",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Antony Watson Brough, a missionary from South Wales in Australia.",
-        "source_url": "https://en.wikipedia.org/wiki/Brough_Memorial_Church",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -23995,52 +22763,6 @@
     ]
   },
   {
-    "slug": "st-thomas-church-on-the-mount-chennai",
-    "name_en": "St. Thomas Church on the Mount",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "chennai",
-    "locality_en": "Chennai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "hill",
-    "prominence": "local",
-    "latitude": 13.00513,
-    "longitude": 80.19356,
-    "summary_en": "St. Thomas Church on the Mount is a church on a hillock in Chennai, India.",
-    "historical_claim": "Documented Hindu temple in Chennai, Tamil Nadu catalogued in Wikidata (Q113492366).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q113492366",
-    "official_url": null
-  },
-  {
-    "slug": "basilica-of-our-lady-of-snows-thoothukudi-thoothukudi",
-    "name_en": "Basilica of Our Lady of Snows, Thoothukudi",
-    "name_local": "பனிமய மாதா பேராலயம், தூத்துக்குடி",
-    "state_slug": "tamil-nadu",
-    "district_slug": "thoothukudi",
-    "locality_en": "Thoothukudi",
-    "presiding_deity": "Mary",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 8.799444,
-    "longitude": 78.156389,
-    "summary_en": "Basilica of Our Lady of Snows, Thoothukudi is a church in Tamil Nadu, India.",
-    "historical_claim": "The site is known for Portuguese architecture and Portuguese prayers and now it is recognised as a Tamil Nadu notable pilgrim site.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Snows%2C_Thoothukudi",
-    "official_url": "http://www.snowsbasilica.com/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The site is known for Portuguese architecture and Portuguese prayers and now it is recognised as a Tamil Nadu notable pilgrim site.",
-        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Snows%2C_Thoothukudi",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "kaalipatti-kanthasamy-temple-namakkal",
     "name_en": "Kaalipatti Kanthasamy temple",
     "name_local": "காளிப்பட்டி கந்தசாமி கோயில்",
@@ -24068,60 +22790,6 @@
     ]
   },
   {
-    "slug": "st-stephen-s-church-udhagamandalam-ooty",
-    "name_en": "St. Stephen's Church, Udhagamandalam",
-    "name_local": "தூய ஸ்தேவானின் ஆலயம், ஊட்டி",
-    "state_slug": "tamil-nadu",
-    "district_slug": "ooty",
-    "locality_en": "Ooty",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 11.414687,
-    "longitude": 76.702056,
-    "summary_en": "St. Stephen's Church, Udhagamandalam is a church in Tamil Nadu, India.",
-    "historical_claim": "அப்பொழுது சென்னை மாகாண ஆளுநராய் இருந்த ஸ்டீபன் ரும்போல்ட் லஷிங்க்டன் (Stephen Rumbold Lushington) என்பார் ஆங்கிலேயர்களுக்கு மட்டும் ஒரு தேவாலயம் வேண்டும் என்று நினைத்ததன் விளைவாக 1829 ஆம் ஆண்டு ஏப்ரல் 23இல் இதற்கான அடிக்கல்லை நாட்டினார்.",
-    "evidence_level": "B",
-    "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AF%82%E0%AE%AF_%E0%AE%B8%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%B5%E0%AE%BE%E0%AE%A9%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%86%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D%2C_%E0%AE%8A%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF",
-    "official_url": "http://www.ststephenschurchooty.co.in",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "அப்பொழுது சென்னை மாகாண ஆளுநராய் இருந்த ஸ்டீபன் ரும்போல்ட் லஷிங்க்டன் (Stephen Rumbold Lushington) என்பார் ஆங்கிலேயர்களுக்கு மட்டும் ஒரு தேவாலயம் வேண்டும் என்று நினைத்ததன் விளைவாக 1829 ஆம் ஆண்டு ஏப்ரல் 23இல் இதற்கான அடிக்கல்லை நாட்டினார்.",
-        "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%A4%E0%AF%82%E0%AE%AF_%E0%AE%B8%E0%AF%8D%E0%AE%A4%E0%AF%87%E0%AE%B5%E0%AE%BE%E0%AE%A9%E0%AE%BF%E0%AE%A9%E0%AF%8D_%E0%AE%86%E0%AE%B2%E0%AE%AF%E0%AE%AE%E0%AF%8D%2C_%E0%AE%8A%E0%AE%9F%E0%AF%8D%E0%AE%9F%E0%AE%BF",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-stephen-s-church-kombuthurai-thoothukudi",
-    "name_en": "St. Stephen's Church, Kombuthurai",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "thoothukudi",
-    "locality_en": "Thoothukudi",
-    "presiding_deity": "Saint Stephen",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 8.58063,
-    "longitude": 78.1328,
-    "summary_en": "St. Stephen's Church, Kombuthurai is a church in Tamil Nadu, India.",
-    "historical_claim": "Francis Xavier in pearl fishery coast occurred in 1542, when St.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Stephen's_Church%2C_Kombuthurai",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Francis Xavier in pearl fishery coast occurred in 1542, when St.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Stephen's_Church%2C_Kombuthurai",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "theeyathur-sahasralakshmeeswarar-temple-theeyadur",
     "name_en": "Theeyathur Sahasralakshmeeswarar Temple",
     "name_local": "தீயத்தூர் சகஸ்ரலட்சுமீசுவரர் கோயில்",
@@ -24138,7 +22806,7 @@
     "historical_claim": "Sahasralakshmeeswarar Temple is a Shiva temple situated at Theeyathur alias Theeyathur Vadakottai neighbourhood in Pudukkottai district of Tamil Nadu state in India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Theeyathur_Sahasralakshmeeswarar_Temple",
-    "official_url": null,
+    "official_url": "https://theeyathursivantemple.com",
     "evidence": [
       {
         "field": "historical_claim",
@@ -24247,33 +22915,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Kasi_Viswanathar_Temple%2C_Kumbakonam",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "2e02435c42a539c2bb8e3eb119e29b899794b56dcc4cf8aa4f898514485cbb88"
-      }
-    ]
-  },
-  {
-    "slug": "basilica-of-our-lady-of-good-health-velankanni",
-    "name_en": "Basilica of Our Lady of Good Health",
-    "name_local": "தூய ஆரோக்கிய அன்னை திருத்தலம்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "velankanni",
-    "locality_en": "Velankanni",
-    "presiding_deity": "Mary",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 10.68031,
-    "longitude": 79.84962,
-    "summary_en": "Basilica of Our Lady of Good Health is a church in Tamil Nadu, India.",
-    "historical_claim": "Right over the center of the ancient main altar was the miraculous image of Our Lady of Good Health.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Good_Health%2C_Velankanni",
-    "official_url": "http://www.vailankannishrine.net/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Right over the center of the ancient main altar was the miraculous image of Our Lady of Good Health.",
-        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_Good_Health%2C_Velankanni",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -24411,33 +23052,6 @@
         "quote": "காஞ்சிபுரம் மங்களேசுவரர் கோயில் (மங்களேசம்) எனப்படும் இது, காஞ்சிபுரத்திலுள்ள ஒரு சிவன் கோயில் ஆகும்.",
         "source_url": "https://ta.wikipedia.org/wiki/%E0%AE%95%E0%AE%BE%E0%AE%9E%E0%AF%8D%E0%AE%9A%E0%AE%BF%E0%AE%AA%E0%AF%81%E0%AE%B0%E0%AE%AE%E0%AF%8D_%E0%AE%AE%E0%AE%99%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%87%E0%AE%9A%E0%AF%81%E0%AE%B5%E0%AE%B0%E0%AE%B0%E0%AF%8D_%E0%AE%95%E0%AF%8B%E0%AE%AF%E0%AE%BF%E0%AE%B2%E0%AF%8D",
         "retrieved_at": "2026-12-21T17:21:58Z"
-      }
-    ]
-  },
-  {
-    "slug": "our-lady-of-ransom-church-kanyakumari-kanniyakumari",
-    "name_en": "Our Lady of Ransom Church, Kanyakumari",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "kanniyakumari",
-    "locality_en": "Kanniyakumari",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 8.085558,
-    "longitude": 77.552356,
-    "summary_en": "Our Lady of Ransom Church, Kanyakumari is a church in Kanyakumari, India.",
-    "historical_claim": "According to the census in 2011, the Kanyakumari district comprises 48.74% of Christians in Tamil Nadu.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Ransom_Church%2C_Kanyakumari",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "According to the census in 2011, the Kanyakumari district comprises 48.74% of Christians in Tamil Nadu.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Ransom_Church%2C_Kanyakumari",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -24768,80 +23382,6 @@
     ]
   },
   {
-    "slug": "union-church-ooty-ooty",
-    "name_en": "Union Church, Ooty",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "ooty",
-    "locality_en": "Ooty",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 11.413371,
-    "longitude": 76.706113,
-    "summary_en": "Union Church, Ooty is a an evangelical church in the Nilgiris, South India.",
-    "historical_claim": "Wikidata records temple inception circa 1898 CE (Q135580464).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q135580464",
-    "official_url": null
-  },
-  {
-    "slug": "our-lady-of-fatima-church-krishnagiri-krishnagiri",
-    "name_en": "Our Lady of Fatima Church, Krishnagiri",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "krishnagiri",
-    "locality_en": "Krishnagiri",
-    "presiding_deity": "Krishna",
-    "tradition": "vaishnava",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 12.5256,
-    "longitude": 78.2156,
-    "summary_en": "Our Lady of Fatima Church, Krishnagiri is a roman Catholic church in Tamil Nadu, India.",
-    "historical_claim": "During the 18th century, Krishnagiri served as the military headquarters of Bharamahal, which was a part of the Mysore Kingdom.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Fatima_Church%2C_Krishnagiri",
-    "official_url": "http://www.fathimashrine.com",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "During the 18th century, Krishnagiri served as the military headquarters of Bharamahal, which was a part of the Mysore Kingdom.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Fatima_Church%2C_Krishnagiri",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "kalugumalai-jain-beds-kalugumalai",
-    "name_en": "Kalugumalai Jain Beds",
-    "name_local": "கழுகுமலை சமணர் படுகைகள்",
-    "state_slug": "tamil-nadu",
-    "district_slug": "kalugumalai",
-    "locality_en": "Kalugumalai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 9.150556,
-    "longitude": 77.704167,
-    "summary_en": "Kalugumalai Jain Beds is a documented Hindu temple dedicated to Hindu Deities in Kalugumalai, Tamil Nadu.",
-    "historical_claim": "Constructed in rock cut architecture, the unfinished temple is believed to have been built during the reign of Pandyan king Parantaka Nedunjadaiya (768-800 CE).",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Kalugumalai_Jain_Beds",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Constructed in rock cut architecture, the unfinished temple is believed to have been built during the reign of Pandyan king Parantaka Nedunjadaiya (768-800 CE).",
-        "source_url": "https://en.wikipedia.org/wiki/Kalugumalai_Jain_Beds",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "1d13949512aa39d99d7c17e92b9e5851d32e8a33920a90420d61c84785cbda4c"
-      }
-    ]
-  },
-  {
     "slug": "navapashanam-temple-devipattinam",
     "name_en": "Navapashanam temple",
     "name_local": "தேவிபட்டினம் நவபாஷாண கோயில்",
@@ -24894,33 +23434,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Thyagaraja_Temple%2C_Tiruvarur",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "3da3090f085ca3806d20aaab4de530ad031252f8b52910c9ab774cfe2d7ed1f9"
-      }
-    ]
-  },
-  {
-    "slug": "our-lady-of-rosary-church-kallakurichi-kallakurichi",
-    "name_en": "Our Lady of Rosary Church, Kallakurichi",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "kallakurichi",
-    "locality_en": "Kallakurichi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 11.740278,
-    "longitude": 78.962778,
-    "summary_en": "Our Lady of Rosary Church, Kallakurichi is a documented Hindu temple dedicated to Hindu Deities in Kallakurichi, Tamil Nadu.",
-    "historical_claim": "He is still remembered for the schools, Convents, Churches constructed by him in and around Kallakurichi taluk along with S.V.S.Rathinam a Philontherapist.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Rosary_Church%2C_Kallakurichi",
-    "official_url": "http://www.ourladyofrosarychurch.blogspot.in",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "He is still remembered for the schools, Convents, Churches constructed by him in and around Kallakurichi taluk along with S.V.S.Rathinam a Philontherapist.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Rosary_Church%2C_Kallakurichi",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -24980,52 +23493,6 @@
     ]
   },
   {
-    "slug": "good-shepherd-church-nithiravilai-kollankodu",
-    "name_en": "Good Shepherd Church Nithiravilai",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "kollankodu",
-    "locality_en": "Kollankodu",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 8.280686,
-    "longitude": 77.138003,
-    "summary_en": "Good Shepherd Church Nithiravilai is a a church in a village in Tamil Nadu, India.",
-    "historical_claim": "Documented Hindu temple in Kollankodu, Tamil Nadu catalogued in Wikidata (Q135392945).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q135392945",
-    "official_url": null
-  },
-  {
-    "slug": "ringeltaube-vethamonikam-memorial-church-mylaudy-myladi",
-    "name_en": "Ringeltaube Vethamonikam Memorial Church, Mylaudy",
-    "name_local": "இரிங்கல் தௌபே வேதமாணிக்கம் நினைவு தேவாலயம்,",
-    "state_slug": "tamil-nadu",
-    "district_slug": "myladi",
-    "locality_en": "Myladi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 8.1574,
-    "longitude": 77.5034,
-    "summary_en": "Ringeltaube Vethamonikam Memorial Church, Mylaudy is a documented Hindu temple dedicated to Hindu Deities in Myladi, Tamil Nadu.",
-    "historical_claim": "In the early 19th century, at the request of Kholf Iyer, German missionary William Tobias Ringeltaube —originally from Poland, then under Prussian control—arrived in the Travancore region.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Ringeltaube_Vethamonikam_Memorial_Church%2C_Mylaudy",
-    "official_url": "http://www.csimylaudy.com",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In the early 19th century, at the request of Kholf Iyer, German missionary William Tobias Ringeltaube —originally from Poland, then under Prussian control—arrived in the Travancore region.",
-        "source_url": "https://en.wikipedia.org/wiki/Ringeltaube_Vethamonikam_Memorial_Church%2C_Mylaudy",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "kariya-siddhi-ganapathi-temple-natham",
     "name_en": "Kariya Siddhi Ganapathi Temple",
     "name_local": "காரிய சித்தி கணபதி கோயில்",
@@ -25077,33 +23544,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Ramaswamy_Temple%2C_Kumbakonam",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "83e28e59508b022947cc681c41d315726123c61f3fd37da7daff0f676c545f39"
-      }
-    ]
-  },
-  {
-    "slug": "our-lady-of-good-health-church-mathigiri-mathigiri",
-    "name_en": "Our Lady of Good Health Church, Mathigiri",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "mathigiri",
-    "locality_en": "Mathigiri",
-    "presiding_deity": "Mary",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 12.69695,
-    "longitude": 77.8069,
-    "summary_en": "Our Lady of Good Health Church, Mathigiri is a roman Catholic Church in Tamil Nadu, India.",
-    "historical_claim": "However, when the Salem Diocese was newly established in 1930, Mathigiri parish came under its jurisdiction.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Good_Health_Church%2C_Mathigiri",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "However, when the Salem Diocese was newly established in 1930, Mathigiri parish came under its jurisdiction.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Good_Health_Church%2C_Mathigiri",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -25163,79 +23603,6 @@
     ]
   },
   {
-    "slug": "zion-church-tharangambadi-tharangambadi",
-    "name_en": "Zion Church, Tharangambadi",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "tharangambadi",
-    "locality_en": "Tharangambadi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 11.025833,
-    "longitude": 79.854722,
-    "summary_en": "Zion Church, Tharangambadi is a church in Nagapattinam district, India.",
-    "historical_claim": "Two of them, namely, Bartholomäus Ziegenbalg and Heinrich Plütschua came to Tranquebar on 9 July 1706 and established the Tranquebar Mission.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Zion_Church%2C_Tharangambadi",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Two of them, namely, Bartholomäus Ziegenbalg and Heinrich Plütschua came to Tranquebar on 9 July 1706 and established the Tranquebar Mission.",
-        "source_url": "https://en.wikipedia.org/wiki/Zion_Church%2C_Tharangambadi",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "new-jerusalem-church-tranquebar-tharangambadi",
-    "name_en": "New Jerusalem Church, Tranquebar",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "tharangambadi",
-    "locality_en": "Tharangambadi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 11.027166,
-    "longitude": 79.854276,
-    "summary_en": "New Jerusalem Church, Tranquebar is a church in Tamil Nadu, India.",
-    "historical_claim": "In 1620, the village of Tranquebar was acquired for the Danish Crown, by the Danish Admiral Ove Gjedde, by signing an agreement with the Raghunatha Nayak of the Tanjore Nayak Kingdom on behalf of the King of Denmark.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/New_Jerusalem_Church%2C_Tranquebar",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In 1620, the village of Tranquebar was acquired for the Danish Crown, by the Danish Admiral Ove Gjedde, by signing an agreement with the Raghunatha Nayak of the Tanjore Nayak Kingdom on behalf of the King of Denmark.",
-        "source_url": "https://en.wikipedia.org/wiki/New_Jerusalem_Church%2C_Tranquebar",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "csi-church-of-christ-the-king-adambakkam",
-    "name_en": "CSI Church of Christ the King",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "adambakkam",
-    "locality_en": "Adambakkam",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 12.982701,
-    "longitude": 80.210475,
-    "summary_en": "CSI Church of Christ the King is a church in Adambakkam, Chennai, Tamil Nadu.",
-    "historical_claim": "Documented Hindu temple in Adambakkam, Tamil Nadu catalogued in Wikidata (Q124637544).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q124637544",
-    "official_url": null
-  },
-  {
     "slug": "thirumarperu-tirumalpur",
     "name_en": "Thirumarperu",
     "name_local": "திருமால்பூர் மணிகண்டீசுவரர் கோயில்",
@@ -25288,168 +23655,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Sivagurunathaswamy_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "433d778f4be015fdeb5e7279443059d00e56d153bf160000e285f5c599a81ead"
-      }
-    ]
-  },
-  {
-    "slug": "queen-of-angels-church-kadagathur-kadagathur-dharamapuri",
-    "name_en": "Queen of Angels Church, Kadagathur",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "kadagathur-dharamapuri",
-    "locality_en": "Kadagathur, Dharamapuri",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 12.173,
-    "longitude": 78.138302,
-    "summary_en": "Queen of Angels Church, Kadagathur is a church in Tamil Nadu, India.",
-    "historical_claim": "During the investigation conducted by Pondicherry Bishop Laouënan MEP in 1873, it was reported that there were 400 Catholics in and around Kadagathur, along with 300 Catholics around Savadiyur (present Palacode).",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Queen_of_Angels_Church%2C_Kadagathur",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "During the investigation conducted by Pondicherry Bishop Laouënan MEP in 1873, it was reported that there were 400 Catholics in and around Kadagathur, along with 300 Catholics around Savadiyur (present Palacode).",
-        "source_url": "https://en.wikipedia.org/wiki/Queen_of_Angels_Church%2C_Kadagathur",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-francis-xavier-church-kethanahalli-kethanahalli-dharmapuri",
-    "name_en": "St. Francis Xavier Church, Kethanahalli",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "kethanahalli-dharmapuri",
-    "locality_en": "Kethanahalli, Dharmapuri",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 12.32333,
-    "longitude": 78.14237,
-    "summary_en": "St. Francis Xavier Church, Kethanahalli is a roman Catholic Church in Tamil Nadu, India.",
-    "historical_claim": "In 1930 the place became a substation of Kadagathur St.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier_Church%2C_Kethanahalli",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In 1930 the place became a substation of Kadagathur St.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier_Church%2C_Kethanahalli",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "vinnarasi-madha-church-gopasandiram-gopasandiram-thally",
-    "name_en": "Vinnarasi Madha Church, Gopasandiram",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "gopasandiram-thally",
-    "locality_en": "Gopasandiram, Thally",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 12.61663,
-    "longitude": 77.66008,
-    "summary_en": "Vinnarasi Madha Church, Gopasandiram is a church in Tamil Nadu, India.",
-    "historical_claim": "During the tenure of Madagondapalli parish priest J.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Vinnarasi_Madha_Church%2C_Gopasandiram",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "During the tenure of Madagondapalli parish priest J.",
-        "source_url": "https://en.wikipedia.org/wiki/Vinnarasi_Madha_Church%2C_Gopasandiram",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-joseph-church-kathanpallam-kathanpallam",
-    "name_en": "St. Joseph Church, Kathanpallam",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "kathanpallam",
-    "locality_en": "Kathanpallam",
-    "presiding_deity": "Saint Joseph",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 12.5405,
-    "longitude": 78.2933,
-    "summary_en": "St. Joseph Church, Kathanpallam is a church in Tamil Nadu, India.",
-    "historical_claim": "Until 1937, deceased Catholics from Katanpallam were interred in the Elathagiri cemetery.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Joseph_Church%2C_Kathanpallam",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Until 1937, deceased Catholics from Katanpallam were interred in the Elathagiri cemetery.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Joseph_Church%2C_Kathanpallam",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "our-lady-of-mount-carmel-church-b-pallipatti-b-pallipatti",
-    "name_en": "Our Lady of Mount Carmel Church, B Pallipatti",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "b-pallipatti",
-    "locality_en": "B Pallipatti",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 11.94809,
-    "longitude": 78.2798,
-    "summary_en": "Our Lady of Mount Carmel Church, B Pallipatti is a church in Tamil Nadu, India.",
-    "historical_claim": "As an act of commemoration of the 100th anniversary of the apparition of Our Lady of Lourdes in 1958, Parish Priest Fr.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Mount_Carmel_Church%2C_B_Pallipatti",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "As an act of commemoration of the 100th anniversary of the apparition of Our Lady of Lourdes in 1958, Parish Priest Fr.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Mount_Carmel_Church%2C_B_Pallipatti",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-antony-s-church-sundampatti-sundampatti-krishnagiri",
-    "name_en": "St. Antony's Church, Sundampatti",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "sundampatti-krishnagiri",
-    "locality_en": "Sundampatti, Krishnagiri district",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 12.536463,
-    "longitude": 78.269463,
-    "summary_en": "St. Antony's Church, Sundampatti is a church in Tamil Nadu, India.",
-    "historical_claim": "Catholics settled in Sundampatti between 1930 and 1940.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Antony's_Church%2C_Sundampatti",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Catholics settled in Sundampatti between 1930 and 1940.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Antony's_Church%2C_Sundampatti",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -30933,25 +29138,6 @@
     "official_url": null
   },
   {
-    "slug": "shri-shanthinath-jain-shwetambar-mandir-chennai",
-    "name_en": "Shri Shanthinath Jain Shwetambar Mandir",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "chennai",
-    "locality_en": "Chennai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 12.930313,
-    "longitude": 80.116194,
-    "summary_en": "Shri Shanthinath Jain Shwetambar Mandir is an urban Hindu temple dedicated to Hindu Deities in Chennai, Tamil Nadu.",
-    "historical_claim": "Mapped urban Hindu temple in Chennai, Tamil Nadu verified via OpenStreetMap (way/354741855).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/354741855",
-    "official_url": null
-  },
-  {
     "slug": "sri-vembuli-amman-temple-chennai",
     "name_en": "Sri Vembuli Amman Temple",
     "name_local": "ஸ்ரீ வெம்புலி அம்மன் கோயில்",
@@ -32708,8 +30894,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.83214,
@@ -32754,8 +30940,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.836179,
@@ -32811,8 +30997,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.831765,
@@ -32830,8 +31016,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.831935,
@@ -32876,8 +31062,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.834976,
@@ -32960,8 +31146,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.828261,
@@ -32979,8 +31165,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.822511,
@@ -33446,8 +31632,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.83389,
@@ -33484,8 +31670,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.82278,
@@ -33636,8 +31822,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.80868,
@@ -33712,8 +31898,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.81014,
@@ -33777,8 +31963,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.82472,
@@ -33870,8 +32056,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.82472,
@@ -33889,8 +32075,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.82361,
@@ -33908,8 +32094,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.81746,
@@ -34049,8 +32235,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.8106,
@@ -34243,7 +32429,7 @@
   {
     "slug": "melmaruvathur-amman-temple-kanchipuram",
     "name_en": "Melmaruvathur Amman Temple",
-    "name_local": null,
+    "name_local": "காஞ்சிபுரம் காமாட்சியம்மன் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
@@ -34301,8 +32487,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.83108,
@@ -34507,8 +32693,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.82057,
@@ -34599,8 +32785,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.84033,
@@ -34618,8 +32804,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.84066,
@@ -34767,8 +32953,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.83278,
@@ -34969,7 +33155,7 @@
   {
     "slug": "sree-selva-vinayakar-temple-kanchipuram",
     "name_en": "Sree Selva Vinayakar Temple",
-    "name_local": null,
+    "name_local": "திருவேளுக்கை அழகிய சிங்க பெருமாள் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
@@ -35034,7 +33220,7 @@
   {
     "slug": "venkatesa-perumal-street-kanchipuram",
     "name_en": "Venkatesa Perumal Street",
-    "name_local": null,
+    "name_local": "திருவெக்கா",
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
@@ -36273,8 +34459,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.815715,
@@ -36330,8 +34516,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.813664,
@@ -36848,8 +35034,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "madurai",
     "locality_en": "Madurai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 9.910048,
@@ -37391,25 +35577,6 @@
     ]
   },
   {
-    "slug": "jain-temple-coimbatore",
-    "name_en": "JAIN TEMPLE",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "coimbatore",
-    "locality_en": "Coimbatore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 10.992764,
-    "longitude": 76.959053,
-    "summary_en": "JAIN TEMPLE is an urban Hindu temple dedicated to Hindu Deities in Coimbatore, Tamil Nadu.",
-    "historical_claim": "Mapped urban Hindu temple in Coimbatore, Tamil Nadu verified via OpenStreetMap (node/1474803272).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/1474803272",
-    "official_url": null
-  },
-  {
     "slug": "kanika-vysial-temple-coimbatore",
     "name_en": "Kanika Vysial Temple",
     "name_local": "ஸ்ரீ வாசவி கன்னிகா பரமேஸ்வரி அம்மன் கோயில்",
@@ -37688,8 +35855,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "coimbatore",
     "locality_en": "Coimbatore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.023021,
@@ -37835,8 +36002,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "coimbatore",
     "locality_en": "Coimbatore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.020775,
@@ -37854,8 +36021,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "coimbatore",
     "locality_en": "Coimbatore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.017423,
@@ -38209,8 +36376,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "coimbatore",
     "locality_en": "Coimbatore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.019227,
@@ -38312,8 +36479,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "coimbatore",
     "locality_en": "Coimbatore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.081206,
@@ -39014,25 +37181,6 @@
     ]
   },
   {
-    "slug": "st-mary-cathedral-thanjavur",
-    "name_en": "St. Mary Cathedral",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "thanjavur",
-    "locality_en": "Kumbakonam",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 10.956486,
-    "longitude": 79.388099,
-    "summary_en": "St. Mary Cathedral is an urban Hindu temple dedicated to Hindu Deities in Kumbakonam, Tamil Nadu.",
-    "historical_claim": "Mapped urban Hindu temple in Kumbakonam, Tamil Nadu verified via OpenStreetMap (node/2356058344).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/2356058344",
-    "official_url": null
-  },
-  {
     "slug": "shri-prasanna-venkatesa-perumal-temple-thanjavur",
     "name_en": "Shri Prasanna Venkatesa Perumal Temple",
     "name_local": null,
@@ -39115,8 +37263,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Kumbakonam",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.969505,
@@ -39210,8 +37358,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Kumbakonam",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.897904,
@@ -39267,8 +37415,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Kumbakonam",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.923853,
@@ -39417,8 +37565,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Kumbakonam",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.967673,
@@ -39470,7 +37618,7 @@
   {
     "slug": "mangalambike-temple-thanjavur",
     "name_en": "Mangalambike Temple",
-    "name_local": null,
+    "name_local": "திருமங்கலக்குடி பிராணநாதேசுவரர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Kumbakonam",
@@ -39558,8 +37706,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Kumbakonam",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.993076,
@@ -39577,8 +37725,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tirunelveli",
     "locality_en": "Tirunelveli",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.699189,
@@ -40095,8 +38243,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tirunelveli",
     "locality_en": "Tirunelveli",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.709371,
@@ -40114,8 +38262,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tirunelveli",
     "locality_en": "Tirunelveli",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.710833,
@@ -40725,8 +38873,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "salem",
     "locality_en": "Salem",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.671501,
@@ -40923,8 +39071,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Thanjavur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.773502,
@@ -41110,8 +39258,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Thanjavur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.872075,
@@ -42533,8 +40681,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Brahmapureeswarar_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "93299b90612ec167695d089a1b8a5e9150a25c185874b1950fd2c30ed24f39c7"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Brahmapureeswarar_Temple",
+        "quote": "Open: 5:30 AM – 1:00 PM, 4:00 PM – 8:00 PM",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "Open: 5:30 AM – 1:00 PM, 4:00 PM – 8:00 PM"
   },
   {
     "slug": "valliyur-subramanya-swamy-temple-tirunelveli",
@@ -42748,8 +40903,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Prathyangira_Devi_Temple,_Shollinganallur",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "74aff27830cefbc4acb86348bd73a016285b022a5a5ecc375d2a118894cea341"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Prathyangira_Devi_Temple,_Shollinganallur",
+        "quote": "Timing: 8 am - 12 pm and 4 pm - 7:45 pm on weekdays, Sunday from 8 am - 1 pm and 4 pm to 8:30 pm (Only on Ammavasai).",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "Timing: 8 am - 12 pm and 4 pm - 7:45 pm on weekdays, Sunday from 8 am - 1 pm and 4 pm to 8:30 pm (Only on Ammavasai)."
   },
   {
     "slug": "putlur-angala-parameshwari-amman-temple",
@@ -45565,7 +43727,7 @@
     "historical_claim": "Structures, buildings, and sculptures were built by excavating rock.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Kondarangi_Hills",
-    "official_url": null,
+    "official_url": "https://www.kondarangihills.com",
     "evidence": [
       {
         "field": "historical_claim",
@@ -49354,7 +47516,7 @@
   {
     "slug": "sathyamurthi-perumal-temple-thirumayam",
     "name_en": "Sathyamurthi Perumal Temple, Thirumayam",
-    "name_local": null,
+    "name_local": "திருமயம் சத்திய மூர்த்தி பெருமாள் கோவில்",
     "state_slug": "tamil-nadu",
     "district_slug": "pudukkottai",
     "locality_en": "Thirumayam",
@@ -49381,7 +47543,7 @@
   {
     "slug": "ashtamsa-varadha-anjaneyar-temple-peelamedu",
     "name_en": "Ashtamsa Varadha Anjaneyar Temple",
-    "name_local": null,
+    "name_local": "அஷ்டம்ச வரத ஆஞ்சநேயர் கோவில்",
     "state_slug": "tamil-nadu",
     "district_slug": "coimbatore",
     "locality_en": "Peelamedu, Coimbatore",
@@ -49392,10 +47554,18 @@
     "latitude": 11.0211,
     "longitude": 76.9969,
     "summary_en": "Located in Peelamedu, Coimbatore, this west-facing Hanuman temple enshrines a Salagrama stone idol decorated in distinct alankaram styles each day.",
-    "historical_claim": null,
+    "historical_claim": "Sri Ashtamsa Varadha Anjaneyar Temple is a Hindu temple dedicated to Hanuman located in Peelamedu, Coimbatore, Tamil Nadu, India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Ashtamsa_Varadha_Anjaneyar_Temple",
-    "official_url": null
+    "official_url": "http://www.avaalankarams.com/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Ashtamsa_Varadha_Anjaneyar_Temple",
+        "quote": "Sri Ashtamsa Varadha Anjaneyar Temple is a Hindu temple dedicated to Hanuman located in Peelamedu, Coimbatore, Tamil Nadu, India.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "theneeswarar-temple-vellalore",
@@ -49430,10 +47600,18 @@
     "latitude": 8.611944,
     "longitude": 77.971944,
     "summary_en": "Standing adjacent to the Devapiran shrine in Thirutholavallimangalam, this Nava Tirupati temple in Thoothukudi district is dedicated to Vishnu as Aravindalochanar and features a flat rajagopuram.",
-    "historical_claim": null,
+    "historical_claim": "Irattai Tirupati Temples refer to two temples of the Nava Tirupati, namely, the Devapiran temple and Aravindalochanar temple, which are dedicated to Vishnu.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Aravindalochanar_temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Aravindalochanar_temple",
+        "quote": "Irattai Tirupati Temples refer to two temples of the Nava Tirupati, namely, the Devapiran temple and Aravindalochanar temple, which are dedicated to Vishnu.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "thiruvaragunamangai-perumal-temple-natham",
@@ -49457,7 +47635,7 @@
   {
     "slug": "pasupatheeswarar-temple-aavoor",
     "name_en": "Pasupatheeswarar Temple, Aavoor",
-    "name_local": null,
+    "name_local": "ஆவூர் பசுபதீசுவரர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Aavoor",
@@ -49511,7 +47689,7 @@
   {
     "slug": "govindaraja-perumal-temple-chidambaram",
     "name_en": "Govindaraja Perumal Temple, Chidambaram",
-    "name_local": null,
+    "name_local": "சிதம்பரம் திருச்சித்ரகூடம் கோவிந்தராஜன் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "cuddalore",
     "locality_en": "Chidambaram",
@@ -49592,7 +47770,7 @@
   {
     "slug": "someswarar-temple-kumbakonam",
     "name_en": "Someswarar Temple, Kumbakonam",
-    "name_local": null,
+    "name_local": "கும்பகோணம் சோமேசர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Kumbakonam",
@@ -49619,7 +47797,7 @@
   {
     "slug": "moovar-koil-kodumbalur",
     "name_en": "Moovar Koil, Kodumbalur",
-    "name_local": null,
+    "name_local": "மூவர் கோயில், கொடும்பாளூர்",
     "state_slug": "tamil-nadu",
     "district_slug": "pudukkottai",
     "locality_en": "Kodumbalur",
@@ -49727,7 +47905,7 @@
   {
     "slug": "soundararajaperumal-temple-nagapattinam",
     "name_en": "Soundararajaperumal Temple, Nagapattinam",
-    "name_local": null,
+    "name_local": "திருநாகை சவுந்தரராஜப்பெருமாள் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "nagapattinam",
     "locality_en": "Nagapattinam",
@@ -49781,7 +47959,7 @@
   {
     "slug": "shore-temple-mamallapuram",
     "name_en": "Shore Temple",
-    "name_local": null,
+    "name_local": "மாமல்லபுரம் கடற்கரைக் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "chengalpattu",
     "locality_en": "Mamallapuram",
@@ -49862,7 +48040,7 @@
   {
     "slug": "mahishasuramardini-mandapa-mamallapuram",
     "name_en": "Mahishasuramardini Mandapa",
-    "name_local": null,
+    "name_local": "மகிடாசுரமர்த்தினி மண்டபம், மாமல்லபுரம்",
     "state_slug": "tamil-nadu",
     "district_slug": "chengalpattu",
     "locality_en": "Mamallapuram",
@@ -49943,7 +48121,7 @@
   {
     "slug": "chokkeeswarar-temple-kanchipuram",
     "name_en": "Chokkeeswarar Temple",
-    "name_local": null,
+    "name_local": "காஞ்சிபுரம் சொக்கீசுவரர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
@@ -50008,10 +48186,18 @@
     "latitude": 10.863333,
     "longitude": 79.722222,
     "summary_en": "Located in Thiruchengattankudi in Nagapattinam district, this Shiva temple is widely noted for its human-headed Ganesha shrine and a secondary shrine housing the Vatapi Ganapati icon.",
-    "historical_claim": null,
+    "historical_claim": "Uthrapathiswaraswamy Temple is a Hindu temple in Tiruchenkattankudi in Nagapattinam district in the Tamil Nadu state of India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Uthrapathiswaraswamy_Temple",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Uthrapathiswaraswamy_Temple",
+        "quote": "Uthrapathiswaraswamy Temple is a Hindu temple in Tiruchenkattankudi in Nagapattinam district in the Tamil Nadu state of India.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "thiruchsemponsey-thirunangur",
@@ -50070,7 +48256,7 @@
   {
     "slug": "avinashi-karivarataraja-perumal-temple",
     "name_en": "Avinashi Karivarataraja Perumal Temple",
-    "name_local": null,
+    "name_local": "அவிநாசி கரிவரதராஜப் பெருமாள் திருக்கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "tiruppur",
     "locality_en": "Avinashi",
@@ -50089,7 +48275,7 @@
   {
     "slug": "madanagopala-swamy-temple-madurai",
     "name_en": "Madanagopala Swamy Temple",
-    "name_local": null,
+    "name_local": "மதனகோபால சுவாமி கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "madurai",
     "locality_en": "Madurai",
@@ -50108,7 +48294,7 @@
   {
     "slug": "kalatheeswarar-temple-uthamapalayam",
     "name_en": "Kalatheeswarar Temple, Uthamapalayam",
-    "name_local": null,
+    "name_local": "காளாத்தீஸ்வரர் கோவில், உத்தமபாளையம்",
     "state_slug": "tamil-nadu",
     "district_slug": "theni",
     "locality_en": "Uthamapalayam",
@@ -50165,7 +48351,7 @@
   {
     "slug": "parakkalakottai-pothu-aavudayar-temple",
     "name_en": "Parakkalakottai Pothu Aavudayar Temple",
-    "name_local": null,
+    "name_local": "பரக்கலக்கோட்டை பொதுவுடையார் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Parakkalakottai",
@@ -50203,7 +48389,7 @@
   {
     "slug": "thanthoneeswarar-temple-pudukkottai",
     "name_en": "Thanthoneeswarar Temple",
-    "name_local": null,
+    "name_local": "தான்தோன்றீஸ்வரர் கோவில்",
     "state_slug": "tamil-nadu",
     "district_slug": "pudukkottai",
     "locality_en": "Pudukkottai",
@@ -50222,7 +48408,7 @@
   {
     "slug": "kumbakonam-mookambikai-temple",
     "name_en": "Kumbakonam Mookambikai Temple",
-    "name_local": null,
+    "name_local": "கும்பகோணம் மூகாம்பிகை கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Kumbakonam",
@@ -50241,7 +48427,7 @@
   {
     "slug": "airavatesa-temple-darasuram",
     "name_en": "Airavatesa Temple, Darasuram",
-    "name_local": null,
+    "name_local": "காஞ்சிபுரம் ஐராவதேசர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Darasuram",
@@ -50260,7 +48446,7 @@
   {
     "slug": "lokanatha-perumal-temple-thirukannankudi",
     "name_en": "Lokanatha Perumal Temple",
-    "name_local": null,
+    "name_local": "திருக்கண்ணங்குடி",
     "state_slug": "tamil-nadu",
     "district_slug": "nagapattinam",
     "locality_en": "Thirukannankudi",
@@ -50279,7 +48465,7 @@
   {
     "slug": "hosur-kalikambal-kamateshwarar-temple",
     "name_en": "Hosur Kalikambal Kamateshwarar Temple",
-    "name_local": null,
+    "name_local": "ஒசூர் காளிகாம்பாள் காமாட்சீசுவரர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "krishnagiri",
     "locality_en": "Hosur",
@@ -50298,7 +48484,7 @@
   {
     "slug": "thanjavur-vettai-maarka-sanjeevi-anjaneyar-temple",
     "name_en": "Thanjavur Vettai Maarka Sanjeevi Anjaneyar Temple",
-    "name_local": null,
+    "name_local": "தஞ்சாவூர் வேட்டைமார்க்க சஞ்சீவி ஆஞ்சநேயர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Thanjavur",
@@ -50317,7 +48503,7 @@
   {
     "slug": "dharmapuri-sitaramadasa-anjaneya-temple",
     "name_en": "Dharmapuri Sitaramadasa Anjaneya Temple",
-    "name_local": null,
+    "name_local": "தருமபுரி சீதாராமதாச ஆஞ்சநேயர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "dharmapuri",
     "locality_en": "Dharmapuri",
@@ -50336,7 +48522,7 @@
   {
     "slug": "thanjavur-manikundra-perumal-temple",
     "name_en": "Thanjavur Manikundra Perumal Temple",
-    "name_local": null,
+    "name_local": "தஞ்சாவூர் மணிகுன்றப்பெருமாள் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Thanjavur",
@@ -50355,7 +48541,7 @@
   {
     "slug": "thavaleswarar-temple-kanchipuram",
     "name_en": "Thavaleswarar Temple",
-    "name_local": null,
+    "name_local": "காஞ்சிபுரம் தவளேசுவரர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
@@ -50374,7 +48560,7 @@
   {
     "slug": "kanchipuram-amareswarar-temple",
     "name_en": "Kanchipuram Amareswarar Temple",
-    "name_local": null,
+    "name_local": "காஞ்சிபுரம் அமரேசுவரர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
@@ -50393,7 +48579,7 @@
   {
     "slug": "piravatheeswarar-temple-kanchipuram",
     "name_en": "Piravatheeswarar Temple, Kanchipuram",
-    "name_local": null,
+    "name_local": "காஞ்சிபுரம் பிறவாதீசுவரர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
@@ -50431,7 +48617,7 @@
   {
     "slug": "tiruvottiyur-agatheeswarar-temple-chennai",
     "name_en": "Tiruvottiyur Agatheeswarar Temple",
-    "name_local": null,
+    "name_local": "திருவொற்றியூர் அகத்தீசுவரர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "chennai",
     "locality_en": "Tiruvottiyur, Chennai",
@@ -50697,8 +48883,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thiruvarur",
     "locality_en": "Thiruvarur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "standard",
     "latitude": 10.965335,
@@ -50921,8 +49107,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "karur",
     "locality_en": "Karur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "standard",
     "latitude": 10.960707,
@@ -51033,8 +49219,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Thanjavur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "standard",
     "latitude": 10.880944,
@@ -51089,8 +49275,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "chengalpattu",
     "locality_en": "Thirukazhukundram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "hill",
     "prominence": "standard",
     "latitude": 12.609975,
@@ -51174,8 +49360,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thoothukkudi",
     "locality_en": "Thoothukkudi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.496167,
@@ -51421,8 +49607,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "pudukkottai",
     "locality_en": "Pudukkottai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.180245,
@@ -51507,7 +49693,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/5626065982",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/5626065982",
+        "quote": "name Ambareesha Varadaraajar Temple opening_hours Mo-Su 05:30-08:30",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ],
+    "opening_hours": "Mo-Su 05:30-08:30"
   },
   {
     "slug": "amman-koil-thiruvallur-5225870538",
@@ -51592,8 +49787,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "cuddalore",
     "locality_en": "Kurinjippadi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.559541,
@@ -51602,7 +49797,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/way/675479489",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/way/675479489",
+        "quote": "name Ananda Vinayagar Temple opening_hours Mo-Su 08:00-22:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ],
+    "opening_hours": "Mo-Su 08:00-22:00"
   },
   {
     "slug": "anandeeswaran-koil-cuddalore-14491556419",
@@ -51649,8 +49853,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanyakumari",
     "locality_en": "Kanyakumari",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.173758,
@@ -51858,8 +50062,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "pudukkottai",
     "locality_en": "Pudukkottai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 9.922791,
@@ -51877,8 +50081,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "krishnagiri",
     "locality_en": "Krishnagiri",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.598489,
@@ -51896,8 +50100,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "namakkal",
     "locality_en": "Namakkal",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.078947,
@@ -51915,8 +50119,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thanjavur",
     "locality_en": "Ayyampettai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.896498,
@@ -51934,8 +50138,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruvannamalai",
     "locality_en": "Tiruvannamalai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.384509,
@@ -52029,8 +50233,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanyakumari",
     "locality_en": "Kanyakumari",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.13088,
@@ -52371,8 +50575,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruchirappalli",
     "locality_en": "Tiruchirappalli",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.854186,
@@ -52485,8 +50689,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanyakumari",
     "locality_en": "Kanyakumari",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.099292,
@@ -52628,7 +50832,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/5420189726",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/5420189726",
+        "quote": "name Arulmigu Nallakumaraswamy Temple opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ],
+    "opening_hours": "24/7"
   },
   {
     "slug": "arulmigu-nambunayakiyamman-temple-ramanathapuram-364896309",
@@ -52656,8 +50869,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruchirappalli",
     "locality_en": "Tiruchirappalli",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.851363,
@@ -52675,8 +50888,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tenkasi",
     "locality_en": "Tenkasi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Narasimha",
+    "tradition": "narasimha",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.781646,
@@ -52704,7 +50917,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/way/549334625",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/way/549334625",
+        "quote": "name Arulmigu Navaneetha Krishna Swamy Temple name:ta அருள்மிகு நவநீத கிருஷ்ண சுவாமி திருக்கோயில் opening_hours Mo-Su 05:00-08:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ],
+    "opening_hours": "Mo-Su 05:00-08:00"
   },
   {
     "slug": "arulmigu-neelamega-perumal-temple-karur-409317572",
@@ -52856,7 +51078,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/way/158788146",
-    "official_url": "https://sankarankovil.com/"
+    "official_url": "https://sankarankovil.com/",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/way/158788146",
+        "quote": "name Arulmigu Sankaranarayana Swamy Temple name:ta சங்கர நாராயண சாமி கோயி opening_hours Mo-Su 05:00-12:30; Mo-Su 16:00-21:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ],
+    "opening_hours": "Mo-Su 05:00-12:30; Mo-Su 16:00-21:00"
   },
   {
     "slug": "arulmigu-somanatheeswarar-temple-thiruvallur-14323001394",
@@ -52865,8 +51096,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thiruvallur",
     "locality_en": "Veliagaram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "rural",
     "prominence": "local",
     "latitude": 13.330269,
@@ -52998,8 +51229,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tenkasi",
     "locality_en": "Tenkasi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.867684,
@@ -53236,7 +51467,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/9743031323",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/9743031323",
+        "quote": "name Arulmigu Sri Thiru Karuththeeswarar Sametha Alagammal temple name:ta அருள்மிகு ஶ்ரீ திரு கருத்தீஸ்வரர் சமேத அழகம்மாள் திருக்கோவில் opening_hours 10:00-11:00,18:00-19:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ],
+    "opening_hours": "10:00-11:00,18:00-19:00"
   },
   {
     "slug": "arulmigu-sri-varadaraja-perumal-temple-dindigul-12290241611",
@@ -53369,7 +51609,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/way/202371907",
-    "official_url": "https://panpolikumaran.hrce.tn.gov.in/hrcehome/index_temple.php?tid=37836"
+    "official_url": "https://panpolikumaran.hrce.tn.gov.in/hrcehome/index_temple.php?tid=37836",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/way/202371907",
+        "quote": "name Arulmigu Thirumalai Kumaraswamy Temple name:en Arulmigu Thirumalai Kumaraswamy Temple name:ml തിരുമല കുമാരസ്വാമി ക്ഷേത്രം name:ta திருமலை குமாரசாமி கோயில் opening_hours Mo-Su 06:00-13:30, 16:30-20:15",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ],
+    "opening_hours": "Mo-Su 06:00-13:30, 16:30-20:15"
   },
   {
     "slug": "arulmigu-thirumalleeswarar-temple-thiruvallur-14321069026",
@@ -53454,8 +51703,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tenkasi",
     "locality_en": "Tenkasi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Subrahmanya",
+    "tradition": "kaumara",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.914794,
@@ -54024,8 +52273,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kancheepuram",
     "locality_en": "Kancheepuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.845437,
@@ -54191,7 +52440,7 @@
   {
     "slug": "bujangeswarar-temple-namakkal-9430755903",
     "name_en": "Bujangeswarar Temple",
-    "name_local": null,
+    "name_local": "புஜங்கேஸ்வரர் கோவில்",
     "state_slug": "tamil-nadu",
     "district_slug": "namakkal",
     "locality_en": "Namakkal",
@@ -54879,8 +53128,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "dindigul",
     "locality_en": "Dindigul",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.363104,
@@ -54898,8 +53147,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "krishnagiri",
     "locality_en": "Krishnagiri",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.748423,
@@ -54993,8 +53242,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thiruvallur",
     "locality_en": "Edikkapettai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "river",
     "prominence": "local",
     "latitude": 13.335375,
@@ -55559,7 +53808,7 @@
   {
     "slug": "kaatu-nachiyaramman-temple-sivaganga-815415911",
     "name_en": "Kaatu Nachiyaramman Temple",
-    "name_local": null,
+    "name_local": "காட்டு நாச்சியாரம்மன் கோவில்",
     "state_slug": "tamil-nadu",
     "district_slug": "sivaganga",
     "locality_en": "Sivaganga",
@@ -55734,8 +53983,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tenkasi",
     "locality_en": "Tenkasi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.852538,
@@ -55920,7 +54169,7 @@
   {
     "slug": "kallukuzhi-anjaneyar-temple-tiruchirappalli-375657263",
     "name_en": "Kallukuzhi Anjaneyar Temple",
-    "name_local": null,
+    "name_local": "கல்லுக்குழி ஆஞ்சநேயர் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "tiruchirappalli",
     "locality_en": "Tiruchirappalli",
@@ -56000,8 +54249,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "pudukkottai",
     "locality_en": "Pudukkottai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Rama",
+    "tradition": "rama",
     "setting": "town",
     "prominence": "local",
     "latitude": 9.92178,
@@ -56304,8 +54553,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "sivaganga",
     "locality_en": "Sivaganga",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.144687,
@@ -56361,8 +54610,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thiruvallur",
     "locality_en": "Thiruvallur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 13.118946,
@@ -56589,8 +54838,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "cuddalore",
     "locality_en": "Cuddalore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.606267,
@@ -56741,8 +54990,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "chengalpattu",
     "locality_en": "Chengalpattu",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.698091,
@@ -56760,8 +55009,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruppur",
     "locality_en": "Tiruppur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.483875,
@@ -56908,7 +55157,7 @@
   {
     "slug": "kulumayi-amman-temple-tiruchirappalli-12298329914",
     "name_en": "Kulumayi Amman temple",
-    "name_local": null,
+    "name_local": "குழமாயி அம்மன் கோயில்",
     "state_slug": "tamil-nadu",
     "district_slug": "tiruchirappalli",
     "locality_en": "Tiruchirappalli",
@@ -57425,8 +55674,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "coimbatore",
     "locality_en": "Coimbatore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.203033,
@@ -57435,7 +55684,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/1470920876",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/1470920876",
+        "quote": "name Madhampalayam Vinayagar Temple name:ta கற்பக விநாயகர் கோயில் opening_hours Mo-Su 06:30-20:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ],
+    "opening_hours": "Mo-Su 06:30-20:00"
   },
   {
     "slug": "madheshwaran-temple-coimbatore-5069217150",
@@ -57710,8 +55968,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "coimbatore",
     "locality_en": "Coimbatore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Subrahmanya",
+    "tradition": "kaumara",
     "setting": "hill",
     "prominence": "local",
     "latitude": 10.829095,
@@ -57782,7 +56040,7 @@
   {
     "slug": "manthai-karuppu-kovil-pudhupatty-madurai-9381281247",
     "name_en": "Manthai Karuppu Kovil, Pudhupatty",
-    "name_local": null,
+    "name_local": "மந்தை கருப்பு கோவில், புதுப்பட்டி",
     "state_slug": "tamil-nadu",
     "district_slug": "madurai",
     "locality_en": "வீரத்தின் அடையாளம் புதுப்பட்டி",
@@ -57862,8 +56120,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kallakurichi",
     "locality_en": "Kallakurichi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.741632,
@@ -57881,8 +56139,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "karur",
     "locality_en": "Karur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.96408,
@@ -57900,8 +56158,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "pudukkottai",
     "locality_en": "Pudukkottai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.509559,
@@ -57919,8 +56177,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "salem",
     "locality_en": "Salem",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.652042,
@@ -57938,8 +56196,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "virudhunagar",
     "locality_en": "Virudhunagar",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 9.599082,
@@ -57957,8 +56215,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "dharmapuri",
     "locality_en": "Dharmapuri",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.3235,
@@ -57976,8 +56234,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "erode",
     "locality_en": "Erode",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.245565,
@@ -57995,8 +56253,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "krishnagiri",
     "locality_en": "Denkanikottai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.529923,
@@ -58014,8 +56272,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "pudukkottai",
     "locality_en": "Pudukkottai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.593355,
@@ -58033,8 +56291,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruppur",
     "locality_en": "Tiruppur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.588452,
@@ -58052,8 +56310,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "virudhunagar",
     "locality_en": "Virudhunagar",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 9.450875,
@@ -58299,8 +56557,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "pudukkottai",
     "locality_en": "Pudukkottai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.178884,
@@ -58337,8 +56595,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "namakkal",
     "locality_en": "Namakkal",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.438736,
@@ -58622,8 +56880,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "viluppuram",
     "locality_en": "Viluppuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Subrahmanya",
+    "tradition": "kaumara",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.252255,
@@ -58641,8 +56899,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thiruvallur",
     "locality_en": "Thiruvallur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Subrahmanya",
+    "tradition": "kaumara",
     "setting": "town",
     "prominence": "local",
     "latitude": 13.358126,
@@ -59017,7 +57275,7 @@
   {
     "slug": "nachiapuram-shiva-temple-sivaganga-815415908",
     "name_en": "Nachiapuram Shiva Temple",
-    "name_local": null,
+    "name_local": "நாச்சியாபுரம் சிவன் கோவில்",
     "state_slug": "tamil-nadu",
     "district_slug": "sivaganga",
     "locality_en": "Sivaganga",
@@ -59036,7 +57294,7 @@
   {
     "slug": "nachiyaramman-temple-sivaganga-815415898",
     "name_en": "Nachiyaramman Temple",
-    "name_local": null,
+    "name_local": "நாச்சியாரம்மன் கோவில்",
     "state_slug": "tamil-nadu",
     "district_slug": "sivaganga",
     "locality_en": "Sivaganga",
@@ -59131,7 +57389,7 @@
   {
     "slug": "nalla-pulli-amman-temple-salem-306349075",
     "name_en": "Nalla Pulli Amman Temple",
-    "name_local": null,
+    "name_local": "நல்லபுள்ளி அம்மன் கோவில்",
     "state_slug": "tamil-nadu",
     "district_slug": "salem",
     "locality_en": "Tiruchengode taluk",
@@ -59325,8 +57583,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruppur",
     "locality_en": "Tiruppur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.052134,
@@ -60522,8 +58780,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "coimbatore",
     "locality_en": "Ambarampalayam",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.636302,
@@ -60579,8 +58837,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "ariyalur",
     "locality_en": "Ariyalur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.189827,
@@ -60693,8 +58951,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanyakumari",
     "locality_en": "Thingal Nagar",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.201397,
@@ -60712,8 +58970,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "dharmapuri",
     "locality_en": "Dharmapuri",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.112684,
@@ -60750,8 +59008,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "ranipet",
     "locality_en": "Tiruttani",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Rama",
+    "tradition": "rama",
     "setting": "town",
     "prominence": "local",
     "latitude": 13.134322,
@@ -60769,8 +59027,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "coimbatore",
     "locality_en": "Zamin Uthukuli",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Rama",
+    "tradition": "rama",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.651134,
@@ -60788,8 +59046,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "dindigul",
     "locality_en": "Dindigul",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Rama",
+    "tradition": "rama",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.282454,
@@ -60807,8 +59065,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "krishnagiri",
     "locality_en": "Krishnagiri",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Rama",
+    "tradition": "rama",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.631315,
@@ -60978,8 +59236,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruppur",
     "locality_en": "Tiruppur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.04037,
@@ -61016,8 +59274,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "erode",
     "locality_en": "Erode",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.344172,
@@ -61035,8 +59293,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "dharmapuri",
     "locality_en": "Dharmapuri",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.128646,
@@ -61339,8 +59597,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruchirappalli",
     "locality_en": "Tiruchirappalli",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.814169,
@@ -61377,8 +59635,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kancheepuram",
     "locality_en": "Kancheepuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.80715,
@@ -61396,8 +59654,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruppur",
     "locality_en": "Tiruppur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.089998,
@@ -61506,7 +59764,7 @@
   {
     "slug": "sennakesava-perumal-temple-dharmapuri-12958792140",
     "name_en": "Sennakesava Perumal Temple",
-    "name_local": null,
+    "name_local": "ஶ்ரீ சென்னகேசவ பெருமாள் கோவில்",
     "state_slug": "tamil-nadu",
     "district_slug": "dharmapuri",
     "locality_en": "Dharmapuri",
@@ -61529,8 +59787,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thiruvarur",
     "locality_en": "Thiruvarur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.859054,
@@ -61814,8 +60072,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "chengalpattu",
     "locality_en": "Chengalpattu",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.807402,
@@ -61871,8 +60129,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruppur",
     "locality_en": "Tiruppur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.077208,
@@ -61928,8 +60186,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "namakkal",
     "locality_en": "Namakkal",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.382368,
@@ -61985,8 +60243,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "krishnagiri",
     "locality_en": "Krishnagiri",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.546872,
@@ -62004,8 +60262,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "nagapattinam",
     "locality_en": "Nagapattinam",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.451951,
@@ -62023,8 +60281,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "viluppuram",
     "locality_en": "Viluppuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.277565,
@@ -62061,8 +60319,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "nagapattinam",
     "locality_en": "Nagapattinam",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.338659,
@@ -62213,8 +60471,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "chengalpattu",
     "locality_en": "Chengalpattu",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.69414,
@@ -62232,8 +60490,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "namakkal",
     "locality_en": "Namakkal",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Subrahmanya",
+    "tradition": "kaumara",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.428631,
@@ -62251,8 +60509,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanyakumari",
     "locality_en": "Kanyakumari",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.135229,
@@ -62308,8 +60566,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "cuddalore",
     "locality_en": "Cuddalore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.725491,
@@ -62346,8 +60604,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanyakumari",
     "locality_en": "Eraniel",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.205453,
@@ -62422,8 +60680,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "erode",
     "locality_en": "Erode",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.244388,
@@ -62441,8 +60699,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kanyakumari",
     "locality_en": "Eraniel",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.204291,
@@ -62612,8 +60870,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruvannamalai",
     "locality_en": "Tiruvannamalai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.74524,
@@ -62859,8 +61117,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thiruvallur",
     "locality_en": "Thiruvallur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 13.185724,
@@ -63045,7 +61303,7 @@
   {
     "slug": "sri-anantheesawarar-temple-krishnagiri-12347817601",
     "name_en": "Sri Anantheesawarar Temple",
-    "name_local": null,
+    "name_local": "ஸ்ரீ அனந்தீஸ்வரர் கோவில்",
     "state_slug": "tamil-nadu",
     "district_slug": "krishnagiri",
     "locality_en": "Chennasanthiram",
@@ -63496,7 +61754,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/12735836722",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/12735836722",
+        "quote": "name Sri Eganathar AnanthaValli Amman Temple, Kinnimangalam name:ta ஶ்ரீ ஏகநாதர் ஆனந்தவல்லி அம்மன் கோயில், கிண்ணிமங்கலம் opening_hours 07:00-12:00,17:00-20:30",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ],
+    "opening_hours": "07:00-12:00,17:00-20:30"
   },
   {
     "slug": "sri-ekambareswarar-temple-thiruvallur-254769307",
@@ -63562,8 +61829,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "ranipet",
     "locality_en": "Ranipet",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Subrahmanya",
+    "tradition": "kaumara",
     "setting": "hill",
     "prominence": "local",
     "latitude": 13.000993,
@@ -63591,7 +61858,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/way/1231120757",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/way/1231120757",
+        "quote": "name Sri Ilankaatu Mari Amman Temple opening_hours Mo-Su 06:00-12:00, 16:00-21:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ],
+    "opening_hours": "Mo-Su 06:00-12:00, 16:00-21:00"
   },
   {
     "slug": "sri-jothi-mouna-nirvana-swami-jeevasamadhi-dindigul-13015194703",
@@ -63733,8 +62009,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "krishnagiri",
     "locality_en": "Uthangarai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.291063,
@@ -63809,8 +62085,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "kancheepuram",
     "locality_en": "Kancheepuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 13.005429,
@@ -63919,7 +62195,7 @@
   {
     "slug": "sri-koppudayanayaki-amman-temple-sivaganga-380973542",
     "name_en": "Sri Koppudayanayaki Amman Temple",
-    "name_local": null,
+    "name_local": "ஸ்ரீ கொப்புடையநாயகி அம்மன் ஆலயம்",
     "state_slug": "tamil-nadu",
     "district_slug": "sivaganga",
     "locality_en": "Sivaganga",
@@ -63980,8 +62256,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "ranipet",
     "locality_en": "Walajapet",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.931573,
@@ -64208,8 +62484,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruvannamalai",
     "locality_en": "Tiruvannamalai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.437975,
@@ -64246,8 +62522,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "krishnagiri",
     "locality_en": "Krishnagiri",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.474069,
@@ -65063,8 +63339,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "virudhunagar",
     "locality_en": "Virudhunagar",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Rama",
+    "tradition": "rama",
     "setting": "town",
     "prominence": "local",
     "latitude": 9.591077,
@@ -65177,8 +63453,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "ramanathapuram",
     "locality_en": "Ramanathapuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 9.600896,
@@ -65234,8 +63510,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "ranipet",
     "locality_en": "Ranipet",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.932343,
@@ -65291,8 +63567,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "viluppuram",
     "locality_en": "Viluppuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.939492,
@@ -65310,8 +63586,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "cuddalore",
     "locality_en": "Cuddalore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.759945,
@@ -65481,8 +63757,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "pudukkottai",
     "locality_en": "Pudukkottai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.675889,
@@ -65576,8 +63852,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "chengalpattu",
     "locality_en": "Chengalpattu",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.694819,
@@ -65804,8 +64080,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "cuddalore",
     "locality_en": "Cuddalore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.729093,
@@ -65823,8 +64099,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thiruvallur",
     "locality_en": "Thiruvallur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": "town",
     "prominence": "local",
     "latitude": 13.271262,
@@ -65861,8 +64137,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tenkasi",
     "locality_en": "Tenkasi",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 8.972199,
@@ -65947,7 +64223,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/12270710419",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/12270710419",
+        "quote": "name Sri Venkateshwara Swamy Devasthanam Dakshina Tirupathi opening_hours Mo-Fr,Su 07:00-12:00,16:00-19:00; Sa 07:00-13:00,14:00-19:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ],
+    "opening_hours": "Mo-Fr,Su 07:00-12:00,16:00-19:00; Sa 07:00-13:00,14:00-19:00"
   },
   {
     "slug": "sri-vetri-vinayagar-temple-cuddalore-3835619724",
@@ -65956,8 +64241,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "cuddalore",
     "locality_en": "Cuddalore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.539306,
@@ -65975,8 +64260,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "cuddalore",
     "locality_en": "Cuddalore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.767786,
@@ -66032,8 +64317,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "ramanathapuram",
     "locality_en": "Ramanathapuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 9.528496,
@@ -66165,8 +64450,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "viluppuram",
     "locality_en": "Viluppuram",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Subrahmanya",
+    "tradition": "kaumara",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.007297,
@@ -66184,8 +64469,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "coimbatore",
     "locality_en": "Coimbatore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Subrahmanya",
+    "tradition": "kaumara",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.310686,
@@ -66764,7 +65049,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/way/472037533",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/way/472037533",
+        "quote": "name Uttamar Koil / Bhikshanaathar Koil name:ta உத்தமர் கோவில் / பிக்ஷநாதர் கோவில் opening_hours 5:30-21:30",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ],
+    "opening_hours": "5:30-21:30"
   },
   {
     "slug": "vadakku-pillaiyar-temple-alappiranthan-pudukkottai-1213549032",
@@ -66963,8 +65257,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "coimbatore",
     "locality_en": "Coimbatore",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 11.299145,
@@ -67058,8 +65352,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "thiruvallur",
     "locality_en": "Thiruvallur",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": "town",
     "prominence": "local",
     "latitude": 13.103963,
@@ -67153,8 +65447,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "sivaganga",
     "locality_en": "Sivaganga",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.073119,
@@ -67172,8 +65466,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "tiruchirappalli",
     "locality_en": "Tiruchirappalli",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 10.880004,
@@ -67453,7 +65747,7 @@
   {
     "slug": "vellanallampalayam-mariamman-temple-namakkal-9425132633",
     "name_en": "Vellanallampalayam - Mariamman Temple",
-    "name_local": null,
+    "name_local": "வெள்ளநல்லாம்பாளையம் - மாரியம்மன் கோவில்",
     "state_slug": "tamil-nadu",
     "district_slug": "namakkal",
     "locality_en": "Namakkal",
@@ -67472,7 +65766,7 @@
   {
     "slug": "vellanallampalayam-muniyappan-temple-namakkal-9430679878",
     "name_en": "Vellanallampalayam - Muniyappan Temple",
-    "name_local": null,
+    "name_local": "வெள்ளநல்லாம்பாளையம் - முனியப்பன் கோவில்",
     "state_slug": "tamil-nadu",
     "district_slug": "namakkal",
     "locality_en": "Namakkal",
@@ -67704,8 +65998,8 @@
     "state_slug": "tamil-nadu",
     "district_slug": "chengalpattu",
     "locality_en": "Urapkakam, Chennai",
-    "presiding_deity": "Hindu Deities",
-    "tradition": "smarta",
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": "town",
     "prominence": "local",
     "latitude": 12.870891,
