@@ -1,3 +1,11 @@
+# [1.10.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.9.0...v1.10.0) (2026-12-23)
+
+
+### Features
+
+* **data:** apply Wave 3 North & Northeast enrichments and scope cleanup ([#149](https://github.com/noumenallabs/BharatKshetra/issues/149)) ([4afe5c3](https://github.com/noumenallabs/BharatKshetra/commit/4afe5c36794870f1fffb1241e908e1f03783dd39))
+* **seeds:** apply wave 1 south india enrichments and scope cleanup ([#150](https://github.com/noumenallabs/BharatKshetra/issues/150)) ([378882e](https://github.com/noumenallabs/BharatKshetra/commit/378882e6bd2e62cf8f431f3151fc9ce29b6174a3))
+
 # [1.9.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.8.0...v1.9.0) (2026-12-22)
 
 
