@@ -342,6 +342,7 @@ export const DICTIONARY = {
   temple_directions: { en: "Directions", te: "మార్గం చూడండి" },
   temple_at_a_glance: { en: "At a glance", te: "సంక్షిప్త వివరాలు" },
   temple_label_deity: { en: "Deity", te: "దేవత" },
+  temple_label_tradition: { en: "Tradition", te: "సంప్రదాయం" },
   temple_label_district: { en: "District", te: "జిల్లా" },
   temple_label_setting: { en: "Setting", te: "నేపధ్యం" },
   temple_label_locality: { en: "Locality", te: "ప్రాంతం" },
@@ -396,7 +397,7 @@ export const DICTIONARY = {
     te: "తేదీలతో కూడిన ఆధారాలు ఇంకా నమోదు కాలేదు.",
   },
   temple_claims_empty: {
-    en: "No historical claims recorded yet.",
+    en: "The sources behind this temple’s history are not listed here yet.",
     te: "ఇంకా చారిత్రక ఆధారాలు నమోదు కాలేదు.",
   },
   temple_claim_fallback_heading: {

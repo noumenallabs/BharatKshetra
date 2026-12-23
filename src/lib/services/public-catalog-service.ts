@@ -1019,7 +1019,9 @@ export class PublicCatalogService {
         slug: d.slug,
         title: locale === "te" && d.nameTe ? d.nameTe : d.nameEn,
         titleTe: d.nameTe || undefined,
-        subtitle: `${d.code} District • ${d.stateName}`,
+        subtitle: [locale === "te" ? "జిల్లా" : "District", d.stateName]
+          .filter(Boolean)
+          .join(" • "),
         districtSlug: d.slug,
         districtName: d.nameEn,
         stateSlug: d.stateSlug,

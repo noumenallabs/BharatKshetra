@@ -170,4 +170,34 @@ test.describe("mobile sheet", () => {
     await page.keyboard.press("Escape");
     await expect.poll(top).toBeGreaterThan(peek - 20);
   });
+
+  test("filters can be tapped (the backdrop once sat above the sheet, so any tap closed it)", async ({ page }) => {
+    await page.goto(STATE);
+    await page.locator('button[aria-label^="Filters"]').first().click();
+    const dialog = page.getByRole("dialog", { name: "Filters" });
+    // A real tap at the chip's centre: it must land on the chip, not on the backdrop.
+    await dialog.locator("label", { hasText: "Shaiva" }).tap({ timeout: 5000 });
+    await expect(dialog).toBeVisible();
+    await expect(dialog.getByRole("checkbox", { name: /Shaiva/ })).toBeChecked();
+  });
+
+  test("picking a temple takes the map to it, with its buttons clear of the map tools", async ({ page }) => {
+    const closeTiles: string[] = [];
+    page.on("request", (r) => {
+      if (/\/api\/v1\/tiles\/1[2-6]\//.test(r.url())) closeTiles.push(r.url());
+    });
+    await page.goto(STATE);
+    await page.getByRole("button", { name: "Expand list" }).click();
+    await page.locator(".explore-sheet li button").first().click();
+    // Resizing the sheet for the card once cancelled the flight, so the map stayed at state zoom.
+    await expect.poll(() => closeTiles.length, { timeout: 15000 }).toBeGreaterThan(0);
+    const view = page.locator(".explore-sheet").getByText("View temple", { exact: true });
+    const box = (await view.boundingBox())!;
+    const width = page.viewportSize()!.width;
+    const covered = await page.evaluate(
+      ([x, y]) => !document.elementFromPoint(x, y)?.closest(".explore-sheet"),
+      [width - 40, box.y + box.height / 2]
+    );
+    expect(covered).toBe(false);
+  });
 });

@@ -64,6 +64,8 @@
   --color-canvas: var(--bk-paper);
   --color-surface: var(--bk-paper-raised);
   --color-surface-alt: var(--bk-paper-sunk);
+  /* Used by the saved, corrections and circuit pages; it was never defined, so those panels lost their fill. */
+  --color-surface-sunk: var(--bk-paper-sunk);
   --color-text-primary: var(--bk-ink);
   --color-text-secondary: var(--bk-ink-muted);
   --color-text-muted: var(--bk-ink-muted);

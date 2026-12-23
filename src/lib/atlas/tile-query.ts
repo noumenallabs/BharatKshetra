@@ -174,8 +174,20 @@ export function buildTileMvtQuery(
   // Snap to a zoom-scaled degree grid and keep the highest-prominence shrine per cell.
   // All filters run in the WHERE clause before DISTINCT ON so sparse matching shrines survive thinning.
   // At z >= 8, return every matching shrine in the tile with full detail.
+  // Coarser at country zoom: one pin per ~40 km cell keeps all-India readable (thousands of
+  // pins otherwise merge into a grey smear); detail returns as the reader zooms in.
   const gridSize =
-    z <= 4 ? 0.18 : z === 5 ? 0.09 : z === 6 ? 0.045 : z === 7 ? 0.02 : 0;
+    z <= 3
+      ? 0.7
+      : z === 4
+        ? 0.36
+        : z === 5
+          ? 0.18
+          : z === 6
+            ? 0.08
+            : z === 7
+              ? 0.03
+              : 0;
 
   if (gridSize > 0) {
     return sql<{ mvt: Buffer | null }>`
@@ -191,6 +203,7 @@ export function buildTileMvtQuery(
           t.canonical_slug,
           t.name_en,
           t.prominence,
+          t.point_accuracy,
           d.slug AS district_slug
         FROM temples t
         CROSS JOIN bounds
@@ -226,6 +239,7 @@ export function buildTileMvtQuery(
           c.canonical_slug,
           c.name_en,
           c.prominence,
+          c.point_accuracy,
           c.district_slug
         FROM candidates c
         CROSS JOIN bounds
