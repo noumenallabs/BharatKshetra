@@ -97,8 +97,15 @@
         "quote": "The almost 250 year old temple [ 3 ] was reportedly founded by Pandit Gajanan Prasad, a devoted follower of Lord Hanuman.",
         "source_url": "https://en.wikipedia.org/wiki/Camp_Hanuman_Temple",
         "retrieved_at": "2026-12-20T09:18:21Z"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Camp_Hanuman_Temple",
+        "quote": "The temple is open until 11:00 pm on Tuesdays and Saturdays, and until 9:00 pm on all other days.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open until 11:00 pm on Tuesdays and Saturdays, and until 9:00 pm on all other days."
   },
   {
     "slug": "swaminarayan-akshardham-gandhinagar",
@@ -754,7 +761,7 @@
     "historical_claim": "Vardayini Mata Temple ( Gujarati: વરદાયિની માતા મંદિર; Hindi: वरदायिनी माता मंदिर ) is situated at Rupal, Gandhinagar and is dedicated to Goddess Vardayini Mata.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Vardayini_Mata_Temple",
-    "official_url": null,
+    "official_url": "http://www.rupalnipalli.org",
     "evidence": [
       {
         "field": "historical_claim",
@@ -789,33 +796,6 @@
         "quote": "ગોપનાથ મહાદેવ ગુજરાતના અરવલ્લી જિલ્લાના બાયડ તાલુકાના અમોદરામાં આવેલું ભગવાન શિવનું મંદિર છે.",
         "source_url": "https://gu.wikipedia.org/wiki/%E0%AA%97%E0%AB%8B%E0%AA%AA%E0%AA%A8%E0%AA%BE%E0%AA%A5_%E0%AA%AE%E0%AA%B9%E0%AA%BE%E0%AA%A6%E0%AB%87%E0%AA%B5_(%E0%AA%86%E0%AA%AE%E0%AB%8B%E0%AA%A6%E0%AA%B0%E0%AA%BE)",
         "retrieved_at": "2026-12-21T17:21:58Z"
-      }
-    ]
-  },
-  {
-    "slug": "shantinath-jain-temple-kothara-gujarat",
-    "name_en": "Shantinath Jain temple, Kothara",
-    "name_local": "શાંતિનાથ જૈન મંદિર, કોઠારા",
-    "state_slug": "gujarat",
-    "district_slug": "gujarat",
-    "locality_en": "Gujarat",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 23.135611,
-    "longitude": 68.93425,
-    "summary_en": "Shantinath Jain temple, Kothara is a jain temple in Kothara, Kutch, Gujarat, India.",
-    "historical_claim": "The temple is dedicated to the 16th Tirthankara Shantinatha and is an important place of pilgrimage for the followers of Jainism.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Shantinath_Jain_temple%2C_Kothara",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple is dedicated to the 16th Tirthankara Shantinatha and is an important place of pilgrimage for the followers of Jainism.",
-        "source_url": "https://en.wikipedia.org/wiki/Shantinath_Jain_temple%2C_Kothara",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -873,101 +853,6 @@
         "retrieved_at": "2026-12-20T09:18:21Z"
       }
     ]
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-nadiad-kheda",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Nadiad",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਨਦੀਆਦ",
-    "state_slug": "gujarat",
-    "district_slug": "kheda",
-    "locality_en": "Kheda district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 22.702437,
-    "longitude": 72.842687,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Nadiad is a documented Hindu temple dedicated to Hindu Deities in Kheda district, Gujarat.",
-    "historical_claim": "Documented Hindu temple in Kheda district, Gujarat catalogued in Wikidata (Q66317531).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66317531",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-ahemdabad-ahmedabad",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Ahemdabad",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਅਹਿਮਦਾਬਾਦ",
-    "state_slug": "gujarat",
-    "district_slug": "ahmedabad",
-    "locality_en": "Ahmedabad district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 23.047812,
-    "longitude": 72.582937,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Ahemdabad is a gurdwara in Ahemdabad Gujrat.",
-    "historical_claim": "Documented Hindu temple in Ahmedabad district, Gujarat catalogued in Wikidata (Q73354209).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q73354209",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-anand-anand",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Anand",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ਼੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਅਨੰਦ",
-    "state_slug": "gujarat",
-    "district_slug": "anand",
-    "locality_en": "Anand district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 22.554562,
-    "longitude": 72.970187,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Anand is a documented Hindu temple dedicated to Hindu Deities in Anand district, Gujarat.",
-    "historical_claim": "Documented Hindu temple in Anand district, Gujarat catalogued in Wikidata (Q66317495).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66317495",
-    "official_url": null
-  },
-  {
-    "slug": "shri-guru-ram-das-gurdwara-kuber-nagar-ahmedabad",
-    "name_en": "Shri Guru Ram Das Gurdwara Kuber Nagar",
-    "name_local": "ਸ੍ਰੀ ਗੁਰੂ ਰਾਮਦਾਸ ਗੁਰਦਵਾਰਾ ਕੁਬੇਰ ਨਗਰ",
-    "state_slug": "gujarat",
-    "district_slug": "ahmedabad",
-    "locality_en": "Ahmedabad district",
-    "presiding_deity": "Rama",
-    "tradition": "rama",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 23.077437,
-    "longitude": 72.646187,
-    "summary_en": "Shri Guru Ram Das Gurdwara Kuber Nagar is a documented Hindu temple dedicated to Rama in Ahmedabad district, Gujarat.",
-    "historical_claim": "Documented Hindu temple in Ahmedabad district, Gujarat catalogued in Wikidata (Q66311334).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66311334",
-    "official_url": null
-  },
-  {
-    "slug": "shri-guru-nanak-singh-sabha-gandhidham-gandhidham",
-    "name_en": "Shri Guru Nanak Singh Sabha, Gandhidham",
-    "name_local": "ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਸਿੰਘ ਸਭਾ  ਗਾਂਧੀਧਾਮ",
-    "state_slug": "gujarat",
-    "district_slug": "gandhidham",
-    "locality_en": "Gandhidham",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 23.070812,
-    "longitude": 70.138688,
-    "summary_en": "Shri Guru Nanak Singh Sabha, Gandhidham is a gurdwara in Gandhidham Gujrat India.",
-    "historical_claim": "Documented Hindu temple in Gandhidham, Gujarat catalogued in Wikidata (Q73351872).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q73351872",
-    "official_url": null
   },
   {
     "slug": "panchayatan-temple-surendranagar",
@@ -1051,7 +936,7 @@
     "historical_claim": "It is an ancient temple dedicated to Lord Krishna which was built by the Pushkarna (Pushtikar) Brahmin community.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shri_Keshavraiji_Temple,_Bet_Dwarka",
-    "official_url": null,
+    "official_url": "https://shrikeshavraijitemple.org/",
     "evidence": [
       {
         "field": "historical_claim",
@@ -1293,60 +1178,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Gopnath_Beach",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "64c021251ff7fe32e21b48fed58fdade2e5801efce922fc7186dc14fd1110d4a"
-      }
-    ]
-  },
-  {
-    "slug": "songadh-jain-temple-bhavnagar",
-    "name_en": "Songadh Jain temple",
-    "name_local": null,
-    "state_slug": "gujarat",
-    "district_slug": "bhavnagar",
-    "locality_en": "Bhavnagar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 21.713333,
-    "longitude": 71.884583,
-    "summary_en": "Songadh Jain temple is a documented Hindu temple dedicated to Hindu Deities in Bhavnagar district, Gujarat.",
-    "historical_claim": "Kanji Swami, a mystical teacher of Jainism, was born into Śvētāmbara Sthānakavāsī and converted to a celibate Digambara lay scholar under influence of Kundakunda & Pandit Todarmal, at Songadh in 1934.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Songadh_Jain_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Kanji Swami, a mystical teacher of Jainism, was born into Śvētāmbara Sthānakavāsī and converted to a celibate Digambara lay scholar under influence of Kundakunda & Pandit Todarmal, at Songadh in 1934.",
-        "source_url": "https://en.wikipedia.org/wiki/Songadh_Jain_temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "lakhpat-gurdwara-sahib-kutch",
-    "name_en": "Lakhpat Gurdwara Sahib",
-    "name_local": "લખપત ગુરુદ્વારા",
-    "state_slug": "gujarat",
-    "district_slug": "kutch",
-    "locality_en": "Kutch district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 23.826183,
-    "longitude": 68.778087,
-    "summary_en": "Lakhpat Gurdwara Sahib is a gurdwara in Kutch, Gujarat, India.",
-    "historical_claim": "Guru Nanak on his way to Mecca stayed over in the town during his second (1506-1513) and fourth (1519-1521) missionary journey called Udasi s.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Lakhpat_Gurdwara_Sahib",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Guru Nanak on his way to Mecca stayed over in the town during his second (1506-1513) and fourth (1519-1521) missionary journey called Udasi s.",
-        "source_url": "https://en.wikipedia.org/wiki/Lakhpat_Gurdwara_Sahib",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -1823,34 +1654,6 @@
     "official_url": null
   },
   {
-    "slug": "kumbharia-jain-temples-banaskantha",
-    "name_en": "Kumbharia Jain temples",
-    "name_local": "કુંભારિયા જૈન મંદિરો",
-    "state_slug": "gujarat",
-    "district_slug": "banaskantha",
-    "locality_en": "Banaskantha district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 24.324333,
-    "longitude": 72.862694,
-    "summary_en": "Kumbharia Jain temples is a historic Jain temples site in north Gujarat.",
-    "historical_claim": "These five Jain temples were constructed from 1062 to 1231 CE:",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Kumbharia_Jain_temples",
-    "official_url": "https://anandjikalyanjipedhi.org/tirth/kumbhariyaji-tirth/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "These five Jain temples were constructed from 1062 to 1231 CE:",
-        "source_url": "https://en.wikipedia.org/wiki/Kumbharia_Jain_temples",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "68dd747e7e7bdeae808b4348d67adeb0780d3aad83907138198f64d809ee4bdd"
-      }
-    ]
-  },
-  {
     "slug": "bhumapura-hanuman-temple-kheda",
     "name_en": "Bhumapura Hanuman Temple",
     "name_local": "ભૂમાપુરા હનુમાનજીનું મંદિર",
@@ -2193,25 +1996,6 @@
     "official_url": null
   },
   {
-    "slug": "jain-temple-no-2-abhapur-sabarkantha",
-    "name_en": "Jain Temple No. 2 Abhapur",
-    "name_local": null,
-    "state_slug": "gujarat",
-    "district_slug": "sabarkantha",
-    "locality_en": "Sabarkantha district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 24.001944,
-    "longitude": 73.282222,
-    "summary_en": "Jain Temple No. 2 Abhapur is a documented Hindu temple dedicated to Hindu Deities in Sabarkantha district, Gujarat.",
-    "historical_claim": "Documented Hindu temple in Sabarkantha district, Gujarat catalogued in Wikidata (Q140277074).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q140277074",
-    "official_url": null
-  },
-  {
     "slug": "utkanteshwar-mahadev-kheda",
     "name_en": "Utkanteshwar Mahadev",
     "name_local": "ઉત્કંઠેશ્વર મહાદેવ",
@@ -2372,33 +2156,6 @@
     "official_url": null
   },
   {
-    "slug": "neminath-jain-temple-girnar-junagadh",
-    "name_en": "Neminath Jain Temple, Girnar",
-    "name_local": null,
-    "state_slug": "gujarat",
-    "district_slug": "junagadh",
-    "locality_en": "Junagadh district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "hill",
-    "prominence": "flagship",
-    "latitude": 21.526667,
-    "longitude": 70.523056,
-    "summary_en": "Neminath Jain Temple, Girnar is a jain temple on Girnar hill in Gujarat, India.",
-    "historical_claim": "According to Vividha Tirtha Kalpa written by Jinprabhasuri, there was an ancient wooden temple on the mountain with a clay idol of Neminatha in it.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Neminath_Jain_Temple%2C_Girnar",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "According to Vividha Tirtha Kalpa written by Jinprabhasuri, there was an ancient wooden temple on the mountain with a clay idol of Neminatha in it.",
-        "source_url": "https://en.wikipedia.org/wiki/Neminath_Jain_Temple%2C_Girnar",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "shiva-temple-and-shakti-kund-akhaj-mehsana",
     "name_en": "Shiva Temple and Shakti Kund, Akhaj",
     "name_local": "શિવ મંદિર અને શક્તિ કુંડ, આખજ",
@@ -2472,25 +2229,6 @@
         "snapshot_sha256": "b48a0db5c455134618500e9976d752d0472275054e9a30217ab1f82c2495c948"
       }
     ]
-  },
-  {
-    "slug": "manoranjan-parshwanath-jain-temple-mehsana-mehsana",
-    "name_en": "Manoranjan Parshwanath Jain Temple, Mehsana",
-    "name_local": null,
-    "state_slug": "gujarat",
-    "district_slug": "mehsana",
-    "locality_en": "Mehsana district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 23.602266,
-    "longitude": 72.392488,
-    "summary_en": "Manoranjan Parshwanath Jain Temple, Mehsana is a jain temple in Mehsana, Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Mehsana district, Gujarat catalogued in Wikidata (Q124004776).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q124004776",
-    "official_url": null
   },
   {
     "slug": "masiya-mahadev-temple-bhunav-mehsana",
@@ -3040,25 +2778,6 @@
     "official_url": null
   },
   {
-    "slug": "jain-temple-gir-somnath",
-    "name_en": "Jain Temple",
-    "name_local": null,
-    "state_slug": "gujarat",
-    "district_slug": "gir-somnath",
-    "locality_en": "Gir Somnath district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 20.890278,
-    "longitude": 70.4025,
-    "summary_en": "Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Gir Somnath district, Gujarat.",
-    "historical_claim": "Documented Hindu temple in Gir Somnath district, Gujarat catalogued in Wikidata (Q98872518).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q98872518",
-    "official_url": null
-  },
-  {
     "slug": "mool-prachi-gir-somnath",
     "name_en": "Mool Prachi",
     "name_local": "મૂળ પ્રાચી તીર્થ મંદિર, પ્રાચી",
@@ -3313,33 +3032,6 @@
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/List_of_State_Protected_Monuments_in_Gujarat",
     "official_url": null
-  },
-  {
-    "slug": "hutheesing-jain-temple-ahmedabad",
-    "name_en": "Hutheesing Jain Temple",
-    "name_local": "હઠીસિંહનાં દેરા",
-    "state_slug": "gujarat",
-    "district_slug": "ahmedabad",
-    "locality_en": "Ahmedabad",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 23.041088,
-    "longitude": 72.589611,
-    "summary_en": "Hutheesing Jain Temple is a temple in Ahmedabad, Gujarat, India.",
-    "historical_claim": "It was constructed in 1848 by the Hutheesing family.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Hutheesing_Jain_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was constructed in 1848 by the Hutheesing family.",
-        "source_url": "https://en.wikipedia.org/wiki/Hutheesing_Jain_Temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
   },
   {
     "slug": "shikar-madhi-mahisagar",
@@ -3659,25 +3351,6 @@
     ]
   },
   {
-    "slug": "old-parshwanath-temple-miyani-porbandar-taluka",
-    "name_en": "Old Parshwanath temple, Miyani",
-    "name_local": "જૂનું પાર્શ્વનાથ મંદિર, મિયાણી",
-    "state_slug": "gujarat",
-    "district_slug": "porbandar-taluka",
-    "locality_en": "Porbandar Taluka",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 21.839722,
-    "longitude": 69.382222,
-    "summary_en": "Old Parshwanath temple, Miyani is a jain temple in Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Porbandar Taluka, Gujarat catalogued in Wikidata (Q63344780).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q63344780",
-    "official_url": null
-  },
-  {
     "slug": "limboji-mata-temple-delmal-chanasma-taluka",
     "name_en": "Limboji Mata Temple, Delmal",
     "name_local": "લિંબોજી માતા મંદિર, દેલમાલ",
@@ -3732,25 +3405,6 @@
     "historical_claim": "Documented Hindu temple in Vadgam Taluka, Gujarat catalogued in Wikidata (Q109658379).",
     "evidence_level": "C",
     "source_url": "https://www.wikidata.org/wiki/Q109658379",
-    "official_url": null
-  },
-  {
-    "slug": "nana-poshina-parshwanath-jain-temple-idar-taluka",
-    "name_en": "Nana Poshina Parshwanath Jain Temple",
-    "name_local": null,
-    "state_slug": "gujarat",
-    "district_slug": "idar-taluka",
-    "locality_en": "Idar Taluka",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 23.755557,
-    "longitude": 73.113991,
-    "summary_en": "Nana Poshina Parshwanath Jain Temple is a jain temple in Sabarkantha district, Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Idar Taluka, Gujarat catalogued in Wikidata (Q131010383).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q131010383",
     "official_url": null
   },
   {
@@ -3846,25 +3500,6 @@
         "snapshot_sha256": "64c021251ff7fe32e21b48fed58fdade2e5801efce922fc7186dc14fd1110d4a"
       }
     ]
-  },
-  {
-    "slug": "jain-temples-talaja-talaja-taluka",
-    "name_en": "Jain temples, Talaja",
-    "name_local": "જૈન મંદિરો, તળાજા",
-    "state_slug": "gujarat",
-    "district_slug": "talaja-taluka",
-    "locality_en": "Talaja Taluka",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 21.3575,
-    "longitude": 72.026667,
-    "summary_en": "Jain temples, Talaja is a jain temples in Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Talaja Taluka, Gujarat catalogued in Wikidata (Q62780957).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q62780957",
-    "official_url": null
   },
   {
     "slug": "ranak-devi-s-temple-wadhwan-taluka",
@@ -4105,25 +3740,6 @@
     "historical_claim": "Listed and protected as a Monument of National Importance (N-GJ-130) by the Archaeological Survey of India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/List_of_Monuments_of_National_Importance_in_Gujarat",
-    "official_url": null
-  },
-  {
-    "slug": "junagadhi-jain-temple-dwarka-taluka",
-    "name_en": "Junagadhi (Jain temple)",
-    "name_local": "જુનાગઢી (જૈન મંદિર)",
-    "state_slug": "gujarat",
-    "district_slug": "dwarka-taluka",
-    "locality_en": "Dwarka Taluka",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 22.318056,
-    "longitude": 68.999167,
-    "summary_en": "Junagadhi (Jain temple) is a jain temple in Gujarat, India.",
-    "historical_claim": "Documented Hindu temple in Dwarka Taluka, Gujarat catalogued in Wikidata (Q63323348).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q63323348",
     "official_url": null
   },
   {
@@ -4624,116 +4240,6 @@
     ]
   },
   {
-    "slug": "bhadreshwar-jain-temple-bhadresar",
-    "name_en": "Bhadreshwar Jain Temple",
-    "name_local": "ભદ્રેસર જૈન મંદિર",
-    "state_slug": "gujarat",
-    "district_slug": "bhadresar",
-    "locality_en": "Bhadresar",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 22.911667,
-    "longitude": 69.903889,
-    "summary_en": "Bhadreshwar Jain Temple is a jain temple in Kutch, Gujarat, India.",
-    "historical_claim": "According to Bantvijaya Chronicles, a 19th-century Jain scripture composed by Acharya Bantvijaya, the temples date back to 516 BCE ( Vira Nirvana Samvat 12) during the reign of Raja Siddhasen.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Bhadreshwar_Jain_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "According to Bantvijaya Chronicles, a 19th-century Jain scripture composed by Acharya Bantvijaya, the temples date back to 516 BCE ( Vira Nirvana Samvat 12) during the reign of Raja Siddhasen.",
-        "source_url": "https://en.wikipedia.org/wiki/Bhadreshwar_Jain_Temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "shankheshwar-jain-temple-shankheshwar",
-    "name_en": "Shankheshwar Jain Temple",
-    "name_local": "શંખેશ્વર પદમાવતી તીર્થ (જૈન)",
-    "state_slug": "gujarat",
-    "district_slug": "shankheshwar",
-    "locality_en": "Shankheshwar",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 23.508139,
-    "longitude": 71.787667,
-    "summary_en": "Shankheshwar Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Shankheshwar, Gujarat.",
-    "historical_claim": "The temple is dedicated to Parshwanath and is an important place of pilgrimage for the followers of Jainism.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Shankheshwar_Jain_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple is dedicated to Parshwanath and is an important place of pilgrimage for the followers of Jainism.",
-        "source_url": "https://en.wikipedia.org/wiki/Shankheshwar_Jain_Temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "panchasara-parshwanath-temple-patan",
-    "name_en": "Panchasara Parshwanath temple",
-    "name_local": "પંચાસરા દેરાસર",
-    "state_slug": "gujarat",
-    "district_slug": "patan",
-    "locality_en": "Patan",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 23.853972,
-    "longitude": 72.117083,
-    "summary_en": "Panchasara Parshwanath temple is a śvetāmbara Jain temple in Patan, Gujarat, India.",
-    "historical_claim": "The temple was constructed in 8th century during the reign of Vanaraja Chavda of Chavda dynasty.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Panchasara_Parshvanath_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple was constructed in 8th century during the reign of Vanaraja Chavda of Chavda dynasty.",
-        "source_url": "https://en.wikipedia.org/wiki/Panchasara_Parshvanath_Temple",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "d7ede20db79eedaac94d662020c9fb405b323de112e105298f9971f5441884c5"
-      }
-    ]
-  },
-  {
-    "slug": "jain-temples-abhapur-vijaynagar-sabarkantha-taluka",
-    "name_en": "Jain temples, Abhapur",
-    "name_local": null,
-    "state_slug": "gujarat",
-    "district_slug": "vijaynagar-sabarkantha-taluka",
-    "locality_en": "Vijaynagar (Sabarkantha) Taluka",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 23.988528,
-    "longitude": 73.270583,
-    "summary_en": "Jain temples, Abhapur is a jain temples in Polo forest, north Gujarat.",
-    "historical_claim": "Abhapur Jain temples were constructed in the 15th century.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Jain_temples%2C_Abhapur",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Abhapur Jain temples were constructed in the 15th century.",
-        "source_url": "https://en.wikipedia.org/wiki/Jain_temples%2C_Abhapur",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "cb802553d55aec95c273f05a03b8adb94b93cd0929180bf0f8ca2565accabbe1"
-      }
-    ]
-  },
-  {
     "slug": "omkar-surat",
     "name_en": "omkar",
     "name_local": null,
@@ -4835,8 +4341,8 @@
     "state_slug": "gujarat",
     "district_slug": "surat",
     "locality_en": "Surat",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 21.175584,
@@ -5147,7 +4653,16 @@
     "historical_claim": "Mapped urban Hindu temple in Surat, Gujarat verified via OpenStreetMap (way/404111092).",
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/way/404111092",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "08:30-12:30,15:30-20:00",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/way/404111092",
+        "quote": "name Saibaba Temple opening_hours 08:30-12:30,15:30-20:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "rustambag-mandir-surat",
@@ -5516,25 +5031,6 @@
     ]
   },
   {
-    "slug": "jain-temple-ahmedabad",
-    "name_en": "Jain Temple",
-    "name_local": null,
-    "state_slug": "gujarat",
-    "district_slug": "ahmedabad",
-    "locality_en": "Ahmedabad",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 23.033314,
-    "longitude": 72.559982,
-    "summary_en": "Jain Temple is an urban Hindu temple dedicated to Hindu Deities in Ahmedabad, Gujarat.",
-    "historical_claim": "Mapped urban Hindu temple in Ahmedabad, Gujarat verified via OpenStreetMap (node/3242235762).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/3242235762",
-    "official_url": null
-  },
-  {
     "slug": "sai-baba-temple-ahmedabad",
     "name_en": "Sai Baba Temple",
     "name_local": null,
@@ -5853,8 +5349,8 @@
     "state_slug": "gujarat",
     "district_slug": "ahmedabad",
     "locality_en": "Ahmedabad",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 23.106288,
@@ -6254,8 +5750,8 @@
     "state_slug": "gujarat",
     "district_slug": "ahmedabad",
     "locality_en": "Ahmedabad",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 23.119317,
@@ -6851,25 +6347,6 @@
     "historical_claim": "An active Hanuman shrine in Padra near Vadodara reflecting central Gujarat's popular devotional worship of Hanuman; no published epigraphic foundation date is recorded.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Padra",
-    "official_url": null
-  },
-  {
-    "slug": "new-sama-road-cha-raja-vadodara",
-    "name_en": "New Sama Road cha Raja",
-    "name_local": null,
-    "state_slug": "gujarat",
-    "district_slug": "vadodara",
-    "locality_en": "Vadodara",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 22.349023,
-    "longitude": 73.190131,
-    "summary_en": "New Sama Road cha Raja is an urban Hindu temple dedicated to Hindu Deities in Vadodara, Gujarat.",
-    "historical_claim": "Mapped urban Hindu temple in Vadodara, Gujarat verified via OpenStreetMap (node/13982099367).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/13982099367",
     "official_url": null
   },
   {
@@ -8058,7 +7535,7 @@
   {
     "slug": "balvi-maa-mandir-devbhoomi-dwarka",
     "name_en": "બાલવી માતાજી નું મંદિર balvi maa mandir बालवी मां मंदिर",
-    "name_local": null,
+    "name_local": "બાલવી માતાજી નું મંદિર",
     "state_slug": "gujarat",
     "district_slug": "devbhoomi-dwarka",
     "locality_en": "Dwarka",
@@ -8176,8 +7653,8 @@
     "state_slug": "gujarat",
     "district_slug": "devbhoomi-dwarka",
     "locality_en": "Dwarka",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 22.21978,
@@ -8455,25 +7932,6 @@
     "official_url": null
   },
   {
-    "slug": "bhakt-nivas-maharashtra-mandal-dwarka-devbhoomi-dwarka",
-    "name_en": "Bhakt Nivas Maharashtra Mandal Dwarka",
-    "name_local": null,
-    "state_slug": "gujarat",
-    "district_slug": "devbhoomi-dwarka",
-    "locality_en": "Dwarka",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 22.243644,
-    "longitude": 68.966056,
-    "summary_en": "Bhakt Nivas Maharashtra Mandal Dwarka is an urban Hindu temple dedicated to Hindu Deities in Dwarka, Gujarat.",
-    "historical_claim": "Mapped urban Hindu temple in Dwarka, Gujarat verified via OpenStreetMap (way/1436240322).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/1436240322",
-    "official_url": null
-  },
-  {
     "slug": "siddhnath-mahadev-and-maruti-nandan-hanumanji-temple-devbhoomi-dwarka",
     "name_en": "Siddhnath Mahadev and Maruti Nandan hanumanji Temple .",
     "name_local": "સિદ્ધનાથ મહાદેવ અને મારુતિ નંદન હનુમાનજી મંદિર, દ્વારકા",
@@ -8514,12 +7972,12 @@
   {
     "slug": "dwarkadish-temple-devbhoomi-dwarka",
     "name_en": "Dwarkadish temple",
-    "name_local": null,
+    "name_local": "દ્વારકાધીશ મંદિર",
     "state_slug": "gujarat",
     "district_slug": "devbhoomi-dwarka",
     "locality_en": "Dwarka",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Krishna",
+    "tradition": "vaishnava",
     "setting": "town",
     "prominence": "local",
     "latitude": 22.244564,
@@ -8528,7 +7986,7 @@
     "historical_claim": "The Dwarkadhish Temple, also known as the Jagat Mandir, is a five-story structure constructed primarily of limestone and sandstone.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Dwarkadhish_Temple",
-    "official_url": null,
+    "official_url": "https://www.dwarkadhish.org/",
     "evidence": [
       {
         "field": "historical_claim",
@@ -10449,7 +9907,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/14314407058",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "Mo-Su - 05:00AM TO 10:00PM",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/14314407058",
+        "quote": "name Aai Shree Khodiyar Mataji Temple Kharsada opening_hours Mo-Su - 05:00AM TO 10:00PM",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "aai-shri-khodaldham-khodiyar-mandir-jamnagar",
@@ -10610,8 +10077,8 @@
     "state_slug": "gujarat",
     "district_slug": "navsari",
     "locality_en": "Gandevi",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 20.81377,
@@ -10895,8 +10362,8 @@
     "state_slug": "gujarat",
     "district_slug": "morbi",
     "locality_en": "Devaliya, Dist Morbi",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Rama",
+    "tradition": "rama",
     "setting": null,
     "prominence": "local",
     "latitude": 22.621666,
@@ -11138,7 +10605,7 @@
   {
     "slug": "bhadra-kali-temple-panchmahal",
     "name_en": "Bhadra Kali Temple",
-    "name_local": null,
+    "name_local": "ભદ્ર કાળી મંદિર",
     "state_slug": "gujarat",
     "district_slug": "panchmahal",
     "locality_en": "Panchmahal",
@@ -11180,8 +10647,8 @@
     "state_slug": "gujarat",
     "district_slug": "mehsana",
     "locality_en": "Unava",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 23.768242,
@@ -11655,8 +11122,8 @@
     "state_slug": "gujarat",
     "district_slug": "jamnagar",
     "locality_en": "Jamnagar",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 22.477137,
@@ -12088,7 +11555,7 @@
   {
     "slug": "gayatri-mandir-sabarkantha",
     "name_en": "Gayatri Mandir",
-    "name_local": null,
+    "name_local": "ગાયત્રી મંદિર",
     "state_slug": "gujarat",
     "district_slug": "sabarkantha",
     "locality_en": "Himatnagar",
@@ -12206,8 +11673,8 @@
     "state_slug": "gujarat",
     "district_slug": "jamnagar",
     "locality_en": "At Hirapar, Taluko Dhrol, Dist Jamnagar",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 22.574748,
@@ -12301,8 +11768,8 @@
     "state_slug": "gujarat",
     "district_slug": "mehsana",
     "locality_en": "Mehsana",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 23.606117,
@@ -12320,8 +11787,8 @@
     "state_slug": "gujarat",
     "district_slug": "navsari",
     "locality_en": "Gandevi",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 20.814544,
@@ -12700,8 +12167,8 @@
     "state_slug": "gujarat",
     "district_slug": "vadodara",
     "locality_en": "Vadodara",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 22.13415,
@@ -13175,8 +12642,8 @@
     "state_slug": "gujarat",
     "district_slug": "kutch",
     "locality_en": "Kutch",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 23.687626,
@@ -13308,8 +12775,8 @@
     "state_slug": "gujarat",
     "district_slug": "anand",
     "locality_en": "Anand",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 22.577935,
@@ -13456,7 +12923,7 @@
   {
     "slug": "mahakali-mandir-sabarkantha",
     "name_en": "Mahakali Mandir",
-    "name_local": null,
+    "name_local": "મહાકાલી મંદિર",
     "state_slug": "gujarat",
     "district_slug": "sabarkantha",
     "locality_en": "Himatnagar",
@@ -13722,7 +13189,7 @@
   {
     "slug": "malvela-mahakali-maa-temple-junagadh",
     "name_en": "Malvela mahakali maa temple",
-    "name_local": null,
+    "name_local": "માળવેલા મહાકાળી માં મંદિર",
     "state_slug": "gujarat",
     "district_slug": "junagadh",
     "locality_en": "Junagadh",
@@ -14163,8 +13630,8 @@
     "state_slug": "gujarat",
     "district_slug": "kutch",
     "locality_en": "Kutch",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 23.117236,
@@ -14277,8 +13744,8 @@
     "state_slug": "gujarat",
     "district_slug": "navsari",
     "locality_en": "Navsari",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": null,
     "prominence": "local",
     "latitude": 20.947206,
@@ -15598,7 +15065,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/9754576135",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "Mo-Su 07:00-22:00",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/9754576135",
+        "quote": "name Shree Surapura Dada Temple Joshi Family opening_hours Mo-Su 07:00-22:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "shree-swaminarayan-gadi-temple-kutch",
@@ -15816,8 +15292,8 @@
     "state_slug": "gujarat",
     "district_slug": "morbi",
     "locality_en": "Devaliya, Dist Morbi",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 22.609129,
@@ -15854,8 +15330,8 @@
     "state_slug": "gujarat",
     "district_slug": "jamnagar",
     "locality_en": "Jamnagar",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 22.443988,
@@ -15873,8 +15349,8 @@
     "state_slug": "gujarat",
     "district_slug": "gandhinagar",
     "locality_en": "Kalol",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 23.232728,
@@ -15949,8 +15425,8 @@
     "state_slug": "gujarat",
     "district_slug": "jamnagar",
     "locality_en": "Jamnagar",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": null,
     "prominence": "local",
     "latitude": 22.441633,
@@ -16320,7 +15796,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/4337979889",
-    "official_url": "https://www.swaminarayan.in/"
+    "official_url": "https://www.swaminarayan.in/",
+    "opening_hours": "Mo-Su 04:30-21:30",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/4337979889",
+        "quote": "name Swaminarayan Temple Bavla opening_hours Mo-Su 04:30-21:30",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "swaminarayan-temple-bharuch",
@@ -16610,7 +16095,7 @@
   {
     "slug": "vahanvati-sikotar-mataji-temple-mehsana",
     "name_en": "Vahanvati sikotar mataji temple",
-    "name_local": null,
+    "name_local": "વહાણવટી સિકોતર માતાજી મંદિર",
     "state_slug": "gujarat",
     "district_slug": "mehsana",
     "locality_en": "Mehsana",

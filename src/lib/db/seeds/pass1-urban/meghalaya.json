@@ -82,25 +82,6 @@
     "official_url": null
   },
   {
-    "slug": "church-of-the-epiphany-mawlynnong",
-    "name_en": "Church of the Epiphany",
-    "name_local": null,
-    "state_slug": "meghalaya",
-    "district_slug": "mawlynnong",
-    "locality_en": "Mawlynnong",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 25.202973,
-    "longitude": 91.914857,
-    "summary_en": "Church of the Epiphany is a church in Mawlynnong, India.",
-    "historical_claim": "Wikidata records temple inception circa 1902 CE (Q124422812).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q124422812",
-    "official_url": null
-  },
-  {
     "slug": "mawjymbuin-cave-shiva-shrine-mawsynram",
     "name_en": "Mawjymbuin Cave (Shiva Lingam Shrine)",
     "name_local": "मावजिम्बुइन गुफा शिव मंदिर",

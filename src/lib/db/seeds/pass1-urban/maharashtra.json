@@ -1584,33 +1584,6 @@
     "official_url": null
   },
   {
-    "slug": "afghan-church-navy-nagar",
-    "name_en": "Afghan Church",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "navy-nagar",
-    "locality_en": "Navy Nagar",
-    "presiding_deity": "John the Evangelist",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 18.903648,
-    "longitude": 72.815076,
-    "summary_en": "Afghan Church is a documented Hindu temple dedicated to John the Evangelist in Navy Nagar, Maharashtra.",
-    "historical_claim": "Located in Mumbai, Maharashtra, India, it was built by the British between 1847 and 1858 to commemorate the dead of the First Afghan War and the disastrous 1842 retreat from Kabul.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Afghan_Church",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Located in Mumbai, Maharashtra, India, it was built by the British between 1847 and 1858 to commemorate the dead of the First Afghan War and the disastrous 1842 retreat from Kabul.",
-        "source_url": "https://en.wikipedia.org/wiki/Afghan_Church",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "wagheshwari-temple-maharashtra",
     "name_en": "Wagheshwari Temple",
     "name_local": "वाघेश्वरी मंदिर, गोरेगाव",
@@ -1664,101 +1637,6 @@
         "retrieved_at": "2026-12-21T17:21:58Z"
       }
     ]
-  },
-  {
-    "slug": "gurdwara-kondhali-maharashtra-maharashtra",
-    "name_en": "Gurdwara Kondhali Maharashtra",
-    "name_local": "गुरद्वारा कोंढाली महाराष्ट्र",
-    "state_slug": "maharashtra",
-    "district_slug": "maharashtra",
-    "locality_en": "Maharashtra",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 21.136188,
-    "longitude": 78.653188,
-    "summary_en": "Gurdwara Kondhali Maharashtra is a gurdwara crated by Sikligar Sikh community in Maharashtra by inspiration of S. Chanan Singh of Nagpur.",
-    "historical_claim": "Documented Hindu temple in Maharashtra, Maharashtra catalogued in Wikidata (Q84981406).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q84981406",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-shrirampur-mh-ahilyanagar",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Shrirampur MH",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਸ਼੍ਰੀਰਾਮਪੁਰ ਐੱਮ. ਐੱਚ",
-    "state_slug": "maharashtra",
-    "district_slug": "ahilyanagar",
-    "locality_en": "Ahilyanagar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 19.624063,
-    "longitude": 74.657938,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Shrirampur MH is a documented Hindu temple dedicated to Hindu Deities in Ahilyanagar district, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Ahilyanagar district, Maharashtra catalogued in Wikidata (Q66581768).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66581768",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-nanak-dev-ji-devlalai-camp-nashik",
-    "name_en": "Gurdwara Sri Guru Nanak Dev Ji Devlalai Camp",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਦੇਵਲਾਲੀ ਕੈਂਪ",
-    "state_slug": "maharashtra",
-    "district_slug": "nashik",
-    "locality_en": "Nashik district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 19.903937,
-    "longitude": 73.827812,
-    "summary_en": "Gurdwara Sri Guru Nanak Dev Ji Devlalai Camp is a gurdwara at Nasik Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Nashik district, Maharashtra catalogued in Wikidata (Q66538213).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66538213",
-    "official_url": null
-  },
-  {
-    "slug": "guru-nanak-gurdwara-amaravati-amravati",
-    "name_en": "Guru Nanak Gurdwara Amaravati",
-    "name_local": "ਗੁਰੂ ਨਾਨਕ ਗੁਰਦਵਾਰਾ ਅਮਰਾਵਤੀ",
-    "state_slug": "maharashtra",
-    "district_slug": "amravati",
-    "locality_en": "Amravati district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 20.941812,
-    "longitude": 77.760937,
-    "summary_en": "Guru Nanak Gurdwara Amaravati is a gurdwara in Amaravati Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Amravati district, Maharashtra catalogued in Wikidata (Q65552664).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65552664",
-    "official_url": null
-  },
-  {
-    "slug": "guru-nanak-gurdwara-khalsa-educational-complex-nasik-nashik",
-    "name_en": "Guru Nanak Gurdwara Khalsa Educational complex Nasik",
-    "name_local": "ਗੁਰੂ ਨਾਨਕ ਗੁਰਦਵਾਰਾ ਖ਼ਾਲਸਾ ਐਜੂਕੇਸ਼ਨਲ ਕੰਪਲੈਕਸ ਨਾਸਿਕ",
-    "state_slug": "maharashtra",
-    "district_slug": "nashik",
-    "locality_en": "Nashik district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 19.958562,
-    "longitude": 73.777563,
-    "summary_en": "Guru Nanak Gurdwara Khalsa Educational complex Nasik is a documented Hindu temple dedicated to Hindu Deities in Nashik district, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Nashik district, Maharashtra catalogued in Wikidata (Q66537426).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66537426",
-    "official_url": null
   },
   {
     "slug": "shede-dev-maharashtra",
@@ -1890,25 +1768,6 @@
     "historical_claim": "Listed by the Archaeological Survey of India as a Monument of National Importance (N-MH-A20) in Ahilyanagar district.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/List_of_Monuments_of_National_Importance_in_Aurangabad_circle",
-    "official_url": null
-  },
-  {
-    "slug": "jain-temple-ahilyanagar",
-    "name_en": "Jain Temple",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "ahilyanagar",
-    "locality_en": "Ahilyanagar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 19.400178,
-    "longitude": 75.291269,
-    "summary_en": "Jain Temple is a temple in Ahmednagar district, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Ahilyanagar district, Maharashtra catalogued in Wikidata (Q97147740).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97147740",
     "official_url": null
   },
   {
@@ -3693,25 +3552,6 @@
     "official_url": null
   },
   {
-    "slug": "jaina-cave-nashik",
-    "name_en": "Jaina Cave",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "nashik",
-    "locality_en": "Nashik district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "cave",
-    "prominence": "flagship",
-    "latitude": 19.734994,
-    "longitude": 73.540646,
-    "summary_en": "Jaina Cave is a jain cave in Tringalwadi, Nashik district.",
-    "historical_claim": "Documented Hindu temple in Nashik district, Maharashtra catalogued in Wikidata (Q97149679).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97149679",
-    "official_url": null
-  },
-  {
     "slug": "temple-of-aeshwar-nashik",
     "name_en": "Temple of Aeshwar",
     "name_local": "ऐश्वर महादेव मंदिर, सिन्नर",
@@ -4721,44 +4561,6 @@
     "official_url": null
   },
   {
-    "slug": "singh-sabha-gurdwara-prem-nagar-naharashtra-nagpur",
-    "name_en": "Singh Sabha Gurdwara Prem Nagar Naharashtra",
-    "name_local": "ਸਿੰਘ ਸਭਾ ਗੁਰਦੁਆਰਾ ਪ੍ਰੇਮ ਨਗਰ ਨਾਰਾਸ਼ਟਰਾ",
-    "state_slug": "maharashtra",
-    "district_slug": "nagpur",
-    "locality_en": "Nagpur district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 21.165556,
-    "longitude": 79.122056,
-    "summary_en": "Singh Sabha Gurdwara Prem Nagar Naharashtra is a gurdwara at Premnagar , Maharashtra built by Guru Nanak Vanjara ,Sikligar te Pachhrian Jatiyan Sewa Mission Nagpur.",
-    "historical_claim": "Documented Hindu temple in Nagpur district, Maharashtra catalogued in Wikidata (Q87443443).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q87443443",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-granth-sahib-ji-darbar-nagpur",
-    "name_en": "Gurdwara Sri Guru Granth Sahib Ji Darbar",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਗ੍ਰੰਥ ਸਾਹਿਬ ਜੀ ਦਰਬਾਰ",
-    "state_slug": "maharashtra",
-    "district_slug": "nagpur",
-    "locality_en": "Nagpur district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 21.173556,
-    "longitude": 79.116194,
-    "summary_en": "Gurdwara Sri Guru Granth Sahib Ji Darbar is a gurdwara in Panchsheel Nagar , Nagpur 17 built by Guru Nanak Vanjara ,Sikligar the Pachhrian Jatian Mission ,Nagpur.",
-    "historical_claim": "Documented Hindu temple in Nagpur district, Maharashtra catalogued in Wikidata (Q87442536).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q87442536",
-    "official_url": null
-  },
-  {
     "slug": "temple-of-goddess-pandhardevi-yavatmal",
     "name_en": "Temple of Goddess Pandhardevi",
     "name_local": "पांढरदेवी मंदिर, पांढरदेवी",
@@ -4901,25 +4703,6 @@
     ]
   },
   {
-    "slug": "gurdwara-sri-guru-singh-sabha-dehu-road-pune",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Dehu Road",
-    "name_local": "ਗੁਰਦਵਾਰ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਦੇਹੂ ਰੋਡ",
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 18.683312,
-    "longitude": 73.729812,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Dehu Road is a gurdwara in Dehu Road, India.",
-    "historical_claim": "Documented Hindu temple in Pune district, Maharashtra catalogued in Wikidata (Q66499017).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66499017",
-    "official_url": null
-  },
-  {
     "slug": "haraba-temple-dhule-dhule",
     "name_en": "Haraba Temple, Dhule",
     "name_local": "हरबा मंदिर, मेथी",
@@ -5051,33 +4834,6 @@
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Kukdeshwar_Temple",
     "official_url": null
-  },
-  {
-    "slug": "st-andrew-s-church-mumbai-mumbai-suburban",
-    "name_en": "St. Andrew's Church, Mumbai",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai-suburban",
-    "locality_en": "Mumbai Suburban district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 19.055,
-    "longitude": 72.8244,
-    "summary_en": "St. Andrew's Church, Mumbai is a documented Hindu temple dedicated to Hindu Deities in Mumbai Suburban district, Maharashtra.",
-    "historical_claim": "In 1534, the island of Salsette containing Bandra, came under Portuguese rule.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Andrew's_Church%2C_Mumbai",
-    "official_url": "http://standrewchurch.in/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In 1534, the island of Salsette containing Bandra, came under Portuguese rule.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Andrew's_Church%2C_Mumbai",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
   },
   {
     "slug": "yamai-devi-temple-kanhersar-pune",
@@ -5293,60 +5049,6 @@
     "official_url": null
   },
   {
-    "slug": "gloria-church-mumbai",
-    "name_en": "Gloria Church",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 18.975,
-    "longitude": 72.834167,
-    "summary_en": "Gloria Church is a church in Byculla, Mumbai.",
-    "historical_claim": "Prominent among them was Manmohan Desai ’s Amar Akbar Anthony, released in 1977.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Gloria_Church",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Prominent among them was Manmohan Desai ’s Amar Akbar Anthony, released in 1977.",
-        "source_url": "https://en.wikipedia.org/wiki/Gloria_Church",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "our-lady-of-egypt-church-mumbai",
-    "name_en": "Our Lady of Egypt Church",
-    "name_local": "आवर लेडी ऑफ इजिप्त चर्च",
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 19.078333,
-    "longitude": 72.869167,
-    "summary_en": "Our Lady of Egypt Church is a documented Hindu temple dedicated to Hindu Deities in Mumbai, Maharashtra.",
-    "historical_claim": "Father John Lopes is the parish priest as of 2026 [ update ].",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Egypt_Church",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Father John Lopes is the parish priest as of 2026 [ update ].",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Egypt_Church",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "marubai-temple-matunga-mumbai",
     "name_en": "Marubai temple, Matunga",
     "name_local": "मारुबाई गावदेवी मंदिर, माटुंगा",
@@ -5371,33 +5073,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Marubai_Temple,_Matunga",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "2f324521983d51a1de79a93b2f40893e4874fb34df1433a80da04b679c4e6517"
-      }
-    ]
-  },
-  {
-    "slug": "portuguese-church-mumbai",
-    "name_en": "Portuguese Church",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 19.018333,
-    "longitude": 72.836389,
-    "summary_en": "Portuguese Church is a roman Catholic church in Mumbai, India.",
-    "historical_claim": "It was built by the Portuguese Franciscan Missionaries.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Portuguese_Church%2C_Mumbai",
-    "official_url": "http://salvationchurch.in/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was built by the Portuguese Franciscan Missionaries.",
-        "source_url": "https://en.wikipedia.org/wiki/Portuguese_Church%2C_Mumbai",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -5478,25 +5153,6 @@
     "official_url": null
   },
   {
-    "slug": "church-convent-of-the-augustinians-raigad",
-    "name_en": "Church & Convent of the Augustinians",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "raigad",
-    "locality_en": "Raigad district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 18.547997,
-    "longitude": 72.926179,
-    "summary_en": "Church & Convent of the Augustinians is a church in Raigad district, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Raigad district, Maharashtra catalogued in Wikidata (Q97308690).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97308690",
-    "official_url": null
-  },
-  {
     "slug": "lalbaugcha-raja-mumbai-city",
     "name_en": "Lalbaugcha Raja",
     "name_local": "लालबागचा राजा",
@@ -5521,33 +5177,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Lalbaugcha_Raja",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "4251e7e14eff54c9570d176435d8376bc9c587e25a043fd1e303fd7f02ceba46"
-      }
-    ]
-  },
-  {
-    "slug": "st-michael-s-church-mumbai-city",
-    "name_en": "St. Michael's Church",
-    "name_local": "सेंट मायकल चर्च, मुंबई",
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai-city",
-    "locality_en": "Mumbai City district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 19.0425,
-    "longitude": 72.8406,
-    "summary_en": "St. Michael's Church is a documented Hindu temple dedicated to Hindu Deities in Mumbai City district, Maharashtra.",
-    "historical_claim": "As of 2023 the Parish priest was Bernard Lancy Pinto.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Michael's_Church%2C_Mumbai",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "As of 2023 the Parish priest was Bernard Lancy Pinto.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Michael's_Church%2C_Mumbai",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -5588,87 +5217,6 @@
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/List_of_Monuments_of_National_Importance_in_Nagpur_circle",
     "official_url": null
-  },
-  {
-    "slug": "sacred-heart-church-santacruz-mumbai",
-    "name_en": "Sacred Heart Church, Santacruz",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 19.074722,
-    "longitude": 72.838056,
-    "summary_en": "Sacred Heart Church, Santacruz is a building in Mumbay, India.",
-    "historical_claim": "In the early twentieth century, many Catholics from Goa, Mangalore and Kerala began migrating to Bombay.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Sacred_Heart_Church%2C_Santacruz",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In the early twentieth century, many Catholics from Goa, Mangalore and Kerala began migrating to Bombay.",
-        "source_url": "https://en.wikipedia.org/wiki/Sacred_Heart_Church%2C_Santacruz",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-joseph-s-church-juhu-mumbai",
-    "name_en": "St. Joseph's Church, Juhu",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 19.1072,
-    "longitude": 72.8264,
-    "summary_en": "St. Joseph's Church, Juhu is a documented Hindu temple dedicated to Hindu Deities in Mumbai, Maharashtra.",
-    "historical_claim": "Joseph's, Juhu was a long, narrow island off the west coast of Salsette, just north of the city.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Joseph's_Church%2C_Juhu",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Joseph's, Juhu was a long, narrow island off the west coast of Salsette, just north of the city.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Joseph's_Church%2C_Juhu",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "our-lady-of-immaculate-conception-church-mt-poinsur-mumbai",
-    "name_en": "Our Lady of Immaculate Conception Church, Mt. Poinsur",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": "Immaculate Conception of Mary",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 19.244444,
-    "longitude": 72.853056,
-    "summary_en": "Our Lady of Immaculate Conception Church, Mt. Poinsur is a documented Hindu temple dedicated to Immaculate Conception of Mary in Mumbai, Maharashtra.",
-    "historical_claim": "Originally with 400 parishioners, it improved by October 1548, with the baptisms by Fr Antonio do Porto and his companion Joao de Goa and a number of people founded the ‘devout hermitage’ at Mount Poinsur.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Immaculate_Conception_Church%2C_Borivali",
-    "official_url": "http://www.icchurchborivali.org",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Originally with 400 parishioners, it improved by October 1548, with the baptisms by Fr Antonio do Porto and his companion Joao de Goa and a number of people founded the ‘devout hermitage’ at Mount Poinsur.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_Immaculate_Conception_Church%2C_Borivali",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
   },
   {
     "slug": "garecha-ganpati-temple-ichalkaranji",
@@ -6073,235 +5621,6 @@
     "official_url": null
   },
   {
-    "slug": "church-of-st-andrew-and-st-columba-mumbai-city",
-    "name_en": "Church of St Andrew and St Columba",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai-city",
-    "locality_en": "Mumbai City district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 18.926946,
-    "longitude": 72.831093,
-    "summary_en": "Church of St Andrew and St Columba is a churches in Mumbai, India.",
-    "historical_claim": "The architectural style of St Andrew is Greek Revival and the facade is said to have been inspired by St Martin-in-the-Fields in London.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Church_of_St_Andrew_and_St_Columba",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The architectural style of St Andrew is Greek Revival and the facade is said to have been inspired by St Martin-in-the-Fields in London.",
-        "source_url": "https://en.wikipedia.org/wiki/Church_of_St_Andrew_and_St_Columba",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "holy-trinity-church-powai-mumbai",
-    "name_en": "Holy Trinity Church, Powai",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 19.129639,
-    "longitude": 72.921472,
-    "summary_en": "Holy Trinity Church, Powai is a documented Hindu temple dedicated to Hindu Deities in Mumbai, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Mumbai, Maharashtra with Wikipedia and Wikidata (Q30624839) records.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Holy_Trinity_Church%2C_Powai",
-    "official_url": "http://holytrinitychurchpowai.com/"
-  },
-  {
-    "slug": "cathedral-of-the-holy-name-mumbai",
-    "name_en": "Cathedral of the Holy Name",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": "Holy Name of Jesus",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 18.923359,
-    "longitude": 72.83067,
-    "summary_en": "Cathedral of the Holy Name is a catholic cathedral in Mumbai, India.",
-    "historical_claim": "It is contained within the premises of the Holy Name High School, founded in 1939.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Cathedral_of_the_Holy_Name%2C_Mumbai",
-    "official_url": "https://www.cathedraloftheholyname.in/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It is contained within the premises of the Holy Name High School, founded in 1939.",
-        "source_url": "https://en.wikipedia.org/wiki/Cathedral_of_the_Holy_Name%2C_Mumbai",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "all-saints-church-malabar-hill-mumbai",
-    "name_en": "All Saints' Church, Malabar Hill",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": "All Saints' Day",
-    "tradition": "smarta",
-    "setting": "hill",
-    "prominence": "standard",
-    "latitude": 18.955843,
-    "longitude": 72.803129,
-    "summary_en": "All Saints' Church, Malabar Hill is a documented Hindu temple dedicated to All Saints' Day in Mumbai, Maharashtra.",
-    "historical_claim": "It had a wooden belfry tower that was removed in 1951 when it was damaged in a cyclone.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/All_Saints'_Church%2C_Malabar_Hill",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It had a wooden belfry tower that was removed in 1951 when it was damaged in a cyclone.",
-        "source_url": "https://en.wikipedia.org/wiki/All_Saints'_Church%2C_Malabar_Hill",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "emmanuel-church-mumbai-mumbai",
-    "name_en": "Emmanuel Church, Mumbai",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 18.960469,
-    "longitude": 72.812719,
-    "summary_en": "Emmanuel Church, Mumbai is a documented Hindu temple dedicated to Hindu Deities in Mumbai, Maharashtra.",
-    "historical_claim": "The building, constructed in Gothic Revival style, is a Grade II heritage structure and was made using Porbandar stone.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Emmanuel_Church%2C_Mumbai",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The building, constructed in Gothic Revival style, is a Grade II heritage structure and was made using Porbandar stone.",
-        "source_url": "https://en.wikipedia.org/wiki/Emmanuel_Church%2C_Mumbai",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "banaji-limji-agiary-mumbai",
-    "name_en": "Banaji Limji Agiary",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 18.933133,
-    "longitude": 72.830376,
-    "summary_en": "Banaji Limji Agiary is a oldest Zoroastrian fire temple in Mumbai, India.",
-    "historical_claim": "Banaji Limji Agiary is the oldest Zoroastrian fire temple (or agiary, Gujarati for \"house of fire\") in Mumbai, India that was constructed in 1709.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Banaji_Limji_Agiary",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Banaji Limji Agiary is the oldest Zoroastrian fire temple (or agiary, Gujarati for \"house of fire\") in Mumbai, India that was constructed in 1709.",
-        "source_url": "https://en.wikipedia.org/wiki/Banaji_Limji_Agiary",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "8938e73692f8cbef0e76646ba9948554aef9e57621f0d8f9bb28cc9dd487c424"
-      }
-    ]
-  },
-  {
-    "slug": "maneckji-seth-agiary-mumbai",
-    "name_en": "Maneckji Seth Agiary",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 18.935197,
-    "longitude": 72.835924,
-    "summary_en": "Maneckji Seth Agiary is a fire temple in Mumbai, Maharashtra.",
-    "historical_claim": "Maneckji Seth Agiary is the second-oldest Zoroastrian fire temple (or agiary, Gujarati for \"house of fire\") in Mumbai, India, constructed in 1735.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Maneckji_Seth_Agiary",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Maneckji Seth Agiary is the second-oldest Zoroastrian fire temple (or agiary, Gujarati for \"house of fire\") in Mumbai, India, constructed in 1735.",
-        "source_url": "https://en.wikipedia.org/wiki/Maneckji_Seth_Agiary",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "91c0d220f3c36863be4fe587dbdc0cbe3c0744e619543e11adb446a8adeb133b"
-      }
-    ]
-  },
-  {
-    "slug": "church-of-our-lady-of-health-cavel-mumbai",
-    "name_en": "Church of Our Lady of Health, Cavel",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "cave",
-    "prominence": "standard",
-    "latitude": 18.949126,
-    "longitude": 72.840557,
-    "summary_en": "Church of Our Lady of Health, Cavel is a documented Hindu temple dedicated to Hindu Deities in Mumbai, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Mumbai, Maharashtra with Wikipedia and Wikidata (Q5116969) records.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_Health%2C_Cavel",
-    "official_url": null
-  },
-  {
-    "slug": "church-of-our-lady-of-mount-carmel-bandra-mumbai",
-    "name_en": "Church of Our Lady of Mount Carmel, Bandra",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 19.05,
-    "longitude": 72.828056,
-    "summary_en": "Church of Our Lady of Mount Carmel, Bandra is a documented Hindu temple dedicated to Hindu Deities in Mumbai, Maharashtra.",
-    "historical_claim": "It was built in 1894 by Jesuit Missionaries.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_Mount_Carmel%2C_Bandra",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was built in 1894 by Jesuit Missionaries.",
-        "source_url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_Mount_Carmel%2C_Bandra",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "bhagwangad-pathardi-taluka",
     "name_en": "Bhagwangad",
     "name_local": "श्रीक्षेत्र भगवानगड",
@@ -6356,33 +5675,6 @@
     ]
   },
   {
-    "slug": "gurdwara-guru-nanak-punjabi-sabha-chakala-mumbai",
-    "name_en": "Gurdwara Guru Nanak Punjabi Sabha Chakala",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 19.114889,
-    "longitude": 72.858194,
-    "summary_en": "Gurdwara Guru Nanak Punjabi Sabha Chakala is a gurdwara established by Guru Nanak Punjabi Sabha in 1956.",
-    "historical_claim": "A new site was purchased in 1985 and the school moved to its present location on Mahakali Caves Road in the year 2000.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Guru_Nanak_Punjabi_Sabha_Chakala",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "A new site was purchased in 1985 and the school moved to its present location on Mahakali Caves Road in the year 2000.",
-        "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Guru_Nanak_Punjabi_Sabha_Chakala",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "patnadevi-jalgaon",
     "name_en": "Patnadevi",
     "name_local": "पाटणादेवी (चंडिका देवी मंदिर)",
@@ -6407,33 +5699,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Patnadevi",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "4bb870bf43d682e6fe101a48639aa0bc1e20d95a4f375ba02a8b0fbd2eafea6d"
-      }
-    ]
-  },
-  {
-    "slug": "st-jerome-church-kashimira-mira-bhayandar",
-    "name_en": "St. Jerome Church (Kashimira)",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mira-bhayandar",
-    "locality_en": "Mira-Bhayandar",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 19.273669,
-    "longitude": 72.88379,
-    "summary_en": "St. Jerome Church (Kashimira) is a church in Mira-Bhayander, India.",
-    "historical_claim": "It was built during the Portuguese era by the Franciscan Fathers in 1595.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Jerome_Church_(Kashimira)",
-    "official_url": "http://stjeromechurch.in/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was built during the Portuguese era by the Franciscan Fathers in 1595.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Jerome_Church_(Kashimira)",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -6464,25 +5729,6 @@
         "snapshot_sha256": "3c6cf9979d5c9d226a32539fff8d6313c22153a561968bd95c4d2bb008840342"
       }
     ]
-  },
-  {
-    "slug": "church-of-our-lady-of-bethlehem-mira-bhayandar",
-    "name_en": "Church of Our Lady of Bethlehem",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mira-bhayandar",
-    "locality_en": "Mira-Bhayandar",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 19.291536,
-    "longitude": 72.801353,
-    "summary_en": "Church of Our Lady of Bethlehem is a documented Hindu temple dedicated to Hindu Deities in Mira-Bhayandar, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Mira-Bhayandar, Maharashtra catalogued in Wikidata (Q20059455).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q20059455",
-    "official_url": null
   },
   {
     "slug": "gajanan-maharaj-temple-kanhor-badlapur",
@@ -6539,25 +5785,6 @@
         "snapshot_sha256": "a5adad024aeb86ef66271161b7e4f8aa3fdd48cd2702c1b6cc254d009ecf2404"
       }
     ]
-  },
-  {
-    "slug": "jain-caves-ambajogai",
-    "name_en": "Jain Caves",
-    "name_local": "जैन लेणी",
-    "state_slug": "maharashtra",
-    "district_slug": "ambajogai",
-    "locality_en": "Ambajogai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "cave",
-    "prominence": "local",
-    "latitude": 18.739131,
-    "longitude": 76.385081,
-    "summary_en": "Jain Caves is a documented Hindu temple dedicated to Hindu Deities in Ambajogai, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Ambajogai, Maharashtra catalogued in Wikidata (Q99227955).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q99227955",
-    "official_url": null
   },
   {
     "slug": "khoparnath-temple-ambajogai",
@@ -6633,25 +5860,6 @@
     "historical_claim": "Documented Hindu temple in Ambajogai, Maharashtra catalogued in Wikidata (Q99227976).",
     "evidence_level": "C",
     "source_url": "https://www.wikidata.org/wiki/Q99227976",
-    "official_url": null
-  },
-  {
-    "slug": "vimalnath-jain-temple-ambajogai",
-    "name_en": "Vimalnath Jain Temple",
-    "name_local": "विमलनाथ जैन मंदिर",
-    "state_slug": "maharashtra",
-    "district_slug": "ambajogai",
-    "locality_en": "Ambajogai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 18.734279,
-    "longitude": 76.391762,
-    "summary_en": "Vimalnath Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Ambajogai, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Ambajogai, Maharashtra catalogued in Wikidata (Q99227954).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q99227954",
     "official_url": null
   },
   {
@@ -6853,33 +6061,6 @@
     "official_url": null
   },
   {
-    "slug": "st-michael-s-and-all-angels-church-oorgaum-kgf-palghar-gold-fields",
-    "name_en": "St. Michael's and All Angels' Church, Oorgaum, KGF",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "palghar-gold-fields",
-    "locality_en": "Palghar Gold Fields",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 12.949304,
-    "longitude": 78.25171,
-    "summary_en": "St. Michael's and All Angels' Church, Oorgaum, KGF is a church in Kolar Gold Fields, India.",
-    "historical_claim": "It was decided to build two separate churches for the English and the Tamil congregations.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Michael's_and_All_Angels'_Church%2C_Oorgaum%2C_KGF",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was decided to build two separate churches for the English and the Tamil congregations.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Michael's_and_All_Angels'_Church%2C_Oorgaum%2C_KGF",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "shree-dev-vyadeshar-guhagar",
     "name_en": "Shree Dev Vyadeshar",
     "name_local": "श्री देव व्याडेश्वर मंदिर, गुहागर",
@@ -6993,33 +6174,6 @@
     ]
   },
   {
-    "slug": "our-lady-of-the-immaculate-conception-church-pune-pune",
-    "name_en": "Our Lady of the Immaculate Conception Church, Pune",
-    "name_local": "सिटी चर्च",
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 18.516416,
-    "longitude": 73.870327,
-    "summary_en": "Our Lady of the Immaculate Conception Church, Pune is a church in Pune, Maharashtra.",
-    "historical_claim": "Wikidata records temple inception circa 1852 CE (Q28041574).",
-    "evidence_level": "B",
-    "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%B8%E0%A4%BF%E0%A4%9F%E0%A5%80_%E0%A4%9A%E0%A4%B0%E0%A5%8D%E0%A4%9A_(%E0%A4%AA%E0%A5%81%E0%A4%A3%E0%A5%87)",
-    "official_url": "https://immaculateconceptionpune.in/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%B8%E0%A4%BF%E0%A4%9F%E0%A5%80_%E0%A4%9A%E0%A4%B0%E0%A5%8D%E0%A4%9A_(%E0%A4%AA%E0%A5%81%E0%A4%A3%E0%A5%87)",
-        "quote": "त्या जागेवर ८ डिसेंबर १७९२ रोजी इमॅक्युलेट कन्सेप्शन चर्च एका शेडमध्ये सुरू झाले.",
-        "retrieved_at": "2026-12-21T18:14:47Z"
-      }
-    ]
-  },
-  {
     "slug": "tulshibaug-ganapati-temple-pune",
     "name_en": "Tulshibaug Ganapati Temple",
     "name_local": "तुळशीबाग गणपती मंदिर",
@@ -7083,25 +6237,6 @@
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/List_of_Grade_I_heritage_structures_in_Pune",
     "official_url": null
-  },
-  {
-    "slug": "st-paul-s-church-pune",
-    "name_en": "St. Paul's Church",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 18.522216,
-    "longitude": 73.874995,
-    "summary_en": "St. Paul's Church is a church building in Pune, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Pune, Maharashtra catalogued in Wikidata (Q98801546).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q98801546",
-    "official_url": "https://www.stpaulspune.in/"
   },
   {
     "slug": "bhavani-mandir-pune",
@@ -7199,25 +6334,6 @@
     "official_url": null
   },
   {
-    "slug": "sardar-sorabji-ratanji-patel-agiary-pune",
-    "name_en": "Sardar Sorabji Ratanji Patel Agiary",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 18.516693,
-    "longitude": 73.865866,
-    "summary_en": "Sardar Sorabji Ratanji Patel Agiary is a agiary in Pune, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Pune, Maharashtra catalogued in Wikidata (Q98801505).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q98801505",
-    "official_url": null
-  },
-  {
     "slug": "amruteshwar-siddheshwar-temple-complex-pune",
     "name_en": "Amruteshwar - Siddheshwar Temple Complex",
     "name_local": "अमृतेश्वर सिद्धेश्वर मंदिर",
@@ -7256,25 +6372,6 @@
     "official_url": null
   },
   {
-    "slug": "st-crispin-s-home-pune",
-    "name_en": "St. Crispin's Home",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 18.508776,
-    "longitude": 73.83188,
-    "summary_en": "St. Crispin's Home is a church building in Pune, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Pune, Maharashtra catalogued in Wikidata (Q98801543).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q98801543",
-    "official_url": "http://www.stcrispinshome.org/"
-  },
-  {
     "slug": "harihareshwar-mandir-pune",
     "name_en": "Harihareshwar Mandir",
     "name_local": "हरिहरेश्वर मंदिर",
@@ -7311,25 +6408,6 @@
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/List_of_Hindu_temples_in_Pune",
     "official_url": null
-  },
-  {
-    "slug": "st-matthew-s-church-pune",
-    "name_en": "St. Matthew's Church",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 18.520586,
-    "longitude": 73.872926,
-    "summary_en": "St. Matthew's Church is a church building in Pune, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Pune, Maharashtra catalogued in Wikidata (Q98801545).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q98801545",
-    "official_url": "http://www.stmatthewstamilchurch.com/"
   },
   {
     "slug": "rameshwar-mandir-complex-pune",
@@ -7389,25 +6467,6 @@
     "official_url": null
   },
   {
-    "slug": "gurdwara-sri-guru-singh-sabha-ganesh-peth-pune",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Ganesh Peth",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਗਣੇਸ਼ ਪੇਠ",
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": "Ganesha",
-    "tradition": "ganapatya",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 18.517937,
-    "longitude": 73.861812,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Ganesh Peth is a gurdwara in Pune Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Pune, Maharashtra catalogued in Wikidata (Q66498965).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66498965",
-    "official_url": null
-  },
-  {
     "slug": "omkareshwar-temple-pune-pune",
     "name_en": "Omkareshwar Temple, Pune",
     "name_local": "ओंकारेश्वर मंदिर",
@@ -7460,25 +6519,6 @@
         "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
-  },
-  {
-    "slug": "gurdwara-guru-nanak-darbar-camp-pune-i-pune",
-    "name_en": "Gurdwara Guru Nanak Darbar Camp Pune I",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਕ ਦਰਬਾਰ ਕੈਂਪ ਪੂਨੇ 1",
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 18.512687,
-    "longitude": 73.885562,
-    "summary_en": "Gurdwara Guru Nanak Darbar Camp Pune I is a gurdwara in Pune Cantt. Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Pune, Maharashtra catalogued in Wikidata (Q66498976).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66498976",
-    "official_url": null
   },
   {
     "slug": "panch-haud-mission-complex-pune",
@@ -7610,33 +6650,6 @@
     ]
   },
   {
-    "slug": "st-mary-s-church-pune-pune",
-    "name_en": "St. Mary's Church, Pune",
-    "name_local": "सेंट मेरीझ चर्च (पुणे)",
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 18.507804,
-    "longitude": 73.884376,
-    "summary_en": "St. Mary's Church, Pune is a documented Hindu temple dedicated to Hindu Deities in Pune, Maharashtra.",
-    "historical_claim": "The foundations of the building were laid by Bishop Reginald Heber, the Bishop of Calcutta, in 1825.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Pune",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The foundations of the building were laid by Bishop Reginald Heber, the Bishop of Calcutta, in 1825.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Mary's_Church%2C_Pune",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "sant-namdeva-birthplace-and-narsimha-temple-hingoli",
     "name_en": "Sant Namdeva Birthplace and Narsimha Temple",
     "name_local": "संत नामदेव जन्मस्थान व नरसिंह मंदिर, नरसी नामदेव",
@@ -7673,33 +6686,6 @@
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/List_of_State_Protected_Monuments_in_Maharashtra",
     "official_url": null
-  },
-  {
-    "slug": "st-john-the-baptist-church-mumbai-thane",
-    "name_en": "St. John the Baptist Church, Mumbai",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "thane",
-    "locality_en": "Thane",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 19.194967,
-    "longitude": 72.975816,
-    "summary_en": "St. John the Baptist Church, Mumbai is a documented Hindu temple dedicated to Hindu Deities in Thane, Maharashtra.",
-    "historical_claim": "It was recorded that when it opened, 500 locals from Marol were baptised there, with a similar number being converted to Christianity in 1588.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._John_the_Baptist_Church%2C_Mumbai",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was recorded that when it opened, 500 locals from Marol were baptised there, with a similar number being converted to Christianity in 1588.",
-        "source_url": "https://en.wikipedia.org/wiki/St._John_the_Baptist_Church%2C_Mumbai",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
   },
   {
     "slug": "pasodya-vithoba-mandir-pune",
@@ -7878,25 +6864,6 @@
     "historical_claim": "Listed as a Pune Municipal Corporation Grade I Heritage Structure, the Vitthalwadi temple and river ghat complex reflects 17th–18th century Maratha riverside temple architecture along the historic approach to Sinhagad.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/List_of_Grade_I_heritage_structures_in_Pune",
-    "official_url": null
-  },
-  {
-    "slug": "chandraprabhu-maharaj-jain-mandir-pune",
-    "name_en": "Chandraprabhu Maharaj Jain Mandir",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 18.510403,
-    "longitude": 73.859669,
-    "summary_en": "Chandraprabhu Maharaj Jain Mandir is a jain temple in Pune, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Pune, Maharashtra catalogued in Wikidata (Q98802427).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q98802427",
     "official_url": null
   },
   {
@@ -8152,25 +7119,6 @@
     "official_url": null
   },
   {
-    "slug": "church-of-holy-angels-pune",
-    "name_en": "Church of Holy Angels",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 18.517646,
-    "longitude": 73.867996,
-    "summary_en": "Church of Holy Angels is a church in Pune, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Pune, Maharashtra catalogued in Wikidata (Q98803761).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q98803761",
-    "official_url": null
-  },
-  {
     "slug": "shri-ram-mandir-behind-tilak-smarak-pune",
     "name_en": "Shri Ram Mandir behind Tilak Smarak",
     "name_local": "श्री राम मंदिर (टिळक स्मारक मागे)",
@@ -8291,60 +7239,6 @@
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Church_of_Our_Lady_of_Good_Counsel_%26_Shrine_of_St._Anthony%2C_Sion",
     "official_url": "http://www.olgcchurch.com"
-  },
-  {
-    "slug": "st-francis-xavier-s-church-giriz-vasai",
-    "name_en": "St. Francis Xavier's Church, Giriz",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "vasai",
-    "locality_en": "Vasai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "hill",
-    "prominence": "standard",
-    "latitude": 19.372367,
-    "longitude": 72.791089,
-    "summary_en": "St. Francis Xavier's Church, Giriz is a documented Hindu temple dedicated to Hindu Deities in Vasai, Maharashtra.",
-    "historical_claim": "Francis Xavier (7 April 1506 – 3 December 1552), and parishioners continue to celebrate the feast of St.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier's_Church%2C_Giriz",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Francis Xavier (7 April 1506 – 3 December 1552), and parishioners continue to celebrate the feast of St.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Francis_Xavier's_Church%2C_Giriz",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "holy-cross-church-kurla-kurla",
-    "name_en": "Holy Cross Church, Kurla",
-    "name_local": "होली क्रॉस चर्च, कुर्ला",
-    "state_slug": "maharashtra",
-    "district_slug": "kurla",
-    "locality_en": "Kurla",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 19.083444,
-    "longitude": 72.887333,
-    "summary_en": "Holy Cross Church, Kurla is a roman Catholic Church in Mumbai, India.",
-    "historical_claim": "Anthony, Saki Naka in 1975, Holy Family, Pestomsagar in 1982 and Infant Jesus, Ghatkopar in 1983 were established as independent parishes.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Holy_Cross_Church%2C_Kurla",
-    "official_url": "http://www.holycrosschurch.co.in",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Anthony, Saki Naka in 1975, Holy Family, Pestomsagar in 1982 and Infant Jesus, Ghatkopar in 1983 were established as independent parishes.",
-        "source_url": "https://en.wikipedia.org/wiki/Holy_Cross_Church%2C_Kurla",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
   },
   {
     "slug": "shiv-temple-armori-armori",
@@ -8499,25 +7393,6 @@
     "official_url": null
   },
   {
-    "slug": "st-emmanuel-s-church-pune",
-    "name_en": "St. Emmanuel’s Church",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 18.50317,
-    "longitude": 73.883206,
-    "summary_en": "St. Emmanuel’s Church is a church in Pune, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Pune, Maharashtra catalogued in Wikidata (Q98803867).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q98803867",
-    "official_url": "https://ecagchurchpune.com/"
-  },
-  {
     "slug": "panchaleshwar-mandir-pune",
     "name_en": "Panchaleshwar Mandir",
     "name_local": "पांचाळेश्वर मंदिर",
@@ -8537,52 +7412,6 @@
     "official_url": null
   },
   {
-    "slug": "umedpur-church-solapur",
-    "name_en": "Umedpur Church",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "solapur",
-    "locality_en": "Solapur",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 17.650994,
-    "longitude": 75.887144,
-    "summary_en": "Umedpur Church is a church in Solapur, Maharashtra.",
-    "historical_claim": "Documented Hindu temple in Solapur, Maharashtra catalogued in Wikidata (Q99293027).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q99293027",
-    "official_url": null
-  },
-  {
-    "slug": "mount-mary-church-bandra",
-    "name_en": "Mount Mary Church",
-    "name_local": "माउंट मेरी चर्च",
-    "state_slug": "maharashtra",
-    "district_slug": "bandra",
-    "locality_en": "Bandra",
-    "presiding_deity": "St. Mary of the Mountain",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 19.046667,
-    "longitude": 72.8225,
-    "summary_en": "Mount Mary Church is a roman Catholic basilica in Bandra, Mumbai, India.",
-    "historical_claim": "The shrine is dedicated to the Blessed Virgin Mary under the venerated title of her birth and nativity, annually celebrared on September 8 with a cultural city festival called \"The Bandra Fair\".",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_the_Mount%2C_Bandra",
-    "official_url": "https://www.mountmarybasilicabandra.in/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The shrine is dedicated to the Blessed Virgin Mary under the venerated title of her birth and nativity, annually celebrared on September 8 with a cultural city festival called \"The Bandra Fair\".",
-        "source_url": "https://en.wikipedia.org/wiki/Basilica_of_Our_Lady_of_the_Mount%2C_Bandra",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "devi-temple-latur-latur",
     "name_en": "Devi Temple, Latur",
     "name_local": "देवी मंदिर, लातूर",
@@ -8599,25 +7428,6 @@
     "historical_claim": "Catalogued in Wikidata as a documented Shakta temple of Latur district reflecting the region's long-standing Devi worship traditions.",
     "evidence_level": "C",
     "source_url": "https://www.wikidata.org/wiki/Q97142821",
-    "official_url": null
-  },
-  {
-    "slug": "bowen-memorial-methodist-church-mumbai",
-    "name_en": "Bowen Memorial Methodist Church",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 18.923333,
-    "longitude": 72.832656,
-    "summary_en": "Bowen Memorial Methodist Church is a a church in Mumbai, India.",
-    "historical_claim": "Wikidata records temple inception circa 1889 CE (Q135511286).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q135511286",
     "official_url": null
   },
   {
@@ -11696,25 +10506,6 @@
     "official_url": "http://www.baps.org/"
   },
   {
-    "slug": "shree-munisuvrat-swami-jain-mandir-mumbai-city",
-    "name_en": "Shree Munisuvrat Swami Jain Mandir",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai-city",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 18.916742,
-    "longitude": 72.828136,
-    "summary_en": "Shree Munisuvrat Swami Jain Mandir is an urban Hindu temple dedicated to Hindu Deities in Mumbai, Maharashtra.",
-    "historical_claim": "Mapped urban Hindu temple in Mumbai, Maharashtra verified via OpenStreetMap (way/353758543).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/353758543",
-    "official_url": null
-  },
-  {
     "slug": "nag-devi-mata-temple-mumbai-city",
     "name_en": "Nag Devi Mata Temple",
     "name_local": "नाग देवी माता मंदिर",
@@ -12040,10 +10831,18 @@
     "latitude": 19.151752,
     "longitude": 72.847799,
     "summary_en": "Shree Ram Mandir in the Oshiwara and Goregaon West area of Mumbai is a revered temple dedicated to Lord Rama, Sita, and Lakshmana. The landmark shrine is so prominent in local geography that Mumbai's Ram Mandir railway station on the Western and Harbour lines was named after it, and it sees major celebrations on Ram Navami.",
-    "historical_claim": "Wikipedia's article on Ram Mandir railway station identifies this temple as a century-old Lord Rama shrine in Oshiwara after which the suburban railway station was named upon opening in 2016.",
+    "historical_claim": "Ram Mandir railway station (station code: RMAR ), on the Western and Harbour lines of the Mumbai Suburban Railway, serves the Oshiwara locality of Mumbai.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ram_Mandir_railway_station",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Ram_Mandir_railway_station",
+        "quote": "Ram Mandir railway station (station code: RMAR ), on the Western and Harbour lines of the Mumbai Suburban Railway, serves the Oshiwara locality of Mumbai.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
+      }
+    ]
   },
   {
     "slug": "mumbra-devi-temple-mumbai-city",
@@ -12479,25 +11278,6 @@
     "historical_claim": "Documented in OpenStreetMap building data (way 1069839396) in central Airoli as an active neighbourhood Siddhivinayak shrine.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Airoli",
-    "official_url": null
-  },
-  {
-    "slug": "jain-temple-mumbai-city",
-    "name_en": "Jain Temple",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai-city",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 19.14631,
-    "longitude": 72.999816,
-    "summary_en": "Jain Temple is an urban Hindu temple dedicated to Hindu Deities in Mumbai, Maharashtra.",
-    "historical_claim": "Mapped urban Hindu temple in Mumbai, Maharashtra verified via OpenStreetMap (way/1071175503).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/1071175503",
     "official_url": null
   },
   {
@@ -13113,25 +11893,6 @@
     "historical_claim": "Mapped in OpenStreetMap (way/1560623720) with Devanagari inscription श्री गणेश साई मंदिर as an active Hindu temple in Versova, Mumbai.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Versova,_Mumbai",
-    "official_url": null
-  },
-  {
-    "slug": "shri-sambhavnath-jain-mandir-mumbai-city",
-    "name_en": "Shri Sambhavnath Jain Mandir",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai-city",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 19.05369,
-    "longitude": 72.836097,
-    "summary_en": "Shri Sambhavnath Jain Mandir is an urban Hindu temple dedicated to Hindu Deities in Mumbai, Maharashtra.",
-    "historical_claim": "Mapped urban Hindu temple in Mumbai, Maharashtra verified via OpenStreetMap (way/1571449430).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/1571449430",
     "official_url": null
   },
   {
@@ -13937,25 +12698,6 @@
     "evidence_level": "C",
     "source_url": "https://mr.wikipedia.org/wiki/%E0%A4%AA%E0%A5%81%E0%A4%A3%E0%A5%87",
     "official_url": "https://www.pmc.gov.in"
-  },
-  {
-    "slug": "chakradhar-mitra-mandal-pune",
-    "name_en": "Chakradhar Mitra mandal",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 18.478775,
-    "longitude": 73.819287,
-    "summary_en": "Chakradhar Mitra mandal is an urban Hindu temple dedicated to Hindu Deities in Pune, Maharashtra.",
-    "historical_claim": "Mapped urban Hindu temple in Pune, Maharashtra verified via OpenStreetMap (node/5800916948).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/5800916948",
-    "official_url": null
   },
   {
     "slug": "navshya-maruti-pune",
@@ -15428,25 +14170,6 @@
     "official_url": null
   },
   {
-    "slug": "shantinagar-sarvajinik-mitre-mandal-pune",
-    "name_en": "Shantinagar Sarvajinik Mitre Mandal",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 18.490324,
-    "longitude": 73.900794,
-    "summary_en": "Shantinagar Sarvajinik Mitre Mandal is an urban Hindu temple dedicated to Hindu Deities in Pune, Maharashtra.",
-    "historical_claim": "Mapped urban Hindu temple in Pune, Maharashtra verified via OpenStreetMap (node/12369181604).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/12369181604",
-    "official_url": null
-  },
-  {
     "slug": "ganesh-mandir-pune-pune",
     "name_en": "Ganesh Mandir",
     "name_local": "गणेश मंदिर, वडकी, पुणे",
@@ -16914,44 +15637,6 @@
     "official_url": null
   },
   {
-    "slug": "tarun-vikas-mandal-pune",
-    "name_en": "Tarun Vikas Mandal",
-    "name_local": "तरुण विकास मंडळ",
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 18.535141,
-    "longitude": 73.876103,
-    "summary_en": "Tarun Vikas Mandal is an urban Hindu temple dedicated to Hindu Deities in Pune, Maharashtra.",
-    "historical_claim": "Mapped urban Hindu temple in Pune, Maharashtra verified via OpenStreetMap (way/662462504).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/662462504",
-    "official_url": null
-  },
-  {
-    "slug": "prakash-navajawan-mandal-pune",
-    "name_en": "Prakash Navajawan Mandal",
-    "name_local": "प्रकाश नवजवान मंडळ",
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 18.523319,
-    "longitude": 73.863739,
-    "summary_en": "Prakash Navajawan Mandal is an urban Hindu temple dedicated to Hindu Deities in Pune, Maharashtra.",
-    "historical_claim": "Mapped urban Hindu temple in Pune, Maharashtra verified via OpenStreetMap (way/666675662).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/666675662",
-    "official_url": null
-  },
-  {
     "slug": "mahadev-mandir-pune-pune",
     "name_en": "Mahadev Mandir",
     "name_local": "महादेव मंदिर, येवलेवाडी",
@@ -17111,25 +15796,6 @@
         "snapshot_sha256": "5124ddb5a0630060b92b39c5a93f2b51be3eb8305529238601d35dc567ead4ef"
       }
     ]
-  },
-  {
-    "slug": "jai-bhawani-navratri-utsav-mandal-trust-pune",
-    "name_en": "Jai Bhawani Navratri Utsav Mandal Trust",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "pune",
-    "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 18.536338,
-    "longitude": 73.790713,
-    "summary_en": "Jai Bhawani Navratri Utsav Mandal Trust is an urban Hindu temple dedicated to Hindu Deities in Pune, Maharashtra.",
-    "historical_claim": "Mapped urban Hindu temple in Pune, Maharashtra verified via OpenStreetMap (way/1067554674).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/1067554674",
-    "official_url": null
   },
   {
     "slug": "shiv-ganesh-durga-temple-pune",
@@ -20003,25 +18669,6 @@
     "official_url": null
   },
   {
-    "slug": "shri-vasupujaya-swetambar-jain-temple-kolhapur",
-    "name_en": "Shri Vasupujaya Swetambar Jain Temple",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "kolhapur",
-    "locality_en": "Kolhapur",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 16.686078,
-    "longitude": 74.245484,
-    "summary_en": "Shri Vasupujaya Swetambar Jain Temple is an urban Hindu temple dedicated to Hindu Deities in Kolhapur, Maharashtra.",
-    "historical_claim": "Mapped urban Hindu temple in Kolhapur, Maharashtra verified via OpenStreetMap (node/4531261612).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/4531261612",
-    "official_url": null
-  },
-  {
     "slug": "shri-maruti-mandir-kolhapur",
     "name_en": "Shri Maruti Mandir",
     "name_local": "श्री मारुती मंदिर, राजारामपुरी, कोल्हापूर",
@@ -20302,7 +18949,7 @@
     "historical_claim": "Traditional and historical accounts attribute the temple's foundation to the Chalukya ruler Karnadeva in 634 CE, with subsequent medieval expansions under the Shilahara and Yadava dynasties.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Mahalakshmi_Temple,_Kolhapur",
-    "official_url": null
+    "official_url": "http://www.mahalaxmikolhapur.com/"
   },
   {
     "slug": "bin-khambi-ganesh-mandir-kolhapur",
@@ -20871,25 +19518,6 @@
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Mankhurd",
     "official_url": null
-  },
-  {
-    "slug": "parle-jin-mandir-mumbai",
-    "name_en": "Parle Jin Mandir",
-    "name_local": null,
-    "state_slug": "maharashtra",
-    "district_slug": "mumbai",
-    "locality_en": "Mumbai",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 19.097994,
-    "longitude": 72.841382,
-    "summary_en": "Parle Jin Mandir is an urban Hindu temple dedicated to Hindu Deities in Mumbai, Maharashtra.",
-    "historical_claim": "Mapped urban Hindu temple in Mumbai, Maharashtra verified via OpenStreetMap (node/4208454197).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/4208454197",
-    "official_url": "https://parlajinmandir.org/"
   },
   {
     "slug": "kwan-tai-shek-temple-mumbai",
@@ -26915,7 +25543,7 @@
     "historical_claim": "Shrimant Bhausaheb Rangari did the emplacement of this Ganesha's idol in 1892.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Shrimant_Bhausaheb_Rangari_Ganapati_Temple",
-    "official_url": null,
+    "official_url": "http://www.bhaurangari.com",
     "evidence": [
       {
         "field": "historical_claim",
@@ -28934,8 +27562,8 @@
     "state_slug": "maharashtra",
     "district_slug": "thane",
     "locality_en": "Thane",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 19.16734,
@@ -29115,7 +27743,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/4376905491",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "24/7",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/4376905491",
+        "quote": "name Ashtabhuja temple opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "ashtbhuj-mandir-solapur",
@@ -29390,8 +28027,8 @@
     "state_slug": "maharashtra",
     "district_slug": "amravati",
     "locality_en": "Amravati",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 20.932207,
@@ -29409,8 +28046,8 @@
     "state_slug": "maharashtra",
     "district_slug": "raigad",
     "locality_en": "Raigad",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 18.541601,
@@ -29504,8 +28141,8 @@
     "state_slug": "maharashtra",
     "district_slug": "thane",
     "locality_en": "Thane",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Rama",
+    "tradition": "rama",
     "setting": null,
     "prominence": "local",
     "latitude": 19.16043,
@@ -29599,8 +28236,8 @@
     "state_slug": "maharashtra",
     "district_slug": "kolhapur",
     "locality_en": "Kolhapur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 16.125387,
@@ -29979,8 +28616,8 @@
     "state_slug": "maharashtra",
     "district_slug": "latur",
     "locality_en": "Latur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 18.41384,
@@ -31148,7 +29785,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/4376879110",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "24/7",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/4376879110",
+        "quote": "name Durga Mata Temple opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "durga-mata-temple-parbhani",
@@ -32763,7 +31409,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/10982011278",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "24/7",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/10982011278",
+        "quote": "name हनुमान शंकर देऊळ name:en Hanuman Shankar temple name:mr हनुमान शंकर देऊळ opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "hanuman-statue-chandrapur",
@@ -32848,8 +31503,8 @@
     "state_slug": "maharashtra",
     "district_slug": "nanded",
     "locality_en": "Hadgaon",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 19.584649,
@@ -32867,8 +31522,8 @@
     "state_slug": "maharashtra",
     "district_slug": "nanded",
     "locality_en": "Nanded",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 19.550721,
@@ -32886,8 +31541,8 @@
     "state_slug": "maharashtra",
     "district_slug": "yavatmal",
     "locality_en": "Yavatmal",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 20.401306,
@@ -32905,8 +31560,8 @@
     "state_slug": "maharashtra",
     "district_slug": "solapur",
     "locality_en": "Hiware",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 17.841242,
@@ -34102,8 +32757,8 @@
     "state_slug": "maharashtra",
     "district_slug": "amravati",
     "locality_en": "Amravati",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 21.471067,
@@ -34131,7 +32786,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/10807089038",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "Mo-Su 09:00-21:00",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/10807089038",
+        "quote": "name Kalkai Devi Mandir opening_hours Mo-Su 09:00-21:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "kalleshwar-temple-kolhapur",
@@ -35223,8 +33887,8 @@
     "state_slug": "maharashtra",
     "district_slug": "sindhudurg",
     "locality_en": "Sindhudurg",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 16.234642,
@@ -35485,7 +34149,7 @@
   {
     "slug": "mahaganpati-ashtavinayak-temple-pune",
     "name_en": "Mahaganpati Ashtavinayak Temple",
-    "name_local": null,
+    "name_local": "महागणपती अष्टविनायक मंदीर",
     "state_slug": "maharashtra",
     "district_slug": "pune",
     "locality_en": "Pune",
@@ -35508,8 +34172,8 @@
     "state_slug": "maharashtra",
     "district_slug": "palghar",
     "locality_en": "Talasari",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 20.12663,
@@ -35527,8 +34191,8 @@
     "state_slug": "maharashtra",
     "district_slug": "amravati",
     "locality_en": "Amravati",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 20.892924,
@@ -35546,8 +34210,8 @@
     "state_slug": "maharashtra",
     "district_slug": "ratnagiri",
     "locality_en": "Ratnagiri",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 17.748181,
@@ -35565,8 +34229,8 @@
     "state_slug": "maharashtra",
     "district_slug": "pune",
     "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 18.623654,
@@ -35584,8 +34248,8 @@
     "state_slug": "maharashtra",
     "district_slug": "thane",
     "locality_en": "Ambarnath",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 19.199126,
@@ -35603,8 +34267,8 @@
     "state_slug": "maharashtra",
     "district_slug": "thane",
     "locality_en": "Thane",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 19.167975,
@@ -35622,8 +34286,8 @@
     "state_slug": "maharashtra",
     "district_slug": "latur",
     "locality_en": "Latur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 18.399636,
@@ -35641,8 +34305,8 @@
     "state_slug": "maharashtra",
     "district_slug": "pune",
     "locality_en": "Indapur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 18.108657,
@@ -35660,8 +34324,8 @@
     "state_slug": "maharashtra",
     "district_slug": "raigad",
     "locality_en": "Raigad",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 19.033754,
@@ -35679,8 +34343,8 @@
     "state_slug": "maharashtra",
     "district_slug": "sangli",
     "locality_en": "Sangli",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 16.969817,
@@ -35698,8 +34362,8 @@
     "state_slug": "maharashtra",
     "district_slug": "solapur",
     "locality_en": "Solapur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 17.673026,
@@ -35717,8 +34381,8 @@
     "state_slug": "maharashtra",
     "district_slug": "solapur",
     "locality_en": "Solapur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 17.653257,
@@ -36420,8 +35084,8 @@
     "state_slug": "maharashtra",
     "district_slug": "beed",
     "locality_en": "Beed",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 18.885284,
@@ -36439,8 +35103,8 @@
     "state_slug": "maharashtra",
     "district_slug": "pune",
     "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 18.302981,
@@ -36458,8 +35122,8 @@
     "state_slug": "maharashtra",
     "district_slug": "sindhudurg",
     "locality_en": "Sindhudurg",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 16.337722,
@@ -36477,8 +35141,8 @@
     "state_slug": "maharashtra",
     "district_slug": "amravati",
     "locality_en": "Amravati",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 20.922196,
@@ -36496,8 +35160,8 @@
     "state_slug": "maharashtra",
     "district_slug": "dhule",
     "locality_en": "Dhule",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 21.298832,
@@ -36515,8 +35179,8 @@
     "state_slug": "maharashtra",
     "district_slug": "pune",
     "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 19.364995,
@@ -36534,8 +35198,8 @@
     "state_slug": "maharashtra",
     "district_slug": "ratnagiri",
     "locality_en": "Ratnagiri",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 17.678146,
@@ -36724,8 +35388,8 @@
     "state_slug": "maharashtra",
     "district_slug": "latur",
     "locality_en": "old killari",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 18.041972,
@@ -37228,7 +35892,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/1833754492",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "24/7",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/1833754492",
+        "quote": "name Pingala Mata Temple opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "prachin-shri-parshuram-mandir-raigad",
@@ -37351,8 +36024,8 @@
     "state_slug": "maharashtra",
     "district_slug": "amravati",
     "locality_en": "Amravati",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": null,
     "prominence": "local",
     "latitude": 20.948509,
@@ -37370,8 +36043,8 @@
     "state_slug": "maharashtra",
     "district_slug": "pune",
     "locality_en": "Talegaon",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": null,
     "prominence": "local",
     "latitude": 18.734685,
@@ -38586,8 +37259,8 @@
     "state_slug": "maharashtra",
     "district_slug": "yavatmal",
     "locality_en": "pandharkawada",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 20.03268,
@@ -40382,7 +39055,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/13638315770",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "Mo-Su 08:00-20:00",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/13638315770",
+        "quote": "name Shree Vitthal Rukhmini Temple opening_hours Mo-Su 08:00-20:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "shree-zolaai-devi-mandir-ratnagiri",
@@ -41493,8 +40175,8 @@
     "state_slug": "maharashtra",
     "district_slug": "sindhudurg",
     "locality_en": "Sindhudurg",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 16.011907,
@@ -41835,8 +40517,8 @@
     "state_slug": "maharashtra",
     "district_slug": "pune",
     "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 18.247549,
@@ -41930,8 +40612,8 @@
     "state_slug": "maharashtra",
     "district_slug": "parbhani",
     "locality_en": "Pokharni",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Narasimha",
+    "tradition": "narasimha",
     "setting": null,
     "prominence": "local",
     "latitude": 19.116884,
@@ -41940,7 +40622,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/11610004922",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "Mo-Su 06:00-22:00",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/11610004922",
+        "quote": "name Shri Pokharni Narsinha Temple opening_hours Mo-Su 06:00-22:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "shri-ram-hanuman-mandir-amravati",
@@ -42348,8 +41039,8 @@
     "state_slug": "maharashtra",
     "district_slug": "raigad",
     "locality_en": "Raigad",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 18.769815,
@@ -42367,8 +41058,8 @@
     "state_slug": "maharashtra",
     "district_slug": "ahmednagar",
     "locality_en": "Inamgaon",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 18.587781,
@@ -42386,8 +41077,8 @@
     "state_slug": "maharashtra",
     "district_slug": "nanded",
     "locality_en": "Nanded",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 19.38267,
@@ -43165,8 +41856,8 @@
     "state_slug": "maharashtra",
     "district_slug": "nashik",
     "locality_en": "Nashik",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 20.009401,
@@ -43184,8 +41875,8 @@
     "state_slug": "maharashtra",
     "district_slug": "latur",
     "locality_en": "Latur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 18.411275,
@@ -43260,8 +41951,8 @@
     "state_slug": "maharashtra",
     "district_slug": "solapur",
     "locality_en": "Solapur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Ganesha",
+    "tradition": "ganapatya",
     "setting": null,
     "prominence": "local",
     "latitude": 17.629069,
@@ -43279,8 +41970,8 @@
     "state_slug": "maharashtra",
     "district_slug": "amravati",
     "locality_en": "Amaravati",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Rama",
+    "tradition": "rama",
     "setting": null,
     "prominence": "local",
     "latitude": 20.920711,
@@ -43450,8 +42141,8 @@
     "state_slug": "maharashtra",
     "district_slug": "latur",
     "locality_en": "killari",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 18.074246,
@@ -43944,8 +42635,8 @@
     "state_slug": "maharashtra",
     "district_slug": "osmanabad",
     "locality_en": "Osmanabad",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 18.012266,
@@ -43963,8 +42654,8 @@
     "state_slug": "maharashtra",
     "district_slug": "pune",
     "locality_en": "Pune",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 18.716153,
@@ -44951,8 +43642,8 @@
     "state_slug": "maharashtra",
     "district_slug": "raigad",
     "locality_en": "Raigad",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": null,
     "prominence": "local",
     "latitude": 18.155199,

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Privacy Policy — Bharat Kshetra",
+  title: "Privacy Policy",
   description:
     "Privacy policy and data governance practices for Bharat Kshetra living temple atlas.",
 };

@@ -325,34 +325,6 @@
     "official_url": null
   },
   {
-    "slug": "arang-jain-temples-arang-vidhan-sabha-constituency",
-    "name_en": "Arang Jain temples",
-    "name_local": "आरंग जैन मंदिर",
-    "state_slug": "chhattisgarh",
-    "district_slug": "arang-vidhan-sabha-constituency",
-    "locality_en": "Arang Vidhan Sabha constituency",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 21.195083,
-    "longitude": 81.969556,
-    "summary_en": "Arang Jain temples is a hindu Temple in Arang, Chhattisgarh.",
-    "historical_claim": "Archaeological finds establishes that the town had an ancient history as the centre of Hindu and Jain religious faiths.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Arang_Jain_temples",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Archaeological finds establishes that the town had an ancient history as the centre of Hindu and Jain religious faiths.",
-        "source_url": "https://en.wikipedia.org/wiki/Arang_Jain_temples",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "ef7b0ba2087e9dac2a1003b3a1bd1d9a2e6dbf9a867bcdf054d741c95040caba"
-      }
-    ]
-  },
-  {
     "slug": "dhumnath-temple-bilaspur",
     "name_en": "Dhumnath Temple",
     "name_local": "धूमनाथ मंदिर, सरगांव",
@@ -662,7 +634,7 @@
     "historical_claim": "A dated stone inscription of 1111 CE records the temple's endowment by Gunda Mahadevi, mother of Chhindaka Naga king Someshwara Deva, and the shrine is an ASI-protected monument.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Narayanpal_Temple",
-    "official_url": null
+    "official_url": "https://bastar.gov.in/en/tourist-place/narayanpal-temple/"
   },
   {
     "slug": "ghughusraja-temple-durg",
@@ -746,7 +718,7 @@
     "historical_claim": "यह मंदिर जगदलपुर तहसील से 80 किमी दूर और छत्तीसगढ़ की राजधानी रायपुर शहर से 350 किमी दूर स्थित है।",
     "evidence_level": "A",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%A6%E0%A4%A8%E0%A5%8D%E0%A4%A4%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%AE%E0%A4%A8%E0%A5%8D%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-    "official_url": null,
+    "official_url": "https://www.maadanteshwari.in",
     "evidence": [
       {
         "field": "historical_claim",
@@ -946,25 +918,6 @@
     "official_url": null
   },
   {
-    "slug": "gurdwara-guru-kalgidhar-sahib-amanka-raipur",
-    "name_en": "Gurdwara Guru Kalgidhar Sahib Amanka",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਕਲਗ਼ੀਧਰ ਸਾਹਿਬ ਅਮਾਨਕਾ",
-    "state_slug": "chhattisgarh",
-    "district_slug": "raipur",
-    "locality_en": "Raipur district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 21.249563,
-    "longitude": 81.595563,
-    "summary_en": "Gurdwara Guru Kalgidhar Sahib Amanka is a gurdwara organising sikligar Sikh games annually.",
-    "historical_claim": "Documented Hindu temple in Raipur district, Chhattisgarh catalogued in Wikidata (Q81265715).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q81265715",
-    "official_url": null
-  },
-  {
     "slug": "nawagaon-brick-temple-chhattisgarh-raipur",
     "name_en": "Nawagaon Brick temple, Chhattisgarh",
     "name_local": "नवागांव ईंट मंदिर, रायपुर",
@@ -1038,7 +991,7 @@
     "historical_claim": "Dongargarh is a city and municipality in Rajnandgaon District in the state of Chhattisgarh, India and the site of the Bambleshwari Temple.",
     "evidence_level": "A",
     "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%AC%E0%A4%AE%E0%A5%8D%E0%A4%B2%E0%A5%87%E0%A4%B6%E0%A5%8D%E0%A4%B5%E0%A4%B0%E0%A5%80_%E0%A4%A6%E0%A5%87%E0%A4%B5%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
-    "official_url": null,
+    "official_url": "https://bamleshwari.org/home.php",
     "evidence": [
       {
         "field": "historical_claim",
@@ -1281,33 +1234,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Ramachandra_Temple",
         "retrieved_at": "2026-12-20T14:15:35Z",
         "snapshot_sha256": "1f547f2adcf0d104768a4fca8382fc5d53c4c497c717643f99a60b5a4a9c1c3d"
-      }
-    ]
-  },
-  {
-    "slug": "cathedral-of-our-lady-of-the-rosary-kunkuri",
-    "name_en": "Cathedral of Our Lady of the Rosary",
-    "name_local": null,
-    "state_slug": "chhattisgarh",
-    "district_slug": "kunkuri",
-    "locality_en": "Kunkuri",
-    "presiding_deity": "Our Lady of the Rosary",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 22.743333,
-    "longitude": 83.960278,
-    "summary_en": "Cathedral of Our Lady of the Rosary is a church in Chhattisgarh, India.",
-    "historical_claim": "It was inaugurated on 27 October 1979.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Rosary_Cathedral%2C_Jashpur",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was inaugurated on 27 October 1979.",
-        "source_url": "https://en.wikipedia.org/wiki/Our_Lady_of_the_Rosary_Cathedral%2C_Jashpur",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -4322,8 +4248,8 @@
     "state_slug": "chhattisgarh",
     "district_slug": "rajnandgaon",
     "locality_en": "Rajnandgaon",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 21.178612,

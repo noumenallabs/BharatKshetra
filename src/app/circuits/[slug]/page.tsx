@@ -27,17 +27,15 @@ export async function generateMetadata({
 }: CircuitPageProps): Promise<Metadata> {
   const { slug } = await params;
   const matches = await matchesFor(slug);
-  if (matches.length === 0)
-    return { title: "Circuit Not Found — Bharat Kshetra" };
-  if (matches.length > 1)
-    return { title: `${matches[0].title} — Bharat Kshetra` };
+  if (matches.length === 0) return { title: "Circuit Not Found" };
+  if (matches.length > 1) return { title: `${matches[0].title}` };
   const route = await getRouteCached(matches[0].stateSlug, slug).catch(
     () => null,
   );
-  if (!route) return { title: "Circuit Not Found — Bharat Kshetra" };
+  if (!route) return { title: "Circuit Not Found" };
   const title = route.title?.en
-    ? `${route.title.en}${route.title.te ? ` (${route.title.te})` : ""} — Bharat Kshetra`
-    : "Circuit — Bharat Kshetra";
+    ? `${route.title.en}${route.title.te ? ` (${route.title.te})` : ""}`
+    : "Circuit";
   const desc = route.summary?.en || route.summary?.te || "";
   return { title, description: desc.slice(0, 160) };
 }

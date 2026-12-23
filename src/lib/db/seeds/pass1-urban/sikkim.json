@@ -109,25 +109,6 @@
     ]
   },
   {
-    "slug": "gurdwara-nanaklama-chungthang",
-    "name_en": "Gurdwara Nanaklama",
-    "name_local": "गुरुद्वारा नानकलामा",
-    "state_slug": "sikkim",
-    "district_slug": "chungthang",
-    "locality_en": "Chungthang",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 27.60433,
-    "longitude": 88.645847,
-    "summary_en": "Gurdwara Nanaklama is a documented Hindu temple dedicated to Hindu Deities in Chungthang, Sikkim.",
-    "historical_claim": "Documented Hindu temple in Chungthang, Sikkim with Wikipedia and Wikidata (Q5619973) records.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Nanaklama",
-    "official_url": null
-  },
-  {
     "slug": "kirateshwar-mahadev-temple-sikkim",
     "name_en": "Kirateshwar Mahadev Temple",
     "name_local": "किराँतेश्वर महादेव मन्दिर",
@@ -328,7 +309,7 @@
   {
     "slug": "shiva-south-sikkim",
     "name_en": "Shiva",
-    "name_local": null,
+    "name_local": "शिव मन्दिर",
     "state_slug": "sikkim",
     "district_slug": "south-sikkim",
     "locality_en": "South Sikkim",

@@ -113,8 +113,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Brahma_Temple,_Pushkar",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "1e033205e775fd561b707739fc3240be9e7556f3117f72e389861b2f73ff2eb0"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Brahma_Temple,_Pushkar",
+        "quote": "The temple is open for worship between 6:30 am and 8:30 pm during winter and 6:00 am and 9:00 pm during summer, with an interval in the afternoon between 1:30 pm and 3:00 pm when the temple is closed.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open for worship between 6:30 am and 8:30 pm during winter and 6:00 am and 9:00 pm during summer, with an interval in the afternoon between 1:30 pm and 3:00 pm when the temple is closed."
   },
   {
     "slug": "jagdish-temple-udaipur",
@@ -722,33 +729,6 @@
     ]
   },
   {
-    "slug": "ranakpur-jain-temple-rajasthan",
-    "name_en": "Ranakpur Jain Temple",
-    "name_local": "रणकपुर जैन मंदिर",
-    "state_slug": "rajasthan",
-    "district_slug": "rajasthan",
-    "locality_en": "Rajasthan",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 25.135,
-    "longitude": 73.447,
-    "summary_en": "Ranakpur Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Rajasthan, Rajasthan.",
-    "historical_claim": "Seth Dhanna/Dharna Shah, a local Jain businessperson, started construction of the temple in the 15th century after a divine vision.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Ranakpur_Jain_temple",
-    "official_url": "http://www.ranakpurtemple.com",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Seth Dhanna/Dharna Shah, a local Jain businessperson, started construction of the temple in the 15th century after a divine vision.",
-        "source_url": "https://en.wikipedia.org/wiki/Ranakpur_Jain_temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "keshav-rai-temple-rajasthan",
     "name_en": "Keshav Rai Temple",
     "name_local": "श्री केशवरायजी मंदिर, केशोरायपाटन",
@@ -860,33 +840,6 @@
     ]
   },
   {
-    "slug": "atishaya-kshetra-lunwa-jain-temple-nagaur",
-    "name_en": "Atishaya Kshetra Lunwa Jain Temple",
-    "name_local": "अतिशय क्षेत्र लुनवा जैन मंदिर",
-    "state_slug": "rajasthan",
-    "district_slug": "nagaur",
-    "locality_en": "Nagaur district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 27.033815,
-    "longitude": 75.19419,
-    "summary_en": "Atishaya Kshetra Lunwa Jain Temple is a jain Temple in Lunwa, Rajasthan.",
-    "historical_claim": "The temple, one of two Jain temples in Lunwa, was established in 1672.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Atishaya_Kshetra_Lunwa_Jain_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple, one of two Jain temples in Lunwa, was established in 1672.",
-        "source_url": "https://en.wikipedia.org/wiki/Atishaya_Kshetra_Lunwa_Jain_Temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "bhomiaji-maharaj-temple-sopra-bhopalgarh-rajasthan",
     "name_en": "Bhomiaji Maharaj Temple, Sopra, Bhopalgarh",
     "name_local": "भोमियाजी महाराज मंदिर, सोपड़ा",
@@ -967,262 +920,6 @@
         "retrieved_at": "2026-12-21T17:31:37Z"
       }
     ]
-  },
-  {
-    "slug": "jirawala-tirth-rajasthan",
-    "name_en": "Jirawala Tirth",
-    "name_local": "जिरावाला",
-    "state_slug": "rajasthan",
-    "district_slug": "rajasthan",
-    "locality_en": "Rajasthan",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 24.673972,
-    "longitude": 72.493,
-    "summary_en": "Jirawala Tirth is a documented Hindu temple dedicated to Hindu Deities in Rajasthan, Rajasthan.",
-    "historical_claim": "Jirawala has been an important Jain centre between 506 CE to 1324 CE and received patronage by multiple Jain acharyas.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Jirawala_Tirth",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Jirawala has been an important Jain centre between 506 CE to 1324 CE and received patronage by multiple Jain acharyas.",
-        "source_url": "https://en.wikipedia.org/wiki/Jirawala_Tirth",
-        "retrieved_at": "2026-12-21T16:52:09Z",
-        "snapshot_sha256": "3369e6a7151506c5bb534b57536c96f08dab7c1be8517bcebb24edba2d409a9f"
-      }
-    ]
-  },
-  {
-    "slug": "pgurdwara-guru-nanak-dev-bharatpur-bharatpur",
-    "name_en": "PGurdwara Guru Nanak Dev Bharatpur",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਭਰਤਪੁਰ",
-    "state_slug": "rajasthan",
-    "district_slug": "bharatpur",
-    "locality_en": "Bharatpur district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 27.223688,
-    "longitude": 77.492812,
-    "summary_en": "PGurdwara Guru Nanak Dev Bharatpur is a documented Hindu temple dedicated to Hindu Deities in Bharatpur district, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Bharatpur district, Rajasthan catalogued in Wikidata (Q66103994).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66103994",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-mubarikpur-alwar",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Mubarikpur",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਮੁਬਾਰਕਪੁਰ",
-    "state_slug": "rajasthan",
-    "district_slug": "alwar",
-    "locality_en": "Alwar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 27.695437,
-    "longitude": 76.851062,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Mubarikpur is a gurdwara in mubarikpur near Alwar Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Alwar district, Rajasthan catalogued in Wikidata (Q65999920).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65999920",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-pratap-nagar-chittorgarh",
-    "name_en": "Gurdwara Sri guru Singh Sabha Pratap Nagar",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਪ੍ਰਤਾਪ ਨਗਰ",
-    "state_slug": "rajasthan",
-    "district_slug": "chittorgarh",
-    "locality_en": "Chittorgarh district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 24.877187,
-    "longitude": 74.618062,
-    "summary_en": "Gurdwara Sri guru Singh Sabha Pratap Nagar is a gurdwara in Chittorgarh Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Chittorgarh district, Rajasthan catalogued in Wikidata (Q66305629).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66305629",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-baba-deep-singh-ji-shaheed-atwal-nagar-kota",
-    "name_en": "Gurdwara Baba Deep Singh Ji Shaheed Atwal Nagar",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਬਾਬਾ ਦੀਪ ਸਿੰਘ ਜੀ ਸ਼ਹੀਦ ਅਟਵਾਲ ਨਗਰ",
-    "state_slug": "rajasthan",
-    "district_slug": "kota",
-    "locality_en": "Kota district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 25.178062,
-    "longitude": 75.867562,
-    "summary_en": "Gurdwara Baba Deep Singh Ji Shaheed Atwal Nagar is a gurdwara in Atwal Nagar Kota Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Kota district, Rajasthan catalogued in Wikidata (Q66217146).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66217146",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-harkrishan-sahib-ji-krishan-nagar-udaipur",
-    "name_en": "Gurdwara Sri Guru Harkrishan Sahib Ji Krishan Nagar",
-    "name_local": "ਗੁਰਦੁਆਰਾ ਸ੍ਰੀ ਗੁਰੂ ਹਰਿਕ੍ਰਿਸ਼ਨ ਸਾਹਿਬ ਜੀ ਕ੍ਰਿਸ਼ਨ ਨਗਰ",
-    "state_slug": "rajasthan",
-    "district_slug": "udaipur",
-    "locality_en": "Udaipur district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 23.055563,
-    "longitude": 72.642062,
-    "summary_en": "Gurdwara Sri Guru Harkrishan Sahib Ji Krishan Nagar is a documented Hindu temple dedicated to Hindu Deities in Udaipur district, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Udaipur district, Rajasthan catalogued in Wikidata (Q66316935).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66316935",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-temple-park-kota",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Temple Park",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਟੈਂਪੂ ਪਾਰਕ",
-    "state_slug": "rajasthan",
-    "district_slug": "kota",
-    "locality_en": "Kota district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 25.126062,
-    "longitude": 75.822688,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Temple Park is a gurdwara in R K Puram Kota Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Kota district, Rajasthan catalogued in Wikidata (Q66289830).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66289830",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-singh-sabha-baran-city-kota-road-baran",
-    "name_en": "Gurdwara Singh Sabha Baran City Kota Road",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸਿੰਘ ਸਭਾ ਬਰਨ ਸ਼ਹਿਰ ਕੋਟਾ ਰੋਡ",
-    "state_slug": "rajasthan",
-    "district_slug": "baran",
-    "locality_en": "Baran district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 25.097938,
-    "longitude": 76.506437,
-    "summary_en": "Gurdwara Singh Sabha Baran City Kota Road is a gurdwara in Baran City at Kota Road Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Baran district, Rajasthan catalogued in Wikidata (Q66208165).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66208165",
-    "official_url": null
-  },
-  {
-    "slug": "sri-guru-singh-sabha-gurdwara-raja-park-jaipur-jaipur",
-    "name_en": "Sri Guru Singh Sabha Gurdwara Raja Park Jaipur",
-    "name_local": "ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਗੁਰਦਵਾਰਾ ਰਾਜਾ ਪਾਰਕ ਜੈਪੁਰ",
-    "state_slug": "rajasthan",
-    "district_slug": "jaipur",
-    "locality_en": "Jaipur district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 26.896187,
-    "longitude": 75.827438,
-    "summary_en": "Sri Guru Singh Sabha Gurdwara Raja Park Jaipur is a documented Hindu temple dedicated to Hindu Deities in Jaipur district, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Jaipur district, Rajasthan catalogued in Wikidata (Q66023962).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66023962",
-    "official_url": null
-  },
-  {
-    "slug": "shri-guru-nanak-darbar-pratapnagar-udaipur-udaipur",
-    "name_en": "Shri Guru Nanak Darbar Pratapnagar Udaipur",
-    "name_local": "ਗੁਰੂ ਨਾਨਕ ਦਰਬਾਰ ਪ੍ਰਤਾਪਨਗਰ ਉਦੇਪੁਰ",
-    "state_slug": "rajasthan",
-    "district_slug": "udaipur",
-    "locality_en": "Udaipur district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 24.590937,
-    "longitude": 73.740687,
-    "summary_en": "Shri Guru Nanak Darbar Pratapnagar Udaipur is a gurdwara in Udaipur Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Udaipur district, Rajasthan catalogued in Wikidata (Q66305932).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66305932",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-giani-sant-singh-ji-maskeen-memorial-trust-alwar",
-    "name_en": "Gurdwara Giani Sant Singh Ji Maskeen Memorial Trust",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਗਿਆਨੀ ਸੰਤ ਸਿੰਗ ਜੀ ਮਸਕੀਨ ਮੈਮੋਰੀਅਲ ਟਰੱਸਟ",
-    "state_slug": "rajasthan",
-    "district_slug": "alwar",
-    "locality_en": "Alwar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 27.594437,
-    "longitude": 76.635688,
-    "summary_en": "Gurdwara Giani Sant Singh Ji Maskeen Memorial Trust is a documented Hindu temple dedicated to Hindu Deities in Alwar district, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Alwar district, Rajasthan catalogued in Wikidata (Q66016825).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66016825",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-agam-garh-sahib-jee-kota",
-    "name_en": "Gurdwara Agam Garh Sahib Jee",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਅਗੰਮ ਗੜ੍ਹ ਸਾਹਿਬ ਜੀ",
-    "state_slug": "rajasthan",
-    "district_slug": "kota",
-    "locality_en": "Kota district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 25.233562,
-    "longitude": 75.792563,
-    "summary_en": "Gurdwara Agam Garh Sahib Jee is a gurdwara in Bargaon near Kota Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Kota district, Rajasthan catalogued in Wikidata (Q66217507).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66217507",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-dukh-nivaran-sahib-gumanpura-kota",
-    "name_en": "Gurdwara Dukh Nivaran Sahib Gumanpura",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਦੂਖ ਨਿਵਾਰਨ ਸਾਹਿਬ ਗੁਮਾਨਪੁਰਾ",
-    "state_slug": "rajasthan",
-    "district_slug": "kota",
-    "locality_en": "Kota district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 25.173813,
-    "longitude": 75.844437,
-    "summary_en": "Gurdwara Dukh Nivaran Sahib Gumanpura is a gurdwara in Kota Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Kota district, Rajasthan catalogued in Wikidata (Q66216199).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66216199",
-    "official_url": null
   },
   {
     "slug": "mahakal-and-two-other-temples-bhilwara",
@@ -1317,25 +1014,6 @@
     "historical_claim": "Designated as a Rajasthan State Protected Monument (ID S-RJ-309), the Makar Mandi Mata Temple at Nimaj is preserved by the Rajasthan Department of Archaeology and Museums.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/List_of_State_Protected_Monuments_in_Rajasthan",
-    "official_url": null
-  },
-  {
-    "slug": "jain-temple-barmer-barmer",
-    "name_en": "Jain Temple, Barmer",
-    "name_local": null,
-    "state_slug": "rajasthan",
-    "district_slug": "barmer",
-    "locality_en": "Barmer district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 25.651944,
-    "longitude": 71.223611,
-    "summary_en": "Jain Temple, Barmer is a documented Hindu temple dedicated to Hindu Deities in Barmer district, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Barmer district, Rajasthan catalogued in Wikidata (Q97119437).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97119437",
     "official_url": null
   },
   {
@@ -1516,60 +1194,6 @@
     ]
   },
   {
-    "slug": "ladnu-jain-temple-rajasthan",
-    "name_en": "Ladnu Jain temple",
-    "name_local": null,
-    "state_slug": "rajasthan",
-    "district_slug": "rajasthan",
-    "locality_en": "Rajasthan",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 27.641389,
-    "longitude": 74.394,
-    "summary_en": "Ladnu Jain temple is a jain pilgrimage center located Rajasthan.",
-    "historical_claim": "Ladnu, established as a significant Jain center in the 10th century, features a temple complex comprising five Digambara and two Śvetāmbara temples, with their superstructure added during later centuries.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Ladnu_Jain_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Ladnu, established as a significant Jain center in the 10th century, features a temple complex comprising five Digambara and two Śvetāmbara temples, with their superstructure added during later centuries.",
-        "source_url": "https://en.wikipedia.org/wiki/Ladnu_Jain_temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "mirpur-jain-temple-mirpur-sirohi",
-    "name_en": "Mirpur Jain Temple",
-    "name_local": null,
-    "state_slug": "rajasthan",
-    "district_slug": "mirpur-sirohi",
-    "locality_en": "Mirpur, Sirohi",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 24.8575,
-    "longitude": 72.8064,
-    "summary_en": "Mirpur Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Mirpur, Sirohi, Rajasthan.",
-    "historical_claim": "This temple is dedicated to the 23rd Tirthankara, Lord Parshvanath (Bhidbhanjan Parshvanath).",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Mirpur_Jain_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "This temple is dedicated to the 23rd Tirthankara, Lord Parshvanath (Bhidbhanjan Parshvanath).",
-        "source_url": "https://en.wikipedia.org/wiki/Mirpur_Jain_Temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "gopinathji-temple-ajmer",
     "name_en": "Gopinathji Temple",
     "name_local": "गोपीनाथजी मंदिर, सरवाड़",
@@ -1586,25 +1210,6 @@
     "historical_claim": "Designated as Rajasthan State Protected Monument S-RJ-6 at Sarwar in Ajmer district in the official ASI/state heritage registry.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/List_of_State_Protected_Monuments_in_Rajasthan",
-    "official_url": null
-  },
-  {
-    "slug": "toda-and-digambaro-ki-jain-chhatries-ajmer",
-    "name_en": "Toda and Digambaro Ki Jain Chhatries",
-    "name_local": null,
-    "state_slug": "rajasthan",
-    "district_slug": "ajmer",
-    "locality_en": "Ajmer district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 26.489167,
-    "longitude": 74.631667,
-    "summary_en": "Toda and Digambaro Ki Jain Chhatries is a documented Hindu temple dedicated to Hindu Deities in Ajmer district, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Ajmer district, Rajasthan catalogued in Wikidata (Q66817646).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q66817646",
     "official_url": null
   },
   {
@@ -1670,8 +1275,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Brahma_Temple,_Pushkar",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "1e033205e775fd561b707739fc3240be9e7556f3117f72e389861b2f73ff2eb0"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Brahma_Temple,_Pushkar",
+        "quote": "The temple is open for worship between 6:30 am and 8:30 pm during winter and 6:00 am and 9:00 pm during summer, with an interval in the afternoon between 1:30 pm and 3:00 pm when the temple is closed.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open for worship between 6:30 am and 8:30 pm during winter and 6:00 am and 9:00 pm during summer, with an interval in the afternoon between 1:30 pm and 3:00 pm when the temple is closed."
   },
   {
     "slug": "mangla-devi-temple-alwar",
@@ -1870,25 +1482,6 @@
         "snapshot_sha256": "12f2d11b79733fbfa0b064ad8ce892ddd5391e884511d432f6d7bdb8798fc316"
       }
     ]
-  },
-  {
-    "slug": "jain-temple-of-suswani-goddess-bikaner",
-    "name_en": "Jain Temple of Suswani Goddess",
-    "name_local": null,
-    "state_slug": "rajasthan",
-    "district_slug": "bikaner",
-    "locality_en": "Bikaner district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 27.750925,
-    "longitude": 73.540589,
-    "summary_en": "Jain Temple of Suswani Goddess is a documented Hindu temple dedicated to Hindu Deities in Bikaner district, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Bikaner district, Rajasthan catalogued in Wikidata (Q97459288).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97459288",
-    "official_url": null
   },
   {
     "slug": "chaurasi-khamba-temple-bharatpur",
@@ -2318,25 +1911,6 @@
     "official_url": null
   },
   {
-    "slug": "chintamani-jain-temple-bikaner",
-    "name_en": "Chintamani Jain Temple",
-    "name_local": null,
-    "state_slug": "rajasthan",
-    "district_slug": "bikaner",
-    "locality_en": "Bikaner district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 28.007778,
-    "longitude": 73.302778,
-    "summary_en": "Chintamani Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Bikaner district, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Bikaner district, Rajasthan catalogued in Wikidata (Q97119478).",
-    "evidence_level": "B",
-    "source_url": "https://www.wikidata.org/wiki/Q97119478",
-    "official_url": null
-  },
-  {
     "slug": "charbhuja-temple-rajsamand",
     "name_en": "Charbhuja Temple",
     "name_local": "चारभुजा मंदिर, खमनोर",
@@ -2392,33 +1966,6 @@
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Arthuna",
     "official_url": null
-  },
-  {
-    "slug": "naugaza-digambar-jain-temple-alwar",
-    "name_en": "Naugaza Digambar Jain temple",
-    "name_local": null,
-    "state_slug": "rajasthan",
-    "district_slug": "alwar",
-    "locality_en": "Alwar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 27.246222,
-    "longitude": 76.348889,
-    "summary_en": "Naugaza Digambar Jain temple is a jain temple in Rajasthan, India.",
-    "historical_claim": "The inscription therefore provides a comparatively precise date for the Jain establishment and places its construction within the period of Gurjara-Pratihara rule in northern India.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Naugaza_Digambar_Jain_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The inscription therefore provides a comparatively precise date for the Jain establishment and places its construction within the period of Gurjara-Pratihara rule in northern India.",
-        "source_url": "https://en.wikipedia.org/wiki/Naugaza_Digambar_Jain_temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
   },
   {
     "slug": "kalyanrai-ji-s-temple-tonk",
@@ -2780,7 +2327,7 @@
   {
     "slug": "kesariya-ji-temple-udaipur",
     "name_en": "Kesariya ji Temple",
-    "name_local": null,
+    "name_local": "केसरिया नाथ जी मंदिर (केसरियाजी)",
     "state_slug": "rajasthan",
     "district_slug": "udaipur",
     "locality_en": "Udaipur district",
@@ -3136,25 +2683,6 @@
     "official_url": null
   },
   {
-    "slug": "gurudwara-buddha-johad-sri-ganganagar",
-    "name_en": "Gurudwara Buddha Johad",
-    "name_local": "गुरुद्वारा बुद्ध जोहद",
-    "state_slug": "rajasthan",
-    "district_slug": "sri-ganganagar",
-    "locality_en": "Sri Ganganagar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 29.284234,
-    "longitude": 73.384223,
-    "summary_en": "Gurudwara Buddha Johad is a documented Hindu temple dedicated to Hindu Deities in Sri Ganganagar district, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Sri Ganganagar district, Rajasthan with Wikipedia and Wikidata (Q15222327) records.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Gurudwara_Buddha_Johad",
-    "official_url": null
-  },
-  {
     "slug": "jogni-jogna-temple-dholpur",
     "name_en": "Jogni-Jogna Temple",
     "name_local": "जोगनी-जोगना मंदिर",
@@ -3255,33 +2783,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Binnayaga_Buddhist_Caves",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "e02feecd3f681c63936c3f1185fac0bea05417806f801336e5e3ce61db0027f3"
-      }
-    ]
-  },
-  {
-    "slug": "mahavira-jain-temple-jodhpur",
-    "name_en": "Mahavira Jain temple",
-    "name_local": null,
-    "state_slug": "rajasthan",
-    "district_slug": "jodhpur",
-    "locality_en": "Jodhpur district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 26.724556,
-    "longitude": 72.891778,
-    "summary_en": "Mahavira Jain temple is a temple in Osian, Rajasthan, India.",
-    "historical_claim": "According to Jain legends, Acharya Ratnaprabhasuri in ( c. 457 BCE) restored the life of son of a prominent brahman following this even the villagers converted to Jainism and this place for origination of Oswal community.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Mahavira_Jain_temple%2C_Osian",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "According to Jain legends, Acharya Ratnaprabhasuri in ( c. 457 BCE) restored the life of son of a prominent brahman following this even the villagers converted to Jainism and this place for origination of Oswal community.",
-        "source_url": "https://en.wikipedia.org/wiki/Mahavira_Jain_temple%2C_Osian",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -3546,33 +3047,6 @@
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/List_of_State_Protected_Monuments_in_Rajasthan",
     "official_url": null
-  },
-  {
-    "slug": "chamatkarji-jain-temple-sawai-madhopur",
-    "name_en": "Chamatkarji Jain Temple",
-    "name_local": null,
-    "state_slug": "rajasthan",
-    "district_slug": "sawai-madhopur",
-    "locality_en": "Sawai Madhopur district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 26.000556,
-    "longitude": 76.363889,
-    "summary_en": "Chamatkarji Jain Temple is a jain temple in Rajasthan, India.",
-    "historical_claim": "The temple is dedicated to Rishabhanatha, the first Tirthankara of Jainism.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Chamatkarji",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple is dedicated to Rishabhanatha, the first Tirthankara of Jainism.",
-        "source_url": "https://en.wikipedia.org/wiki/Chamatkarji",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
   },
   {
     "slug": "pala-ganesh-temple-udaipur",
@@ -4047,44 +3521,6 @@
     "historical_claim": "Documented among the notable traditional Hanuman shrines of Hindaun City in Karauli district gazetteer and regional records.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Hindaun_Block",
-    "official_url": null
-  },
-  {
-    "slug": "shri-mahavirji-karauli",
-    "name_en": "Shri Mahavirji",
-    "name_local": null,
-    "state_slug": "rajasthan",
-    "district_slug": "karauli",
-    "locality_en": "Karauli district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 26.695472,
-    "longitude": 76.930217,
-    "summary_en": "Shri Mahavirji is a documented Hindu temple dedicated to Hindu Deities in Karauli district, Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Karauli district, Rajasthan with Wikipedia and Wikidata (Q7503822) records.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Shri_Mahaveer_Ji_temple",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-arjun-darbar-udaipur-udaipur",
-    "name_en": "Gurdwara Sri Guru Arjun Darbar Udaipur",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਅਰਜਨ ਦਰਬਾਰ ਉਦੇਪੁਰ",
-    "state_slug": "rajasthan",
-    "district_slug": "udaipur",
-    "locality_en": "Udaipur",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 24.554063,
-    "longitude": 73.696187,
-    "summary_en": "Gurdwara Sri Guru Arjun Darbar Udaipur is a gurdwara in Udaipur Rajasthan.",
-    "historical_claim": "Documented Hindu temple in Udaipur, Rajasthan catalogued in Wikidata (Q66310884).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66310884",
     "official_url": null
   },
   {
@@ -4571,33 +4007,6 @@
     ]
   },
   {
-    "slug": "tijara-jain-temple-tijara",
-    "name_en": "Tijara Jain Temple",
-    "name_local": "तिजारा जैन मंदिर",
-    "state_slug": "rajasthan",
-    "district_slug": "tijara",
-    "locality_en": "Tijara",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 27.93,
-    "longitude": 76.85,
-    "summary_en": "Tijara Jain Temple is a jain temple in Tijara, India.",
-    "historical_claim": "In September 2024, \"Mahanagar Times\" reported the discovery of five-inch-tall digambar Jain Tirthankara idol made of Ashtadhatu (an alloy of eight metals) during excavation at a house near the toll plaza in Tijara, Rajasthan.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Tijara_Jain_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "In September 2024, \"Mahanagar Times\" reported the discovery of five-inch-tall digambar Jain Tirthankara idol made of Ashtadhatu (an alloy of eight metals) during excavation at a house near the toll plaza in Tijara, Rajasthan.",
-        "source_url": "https://en.wikipedia.org/wiki/Tijara_Jain_temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "madan-mohan-temple-karauli",
     "name_en": "Madan Mohan Temple",
     "name_local": "श्री राधा मदनमोहन जी मंदिर, करौली",
@@ -4654,33 +4063,6 @@
     ]
   },
   {
-    "slug": "ajmer-jain-temple-ajmer",
-    "name_en": "Ajmer Jain Temple",
-    "name_local": "अजमेर जैन मन्दिर",
-    "state_slug": "rajasthan",
-    "district_slug": "ajmer",
-    "locality_en": "Ajmer",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 26.45,
-    "longitude": 74.64,
-    "summary_en": "Ajmer Jain Temple is a documented Hindu temple dedicated to Hindu Deities in Ajmer, Rajasthan.",
-    "historical_claim": "Kurt Titze, in his book, \"Jainism: A Pictorial Guide to the Religion of Non-Violence\" (1998, p. 143), writes on Soniji Ki Nasiyan:",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Ajmer_Jain_temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "Kurt Titze, in his book, \"Jainism: A Pictorial Guide to the Religion of Non-Violence\" (1998, p. 143), writes on Soniji Ki Nasiyan:",
-        "source_url": "https://en.wikipedia.org/wiki/Ajmer_Jain_temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
     "slug": "sun-temple-jaipur-jaipur",
     "name_en": "Sun Temple",
     "name_local": "सूर्य मंदिर, गलता पहाड़ी",
@@ -4698,33 +4080,6 @@
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Galtaji",
     "official_url": null
-  },
-  {
-    "slug": "bhandasar-jain-temple-bikaner",
-    "name_en": "Bhandasar Jain Temple",
-    "name_local": null,
-    "state_slug": "rajasthan",
-    "district_slug": "bikaner",
-    "locality_en": "Bikaner",
-    "presiding_deity": "Sumatinātha",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "flagship",
-    "latitude": 28.0047,
-    "longitude": 73.300656,
-    "summary_en": "Bhandasar Jain Temple is a śvetāmbara Jain temple in Rajasthan, India.",
-    "historical_claim": "The temple is dedicated to Sumatinatha, the fifth of the twenty-four Jain Tirthankaras.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Bhandasar_Jain_Temple",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The temple is dedicated to Sumatinatha, the fifth of the twenty-four Jain Tirthankaras.",
-        "source_url": "https://en.wikipedia.org/wiki/Bhandasar_Jain_Temple",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
   },
   {
     "slug": "manibandh-shaktipeeth-pushkar",
@@ -5064,25 +4419,6 @@
     "historical_claim": "Documented in OpenStreetMap within central Jodhpur city as an active devotional shrine to Baba Ramdev Ji in the Marwar region.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ramdev_Pir",
-    "official_url": null
-  },
-  {
-    "slug": "raj-school-jodhpur",
-    "name_en": "RAJ SCHOOL",
-    "name_local": null,
-    "state_slug": "rajasthan",
-    "district_slug": "jodhpur",
-    "locality_en": "Jodhpur",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 26.307132,
-    "longitude": 73.042683,
-    "summary_en": "RAJ SCHOOL is an urban Hindu temple dedicated to Hindu Deities in Jodhpur, Rajasthan.",
-    "historical_claim": "Mapped urban Hindu temple in Jodhpur, Rajasthan verified via OpenStreetMap (node/12592454412).",
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/12592454412",
     "official_url": null
   },
   {
@@ -6140,8 +5476,8 @@
     "state_slug": "rajasthan",
     "district_slug": "jaipur",
     "locality_en": "Jaipur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 26.941885,
@@ -6159,8 +5495,8 @@
     "state_slug": "rajasthan",
     "district_slug": "jaipur",
     "locality_en": "Jaipur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 26.956714,
@@ -6366,7 +5702,16 @@
     "historical_claim": "Verified in OpenStreetMap with daily opening hours and Jaipur 302012 postal metadata as an active urban Hanuman temple.",
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/14096214601",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "Mo-Su 05:00-22:00",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/14096214601",
+        "quote": "name Shri Bag Ke Balaji Temple opening_hours Mo-Su 05:00-22:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "shree-radha-krishna-mandir-jaipur",
@@ -6508,8 +5853,8 @@
     "state_slug": "rajasthan",
     "district_slug": "jaipur",
     "locality_en": "Jaipur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 26.850977,
@@ -6888,7 +6233,7 @@
     "historical_claim": "The temple belongs to the Rajasthani Khatu Shyam devotional tradition centered on the historic Khatu Shyam Temple in Sikar district.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Khatu_Shyam_Temple",
-    "official_url": null
+    "official_url": "https://khatu-shyam.in/"
   },
   {
     "slug": "mangaleshwar-mahadev-mandir-jaipur",
@@ -6954,8 +6299,8 @@
     "state_slug": "rajasthan",
     "district_slug": "jaipur",
     "locality_en": "Jaipur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 26.819782,
@@ -7068,8 +6413,8 @@
     "state_slug": "rajasthan",
     "district_slug": "jaipur",
     "locality_en": "Jaipur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 26.833139,
@@ -7547,8 +6892,15 @@
         "quote": "Savitri Mata Mandir or Savitri Temple is a Hindu temple of Goddess Savitri located in Ratnagiri hill which is a popular pilgrimage site in Pushkar, Ajmer district, Rajasthan, India.",
         "source_url": "https://en.wikipedia.org/wiki/Savitri_Mata_Mandir",
         "retrieved_at": "2026-12-21T17:31:37Z"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Savitri_Mata_Mandir",
+        "quote": "The temple is open on all days of the week from 5 am to 12 pm and 4 pm to 9 pm.",
+        "retrieved_at": "2026-12-22T17:52:18Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open on all days of the week from 5 am to 12 pm and 4 pm to 9 pm."
   },
   {
     "slug": "savitri-temple-ajmer-ajmer",
@@ -7717,8 +7069,8 @@
     "state_slug": "rajasthan",
     "district_slug": "kota",
     "locality_en": "Kota",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 25.14907,
@@ -7812,8 +7164,8 @@
     "state_slug": "rajasthan",
     "district_slug": "kota",
     "locality_en": "Kota",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
     "setting": null,
     "prominence": "local",
     "latitude": 25.148652,
@@ -8096,7 +7448,7 @@
     "historical_claim": "The temple reflects the broader Rajasthani devotional tradition dedicated to Rani Sati Dadi, whose principal historic shrine stands at Jhunjhunu.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Rani_Sati_Temple",
-    "official_url": null
+    "official_url": "http://www.dadisati.in"
   },
   {
     "slug": "shiv-temple-sikar",
@@ -8567,7 +7919,7 @@
     "historical_claim": "Ghushmeshwar is a Shiva temple, claimed by devotees to be the twelfth Jyotirlinga of Lord Shiva in the Hindu religion, which is located in the village of Shiwar, Rajasthan, India.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Ghushmeshwar_Temple",
-    "official_url": null,
+    "official_url": "http://www.ghushmeshwar.com/",
     "evidence": [
       {
         "field": "historical_claim",
@@ -9591,7 +8943,7 @@
     "historical_claim": "Brahma Temple also known as Shri Kheteshwar Brahmadham Teerth, Asotra in Asotra, Rajasthan, is a significant temple dedicated to Lord Brahma, the creator god in Hinduism.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Brahma_Temple,_Asotra",
-    "official_url": null,
+    "official_url": "https://brahmdhamtirth.org/",
     "evidence": [
       {
         "field": "historical_claim",
@@ -10869,7 +10221,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/10902634844",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "24/7",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/10902634844",
+        "quote": "name Alunda Mata mandir opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "amba-mata-gevar-mata-ji-mandir-rajsamand",
@@ -11363,7 +10724,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/10902525416",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "24/7",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/10902525416",
+        "quote": "name Balagi Mandir opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "balaji-kalakhana-karauli",
@@ -11448,8 +10818,8 @@
     "state_slug": "rajasthan",
     "district_slug": "hanumangarh",
     "locality_en": "Hanumangarh",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Devi",
+    "tradition": "shakta",
     "setting": null,
     "prominence": "local",
     "latitude": 29.600055,
@@ -12645,8 +12015,8 @@
     "state_slug": "rajasthan",
     "district_slug": "sawai-madhopur",
     "locality_en": "Gangapur City",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 26.482248,
@@ -12664,8 +12034,8 @@
     "state_slug": "rajasthan",
     "district_slug": "sirohi",
     "locality_en": "Sirohi",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 24.899811,
@@ -14555,7 +13925,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/14159148001",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "Mo-Su 05:00-21:00",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/14159148001",
+        "quote": "name Savitri Shakti Mata (kotadi dham) opening_hours Mo-Su 05:00-21:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "seetharam-temple-bharatpur",
@@ -14564,8 +13943,8 @@
     "state_slug": "rajasthan",
     "district_slug": "bharatpur",
     "locality_en": "Bharatpur",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Rama",
+    "tradition": "rama",
     "setting": null,
     "prominence": "local",
     "latitude": 27.190577,
@@ -14982,8 +14361,8 @@
     "state_slug": "rajasthan",
     "district_slug": "jhunjhunu",
     "locality_en": "Jhunjhunu",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": null,
     "prominence": "local",
     "latitude": 27.800484,
@@ -15001,8 +14380,8 @@
     "state_slug": "rajasthan",
     "district_slug": "karauli",
     "locality_en": "Karauli",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 26.61152,
@@ -15201,7 +14580,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/14264565701",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "Mo-Su 08:00-18:00",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/14264565701",
+        "quote": "name Shree Tirupati Balaji Mandir, Udaipurwati opening_hours Mo-Su 08:00-18:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "shree-varahi-mata-mandir-pali",
@@ -15267,8 +14655,8 @@
     "state_slug": "rajasthan",
     "district_slug": "jalore",
     "locality_en": "Jalore",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Hanuman",
+    "tradition": "hanuman",
     "setting": null,
     "prominence": "local",
     "latitude": 25.341882,
@@ -15685,8 +15073,8 @@
     "state_slug": "rajasthan",
     "district_slug": "sikar",
     "locality_en": "Badalwas",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Rama",
+    "tradition": "rama",
     "setting": null,
     "prominence": "local",
     "latitude": 27.463966,
@@ -15752,7 +15140,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/14191496003",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "Mo-Su 06:00-21:00",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/14191496003",
+        "quote": "name Ubali Ka Balaji opening_hours Mo-Su 06:00-21:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "vaikunth-nath-ji-ka-mandir-udaipur",

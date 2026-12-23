@@ -1,3 +1,18 @@
+# [1.9.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.8.0...v1.9.0) (2026-12-22)
+
+
+### Features
+
+* **data:** add 502 verified Hindu temples across East and Northeast India (Phase 2 Wave 8) ([#139](https://github.com/noumenallabs/BharatKshetra/issues/139)) ([5226ca3](https://github.com/noumenallabs/BharatKshetra/commit/5226ca3460872d0cd8efe4044ee036f0be44d4bf))
+* **data:** add 642 verified Hindu temples in Andhra Pradesh (Phase 2 Wave 4) ([#143](https://github.com/noumenallabs/BharatKshetra/issues/143)) ([e8a4bef](https://github.com/noumenallabs/BharatKshetra/commit/e8a4bef4dcfc0c232beb35170bdde525adb59aaf))
+* **data:** add 676 verified Hindu temples across North India (Phase 2 Wave 7) ([#146](https://github.com/noumenallabs/BharatKshetra/issues/146)) ([1c69c80](https://github.com/noumenallabs/BharatKshetra/commit/1c69c80828c21c5baa073a13f88d4c11f20acae6))
+* **data:** add 741 verified Hindu temples in Telangana, Odisha, and Goa (Phase 2 Wave 5) ([#141](https://github.com/noumenallabs/BharatKshetra/issues/141)) ([6445502](https://github.com/noumenallabs/BharatKshetra/commit/644550280f2d12650989ced9e786e1871fdb00f8))
+* **data:** add 816 verified Hindu temples in Gujarat, Rajasthan, and Madhya Pradesh (Phase 2 Wave 6) ([#138](https://github.com/noumenallabs/BharatKshetra/issues/138)) ([0b2a360](https://github.com/noumenallabs/BharatKshetra/commit/0b2a360f99fd1f4aec8417d73e6653947518806c))
+* **data:** add 856 verified Hindu temples in Karnataka (Phase 2 Wave 3) ([#142](https://github.com/noumenallabs/BharatKshetra/issues/142)) ([53ee9ae](https://github.com/noumenallabs/BharatKshetra/commit/53ee9aefd28f05437b2be71630b16dc3f5b8135c))
+* **data:** add 885 verified Hindu temples in Maharashtra (Phase 2 Wave 2) ([#145](https://github.com/noumenallabs/BharatKshetra/issues/145)) ([f999986](https://github.com/noumenallabs/BharatKshetra/commit/f9999865bd62949f68c9afeeaf6b4348388b8a8a))
+* **data:** add 908 verified Hindu temples in Tamil Nadu (Phase 2 Wave 1) ([#144](https://github.com/noumenallabs/BharatKshetra/issues/144)) ([99ddda3](https://github.com/noumenallabs/BharatKshetra/commit/99ddda343b4d420df6a743d08070750e0b4b8e42))
+* **data:** add 934 verified Hindu temples in Kerala (Phase 2 Wave 9) ([#140](https://github.com/noumenallabs/BharatKshetra/issues/140)) ([39f08c0](https://github.com/noumenallabs/BharatKshetra/commit/39f08c0a91d23c466cf94e775aedc23eda906b91))
+
 # [1.8.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.7.0...v1.8.0) (2026-12-22)
 
 

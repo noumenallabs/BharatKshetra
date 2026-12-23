@@ -191,60 +191,6 @@
     ]
   },
   {
-    "slug": "cantonment-church-tower-haryana",
-    "name_en": "Cantonment Church Tower",
-    "name_local": "छावनी चर्च टावर",
-    "state_slug": "haryana",
-    "district_slug": "haryana",
-    "locality_en": "Haryana",
-    "presiding_deity": "James the Just",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 29.7062,
-    "longitude": 76.9873,
-    "summary_en": "Cantonment Church Tower is a church in Haryana , India.",
-    "historical_claim": "It was built to meet the challenge of rising power of the Sikh military in the region.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Cantonment_Church_Tower",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was built to meet the challenge of rising power of the Sikh military in the region.",
-        "source_url": "https://en.wikipedia.org/wiki/Cantonment_Church_Tower",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "gurdwara-sri-manji-sahib-ambala-ambala",
-    "name_en": "Gurdwara Sri  Manji Sahib Ambala",
-    "name_local": "ਗੁਰਦੁਆਰਾ ਸ੍ਰੀ ਮੰਜੀ ਸਾਹਿਬ ਅੰਬਾਲਾ",
-    "state_slug": "haryana",
-    "district_slug": "ambala",
-    "locality_en": "Ambala district",
-    "presiding_deity": "Guru Hargobind",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 30.391937,
-    "longitude": 76.770437,
-    "summary_en": "Gurdwara Sri  Manji Sahib Ambala is a gurdwara in Ambala district.",
-    "historical_claim": "Documented Hindu temple in Ambala district, Haryana catalogued in Wikidata (Q25624733).",
-    "evidence_level": "C",
-    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AE%E0%A9%B0%E0%A8%9C%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC_(%E0%A8%85%E0%A9%B0%E0%A8%AC%E0%A8%BE%E0%A8%B2%E0%A8%BE)",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AE%E0%A9%B0%E0%A8%9C%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC_(%E0%A8%85%E0%A9%B0%E0%A8%AC%E0%A8%BE%E0%A8%B2%E0%A8%BE)",
-        "quote": "allaboutsikhs.com ਤੇ ਗੁਰਦੁਆਰਾ ਮੰਜੀ ਸਾਹਿਬ (ਅੰਬਾਲਾ) ਦੇ ਬਾਰੇ Archived 2010-12-06 at the Wayback Machine.",
-        "retrieved_at": "2026-12-21T18:14:47Z"
-      }
-    ]
-  },
-  {
     "slug": "ranila-haryana",
     "name_en": "Ranila",
     "name_local": null,
@@ -269,33 +215,6 @@
         "source_url": "https://en.wikipedia.org/wiki/Ranila_Jain_temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "9caae9b34d94ec21b9920b5c6bbd3c0be3cacf126f7dfa159ad996af98381250"
-      }
-    ]
-  },
-  {
-    "slug": "gurdwara-manji-sahib-karnal",
-    "name_en": "Gurdwara Manji Sahib",
-    "name_local": "ਗੁਰਦੁਆਰਾ ਮੰਜੀ ਸਾਹਿਬ",
-    "state_slug": "haryana",
-    "district_slug": "karnal",
-    "locality_en": "Karnal district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 29.682472,
-    "longitude": 76.990194,
-    "summary_en": "Gurdwara Manji Sahib is a gurdwara in Karnal district.",
-    "historical_claim": "Documented Hindu temple in Karnal district, Haryana catalogued in Wikidata (Q25624734).",
-    "evidence_level": "C",
-    "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AE%E0%A9%B0%E0%A8%9C%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC_(%E0%A8%95%E0%A8%B0%E0%A8%A8%E0%A8%BE%E0%A8%B2)",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "source_url": "https://pa.wikipedia.org/wiki/%E0%A8%97%E0%A9%81%E0%A8%B0%E0%A8%A6%E0%A9%81%E0%A8%86%E0%A8%B0%E0%A8%BE_%E0%A8%AE%E0%A9%B0%E0%A8%9C%E0%A9%80_%E0%A8%B8%E0%A8%BE%E0%A8%B9%E0%A8%BF%E0%A8%AC_(%E0%A8%95%E0%A8%B0%E0%A8%A8%E0%A8%BE%E0%A8%B2)",
-        "quote": "ਇਹ ਗੁਰਦੁਆਰਾ ਉਸ ਜਗਾ ਤੇ ਬਣਿਆ ਹੈ, ਜਿਥੇ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਆਪਣੀ ਪਹਿਲੀ ਉਦਾਸੀ ਦੇ ਦੋਰਾਨ ਰਹੇ ਸਨ।",
-        "retrieved_at": "2026-12-21T18:14:47Z"
       }
     ]
   },
@@ -459,158 +378,6 @@
     ]
   },
   {
-    "slug": "gurdwara-guru-gobind-singh-patshahi-dasveen-sirsa",
-    "name_en": "Gurdwara Guru Gobind Singh Patshahi Dasveen",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਗੋਬਿੰਦ ਸਿੰਘ ਪਾਤਸ਼ਾਹੀ ਦਸਵੀਂ",
-    "state_slug": "haryana",
-    "district_slug": "sirsa",
-    "locality_en": "Sirsa District",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 29.532812,
-    "longitude": 75.023812,
-    "summary_en": "Gurdwara Guru Gobind Singh Patshahi Dasveen is a historic Gurdwara in memory of Guru Gobind Singh Stay in Sirsa Haryana.",
-    "historical_claim": "Documented Hindu temple in Sirsa District, Haryana catalogued in Wikidata (Q66123845).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66123845",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sahib-kartarpura-yamunanagar",
-    "name_en": "Gurdwara Sahib Kartarpura",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸਾਹਿਬ ਕਰਤਾਰਪੁਰ",
-    "state_slug": "haryana",
-    "district_slug": "yamunanagar",
-    "locality_en": "Yamunanagar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "river",
-    "prominence": "local",
-    "latitude": 30.134187,
-    "longitude": 77.300562,
-    "summary_en": "Gurdwara Sahib Kartarpura is a documented Hindu temple dedicated to Hindu Deities in Yamunanagar district, Haryana.",
-    "historical_claim": "Documented Hindu temple in Yamunanagar district, Haryana catalogued in Wikidata (Q65640664).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65640664",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-sector-15-faridabad",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Sector 15",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਸੈਕਟਰ 15",
-    "state_slug": "haryana",
-    "district_slug": "faridabad",
-    "locality_en": "Faridabad district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 28.394312,
-    "longitude": 77.321812,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Sector 15 is a gurdwara is in Faridabad Haryana.",
-    "historical_claim": "Documented Hindu temple in Faridabad district, Haryana catalogued in Wikidata (Q65974558).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65974558",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-sector-17-jagadhri-yamunanagar",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Sector 17 Jagadhri",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਸੈਕਟਰ 17 ਜਗਾਧਰੀ",
-    "state_slug": "haryana",
-    "district_slug": "yamunanagar",
-    "locality_en": "Yamunanagar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 30.150688,
-    "longitude": 77.297687,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Sector 17 Jagadhri is a documented Hindu temple dedicated to Hindu Deities in Yamunanagar district, Haryana.",
-    "historical_claim": "Documented Hindu temple in Yamunanagar district, Haryana catalogued in Wikidata (Q66124042).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66124042",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-sri-guru-singh-sabha-model-town-yamunanagar",
-    "name_en": "Gurdwara Sri Guru Singh Sabha Model Town",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਗੁਰੂ ਸਿੰਘ ਸਭਾ ਮਾਡਲ ਟਾਊਨ",
-    "state_slug": "haryana",
-    "district_slug": "yamunanagar",
-    "locality_en": "Yamunanagar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "river",
-    "prominence": "local",
-    "latitude": 30.138187,
-    "longitude": 77.291187,
-    "summary_en": "Gurdwara Sri Guru Singh Sabha Model Town is a documented Hindu temple dedicated to Hindu Deities in Yamunanagar district, Haryana.",
-    "historical_claim": "Documented Hindu temple in Yamunanagar district, Haryana catalogued in Wikidata (Q65640676).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65640676",
-    "official_url": null
-  },
-  {
-    "slug": "sant-pura-gurdwara-yamunanagar",
-    "name_en": "Sant Pura Gurdwara",
-    "name_local": "ਸੰਤਪੁਰਾ ਗੁਰਦਵਾਰਾ",
-    "state_slug": "haryana",
-    "district_slug": "yamunanagar",
-    "locality_en": "Yamunanagar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "river",
-    "prominence": "local",
-    "latitude": 30.134687,
-    "longitude": 77.292937,
-    "summary_en": "Sant Pura Gurdwara is a gurdwara at Dera Sewapanthi Santpura Yamunanagar Haryana.",
-    "historical_claim": "Documented Hindu temple in Yamunanagar district, Haryana catalogued in Wikidata (Q65640658).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65640658",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-chilla-sahib-patshahi-1-sirsa",
-    "name_en": "Gurdwara Chilla Sahib Patshahi 1",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਚਿੱਲਾ ਸਾਹਿਬ ਪਾਤਸ਼ਾਹੀ ਪਹਿਲੀ",
-    "state_slug": "haryana",
-    "district_slug": "sirsa",
-    "locality_en": "Sirsa District",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 29.528937,
-    "longitude": 75.014938,
-    "summary_en": "Gurdwara Chilla Sahib Patshahi 1 is a gurdwara in memory of visit of Guru Nanak to Sirsa in Haryana.",
-    "historical_claim": "Documented Hindu temple in Sirsa District, Haryana catalogued in Wikidata (Q66123800).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q66123800",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-manji-sahib-patshahi-nauvin-sudhal-yamunanagar",
-    "name_en": "Gurdwara Manji Sahib Patshahi Nauvin Sudhal",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਮੰਜੀ ਸਾਹਿਬ ਪਾਤਸ਼ਾਹੀ ਨੌਂਵੀਂ ਸੁਧਾਲ",
-    "state_slug": "haryana",
-    "district_slug": "yamunanagar",
-    "locality_en": "Yamunanagar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "river",
-    "prominence": "local",
-    "latitude": 30.160687,
-    "longitude": 77.226812,
-    "summary_en": "Gurdwara Manji Sahib Patshahi Nauvin Sudhal is a gurdwara in district yamunanagar.",
-    "historical_claim": "Documented Hindu temple in Yamunanagar district, Haryana catalogued in Wikidata (Q65640560).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q65640560",
-    "official_url": null
-  },
-  {
     "slug": "dehra-temple-gurugram",
     "name_en": "Dehra Temple",
     "name_local": "डेहरा मंदिर",
@@ -667,44 +434,6 @@
     ]
   },
   {
-    "slug": "gurdwara-sri-guru-tegh-bahadur-sahib-jind",
-    "name_en": "Gurdwara Sri Guru Tegh Bahadur Sahib",
-    "name_local": null,
-    "state_slug": "haryana",
-    "district_slug": "jind",
-    "locality_en": "Jind district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 29.701939,
-    "longitude": 76.019389,
-    "summary_en": "Gurdwara Sri Guru Tegh Bahadur Sahib is a sikh religious site in Dhamtan Sahib.",
-    "historical_claim": "Documented Hindu temple in Jind district, Haryana with Wikipedia and Wikidata (Q119249713) records.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Gurdwara_Sri_Guru_Tegh_Bahadur_Sahib%2C_Dhamtan_Sahib",
-    "official_url": null
-  },
-  {
-    "slug": "gurudwara-panjokhra-sahib-ambala-cantonment",
-    "name_en": "Gurudwara Panjokhra Sahib",
-    "name_local": "ਗੁਰਦੁਆਰਾ ਪੰਜੋਖਰਾ ਸਾਹਿਬ",
-    "state_slug": "haryana",
-    "district_slug": "ambala-cantonment",
-    "locality_en": "Ambala Cantonment",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 30.4084,
-    "longitude": 76.8476,
-    "summary_en": "Gurudwara Panjokhra Sahib is a documented Hindu temple dedicated to Hindu Deities in Ambala Cantonment, Haryana.",
-    "historical_claim": "Documented Hindu temple in Ambala Cantonment, Haryana catalogued in Wikidata (Q96187462).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q96187462",
-    "official_url": null
-  },
-  {
     "slug": "eklavya-temple-gurgaon",
     "name_en": "Eklavya temple",
     "name_local": "एकलव्य मंदिर, खांडसा",
@@ -728,87 +457,6 @@
         "quote": "ఏకలవ్య ఆలయం (హిందీ: एकलव्य मंदिर) ఏకలవ్యుడికి అంకితం చేయబడిన ఏకైక హిందూ దేవాలయం.",
         "source_url": "https://te.wikipedia.org/wiki/%E0%B0%8F%E0%B0%95%E0%B0%B2%E0%B0%B5%E0%B1%8D%E0%B0%AF_%E0%B0%A6%E0%B1%87%E0%B0%B5%E0%B0%BE%E0%B0%B2%E0%B0%AF%E0%B0%82",
         "retrieved_at": "2026-12-21T17:31:37Z"
-      }
-    ]
-  },
-  {
-    "slug": "immaculate-heart-church-karnal",
-    "name_en": "Immaculate Heart Church,",
-    "name_local": null,
-    "state_slug": "haryana",
-    "district_slug": "karnal",
-    "locality_en": "Karnal",
-    "presiding_deity": "Immaculate Heart of Mary",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 29.709,
-    "longitude": 77.0105,
-    "summary_en": "Immaculate Heart Church, is a documented Hindu temple dedicated to Immaculate Heart of Mary in Karnal, Haryana.",
-    "historical_claim": "John Burke (B.A., L.L.D., D.D.), Bishop of Shimla on 26 August 1962.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Immaculate_Heart_Church%2C_Karnal",
-    "official_url": "http://www.simlachandigarhdiocese.com/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "John Burke (B.A., L.L.D., D.D.), Bishop of Shimla on 26 August 1962.",
-        "source_url": "https://en.wikipedia.org/wiki/Immaculate_Heart_Church%2C_Karnal",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "seventh-day-adventist-church-nilokheri-nilokheri",
-    "name_en": "Seventh-day Adventist Church, Nilokheri",
-    "name_local": null,
-    "state_slug": "haryana",
-    "district_slug": "nilokheri",
-    "locality_en": "Nilokheri",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 29.83,
-    "longitude": 76.92,
-    "summary_en": "Seventh-day Adventist Church, Nilokheri is a documented Hindu temple dedicated to Hindu Deities in Nilokheri, Haryana.",
-    "historical_claim": "There are 50 families and a total of 250 people in the parish.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/Seventh-day_Adventist_Church%2C_Nilokheri",
-    "official_url": "http://www.simlachandigarhdiocese.com/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "There are 50 families and a total of 250 people in the parish.",
-        "source_url": "https://en.wikipedia.org/wiki/Seventh-day_Adventist_Church%2C_Nilokheri",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-thomas-church-hisar-hisar",
-    "name_en": "St. Thomas Church, Hisar",
-    "name_local": "सेंट थॉमस चर्च, हिसार",
-    "state_slug": "haryana",
-    "district_slug": "hisar",
-    "locality_en": "Hisar",
-    "presiding_deity": "Thomas the Apostle",
-    "tradition": "smarta",
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 29.148611,
-    "longitude": 75.723611,
-    "summary_en": "St. Thomas Church, Hisar is a documented Hindu temple dedicated to Thomas the Apostle in Hisar, Haryana.",
-    "historical_claim": "The port was destroyed in 1341 due to a massive flood that realigned the coasts.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Church%2C_Hisar",
-    "official_url": "http://dioceseofdelhi.org/",
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "The port was destroyed in 1341 due to a massive flood that realigned the coasts.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Thomas_Church%2C_Hisar",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },
@@ -4255,7 +3903,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/8237153072",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "24/7",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/8237153072",
+        "quote": "name Hanuman Mandir Dharampura opening_hours 24/7",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "hari-har-temple-bhiwani",
@@ -4469,7 +4126,7 @@
   {
     "slug": "mahdev-mandir-dadupur-karnal",
     "name_en": "Mahdev Mandir Dadupur",
-    "name_local": null,
+    "name_local": "महादेव मंदिर दादूपुर",
     "state_slug": "haryana",
     "district_slug": "karnal",
     "locality_en": "Karnal",
@@ -4697,7 +4354,7 @@
   {
     "slug": "panchmukhi-dhaka-mandir-yamunanagar",
     "name_en": "Panchmukhi Dhaka Mandir",
-    "name_local": null,
+    "name_local": "पंचमुखी ढाका मंदिर",
     "state_slug": "haryana",
     "district_slug": "yamunanagar",
     "locality_en": "Yamunanagar",
@@ -4948,8 +4605,8 @@
     "state_slug": "haryana",
     "district_slug": "gurugram",
     "locality_en": "Gurugram",
-    "presiding_deity": null,
-    "tradition": null,
+    "presiding_deity": "Vishnu",
+    "tradition": "vaishnava",
     "setting": null,
     "prominence": "local",
     "latitude": 28.42183,
@@ -5433,7 +5090,16 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/12558913501",
-    "official_url": null
+    "official_url": null,
+    "opening_hours": "Mo-Su 06:00-20:00",
+    "evidence": [
+      {
+        "field": "opening_hours",
+        "source_url": "https://www.openstreetmap.org/node/12558913501",
+        "quote": "name Shri Vishwakarma Mandir name:hi श्री विश्वकर्मा मंदिर opening_hours Mo-Su 06:00-20:00",
+        "retrieved_at": "2026-12-22T17:30:00Z"
+      }
+    ]
   },
   {
     "slug": "small-temple-mahendragarh",

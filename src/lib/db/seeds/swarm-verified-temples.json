@@ -946,8 +946,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Kaleshwara_Mukteswara_Swamy_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "f626068d266beed954cbb6d5a56443d7f802b8c2af677af40b7daf5aa5181b41"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Kaleshwara_Mukteswara_Swamy_Temple",
+        "quote": "The temple is open from 6:30 a.m.-1:30 p.m. and 4:00-6:00 p.m.",
+        "retrieved_at": "2026-12-22T18:04:36Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6:30 a.m.-1:30 p.m. and 4:00-6:00 p.m."
   },
   {
     "slug": "kondagattu-anjaneya-swamy-temple",
@@ -1727,8 +1734,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Udupi_Sri_Krishna_Matha",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "59f17df2419b557e2c99907b1afc5ccb89fe9758da6336114dacdb56d13a4777"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Udupi_Sri_Krishna_Matha",
+        "quote": "The temple opens at 5:30 hours IST.",
+        "retrieved_at": "2026-12-22T18:04:36Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple opens at 5:30 hours IST."
   },
   {
     "slug": "kukke-subrahmanya-temple",
@@ -2041,8 +2055,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Dwarkadhish_Temple",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "e66a8af1dd7ade1027fe1801c7574f72abcceb7cff95aa073e177205e4bff21b"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Dwarkadhish_Temple",
+        "quote": "The temple is open from 6.00 am to 1.00 pm and 5.00 pm to 9.30 pm.",
+        "retrieved_at": "2026-12-22T18:04:36Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open from 6.00 am to 1.00 pm and 5.00 pm to 9.30 pm."
   },
   {
     "slug": "sun-temple-modhera",
@@ -2097,8 +2118,15 @@
         "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Puri",
         "retrieved_at": "2026-12-21T16:52:09Z",
         "snapshot_sha256": "07dc8d53cc5b2b685737f40ac2711af48dd5d80f4ac59538614ebdfbe3293467"
+      },
+      {
+        "field": "opening_hours",
+        "source_url": "https://en.wikipedia.org/wiki/Jagannath_Temple,_Puri",
+        "quote": "The temple is open everyday from 5:00 am to 10:30 pm.",
+        "retrieved_at": "2026-12-22T18:04:36Z"
       }
-    ]
+    ],
+    "opening_hours": "The temple is open everyday from 5:00 am to 10:30 pm."
   },
   {
     "slug": "konark-sun-temple-konark",
@@ -2114,10 +2142,18 @@
     "latitude": 19.8875,
     "longitude": 86.094722,
     "summary_en": "Konark Sun Temple is a 13th-century Kalinga-style sandstone monument near the Bay of Bengal coast, conceived as a colossal stone chariot of Surya with 24 carved sundial wheels pulled by seven horses. Although its main sanctum tower collapsed in earlier centuries, the surviving jagamohana and sculptural reliefs are preserved by the Archaeological Survey of India.",
-    "historical_claim": "Commissioned around 1250 CE by Eastern Ganga king Narasingha Deva I and inscribed as a UNESCO World Heritage Site in 1984.",
+    "historical_claim": "Konark Sun Temple is a 13th-century CE Hindu Sun temple at Konark about 35 kilometres (22 mi) northeast from Puri city on the coastline in Puri district, Odisha, India.",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Konark_Sun_Temple",
-    "official_url": "http://konark.nic.in/"
+    "official_url": "http://konark.nic.in/",
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Konark_Sun_Temple",
+        "quote": "Konark Sun Temple is a 13th-century CE Hindu Sun temple at Konark about 35 kilometres (22 mi) northeast from Puri city on the coastline in Puri district, Odisha, India.",
+        "retrieved_at": "2026-12-22T18:04:36Z"
+      }
+    ]
   },
   {
     "slug": "lingaraja-temple-bhubaneswar",
@@ -2515,10 +2551,18 @@
     "latitude": 33.4174,
     "longitude": 76.3445,
     "summary_en": "Nestled at high altitude in the Paddar valley of Kishtwar district, the Machail Mata shrine is one of the foremost Shakta pilgrimage destinations in Jammu and Kashmir. Every July and August, tens of thousands of devotees undertake the Machail Mata Yatra carrying the sacred Chhari (mace) from Chinote in Bhaderwah through rugged Himalayan trails.",
-    "historical_claim": "Historically worshipped by the communities of Paddar and Kishtwar, the shrine's modern mass pilgrimage (Chhari Yatra) was formally organized in 1981 by Thakur Kulbir Singh of Bhaderwah.",
+    "historical_claim": "Machail Chandi Mata Temple, popularly known as Machail Mata, is a shrine to Chandi, a form of the Hindu goddess Durga, in the village of Machail in Paddar, Kishtwar district of jammu Kashmir Thousands of pilgrims, mainly from the Jammu region, visit the shrine every August.",
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Machail_Mata",
-    "official_url": null
+    "official_url": null,
+    "evidence": [
+      {
+        "field": "historical_claim",
+        "source_url": "https://en.wikipedia.org/wiki/Machail_Mata",
+        "quote": "Machail Chandi Mata Temple, popularly known as Machail Mata, is a shrine to Chandi, a form of the Hindu goddess Durga, in the village of Machail in Paddar, Kishtwar district of jammu Kashmir Thousands of pilgrims, mainly from the Jammu region, visit the shrine every August.",
+        "retrieved_at": "2026-12-22T18:04:36Z"
+      }
+    ]
   },
   {
     "slug": "vasuki-nag-temple-bhaderwah",

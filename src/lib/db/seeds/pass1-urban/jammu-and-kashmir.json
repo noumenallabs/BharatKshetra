@@ -474,44 +474,6 @@
     "official_url": null
   },
   {
-    "slug": "gurdwara-chhevin-patshahi-srinagar-srinagar",
-    "name_en": "Gurdwara Chhevin Patshahi Srinagar",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਛੇਵੀਂ ਪਾਤਸ਼ਾਹੀ ਸ੍ਰੀਨਗਰ",
-    "state_slug": "jammu-and-kashmir",
-    "district_slug": "srinagar",
-    "locality_en": "Srinagar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 34.103188,
-    "longitude": 74.822063,
-    "summary_en": "Gurdwara Chhevin Patshahi Srinagar is a gurdwara in Jammu and Kashmir in memory of Guru Hargobind Sahib sixth guru of sikhs.",
-    "historical_claim": "Documented Hindu temple in Srinagar district, Jammu and Kashmir catalogued in Wikidata (Q67385685).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q67385685",
-    "official_url": null
-  },
-  {
-    "slug": "gurdwara-guru-nanak-dev-ji-bijbehara-srinagar",
-    "name_en": "Gurdwara Guru Nanak Dev Ji Bijbehara",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਬੀਜਬੇਹਾਰਾ",
-    "state_slug": "jammu-and-kashmir",
-    "district_slug": "srinagar",
-    "locality_en": "Srinagar district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 33.787188,
-    "longitude": 75.104312,
-    "summary_en": "Gurdwara Guru Nanak Dev Ji Bijbehara is a gurdwara situated in Srinagar District at residence place of pandit Braham das where Guru Nanak sahib stayed and established Sangat there.",
-    "historical_claim": "Documented Hindu temple in Srinagar district, Jammu and Kashmir catalogued in Wikidata (Q68575588).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q68575588",
-    "official_url": null
-  },
-  {
     "slug": "datta-temple-bandi-uri-baramulla",
     "name_en": "Datta Temple, Bandi Uri",
     "name_local": "दत्ता मंदिर, बंडी उरी",
@@ -641,7 +603,7 @@
     "historical_claim": "Raghunath Temple was constructed by the first Dogra ruler Maharaja Gulab Singh in the year 1835 and later his son Maharaja Ranbir Singh got it completed in the year 1860 during Dogra rule.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Raghunath_Temple",
-    "official_url": null,
+    "official_url": "https://jammu.nic.in/tourist-place/raghunath-temple-jammu/",
     "evidence": [
       {
         "field": "historical_claim",
@@ -680,25 +642,6 @@
     ]
   },
   {
-    "slug": "gurdwara-shadimarg-chhatti-patshahi-kalampora",
-    "name_en": "Gurdwara Shadimarg Chhatti Patshahi",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ਼ਾਦੀਮਾਰਗ ਛੱਟੀ ਪਾਤਸ਼ਾਹੀ",
-    "state_slug": "jammu-and-kashmir",
-    "district_slug": "kalampora",
-    "locality_en": "Kalampora",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 33.801188,
-    "longitude": 74.823813,
-    "summary_en": "Gurdwara Shadimarg Chhatti Patshahi is a gurdwar in district Pulwama at shadimarg klampora commemorating Guru Hargobind sahib.",
-    "historical_claim": "Documented Hindu temple in Kalampora, Jammu and Kashmir catalogued in Wikidata (Q68577690).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q68577690",
-    "official_url": null
-  },
-  {
     "slug": "ancient-temple-at-ladhoo-pulwama",
     "name_en": "Ancient Temple at Ladhoo",
     "name_local": "प्राचीन मंदिर, लधू",
@@ -727,25 +670,6 @@
     ]
   },
   {
-    "slug": "gurdwara-guru-nanak-dev-ji-avantipora-awantipora",
-    "name_en": "Gurdwara Guru Nanak Dev Ji Avantipora",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਗੁਰੂ ਨਾਨਕ ਦੇਵ ਜੀ ਅਵੰਤੀਪੋਰਾ",
-    "state_slug": "jammu-and-kashmir",
-    "district_slug": "awantipora",
-    "locality_en": "Awantipora",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 33.912813,
-    "longitude": 75.017187,
-    "summary_en": "Gurdwara Guru Nanak Dev Ji Avantipora is a documented Hindu temple dedicated to Hindu Deities in Awantipora, Jammu and Kashmir.",
-    "historical_claim": "Documented Hindu temple in Awantipora, Jammu and Kashmir catalogued in Wikidata (Q68425241).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q68425241",
-    "official_url": null
-  },
-  {
     "slug": "maharani-temple-gulmarg",
     "name_en": "Maharani Temple",
     "name_local": "महारानी मंदिर, गुलमर्ग",
@@ -763,33 +687,6 @@
     "evidence_level": "C",
     "source_url": "https://en.wikipedia.org/wiki/Gulmarg",
     "official_url": null
-  },
-  {
-    "slug": "st-mary-s-church-gulmarg",
-    "name_en": "St Mary's Church",
-    "name_local": null,
-    "state_slug": "jammu-and-kashmir",
-    "district_slug": "gulmarg",
-    "locality_en": "Gulmarg",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 34.0536,
-    "longitude": 74.3898,
-    "summary_en": "St Mary's Church is a church in Gulmarg, Baramulla district, India.",
-    "historical_claim": "St Mary's was closed for years but was renovated and reopened in 2003, holding its first Christmas service for 14 years.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St_Mary's_Church%2C_Gulmarg",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "St Mary's was closed for years but was renovated and reopened in 2003, holding its first Christmas service for 14 years.",
-        "source_url": "https://en.wikipedia.org/wiki/St_Mary's_Church%2C_Gulmarg",
-        "retrieved_at": "2026-12-21T18:04:25Z"
-      }
-    ]
   },
   {
     "slug": "ancient-temples-kala-dera-i-and-ii-thalora-udhampur",
@@ -943,25 +840,6 @@
     ]
   },
   {
-    "slug": "gurdwara-sri-mattan-sahib-mattan-anantnag",
-    "name_en": "Gurdwara Sri Mattan Sahib,Mattan",
-    "name_local": "ਗੁਰਦਵਾਰਾ ਸ੍ਰੀ ਮਟਨ ਸਾਹਿਬ , ਮਟਨ",
-    "state_slug": "jammu-and-kashmir",
-    "district_slug": "anantnag",
-    "locality_en": "Anantnag district",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "local",
-    "latitude": 33.762023,
-    "longitude": 75.211234,
-    "summary_en": "Gurdwara Sri Mattan Sahib,Mattan is a gurdwara in memory of visit of Guru Nanak during third long travel his discourse with Pandi Braham Das and others there.",
-    "historical_claim": "Documented Hindu temple in Anantnag district, Jammu and Kashmir catalogued in Wikidata (Q68463871).",
-    "evidence_level": "C",
-    "source_url": "https://www.wikidata.org/wiki/Q68463871",
-    "official_url": null
-  },
-  {
     "slug": "ancient-siva-temple-payar-pulwama",
     "name_en": "Ancient Siva Temple, Payar",
     "name_local": "पायर शिव मंदिर",
@@ -1023,33 +901,6 @@
         "quote": "इस नगर की स्थापना का श्रेय उत्पल वंश के पहले राजा, अवंती वर्मन (855-883 ईसवी) को दिया जाता है।",
         "source_url": "https://hi.wikipedia.org/wiki/%E0%A4%85%E0%A4%B5%E0%A4%82%E0%A4%A4%E0%A5%80_%E0%A4%B8%E0%A5%8D%E0%A4%B5%E0%A4%BE%E0%A4%AE%E0%A5%80_%E0%A4%AE%E0%A4%82%E0%A4%A6%E0%A4%BF%E0%A4%B0",
         "retrieved_at": "2026-12-21T17:31:37Z"
-      }
-    ]
-  },
-  {
-    "slug": "st-luke-s-church-srinagar-srinagar",
-    "name_en": "St. Luke's Church, Srinagar",
-    "name_local": "सैंट लूक़ा चर्च, श्रीनगर",
-    "state_slug": "jammu-and-kashmir",
-    "district_slug": "srinagar",
-    "locality_en": "Srinagar",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": "town",
-    "prominence": "standard",
-    "latitude": 34.077863,
-    "longitude": 74.830569,
-    "summary_en": "St. Luke's Church, Srinagar is a church in Jammu and Kashmir, India.",
-    "historical_claim": "It was transferred to the Government of Jammu and Kashmir in the 1960s.",
-    "evidence_level": "B",
-    "source_url": "https://en.wikipedia.org/wiki/St._Luke's_Church%2C_Srinagar",
-    "official_url": null,
-    "evidence": [
-      {
-        "field": "historical_claim",
-        "quote": "It was transferred to the Government of Jammu and Kashmir in the 1960s.",
-        "source_url": "https://en.wikipedia.org/wiki/St._Luke's_Church%2C_Srinagar",
-        "retrieved_at": "2026-12-21T18:04:25Z"
       }
     ]
   },

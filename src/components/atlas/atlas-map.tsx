@@ -634,6 +634,15 @@ export function AtlasMap({
   // Selection camera + fat-finger pin coordinates
   const templeCoordsRef = useRef<Map<string, [number, number]>>(new Map());
   const prevSelectedTempleRef = useRef<string | null>(null);
+  // A temple selected by the page address on load keeps the overview framing; one the reader picks
+  // later is flown to even when it is already somewhere in view.
+  const initialSelectedTempleRef = useRef<string | null>(selectedTemple ?? null);
+  // The flight to a picked temple, while it is in the air. On phones picking a temple also resizes
+  // the sheet, and that padding change would otherwise cancel the flight and leave the map behind.
+  const selectionFlightRef = useRef<{
+    center: [number, number];
+    zoom: number;
+  } | null>(null);
   // A pin click already sets its district; skip the district fly so the temple stays in frame.
   const skipDistrictFlyRef = useRef<string | null>(null);
   const [webglSupported, setWebglSupported] = useState<boolean>(true);
@@ -970,6 +979,22 @@ export function AtlasMap({
     };
   }, []);
 
+  const flyToSelection = useCallback(
+    (map: any, flight: { center: [number, number]; zoom: number }) => {
+      map.flyTo({
+        ...flight,
+        duration: motionMs(600),
+        padding: paddingRef.current,
+      });
+      // Set after flyTo: starting a flight ends the previous one, whose moveend clears the ref.
+      selectionFlightRef.current = flight;
+      map.once("moveend", () => {
+        selectionFlightRef.current = null;
+      });
+    },
+    [],
+  );
+
   // Padding changes ease the camera so content re-centres in the visible area
   useEffect(() => {
     paddingRef.current = {
@@ -981,6 +1006,11 @@ export function AtlasMap({
     const map = mapRef.current;
     if (!map || !mapReady) return;
     try {
+      const flight = selectionFlightRef.current;
+      if (flight) {
+        flyToSelection(map, flight);
+        return;
+      }
       const currentCircuit = activeCircuitRef.current;
       const untouchedCircuit =
         currentCircuit &&
@@ -1010,7 +1040,15 @@ export function AtlasMap({
         map.easeTo({ padding: paddingRef.current, duration: motionMs(250) });
       }
     } catch {}
-  }, [padTop, padRight, padBottom, padLeft, mapReady, fitCircuitCamera]);
+  }, [
+    padTop,
+    padRight,
+    padBottom,
+    padLeft,
+    mapReady,
+    fitCircuitCamera,
+    flyToSelection,
+  ]);
 
   // Locate me: watch position, follow while active, detach on user gesture
   const showLocateMessage = useCallback((msg: string) => {
@@ -1252,7 +1290,8 @@ export function AtlasMap({
                 fitBoundsOptions: { padding: initialPadding },
               }
             : { center: defaultCenter, zoom: defaultZoom }),
-        minZoom: 3.5,
+        // Low enough for all of India to fit a phone's width (the old 3.5 cut off Gujarat).
+        minZoom: 2.8,
         maxZoom: 16,
         maxPitch: 0,
         touchPitch: false,
@@ -1588,7 +1627,14 @@ export function AtlasMap({
           source: "temples-mvt",
           "source-layer": "temples",
           paint: {
-            "circle-color": palette.paperRaised,
+            // Solid ink for a checked location; hollow only where the legend says so (unverified).
+            "circle-color": [
+              "match",
+              ["get", "point_accuracy"],
+              "verified",
+              palette.ink,
+              palette.paperRaised,
+            ],
             "circle-radius": [
               "interpolate",
               ["linear"],
@@ -2565,14 +2611,19 @@ export function AtlasMap({
     const w = container.clientWidth;
     const h = container.clientHeight;
     const pt = map.project(coords);
-    if (isPointInSafeViewport(pt, w, h, p)) return;
+    // Only skip when the reader is already looking at the temple up close. At state or India zoom
+    // every temple is "in view", and picking one from the list must still take the map there.
+    const pickedByReader = selectedTemple !== initialSelectedTempleRef.current;
+    if (
+      isPointInSafeViewport(pt, w, h, p) &&
+      (!pickedByReader || map.getZoom() >= 11)
+    )
+      return;
 
     try {
-      map.flyTo({
+      flyToSelection(map, {
         center: coords,
         zoom: Math.max(map.getZoom(), 12.5),
-        duration: motionMs(600),
-        padding: p,
       });
     } catch {
       // map destroyed mid-flight — nothing to frame
@@ -2585,6 +2636,7 @@ export function AtlasMap({
     fallbackMode,
     webglSupported,
     mapError,
+    flyToSelection,
   ]);
 
   // Keep live PostGIS MVT vector tiles synchronized when stateSlug or filters change,
