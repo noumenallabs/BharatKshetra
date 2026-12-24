@@ -156,52 +156,45 @@
 
 .mapArea :global(.dvara-temple-pin:hover),
 .mapArea :global(.dvara-temple-pin.is-hovered) {
-  transform: translateY(-4px) scale(1.15);
   z-index: 15 !important;
 }
 
 .mapArea :global(.dvara-temple-pin .pin-body) {
+  /* The one temple mark standing on its point: no teardrop, no setting icon. */
   width: 30px;
   height: 30px;
-  border-radius: 50% 50% 50% 0;
-  transform: rotate(-45deg);
-  background: var(--color-surface);
-  border: 1.5px solid var(--color-text-primary);
-  box-shadow: none;
   display: flex;
-  align-items: center;
+  align-items: flex-end;
   justify-content: center;
-  transition:
-    background-color var(--duration-fast) var(--ease-atlas),
-    border-color var(--duration-fast) var(--ease-atlas);
-}
-
-.mapArea :global(.dvara-temple-pin .pin-icon) {
-  transform: rotate(45deg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--color-text-muted);
+  color: var(--color-text-primary);
+  /* Paper halo so the ink line reads over roads, rivers and other pins. */
+  filter: drop-shadow(0 0 1px var(--color-surface))
+    drop-shadow(0 0 1px var(--color-surface));
   transition: color var(--duration-fast) var(--ease-atlas);
 }
 
-.mapArea :global(.dvara-temple-pin:hover .pin-body),
-.mapArea :global(.dvara-temple-pin.is-hovered .pin-body),
-.mapArea :global(.dvara-temple-pin.is-selected .pin-body) {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  box-shadow: none;
+.mapArea :global(.dvara-temple-pin .pin-body svg) {
+  /* The base line (grid y 20.5) sits on the marker's anchor point. */
+  margin-bottom: -4.4px;
 }
 
-.mapArea :global(.dvara-temple-pin:hover .pin-icon),
-.mapArea :global(.dvara-temple-pin.is-hovered .pin-icon),
-.mapArea :global(.dvara-temple-pin.is-selected .pin-icon) {
-  color: var(--color-surface);
+.mapArea :global(.dvara-temple-pin.is-hovered .pin-body svg),
+.mapArea :global(.dvara-temple-pin:hover .pin-body svg) {
+  stroke-width: 2;
+}
+
+/* Kumkum marks the one selected temple and nothing else. */
+.mapArea :global(.dvara-temple-pin.is-selected .pin-body) {
+  color: var(--color-accent);
+}
+
+.mapArea :global(.dvara-temple-pin.is-selected .pin-body svg) {
+  stroke-width: 1.9;
 }
 
 .mapArea :global(.dvara-temple-pin .pin-tooltip) {
   position: absolute;
-  bottom: 38px;
+  bottom: 34px;
   left: 50%;
   transform: translateX(-50%) translateY(4px);
   background: var(--color-text-primary);

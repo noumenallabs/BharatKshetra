@@ -1,9 +1,12 @@
 import { describe, it } from "node:test";
 import assert from "node:assert/strict";
+import { createTemplePinElement } from "../../src/components/atlas/temple-pin";
 import {
-  createSettingPinIconElement,
-  createTemplePinElement,
-} from "../../src/components/atlas/temple-pin";
+  TEMPLE_MARK_PATHS,
+  createTempleMarkSvg,
+  drawTempleMarkImage,
+  templeMarkAnchorOffset,
+} from "../../src/components/glyphs/temple-mark";
 
 class FakeElement {
   readonly tagName: string;
@@ -101,7 +104,7 @@ describe("createTemplePinElement", () => {
     assert.equal(pin.tagName, "button");
     assert.equal(pin.type, "button");
     assert.equal(pin.className, "dvara-temple-pin");
-    assert.equal(pin.getAttribute("aria-label"), `${xssName} (Hill setting)`);
+    assert.equal(pin.getAttribute("aria-label"), xssName);
 
     const tooltip = pin.querySelectorByClass("pin-tooltip");
     assert.ok(tooltip, "tooltip span is present");
@@ -154,31 +157,29 @@ describe("createTemplePinElement", () => {
       const tooltip = pin.querySelectorByClass("pin-tooltip");
       assert.ok(tooltip);
       assert.equal(tooltip.textContent, "");
-      assert.equal(pin.getAttribute("aria-label"), " (River setting)");
+      assert.equal(pin.getAttribute("aria-label"), "");
     }
   });
 
-  it("builds static SVG icon elements for all settingIcon variants without innerHTML", () => {
+  it("draws the same temple mark for every setting, without innerHTML", () => {
     const doc = createStrictFakeDocument();
-    const expectedCounts: Array<[string, number]> = [
-      ["mountain", 1],
-      ["waves", 3],
-      ["trees", 4],
-      ["building-2", 6],
-      ["unknown-setting", 6],
+    const cases: Array<[string, string]> = [
+      ["Hill", "mountain"],
+      ["River", "waves"],
+      ["Forest", "trees"],
+      ["Town", "building-2"],
     ];
-
-    for (const [icon, childCount] of expectedCounts) {
-      const svg = createSettingPinIconElement(
-        icon,
+    for (const [setting, settingIcon] of cases) {
+      const pin = createTemplePinElement(
+        { name: "Temple", setting, settingIcon, isSelected: false },
         doc,
       ) as unknown as FakeElement;
-      assert.equal(svg.tagName, "svg");
-      assert.equal(svg.namespaceURI, "http://www.w3.org/2000/svg");
-      assert.equal(svg.getAttribute("width"), "14");
-      assert.equal(svg.getAttribute("height"), "14");
-      assert.equal(svg.getAttribute("viewBox"), "0 0 24 24");
-      assert.equal(svg.children.length, childCount);
+      const svgs = pin.findByTag("svg");
+      assert.equal(svgs.length, 1);
+      assert.equal(svgs[0].namespaceURI, "http://www.w3.org/2000/svg");
+      assert.equal(svgs[0].getAttribute("viewBox"), "0 0 24 24");
+      const paths = svgs[0].findByTag("path").map((p) => p.getAttribute("d"));
+      assert.deepEqual(paths, [...TEMPLE_MARK_PATHS]);
     }
   });
 
@@ -198,5 +199,55 @@ describe("createTemplePinElement", () => {
 
     assert.equal(pin.getAttribute("data-temple-id"), "srisailam-mallikarjuna");
     assert.equal(pin.className, "dvara-temple-pin is-hovered");
+  });
+});
+
+describe("temple mark", () => {
+  it("builds an SVG with one path per stroke of the mark", () => {
+    const svg = createTempleMarkSvg(
+      24,
+      createStrictFakeDocument(),
+    ) as unknown as FakeElement;
+    assert.equal(svg.getAttribute("aria-hidden"), "true");
+    assert.equal(svg.findByTag("path").length, TEMPLE_MARK_PATHS.length);
+  });
+
+  it("returns no map image when there is no 2D canvas", () => {
+    const doc = {
+      createElement: () => ({ width: 0, height: 0 }),
+    } as unknown as Pick<Document, "createElement">;
+    assert.equal(
+      drawTempleMarkImage({
+        color: "#24201B",
+        halo: "#FBF8F1",
+        cssWidth: 28,
+        pixelRatio: 2,
+        doc,
+      }),
+      null,
+    );
+  });
+
+  it("puts the base line on the point", () => {
+    // The map image is cropped to grid y 2..22 and the base line sits at 20.5.
+    assert.equal(templeMarkAnchorOffset(24), 1.5);
+    assert.equal(templeMarkAnchorOffset(48), 3);
+  });
+});
+
+describe("temple mark map filters", () => {
+  it("combines a layer's band filter with the district pin exclusion", async () => {
+    const { composeMapFilter, MVT_LAYER_BASE_FILTERS } =
+      await import("../../src/lib/atlas/map-sync");
+    const notPinned = ["!", ["in", ["get", "id"], ["literal", ["a"]]]];
+    assert.equal(composeMapFilter(null, null), null);
+    assert.deepEqual(composeMapFilter(null, notPinned), notPinned);
+    assert.deepEqual(
+      composeMapFilter(
+        MVT_LAYER_BASE_FILTERS["temples-mvt-marks-major"],
+        notPinned,
+      ),
+      ["all", ["==", ["get", "prominence"], "flagship"], notPinned],
+    );
   });
 });

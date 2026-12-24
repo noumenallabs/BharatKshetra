@@ -149,22 +149,19 @@ The subcontinent band answers "how many, where" with numbers, not a choropleth. 
 
 ### 5.4 Marks
 
-Pins are drawn, not coloured.
+Decided December 23, 2026: one mark for every temple. It is a plain tower on a base line (section 6). Temples are told apart by where they are and whether they are a major shrine, never by a type that has to be filled in and kept in sync with the data.
 
-| Mark                       | Size                   | Drawing                                                                                               |
-| -------------------------- | ---------------------- | ----------------------------------------------------------------------------------------------------- |
-| Flagship temple            | 28 px disc             | Paper-raised fill, 1.5 px ink ring, architecture glyph (section 6) in ink. Name in Tiro to the right. |
-| Standard temple, zoom < 11 | 8 px                   | Ink dot, 1 px paper halo.                                                                             |
-| Standard temple, zoom ≥ 11 | 22 px disc             | As flagship, 1 px ring, name in Hind.                                                                 |
-| Approximate location       | as above               | Ring dashed 2 2. Tooltip: "Location approximate". Driven by `point_accuracy`.                         |
-| Community pin              | as above               | Hollow ring, no glyph. Name only.                                                                     |
-| Selected                   | +4 px                  | Kumkum ring 2 px and kumkum name. Exactly one on the map.                                             |
-| Hovered or list-focused    | +2 px                  | Ink ring 2 px.                                                                                        |
-| Cluster                    | 3 sizes: 30, 38, 46 px | Ink disc, paper numerals in Hind 600. Size steps at 10, 100. Never a continuous scale.                |
-| Sub-shrine                 | 14 px                  | Small glyph, no disc. Zoom 15+.                                                                       |
-| You                        | 14 px                  | Ink dot in a paper ring, accuracy circle at 8 % ink. Heading cone when available.                     |
+| Mark                      | When                          | Drawing                                                                                         |
+| ------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------- |
+| Dot                       | Below zoom 11 (major below 8) | Ink dot with a paper halo, as today. Hollow where `point_accuracy` says the point is unchecked. |
+| Temple mark               | Zoom 11 and closer            | The mark at 22 px, ink, paper halo. The middle of the base line sits on the temple's point.     |
+| Major shrine (`flagship`) | Zoom 8 and closer             | The mark at 28 px, with its name to the right.                                                  |
+| Hovered or list-focused   | as above                      | The mark drawn heavier.                                                                         |
+| Selected                  | Any zoom                      | The mark in kumkum. Exactly one on the map.                                                     |
+| Cluster                   | 3 sizes: 30, 38, 46 px        | Ink disc, paper numerals. Size steps at 10, 100. Never a continuous scale.                      |
+| You                       | 14 px                         | Ink dot in a paper ring, accuracy circle at 8 % ink. Heading cone when available.               |
 
-Collision: flagship names win over standard names; a name that collides drops, its pin stays. Clusters are computed on the server per zoom (see 5.11), so counts match the list exactly.
+Names: major shrines from zoom 8, every temple from zoom 12. A name that collides drops; its mark stays. The mark reads only two fields, coordinates and `prominence`, which every record has.
 
 ### 5.5 Map and list are one view
 
@@ -301,65 +298,18 @@ All three are SVG from the server, so they need no WebGL and work in the fallbac
 
 ## 6. Icons
 
-A custom set drawn for this atlas, called **Shikhara**. Temples in India are recognised by their towers; the icons should be too. They replace Lucide in public UI so the whole interface reads as one hand.
+### 6.1 The temple mark
 
-**For now (decided December 16, 2026):** every temple pin uses one generic temple icon, the `kalasha`, and the interface keeps Lucide. Claude draws the Shikhara set later, as SVG to the rules below, in phase 7. Nothing in phases 2 to 6 waits on it.
+Decided December 23, 2026, replacing the Shikhara set and the setting icons: every temple uses the same mark, a plain tower on a base line. A different mark per architecture, setting or sacred network would need a field kept up to date for every one of thousands of temples, and a wrong field would draw a wrong mark. One mark has nothing to keep in sync.
 
-### 6.1 Construction
+- 24 px grid, 1.5 px strokes, round caps and joins, ink only. No fills, no colour except kumkum for the selected temple.
+- A finial, a tower with two tiers, a door, and a base line at y 20.5. The middle of the base line is the temple's point, so the mark stands on the map instead of floating over it.
+- One source: `src/components/glyphs/temple-mark.ts` holds the paths. The `temple` glyph, the HTML map pins and the map's own image (drawn at load with a paper halo) all read from it.
+- Lists, cards, the place card and the temple page use the same mark. No icon is chosen from a temple's slug or name.
 
-- 24 px grid, 2 px padding, drawn as strokes at 1.5 px, butt caps, mitre joins, no fills except a single solid finial or bindu where the form needs a point of weight.
-- Line only, ink only. The selected state swaps ink for kumkum; nothing else changes colour.
-- Drawn as an engraver would: straight vertical axes, stepped tiers, no perspective, no shading, no gradients. Each temple glyph stands on a 1.5 px ground line so a row of them reads as a skyline.
-- A 16 px variant redrawn (not scaled) for text and chips, at 1.25 px.
-- Map pins use the same drawings exported into the MapLibre sprite at 1× and 2× by a build script (`spreet` or equal) in `scripts/icons/`. One SVG source per glyph in `src/icons/`, one React component `<Glyph name="…" size={16|24} />`.
+### 6.2 Interface glyphs
 
-### 6.2 Families
-
-**Architecture** (inside pins, on cards, on temple pages)
-
-| Glyph             | Form                                                | Typical                                     |
-| ----------------- | --------------------------------------------------- | ------------------------------------------- |
-| `dravida-vimana`  | Pyramidal tiered tower, octagonal or square crown   | Tanjore, Srisailam main shrine              |
-| `dravida-gopuram` | Tall rectangular gateway, barrel-vault top, kalasas | Complexes where the gopuram is the landmark |
-| `nagara-rekha`    | Curvilinear tower with amalaka and kalasha          | Khajuraho, Somnath                          |
-| `nagara-phamsana` | Stacked sloping slabs                               | Smaller north Indian shrines                |
-| `vesara`          | Stellate plan in elevation, stepped and curved      | Hoysala, Later Chalukya                     |
-| `kalinga-deula`   | Rekha deula with jagamohana beside it               | Puri, Konark                                |
-| `kerala`          | Sloping tiled roof with kalasam                     | Guruvayur, Sabarimala                       |
-| `himalayan`       | Tiered timber roof                                  | Kedarnath style, Himachal                   |
-| `bengal-chala`    | Curved hut roof, ratna towers                       | Bishnupur                                   |
-| `rock-cut`        | Pillared façade cut into a cliff line               | Ellora, Undavalli                           |
-| `cave`            | Arched mouth in rock                                | Amarnath, Bhimbetka shrines                 |
-| `open-shrine`     | Platform under a tree                               | Grove and village shrines                   |
-| `kalasha`         | A kalasha alone                                     | Unknown or unrecorded style                 |
-
-**Setting** (filters, place card fact line, temple page)
-
-`summit`, `hill`, `cave`, `river-island`, `ghat` (river bank), `confluence`, `coast`, `forest`, `plains`, `lake`.
-
-**Tradition marks** (text only, 16 px, never on the map)
-
-`shaiva` three horizontal lines; `vaishnava` the upright U with a centre line; `shakta` a triangle with a bindu; `ganapatya`, `kaumara` (vel), `saura` (rayed disc), `smarta`, `jain`, `bauddha`, `sikh` for sites the atlas records.
-These are religious marks. They are drawn plainly, reviewed by people of each tradition before release (section 17), and never used decoratively.
-
-**Compound features** (site band, temple page plan)
-
-`tank`, `gopuram`, `mandapa`, `dhvajastambha`, `ratha`, `inscription` (a stone slab with lines), `well`, `tree`.
-
-**Interface** (replaces Lucide in public UI)
-
-search, near-me, layers, era, tilt, share, save, saved, directions, filter, close, back, list, map, plus, minus, external, download, correction, sources, language.
-
-### 6.3 What the icons must pass
-
-- Each architecture glyph is recognisable at 24 px by three people who know temples, with no label, in a blind test.
-- No glyph reuses another culture's iconography (no generic "museum" columns, no domes for temples).
-- All sit on the same baseline and cap height. Seen in a row of twelve, no one glyph looks heavier.
-- Each glyph has an English and Telugu accessible name.
-
-### 6.4 Data the icons need
-
-`temples.architecture_style` does not exist. Add it as a nullable enum matching the architecture table, set editorially, flagships first. Until set, pins use `kalasha`. Never infer style from region or tradition.
+The glyph set in `src/components/glyphs/glyph.tsx` (search, route, save, share and the rest) stays for interface actions and for evidence kinds. Network glyphs (Jyotirlinga, Divya Desam, Shakti Peetha) are not used to mark temples.
 
 ## 7. Cards
 
@@ -388,7 +338,7 @@ Desktop popover 340 px, anchored to the pin. Phone: the sheet's peek content. Va
 
 ### 7.2 Gazetteer row (lists)
 
-The gazetteer spec's row plus: the 24 px architecture glyph in a left gutter, distance on the right when Near me is on, the earliest dated year in caption size under the locality when the era layer is on. The row is the same component in the atlas list, search, district pages, circuits and saved.
+The gazetteer spec's row plus: the 24 px temple mark (6.1) in a left gutter, distance on the right when Near me is on, the earliest dated year in caption size under the locality when the era layer is on. The row is the same component in the atlas list, search, district pages, circuits and saved.
 
 ### 7.3 Kshetra card (share and collect)
 
@@ -398,7 +348,7 @@ A designed card for every published temple, made on the server, shared as an ima
 - **Made with** `next/og` (`ImageResponse`) using the self-hosted Tiro Telugu and Hind Guntur, at `/[state]/temples/[slug]/card.png` and `/opengraph-image`. Cached until the temple is republished.
 - **Layout (portrait).**
   - Top band: catalogue line in caption caps, letter-spaced: `BHARAT KSHETRA · ANDHRA PRADESH · NO. 0412`. The number is a stable per-state serial.
-  - Centre: the architecture glyph drawn large (360 px, 4 px stroke) on paper, with the ground line running edge to edge.
+  - Centre: the temple mark (6.1) drawn large (360 px, 4 px stroke) on paper, with the base line running edge to edge.
   - Name in Tiro 64 over two lines, Telugu (or the state's script) under it at 44.
   - A locator: the district outline in hairline with the temple as a kumkum point, and the state outline at small scale beside it.
   - A four-cell fact grid, ruled in hairline: Tradition, Setting, Earliest dated record, Altitude. A cell with no data says "Not recorded", never left blank.
@@ -468,7 +418,7 @@ District pages list only real districts (section 14). Zero-temple districts show
 
 Order on a phone, top to bottom:
 
-1. **Masthead.** Breadcrumb, architecture glyph 24, name in Tiro, local script name, locality, status badges. As today, minus the coordinates line (it moves to Visit).
+1. **Masthead.** Breadcrumb, temple mark 24, name in Tiro, local script name, locality, status badges. As today, minus the coordinates line (it moves to Visit).
 2. **Action bar.** Directions (ink fill), Save, Share card, Correct this. Sticky under the header after the masthead scrolls away.
 3. **Locator.** A real map, 16:9, at the temple's town band, the temple selected, neighbours as dots, terrain on. Tap to open the atlas at this view. "See the climb" for summit temples (5.2). Replaces the all-India inset.
 4. **At a glance.** A two-column fact list: Deity (the presiding deity's name, from data, not the tradition), Tradition, Architecture, Setting and altitude, District, Earliest dated record. Missing facts say "Not recorded".
@@ -497,7 +447,7 @@ Footer copy only states what is true for this page's data. "Drawn from a Level A
 - **Results page.** `/search?q=` shows a count line and gazetteer rows in groups. No "Found 0" flash: the server renders results.
 - **Duplicates** never reach the reader: one temple, one result (section 14).
 - **Era filter and search.** Search always looks across every era. When the era layer hides a result, the result still shows, marked "Outside the selected era", and opening it widens the span to include it.
-- Copy: the page title is "Search", not "Universal Sacred Search". Temples use the architecture glyph, never a building or bank icon.
+- Copy: the page title is "Search", not "Universal Sacred Search". Temples use the temple mark (6.1), never a building or bank icon.
 
 ### 8.8 Eras (parked)
 
@@ -587,7 +537,7 @@ The design is only as honest as the data under it. These come before or alongsid
 | Real districts        | 1,269 rows, many not districts | Add `kind` to the district source (district, mandal, ward, panchayat, state), keep only `district` in public, merge duplicates, map temples to the 2024 district list | Hide entries with zero temples or non-district names from lists |
 | One record per temple | Srisailam appears three times  | Dedupe by name, coordinates within 300 m and parent complex; keep one public record, the rest as `sub_shrine` or merged                                               | Search groups by coordinates within 300 m                       |
 | Deity field           | Tradition shown as deity       | Add `presiding_deity` (name, English and local script)                                                                                                                | Hide the Deity row when empty                                   |
-| Architecture style    | No field                       | `architecture_style` enum (6.4)                                                                                                                                       | `kalasha` glyph                                                 |
+| Architecture style    | No field                       | `architecture_style` enum (text)                                                                                                                                      | The one temple mark (6.1); no map change                        |
 | Earliest dated record | Exists only through claims     | A view `temple_earliest_evidence` (temple, year, claim class, claim id) refreshed on publish                                                                          | Era layer counts undated temples                                |
 | Eras by region        | None                           | An `eras` table: name in English and local script, region, start, end, sources                                                                                        | All-India broad bands only                                      |
 | Circuit geometry      | Straight lines                 | Store road geometry per leg on publish                                                                                                                                | Dashed legs, "Straight line, not the road"                      |
@@ -618,7 +568,7 @@ Studied December 15, 2026. Each line says what we take and where it lands in thi
 | bharatrajya.com                                                            | Every map state is a URL. A time scale with the density of events drawn on it. A ranked list beside the map. A Chronicle under the map. A collectible card per kingdom. A prominent correction link and a sources page. | URL state (4.2), era scrubber with a record histogram (5.7), map and list as one view (5.5), Eras essays (8.8), Kshetra cards (7.3), `/sources` (4.1). We leave its orange and green pill buttons, rainbow fills, emoji markers, crowded map toolbar and daily quiz. |
 | Hinduism Today's map of the 276 Tevaram temples                            | A saint's button animates that saint's pilgrimage across the map in about 15 seconds, in the order of the Periya Puranam. Bilingual English and Tamil.                                                                  | Historical journeys as their own layer, animated once on request, with the source of the order named (5.8).                                                                                                                                                          |
 | imagineRio (Axis Maps)                                                     | A quiet grey interface so the map leads. A muted earth-tone basemap that suits every century. Hover shows a small preview, click opens the full view. Its search only matched the selected year, which hid things.      | Paper and ink UI with one mark colour (already the gazetteer rule), hover preview then place card (5.6), search across every era with an "outside the selected era" note (8.7).                                                                                      |
-| UNESCO UK heritage map                                                     | Draws a protected area's outline, not just a point. Custom icons per category.                                                                                                                                          | Compound footprints at the site band (5.3), the Shikhara icon set (6).                                                                                                                                                                                               |
+| UNESCO UK heritage map                                                     | Draws a protected area's outline, not just a point. Custom icons per category.                                                                                                                                          | Compound footprints at the site band (5.3), the one temple mark (6).                                                                                                                                                                                                 |
 | komoot                                                                     | Curated multi-stage collections. Elevation profiles on routes. Offline regions with the download size shown first. Empty results offer to widen the search. A floating map button on lists.                             | Circuit elevation profiles (5.8), offline circuits with size shown (5.14), the "Show all of Andhra Pradesh?" empty state (8.10), Your yatra as a collection (7.6).                                                                                                   |
 | Scroll-driven news maps (Nature, NBC News, Nikkei, via Shorthand's survey) | A map fixed beside text that changes view as the reader scrolls.                                                                                                                                                        | The Eras essays' sticky map with one URL per section (8.8).                                                                                                                                                                                                          |
 | Heritage Temples, Pune (Temple Mapping Project)                            | QR codes planned at temple gates linking to each temple's record.                                                                                                                                                       | The printable site plaque (7.5).                                                                                                                                                                                                                                     |
@@ -628,7 +578,7 @@ Studied December 15, 2026. Each line says what we take and where it lands in thi
 
 1. **Basemap hosting.** Decided December 16, 2026: Vercel Blob, with archives split under 512 MB (5.1). Still open: the spend alert amount.
 2. **Terrain source.** Decided December 16, 2026: Mapterhorn (5.2). Still to check in phase 4: the maximum useful zoom over India.
-3. **Icon drawing.** Decided December 16, 2026: one generic temple icon (`kalasha`) for now; Claude draws the Shikhara set in phase 7.
+3. **Icon drawing.** Decided December 23, 2026: one temple mark for every temple (6.1), with no per-temple icon set to maintain.
 4. **Tradition marks review.** Deferred with the icon set to phase 7: who reviews the marks for each tradition before release?
 5. **Architecture data entry.** Deferred with the icon set to phase 7: who sets `architecture_style` for flagships, and from which sources? The column can still be added in phase 3.
 6. **Era bands.** Parked with the era scrubber and Eras pages (5.7, 8.8), December 16, 2026. If they come back: which sources define the regional bands, and how are contested spans shown?
@@ -639,16 +589,16 @@ Studied December 15, 2026. Each line says what we take and where it lands in thi
 
 Each phase is one or a few pull requests, each shippable alone. Phase 1 (tokens) is done.
 
-| Phase              | Scope                                                                                                                                                                                                                               | Done when                                                                                                                                         |
-| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 2. Shell           | `SiteHeader`, one nav, `Omnibox` with grouped results linking to temple pages, `FiltersControl` and sheet, map state in the URL, redirects from old routes                                                                          | One header on every page; every atlas view reloads to itself from its URL; search results open temple pages                                       |
-| 3. Data honesty    | Real districts, temple dedupe, `presiding_deity`, `architecture_style` column, `temple_earliest_evidence` view                                                                                                                      | District count matches the official list; "srisailam" returns one temple; the deity row shows a deity                                             |
-| 4. Map engine      | Own style from tokens on self-hosted tiles, terrain, sacred rivers, zoom bands, new pins (interim `kalasha` glyph), server clustering, list sync, server SVG first paint and fallback, compound footprints, performance budgets met | The budgets in 5.13 pass in CI on throttled runs; fallback renders India correctly at all three framings                                          |
-| 5. Places          | `PlaceCard`, `GazetteerRow` with glyph, temple page restructure, locator map, `KshetraCard` and OG images, Near me                                                                                                                  | Every temple has a card image; the temple page passes the order in 8.5                                                                            |
-| 6. Journeys        | Circuit geometry, elevation profiles and circuit pages on the map, historical journeys (first: the Tevaram saints), the three views (5.16): river line, star chart, yatra lines                                                     | A reader can follow a circuit and the Tevaram saints' route on the map, stop by stop; the Twelve Jyotirlingas and the Krishna open in their views |
-| 7. Craft and reach | Full Shikhara icon set replacing Lucide, Your yatra with Visited, district and circuit cards, site plaque, offline circuits, text pages, admin on tokens, removal of legacy aliases and hex literals                                | No Lucide imports in public UI; no hex literals outside tokens; admin on the same system                                                          |
+| Phase              | Scope                                                                                                                                                                                                                            | Done when                                                                                                                                         |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2. Shell           | `SiteHeader`, one nav, `Omnibox` with grouped results linking to temple pages, `FiltersControl` and sheet, map state in the URL, redirects from old routes                                                                       | One header on every page; every atlas view reloads to itself from its URL; search results open temple pages                                       |
+| 3. Data honesty    | Real districts, temple dedupe, `presiding_deity`, `architecture_style` column, `temple_earliest_evidence` view                                                                                                                   | District count matches the official list; "srisailam" returns one temple; the deity row shows a deity                                             |
+| 4. Map engine      | Own style from tokens on self-hosted tiles, terrain, sacred rivers, zoom bands, new pins (the temple mark, 6.1), server clustering, list sync, server SVG first paint and fallback, compound footprints, performance budgets met | The budgets in 5.13 pass in CI on throttled runs; fallback renders India correctly at all three framings                                          |
+| 5. Places          | `PlaceCard`, `GazetteerRow` with glyph, temple page restructure, locator map, `KshetraCard` and OG images, Near me                                                                                                               | Every temple has a card image; the temple page passes the order in 8.5                                                                            |
+| 6. Journeys        | Circuit geometry, elevation profiles and circuit pages on the map, historical journeys (first: the Tevaram saints), the three views (5.16): river line, star chart, yatra lines                                                  | A reader can follow a circuit and the Tevaram saints' route on the map, stop by stop; the Twelve Jyotirlingas and the Krishna open in their views |
+| 7. Craft and reach | Interface glyphs replacing Lucide, Your yatra with Visited, district and circuit cards, site plaque, offline circuits, text pages, admin on tokens, removal of legacy aliases and hex literals                                   | No Lucide imports in public UI; no hex literals outside tokens; admin on the same system                                                          |
 
-The era scrubber (5.7) and Eras pages (8.8) are parked and sit in no phase. Phases 3 and 4 can run in parallel. Phase 5 needs 3. Until phase 7, every pin uses the generic `kalasha` icon. Claude then draws the Shikhara set, and each glyph replaces `kalasha` where data is set.
+The era scrubber (5.7) and Eras pages (8.8) are parked and sit in no phase. Phases 3 and 4 can run in parallel. Phase 5 needs 3. Every pin uses the one temple mark (6.1) in every phase.
 
 ## 19. How we will know it worked
 

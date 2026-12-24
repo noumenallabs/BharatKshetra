@@ -46,6 +46,20 @@ const SHOTS = [
     map: true,
   },
   {
+    // Close in, where every temple is drawn as the temple mark (spec 5.4).
+    name: "atlas-marks-close",
+    path: "/andhra-pradesh?@=16.515,80.62,12.6z",
+    sizes: ["desktop", "phone"],
+    map: true,
+  },
+  {
+    // Major shrines as marks with names, the rest as dots.
+    name: "atlas-marks-major",
+    path: "/andhra-pradesh?@=16.3,80.3,8.6z",
+    sizes: ["desktop"],
+    map: true,
+  },
+  {
     name: "atlas-selected",
     path: "/andhra-pradesh",
     sizes: ["desktop", "phone"],

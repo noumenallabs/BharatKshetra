@@ -193,14 +193,6 @@ function nearestSnap(h: number, vh: number): SheetSnap {
 
 type RawTemple = Record<string, any>;
 
-function networkGlyphFor(slug: string): GlyphName {
-  const s = slug.toLowerCase();
-  if (s.includes("jyotirlinga")) return "jyotirlinga";
-  if (s.includes("divya")) return "divyadesam";
-  if (s.includes("shakti") || s.includes("peetha")) return "shakti";
-  return "temple";
-}
-
 function toCoord(v: unknown): number | null {
   if (v === null || v === undefined || v === "") return null;
   const n = Number(v);
@@ -901,7 +893,7 @@ export function ExploreSheet({
   const selectedCard = selected && (
     <div className={styles.card}>
       <div className={styles.cardKicker}>
-        <Glyph name={networkGlyphFor(selected.slug)} size={18} />
+        <Glyph name="temple" size={18} />
         <span>
           {[selected.tradition, displayDistrict(selected)]
             .filter(Boolean)
@@ -1230,11 +1222,7 @@ export function ExploreSheet({
                   if (e.pointerType === "mouse") onHover?.(null);
                 }}
               >
-                <Glyph
-                  name={networkGlyphFor(t.slug)}
-                  size={20}
-                  className={styles.rowGlyph}
-                />
+                <Glyph name="temple" size={20} className={styles.rowGlyph} />
                 <span className={styles.rowBody}>
                   <span className={styles.rowName}>{displayName(t)}</span>
                   {t.nameTe && !(te && isTeluguLocal(t)) && (
