@@ -10692,7 +10692,7 @@
     "historical_claim": "Mannar Thrikkuratti Mahadeva Temple an ancient Hindu temple dedicated to Shiva is situated on the banks of the Pampa river at Mannar of Alappuzha in Kerala state in India.",
     "evidence_level": "B",
     "source_url": "https://en.wikipedia.org/wiki/Mannar_Thrikkuratti_Mahadeva_Temple",
-    "official_url": "http://www.kandiyoortemple.org",
+    "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
@@ -11159,16 +11159,8 @@
         "source_url": "https://en.wikipedia.org/wiki/Kadampuzha_Devi_Temple",
         "retrieved_at": "2026-12-21T17:05:33Z",
         "snapshot_sha256": "03b00e333ba9cdb533c4cebaa01fa91baaa3f7e1388ab5cdd9ab5987482c3050"
-      },
-      {
-        "field": "opening_hours",
-        "quote": "Vazhipadu Counters Timings : 05.00 AM to 11.00 AM.",
-        "source_url": "https://en.wikipedia.org/wiki/Kadampuzha_Devi_Temple",
-        "retrieved_at": "2026-12-24T05:34:26Z",
-        "snapshot_sha256": "92952c3571a3333555830eded3bbbbc0d6645c704817e5146e6df9f1a645294a"
       }
-    ],
-    "opening_hours": "Vazhipadu Counters Timings : 05.00 AM to 11.00 AM."
+    ]
   },
   {
     "slug": "pandavarkavu-alappuzha",
@@ -15375,16 +15367,8 @@
         "quote": "കേരളത്തിലെ പാലക്കാട് ജില്ലയിലെ ചിറ്റൂരിനടുത്ത് കൊടുംബിൽ സ്ഥിതിചെയ്യുന്ന ശിവക്ഷേത്രമാണ് ഇത്.",
         "source_url": "https://ml.wikipedia.org/wiki/%E0%B4%95%E0%B5%8A%E0%B4%9F%E0%B5%81%E0%B4%AE%E0%B5%8D%E0%B4%AA%E0%B5%8D_%E0%B4%AE%E0%B4%B9%E0%B4%BE%E0%B4%A6%E0%B5%87%E0%B4%B5%E0%B4%95%E0%B5%8D%E0%B4%B7%E0%B5%87%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%82",
         "retrieved_at": "2026-12-21T17:21:58Z"
-      },
-      {
-        "field": "opening_hours",
-        "quote": "The temple is open daily to the devotees from 5.30 am to 12 noon and from 4.30 pm to 8 pm.",
-        "source_url": "https://en.wikipedia.org/wiki/Kodumbu_Subramanya_Swamy_Temple",
-        "retrieved_at": "2026-12-24T05:34:26Z",
-        "snapshot_sha256": "178bfd48d6bb2e905b16cd6fbca90ae50b9e1b6dbbe608614d7d1c1896098cc9"
       }
-    ],
-    "opening_hours": "The temple is open daily to the devotees from 5.30 am to 12 noon and from 4.30 pm to 8 pm."
+    ]
   },
   {
     "slug": "mundyathal-vishnumoorthi-devasthanam-kasaragod",
@@ -15471,13 +15455,13 @@
       },
       {
         "field": "opening_hours",
-        "quote": "[ 3 ] The temple is open from 5.30 AM to 10.30AM and 5.30 PM to 7.30 PM all days.",
+        "quote": "The temple is open from 5.30 AM to 10.30AM and 5.30 PM to 7.30 PM all days.",
         "source_url": "https://en.wikipedia.org/wiki/Mithranandapuram_Vamanamoorthy_Temple",
         "retrieved_at": "2026-12-24T05:34:26Z",
         "snapshot_sha256": "113f7e0c183d2922242bd8478a02cc72bc6d9a2434ceb29fc8cd1de89ad267c5"
       }
     ],
-    "opening_hours": "[ 3 ] The temple is open from 5.30 AM to 10.30AM and 5.30 PM to 7.30 PM all days."
+    "opening_hours": "The temple is open from 5.30 AM to 10.30AM and 5.30 PM to 7.30 PM all days."
   },
   {
     "slug": "punkunnam-seetha-ramaswamy-temple-thrissur",
@@ -33321,16 +33305,8 @@
         "source_url": "https://en.wikipedia.org/wiki/Thiruvankulam",
         "retrieved_at": "2026-12-21T17:05:33Z",
         "snapshot_sha256": "db22e184ab92ddf29105b781b37638d7b1001c19c744dc35faa022cbe933c704"
-      },
-      {
-        "field": "opening_hours",
-        "quote": "The palace has been converted into a museum and is open to public all days except Mondays from 9:00 am to 12:30 pm and 2:00 pm to 4:30 pm.",
-        "source_url": "https://en.wikipedia.org/wiki/Thiruvankulam",
-        "retrieved_at": "2026-12-24T05:34:26Z",
-        "snapshot_sha256": "b51859ac00fc72fd57db0f4b557bfc71667f8992794fb80ddc892fc01299bf60"
       }
-    ],
-    "opening_hours": "The palace has been converted into a museum and is open to public all days except Mondays from 9:00 am to 12:30 pm and 2:00 pm to 4:30 pm."
+    ]
   },
   {
     "slug": "thrippakkudath-sree-dharma-sastha-temple-sasthammugal-ayyappa-temple-ern",
@@ -39686,16 +39662,8 @@
         "source_url": "https://en.wikipedia.org/wiki/Thiruvankulam",
         "retrieved_at": "2026-12-21T17:05:33Z",
         "snapshot_sha256": "db22e184ab92ddf29105b781b37638d7b1001c19c744dc35faa022cbe933c704"
-      },
-      {
-        "field": "opening_hours",
-        "quote": "The palace has been converted into a museum and is open to public all days except Mondays from 9:00 am to 12:30 pm and 2:00 pm to 4:30 pm.",
-        "source_url": "https://en.wikipedia.org/wiki/Thiruvankulam",
-        "retrieved_at": "2026-12-24T05:34:26Z",
-        "snapshot_sha256": "b51859ac00fc72fd57db0f4b557bfc71667f8992794fb80ddc892fc01299bf60"
       }
-    ],
-    "opening_hours": "The palace has been converted into a museum and is open to public all days except Mondays from 9:00 am to 12:30 pm and 2:00 pm to 4:30 pm."
+    ]
   },
   {
     "slug": "sree-renukadevi-karothe-ernakulam",
@@ -81807,7 +81775,7 @@
   {
     "slug": "ayyappa-temple-thrissur-516383760",
     "name_en": "Ayyappa Temple",
-    "name_local": "വേട്ടക്കൊരുമകന്‍ കാവ്",
+    "name_local": null,
     "state_slug": "kerala",
     "district_slug": "thrissur",
     "locality_en": "Thiruvilwamala",

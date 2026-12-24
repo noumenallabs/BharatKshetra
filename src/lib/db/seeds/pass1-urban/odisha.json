@@ -7668,7 +7668,7 @@
   {
     "slug": "sukutesvara-temple-bhubaneswar",
     "name_en": "Sukutesvara Temple",
-    "name_local": "ଶିବତୀର୍ଥ ମଠ",
+    "name_local": null,
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Old Town, Bhubaneswar",
@@ -8092,7 +8092,7 @@
   {
     "slug": "patalesvara-siva-temple-i-bhubaneswar",
     "name_en": "Patalesvara Siva Temple – I",
-    "name_local": "ଚମ୍ପକେଶ୍ୱର ଶିବ ମନ୍ଦିର",
+    "name_local": null,
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Old Town, Bhubaneswar",
@@ -8133,7 +8133,7 @@
     "historical_claim": "Local tradition attributes the temple to the Kesaris (Somavamsis).",
     "evidence_level": "A",
     "source_url": "https://en.wikipedia.org/wiki/Bhrukutesvar_Siva_Temple",
-    "official_url": "http://www.lordlingaraj.org.in/",
+    "official_url": null,
     "evidence": [
       {
         "field": "historical_claim",
@@ -8443,7 +8443,7 @@
   {
     "slug": "bhandara-ghara-shrine-kapilesvara",
     "name_en": "Bhandara Ghara Shrine",
-    "name_local": "କପିଳେଶ୍ଵର",
+    "name_local": null,
     "state_slug": "odisha",
     "district_slug": "khordha",
     "locality_en": "Kapilesvara, Old Town, Bhubaneswar",
