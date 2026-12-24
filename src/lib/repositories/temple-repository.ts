@@ -14,6 +14,27 @@ import { isUuid } from "../validations";
 import { inPublicProjection } from "./public-gate";
 import { hasFacility, hasSetting, hasTradition } from "./temple-filters";
 
+/** A published temple on a line (a sacred river), with where it sits along that line. */
+export interface TempleAlongLine {
+  id: string;
+  slug: string;
+  stateSlug: string;
+  nameEn: string;
+  nameLocal: string | null;
+  nameLocalLang: string | null;
+  districtSlug: string;
+  districtName: string;
+  districtNameTe: string | null;
+  latitude: number;
+  longitude: number;
+  prominence: string;
+  pointAccuracy: string;
+  /** 0 at the source, 1 at the mouth. */
+  alongFraction: number;
+  /** Distance from the line in metres. */
+  distanceM: number;
+}
+
 export interface NearPoint {
   lat: number;
   lng: number;
@@ -1093,6 +1114,102 @@ export class TempleRepository {
       publishedAt: temple.published_at,
       updatedAt: temple.updated_at,
     };
+  }
+
+  /**
+   * Published temples within `corridorMeters` of a line (a sacred river), ordered by where
+   * they sit along it: the line runs source first, so the order is source to mouth.
+   * The degree pre-filter lets the location index narrow the scan before the exact
+   * geodesic test.
+   */
+  async listTemplesAlongLine(params: {
+    line: { type: "LineString"; coordinates: Array<[number, number]> };
+    corridorMeters: number;
+    limit?: number;
+    tradition?: string[];
+    setting?: string[];
+    facility?: string[];
+  }): Promise<TempleAlongLine[]> {
+    const db = getDb();
+    const limit = Math.min(Math.max(params.limit ?? 1000, 1), 2000);
+    const lineGeom = sql`ST_SetSRID(ST_GeomFromGeoJSON(${JSON.stringify(params.line)}), 4326)`;
+    // One degree of latitude is about 111 km; widen by half for longitude at Indian latitudes.
+    const corridorDegrees = (params.corridorMeters / 111_000) * 1.5;
+
+    let query = db
+      .selectFrom("temples as t")
+      .innerJoin("districts as d", "d.id", "t.district_id")
+      .innerJoin("states as st", "st.id", "t.state_id")
+      .select([
+        "t.id",
+        "t.canonical_slug as slug",
+        "st.slug as stateSlug",
+        "t.name_en as nameEn",
+        "t.name_local as nameLocal",
+        "t.name_local_lang as nameLocalLang",
+        "t.name_te as nameTe",
+        "d.slug as districtSlug",
+        "d.name_en as districtName",
+        "d.name_te as districtNameTe",
+        "t.latitude",
+        "t.longitude",
+        "t.prominence",
+        "t.point_accuracy as pointAccuracy",
+      ])
+      .select(
+        sql<number>`ST_LineLocatePoint(${lineGeom}, t.location)`.as(
+          "alongFraction",
+        ),
+      )
+      .select(
+        sql<number>`ST_Distance(t.location::geography, ${lineGeom}::geography)`.as(
+          "distanceM",
+        ),
+      )
+      .where("t.status", "=", "published")
+      .where(inPublicProjection("t.id"))
+      .where(sql<boolean>`t.location IS NOT NULL`)
+      .where(
+        sql<boolean>`ST_DWithin(t.location, ${lineGeom}, ${corridorDegrees})`,
+      )
+      .where(
+        sql<boolean>`ST_DWithin(t.location::geography, ${lineGeom}::geography, ${params.corridorMeters})`,
+      );
+
+    if (params.tradition && params.tradition.length > 0) {
+      query = query.where(hasTradition("t.id", params.tradition));
+    }
+    if (params.setting && params.setting.length > 0) {
+      query = query.where(hasSetting("t.id", params.setting));
+    }
+    if (params.facility && params.facility.length > 0) {
+      query = query.where(hasFacility("t.id", params.facility));
+    }
+
+    const rows = await query
+      .orderBy(sql`ST_LineLocatePoint(${lineGeom}, t.location)`, "asc")
+      .orderBy("t.id", "asc")
+      .limit(limit)
+      .execute();
+
+    return rows.map((r) => ({
+      id: String(r.id),
+      slug: String(r.slug),
+      stateSlug: String(r.stateSlug),
+      nameEn: String(r.nameEn),
+      nameLocal: (r.nameLocal as string | null) ?? (r.nameTe as string | null) ?? null,
+      nameLocalLang:
+        (r.nameLocalLang as string | null) ?? (r.nameTe ? "te" : null),
+      districtSlug: String(r.districtSlug),
+      districtName: String(r.districtName),
+      districtNameTe: (r.districtNameTe as string | null) ?? null,
+      latitude: Number(r.latitude),
+      longitude: Number(r.longitude),
+      prominence: String(r.prominence),
+      pointAccuracy: String(r.pointAccuracy ?? "approximate"),
+      alongFraction: Math.min(1, Math.max(0, Number(r.alongFraction) || 0)),
+      distanceM: Math.max(0, Number(r.distanceM) || 0),
+    }));
   }
 }
 

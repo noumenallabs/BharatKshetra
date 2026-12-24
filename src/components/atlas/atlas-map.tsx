@@ -13,6 +13,12 @@ import {
   drawTempleMarkImage,
   templeMarkAnchorOffset,
 } from "@/components/glyphs/temple-mark";
+import { SACRED_RIVERS } from "@/lib/geo/sacred-rivers";
+import {
+  buildRiverTemplesGeoJson,
+  computeRiverBounds,
+  type RiverFollow,
+} from "@/lib/atlas/river-follow";
 import styles from "./map-controls.module.css";
 import layoutStyles from "./atlas-layout.module.css";
 import overlayStyles from "./atlas-overlays.module.css";
@@ -104,15 +110,53 @@ const PIN_LAYERS = [
   "temples-mvt-marks-major",
   "temples-mvt-marks",
   "temples-mvt-selected",
+  "temples-river-dots",
+  "temples-river-marks",
   "temples-unclustered",
   "temples-cluster",
 ];
 /** CSS width of the temple mark image at icon-size 1 (major shrines). */
 const TEMPLE_MARK_CSS_WIDTH = 28;
 
-/** True for every layer drawn from the live PostGIS temple tiles. */
+/**
+ * True for every pin layer whose features carry the temple tile properties: the live PostGIS
+ * tiles, and a followed river's temples, which copy them.
+ */
 function isMvtPinLayer(id: unknown): boolean {
-  return typeof id === "string" && id.startsWith("temples-mvt-");
+  return (
+    typeof id === "string" &&
+    (id.startsWith("temples-mvt-") || id.startsWith("temples-river-"))
+  );
+}
+
+/** Live tile layers hidden while a river is followed; the selected mark stays. */
+const MVT_LAYERS_HIDDEN_ON_RIVER = [
+  "temples-mvt-dots",
+  "temples-mvt-hover",
+  "temples-mvt-marks",
+  "temples-mvt-marks-major",
+  "temples-mvt-hover-mark",
+  "temples-mvt-labels",
+];
+
+/** The sacred rivers, drawn and tappable (spec 5.17). Static, from the repo. */
+const SACRED_RIVERS_GEOJSON = {
+  type: "FeatureCollection" as const,
+  features: SACRED_RIVERS.map((r, i) => ({
+    type: "Feature" as const,
+    id: i,
+    properties: { slug: r.slug, name: r.nameEn },
+    geometry: { type: "LineString" as const, coordinates: r.coordinates },
+  })),
+};
+
+const RIVER_FIT_MARGIN_PX = 32;
+
+function canHoverRivers(): boolean {
+  return (
+    typeof window !== "undefined" &&
+    !!window.matchMedia?.("(hover: hover) and (pointer: fine)").matches
+  );
 }
 
 /** Sets every MVT temple layer's filter: its own band filter, plus the district pin exclusion. */
@@ -459,6 +503,12 @@ interface AtlasMapProps {
   preserveCameraOnCircuitLoad?: boolean;
   /** Notifies parent when the map enters or leaves WebGL/error fallback mode. */
   onMapFallbackChange?: (fallback: boolean) => void;
+  /** Followed sacred river once loaded: only its temples are drawn (spec 5.17). */
+  activeRiver?: RiverFollow | null;
+  /** Followed river slug, set as soon as it is chosen (before its temples load). */
+  followedRiverSlug?: string | null;
+  /** Tap on a sacred river line. */
+  onRiverSelect?: (riverSlug: string) => void;
 }
 
 function DistrictList({
@@ -593,6 +643,9 @@ export function AtlasMap({
   activeCircuit = null,
   preserveCameraOnCircuitLoad = false,
   onMapFallbackChange,
+  activeRiver = null,
+  followedRiverSlug = null,
+  onRiverSelect,
 }: AtlasMapProps) {
   const mapContainer = useRef<HTMLDivElement>(null);
   const mapRef = useRef<any>(null);
@@ -608,6 +661,11 @@ export function AtlasMap({
   const onViewportChangeRef = useRef(onViewportChange);
   const onUserLocationRef = useRef(onUserLocation);
   const onMapFallbackChangeRef = useRef(onMapFallbackChange);
+  const onRiverSelectRef = useRef(onRiverSelect);
+  const followedRiverSlugRef = useRef(followedRiverSlug);
+  const lastFittedRiverRef = useRef<string | null>(null);
+  // The river in the page address on load: a shared link with a camera keeps that camera.
+  const initialRiverRef = useRef<string | null>(followedRiverSlug);
   const activeCircuitRef = useRef<AtlasCircuitOverlay | null>(activeCircuit);
   const preserveCameraOnCircuitLoadRef = useRef(preserveCameraOnCircuitLoad);
   const lastFittedCircuitKeyRef = useRef<string | null>(null);
@@ -886,6 +944,8 @@ export function AtlasMap({
     onViewportChangeRef.current = onViewportChange;
     onUserLocationRef.current = onUserLocation;
     onMapFallbackChangeRef.current = onMapFallbackChange;
+    onRiverSelectRef.current = onRiverSelect;
+    followedRiverSlugRef.current = followedRiverSlug;
   });
 
   useEffect(() => {
@@ -1671,6 +1731,63 @@ export function AtlasMap({
           // Local warm style has no glyphs — labels will be hidden, not fatal; fallback DistrictList remains
         }
 
+        // Sacred rivers (spec 5.17): drawn a little stronger than other rivers, with a wide
+        // invisible line on top so a tap anywhere near the river follows it.
+        try {
+          map.addSource("sacred-rivers", {
+            type: "geojson",
+            data: SACRED_RIVERS_GEOJSON,
+          });
+          const followed = followedRiverSlugRef.current ?? "";
+          map.addLayer({
+            id: "sacred-rivers-line",
+            type: "line",
+            source: "sacred-rivers",
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: {
+              "line-color": palette.river,
+              "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.2, 10, 2.4],
+              "line-opacity": 0.9,
+            },
+          });
+          map.addLayer({
+            id: "sacred-rivers-follow-halo",
+            type: "line",
+            source: "sacred-rivers",
+            filter: ["==", ["get", "slug"], followed],
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: {
+              "line-color": palette.paperRaised,
+              "line-width": ["interpolate", ["linear"], ["zoom"], 4, 6, 10, 9],
+            },
+          });
+          map.addLayer({
+            id: "sacred-rivers-follow",
+            type: "line",
+            source: "sacred-rivers",
+            filter: ["==", ["get", "slug"], followed],
+            layout: { "line-cap": "round", "line-join": "round" },
+            paint: {
+              "line-color": palette.waterLabel,
+              "line-width": ["interpolate", ["linear"], ["zoom"], 4, 3, 10, 4.5],
+            },
+          });
+          map.addLayer({
+            id: "sacred-rivers-hit",
+            type: "line",
+            source: "sacred-rivers",
+            paint: { "line-color": palette.river, "line-width": 18, "line-opacity": 0 },
+          });
+          if (canHoverRivers()) {
+            map.on("mouseenter", "sacred-rivers-hit", () => {
+              map.getCanvas().style.cursor = "pointer";
+            });
+            map.on("mouseleave", "sacred-rivers-hit", () => {
+              map.getCanvas().style.cursor = "";
+            });
+          }
+        } catch {}
+
         // The one temple mark (spec section 6), drawn once into the map's image set. Without a
         // 2D canvas the map keeps dots at every zoom.
         const registerTempleMark = (
@@ -1698,7 +1815,7 @@ export function AtlasMap({
           registerTempleMark("temple-mark", palette.ink, 1) &&
           registerTempleMark("temple-mark-strong", palette.ink, 1.35) &&
           registerTempleMark("temple-mark-selected", mapPalette.selected, 1.3);
-        const markLayout = (size: number, image = "temple-mark") => ({
+        const markLayout = (size: number | unknown[], image = "temple-mark") => ({
           "icon-image": image,
           "icon-size": size,
           "icon-anchor": "bottom",
@@ -1900,6 +2017,91 @@ export function AtlasMap({
         } catch {
           // Non-fatal if basemap style lacks glyphs
         }
+
+        // A followed river's temples (spec 5.17). The live tiles thin temples out at country
+        // zoom, so the river draws its own list: every temple on it, at every zoom.
+        try {
+          map.addSource("river-temples", {
+            type: "geojson",
+            data: buildRiverTemplesGeoJson([]),
+          });
+          map.addLayer({
+            id: "temples-river-dots",
+            type: "circle",
+            source: "river-temples",
+            ...(marksReady ? { maxzoom: MARK_ALL_MINZOOM } : {}),
+            ...(marksReady
+              ? { filter: ["!=", ["get", "prominence"], "flagship"] }
+              : {}),
+            paint: {
+              "circle-radius": [
+                "interpolate",
+                ["linear"],
+                ["zoom"],
+                4,
+                ["match", ["get", "prominence"], "flagship", 4, "standard", 3, 2.2],
+                10,
+                ["match", ["get", "prominence"], "flagship", 6, "standard", 4.5, 3.5],
+              ],
+              "circle-color": palette.paperRaised,
+              "circle-stroke-color": [
+                "match",
+                ["get", "prominence"],
+                "flagship",
+                mapPalette.prominence.flagship,
+                "standard",
+                mapPalette.prominence.standard,
+                mapPalette.prominence.other,
+              ],
+              "circle-stroke-width": 1.5,
+            },
+          });
+          if (marksReady) {
+            map.addLayer({
+              id: "temples-river-marks",
+              type: "symbol",
+              source: "river-temples",
+              filter: [
+                "any",
+                ["==", ["get", "prominence"], "flagship"],
+                [">=", ["zoom"], MARK_ALL_MINZOOM],
+              ],
+              layout: markLayout([
+                "match",
+                ["get", "prominence"],
+                "flagship",
+                1,
+                0.8,
+              ]),
+            });
+          }
+          map.addLayer({
+            id: "temples-river-labels",
+            type: "symbol",
+            source: "river-temples",
+            minzoom: 7,
+            layout: {
+              "text-field": [
+                "step",
+                ["zoom"],
+                ["match", ["get", "prominence"], "flagship", ["get", "name_en"], ""],
+                12,
+                ["get", "name_en"],
+              ],
+              "text-size": ["match", ["get", "prominence"], "flagship", 12, 10.5],
+              "text-font": ["Noto Sans Regular"],
+              "text-anchor": "left",
+              "text-offset": [1.1, -0.9],
+              "text-max-width": 10,
+              "text-optional": true,
+            },
+            paint: {
+              "text-color": mapPalette.label,
+              "text-halo-color": mapPalette.labelHalo,
+              "text-halo-width": 1.5,
+            },
+          });
+        } catch {}
 
         // The selected temple: the mark in kumkum, at any zoom, above everything else.
         if (marksReady) {
@@ -2103,6 +2305,18 @@ export function AtlasMap({
             }
             selectTempleFromFeature(hit);
             return;
+          }
+          if (map.getLayer("sacred-rivers-hit")) {
+            const riverHit = map.queryRenderedFeatures(e.point, {
+              layers: ["sacred-rivers-hit"],
+            })[0];
+            const riverSlug = riverHit?.properties?.slug;
+            if (typeof riverSlug === "string" && riverSlug) {
+              if (riverSlug !== followedRiverSlugRef.current) {
+                onRiverSelectRef.current?.(riverSlug);
+              }
+              return;
+            }
           }
           const clickedFeatures = map.queryRenderedFeatures(e.point, {
             layers: ["district-fill"],
@@ -2752,6 +2966,68 @@ export function AtlasMap({
     if (!map) return;
     applyHoverHighlight(map);
   }, [hoveredTemple, mapReady, fallbackMode, webglSupported, mapError, applyHoverHighlight]);
+
+  // Follow a river (spec 5.17): show the followed line, draw only its temples, and frame it.
+  useEffect(() => {
+    if (!mapReady || fallbackMode || !webglSupported || mapError) return;
+    const map = mapRef.current;
+    if (!map) return;
+    const following = Boolean(followedRiverSlug);
+    try {
+      const followFilter = ["==", ["get", "slug"], followedRiverSlug ?? ""];
+      for (const id of ["sacred-rivers-follow-halo", "sacred-rivers-follow"]) {
+        if (map.getLayer(id)) map.setFilter(id, followFilter);
+      }
+      for (const id of MVT_LAYERS_HIDDEN_ON_RIVER) {
+        if (map.getLayer(id)) {
+          map.setLayoutProperty(id, "visibility", following ? "none" : "visible");
+        }
+      }
+      const source = map.getSource("river-temples");
+      source?.setData?.(
+        buildRiverTemplesGeoJson(
+          following && activeRiver?.river.slug === followedRiverSlug
+            ? activeRiver.temples
+            : [],
+        ),
+      );
+    } catch {}
+
+    if (!following) {
+      lastFittedRiverRef.current = null;
+      return;
+    }
+    const river = SACRED_RIVERS.find((r) => r.slug === followedRiverSlug);
+    if (!river || lastFittedRiverRef.current === river.slug) return;
+    lastFittedRiverRef.current = river.slug;
+    const fromAddress = initialRiverRef.current === river.slug;
+    initialRiverRef.current = null;
+    if (fromAddress && initialCamera) return;
+    const bounds = computeRiverBounds(river.coordinates);
+    if (!bounds) return;
+    const p = paddingRef.current;
+    try {
+      map.fitBounds(bounds, {
+        padding: {
+          top: p.top + RIVER_FIT_MARGIN_PX,
+          right: p.right + RIVER_FIT_MARGIN_PX,
+          bottom: p.bottom + RIVER_FIT_MARGIN_PX,
+          left: p.left + RIVER_FIT_MARGIN_PX,
+        },
+        maxZoom: 9,
+        duration: motionMs(600),
+      });
+    } catch {}
+    // initialCamera only matters for the first fit; it is read, not tracked.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [
+    followedRiverSlug,
+    activeRiver,
+    mapReady,
+    fallbackMode,
+    webglSupported,
+    mapError,
+  ]);
 
   // The selected temple's kumkum mark follows the selection.
   useEffect(() => {

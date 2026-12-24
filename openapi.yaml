@@ -217,6 +217,53 @@ paths:
       responses:
         "200": { description: RouteDetail }
         "404": { $ref: "#/components/responses/NotFound" }
+  /api/v1/rivers:
+    get:
+      summary: Sacred rivers as a GeoJSON FeatureCollection, each line running source to mouth
+      responses:
+        "200":
+          description: SacredRiverCollection
+          headers:
+            ETag: { schema: { type: string } }
+            x-request-id: { schema: { type: string } }
+  /api/v1/rivers/{riverSlug}:
+    get:
+      summary: One sacred river and the published temples within its corridor, ordered source to mouth
+      parameters:
+        - {
+            name: riverSlug,
+            in: path,
+            required: true,
+            schema: { type: string },
+          }
+        - name: tradition
+          in: query
+          required: false
+          schema: { type: array, items: { type: string } }
+          style: form
+          explode: true
+        - name: setting
+          in: query
+          required: false
+          schema: { type: array, items: { type: string } }
+          style: form
+          explode: true
+        - name: facility
+          in: query
+          required: false
+          schema: { type: array, items: { type: string } }
+          style: form
+          explode: true
+      responses:
+        "200":
+          description: RiverTemples
+          headers:
+            ETag: { schema: { type: string } }
+            x-request-id: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/RiverTemples" }
+        "404": { $ref: "#/components/responses/NotFound" }
   /api/v1/corrections:
     post:
       summary: Submit correction (public, 202)
@@ -361,6 +408,82 @@ paths:
       }
 components:
   schemas:
+    RiverTemples:
+      type: object
+      required: [river, count, items]
+      properties:
+        river:
+          type: object
+          required:
+            [
+              slug,
+              nameEn,
+              sourceLabel,
+              mouthLabel,
+              mouthKind,
+              lengthKm,
+              corridorKm,
+              geometry,
+            ]
+          properties:
+            slug: { type: string }
+            nameEn: { type: string }
+            nameLocal: { type: array, items: { type: string } }
+            sourceLabel: { type: string }
+            mouthLabel: { type: string }
+            mouthKind: { type: string, enum: [sea, confluence] }
+            lengthKm: { type: integer }
+            corridorKm: { type: number }
+            geometry:
+              type: object
+              description: GeoJSON LineString, source first.
+        count: { type: integer }
+        items:
+          type: array
+          description: Published temples within corridorKm of the river, source to mouth.
+          items:
+            type: object
+            required:
+              [
+                id,
+                slug,
+                name,
+                state,
+                district,
+                location,
+                prominence,
+                alongKm,
+                distanceFromRiverKm,
+              ]
+            properties:
+              id: { type: string }
+              slug: { type: string }
+              name:
+                type: object
+                properties:
+                  primary: { type: string }
+                  local: { type: [string, "null"] }
+                  localLang: { type: [string, "null"] }
+              state: { type: object, properties: { slug: { type: string } } }
+              district:
+                type: object
+                properties:
+                  slug: { type: string }
+                  name: { type: string }
+                  localName: { type: [string, "null"] }
+              location:
+                type: object
+                properties:
+                  latitude: { type: number }
+                  longitude: { type: number }
+                  pointAccuracy: { type: string }
+              prominence: { type: string }
+              alongKm:
+                {
+                  type: integer,
+                  description: Distance from the source along the river.,
+                }
+              distanceFromRiverKm: { type: number }
     SearchResultItem:
       type: object
       required: [id, kind, slug, title, subtitle, districtSlug]

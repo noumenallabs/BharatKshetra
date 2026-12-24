@@ -1,0 +1,48 @@
+/* Follow a river: the chip that says which river is followed (spec 5.17). */
+
+.chip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 26;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  max-width: calc(100% - 88px);
+  padding: 0 4px 0 14px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-text-primary);
+  border-radius: 20px;
+  color: var(--color-text-primary);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.belowTokens {
+  top: 58px;
+}
+
+.label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.close {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 16px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: var(--color-surface-sunk);
+}

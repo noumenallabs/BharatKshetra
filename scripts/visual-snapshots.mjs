@@ -60,6 +60,21 @@ const SHOTS = [
     map: true,
   },
   {
+    // Follow a river (spec 5.17): only its temples, source to mouth.
+    name: "atlas-river-godavari",
+    path: "/?r=godavari",
+    sizes: ["desktop", "phone"],
+    map: true,
+    step: async (page) => {
+      const expand = page.getByRole("button", { name: "Expand list" });
+      if (await expand.isVisible()) {
+        await expand.click();
+        await page.waitForTimeout(800);
+      }
+      await page.waitForTimeout(3000);
+    },
+  },
+  {
     name: "atlas-selected",
     path: "/andhra-pradesh",
     sizes: ["desktop", "phone"],
