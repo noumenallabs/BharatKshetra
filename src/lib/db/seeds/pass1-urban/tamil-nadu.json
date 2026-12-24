@@ -31193,7 +31193,7 @@
   {
     "slug": "vinayagar-temple-kanchipuram-kanchipuram",
     "name_en": "Vinayagar Temple",
-    "name_local": "கூரத்தாழ்வான் சன்னிதி",
+    "name_local": null,
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
@@ -31500,7 +31500,7 @@
   {
     "slug": "kanniamman-temple-kanchipuram",
     "name_en": "Kanniamman Temple",
-    "name_local": "கற்பகப் பிள்ளையார்",
+    "name_local": null,
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
@@ -32084,7 +32084,7 @@
   {
     "slug": "selva-vinayagar-temple-rajarajaeshwari-temple-kanchipuram",
     "name_en": "Selva Vinayagar Temple / Rajarajaeshwari Temple",
-    "name_local": "கன்னியம்மன்",
+    "name_local": null,
     "state_slug": "tamil-nadu",
     "district_slug": "kanchipuram",
     "locality_en": "Kanchipuram",
@@ -69378,7 +69378,7 @@
   {
     "slug": "sri-mudiyaalamman-temple-tiruchirappalli",
     "name_en": "Sri Mudiyaalamman Temple",
-    "name_local": "ஸ்ரீ வேட்டைகருப்பு கோவில்",
+    "name_local": null,
     "state_slug": "tamil-nadu",
     "district_slug": "tiruchirappalli",
     "locality_en": "Tiruchirappalli",
@@ -75396,25 +75396,6 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/4381079702",
-    "official_url": null
-  },
-  {
-    "slug": "sri-sathya-sai-vidya-vihar-tamil-nadu",
-    "name_en": "Sri Sathya Sai Vidya Vihar",
-    "name_local": null,
-    "state_slug": "tamil-nadu",
-    "district_slug": "tamil-nadu",
-    "locality_en": "Tamil Nadu",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 11.404082,
-    "longitude": 76.718106,
-    "summary_en": "Hindu shrine in Tamil Nadu, Tamil Nadu.",
-    "historical_claim": null,
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/2376659493",
     "official_url": null
   },
   {
