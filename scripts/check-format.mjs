@@ -16,7 +16,9 @@ const previous = new Set(
 for (const path of paths) {
   if (path === "pnpm-lock.yaml" || path.startsWith("scripts/fixtures/"))
     continue;
-  const info = await prettier.getFileInfo(path);
+  const info = await prettier.getFileInfo(path, {
+    ignorePath: ".prettierignore",
+  });
   if (info.ignored || !info.inferredParser) continue;
   const options = { filepath: path, ...(await prettier.resolveConfig(path)) };
   if (await prettier.check(readFileSync(path, "utf8"), options)) continue;
