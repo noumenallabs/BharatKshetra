@@ -143,13 +143,13 @@ export function MapDock({
           title={
             te
               ? "బోలు గుర్తులు క్షేత్ర ధృవీకరణలో ఉన్న సూచనాత్మక స్థానాలు."
-              : "Hollow pins are indicative placements pending field verification."
+              : "Hollow dots are indicative placements pending field verification."
           }
         >
           <i aria-hidden="true" className={styles.legendHollowPin} />
           {te
             ? "బోలు గుర్తు = ధృవీకరించాల్సిన స్థానం"
-            : "Hollow pin = location to verify"}
+            : "Hollow dot = location to verify"}
         </small>
       </div>
     </div>
