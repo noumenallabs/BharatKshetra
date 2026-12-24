@@ -1,3 +1,18 @@
+# [1.12.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.11.0...v1.12.0) (2026-12-24)
+
+
+### Bug Fixes
+
+* **atlas:** pick pins from the layers that exist ([e83e2a6](https://github.com/noumenallabs/BharatKshetra/commit/e83e2a69891e3fccf8b046f6df40e6595774b5c6))
+* **atlas:** say hollow dot in the map legend ([120c892](https://github.com/noumenallabs/BharatKshetra/commit/120c8922be0b3eca39d7a94dccf95b96cfdbb397))
+* **data:** correct wrong details from the Phase 2B import ([#162](https://github.com/noumenallabs/BharatKshetra/issues/162)) ([b30e808](https://github.com/noumenallabs/BharatKshetra/commit/b30e808dc27bbf9c8cb2d483818ccf77ea786813))
+
+
+### Features
+
+* **atlas:** one temple mark for every temple ([36b6474](https://github.com/noumenallabs/BharatKshetra/commit/36b647403b162b3a852334fb1eb131865ddc3829))
+* **atlas:** one temple mark for every temple ([#163](https://github.com/noumenallabs/BharatKshetra/issues/163)) ([98a2080](https://github.com/noumenallabs/BharatKshetra/commit/98a2080748c933e4baa96a88089136382726a9f9))
+
 # [1.11.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.10.2...v1.11.0) (2026-12-24)
 
 
