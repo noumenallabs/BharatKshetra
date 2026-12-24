@@ -1009,6 +1009,29 @@ export function AtlasMap({
     [],
   );
 
+  // Frames a followed river whole, inside the area the sheet and panel leave clear.
+  const fitRiverCamera = useCallback(
+    (map: any, riverSlug: string, durationMs: number) => {
+      const river = SACRED_RIVERS.find((r) => r.slug === riverSlug);
+      const bounds = river ? computeRiverBounds(river.coordinates) : null;
+      if (!map || !bounds) return;
+      const p = paddingRef.current;
+      try {
+        map.fitBounds(bounds, {
+          padding: {
+            top: p.top + RIVER_FIT_MARGIN_PX,
+            right: p.right + RIVER_FIT_MARGIN_PX,
+            bottom: p.bottom + RIVER_FIT_MARGIN_PX,
+            left: p.left + RIVER_FIT_MARGIN_PX,
+          },
+          maxZoom: 9,
+          duration: durationMs,
+        });
+      } catch {}
+    },
+    [],
+  );
+
   const fitCircuitCamera = useCallback(
     (map: any, circuit: AtlasCircuitOverlay, durationMs: number) => {
       if (!map || circuit.stops.length === 0) return;
@@ -1135,6 +1158,16 @@ export function AtlasMap({
         fitCircuitCamera(map, currentCircuit, motionMs(250));
         return;
       }
+      const followedRiver = followedRiverSlugRef.current;
+      if (
+        followedRiver &&
+        !userMovedRef.current &&
+        !selectedTempleRef.current &&
+        locateModeRef.current === "idle"
+      ) {
+        fitRiverCamera(map, followedRiver, motionMs(250));
+        return;
+      }
       const bounds = overviewBoundsRef.current;
       const untouchedOverview =
         bounds &&
@@ -1158,6 +1191,7 @@ export function AtlasMap({
     padLeft,
     mapReady,
     fitCircuitCamera,
+    fitRiverCamera,
     flyToSelection,
   ]);
 
@@ -3003,21 +3037,9 @@ export function AtlasMap({
     const fromAddress = initialRiverRef.current === river.slug;
     initialRiverRef.current = null;
     if (fromAddress && initialCamera) return;
-    const bounds = computeRiverBounds(river.coordinates);
-    if (!bounds) return;
-    const p = paddingRef.current;
-    try {
-      map.fitBounds(bounds, {
-        padding: {
-          top: p.top + RIVER_FIT_MARGIN_PX,
-          right: p.right + RIVER_FIT_MARGIN_PX,
-          bottom: p.bottom + RIVER_FIT_MARGIN_PX,
-          left: p.left + RIVER_FIT_MARGIN_PX,
-        },
-        maxZoom: 9,
-        duration: motionMs(600),
-      });
-    } catch {}
+    // A new river is a fresh frame: later sheet and panel changes refit it until the reader moves.
+    userMovedRef.current = false;
+    fitRiverCamera(map, river.slug, motionMs(600));
     // initialCamera only matters for the first fit; it is read, not tracked.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
@@ -3027,6 +3049,7 @@ export function AtlasMap({
     fallbackMode,
     webglSupported,
     mapError,
+    fitRiverCamera,
   ]);
 
   // The selected temple's kumkum mark follows the selection.

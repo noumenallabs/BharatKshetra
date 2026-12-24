@@ -1220,7 +1220,7 @@ export function ExploreSheet({
         {te ? "పటం లోడ్ అవుతోంది…" : "Loading map…"}
       </p>
     );
-  } else if (!listEnabled) {
+  } else if (!listEnabled && !riverActive) {
     body = (
       <div lang={te ? "te" : undefined} className={styles.empty}>
         <p>

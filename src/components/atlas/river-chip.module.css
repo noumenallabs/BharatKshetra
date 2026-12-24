@@ -46,3 +46,27 @@
 .close:hover {
   background: var(--color-surface-sunk);
 }
+
+/* Desktop: on the map, clear of the 380 px list panel (as the circuit banner). */
+@media (min-width: 900px) {
+  .chip,
+  .belowTokens {
+    left: 396px;
+    top: 12px;
+  }
+}
+
+/* Phone: under the floating search bar. */
+@media (max-width: 767px) {
+  .chip {
+    position: fixed;
+    top: calc(env(safe-area-inset-top, 0px) + 68px);
+    z-index: 43;
+    height: 36px;
+    font-size: 13px;
+  }
+
+  .belowTokens {
+    top: calc(env(safe-area-inset-top, 0px) + 114px);
+  }
+}
