@@ -681,17 +681,17 @@
   cursor: pointer;
 }
 
-/* ── Tablet (768px – 1023px) ─────────────────────────────────────────────── */
+/* ── Small desktop (900px – 1023px) ─────────────────────────────────────────────── */
 
-@media (max-width: 1023px) and (min-width: 768px) {
+@media (max-width: 1023px) and (min-width: 900px) {
   .drawer {
     width: 46%;
   }
 }
 
-/* ── Mobile Bottom Sheet (< 768px) ───────────────────────────────────────── */
+/* ── Mobile Bottom Sheet (< 900px) ───────────────────────────────────────── */
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .drawer {
     position: fixed !important;
     top: auto !important;

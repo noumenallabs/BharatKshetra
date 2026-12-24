@@ -451,7 +451,7 @@
   white-space: nowrap;
 }
 
-/* ── Mobile Layout (< 900px / < 768px) ───────────────────────────────────── */
+/* ── Mobile Layout (< 900px) ───────────────────────────────────── */
 
 @media (max-width: 899px) {
   .mapBottomDesktop {
@@ -459,7 +459,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .app {
     display: block;
     position: relative;

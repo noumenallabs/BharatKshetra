@@ -435,9 +435,9 @@
   color: var(--color-accent);
 }
 
-/* ── Tablet (768px – 1023px) ─────────────────────────────────────────────── */
+/* ── Small desktop (900px – 1023px) ─────────────────────────────────────────────── */
 
-@media (max-width: 1023px) and (min-width: 768px) {
+@media (max-width: 1023px) and (min-width: 900px) {
   .mapDock {
     left: 18px;
     right: 18px;
@@ -459,9 +459,9 @@
   }
 }
 
-/* ── Mobile (< 768px) ────────────────────────────────────────────────────── */
+/* ── Mobile (< 900px) ────────────────────────────────────────────────────── */
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .mapDock {
     display: none !important;
   }
