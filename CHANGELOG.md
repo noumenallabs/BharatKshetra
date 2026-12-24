@@ -1,3 +1,10 @@
+# [1.13.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.12.0...v1.13.0) (2026-12-24)
+
+
+### Features
+
+* **atlas:** follow a sacred river ([#164](https://github.com/noumenallabs/BharatKshetra/issues/164)) ([05ef494](https://github.com/noumenallabs/BharatKshetra/commit/05ef494aa5eab4682b9c38d9290b0133a6fcb28e))
+
 # [1.12.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.11.0...v1.12.0) (2026-12-24)
 
 
