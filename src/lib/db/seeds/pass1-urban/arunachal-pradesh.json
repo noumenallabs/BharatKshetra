@@ -167,5 +167,43 @@
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/6953810906",
     "official_url": null
+  },
+  {
+    "slug": "radha-krishna-mandir-papum-pare",
+    "name_en": "Radha Krishna Mandir",
+    "name_local": null,
+    "state_slug": "arunachal-pradesh",
+    "district_slug": "papum-pare",
+    "locality_en": "Papum Pare",
+    "presiding_deity": "Krishna",
+    "tradition": "vaishnava",
+    "setting": null,
+    "prominence": "local",
+    "latitude": 27.264396,
+    "longitude": 94.023741,
+    "summary_en": "Krishna shrine in Papum Pare, Arunachal Pradesh.",
+    "historical_claim": null,
+    "evidence_level": "C",
+    "source_url": "https://www.openstreetmap.org/node/9989437174",
+    "official_url": null
+  },
+  {
+    "slug": "shiv-mandir-papum-pare",
+    "name_en": "Shiv Mandir",
+    "name_local": null,
+    "state_slug": "arunachal-pradesh",
+    "district_slug": "papum-pare",
+    "locality_en": "Papum Pare",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": null,
+    "prominence": "local",
+    "latitude": 27.264472,
+    "longitude": 94.022314,
+    "summary_en": "Shiva shrine in Papum Pare, Arunachal Pradesh.",
+    "historical_claim": null,
+    "evidence_level": "C",
+    "source_url": "https://www.openstreetmap.org/node/9989437175",
+    "official_url": null
   }
 ]
