@@ -207,3 +207,31 @@ export function resolveOverviewBounds(
     [maxLng + padLng, maxLat + padLat],
   ];
 }
+
+/**
+ * Temple-mark zoom bands (spec section 5.3): dots far out, the temple mark
+ * for major shrines from MARK_MAJOR_MINZOOM, and for every temple from
+ * MARK_ALL_MINZOOM. Names follow the same steps.
+ */
+export const MARK_MAJOR_MINZOOM = 8;
+export const MARK_ALL_MINZOOM = 11;
+
+/** Fixed per-layer filters for the MVT temple layers; runtime filters are added to these. */
+export const MVT_LAYER_BASE_FILTERS: Readonly<
+  Record<string, unknown[] | null>
+> = {
+  "temples-mvt-dots": null,
+  "temples-mvt-labels": null,
+  "temples-mvt-marks-major": ["==", ["get", "prominence"], "flagship"],
+  "temples-mvt-marks": ["!=", ["get", "prominence"], "flagship"],
+};
+
+/** AND-combines MapLibre filter expressions, dropping empty parts. */
+export function composeMapFilter(
+  ...parts: Array<unknown[] | null | undefined>
+): unknown[] | null {
+  const present = parts.filter((p): p is unknown[] => Array.isArray(p));
+  if (present.length === 0) return null;
+  if (present.length === 1) return present[0];
+  return ["all", ...present];
+}

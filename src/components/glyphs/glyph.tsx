@@ -8,6 +8,7 @@
  * thing that names an element, and it becomes an image with that name.
  */
 import type { CSSProperties, ReactElement } from "react";
+import { TEMPLE_MARK_PATHS } from "./temple-mark";
 
 export type GlyphName =
   // sacred networks
@@ -70,15 +71,12 @@ const PATHS: Record<GlyphName, ReactElement> = {
       {dot(12, 10.4, 2)}
     </>
   ),
-  // Stepped vimana with dome and finial: any temple.
+  // The one temple mark: a plain tower on its base line (temple-mark.ts).
   temple: (
     <>
-      <path d="M5 20.5h14" />
-      <path d="M6.5 20.5 8 15h8l1.5 5.5" />
-      <path d="M8.8 15l1.4-4h3.6l1.4 4" />
-      <path d="M10.4 11a1.6 1.6 0 0 1 3.2 0" />
-      <path d="M12 9.4V6.8" />
-      <path d="M11 14.9v-1.9h2v1.9" strokeWidth={1.2} />
+      {TEMPLE_MARK_PATHS.map((d) => (
+        <path key={d} d={d} />
+      ))}
     </>
   ),
   // Springs, tanks and tirthas.

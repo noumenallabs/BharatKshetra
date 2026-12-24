@@ -76,21 +76,6 @@ const ICON_MAP: Record<string, typeof Mountain> = {
   "building-2": Building2,
 };
 
-/** Network mark from the record slug; untagged records use the generic temple glyph. */
-function networkGlyphFor(slug: string): GlyphName {
-  const s = slug.toLowerCase();
-  if (s.includes("jyotirlinga")) return "jyotirlinga";
-  if (s.includes("divya")) return "divyadesam";
-  if (s.includes("shakti") || s.includes("peetha")) return "shakti";
-  return "temple";
-}
-
-const NETWORK_LABEL: Partial<Record<GlyphName, string>> = {
-  jyotirlinga: "Jyotirlinga",
-  divyadesam: "Divya Desam",
-  shakti: "Shakti Peetha",
-};
-
 /** Evidence kind -> glyph and colour token (record / interpretation / tradition lanes). */
 function claimEvidence(kind: string): { glyph: GlyphName; color: string } {
   const lane = getEvidenceLane(kind);
@@ -437,10 +422,9 @@ export function TempleDrawer({
   const SettingIcon = temple
     ? ICON_MAP[temple.settingIcon] || Landmark
     : Landmark;
-  const networkGlyph = temple ? networkGlyphFor(temple.slug) : "temple";
-  const networkLabel = temple
-    ? (NETWORK_LABEL[networkGlyph] ?? temple.setting)
-    : "";
+  // One temple mark for every record; the label is the record's own setting, never a guess from the slug.
+  const networkGlyph: GlyphName = "temple";
+  const networkLabel = temple ? temple.setting : "";
 
   const handleShare = async () => {
     if (!temple) return;
