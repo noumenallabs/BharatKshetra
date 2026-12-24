@@ -42,6 +42,9 @@ RIVERS = [
      (79.73, 32.44), (67.45, 23.95)),
 ]
 
+# Rivers whose Natural Earth line starts below the source point given above.
+EXTEND_TO_SOURCE = {'yamuna', 'narmada', 'godavari', 'krishna', 'kaveri'}
+
 SNAP = 0.02        # degrees: endpoints closer than this are the same node
 GAP = 0.25         # degrees: largest gap bridged between parts (lakes, dams)
 SIMPLIFY = 0.003   # degrees: about 300 m
@@ -160,7 +163,13 @@ def main():
     rivers = []
     for slug, ne_name, name, local, src_label, mouth_label, mouth_kind, src, mouth in RIVERS:
         parts = parts_for(data, ne_name)
-        coords = dp(path(split_at_joins(parts), src, mouth), SIMPLIFY)
+        coords = path(split_at_joins(parts), src, mouth)
+        # Natural Earth often starts a river some km below its sacred source (Trimbak,
+        # Amarkantak, Talakaveri...). Join the source on with a straight headwater segment, so
+        # the temples at the source fall inside the corridor and come first.
+        if slug in EXTEND_TO_SOURCE and km(coords[0], src) > 3:
+            coords = [src] + coords
+        coords = dp(coords, SIMPLIFY)
         length = sum(km(coords[i], coords[i + 1]) for i in range(len(coords) - 1))
         rivers.append({
             'slug': slug, 'nameEn': name, 'nameLocal': local,
