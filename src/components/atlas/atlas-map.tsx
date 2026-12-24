@@ -1781,7 +1781,9 @@ export function AtlasMap({
             paint: {
               "line-color": palette.river,
               "line-width": ["interpolate", ["linear"], ["zoom"], 4, 1.2, 10, 2.4],
-              "line-opacity": 0.9,
+              // Natural Earth's lines are drawn for country scale; close in they drift off the
+              // basemap's own water, so they fade out there.
+              "line-opacity": ["interpolate", ["linear"], ["zoom"], 9, 0.9, 11, 0],
             },
           });
           map.addLayer({
@@ -1793,6 +1795,7 @@ export function AtlasMap({
             paint: {
               "line-color": palette.paperRaised,
               "line-width": ["interpolate", ["linear"], ["zoom"], 4, 6, 10, 9],
+              "line-opacity": ["interpolate", ["linear"], ["zoom"], 10, 1, 12, 0],
             },
           });
           map.addLayer({
@@ -1804,12 +1807,14 @@ export function AtlasMap({
             paint: {
               "line-color": palette.waterLabel,
               "line-width": ["interpolate", ["linear"], ["zoom"], 4, 3, 10, 4.5],
+              "line-opacity": ["interpolate", ["linear"], ["zoom"], 10, 1, 12, 0.35],
             },
           });
           map.addLayer({
             id: "sacred-rivers-hit",
             type: "line",
             source: "sacred-rivers",
+            maxzoom: 11,
             paint: { "line-color": palette.river, "line-width": 18, "line-opacity": 0 },
           });
           if (canHoverRivers()) {
