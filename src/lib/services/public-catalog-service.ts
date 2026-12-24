@@ -15,6 +15,14 @@ import { inPublicProjection } from "@/lib/repositories/public-gate";
 import { hasSetting } from "@/lib/repositories/temple-filters";
 import { isUuid } from "@/lib/validations";
 import {
+  RIVER_CORRIDOR_METERS,
+  SACRED_RIVERS,
+  SACRED_RIVERS_SOURCE,
+  getSacredRiver,
+  sacredRiverLine,
+  type SacredRiver,
+} from "@/lib/geo/sacred-rivers";
+import {
   SEARCH_DEFAULT_LIMIT,
   SEARCH_MAX_LIMIT,
   decodeSearchCursor,
@@ -441,6 +449,76 @@ export class PublicCatalogService {
     locale?: Locale;
   }) {
     return await templeRepository.listNearbyTemples(params);
+  }
+
+  /**
+   * The sacred rivers as a GeoJSON FeatureCollection, for drawing and tapping on the map.
+   * Static: the lines come from the repo, not the database.
+   */
+  listSacredRivers() {
+    return {
+      type: "FeatureCollection" as const,
+      source: SACRED_RIVERS_SOURCE,
+      corridorKm: RIVER_CORRIDOR_METERS / 1000,
+      features: SACRED_RIVERS.map((r) => ({
+        type: "Feature" as const,
+        id: r.slug,
+        properties: riverProperties(r),
+        geometry: sacredRiverLine(r),
+      })),
+    };
+  }
+
+  /**
+   * One sacred river and the published temples within its corridor, ordered source to mouth.
+   * Returns null for an unknown river.
+   */
+  async getRiverTemples(
+    slug: string,
+    filters: {
+      tradition?: string[];
+      setting?: string[];
+      facility?: string[];
+    } = {},
+  ) {
+    const river = getSacredRiver(slug);
+    if (!river) return null;
+    const rows = await templeRepository.listTemplesAlongLine({
+      line: sacredRiverLine(river),
+      corridorMeters: RIVER_CORRIDOR_METERS,
+      ...filters,
+    });
+    return {
+      river: {
+        ...riverProperties(river),
+        corridorKm: RIVER_CORRIDOR_METERS / 1000,
+        geometry: sacredRiverLine(river),
+      },
+      count: rows.length,
+      items: rows.map((r) => ({
+        id: r.id,
+        slug: r.slug,
+        name: {
+          primary: r.nameEn,
+          local: r.nameLocal,
+          localLang: r.nameLocalLang,
+        },
+        state: { slug: r.stateSlug },
+        district: {
+          slug: r.districtSlug,
+          name: r.districtName,
+          localName: r.districtNameTe,
+        },
+        location: {
+          latitude: r.latitude,
+          longitude: r.longitude,
+          pointAccuracy: r.pointAccuracy,
+        },
+        prominence: r.prominence,
+        alongKm: Math.round(r.alongFraction * river.lengthKm),
+        distanceFromRiverKm: Math.round(r.distanceM / 100) / 10,
+      })),
+    };
   }
 
   /**
@@ -1488,3 +1566,15 @@ export class PublicCatalogService {
 }
 
 export const publicCatalogService = new PublicCatalogService();
+
+function riverProperties(r: SacredRiver) {
+  return {
+    slug: r.slug,
+    nameEn: r.nameEn,
+    nameLocal: r.nameLocal,
+    sourceLabel: r.sourceLabel,
+    mouthLabel: r.mouthLabel,
+    mouthKind: r.mouthKind,
+    lengthKm: r.lengthKm,
+  };
+}

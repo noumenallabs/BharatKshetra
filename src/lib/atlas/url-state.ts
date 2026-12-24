@@ -33,6 +33,8 @@ export interface AtlasUrlState {
   /** Selected place, by temple slug. */
   place: string | null;
   circuit: string | null;
+  /** Followed sacred river, by slug (spec 5.17). */
+  river?: string | null;
   view: string | null;
 }
 
@@ -47,6 +49,7 @@ export const EMPTY_ATLAS_STATE: AtlasUrlState = {
   layers: [],
   place: null,
   circuit: null,
+  river: null,
   view: null,
 };
 
@@ -206,6 +209,7 @@ export function parseAtlasState(source: ParamSource): AtlasUrlState {
     layers: list(firstValue(all, "l")),
     place,
     circuit: slug(firstValue(all, "c")),
+    river: slug(firstValue(all, "r")),
     view,
   };
 }
@@ -231,6 +235,7 @@ export function serializeAtlasState(state: AtlasUrlState): string {
   push("l", state.layers);
   if (state.place) parts.push(`p=${encodeURIComponent(state.place)}`);
   if (state.circuit) parts.push(`c=${encodeURIComponent(state.circuit)}`);
+  if (state.river) parts.push(`r=${encodeURIComponent(state.river)}`);
   if (state.view)
     parts.push(`v=${encodeURIComponent(state.view).replace(/%3A/gi, ":")}`);
   return parts.join("&");
@@ -270,6 +275,7 @@ export function isHistoryStep(a: AtlasUrlState, b: AtlasUrlState): boolean {
   return (
     a.place !== b.place ||
     a.circuit !== b.circuit ||
+    (a.river ?? null) !== (b.river ?? null) ||
     a.view !== b.view ||
     Boolean(a.openNow) !== Boolean(b.openNow) ||
     !same(a.traditions, b.traditions) ||

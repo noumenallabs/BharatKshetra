@@ -51,6 +51,12 @@ import {
   type CircuitOverlayState,
 } from "@/lib/atlas/circuit-overlay";
 import { CircuitBanner } from "./circuit-banner";
+import {
+  parseRiverFollowPayload,
+  type RiverFollowState,
+} from "@/lib/atlas/river-follow";
+import { getSacredRiver } from "@/lib/geo/sacred-rivers";
+import { RiverChip } from "./river-chip";
 
 const FiltersSheet = dynamic(
   () => import("./filters-sheet").then((m) => m.FiltersSheet),
@@ -220,6 +226,15 @@ export function AtlasShell({
         : { status: "idle" },
     );
   const [circuitRetryNonce, setCircuitRetryNonce] = useState(0);
+  // Followed sacred river (spec 5.17), by slug; the `r` param.
+  const [activeRiverSlug, setActiveRiverSlug] = useState<string | null>(
+    initialUrlState.river ?? null,
+  );
+  const [riverState, setRiverState] = useState<RiverFollowState>(() =>
+    initialUrlState.river
+      ? { status: "loading", slug: initialUrlState.river }
+      : { status: "idle" },
+  );
   const [preserveCameraOnCircuitLoad, setPreserveCameraOnCircuitLoad] =
     useState<boolean>(initialUrlState.camera !== null);
   const [mapFallbackMode, setMapFallbackMode] = useState(false);
@@ -295,6 +310,9 @@ export function AtlasShell({
     if (state.circuit !== activeCircuitSlug) {
       setActiveCircuitSlug(state.circuit);
     }
+    if ((state.river ?? null) !== activeRiverSlug) {
+      setActiveRiverSlug(state.river ?? null);
+    }
     if ((state.camera !== null) !== preserveCameraOnCircuitLoad) {
       setPreserveCameraOnCircuitLoad(state.camera !== null);
     }
@@ -328,6 +346,7 @@ export function AtlasShell({
       );
       setSelectedTemple(state.place);
       setActiveCircuitSlug(state.circuit);
+      setActiveRiverSlug(state.river ?? null);
       setPreserveCameraOnCircuitLoad(state.camera !== null);
       setSelectedTempleCoords(null);
       setHoveredTemple(null);
@@ -398,6 +417,71 @@ export function AtlasShell({
     };
   }, [activeCircuitSlug, circuitRetryNonce]);
 
+  // Fetch the followed river's temples (source to mouth) with the active filters.
+  const riverFilterKey = [
+    filters.tradition.join(","),
+    filters.setting.join(","),
+    filters.facility.join(","),
+  ].join("|");
+  useEffect(() => {
+    if (!activeRiverSlug) return;
+    const controller = new AbortController();
+    const qs = new URLSearchParams();
+    for (const v of filters.tradition) qs.append("tradition", v);
+    for (const v of filters.setting) qs.append("setting", v);
+    for (const v of filters.facility) qs.append("facility", v);
+    const query = qs.toString();
+    fetch(
+      `/api/v1/rivers/${encodeURIComponent(activeRiverSlug)}${query ? `?${query}` : ""}`,
+      { headers: { accept: "application/json" }, signal: controller.signal },
+    )
+      .then(async (res) => {
+        if (res.status === 404) {
+          setRiverState({
+            status: "error",
+            slug: activeRiverSlug,
+            errorKind: "not-found",
+          });
+          return;
+        }
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const json = await res.json();
+        if (controller.signal.aborted) return;
+        const follow = parseRiverFollowPayload(json);
+        setRiverState(
+          follow
+            ? { status: "ready", slug: activeRiverSlug, follow }
+            : { status: "error", slug: activeRiverSlug, errorKind: "network" },
+        );
+      })
+      .catch((err) => {
+        if (
+          controller.signal.aborted ||
+          (err instanceof DOMException && err.name === "AbortError")
+        ) {
+          return;
+        }
+        setRiverState({
+          status: "error",
+          slug: activeRiverSlug,
+          errorKind: "network",
+        });
+      });
+    return () => controller.abort();
+    // filters are read through riverFilterKey so an equal filter object refetches nothing
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeRiverSlug, riverFilterKey]);
+
+  const effectiveRiverState = useMemo<RiverFollowState>(() => {
+    if (!activeRiverSlug) return { status: "idle" };
+    if (riverState.status !== "idle" && riverState.slug === activeRiverSlug) {
+      return riverState;
+    }
+    return { status: "loading", slug: activeRiverSlug };
+  }, [activeRiverSlug, riverState]);
+  const activeRiver =
+    effectiveRiverState.status === "ready" ? effectiveRiverState.follow : null;
+
   const effectiveCircuitOverlayState = useMemo<CircuitOverlayState>(() => {
     if (!activeCircuitSlug) return { status: "idle" };
     if (
@@ -436,6 +520,7 @@ export function AtlasShell({
       openNow: Boolean(filters.openNow),
       place: selectedTemple,
       circuit: activeCircuitSlug,
+      river: activeRiverSlug,
     };
     const query = serializeAtlasState(next);
     const url = `${path}${query ? `?${query}` : ""}`;
@@ -467,6 +552,7 @@ export function AtlasShell({
     selectedDistrict,
     selectedTemple,
     activeCircuitSlug,
+    activeRiverSlug,
     filters,
     cameraKey,
     stateSlug,
@@ -475,6 +561,8 @@ export function AtlasShell({
 
   const handleDistrictSelect = useCallback((districtSlug: string) => {
     startTransition(() => {
+      // Opening a district leaves the followed river.
+      setActiveRiverSlug(null);
       setSelectedDistrict(districtSlug);
       setSelectedTemple(null);
       setSelectedTempleCoords(null);
@@ -572,6 +660,23 @@ export function AtlasShell({
     firstWriteRef.current = false;
     setPreserveCameraOnCircuitLoad(false);
     setActiveCircuitSlug(null);
+  }, []);
+
+  // Tap a sacred river: follow it. One overlay at a time, so a circuit or district closes.
+  const handleRiverSelect = useCallback((riverSlug: string) => {
+    startTransition(() => {
+      setActiveCircuitSlug(null);
+      setSelectedDistrict(null);
+      setSelectedTemple(null);
+      setSelectedTempleCoords(null);
+      setDetailsOpen(false);
+      setActiveRiverSlug(riverSlug);
+    });
+  }, []);
+
+  const handleStopRiver = useCallback(() => {
+    firstWriteRef.current = false;
+    setActiveRiverSlug(null);
   }, []);
 
   const handleRetryCircuit = useCallback(() => {
@@ -792,6 +897,16 @@ export function AtlasShell({
           />
         )}
 
+        {activeRiverSlug && (
+          <RiverChip
+            state={effectiveRiverState}
+            pendingName={getSacredRiver(activeRiverSlug)?.nameEn ?? null}
+            locale={locale}
+            hasFilterTokens={showTokens}
+            onDismiss={handleStopRiver}
+          />
+        )}
+
         {activeCircuitSlug && (
           <CircuitBanner
             state={effectiveCircuitOverlayState}
@@ -919,6 +1034,9 @@ export function AtlasShell({
           }
           preserveCameraOnCircuitLoad={preserveCameraOnCircuitLoad}
           onMapFallbackChange={setMapFallbackMode}
+          activeRiver={activeRiver}
+          followedRiverSlug={activeRiverSlug}
+          onRiverSelect={handleRiverSelect}
         />
 
         <ExploreSheet
@@ -953,6 +1071,8 @@ export function AtlasShell({
           tabBarVisible={!tabBarHidden}
           showRoutes={stateSlug === "all" || stateSlug === "andhra-pradesh"}
           onRouteSelect={handleRouteSelect}
+          river={activeRiver}
+          onStopRiver={handleStopRiver}
         />
 
         {showDesktopBottom && (

@@ -128,6 +128,30 @@
   margin-top: 10px;
 }
 
+/* Follow a river (spec 5.17) */
+.riverTitle {
+  font-size: 28px;
+}
+
+.riverLocal {
+  margin: 2px 0 0;
+  font-family: var(--font-native);
+  font-size: 17px;
+  color: var(--color-accent-brass);
+}
+
+.stretch {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
 .sub {
   margin: 2px 0 0;
   font-size: 13px;

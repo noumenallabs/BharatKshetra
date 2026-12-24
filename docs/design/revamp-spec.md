@@ -75,6 +75,7 @@ One query format on `/`, `/[state]` and `/[state]/districts/[district]`.
 | `l`   | `l=terrain,rivers`                                  | Layers that differ from the default.                                 |
 | `p`   | `p=srisailam-bhramaramba-mallikarjuna-temple`       | Selected place.                                                      |
 | `c`   | `c=pancharama`                                      | Circuit drawn on the map.                                            |
+| `r`   | `r=godavari`                                        | River followed on the map (5.17).                                    |
 | `v`   | `v=river:krishna`, `v=stars:jyotirlinga`, `v=lines` | View other than the map (5.16), with its river or set.               |
 
 Rules:
@@ -295,6 +296,18 @@ Every view fills from data. Nothing is drawn by hand for one temple.
 - **Yatra lines.** Sacred sets and published circuits drawn as a metro map: one line per set or circuit, 45° and 90° angles only, stations as rings, a temple on two or more lines as a larger interchange ring. Layout is computed (an octilinear schematic from real coordinates), not drawn by hand, and the view says "A diagram, not to scale". Each line keeps its circuit's colour from a fixed list of four earth tones; past four lines, the rest draw in ink and show their names on the line.
 
 All three are SVG from the server, so they need no WebGL and work in the fallback (5.12). Keyboard: arrows move along a river or line, `Tab` moves through stars in set order.
+
+### 5.17 Follow a river
+
+Decided December 23, 2026. The map's own way into the rivers, before the River line view (5.16) exists.
+
+- The sacred rivers draw slightly stronger than other rivers, in river blue. Tapping anywhere near one follows it.
+- Following a river: its line turns dark water blue on a paper halo, every other temple leaves the map, and only temples within 6 km of the river's centre line stay, as dots far out and the temple mark close in. The map frames the whole river.
+- The list becomes the river: name, local names, one line ("{n} temples within 6 km of the river, in order from the source at Trimbak to the Bay of Bengal"), a strip with one tick per temple along the river, then the temples in order from source to mouth, under a heading for each district stretch. Each row says how far it is from the source.
+- A chip on the map says "Following the Godavari" with a close button. Closing it, opening a district or opening a circuit stops following.
+- Active filters apply to the river's temples too.
+- Everything fills from data. River lines come from Natural Earth, joined source to mouth by `scripts/geo/build-sacred-rivers.py`; the temples and their order come from PostGIS (`GET /api/v1/rivers/{riverSlug}`), by distance to the line and position along it. Adding a river is one line in that script.
+- First rivers: Ganga, Yamuna, Narmada, Godavari, Krishna, Kaveri, Tungabhadra, Sindhu. Natural Earth draws the Ganga from the Alaknanda above Badrinath, so its source label says Badrinath.
 
 ## 6. Icons
 

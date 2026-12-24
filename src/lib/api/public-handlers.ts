@@ -777,6 +777,143 @@ export async function GET_routes(request: Request) {
   }
 }
 
+// ── GET /api/v1/rivers ───────────────────────────────────────────────────────
+
+const RIVER_FILTER_SLUG_RE = /^[a-z0-9][a-z0-9_-]{0,119}$/;
+
+/** Repeated or comma-separated slug values for one filter, invalid slugs dropped. */
+function riverFilterValues(params: URLSearchParams, key: string): string[] {
+  return Array.from(
+    new Set(
+      params
+        .getAll(key)
+        .flatMap((v) => v.split(","))
+        .map((v) => v.trim().toLowerCase())
+        .filter((v) => RIVER_FILTER_SLUG_RE.test(v)),
+    ),
+  ).slice(0, 20);
+}
+
+export async function GET_rivers(request: Request) {
+  const requestId = getRequestId(request);
+  const traceHeaders = getTraceHeaders(request);
+  const log = createModuleLogger("api:public:rivers", { requestId });
+  const start = Date.now();
+  try {
+    const rivers = publicCatalogService.listSacredRivers();
+    const ifNoneMatch = request?.headers.get("if-none-match");
+    log.info(
+      {
+        route: "GET /api/v1/rivers",
+        statusCode: 200,
+        durationMs: Date.now() - start,
+        count: rivers.features.length,
+      },
+      "request ok",
+    );
+    return jsonOk(rivers, requestId, {
+      ifNoneMatch,
+      cacheControl:
+        "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800",
+      traceHeaders,
+    });
+  } catch (err) {
+    log.error(
+      {
+        err,
+        route: "GET /api/v1/rivers",
+        statusCode: 500,
+        durationMs: Date.now() - start,
+      },
+      "handler failed",
+    );
+    return errorResponse(
+      "INTERNAL_ERROR",
+      "An unexpected error occurred while processing the request.",
+      500,
+      requestId,
+      undefined,
+      traceHeaders,
+    );
+  }
+}
+
+// ── GET /api/v1/rivers/{riverSlug} ───────────────────────────────────────────
+
+export async function GET_river(
+  request: Request,
+  context: { params: Promise<{ riverSlug: string }> },
+) {
+  const requestId = getRequestId(request);
+  const traceHeaders = getTraceHeaders(request);
+  const log = createModuleLogger("api:public:river", { requestId });
+  const start = Date.now();
+  try {
+    const { riverSlug } = await context.params;
+    const search = new URL(request.url).searchParams;
+    const result = await publicCatalogService.getRiverTemples(riverSlug, {
+      tradition: riverFilterValues(search, "tradition"),
+      setting: riverFilterValues(search, "setting"),
+      facility: riverFilterValues(search, "facility"),
+    });
+    if (!result) {
+      log.warn(
+        {
+          route: "GET /api/v1/rivers/:riverSlug",
+          statusCode: 404,
+          riverSlug,
+          durationMs: Date.now() - start,
+        },
+        "river not found",
+      );
+      return errorResponse(
+        "NOT_FOUND",
+        `River '${riverSlug}' was not found.`,
+        404,
+        requestId,
+        undefined,
+        traceHeaders,
+      );
+    }
+
+    const ifNoneMatch = request.headers.get("if-none-match");
+    log.info(
+      {
+        route: "GET /api/v1/rivers/:riverSlug",
+        statusCode: 200,
+        durationMs: Date.now() - start,
+        riverSlug,
+        count: result.count,
+      },
+      "request ok",
+    );
+    return jsonOk(result, requestId, {
+      ifNoneMatch,
+      cacheControl:
+        "public, max-age=300, s-maxage=1800, stale-while-revalidate=86400",
+      traceHeaders,
+    });
+  } catch (err) {
+    log.error(
+      {
+        err,
+        route: "GET /api/v1/rivers/:riverSlug",
+        statusCode: 500,
+        durationMs: Date.now() - start,
+      },
+      "handler failed",
+    );
+    return errorResponse(
+      "INTERNAL_ERROR",
+      "An unexpected error occurred while processing the request.",
+      500,
+      requestId,
+      undefined,
+      traceHeaders,
+    );
+  }
+}
+
 // ── GET /api/v1/routes/{routeSlug} ───────────────────────────────────────────
 
 export async function GET_route(

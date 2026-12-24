@@ -38,6 +38,12 @@ import {
   type ScheduleWindowInput,
 } from "@/lib/visit/freshness";
 import { detectLocalLang } from "@/lib/i18n/local-script";
+import {
+  groupRiverStretches,
+  riverSummaryLine,
+  type RiverFollow,
+} from "@/lib/atlas/river-follow";
+import { RiverStrip } from "./river-strip";
 import styles from "./explore-sheet.module.css";
 
 export type SheetSnap = "peek" | "half" | "full";
@@ -128,6 +134,9 @@ export interface ExploreSheetProps {
   showRoutes?: boolean;
   /** Mobile routes row tap: the shell selects the route's district and first temple. */
   onRouteSelect?: (route: SacredRoute) => void;
+  /** Followed sacred river (spec 5.17): the list becomes its temples, source to mouth. */
+  river?: RiverFollow | null;
+  onStopRiver?: () => void;
 }
 
 // ── Constants ───────────────────────────────────────────────────────────────
@@ -399,6 +408,8 @@ export function ExploreSheet({
   tabBarVisible = true,
   showRoutes = false,
   onRouteSelect,
+  river = null,
+  onStopRiver,
 }: ExploreSheetProps) {
   const desktopMatch = useMediaMatch(DESKTOP_QUERY);
   const desktop = desktopMatch === true;
@@ -438,7 +449,8 @@ export function ExploreSheet({
   const nearParam = userLocation
     ? `${r3(userLocation.lat)},${r3(userLocation.lng)}`
     : null;
-  const listEnabled = Boolean(viewport && viewport.zoom >= ZOOM_LIST_MIN);
+  const listEnabled =
+    !river && Boolean(viewport && viewport.zoom >= ZOOM_LIST_MIN);
   const listKey =
     listEnabled && bboxParam
       ? buildTemplesListUrl({
@@ -469,16 +481,24 @@ export function ExploreSheet({
   });
 
   const listAll = useMemo<ExploreTemple[]>(() => {
-    const items: RawTemple[] = Array.isArray(listRaw?.items)
-      ? listRaw.items
-      : [];
+    const items: RawTemple[] = river
+      ? river.temples.map((t) => t.raw)
+      : Array.isArray(listRaw?.items)
+        ? listRaw.items
+        : [];
     return items
       .map((it) => normalizeTemple(it))
       .filter(
         (t): t is ExploreTemple =>
           t !== null && t.lat !== null && t.lng !== null,
       );
-  }, [listRaw]);
+  }, [listRaw, river]);
+
+  // Kilometres from the source, by temple id, while a river is followed.
+  const alongKmById = useMemo(
+    () => new Map(river ? river.temples.map((t) => [t.id, t.alongKm]) : []),
+    [river],
+  );
 
   // Distance is only meaningful once the user has located themselves; the map centre is not an origin.
   const origin = useMemo<{ lat: number; lng: number } | null>(
@@ -518,12 +538,22 @@ export function ExploreSheet({
           );
         })
       : listAll;
-    if (!origin) return filtered;
+    // A followed river keeps its source-to-mouth order.
+    if (!origin || river) return filtered;
     return filtered
       .map((t) => ({ t, d: distanceOf(t) ?? Number.POSITIVE_INFINITY }))
       .sort((a, b) => a.d - b.d)
       .map((x) => x.t);
-  }, [listAll, distanceOf, origin, filters.openNow, minuteNow]);
+  }, [listAll, distanceOf, origin, filters.openNow, minuteNow, river]);
+
+  // District stretches along a followed river: the list's headings, keyed by first row.
+  const stretchSizes = useMemo(
+    () =>
+      new Map(
+        river ? groupRiverStretches(list).map((g) => [g.start, g.count]) : [],
+      ),
+    [list, river],
+  );
 
   const hasFilters =
     filters.tradition.length +
@@ -534,6 +564,15 @@ export function ExploreSheet({
 
   useEffect(() => {
     if (!onSummaryChange) return;
+    if (river) {
+      onSummaryChange({
+        count: list.length,
+        hasMore: false,
+        districtCount: new Set(list.map((t) => t.districtSlug).filter(Boolean))
+          .size,
+      });
+      return;
+    }
     if (!listEnabled || !listRaw) {
       onSummaryChange(null);
       return;
@@ -546,7 +585,7 @@ export function ExploreSheet({
       hasMore: Boolean(listRaw?.nextCursor),
       districtCount: distinctDistricts.size,
     });
-  }, [listEnabled, listRaw, list, onSummaryChange]);
+  }, [listEnabled, listRaw, list, onSummaryChange, river]);
 
   // Selected temple: from the list if present, otherwise fetched by id (e.g. deep link or after panning away).
   // The detail is always fetched for the selected temple: it supplies the state (for the canonical link)
@@ -886,6 +925,63 @@ export function ExploreSheet({
     </div>
   );
 
+  const riverHeader = river && (
+    <div className={`explore-head ${styles.head}`} data-grabber>
+      {!desktop && (
+        <button
+          type="button"
+          className={styles.handle}
+          data-handle
+          aria-label={snap === "full" ? "Collapse list" : "Expand list"}
+          aria-expanded={snap === "full"}
+          onClick={cycleSnap}
+        >
+          <span aria-hidden="true" />
+        </button>
+      )}
+      {onStopRiver && (
+        <div className={styles.context}>
+          <button
+            type="button"
+            className={styles.contextBack}
+            onClick={onStopRiver}
+          >
+            <Glyph name="back" size={16} />
+            <span lang={te ? "te" : undefined}>
+              {te ? "దృశ్యంలోని అన్ని ఆలయాలు" : "All temples in view"}
+            </span>
+          </button>
+        </div>
+      )}
+      <div className={styles.titleRow}>
+        <h2 className={`${styles.title} ${styles.riverTitle}`}>
+          {river.river.nameEn}
+        </h2>
+        <span className={styles.updating}>
+          {river.temples.length}{" "}
+          {river.temples.length === 1 ? "temple" : "temples"}
+        </span>
+      </div>
+      {river.river.nameLocal.length > 0 && (
+        <p className={styles.riverLocal}>
+          {river.river.nameLocal.map((n, i) => (
+            <span key={n}>
+              {i > 0 && <span aria-hidden="true"> · </span>}
+              <span lang={detectLocalLang(n, null) || undefined}>{n}</span>
+            </span>
+          ))}
+        </p>
+      )}
+      <p className={styles.sub}>{riverSummaryLine(river)}</p>
+      <RiverStrip
+        lengthKm={river.river.lengthKm}
+        temples={river.temples}
+        riverName={river.river.nameEn}
+        mouthKind={river.river.mouthKind}
+      />
+    </div>
+  );
+
   const selectedDirectionsUrl = selected
     ? buildSingleStopDirectionsUrl({ lat: selected.lat, lng: selected.lng })
     : null;
@@ -1065,6 +1161,13 @@ export function ExploreSheet({
     </div>
   );
 
+  const riverActive = river !== null;
+  const riverEmptyLine = river
+    ? hasFilters
+      ? `No temples on the ${river.river.nameEn} match these filters.`
+      : `No published temples within ${river.river.corridorKm} km of the ${river.river.nameEn} yet.`
+    : null;
+  const riverName = river ? river.river.nameEn : null;
   let body: ReactNode;
   if (selectedTempleId) {
     if (selectedCard) {
@@ -1117,7 +1220,7 @@ export function ExploreSheet({
         {te ? "పటం లోడ్ అవుతోంది…" : "Loading map…"}
       </p>
     );
-  } else if (!listEnabled) {
+  } else if (!listEnabled && !riverActive) {
     body = (
       <div lang={te ? "te" : undefined} className={styles.empty}>
         <p>
@@ -1132,7 +1235,9 @@ export function ExploreSheet({
         </p>
       </div>
     );
-  } else if (listError && !listRaw) {
+  } else if (riverEmptyLine !== null && list.length === 0) {
+    body = <p className={styles.empty}>{riverEmptyLine}</p>;
+  } else if (listError && !listRaw && !riverActive) {
     body = (
       <div lang={te ? "te" : undefined} className={styles.empty}>
         <InlineFeedbackBanner
@@ -1154,7 +1259,7 @@ export function ExploreSheet({
         />
       </div>
     );
-  } else if (!listRaw && listLoading) {
+  } else if (!listRaw && listLoading && !riverActive) {
     body = (
       <p lang={te ? "te" : undefined} className={styles.empty}>
         {te ? "ఆలయాలు లోడ్ అవుతున్నాయి…" : "Loading temples…"}
@@ -1197,15 +1302,34 @@ export function ExploreSheet({
       <ul
         lang={te ? "te" : undefined}
         className={styles.listItems}
-        aria-label={te ? "దృశ్యంలో ఆలయాలు" : "Temples in view"}
+        aria-label={
+          riverName
+            ? `Temples on the ${riverName}, source to mouth`
+            : te
+              ? "దృశ్యంలో ఆలయాలు"
+              : "Temples in view"
+        }
         onPointerLeave={() => onHover?.(null)}
       >
-        {list.map((t) => {
-          const d = distanceOf(t);
+        {list.map((t, i) => {
+          const d = river ? null : distanceOf(t);
+          const alongKm = river ? alongKmById.get(t.id) : undefined;
+          const stretch =
+            river && (i === 0 || list[i - 1].districtSlug !== t.districtSlug)
+              ? stretchSizes.get(i)
+              : undefined;
           const selectedRow =
             t.id === selectedTempleId || t.slug === selectedTempleId;
           return (
             <li key={t.id}>
+              {stretch !== undefined && (
+                <div className={styles.stretch}>
+                  <span>{displayDistrict(t)}</span>
+                  <span>
+                    {stretch} {stretch === 1 ? "temple" : "temples"}
+                  </span>
+                </div>
+              )}
               <button
                 type="button"
                 className={`${styles.row}${selectedRow ? ` ${styles.rowSelected}` : ""}`}
@@ -1256,6 +1380,17 @@ export function ExploreSheet({
                   {d !== null && Number.isFinite(d) && (
                     <span className={styles.rowDist}>{formatDistance(d)}</span>
                   )}
+                  {alongKm !== undefined && (
+                    <span
+                      lang={te ? "te" : undefined}
+                      className={styles.rowDist}
+                      title={
+                        te ? undefined : "From the source, along the river"
+                      }
+                    >
+                      {te ? `మూలం నుండి ${alongKm} కి.మీ` : `km ${alongKm}`}
+                    </span>
+                  )}
                 </span>
               </button>
             </li>
@@ -1284,6 +1419,7 @@ export function ExploreSheet({
     onRouteSelect &&
     !selectedTempleId &&
     !district &&
+    !river &&
     liveRoutes.length > 0 ? (
       <section
         className={`explore-routes ${styles.routes}`}
@@ -1353,7 +1489,7 @@ export function ExploreSheet({
       onClickCapture={onClickCapture}
       onKeyDown={onKeyDown}
     >
-      {selected ? handleOnly : header}
+      {selected ? handleOnly : (riverHeader ?? header)}
       {routesRow}
       <div
         ref={listRef}
