@@ -5218,7 +5218,7 @@
   {
     "slug": "radha-krishna-mandir-jhajjar",
     "name_en": "Radha Krishna Mandir",
-    "name_local": "रमाणी मंदिर्",
+    "name_local": null,
     "state_slug": "haryana",
     "district_slug": "jhajjar",
     "locality_en": "Beri",
@@ -6543,25 +6543,6 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/3661019297",
-    "official_url": null
-  },
-  {
-    "slug": "satlok-ashram-hisar",
-    "name_en": "Satlok Ashram",
-    "name_local": null,
-    "state_slug": "haryana",
-    "district_slug": "hisar",
-    "locality_en": "Hisar",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 29.4004,
-    "longitude": 75.920782,
-    "summary_en": "Hindu shrine in Hisar, Haryana.",
-    "historical_claim": null,
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/way/313601627",
     "official_url": null
   },
   {

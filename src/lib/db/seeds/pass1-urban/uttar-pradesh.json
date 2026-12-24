@@ -7944,16 +7944,8 @@
         "quote": "The Sankat Mochan Hanuman Temple is a Hindu temple in Varanasi, Uttar Pradesh, India dedicated to the Hindu deity Hanuman, in his form as s ankat mochan ( saṅkaṭamocana ), meaning the \"reliever from troubles\".",
         "source_url": "https://en.wikipedia.org/wiki/Sankat_Mochan_Hanuman_Temple",
         "retrieved_at": "2026-12-21T18:04:25Z"
-      },
-      {
-        "field": "opening_hours",
-        "quote": "Temple Timings: Opens at 4:30 AM and closes at 10:30 PM.",
-        "source_url": "https://en.wikipedia.org/wiki/Sankat_Mochan_Hanuman_Temple",
-        "retrieved_at": "2026-12-24T05:34:26Z",
-        "snapshot_sha256": "c7f52683de6df2911e003366b82a2b2322f92b99d5108f0d039ffd6f9f4186bd"
       }
-    ],
-    "opening_hours": "Temple Timings: Opens at 4:30 AM and closes at 10:30 PM."
+    ]
   },
   {
     "slug": "gulaveer-baba-mandir-varanasi",
@@ -16583,13 +16575,13 @@
     "state_slug": "uttar-pradesh",
     "district_slug": "amroha",
     "locality_en": "Amroha",
-    "presiding_deity": "Radha Krishna",
-    "tradition": "vaishnava",
+    "presiding_deity": null,
+    "tradition": null,
     "setting": null,
     "prominence": "local",
     "latitude": 28.723745,
     "longitude": 78.281898,
-    "summary_en": "Radha Krishna shrine in Amroha, Uttar Pradesh.",
+    "summary_en": "Hindu shrine in Amroha, Uttar Pradesh.",
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/7950645201",
@@ -17942,25 +17934,6 @@
     "historical_claim": null,
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/12596321339",
-    "official_url": null
-  },
-  {
-    "slug": "burning-ghat-kushinagar",
-    "name_en": "Burning Ghat",
-    "name_local": null,
-    "state_slug": "uttar-pradesh",
-    "district_slug": "kushinagar",
-    "locality_en": "Kushinagar",
-    "presiding_deity": null,
-    "tradition": null,
-    "setting": null,
-    "prominence": "local",
-    "latitude": 26.742662,
-    "longitude": 83.830694,
-    "summary_en": "Hindu shrine in Kushinagar, Uttar Pradesh.",
-    "historical_claim": null,
-    "evidence_level": "C",
-    "source_url": "https://www.openstreetmap.org/node/7227893856",
     "official_url": null
   },
   {
