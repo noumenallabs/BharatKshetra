@@ -1,3 +1,18 @@
+# [1.11.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.10.2...v1.11.0) (2026-12-24)
+
+
+### Features
+
+* **data:** Phase 2B Wave 1 — add 950 verified Kerala temples & 19 enrichments ([#156](https://github.com/noumenallabs/BharatKshetra/issues/156)) ([2117013](https://github.com/noumenallabs/BharatKshetra/commit/2117013a71bc06434fba62cc85835dfaa56c84c7))
+* **data:** Phase 2B Wave 2 — add 724 verified Maharashtra temples & 3 enrichments ([#159](https://github.com/noumenallabs/BharatKshetra/issues/159)) ([3381a53](https://github.com/noumenallabs/BharatKshetra/commit/3381a53b24c74f519e092b0748046c4d83c876e6))
+* **data:** Phase 2B Wave 3 — add 572 verified Andhra Pradesh temples & 22 enrichments ([#153](https://github.com/noumenallabs/BharatKshetra/issues/153)) ([d332696](https://github.com/noumenallabs/BharatKshetra/commit/d3326964931ca507b6c16bdae3b581e978a344ff))
+* **data:** Phase 2B Wave 4 — add 563 verified Telangana temples & 26 enrichments ([#154](https://github.com/noumenallabs/BharatKshetra/issues/154)) ([f32fa24](https://github.com/noumenallabs/BharatKshetra/commit/f32fa240d80fce70b390975b64c1753ffdb44a79))
+* **data:** Phase 2B Wave 5 — add 546 verified Karnataka temples & 43 enrichments ([#157](https://github.com/noumenallabs/BharatKshetra/issues/157)) ([1fedcc7](https://github.com/noumenallabs/BharatKshetra/commit/1fedcc78ce3c0ac6d613fb9fb40653f71bb4bccd))
+* **data:** Phase 2B Wave 6 — add 518 verified Tamil Nadu temples & 21 enrichments ([#160](https://github.com/noumenallabs/BharatKshetra/issues/160)) ([2664099](https://github.com/noumenallabs/BharatKshetra/commit/2664099456ae539d6ff90f7b268527cc1cf2f108))
+* **data:** Phase 2B Wave 7 — add 565 verified West & Central India temples & 19 enrichments ([#161](https://github.com/noumenallabs/BharatKshetra/issues/161)) ([83a6953](https://github.com/noumenallabs/BharatKshetra/commit/83a695372fcf13e212d8b2f29fe482f9fb99c55f))
+* **data:** Phase 2B Wave 8 — add 643 verified North India temples & 3 enrichments ([#155](https://github.com/noumenallabs/BharatKshetra/issues/155)) ([eecfde1](https://github.com/noumenallabs/BharatKshetra/commit/eecfde1f9a7f559eb713afb31eee2f7b9523a354))
+* **data:** Phase 2B Wave 9 — add 500 verified East & Northeast India temples & 8 enrichments ([#158](https://github.com/noumenallabs/BharatKshetra/issues/158)) ([3acc277](https://github.com/noumenallabs/BharatKshetra/commit/3acc2775cf99d2cb7eb376ba187007b0413d7bb7))
+
 ## [1.10.2](https://github.com/noumenallabs/BharatKshetra/compare/v1.10.1...v1.10.2) (2026-12-23)
 
 
