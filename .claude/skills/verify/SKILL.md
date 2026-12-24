@@ -12,7 +12,7 @@ pnpm install --frozen-lockfile
 pnpm typecheck
 pnpm lint            # warnings exist on main; errors do not
 pnpm tokens:check && pnpm test:contract && pnpm openapi:check && pnpm ingest:check
-pnpm test:unit       # several minutes: ingest-pagination waits through real retry delays
+pnpm test:unit       # about 10 minutes: ingest-pagination waits through real retry delays
 ```
 
 ## Against a real database
