@@ -36,7 +36,8 @@ yarn-error.log*
 
 # Agent logs & temporary scratch files
 .agents/
-.claude/
+.claude/*
+!.claude/skills/
 scratch/
 
 # QA test run evidence & screenshots
