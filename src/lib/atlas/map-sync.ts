@@ -215,13 +215,15 @@ export function resolveOverviewBounds(
  */
 export const MARK_MAJOR_MINZOOM = 8;
 export const MARK_ALL_MINZOOM = 11;
+export const MARK_ALL_NAMES_MINZOOM = 12;
 
 /** Fixed per-layer filters for the MVT temple layers; runtime filters are added to these. */
 export const MVT_LAYER_BASE_FILTERS: Readonly<
   Record<string, unknown[] | null>
 > = {
   "temples-mvt-dots": null,
-  "temples-mvt-labels": null,
+  "temples-mvt-labels": ["!=", ["get", "prominence"], "flagship"],
+  "temples-mvt-labels-major": ["==", ["get", "prominence"], "flagship"],
   "temples-mvt-marks-major": ["==", ["get", "prominence"], "flagship"],
   "temples-mvt-marks": ["!=", ["get", "prominence"], "flagship"],
 };

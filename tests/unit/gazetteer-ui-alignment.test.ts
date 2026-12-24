@@ -193,7 +193,7 @@ describe("Gazetteer spec alignment across public UI components", () => {
     );
     assert.match(
       css,
-      /\.legendHollowPin\s*\{[^}]*border:\s*1\.5px solid var\(--color-text-muted\);/,
+      /\.legendMajorDot\s*\{[^}]*background:\s*var\(--color-text-primary\);/,
     );
     assert.match(
       css,

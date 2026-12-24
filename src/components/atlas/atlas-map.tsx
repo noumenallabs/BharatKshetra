@@ -24,6 +24,7 @@ import {
 } from "@/lib/atlas/tile-filters";
 import {
   MARK_ALL_MINZOOM,
+  MARK_ALL_NAMES_MINZOOM,
   MARK_MAJOR_MINZOOM,
   MVT_LAYER_BASE_FILTERS,
   buildMvtHoverFilter,
@@ -1596,11 +1597,15 @@ export function AtlasMap({
           layout: { visibility: apOverlayVisibility },
           paint: {
             "fill-color": ["get", "color"],
+            // Fades as the reader zooms in, so it does not tint rivers and streets.
             "fill-opacity": [
-              "case",
-              ["boolean", ["feature-state", "hover"], false],
-              0.72,
-              0.55,
+              "interpolate",
+              ["linear"],
+              ["zoom"],
+              6,
+              ["case", ["boolean", ["feature-state", "hover"], false], 0.55, 0.4],
+              8.5,
+              ["case", ["boolean", ["feature-state", "hover"], false], 0.2, 0.1],
             ],
           },
         });
@@ -1704,12 +1709,16 @@ export function AtlasMap({
           "icon-anchor": "bottom",
           "icon-offset": [0, templeMarkAnchorOffset(TEMPLE_MARK_CSS_WIDTH)],
           "icon-allow-overlap": true,
-          "icon-ignore-placement": true,
+          "icon-padding": 0,
         });
 
         // Live Pan-India PostGIS MVT temple pins (all published shrines rendered on GPU).
         // Dots far out; the temple mark takes over for major shrines at MARK_MAJOR_MINZOOM and
         // for every temple at MARK_ALL_MINZOOM.
+        // Under the district names, which the dots would otherwise cover.
+        const dotsBeforeId = map.getLayer("district-label")
+          ? "district-label"
+          : undefined;
         map.addLayer({
           id: "temples-mvt-dots",
           ...(marksReady ? { maxzoom: MARK_ALL_MINZOOM } : {}),
@@ -1717,13 +1726,15 @@ export function AtlasMap({
           source: "temples-mvt",
           "source-layer": "temples",
           paint: {
-            // Solid ink for a checked location; hollow only where the legend says so (unverified).
+            // Small solid dots: major shrines in ink with a paper halo, the rest lighter. An
+            // unchecked location is not marked here, because nearly every location is unchecked;
+            // the temple's own panel says so.
             "circle-color": [
               "match",
-              ["get", "point_accuracy"],
-              "verified",
-              palette.ink,
-              palette.paperRaised,
+              ["get", "prominence"],
+              "flagship",
+              mapPalette.prominence.flagship,
+              mapPalette.prominence.standard,
             ],
             "circle-radius": [
               "interpolate",
@@ -1734,60 +1745,55 @@ export function AtlasMap({
                 "match",
                 ["get", "prominence"],
                 "flagship",
-                3.5,
+                2.6,
                 "standard",
-                2.2,
                 1.6,
+                1.4,
               ],
               8,
               [
                 "match",
                 ["get", "prominence"],
                 "flagship",
-                5.5,
+                4.5,
                 "standard",
-                3.8,
-                2.6,
+                2.8,
+                2.3,
               ],
               12,
+              ["match", ["get", "prominence"], "flagship", 6, "standard", 4, 3.4],
+            ],
+            // Where the temple mark is drawn, it replaces the major shrines' dots.
+            "circle-opacity": [
+              "step",
+              ["zoom"],
+              ["match", ["get", "prominence"], "flagship", 0.95, 0.65],
+              MARK_MAJOR_MINZOOM,
               [
                 "match",
                 ["get", "prominence"],
                 "flagship",
-                7.5,
-                "standard",
-                5.5,
-                4.2,
+                marksReady ? 0 : 0.95,
+                0.7,
               ],
             ],
-            "circle-opacity": marksReady
-              ? [
-                  "step",
-                  ["zoom"],
-                  0.82,
-                  MARK_MAJOR_MINZOOM,
-                  ["match", ["get", "prominence"], "flagship", 0, 0.92],
-                ]
-              : ["interpolate", ["linear"], ["zoom"], 4, 0.78, 9, 0.92],
-            "circle-stroke-opacity": marksReady
-              ? [
-                  "step",
-                  ["zoom"],
-                  1,
-                  MARK_MAJOR_MINZOOM,
-                  ["match", ["get", "prominence"], "flagship", 0, 1],
-                ]
-              : 1,
-            "circle-stroke-color": palette.ink,
+            "circle-stroke-color": palette.paperRaised,
             "circle-stroke-width": [
               "match",
               ["get", "prominence"],
               "flagship",
-              2.2,
-              1.2,
+              1,
+              0,
+            ],
+            "circle-stroke-opacity": [
+              "step",
+              ["zoom"],
+              1,
+              MARK_MAJOR_MINZOOM,
+              marksReady ? 0 : 1,
             ],
           },
-        });
+        }, dotsBeforeId);
 
         // Hover halo: a larger ring for the pin under the pointer (desktop). Filter-driven, so it
         // does not depend on MVT feature ids being present.
@@ -1816,7 +1822,57 @@ export function AtlasMap({
           },
         });
 
+        // MapLibre places the upper layers first. From the top: major marks, major names, other
+        // marks, other names. So a name never covers a mark that matters more; it moves to
+        // another side of its own mark, or is dropped.
+        const addTempleNames = (
+          id: "temples-mvt-labels" | "temples-mvt-labels-major",
+          layout: Record<string, unknown>,
+          minzoom: number,
+        ) => {
+          try {
+            map.addLayer({
+              id,
+              type: "symbol",
+              source: "temples-mvt",
+              "source-layer": "temples",
+              minzoom,
+              filter: marksReady ? MVT_LAYER_BASE_FILTERS[id] : ["all"],
+              layout: {
+                "text-field": ["get", "name_en"],
+                "text-font": ["Noto Sans Regular"],
+                "text-max-width": 10,
+                ...layout,
+              },
+              paint: {
+                "text-color": palette.ink,
+                "text-halo-color": palette.paperRaised,
+                "text-halo-width": 1.6,
+              },
+            });
+          } catch {
+            // Non-fatal if basemap style lacks glyphs
+          }
+        };
+
         if (marksReady) {
+          addTempleNames(
+            "temples-mvt-labels",
+            {
+              "text-size": 10.5,
+              "text-padding": 1,
+              "text-justify": "auto",
+              "text-variable-anchor-offset": [
+                "left",
+                [1.4, -0.9],
+                "right",
+                [-1.4, -0.9],
+                "top",
+                [0, 0.4],
+              ],
+            },
+            MARK_ALL_NAMES_MINZOOM,
+          );
           map.addLayer({
             id: "temples-mvt-marks",
             type: "symbol",
@@ -1826,6 +1882,25 @@ export function AtlasMap({
             filter: MVT_LAYER_BASE_FILTERS["temples-mvt-marks"],
             layout: markLayout(0.8),
           });
+          addTempleNames(
+            "temples-mvt-labels-major",
+            {
+              "text-size": 12,
+              "text-padding": 1,
+              "text-justify": "auto",
+              "text-variable-anchor-offset": [
+                "left",
+                [1.4, -0.9],
+                "right",
+                [-1.4, -0.9],
+                "top",
+                [0, 0.4],
+                "bottom",
+                [0, -2.6],
+              ],
+            },
+            MARK_MAJOR_MINZOOM,
+          );
           map.addLayer({
             id: "temples-mvt-marks-major",
             type: "symbol",
@@ -1845,60 +1920,16 @@ export function AtlasMap({
             filter: ["boolean", false],
             layout: markLayout(1, "temple-mark-strong"),
           });
-        }
-
-        try {
-          map.addLayer({
-            id: "temples-mvt-labels",
-            type: "symbol",
-            source: "temples-mvt",
-            "source-layer": "temples",
-            minzoom: marksReady ? MARK_MAJOR_MINZOOM : 10,
-            layout: marksReady
-              ? {
-                  // Major shrines are named from MARK_MAJOR_MINZOOM, every temple from 12.
-                  "text-field": [
-                    "step",
-                    ["zoom"],
-                    [
-                      "match",
-                      ["get", "prominence"],
-                      "flagship",
-                      ["get", "name_en"],
-                      "",
-                    ],
-                    12,
-                    ["get", "name_en"],
-                  ],
-                  "text-size": [
-                    "match",
-                    ["get", "prominence"],
-                    "flagship",
-                    12,
-                    10.5,
-                  ],
-                  "text-font": ["Noto Sans Regular"],
-                  "text-anchor": "left",
-                  "text-offset": [1.1, -0.9],
-                  "text-max-width": 10,
-                  "text-optional": true,
-                }
-              : {
-                  "text-field": ["get", "name_en"],
-                  "text-size": 10.5,
-                  "text-font": ["Noto Sans Regular"],
-                  "text-offset": [0, 1.15],
-                  "text-anchor": "top",
-                  "text-max-width": 10,
-                },
-            paint: {
-              "text-color": palette.ink,
-              "text-halo-color": palette.paperRaised,
-              "text-halo-width": 1.6,
+        } else {
+          addTempleNames(
+            "temples-mvt-labels",
+            {
+              "text-size": 10.5,
+              "text-offset": [0, 1.15],
+              "text-anchor": "top",
             },
-          });
-        } catch {
-          // Non-fatal if basemap style lacks glyphs
+            10,
+          );
         }
 
         // The selected temple: the mark in kumkum, at any zoom, above everything else.

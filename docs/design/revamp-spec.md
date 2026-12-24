@@ -151,15 +151,15 @@ The subcontinent band answers "how many, where" with numbers, not a choropleth. 
 
 Decided December 23, 2026: one mark for every temple. It is a plain tower on a base line (section 6). Temples are told apart by where they are and whether they are a major shrine, never by a type that has to be filled in and kept in sync with the data.
 
-| Mark                      | When                          | Drawing                                                                                         |
-| ------------------------- | ----------------------------- | ----------------------------------------------------------------------------------------------- |
-| Dot                       | Below zoom 11 (major below 8) | Ink dot with a paper halo, as today. Hollow where `point_accuracy` says the point is unchecked. |
-| Temple mark               | Zoom 11 and closer            | The mark at 22 px, ink, paper halo. The middle of the base line sits on the temple's point.     |
-| Major shrine (`flagship`) | Zoom 8 and closer             | The mark at 28 px, with its name to the right.                                                  |
-| Hovered or list-focused   | as above                      | The mark drawn heavier.                                                                         |
-| Selected                  | Any zoom                      | The mark in kumkum. Exactly one on the map.                                                     |
-| Cluster                   | 3 sizes: 30, 38, 46 px        | Ink disc, paper numerals. Size steps at 10, 100. Never a continuous scale.                      |
-| You                       | 14 px                         | Ink dot in a paper ring, accuracy circle at 8 % ink. Heading cone when available.               |
+| Mark                      | When                          | Drawing                                                                                     |
+| ------------------------- | ----------------------------- | ------------------------------------------------------------------------------------------- |
+| Dot                       | Below zoom 11 (major below 8) | Small solid dot: ink with a paper halo for major shrines, brass for the rest.               |
+| Temple mark               | Zoom 11 and closer            | The mark at 22 px, ink, paper halo. The middle of the base line sits on the temple's point. |
+| Major shrine (`flagship`) | Zoom 8 and closer             | The mark at 28 px, with its name to the right.                                              |
+| Hovered or list-focused   | as above                      | The mark drawn heavier.                                                                     |
+| Selected                  | Any zoom                      | The mark in kumkum. Exactly one on the map.                                                 |
+| Cluster                   | 3 sizes: 30, 38, 46 px        | Ink disc, paper numerals. Size steps at 10, 100. Never a continuous scale.                  |
+| You                       | 14 px                         | Ink dot in a paper ring, accuracy circle at 8 % ink. Heading cone when available.           |
 
 Names: major shrines from zoom 8, every temple from zoom 12. A name that collides drops; its mark stays. The mark reads only two fields, coordinates and `prominence`, which every record has.
 
