@@ -188,7 +188,7 @@
   }
 }
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .banner {
     position: fixed;
     top: calc(env(safe-area-inset-top, 0px) + 68px);

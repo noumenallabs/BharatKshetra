@@ -131,6 +131,23 @@ test.describe("interactive map", () => {
   });
 });
 
+test.describe("tablet widths", () => {
+  // The header floats over the map below 900px, but the map only filled the screen below 768px,
+  // so in between it was squeezed into the header's 64px row and the page looked empty.
+  for (const width of [768, 820, 899]) {
+    test(`the map fills the screen at ${width}px (it once collapsed to a 64px strip)`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 1100 });
+      for (const path of ["/", STATE]) {
+        await page.goto(path, { waitUntil: "domcontentloaded" });
+        // Matches the interactive map and its list fallback, whichever loads.
+        const map = page.getByRole("application", { name: /explore by district/ });
+        await expect(map).toBeVisible();
+        await expect.poll(async () => (await map.boundingBox())?.height ?? 0).toBeGreaterThan(900);
+      }
+    });
+  }
+});
+
 test.describe("locate me", () => {
   test("locating switches the list to nearest-first and shows straight-line distance", async ({ page, context, request }) => {
     const temple = await firstLocatedTemple(request);

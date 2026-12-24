@@ -142,14 +142,12 @@ export function MapDock({
           lang={te ? "te" : undefined}
           title={
             te
-              ? "బోలు గుర్తులు క్షేత్ర ధృవీకరణలో ఉన్న సూచనాత్మక స్థానాలు."
-              : "Hollow dots are indicative placements pending field verification."
+              ? "చాలా ఆలయాల స్థానాలు ఇంకా క్షేత్రస్థాయిలో ధృవీకరించబడలేదు."
+              : "Most temple locations have not been checked on the ground yet."
           }
         >
-          <i aria-hidden="true" className={styles.legendHollowPin} />
-          {te
-            ? "బోలు గుర్తు = ధృవీకరించాల్సిన స్థానం"
-            : "Hollow dot = location to verify"}
+          <i aria-hidden="true" className={styles.legendMajorDot} />
+          {te ? "ముదురు చుక్క = ప్రధాన ఆలయం" : "Dark dot = major temple"}
         </small>
       </div>
     </div>

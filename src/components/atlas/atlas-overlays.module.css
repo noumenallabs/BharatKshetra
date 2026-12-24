@@ -173,13 +173,12 @@
   font-size: 11px;
 }
 
-.legendHollowPin {
+.legendMajorDot {
   display: inline-block;
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
-  border: 1.5px solid var(--color-text-muted);
-  background: var(--color-surface);
+  background: var(--color-text-primary);
   margin-right: 4px;
   vertical-align: -1px;
 }
@@ -435,9 +434,9 @@
   color: var(--color-accent);
 }
 
-/* ── Tablet (768px – 1023px) ─────────────────────────────────────────────── */
+/* ── Small desktop (900px – 1023px) ─────────────────────────────────────────────── */
 
-@media (max-width: 1023px) and (min-width: 768px) {
+@media (max-width: 1023px) and (min-width: 900px) {
   .mapDock {
     left: 18px;
     right: 18px;
@@ -459,9 +458,9 @@
   }
 }
 
-/* ── Mobile (< 768px) ────────────────────────────────────────────────────── */
+/* ── Mobile (< 900px) ────────────────────────────────────────────────────── */
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .mapDock {
     display: none !important;
   }

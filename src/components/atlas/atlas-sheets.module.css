@@ -358,9 +358,9 @@
   }
 }
 
-/* ── Mobile Bottom Sheets (< 768px) ──────────────────────────────────────── */
+/* ── Mobile Bottom Sheets (< 900px) ──────────────────────────────────────── */
 
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .sheet,
   .savedSheet {
     position: fixed !important;
