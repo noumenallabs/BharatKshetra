@@ -1197,7 +1197,8 @@ export class TempleRepository {
       slug: String(r.slug),
       stateSlug: String(r.stateSlug),
       nameEn: String(r.nameEn),
-      nameLocal: (r.nameLocal as string | null) ?? (r.nameTe as string | null) ?? null,
+      nameLocal:
+        (r.nameLocal as string | null) ?? (r.nameTe as string | null) ?? null,
       nameLocalLang:
         (r.nameLocalLang as string | null) ?? (r.nameTe ? "te" : null),
       districtSlug: String(r.districtSlug),
