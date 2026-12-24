@@ -1,3 +1,10 @@
+## [1.13.1](https://github.com/noumenallabs/BharatKshetra/compare/v1.13.0...v1.13.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **atlas:** calmer temple dots, and show the map at tablet widths ([#165](https://github.com/noumenallabs/BharatKshetra/issues/165)) ([7d5713a](https://github.com/noumenallabs/BharatKshetra/commit/7d5713aa85bbb7b3c20e80ef53eeefaaf004e30b))
+
 # [1.13.0](https://github.com/noumenallabs/BharatKshetra/compare/v1.12.0...v1.13.0) (2026-12-24)
 
 
