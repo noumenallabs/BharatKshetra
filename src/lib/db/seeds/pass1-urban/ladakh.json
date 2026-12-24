@@ -64,5 +64,24 @@
     "evidence_level": "C",
     "source_url": "https://www.openstreetmap.org/node/12465668181",
     "official_url": null
+  },
+  {
+    "slug": "shiva-temple-leh",
+    "name_en": "Shiva Temple",
+    "name_local": null,
+    "state_slug": "ladakh",
+    "district_slug": "leh",
+    "locality_en": "Leh",
+    "presiding_deity": "Shiva",
+    "tradition": "shaiva",
+    "setting": null,
+    "prominence": "local",
+    "latitude": 34.278841,
+    "longitude": 77.604648,
+    "summary_en": "Shiva shrine in Leh, Ladakh.",
+    "historical_claim": null,
+    "evidence_level": "C",
+    "source_url": "https://www.openstreetmap.org/node/2418801957",
+    "official_url": null
   }
 ]
