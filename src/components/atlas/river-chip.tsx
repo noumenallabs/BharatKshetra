@@ -1,6 +1,7 @@
 "use client";
 
 import { Glyph } from "@/components/glyphs/glyph";
+import { TeluguText } from "@/components/ui/telugu-text";
 import type { RiverFollowState } from "@/lib/atlas/river-follow";
 import styles from "./river-chip.module.css";
 
@@ -23,30 +24,38 @@ export function RiverChip({
 }: RiverChipProps) {
   if (state.status === "idle") return null;
   const name =
-    state.status === "ready" ? state.follow.river.nameEn : pendingName;
+    (state.status === "ready" ? state.follow.river.nameEn : pendingName) ??
+    "river";
   const te = locale === "te";
-  const label =
-    state.status === "error"
-      ? te
-        ? "నది ఆలయాలను లోడ్ చేయలేకపోయాము"
-        : `Could not load temples on the ${name ?? "river"}`
-      : state.status === "loading"
-        ? te
-          ? "నది వెంట ఆలయాలు…"
-          : `Finding temples on the ${name ?? "river"}…`
-        : te
-          ? `${name} వెంట`
-          : `Following the ${name}`;
+  let label;
+  if (state.status === "error") {
+    label = te ? (
+      <TeluguText>నది ఆలయాలను లోడ్ చేయలేకపోయాము</TeluguText>
+    ) : (
+      `Could not load temples on the ${name}`
+    );
+  } else if (state.status === "loading") {
+    label = te ? (
+      <TeluguText>నది వెంట ఆలయాలు…</TeluguText>
+    ) : (
+      `Finding temples on the ${name}…`
+    );
+  } else {
+    label = te ? (
+      <TeluguText>{`${name} వెంట`}</TeluguText>
+    ) : (
+      `Following the ${name}`
+    );
+  }
   return (
     <div
       role="status"
       className={`${styles.chip}${hasFilterTokens ? ` ${styles.belowTokens}` : ""}`}
     >
-      <span lang={te ? "te" : undefined} className={styles.label}>
-        {label}
-      </span>
+      <span className={styles.label}>{label}</span>
       <button
         type="button"
+        lang={te ? "te" : undefined}
         className={styles.close}
         aria-label={te ? "నదిని అనుసరించడం ఆపు" : "Stop following the river"}
         onClick={onDismiss}

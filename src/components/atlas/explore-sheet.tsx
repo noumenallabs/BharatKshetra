@@ -1167,11 +1167,7 @@ export function ExploreSheet({
       ? `No temples on the ${river.river.nameEn} match these filters.`
       : `No published temples within ${river.river.corridorKm} km of the ${river.river.nameEn} yet.`
     : null;
-  const listLabel = river
-    ? `Temples on the ${river.river.nameEn}, source to mouth`
-    : te
-      ? "దృశ్యంలో ఆలయాలు"
-      : "Temples in view";
+  const riverName = river ? river.river.nameEn : null;
   let body: ReactNode;
   if (selectedTempleId) {
     if (selectedCard) {
@@ -1306,7 +1302,13 @@ export function ExploreSheet({
       <ul
         lang={te ? "te" : undefined}
         className={styles.listItems}
-        aria-label={listLabel}
+        aria-label={
+          riverName
+            ? `Temples on the ${riverName}, source to mouth`
+            : te
+              ? "దృశ్యంలో ఆలయాలు"
+              : "Temples in view"
+        }
         onPointerLeave={() => onHover?.(null)}
       >
         {list.map((t, i) => {
@@ -1380,6 +1382,7 @@ export function ExploreSheet({
                   )}
                   {alongKm !== undefined && (
                     <span
+                      lang={te ? "te" : undefined}
                       className={styles.rowDist}
                       title={
                         te ? undefined : "From the source, along the river"
