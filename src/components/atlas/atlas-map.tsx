@@ -260,7 +260,9 @@ function pickNearestPin(map: any, point: { x: number; y: number }): any | null {
       [x - PIN_PICK_RADIUS, y - PIN_PICK_RADIUS],
       [x + PIN_PICK_RADIUS, y + PIN_PICK_RADIUS],
     ],
-    { layers: PIN_LAYERS },
+    // MapLibre returns nothing at all when any listed layer is missing, and the mark layers
+    // exist only where the browser can draw them, so query the ones that are there.
+    { layers: PIN_LAYERS.filter((id) => map.getLayer(id)) },
   );
   let best: any = null;
   let bestD = Infinity;
