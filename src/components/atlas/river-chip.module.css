@@ -57,7 +57,7 @@
 }
 
 /* Phone: under the floating search bar. */
-@media (max-width: 767px) {
+@media (max-width: 899px) {
   .chip {
     position: fixed;
     top: calc(env(safe-area-inset-top, 0px) + 68px);
