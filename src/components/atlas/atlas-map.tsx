@@ -1659,7 +1659,19 @@ export function AtlasMap({
                 id: "soi-outside-mask",
                 type: "fill",
                 source: "soi-outside",
-                paint: { "fill-color": palette.paper, "fill-opacity": 0.82 },
+                // Strong at country zoom; gone by state zoom, where it would also hide the sea.
+                paint: {
+                  "fill-color": palette.paper,
+                  "fill-opacity": [
+                    "interpolate",
+                    ["linear"],
+                    ["zoom"],
+                    5.4,
+                    0.82,
+                    6.4,
+                    0,
+                  ],
+                },
               },
               map.getLayer("soi-polygon-fill") ? "soi-polygon-fill" : undefined,
             );
@@ -1790,7 +1802,8 @@ export function AtlasMap({
                 " · ",
                 { "font-scale": 0.85, "text-color": palette.inkMuted },
                 ["to-string", ["get", "templeCount"]],
-                { "font-scale": 0.95, "text-color": mapPalette.selected },
+                // Brass, not kumkum: kumkum is kept for the one selected thing (spec 2.2).
+                { "font-scale": 0.95, "text-color": palette.brass },
               ],
               "text-size": 10.5,
               "text-allow-overlap": false,
