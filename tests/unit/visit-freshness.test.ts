@@ -353,7 +353,7 @@ describe("formatLiveStatusLabel & freshness helpers", () => {
         "en",
         "full",
       ),
-      "Unverified",
+      "Hours not verified",
     );
     assert.equal(
       formatLiveStatusLabel(
@@ -361,7 +361,7 @@ describe("formatLiveStatusLabel & freshness helpers", () => {
         "te",
         "full",
       ),
-      "ధృవీకరించబడలేదు",
+      "సమయాలు ధృవీకరించబడలేదు",
     );
   });
 

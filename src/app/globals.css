@@ -99,8 +99,9 @@
   --color-ev-tradition: var(--bk-brass);
 
   /*
-   * Type. Tiro Telugu for names and titles, Hind Guntur for everything else.
-   * Both are loaded with next/font in src/app/layout.tsx. Native-script names
+   * Type. Tiro Telugu for names and titles. Interface text is Source Sans 3 for
+   * Latin, falling through to Hind Guntur for Telugu, which Source Sans 3 lacks.
+   * All are loaded with next/font in src/app/layout.tsx. Native-script names
    * fall through Telugu, Devanagari and Tamil Tiro faces.
    */
   --font-display: var(--bk-font-display);
@@ -108,7 +109,8 @@
     var(--font-telugu), var(--font-devanagari), var(--font-tamil),
     "Tiro Telugu", serif;
   --font-sans:
-    var(--font-ui), "Hind Guntur", ui-sans-serif, system-ui, sans-serif;
+    var(--font-latin), "Source Sans 3", var(--font-ui), "Hind Guntur",
+    ui-sans-serif, system-ui, sans-serif;
   --font-brand: var(--bk-font-display);
   --font-sacred: var(--bk-font-display);
   --font-tabular: var(--font-sans);

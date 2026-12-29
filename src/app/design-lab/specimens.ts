@@ -196,14 +196,14 @@ export const TYPE_SCALE = [
   },
   {
     step: "lead",
-    spec: "18px · 1.4 · Hind Guntur / Tiro",
+    spec: "18px · 1.4 · Source Sans 3 / Tiro",
     className: "text-[1.125rem] leading-[1.4]",
     latin: "Bhimeswara Swamy Temple, East Godavari",
     telugu: "భీమేశ్వర స్వామి ఆలయం, తూర్పు గోదావరి",
   },
   {
     step: "body-lg",
-    spec: "16px · 1.5 · Hind Guntur 400",
+    spec: "16px · 1.5 · Source Sans 3 400",
     className: "text-[1rem] leading-[1.5]",
     latin:
       "Every historical assertion separates epigraphical record, scholarly interpretation, and oral tradition.",
@@ -212,7 +212,7 @@ export const TYPE_SCALE = [
   },
   {
     step: "body",
-    spec: "15px · 1.5 · Hind Guntur 400",
+    spec: "15px · 1.5 · Source Sans 3 400",
     className: "text-[0.9375rem] leading-[1.5]",
     latin:
       "Search a temple, town, deity, or pilgrimage circuit across Andhra Pradesh and India.",
@@ -221,14 +221,14 @@ export const TYPE_SCALE = [
   },
   {
     step: "small",
-    spec: "13px · 1.45 · Hind Guntur 400",
+    spec: "13px · 1.45 · Source Sans 3 400",
     className: "text-[0.8125rem] leading-[1.45] text-text-muted",
     latin: "Source: Epigraphia Indica Vol. IV · Inscription no. 112",
     telugu: "ఆధారం: శాసన సంకలనం · సంచిక IV",
   },
   {
     step: "caption",
-    spec: "12px · 1.4 · Hind Guntur 500 · tabular-nums",
+    spec: "12px · 1.4 · Source Sans 3 500 · tabular-nums",
     className: "text-[0.75rem] leading-[1.4] font-medium text-text-muted",
     latin: "16.7931° N, 82.0638° E · 5 stops · 248 km",
     telugu: "అక్షాంశం 16.7931° ఉ · 5 క్షేత్రాలు",

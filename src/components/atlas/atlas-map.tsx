@@ -15,6 +15,10 @@ import {
 } from "@/components/glyphs/temple-mark";
 import { SACRED_RIVERS } from "@/lib/geo/sacred-rivers";
 import {
+  buildOutsideMask,
+  withinIndiaFilter,
+} from "@/lib/atlas/outside-mask";
+import {
   buildRiverTemplesGeoJson,
   computeRiverBounds,
   type RiverFollow,
@@ -1642,6 +1646,56 @@ export function AtlasMap({
           data: "/tiles/india-soi-boundary.geojson",
         });
 
+        // Everything outside India is washed to paper, so the country reads as the subject of
+        // the page and neighbouring capitals stop competing with Indian towns.
+        fetch("/tiles/india-soi-polygon.geojson")
+          .then((r) => (r.ok ? r.json() : null))
+          .then((india) => {
+            const mask = buildOutsideMask(india);
+            if (!mask || map.getSource("soi-outside")) return;
+            map.addSource("soi-outside", { type: "geojson", data: mask });
+            map.addLayer(
+              {
+                id: "soi-outside-mask",
+                type: "fill",
+                source: "soi-outside",
+                // Strong at country zoom; gone by state zoom, where it would also hide the sea.
+                paint: {
+                  "fill-color": palette.paper,
+                  "fill-opacity": [
+                    "interpolate",
+                    ["linear"],
+                    ["zoom"],
+                    5.4,
+                    0.82,
+                    6.4,
+                    0,
+                  ],
+                },
+              },
+              map.getLayer("soi-polygon-fill") ? "soi-polygon-fill" : undefined,
+            );
+            // Place names (towns, villages, points of interest) only inside India.
+            const indiaFeature = india?.features?.[0];
+            if (!indiaFeature) return;
+            for (const layer of map.getStyle()?.layers || []) {
+              const sourceLayer = layer["source-layer"];
+              if (
+                layer.type !== "symbol" ||
+                !["place", "poi", "aerodrome_label"].includes(sourceLayer)
+              ) {
+                continue;
+              }
+              try {
+                map.setFilter(
+                  layer.id,
+                  withinIndiaFilter(layer.filter, indiaFeature),
+                );
+              } catch {}
+            }
+          })
+          .catch(() => {});
+
         // Warm cultural sovereign tint for the entire legal territory of India
         map.addLayer({
           id: "soi-polygon-fill",
@@ -1675,9 +1729,9 @@ export function AtlasMap({
             "line-cap": "round",
           },
           paint: {
-            "line-color": palette.inkMuted,
-            "line-width": 2.8,
-            "line-opacity": 0.95,
+            "line-color": palette.ink,
+            "line-width": ["interpolate", ["linear"], ["zoom"], 3, 1, 8, 1.8],
+            "line-opacity": 0.75,
           },
         });
 
@@ -1748,7 +1802,8 @@ export function AtlasMap({
                 " · ",
                 { "font-scale": 0.85, "text-color": palette.inkMuted },
                 ["to-string", ["get", "templeCount"]],
-                { "font-scale": 0.95, "text-color": mapPalette.selected },
+                // Brass, not kumkum: kumkum is kept for the one selected thing (spec 2.2).
+                { "font-scale": 0.95, "text-color": palette.brass },
               ],
               "text-size": 10.5,
               "text-allow-overlap": false,
@@ -2578,6 +2633,27 @@ export function AtlasMap({
                 map.setPaintProperty(id, "background-color", mapPalette.land);
               } catch {}
             }
+            if (layer.type === "fill" && id.includes("water")) {
+              try {
+                map.setPaintProperty(id, "fill-color", palette.sea);
+              } catch {}
+            }
+            // Parks, woods and glaciers as a faint texture, not green and white blotches.
+            if (
+              layer.type === "fill" &&
+              /park|wood|forest|grass|landcover|landuse|wetland|ice|glacier|sand/.test(
+                id,
+              )
+            ) {
+              try {
+                map.setPaintProperty(id, "fill-opacity", 0.3);
+              } catch {}
+            }
+            // Country names are redundant on an atlas of one country.
+            if (layer.type === "symbol" && id.includes("country")) {
+              map.setLayoutProperty(id, "visibility", "none");
+              continue;
+            }
             if (
               id.includes("boundary") ||
               id.includes("disputed") ||
@@ -2600,6 +2676,17 @@ export function AtlasMap({
                 ["get", "name:latin"],
                 ["get", "name"],
               ]);
+              // Basemap names in muted ink, so temple names and marks lead.
+              try {
+                const water = id.includes("water") || id.includes("ocean");
+                map.setPaintProperty(
+                  id,
+                  "text-color",
+                  water ? palette.waterLabel : palette.inkMuted,
+                );
+                map.setPaintProperty(id, "text-halo-color", palette.paper);
+                map.setPaintProperty(id, "text-halo-width", 1.2);
+              } catch {}
             }
           }
         } catch {}

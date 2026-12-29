@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import {
   Hind_Guntur,
+  Source_Sans_3,
   Tiro_Devanagari_Hindi,
   Tiro_Tamil,
   Tiro_Telugu,
@@ -11,7 +12,17 @@ import { Providers } from "@/components/Providers";
 import { PublicLayoutWrapper } from "@/components/PublicLayoutWrapper";
 import { palette } from "@/lib/design/tokens";
 
-// Interface face for Latin and Telugu. See docs/design/gazetteer-for-pilgrims.md.
+// Interface face for Latin. Hind Guntur's Latin letters space unevenly at text sizes
+// ("atl as", "t emple"), so Latin uses Source Sans 3 and Telugu falls through to Hind Guntur.
+// See docs/design/gazetteer-for-pilgrims.md, section 3.4.
+const sourceSans = Source_Sans_3({
+  subsets: ["latin", "latin-ext"],
+  weight: ["400", "500", "600"],
+  variable: "--font-latin",
+  display: "swap",
+});
+
+// Interface face for Telugu.
 const hindGuntur = Hind_Guntur({
   subsets: ["latin", "telugu"],
   weight: ["400", "500", "600"],
@@ -88,7 +99,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`h-full antialiased ${hindGuntur.variable} ${tiroDevanagari.variable} ${tiroTamil.variable} ${tiroTelugu.variable}`}
+      className={`h-full antialiased ${sourceSans.variable} ${hindGuntur.variable} ${tiroDevanagari.variable} ${tiroTamil.variable} ${tiroTelugu.variable}`}
     >
       <body className="min-h-full flex flex-col">
         <a href="#main" className="skip-link">
