@@ -74,7 +74,7 @@ export function CircuitsList({
           </div>
         </div>
       ) : (
-        <ol className="mt-8 grid gap-4">
+        <ol className="mt-8 border-t border-[var(--color-border)]">
           {routes.map((route) => {
             const heading = resolveBilingualHeading(
               route.title.en,
@@ -93,7 +93,7 @@ export function CircuitsList({
             return (
               <li
                 key={route.id}
-                className="relative rounded-[var(--radius-sm)] border border-[var(--color-border)] bg-[var(--color-surface)] p-5 transition-colors hover:border-[var(--color-text-primary)]"
+                className="relative border-b border-[var(--color-border)] py-6"
               >
                 <h2
                   className="font-[family-name:var(--font-display)] text-2xl leading-snug"

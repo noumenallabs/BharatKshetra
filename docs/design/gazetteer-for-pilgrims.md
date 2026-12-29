@@ -85,12 +85,12 @@ The old aged brass (`#B77B36`) on jasmine was 3.2:1 and is retired.
 
 ### 3.4 Type
 
-| Role      | Family      | Weights       | Used for                               |
-| --------- | ----------- | ------------- | -------------------------------------- |
-| Display   | Tiro Telugu | 400           | Place names, page titles, Telugu names |
-| Interface | Hind Guntur | 400, 500, 600 | Everything else, Latin and Telugu      |
+| Role      | Family                                      | Weights       | Used for                               |
+| --------- | ------------------------------------------- | ------------- | -------------------------------------- |
+| Display   | Tiro Telugu                                 | 400           | Place names, page titles, Telugu names |
+| Interface | Source Sans 3 (Latin), Hind Guntur (Telugu) | 400, 500, 600 | Everything else                        |
 
-Both load through `next/font/google`. Hind Guntur replaces Manrope, and the undefined `MFont` reference is removed. Numbers use Hind Guntur with `tabular-nums`. Monospace is for code only.
+All load through `next/font/google`. Interface text names Source Sans 3 first and Hind Guntur second, so Latin letters come from Source Sans 3 and Telugu from Hind Guntur. Decided December 29, 2026: Hind Guntur's Latin letters space unevenly at text sizes ("atl as", "t emple"). Numbers use the interface face with `tabular-nums`. Monospace is for code only.
 
 Scale (px, line height):
 

@@ -441,7 +441,8 @@ export function formatLiveStatusLabel(
   ) {
     return te ? "స్థానికంగా నిర్ధారించుకోండి" : "Confirm locally";
   }
-  return te ? "ధృవీకరించబడలేదు" : "Unverified";
+  // Says what is unchecked: the hours, not the temple (gazetteer spec 4).
+  return te ? "సమయాలు ధృవీకరించబడలేదు" : "Hours not verified";
 }
 
 export function formatVerifiedShortDate(

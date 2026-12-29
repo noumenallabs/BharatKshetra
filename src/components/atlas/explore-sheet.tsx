@@ -840,9 +840,11 @@ export function ExploreSheet({
   ) : (
     "Most significant first"
   );
-  const evidenceLine = selected?.evidenceTier
-    ? EVIDENCE_LINES[selected.evidenceTier]
-    : null;
+  // Reviewed is the normal state and says nothing (gazetteer spec 4); only the exceptions show.
+  const evidenceLine =
+    selected?.evidenceTier && selected.evidenceTier !== "governed"
+      ? EVIDENCE_LINES[selected.evidenceTier]
+      : null;
   const isTeluguLocal = (t: ExploreTemple) =>
     Boolean(t.nameTe) && t.nameLocalLang === "te";
   const displayName = (t: ExploreTemple) =>
@@ -1346,7 +1348,6 @@ export function ExploreSheet({
                   if (e.pointerType === "mouse") onHover?.(null);
                 }}
               >
-                <Glyph name="temple" size={20} className={styles.rowGlyph} />
                 <span className={styles.rowBody}>
                   <span className={styles.rowName}>{displayName(t)}</span>
                   {t.nameTe && !(te && isTeluguLocal(t)) && (
