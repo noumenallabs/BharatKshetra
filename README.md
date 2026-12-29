@@ -71,7 +71,7 @@ Open [http://localhost:3000](http://localhost:3000) to view the application.
 
 ## Deployment
 
-`git.deploymentEnabled` in `vercel.json` decides which branches Vercel publishes by itself. Only `main` does, so every merge to `main` goes live. To pause automatic publishing, set `"main"` to `false`; a deployment can still be started by hand in Vercel.
+`git.deploymentEnabled` in `vercel.json` decides which branches Vercel publishes by itself. Only `main` does, so every merge to `main` goes live. To pause automatic publishing, set `"main"` to `false`; a deployment can still be started by hand in Vercel. `ignoreCommand` is `exit 1`, which means "always build": it overrides the Ignored Build Step in Vercel's project settings, so this file is the only control.
 
 Deploying does not migrate or load the production database; those are separate steps.
 
