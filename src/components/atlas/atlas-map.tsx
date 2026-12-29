@@ -14,7 +14,10 @@ import {
   templeMarkAnchorOffset,
 } from "@/components/glyphs/temple-mark";
 import { SACRED_RIVERS } from "@/lib/geo/sacred-rivers";
-import { buildOutsideMask } from "@/lib/atlas/outside-mask";
+import {
+  buildOutsideMask,
+  withinIndiaFilter,
+} from "@/lib/atlas/outside-mask";
 import {
   buildRiverTemplesGeoJson,
   computeRiverBounds,
@@ -1660,6 +1663,24 @@ export function AtlasMap({
               },
               map.getLayer("soi-polygon-fill") ? "soi-polygon-fill" : undefined,
             );
+            // Place names (towns, villages, points of interest) only inside India.
+            const indiaFeature = india?.features?.[0];
+            if (!indiaFeature) return;
+            for (const layer of map.getStyle()?.layers || []) {
+              const sourceLayer = layer["source-layer"];
+              if (
+                layer.type !== "symbol" ||
+                !["place", "poi", "aerodrome_label"].includes(sourceLayer)
+              ) {
+                continue;
+              }
+              try {
+                map.setFilter(
+                  layer.id,
+                  withinIndiaFilter(layer.filter, indiaFeature),
+                );
+              } catch {}
+            }
           })
           .catch(() => {});
 
@@ -2602,6 +2623,17 @@ export function AtlasMap({
             if (layer.type === "fill" && id.includes("water")) {
               try {
                 map.setPaintProperty(id, "fill-color", palette.sea);
+              } catch {}
+            }
+            // Parks, woods and glaciers as a faint texture, not green and white blotches.
+            if (
+              layer.type === "fill" &&
+              /park|wood|forest|grass|landcover|landuse|wetland|ice|glacier|sand/.test(
+                id,
+              )
+            ) {
+              try {
+                map.setPaintProperty(id, "fill-opacity", 0.3);
               } catch {}
             }
             // Country names are redundant on an atlas of one country.
